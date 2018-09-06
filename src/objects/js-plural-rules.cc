@@ -89,12 +89,9 @@ MaybeHandle<JSPluralRules> JSPluralRules::InitializePluralRules(
     Isolate* isolate, Handle<JSPluralRules> plural_rules,
     Handle<Object> locales, Handle<Object> options_obj) {
   // 1. Let requestedLocales be ? CanonicalizeLocaleList(locales).
-  // TODO(jkummerow): Port ResolveLocale, then use the C++ version of
-  // CanonicalizeLocaleList here.
-  Handle<JSObject> requested_locales;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, requested_locales,
-                             Intl::CanonicalizeLocaleListJS(isolate, locales),
-                             JSPluralRules);
+  Maybe<std::vector<std::string>> requested_locales =
+      Intl::CanonicalizeLocaleList(isolate, locales, false);
+  MAYBE_RETURN(requested_locales, MaybeHandle<JSPluralRules>());
 
   // 2. If options is undefined, then
   if (options_obj->IsUndefined(isolate)) {
@@ -115,6 +112,7 @@ MaybeHandle<JSPluralRules> JSPluralRules::InitializePluralRules(
   // TODO(gsathya): This is currently done as part of the
   // Intl::ResolveLocale call below. Fix this once resolveLocale is
   // changed to not do the lookup.
+  // TODO(bstell): need to check if a 'Fix' is still needed.
   //
   // 5. Let matcher be ? GetOption(options, "localeMatcher", "string",
   // « "lookup", "best fit" », "best fit").
@@ -146,19 +144,20 @@ MaybeHandle<JSPluralRules> JSPluralRules::InitializePluralRules(
   // 11. Let r be ResolveLocale(%PluralRules%.[[AvailableLocales]],
   // requestedLocales, opt, %PluralRules%.[[RelevantExtensionKeys]],
   // localeData).
-  Handle<JSObject> r;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, r,
-      Intl::ResolveLocale(isolate, "pluralrules", requested_locales, options),
-      JSPluralRules);
+  std::set<std::string> available_locales =
+      Intl::GetAvailableLocales(IcuService::kPluralRules);
+  // 13.3.3 Internal slots
+  // https://tc39.github.io/ecma402/#sec-intl.pluralrules-internal-slots
+  // The value of the [[RelevantExtensionKeys]] internal slot is [].
+  const std::set<std::string> relevant_extension_keys;
+  Maybe<Intl::ResolvedLocale*> r = Intl::ResolveLocale_New(
+      isolate, "pluralrules", available_locales, requested_locales.FromJust(),
+      relevant_extension_keys, options);
+  MAYBE_RETURN(r, MaybeHandle<JSPluralRules>());
 
-  Handle<String> locale_str = isolate->factory()->locale_string();
-  Handle<Object> locale_obj = JSObject::GetDataProperty(r, locale_str);
-
-  // The locale has to be a string. Either a user provided
-  // canonicalized string or the default locale.
-  CHECK(locale_obj->IsString());
-  Handle<String> locale = Handle<String>::cast(locale_obj);
+  Handle<String> locale = isolate->factory()->NewStringFromAsciiChecked(
+      r.FromJust()->locale.c_str());
+  // TODO(bstell): do I need to free the ResolvedLocale object?
 
   // 12. Set pluralRules.[[Locale]] to the value of r.[[locale]].
   plural_rules->set_locale(*locale);
