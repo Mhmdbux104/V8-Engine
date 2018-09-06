@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e96b17f_702a8884",
+        "filename": "src/torque/declarations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-06T13:37:06Z",
+      "side": 1,
+      "message": "I would prefer not to do that, since it makes the code harder to read, but has no performance benefit.\nIt even has to potential to cause bugs later, if people add additional uses of non_constexpr_version, in which case they have to remember to remove the std::move.",
+      "range": {
+        "startLine": 219,
+        "startChar": 36,
+        "endLine": 219,
+        "endChar": 45
+      },
+      "revId": "9e0582a01590ca08259acc7a0166ff92149738c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e19ad2a8_ce6d6963",
+        "filename": "src/torque/file-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-06T13:37:06Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 37,
+        "startChar": 63,
+        "endLine": 37,
+        "endChar": 79
+      },
+      "revId": "9e0582a01590ca08259acc7a0166ff92149738c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
