@@ -16,6 +16,24 @@
       "revId": "bff311bb86871772b8f451e5cd7aec61a10906ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7537a48_4217c4be",
+        "filename": "src/utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1663,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-06T16:49:42Z",
+      "side": 1,
+      "message": "I\u0027ll build a version where the call is saved to tmp but I don\u0027t think it will matter.\nI checked it on godbolt, it only matters when I prevent the compiler from inlining the next method, in all other cases it\u0027s optimized to the same byte code.\n\nhttps://godbolt.org/z/uGK7TY",
+      "parentUuid": "d5e6ff15_6aeb06f5",
+      "revId": "bff311bb86871772b8f451e5cd7aec61a10906ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
