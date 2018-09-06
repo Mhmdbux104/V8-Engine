@@ -20,9 +20,9 @@ snippet: "
         l['a'] = l['b'];
        
 "
-frame size: 7
+frame size: 8
 parameter count: 1
-bytecode array length: 128
+bytecode array length: 136
 bytecodes: [
   /*    0 E> */ B(StackCheck),
   /*    7 S> */ B(LdaConstant), U8(0),
@@ -54,8 +54,10 @@ bytecodes: [
                 B(Star), R(3),
                 B(LdaZero),
                 B(Star), R(5),
+                B(LdaSmi), I8(1),
+                B(Star), R(6),
                 B(Mov), R(1), R(2),
-  /*   94 E> */ B(CallRuntime), U16(Runtime::kSetProperty), R(2), U8(4),
+  /*   94 E> */ B(CallRuntime), U16(Runtime::kSetProperty), R(2), U8(5),
   /*  105 S> */ B(LdaGlobal), U8(1), U8(3),
                 B(Star), R(1),
   /*  114 E> */ B(LdaGlobal), U8(1), U8(3),
@@ -69,9 +71,11 @@ bytecodes: [
                 B(Star), R(4),
                 B(LdaZero),
                 B(Star), R(6),
+                B(LdaSmi), I8(1),
+                B(Star), R(7),
                 B(Mov), R(1), R(3),
                 B(Mov), R(2), R(5),
-  /*  112 E> */ B(CallRuntime), U16(Runtime::kSetProperty), R(3), U8(4),
+  /*  112 E> */ B(CallRuntime), U16(Runtime::kSetProperty), R(3), U8(5),
                 B(Mov), R(5), R(0),
                 B(Ldar), R(0),
   /*  128 S> */ B(Return),
@@ -307,9 +311,9 @@ snippet: "
         }
        
 "
-frame size: 7
+frame size: 8
 parameter count: 1
-bytecode array length: 111
+bytecode array length: 119
 bytecodes: [
   /*    0 E> */ B(StackCheck),
   /*    7 S> */ B(LdaConstant), U8(0),
@@ -327,7 +331,7 @@ bytecodes: [
                 B(Star), R(1),
                 B(LdaSmi), I8(3),
   /*   74 E> */ B(TestLessThan), R(1), U8(4),
-                B(JumpIfFalse), U8(36),
+                B(JumpIfFalse), U8(40),
   /*   89 S> */ B(LdaGlobal), U8(1), U8(2),
                 B(Star), R(1),
                 B(LdaSmi), I8(3),
@@ -336,12 +340,14 @@ bytecodes: [
                 B(Star), R(4),
                 B(LdaZero),
                 B(Star), R(6),
+                B(LdaSmi), I8(1),
+                B(Star), R(7),
                 B(Mov), R(1), R(3),
                 B(Mov), R(2), R(5),
-  /*   96 E> */ B(CallRuntime), U16(Runtime::kSetProperty), R(3), U8(4),
+  /*   96 E> */ B(CallRuntime), U16(Runtime::kSetProperty), R(3), U8(5),
                 B(Mov), R(5), R(0),
                 B(Ldar), R(2),
-                B(Jump), U8(34),
+                B(Jump), U8(38),
   /*  124 S> */ B(LdaGlobal), U8(1), U8(2),
                 B(Star), R(1),
                 B(LdaSmi), I8(3),
@@ -350,9 +356,11 @@ bytecodes: [
                 B(Star), R(4),
                 B(LdaZero),
                 B(Star), R(6),
+                B(LdaSmi), I8(1),
+                B(Star), R(7),
                 B(Mov), R(1), R(3),
                 B(Mov), R(2), R(5),
-  /*  131 E> */ B(CallRuntime), U16(Runtime::kSetProperty), R(3), U8(4),
+  /*  131 E> */ B(CallRuntime), U16(Runtime::kSetProperty), R(3), U8(5),
                 B(Mov), R(5), R(0),
                 B(Ldar), R(2),
                 B(Ldar), R(0),

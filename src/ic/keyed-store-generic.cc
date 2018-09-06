@@ -952,8 +952,10 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
   {
     Comment("KeyedStoreGeneric_slow");
     if (language_mode.IsJust()) {
-      TailCallRuntime(Runtime::kSetProperty, context, receiver, key, value,
-                      SmiConstant(language_mode.FromJust()));
+      TailCallRuntime(
+          Runtime::kSetProperty, context, receiver, key, value,
+          SmiConstant(language_mode.FromJust()),
+          SmiConstant(Object::StoreFromKeyed::kMayBeStoreFromKeyed));
     } else {
       TVARIABLE(Smi, var_language_mode, SmiConstant(LanguageMode::kStrict));
       Label call_runtime(this);
@@ -961,8 +963,10 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
       var_language_mode = SmiConstant(LanguageMode::kSloppy);
       Goto(&call_runtime);
       BIND(&call_runtime);
-      TailCallRuntime(Runtime::kSetProperty, context, receiver, key, value,
-                      var_language_mode.value());
+      TailCallRuntime(
+          Runtime::kSetProperty, context, receiver, key, value,
+          var_language_mode.value(),
+          SmiConstant(Object::StoreFromKeyed::kMayBeStoreFromKeyed));
     }
   }
 }
@@ -1049,7 +1053,8 @@ void KeyedStoreGenericAssembler::SetProperty(TNode<Context> context,
   BIND(&slow);
   {
     CallRuntime(Runtime::kSetProperty, context, receiver, unique_name, value,
-                SmiConstant(language_mode));
+                SmiConstant(language_mode),
+                SmiConstant(Object::StoreFromKeyed::kMayBeStoreFromKeyed));
     Goto(&done);
   }
 
