@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f10805c_f1801916",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-06T08:16:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3c0d406_596a327e",
+      "range": {
+        "startLine": 2020,
+        "startChar": 23,
+        "endLine": 2020,
+        "endChar": 34
+      },
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "191acf6d_3dbbc730",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e459f548_4912fe34",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-06T08:16:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "191acf6d_3dbbc730",
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d9970678_24899014",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-06T08:16:42Z",
+      "side": 1,
+      "message": "Done. Here and below.",
+      "parentUuid": "f0954f0d_7b7c8183",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 26
+      },
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1cdec7a_63701d7b",
         "filename": "test/mjsunit/wasm/exceptions-export.js",
         "patchSetId": 1
@@ -79,6 +145,24 @@
       "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c556cb0_ab9f9dee",
+        "filename": "test/mjsunit/wasm/exceptions-export.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-06T08:16:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1cdec7a_63701d7b",
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "b0b6477b_415bd665",
+        "filename": "test/mjsunit/wasm/exceptions-export.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-06T08:16:42Z",
+      "side": 1,
+      "message": "Ack. This is because the exports object is specified to be created with a {null} prototype. The {hasOwnProperty} method is defined on {Object.prototype} though, and the exports object does not inherit it. This is specified in step 7 here:\n\nhttps://webassembly.github.io/spec/js-api/index.html#instantiate-a-webassembly-module\n\nThat being said, another way to simplify this assertion would be to not state it in terms of the reflective {hasOwnProperty} function but use {assertTrue(\u0027ex\u0027 in instance.exports)} instead. That would be simpler to read, but technically not as strict because it does a prototype chain walk. Let me know if you prefer this simpler assertion and I\u0027ll change them.",
+      "parentUuid": "c535136a_22f2e6d9",
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49a99ead_a03abc96",
         "filename": "test/mjsunit/wasm/exceptions-export.js",
         "patchSetId": 1
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "21c18dcb_9f070ec0",
+        "filename": "test/mjsunit/wasm/exceptions-export.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-06T08:16:42Z",
+      "side": 1,
+      "message": "Done. Good idea!",
+      "parentUuid": "49a99ead_a03abc96",
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc7f0897_b79467c5",
         "filename": "test/mjsunit/wasm/exceptions-export.js",
         "patchSetId": 1
@@ -130,6 +250,24 @@
       "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8505ae0_613249d1",
+        "filename": "test/mjsunit/wasm/exceptions-export.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-06T08:16:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc7f0897_b79467c5",
+      "revId": "7123c5454bb4769ff98c0f7315330b80fba941cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
