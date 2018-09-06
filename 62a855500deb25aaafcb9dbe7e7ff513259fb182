@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "965d0de5_4d97f285",
+        "filename": "src/allocation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-09-06T11:48:25Z",
+      "side": 1,
+      "message": "I see many calls to this function. Is this temporary intermediate step? With long term solution being to have one page allocator per isolate?",
+      "range": {
+        "startLine": 168,
+        "startChar": 24,
+        "endLine": 168,
+        "endChar": 50
+      },
+      "revId": "62a855500deb25aaafcb9dbe7e7ff513259fb182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

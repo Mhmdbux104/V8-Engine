@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "293e95ab_3d30850e",
+        "filename": "src/ia32/codegen-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-09-06T11:48:25Z",
+      "side": 0,
+      "message": "This is a behavior change. Heap::GetRandomMmapAddr is not the same as PageAllocator::GetRandomMmapAddr.\nFor MacOS the heap function guarantees that the result is in 4gb region.",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 66
+      },
+      "revId": "ea5ffdfd102955beb9674b5695215d2d2bc10243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
