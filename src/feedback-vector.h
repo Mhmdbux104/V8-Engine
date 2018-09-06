@@ -52,6 +52,7 @@ enum class FeedbackSlotKind {
   kForIn,
   kInstanceOf,
   kCloneObject,
+  kCreateArrayFromIterable,
 
   kKindsNumber  // Last value indicating number of kinds.
 };
@@ -110,6 +111,10 @@ inline bool IsTypeProfileKind(FeedbackSlotKind kind) {
 
 inline bool IsCloneObjectKind(FeedbackSlotKind kind) {
   return kind == FeedbackSlotKind::kCloneObject;
+}
+
+inline bool IsCreateArrayFromIterableKind(FeedbackSlotKind kind) {
+  return kind == FeedbackSlotKind::kCreateArrayFromIterable;
 }
 
 inline TypeofMode GetTypeofModeFromSlotKind(FeedbackSlotKind kind) {
@@ -411,6 +416,10 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
 
   FeedbackSlot AddCloneObjectSlot() {
     return AddSlot(FeedbackSlotKind::kCloneObject);
+  }
+
+  FeedbackSlot AddCreateArrayFromIterableSlot() {
+    return AddSlot(FeedbackSlotKind::kCreateArrayFromIterable);
   }
 
 #ifdef OBJECT_PRINT
