@@ -576,6 +576,7 @@ extern macro UnsafeCastObjectToNumberDictionary(Object): NumberDictionary;
 extern macro UnsafeCastObjectToJSReceiver(Object): JSReceiver;
 extern macro UnsafeCastObjectToJSObject(Object): JSObject;
 extern macro UnsafeCastObjectToMap(Object): Map;
+extern macro UnsafeCastObjectToJSFunction(Object): JSFunction;
 
 macro unsafe_cast<A : type>(n: Number): A;
 unsafe_cast<HeapNumber>(n: Number): HeapNumber {
@@ -626,6 +627,9 @@ unsafe_cast<Map>(o: Object): Map {
 }
 unsafe_cast<FixedArrayBase>(o: Object): FixedArrayBase {
   return UnsafeCastObjectToFixedArrayBase(o);
+}
+unsafe_cast<JSFunction>(o: Object): JSFunction {
+  return UnsafeCastObjectToJSFunction(o);
 }
 
 const kCOWMap: Map = unsafe_cast<Map>(LoadRoot(kFixedCOWArrayMapRootIndex));
@@ -760,6 +764,8 @@ extern macro Call(
 extern macro Call(
     Context, Callable, Object, Object, Object, Object, Object, Object): Object;
 
+extern macro FastCall(Context, Callable, Object, Object, Object): Object;
+
 extern macro ExtractFixedArray(FixedArrayBase, Smi, Smi, Smi): FixedArrayBase;
 
 extern builtin ExtractFastJSArray(Context, JSArray, Smi, Smi): JSArray;
@@ -809,6 +815,8 @@ extern macro IsNumber(Object): bool;
 extern macro IsExtensibleMap(Map): bool;
 extern macro IsCustomElementsReceiverInstanceType(int32): bool;
 extern macro IsFastJSArray(Object, Context): bool;
+extern macro IsJSFunction(HeapObject): bool;
+extern macro IsClassConstructor(JSFunction): bool;
 extern macro Typeof(Object): Object;
 
 // Return true iff number is NaN.
@@ -824,6 +832,9 @@ macro NumberIsNaN(number: Number): bool {
 }
 
 extern macro BranchIfToBooleanIsTrue(Object): never labels Taken, NotTaken;
+extern macro BranchIfCanUseFastCallFunction(HeapObject, int32):
+    never labels Taken,
+    NotTaken;
 
 macro ToBoolean(obj: Object): bool {
   if (BranchIfToBooleanIsTrue(obj)) {
