@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23a8be98_db5c783d",
+        "filename": "test/message/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-09-06T11:36:50Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "2c6b540febb5b6659aa95dd8bfb624292ab85a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
