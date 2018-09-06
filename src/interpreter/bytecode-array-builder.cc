@@ -973,8 +973,9 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::CreateArrayLiteral(
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::CreateArrayFromIterable() {
-  OutputCreateArrayFromIterable();
+BytecodeArrayBuilder& BytecodeArrayBuilder::CreateArrayFromIterable(
+    int feedback_slot) {
+  OutputCreateArrayFromIterable(feedback_slot);
   return *this;
 }
 
