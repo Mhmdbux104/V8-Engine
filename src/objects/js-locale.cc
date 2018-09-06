@@ -310,18 +310,25 @@ MaybeHandle<JSLocale> JSLocale::InitializeLocale(Isolate* isolate,
 
 namespace {
 
-Handle<String> MorphLocale(Isolate* isolate, String* input,
+Handle<String> MorphLocale(Isolate* isolate, String* language_tag,
                            int32_t (*morph_func)(const char*, char*, int32_t,
                                                  UErrorCode*)) {
   Factory* factory = isolate->factory();
   char localeBuffer[ULOC_FULLNAME_CAPACITY];
+  char morphBuffer[ULOC_FULLNAME_CAPACITY];
+
   UErrorCode status = U_ZERO_ERROR;
-  DCHECK_NOT_NULL(morph_func);
-  int32_t length = (*morph_func)(input->ToCString().get(), localeBuffer,
-                                 ULOC_FULLNAME_CAPACITY, &status);
+  int32_t length =
+      uloc_forLanguageTag(language_tag->ToCString().get(), localeBuffer,
+                          ULOC_FULLNAME_CAPACITY, NULL, &status);
   DCHECK(U_SUCCESS(status));
   DCHECK_GT(length, 0);
-  std::string locale(localeBuffer, length);
+  DCHECK_NOT_NULL(morph_func);
+  length =
+      (*morph_func)(localeBuffer, morphBuffer, ULOC_FULLNAME_CAPACITY, &status);
+  DCHECK(U_SUCCESS(status));
+  DCHECK_GT(length, 0);
+  std::string locale(morphBuffer, length);
   std::replace(locale.begin(), locale.end(), '_', '-');
   return factory->NewStringFromAsciiChecked(locale.c_str());
 }
