@@ -16,6 +16,24 @@
       "revId": "f2c943fa7bc672135851b85dbf154e3736fbc0b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b313a1a6_bac92c4d",
+        "filename": "third_party/v8/builtins/array-sort.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-06T14:27:08Z",
+      "side": 0,
+      "message": "Peter! Quit looking at other CLs and upload Array.p.join! :D",
+      "parentUuid": "e65ea594_05739dcf",
+      "revId": "f2c943fa7bc672135851b85dbf154e3736fbc0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
