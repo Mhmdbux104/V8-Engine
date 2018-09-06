@@ -22,6 +22,30 @@
       "revId": "62a855500deb25aaafcb9dbe7e7ff513259fb182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52c364f0_9c4133c8",
+        "filename": "src/allocation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-06T12:38:47Z",
+      "side": 1,
+      "message": "Note that the page allocator is used from within the WasmCodeManager (i.e. NativeModule::AllocateForCode), so if the plan is to have one per Isolate then we also need to have a solution that still allows sharing of the WasmCodeManager across Isolates.",
+      "parentUuid": "965d0de5_4d97f285",
+      "range": {
+        "startLine": 168,
+        "startChar": 24,
+        "endLine": 168,
+        "endChar": 50
+      },
+      "revId": "62a855500deb25aaafcb9dbe7e7ff513259fb182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
