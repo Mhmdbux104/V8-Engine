@@ -22,6 +22,30 @@
       "revId": "ea5ffdfd102955beb9674b5695215d2d2bc10243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a66c6b3_3fabcf2e",
+        "filename": "src/ia32/codegen-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-06T13:51:48Z",
+      "side": 0,
+      "message": "Ah, true! Thanks! Reverted.",
+      "parentUuid": "293e95ab_3d30850e",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 66
+      },
+      "revId": "ea5ffdfd102955beb9674b5695215d2d2bc10243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

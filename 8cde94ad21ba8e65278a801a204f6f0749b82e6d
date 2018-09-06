@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df033ab8_291ca371",
+        "filename": "src/instruction-stream.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-06T13:51:48Z",
+      "side": 1,
+      "message": "Drive-by fix.",
+      "range": {
+        "startLine": 60,
+        "startChar": 36,
+        "endLine": 60,
+        "endChar": 72
+      },
+      "revId": "8cde94ad21ba8e65278a801a204f6f0749b82e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
