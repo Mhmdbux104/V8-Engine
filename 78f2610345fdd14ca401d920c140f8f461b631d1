@@ -16,6 +16,24 @@
       "revId": "78f2610345fdd14ca401d920c140f8f461b631d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "169f4ba9_86a1621f",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T12:42:28Z",
+      "side": 0,
+      "message": "I didn\u0027t come around to do the detailed anaylsis so far :P (thanks for the push).\n\nTurns out that doing the explicit comparison didn\u0027t yield less branches (buh).\nreverting this part!",
+      "parentUuid": "ba34af2a_e66252d2",
+      "revId": "78f2610345fdd14ca401d920c140f8f461b631d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "837c77f0_412fe537",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T12:42:28Z",
+      "side": 1,
+      "message": "I\u0027ve left it here since i saw it high up when looking at the hit rates in code coverage.\nReverting to the original switch staement with assertions to make sure we don\u0027t accidentally break the enum ranges.",
+      "parentUuid": "15e011fd_ed451ead",
+      "revId": "21a6c620b7af696ae5a5c202c5682f40d5215001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2023ea8_74bd61da",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 2
