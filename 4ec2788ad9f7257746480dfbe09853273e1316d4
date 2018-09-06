@@ -34,6 +34,24 @@
       "revId": "4ec2788ad9f7257746480dfbe09853273e1316d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47332e04_8a8c7ed0",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-06T08:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3166eba1_e2b9386a",
+      "revId": "4ec2788ad9f7257746480dfbe09853273e1316d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
