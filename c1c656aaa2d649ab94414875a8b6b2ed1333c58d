@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7729410_ebad837a",
+        "filename": "src/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:46:08Z",
+      "side": 1,
+      "message": "not fully convinced by this name yet.\nEither go with the full name ReinitializeHead, or something like ResetTo?",
+      "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753800c7_ac7454d9",
+        "filename": "src/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:46:08Z",
+      "side": 1,
+      "message": "sorry for the late comments :P: Let\u0027s rename this to Prepend",
+      "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3979ccf5_56588301",
+        "filename": "src/utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:46:08Z",
+      "side": 1,
+      "message": "remove seems costly enough to warrant an upper case name.",
+      "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67676a9d_a29e76a3",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:46:08Z",
+      "side": 1,
+      "message": "maybe also compare begin() to be consistent :) (seems like an oversight that there is no last() method)\nAlso add explicit length check before and after (makes reasning easier should this ever break).",
+      "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43f901c6_91fb5e8e",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:46:08Z",
+      "side": 1,
+      "message": "explicit length checks here as well.",
+      "revId": "c1c656aaa2d649ab94414875a8b6b2ed1333c58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

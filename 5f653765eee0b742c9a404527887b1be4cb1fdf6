@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "dc758292_77285221",
+        "filename": "src/utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:46:08Z",
+      "side": 1,
+      "message": "In this case you could call ::next only once, can we mark it const?",
+      "revId": "5f653765eee0b742c9a404527887b1be4cb1fdf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0309b95_813b33b0",
         "filename": "src/utils.h",
         "patchSetId": 6
