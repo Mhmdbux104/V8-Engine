@@ -34,8 +34,8 @@ Signature FileVisitor::MakeSignatureFromReturnType(
 void FileVisitor::QueueGenericSpecialization(
     const SpecializationKey& key, CallableNode* callable,
     const CallableNodeSignature* signature, base::Optional<Statement*> body) {
-  pending_specializations_.push_back(
-      {key, callable, signature, body, CurrentSourcePosition::Get()});
+  pending_specializations_.push_back({key, callable, signature, std::move(body),
+                                      CurrentSourcePosition::Get()});
 }
 
 void FileVisitor::SpecializeGeneric(
