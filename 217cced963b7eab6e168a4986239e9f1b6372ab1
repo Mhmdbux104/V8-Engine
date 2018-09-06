@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac55b971_99dde214",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-06T13:24:02Z",
+      "side": 0,
+      "message": "This is scary - we assumed 0 stack args here and quite a lot of other cases as well. I definitely haven\u0027t updated all of them.",
+      "revId": "217cced963b7eab6e168a4986239e9f1b6372ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
