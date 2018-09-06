@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5e6ff15_6aeb06f5",
+        "filename": "src/utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1663,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T15:44:51Z",
+      "side": 1,
+      "message": "You can store TLTraits::next(current) in a local variable and thus avoid calling TLTraits::next twice for each node.",
+      "revId": "bff311bb86871772b8f451e5cd7aec61a10906ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
