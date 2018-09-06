@@ -651,6 +651,33 @@ BUILTIN(NumberFormatConstructor) {
   return *number_format;
 }
 
+BUILTIN(NumberFormatPrototypeResolvedOptions) {
+  HandleScope scope(isolate);
+  const char* const method = "Intl.NumberFormat.prototype.resolvedOptions";
+
+  // 1. Let nf be the this value.
+  CHECK_RECEIVER(Object, number_format_obj, method);
+
+  // 2. If Type(nf) is not Object, throw a TypeError exception.
+  if (!number_format_obj->IsJSReceiver()) {
+    Handle<String> method_str =
+        isolate->factory()->NewStringFromAsciiChecked(method);
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kIncompatibleMethodReceiver,
+                              method_str, number_format_obj));
+  }
+
+  // 3. Let nf be ? UnwrapNumberFormat(nf)
+  Handle<JSReceiver> number_format_holder =
+      Handle<JSReceiver>::cast(number_format_obj);
+  Handle<JSNumberFormat> number_format;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, number_format,
+      JSNumberFormat::UnwrapNumberFormat(isolate, number_format_holder));
+
+  return *JSNumberFormat::ResolvedOptions(isolate, number_format);
+}
+
 BUILTIN(NumberFormatPrototypeFormatNumber) {
   const char* const method = "get Intl.NumberFormat.prototype.format";
   HandleScope scope(isolate);
