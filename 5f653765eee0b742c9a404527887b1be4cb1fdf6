@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a0309b95_813b33b0",
+        "filename": "src/utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:31:47Z",
+      "side": 1,
+      "message": "laste \u003d\u003e current",
+      "revId": "5f653765eee0b742c9a404527887b1be4cb1fdf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "238e99bf_4afa5115",
         "filename": "src/utils.h",
         "patchSetId": 6
@@ -34,6 +51,23 @@
       "revId": "5f653765eee0b742c9a404527887b1be4cb1fdf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee9bcdc8_69c5629e",
+        "filename": "src/utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:31:47Z",
+      "side": 1,
+      "message": "This is a bit confusing to read: is the first tor the last item?\nMaybe {current} is a better name.",
+      "revId": "5f653765eee0b742c9a404527887b1be4cb1fdf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
