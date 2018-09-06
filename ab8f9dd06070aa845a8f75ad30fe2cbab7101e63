@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1315eca0_cff7cc66",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2902,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T11:04:27Z",
+      "side": 1,
+      "message": "maybe let\u0027s use two explitic runtime functions (with comments) instead of Runtime_SetProperty and then we can save the additional arg here + the loadliterals...",
+      "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36f1cd58_6022512b",
         "filename": "src/objects.h",
         "patchSetId": 5
@@ -13,6 +30,23 @@
       "writtenOn": "2018-09-06T10:58:39Z",
       "side": 1,
       "message": "let\u0027s wait for ishell: One possibility would be StoreFromKeyed::kMaybe, StoreFromKeyed::kNever or something similar",
+      "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25fcb2bd_c5b2ff65",
+        "filename": "test/cctest/interpreter/bytecode_expectations/PropertyLoadStoreOneShot.golden",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T11:04:27Z",
+      "side": 1,
+      "message": "I hope this size increase won\u0027t bite us :/",
       "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
