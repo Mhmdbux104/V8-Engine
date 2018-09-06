@@ -2222,9 +2222,9 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
 
     if (use_set) {
       LookupIterator it(target, next_key, target);
-      Maybe<bool> result =
-          Object::SetProperty(&it, prop_value, LanguageMode::kStrict,
-                              Object::CERTAINLY_NOT_STORE_FROM_KEYED);
+      Maybe<bool> result = Object::SetProperty(
+          &it, prop_value, LanguageMode::kStrict,
+          Object::StoreFromKeyed::kCertainlyNotStoreFromKeyed);
       if (result.IsNothing()) return result;
       if (stable) stable = from->map() == *map;
     } else {
@@ -2286,8 +2286,9 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
         Handle<Object> status;
         ASSIGN_RETURN_ON_EXCEPTION_VALUE(
             isolate, status,
-            Runtime::SetObjectProperty(isolate, target, next_key, prop_value,
-                                       LanguageMode::kStrict),
+            Runtime::SetObjectProperty(
+                isolate, target, next_key, prop_value, LanguageMode::kStrict,
+                Object::StoreFromKeyed::kMayBeStoreFromKeyed),
             Nothing<bool>());
       } else {
         if (excluded_properties != nullptr &&
@@ -5883,8 +5884,9 @@ Maybe<bool> JSProxy::SetProperty(Handle<JSProxy> proxy, Handle<Name> name,
   if (trap->IsUndefined(isolate)) {
     LookupIterator it =
         LookupIterator::PropertyOrElement(isolate, receiver, name, target);
-    return Object::SetSuperProperty(&it, value, language_mode,
-                                    Object::MAY_BE_STORE_FROM_KEYED);
+    return Object::SetSuperProperty(
+        &it, value, language_mode,
+        Object::StoreFromKeyed::kMayBeStoreFromKeyed);
   }
 
   Handle<Object> trap_result;
@@ -6250,7 +6252,7 @@ void JSObject::AddProperty(Isolate* isolate, Handle<JSObject> object,
   DCHECK(object->map()->is_extensible() || name->IsPrivate());
 #endif
   CHECK(AddDataProperty(&it, value, attributes, kThrowOnError,
-                        CERTAINLY_NOT_STORE_FROM_KEYED)
+                        Object::StoreFromKeyed::kCertainlyNotStoreFromKeyed)
             .IsJust());
 }
 
@@ -6353,7 +6355,7 @@ Maybe<bool> JSObject::DefineOwnPropertyIgnoreAttributes(
   }
 
   return AddDataProperty(it, value, attributes, should_throw,
-                         CERTAINLY_NOT_STORE_FROM_KEYED);
+                         Object::StoreFromKeyed::kCertainlyNotStoreFromKeyed);
 }
 
 MaybeHandle<Object> JSObject::SetOwnPropertyIgnoreAttributes(
@@ -10172,7 +10174,8 @@ Handle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, Handle<Map> map,
 
     pair = AccessorPair::Copy(isolate, Handle<AccessorPair>::cast(maybe_pair));
   } else if (map->NumberOfOwnDescriptors() >= kMaxNumberOfDescriptors ||
-             map->TooManyFastProperties(CERTAINLY_NOT_STORE_FROM_KEYED)) {
+             map->TooManyFastProperties(
+                 Object::StoreFromKeyed::kCertainlyNotStoreFromKeyed)) {
     return Map::Normalize(isolate, map, CLEAR_INOBJECT_PROPERTIES,
                           "TooManyAccessors");
   } else {

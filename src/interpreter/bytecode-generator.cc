@@ -2220,7 +2220,7 @@ void BytecodeGenerator::VisitObjectLiteral(ObjectLiteral* expr) {
             VisitForEffect(property->value());
           }
         } else {
-          RegisterList args = register_allocator()->NewRegisterList(4);
+          RegisterList args = register_allocator()->NewRegisterList(5);
 
           builder()->MoveRegister(literal, args[0]);
           builder()->SetExpressionPosition(property->key());
@@ -2231,6 +2231,9 @@ void BytecodeGenerator::VisitObjectLiteral(ObjectLiteral* expr) {
             builder()
                 ->LoadLiteral(Smi::FromEnum(LanguageMode::kSloppy))
                 .StoreAccumulatorInRegister(args[3])
+                .LoadLiteral(
+                    Smi::FromEnum(Object::StoreFromKeyed::kMayBeStoreFromKeyed))
+                .StoreAccumulatorInRegister(args[4])
                 .CallRuntime(Runtime::kSetProperty, args);
             Register value = args[2];
             VisitSetHomeObject(value, literal, property);
@@ -2885,7 +2888,7 @@ void BytecodeGenerator::BuildStoreNamedProperty(Property* property,
   }
 
   if (ShouldOptimizeAsOneShot()) {
-    RegisterList args = register_allocator()->NewRegisterList(4);
+    RegisterList args = register_allocator()->NewRegisterList(5);
     size_t name_index = builder()->GetConstantPoolEntry(name);
     builder()
         ->MoveRegister(object, args[0])
@@ -2894,6 +2897,9 @@ void BytecodeGenerator::BuildStoreNamedProperty(Property* property,
         .StoreAccumulatorInRegister(args[1])
         .LoadLiteral(Smi::FromEnum(language_mode()))
         .StoreAccumulatorInRegister(args[3])
+        .LoadLiteral(
+            Smi::FromEnum(Object::StoreFromKeyed::kCertainlyNotStoreFromKeyed))
+        .StoreAccumulatorInRegister(args[4])
         .CallRuntime(Runtime::kSetProperty, args);
   } else {
     FeedbackSlot slot = GetCachedStoreICSlot(property->obj(), name);
