@@ -94,6 +94,30 @@
       "revId": "62a855500deb25aaafcb9dbe7e7ff513259fb182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfdaa103_c6ed4bb4",
+        "filename": "src/allocation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-09-06T14:07:06Z",
+      "side": 1,
+      "message": "Thanks. The plan sounds good.",
+      "parentUuid": "abee0172_cdabfc6c",
+      "range": {
+        "startLine": 168,
+        "startChar": 24,
+        "endLine": 168,
+        "endChar": 50
+      },
+      "revId": "62a855500deb25aaafcb9dbe7e7ff513259fb182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
