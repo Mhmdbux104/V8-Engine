@@ -36,7 +36,7 @@ class JSPluralRules : public JSObject {
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> ResolvePlural(
       Isolate* isolate, Handle<JSPluralRules> plural_rules,
-      Handle<Object> number);
+      double number_double);
 
   DECL_CAST(JSPluralRules)
   DECL_PRINTER(JSPluralRules)

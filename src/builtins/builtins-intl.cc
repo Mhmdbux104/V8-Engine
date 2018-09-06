@@ -1115,6 +1115,21 @@ BUILTIN(PluralRulesPrototypeResolvedOptions) {
   return *JSPluralRules::ResolvedOptions(isolate, plural_rules_holder);
 }
 
+BUILTIN(PluralRulesPrototypeSelect) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSPluralRules, plural_rules,
+                 "Intl.PluralRules.prototype.select");
+
+  Handle<Object> number = args.atOrUndefined(isolate, 1);
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, number,
+                                     Object::ToNumber(isolate, number));
+
+  double number_double = number->Number();
+  number_double = number_double == -0.0 ? +0.0 : number_double;
+  RETURN_RESULT_OR_FAILURE(isolate, JSPluralRules::ResolvePlural(
+                                        isolate, plural_rules, number_double));
+}
+
 BUILTIN(PluralRulesSupportedLocalesOf) {
   HandleScope scope(isolate);
   RETURN_RESULT_OR_FAILURE(
