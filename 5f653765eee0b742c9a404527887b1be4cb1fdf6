@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "238e99bf_4afa5115",
+        "filename": "src/utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:12:41Z",
+      "side": 1,
+      "message": "nit: this one definitely on one line :)",
+      "revId": "5f653765eee0b742c9a404527887b1be4cb1fdf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215a31d6_e9e66eb2",
+        "filename": "src/utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:12:41Z",
+      "side": 1,
+      "message": "turn these into CHECKs since they might not crash in when running the tests in release mode.",
+      "revId": "5f653765eee0b742c9a404527887b1be4cb1fdf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "368820f7_0dee7dec",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:12:41Z",
+      "side": 1,
+      "message": "Maybe do explicitly CHECK(list.Verify()); here and below.",
+      "revId": "5f653765eee0b742c9a404527887b1be4cb1fdf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59f6c35b_cb49bd84",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:12:41Z",
+      "side": 1,
+      "message": "nit: Maybe also add the initial length check at the beginning of the test (here and below)\n\n  CHECK_EQ(list.LengthForTest(), 5);",
+      "revId": "5f653765eee0b742c9a404527887b1be4cb1fdf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "add78037_0bc2718f",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-06T09:12:41Z",
+      "side": 1,
+      "message": "use CHECKs instead of DCHECKs in cctests, unless you rely on some debug-only feature, in which case it would be nice to make that assumption explicit.\n\nAlso, you can use CHECK_NULL directly.",
+      "revId": "5f653765eee0b742c9a404527887b1be4cb1fdf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
