@@ -37,8 +37,10 @@ class JSGenericLowering final : public Reducer {
 #undef DECLARE_LOWER
 
   // Helpers to replace existing nodes with a generic call.
-  void ReplaceWithStubCall(Node* node, Callable c, CallDescriptor::Flags flags);
-  void ReplaceWithStubCall(Node* node, Callable c, CallDescriptor::Flags flags,
+  void ReplaceWithStubCall(Node* node, const Callable& c,
+                           CallDescriptor::Flags flags);
+  void ReplaceWithStubCall(Node* node, const Callable& c,
+                           CallDescriptor::Flags flags,
                            Operator::Properties properties);
   void ReplaceWithRuntimeCall(Node* node, Runtime::FunctionId f, int args = -1);
 
