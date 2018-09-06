@@ -1127,7 +1127,8 @@ void FeedbackNexus::Print(std::ostream& os) {  // NOLINT
     case FeedbackSlotKind::kStoreDataPropertyInLiteral:
     case FeedbackSlotKind::kStoreKeyedStrict:
     case FeedbackSlotKind::kStoreInArrayLiteral:
-    case FeedbackSlotKind::kCloneObject: {
+    case FeedbackSlotKind::kCloneObject:
+    case FeedbackSlotKind::kCreateArrayFromIterable: {
       os << ICState2String(StateFromFeedback());
       break;
     }
