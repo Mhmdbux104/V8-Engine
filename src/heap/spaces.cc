@@ -304,6 +304,8 @@ void CodeRangeAddressHint::NotifyFreedCodeRange(void* code_range_start,
 MemoryAllocator::MemoryAllocator(Isolate* isolate, size_t capacity,
                                  size_t code_range_size)
     : isolate_(isolate),
+      data_page_allocator_(GetPlatformPageAllocator()),
+      code_page_allocator_(GetPlatformPageAllocator()),
       code_range_(nullptr),
       capacity_(RoundUp(capacity, Page::kPageSize)),
       size_(0),
@@ -490,7 +492,8 @@ size_t MemoryAllocator::Unmapper::CommittedBufferedMemory() {
 }
 
 bool MemoryAllocator::CommitMemory(Address base, size_t size) {
-  if (!SetPermissions(base, size, PageAllocator::kReadWrite)) {
+  if (!SetPermissions(GetPlatformPageAllocator(), base, size,
+                      PageAllocator::kReadWrite)) {
     return false;
   }
   UpdateAllocatedSpaceLimits(base, base + size);
@@ -518,7 +521,7 @@ void MemoryAllocator::FreeMemory(Address base, size_t size,
     code_range()->FreeRawMemory(base, size);
   } else {
     DCHECK(executable == NOT_EXECUTABLE || !code_range()->valid());
-    CHECK(FreePages(reinterpret_cast<void*>(base), size));
+    CHECK(FreePages(data_page_allocator_, reinterpret_cast<void*>(base), size));
   }
 }
 
@@ -608,8 +611,8 @@ void MemoryChunk::SetReadAndExecutable() {
     size_t page_size = MemoryAllocator::GetCommitPageSize();
     DCHECK(IsAddressAligned(protect_start, page_size));
     size_t protect_size = RoundUp(area_size(), page_size);
-    CHECK(SetPermissions(protect_start, protect_size,
-                         PageAllocator::kReadExecute));
+    CHECK(SetPermissions(GetPlatformPageAllocator(), protect_start,
+                         protect_size, PageAllocator::kReadExecute));
   }
 }
 
@@ -627,8 +630,8 @@ void MemoryChunk::SetReadAndWritable() {
     size_t page_size = MemoryAllocator::GetCommitPageSize();
     DCHECK(IsAddressAligned(unprotect_start, page_size));
     size_t unprotect_size = RoundUp(area_size(), page_size);
-    CHECK(SetPermissions(unprotect_start, unprotect_size,
-                         PageAllocator::kReadWrite));
+    CHECK(SetPermissions(GetPlatformPageAllocator(), unprotect_start,
+                         unprotect_size, PageAllocator::kReadWrite));
   }
 }
 
@@ -696,7 +699,7 @@ MemoryChunk* MemoryChunk::Initialize(Heap* heap, Address base, size_t size,
       size_t page_size = MemoryAllocator::GetCommitPageSize();
       DCHECK(IsAddressAligned(area_start, page_size));
       size_t area_size = RoundUp(area_end - area_start, page_size);
-      CHECK(SetPermissions(area_start, area_size,
+      CHECK(SetPermissions(GetPlatformPageAllocator(), area_start, area_size,
                            PageAllocator::kReadWriteExecute));
     }
   }
@@ -1239,7 +1242,9 @@ bool MemoryAllocator::CommitBlock(Address start, size_t size) {
 
 
 bool MemoryAllocator::UncommitBlock(Address start, size_t size) {
-  if (!SetPermissions(start, size, PageAllocator::kNoAccess)) return false;
+  if (!SetPermissions(GetPlatformPageAllocator(), start, size,
+                      PageAllocator::kNoAccess))
+    return false;
   isolate_->counters()->memory_allocated()->Decrement(static_cast<int>(size));
   return true;
 }
@@ -3342,7 +3347,8 @@ void ReadOnlySpace::SetPermissionsForPages(PageAllocator::Permission access) {
     if (access == PageAllocator::kRead) {
       page->MakeHeaderRelocatable();
     }
-    CHECK(SetPermissions(page->address() + area_start_offset,
+    CHECK(SetPermissions(GetPlatformPageAllocator(),
+                         page->address() + area_start_offset,
                          page->size() - area_start_offset, access));
   }
 }
