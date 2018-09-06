@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ef89d88_38b177a6",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1115999
+      },
+      "writtenOn": "2018-09-06T20:55:51Z",
+      "side": 1,
+      "message": "nit: I\u0027d do v8.console and enable this category in tracing. Node folks won\u0027t be happy about this in their traces :)",
+      "range": {
+        "startLine": 488,
+        "startChar": 26,
+        "endLine": 488,
+        "endChar": 39
+      },
+      "revId": "b5255215b5d181a46e7027c079123e48ddc67b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
