@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "29445811_6253cc45",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3175,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-09-07T15:49:04Z",
+      "side": 1,
+      "message": "Actually, I see that you\u0027re right - there\u0027s no need to use DefineSameAsFirst. None of the shuffles need the first input after using it. This should avoid any extra moves.",
+      "parentUuid": "67b42fca_9f5bdc32",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eced057d_e66b9858",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 13
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "03da19c7_5b5e4c50",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3180,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-09-07T15:49:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eced057d_e66b9858",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ae70b11_bb59851b",
         "filename": "src/compiler/ia32/code-generator-ia32.cc",
         "patchSetId": 13
@@ -86,6 +122,24 @@
       "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94bcf091_61bbbcdf",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-09-07T15:49:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ae70b11_bb59851b",
+      "revId": "322bb321f8efa629a1301762fa3914ff6b136712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
