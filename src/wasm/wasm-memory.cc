@@ -211,7 +211,7 @@ bool WasmMemoryTracker::HasFullGuardRegions(const void* buffer_start) {
     return false;
   }
 
-  Address start = reinterpret_cast<Address>(buffer_start);
+  auto start = reinterpret_cast<Address>(buffer_start);
   Address limit =
       reinterpret_cast<Address>(allocation->second.allocation_base) +
       allocation->second.allocation_length;

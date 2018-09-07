@@ -250,7 +250,7 @@ Worker* GetWorkerFromInternalField(Isolate* isolate, Local<Object> object) {
     return nullptr;
   }
 
-  Worker* worker =
+  auto* worker =
       static_cast<Worker*>(object->GetAlignedPointerFromInternalField(0));
   if (worker == nullptr) {
     Throw(isolate, "Worker is defunct because main thread is terminating");
@@ -375,7 +375,7 @@ class TraceConfigParser {
 
 static platform::tracing::TraceConfig* CreateTraceConfigFromJSON(
     v8::Isolate* isolate, const char* json_str) {
-  platform::tracing::TraceConfig* trace_config =
+  auto* trace_config =
       new platform::tracing::TraceConfig();
   TraceConfigParser::FillTraceConfig(isolate, trace_config, json_str);
   return trace_config;
@@ -433,7 +433,7 @@ class DummySourceStream : public v8::ScriptCompiler::ExternalSourceStream {
                       source_length_);
   }
 
-  virtual size_t GetMoreData(const uint8_t** src) {
+  size_t GetMoreData(const uint8_t** src) override {
     if (done_) {
       return 0;
     }
@@ -480,9 +480,9 @@ ScriptCompiler::CachedData* Shell::LookupCodeCache(Isolate* isolate,
   auto entry = cached_code_map_.find(*key);
   if (entry != cached_code_map_.end() && entry->second) {
     int length = entry->second->length;
-    uint8_t* cache = new uint8_t[length];
+    auto* cache = new uint8_t[length];
     memcpy(cache, entry->second->data, length);
-    ScriptCompiler::CachedData* cached_data = new ScriptCompiler::CachedData(
+    auto* cached_data = new ScriptCompiler::CachedData(
         cache, length, ScriptCompiler::CachedData::BufferOwned);
     return cached_data;
   }
@@ -497,7 +497,7 @@ void Shell::StoreInCodeCache(Isolate* isolate, Local<Value> source,
   v8::String::Utf8Value key(isolate, source);
   DCHECK(*key);
   int length = cache_data->length;
-  uint8_t* cache = new uint8_t[length];
+  auto* cache = new uint8_t[length];
   memcpy(cache, cache_data->data, length);
   cached_code_map_[*key] = std::unique_ptr<ScriptCompiler::CachedData>(
       new ScriptCompiler::CachedData(cache, length,
@@ -1424,7 +1424,7 @@ void Shell::WorkerNew(const v8::FunctionCallbackInfo<v8::Value>& args) {
 
     if (!allow_new_workers_) return;
 
-    Worker* worker = new Worker;
+    auto* worker = new Worker;
     args.Holder()->SetAlignedPointerInInternalField(0, worker);
     workers_.push_back(worker);
 
@@ -1670,7 +1670,7 @@ void* Shell::CreateHistogram(const char* name,
 
 
 void Shell::AddHistogramSample(void* histogram, int sample) {
-  Counter* counter = reinterpret_cast<Counter*>(histogram);
+  auto* counter = reinterpret_cast<Counter*>(histogram);
   counter->AddSample(sample);
 }
 
@@ -2096,7 +2096,7 @@ void Shell::OnExit(v8::Isolate* isolate) {
 
   if (i::FLAG_dump_counters || i::FLAG_dump_counters_nvp) {
     const int number_of_counters = static_cast<int>(counter_map_->size());
-    CounterAndKey* counters = new CounterAndKey[number_of_counters];
+    auto* counters = new CounterAndKey[number_of_counters];
     int j = 0;
     for (auto map_entry : *counter_map_) {
       counters[j].counter = map_entry.second;
@@ -2228,7 +2228,7 @@ void Shell::ReadBuffer(const v8::FunctionCallbackInfo<v8::Value>& args) {
     return;
   }
 
-  DataAndPersistent* data = new DataAndPersistent;
+  auto* data = new DataAndPersistent;
   data->data = reinterpret_cast<uint8_t*>(ReadChars(*filename, &length));
   if (data->data == nullptr) {
     delete data;
@@ -2295,7 +2295,7 @@ class InspectorFrontend final : public v8_inspector::V8Inspector::Channel {
     isolate_ = context->GetIsolate();
     context_.Reset(isolate_, context);
   }
-  virtual ~InspectorFrontend() = default;
+  ~InspectorFrontend() override = default;
 
  private:
   void sendResponse(
@@ -2384,7 +2384,7 @@ class InspectorClient : public v8_inspector::V8InspectorClient {
 
  private:
   static v8_inspector::V8InspectorSession* GetSession(Local<Context> context) {
-    InspectorClient* inspector_client = static_cast<InspectorClient*>(
+    auto* inspector_client = static_cast<InspectorClient*>(
         context->GetAlignedPointerFromEmbedderData(kInspectorClientIndex));
     return inspector_client->session_.get();
   }
@@ -2761,7 +2761,7 @@ void Worker::PostMessageOut(const v8::FunctionCallbackInfo<v8::Value>& args) {
   if (data) {
     DCHECK(args.Data()->IsExternal());
     Local<External> this_value = Local<External>::Cast(args.Data());
-    Worker* worker = static_cast<Worker*>(this_value->Value());
+    auto* worker = static_cast<Worker*>(this_value->Value());
     worker->out_queue_.Enqueue(std::move(data));
     worker->out_semaphore_.Signal();
   }
@@ -3040,7 +3040,7 @@ void Shell::CompleteMessageLoop(Isolate* isolate) {
   auto get_waiting_behaviour = [isolate]() {
     base::LockGuard<base::Mutex> guard(isolate_status_lock_.Pointer());
     DCHECK_GT(isolate_status_.count(isolate), 0);
-    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+    auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
     i::wasm::WasmEngine* wasm_engine = i_isolate->wasm_engine();
     bool should_wait = (options.wait_for_wasm &&
                         wasm_engine->HasRunningCompileJob(i_isolate)) ||

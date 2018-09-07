@@ -45,7 +45,7 @@ void StoreBuffer::SetUp() {
   start_[1] = limit_[0];
   limit_[1] = start_[1] + (kStoreBufferSize / kPointerSize);
 
-  Address* vm_limit = reinterpret_cast<Address*>(start + reservation.size());
+  auto* vm_limit = reinterpret_cast<Address*>(start + reservation.size());
 
   USE(vm_limit);
   for (int i = 0; i < kStoreBuffers; i++) {

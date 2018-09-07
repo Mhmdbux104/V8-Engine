@@ -71,7 +71,7 @@ class ThreadedRunner final : public base::Thread {
   explicit ThreadedRunner(TestTask* task)
       : Thread(Options("runner thread")), task_(task) {}
 
-  virtual void Run() {
+  void Run() override {
     task_->Run();
     delete task_;
   }
@@ -112,8 +112,8 @@ TEST(CancelableTask, SequentialMultipleTasks) {
   CancelableTaskManager manager;
   ResultType result1 = 0;
   ResultType result2 = 0;
-  TestTask* task1 = new TestTask(&manager, &result1);
-  TestTask* task2 = new TestTask(&manager, &result2);
+  auto* task1 = new TestTask(&manager, &result1);
+  auto* task2 = new TestTask(&manager, &result2);
   SequentialRunner runner1(task1);
   SequentialRunner runner2(task2);
   EXPECT_EQ(task1->id(), 1u);
@@ -137,9 +137,9 @@ TEST(CancelableTask, ThreadedMultipleTasksStarted) {
   CancelableTaskManager manager;
   ResultType result1 = 0;
   ResultType result2 = 0;
-  TestTask* task1 =
+  auto* task1 =
       new TestTask(&manager, &result1, TestTask::kWaitTillCanceledAgain);
-  TestTask* task2 =
+  auto* task2 =
       new TestTask(&manager, &result2, TestTask::kWaitTillCanceledAgain);
   ThreadedRunner runner1(task1);
   ThreadedRunner runner2(task2);
@@ -160,8 +160,8 @@ TEST(CancelableTask, ThreadedMultipleTasksNotRun) {
   CancelableTaskManager manager;
   ResultType result1 = 0;
   ResultType result2 = 0;
-  TestTask* task1 = new TestTask(&manager, &result1, TestTask::kCheckNotRun);
-  TestTask* task2 = new TestTask(&manager, &result2, TestTask::kCheckNotRun);
+  auto* task1 = new TestTask(&manager, &result1, TestTask::kCheckNotRun);
+  auto* task2 = new TestTask(&manager, &result2, TestTask::kCheckNotRun);
   ThreadedRunner runner1(task1);
   ThreadedRunner runner2(task2);
   manager.CancelAndWait();
@@ -178,7 +178,7 @@ TEST(CancelableTask, ThreadedMultipleTasksNotRun) {
 TEST(CancelableTask, RemoveBeforeCancelAndWait) {
   CancelableTaskManager manager;
   ResultType result1 = 0;
-  TestTask* task1 = new TestTask(&manager, &result1, TestTask::kCheckNotRun);
+  auto* task1 = new TestTask(&manager, &result1, TestTask::kCheckNotRun);
   ThreadedRunner runner1(task1);
   CancelableTaskManager::Id id = task1->id();
   EXPECT_EQ(id, 1u);
@@ -193,7 +193,7 @@ TEST(CancelableTask, RemoveBeforeCancelAndWait) {
 TEST(CancelableTask, RemoveAfterCancelAndWait) {
   CancelableTaskManager manager;
   ResultType result1 = 0;
-  TestTask* task1 = new TestTask(&manager, &result1);
+  auto* task1 = new TestTask(&manager, &result1);
   ThreadedRunner runner1(task1);
   CancelableTaskManager::Id id = task1->id();
   EXPECT_EQ(id, 1u);
@@ -223,8 +223,8 @@ TEST(CancelableTask, ThreadedMultipleTasksNotRunTryAbortAll) {
   CancelableTaskManager manager;
   ResultType result1 = 0;
   ResultType result2 = 0;
-  TestTask* task1 = new TestTask(&manager, &result1, TestTask::kCheckNotRun);
-  TestTask* task2 = new TestTask(&manager, &result2, TestTask::kCheckNotRun);
+  auto* task1 = new TestTask(&manager, &result1, TestTask::kCheckNotRun);
+  auto* task2 = new TestTask(&manager, &result2, TestTask::kCheckNotRun);
   ThreadedRunner runner1(task1);
   ThreadedRunner runner2(task2);
   EXPECT_EQ(manager.TryAbortAll(), CancelableTaskManager::kTaskAborted);
@@ -241,9 +241,9 @@ TEST(CancelableTask, ThreadedMultipleTasksStartedTryAbortAll) {
   CancelableTaskManager manager;
   ResultType result1 = 0;
   ResultType result2 = 0;
-  TestTask* task1 =
+  auto* task1 =
       new TestTask(&manager, &result1, TestTask::kWaitTillCanceledAgain);
-  TestTask* task2 =
+  auto* task2 =
       new TestTask(&manager, &result2, TestTask::kWaitTillCanceledAgain);
   ThreadedRunner runner1(task1);
   ThreadedRunner runner2(task2);

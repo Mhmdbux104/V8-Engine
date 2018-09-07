@@ -1206,7 +1206,7 @@ void Trace::PerformDeferredActions(RegExpMacroAssembler* assembler,
       if (action->Mentions(reg)) {
         switch (action->action_type()) {
           case ActionNode::SET_REGISTER: {
-            Trace::DeferredSetRegister* psr =
+            auto* psr =
                 static_cast<Trace::DeferredSetRegister*>(action);
             if (!absolute) {
               value += psr->value();
@@ -1231,7 +1231,7 @@ void Trace::PerformDeferredActions(RegExpMacroAssembler* assembler,
             undo_action = RESTORE;
             break;
           case ActionNode::STORE_POSITION: {
-            Trace::DeferredCapture* pc =
+            auto* pc =
                 static_cast<Trace::DeferredCapture*>(action);
             if (!clear && store_position == kNoStore) {
               store_position = pc->cp_offset();
@@ -1430,7 +1430,7 @@ void GuardedAlternative::AddGuard(Guard* guard, Zone* zone) {
 ActionNode* ActionNode::SetRegister(int reg,
                                     int val,
                                     RegExpNode* on_success) {
-  ActionNode* result =
+  auto* result =
       new(on_success->zone()) ActionNode(SET_REGISTER, on_success);
   result->data_.u_store_register.reg = reg;
   result->data_.u_store_register.value = val;
@@ -1439,7 +1439,7 @@ ActionNode* ActionNode::SetRegister(int reg,
 
 
 ActionNode* ActionNode::IncrementRegister(int reg, RegExpNode* on_success) {
-  ActionNode* result =
+  auto* result =
       new(on_success->zone()) ActionNode(INCREMENT_REGISTER, on_success);
   result->data_.u_increment_register.reg = reg;
   return result;
@@ -1449,7 +1449,7 @@ ActionNode* ActionNode::IncrementRegister(int reg, RegExpNode* on_success) {
 ActionNode* ActionNode::StorePosition(int reg,
                                       bool is_capture,
                                       RegExpNode* on_success) {
-  ActionNode* result =
+  auto* result =
       new(on_success->zone()) ActionNode(STORE_POSITION, on_success);
   result->data_.u_position_register.reg = reg;
   result->data_.u_position_register.is_capture = is_capture;
@@ -1459,7 +1459,7 @@ ActionNode* ActionNode::StorePosition(int reg,
 
 ActionNode* ActionNode::ClearCaptures(Interval range,
                                       RegExpNode* on_success) {
-  ActionNode* result =
+  auto* result =
       new(on_success->zone()) ActionNode(CLEAR_CAPTURES, on_success);
   result->data_.u_clear_captures.range_from = range.from();
   result->data_.u_clear_captures.range_to = range.to();
@@ -1470,7 +1470,7 @@ ActionNode* ActionNode::ClearCaptures(Interval range,
 ActionNode* ActionNode::BeginSubmatch(int stack_reg,
                                       int position_reg,
                                       RegExpNode* on_success) {
-  ActionNode* result =
+  auto* result =
       new(on_success->zone()) ActionNode(BEGIN_SUBMATCH, on_success);
   result->data_.u_submatch.stack_pointer_register = stack_reg;
   result->data_.u_submatch.current_position_register = position_reg;
@@ -1483,7 +1483,7 @@ ActionNode* ActionNode::PositiveSubmatchSuccess(int stack_reg,
                                                 int clear_register_count,
                                                 int clear_register_from,
                                                 RegExpNode* on_success) {
-  ActionNode* result =
+  auto* result =
       new(on_success->zone()) ActionNode(POSITIVE_SUBMATCH_SUCCESS, on_success);
   result->data_.u_submatch.stack_pointer_register = stack_reg;
   result->data_.u_submatch.current_position_register = position_reg;
@@ -1497,7 +1497,7 @@ ActionNode* ActionNode::EmptyMatchCheck(int start_register,
                                         int repetition_register,
                                         int repetition_limit,
                                         RegExpNode* on_success) {
-  ActionNode* result =
+  auto* result =
       new(on_success->zone()) ActionNode(EMPTY_MATCH_CHECK, on_success);
   result->data_.u_empty_match_check.start_register = start_register;
   result->data_.u_empty_match_check.repetition_register = repetition_register;
@@ -2135,7 +2135,7 @@ static void EmitCharClass(RegExpMacroAssembler* macro_assembler,
   // entry at zero which goes to the failure label, but if there
   // was already one there we fall through for success on that entry.
   // Subsequent entries have alternating meaning (success/failure).
-  ZoneList<int>* range_boundaries =
+  auto* range_boundaries =
       new(zone) ZoneList<int>(last_valid_range, zone);
 
   bool zeroth_entry_is_failure = !cc->is_negated();
@@ -2169,8 +2169,7 @@ static void EmitCharClass(RegExpMacroAssembler* macro_assembler,
 }
 
 
-RegExpNode::~RegExpNode() {
-}
+RegExpNode::~RegExpNode() = default;
 
 
 RegExpNode::LimitResult RegExpNode::LimitVersions(RegExpCompiler* compiler,
@@ -2748,7 +2747,7 @@ RegExpNode* TextNode::FilterOneByte(int depth) {
         }
         if (c > unibrow::Latin1::kMaxChar) return set_replacement(nullptr);
         // Replace quark in case we converted to Latin-1.
-        uint16_t* writable_quarks = const_cast<uint16_t*>(quarks.start());
+        auto* writable_quarks = const_cast<uint16_t*>(quarks.start());
         writable_quarks[j] = c;
       }
     } else {
@@ -2833,7 +2832,7 @@ RegExpNode* ChoiceNode::FilterOneByte(int depth) {
   }
   // Only some of the nodes survived the filtering.  We need to rebuild the
   // alternatives list.
-  ZoneList<GuardedAlternative>* new_alternatives =
+  auto* new_alternatives =
       new(zone()) ZoneList<GuardedAlternative>(surviving, zone());
   for (int i = 0; i < choice_count; i++) {
     RegExpNode* replacement =
@@ -2991,7 +2990,7 @@ void AssertionNode::EmitBoundaryCheck(RegExpCompiler* compiler, Trace* trace) {
                                                     kRecursionBudget,
                                                     not_at_start));
     if (eats_at_least >= 1) {
-      BoyerMooreLookahead* bm =
+      auto* bm =
           new(zone()) BoyerMooreLookahead(eats_at_least, compiler, zone());
       FillInBMInfo(isolate, 0, kRecursionBudget, bm, not_at_start);
       if (bm->at(0)->is_non_word())
@@ -3252,7 +3251,7 @@ TextNode* TextNode::CreateForCharacterRanges(Zone* zone,
                                              RegExpNode* on_success,
                                              JSRegExp::Flags flags) {
   DCHECK_NOT_NULL(ranges);
-  ZoneList<TextElement>* elms = new (zone) ZoneList<TextElement>(1, zone);
+  auto* elms = new (zone) ZoneList<TextElement>(1, zone);
   elms->Add(TextElement::CharClass(
                 new (zone) RegExpCharacterClass(zone, ranges, flags)),
             zone);
@@ -3266,7 +3265,7 @@ TextNode* TextNode::CreateForSurrogatePair(Zone* zone, CharacterRange lead,
                                            JSRegExp::Flags flags) {
   ZoneList<CharacterRange>* lead_ranges = CharacterRange::List(zone, lead);
   ZoneList<CharacterRange>* trail_ranges = CharacterRange::List(zone, trail);
-  ZoneList<TextElement>* elms = new (zone) ZoneList<TextElement>(2, zone);
+  auto* elms = new (zone) ZoneList<TextElement>(2, zone);
   elms->Add(TextElement::CharClass(
                 new (zone) RegExpCharacterClass(zone, lead_ranges, flags)),
             zone);
@@ -3422,7 +3421,7 @@ int ChoiceNode::GreedyLoopTextLengthForAlternative(
       return kNodeIsTooComplexForGreedyLoops;
     }
     length += node_length;
-    SeqRegExpNode* seq_node = static_cast<SeqRegExpNode*>(node);
+    auto* seq_node = static_cast<SeqRegExpNode*>(node);
     node = seq_node->on_success();
   }
   return read_backward() ? -length : length;
@@ -4704,7 +4703,7 @@ void RegExpEngine::DotPrint(const char* label,
 
 RegExpNode* RegExpAtom::ToNode(RegExpCompiler* compiler,
                                RegExpNode* on_success) {
-  ZoneList<TextElement>* elms =
+  auto* elms =
       new(compiler->zone()) ZoneList<TextElement>(1, compiler->zone());
   elms->Add(TextElement::Atom(this), compiler->zone());
   return new (compiler->zone())
@@ -5083,7 +5082,7 @@ RegExpNode* RegExpCharacterClass::ToNode(RegExpCompiler* compiler,
   if (IsUnicode(flags_) && !compiler->one_byte() &&
       !contains_split_surrogate()) {
     if (is_negated()) {
-      ZoneList<CharacterRange>* negated =
+      auto* negated =
           new (zone) ZoneList<CharacterRange>(2, zone);
       CharacterRange::Negate(ranges, negated, zone);
       ranges = negated;
@@ -5097,7 +5096,7 @@ RegExpNode* RegExpCharacterClass::ToNode(RegExpCompiler* compiler,
     if (standard_type() == '*') {
       return UnanchoredAdvance(compiler, on_success);
     } else {
-      ChoiceNode* result = new (zone) ChoiceNode(2, zone);
+      auto* result = new (zone) ChoiceNode(2, zone);
       UnicodeRangeSplitter splitter(zone, ranges);
       AddBmpCharacters(compiler, result, on_success, &splitter);
       AddNonBmpSurrogatePairs(compiler, result, on_success, &splitter);
@@ -5258,9 +5257,9 @@ void RegExpDisjunction::RationalizeConsecutiveAtoms(RegExpCompiler* compiler) {
       }
       RegExpAtom* prefix = new (zone)
           RegExpAtom(atom->data().SubVector(0, prefix_length), flags);
-      ZoneList<RegExpTree*>* pair = new (zone) ZoneList<RegExpTree*>(2, zone);
+      auto* pair = new (zone) ZoneList<RegExpTree*>(2, zone);
       pair->Add(prefix, zone);
-      ZoneList<RegExpTree*>* suffixes =
+      auto* suffixes =
           new (zone) ZoneList<RegExpTree*>(run_length, zone);
       for (int j = 0; j < run_length; j++) {
         RegExpAtom* old_atom =
@@ -5334,7 +5333,7 @@ void RegExpDisjunction::FixSingleCharacterDisjunctions(
     if (i > first_in_run + 1) {
       // Found non-trivial run of single-character alternatives.
       int run_length = i - first_in_run;
-      ZoneList<CharacterRange>* ranges =
+      auto* ranges =
           new (zone) ZoneList<CharacterRange>(2, zone);
       for (int j = 0; j < run_length; j++) {
         RegExpAtom* old_atom = alternatives->at(j + first_in_run)->AsAtom();
@@ -5373,7 +5372,7 @@ RegExpNode* RegExpDisjunction::ToNode(RegExpCompiler* compiler,
 
   int length = alternatives->length();
 
-  ChoiceNode* result =
+  auto* result =
       new(compiler->zone()) ChoiceNode(length, compiler->zone());
   for (int i = 0; i < length; i++) {
     GuardedAlternative alternative(alternatives->at(i)->ToNode(compiler,
@@ -5499,7 +5498,7 @@ RegExpNode* RegExpQuantifier::ToNode(int min,
         // Unroll the optional matches up to max.
         RegExpNode* answer = on_success;
         for (int i = 0; i < max; i++) {
-          ChoiceNode* alternation = new(zone) ChoiceNode(2, zone);
+          auto* alternation = new(zone) ChoiceNode(2, zone);
           if (is_greedy) {
             alternation->AddAlternative(
                 GuardedAlternative(body->ToNode(compiler, answer)));
@@ -5524,7 +5523,7 @@ RegExpNode* RegExpQuantifier::ToNode(int min,
   int reg_ctr = needs_counter
       ? compiler->AllocateRegister()
       : RegExpCompiler::kNoRegister;
-  LoopChoiceNode* center = new (zone)
+  auto* center = new (zone)
       LoopChoiceNode(body->min_match() == 0, compiler->read_backward(), zone);
   if (not_at_start && !compiler->read_backward()) center->set_not_at_start();
   RegExpNode* loop_return = needs_counter
@@ -5550,13 +5549,13 @@ RegExpNode* RegExpQuantifier::ToNode(int min,
   }
   GuardedAlternative body_alt(body_node);
   if (has_max) {
-    Guard* body_guard =
+    auto* body_guard =
         new(zone) Guard(reg_ctr, Guard::LT, max);
     body_alt.AddGuard(body_guard, zone);
   }
   GuardedAlternative rest_alt(on_success);
   if (has_min) {
-    Guard* rest_guard = new(compiler->zone()) Guard(reg_ctr, Guard::GEQ, min);
+    auto* rest_guard = new(compiler->zone()) Guard(reg_ctr, Guard::GEQ, min);
     rest_alt.AddGuard(rest_guard, zone);
   }
   if (is_greedy) {
@@ -5582,12 +5581,12 @@ RegExpNode* BoundaryAssertionAsLookaround(RegExpCompiler* compiler,
                                           JSRegExp::Flags flags) {
   DCHECK(NeedsUnicodeCaseEquivalents(flags));
   Zone* zone = compiler->zone();
-  ZoneList<CharacterRange>* word_range =
+  auto* word_range =
       new (zone) ZoneList<CharacterRange>(2, zone);
   CharacterRange::AddClassEscape('w', word_range, true, zone);
   int stack_register = compiler->UnicodeLookaroundStackRegister();
   int position_register = compiler->UnicodeLookaroundPositionRegister();
-  ChoiceNode* result = new (zone) ChoiceNode(2, zone);
+  auto* result = new (zone) ChoiceNode(2, zone);
   // Add two choices. The (non-)boundary could start with a word or
   // a non-word-character.
   for (int i = 0; i < 2; i++) {
@@ -5640,15 +5639,15 @@ RegExpNode* RegExpAssertion::ToNode(RegExpCompiler* compiler,
       int stack_pointer_register = compiler->AllocateRegister();
       int position_register = compiler->AllocateRegister();
       // The ChoiceNode to distinguish between a newline and end-of-input.
-      ChoiceNode* result = new(zone) ChoiceNode(2, zone);
+      auto* result = new(zone) ChoiceNode(2, zone);
       // Create a newline atom.
-      ZoneList<CharacterRange>* newline_ranges =
+      auto* newline_ranges =
           new(zone) ZoneList<CharacterRange>(3, zone);
       CharacterRange::AddClassEscape('n', newline_ranges, false, zone);
       JSRegExp::Flags default_flags = JSRegExp::Flags();
-      RegExpCharacterClass* newline_atom =
+      auto* newline_atom =
           new (zone) RegExpCharacterClass('n', default_flags);
-      TextNode* newline_matcher = new (zone) TextNode(
+      auto* newline_matcher = new (zone) TextNode(
           newline_atom, false, ActionNode::PositiveSubmatchSuccess(
                                    stack_pointer_register, position_register,
                                    0,   // No captures inside.
@@ -5827,12 +5826,12 @@ void CharacterRange::AddClassEscape(char type, ZoneList<CharacterRange>* ranges,
     // See #sec-runtime-semantics-wordcharacters-abstract-operation
     // In case of unicode and ignore_case, we need to create the closure over
     // case equivalent characters before negating.
-    ZoneList<CharacterRange>* new_ranges =
+    auto* new_ranges =
         new (zone) ZoneList<CharacterRange>(2, zone);
     AddClass(kWordRanges, kWordRangeCount, new_ranges, zone);
     AddUnicodeCaseEquivalents(new_ranges, zone);
     if (type == 'W') {
-      ZoneList<CharacterRange>* negated =
+      auto* negated =
           new (zone) ZoneList<CharacterRange>(2, zone);
       CharacterRange::Negate(new_ranges, negated, zone);
       new_ranges = negated;
@@ -6154,7 +6153,7 @@ OutSet* OutSet::Extend(unsigned value, Zone* zone) {
   } else {
     successors_ = new(zone) ZoneList<OutSet*>(2, zone);
   }
-  OutSet* result = new(zone) OutSet(first_, remaining_);
+  auto* result = new(zone) OutSet(first_, remaining_);
   result->Set(value, zone);
   successors(zone)->Add(result, zone);
   return result;
@@ -6608,7 +6607,7 @@ RegExpNode* OptionallyStepBackToLeadSurrogate(RegExpCompiler* compiler,
   ZoneList<CharacterRange>* trail_surrogates = CharacterRange::List(
       zone, CharacterRange::Range(kTrailSurrogateStart, kTrailSurrogateEnd));
 
-  ChoiceNode* optional_step_back = new (zone) ChoiceNode(2, zone);
+  auto* optional_step_back = new (zone) ChoiceNode(2, zone);
 
   int stack_register = compiler->UnicodeLookaroundStackRegister();
   int position_register = compiler->UnicodeLookaroundPositionRegister();
@@ -6675,7 +6674,7 @@ RegExpEngine::CompilationResult RegExpEngine::Compile(
     if (data->contains_anchor) {
       // Unroll loop once, to take care of the case that might start
       // at the start of input.
-      ChoiceNode* first_step_node = new(zone) ChoiceNode(2, zone);
+      auto* first_step_node = new(zone) ChoiceNode(2, zone);
       first_step_node->AddAlternative(GuardedAlternative(captured_body));
       first_step_node->AddAlternative(GuardedAlternative(new (zone) TextNode(
           new (zone) RegExpCharacterClass('*', default_flags), false,

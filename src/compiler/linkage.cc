@@ -55,7 +55,7 @@ std::ostream& operator<<(std::ostream& os, const CallDescriptor& d) {
 MachineSignature* CallDescriptor::GetMachineSignature(Zone* zone) const {
   size_t param_count = ParameterCount();
   size_t return_count = ReturnCount();
-  MachineType* types = zone->NewArray<MachineType>(param_count + return_count);
+  auto* types = zone->NewArray<MachineType>(param_count + return_count);
   int current = 0;
   for (size_t i = 0; i < return_count; ++i) {
     types[current++] = GetReturnType(i);
@@ -349,7 +349,7 @@ CallDescriptor* Linkage::GetStubCallDescriptor(
   const int js_parameter_count =
       register_parameter_count + stack_parameter_count;
   const int context_count = descriptor.HasContextParameter() ? 1 : 0;
-  const size_t parameter_count =
+  const auto parameter_count =
       static_cast<size_t>(js_parameter_count + context_count);
 
   size_t return_count = descriptor.GetReturnCount();

@@ -85,7 +85,7 @@ class WasmGraphBuildingInterface {
   explicit WasmGraphBuildingInterface(TFBuilder* builder) : builder_(builder) {}
 
   void StartFunction(FullDecoder* decoder) {
-    SsaEnv* ssa_env =
+    auto* ssa_env =
         reinterpret_cast<SsaEnv*>(decoder->zone()->New(sizeof(SsaEnv)));
     uint32_t num_locals = decoder->NumLocals();
     uint32_t env_count = num_locals;
@@ -170,7 +170,7 @@ class WasmGraphBuildingInterface {
     catch_env->state = SsaEnv::kUnreachable;
     SsaEnv* try_env = Steal(decoder->zone(), outer_env);
     SetEnv(try_env);
-    TryInfo* try_info = new (decoder->zone()) TryInfo(catch_env);
+    auto* try_info = new (decoder->zone()) TryInfo(catch_env);
     block->end_env = outer_env;
     block->try_info = try_info;
     block->previous_catch = current_catch_;
@@ -733,7 +733,7 @@ class WasmGraphBuildingInterface {
   // Create a complete copy of {from}.
   SsaEnv* Split(FullDecoder* decoder, SsaEnv* from) {
     DCHECK_NOT_NULL(from);
-    SsaEnv* result =
+    auto* result =
         reinterpret_cast<SsaEnv*>(decoder->zone()->New(sizeof(SsaEnv)));
     size_t size = sizeof(TFNode*) * decoder->NumLocals();
     result->control = from->control;
@@ -760,7 +760,7 @@ class WasmGraphBuildingInterface {
   SsaEnv* Steal(Zone* zone, SsaEnv* from) {
     DCHECK_NOT_NULL(from);
     if (!from->go()) return UnreachableEnv(zone);
-    SsaEnv* result = reinterpret_cast<SsaEnv*>(zone->New(sizeof(SsaEnv)));
+    auto* result = reinterpret_cast<SsaEnv*>(zone->New(sizeof(SsaEnv)));
     result->state = SsaEnv::kReached;
     result->locals = from->locals;
     result->control = from->control;
@@ -772,7 +772,7 @@ class WasmGraphBuildingInterface {
 
   // Create an unreachable environment.
   SsaEnv* UnreachableEnv(Zone* zone) {
-    SsaEnv* result = reinterpret_cast<SsaEnv*>(zone->New(sizeof(SsaEnv)));
+    auto* result = reinterpret_cast<SsaEnv*>(zone->New(sizeof(SsaEnv)));
     result->state = SsaEnv::kUnreachable;
     result->control = nullptr;
     result->effect = nullptr;

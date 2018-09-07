@@ -108,12 +108,7 @@ bool Heap::GCCallbackTuple::operator==(
 }
 
 Heap::GCCallbackTuple& Heap::GCCallbackTuple::operator=(
-    const Heap::GCCallbackTuple& other) {
-  callback = other.callback;
-  gc_type = other.gc_type;
-  data = other.data;
-  return *this;
-}
+    const Heap::GCCallbackTuple& other) = default;
 
 struct Heap::StrongRootsList {
   Object** start;
@@ -256,7 +251,7 @@ size_t Heap::MaxReserved() {
 
 size_t Heap::ComputeMaxOldGenerationSize(uint64_t physical_memory) {
   const size_t old_space_physical_memory_factor = 4;
-  size_t computed_size = static_cast<size_t>(physical_memory / i::MB /
+  auto computed_size = static_cast<size_t>(physical_memory / i::MB /
                                              old_space_physical_memory_factor *
                                              kPointerMultiplier);
   return Max(Min(computed_size, HeapController::kMaxOldGenerationSize),
@@ -1144,8 +1139,8 @@ intptr_t CompareWords(int size, HeapObject* a, HeapObject* b) {
   int words = size / kPointerSize;
   DCHECK_EQ(a->Size(), size);
   DCHECK_EQ(b->Size(), size);
-  intptr_t* slot_a = reinterpret_cast<intptr_t*>(a->address());
-  intptr_t* slot_b = reinterpret_cast<intptr_t*>(b->address());
+  auto* slot_a = reinterpret_cast<intptr_t*>(a->address());
+  auto* slot_b = reinterpret_cast<intptr_t*>(b->address());
   for (int i = 0; i < words; i++) {
     if (*slot_a != *slot_b) {
       return *slot_a - *slot_b;
@@ -1260,7 +1255,7 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
 }
 
 void Heap::ReportExternalMemoryPressure() {
-  const GCCallbackFlags kGCCallbackFlagsForExternalMemory =
+  const auto kGCCallbackFlagsForExternalMemory =
       static_cast<GCCallbackFlags>(
           kGCCallbackFlagSynchronousPhantomCallbackProcessing |
           kGCCallbackFlagCollectAllExternalMemory);
@@ -1829,7 +1824,7 @@ void Heap::CallGCPrologueCallbacks(GCType gc_type, GCCallbackFlags flags) {
       isolate(), RuntimeCallCounterId::kGCPrologueCallback);
   for (const GCCallbackTuple& info : gc_prologue_callbacks_) {
     if (gc_type & info.gc_type) {
-      v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(this->isolate());
+      auto* isolate = reinterpret_cast<v8::Isolate*>(this->isolate());
       info.callback(isolate, gc_type, flags, info.data);
     }
   }
@@ -1840,7 +1835,7 @@ void Heap::CallGCEpilogueCallbacks(GCType gc_type, GCCallbackFlags flags) {
       isolate(), RuntimeCallCounterId::kGCEpilogueCallback);
   for (const GCCallbackTuple& info : gc_epilogue_callbacks_) {
     if (gc_type & info.gc_type) {
-      v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(this->isolate());
+      auto* isolate = reinterpret_cast<v8::Isolate*>(this->isolate());
       info.callback(isolate, gc_type, flags, info.data);
     }
   }
@@ -1948,7 +1943,7 @@ static bool IsUnscavengedHeapObject(Heap* heap, Object** p) {
 
 class ScavengeWeakObjectRetainer : public WeakObjectRetainer {
  public:
-  virtual Object* RetainAs(Object* object) {
+  Object* RetainAs(Object* object) override {
     if (!Heap::InFromSpace(object)) {
       return object;
     }
@@ -2015,7 +2010,7 @@ static bool IsLogging(Isolate* isolate) {
 class PageScavengingItem final : public ItemParallelJob::Item {
  public:
   explicit PageScavengingItem(MemoryChunk* chunk) : chunk_(chunk) {}
-  virtual ~PageScavengingItem() {}
+  ~PageScavengingItem() override = default;
 
   void Process(Scavenger* scavenger) { scavenger->ScavengePage(chunk_); }
 
@@ -2313,7 +2308,7 @@ String* Heap::UpdateNewSpaceReferenceInExternalStringTableEntry(Heap* heap,
 
   // String is still reachable.
   String* new_string = String::cast(first_word.ToForwardingAddress());
-  String* original_string = reinterpret_cast<String*>(*p);
+  auto* original_string = reinterpret_cast<String*>(*p);
   // The length of the original string is used to disambiguate the scenario
   // of a ThingString being forwarded to an ExternalString (which already exists
   // in the OLD space), and an ExternalString being forwarded to its promoted
@@ -2544,8 +2539,8 @@ void Heap::VisitExternalResources(v8::ExternalResourceVisitor* visitor) {
     explicit ExternalStringTableVisitorAdapter(
         Isolate* isolate, v8::ExternalResourceVisitor* visitor)
         : isolate_(isolate), visitor_(visitor) {}
-    virtual void VisitRootPointers(Root root, const char* description,
-                                   Object** start, Object** end) {
+    void VisitRootPointers(Root root, const char* description,
+                                   Object** start, Object** end) override {
       for (Object** p = start; p < end; p++) {
         DCHECK((*p)->IsExternalString());
         visitor_->VisitExternalString(
@@ -3057,7 +3052,7 @@ static double ComputeMutatorUtilization(double mutator_speed, double gc_speed) {
 
 
 double Heap::YoungGenerationMutatorUtilization() {
-  double mutator_speed = static_cast<double>(
+  auto mutator_speed = static_cast<double>(
       tracer()->NewSpaceAllocationThroughputInBytesPerMillisecond());
   double gc_speed =
       tracer()->ScavengeSpeedInBytesPerMillisecond(kForSurvivedObjects);
@@ -3073,9 +3068,9 @@ double Heap::YoungGenerationMutatorUtilization() {
 
 
 double Heap::OldGenerationMutatorUtilization() {
-  double mutator_speed = static_cast<double>(
+  auto mutator_speed = static_cast<double>(
       tracer()->OldGenerationAllocationThroughputInBytesPerMillisecond());
-  double gc_speed = static_cast<double>(
+  auto gc_speed = static_cast<double>(
       tracer()->CombinedMarkCompactSpeedInBytesPerMillisecond());
   double result = ComputeMutatorUtilization(mutator_speed, gc_speed);
   if (FLAG_trace_mutator_utilization) {
@@ -3490,7 +3485,7 @@ class MemoryPressureInterruptTask : public CancelableTask {
   explicit MemoryPressureInterruptTask(Heap* heap)
       : CancelableTask(heap->isolate()), heap_(heap) {}
 
-  virtual ~MemoryPressureInterruptTask() {}
+  ~MemoryPressureInterruptTask() override = default;
 
  private:
   // v8::internal::CancelableTask overrides.
@@ -4075,7 +4070,7 @@ class FixStaleLeftTrimmedHandlesVisitor : public RootVisitor {
  private:
   inline void FixHandle(Object** p) {
     if (!(*p)->IsHeapObject()) return;
-    HeapObject* current = reinterpret_cast<HeapObject*>(*p);
+    auto* current = reinterpret_cast<HeapObject*>(*p);
     const MapWord map_word = current->map_word();
     if (!map_word.IsForwardingAddress() && current->IsFiller()) {
 #ifdef DEBUG
@@ -5193,7 +5188,7 @@ void Heap::CheckHandleCount() {
 }
 
 void Heap::ClearRecordedSlot(HeapObject* object, Object** slot) {
-  Address slot_addr = reinterpret_cast<Address>(slot);
+  auto slot_addr = reinterpret_cast<Address>(slot);
   Page* page = Page::FromAddress(slot_addr);
   if (!page->InNewSpace()) {
     DCHECK_EQ(page->owner()->identity(), OLD_SPACE);
@@ -5205,7 +5200,7 @@ bool Heap::HasRecordedSlot(HeapObject* object, Object** slot) {
   if (InNewSpace(object)) {
     return false;
   }
-  Address slot_addr = reinterpret_cast<Address>(slot);
+  auto slot_addr = reinterpret_cast<Address>(slot);
   Page* page = Page::FromAddress(slot_addr);
   DCHECK_EQ(page->owner()->identity(), OLD_SPACE);
   store_buffer()->MoveAllEntriesToRememberedSet();
@@ -5269,8 +5264,7 @@ PagedSpace* PagedSpaces::next() {
 SpaceIterator::SpaceIterator(Heap* heap)
     : heap_(heap), current_space_(FIRST_SPACE - 1) {}
 
-SpaceIterator::~SpaceIterator() {
-}
+SpaceIterator::~SpaceIterator() = default;
 
 
 bool SpaceIterator::has_next() {
@@ -5286,7 +5280,7 @@ Space* SpaceIterator::next() {
 
 class HeapObjectsFilter {
  public:
-  virtual ~HeapObjectsFilter() {}
+  virtual ~HeapObjectsFilter() = default;
   virtual bool SkipObject(HeapObject* object) = 0;
 };
 
@@ -5297,14 +5291,14 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
     MarkReachableObjects();
   }
 
-  ~UnreachableObjectsFilter() {
+  ~UnreachableObjectsFilter() override {
     for (auto it : reachable_) {
       delete it.second;
       it.second = nullptr;
     }
   }
 
-  bool SkipObject(HeapObject* object) {
+  bool SkipObject(HeapObject* object) override {
     if (object->IsFiller()) return true;
     MemoryChunk* chunk = MemoryChunk::FromAddress(object->address());
     if (reachable_.count(chunk) == 0) return true;
@@ -5531,7 +5525,7 @@ void Heap::RememberUnmappedPage(Address page, bool compacted) {
 }
 
 void Heap::RegisterStrongRoots(Object** start, Object** end) {
-  StrongRootsList* list = new StrongRootsList();
+  auto* list = new StrongRootsList();
   list->next = strong_roots_list_;
   list->start = start;
   list->end = end;

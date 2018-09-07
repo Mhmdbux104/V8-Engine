@@ -86,7 +86,7 @@ void InitializeIntrinsicFunctionNames() {
       new base::CustomMatcherHashMap(IntrinsicFunctionIdentifier::Match);
   for (size_t i = 0; i < arraysize(kIntrinsicFunctions); ++i) {
     const Runtime::Function* function = &kIntrinsicFunctions[i];
-    IntrinsicFunctionIdentifier* identifier = new IntrinsicFunctionIdentifier(
+    auto* identifier = new IntrinsicFunctionIdentifier(
         reinterpret_cast<const unsigned char*>(function->name),
         static_cast<int>(strlen(function->name)));
     base::HashMap::Entry* entry =

@@ -142,7 +142,7 @@ std::vector<uint64_t> RandomNumberGenerator::NextSample(uint64_t max,
 
   size_t counter = 0;
   while (selected.size() != smaller_part && counter / 3 < smaller_part) {
-    uint64_t x = static_cast<uint64_t>(NextDouble() * max);
+    auto x = static_cast<uint64_t>(NextDouble() * max);
     CHECK_LT(x, max);
 
     selected.insert(x);
@@ -181,7 +181,7 @@ std::vector<uint64_t> RandomNumberGenerator::NextSampleSlow(
   // Excluded set may cause that initial result is already smaller than
   // larget_part.
   while (result.size() != larger_part && result.size() > n) {
-    size_t x = static_cast<size_t>(NextDouble() * result.size());
+    auto x = static_cast<size_t>(NextDouble() * result.size());
     CHECK_LT(x, result.size());
 
     std::swap(result[x], result.back());

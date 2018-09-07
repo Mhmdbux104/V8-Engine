@@ -430,7 +430,7 @@ static void VerifyStringAllocation(Isolate* isolate, const char* string) {
 
 TEST(String) {
   CcTest::InitializeVM();
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
 
   VerifyStringAllocation(isolate, "a");
   VerifyStringAllocation(isolate, "ab");
@@ -497,7 +497,7 @@ static bool WeakPointerCleared = false;
 
 static void TestWeakGlobalHandleCallback(
     const v8::WeakCallbackInfo<void>& data) {
-  std::pair<v8::Persistent<v8::Value>*, int>* p =
+  auto* p =
       reinterpret_cast<std::pair<v8::Persistent<v8::Value>*, int>*>(
           data.GetParameter());
   if (p->second == 1234) WeakPointerCleared = true;
@@ -896,14 +896,14 @@ static const char* not_so_random_string_table[] = {
   "volatile",
   "while",
   "with",
-  0
+  nullptr
 };
 
 
 static void CheckInternalizedStrings(const char** strings) {
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
-  for (const char* string = *strings; *strings != 0; string = *strings++) {
+  for (const char* string = *strings; *strings != nullptr; string = *strings++) {
     HandleScope scope(isolate);
     Handle<String> a =
         isolate->factory()->InternalizeUtf8String(CStrVector(string));
@@ -1504,7 +1504,7 @@ TEST(TestInternalWeakLists) {
   // Dispose the native contexts one by one.
   for (int i = 0; i < kNumTestContexts; i++) {
     // TODO(dcarney): is there a better way to do this?
-    i::Object** unsafe = reinterpret_cast<i::Object**>(*ctx[i]);
+    auto** unsafe = reinterpret_cast<i::Object**>(*ctx[i]);
     *unsafe = ReadOnlyRoots(CcTest::heap()).undefined_value();
     ctx[i].Clear();
 
@@ -2495,7 +2495,7 @@ TEST(OptimizedPretenuringMixedInObjectProperties) {
     CHECK_EQ(1.1, o->RawFastDoublePropertyAt(idx2));
   }
 
-  JSObject* inner_object =
+  auto* inner_object =
       reinterpret_cast<JSObject*>(o->RawFastPropertyAt(idx1));
   CHECK(CcTest::heap()->InOldSpace(inner_object));
   if (!inner_object->IsUnboxedDoubleField(idx1)) {
@@ -3245,14 +3245,14 @@ class SourceResource : public v8::String::ExternalOneByteStringResource {
   explicit SourceResource(const char* data)
     : data_(data), length_(strlen(data)) { }
 
-  virtual void Dispose() {
+  void Dispose() override {
     i::DeleteArray(data_);
     data_ = nullptr;
   }
 
-  const char* data() const { return data_; }
+  const char* data() const override { return data_; }
 
-  size_t length() const { return length_; }
+  size_t length() const override { return length_; }
 
   bool IsDisposed() { return data_ == nullptr; }
 
@@ -3268,9 +3268,9 @@ void ReleaseStackTraceDataTest(v8::Isolate* isolate, const char* source,
   // after the first time the accessor is fired.  We use external string
   // to check whether the data is being released since the external string
   // resource's callback is fired when the external string is GC'ed.
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   v8::HandleScope scope(isolate);
-  SourceResource* resource = new SourceResource(i::StrDup(source));
+  auto* resource = new SourceResource(i::StrDup(source));
   {
     v8::HandleScope scope(isolate);
     v8::Local<v8::Context> ctx = isolate->GetCurrentContext();
@@ -4495,7 +4495,7 @@ HEAP_TEST(Regress538257) {
   v8::Isolate* isolate = v8::Isolate::New(create_params);
   isolate->Enter();
   {
-    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+    auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
     Heap* heap = i_isolate->heap();
     HandleScope handle_scope(i_isolate);
     PagedSpace* old_space = heap->old_space();
@@ -4765,7 +4765,7 @@ TEST(MapRetaining) {
 
 TEST(WritableVsImmortalRoots) {
   for (int i = 0; i < Heap::kStrongRootListLength; ++i) {
-    Heap::RootListIndex root_index = static_cast<Heap::RootListIndex>(i);
+    auto root_index = static_cast<Heap::RootListIndex>(i);
     bool writable = Heap::RootCanBeWrittenAfterInitialization(root_index);
     bool immortal = Heap::RootIsImmortalImmovable(root_index);
     // A root value can be writable, immortal, or neither, but not both.
@@ -4925,7 +4925,7 @@ TEST(NewSpaceAllocationCounter) {
   size_t counter3 = heap->NewSpaceAllocationCounter();
   CHECK_EQ(0U, counter3 - counter2);
   // Test counter overflow.
-  size_t max_counter = static_cast<size_t>(-1);
+  auto max_counter = static_cast<size_t>(-1);
   heap->set_new_space_allocation_counter(max_counter - 10 * kSize);
   size_t start = heap->NewSpaceAllocationCounter();
   for (int i = 0; i < 20; i++) {
@@ -4958,7 +4958,7 @@ TEST(OldSpaceAllocationCounter) {
   size_t counter4 = heap->OldGenerationAllocationCounter();
   CHECK_LE(kSize, counter4 - counter3);
   // Test counter overflow.
-  size_t max_counter = static_cast<size_t>(-1);
+  auto max_counter = static_cast<size_t>(-1);
   heap->set_old_generation_allocation_counter_at_last_gc(max_counter -
                                                          10 * kSize);
   size_t start = heap->OldGenerationAllocationCounter();
@@ -5439,11 +5439,11 @@ class StaticOneByteResource : public v8::String::ExternalOneByteStringResource {
  public:
   explicit StaticOneByteResource(const char* data) : data_(data) {}
 
-  ~StaticOneByteResource() {}
+  ~StaticOneByteResource() override = default;
 
-  const char* data() const { return data_; }
+  const char* data() const override { return data_; }
 
-  size_t length() const { return strlen(data_); }
+  size_t length() const override { return strlen(data_); }
 
  private:
   const char* data_;
@@ -6017,7 +6017,7 @@ UNINITIALIZED_TEST(OutOfMemory) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<Isolate*>(isolate);
   oom_isolate = i_isolate;
   isolate->SetOOMErrorHandler(OOMCallback);
   {
@@ -6040,7 +6040,7 @@ UNINITIALIZED_TEST(OutOfMemoryIneffectiveGC) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<Isolate*>(isolate);
   oom_isolate = i_isolate;
   isolate->SetOOMErrorHandler(OOMCallback);
   Factory* factory = i_isolate->factory();
@@ -6123,7 +6123,7 @@ struct OutOfMemoryState {
 
 size_t NearHeapLimitCallback(void* raw_state, size_t current_heap_limit,
                              size_t initial_heap_limit) {
-  OutOfMemoryState* state = static_cast<OutOfMemoryState*>(raw_state);
+  auto* state = static_cast<OutOfMemoryState*>(raw_state);
   Heap* heap = state->heap;
   state->oom_triggered = true;
   state->old_generation_capacity_at_oom = heap->OldGenerationCapacity();
@@ -6150,7 +6150,7 @@ UNINITIALIZED_TEST(OutOfMemorySmallObjects) {
   FLAG_max_old_space_size = kOldGenerationLimit / MB;
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
-  Isolate* isolate =
+  auto* isolate =
       reinterpret_cast<Isolate*>(v8::Isolate::New(create_params));
   Heap* heap = isolate->heap();
   Factory* factory = isolate->factory();
@@ -6184,7 +6184,7 @@ UNINITIALIZED_TEST(OutOfMemoryLargeObjects) {
   FLAG_max_old_space_size = kOldGenerationLimit / MB;
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
-  Isolate* isolate =
+  auto* isolate =
       reinterpret_cast<Isolate*>(v8::Isolate::New(create_params));
   Heap* heap = isolate->heap();
   Factory* factory = isolate->factory();

@@ -54,13 +54,13 @@ TEST(OperandConversion, RegistersParametersNoOverlap) {
   int parameter_count = 100;
   int32_t register_space_size = base::bits::RoundUpToPowerOfTwo32(
       static_cast<uint32_t>(register_count + parameter_count));
-  uint32_t range = static_cast<uint32_t>(register_space_size);
+  auto range = static_cast<uint32_t>(register_space_size);
   std::vector<uint8_t> operand_count(range);
 
   for (int i = 0; i < register_count; i += 1) {
     Register r = Register(i);
     int32_t operand = r.ToOperand();
-    uint8_t index = static_cast<uint8_t>(operand);
+    auto index = static_cast<uint8_t>(operand);
     CHECK_LT(index, operand_count.size());
     operand_count[index] += 1;
     CHECK_EQ(operand_count[index], 1);
@@ -69,7 +69,7 @@ TEST(OperandConversion, RegistersParametersNoOverlap) {
   for (int i = 0; i < parameter_count; i += 1) {
     Register r = Register::FromParameterIndex(i, parameter_count);
     uint32_t operand = r.ToOperand();
-    uint8_t index = static_cast<uint8_t>(operand);
+    auto index = static_cast<uint8_t>(operand);
     CHECK_LT(index, operand_count.size());
     operand_count[index] += 1;
     CHECK_EQ(operand_count[index], 1);

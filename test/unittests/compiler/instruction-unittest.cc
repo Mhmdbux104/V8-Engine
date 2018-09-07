@@ -38,12 +38,12 @@ bool Contains(const ZoneVector<MoveOperands*>* moves,
 
 class InstructionTest : public TestWithZone {
  public:
-  InstructionTest() {}
-  virtual ~InstructionTest() {}
+  InstructionTest() = default;
+  ~InstructionTest() override = default;
 
   ParallelMove* CreateParallelMove(
       const std::vector<InstructionOperand>& operand_pairs) {
-    ParallelMove* parallel_move = new (zone()) ParallelMove(zone());
+    auto* parallel_move = new (zone()) ParallelMove(zone());
     for (size_t i = 0; i < operand_pairs.size(); i += 2)
       parallel_move->AddMove(operand_pairs[i + 1], operand_pairs[i]);
     return parallel_move;

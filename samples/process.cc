@@ -70,7 +70,7 @@ using v8::Value;
  */
 class HttpRequest {
  public:
-  virtual ~HttpRequest() { }
+  virtual ~HttpRequest() = default;
   virtual const string& Path() = 0;
   virtual const string& Referrer() = 0;
   virtual const string& Host() = 0;
@@ -83,7 +83,7 @@ class HttpRequest {
  */
 class HttpRequestProcessor {
  public:
-  virtual ~HttpRequestProcessor() { }
+  virtual ~HttpRequestProcessor() = default;
 
   // Initialize this processor.  The map contains options that control
   // how requests should be processed.
@@ -106,11 +106,11 @@ class JsHttpRequestProcessor : public HttpRequestProcessor {
   // Process function of the JavaScript script given as an argument.
   JsHttpRequestProcessor(Isolate* isolate, Local<String> script)
       : isolate_(isolate), script_(script) {}
-  virtual ~JsHttpRequestProcessor();
+  ~JsHttpRequestProcessor() override;
 
-  virtual bool Initialize(map<string, string>* opts,
-                          map<string, string>* output);
-  virtual bool Process(HttpRequest* req);
+  bool Initialize(map<string, string>* opts,
+                          map<string, string>* output) override;
+  bool Process(HttpRequest* req) override;
 
  private:
   // Execute the script associated with this processor and extract the
@@ -192,7 +192,7 @@ bool JsHttpRequestProcessor::Initialize(map<string, string>* opts,
   // is what we need for the reference to remain after we return from
   // this method. That persistent handle has to be disposed in the
   // destructor.
-  v8::Local<v8::Context> context = Context::New(GetIsolate(), NULL, global);
+  v8::Local<v8::Context> context = Context::New(GetIsolate(), nullptr, global);
   context_.Reset(GetIsolate(), context);
 
   // Enter the new context so all the following operations take place
@@ -406,7 +406,7 @@ void JsHttpRequestProcessor::MapGet(Local<Name> name,
   string key = ObjectToString(info.GetIsolate(), Local<String>::Cast(name));
 
   // Look up the value if it exists using the standard STL ideom.
-  map<string, string>::iterator iter = obj->find(key);
+  auto iter = obj->find(key);
 
   // If the key is not present return an empty handle as signal
   if (iter == obj->end()) return;
@@ -601,10 +601,10 @@ class StringHttpRequest : public HttpRequest {
                     const string& referrer,
                     const string& host,
                     const string& user_agent);
-  virtual const string& Path() { return path_; }
-  virtual const string& Referrer() { return referrer_; }
-  virtual const string& Host() { return host_; }
-  virtual const string& UserAgent() { return user_agent_; }
+  const string& Path() override { return path_; }
+  const string& Referrer() override { return referrer_; }
+  const string& Host() override { return host_; }
+  const string& UserAgent() override { return user_agent_; }
  private:
   string path_;
   string referrer_;
@@ -644,7 +644,7 @@ void ParseOptions(int argc,
 // Reads a file into a v8 string.
 MaybeLocal<String> ReadFile(Isolate* isolate, const string& name) {
   FILE* file = fopen(name.c_str(), "rb");
-  if (file == NULL) return MaybeLocal<String>();
+  if (file == nullptr) return MaybeLocal<String>();
 
   fseek(file, 0, SEEK_END);
   size_t size = ftell(file);
@@ -690,7 +690,7 @@ bool ProcessEntries(v8::Platform* platform, HttpRequestProcessor* processor,
 
 
 void PrintMap(map<string, string>* m) {
-  for (map<string, string>::iterator i = m->begin(); i != m->end(); i++) {
+  for (auto i = m->begin(); i != m->end(); i++) {
     pair<string, string> entry = *i;
     printf("%s: %s\n", entry.first.c_str(), entry.second.c_str());
   }

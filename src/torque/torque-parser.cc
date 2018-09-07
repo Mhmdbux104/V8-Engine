@@ -405,7 +405,7 @@ base::Optional<ParseResult> MakeExternalRuntime(
   auto name = child_results->NextAs<std::string>();
   auto args = child_results->NextAs<ParameterList>();
   auto return_type = child_results->NextAs<TypeExpression*>();
-  ExternalRuntimeDeclaration* runtime =
+  auto* runtime =
       MakeNode<ExternalRuntimeDeclaration>(name, args, return_type);
   Declaration* result = MakeNode<StandardDeclaration>(runtime, nullptr);
   return ParseResult{result};
@@ -561,7 +561,7 @@ base::Optional<ParseResult> MakeLabelBlock(ParseResultIterator* child_results) {
   auto label = child_results->NextAs<std::string>();
   auto parameters = child_results->NextAs<ParameterList>();
   auto body = child_results->NextAs<Statement*>();
-  LabelBlock* result =
+  auto* result =
       MakeNode<LabelBlock>(std::move(label), std::move(parameters), body);
   return ParseResult{result};
 }

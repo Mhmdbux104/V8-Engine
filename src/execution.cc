@@ -147,7 +147,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(
     Object* orig_func = *new_target;
     Object* func = *target;
     Object* recv = *receiver;
-    Object*** argv = reinterpret_cast<Object***>(args);
+    auto*** argv = reinterpret_cast<Object***>(args);
     if (FLAG_profile_deserialization && target->IsJSFunction()) {
       PrintDeserializedCodeInfo(Handle<JSFunction>::cast(target));
     }
@@ -354,7 +354,7 @@ void StackGuard::PopInterruptsScope() {
     if (top->prev_) {
       for (int interrupt = 1; interrupt < ALL_INTERRUPTS;
            interrupt = interrupt << 1) {
-        InterruptFlag flag = static_cast<InterruptFlag>(interrupt);
+        auto flag = static_cast<InterruptFlag>(interrupt);
         if ((thread_local_.interrupt_flags_ & flag) &&
             top->prev_->Intercept(flag)) {
           thread_local_.interrupt_flags_ &= ~flag;

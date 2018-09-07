@@ -149,7 +149,7 @@ TEST(ZoneChunkList, CopyToTest) {
     zone_chunk_list.push_back(static_cast<uintptr_t>(i));
   }
 
-  uintptr_t* array = zone.NewArray<uintptr_t>(kItemCount);
+  auto* array = zone.NewArray<uintptr_t>(kItemCount);
 
   zone_chunk_list.CopyTo(array);
 
@@ -168,7 +168,7 @@ TEST(ZoneChunkList, SmallCopyToTest) {
     zone_chunk_list.push_back(static_cast<uint8_t>(i & 0xFF));
   }
 
-  uint8_t* array = zone.NewArray<uint8_t>(kItemCount);
+  auto* array = zone.NewArray<uint8_t>(kItemCount);
 
   zone_chunk_list.CopyTo(array);
 
@@ -192,7 +192,7 @@ TEST(ZoneChunkList, BigCopyToTest) {
     zone_chunk_list.push_back({i, i + 5});
   }
 
-  Fubar* array = zone.NewArray<Fubar>(kItemCount);
+  auto* array = zone.NewArray<Fubar>(kItemCount);
 
   zone_chunk_list.CopyTo(array);
 

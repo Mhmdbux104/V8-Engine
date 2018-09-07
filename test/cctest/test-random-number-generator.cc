@@ -69,7 +69,7 @@ void RandomBitCorrelation(int random_bit) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<Isolate*>(isolate);
   v8::base::RandomNumberGenerator* rng = i_isolate->random_number_generator();
 #ifdef DEBUG
   const int kHistory = 2;
@@ -96,7 +96,7 @@ void RandomBitCorrelation(int random_bit) {
       int m = 0;
       for (int i = 0; i < kRepeats; i++) {
         v8::HandleScope scope(isolate);
-        uint32_t random = bit_cast<uint32_t>(rng->NextInt());
+        auto random = bit_cast<uint32_t>(rng->NextInt());
         for (int j = ago - 1; j >= 0; j--) history[j + 1] = history[j];
         history[0] = random;
 

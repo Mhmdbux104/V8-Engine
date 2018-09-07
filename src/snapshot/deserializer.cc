@@ -103,9 +103,9 @@ void Deserializer<AllocatorT>::DeserializeDeferredObjects() {
         HeapObject* object = GetBackReferencedObject(space);
         int size = source_.GetInt() << kPointerSizeLog2;
         Address obj_address = object->address();
-        MaybeObject** start =
+        auto** start =
             reinterpret_cast<MaybeObject**>(obj_address + kPointerSize);
-        MaybeObject** end = reinterpret_cast<MaybeObject**>(obj_address + size);
+        auto** end = reinterpret_cast<MaybeObject**>(obj_address + size);
         bool filled = ReadData(start, end, space, obj_address);
         CHECK(filled);
         DCHECK(CanBeDeferred(object));
@@ -215,7 +215,7 @@ HeapObject* Deserializer<AllocatorT>::PostProcessNewObject(HeapObject* obj,
     } else {
       ExternalString* string = ExternalString::cast(obj);
       uint32_t index = string->resource_as_uint32();
-      Address address =
+      auto address =
           static_cast<Address>(isolate_->api_external_references()[index]);
       string->set_address_as_resource(address);
       isolate_->heap()->UpdateExternalString(string, 0,
@@ -339,7 +339,7 @@ void Deserializer<AllocatorT>::ReadObject(
   HeapObject* obj = HeapObject::FromAddress(address);
 
   isolate_->heap()->OnAllocationEvent(obj, size);
-  MaybeObject** current = reinterpret_cast<MaybeObject**>(address);
+  auto** current = reinterpret_cast<MaybeObject**>(address);
   MaybeObject** limit = current + (size >> kPointerSizeLog2);
 
   if (ReadData(current, limit, space_number, address)) {
@@ -555,7 +555,7 @@ bool Deserializer<AllocatorT>::ReadData(MaybeObject** current,
         CHECK_NE(kNullAddress, address);
 
         if (RelocInfo::OffHeapTargetIsCodedSpecially()) {
-          Address location_of_branch_data = reinterpret_cast<Address>(current);
+          auto location_of_branch_data = reinterpret_cast<Address>(current);
           int skip = Assembler::deserialization_special_target_size(
               location_of_branch_data);
           Assembler::deserialization_set_special_target_at(
@@ -565,7 +565,7 @@ bool Deserializer<AllocatorT>::ReadData(MaybeObject** current,
           location_of_branch_data += skip;
           current = reinterpret_cast<MaybeObject**>(location_of_branch_data);
         } else {
-          MaybeObject* o = reinterpret_cast<MaybeObject*>(address);
+          auto* o = reinterpret_cast<MaybeObject*>(address);
           UnalignedCopy(current, &o);
           current++;
         }
@@ -642,7 +642,7 @@ bool Deserializer<AllocatorT>::ReadData(MaybeObject** current,
         int skip = source_.GetInt();
         current = reinterpret_cast<MaybeObject**>(
             reinterpret_cast<Address>(current) + skip);
-        uint32_t reference_id = static_cast<uint32_t>(source_.GetInt());
+        auto reference_id = static_cast<uint32_t>(source_.GetInt());
         Address address;
         if (isolate->api_external_references()) {
           DCHECK_WITH_MSG(
@@ -684,7 +684,7 @@ bool Deserializer<AllocatorT>::ReadData(MaybeObject** current,
       SIXTEEN_CASES(kRootArrayConstants)
       SIXTEEN_CASES(kRootArrayConstants + 16) {
         int id = data & kRootArrayConstantsMask;
-        Heap::RootListIndex root_index = static_cast<Heap::RootListIndex>(id);
+        auto root_index = static_cast<Heap::RootListIndex>(id);
         MaybeObject* object =
             MaybeObject::FromObject(isolate->heap()->root(root_index));
         DCHECK(!Heap::InNewSpace(object));
@@ -713,7 +713,7 @@ bool Deserializer<AllocatorT>::ReadData(MaybeObject** current,
 
         UnalignedCopy(current, &hot_maybe_object);
         if (write_barrier_needed && Heap::InNewSpace(hot_object)) {
-          Address current_address = reinterpret_cast<Address>(current);
+          auto current_address = reinterpret_cast<Address>(current);
           GenerationalBarrier(HeapObject::FromAddress(current_object_address),
                               reinterpret_cast<MaybeObject**>(current_address),
                               hot_maybe_object);
@@ -766,11 +766,11 @@ void** Deserializer<AllocatorT>::ReadExternalReferenceCase(
     HowToCode how, void** current, Address current_object_address) {
   int skip = source_.GetInt();
   current = reinterpret_cast<void**>(reinterpret_cast<Address>(current) + skip);
-  uint32_t reference_id = static_cast<uint32_t>(source_.GetInt());
+  auto reference_id = static_cast<uint32_t>(source_.GetInt());
   Address address = external_reference_table_->address(reference_id);
 
   if (how == kFromCode) {
-    Address location_of_branch_data = reinterpret_cast<Address>(current);
+    auto location_of_branch_data = reinterpret_cast<Address>(current);
     int skip =
         Assembler::deserialization_special_target_size(location_of_branch_data);
     Assembler::deserialization_set_special_target_at(
@@ -818,7 +818,7 @@ MaybeObject** Deserializer<AllocatorT>::ReadDataCase(
       new_object = GetBackReferencedObject(data & kSpaceMask);
     } else if (where == kRootArray) {
       int id = source_.GetInt();
-      Heap::RootListIndex root_index = static_cast<Heap::RootListIndex>(id);
+      auto root_index = static_cast<Heap::RootListIndex>(id);
       new_object = isolate->heap()->root(root_index);
       emit_write_barrier = Heap::InNewSpace(new_object);
       hot_objects_.Add(HeapObject::cast(new_object));
@@ -853,7 +853,7 @@ MaybeObject** Deserializer<AllocatorT>::ReadDataCase(
     }
     if (how == kFromCode) {
       DCHECK(!allocator()->next_reference_is_weak());
-      Address location_of_branch_data = reinterpret_cast<Address>(current);
+      auto location_of_branch_data = reinterpret_cast<Address>(current);
       int skip = Assembler::deserialization_special_target_size(
           location_of_branch_data);
       Assembler::deserialization_set_special_target_at(
@@ -872,7 +872,7 @@ MaybeObject** Deserializer<AllocatorT>::ReadDataCase(
     }
   }
   if (emit_write_barrier && write_barrier_needed) {
-    Address current_address = reinterpret_cast<Address>(current);
+    auto current_address = reinterpret_cast<Address>(current);
     SLOW_DCHECK(isolate->heap()->ContainsSlow(current_object_address));
     GenerationalBarrier(HeapObject::FromAddress(current_object_address),
                         reinterpret_cast<MaybeObject**>(current_address),

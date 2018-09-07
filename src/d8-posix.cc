@@ -204,7 +204,7 @@ class ExecArgs {
         return;
       }
       delete [] exec_args_[i];
-      exec_args_[i] = 0;
+      exec_args_[i] = nullptr;
     }
   }
   static const unsigned kMaxArgs = 1000;
@@ -816,7 +816,7 @@ char* Shell::ReadCharsFromTcpPort(const char* name, int* size_out) {
     return nullptr;
   }
   // Reinterpretet the received file length as a signed big-endian integer.
-  int32_t file_length = bit_cast<int32_t>(htonl(big_endian_file_length));
+  auto file_length = bit_cast<int32_t>(htonl(big_endian_file_length));
 
   if (file_length < 0) {
     fprintf(stderr, "Received length %d for %s from localhost:%d\n",

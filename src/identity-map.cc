@@ -142,7 +142,7 @@ int IdentityMapBase::LookupOrInsert(Object* key) {
 
 int IdentityMapBase::Hash(Object* address) const {
   CHECK_NE(address, ReadOnlyRoots(heap_).not_mapped_symbol());
-  uintptr_t raw_address = reinterpret_cast<uintptr_t>(address);
+  auto raw_address = reinterpret_cast<uintptr_t>(address);
   return static_cast<int>(hasher_(raw_address));
 }
 

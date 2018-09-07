@@ -243,7 +243,7 @@ Handle<BigInt> MutableBigInt::NewFromDouble(Isolate* isolate, double value) {
   if (value == 0) return Zero(isolate);
 
   bool sign = value < 0;  // -0 was already handled above.
-  uint64_t double_bits = bit_cast<uint64_t>(value);
+  auto double_bits = bit_cast<uint64_t>(value);
   int raw_exponent =
       static_cast<int>(double_bits >> Double::kPhysicalSignificandSize) & 0x7FF;
   DCHECK_NE(raw_exponent, 0x7FF);
@@ -836,7 +836,7 @@ ComparisonResult BigInt::CompareToDouble(Handle<BigInt> x, double y) {
     DCHECK(!y_sign);
     return ComparisonResult::kLessThan;
   }
-  uint64_t double_bits = bit_cast<uint64_t>(y);
+  auto double_bits = bit_cast<uint64_t>(y);
   int raw_exponent =
       static_cast<int>(double_bits >> Double::kPhysicalSignificandSize) & 0x7FF;
   uint64_t mantissa = double_bits & Double::kSignificandMask;
@@ -1812,7 +1812,7 @@ MaybeHandle<FreshlyAllocatedBigInt> BigInt::AllocateFor(
   DCHECK(2 <= radix && radix <= 36);
   DCHECK_GE(charcount, 0);
   size_t bits_per_char = kMaxBitsPerChar[radix];
-  size_t chars = static_cast<size_t>(charcount);
+  auto chars = static_cast<size_t>(charcount);
   const int roundup = kBitsPerCharTableMultiplier - 1;
   if (chars <= (std::numeric_limits<size_t>::max() - roundup) / bits_per_char) {
     size_t bits_min = bits_per_char * chars;
@@ -2112,7 +2112,7 @@ Handle<BigInt> BigInt::AsIntN(Isolate* isolate, uint64_t n, Handle<BigInt> x) {
   if (x->is_zero()) return x;
   if (n == 0) return MutableBigInt::Zero(isolate);
   uint64_t needed_length = (n + kDigitBits - 1) / kDigitBits;
-  uint64_t x_length = static_cast<uint64_t>(x->length());
+  auto x_length = static_cast<uint64_t>(x->length());
   // If {x} has less than {n} bits, return it directly.
   if (x_length < needed_length) return x;
   DCHECK_LE(needed_length, kMaxInt);
@@ -2323,8 +2323,8 @@ MaybeHandle<BigInt> BigInt::FromWords64(Isolate* isolate, int sign_bit,
     }
   } else {
     for (int i = 0; i < length; i += 2) {
-      digit_t lo = static_cast<digit_t>(words[i / 2]);
-      digit_t hi = static_cast<digit_t>(words[i / 2] >> 32);
+      auto lo = static_cast<digit_t>(words[i / 2]);
+      auto hi = static_cast<digit_t>(words[i / 2] >> 32);
       result->set_digit(i, lo);
       if (i + 1 < length) result->set_digit(i + 1, hi);
     }
@@ -2368,7 +2368,7 @@ uint64_t MutableBigInt::GetRawBits(BigIntBase* x, bool* lossless) {
   int len = x->length();
   STATIC_ASSERT(kDigitBits == 64 || kDigitBits == 32);
   if (lossless != nullptr && len > 64 / kDigitBits) *lossless = false;
-  uint64_t raw = static_cast<uint64_t>(x->digit(0));
+  auto raw = static_cast<uint64_t>(x->digit(0));
   if (kDigitBits == 32 && len > 1) {
     raw |= static_cast<uint64_t>(x->digit(1)) << 32;
   }
@@ -2378,7 +2378,7 @@ uint64_t MutableBigInt::GetRawBits(BigIntBase* x, bool* lossless) {
 
 int64_t BigInt::AsInt64(bool* lossless) {
   uint64_t raw = MutableBigInt::GetRawBits(this, lossless);
-  int64_t result = static_cast<int64_t>(raw);
+  auto result = static_cast<int64_t>(raw);
   if (lossless != nullptr && (result < 0) != sign()) *lossless = false;
   return result;
 }

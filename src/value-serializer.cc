@@ -211,7 +211,7 @@ void ValueSerializer::SetTreatArrayBufferViewsAsHostObjects(bool mode) {
 }
 
 void ValueSerializer::WriteTag(SerializationTag tag) {
-  uint8_t raw_tag = static_cast<uint8_t>(tag);
+  auto raw_tag = static_cast<uint8_t>(tag);
   WriteRawBytes(&raw_tag, sizeof(raw_tag));
 }
 
@@ -811,7 +811,7 @@ Maybe<bool> ValueSerializer::WriteJSArrayBuffer(
       return Nothing<bool>();
     }
 
-    v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+    auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
     Maybe<uint32_t> index = delegate_->GetSharedArrayBufferId(
         v8_isolate, Utils::ToLocalShared(array_buffer));
     RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate_, Nothing<bool>());
@@ -926,7 +926,7 @@ Maybe<bool> ValueSerializer::WriteHostObject(Handle<JSObject> object) {
         isolate_->error_function(), MessageTemplate::kDataCloneError, object));
     return Nothing<bool>();
   }
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+  auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   Maybe<bool> result =
       delegate_->WriteHostObject(v8_isolate, Utils::ToLocal(object));
   RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate_, Nothing<bool>());
@@ -1716,7 +1716,7 @@ MaybeHandle<JSArrayBufferView> ValueDeserializer::ReadJSArrayBufferView(
 
   if (!FLAG_harmony_bigint) {
     // Refuse to construct BigInt64Arrays unless the flag is on.
-    ArrayBufferViewTag cast_tag = static_cast<ArrayBufferViewTag>(tag);
+    auto cast_tag = static_cast<ArrayBufferViewTag>(tag);
     if (cast_tag == ArrayBufferViewTag::kBigInt64Array ||
         cast_tag == ArrayBufferViewTag::kBigUint64Array) {
       return MaybeHandle<JSArrayBufferView>();
@@ -1849,7 +1849,7 @@ MaybeHandle<JSObject> ValueDeserializer::ReadHostObject() {
   if (!delegate_) return MaybeHandle<JSObject>();
   STACK_CHECK(isolate_, MaybeHandle<JSObject>());
   uint32_t id = next_id_++;
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+  auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   v8::Local<v8::Object> object;
   if (!delegate_->ReadHostObject(v8_isolate).ToLocal(&object)) {
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate_, JSObject);

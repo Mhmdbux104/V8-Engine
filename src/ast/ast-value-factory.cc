@@ -105,7 +105,7 @@ bool AstRawString::AsArrayIndex(uint32_t* index) const {
 bool AstRawString::IsOneByteEqualTo(const char* data) const {
   if (!is_one_byte()) return false;
 
-  size_t length = static_cast<size_t>(literal_bytes_.length());
+  auto length = static_cast<size_t>(literal_bytes_.length());
   if (length != strlen(data)) return false;
 
   return 0 == strncmp(reinterpret_cast<const char*>(literal_bytes_.start()),
@@ -114,7 +114,7 @@ bool AstRawString::IsOneByteEqualTo(const char* data) const {
 
 uint16_t AstRawString::FirstCharacter() const {
   if (is_one_byte()) return literal_bytes_[0];
-  const uint16_t* c = reinterpret_cast<const uint16_t*>(literal_bytes_.start());
+  const auto* c = reinterpret_cast<const uint16_t*>(literal_bytes_.start());
   return *c;
 }
 
@@ -243,7 +243,7 @@ const AstRawString* AstValueFactory::GetString(Handle<String> literal) {
 }
 
 AstConsString* AstValueFactory::NewConsString() {
-  AstConsString* new_string = new (zone_) AstConsString;
+  auto* new_string = new (zone_) AstConsString;
   DCHECK_NOT_NULL(new_string);
   AddConsString(new_string);
   return new_string;

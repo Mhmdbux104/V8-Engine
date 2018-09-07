@@ -259,7 +259,7 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
           __ IntAdd(done.PhiAt(0), __ IntPtrConstant(kHeapObjectTag)));
 
       // Start a new allocation group.
-      AllocationGroup* group =
+      auto* group =
           new (zone()) AllocationGroup(value, pretenure, size, zone());
       state = AllocationState::Open(group, object_size, top, zone());
     }
@@ -303,7 +303,7 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
     value = done.PhiAt(0);
 
     // Create an unfoldable allocation group.
-    AllocationGroup* group =
+    auto* group =
         new (zone()) AllocationGroup(value, pretenure, zone());
     state = AllocationState::Closed(group, zone());
   }

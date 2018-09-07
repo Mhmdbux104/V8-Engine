@@ -35,7 +35,7 @@ size_t LocalDeclEncoder::Emit(byte* buffer) const {
 }
 
 uint32_t LocalDeclEncoder::AddLocals(uint32_t count, ValueType type) {
-  uint32_t result =
+  auto result =
       static_cast<uint32_t>(total + (sig ? sig->parameter_count() : 0));
   total += count;
   if (local_decls.size() > 0 && local_decls.back().second == type) {

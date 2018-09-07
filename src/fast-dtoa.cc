@@ -403,7 +403,7 @@ static bool DigitGen(DiyFp low,
   // If we stop early we effectively round down.
   DiyFp one = DiyFp(static_cast<uint64_t>(1) << -w.e(), w.e());
   // Division by one is a shift.
-  uint32_t integrals = static_cast<uint32_t>(too_high.f() >> -one.e());
+  auto integrals = static_cast<uint32_t>(too_high.f() >> -one.e());
   // Modulo by one is an and.
   uint64_t fractionals = too_high.f() & (one.f() - 1);
   uint32_t divisor;
@@ -511,7 +511,7 @@ static bool DigitGenCounted(DiyFp w,
   // increase kappa by 1.
   DiyFp one = DiyFp(static_cast<uint64_t>(1) << -w.e(), w.e());
   // Division by one is a shift.
-  uint32_t integrals = static_cast<uint32_t>(w.f() >> -one.e());
+  auto integrals = static_cast<uint32_t>(w.f() >> -one.e());
   // Modulo by one is an and.
   uint64_t fractionals = w.f() & (one.f() - 1);
   uint32_t divisor;

@@ -168,7 +168,7 @@ MaybeHandle<JSLocale> JSLocale::InitializeLocale(Isolate* isolate,
                                                  Handle<String> locale,
                                                  Handle<JSReceiver> options) {
   static const char* const kMethod = "Intl.Locale";
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   UErrorCode status = U_ZERO_ERROR;
 
   // Get ICU locale format, and canonicalize it.

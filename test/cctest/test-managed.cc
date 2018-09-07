@@ -30,8 +30,8 @@ TEST(GCCausesDestruction) {
   Isolate* isolate = CcTest::InitIsolateOnce();
   int deleted1 = 0;
   int deleted2 = 0;
-  DeleteCounter* d1 = new DeleteCounter(&deleted1);
-  DeleteCounter* d2 = new DeleteCounter(&deleted2);
+  auto* d1 = new DeleteCounter(&deleted1);
+  auto* d2 = new DeleteCounter(&deleted2);
   {
     HandleScope scope(isolate);
     auto handle = Managed<DeleteCounter>::FromRawPtr(isolate, 0, d1);
@@ -52,10 +52,10 @@ TEST(DisposeCausesDestruction1) {
       CcTest::InitIsolateOnce()->array_buffer_allocator();
 
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   isolate->Enter();
   int deleted1 = 0;
-  DeleteCounter* d1 = new DeleteCounter(&deleted1);
+  auto* d1 = new DeleteCounter(&deleted1);
   {
     HandleScope scope(i_isolate);
     auto handle = Managed<DeleteCounter>::FromRawPtr(i_isolate, 0, d1);
@@ -72,18 +72,18 @@ TEST(DisposeCausesDestruction2) {
       CcTest::InitIsolateOnce()->array_buffer_allocator();
 
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   isolate->Enter();
   int deleted1 = 0;
   int deleted2 = 0;
-  DeleteCounter* d1 = new DeleteCounter(&deleted1);
-  DeleteCounter* d2 = new DeleteCounter(&deleted2);
+  auto* d1 = new DeleteCounter(&deleted1);
+  auto* d2 = new DeleteCounter(&deleted2);
   {
     HandleScope scope(i_isolate);
     auto handle = Managed<DeleteCounter>::FromRawPtr(i_isolate, 0, d1);
     USE(handle);
   }
-  ManagedPtrDestructor* destructor =
+  auto* destructor =
       new ManagedPtrDestructor(0, d2, DeleteCounter::Deleter);
   i_isolate->RegisterManagedPtrDestructor(destructor);
 
@@ -99,10 +99,10 @@ TEST(DisposeWithAnotherSharedPtr) {
       CcTest::InitIsolateOnce()->array_buffer_allocator();
 
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   isolate->Enter();
   int deleted1 = 0;
-  DeleteCounter* d1 = new DeleteCounter(&deleted1);
+  auto* d1 = new DeleteCounter(&deleted1);
   {
     std::shared_ptr<DeleteCounter> shared1(d1);
     {
@@ -125,10 +125,10 @@ TEST(DisposeAcrossIsolates) {
       CcTest::InitIsolateOnce()->array_buffer_allocator();
 
   int deleted = 0;
-  DeleteCounter* delete_counter = new DeleteCounter(&deleted);
+  auto* delete_counter = new DeleteCounter(&deleted);
 
   v8::Isolate* isolate1 = v8::Isolate::New(create_params);
-  Isolate* i_isolate1 = reinterpret_cast<i::Isolate*>(isolate1);
+  auto* i_isolate1 = reinterpret_cast<i::Isolate*>(isolate1);
   isolate1->Enter();
   {
     HandleScope scope1(i_isolate1);
@@ -136,7 +136,7 @@ TEST(DisposeAcrossIsolates) {
         Managed<DeleteCounter>::FromRawPtr(i_isolate1, 0, delete_counter);
 
     v8::Isolate* isolate2 = v8::Isolate::New(create_params);
-    Isolate* i_isolate2 = reinterpret_cast<i::Isolate*>(isolate2);
+    auto* i_isolate2 = reinterpret_cast<i::Isolate*>(isolate2);
     isolate2->Enter();
     {
       HandleScope scope(i_isolate2);
@@ -160,10 +160,10 @@ TEST(CollectAcrossIsolates) {
       CcTest::InitIsolateOnce()->array_buffer_allocator();
 
   int deleted = 0;
-  DeleteCounter* delete_counter = new DeleteCounter(&deleted);
+  auto* delete_counter = new DeleteCounter(&deleted);
 
   v8::Isolate* isolate1 = v8::Isolate::New(create_params);
-  Isolate* i_isolate1 = reinterpret_cast<i::Isolate*>(isolate1);
+  auto* i_isolate1 = reinterpret_cast<i::Isolate*>(isolate1);
   isolate1->Enter();
   {
     HandleScope scope1(i_isolate1);
@@ -171,7 +171,7 @@ TEST(CollectAcrossIsolates) {
         Managed<DeleteCounter>::FromRawPtr(i_isolate1, 0, delete_counter);
 
     v8::Isolate* isolate2 = v8::Isolate::New(create_params);
-    Isolate* i_isolate2 = reinterpret_cast<i::Isolate*>(isolate2);
+    auto* i_isolate2 = reinterpret_cast<i::Isolate*>(isolate2);
     isolate2->Enter();
     {
       HandleScope scope(i_isolate2);

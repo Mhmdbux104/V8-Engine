@@ -22,8 +22,8 @@ namespace internal {
 typedef TestWithIsolate HeapTest;
 
 TEST(Heap, SemiSpaceSize) {
-  const size_t KB = static_cast<size_t>(i::KB);
-  const size_t MB = static_cast<size_t>(i::MB);
+  const auto KB = static_cast<size_t>(i::KB);
+  const auto MB = static_cast<size_t>(i::MB);
   const size_t pm = i::Heap::kPointerMultiplier;
   ASSERT_EQ(1u * pm * MB / 2, i::Heap::ComputeMaxSemiSpaceSize(0u) * KB);
   ASSERT_EQ(1u * pm * MB / 2, i::Heap::ComputeMaxSemiSpaceSize(512u * MB) * KB);

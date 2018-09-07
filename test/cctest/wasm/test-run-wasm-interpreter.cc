@@ -157,7 +157,7 @@ std::unique_ptr<int[]> Find(byte* code, size_t code_size, int n, ...) {
   }
 
   int pos = 0;
-  WasmOpcode current = static_cast<WasmOpcode>(va_arg(vl, int));
+  auto current = static_cast<WasmOpcode>(va_arg(vl, int));
   for (size_t i = 0; i < code_size; i++) {
     if (code[i] == current) {
       offsets[pos++] = static_cast<int>(i);

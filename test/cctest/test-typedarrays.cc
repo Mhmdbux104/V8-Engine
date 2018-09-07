@@ -114,7 +114,7 @@ void TestSpeciesProtector(char* code,
       std::string decl = "class MyTypedArray extends " + constructor + " { }";
       CompileRun(decl.c_str());
 
-      v8::internal::Isolate* i_isolate =
+      auto* i_isolate =
           reinterpret_cast<v8::internal::Isolate*>(isolate);
       CHECK(i_isolate->IsTypedArraySpeciesLookupChainIntact());
       CompileRun(code);

@@ -54,7 +54,7 @@ void Locker::Initialize(v8::Isolate* isolate) {
 
 bool Locker::IsLocked(v8::Isolate* isolate) {
   DCHECK_NOT_NULL(isolate);
-  i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
   return internal_isolate->thread_manager()->IsLockedByCurrentThread();
 }
 
@@ -212,7 +212,7 @@ void ThreadState::LinkInto(List list) {
 ThreadState* ThreadManager::GetFreeThreadState() {
   ThreadState* gotten = free_anchor_->next_;
   if (gotten == free_anchor_) {
-    ThreadState* new_thread_state = new ThreadState(this);
+    auto* new_thread_state = new ThreadState(this);
     new_thread_state->AllocateSpace();
     return new_thread_state;
   }

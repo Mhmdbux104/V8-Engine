@@ -25,7 +25,7 @@ class JSCallReducerTest : public TypedGraphTest {
         javascript_(zone()),
         deps_(isolate(), zone()),
         js_heap_broker(isolate(), zone()) {}
-  ~JSCallReducerTest() override {}
+  ~JSCallReducerTest() override = default;
 
  protected:
   Reduction Reduce(Node* node) {

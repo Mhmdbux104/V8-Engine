@@ -318,7 +318,7 @@ class LiftoffCompiler {
     DCHECK_EQ(kWasmInstanceRegister, instance_reg);
 
     // Parameter 0 is the instance parameter.
-    uint32_t num_params =
+    auto num_params =
         static_cast<uint32_t>(decoder->sig_->parameter_count());
 
     __ EnterFrame(StackFrame::WASM_COMPILED);
@@ -383,7 +383,7 @@ class LiftoffCompiler {
         ool.stub == WasmCode::kThrowWasmTrapMemOutOfBounds;
 
     if (is_mem_out_of_bounds && env_->use_trap_handler) {
-      uint32_t pc = static_cast<uint32_t>(__ pc_offset());
+      auto pc = static_cast<uint32_t>(__ pc_offset());
       DCHECK_EQ(pc, __ pc_offset());
       protected_instructions_.emplace_back(
           trap_handler::ProtectedInstructionData{ool.pc, pc});
@@ -1000,7 +1000,7 @@ class LiftoffCompiler {
     // 64-bit constants in this field if it fits in an int32_t. Larger values
     // cannot be used as immediate value anyway, so we can also just put them in
     // a register immediately.
-    int32_t value_i32 = static_cast<int32_t>(value);
+    auto value_i32 = static_cast<int32_t>(value);
     if (value_i32 == value) {
       __ cache_state()->stack_state.emplace_back(kWasmI64, value_i32);
     } else {
@@ -1631,7 +1631,7 @@ class LiftoffCompiler {
           __ pc_offset(), SourcePosition(decoder->position()), false);
 
       // Just encode the function index. This will be patched at instantiation.
-      Address addr = static_cast<Address>(imm.index);
+      auto addr = static_cast<Address>(imm.index);
       __ CallNativeWasmCode(addr);
 
       safepoint_table_builder_.DefineSafepoint(&asm_, Safepoint::kSimple, 0,

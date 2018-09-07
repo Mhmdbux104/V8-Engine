@@ -216,14 +216,14 @@ void BytecodeArrayWriter::EmitBytecode(const BytecodeNode* const node) {
         bytecodes()->push_back(static_cast<uint8_t>(operands[i]));
         break;
       case OperandSize::kShort: {
-        uint16_t operand = static_cast<uint16_t>(operands[i]);
-        const uint8_t* raw_operand = reinterpret_cast<const uint8_t*>(&operand);
+        auto operand = static_cast<uint16_t>(operands[i]);
+        const auto* raw_operand = reinterpret_cast<const uint8_t*>(&operand);
         bytecodes()->push_back(raw_operand[0]);
         bytecodes()->push_back(raw_operand[1]);
         break;
       }
       case OperandSize::kQuad: {
-        const uint8_t* raw_operand =
+        const auto* raw_operand =
             reinterpret_cast<const uint8_t*>(&operands[i]);
         bytecodes()->push_back(raw_operand[0]);
         bytecodes()->push_back(raw_operand[1]);
@@ -384,7 +384,7 @@ void BytecodeArrayWriter::EmitJump(BytecodeNode* node, BytecodeLabel* label) {
     CHECK_GE(current_offset, label->offset());
     CHECK_LE(current_offset, static_cast<size_t>(kMaxUInt32));
     // Label has been bound already so this is a backwards jump.
-    uint32_t delta = static_cast<uint32_t>(current_offset - label->offset());
+    auto delta = static_cast<uint32_t>(current_offset - label->offset());
     OperandScale operand_scale = Bytecodes::ScaleForUnsignedOperand(delta);
     if (operand_scale > OperandScale::kSingle) {
       // Adjust for scaling byte prefix for wide jump offset.

@@ -59,7 +59,7 @@ static void AddNumber64(v8::Isolate* isolate,
 
 void StatisticsExtension::GetCounters(
     const v8::FunctionCallbackInfo<v8::Value>& args) {
-  Isolate* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
+  auto* isolate = reinterpret_cast<Isolate*>(args.GetIsolate());
   Heap* heap = isolate->heap();
 
   if (args.Length() > 0) {  // GC if first argument evaluates to true.

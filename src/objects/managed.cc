@@ -26,7 +26,7 @@ void ManagedObjectFinalizer(const v8::WeakCallbackInfo<void>& data) {
   auto destructor =
       reinterpret_cast<ManagedPtrDestructor*>(data.GetParameter());
   GlobalHandles::Destroy(destructor->global_handle_location_);
-  Isolate* isolate = reinterpret_cast<Isolate*>(data.GetIsolate());
+  auto* isolate = reinterpret_cast<Isolate*>(data.GetIsolate());
   isolate->UnregisterManagedPtrDestructor(destructor);
   // We need to do the main work as a second pass callback because
   // it can trigger garbage collection. The first pass callbacks

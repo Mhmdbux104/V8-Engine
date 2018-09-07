@@ -21,8 +21,7 @@ RegExpMacroAssemblerTracer::RegExpMacroAssemblerTracer(
 }
 
 
-RegExpMacroAssemblerTracer::~RegExpMacroAssemblerTracer() {
-}
+RegExpMacroAssemblerTracer::~RegExpMacroAssemblerTracer() = default;
 
 
 void RegExpMacroAssemblerTracer::AbortedCodeGeneration() {

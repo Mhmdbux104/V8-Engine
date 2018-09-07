@@ -116,7 +116,7 @@ void UnoptimizedCompileJob::PrepareOnMainThread(Isolate* isolate) {
            static_cast<void*>(this));
   }
 
-  ParseInfo* parse_info = new ParseInfo(isolate, shared_);
+  auto* parse_info = new ParseInfo(isolate, shared_);
   parse_info_.reset(parse_info);
 
   unicode_cache_.reset(new UnicodeCache());

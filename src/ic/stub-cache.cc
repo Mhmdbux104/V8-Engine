@@ -36,7 +36,7 @@ int StubCache::PrimaryOffset(Name* name, Map* map) {
   // Using only the low bits in 64-bit mode is unlikely to increase the
   // risk of collision even if the heap is spread over an area larger than
   // 4Gb (and not at all if it isn't).
-  uint32_t map_low32bits =
+  auto map_low32bits =
       static_cast<uint32_t>(reinterpret_cast<uintptr_t>(map));
   // Base the offset on a simple combination of name and map.
   uint32_t key = map_low32bits + field;
@@ -48,7 +48,7 @@ int StubCache::PrimaryOffset(Name* name, Map* map) {
 // is scaled by 1 << kCacheIndexShift.
 int StubCache::SecondaryOffset(Name* name, int seed) {
   // Use the seed from the primary cache in the secondary cache.
-  uint32_t name_low32bits =
+  auto name_low32bits =
       static_cast<uint32_t>(reinterpret_cast<uintptr_t>(name));
   uint32_t key = (seed - name_low32bits) + kSecondaryMagic;
   return key & ((kSecondaryTableSize - 1) << kCacheIndexShift);

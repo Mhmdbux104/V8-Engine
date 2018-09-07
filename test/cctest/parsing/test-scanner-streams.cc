@@ -39,15 +39,15 @@ class ChunkSource : public v8::ScriptCompiler::ExternalSourceStream {
     }
     chunks_.push_back({nullptr, 0});
   }
-  ~ChunkSource() {}
+  ~ChunkSource() override = default;
   bool SetBookmark() override { return false; }
   void ResetToBookmark() override {}
   size_t GetMoreData(const uint8_t** src) override {
     DCHECK_LT(current_, chunks_.size());
     Chunk& next = chunks_[current_++];
-    const uint8_t* chunk = reinterpret_cast<const uint8_t*>(next.ptr);
+    const auto* chunk = reinterpret_cast<const uint8_t*>(next.ptr);
     size_t bytelength = next.len * sizeof(Char);
-    uint8_t* copy = new uint8_t[bytelength];
+    auto* copy = new uint8_t[bytelength];
     i::MemMove(copy, chunk, bytelength);
     *src = copy;
     return bytelength;
@@ -73,10 +73,10 @@ class TestExternalResource : public v8::String::ExternalStringResource {
   explicit TestExternalResource(uint16_t* data, int length)
       : data_(data), length_(static_cast<size_t>(length)) {}
 
-  ~TestExternalResource() {}
+  ~TestExternalResource() override = default;
 
-  const uint16_t* data() const { return data_; }
-  size_t length() const { return length_; }
+  const uint16_t* data() const override { return data_; }
+  size_t length() const override { return length_; }
 
  private:
   uint16_t* data_;
@@ -89,8 +89,8 @@ class TestExternalOneByteResource
   TestExternalOneByteResource(const char* data, size_t length)
       : data_(data), length_(length) {}
 
-  const char* data() const { return data_; }
-  size_t length() const { return length_; }
+  const char* data() const override { return data_; }
+  size_t length() const override { return length_; }
 
  private:
   const char* data_;
@@ -516,9 +516,9 @@ void TestCharacterStreams(const char* one_byte_source, unsigned length,
 
   // 2-byte streaming stream, single + many chunks.
   {
-    const uint16_t* data =
+    const auto* data =
         reinterpret_cast<const uint16_t*>(two_byte_vector.begin());
-    const uint16_t* data_end =
+    const auto* data_end =
         reinterpret_cast<const uint16_t*>(two_byte_vector.end());
     ChunkSource<uint16_t> chunks(data, data_end - data, false);
     std::unique_ptr<i::ScannerStream> two_byte_streaming_stream(

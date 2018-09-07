@@ -56,7 +56,7 @@ char const* OptimizationReasonToString(OptimizationReason reason) {
       OPTIMIZATION_REASON_LIST(OPTIMIZATION_REASON_TEXTS)
 #undef OPTIMIZATION_REASON_TEXTS
   };
-  size_t const index = static_cast<size_t>(reason);
+  auto const index = static_cast<size_t>(reason);
   DCHECK_LT(index, arraysize(reasons));
   return reasons[index];
 }

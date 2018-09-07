@@ -369,7 +369,7 @@ WasmCode* LazyCompileFunction(Isolate* isolate, NativeModule* native_module,
   // module creation time, and return a function that always traps here.
   CHECK(!thrower.error());
 
-  int64_t func_size =
+  auto func_size =
       static_cast<int64_t>(func->code.end_offset() - func->code.offset());
   int64_t compilation_time = compilation_timer.Elapsed().InMicroseconds();
 
@@ -1587,7 +1587,7 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
         Handle<JSArrayBuffer> buffer(memory->array_buffer(), isolate_);
         // memory_ should have already been assigned in Build().
         DCHECK_EQ(*memory_.ToHandleChecked(), *buffer);
-        uint32_t imported_cur_pages = static_cast<uint32_t>(
+        auto imported_cur_pages = static_cast<uint32_t>(
             buffer->byte_length()->Number() / kWasmPageSize);
         if (imported_cur_pages < module_->initial_pages) {
           thrower_->LinkError(
@@ -1933,7 +1933,7 @@ void InstanceBuilder::ProcessExports(Handle<WasmInstanceObject> instance) {
             uint32_t buffer_size = 0;
             CHECK(buffer->byte_length()->ToUint32(&buffer_size));
 
-            Address backing_store =
+            auto backing_store =
                 reinterpret_cast<Address>(buffer->backing_store());
             CHECK(global_addr >= backing_store &&
                   global_addr < backing_store + buffer_size);
@@ -2017,7 +2017,7 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
   NativeModule* native_module = module_object_->native_module();
   for (auto& table_init : module_->table_inits) {
     uint32_t base = EvalUint32InitExpr(table_init.offset);
-    uint32_t num_entries = static_cast<uint32_t>(table_init.entries.size());
+    auto num_entries = static_cast<uint32_t>(table_init.entries.size());
     uint32_t index = table_init.table_index;
     TableInstance& table_instance = table_instances_[index];
     DCHECK(in_bounds(base, num_entries, table_instance.table_size));
@@ -2101,7 +2101,7 @@ AsyncCompileJob::AsyncCompileJob(
       bytes_copy_(std::move(bytes_copy)),
       wire_bytes_(bytes_copy_.get(), bytes_copy_.get() + length),
       resolver_(std::move(resolver)) {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   v8::Platform* platform = V8::GetCurrentPlatform();
   foreground_task_runner_ = platform->GetForegroundTaskRunner(v8_isolate);
   // The handle for the context must be deferred.
@@ -2198,7 +2198,7 @@ void AsyncCompileJob::AsyncCompileSucceeded(Handle<WasmModuleObject> result) {
 // task) and schedule the next step(s), if any.
 class AsyncCompileJob::CompileStep {
  public:
-  virtual ~CompileStep() {}
+  virtual ~CompileStep() = default;
 
   void Run(bool on_foreground) {
     if (on_foreground) {
@@ -2723,7 +2723,7 @@ CompilationState::CompilationState(internal::Isolate* isolate,
       max_background_tasks_(std::max(
           1, std::min(FLAG_wasm_num_compilation_tasks,
                       V8::GetCurrentPlatform()->NumberOfWorkerThreads()))) {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+  auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   v8::Platform* platform = V8::GetCurrentPlatform();
   foreground_task_runner_ = platform->GetForegroundTaskRunner(v8_isolate);
 }

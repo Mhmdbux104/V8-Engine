@@ -237,14 +237,14 @@ Address Isolate::get_address_from_id(IsolateAddressId id) {
 }
 
 char* Isolate::Iterate(RootVisitor* v, char* thread_storage) {
-  ThreadLocalTop* thread = reinterpret_cast<ThreadLocalTop*>(thread_storage);
+  auto* thread = reinterpret_cast<ThreadLocalTop*>(thread_storage);
   Iterate(v, thread);
   return thread_storage + sizeof(ThreadLocalTop);
 }
 
 
 void Isolate::IterateThread(ThreadVisitor* v, char* t) {
-  ThreadLocalTop* thread = reinterpret_cast<ThreadLocalTop*>(t);
+  auto* thread = reinterpret_cast<ThreadLocalTop*>(t);
   v->VisitThread(this, thread);
 }
 
@@ -710,7 +710,7 @@ Address Isolate::GetAbstractPC(int* line, int* column) {
   }
 
   if (frame->is_interpreted()) {
-    InterpretedFrame* iframe = static_cast<InterpretedFrame*>(frame);
+    auto* iframe = static_cast<InterpretedFrame*>(frame);
     Address bytecode_start =
         reinterpret_cast<Address>(iframe->GetBytecodeArray()) - kHeapObjectTag +
         BytecodeArray::kHeaderSize;
@@ -1311,7 +1311,7 @@ Object* Isolate::UnwindAndFindHandler() {
           break;
         }
         int stack_slots = 0;  // Will contain stack slot count of frame.
-        WasmCompiledFrame* wasm_frame = static_cast<WasmCompiledFrame*>(frame);
+        auto* wasm_frame = static_cast<WasmCompiledFrame*>(frame);
         int offset = wasm_frame->LookupExceptionHandlerInTable(&stack_slots);
         if (offset < 0) break;
         // Compute the stack pointer from the frame pointer. This ensures that
@@ -1334,7 +1334,7 @@ Object* Isolate::UnwindAndFindHandler() {
       case StackFrame::OPTIMIZED: {
         // For optimized frames we perform a lookup in the handler table.
         if (!catchable_by_js) break;
-        OptimizedFrame* js_frame = static_cast<OptimizedFrame*>(frame);
+        auto* js_frame = static_cast<OptimizedFrame*>(frame);
         int stack_slots = 0;  // Will contain stack slot count of frame.
         int offset =
             js_frame->LookupExceptionHandlerInTable(&stack_slots, nullptr);
@@ -1366,7 +1366,7 @@ Object* Isolate::UnwindAndFindHandler() {
       case StackFrame::STUB: {
         // Some stubs are able to handle exceptions.
         if (!catchable_by_js) break;
-        StubFrame* stub_frame = static_cast<StubFrame*>(frame);
+        auto* stub_frame = static_cast<StubFrame*>(frame);
         Code* code = stub_frame->LookupCode();
         if (!code->IsCode() || code->kind() != Code::BUILTIN ||
             !code->handler_table_offset() || !code->is_turbofanned()) {
@@ -1390,7 +1390,7 @@ Object* Isolate::UnwindAndFindHandler() {
       case StackFrame::INTERPRETED: {
         // For interpreted frame we perform a range lookup in the handler table.
         if (!catchable_by_js) break;
-        InterpretedFrame* js_frame = static_cast<InterpretedFrame*>(frame);
+        auto* js_frame = static_cast<InterpretedFrame*>(frame);
         int register_slots = InterpreterFrameConstants::RegisterStackSlotCount(
             js_frame->GetBytecodeArray()->register_count());
         int context_reg = 0;  // Will contain register index holding context.
@@ -1608,7 +1608,7 @@ void Isolate::RestorePendingMessageFromTryCatch(v8::TryCatch* handler) {
   DCHECK(handler->HasCaught());
   DCHECK(handler->rethrow_);
   DCHECK(handler->capture_message_);
-  Object* message = reinterpret_cast<Object*>(handler->message_obj_);
+  auto* message = reinterpret_cast<Object*>(handler->message_obj_);
   DCHECK(message->IsJSMessageObject() || message->IsTheHole(this));
   thread_local_top()->pending_message_obj_ = message;
 }
@@ -1733,7 +1733,7 @@ bool Isolate::ComputeLocationFromStackTrace(MessageLocation* target,
   for (int i = 0; i < frame_count; i++) {
     if (elements->IsWasmFrame(i) || elements->IsAsmJsWasmFrame(i)) {
       Handle<WasmInstanceObject> instance(elements->WasmInstance(i), this);
-      uint32_t func_index =
+      auto func_index =
           static_cast<uint32_t>(elements->WasmFunctionIndex(i)->value());
       int code_offset = elements->Offset(i)->value();
 
@@ -2276,7 +2276,7 @@ char* Isolate::RestoreThread(char* from) {
 
 Isolate::ThreadDataTable::ThreadDataTable() : table_() {}
 
-Isolate::ThreadDataTable::~ThreadDataTable() {}
+Isolate::ThreadDataTable::~ThreadDataTable() = default;
 
 void Isolate::ReleaseSharedPtrs() {
   while (managed_ptr_destructors_head_) {
@@ -2575,7 +2575,7 @@ void Isolate::TearDown() {
   // initializing the thread data.
   PerIsolateThreadData* saved_data = CurrentPerIsolateThreadData();
   DCHECK_EQ(base::Relaxed_Load(&isolate_key_created_), 1);
-  Isolate* saved_isolate =
+  auto* saved_isolate =
       reinterpret_cast<Isolate*>(base::Thread::GetThreadLocal(isolate_key_));
   SetIsolateThreadLocals(this, nullptr);
 
@@ -2665,7 +2665,7 @@ void Isolate::Deinit() {
   if (FLAG_embedded_builtins) {
     if (DefaultEmbeddedBlob() == nullptr && embedded_blob() != nullptr) {
       // We own the embedded blob. Free it.
-      uint8_t* data = const_cast<uint8_t*>(embedded_blob_);
+      auto* data = const_cast<uint8_t*>(embedded_blob_);
       InstructionStream::FreeOffHeapInstructionStream(data,
                                                       embedded_blob_size_);
     }
@@ -3122,7 +3122,7 @@ void Isolate::Enter() {
   DCHECK_NOT_NULL(data);
   DCHECK(data->isolate_ == this);
 
-  EntryStackItem* item = new EntryStackItem(current_data,
+  auto* item = new EntryStackItem(current_data,
                                             current_isolate,
                                             entry_stack_);
   entry_stack_ = item;
@@ -3713,7 +3713,7 @@ void Isolate::FireCallCompletedCallback() {
 
   if (call_completed_callbacks_.empty()) return;
   // Fire callbacks.  Increase call depth to prevent recursive callbacks.
-  v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(this);
+  auto* isolate = reinterpret_cast<v8::Isolate*>(this);
   v8::Isolate::SuppressMicrotaskExecutionScope suppress(isolate);
   std::vector<CallCompletedCallback> callbacks(call_completed_callbacks_);
   for (auto& callback : callbacks) {

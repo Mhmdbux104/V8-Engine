@@ -76,7 +76,7 @@ bool ToUpperFastASCII(const Vector<const Char>& src,
   uint16_t ored = 0;
   int32_t index = 0;
   for (auto it = src.begin(); it != src.end(); ++it) {
-    uint16_t ch = static_cast<uint16_t>(*it);
+    auto ch = static_cast<uint16_t>(*it);
     ored |= ch;
     result->SeqOneByteStringSet(index++, ToASCIIUpper(ch));
   }
@@ -95,7 +95,7 @@ bool ToUpperOneByte(const Vector<const Char>& src, uint8_t* dest,
   //  2. Lower case sharp-S converts to "SS" (two characters)
   *sharp_s_count = 0;
   for (auto it = src.begin(); it != src.end(); ++it) {
-    uint16_t ch = static_cast<uint16_t>(*it);
+    auto ch = static_cast<uint16_t>(*it);
     if (V8_UNLIKELY(ch == sharp_s)) {
       ++(*sharp_s_count);
       continue;
@@ -116,7 +116,7 @@ void ToUpperWithSharpS(const Vector<const Char>& src,
                        Handle<SeqOneByteString> result) {
   int32_t dest_index = 0;
   for (auto it = src.begin(); it != src.end(); ++it) {
-    uint16_t ch = static_cast<uint16_t>(*it);
+    auto ch = static_cast<uint16_t>(*it);
     if (ch == sharp_s) {
       result->SeqOneByteStringSet(dest_index++, 'S');
       result->SeqOneByteStringSet(dest_index++, 'S');

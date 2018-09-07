@@ -211,7 +211,7 @@ void ProfilerListener::RecordInliningInfo(CodeEntry* entry,
     int translation_index = deopt_input_data->TranslationIndex(i)->value();
     TranslationIterator it(deopt_input_data->TranslationByteArray(),
                            translation_index);
-    Translation::Opcode opcode = static_cast<Translation::Opcode>(it.Next());
+    auto opcode = static_cast<Translation::Opcode>(it.Next());
     DCHECK_EQ(Translation::BEGIN, opcode);
     it.Skip(Translation::NumberOfOperandsFor(opcode));
     int depth = 0;
@@ -281,7 +281,7 @@ void ProfilerListener::AttachDeoptInlinedFrames(Code* code,
       HandleScope scope(isolate_);
       std::vector<SourcePositionInfo> stack =
           last_position.InliningStack(handle(code, isolate_));
-      CpuProfileDeoptFrame* deopt_frames =
+      auto* deopt_frames =
           new CpuProfileDeoptFrame[stack.size()];
 
       int deopt_frame_count = 0;
@@ -289,7 +289,7 @@ void ProfilerListener::AttachDeoptInlinedFrames(Code* code,
         if (pos_info.position.ScriptOffset() == kNoSourcePosition) continue;
         if (pos_info.script.is_null()) continue;
         int script_id = pos_info.script->id();
-        size_t offset = static_cast<size_t>(pos_info.position.ScriptOffset());
+        auto offset = static_cast<size_t>(pos_info.position.ScriptOffset());
         deopt_frames[deopt_frame_count++] = {script_id, offset};
       }
       rec->deopt_frames = deopt_frames;

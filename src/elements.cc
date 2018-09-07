@@ -457,7 +457,7 @@ static void SortIndices(
     WriteBarrierMode write_barrier_mode = UPDATE_WRITE_BARRIER) {
   // Use AtomicElement wrapper to ensure that std::sort uses atomic load and
   // store operations that are safe for concurrent marking.
-  base::AtomicElement<Object*>* start =
+  auto* start =
       reinterpret_cast<base::AtomicElement<Object*>*>(
           indices->GetFirstElementAddress());
   std::sort(start, start + sort_size,
@@ -527,11 +527,11 @@ class InternalElementsAccessor : public ElementsAccessor {
   explicit InternalElementsAccessor(const char* name)
       : ElementsAccessor(name) {}
 
-  virtual uint32_t GetEntryForIndex(Isolate* isolate, JSObject* holder,
+  uint32_t GetEntryForIndex(Isolate* isolate, JSObject* holder,
                                     FixedArrayBase* backing_store,
-                                    uint32_t index) = 0;
+                                    uint32_t index) override = 0;
 
-  virtual PropertyDetails GetDetails(JSObject* holder, uint32_t entry) = 0;
+  PropertyDetails GetDetails(JSObject* holder, uint32_t entry) override = 0;
 };
 
 // Base class for element handler implementations. Contains the
@@ -897,7 +897,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
         DCHECK(
             (IsSmiElementsKind(from_kind) && IsDoubleElementsKind(to_kind)) ||
             (IsDoubleElementsKind(from_kind) && IsObjectElementsKind(to_kind)));
-        uint32_t capacity = static_cast<uint32_t>(object->elements()->length());
+        auto capacity = static_cast<uint32_t>(object->elements()->length());
         Handle<FixedArrayBase> elements = ConvertElementsWithCapacity(
             object, from_elements, from_kind, capacity);
         JSObject::SetMapAndElements(object, to_map, elements);
@@ -1024,14 +1024,14 @@ class ElementsAccessorBase : public InternalElementsAccessor {
 
   void CopyElements(Isolate* isolate, Handle<FixedArrayBase> source,
                     ElementsKind source_kind,
-                    Handle<FixedArrayBase> destination, int size) {
+                    Handle<FixedArrayBase> destination, int size) override {
     Subclass::CopyElementsImpl(isolate, *source, 0, *destination, source_kind,
                                0, kPackedSizeNotKnown, size);
   }
 
   void CopyTypedArrayElementsSlice(JSTypedArray* source,
                                    JSTypedArray* destination, size_t start,
-                                   size_t end) {
+                                   size_t end) override {
     Subclass::CopyTypedArrayElementsSliceImpl(source, destination, start, end);
   }
 
@@ -1066,7 +1066,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
   Maybe<bool> CollectValuesOrEntries(Isolate* isolate, Handle<JSObject> object,
                                      Handle<FixedArray> values_or_entries,
                                      bool get_entries, int* nof_items,
-                                     PropertyFilter filter) {
+                                     PropertyFilter filter) override {
     return Subclass::CollectValuesOrEntriesImpl(
         isolate, object, values_or_entries, get_entries, nof_items, filter);
   }
@@ -1118,7 +1118,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       if (!key->ToUint32(&index)) continue;
 
       if (filter & ONLY_ENUMERABLE) {
-        InternalElementsAccessor* accessor =
+        auto* accessor =
             reinterpret_cast<InternalElementsAccessor*>(
                 object->GetElementsAccessor());
         uint32_t entry = accessor->GetEntryForIndex(isolate, *object,
@@ -1292,7 +1292,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
   }
 
   Object* Fill(Handle<JSObject> receiver, Handle<Object> obj_value,
-               uint32_t start, uint32_t end) {
+               uint32_t start, uint32_t end) override {
     return Subclass::FillImpl(receiver, obj_value, start, end);
   }
 
@@ -1440,7 +1440,7 @@ class DictionaryElementsAccessor
           for (int entry = 0; entry < capacity; entry++) {
             Object* index = dict->KeyAt(entry);
             if (dict->IsKey(roots, index)) {
-              uint32_t number = static_cast<uint32_t>(index->Number());
+              auto number = static_cast<uint32_t>(index->Number());
               if (length <= number && number < old_length) {
                 PropertyDetails details = dict->DetailsAt(entry);
                 if (!details.IsConfigurable()) length = number + 1;
@@ -1458,7 +1458,7 @@ class DictionaryElementsAccessor
           for (int entry = 0; entry < capacity; entry++) {
             Object* index = dict->KeyAt(entry);
             if (dict->IsKey(roots, index)) {
-              uint32_t number = static_cast<uint32_t>(index->Number());
+              auto number = static_cast<uint32_t>(index->Number());
               if (length <= number && number < old_length) {
                 dict->ClearEntry(isolate, entry);
                 removed_entries++;
@@ -1979,7 +1979,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
 
   static void DeleteAtEnd(Handle<JSObject> obj,
                           Handle<BackingStore> backing_store, uint32_t entry) {
-    uint32_t length = static_cast<uint32_t>(backing_store->length());
+    auto length = static_cast<uint32_t>(backing_store->length());
     Isolate* isolate = obj->GetIsolate();
     for (; entry > 0; entry--) {
       if (!backing_store->is_the_hole(isolate, entry - 1)) break;
@@ -2550,7 +2550,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
       JSObject::EnsureWritableFastElements(receiver);
     }
     Handle<FixedArrayBase> backing_store(receiver->elements(), isolate);
-    uint32_t length = static_cast<uint32_t>(Smi::ToInt(receiver->length()));
+    auto length = static_cast<uint32_t>(Smi::ToInt(receiver->length()));
     DCHECK_GT(length, 0);
     int new_length = length - 1;
     int remove_index = remove_position == AT_START ? 0 : new_length;
@@ -3082,7 +3082,7 @@ class TypedElementsAccessor
 
     DisallowHeapAllocation no_gc;
     BackingStore* elements = BackingStore::cast(receiver->elements());
-    ctype* data = static_cast<ctype*>(elements->DataPtr());
+    auto* data = static_cast<ctype*>(elements->DataPtr());
     std::fill(data + start, data + end, value);
     return *array;
   }
@@ -3255,7 +3255,7 @@ class TypedElementsAccessor
     uint32_t len = elements->length();
     if (len == 0) return;
 
-    ctype* data = static_cast<ctype*>(elements->DataPtr());
+    auto* data = static_cast<ctype*>(elements->DataPtr());
     std::reverse(data, data + len);
   }
 
@@ -3297,7 +3297,7 @@ class TypedElementsAccessor
 
     // Fast path for the same type result array
     if (source->type() == destination->type()) {
-      uint8_t* dest_data = static_cast<uint8_t*>(dest_elements->DataPtr());
+      auto* dest_data = static_cast<uint8_t*>(dest_elements->DataPtr());
 
       // The spec defines the copy-step iteratively, which means that we
       // cannot use memcpy if the buffer is shared.
@@ -3369,8 +3369,8 @@ class TypedElementsAccessor
     bool both_are_simple = HasSimpleRepresentation(source_type) &&
                            HasSimpleRepresentation(destination_type);
 
-    uint8_t* source_data = static_cast<uint8_t*>(source_elements->DataPtr());
-    uint8_t* dest_data = static_cast<uint8_t*>(destination_elements->DataPtr());
+    auto* source_data = static_cast<uint8_t*>(source_elements->DataPtr());
+    auto* dest_data = static_cast<uint8_t*>(destination_elements->DataPtr());
     size_t source_byte_length = NumberToSize(source->byte_length());
     size_t dest_byte_length = NumberToSize(destination->byte_length());
 
@@ -4233,7 +4233,7 @@ class StringWrapperElementsAccessor
   static Handle<Object> GetImpl(Handle<JSObject> holder, uint32_t entry) {
     Isolate* isolate = holder->GetIsolate();
     Handle<String> string(GetString(*holder), isolate);
-    uint32_t length = static_cast<uint32_t>(string->length());
+    auto length = static_cast<uint32_t>(string->length());
     if (entry < length) {
       return isolate->factory()->LookupSingleCharacterStringFromCode(
           String::Flatten(isolate, string)->Get(entry));
@@ -4248,9 +4248,9 @@ class StringWrapperElementsAccessor
   }
 
   static PropertyDetails GetDetailsImpl(JSObject* holder, uint32_t entry) {
-    uint32_t length = static_cast<uint32_t>(GetString(holder)->length());
+    auto length = static_cast<uint32_t>(GetString(holder)->length());
     if (entry < length) {
-      PropertyAttributes attributes =
+      auto attributes =
           static_cast<PropertyAttributes>(READ_ONLY | DONT_DELETE);
       return PropertyDetails(kData, attributes, PropertyCellType::kNoCell);
     }
@@ -4260,7 +4260,7 @@ class StringWrapperElementsAccessor
   static uint32_t GetEntryForIndexImpl(Isolate* isolate, JSObject* holder,
                                        FixedArrayBase* backing_store,
                                        uint32_t index, PropertyFilter filter) {
-    uint32_t length = static_cast<uint32_t>(GetString(holder)->length());
+    auto length = static_cast<uint32_t>(GetString(holder)->length());
     if (index < length) return index;
     uint32_t backing_store_entry = BackingStoreAccessor::GetEntryForIndexImpl(
         isolate, holder, backing_store, index, filter);
@@ -4270,7 +4270,7 @@ class StringWrapperElementsAccessor
   }
 
   static void DeleteImpl(Handle<JSObject> holder, uint32_t entry) {
-    uint32_t length = static_cast<uint32_t>(GetString(*holder)->length());
+    auto length = static_cast<uint32_t>(GetString(*holder)->length());
     if (entry < length) {
       return;  // String contents can't be deleted.
     }
@@ -4278,7 +4278,7 @@ class StringWrapperElementsAccessor
   }
 
   static void SetImpl(Handle<JSObject> holder, uint32_t entry, Object* value) {
-    uint32_t length = static_cast<uint32_t>(GetString(*holder)->length());
+    auto length = static_cast<uint32_t>(GetString(*holder)->length());
     if (entry < length) {
       return;  // String contents are read-only.
     }
@@ -4305,7 +4305,7 @@ class StringWrapperElementsAccessor
                               Handle<FixedArrayBase> store, uint32_t entry,
                               Handle<Object> value,
                               PropertyAttributes attributes) {
-    uint32_t length = static_cast<uint32_t>(GetString(*object)->length());
+    auto length = static_cast<uint32_t>(GetString(*object)->length());
     if (entry < length) {
       return;  // String contents can't be reconfigured.
     }
@@ -4319,7 +4319,7 @@ class StringWrapperElementsAccessor
     Isolate* isolate = receiver->GetIsolate();
     Handle<String> string(GetString(*receiver), isolate);
     string = String::Flatten(isolate, string);
-    uint32_t length = static_cast<uint32_t>(string->length());
+    auto length = static_cast<uint32_t>(string->length());
     for (uint32_t i = 0; i < length; i++) {
       accumulator->AddKey(
           isolate->factory()->LookupSingleCharacterStringFromCode(
@@ -4446,7 +4446,7 @@ void CheckArrayAbuse(Handle<JSObject> obj, const char* op, uint32_t index,
     double n = raw_length->Number();
     if (FastI2D(FastD2UI(n)) == n) {
       int32_t int32_length = DoubleToInt32(n);
-      uint32_t compare_length = static_cast<uint32_t>(int32_length);
+      auto compare_length = static_cast<uint32_t>(int32_length);
       if (allow_appending) compare_length++;
       if (index >= compare_length) {
         PrintF("[OOB %s %s (%s length = %d, element accessed = %d) in ",

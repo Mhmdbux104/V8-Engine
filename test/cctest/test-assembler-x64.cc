@@ -896,7 +896,7 @@ typedef int(F6)(float x, float y);
 TEST(AssemblerX64SSE) {
   CcTest::InitializeVM();
 
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::internal::byte buffer[256];
   MacroAssembler masm(isolate, buffer, sizeof(buffer),
@@ -930,7 +930,7 @@ TEST(AssemblerX64SSE3) {
   CcTest::InitializeVM();
   if (!CpuFeatures::IsSupported(SSE3)) return;
 
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::internal::byte buffer[256];
   MacroAssembler masm(isolate, buffer, sizeof(buffer),
@@ -962,7 +962,7 @@ TEST(AssemblerX64FMA_sd) {
   CcTest::InitializeVM();
   if (!CpuFeatures::IsSupported(FMA3)) return;
 
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::internal::byte buffer[1024];
   MacroAssembler masm(isolate, buffer, sizeof(buffer),
@@ -1068,7 +1068,7 @@ TEST(AssemblerX64FMA_sd) {
     // - xmm0 * xmm1 + xmm2
     __ movaps(xmm3, xmm0);
     __ mulsd(xmm3, xmm1);
-    __ Move(xmm4, (uint64_t)1 << 63);
+    __ Move(xmm4, static_cast<uint64_t>(1) << 63);
     __ xorpd(xmm3, xmm4);
     __ addsd(xmm3, xmm2);  // Expected result in xmm3
 
@@ -1117,7 +1117,7 @@ TEST(AssemblerX64FMA_sd) {
     // - xmm0 * xmm1 - xmm2
     __ movaps(xmm3, xmm0);
     __ mulsd(xmm3, xmm1);
-    __ Move(xmm4, (uint64_t)1 << 63);
+    __ Move(xmm4, static_cast<uint64_t>(1) << 63);
     __ xorpd(xmm3, xmm4);
     __ subsd(xmm3, xmm2);  // Expected result in xmm3
 
@@ -1188,7 +1188,7 @@ TEST(AssemblerX64FMA_ss) {
   CcTest::InitializeVM();
   if (!CpuFeatures::IsSupported(FMA3)) return;
 
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::internal::byte buffer[1024];
   MacroAssembler masm(isolate, buffer, sizeof(buffer),
@@ -1294,7 +1294,7 @@ TEST(AssemblerX64FMA_ss) {
     // - xmm0 * xmm1 + xmm2
     __ movaps(xmm3, xmm0);
     __ mulss(xmm3, xmm1);
-    __ Move(xmm4, (uint32_t)1 << 31);
+    __ Move(xmm4, static_cast<uint32_t>(1) << 31);
     __ xorps(xmm3, xmm4);
     __ addss(xmm3, xmm2);  // Expected result in xmm3
 
@@ -1343,7 +1343,7 @@ TEST(AssemblerX64FMA_ss) {
     // - xmm0 * xmm1 - xmm2
     __ movaps(xmm3, xmm0);
     __ mulss(xmm3, xmm1);
-    __ Move(xmm4, (uint32_t)1 << 31);
+    __ Move(xmm4, static_cast<uint32_t>(1) << 31);
     __ xorps(xmm3, xmm4);
     __ subss(xmm3, xmm2);  // Expected result in xmm3
 
@@ -1412,7 +1412,7 @@ TEST(AssemblerX64FMA_ss) {
 TEST(AssemblerX64SSE_ss) {
   CcTest::InitializeVM();
 
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::internal::byte buffer[1024];
   Assembler masm(AssemblerOptions{}, buffer, sizeof(buffer));
@@ -1490,7 +1490,7 @@ TEST(AssemblerX64AVX_ss) {
   CcTest::InitializeVM();
   if (!CpuFeatures::IsSupported(AVX)) return;
 
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::internal::byte buffer[1024];
   Assembler masm(AssemblerOptions{}, buffer, sizeof(buffer));
@@ -1575,7 +1575,7 @@ TEST(AssemblerX64AVX_sd) {
   CcTest::InitializeVM();
   if (!CpuFeatures::IsSupported(AVX)) return;
 
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::internal::byte buffer[1024];
   Assembler masm(AssemblerOptions{}, buffer, sizeof(buffer));
@@ -1814,7 +1814,7 @@ TEST(AssemblerX64BMI1) {
   CcTest::InitializeVM();
   if (!CpuFeatures::IsSupported(BMI1)) return;
 
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::internal::byte buffer[1024];
   MacroAssembler masm(isolate, buffer, sizeof(buffer),
@@ -2004,7 +2004,7 @@ TEST(AssemblerX64LZCNT) {
   CcTest::InitializeVM();
   if (!CpuFeatures::IsSupported(LZCNT)) return;
 
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::internal::byte buffer[256];
   MacroAssembler masm(isolate, buffer, sizeof(buffer),
@@ -2064,7 +2064,7 @@ TEST(AssemblerX64POPCNT) {
   CcTest::InitializeVM();
   if (!CpuFeatures::IsSupported(POPCNT)) return;
 
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::internal::byte buffer[256];
   MacroAssembler masm(isolate, buffer, sizeof(buffer),
@@ -2124,7 +2124,7 @@ TEST(AssemblerX64BMI2) {
   CcTest::InitializeVM();
   if (!CpuFeatures::IsSupported(BMI2)) return;
 
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::internal::byte buffer[2048];
   MacroAssembler masm(isolate, buffer, sizeof(buffer),
@@ -2386,7 +2386,7 @@ TEST(AssemblerX64BMI2) {
 TEST(AssemblerX64JumpTables1) {
   // Test jump tables with forward jumps.
   CcTest::InitializeVM();
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   MacroAssembler masm(isolate, nullptr, 0,
                       v8::internal::CodeObjectRequired::kYes);
@@ -2434,7 +2434,7 @@ TEST(AssemblerX64JumpTables1) {
 TEST(AssemblerX64JumpTables2) {
   // Test jump tables with backwards jumps.
   CcTest::InitializeVM();
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   MacroAssembler masm(isolate, nullptr, 0,
                       v8::internal::CodeObjectRequired::kYes);
@@ -2503,7 +2503,7 @@ TEST(AssemblerX64vmovups) {
   CcTest::InitializeVM();
   if (!CpuFeatures::IsSupported(AVX)) return;
 
-  Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
+  auto* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   v8::internal::byte buffer[256];
   MacroAssembler masm(isolate, buffer, sizeof(buffer),

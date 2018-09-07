@@ -415,7 +415,7 @@ UNINITIALIZED_TEST(DeoptimizeBinaryOperationADDString) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   isolate->Enter();
   {
     LocalContext env(isolate);
@@ -486,7 +486,7 @@ static void CompileConstructorWithDeoptimizingValueOf() {
 
 static void TestDeoptimizeBinaryOpHelper(LocalContext* env,
                                          const char* binary_op) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>((*env)->GetIsolate());
+  auto* i_isolate = reinterpret_cast<i::Isolate*>((*env)->GetIsolate());
   EmbeddedVector<char, SMALL_STRING_BUFFER_SIZE> f_source_buffer;
   SNPrintF(f_source_buffer,
            "function f(x, y) { return x %s y; };",
@@ -524,7 +524,7 @@ UNINITIALIZED_TEST(DeoptimizeBinaryOperationADD) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   isolate->Enter();
   {
     LocalContext env(isolate);
@@ -555,7 +555,7 @@ UNINITIALIZED_TEST(DeoptimizeBinaryOperationSUB) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   isolate->Enter();
   {
     LocalContext env(isolate);
@@ -586,7 +586,7 @@ UNINITIALIZED_TEST(DeoptimizeBinaryOperationMUL) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   isolate->Enter();
   {
     LocalContext env(isolate);
@@ -617,7 +617,7 @@ UNINITIALIZED_TEST(DeoptimizeBinaryOperationDIV) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   isolate->Enter();
   {
     LocalContext env(isolate);
@@ -648,7 +648,7 @@ UNINITIALIZED_TEST(DeoptimizeBinaryOperationMOD) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   isolate->Enter();
   {
     LocalContext env(isolate);
@@ -679,7 +679,7 @@ UNINITIALIZED_TEST(DeoptimizeCompare) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   isolate->Enter();
   {
     LocalContext env(isolate);
@@ -744,7 +744,7 @@ UNINITIALIZED_TEST(DeoptimizeLoadICStoreIC) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   isolate->Enter();
   {
     LocalContext env(isolate);
@@ -845,7 +845,7 @@ UNINITIALIZED_TEST(DeoptimizeLoadICStoreICNested) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   isolate->Enter();
   {
     LocalContext env(isolate);

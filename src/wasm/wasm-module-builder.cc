@@ -146,16 +146,16 @@ void WasmFunctionBuilder::AddAsmWasmOffset(size_t call_position,
   DCHECK(asm_offsets_.size() == 0 || body_.size() > last_asm_byte_offset_);
 
   DCHECK_LE(body_.size(), kMaxUInt32);
-  uint32_t byte_offset = static_cast<uint32_t>(body_.size());
+  auto byte_offset = static_cast<uint32_t>(body_.size());
   asm_offsets_.write_u32v(byte_offset - last_asm_byte_offset_);
   last_asm_byte_offset_ = byte_offset;
 
   DCHECK_GE(std::numeric_limits<uint32_t>::max(), call_position);
-  uint32_t call_position_u32 = static_cast<uint32_t>(call_position);
+  auto call_position_u32 = static_cast<uint32_t>(call_position);
   asm_offsets_.write_i32v(call_position_u32 - last_asm_source_position_);
 
   DCHECK_GE(std::numeric_limits<uint32_t>::max(), to_number_position);
-  uint32_t to_number_position_u32 = static_cast<uint32_t>(to_number_position);
+  auto to_number_position_u32 = static_cast<uint32_t>(to_number_position);
   asm_offsets_.write_i32v(to_number_position_u32 - call_position_u32);
   last_asm_source_position_ = to_number_position_u32;
 }
@@ -164,7 +164,7 @@ void WasmFunctionBuilder::SetAsmFunctionStartPosition(
     size_t function_position) {
   DCHECK_EQ(0, asm_func_start_source_position_);
   DCHECK_GE(std::numeric_limits<uint32_t>::max(), function_position);
-  uint32_t function_position_u32 = static_cast<uint32_t>(function_position);
+  auto function_position_u32 = static_cast<uint32_t>(function_position);
   // Must be called before emitting any asm.js source position.
   DCHECK_EQ(0, asm_offsets_.size());
   asm_func_start_source_position_ = function_position_u32;
@@ -252,14 +252,14 @@ void WasmModuleBuilder::AddDataSegment(const byte* data, uint32_t size,
 uint32_t WasmModuleBuilder::AddSignature(FunctionSig* sig) {
   auto sig_entry = signature_map_.find(*sig);
   if (sig_entry != signature_map_.end()) return sig_entry->second;
-  uint32_t index = static_cast<uint32_t>(signatures_.size());
+  auto index = static_cast<uint32_t>(signatures_.size());
   signature_map_.emplace(*sig, index);
   signatures_.push_back(sig);
   return index;
 }
 
 uint32_t WasmModuleBuilder::AllocateIndirectFunctions(uint32_t count) {
-  uint32_t index = static_cast<uint32_t>(indirect_functions_.size());
+  auto index = static_cast<uint32_t>(indirect_functions_.size());
   DCHECK_GE(FLAG_wasm_max_table_size, index);
   if (count > FLAG_wasm_max_table_size - index) {
     return std::numeric_limits<uint32_t>::max();
@@ -539,7 +539,7 @@ void WasmModuleBuilder::WriteTo(ZoneBuffer& buffer) const {
     size_t functions_start = buffer.reserve_u32v();
     // Emit the function names.
     // Imports are always named.
-    uint32_t num_imports = static_cast<uint32_t>(function_imports_.size());
+    auto num_imports = static_cast<uint32_t>(function_imports_.size());
     buffer.write_size(num_imports + num_function_names);
     uint32_t function_index = 0;
     for (; function_index < num_imports; ++function_index) {

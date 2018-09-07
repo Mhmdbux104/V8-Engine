@@ -433,7 +433,7 @@ class ConcurrentMarkingVisitor final
     void VisitPointers(HeapObject* host, Object** start,
                        Object** end) override {
       for (Object** p = start; p < end; p++) {
-        Object* object = reinterpret_cast<Object*>(
+        auto* object = reinterpret_cast<Object*>(
             base::Relaxed_Load(reinterpret_cast<const base::AtomicWord*>(p)));
         slot_snapshot_->add(p, object);
       }
@@ -544,7 +544,7 @@ class ConcurrentMarking::Task : public CancelableTask {
         task_state_(task_state),
         task_id_(task_id) {}
 
-  virtual ~Task() {}
+  ~Task() override = default;
 
  private:
   // v8::internal::CancelableTask overrides.

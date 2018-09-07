@@ -27,7 +27,7 @@ void LocalArrayBufferTracker::Process(Callback callback) {
   JSArrayBuffer* old_buffer = nullptr;
   size_t freed_memory = 0;
   size_t moved_memory = 0;
-  for (TrackingData::iterator it = array_buffers_.begin();
+  for (auto it = array_buffers_.begin();
        it != array_buffers_.end(); ++it) {
     old_buffer = it->first;
     Page* old_page = Page::FromAddress(old_buffer->address());

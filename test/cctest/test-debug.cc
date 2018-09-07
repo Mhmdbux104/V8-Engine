@@ -190,7 +190,7 @@ int break_point_hit_count_deoptimize = 0;
 class DebugEventCounter : public v8::debug::DebugDelegate {
  public:
   void BreakProgramRequested(v8::Local<v8::Context>,
-                             const std::vector<v8::debug::BreakpointId>&) {
+                             const std::vector<v8::debug::BreakpointId>&) override {
     v8::internal::Debug* debug = CcTest::i_isolate()->debug();
     // When hitting a debug event listener there must be a break set.
     CHECK_NE(debug->break_id(), 0);
@@ -216,7 +216,7 @@ class DebugEventCounter : public v8::debug::DebugDelegate {
 class DebugEventBreakPointCollectGarbage : public v8::debug::DebugDelegate {
  public:
   void BreakProgramRequested(v8::Local<v8::Context>,
-                             const std::vector<v8::debug::BreakpointId>&) {
+                             const std::vector<v8::debug::BreakpointId>&) override {
     v8::internal::Debug* debug = CcTest::i_isolate()->debug();
     // When hitting a debug event listener there must be a break set.
     CHECK_NE(debug->break_id(), 0);
@@ -240,7 +240,7 @@ class DebugEventBreakPointCollectGarbage : public v8::debug::DebugDelegate {
 class DebugEventBreak : public v8::debug::DebugDelegate {
  public:
   void BreakProgramRequested(v8::Local<v8::Context>,
-                             const std::vector<v8::debug::BreakpointId>&) {
+                             const std::vector<v8::debug::BreakpointId>&) override {
     v8::internal::Debug* debug = CcTest::i_isolate()->debug();
     // When hitting a debug event listener there must be a break set.
     CHECK_NE(debug->break_id(), 0);
@@ -268,7 +268,7 @@ bool terminate_after_max_break_point_hit = false;
 class DebugEventBreakMax : public v8::debug::DebugDelegate {
  public:
   void BreakProgramRequested(v8::Local<v8::Context>,
-                             const std::vector<v8::debug::BreakpointId>&) {
+                             const std::vector<v8::debug::BreakpointId>&) override {
     v8::Isolate* v8_isolate = CcTest::isolate();
     v8::internal::Isolate* isolate = CcTest::i_isolate();
     v8::internal::Debug* debug = isolate->debug();
@@ -2666,7 +2666,7 @@ TEST(DebugStepFunctionCallApply) {
 TEST(PauseInScript) {
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(env->GetIsolate());
+  auto* isolate = reinterpret_cast<i::Isolate*>(env->GetIsolate());
 
   // Register a debug event listener which counts.
   DebugEventCounter event_counter;
@@ -2890,7 +2890,7 @@ TEST(DisableBreak) {
 
   {
     v8::debug::SetBreakOnNextFunctionCall(env->GetIsolate());
-    i::Isolate* isolate = reinterpret_cast<i::Isolate*>(env->GetIsolate());
+    auto* isolate = reinterpret_cast<i::Isolate*>(env->GetIsolate());
     v8::internal::DisableBreak disable_break(isolate->debug());
     f->Call(context, env->Global(), 0, nullptr).ToLocalChecked();
     CHECK_EQ(1, break_point_hit_count);
@@ -2916,7 +2916,7 @@ TEST(DisableDebuggerStatement) {
   CHECK_EQ(1, break_point_hit_count);
 
   // Check that we ignore debugger statement when breakpoints aren't active.
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(env->GetIsolate());
+  auto* isolate = reinterpret_cast<i::Isolate*>(env->GetIsolate());
   isolate->debug()->set_break_points_active(false);
   CompileRun("debugger;");
   CHECK_EQ(1, break_point_hit_count);
@@ -3014,9 +3014,9 @@ int event_listener_hit_count = 0;
 class EmptyExternalStringResource : public v8::String::ExternalStringResource {
  public:
   EmptyExternalStringResource() { empty_[0] = 0; }
-  virtual ~EmptyExternalStringResource() {}
-  virtual size_t length() const { return empty_.length(); }
-  virtual const uint16_t* data() const { return empty_.start(); }
+  ~EmptyExternalStringResource() override = default;
+  size_t length() const override { return empty_.length(); }
+  const uint16_t* data() const override { return empty_.start(); }
 
  private:
   ::v8::internal::EmbeddedVector<uint16_t, 1> empty_;
@@ -3692,7 +3692,7 @@ class TerminationThread : public v8::base::Thread {
   explicit TerminationThread(v8::Isolate* isolate)
       : Thread(Options("terminator")), isolate_(isolate) {}
 
-  virtual void Run() {
+  void Run() override {
     terminate_requested_semaphore.Wait();
     isolate_->TerminateExecution();
     terminate_fired_semaphore.Signal();
@@ -3774,7 +3774,7 @@ class NoInterruptsOnDebugEvent : public v8::debug::DebugDelegate {
 
  private:
   static void HandleInterrupt(v8::Isolate* isolate, void* data) {
-    NoInterruptsOnDebugEvent* d = static_cast<NoInterruptsOnDebugEvent*>(data);
+    auto* d = static_cast<NoInterruptsOnDebugEvent*>(data);
     CHECK_EQ(0, d->after_compile_handler_depth_);
   }
 
@@ -3792,7 +3792,7 @@ TEST(NoInterruptsInDebugListener) {
 TEST(BreakLocationIterator) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   v8::HandleScope scope(isolate);
 
   v8::Local<v8::Value> result = CompileRun(
@@ -3881,7 +3881,7 @@ UNINITIALIZED_TEST(DebugSetOutOfMemoryListener) {
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   create_params.constraints.set_max_old_space_size(10);
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   {
     v8::Isolate::Scope i_scope(isolate);
     v8::HandleScope scope(isolate);
@@ -4137,7 +4137,7 @@ UNINITIALIZED_TEST(LoadedAtStartupScripts) {
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   {
     v8::Isolate::Scope i_scope(isolate);
     v8::HandleScope scope(isolate);

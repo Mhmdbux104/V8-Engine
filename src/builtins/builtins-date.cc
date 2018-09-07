@@ -142,7 +142,7 @@ void ToDateString(double time_val, Vector<char> str, DateCache* date_cache,
     SNPrintF(str, "Invalid Date");
     return;
   }
-  int64_t time_ms = static_cast<int64_t>(time_val);
+  auto time_ms = static_cast<int64_t>(time_val);
   int64_t local_time_ms = date_cache->ToLocal(time_ms);
   int year, month, day, weekday, hour, min, sec, ms;
   date_cache->BreakDownTime(local_time_ms, &year, &month, &day, &weekday, &hour,
@@ -362,7 +362,7 @@ BUILTIN(DatePrototypeSetDate) {
                                      Object::ToNumber(isolate, value));
   double time_val = date->value()->Number();
   if (!std::isnan(time_val)) {
-    int64_t const time_ms = static_cast<int64_t>(time_val);
+    auto const time_ms = static_cast<int64_t>(time_val);
     int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
     int const days = isolate->date_cache()->DaysFromTime(local_time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(local_time_ms, days);
@@ -384,7 +384,7 @@ BUILTIN(DatePrototypeSetFullYear) {
   double y = year->Number(), m = 0.0, dt = 1.0;
   int time_within_day = 0;
   if (!std::isnan(date->value()->Number())) {
-    int64_t const time_ms = static_cast<int64_t>(date->value()->Number());
+    auto const time_ms = static_cast<int64_t>(date->value()->Number());
     int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
     int const days = isolate->date_cache()->DaysFromTime(local_time_ms);
     time_within_day = isolate->date_cache()->TimeInDay(local_time_ms, days);
@@ -420,7 +420,7 @@ BUILTIN(DatePrototypeSetHours) {
   double h = hour->Number();
   double time_val = date->value()->Number();
   if (!std::isnan(time_val)) {
-    int64_t const time_ms = static_cast<int64_t>(time_val);
+    auto const time_ms = static_cast<int64_t>(time_val);
     int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
     int day = isolate->date_cache()->DaysFromTime(local_time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(local_time_ms, day);
@@ -459,7 +459,7 @@ BUILTIN(DatePrototypeSetMilliseconds) {
                                      Object::ToNumber(isolate, ms));
   double time_val = date->value()->Number();
   if (!std::isnan(time_val)) {
-    int64_t const time_ms = static_cast<int64_t>(time_val);
+    auto const time_ms = static_cast<int64_t>(time_val);
     int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
     int day = isolate->date_cache()->DaysFromTime(local_time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(local_time_ms, day);
@@ -481,7 +481,7 @@ BUILTIN(DatePrototypeSetMinutes) {
                                      Object::ToNumber(isolate, min));
   double time_val = date->value()->Number();
   if (!std::isnan(time_val)) {
-    int64_t const time_ms = static_cast<int64_t>(time_val);
+    auto const time_ms = static_cast<int64_t>(time_val);
     int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
     int day = isolate->date_cache()->DaysFromTime(local_time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(local_time_ms, day);
@@ -516,7 +516,7 @@ BUILTIN(DatePrototypeSetMonth) {
                                      Object::ToNumber(isolate, month));
   double time_val = date->value()->Number();
   if (!std::isnan(time_val)) {
-    int64_t const time_ms = static_cast<int64_t>(time_val);
+    auto const time_ms = static_cast<int64_t>(time_val);
     int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
     int days = isolate->date_cache()->DaysFromTime(local_time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(local_time_ms, days);
@@ -545,7 +545,7 @@ BUILTIN(DatePrototypeSetSeconds) {
                                      Object::ToNumber(isolate, sec));
   double time_val = date->value()->Number();
   if (!std::isnan(time_val)) {
-    int64_t const time_ms = static_cast<int64_t>(time_val);
+    auto const time_ms = static_cast<int64_t>(time_val);
     int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
     int day = isolate->date_cache()->DaysFromTime(local_time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(local_time_ms, day);
@@ -582,7 +582,7 @@ BUILTIN(DatePrototypeSetUTCDate) {
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value,
                                      Object::ToNumber(isolate, value));
   if (std::isnan(date->value()->Number())) return date->value();
-  int64_t const time_ms = static_cast<int64_t>(date->value()->Number());
+  auto const time_ms = static_cast<int64_t>(date->value()->Number());
   int const days = isolate->date_cache()->DaysFromTime(time_ms);
   int const time_within_day = isolate->date_cache()->TimeInDay(time_ms, days);
   int year, month, day;
@@ -603,7 +603,7 @@ BUILTIN(DatePrototypeSetUTCFullYear) {
   double y = year->Number(), m = 0.0, dt = 1.0;
   int time_within_day = 0;
   if (!std::isnan(date->value()->Number())) {
-    int64_t const time_ms = static_cast<int64_t>(date->value()->Number());
+    auto const time_ms = static_cast<int64_t>(date->value()->Number());
     int const days = isolate->date_cache()->DaysFromTime(time_ms);
     time_within_day = isolate->date_cache()->TimeInDay(time_ms, days);
     int year, month, day;
@@ -638,7 +638,7 @@ BUILTIN(DatePrototypeSetUTCHours) {
   double h = hour->Number();
   double time_val = date->value()->Number();
   if (!std::isnan(time_val)) {
-    int64_t const time_ms = static_cast<int64_t>(time_val);
+    auto const time_ms = static_cast<int64_t>(time_val);
     int day = isolate->date_cache()->DaysFromTime(time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(time_ms, day);
     double m = (time_within_day / (60 * 1000)) % 60;
@@ -676,7 +676,7 @@ BUILTIN(DatePrototypeSetUTCMilliseconds) {
                                      Object::ToNumber(isolate, ms));
   double time_val = date->value()->Number();
   if (!std::isnan(time_val)) {
-    int64_t const time_ms = static_cast<int64_t>(time_val);
+    auto const time_ms = static_cast<int64_t>(time_val);
     int day = isolate->date_cache()->DaysFromTime(time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(time_ms, day);
     int h = time_within_day / (60 * 60 * 1000);
@@ -697,7 +697,7 @@ BUILTIN(DatePrototypeSetUTCMinutes) {
                                      Object::ToNumber(isolate, min));
   double time_val = date->value()->Number();
   if (!std::isnan(time_val)) {
-    int64_t const time_ms = static_cast<int64_t>(time_val);
+    auto const time_ms = static_cast<int64_t>(time_val);
     int day = isolate->date_cache()->DaysFromTime(time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(time_ms, day);
     int h = time_within_day / (60 * 60 * 1000);
@@ -731,7 +731,7 @@ BUILTIN(DatePrototypeSetUTCMonth) {
                                      Object::ToNumber(isolate, month));
   double time_val = date->value()->Number();
   if (!std::isnan(time_val)) {
-    int64_t const time_ms = static_cast<int64_t>(time_val);
+    auto const time_ms = static_cast<int64_t>(time_val);
     int days = isolate->date_cache()->DaysFromTime(time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(time_ms, days);
     int year, unused, day;
@@ -759,7 +759,7 @@ BUILTIN(DatePrototypeSetUTCSeconds) {
                                      Object::ToNumber(isolate, sec));
   double time_val = date->value()->Number();
   if (!std::isnan(time_val)) {
-    int64_t const time_ms = static_cast<int64_t>(time_val);
+    auto const time_ms = static_cast<int64_t>(time_val);
     int day = isolate->date_cache()->DaysFromTime(time_ms);
     int time_within_day = isolate->date_cache()->TimeInDay(time_ms, day);
     int h = time_within_day / (60 * 60 * 1000);
@@ -797,7 +797,7 @@ BUILTIN(DatePrototypeToISOString) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewRangeError(MessageTemplate::kInvalidTimeValue));
   }
-  int64_t const time_ms = static_cast<int64_t>(time_val);
+  auto const time_ms = static_cast<int64_t>(time_val);
   int year, month, day, weekday, hour, min, sec, ms;
   isolate->date_cache()->BreakDownTime(time_ms, &year, &month, &day, &weekday,
                                        &hour, &min, &sec, &ms);
@@ -846,7 +846,7 @@ BUILTIN(DatePrototypeToUTCString) {
     return *isolate->factory()->NewStringFromAsciiChecked("Invalid Date");
   }
   char buffer[128];
-  int64_t time_ms = static_cast<int64_t>(time_val);
+  auto time_ms = static_cast<int64_t>(time_val);
   int year, month, day, weekday, hour, min, sec, ms;
   isolate->date_cache()->BreakDownTime(time_ms, &year, &month, &day, &weekday,
                                        &hour, &min, &sec, &ms);
@@ -862,7 +862,7 @@ BUILTIN(DatePrototypeGetYear) {
   CHECK_RECEIVER(JSDate, date, "Date.prototype.getYear");
   double time_val = date->value()->Number();
   if (std::isnan(time_val)) return date->value();
-  int64_t time_ms = static_cast<int64_t>(time_val);
+  auto time_ms = static_cast<int64_t>(time_val);
   int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
   int days = isolate->date_cache()->DaysFromTime(local_time_ms);
   int year, month, day;
@@ -883,7 +883,7 @@ BUILTIN(DatePrototypeSetYear) {
   }
   int time_within_day = 0;
   if (!std::isnan(date->value()->Number())) {
-    int64_t const time_ms = static_cast<int64_t>(date->value()->Number());
+    auto const time_ms = static_cast<int64_t>(date->value()->Number());
     int64_t local_time_ms = isolate->date_cache()->ToLocal(time_ms);
     int const days = isolate->date_cache()->DaysFromTime(local_time_ms);
     time_within_day = isolate->date_cache()->TimeInDay(local_time_ms, days);

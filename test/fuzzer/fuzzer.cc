@@ -32,7 +32,7 @@ int main(int argc, char* argv[]) {
   size_t size = ftell(input);
   fseek(input, 0, SEEK_SET);
 
-  uint8_t* data = reinterpret_cast<uint8_t*>(malloc(size));
+  auto* data = reinterpret_cast<uint8_t*>(malloc(size));
   if (!data) {
     fclose(input);
     fprintf(stderr, "Failed to allocate %zu bytes\n", size);

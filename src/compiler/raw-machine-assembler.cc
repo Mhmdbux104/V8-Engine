@@ -120,7 +120,7 @@ void RawMachineAssembler::Switch(Node* index, RawMachineLabel* default_label,
   DCHECK_NE(schedule()->end(), current_block_);
   size_t succ_count = case_count + 1;
   Node* switch_node = AddNode(common()->Switch(succ_count), index);
-  BasicBlock** succ_blocks = zone()->NewArray<BasicBlock*>(succ_count);
+  auto** succ_blocks = zone()->NewArray<BasicBlock*>(succ_count);
   for (size_t index = 0; index < case_count; ++index) {
     int32_t case_value = case_values[index];
     BasicBlock* case_block = schedule()->NewBasicBlock();

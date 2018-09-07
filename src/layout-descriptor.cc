@@ -108,7 +108,7 @@ Handle<LayoutDescriptor> LayoutDescriptor::EnsureCapacity(
     return new_layout_descriptor;
   } else {
     // Fast layout.
-    uint32_t value = static_cast<uint32_t>(Smi::ToInt(*layout_descriptor));
+    auto value = static_cast<uint32_t>(Smi::ToInt(*layout_descriptor));
     new_layout_descriptor->set_layout_word(0, value);
     return new_layout_descriptor;
   }

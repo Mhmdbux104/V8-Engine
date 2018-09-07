@@ -292,7 +292,7 @@ std::ostream& operator<<(std::ostream& os, const Flag& flag) {  // NOLINT
 
 // static
 std::vector<const char*>* FlagList::argv() {
-  std::vector<const char*>* args = new std::vector<const char*>(8);
+  auto* args = new std::vector<const char*>(8);
   Flag* args_flag = nullptr;
   for (size_t i = 0; i < num_flags; ++i) {
     Flag* f = &flags[i];
@@ -404,9 +404,9 @@ bool TryParseUnsigned(Flag* flag, const char* arg, const char* value,
   // We do not use strtoul because it accepts negative numbers.
   // Rejects values >= 2**63 when T is 64 bits wide but that
   // seems like an acceptable trade-off.
-  uint64_t max = static_cast<uint64_t>(std::numeric_limits<T>::max());
+  auto max = static_cast<uint64_t>(std::numeric_limits<T>::max());
   errno = 0;
-  int64_t val = static_cast<int64_t>(strtoll(value, endp, 10));
+  auto val = static_cast<int64_t>(strtoll(value, endp, 10));
   if (val < 0 || static_cast<uint64_t>(val) > max || errno != 0) {
     PrintF(stderr,
            "Error: Value for flag %s of type %s is out of bounds "

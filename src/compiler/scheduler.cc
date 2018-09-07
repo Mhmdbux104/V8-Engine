@@ -48,7 +48,7 @@ Schedule* Scheduler::ComputeSchedule(Zone* zone, Graph* graph, Flags flags) {
   float node_hint_multiplier = (flags & Scheduler::kSplitNodes) ? 1.1 : 1;
   size_t node_count_hint = node_hint_multiplier * graph->NodeCount();
 
-  Schedule* schedule =
+  auto* schedule =
       new (schedule_zone) Schedule(schedule_zone, node_count_hint);
   Scheduler scheduler(zone, graph, schedule, flags, node_count_hint);
 
@@ -267,7 +267,7 @@ class CFGBuilder : public ZoneObject {
       }
     }
 
-    for (NodeVector::iterator i = control_.begin(); i != control_.end(); ++i) {
+    for (auto i = control_.begin(); i != control_.end(); ++i) {
       ConnectBlocks(*i);  // Connect block to its predecessor/successors.
     }
   }
@@ -303,7 +303,7 @@ class CFGBuilder : public ZoneObject {
     }
     DCHECK(component_entry_);
 
-    for (NodeVector::iterator i = control_.begin(); i != control_.end(); ++i) {
+    for (auto i = control_.begin(); i != control_.end(); ++i) {
       ConnectBlocks(*i);  // Connect block to its predecessor/successors.
     }
   }
@@ -499,7 +499,7 @@ class CFGBuilder : public ZoneObject {
 
   void ConnectSwitch(Node* sw) {
     size_t const successor_count = sw->op()->ControlOutputCount();
-    BasicBlock** successor_blocks =
+    auto** successor_blocks =
         zone_->NewArray<BasicBlock*>(successor_count);
     CollectSuccessorBlocks(sw, successor_blocks, successor_count);
 

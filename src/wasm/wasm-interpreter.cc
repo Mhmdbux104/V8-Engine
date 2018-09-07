@@ -455,7 +455,7 @@ int_type ExecuteConvert(float_type a, TrapReason* trap) {
 template <typename int_type, typename float_type>
 int_type ExecuteConvertSaturate(float_type a) {
   TrapReason base_trap = kTrapCount;
-  int32_t val = ExecuteConvert<int_type>(a, &base_trap);
+  auto val = ExecuteConvert<int_type>(a, &base_trap);
   if (base_trap == kTrapCount) {
     return val;
   }
@@ -468,7 +468,7 @@ int_type ExecuteConvertSaturate(float_type a) {
 template <typename dst_type, typename src_type, void (*fn)(Address)>
 inline dst_type CallExternalIntToFloatFunction(src_type input) {
   uint8_t data[std::max(sizeof(dst_type), sizeof(src_type))];
-  Address data_addr = reinterpret_cast<Address>(data);
+  auto data_addr = reinterpret_cast<Address>(data);
   WriteUnalignedValue<src_type>(data_addr, input);
   fn(data_addr);
   return ReadUnalignedValue<dst_type>(data_addr);
@@ -478,7 +478,7 @@ template <typename dst_type, typename src_type, int32_t (*fn)(Address)>
 inline dst_type CallExternalFloatToIntFunction(src_type input,
                                                TrapReason* trap) {
   uint8_t data[std::max(sizeof(dst_type), sizeof(src_type))];
-  Address data_addr = reinterpret_cast<Address>(data);
+  auto data_addr = reinterpret_cast<Address>(data);
   WriteUnalignedValue<src_type>(data_addr, input);
   if (!fn(data_addr)) *trap = kTrapFloatUnrepresentable;
   return ReadUnalignedValue<dst_type>(data_addr);
@@ -701,10 +701,10 @@ class SideTable : public ZoneObject {
       void Finish(ControlTransferMap* map, const byte* start) {
         DCHECK_NOT_NULL(target);
         for (auto ref : refs) {
-          size_t offset = static_cast<size_t>(ref.from_pc - start);
+          auto offset = static_cast<size_t>(ref.from_pc - start);
           auto pcdiff = static_cast<pcdiff_t>(target - ref.from_pc);
           DCHECK_GE(ref.stack_height, target_stack_height);
-          spdiff_t spdiff =
+          auto spdiff =
               static_cast<spdiff_t>(ref.stack_height - target_stack_height);
           TRACE("control transfer @%zu: Δpc %d, stack %u->%u = -%u\n", offset,
                 pcdiff, ref.stack_height, target_stack_height, spdiff);
@@ -750,7 +750,7 @@ class SideTable : public ZoneObject {
     // bytecodes are within the true or false block of an else.
     ZoneVector<Control> control_stack(&control_transfer_zone);
     uint32_t stack_height = 0;
-    uint32_t func_arity =
+    auto func_arity =
         static_cast<uint32_t>(code->function->sig->return_count());
     CLabel* func_label =
         CLabel::New(&control_transfer_zone, stack_height, func_arity);
@@ -1171,7 +1171,7 @@ class ThreadImpl {
     // If you use activations, use them consistently:
     DCHECK_IMPLIES(activations_.empty(), frames_.empty());
     DCHECK_IMPLIES(activations_.empty(), StackHeight() == 0);
-    uint32_t activation_id = static_cast<uint32_t>(activations_.size());
+    auto activation_id = static_cast<uint32_t>(activations_.size());
     activations_.emplace_back(static_cast<uint32_t>(frames_.size()),
                               StackHeight());
     state_ = WasmInterpreter::STOPPED;
@@ -2088,7 +2088,7 @@ class ThreadImpl {
       const char* skip = "        ";
       int len = 1;
       byte orig = code->start[pc];
-      WasmOpcode opcode = static_cast<WasmOpcode>(orig);
+      auto opcode = static_cast<WasmOpcode>(orig);
       if (WasmOpcodes::IsPrefixOpcode(opcode)) {
         opcode = static_cast<WasmOpcode>(opcode << 8 | code->start[pc + 1]);
       }
@@ -2782,7 +2782,7 @@ class ThreadImpl {
     if (sig->return_count() > 0) {
       // TODO(wasm): Handle multiple returns.
       DCHECK_EQ(1, sig->return_count());
-      Address address = reinterpret_cast<Address>(arg_buffer.data());
+      auto address = reinterpret_cast<Address>(arg_buffer.data());
       switch (sig->GetReturn()) {
         case kWasmI32:
           Push(WasmValue(ReadUnalignedValue<uint32_t>(address)));
@@ -3107,7 +3107,7 @@ void WasmInterpreter::Pause() { internals_->threads_[0].Pause(); }
 bool WasmInterpreter::SetBreakpoint(const WasmFunction* function, pc_t pc,
                                     bool enabled) {
   InterpreterCode* code = internals_->codemap_.GetCode(function);
-  size_t size = static_cast<size_t>(code->end - code->start);
+  auto size = static_cast<size_t>(code->end - code->start);
   // Check bounds for {pc}.
   if (pc < code->locals.encoded_size || pc >= size) return false;
   // Make a copy of the code before enabling a breakpoint.
@@ -3127,7 +3127,7 @@ bool WasmInterpreter::SetBreakpoint(const WasmFunction* function, pc_t pc,
 
 bool WasmInterpreter::GetBreakpoint(const WasmFunction* function, pc_t pc) {
   InterpreterCode* code = internals_->codemap_.GetCode(function);
-  size_t size = static_cast<size_t>(code->end - code->start);
+  auto size = static_cast<size_t>(code->end - code->start);
   // Check bounds for {pc}.
   if (pc < code->locals.encoded_size || pc >= size) return false;
   // Check if a breakpoint is present at that place in the code.

@@ -158,15 +158,15 @@ TEST(TypedSlotSet, Iterate) {
   uint32_t j = 0;
   for (uint32_t i = 0; i < TypedSlotSet::kMaxOffset;
        i += kDelta, j += kHostDelta) {
-    SlotType type = static_cast<SlotType>(i % CLEARED_SLOT);
+    auto type = static_cast<SlotType>(i % CLEARED_SLOT);
     set.Insert(type, j, i);
     ++added;
   }
   int iterated = 0;
   set.Iterate(
       [&iterated](SlotType type, Address host_addr, Address addr) {
-        uint32_t i = static_cast<uint32_t>(addr);
-        uint32_t j = static_cast<uint32_t>(host_addr);
+        auto i = static_cast<uint32_t>(addr);
+        auto j = static_cast<uint32_t>(host_addr);
         EXPECT_EQ(i % CLEARED_SLOT, static_cast<uint32_t>(type));
         EXPECT_EQ(0u, i % kDelta);
         EXPECT_EQ(0u, j % kHostDelta);
@@ -178,7 +178,7 @@ TEST(TypedSlotSet, Iterate) {
   iterated = 0;
   set.Iterate(
       [&iterated](SlotType type, Address host_addr, Address addr) {
-        uint32_t i = static_cast<uint32_t>(addr);
+        auto i = static_cast<uint32_t>(addr);
         EXPECT_EQ(0u, i % 2);
         ++iterated;
         return KEEP_SLOT;
@@ -192,7 +192,7 @@ TEST(TypedSlotSet, RemoveInvalidSlots) {
   const int kHostDelta = 100;
   uint32_t entries = 10;
   for (uint32_t i = 0; i < entries; i++) {
-    SlotType type = static_cast<SlotType>(i % CLEARED_SLOT);
+    auto type = static_cast<SlotType>(i % CLEARED_SLOT);
     set.Insert(type, i * kHostDelta, i * kHostDelta);
   }
 
@@ -203,7 +203,7 @@ TEST(TypedSlotSet, RemoveInvalidSlots) {
   }
 
   set.RemoveInvaldSlots(invalid_ranges);
-  for (std::map<uint32_t, uint32_t>::iterator it = invalid_ranges.begin();
+  for (auto it = invalid_ranges.begin();
        it != invalid_ranges.end(); ++it) {
     uint32_t start = it->first;
     uint32_t end = it->second;

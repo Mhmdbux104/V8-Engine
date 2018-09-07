@@ -2417,7 +2417,7 @@ extern void _v8_internal_Print_Object(void* object) {
 }
 
 extern void _v8_internal_Print_Code(void* object) {
-  i::Address address = reinterpret_cast<i::Address>(object);
+  auto address = reinterpret_cast<i::Address>(object);
   i::Isolate* isolate = i::Isolate::Current();
 
   i::wasm::WasmCode* wasm_code =
@@ -2452,7 +2452,7 @@ extern void _v8_internal_Print_Code(void* object) {
 }
 
 extern void _v8_internal_Print_LayoutDescriptor(void* object) {
-  i::Object* o = reinterpret_cast<i::Object*>(object);
+  auto* o = reinterpret_cast<i::Object*>(object);
   if (!o->IsLayoutDescriptor()) {
     printf("Please provide a layout descriptor\n");
   } else {
@@ -2466,7 +2466,7 @@ extern void _v8_internal_Print_StackTrace() {
 }
 
 extern void _v8_internal_Print_TransitionTree(void* object) {
-  i::Object* o = reinterpret_cast<i::Object*>(object);
+  auto* o = reinterpret_cast<i::Object*>(object);
   if (!o->IsMap()) {
     printf("Please provide a valid Map\n");
   } else {

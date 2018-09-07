@@ -58,7 +58,7 @@ TEST(Object, InstanceTypeList) {
 TEST(Object, InstanceTypeListOrder) {
   int current = 0;
   int last = -1;
-  InstanceType current_type = static_cast<InstanceType>(current);
+  auto current_type = static_cast<InstanceType>(current);
   EXPECT_EQ(current_type, InstanceType::FIRST_TYPE);
   EXPECT_EQ(current_type, InstanceType::INTERNALIZED_STRING_TYPE);
 #define TEST_INSTANCE_TYPE(type)                                           \
@@ -80,7 +80,7 @@ TEST(Object, StructListOrder) {
   int current = static_cast<int>(InstanceType::ACCESS_CHECK_INFO_TYPE);
   int last = current - 1;
   ASSERT_LT(0, last);
-  InstanceType current_type = static_cast<InstanceType>(current);
+  auto current_type = static_cast<InstanceType>(current);
 #define TEST_STRUCT(type, class, name)                 \
   current_type = InstanceType::type##_TYPE;            \
   current = static_cast<int>(current_type);            \

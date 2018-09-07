@@ -400,7 +400,7 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorAdoptText) {
       V8BreakIterator::UnpackBreakIterator(break_iterator_holder);
   CHECK_NOT_NULL(break_iterator);
 
-  icu::UnicodeString* u_text = reinterpret_cast<icu::UnicodeString*>(
+  auto* u_text = reinterpret_cast<icu::UnicodeString*>(
       break_iterator_holder->GetEmbedderField(1));
   delete u_text;
 
@@ -472,7 +472,7 @@ RUNTIME_FUNCTION(Runtime_BreakIteratorBreakType) {
   CHECK_NOT_NULL(break_iterator);
 
   // TODO(cira): Remove cast once ICU fixes base BreakIterator class.
-  icu::RuleBasedBreakIterator* rule_based_iterator =
+  auto* rule_based_iterator =
       static_cast<icu::RuleBasedBreakIterator*>(break_iterator);
   int32_t status = rule_based_iterator->getRuleStatus();
   // Keep return values in sync with JavaScript BreakType enum.

@@ -46,7 +46,7 @@ static Isolate* GetIsolateFrom(LocalContext* context) {
 
 static int NumberOfWeakCalls = 0;
 static void WeakPointerCallback(const v8::WeakCallbackInfo<void>& data) {
-  std::pair<v8::Persistent<v8::Value>*, int>* p =
+  auto* p =
       reinterpret_cast<std::pair<v8::Persistent<v8::Value>*, int>*>(
           data.GetParameter());
   CHECK_EQ(1234, p->second);

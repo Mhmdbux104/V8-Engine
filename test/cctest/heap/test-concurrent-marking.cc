@@ -40,7 +40,7 @@ TEST(ConcurrentMarking) {
 
   ConcurrentMarking::MarkingWorklist shared, bailout, on_hold;
   WeakObjects weak_objects;
-  ConcurrentMarking* concurrent_marking =
+  auto* concurrent_marking =
       new ConcurrentMarking(heap, &shared, &bailout, &on_hold, &weak_objects);
   PublishSegment(&shared, ReadOnlyRoots(heap).undefined_value());
   concurrent_marking->ScheduleTasks();
@@ -62,7 +62,7 @@ TEST(ConcurrentMarkingReschedule) {
 
   ConcurrentMarking::MarkingWorklist shared, bailout, on_hold;
   WeakObjects weak_objects;
-  ConcurrentMarking* concurrent_marking =
+  auto* concurrent_marking =
       new ConcurrentMarking(heap, &shared, &bailout, &on_hold, &weak_objects);
   PublishSegment(&shared, ReadOnlyRoots(heap).undefined_value());
   concurrent_marking->ScheduleTasks();
@@ -88,7 +88,7 @@ TEST(ConcurrentMarkingPreemptAndReschedule) {
 
   ConcurrentMarking::MarkingWorklist shared, bailout, on_hold;
   WeakObjects weak_objects;
-  ConcurrentMarking* concurrent_marking =
+  auto* concurrent_marking =
       new ConcurrentMarking(heap, &shared, &bailout, &on_hold, &weak_objects);
   for (int i = 0; i < 5000; i++)
     PublishSegment(&shared, ReadOnlyRoots(heap).undefined_value());
@@ -125,7 +125,7 @@ UNINITIALIZED_TEST(ConcurrentMarkingStoppedOnTeardown) {
   v8::Isolate* isolate = v8::Isolate::New(create_params);
 
   {
-    Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+    auto* i_isolate = reinterpret_cast<Isolate*>(isolate);
     Factory* factory = i_isolate->factory();
 
     v8::Isolate::Scope isolate_scope(isolate);

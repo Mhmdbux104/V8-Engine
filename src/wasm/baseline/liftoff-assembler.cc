@@ -450,7 +450,7 @@ void LiftoffAssembler::PrepareCall(FunctionSig* sig,
                                    compiler::CallDescriptor* call_descriptor,
                                    Register* target,
                                    LiftoffRegister* target_instance) {
-  uint32_t num_params = static_cast<uint32_t>(sig->parameter_count());
+  auto num_params = static_cast<uint32_t>(sig->parameter_count());
   // Input 0 is the call target.
   constexpr size_t kInputShift = 1;
 
@@ -484,7 +484,7 @@ void LiftoffAssembler::PrepareCall(FunctionSig* sig,
   // Process parameters backwards, such that pushes of caller frame slots are
   // in the correct order.
   uint32_t param_base = cache_state_.stack_height() - num_params;
-  uint32_t call_desc_input_idx =
+  auto call_desc_input_idx =
       static_cast<uint32_t>(call_descriptor->InputCount());
   for (uint32_t i = num_params; i > 0; --i) {
     const uint32_t param = i - 1;

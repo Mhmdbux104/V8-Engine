@@ -22,8 +22,8 @@ class RegisterTransferWriter final
     : public NON_EXPORTED_BASE(BytecodeRegisterOptimizer::BytecodeWriter),
       public NON_EXPORTED_BASE(ZoneObject) {
  public:
-  RegisterTransferWriter(BytecodeArrayBuilder* builder) : builder_(builder) {}
-  ~RegisterTransferWriter() override {}
+  explicit RegisterTransferWriter(BytecodeArrayBuilder* builder) : builder_(builder) {}
+  ~RegisterTransferWriter() override = default;
 
   void EmitLdar(Register input) override { builder_->OutputLdarRaw(input); }
 
@@ -152,20 +152,20 @@ void BytecodeArrayBuilder::WriteSwitch(BytecodeNode* node,
 }
 
 void BytecodeArrayBuilder::OutputLdarRaw(Register reg) {
-  uint32_t operand = static_cast<uint32_t>(reg.ToOperand());
+  auto operand = static_cast<uint32_t>(reg.ToOperand());
   BytecodeNode node(BytecodeNode::Ldar(BytecodeSourceInfo(), operand));
   Write(&node);
 }
 
 void BytecodeArrayBuilder::OutputStarRaw(Register reg) {
-  uint32_t operand = static_cast<uint32_t>(reg.ToOperand());
+  auto operand = static_cast<uint32_t>(reg.ToOperand());
   BytecodeNode node(BytecodeNode::Star(BytecodeSourceInfo(), operand));
   Write(&node);
 }
 
 void BytecodeArrayBuilder::OutputMovRaw(Register src, Register dest) {
-  uint32_t operand0 = static_cast<uint32_t>(src.ToOperand());
-  uint32_t operand1 = static_cast<uint32_t>(dest.ToOperand());
+  auto operand0 = static_cast<uint32_t>(src.ToOperand());
+  auto operand1 = static_cast<uint32_t>(dest.ToOperand());
   BytecodeNode node(
       BytecodeNode::Mov(BytecodeSourceInfo(), operand0, operand1));
   Write(&node);

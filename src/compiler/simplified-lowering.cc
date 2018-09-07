@@ -617,7 +617,7 @@ class RepresentationSelector {
     TRACE("--{Simplified lowering phase}--\n");
     phase_ = LOWER;
     // Process nodes from the collected {nodes_} vector.
-    for (NodeVector::iterator i = nodes_.begin(); i != nodes_.end(); ++i) {
+    for (auto i = nodes_.begin(); i != nodes_.end(); ++i) {
       Node* node = *i;
       NodeInfo* info = GetInfo(node);
       TRACE(" visit #%d: %s\n", node->id(), node->op()->mnemonic());
@@ -630,14 +630,14 @@ class RepresentationSelector {
     }
 
     // Perform the final replacements.
-    for (NodeVector::iterator i = replacements_.begin();
+    for (auto i = replacements_.begin();
          i != replacements_.end(); ++i) {
       Node* node = *i;
       Node* replacement = *(++i);
       node->ReplaceUses(replacement);
       node->Kill();
       // We also need to replace the node in the rest of the vector.
-      for (NodeVector::iterator j = i + 1; j != replacements_.end(); ++j) {
+      for (auto j = i + 1; j != replacements_.end(); ++j) {
         ++j;
         if (*j == node) *j = replacement;
       }
@@ -1093,7 +1093,7 @@ class RepresentationSelector {
       }
     } else if (lower()) {
       Zone* zone = jsgraph_->zone();
-      ZoneVector<MachineType>* types =
+      auto* types =
           new (zone->New(sizeof(ZoneVector<MachineType>)))
               ZoneVector<MachineType>(node->InputCount(), zone);
       for (int i = 0; i < node->InputCount(); i++) {
@@ -1126,7 +1126,7 @@ class RepresentationSelector {
       if (accumulator == jsgraph_->OptimizedOutConstant()) {
         node->ReplaceInput(2, jsgraph_->SingleDeadTypedStateValues());
       } else {
-        ZoneVector<MachineType>* types =
+        auto* types =
             new (zone->New(sizeof(ZoneVector<MachineType>)))
                 ZoneVector<MachineType>(1, zone);
         (*types)[0] = DeoptMachineTypeOf(GetInfo(accumulator)->representation(),
@@ -1152,7 +1152,7 @@ class RepresentationSelector {
       }
     } else if (lower()) {
       Zone* zone = jsgraph_->zone();
-      ZoneVector<MachineType>* types =
+      auto* types =
           new (zone->New(sizeof(ZoneVector<MachineType>)))
               ZoneVector<MachineType>(node->InputCount(), zone);
       for (int i = 0; i < node->InputCount(); i++) {
@@ -1512,7 +1512,7 @@ class RepresentationSelector {
         if (DoubleToSmiInteger(value, &value_as_int)) {
           VisitLeaf(node, MachineRepresentation::kTaggedSigned);
           if (lower()) {
-            intptr_t smi = bit_cast<intptr_t>(Smi::FromInt(value_as_int));
+            auto smi = bit_cast<intptr_t>(Smi::FromInt(value_as_int));
             DeferReplacement(node, lowering->jsgraph()->IntPtrConstant(smi));
           }
           return;

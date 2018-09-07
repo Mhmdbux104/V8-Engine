@@ -330,7 +330,7 @@ static ScriptOrigin GetScriptOriginForScript(i::Isolate* isolate,
   i::Handle<i::Object> source_map_url(script->source_mapping_url(), isolate);
   i::Handle<i::FixedArray> host_defined_options(script->host_defined_options(),
                                                 isolate);
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   ScriptOriginOptions options(script->origin_options());
   v8::ScriptOrigin origin(
       Utils::ToLocal(scriptName),
@@ -589,9 +589,9 @@ struct SnapshotCreatorData {
 SnapshotCreator::SnapshotCreator(Isolate* isolate,
                                  const intptr_t* external_references,
                                  StartupData* existing_snapshot) {
-  SnapshotCreatorData* data = new SnapshotCreatorData(isolate);
+  auto* data = new SnapshotCreatorData(isolate);
   data->isolate_ = isolate;
-  i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
   internal_isolate->set_array_buffer_allocator(&data->allocator_);
   internal_isolate->set_api_external_references(external_references);
   internal_isolate->enable_serializer();
@@ -659,7 +659,7 @@ size_t SnapshotCreator::AddData(i::Object* object) {
   DCHECK_NOT_NULL(object);
   SnapshotCreatorData* data = SnapshotCreatorData::cast(data_);
   DCHECK(!data->created_);
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(data->isolate_);
+  auto* isolate = reinterpret_cast<i::Isolate*>(data->isolate_);
   i::HandleScope scope(isolate);
   i::Handle<i::Object> obj(object, isolate);
   i::Handle<i::ArrayList> list;
@@ -669,7 +669,7 @@ size_t SnapshotCreator::AddData(i::Object* object) {
     list = i::Handle<i::ArrayList>(
         i::ArrayList::cast(isolate->heap()->serialized_objects()), isolate);
   }
-  size_t index = static_cast<size_t>(list->Length());
+  auto index = static_cast<size_t>(list->Length());
   list = i::ArrayList::Add(isolate, list, obj);
   isolate->heap()->SetSerializedObjects(*list);
   return index;
@@ -689,7 +689,7 @@ size_t SnapshotCreator::AddData(Local<Context> context, i::Object* object) {
     list = i::Handle<i::ArrayList>(
         i::ArrayList::cast(ctx->serialized_objects()), isolate);
   }
-  size_t index = static_cast<size_t>(list->Length());
+  auto index = static_cast<size_t>(list->Length());
   list = i::ArrayList::Add(isolate, list, obj);
   ctx->set_serialized_objects(*list);
   return index;
@@ -725,7 +725,7 @@ void ConvertSerializedObjectsToFixedArray(i::Isolate* isolate) {
 StartupData SnapshotCreator::CreateBlob(
     SnapshotCreator::FunctionCodeHandling function_code_handling) {
   SnapshotCreatorData* data = SnapshotCreatorData::cast(data_);
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(data->isolate_);
+  auto* isolate = reinterpret_cast<i::Isolate*>(data->isolate_);
   DCHECK(!data->created_);
   DCHECK(!data->default_context_.IsEmpty());
 
@@ -996,12 +996,12 @@ void RegisteredExtension::UnregisterAll() {
 namespace {
 class ExtensionResource : public String::ExternalOneByteStringResource {
  public:
-  ExtensionResource() : data_(0), length_(0) {}
+  ExtensionResource() : data_(nullptr), length_(0) {}
   ExtensionResource(const char* data, size_t length)
       : data_(data), length_(length) {}
-  const char* data() const { return data_; }
-  size_t length() const { return length_; }
-  virtual void Dispose() {}
+  const char* data() const override { return data_; }
+  size_t length() const override { return length_; }
+  void Dispose() override {}
 
  private:
   const char* data_;
@@ -1010,7 +1010,7 @@ class ExtensionResource : public String::ExternalOneByteStringResource {
 }  // anonymous namespace
 
 void RegisterExtension(Extension* that) {
-  RegisteredExtension* extension = new RegisteredExtension(that);
+  auto* extension = new RegisteredExtension(that);
   RegisteredExtension::Register(extension);
 }
 
@@ -1067,7 +1067,7 @@ void SetResourceConstraints(i::Isolate* isolate,
   isolate->allocator()->ConfigureSegmentPool(max_pool_size);
 
   if (constraints.stack_limit() != nullptr) {
-    uintptr_t limit = reinterpret_cast<uintptr_t>(constraints.stack_limit());
+    auto limit = reinterpret_cast<uintptr_t>(constraints.stack_limit());
     isolate->stack_guard()->SetStackLimit(limit);
   }
 }
@@ -1136,7 +1136,7 @@ void V8::DisposeGlobal(i::Object** location) {
 }
 
 Value* V8::Eternalize(Isolate* v8_isolate, Value* value) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   i::Object* object = *Utils::OpenHandle(value);
   int index = -1;
   isolate->eternal_handles()->Create(isolate, object, &index);
@@ -1170,7 +1170,7 @@ HandleScope::HandleScope(Isolate* isolate) {
 
 
 void HandleScope::Initialize(Isolate* isolate) {
-  i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
   // We do not want to check the correct usage of the Locker class all over the
   // place, so we do it only here: Without a HandleScope, an embedder can do
   // almost nothing, so it is enough to check in this central place.
@@ -1217,7 +1217,7 @@ i::Object** HandleScope::CreateHandle(
 
 
 EscapableHandleScope::EscapableHandleScope(Isolate* v8_isolate) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   escape_slot_ =
       CreateHandle(isolate, i::ReadOnlyRoots(isolate).the_hole_value());
   Initialize(v8_isolate);
@@ -1314,7 +1314,7 @@ static void* DecodeSmiToAligned(i::Object* value, const char* location) {
 
 
 static i::Smi* EncodeAlignedAsSmi(void* value, const char* location) {
-  i::Smi* smi = reinterpret_cast<i::Smi*>(value);
+  auto* smi = reinterpret_cast<i::Smi*>(value);
   Utils::ApiCheck(smi->IsSmi(), location, "Pointer is not aligned");
   return smi;
 }
@@ -1511,7 +1511,7 @@ static Local<FunctionTemplate> FunctionTemplateNew(
     next_serial_number = isolate->heap()->GetNextTemplateSerialNumber();
   }
   obj->set_serial_number(i::Smi::FromInt(next_serial_number));
-  if (callback != 0) {
+  if (callback != nullptr) {
     Utils::ToLocal(obj)->SetCallHandler(callback, data, side_effect_type);
   }
   obj->set_length(length);
@@ -1532,7 +1532,7 @@ Local<FunctionTemplate> FunctionTemplate::New(
     Isolate* isolate, FunctionCallback callback, v8::Local<Value> data,
     v8::Local<Signature> signature, int length, ConstructorBehavior behavior,
     SideEffectType side_effect_type) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   // Changes to the environment cannot be captured in the snapshot. Expect no
   // function templates when the isolate is created for serialization.
   LOG_API(i_isolate, FunctionTemplate, New);
@@ -1545,7 +1545,7 @@ Local<FunctionTemplate> FunctionTemplate::New(
 
 MaybeLocal<FunctionTemplate> FunctionTemplate::FromSnapshot(Isolate* isolate,
                                                             size_t index) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i::FixedArray* serialized_objects = i_isolate->heap()->serialized_objects();
   int int_index = static_cast<int>(index);
   if (int_index < serialized_objects->length()) {
@@ -1562,7 +1562,7 @@ Local<FunctionTemplate> FunctionTemplate::NewWithCache(
     Isolate* isolate, FunctionCallback callback, Local<Private> cache_property,
     Local<Value> data, Local<Signature> signature, int length,
     SideEffectType side_effect_type) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, FunctionTemplate, NewWithCache);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   return FunctionTemplateNew(i_isolate, callback, data, signature, length,
@@ -1760,7 +1760,7 @@ Local<ObjectTemplate> ObjectTemplate::New(
 
 MaybeLocal<ObjectTemplate> ObjectTemplate::FromSnapshot(Isolate* isolate,
                                                         size_t index) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i::FixedArray* serialized_objects = i_isolate->heap()->serialized_objects();
   int int_index = static_cast<int>(index);
   if (int_index < serialized_objects->length()) {
@@ -2287,7 +2287,7 @@ Local<UnboundScript> Script::GetUnboundScript() {
 
 // static
 Local<PrimitiveArray> PrimitiveArray::New(Isolate* v8_isolate, int length) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   Utils::ApiCheck(length >= 0, "v8::PrimitiveArray::New",
                   "length must be equal or greater than zero");
@@ -2302,7 +2302,7 @@ int PrimitiveArray::Length() const {
 
 void PrimitiveArray::Set(Isolate* v8_isolate, int index,
                          Local<Primitive> item) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   i::Handle<i::FixedArray> array = Utils::OpenHandle(this);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   Utils::ApiCheck(index >= 0 && index < array->length(),
@@ -2320,7 +2320,7 @@ void PrimitiveArray::Set(int index, Local<Primitive> item) {
 }
 
 Local<Primitive> PrimitiveArray::Get(Isolate* v8_isolate, int index) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   i::Handle<i::FixedArray> array = Utils::OpenHandle(this);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   Utils::ApiCheck(index >= 0 && index < array->length(),
@@ -2557,7 +2557,7 @@ MaybeLocal<Module> ScriptCompiler::CompileModule(
     NoCacheReason no_cache_reason) {
   CHECK(options == kNoCompileOptions || options == kConsumeCodeCache);
 
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
 
   Utils::ApiCheck(source->GetResourceOptions().IsModule(),
                   "v8::ScriptCompiler::CompileModule",
@@ -2701,7 +2701,7 @@ ScriptCompiler::ScriptStreamingTask* ScriptCompiler::StartStreamingScript(
   // We don't support other compile options on streaming background compiles.
   // TODO(rmcilroy): remove CompileOptions from the API.
   CHECK(options == ScriptCompiler::kNoCompileOptions);
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   return i::Compiler::NewBackgroundCompileTask(source->impl(), isolate);
 }
 
@@ -2833,7 +2833,7 @@ v8::TryCatch::TryCatch(v8::Isolate* isolate)
 
 v8::TryCatch::~TryCatch() {
   if (rethrow_) {
-    v8::Isolate* isolate = reinterpret_cast<Isolate*>(isolate_);
+    auto* isolate = reinterpret_cast<Isolate*>(isolate_);
     v8::HandleScope scope(isolate);
     v8::Local<v8::Value> exc = v8::Local<v8::Value>::New(isolate, Exception());
     if (HasCaught() && capture_message_) {
@@ -2890,7 +2890,7 @@ v8::Local<v8::Value> v8::TryCatch::ReThrow() {
 v8::Local<Value> v8::TryCatch::Exception() const {
   if (HasCaught()) {
     // Check for out of memory exception.
-    i::Object* exception = reinterpret_cast<i::Object*>(exception_);
+    auto* exception = reinterpret_cast<i::Object*>(exception_);
     return v8::Utils::ToLocal(i::Handle<i::Object>(exception, isolate_));
   } else {
     return v8::Local<Value>();
@@ -2900,7 +2900,7 @@ v8::Local<Value> v8::TryCatch::Exception() const {
 
 MaybeLocal<Value> v8::TryCatch::StackTrace(Local<Context> context) const {
   if (!HasCaught()) return v8::Local<Value>();
-  i::Object* raw_obj = reinterpret_cast<i::Object*>(exception_);
+  auto* raw_obj = reinterpret_cast<i::Object*>(exception_);
   if (!raw_obj->IsJSObject()) return v8::Local<Value>();
   PREPARE_FOR_EXECUTION(context, TryCatch, StackTrace, Value);
   i::Handle<i::JSObject> obj(i::JSObject::cast(raw_obj), isolate_);
@@ -2924,7 +2924,7 @@ v8::Local<Value> v8::TryCatch::StackTrace() const {
 
 
 v8::Local<v8::Message> v8::TryCatch::Message() const {
-  i::Object* message = reinterpret_cast<i::Object*>(message_obj_);
+  auto* message = reinterpret_cast<i::Object*>(message_obj_);
   DCHECK(message->IsJSMessageObject() || message->IsTheHole(isolate_));
   if (HasCaught() && !message->IsTheHole(isolate_)) {
     return v8::Utils::MessageToLocal(i::Handle<i::Object>(message, isolate_));
@@ -3103,7 +3103,7 @@ Local<String> Message::GetSourceLine() const {
 
 
 void Message::PrintCurrentStackTrace(Isolate* isolate, FILE* out) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i_isolate->PrintCurrentStackTrace(out);
 }
@@ -3113,7 +3113,7 @@ void Message::PrintCurrentStackTrace(Isolate* isolate, FILE* out) {
 
 Local<StackFrame> StackTrace::GetFrame(Isolate* v8_isolate,
                                        uint32_t index) const {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   EscapableHandleScope scope(v8_isolate);
   auto obj = handle(Utils::OpenHandle(this)->get(index), isolate);
@@ -3135,7 +3135,7 @@ Local<StackTrace> StackTrace::CurrentStackTrace(
     Isolate* isolate,
     int frame_limit,
     StackTraceOptions options) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::FixedArray> stackTrace =
       i_isolate->CaptureCurrentStackTrace(frame_limit, options);
@@ -3258,7 +3258,7 @@ MaybeLocal<String> JSON::Stringify(Local<Context> context,
 
 Maybe<bool> ValueSerializer::Delegate::WriteHostObject(Isolate* v8_isolate,
                                                        Local<Object> object) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   isolate->ScheduleThrow(*isolate->factory()->NewError(
       isolate->error_function(), i::MessageTemplate::kDataCloneError,
       Utils::OpenHandle(*object)));
@@ -3267,7 +3267,7 @@ Maybe<bool> ValueSerializer::Delegate::WriteHostObject(Isolate* v8_isolate,
 
 Maybe<uint32_t> ValueSerializer::Delegate::GetSharedArrayBufferId(
     Isolate* v8_isolate, Local<SharedArrayBuffer> shared_array_buffer) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   isolate->ScheduleThrow(*isolate->factory()->NewError(
       isolate->error_function(), i::MessageTemplate::kDataCloneError,
       Utils::OpenHandle(*shared_array_buffer)));
@@ -3362,7 +3362,7 @@ void ValueSerializer::WriteRawBytes(const void* source, size_t length) {
 
 MaybeLocal<Object> ValueDeserializer::Delegate::ReadHostObject(
     Isolate* v8_isolate) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   isolate->ScheduleThrow(*isolate->factory()->NewError(
       isolate->error_function(),
       i::MessageTemplate::kDataCloneDeserializationError));
@@ -3371,7 +3371,7 @@ MaybeLocal<Object> ValueDeserializer::Delegate::ReadHostObject(
 
 MaybeLocal<WasmCompiledModule> ValueDeserializer::Delegate::GetWasmModuleFromId(
     Isolate* v8_isolate, uint32_t id) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   isolate->ScheduleThrow(*isolate->factory()->NewError(
       isolate->error_function(),
       i::MessageTemplate::kDataCloneDeserializationError));
@@ -3381,7 +3381,7 @@ MaybeLocal<WasmCompiledModule> ValueDeserializer::Delegate::GetWasmModuleFromId(
 MaybeLocal<SharedArrayBuffer>
 ValueDeserializer::Delegate::GetSharedArrayBufferFromId(Isolate* v8_isolate,
                                                         uint32_t id) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   isolate->ScheduleThrow(*isolate->factory()->NewError(
       isolate->error_function(),
       i::MessageTemplate::kDataCloneDeserializationError));
@@ -3861,7 +3861,7 @@ MaybeLocal<Uint32> Value::ToUint32(Local<Context> context) const {
 
 
 void i::Internals::CheckInitializedImpl(v8::Isolate* external_isolate) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(external_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(external_isolate);
   Utils::ApiCheck(isolate != nullptr && !isolate->IsDead(),
                   "v8::internal::Internals::CheckInitialized",
                   "Isolate is not initialized or V8 has died");
@@ -4100,7 +4100,7 @@ void v8::RegExp::CheckCast(v8::Value* that) {
 
 
 Maybe<bool> Value::BooleanValue(Local<Context> context) const {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
+  auto* isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
   return Just(Utils::OpenHandle(this)->BooleanValue(isolate));
 }
 
@@ -4269,7 +4269,7 @@ bool Value::SameValue(Local<Value> that) const {
 }
 
 Local<String> Value::TypeOf(v8::Isolate* external_isolate) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(external_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(external_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   LOG_API(isolate, Value, TypeOf);
   return Utils::ToLocal(i::Object::TypeOf(isolate, Utils::OpenHandle(this)));
@@ -4871,7 +4871,7 @@ static Maybe<bool> ObjectSetAccessor(
   i::Handle<i::Object> result;
 
   i::Handle<i::Name> accessor_name(info->name(), isolate);
-  i::PropertyAttributes attrs = static_cast<i::PropertyAttributes>(attributes);
+  auto attrs = static_cast<i::PropertyAttributes>(attributes);
   has_pending_exception =
       !i::JSObject::SetAccessor(obj, accessor_name, info, attrs)
            .ToHandle(&result);
@@ -5168,7 +5168,7 @@ MaybeLocal<Value> Object::CallAsFunction(Local<Context> context,
   auto self = Utils::OpenHandle(this);
   auto recv_obj = Utils::OpenHandle(*recv);
   STATIC_ASSERT(sizeof(v8::Local<v8::Value>) == sizeof(i::Object**));
-  i::Handle<i::Object>* args = reinterpret_cast<i::Handle<i::Object>*>(argv);
+  auto* args = reinterpret_cast<i::Handle<i::Object>*>(argv);
   Local<Value> result;
   has_pending_exception = !ToLocal<Value>(
       i::Execution::Call(isolate, self, recv_obj, argc, args), &result);
@@ -5186,7 +5186,7 @@ MaybeLocal<Value> Object::CallAsConstructor(Local<Context> context, int argc,
   i::TimerEventScope<i::TimerEventExecute> timer_scope(isolate);
   auto self = Utils::OpenHandle(this);
   STATIC_ASSERT(sizeof(v8::Local<v8::Value>) == sizeof(i::Object**));
-  i::Handle<i::Object>* args = reinterpret_cast<i::Handle<i::Object>*>(argv);
+  auto* args = reinterpret_cast<i::Handle<i::Object>*>(argv);
   Local<Value> result;
   has_pending_exception = !ToLocal<Value>(
       i::Execution::New(isolate, self, self, argc, args), &result);
@@ -5247,7 +5247,7 @@ MaybeLocal<Object> Function::NewInstanceWithSideEffectType(
       }
     }
   }
-  i::Handle<i::Object>* args = reinterpret_cast<i::Handle<i::Object>*>(argv);
+  auto* args = reinterpret_cast<i::Handle<i::Object>*>(argv);
   Local<Object> result;
   has_pending_exception = !ToLocal<Object>(
       i::Execution::New(isolate, self, self, argc, args), &result);
@@ -5283,7 +5283,7 @@ MaybeLocal<v8::Value> Function::Call(Local<Context> context,
                   "Function to be called is a null pointer");
   i::Handle<i::Object> recv_obj = Utils::OpenHandle(*recv);
   STATIC_ASSERT(sizeof(v8::Local<v8::Value>) == sizeof(i::Object**));
-  i::Handle<i::Object>* args = reinterpret_cast<i::Handle<i::Object>*>(argv);
+  auto* args = reinterpret_cast<i::Handle<i::Object>*>(argv);
   Local<Value> result;
   has_pending_exception = !ToLocal<Value>(
       i::Execution::Call(isolate, self, recv_obj, argc, args), &result);
@@ -5809,7 +5809,7 @@ static bool RecursivelySerializeToUtf8(i::String* current,
 int String::WriteUtf8(Isolate* v8_isolate, char* buffer, int capacity,
                       int* nchars_ref, int options) const {
   i::Handle<i::String> str = Utils::OpenHandle(this);
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   LOG_API(isolate, String, WriteUtf8);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   str = i::String::Flatten(isolate, str);  // Flatten the string for efficiency.
@@ -6249,11 +6249,11 @@ HeapStatistics::HeapStatistics()
       heap_size_limit_(0),
       malloced_memory_(0),
       peak_malloced_memory_(0),
-      does_zap_garbage_(0),
+      does_zap_garbage_(false),
       number_of_native_contexts_(0),
       number_of_detached_contexts_(0) {}
 
-HeapSpaceStatistics::HeapSpaceStatistics(): space_name_(0),
+HeapSpaceStatistics::HeapSpaceStatistics(): space_name_(nullptr),
                                             space_size_(0),
                                             space_used_size_(0),
                                             space_available_size_(0),
@@ -6427,7 +6427,7 @@ Local<Context> NewContext(
     v8::MaybeLocal<ObjectTemplate> global_template,
     v8::MaybeLocal<Value> global_object, size_t context_snapshot_index,
     v8::DeserializeInternalFieldsCallback embedder_fields_deserializer) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(external_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(external_isolate);
   // TODO(jkummerow): This is for crbug.com/713699. Remove it if it doesn't
   // fail.
   // Sanity-check that the isolate is initialized and usable.
@@ -6475,7 +6475,7 @@ MaybeLocal<Context> v8::Context::FromSnapshot(
 MaybeLocal<Object> v8::Context::NewRemoteContext(
     v8::Isolate* external_isolate, v8::Local<ObjectTemplate> global_template,
     v8::MaybeLocal<v8::Value> global_object) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(external_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(external_isolate);
   LOG_API(isolate, Context, NewRemoteContext);
   i::HandleScope scope(isolate);
   i::Handle<i::FunctionTemplateInfo> global_constructor =
@@ -6714,7 +6714,7 @@ bool FunctionTemplate::HasInstance(v8::Local<v8::Value> value) {
 
 Local<External> v8::External::New(Isolate* isolate, void* value) {
   STATIC_ASSERT(sizeof(value) == sizeof(i::Address));
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, External, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::JSObject> external = i_isolate->factory()->NewExternal(value);
@@ -6845,7 +6845,7 @@ MaybeLocal<String> String::NewFromTwoByte(Isolate* isolate,
 
 Local<String> v8::String::Concat(Isolate* v8_isolate, Local<String> left,
                                  Local<String> right) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   i::Handle<i::String> left_string = Utils::OpenHandle(*left);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   LOG_API(isolate, String, Concat);
@@ -6873,7 +6873,7 @@ MaybeLocal<String> v8::String::NewExternalTwoByte(
   if (resource->length() > static_cast<size_t>(i::String::kMaxLength)) {
     return MaybeLocal<String>();
   }
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   LOG_API(i_isolate, String, NewExternalTwoByte);
   if (resource->length() > 0) {
@@ -6896,7 +6896,7 @@ MaybeLocal<String> v8::String::NewExternalOneByte(
   if (resource->length() > static_cast<size_t>(i::String::kMaxLength)) {
     return MaybeLocal<String>();
   }
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   LOG_API(i_isolate, String, NewExternalOneByte);
   if (resource->length() > 0) {
@@ -7004,7 +7004,7 @@ Isolate* v8::Object::GetIsolate() {
 
 
 Local<v8::Object> v8::Object::New(Isolate* isolate) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, Object, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::JSObject> obj =
@@ -7014,7 +7014,7 @@ Local<v8::Object> v8::Object::New(Isolate* isolate) {
 
 
 Local<v8::Value> v8::NumberObject::New(Isolate* isolate, double value) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, NumberObject, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::Object> number = i_isolate->factory()->NewNumber(value);
@@ -7034,7 +7034,7 @@ double v8::NumberObject::ValueOf() const {
 
 Local<v8::Value> v8::BigIntObject::New(Isolate* isolate, int64_t value) {
   CHECK(i::FLAG_harmony_bigint);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, BigIntObject, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::Object> bigint = i::BigInt::FromInt64(i_isolate, value);
@@ -7053,7 +7053,7 @@ Local<v8::BigInt> v8::BigIntObject::ValueOf() const {
 }
 
 Local<v8::Value> v8::BooleanObject::New(Isolate* isolate, bool value) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, BooleanObject, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::Object> boolean(value
@@ -7084,7 +7084,7 @@ Local<v8::Value> v8::StringObject::New(Local<String> value) {
 Local<v8::Value> v8::StringObject::New(Isolate* v8_isolate,
                                        Local<String> value) {
   i::Handle<i::String> string = Utils::OpenHandle(*value);
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   LOG_API(isolate, StringObject, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::Handle<i::Object> obj =
@@ -7104,7 +7104,7 @@ Local<v8::String> v8::StringObject::ValueOf() const {
 
 
 Local<v8::Value> v8::SymbolObject::New(Isolate* isolate, Local<Symbol> value) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, SymbolObject, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::Object> obj = i::Object::ToObject(
@@ -7154,7 +7154,7 @@ double v8::Date::ValueOf() const {
 
 
 void v8::Date::DateTimeConfigurationChangeNotification(Isolate* isolate) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, Date, DateTimeConfigurationChangeNotification);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i_isolate->date_cache()->ResetDateCache();
@@ -7219,7 +7219,7 @@ v8::RegExp::Flags v8::RegExp::GetFlags() const {
 
 
 Local<v8::Array> v8::Array::New(Isolate* isolate, int length) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, Array, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   int real_length = length > 0 ? length : 0;
@@ -7243,7 +7243,7 @@ uint32_t v8::Array::Length() const {
 
 
 Local<v8::Map> v8::Map::New(Isolate* isolate) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, Map, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::JSMap> obj = i_isolate->factory()->NewJSMap();
@@ -7374,7 +7374,7 @@ Local<Array> Map::AsArray() const {
 
 
 Local<v8::Set> v8::Set::New(Isolate* isolate) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, Set, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::JSSet> obj = i_isolate->factory()->NewJSSet();
@@ -7678,7 +7678,7 @@ MaybeLocal<WasmCompiledModule> WasmCompiledModule::FromTransferrableModule(
     Isolate* isolate,
     const WasmCompiledModule::TransferrableModule& transferrable_module) {
   if (i::FLAG_wasm_shared_code) {
-    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+    auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
     i::Handle<i::WasmModuleObject> module_object =
         i_isolate->wasm_engine()->ImportNativeModule(
             i_isolate, transferrable_module.shared_module_);
@@ -7705,7 +7705,7 @@ WasmCompiledModule::SerializedModule WasmCompiledModule::Serialize() {
 MaybeLocal<WasmCompiledModule> WasmCompiledModule::Deserialize(
     Isolate* isolate, WasmCompiledModule::BufferReference serialized_module,
     WasmCompiledModule::BufferReference wire_bytes) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i::MaybeHandle<i::WasmModuleObject> maybe_module_object =
       i::wasm::DeserializeNativeModule(
           i_isolate, {serialized_module.start, serialized_module.size},
@@ -7732,7 +7732,7 @@ MaybeLocal<WasmCompiledModule> WasmCompiledModule::DeserializeOrCompile(
 MaybeLocal<WasmCompiledModule> WasmCompiledModule::Compile(Isolate* isolate,
                                                            const uint8_t* start,
                                                            size_t length) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i::wasm::ErrorThrower thrower(i_isolate, "WasmCompiledModule::Compile()");
   if (!i::wasm::IsWasmCodegenAllowed(i_isolate, i_isolate->native_context())) {
     return MaybeLocal<WasmCompiledModule>();
@@ -7755,7 +7755,7 @@ class AsyncCompilationResolver : public i::wasm::CompilationResultResolver {
             reinterpret_cast<i::Isolate*>(isolate)->global_handles()->Create(
                 *Utils::OpenHandle(*promise))) {}
 
-  ~AsyncCompilationResolver() {
+  ~AsyncCompilationResolver() override {
     i::GlobalHandles::Destroy(i::Handle<i::Object>::cast(promise_).location());
   }
 
@@ -7785,7 +7785,7 @@ WasmModuleObjectBuilderStreaming::WasmModuleObjectBuilderStreaming(
   Local<Promise::Resolver> resolver = maybe_resolver.ToLocalChecked();
   promise_.Reset(isolate, resolver->GetPromise());
 
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   streaming_decoder_ = i_isolate->wasm_engine()->StartStreamingCompilation(
       i_isolate, handle(i_isolate->context(), i_isolate),
       base::make_unique<AsyncCompilationResolver>(isolate, GetPromise()));
@@ -7817,7 +7817,7 @@ void WasmModuleObjectBuilderStreaming::Abort(MaybeLocal<Value> exception) {
   if (exception.IsEmpty()) return;
 
   Local<Promise::Resolver> resolver = promise.As<Promise::Resolver>();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate_);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate_);
   i::HandleScope scope(i_isolate);
   Local<Context> context =
       Utils::ToLocal(handle(i_isolate->context(), i_isolate));
@@ -7871,7 +7871,7 @@ v8::ArrayBuffer::Contents v8::ArrayBuffer::Externalize() {
 
 v8::ArrayBuffer::Contents v8::ArrayBuffer::GetContents() {
   i::Handle<i::JSArrayBuffer> self = Utils::OpenHandle(this);
-  size_t byte_length = static_cast<size_t>(self->byte_length()->Number());
+  auto byte_length = static_cast<size_t>(self->byte_length()->Number());
   Contents contents;
   contents.allocation_base_ = self->allocation_base();
   contents.allocation_length_ = self->allocation_length();
@@ -7905,7 +7905,7 @@ size_t v8::ArrayBuffer::ByteLength() const {
 
 
 Local<ArrayBuffer> v8::ArrayBuffer::New(Isolate* isolate, size_t byte_length) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, ArrayBuffer, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::JSArrayBuffer> obj =
@@ -7924,7 +7924,7 @@ Local<ArrayBuffer> v8::ArrayBuffer::New(Isolate* isolate, void* data,
                                         ArrayBufferCreationMode mode) {
   // Embedders must guarantee that the external backing store is valid.
   CHECK(byte_length == 0 || data != nullptr);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, ArrayBuffer, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::JSArrayBuffer> obj =
@@ -8105,7 +8105,7 @@ v8::SharedArrayBuffer::Contents v8::SharedArrayBuffer::Externalize() {
 
 v8::SharedArrayBuffer::Contents v8::SharedArrayBuffer::GetContents() {
   i::Handle<i::JSArrayBuffer> self = Utils::OpenHandle(this);
-  size_t byte_length = static_cast<size_t>(self->byte_length()->Number());
+  auto byte_length = static_cast<size_t>(self->byte_length()->Number());
   Contents contents;
   contents.allocation_base_ = self->allocation_base();
   contents.allocation_length_ = self->allocation_length();
@@ -8128,7 +8128,7 @@ size_t v8::SharedArrayBuffer::ByteLength() const {
 Local<SharedArrayBuffer> v8::SharedArrayBuffer::New(Isolate* isolate,
                                                     size_t byte_length) {
   CHECK(i::FLAG_harmony_sharedarraybuffer);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, SharedArrayBuffer, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::JSArrayBuffer> obj =
@@ -8149,7 +8149,7 @@ Local<SharedArrayBuffer> v8::SharedArrayBuffer::New(
   CHECK(i::FLAG_harmony_sharedarraybuffer);
   // Embedders must guarantee that the external backing store is valid.
   CHECK(byte_length == 0 || data != nullptr);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, SharedArrayBuffer, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::JSArrayBuffer> obj =
@@ -8162,7 +8162,7 @@ Local<SharedArrayBuffer> v8::SharedArrayBuffer::New(
 
 
 Local<Symbol> v8::Symbol::New(Isolate* isolate, Local<String> name) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, Symbol, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::Symbol> result = i_isolate->factory()->NewSymbol();
@@ -8172,7 +8172,7 @@ Local<Symbol> v8::Symbol::New(Isolate* isolate, Local<String> name) {
 
 
 Local<Symbol> v8::Symbol::For(Isolate* isolate, Local<String> name) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i::Handle<i::String> i_name = Utils::OpenHandle(*name);
   return Utils::ToLocal(i_isolate->SymbolFor(
       i::Heap::kPublicSymbolTableRootIndex, i_name, false));
@@ -8180,7 +8180,7 @@ Local<Symbol> v8::Symbol::For(Isolate* isolate, Local<String> name) {
 
 
 Local<Symbol> v8::Symbol::ForApi(Isolate* isolate, Local<String> name) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i::Handle<i::String> i_name = Utils::OpenHandle(*name);
   return Utils::ToLocal(
       i_isolate->SymbolFor(i::Heap::kApiSymbolTableRootIndex, i_name, false));
@@ -8210,7 +8210,7 @@ WELL_KNOWN_SYMBOLS(SYMBOL_GETTER)
 #undef WELL_KNOWN_SYMBOLS
 
 Local<Private> v8::Private::New(Isolate* isolate, Local<String> name) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   LOG_API(i_isolate, Private, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::Handle<i::Symbol> symbol = i_isolate->factory()->NewPrivateSymbol();
@@ -8221,7 +8221,7 @@ Local<Private> v8::Private::New(Isolate* isolate, Local<String> name) {
 
 
 Local<Private> v8::Private::ForApi(Isolate* isolate, Local<String> name) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i::Handle<i::String> i_name = Utils::OpenHandle(*name);
   Local<Symbol> result = Utils::ToLocal(i_isolate->SymbolFor(
       i::Heap::kApiPrivateSymbolTableRootIndex, i_name, true));
@@ -8230,7 +8230,7 @@ Local<Private> v8::Private::ForApi(Isolate* isolate, Local<String> name) {
 
 
 Local<Number> v8::Number::New(Isolate* isolate, double value) {
-  i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
   if (std::isnan(value)) {
     // Introduce only canonical NaN value into the VM, to avoid signaling NaNs.
     value = std::numeric_limits<double>::quiet_NaN();
@@ -8242,7 +8242,7 @@ Local<Number> v8::Number::New(Isolate* isolate, double value) {
 
 
 Local<Integer> v8::Integer::New(Isolate* isolate, int32_t value) {
-  i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
   if (i::Smi::IsValid(value)) {
     return Utils::IntegerToLocal(i::Handle<i::Object>(i::Smi::FromInt(value),
                                                       internal_isolate));
@@ -8254,7 +8254,7 @@ Local<Integer> v8::Integer::New(Isolate* isolate, int32_t value) {
 
 
 Local<Integer> v8::Integer::NewFromUnsigned(Isolate* isolate, uint32_t value) {
-  i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
   bool fits_into_int32_t = (value & (1 << 31)) == 0;
   if (fits_into_int32_t) {
     return Integer::New(isolate, static_cast<int32_t>(value));
@@ -8266,7 +8266,7 @@ Local<Integer> v8::Integer::NewFromUnsigned(Isolate* isolate, uint32_t value) {
 
 Local<BigInt> v8::BigInt::New(Isolate* isolate, int64_t value) {
   CHECK(i::FLAG_harmony_bigint);
-  i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(internal_isolate);
   i::Handle<i::BigInt> result = i::BigInt::FromInt64(internal_isolate, value);
   return Utils::ToLocal(result);
@@ -8274,7 +8274,7 @@ Local<BigInt> v8::BigInt::New(Isolate* isolate, int64_t value) {
 
 Local<BigInt> v8::BigInt::NewFromUnsigned(Isolate* isolate, uint64_t value) {
   CHECK(i::FLAG_harmony_bigint);
-  i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(internal_isolate);
   i::Handle<i::BigInt> result = i::BigInt::FromUint64(internal_isolate, value);
   return Utils::ToLocal(result);
@@ -8284,7 +8284,7 @@ MaybeLocal<BigInt> v8::BigInt::NewFromWords(Local<Context> context,
                                             int sign_bit, int word_count,
                                             const uint64_t* words) {
   CHECK(i::FLAG_harmony_bigint);
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
+  auto* isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
   ENTER_V8_NO_SCRIPT(isolate, context, BigInt, NewFromWords,
                      MaybeLocal<BigInt>(), InternalEscapableScope);
   i::MaybeHandle<i::BigInt> result =
@@ -8334,18 +8334,18 @@ HeapProfiler* Isolate::GetHeapProfiler() {
 }
 
 void Isolate::SetIdle(bool is_idle) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetIdle(is_idle);
 }
 
 bool Isolate::InContext() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   return isolate->context() != nullptr;
 }
 
 
 v8::Local<v8::Context> Isolate::GetCurrentContext() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::Context* context = isolate->context();
   if (context == nullptr) return Local<Context>();
   i::Context* native_context = context->native_context();
@@ -8355,7 +8355,7 @@ v8::Local<v8::Context> Isolate::GetCurrentContext() {
 
 
 v8::Local<v8::Context> Isolate::GetCallingContext() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::Handle<i::Object> calling = isolate->GetCallingNativeContext();
   if (calling.is_null()) return Local<Context>();
   return Utils::ToLocal(i::Handle<i::Context>::cast(calling));
@@ -8363,7 +8363,7 @@ v8::Local<v8::Context> Isolate::GetCallingContext() {
 
 
 v8::Local<v8::Context> Isolate::GetEnteredContext() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::Handle<i::Object> last =
       isolate->handle_scope_implementer()->LastEnteredContext();
   if (last.is_null()) return Local<Context>();
@@ -8371,7 +8371,7 @@ v8::Local<v8::Context> Isolate::GetEnteredContext() {
 }
 
 v8::Local<v8::Context> Isolate::GetEnteredOrMicrotaskContext() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::Handle<i::Object> last;
   if (isolate->handle_scope_implementer()
           ->MicrotaskContextIsLastEnteredContext()) {
@@ -8384,13 +8384,13 @@ v8::Local<v8::Context> Isolate::GetEnteredOrMicrotaskContext() {
 }
 
 v8::Local<v8::Context> Isolate::GetIncumbentContext() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::Handle<i::Context> context = isolate->GetIncumbentContext();
   return Utils::ToLocal(context);
 }
 
 v8::Local<Value> Isolate::ThrowException(v8::Local<v8::Value> value) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   ENTER_V8_DO_NOT_USE(isolate);
   // If we're passed an empty handle, we throw an undefined exception
   // to deal more gracefully with out of memory situations.
@@ -8404,25 +8404,25 @@ v8::Local<Value> Isolate::ThrowException(v8::Local<v8::Value> value) {
 
 void Isolate::AddGCPrologueCallback(GCCallbackWithData callback, void* data,
                                     GCType gc_type) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->heap()->AddGCPrologueCallback(callback, gc_type, data);
 }
 
 void Isolate::RemoveGCPrologueCallback(GCCallbackWithData callback,
                                        void* data) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->heap()->RemoveGCPrologueCallback(callback, data);
 }
 
 void Isolate::AddGCEpilogueCallback(GCCallbackWithData callback, void* data,
                                     GCType gc_type) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->heap()->AddGCEpilogueCallback(callback, gc_type, data);
 }
 
 void Isolate::RemoveGCEpilogueCallback(GCCallbackWithData callback,
                                        void* data) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->heap()->RemoveGCEpilogueCallback(callback, data);
 }
 
@@ -8452,37 +8452,37 @@ void Isolate::RemoveGCEpilogueCallback(GCCallback callback) {
 }
 
 void Isolate::SetEmbedderHeapTracer(EmbedderHeapTracer* tracer) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->heap()->SetEmbedderHeapTracer(tracer);
 }
 
 void Isolate::SetGetExternallyAllocatedMemoryInBytesCallback(
     GetExternallyAllocatedMemoryInBytesCallback callback) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->heap()->SetGetExternallyAllocatedMemoryInBytesCallback(callback);
 }
 
 void Isolate::TerminateExecution() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->stack_guard()->RequestTerminateExecution();
 }
 
 
 bool Isolate::IsExecutionTerminating() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   return IsExecutionTerminatingCheck(isolate);
 }
 
 
 void Isolate::CancelTerminateExecution() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->stack_guard()->ClearTerminateExecution();
   isolate->CancelTerminateExecution();
 }
 
 
 void Isolate::RequestInterrupt(InterruptCallback callback, void* data) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->RequestInterrupt(callback, data);
 }
 
@@ -8516,7 +8516,7 @@ Isolate* Isolate::Allocate() {
 // This is separate so that tests can provide a different |isolate|.
 void Isolate::Initialize(Isolate* isolate,
                          const v8::Isolate::CreateParams& params) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   CHECK_NOT_NULL(params.array_buffer_allocator);
   i_isolate->set_array_buffer_allocator(params.array_buffer_allocator);
   if (params.snapshot_blob != nullptr) {
@@ -8586,7 +8586,7 @@ Isolate* Isolate::New(const Isolate::CreateParams& params) {
 }
 
 void Isolate::Dispose() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   if (!Utils::ApiCheck(!isolate->IsInUse(),
                        "v8::Isolate::Dispose()",
                        "Disposing the isolate that is entered by a thread.")) {
@@ -8596,43 +8596,43 @@ void Isolate::Dispose() {
 }
 
 void Isolate::DumpAndResetStats() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->DumpAndResetStats();
 }
 
 void Isolate::DiscardThreadSpecificMetadata() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->DiscardPerThreadDataForThisThread();
 }
 
 
 void Isolate::Enter() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->Enter();
 }
 
 
 void Isolate::Exit() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->Exit();
 }
 
 
 void Isolate::SetAbortOnUncaughtExceptionCallback(
     AbortOnUncaughtExceptionCallback callback) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetAbortOnUncaughtExceptionCallback(callback);
 }
 
 void Isolate::SetHostImportModuleDynamicallyCallback(
     HostImportModuleDynamicallyCallback callback) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetHostImportModuleDynamicallyCallback(callback);
 }
 
 void Isolate::SetHostInitializeImportMetaObjectCallback(
     HostInitializeImportMetaObjectCallback callback) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetHostInitializeImportMetaObjectCallback(callback);
 }
 
@@ -8640,7 +8640,7 @@ Isolate::DisallowJavascriptExecutionScope::DisallowJavascriptExecutionScope(
     Isolate* isolate,
     Isolate::DisallowJavascriptExecutionScope::OnFailure on_failure)
     : on_failure_(on_failure) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   if (on_failure_ == CRASH_ON_FAILURE) {
     internal_ = reinterpret_cast<void*>(
         new i::DisallowJavascriptExecution(i_isolate));
@@ -8663,7 +8663,7 @@ Isolate::DisallowJavascriptExecutionScope::~DisallowJavascriptExecutionScope() {
 
 Isolate::AllowJavascriptExecutionScope::AllowJavascriptExecutionScope(
     Isolate* isolate) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   internal_assert_ = reinterpret_cast<void*>(
       new i::AllowJavascriptExecution(i_isolate));
   internal_throws_ = reinterpret_cast<void*>(
@@ -8701,13 +8701,13 @@ Isolate::SafeForTerminationScope::~SafeForTerminationScope() {
 }
 
 i::Object** Isolate::GetDataFromSnapshotOnce(size_t index) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(this);
   i::FixedArray* list = i_isolate->heap()->serialized_objects();
   return GetSerializedDataFromFixedArray(i_isolate, list, index);
 }
 
 void Isolate::GetHeapStatistics(HeapStatistics* heap_statistics) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::Heap* heap = isolate->heap();
   heap_statistics->total_heap_size_ = heap->CommittedMemory();
   heap_statistics->total_heap_size_executable_ =
@@ -8743,7 +8743,7 @@ bool Isolate::GetHeapSpaceStatistics(HeapSpaceStatistics* space_statistics,
   if (!i::Heap::IsValidAllocationSpace(static_cast<i::AllocationSpace>(index)))
     return false;
 
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::Heap* heap = isolate->heap();
   i::Space* space = heap->space(static_cast<int>(index));
 
@@ -8757,7 +8757,7 @@ bool Isolate::GetHeapSpaceStatistics(HeapSpaceStatistics* space_statistics,
 
 
 size_t Isolate::NumberOfTrackedHeapObjectTypes() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::Heap* heap = isolate->heap();
   return heap->NumberOfTrackedHeapObjectTypes();
 }
@@ -8768,7 +8768,7 @@ bool Isolate::GetHeapObjectStatisticsAtLastGC(
   if (!object_statistics) return false;
   if (V8_LIKELY(!i::FLAG_gc_stats)) return false;
 
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::Heap* heap = isolate->heap();
   if (type_index >= heap->NumberOfTrackedHeapObjectTypes()) return false;
 
@@ -8794,7 +8794,7 @@ bool Isolate::GetHeapCodeAndMetadataStatistics(
     HeapCodeStatistics* code_statistics) {
   if (!code_statistics) return false;
 
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->heap()->CollectCodeStatistics();
 
   code_statistics->code_and_metadata_size_ = isolate->code_and_metadata_size();
@@ -8818,7 +8818,7 @@ void Isolate::GetStackSample(const RegisterState& state, void** frames,
 }
 
 size_t Isolate::NumberOfPhantomHandleResetsSinceLastCall() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   size_t result = isolate->global_handles()->NumberOfPhantomHandleResets();
   isolate->global_handles()->ResetNumberOfPhantomHandleResets();
   return result;
@@ -8827,34 +8827,34 @@ size_t Isolate::NumberOfPhantomHandleResetsSinceLastCall() {
 void Isolate::SetEventLogger(LogEventCallback that) {
   // Do not overwrite the event logger if we want to log explicitly.
   if (i::FLAG_log_internal_timer_events) return;
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->set_event_logger(that);
 }
 
 
 void Isolate::AddBeforeCallEnteredCallback(BeforeCallEnteredCallback callback) {
   if (callback == nullptr) return;
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->AddBeforeCallEnteredCallback(callback);
 }
 
 
 void Isolate::RemoveBeforeCallEnteredCallback(
     BeforeCallEnteredCallback callback) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->RemoveBeforeCallEnteredCallback(callback);
 }
 
 
 void Isolate::AddCallCompletedCallback(CallCompletedCallback callback) {
   if (callback == nullptr) return;
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->AddCallCompletedCallback(callback);
 }
 
 
 void Isolate::RemoveCallCompletedCallback(CallCompletedCallback callback) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->RemoveCallCompletedCallback(callback);
 }
 
@@ -8875,18 +8875,18 @@ void Isolate::AtomicsWaitWakeHandle::Wake() {
 }
 
 void Isolate::SetAtomicsWaitCallback(AtomicsWaitCallback callback, void* data) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetAtomicsWaitCallback(callback, data);
 }
 
 void Isolate::SetPromiseHook(PromiseHook hook) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetPromiseHook(hook);
 }
 
 void Isolate::SetPromiseRejectCallback(PromiseRejectCallback callback) {
   if (callback == nullptr) return;
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetPromiseRejectCallback(callback);
 }
 
@@ -8897,14 +8897,14 @@ void Isolate::RunMicrotasks() {
 }
 
 void Isolate::EnqueueMicrotask(Local<Function> function) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::Handle<i::CallableTask> microtask = isolate->factory()->NewCallableTask(
       Utils::OpenHandle(*function), isolate->native_context());
   isolate->EnqueueMicrotask(microtask);
 }
 
 void Isolate::EnqueueMicrotask(MicrotaskCallback callback, void* data) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::HandleScope scope(isolate);
   i::Handle<i::CallbackTask> microtask = isolate->factory()->NewCallbackTask(
       isolate->factory()->NewForeign(reinterpret_cast<i::Address>(callback)),
@@ -8925,13 +8925,13 @@ bool Isolate::WillAutorunMicrotasks() const {
 
 
 void Isolate::SetMicrotasksPolicy(MicrotasksPolicy policy) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->handle_scope_implementer()->set_microtasks_policy(policy);
 }
 
 
 MicrotasksPolicy Isolate::GetMicrotasksPolicy() const {
-  i::Isolate* isolate =
+  auto* isolate =
       reinterpret_cast<i::Isolate*>(const_cast<Isolate*>(this));
   return isolate->handle_scope_implementer()->microtasks_policy();
 }
@@ -8940,14 +8940,14 @@ MicrotasksPolicy Isolate::GetMicrotasksPolicy() const {
 void Isolate::AddMicrotasksCompletedCallback(
     MicrotasksCompletedCallback callback) {
   DCHECK(callback);
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->AddMicrotasksCompletedCallback(callback);
 }
 
 
 void Isolate::RemoveMicrotasksCompletedCallback(
     MicrotasksCompletedCallback callback) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->RemoveMicrotasksCompletedCallback(callback);
 }
 
@@ -8958,13 +8958,13 @@ void Isolate::SetUseCounterCallback(UseCounterCallback callback) {
 
 
 void Isolate::SetCounterFunction(CounterLookupCallback callback) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->counters()->ResetCounterFunction(callback);
 }
 
 
 void Isolate::SetCreateHistogramFunction(CreateHistogramCallback callback) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->counters()->ResetCreateHistogramFunction(callback);
 }
 
@@ -8980,13 +8980,13 @@ void Isolate::SetAddHistogramSampleFunction(
 bool Isolate::IdleNotificationDeadline(double deadline_in_seconds) {
   // Returning true tells the caller that it need not
   // continue to call IdleNotification.
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   if (!i::FLAG_use_idle_notification) return true;
   return isolate->heap()->IdleNotification(deadline_in_seconds);
 }
 
 void Isolate::LowMemoryNotification() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   {
     i::HistogramTimerScope idle_notification_scope(
         isolate->counters()->gc_low_memory_notification());
@@ -9007,7 +9007,7 @@ void Isolate::LowMemoryNotification() {
 
 
 int Isolate::ContextDisposedNotification(bool dependant_context) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   if (!dependant_context) {
     // We left the current context, we can abort all WebAssembly compilations on
     // that isolate.
@@ -9019,18 +9019,18 @@ int Isolate::ContextDisposedNotification(bool dependant_context) {
 
 
 void Isolate::IsolateInForegroundNotification() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   return isolate->IsolateInForegroundNotification();
 }
 
 
 void Isolate::IsolateInBackgroundNotification() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   return isolate->IsolateInBackgroundNotification();
 }
 
 void Isolate::MemoryPressureNotification(MemoryPressureLevel level) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   bool on_isolate_thread =
       v8::Locker::IsActive()
           ? isolate->thread_manager()->IsLockedByCurrentThread()
@@ -9042,17 +9042,17 @@ void Isolate::MemoryPressureNotification(MemoryPressureLevel level) {
 }
 
 void Isolate::EnableMemorySavingsMode() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->EnableMemorySavingsMode();
 }
 
 void Isolate::DisableMemorySavingsMode() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->DisableMemorySavingsMode();
 }
 
 void Isolate::SetRAILMode(RAILMode rail_mode) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   return isolate->SetRAILMode(rail_mode);
 }
 
@@ -9068,7 +9068,7 @@ bool Isolate::IsHeapLimitIncreasedForDebugging() { return false; }
 
 void Isolate::SetJitCodeEventHandler(JitCodeEventOptions options,
                                      JitCodeEventHandler event_handler) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   // Ensure that logging is initialized for our isolate.
   isolate->InitializeLoggingAndCounters();
   isolate->logger()->SetCodeEventHandler(options, event_handler);
@@ -9076,13 +9076,13 @@ void Isolate::SetJitCodeEventHandler(JitCodeEventOptions options,
 
 
 void Isolate::SetStackLimit(uintptr_t stack_limit) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   CHECK(stack_limit);
   isolate->stack_guard()->SetStackLimit(stack_limit);
 }
 
 void Isolate::GetCodeRange(void** start, size_t* length_in_bytes) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   if (isolate->heap()->memory_allocator()->code_range()->valid()) {
     *start = reinterpret_cast<void*>(
         isolate->heap()->memory_allocator()->code_range()->start());
@@ -9119,18 +9119,18 @@ CALLBACK_SETTER(WasmStreamingCallback, WasmStreamingCallback,
 
 void Isolate::AddNearHeapLimitCallback(v8::NearHeapLimitCallback callback,
                                        void* data) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->heap()->AddNearHeapLimitCallback(callback, data);
 }
 
 void Isolate::RemoveNearHeapLimitCallback(v8::NearHeapLimitCallback callback,
                                           size_t heap_limit) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->heap()->RemoveNearHeapLimitCallback(callback, heap_limit);
 }
 
 bool Isolate::IsDead() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   return isolate->IsDead();
 }
 
@@ -9141,7 +9141,7 @@ bool Isolate::AddMessageListener(MessageCallback that, Local<Value> data) {
 bool Isolate::AddMessageListenerWithErrorLevel(MessageCallback that,
                                                int message_levels,
                                                Local<Value> data) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::HandleScope scope(isolate);
   i::Handle<i::TemplateList> list = isolate->factory()->message_listeners();
@@ -9159,7 +9159,7 @@ bool Isolate::AddMessageListenerWithErrorLevel(MessageCallback that,
 
 
 void Isolate::RemoveMessageListeners(MessageCallback that) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::HandleScope scope(isolate);
   i::DisallowHeapAllocation no_gc;
@@ -9177,33 +9177,33 @@ void Isolate::RemoveMessageListeners(MessageCallback that) {
 
 void Isolate::SetFailedAccessCheckCallbackFunction(
     FailedAccessCheckCallback callback) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetFailedAccessCheckCallback(callback);
 }
 
 
 void Isolate::SetCaptureStackTraceForUncaughtExceptions(
     bool capture, int frame_limit, StackTrace::StackTraceOptions options) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetCaptureStackTraceForUncaughtExceptions(capture, frame_limit,
                                                      options);
 }
 
 
 void Isolate::VisitExternalResources(ExternalResourceVisitor* visitor) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->heap()->VisitExternalResources(visitor);
 }
 
 
 bool Isolate::IsInUse() {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   return isolate->IsInUse();
 }
 
 
 void Isolate::VisitHandlesWithClassIds(PersistentHandleVisitor* visitor) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::DisallowHeapAllocation no_allocation;
   isolate->global_handles()->IterateAllRootsWithClassIds(visitor);
 }
@@ -9211,20 +9211,20 @@ void Isolate::VisitHandlesWithClassIds(PersistentHandleVisitor* visitor) {
 
 void Isolate::VisitHandlesForPartialDependence(
     PersistentHandleVisitor* visitor) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::DisallowHeapAllocation no_allocation;
   isolate->global_handles()->IterateAllRootsInNewSpaceWithClassIds(visitor);
 }
 
 
 void Isolate::VisitWeakHandles(PersistentHandleVisitor* visitor) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   i::DisallowHeapAllocation no_allocation;
   isolate->global_handles()->IterateWeakRootsInNewSpaceWithClassIds(visitor);
 }
 
 void Isolate::SetAllowAtomicsWait(bool allow) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  auto* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->set_allow_atomics_wait(allow);
 }
 
@@ -9255,7 +9255,7 @@ MicrotasksScope::~MicrotasksScope() {
 
 
 void MicrotasksScope::PerformCheckpoint(Isolate* v8Isolate) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8Isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8Isolate);
   if (IsExecutionTerminatingCheck(isolate)) return;
   auto handle_scope_implementer = isolate->handle_scope_implementer();
   if (!handle_scope_implementer->GetMicrotasksScopeDepth() &&
@@ -9266,19 +9266,19 @@ void MicrotasksScope::PerformCheckpoint(Isolate* v8Isolate) {
 
 
 int MicrotasksScope::GetCurrentDepth(Isolate* v8Isolate) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8Isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8Isolate);
   return isolate->handle_scope_implementer()->GetMicrotasksScopeDepth();
 }
 
 bool MicrotasksScope::IsRunningMicrotasks(Isolate* v8Isolate) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8Isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8Isolate);
   return isolate->IsRunningMicrotasks();
 }
 
 String::Utf8Value::Utf8Value(v8::Isolate* isolate, v8::Local<v8::Value> obj)
     : str_(nullptr), length_(0) {
   if (obj.IsEmpty()) return;
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   ENTER_V8_DO_NOT_USE(i_isolate);
   i::HandleScope scope(i_isolate);
   Local<Context> context = isolate->GetCurrentContext();
@@ -9300,7 +9300,7 @@ String::Utf8Value::~Utf8Value() {
 String::Value::Value(v8::Isolate* isolate, v8::Local<v8::Value> obj)
     : str_(nullptr), length_(0) {
   if (obj.IsEmpty()) return;
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   ENTER_V8_DO_NOT_USE(i_isolate);
   i::HandleScope scope(i_isolate);
   Local<Context> context = isolate->GetCurrentContext();
@@ -9347,7 +9347,7 @@ DEFINE_ERROR(Error, error)
 Local<Message> Exception::CreateMessage(Isolate* isolate,
                                         Local<Value> exception) {
   i::Handle<i::Object> obj = Utils::OpenHandle(*exception);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::HandleScope scope(i_isolate);
   return Utils::MessageToLocal(
@@ -9378,7 +9378,7 @@ int debug::GetContextId(Local<Context> context) {
 
 void debug::SetInspector(Isolate* isolate,
                          v8_inspector::V8Inspector* inspector) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i_isolate->set_inspector(inspector);
 }
 
@@ -9398,7 +9398,7 @@ void debug::ClearBreakOnNextFunctionCall(Isolate* isolate) {
 
 MaybeLocal<Array> debug::GetInternalProperties(Isolate* v8_isolate,
                                                Local<Value> value) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::Handle<i::Object> val = Utils::OpenHandle(*value);
   i::Handle<i::JSArray> result;
@@ -9408,7 +9408,7 @@ MaybeLocal<Array> debug::GetInternalProperties(Isolate* v8_isolate,
 }
 
 void debug::ChangeBreakOnException(Isolate* isolate, ExceptionBreakState type) {
-  i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
   internal_isolate->debug()->ChangeBreakOnException(
       i::BreakException, type == BreakOnAnyException);
   internal_isolate->debug()->ChangeBreakOnException(i::BreakUncaughtException,
@@ -9416,13 +9416,13 @@ void debug::ChangeBreakOnException(Isolate* isolate, ExceptionBreakState type) {
 }
 
 void debug::SetBreakPointsActive(Isolate* v8_isolate, bool is_active) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   isolate->debug()->set_break_points_active(is_active);
 }
 
 void debug::PrepareStep(Isolate* v8_isolate, StepAction action) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_DO_NOT_USE(isolate);
   CHECK(isolate->debug()->CheckExecutionState());
   // Clear all current stepping setup.
@@ -9432,20 +9432,20 @@ void debug::PrepareStep(Isolate* v8_isolate, StepAction action) {
 }
 
 void debug::ClearStepping(Isolate* v8_isolate) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   // Clear all current stepping setup.
   isolate->debug()->ClearStepping();
 }
 
 void debug::BreakRightNow(Isolate* v8_isolate) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_DO_NOT_USE(isolate);
   isolate->debug()->HandleDebugBreak(i::kIgnoreIfAllFramesBlackboxed);
 }
 
 bool debug::AllFramesOnStackAreBlackboxed(Isolate* v8_isolate) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_DO_NOT_USE(isolate);
   return isolate->debug()->AllFramesOnStackAreBlackboxed();
 }
@@ -9676,7 +9676,7 @@ bool debug::Script::SetBreakpoint(v8::Local<v8::String> condition,
 }
 
 void debug::RemoveBreakpoint(Isolate* v8_isolate, BreakpointId id) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   i::HandleScope handle_scope(isolate);
   isolate->debug()->RemoveBreakpoint(id);
 }
@@ -9781,7 +9781,7 @@ bool debug::Location::IsEmpty() const { return is_empty_; }
 
 void debug::GetLoadedScripts(v8::Isolate* v8_isolate,
                              PersistentValueVector<debug::Script>& scripts) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   {
     i::DisallowHeapAllocation no_gc;
@@ -9800,7 +9800,7 @@ void debug::GetLoadedScripts(v8::Isolate* v8_isolate,
 
 MaybeLocal<UnboundScript> debug::CompileInspectorScript(Isolate* v8_isolate,
                                                         Local<String> source) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   PREPARE_FOR_DEBUG_INTERFACE_EXECUTION_WITH_ISOLATE(isolate, UnboundScript);
   i::Handle<i::String> str = Utils::OpenHandle(*source);
   i::Handle<i::SharedFunctionInfo> result;
@@ -9822,7 +9822,7 @@ MaybeLocal<UnboundScript> debug::CompileInspectorScript(Isolate* v8_isolate,
 
 void debug::SetDebugDelegate(Isolate* v8_isolate,
                              debug::DebugDelegate* delegate) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   isolate->debug()->SetDebugDelegate(delegate);
 }
 
@@ -9833,7 +9833,7 @@ void debug::SetAsyncEventDelegate(Isolate* v8_isolate,
 
 void debug::ResetBlackboxedStateCache(Isolate* v8_isolate,
                                       v8::Local<debug::Script> script) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::DisallowHeapAllocation no_gc;
   i::SharedFunctionInfo::ScriptIterator iter(isolate,
@@ -9846,7 +9846,7 @@ void debug::ResetBlackboxedStateCache(Isolate* v8_isolate,
 }
 
 int debug::EstimatedValueSize(Isolate* v8_isolate, v8::Local<v8::Value> value) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::Handle<i::Object> object = Utils::OpenHandle(*value);
   if (object->IsSmi()) return i::kPointerSize;
@@ -9866,7 +9866,7 @@ v8::MaybeLocal<v8::Array> v8::Object::PreviewEntries(bool* is_key_value) {
 
   i::Handle<i::JSReceiver> object = Utils::OpenHandle(this);
   i::Isolate* isolate = object->GetIsolate();
-  Isolate* v8_isolate = reinterpret_cast<Isolate*>(isolate);
+  auto* v8_isolate = reinterpret_cast<Isolate*>(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   if (object->IsJSWeakCollection()) {
     *is_key_value = object->IsJSWeakMap();
@@ -9876,7 +9876,7 @@ v8::MaybeLocal<v8::Array> v8::Object::PreviewEntries(bool* is_key_value) {
   if (object->IsJSMapIterator()) {
     i::Handle<i::JSMapIterator> iterator =
         i::Handle<i::JSMapIterator>::cast(object);
-    MapAsArrayKind const kind =
+    auto const kind =
         static_cast<MapAsArrayKind>(iterator->map()->instance_type());
     *is_key_value = kind == MapAsArrayKind::kEntries;
     if (!iterator->HasMore()) return v8::Array::New(v8_isolate);
@@ -9894,7 +9894,7 @@ v8::MaybeLocal<v8::Array> v8::Object::PreviewEntries(bool* is_key_value) {
 }
 
 Local<Function> debug::GetBuiltin(Isolate* v8_isolate, Builtin builtin) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::HandleScope handle_scope(isolate);
   i::Builtins::Name builtin_id;
@@ -9928,7 +9928,7 @@ Local<Function> debug::GetBuiltin(Isolate* v8_isolate, Builtin builtin) {
 }
 
 void debug::SetConsoleDelegate(Isolate* v8_isolate, ConsoleDelegate* delegate) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   isolate->set_console_delegate(delegate);
 }
@@ -9949,7 +9949,7 @@ int debug::GetStackFrameId(v8::Local<v8::StackFrame> frame) {
 
 v8::Local<v8::StackTrace> debug::GetDetailedStackTrace(
     Isolate* v8_isolate, v8::Local<v8::Object> v8_error) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   i::Handle<i::JSReceiver> error = Utils::OpenHandle(*v8_error);
   if (!error->IsJSObject()) {
     return v8::Local<v8::StackTrace>();
@@ -9997,7 +9997,7 @@ v8::Local<debug::GeneratorObject> debug::GeneratorObject::Cast(
 MaybeLocal<v8::Value> debug::EvaluateGlobal(v8::Isolate* isolate,
                                             v8::Local<v8::String> source,
                                             bool throw_on_side_effect) {
-  i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
   PREPARE_FOR_DEBUG_INTERFACE_EXECUTION_WITH_ISOLATE(internal_isolate, Value);
   Local<Value> result;
   has_pending_exception = !ToLocal<Value>(
@@ -10011,7 +10011,7 @@ MaybeLocal<v8::Value> debug::EvaluateGlobal(v8::Isolate* isolate,
 void debug::QueryObjects(v8::Local<v8::Context> v8_context,
                          QueryObjectPredicate* predicate,
                          PersistentValueVector<v8::Object>* objects) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_context->GetIsolate());
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_context->GetIsolate());
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   isolate->heap_profiler()->QueryObjects(Utils::OpenHandle(*v8_context),
                                          predicate, objects);
@@ -10041,7 +10041,7 @@ void debug::GlobalLexicalScopeNames(
 
 void debug::SetReturnValue(v8::Isolate* v8_isolate,
                            v8::Local<v8::Value> value) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   if (!isolate->debug()->break_id()) return;
   isolate->debug()->set_return_value(*Utils::OpenHandle(*value));
 }
@@ -10116,10 +10116,10 @@ debug::PostponeInterruptsScope::PostponeInterruptsScope(v8::Isolate* isolate)
           new i::PostponeInterruptsScope(reinterpret_cast<i::Isolate*>(isolate),
                                          i::StackGuard::API_INTERRUPT)) {}
 
-debug::PostponeInterruptsScope::~PostponeInterruptsScope() {}
+debug::PostponeInterruptsScope::~PostponeInterruptsScope() = default;
 
 Local<String> CpuProfileNode::GetFunctionName() const {
-  const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
+  const auto* node = reinterpret_cast<const i::ProfileNode*>(this);
   i::Isolate* isolate = node->isolate();
   const i::CodeEntry* entry = node->entry();
   i::Handle<i::String> name =
@@ -10241,25 +10241,25 @@ debug::TypeProfile::ScriptData debug::TypeProfile::GetScriptData(
 }
 
 const char* CpuProfileNode::GetFunctionNameStr() const {
-  const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
+  const auto* node = reinterpret_cast<const i::ProfileNode*>(this);
   return node->entry()->name();
 }
 
 int CpuProfileNode::GetScriptId() const {
-  const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
+  const auto* node = reinterpret_cast<const i::ProfileNode*>(this);
   const i::CodeEntry* entry = node->entry();
   return entry->script_id();
 }
 
 Local<String> CpuProfileNode::GetScriptResourceName() const {
-  const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
+  const auto* node = reinterpret_cast<const i::ProfileNode*>(this);
   i::Isolate* isolate = node->isolate();
   return ToApiHandle<String>(isolate->factory()->InternalizeUtf8String(
       node->entry()->resource_name()));
 }
 
 const char* CpuProfileNode::GetScriptResourceNameStr() const {
-  const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
+  const auto* node = reinterpret_cast<const i::ProfileNode*>(this);
   return node->entry()->resource_name();
 }
 
@@ -10275,20 +10275,20 @@ int CpuProfileNode::GetColumnNumber() const {
 
 
 unsigned int CpuProfileNode::GetHitLineCount() const {
-  const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
+  const auto* node = reinterpret_cast<const i::ProfileNode*>(this);
   return node->GetHitLineCount();
 }
 
 
 bool CpuProfileNode::GetLineTicks(LineTick* entries,
                                   unsigned int length) const {
-  const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
+  const auto* node = reinterpret_cast<const i::ProfileNode*>(this);
   return node->GetLineTicks(entries, length);
 }
 
 
 const char* CpuProfileNode::GetBailoutReason() const {
-  const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
+  const auto* node = reinterpret_cast<const i::ProfileNode*>(this);
   return node->entry()->bailout_reason();
 }
 
@@ -10322,13 +10322,13 @@ const CpuProfileNode* CpuProfileNode::GetChild(int index) const {
 
 
 const std::vector<CpuProfileDeoptInfo>& CpuProfileNode::GetDeoptInfos() const {
-  const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
+  const auto* node = reinterpret_cast<const i::ProfileNode*>(this);
   return node->deopt_infos();
 }
 
 
 void CpuProfile::Delete() {
-  i::CpuProfile* profile = reinterpret_cast<i::CpuProfile*>(this);
+  auto* profile = reinterpret_cast<i::CpuProfile*>(this);
   i::CpuProfiler* profiler = profile->cpu_profiler();
   DCHECK_NOT_NULL(profiler);
   profiler->DeleteProfile(profile);
@@ -10336,7 +10336,7 @@ void CpuProfile::Delete() {
 
 
 Local<String> CpuProfile::GetTitle() const {
-  const i::CpuProfile* profile = reinterpret_cast<const i::CpuProfile*>(this);
+  const auto* profile = reinterpret_cast<const i::CpuProfile*>(this);
   i::Isolate* isolate = profile->top_down()->isolate();
   return ToApiHandle<String>(isolate->factory()->InternalizeUtf8String(
       profile->title()));
@@ -10344,32 +10344,32 @@ Local<String> CpuProfile::GetTitle() const {
 
 
 const CpuProfileNode* CpuProfile::GetTopDownRoot() const {
-  const i::CpuProfile* profile = reinterpret_cast<const i::CpuProfile*>(this);
+  const auto* profile = reinterpret_cast<const i::CpuProfile*>(this);
   return reinterpret_cast<const CpuProfileNode*>(profile->top_down()->root());
 }
 
 
 const CpuProfileNode* CpuProfile::GetSample(int index) const {
-  const i::CpuProfile* profile = reinterpret_cast<const i::CpuProfile*>(this);
+  const auto* profile = reinterpret_cast<const i::CpuProfile*>(this);
   return reinterpret_cast<const CpuProfileNode*>(profile->sample(index));
 }
 
 
 int64_t CpuProfile::GetSampleTimestamp(int index) const {
-  const i::CpuProfile* profile = reinterpret_cast<const i::CpuProfile*>(this);
+  const auto* profile = reinterpret_cast<const i::CpuProfile*>(this);
   return (profile->sample_timestamp(index) - base::TimeTicks())
       .InMicroseconds();
 }
 
 
 int64_t CpuProfile::GetStartTime() const {
-  const i::CpuProfile* profile = reinterpret_cast<const i::CpuProfile*>(this);
+  const auto* profile = reinterpret_cast<const i::CpuProfile*>(this);
   return (profile->start_time() - base::TimeTicks()).InMicroseconds();
 }
 
 
 int64_t CpuProfile::GetEndTime() const {
-  const i::CpuProfile* profile = reinterpret_cast<const i::CpuProfile*>(this);
+  const auto* profile = reinterpret_cast<const i::CpuProfile*>(this);
   return (profile->end_time() - base::TimeTicks()).InMicroseconds();
 }
 
@@ -10419,7 +10419,7 @@ CpuProfile* CpuProfiler::StopProfiling(Local<String> title) {
 
 
 void CpuProfiler::SetIdle(bool is_idle) {
-  i::CpuProfiler* profiler = reinterpret_cast<i::CpuProfiler*>(this);
+  auto* profiler = reinterpret_cast<i::CpuProfiler*>(this);
   i::Isolate* isolate = profiler->isolate();
   isolate->SetIdle(is_idle);
 }
@@ -10688,7 +10688,7 @@ void HeapProfiler::StopTrackingHeapObjects() {
 
 SnapshotObjectId HeapProfiler::GetHeapStats(OutputStream* stream,
                                             int64_t* timestamp_us) {
-  i::HeapProfiler* heap_profiler = reinterpret_cast<i::HeapProfiler*>(this);
+  auto* heap_profiler = reinterpret_cast<i::HeapProfiler*>(this);
   return heap_profiler->PushHeapObjectsStats(stream, timestamp_us);
 }
 
@@ -10810,14 +10810,14 @@ void Testing::PrepareStressRun(int run) {
 
 
 void Testing::DeoptimizeAll(Isolate* isolate) {
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i::HandleScope scope(i_isolate);
   i::Deoptimizer::DeoptimizeAll(i_isolate);
 }
 
 void EmbedderHeapTracer::FinalizeTracing() {
   if (isolate_) {
-    i::Isolate* isolate = reinterpret_cast<i::Isolate*>(isolate_);
+    auto* isolate = reinterpret_cast<i::Isolate*>(isolate_);
     if (isolate->heap()->incremental_marking()->IsMarking()) {
       isolate->heap()->FinalizeIncrementalMarkingAtomically(
           i::GarbageCollectionReason::kExternalFinalize);
@@ -10890,7 +10890,7 @@ void HandleScopeImplementer::IterateThis(RootVisitor* v) {
                                                   &entered_contexts_};
   for (unsigned i = 0; i < arraysize(context_lists); i++) {
     if (context_lists[i]->empty()) continue;
-    Object** start = reinterpret_cast<Object**>(&context_lists[i]->front());
+    auto** start = reinterpret_cast<Object**>(&context_lists[i]->front());
     v->VisitRootPointers(Root::kHandleScope, nullptr, start,
                          start + context_lists[i]->size());
   }
@@ -10907,7 +10907,7 @@ void HandleScopeImplementer::Iterate(RootVisitor* v) {
 }
 
 char* HandleScopeImplementer::Iterate(RootVisitor* v, char* storage) {
-  HandleScopeImplementer* scope_implementer =
+  auto* scope_implementer =
       reinterpret_cast<HandleScopeImplementer*>(storage);
   scope_implementer->IterateThis(v);
   return storage + ArchiveSpacePerThread();
@@ -10915,7 +10915,7 @@ char* HandleScopeImplementer::Iterate(RootVisitor* v, char* storage) {
 
 
 DeferredHandles* HandleScopeImplementer::Detach(Object** prev_limit) {
-  DeferredHandles* deferred =
+  auto* deferred =
       new DeferredHandles(isolate()->handle_scope_data()->next, isolate());
 
   while (!blocks_.empty()) {
@@ -10980,10 +10980,10 @@ void InvokeAccessorGetterCallback(
     const v8::PropertyCallbackInfo<v8::Value>& info,
     v8::AccessorNameGetterCallback getter) {
   // Leaving JavaScript.
-  Isolate* isolate = reinterpret_cast<Isolate*>(info.GetIsolate());
+  auto* isolate = reinterpret_cast<Isolate*>(info.GetIsolate());
   RuntimeCallTimerScope timer(isolate,
                               RuntimeCallCounterId::kAccessorGetterCallback);
-  Address getter_address = reinterpret_cast<Address>(getter);
+  auto getter_address = reinterpret_cast<Address>(getter);
   VMState<EXTERNAL> state(isolate);
   ExternalCallbackScope call_scope(isolate, getter_address);
   getter(property, info);
@@ -10992,10 +10992,10 @@ void InvokeAccessorGetterCallback(
 
 void InvokeFunctionCallback(const v8::FunctionCallbackInfo<v8::Value>& info,
                             v8::FunctionCallback callback) {
-  Isolate* isolate = reinterpret_cast<Isolate*>(info.GetIsolate());
+  auto* isolate = reinterpret_cast<Isolate*>(info.GetIsolate());
   RuntimeCallTimerScope timer(isolate,
                               RuntimeCallCounterId::kInvokeFunctionCallback);
-  Address callback_address = reinterpret_cast<Address>(callback);
+  auto callback_address = reinterpret_cast<Address>(callback);
   VMState<EXTERNAL> state(isolate);
   ExternalCallbackScope call_scope(isolate, callback_address);
   callback(info);

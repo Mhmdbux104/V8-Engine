@@ -317,7 +317,7 @@ V8DebuggerAgentImpl::V8DebuggerAgentImpl(
       m_frontend(frontendChannel),
       m_isolate(m_inspector->isolate()) {}
 
-V8DebuggerAgentImpl::~V8DebuggerAgentImpl() {}
+V8DebuggerAgentImpl::~V8DebuggerAgentImpl() = default;
 
 void V8DebuggerAgentImpl::enableImpl() {
   m_enabled = true;
@@ -618,7 +618,7 @@ Response V8DebuggerAgentImpl::removeBreakpoint(const String16& breakpointId) {
 
 void V8DebuggerAgentImpl::removeBreakpointImpl(const String16& breakpointId) {
   DCHECK(enabled());
-  BreakpointIdToDebuggerBreakpointIdsMap::iterator
+  auto
       debuggerBreakpointIdsIterator =
           m_breakpointIdToDebuggerBreakpointIds.find(breakpointId);
   if (debuggerBreakpointIdsIterator ==
@@ -695,7 +695,7 @@ Response V8DebuggerAgentImpl::continueToLocation(
     Maybe<String16> targetCallFrames) {
   if (!enabled()) return Response::Error(kDebuggerNotEnabled);
   if (!isPaused()) return Response::Error(kDebuggerNotPaused);
-  ScriptsMap::iterator it = m_scripts.find(location->getScriptId());
+  auto it = m_scripts.find(location->getScriptId());
   if (it == m_scripts.end()) {
     return Response::Error("Cannot continue to specified location");
   }
@@ -740,7 +740,7 @@ Response V8DebuggerAgentImpl::getStackTrace(
 bool V8DebuggerAgentImpl::isFunctionBlackboxed(const String16& scriptId,
                                                const v8::debug::Location& start,
                                                const v8::debug::Location& end) {
-  ScriptsMap::iterator it = m_scripts.find(scriptId);
+  auto it = m_scripts.find(scriptId);
   if (it == m_scripts.end()) {
     // Unknown scripts are blackboxed.
     return true;
@@ -783,7 +783,7 @@ V8DebuggerAgentImpl::setBreakpointImpl(const String16& breakpointId,
   v8::HandleScope handles(m_isolate);
   DCHECK(enabled());
 
-  ScriptsMap::iterator scriptIterator = m_scripts.find(scriptId);
+  auto scriptIterator = m_scripts.find(scriptId);
   if (scriptIterator == m_scripts.end()) return nullptr;
   V8DebuggerScript* script = scriptIterator->second.get();
   if (lineNumber < script->startLine() || script->endLine() < lineNumber) {
@@ -832,7 +832,7 @@ Response V8DebuggerAgentImpl::searchInContent(
     Maybe<bool> optionalCaseSensitive, Maybe<bool> optionalIsRegex,
     std::unique_ptr<Array<protocol::Debugger::SearchMatch>>* results) {
   v8::HandleScope handles(m_isolate);
-  ScriptsMap::iterator it = m_scripts.find(scriptId);
+  auto it = m_scripts.find(scriptId);
   if (it == m_scripts.end())
     return Response::Error("No script for id: " + scriptId);
 
@@ -855,7 +855,7 @@ Response V8DebuggerAgentImpl::setScriptSource(
     Maybe<protocol::Runtime::ExceptionDetails>* optOutCompileError) {
   if (!enabled()) return Response::Error(kDebuggerNotEnabled);
 
-  ScriptsMap::iterator it = m_scripts.find(scriptId);
+  auto it = m_scripts.find(scriptId);
   if (it == m_scripts.end()) {
     return Response::Error("No script with given id found");
   }
@@ -924,7 +924,7 @@ Response V8DebuggerAgentImpl::restartFrame(
 Response V8DebuggerAgentImpl::getScriptSource(const String16& scriptId,
                                               String16* scriptSource) {
   if (!enabled()) return Response::Error(kDebuggerNotEnabled);
-  ScriptsMap::iterator it = m_scripts.find(scriptId);
+  auto it = m_scripts.find(scriptId);
   if (it == m_scripts.end())
     return Response::Error("No script for id: " + scriptId);
   *scriptSource = it->second->source();
@@ -1294,7 +1294,7 @@ Response V8DebuggerAgentImpl::currentCallFrames(
             .build();
     TranslateLocation(location.get(), m_debugger->wasmTranslation());
     String16 scriptId = String16::fromInteger(script->Id());
-    ScriptsMap::iterator scriptIterator =
+    auto scriptIterator =
         m_scripts.find(location->getScriptId());
     String16 url;
     if (scriptIterator != m_scripts.end()) {
@@ -1404,7 +1404,7 @@ void V8DebuggerAgentImpl::didParseSource(
 
   m_scripts[scriptId] = std::move(script);
 
-  ScriptsMap::iterator scriptIterator = m_scripts.find(scriptId);
+  auto scriptIterator = m_scripts.find(scriptId);
   DCHECK(scriptIterator != m_scripts.end());
   V8DebuggerScript* scriptRef = scriptIterator->second.get();
   // V8 could create functions for parsed scripts before reporting and asks

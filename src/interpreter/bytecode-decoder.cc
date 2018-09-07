@@ -139,7 +139,7 @@ std::ostream& BytecodeDecoder::Decode(std::ostream& os,
     OperandType op_type = Bytecodes::GetOperandType(bytecode, i);
     int operand_offset =
         Bytecodes::GetOperandOffset(bytecode, i, operand_scale);
-    Address operand_start = reinterpret_cast<Address>(
+    auto operand_start = reinterpret_cast<Address>(
         &bytecode_start[prefix_offset + operand_offset]);
     switch (op_type) {
       case interpreter::OperandType::kIdx:
@@ -201,7 +201,7 @@ std::ostream& BytecodeDecoder::Decode(std::ostream& os,
                   OperandType::kRegCount);
         int reg_count_offset =
             Bytecodes::GetOperandOffset(bytecode, i + 1, operand_scale);
-        Address reg_count_operand = reinterpret_cast<Address>(
+        auto reg_count_operand = reinterpret_cast<Address>(
             &bytecode_start[prefix_offset + reg_count_offset]);
         uint32_t count = DecodeUnsignedOperand(
             reg_count_operand, OperandType::kRegCount, operand_scale);

@@ -273,7 +273,7 @@ class LoopFinderImpl {
   void ResizeBackwardMarks() {
     int new_width = width_ + 1;
     int max = num_nodes();
-    uint32_t* new_backward = zone_->NewArray<uint32_t>(new_width * max);
+    auto* new_backward = zone_->NewArray<uint32_t>(new_width * max);
     memset(new_backward, 0, new_width * max * sizeof(uint32_t));
     if (width_ > 0) {  // copy old matrix data.
       for (int i = 0; i < max; i++) {
@@ -514,7 +514,7 @@ class LoopFinderImpl {
 
 
 LoopTree* LoopFinder::BuildLoopTree(Graph* graph, Zone* zone) {
-  LoopTree* loop_tree =
+  auto* loop_tree =
       new (graph->zone()) LoopTree(graph->NodeCount(), graph->zone());
   LoopFinderImpl finder(graph, loop_tree, zone);
   finder.Run();

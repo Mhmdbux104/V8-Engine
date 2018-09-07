@@ -11,8 +11,8 @@ namespace compiler {
 Node::OutOfLineInputs* Node::OutOfLineInputs::New(Zone* zone, int capacity) {
   size_t size =
       sizeof(OutOfLineInputs) + capacity * (sizeof(Node*) + sizeof(Use));
-  intptr_t raw_buffer = reinterpret_cast<intptr_t>(zone->New(size));
-  Node::OutOfLineInputs* outline =
+  auto raw_buffer = reinterpret_cast<intptr_t>(zone->New(size));
+  auto* outline =
       reinterpret_cast<OutOfLineInputs*>(raw_buffer + capacity * sizeof(Use));
   outline->capacity_ = capacity;
   outline->count_ = 0;
@@ -92,7 +92,7 @@ Node* Node::New(Zone* zone, NodeId id, const Operator* op, int input_count,
     }
 
     size_t size = sizeof(Node) + capacity * (sizeof(Node*) + sizeof(Use));
-    intptr_t raw_buffer = reinterpret_cast<intptr_t>(zone->New(size));
+    auto raw_buffer = reinterpret_cast<intptr_t>(zone->New(size));
     void* node_buffer =
         reinterpret_cast<void*>(raw_buffer + capacity * sizeof(Use));
 

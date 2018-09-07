@@ -100,7 +100,7 @@ struct Tests {
   }
 
   void IsSomeType() {
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type t = *it;
       CHECK_EQ(1, this->IsBitset(t) + t.IsHeapConstant() + t.IsRange() +
                       t.IsOtherNumberConstant() + this->IsUnion(t));
@@ -116,8 +116,8 @@ struct Tests {
     CHECK(bitset(0xFFFFFFFEu) == this->AsBitset(T.Any));
 
     // Union(T1, T2) is bitset for bitsets T1,T2
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type union12 = T.Union(type1, type2);
@@ -127,8 +127,8 @@ struct Tests {
     }
 
     // Intersect(T1, T2) is bitset for bitsets T1,T2
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type intersect12 = T.Intersect(type1, type2);
@@ -138,8 +138,8 @@ struct Tests {
     }
 
     // Union(T1, T2) is bitset if T2 is bitset and T1.Is(T2)
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type union12 = T.Union(type1, type2);
@@ -149,8 +149,8 @@ struct Tests {
     }
 
     // Union(T1, T2) is bitwise disjunction for bitsets T1,T2
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type union12 = T.Union(type1, type2);
@@ -163,8 +163,8 @@ struct Tests {
     }
 
     // Intersect(T1, T2) is bitwise conjunction for bitsets T1,T2 (modulo None)
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         if (this->IsBitset(type1) && this->IsBitset(type2)) {
@@ -178,7 +178,7 @@ struct Tests {
 
   void Constant() {
     // Constructor
-    for (ValueIterator vt = T.values.begin(); vt != T.values.end(); ++vt) {
+    for (auto vt = T.values.begin(); vt != T.values.end(); ++vt) {
       Handle<i::Object> value = *vt;
       Type type = T.NewConstant(value);
       CHECK(type.IsHeapConstant() || type.IsOtherNumberConstant() ||
@@ -186,7 +186,7 @@ struct Tests {
     }
 
     // Value attribute
-    for (ValueIterator vt = T.values.begin(); vt != T.values.end(); ++vt) {
+    for (auto vt = T.values.begin(); vt != T.values.end(); ++vt) {
       Handle<i::Object> value = *vt;
       Type type = T.NewConstant(value);
       if (type.IsHeapConstant()) {
@@ -202,8 +202,8 @@ struct Tests {
     }
 
     // Functionality & Injectivity: Constant(V1) = Constant(V2) iff V1 = V2
-    for (ValueIterator vt1 = T.values.begin(); vt1 != T.values.end(); ++vt1) {
-      for (ValueIterator vt2 = T.values.begin(); vt2 != T.values.end(); ++vt2) {
+    for (auto vt1 = T.values.begin(); vt1 != T.values.end(); ++vt1) {
+      for (auto vt2 = T.values.begin(); vt2 != T.values.end(); ++vt2) {
         Handle<i::Object> value1 = *vt1;
         Handle<i::Object> value2 = *vt2;
         Type type1 = T.NewConstant(value1);
@@ -284,8 +284,8 @@ struct Tests {
 
   void Range() {
     // Constructor
-    for (ValueIterator i = T.integers.begin(); i != T.integers.end(); ++i) {
-      for (ValueIterator j = T.integers.begin(); j != T.integers.end(); ++j) {
+    for (auto i = T.integers.begin(); i != T.integers.end(); ++i) {
+      for (auto j = T.integers.begin(); j != T.integers.end(); ++j) {
         double min = (*i)->Number();
         double max = (*j)->Number();
         if (min > max) std::swap(min, max);
@@ -295,8 +295,8 @@ struct Tests {
     }
 
     // Range attributes
-    for (ValueIterator i = T.integers.begin(); i != T.integers.end(); ++i) {
-      for (ValueIterator j = T.integers.begin(); j != T.integers.end(); ++j) {
+    for (auto i = T.integers.begin(); i != T.integers.end(); ++i) {
+      for (auto j = T.integers.begin(); j != T.integers.end(); ++j) {
         double min = (*i)->Number();
         double max = (*j)->Number();
         if (min > max) std::swap(min, max);
@@ -308,13 +308,13 @@ struct Tests {
 
     // Functionality & Injectivity:
     // Range(min1, max1) = Range(min2, max2) <=> min1 = min2 /\ max1 = max2
-    for (ValueIterator i1 = T.integers.begin();
+    for (auto i1 = T.integers.begin();
         i1 != T.integers.end(); ++i1) {
-      for (ValueIterator j1 = i1;
+      for (auto j1 = i1;
           j1 != T.integers.end(); ++j1) {
-        for (ValueIterator i2 = T.integers.begin();
+        for (auto i2 = T.integers.begin();
             i2 != T.integers.end(); ++i2) {
-          for (ValueIterator j2 = i2;
+          for (auto j2 = i2;
               j2 != T.integers.end(); ++j2) {
             double min1 = (*i1)->Number();
             double max1 = (*j1)->Number();
@@ -348,7 +348,7 @@ struct Tests {
     */
 
     // If b is regular numeric bitset, then b.Min() and b.Max() are integers.
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       if (this->IsBitset(type) && type.Is(T.Number) && !type.Is(T.NaN)) {
         CHECK(IsInteger(type.Min()) && IsInteger(type.Max()));
@@ -357,8 +357,8 @@ struct Tests {
 
     // If b1 and b2 are regular numeric bitsets with b1.Is(b2), then
     // b1.Min() >= b2.Min() and b1.Max() <= b2.Max().
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         if (this->IsBitset(type1) && type1.Is(type2) && type2.Is(T.Number) &&
@@ -370,7 +370,7 @@ struct Tests {
     }
 
     // Lub(Range(x,y)).Min() <= x and y <= Lub(Range(x,y)).Max()
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       if (type.IsRange()) {
         Type lub = type.BitsetLubForTesting();
@@ -380,7 +380,7 @@ struct Tests {
 
     // Rangification: If T.Is(Range(-inf,+inf)) and T is inhabited, then
     // T.Is(Range(T.Min(), T.Max())).
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       CHECK(!type.Is(T.Integer) || type.IsNone() ||
             type.Is(T.Range(type.Min(), type.Max())));
@@ -389,15 +389,15 @@ struct Tests {
 
   void BitsetGlb() {
     // Lower: (T->BitsetGlb()).Is(T)
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       Type glb = type.BitsetGlbForTesting();
       CHECK(glb.Is(type));
     }
 
     // Greatest: If T1.IsBitset() and T1.Is(T2), then T1.Is(T2->BitsetGlb())
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type glb2 = type2.BitsetGlbForTesting();
@@ -406,8 +406,8 @@ struct Tests {
     }
 
     // Monotonicity: T1.Is(T2) implies (T1->BitsetGlb()).Is(T2->BitsetGlb())
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type glb1 = type1.BitsetGlbForTesting();
@@ -419,15 +419,15 @@ struct Tests {
 
   void BitsetLub() {
     // Upper: T.Is(T->BitsetLub())
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       Type lub = type.BitsetLubForTesting();
       CHECK(type.Is(lub));
     }
 
     // Least: If T2.IsBitset() and T1.Is(T2), then (T1->BitsetLub()).Is(T2)
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type lub1 = type1.BitsetLubForTesting();
@@ -436,8 +436,8 @@ struct Tests {
     }
 
     // Monotonicity: T1.Is(T2) implies (T1->BitsetLub()).Is(T2->BitsetLub())
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type lub1 = type1.BitsetLubForTesting();
@@ -449,39 +449,39 @@ struct Tests {
 
   void Is1() {
     // Least Element (Bottom): None.Is(T)
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       CHECK(T.None.Is(type));
     }
 
     // Greatest Element (Top): T.Is(Any)
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       CHECK(type.Is(T.Any));
     }
 
     // Bottom Uniqueness: T.Is(None) implies T = None
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       if (type.Is(T.None)) CheckEqual(type, T.None);
     }
 
     // Top Uniqueness: Any.Is(T) implies T = Any
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       if (T.Any.Is(type)) CheckEqual(type, T.Any);
     }
 
     // Reflexivity: T.Is(T)
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       CHECK(type.Is(type));
     }
 
     // Transitivity: T1.Is(T2) and T2.Is(T3) implies T1.Is(T3)
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
-        for (TypeIterator it3 = T.types.begin(); it3 != T.types.end(); ++it3) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+        for (auto it3 = T.types.begin(); it3 != T.types.end(); ++it3) {
           Type type1 = *it1;
           Type type2 = *it2;
           Type type3 = *it3;
@@ -491,8 +491,8 @@ struct Tests {
     }
 
     // Antisymmetry: T1.Is(T2) and T2.Is(T1) iff T1 = T2
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         CHECK((type1.Is(type2) && type2.Is(type1)) == Equal(type1, type2));
@@ -500,8 +500,8 @@ struct Tests {
     }
 
     // (In-)Compatibilities.
-    for (TypeIterator i = T.types.begin(); i != T.types.end(); ++i) {
-      for (TypeIterator j = T.types.begin(); j != T.types.end(); ++j) {
+    for (auto i = T.types.begin(); i != T.types.end(); ++i) {
+      for (auto j = T.types.begin(); j != T.types.end(); ++j) {
         Type type1 = *i;
         Type type2 = *j;
         CHECK(
@@ -518,13 +518,13 @@ struct Tests {
 
   void Is2() {
     // Range(X1, Y1).Is(Range(X2, Y2)) iff X1 >= X2 /\ Y1 <= Y2
-    for (ValueIterator i1 = T.integers.begin();
+    for (auto i1 = T.integers.begin();
         i1 != T.integers.end(); ++i1) {
-      for (ValueIterator j1 = i1;
+      for (auto j1 = i1;
           j1 != T.integers.end(); ++j1) {
-        for (ValueIterator i2 = T.integers.begin();
+        for (auto i2 = T.integers.begin();
              i2 != T.integers.end(); ++i2) {
-          for (ValueIterator j2 = i2;
+          for (auto j2 = i2;
                j2 != T.integers.end(); ++j2) {
             double min1 = (*i1)->Number();
             double max1 = (*j1)->Number();
@@ -541,8 +541,8 @@ struct Tests {
     }
 
     // Constant(V1).Is(Constant(V2)) iff V1 = V2
-    for (ValueIterator vt1 = T.values.begin(); vt1 != T.values.end(); ++vt1) {
-      for (ValueIterator vt2 = T.values.begin(); vt2 != T.values.end(); ++vt2) {
+    for (auto vt1 = T.values.begin(); vt1 != T.values.end(); ++vt1) {
+      for (auto vt2 = T.values.begin(); vt2 != T.values.end(); ++vt2) {
         Handle<i::Object> value1 = *vt1;
         Handle<i::Object> value2 = *vt2;
         Type const_type1 = T.NewConstant(value1);
@@ -566,7 +566,7 @@ struct Tests {
     // Range-specific subtyping
 
     // Lub(Range(x,y)).Is(T.Union(T.Integral32, T.OtherNumber))
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       if (type.IsRange()) {
         Type lub = type.BitsetLubForTesting();
@@ -627,26 +627,26 @@ struct Tests {
 
   void Maybe() {
     // T.Maybe(Any) iff T inhabited
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       CHECK(type.Maybe(T.Any) == !type.IsNone());
     }
 
     // T.Maybe(None) never
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       CHECK(!type.Maybe(T.None));
     }
 
     // Reflexivity upto Inhabitation: T.Maybe(T) iff T inhabited
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       CHECK(type.Maybe(type) == !type.IsNone());
     }
 
     // Symmetry: T1.Maybe(T2) iff T2.Maybe(T1)
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         CHECK(type1.Maybe(type2) == type2.Maybe(type1));
@@ -654,8 +654,8 @@ struct Tests {
     }
 
     // T1.Maybe(T2) implies T1, T2 inhabited
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         CHECK(!type1.Maybe(type2) || (!type1.IsNone() && !type2.IsNone()));
@@ -663,8 +663,8 @@ struct Tests {
     }
 
     // T1.Maybe(T2) implies Intersect(T1, T2) inhabited
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type intersect12 = T.Intersect(type1, type2);
@@ -673,8 +673,8 @@ struct Tests {
     }
 
     // T1.Is(T2) and T1 inhabited implies T1.Maybe(T2)
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         CHECK(!(type1.Is(type2) && !type1.IsNone()) || type1.Maybe(type2));
@@ -682,8 +682,8 @@ struct Tests {
     }
 
     // Constant(V1).Maybe(Constant(V2)) iff V1 = V2
-    for (ValueIterator vt1 = T.values.begin(); vt1 != T.values.end(); ++vt1) {
-      for (ValueIterator vt2 = T.values.begin(); vt2 != T.values.end(); ++vt2) {
+    for (auto vt1 = T.values.begin(); vt1 != T.values.end(); ++vt1) {
+      for (auto vt2 = T.values.begin(); vt2 != T.values.end(); ++vt2) {
         Handle<i::Object> value1 = *vt1;
         Handle<i::Object> value2 = *vt2;
         Type const_type1 = T.NewConstant(value1);
@@ -741,29 +741,29 @@ struct Tests {
 
   void Union1() {
     // Identity: Union(T, None) = T
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       Type union_type = T.Union(type, T.None);
       CheckEqual(union_type, type);
     }
 
     // Domination: Union(T, Any) = Any
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       Type union_type = T.Union(type, T.Any);
       CheckEqual(union_type, T.Any);
     }
 
     // Idempotence: Union(T, T) = T
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       Type union_type = T.Union(type, type);
       CheckEqual(union_type, type);
     }
 
     // Commutativity: Union(T1, T2) = Union(T2, T1)
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type union12 = T.Union(type1, type2);
@@ -794,8 +794,8 @@ struct Tests {
     */
 
     // Meet: T1.Is(Union(T1, T2)) and T2.Is(Union(T1, T2))
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type union12 = T.Union(type1, type2);
@@ -805,8 +805,8 @@ struct Tests {
     }
 
     // Upper Boundedness: T1.Is(T2) implies Union(T1, T2) = T2
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type union12 = T.Union(type1, type2);
@@ -857,10 +857,10 @@ struct Tests {
 
   void Union3() {
     // Monotonicity: T1.Is(T2) or T1.Is(T3) implies T1.Is(Union(T2, T3))
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
       HandleScope scope(isolate);
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
-        for (TypeIterator it3 = it2; it3 != T.types.end(); ++it3) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+        for (auto it3 = it2; it3 != T.types.end(); ++it3) {
           Type type1 = *it1;
           Type type2 = *it2;
           Type type3 = *it3;
@@ -908,29 +908,29 @@ struct Tests {
 
   void Intersect() {
     // Identity: Intersect(T, Any) = T
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       Type intersect_type = T.Intersect(type, T.Any);
       CheckEqual(intersect_type, type);
     }
 
     // Domination: Intersect(T, None) = None
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       Type intersect_type = T.Intersect(type, T.None);
       CheckEqual(intersect_type, T.None);
     }
 
     // Idempotence: Intersect(T, T) = T
-    for (TypeIterator it = T.types.begin(); it != T.types.end(); ++it) {
+    for (auto it = T.types.begin(); it != T.types.end(); ++it) {
       Type type = *it;
       Type intersect_type = T.Intersect(type, type);
       CheckEqual(intersect_type, type);
     }
 
     // Commutativity: Intersect(T1, T2) = Intersect(T2, T1)
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type intersect12 = T.Intersect(type1, type2);
@@ -940,8 +940,8 @@ struct Tests {
     }
 
     // Lower Boundedness: T1.Is(T2) implies Intersect(T1, T2) = T1
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
         Type type1 = *it1;
         Type type2 = *it2;
         Type intersect12 = T.Intersect(type1, type2);
@@ -950,10 +950,10 @@ struct Tests {
     }
 
     // Monotonicity: T1.Is(T2) and T1.Is(T3) implies T1.Is(Intersect(T2, T3))
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
       HandleScope scope(isolate);
-      for (TypeIterator it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
-        for (TypeIterator it3 = T.types.begin(); it3 != T.types.end(); ++it3) {
+      for (auto it2 = T.types.begin(); it2 != T.types.end(); ++it2) {
+        for (auto it3 = T.types.begin(); it3 != T.types.end(); ++it3) {
           Type type1 = *it1;
           Type type2 = *it2;
           Type type3 = *it3;
@@ -1031,7 +1031,7 @@ struct Tests {
 
   void GetRange() {
     // GetRange(Range(a, b)) = Range(a, b).
-    for (TypeIterator it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
+    for (auto it1 = T.types.begin(); it1 != T.types.end(); ++it1) {
       Type type1 = *it1;
       if (type1.IsRange()) {
         const RangeType* range = type1.GetRange().AsRange();

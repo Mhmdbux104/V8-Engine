@@ -119,7 +119,7 @@ class InterpreterHandle {
       WasmInterpreter::Thread* thread, Address frame_pointer) {
     DCHECK_EQ(1, activations_.count(frame_pointer));
     uint32_t activation_id = activations_.find(frame_pointer)->second;
-    uint32_t num_activations = static_cast<uint32_t>(activations_.size() - 1);
+    auto num_activations = static_cast<uint32_t>(activations_.size() - 1);
     uint32_t frame_base = thread->ActivationFrameBase(activation_id);
     uint32_t frame_limit = activation_id == num_activations
                                ? thread->GetFrameCount()
@@ -174,7 +174,7 @@ class InterpreterHandle {
     ScopedVector<WasmValue> wasm_args(num_params);
     Address arg_buf_ptr = arg_buffer;
     for (int i = 0; i < num_params; ++i) {
-      uint32_t param_size = static_cast<uint32_t>(
+      auto param_size = static_cast<uint32_t>(
           ValueTypes::ElementSizeInBytes(sig->GetParam(i)));
 #define CASE_ARG_TYPE(type, ctype)                                    \
   case type:                                                          \
@@ -385,7 +385,7 @@ class InterpreterHandle {
     DCHECK_EQ(1, activations_.count(frame_pointer));
     // Activations must be properly stacked:
     DCHECK_EQ(activations_.size() - 1, activations_[frame_pointer]);
-    uint32_t activation_id = static_cast<uint32_t>(activations_.size() - 1);
+    auto activation_id = static_cast<uint32_t>(activations_.size() - 1);
 
     // Unwind the frames of the current activation if not already unwound.
     WasmInterpreter::Thread* thread = interpreter()->GetThread(0);

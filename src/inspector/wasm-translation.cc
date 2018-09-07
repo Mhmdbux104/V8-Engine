@@ -74,7 +74,7 @@ class WasmTranslation::TranslatorImpl {
                                                             int index) = 0;
   virtual const String16 GetHash(v8::Isolate*, int index) = 0;
 
-  virtual ~TranslatorImpl() {}
+  virtual ~TranslatorImpl() = default;
 
   class RawTranslator;
   class DisassemblingTranslator;
@@ -130,11 +130,11 @@ class WasmTranslation::TranslatorImpl::DisassemblingTranslator
   void Translate(TransLocation* loc) override {
     const OffsetTable& offset_table = GetOffsetTable(loc);
     DCHECK(!offset_table.empty());
-    uint32_t byte_offset = static_cast<uint32_t>(loc->column);
+    auto byte_offset = static_cast<uint32_t>(loc->column);
 
     // Binary search for the given offset.
     unsigned left = 0;                                            // inclusive
-    unsigned right = static_cast<unsigned>(offset_table.size());  // exclusive
+    auto right = static_cast<unsigned>(offset_table.size());  // exclusive
     while (right - left > 1) {
       unsigned mid = (left + right) / 2;
       if (offset_table[mid].byte_offset <= byte_offset) {

@@ -14,7 +14,7 @@ namespace compiler {
 RedundancyElimination::RedundancyElimination(Editor* editor, Zone* zone)
     : AdvancedReducer(editor), node_checks_(zone), zone_(zone) {}
 
-RedundancyElimination::~RedundancyElimination() {}
+RedundancyElimination::~RedundancyElimination() = default;
 
 Reduction RedundancyElimination::Reduce(Node* node) {
   if (node_checks_.Get(node)) return NoChange();
@@ -127,7 +127,7 @@ void RedundancyElimination::EffectPathChecks::Merge(
 RedundancyElimination::EffectPathChecks const*
 RedundancyElimination::EffectPathChecks::AddCheck(Zone* zone,
                                                   Node* node) const {
-  Check* head = new (zone->New(sizeof(Check))) Check(node, head_);
+  auto* head = new (zone->New(sizeof(Check))) Check(node, head_);
   return new (zone->New(sizeof(EffectPathChecks)))
       EffectPathChecks(head, size_ + 1);
 }

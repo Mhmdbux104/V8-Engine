@@ -174,7 +174,7 @@ class Utf8ChunkedStream : public ChunkedStream<uint16_t> {
       if (t != unibrow::Utf8::kBufferEmpty) {
         DCHECK_EQ(t, unibrow::Utf8::kBadChar);
         incomplete_char_ = 0;
-        uint16_t* result = new uint16_t[1];
+        auto* result = new uint16_t[1];
         result[0] = unibrow::Utf8::kBadChar;
         chunks_.emplace_back(result, position, 1);
         position++;
@@ -217,7 +217,7 @@ class Utf8ChunkedStream : public ChunkedStream<uint16_t> {
     }
 
     // Update the state and produce a chunk with complete characters.
-    uint16_t* result = new uint16_t[chars];
+    auto* result = new uint16_t[chars];
     uint16_t* cursor = result;
     i = 0;
 
@@ -257,7 +257,7 @@ template <template <typename T> class ByteStream>
 class BufferedCharacterStream : public CharacterStream<uint16_t> {
  public:
   template <class... TArgs>
-  BufferedCharacterStream(size_t pos, TArgs... args) : byte_stream_(args...) {
+  explicit BufferedCharacterStream(size_t pos, TArgs... args) : byte_stream_(args...) {
     buffer_pos_ = pos;
   }
 
@@ -294,7 +294,7 @@ template <template <typename T> class ByteStream>
 class UnbufferedCharacterStream : public CharacterStream<uint16_t> {
  public:
   template <class... TArgs>
-  UnbufferedCharacterStream(size_t pos, TArgs... args) : byte_stream_(args...) {
+  explicit UnbufferedCharacterStream(size_t pos, TArgs... args) : byte_stream_(args...) {
     buffer_pos_ = pos;
   }
 

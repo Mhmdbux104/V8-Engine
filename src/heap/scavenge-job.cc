@@ -104,7 +104,7 @@ void ScavengeJob::ScheduleIdleTaskIfNeeded(Heap* heap, int bytes_allocated) {
 
 void ScavengeJob::ScheduleIdleTask(Heap* heap) {
   if (!idle_task_pending_ && !heap->IsTearingDown()) {
-    v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(heap->isolate());
+    auto* isolate = reinterpret_cast<v8::Isolate*>(heap->isolate());
     if (V8::GetCurrentPlatform()->IdleTasksEnabled(isolate)) {
       idle_task_pending_ = true;
       auto task = new IdleTask(heap->isolate(), this);

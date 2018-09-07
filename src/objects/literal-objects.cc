@@ -466,20 +466,20 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
   STATIC_ASSERT(JSFunction::kLengthDescriptorIndex == 0);
   {
     // Add length_accessor.
-    PropertyAttributes attribs =
+    auto attribs =
         static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY);
     static_desc.AddConstant(isolate, factory->length_string(),
                             factory->function_length_accessor(), attribs);
   }
   {
     // Add prototype_accessor.
-    PropertyAttributes attribs =
+    auto attribs =
         static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
     static_desc.AddConstant(isolate, factory->prototype_string(),
                             factory->function_prototype_accessor(), attribs);
   }
   if (FunctionLiteral::NeedsHomeObject(expr->constructor())) {
-    PropertyAttributes attribs =
+    auto attribs =
         static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
     Handle<Object> value(
         Smi::FromInt(ClassBoilerplate::kPrototypeArgumentIndex), isolate);
@@ -567,7 +567,7 @@ Handle<ClassBoilerplate> ClassBoilerplate::BuildClassBoilerplate(
       install_class_name_accessor = true;
     } else {
       // Set class name accessor if the "name" method was not added yet.
-      PropertyAttributes attribs =
+      auto attribs =
           static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY);
       static_desc.AddConstant(isolate, factory->name_string(),
                               factory->function_name_accessor(), attribs);

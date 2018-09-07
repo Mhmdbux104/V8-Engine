@@ -343,7 +343,7 @@ ExternalReference ExternalReference::wasm_word32_ror() {
 }
 
 static void f64_acos_wrapper(Address data) {
-  double input = ReadUnalignedValue<double>(data);
+  auto input = ReadUnalignedValue<double>(data);
   WriteUnalignedValue(data, base::ieee754::acos(input));
 }
 
@@ -352,7 +352,7 @@ ExternalReference ExternalReference::f64_acos_wrapper_function() {
 }
 
 static void f64_asin_wrapper(Address data) {
-  double input = ReadUnalignedValue<double>(data);
+  auto input = ReadUnalignedValue<double>(data);
   WriteUnalignedValue<double>(data, base::ieee754::asin(input));
 }
 
@@ -365,8 +365,8 @@ ExternalReference ExternalReference::wasm_float64_pow() {
 }
 
 static void f64_mod_wrapper(Address data) {
-  double dividend = ReadUnalignedValue<double>(data);
-  double divisor = ReadUnalignedValue<double>(data + sizeof(dividend));
+  auto dividend = ReadUnalignedValue<double>(data);
+  auto divisor = ReadUnalignedValue<double>(data + sizeof(dividend));
   WriteUnalignedValue<double>(data, Modulo(dividend, divisor));
 }
 
@@ -792,7 +792,7 @@ ExternalReference ExternalReference::intl_convert_one_byte_to_lower() {
 }
 
 ExternalReference ExternalReference::intl_to_latin1_lower_table() {
-  uint8_t* ptr = const_cast<uint8_t*>(ToLatin1LowerTable());
+  auto* ptr = const_cast<uint8_t*>(ToLatin1LowerTable());
   return ExternalReference(reinterpret_cast<Address>(ptr));
 }
 #endif  // V8_INTL_SUPPORT
