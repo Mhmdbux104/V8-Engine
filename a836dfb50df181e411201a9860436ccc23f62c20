@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35c3b7a6_52463fa0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T10:08:54Z",
+      "side": 1,
+      "message": "nit: The style guide recommends to use \"imperative mood\" in the title (see https://chris.beams.io/posts/git-commit/#imperative, referenced from http://go/chromium-commit-messages).",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "a836dfb50df181e411201a9860436ccc23f62c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "183864e2_8fc0f723",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T10:08:54Z",
+      "side": 1,
+      "message": "This change does not save us anything. A copy is created anyway when passing the shared_ptr to WasmModuleObject::New below. I would have preferred to keep this argument as it is and just add a std::move below. That would still allow to e.g. pass a unique_ptr as argument, or an rvalue reference (temporary object).",
+      "revId": "a836dfb50df181e411201a9860436ccc23f62c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
