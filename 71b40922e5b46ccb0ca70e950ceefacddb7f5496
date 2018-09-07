@@ -130,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "a93e5587_e4cac6eb",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:00:48Z",
+      "side": 1,
+      "message": "I see \u0027k\u0027 in the spec, but not \u0027a\u0027, so adding a comment with your above explanation would help.",
+      "parentUuid": "0f012b5b_19229411",
+      "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03e1b6ad_7808b0c9",
         "filename": "src/builtins/builtins-array-gen.cc",
         "patchSetId": 1
@@ -180,6 +198,24 @@
       "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff80297_93e26995",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:00:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68728e83_283de93e",
+      "revId": "71b40922e5b46ccb0ca70e950ceefacddb7f5496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
