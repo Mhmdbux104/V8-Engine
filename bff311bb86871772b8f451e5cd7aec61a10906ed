@@ -34,6 +34,29 @@
       "revId": "bff311bb86871772b8f451e5cd7aec61a10906ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92e0f6dc_b5016620",
+        "filename": "src/utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T11:08:57Z",
+      "side": 1,
+      "message": "You should drop this. Otherwise it will not work for non-default TLTraits.",
+      "range": {
+        "startLine": 1824,
+        "startChar": 32,
+        "endLine": 1824,
+        "endChar": 46
+      },
+      "revId": "bff311bb86871772b8f451e5cd7aec61a10906ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

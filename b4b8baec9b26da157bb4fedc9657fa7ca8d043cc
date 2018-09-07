@@ -2,6 +2,200 @@
   "comments": [
     {
       "key": {
+        "uuid": "dec30ae9_68c0a862",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T11:08:57Z",
+      "side": 1,
+      "message": "DCHECK( .is_empty())",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0878385_a3a1a040",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T11:08:57Z",
+      "side": 1,
+      "message": "\u003d",
+      "range": {
+        "startLine": 1467,
+        "startChar": 23,
+        "endLine": 1467,
+        "endChar": 31
+      },
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d5d656b_76f5a43e",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T11:08:57Z",
+      "side": 1,
+      "message": "\u003d",
+      "range": {
+        "startLine": 1543,
+        "startChar": 15,
+        "endLine": 1543,
+        "endChar": 32
+      },
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa98c83a_64e803f0",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T11:08:57Z",
+      "side": 1,
+      "message": "Maybe unresolved_list_ to avoid confusion.",
+      "range": {
+        "startLine": 527,
+        "startChar": 30,
+        "endLine": 527,
+        "endChar": 41
+      },
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fdc4b26_b8d36dfd",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T11:08:57Z",
+      "side": 1,
+      "message": "I\u0027d suggest to \n  typedef std::function\u003cvoid(VariableProxy*)\u003e ProxyStackVisitor;\nand move the function back to the .cc file and pass the visitor by const reference.",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25540ebb_186719f3",
+        "filename": "src/utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T11:08:57Z",
+      "side": 1,
+      "message": "I think this class is already big enough to live in its own header file. Maybe as in a follow-up CL.",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef38e569_9260f4c6",
+        "filename": "src/utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1713,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T11:08:57Z",
+      "side": 1,
+      "message": "As far as I understand this case is already an UB. I\u0027d suggest to remove or DCHECK it.",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d723187_1558bcce",
+        "filename": "src/utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T11:08:57Z",
+      "side": 1,
+      "message": "I\u0027d prefer the \"tail_(other.head_ ? other.tail_ : \u0026head_)\" approach as in the move constructor.",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30be9d1e_7df511be",
+        "filename": "src/utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T11:08:57Z",
+      "side": 1,
+      "message": "\u003d\u003d",
+      "range": {
+        "startLine": 1797,
+        "startChar": 20,
+        "endLine": 1797,
+        "endChar": 22
+      },
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e0d611d_35af61d7",
+        "filename": "src/utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T11:08:57Z",
+      "side": 1,
+      "message": "Given that this class provides iterators support you can just use std::advance(list.begin(), i) in tests instead.",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd7282a5_f2e3cf0e",
         "filename": "test/unittests/utils/threaded-list.cc",
         "patchSetId": 11
