@@ -847,12 +847,12 @@ BUILTIN(DatePrototypeToLocaleDateString) {
   RETURN_RESULT_OR_FAILURE(isolate,
                            JSDateTimeFormat::ToLocaleDateTime(
                                isolate,
-                               date,                            // date
-                               args.atOrUndefined(isolate, 1),  // locales
-                               args.atOrUndefined(isolate, 2),  // options
-                               "date",                          // required
-                               "date",                          // defaults
-                               "dateformatdate"));              // service
+                               date,                             // date
+                               args.atOrUndefined(isolate, 1),   // locales
+                               args.atOrUndefined(isolate, 2),   // options
+                               JSDateTimeFormat::kRequiredDate,  // required
+                               JSDateTimeFormat::kDefaultsDate,  // defaults
+                               "dateformatdate"));               // service
 }
 
 // ecma402 #sup-date.prototype.tolocalestring
@@ -865,8 +865,8 @@ BUILTIN(DatePrototypeToLocaleString) {
                                date,                            // date
                                args.atOrUndefined(isolate, 1),  // locales
                                args.atOrUndefined(isolate, 2),  // options
-                               "any",                           // required
-                               "all",                           // defaults
+                               JSDateTimeFormat::kRequiredAny,  // required
+                               JSDateTimeFormat::kDefaultsAll,  // defaults
                                "dateformatall"));               // service
 }
 
@@ -877,12 +877,12 @@ BUILTIN(DatePrototypeToLocaleTimeString) {
   RETURN_RESULT_OR_FAILURE(isolate,
                            JSDateTimeFormat::ToLocaleDateTime(
                                isolate,
-                               date,                            // date
-                               args.atOrUndefined(isolate, 1),  // locales
-                               args.atOrUndefined(isolate, 2),  // options
-                               "time",                          // required
-                               "time",                          // defaults
-                               "dateformattime"));              // service
+                               date,                             // date
+                               args.atOrUndefined(isolate, 1),   // locales
+                               args.atOrUndefined(isolate, 2),   // options
+                               JSDateTimeFormat::kRequiredTime,  // required
+                               JSDateTimeFormat::kDefaultsTime,  // defaults
+                               "dateformattime"));               // service
 }
 #endif  // V8_INTL_SUPPORT
 
