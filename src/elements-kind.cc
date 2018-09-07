@@ -73,7 +73,7 @@ struct InitializeFastElementsKindSequence {
   static void Construct(void* fast_elements_kind_sequence_ptr_arg) {
     auto fast_elements_kind_sequence_ptr =
         reinterpret_cast<ElementsKind**>(fast_elements_kind_sequence_ptr_arg);
-    ElementsKind* fast_elements_kind_sequence =
+    auto* fast_elements_kind_sequence =
         new ElementsKind[kFastElementsKindCount];
     *fast_elements_kind_sequence_ptr = fast_elements_kind_sequence;
     STATIC_ASSERT(PACKED_SMI_ELEMENTS == FIRST_FAST_ELEMENTS_KIND);

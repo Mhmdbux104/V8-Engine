@@ -100,7 +100,7 @@ void Interpreter::SetBytecodeHandler(Bytecode bytecode,
 size_t Interpreter::GetDispatchTableIndex(Bytecode bytecode,
                                           OperandScale operand_scale) {
   static const size_t kEntriesPerOperandScale = 1u << kBitsPerByte;
-  size_t index = static_cast<size_t>(bytecode);
+  auto index = static_cast<size_t>(bytecode);
   switch (operand_scale) {
     case OperandScale::kSingle:
       return index;
@@ -254,7 +254,7 @@ uintptr_t Interpreter::GetDispatchCounter(Bytecode from, Bytecode to) const {
 }
 
 Local<v8::Object> Interpreter::GetDispatchCountersObject() {
-  v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+  auto* isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   Local<v8::Context> context = isolate->GetCurrentContext();
 
   Local<v8::Object> counters_map = v8::Object::New(isolate);

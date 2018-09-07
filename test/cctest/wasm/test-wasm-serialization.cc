@@ -53,7 +53,7 @@ class WasmSerializationTest {
   }
 
   static void BuildWireBytes(Zone* zone, ZoneBuffer* buffer) {
-    WasmModuleBuilder* builder = new (zone) WasmModuleBuilder(zone);
+    auto* builder = new (zone) WasmModuleBuilder(zone);
     TestSignatures sigs;
 
     WasmFunctionBuilder* f = builder->AddFunction(sigs.i_i());
@@ -67,7 +67,7 @@ class WasmSerializationTest {
   void ClearSerializedData() { serialized_bytes_ = {nullptr, 0}; }
 
   void InvalidateVersion() {
-    uint32_t* slot = reinterpret_cast<uint32_t*>(
+    auto* slot = reinterpret_cast<uint32_t*>(
         const_cast<uint8_t*>(serialized_bytes_.start) +
         SerializedCodeData::kVersionHashOffset);
     *slot = Version::Hash() + 1;
@@ -78,7 +78,7 @@ class WasmSerializationTest {
   }
 
   void InvalidateLength() {
-    uint32_t* slot = reinterpret_cast<uint32_t*>(
+    auto* slot = reinterpret_cast<uint32_t*>(
         const_cast<uint8_t*>(serialized_bytes_.start) +
         SerializedCodeData::kPayloadLengthOffset);
     *slot = 0u;
@@ -162,7 +162,7 @@ class WasmSerializationTest {
           v8_module_obj.As<v8::WasmCompiledModule>();
       v8::WasmCompiledModule::BufferReference uncompiled_bytes =
           v8_compiled_module->GetWasmWireBytesRef();
-      uint8_t* bytes_copy = zone()->NewArray<uint8_t>(uncompiled_bytes.size);
+      auto* bytes_copy = zone()->NewArray<uint8_t>(uncompiled_bytes.size);
       memcpy(bytes_copy, uncompiled_bytes.start, uncompiled_bytes.size);
       wire_bytes_ = {bytes_copy, uncompiled_bytes.size};
       // keep alive data_ until the end
@@ -288,7 +288,7 @@ void TestTransferrableWasmModules(bool should_share) {
     v8::HandleScope scope(from_isolate);
     LocalContext env(from_isolate);
 
-    Isolate* from_i_isolate = reinterpret_cast<Isolate*>(from_isolate);
+    auto* from_i_isolate = reinterpret_cast<Isolate*>(from_isolate);
     testing::SetupIsolateForWasmModule(from_i_isolate);
     ErrorThrower thrower(from_i_isolate, "TestTransferrableWasmModules");
     MaybeHandle<WasmModuleObject> maybe_module_object =

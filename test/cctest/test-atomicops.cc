@@ -181,8 +181,8 @@ static AtomicType TestFillValue() {
 // Not testing atomicity.
 template <class AtomicType>
 static void TestStore() {
-  const AtomicType kVal1 = TestFillValue<AtomicType>();
-  const AtomicType kVal2 = static_cast<AtomicType>(-1);
+  const auto kVal1 = TestFillValue<AtomicType>();
+  const auto kVal2 = static_cast<AtomicType>(-1);
 
   AtomicType value;
 
@@ -201,8 +201,8 @@ static void TestStore() {
 // Merge this test with TestStore as soon as we have Atomic8 acquire
 // and release stores.
 static void TestStoreAtomic8() {
-  const Atomic8 kVal1 = TestFillValue<Atomic8>();
-  const Atomic8 kVal2 = static_cast<Atomic8>(-1);
+  const auto kVal1 = TestFillValue<Atomic8>();
+  const auto kVal2 = static_cast<Atomic8>(-1);
 
   Atomic8 value;
 
@@ -217,8 +217,8 @@ static void TestStoreAtomic8() {
 // Not testing atomicity.
 template <class AtomicType>
 static void TestLoad() {
-  const AtomicType kVal1 = TestFillValue<AtomicType>();
-  const AtomicType kVal2 = static_cast<AtomicType>(-1);
+  const auto kVal1 = TestFillValue<AtomicType>();
+  const auto kVal2 = static_cast<AtomicType>(-1);
 
   AtomicType value;
 
@@ -237,8 +237,8 @@ static void TestLoad() {
 // Merge this test with TestLoad as soon as we have Atomic8 acquire
 // and release loads.
 static void TestLoadAtomic8() {
-  const Atomic8 kVal1 = TestFillValue<Atomic8>();
-  const Atomic8 kVal2 = static_cast<Atomic8>(-1);
+  const auto kVal1 = TestFillValue<Atomic8>();
+  const auto kVal2 = static_cast<Atomic8>(-1);
 
   Atomic8 value;
 

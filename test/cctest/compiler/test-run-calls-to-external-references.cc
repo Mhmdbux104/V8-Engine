@@ -18,7 +18,7 @@ void TestExternalReference_ConvertOp(
     void (*wrapper)(Address), Iterable inputs) {
   constexpr size_t kBufferSize = Max(sizeof(InType), sizeof(OutType));
   uint8_t buffer[kBufferSize] = {0};
-  Address buffer_addr = reinterpret_cast<Address>(buffer);
+  auto buffer_addr = reinterpret_cast<Address>(buffer);
 
   Node* function = m->ExternalConstant(ref);
   m->CallCFunction1(MachineType::Pointer(), MachineType::Pointer(), function,
@@ -29,11 +29,11 @@ void TestExternalReference_ConvertOp(
     WriteUnalignedValue<InType>(buffer_addr, input);
 
     CHECK_EQ(4356, m->Call());
-    OutType output = ReadUnalignedValue<OutType>(buffer_addr);
+    auto output = ReadUnalignedValue<OutType>(buffer_addr);
 
     WriteUnalignedValue<InType>(buffer_addr, input);
     wrapper(buffer_addr);
-    OutType expected_output = ReadUnalignedValue<OutType>(buffer_addr);
+    auto expected_output = ReadUnalignedValue<OutType>(buffer_addr);
 
     CHECK_EQ(expected_output, output);
   }
@@ -45,7 +45,7 @@ void TestExternalReference_ConvertOpWithOutputAndReturn(
     int32_t (*wrapper)(Address), Iterable inputs) {
   constexpr size_t kBufferSize = Max(sizeof(InType), sizeof(OutType));
   uint8_t buffer[kBufferSize] = {0};
-  Address buffer_addr = reinterpret_cast<Address>(buffer);
+  auto buffer_addr = reinterpret_cast<Address>(buffer);
 
   Node* function = m->ExternalConstant(ref);
   m->Return(m->CallCFunction1(MachineType::Int32(), MachineType::Pointer(),
@@ -55,11 +55,11 @@ void TestExternalReference_ConvertOpWithOutputAndReturn(
     WriteUnalignedValue<InType>(buffer_addr, input);
 
     int32_t ret = m->Call();
-    OutType output = ReadUnalignedValue<OutType>(buffer_addr);
+    auto output = ReadUnalignedValue<OutType>(buffer_addr);
 
     WriteUnalignedValue<InType>(buffer_addr, input);
     int32_t expected_ret = wrapper(buffer_addr);
-    OutType expected_output = ReadUnalignedValue<OutType>(buffer_addr);
+    auto expected_output = ReadUnalignedValue<OutType>(buffer_addr);
 
     CHECK_EQ(expected_ret, ret);
     CHECK_EQ(expected_output, output);
@@ -72,7 +72,7 @@ void TestExternalReference_ConvertOpWithReturn(
     OutType (*wrapper)(Address), Iterable inputs) {
   constexpr size_t kBufferSize = sizeof(InType);
   uint8_t buffer[kBufferSize] = {0};
-  Address buffer_addr = reinterpret_cast<Address>(buffer);
+  auto buffer_addr = reinterpret_cast<Address>(buffer);
 
   Node* function = m->ExternalConstant(ref);
   m->Return(m->CallCFunction1(MachineType::Int32(), MachineType::Pointer(),
@@ -109,7 +109,7 @@ void TestExternalReference_UnOp(BufferedRawMachineAssemblerTester<int32_t>* m,
                                 Iterable inputs) {
   constexpr size_t kBufferSize = sizeof(Type);
   uint8_t buffer[kBufferSize] = {0};
-  Address buffer_addr = reinterpret_cast<Address>(buffer);
+  auto buffer_addr = reinterpret_cast<Address>(buffer);
 
   Node* function = m->ExternalConstant(ref);
   m->CallCFunction1(MachineType::Int32(), MachineType::Pointer(), function,
@@ -136,7 +136,7 @@ void TestExternalReference_BinOp(BufferedRawMachineAssemblerTester<int32_t>* m,
                                  void (*wrapper)(Address), Iterable inputs) {
   constexpr size_t kBufferSize = 2 * sizeof(Type);
   uint8_t buffer[kBufferSize] = {0};
-  Address buffer_addr = reinterpret_cast<Address>(buffer);
+  auto buffer_addr = reinterpret_cast<Address>(buffer);
 
   Node* function = m->ExternalConstant(ref);
   m->CallCFunction1(MachineType::Int32(), MachineType::Pointer(), function,
@@ -167,7 +167,7 @@ void TestExternalReference_BinOpWithReturn(
     int32_t (*wrapper)(Address), Iterable inputs) {
   constexpr size_t kBufferSize = 2 * sizeof(Type);
   uint8_t buffer[kBufferSize] = {0};
-  Address buffer_addr = reinterpret_cast<Address>(buffer);
+  auto buffer_addr = reinterpret_cast<Address>(buffer);
 
   Node* function = m->ExternalConstant(ref);
   m->Return(m->CallCFunction1(MachineType::Int32(), MachineType::Pointer(),

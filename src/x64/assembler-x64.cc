@@ -267,21 +267,21 @@ class OperandBuilder {
   void set_disp8(int disp) {
     DCHECK(is_int8(disp));
     DCHECK(data_.len == 1 || data_.len == 2);
-    int8_t* p = reinterpret_cast<int8_t*>(&data_.buf[data_.len]);
+    auto* p = reinterpret_cast<int8_t*>(&data_.buf[data_.len]);
     *p = disp;
     data_.len += sizeof(int8_t);
   }
 
   void set_disp32(int disp) {
     DCHECK(data_.len == 1 || data_.len == 2);
-    int32_t* p = reinterpret_cast<int32_t*>(&data_.buf[data_.len]);
+    auto* p = reinterpret_cast<int32_t*>(&data_.buf[data_.len]);
     *p = disp;
     data_.len += sizeof(int32_t);
   }
 
   void set_disp64(int64_t disp) {
     DCHECK_EQ(1, data_.len);
-    int64_t* p = reinterpret_cast<int64_t*>(&data_.buf[data_.len]);
+    auto* p = reinterpret_cast<int64_t*>(&data_.buf[data_.len]);
     *p = disp;
     data_.len += sizeof(disp);
   }
@@ -446,7 +446,7 @@ void Assembler::bind_to(Label* L, int pos) {
     while (next != current) {
       if (current >= 4 && long_at(current - 4) == 0) {
         // Absolute address.
-        intptr_t imm64 = reinterpret_cast<intptr_t>(buffer_ + pos);
+        auto imm64 = reinterpret_cast<intptr_t>(buffer_ + pos);
         *reinterpret_cast<intptr_t*>(addr_at(current - 4)) = imm64;
         internal_reference_positions_.push_back(current - 4);
       } else {
@@ -460,7 +460,7 @@ void Assembler::bind_to(Label* L, int pos) {
     // Fix up last fixup on linked list.
     if (current >= 4 && long_at(current - 4) == 0) {
       // Absolute address.
-      intptr_t imm64 = reinterpret_cast<intptr_t>(buffer_ + pos);
+      auto imm64 = reinterpret_cast<intptr_t>(buffer_ + pos);
       *reinterpret_cast<intptr_t*>(addr_at(current - 4)) = imm64;
       internal_reference_positions_.push_back(current - 4);
     } else {
@@ -567,7 +567,7 @@ void Assembler::GrowBuffer() {
 
   // Relocate internal references.
   for (auto pos : internal_reference_positions_) {
-    intptr_t* p = reinterpret_cast<intptr_t*>(buffer_ + pos);
+    auto* p = reinterpret_cast<intptr_t*>(buffer_ + pos);
     *p += pc_delta;
   }
 
@@ -1000,7 +1000,7 @@ void Assembler::call(Handle<Code> target, RelocInfo::Mode rmode) {
 void Assembler::near_call(Address addr, RelocInfo::Mode rmode) {
   EnsureSpace ensure_space(this);
   emit(0xE8);
-  intptr_t value = static_cast<intptr_t>(addr);
+  auto value = static_cast<intptr_t>(addr);
   DCHECK(is_int32(value));
   RecordRelocInfo(rmode);
   emitl(static_cast<int32_t>(value));
@@ -1009,7 +1009,7 @@ void Assembler::near_call(Address addr, RelocInfo::Mode rmode) {
 void Assembler::near_jmp(Address addr, RelocInfo::Mode rmode) {
   EnsureSpace ensure_space(this);
   emit(0xE9);
-  intptr_t value = static_cast<intptr_t>(addr);
+  auto value = static_cast<intptr_t>(addr);
   DCHECK(is_int32(value));
   RecordRelocInfo(rmode);
   emitl(static_cast<int32_t>(value));

@@ -80,7 +80,7 @@ class TestIsolate : public Isolate {
     const bool kEnableSerializer = true;
     const bool kGenerateHeap = true;
     i::Isolate* isolate = new TestIsolate(kEnableSerializer, kGenerateHeap);
-    v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+    auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
     v8::Isolate::Scope isolate_scope(v8_isolate);
     isolate->Init(nullptr);
     isolate->heap()->read_only_space()->ClearStringPaddingIfNeeded();
@@ -93,7 +93,7 @@ class TestIsolate : public Isolate {
     const bool kEnableSerializer = false;
     const bool kGenerateHeap = params.snapshot_blob == nullptr;
     i::Isolate* isolate = new TestIsolate(kEnableSerializer, kGenerateHeap);
-    v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+    auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
     v8::Isolate::Initialize(v8_isolate, params);
     return v8_isolate;
   }
@@ -233,7 +233,7 @@ static StartupBlobs Serialize(v8::Isolate* isolate) {
     v8::Context::New(isolate);
   }
 
-  Isolate* internal_isolate = reinterpret_cast<Isolate*>(isolate);
+  auto* internal_isolate = reinterpret_cast<Isolate*>(isolate);
   internal_isolate->heap()->CollectAllAvailableGarbage(
       i::GarbageCollectionReason::kTesting);
   StartupSerializer ser(internal_isolate);
@@ -254,7 +254,7 @@ Vector<const uint8_t> ConstructSource(Vector<const uint8_t> head,
                                       Vector<const uint8_t> body,
                                       Vector<const uint8_t> tail, int repeats) {
   int source_length = head.length() + body.length() * repeats + tail.length();
-  uint8_t* source = NewArray<uint8_t>(static_cast<size_t>(source_length));
+  auto* source = NewArray<uint8_t>(static_cast<size_t>(source_length));
   CopyChars(source, head.start(), head.length());
   for (int i = 0; i < repeats; i++) {
     CopyChars(source + head.length() + i * body.length(), body.start(),
@@ -274,7 +274,7 @@ v8::Isolate* InitializeFromBlob(StartupBlobs& blobs) {
     StartupDeserializer deserializer(&startup_snapshot, &builtin_snapshot);
     const bool kEnableSerializer = false;
     const bool kGenerateHeap = false;
-    TestIsolate* isolate = new TestIsolate(kEnableSerializer, kGenerateHeap);
+    auto* isolate = new TestIsolate(kEnableSerializer, kGenerateHeap);
     v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
     v8::Isolate::Scope isolate_scope(v8_isolate);
     isolate->Init(&deserializer);
@@ -290,7 +290,7 @@ static v8::Isolate* Deserialize(StartupBlobs& blobs) {
 
 
 static void SanityCheck(v8::Isolate* v8_isolate) {
-  Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<Isolate*>(v8_isolate);
   v8::HandleScope scope(v8_isolate);
 #ifdef VERIFY_HEAP
   isolate->heap()->Verify();
@@ -366,7 +366,7 @@ UNINITIALIZED_TEST(StartupSerializerRootMapDependencies) {
   {
     v8::Isolate::Scope isolate_scope(isolate);
     v8::HandleScope handle_scope(isolate);
-    Isolate* internal_isolate = reinterpret_cast<Isolate*>(isolate);
+    auto* internal_isolate = reinterpret_cast<Isolate*>(isolate);
     // Here is interesting retaining path:
     // - FreeSpaceMap
     // - Map for Map types itself
@@ -486,7 +486,7 @@ static void PartiallySerializeContext(Vector<const byte>* startup_blob_out,
                                       Vector<const byte>* builtin_blob_out,
                                       Vector<const byte>* partial_blob_out) {
   v8::Isolate* v8_isolate = TestIsolate::NewInitialized();
-  Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<Isolate*>(v8_isolate);
   Heap* heap = isolate->heap();
   {
     v8::Isolate::Scope isolate_scope(v8_isolate);
@@ -554,7 +554,7 @@ UNINITIALIZED_TEST(PartialSerializerContext) {
   {
     v8::Isolate::Scope isolate_scope(v8_isolate);
 
-    Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
+    auto* isolate = reinterpret_cast<Isolate*>(v8_isolate);
     HandleScope handle_scope(isolate);
     Handle<Object> root;
     Handle<JSGlobalProxy> global_proxy =
@@ -590,7 +590,7 @@ static void PartiallySerializeCustomContext(
     Vector<const byte>* startup_blob_out, Vector<const byte>* builtin_blob_out,
     Vector<const byte>* partial_blob_out) {
   v8::Isolate* v8_isolate = TestIsolate::NewInitialized();
-  Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<Isolate*>(v8_isolate);
   {
     v8::Isolate::Scope isolate_scope(v8_isolate);
 
@@ -678,7 +678,7 @@ UNINITIALIZED_TEST(PartialSerializerCustomContext) {
   {
     v8::Isolate::Scope isolate_scope(v8_isolate);
 
-    Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
+    auto* isolate = reinterpret_cast<Isolate*>(v8_isolate);
     HandleScope handle_scope(isolate);
     Handle<Object> root;
     Handle<JSGlobalProxy> global_proxy =
@@ -792,7 +792,7 @@ struct InternalFieldData {
 v8::StartupData SerializeInternalFields(v8::Local<v8::Object> holder, int index,
                                         void* data) {
   CHECK_EQ(reinterpret_cast<void*>(2016), data);
-  InternalFieldData* embedder_field = static_cast<InternalFieldData*>(
+  auto* embedder_field = static_cast<InternalFieldData*>(
       holder->GetAlignedPointerFromInternalField(index));
   if (embedder_field == nullptr) return {nullptr, 0};
   int size = sizeof(*embedder_field);
@@ -811,7 +811,7 @@ void DeserializeInternalFields(v8::Local<v8::Object> holder, int index,
     return;
   }
   CHECK_EQ(reinterpret_cast<void*>(2017), data);
-  InternalFieldData* embedder_field = new InternalFieldData{0};
+  auto* embedder_field = new InternalFieldData{0};
   memcpy(embedder_field, payload.data, payload.raw_size);
   holder->SetAlignedPointerInInternalField(index, embedder_field);
   deserialized_data.push_back(embedder_field);
@@ -1382,7 +1382,7 @@ static Handle<SharedFunctionInfo> CompileScriptAndProduceCache(
           .ToHandleChecked();
   std::unique_ptr<ScriptCompiler::CachedData> cached_data(
       ScriptCompiler::CreateCodeCache(ToApiHandle<UnboundScript>(sfi)));
-  uint8_t* buffer = NewArray<uint8_t>(cached_data->length);
+  auto* buffer = NewArray<uint8_t>(cached_data->length);
   MemCopy(buffer, cached_data->data, cached_data->length);
   *script_data = new i::ScriptData(buffer, cached_data->length);
   (*script_data)->AcquireDataOwnership();
@@ -1821,9 +1821,9 @@ class SerializerOneByteResource
  public:
   SerializerOneByteResource(const char* data, size_t length)
       : data_(data), length_(length), dispose_count_(0) {}
-  virtual const char* data() const { return data_; }
-  virtual size_t length() const { return length_; }
-  virtual void Dispose() { dispose_count_++; }
+  const char* data() const override { return data_; }
+  size_t length() const override { return length_; }
+  void Dispose() override { dispose_count_++; }
   int dispose_count() { return dispose_count_; }
 
  private:
@@ -1837,11 +1837,11 @@ class SerializerTwoByteResource : public v8::String::ExternalStringResource {
  public:
   SerializerTwoByteResource(const char* data, size_t length)
       : data_(AsciiToTwoByteString(data)), length_(length), dispose_count_(0) {}
-  ~SerializerTwoByteResource() { DeleteArray<const uint16_t>(data_); }
+  ~SerializerTwoByteResource() override { DeleteArray<const uint16_t>(data_); }
 
-  virtual const uint16_t* data() const { return data_; }
-  virtual size_t length() const { return length_; }
-  virtual void Dispose() { dispose_count_++; }
+  const uint16_t* data() const override { return data_; }
+  size_t length() const override { return length_; }
+  void Dispose() override { dispose_count_++; }
   int dispose_count() { return dispose_count_; }
 
  private:
@@ -2874,9 +2874,9 @@ TEST(SnapshotCreatorTemplates) {
   v8::StartupData blob;
 
   {
-    InternalFieldData* a1 = new InternalFieldData{11};
-    InternalFieldData* b0 = new InternalFieldData{20};
-    InternalFieldData* c0 = new InternalFieldData{30};
+    auto* a1 = new InternalFieldData{11};
+    auto* b0 = new InternalFieldData{20};
+    auto* c0 = new InternalFieldData{30};
 
     v8::SnapshotCreator creator(original_external_references);
     v8::Isolate* isolate = creator.GetIsolate();
@@ -2989,17 +2989,17 @@ TEST(SnapshotCreatorTemplates) {
                                       .ToLocalChecked();
         v8::Local<v8::Object> b =
             a->GetInternalField(0)->ToObject(context).ToLocalChecked();
-        InternalFieldData* a1 = reinterpret_cast<InternalFieldData*>(
+        auto* a1 = reinterpret_cast<InternalFieldData*>(
             a->GetAlignedPointerFromInternalField(1));
         v8::Local<v8::Value> a2 = a->GetInternalField(2);
 
-        InternalFieldData* b0 = reinterpret_cast<InternalFieldData*>(
+        auto* b0 = reinterpret_cast<InternalFieldData*>(
             b->GetAlignedPointerFromInternalField(0));
         v8::Local<v8::Object> c =
             b->GetInternalField(1)->ToObject(context).ToLocalChecked();
         v8::Local<v8::Value> b2 = b->GetInternalField(2);
 
-        InternalFieldData* c0 = reinterpret_cast<InternalFieldData*>(
+        auto* c0 = reinterpret_cast<InternalFieldData*>(
             c->GetAlignedPointerFromInternalField(0));
         v8::Local<v8::Value> c1 = c->GetInternalField(1);
         v8::Local<v8::Value> c2 = c->GetInternalField(2);
@@ -3349,7 +3349,7 @@ TEST(SnapshotCreatorIncludeGlobalProxy) {
       v8::Isolate::Scope isolate_scope(isolate);
       // We can introduce new extensions, which could override functions already
       // in the snapshot.
-      v8::Extension* extension = new v8::Extension("new extension",
+      auto* extension = new v8::Extension("new extension",
                                                    "function i() { return 24; }"
                                                    "function j() { return 25; }"
                                                    "try {"

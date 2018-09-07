@@ -652,7 +652,7 @@ InstructionBlock::InstructionBlock(Zone* zone, RpoNumber rpo_number,
 
 size_t InstructionBlock::PredecessorIndexOf(RpoNumber rpo_number) const {
   size_t j = 0;
-  for (InstructionBlock::Predecessors::const_iterator i = predecessors_.begin();
+  for (auto i = predecessors_.begin();
        i != predecessors_.end(); ++i, ++j) {
     if (*i == rpo_number) break;
   }
@@ -743,11 +743,11 @@ std::ostream& operator<<(std::ostream& os,
 
 InstructionBlocks* InstructionSequence::InstructionBlocksFor(
     Zone* zone, const Schedule* schedule) {
-  InstructionBlocks* blocks = zone->NewArray<InstructionBlocks>(1);
+  auto* blocks = zone->NewArray<InstructionBlocks>(1);
   new (blocks) InstructionBlocks(
       static_cast<int>(schedule->rpo_order()->size()), nullptr, zone);
   size_t rpo_number = 0;
-  for (BasicBlockVector::const_iterator it = schedule->rpo_order()->begin();
+  for (auto it = schedule->rpo_order()->begin();
        it != schedule->rpo_order()->end(); ++it, ++rpo_number) {
     DCHECK(!(*blocks)[rpo_number]);
     DCHECK(GetRpo(*it).ToSize() == rpo_number);
@@ -882,7 +882,7 @@ int InstructionSequence::AddInstruction(Instruction* instr) {
   instructions_.push_back(instr);
   if (instr->NeedsReferenceMap()) {
     DCHECK_NULL(instr->reference_map());
-    ReferenceMap* reference_map = new (zone()) ReferenceMap(zone());
+    auto* reference_map = new (zone()) ReferenceMap(zone());
     reference_map->set_instruction_position(index);
     instr->set_reference_map(reference_map);
     reference_maps_.push_back(reference_map);
@@ -1088,7 +1088,7 @@ std::ostream& operator<<(std::ostream& os,
     os << "IMM#" << i << ": " << constant << "\n";
   }
   int i = 0;
-  for (ConstantMap::const_iterator it = code.constants_.begin();
+  for (auto it = code.constants_.begin();
        it != code.constants_.end(); ++i, ++it) {
     os << "CST#" << i << ": v" << it->first << " = " << it->second << "\n";
   }

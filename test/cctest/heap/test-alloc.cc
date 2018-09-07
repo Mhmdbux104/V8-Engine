@@ -103,7 +103,7 @@ HEAP_TEST(StressHandles) {
 void TestGetter(
     v8::Local<v8::Name> name,
     const v8::PropertyCallbackInfo<v8::Value>& info) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
+  auto* isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
   HandleScope scope(isolate);
   info.GetReturnValue().Set(
       v8::Utils::ToLocal(HeapTester::TestAllocateAfterFailures()));

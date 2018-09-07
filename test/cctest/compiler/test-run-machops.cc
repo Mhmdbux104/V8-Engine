@@ -1275,7 +1275,7 @@ TEST(RunInt32AddAndWord32EqualP) {
       FOR_INT32_INPUTS(j) {
         FOR_INT32_INPUTS(k) {
           // Use uint32_t because signed overflow is UB in C.
-          int32_t const expected =
+          auto const expected =
               bit_cast<int32_t>(bit_cast<uint32_t>(*i) + (*j == *k));
           CHECK_EQ(expected, m.Call(*i, *j, *k));
         }
@@ -1291,7 +1291,7 @@ TEST(RunInt32AddAndWord32EqualP) {
       FOR_INT32_INPUTS(j) {
         FOR_INT32_INPUTS(k) {
           // Use uint32_t because signed overflow is UB in C.
-          int32_t const expected =
+          auto const expected =
               bit_cast<int32_t>((*i == *j) + bit_cast<uint32_t>(*k));
           CHECK_EQ(expected, m.Call(*i, *j, *k));
         }
@@ -1311,7 +1311,7 @@ TEST(RunInt32AddAndWord32EqualImm) {
       FOR_INT32_INPUTS(j) {
         FOR_INT32_INPUTS(k) {
           // Use uint32_t because signed overflow is UB in C.
-          int32_t const expected =
+          auto const expected =
               bit_cast<int32_t>(bit_cast<uint32_t>(*i) + (*j == *k));
           CHECK_EQ(expected, m.Call(*j, *k));
         }
@@ -1327,7 +1327,7 @@ TEST(RunInt32AddAndWord32EqualImm) {
       FOR_INT32_INPUTS(j) {
         FOR_INT32_INPUTS(k) {
           // Use uint32_t because signed overflow is UB in C.
-          int32_t const expected =
+          auto const expected =
               bit_cast<int32_t>((*i == *j) + bit_cast<uint32_t>(*k));
           CHECK_EQ(expected, m.Call(*j, *k));
         }
@@ -1347,7 +1347,7 @@ TEST(RunInt32AddAndWord32NotEqualP) {
       FOR_INT32_INPUTS(j) {
         FOR_INT32_INPUTS(k) {
           // Use uint32_t because signed overflow is UB in C.
-          int32_t const expected =
+          auto const expected =
               bit_cast<int32_t>(bit_cast<uint32_t>(*i) + (*j != *k));
           CHECK_EQ(expected, m.Call(*i, *j, *k));
         }
@@ -1363,7 +1363,7 @@ TEST(RunInt32AddAndWord32NotEqualP) {
       FOR_INT32_INPUTS(j) {
         FOR_INT32_INPUTS(k) {
           // Use uint32_t because signed overflow is UB in C.
-          int32_t const expected =
+          auto const expected =
               bit_cast<int32_t>((*i != *j) + bit_cast<uint32_t>(*k));
           CHECK_EQ(expected, m.Call(*i, *j, *k));
         }
@@ -1383,7 +1383,7 @@ TEST(RunInt32AddAndWord32NotEqualImm) {
       FOR_INT32_INPUTS(j) {
         FOR_INT32_INPUTS(k) {
           // Use uint32_t because signed overflow is UB in C.
-          int32_t const expected =
+          auto const expected =
               bit_cast<int32_t>(bit_cast<uint32_t>(*i) + (*j != *k));
           CHECK_EQ(expected, m.Call(*j, *k));
         }
@@ -1399,7 +1399,7 @@ TEST(RunInt32AddAndWord32NotEqualImm) {
       FOR_INT32_INPUTS(j) {
         FOR_INT32_INPUTS(k) {
           // Use uint32_t because signed overflow is UB in C.
-          int32_t const expected =
+          auto const expected =
               bit_cast<int32_t>((*i != *j) + bit_cast<uint32_t>(*k));
           CHECK_EQ(expected, m.Call(*j, *k));
         }
@@ -2091,7 +2091,7 @@ TEST(RunInt32MulHighP) {
   bt.AddReturn(m.Int32MulHigh(bt.param0, bt.param1));
   FOR_INT32_INPUTS(i) {
     FOR_INT32_INPUTS(j) {
-      int32_t expected = static_cast<int32_t>(
+      auto expected = static_cast<int32_t>(
           (static_cast<int64_t>(*i) * static_cast<int64_t>(*j)) >> 32);
       CHECK_EQ(expected, bt.call(*i, *j));
     }
@@ -2237,7 +2237,7 @@ TEST(RunUint32MulHighP) {
   bt.AddReturn(m.Uint32MulHigh(bt.param0, bt.param1));
   FOR_UINT32_INPUTS(i) {
     FOR_UINT32_INPUTS(j) {
-      int32_t expected = bit_cast<int32_t>(static_cast<uint32_t>(
+      auto expected = bit_cast<int32_t>(static_cast<uint32_t>(
           (static_cast<uint64_t>(*i) * static_cast<uint64_t>(*j)) >> 32));
       CHECK_EQ(expected, bt.call(bit_cast<int32_t>(*i), bit_cast<int32_t>(*j)));
     }
@@ -2289,7 +2289,7 @@ TEST(RunUint32DivP) {
         uint32_t p0 = *i;
         uint32_t p1 = *j;
         if (p1 != 0) {
-          int32_t expected = bit_cast<int32_t>(p0 / p1);
+          auto expected = bit_cast<int32_t>(p0 / p1);
           CHECK_EQ(expected, bt.call(p0, p1));
         }
       }
@@ -2304,7 +2304,7 @@ TEST(RunUint32DivP) {
         uint32_t p0 = *i;
         uint32_t p1 = *j;
         if (p1 != 0) {
-          int32_t expected = bit_cast<int32_t>(p0 + (p0 / p1));
+          auto expected = bit_cast<int32_t>(p0 + (p0 / p1));
           CHECK_EQ(expected, bt.call(p0, p1));
         }
       }
@@ -2357,7 +2357,7 @@ TEST(RunUint32ModP) {
         uint32_t p0 = *i;
         uint32_t p1 = *j;
         if (p1 != 0) {
-          uint32_t expected = static_cast<uint32_t>(p0 % p1);
+          auto expected = static_cast<uint32_t>(p0 % p1);
           CHECK_EQ(expected, bt.call(p0, p1));
         }
       }
@@ -2372,7 +2372,7 @@ TEST(RunUint32ModP) {
         uint32_t p0 = *i;
         uint32_t p1 = *j;
         if (p1 != 0) {
-          uint32_t expected = static_cast<uint32_t>(p0 + (p0 % p1));
+          auto expected = static_cast<uint32_t>(p0 + (p0 % p1));
           CHECK_EQ(expected, bt.call(p0, p1));
         }
       }
@@ -3629,7 +3629,7 @@ TEST(RunDeadInt32Binops) {
   for (size_t i = 0; i < arraysize(kOps); ++i) {
     RawMachineAssemblerTester<int32_t> m(MachineType::Int32(),
                                          MachineType::Int32());
-    int32_t constant = static_cast<int32_t>(0x55555 + i);
+    auto constant = static_cast<int32_t>(0x55555 + i);
     m.AddNode(kOps[i], m.Parameter(0), m.Parameter(1));
     m.Return(m.Int32Constant(constant));
 
@@ -4124,7 +4124,7 @@ TEST(RunTruncateFloat32ToInt32) {
   // We use INT32_MIN as a lower bound because (INT32_MIN - 1) is not
   // representable as float, and no number between (INT32_MIN - 1) and INT32_MIN
   // is.
-  float lower_bound = static_cast<float>(INT32_MIN);
+  auto lower_bound = static_cast<float>(INT32_MIN);
   FOR_FLOAT32_INPUTS(i) {
     if (*i < upper_bound && *i >= lower_bound) {
       CHECK_FLOAT_EQ(static_cast<int32_t>(*i), m.Call(*i));
@@ -4142,7 +4142,7 @@ TEST(RunTruncateFloat32ToUint32) {
   double upper_bound = 4294967296.0f;
   double lower_bound = -1.0f;
   FOR_UINT32_INPUTS(i) {
-    volatile float input = static_cast<float>(*i);
+    volatile auto input = static_cast<float>(*i);
     if (input < upper_bound) {
       CHECK_EQ(static_cast<uint32_t>(input), m.Call(input));
     }
@@ -5751,7 +5751,7 @@ TEST(RunFloat64ExtractLowWord32) {
   BufferedRawMachineAssemblerTester<uint32_t> m(MachineType::Float64());
   m.Return(m.Float64ExtractLowWord32(m.Parameter(0)));
   FOR_FLOAT64_INPUTS(i) {
-    uint32_t expected = static_cast<uint32_t>(bit_cast<uint64_t>(*i));
+    auto expected = static_cast<uint32_t>(bit_cast<uint64_t>(*i));
     CHECK_EQ(expected, m.Call(*i));
   }
 }
@@ -5761,7 +5761,7 @@ TEST(RunFloat64ExtractHighWord32) {
   BufferedRawMachineAssemblerTester<uint32_t> m(MachineType::Float64());
   m.Return(m.Float64ExtractHighWord32(m.Parameter(0)));
   FOR_FLOAT64_INPUTS(i) {
-    uint32_t expected = static_cast<uint32_t>(bit_cast<uint64_t>(*i) >> 32);
+    auto expected = static_cast<uint32_t>(bit_cast<uint64_t>(*i) >> 32);
     CHECK_EQ(expected, m.Call(*i));
   }
 }
@@ -5773,7 +5773,7 @@ TEST(RunFloat64InsertLowWord32) {
   m.Return(m.Float64InsertLowWord32(m.Parameter(0), m.Parameter(1)));
   FOR_FLOAT64_INPUTS(i) {
     FOR_INT32_INPUTS(j) {
-      double expected =
+      auto expected =
           bit_cast<double>((bit_cast<uint64_t>(*i) & ~(uint64_t{0xFFFFFFFF})) |
                            (static_cast<uint64_t>(bit_cast<uint32_t>(*j))));
       CHECK_DOUBLE_EQ(expected, m.Call(*i, *j));
@@ -6376,7 +6376,7 @@ TEST(RunTryTruncateFloat32ToInt64WithoutCheck) {
   m.Return(m.TryTruncateFloat32ToInt64(m.Parameter(0)));
 
   FOR_INT64_INPUTS(i) {
-    float input = static_cast<float>(*i);
+    auto input = static_cast<float>(*i);
     if (input < static_cast<float>(INT64_MAX) &&
         input >= static_cast<float>(INT64_MIN)) {
       CHECK_EQ(static_cast<int64_t>(input), m.Call(input));
@@ -6412,7 +6412,7 @@ TEST(RunTryTruncateFloat64ToInt64WithoutCheck) {
   m.Return(m.TryTruncateFloat64ToInt64(m.Parameter(0)));
 
   FOR_INT64_INPUTS(i) {
-    double input = static_cast<double>(*i);
+    auto input = static_cast<double>(*i);
     CHECK_EQ(static_cast<int64_t>(input), m.Call(input));
   }
 }
@@ -6446,7 +6446,7 @@ TEST(RunTryTruncateFloat32ToUint64WithoutCheck) {
   m.Return(m.TryTruncateFloat32ToUint64(m.Parameter(0)));
 
   FOR_UINT64_INPUTS(i) {
-    float input = static_cast<float>(*i);
+    auto input = static_cast<float>(*i);
     // This condition on 'input' is required because
     // static_cast<float>(UINT64_MAX) results in a value outside uint64 range.
     if (input < static_cast<float>(UINT64_MAX)) {
@@ -6483,7 +6483,7 @@ TEST(RunTryTruncateFloat64ToUint64WithoutCheck) {
   m.Return(m.TryTruncateFloat64ToUint64(m.Parameter(0)));
 
   FOR_UINT64_INPUTS(j) {
-    double input = static_cast<double>(*j);
+    auto input = static_cast<double>(*j);
 
     if (input < static_cast<float>(UINT64_MAX)) {
       CHECK_EQ(static_cast<uint64_t>(input), m.Call(input));
@@ -6717,7 +6717,7 @@ TEST(RunBitcastFloat32ToInt32) {
       m.LoadFromPointer(&input, MachineType::Float32())));
   FOR_FLOAT32_INPUTS(i) {
     input = *i;
-    int32_t expected = bit_cast<int32_t>(input);
+    auto expected = bit_cast<int32_t>(input);
     CHECK_EQ(expected, m.Call());
   }
 }
@@ -6727,7 +6727,7 @@ TEST(RunRoundInt32ToFloat32) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Int32());
   m.Return(m.RoundInt32ToFloat32(m.Parameter(0)));
   FOR_INT32_INPUTS(i) {
-    volatile float expected = static_cast<float>(*i);
+    volatile auto expected = static_cast<float>(*i);
     CHECK_EQ(expected, m.Call(*i));
   }
 }
@@ -6737,7 +6737,7 @@ TEST(RunRoundUint32ToFloat32) {
   BufferedRawMachineAssemblerTester<float> m(MachineType::Uint32());
   m.Return(m.RoundUint32ToFloat32(m.Parameter(0)));
   FOR_UINT32_INPUTS(i) {
-    volatile float expected = static_cast<float>(*i);
+    volatile auto expected = static_cast<float>(*i);
     CHECK_EQ(expected, m.Call(*i));
   }
 }
@@ -6942,7 +6942,7 @@ TEST(Regression738952) {
   // are not 0;
   int64_t index = 3224;
   index <<= 32;
-  double d = static_cast<double>(index);
+  auto d = static_cast<double>(index);
   m.Return(m.Load(MachineType::Int32(), m.PointerConstant(&sentinel),
                   m.TruncateFloat64ToWord32(m.Float64Constant(d))));
   CHECK_EQ(sentinel, m.Call());

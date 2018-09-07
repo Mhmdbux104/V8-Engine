@@ -1867,7 +1867,7 @@ void ScheduleVerifier::Run(Schedule* schedule) {
 
   // Verify the RPO order contains only blocks from this schedule.
   CHECK_GE(count, rpo_order->size());
-  for (BasicBlockVector::iterator b = rpo_order->begin(); b != rpo_order->end();
+  for (auto b = rpo_order->begin(); b != rpo_order->end();
        ++b) {
     CHECK_EQ((*b), schedule->GetBlockById((*b)->id()));
     // All predecessors and successors should be in rpo and in this schedule.
@@ -1970,7 +1970,7 @@ void ScheduleVerifier::Run(Schedule* schedule) {
     }
 
     // Verify the immediateness of dominators.
-    for (BasicBlockVector::iterator b = rpo_order->begin();
+    for (auto b = rpo_order->begin();
          b != rpo_order->end(); ++b) {
       BasicBlock* block = *b;
       BasicBlock* idom = block->dominator();
@@ -1990,7 +1990,7 @@ void ScheduleVerifier::Run(Schedule* schedule) {
   }
 
   // Verify phis are placed in the block of their control input.
-  for (BasicBlockVector::iterator b = rpo_order->begin(); b != rpo_order->end();
+  for (auto b = rpo_order->begin(); b != rpo_order->end();
        ++b) {
     for (BasicBlock::const_iterator i = (*b)->begin(); i != (*b)->end(); ++i) {
       Node* phi = *i;
@@ -2007,7 +2007,7 @@ void ScheduleVerifier::Run(Schedule* schedule) {
   }
 
   // Verify that all uses are dominated by their definitions.
-  for (BasicBlockVector::iterator b = rpo_order->begin(); b != rpo_order->end();
+  for (auto b = rpo_order->begin(); b != rpo_order->end();
        ++b) {
     BasicBlock* block = *b;
 

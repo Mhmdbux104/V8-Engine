@@ -43,7 +43,7 @@ class ThreadIdValidationThread : public v8::base::Thread {
         thread_to_start_(thread_to_start),
         semaphore_(semaphore) {}
 
-  void Run() {
+  void Run() override {
     i::ThreadId thread_id = i::ThreadId::Current();
     for (int i = 0; i < thread_no_; i++) {
       CHECK(!(*refs_)[i].Equals(thread_id));
@@ -73,7 +73,7 @@ TEST(ThreadIdValidation) {
   v8::base::Semaphore semaphore(0);
   ThreadIdValidationThread* prev = nullptr;
   for (int i = kNThreads - 1; i >= 0; i--) {
-    ThreadIdValidationThread* newThread =
+    auto* newThread =
         new ThreadIdValidationThread(prev, &refs, i, &semaphore);
     threads.push_back(newThread);
     prev = newThread;

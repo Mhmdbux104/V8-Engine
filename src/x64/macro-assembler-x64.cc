@@ -1200,7 +1200,7 @@ SmiIndex MacroAssembler::SmiToIndex(Register dst,
 }
 
 void TurboAssembler::Push(Smi* source) {
-  intptr_t smi = reinterpret_cast<intptr_t>(source);
+  auto smi = reinterpret_cast<intptr_t>(source);
   if (is_int32(smi)) {
     Push(Immediate(static_cast<int32_t>(smi)));
     return;
@@ -1267,8 +1267,8 @@ void TurboAssembler::Move(XMMRegister dst, uint64_t src) {
       if (ntz) Psllq(dst, static_cast<byte>(ntz + nlz));
       if (nlz) Psrlq(dst, static_cast<byte>(nlz));
     } else {
-      uint32_t lower = static_cast<uint32_t>(src);
-      uint32_t upper = static_cast<uint32_t>(src >> 32);
+      auto lower = static_cast<uint32_t>(src);
+      auto upper = static_cast<uint32_t>(src >> 32);
       if (upper == 0) {
         Move(dst, lower);
       } else {

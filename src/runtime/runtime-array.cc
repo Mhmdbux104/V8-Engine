@@ -203,7 +203,7 @@ Object* RemoveArrayHoles(Isolate* isolate, Handle<JSReceiver> receiver,
   // start, and return the number of non-hole, non-undefined values.
 
   Handle<FixedArrayBase> elements_base(object->elements(), isolate);
-  uint32_t elements_length = static_cast<uint32_t>(elements_base->length());
+  auto elements_length = static_cast<uint32_t>(elements_base->length());
   if (limit > elements_length) {
     limit = elements_length;
   }
@@ -461,7 +461,7 @@ RUNTIME_FUNCTION(Runtime_GetArrayKeys) {
   ElementsKind kind = array->GetElementsKind();
 
   if (IsFastElementsKind(kind) || IsFixedTypedArrayElementsKind(kind)) {
-    uint32_t actual_length = static_cast<uint32_t>(array->elements()->length());
+    auto actual_length = static_cast<uint32_t>(array->elements()->length());
     return *isolate->factory()->NewNumberFromUint(Min(actual_length, length));
   }
 
@@ -663,8 +663,8 @@ RUNTIME_FUNCTION(Runtime_GrowArrayElements) {
 
   if (key < 0) return Smi::kZero;
 
-  uint32_t capacity = static_cast<uint32_t>(object->elements()->length());
-  uint32_t index = static_cast<uint32_t>(key);
+  auto capacity = static_cast<uint32_t>(object->elements()->length());
+  auto index = static_cast<uint32_t>(key);
 
   if (index >= capacity) {
     if (!object->GetElementsAccessor()->GrowCapacity(object, index)) {

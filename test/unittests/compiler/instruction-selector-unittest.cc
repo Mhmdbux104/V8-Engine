@@ -20,7 +20,7 @@ namespace compiler {
 InstructionSelectorTest::InstructionSelectorTest() : rng_(FLAG_random_seed) {}
 
 
-InstructionSelectorTest::~InstructionSelectorTest() {}
+InstructionSelectorTest::~InstructionSelectorTest() = default;
 
 
 InstructionSelectorTest::Stream InstructionSelectorTest::StreamBuilder::Build(
@@ -117,7 +117,7 @@ InstructionSelectorTest::Stream InstructionSelectorTest::StreamBuilder::Build(
 
 
 int InstructionSelectorTest::Stream::ToVreg(const Node* node) const {
-  VirtualRegisters::const_iterator i = virtual_registers_.find(node->id());
+  auto i = virtual_registers_.find(node->id());
   CHECK(i != virtual_registers_.end());
   return i->second;
 }

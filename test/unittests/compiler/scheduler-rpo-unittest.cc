@@ -18,7 +18,7 @@ namespace compiler {
 
 class SchedulerRPOTest : public TestWithZone {
  public:
-  SchedulerRPOTest() {}
+  SchedulerRPOTest() = default;
 
   void CheckRPONumbers(BasicBlockVector* order, size_t expected,
                        bool loops_allowed) {
@@ -61,7 +61,7 @@ class SchedulerRPOTest : public TestWithZone {
   };
 
   TestLoop* CreateLoop(Schedule* schedule, int count) {
-    TestLoop* loop = new TestLoop();
+    auto* loop = new TestLoop();
     loop->count = count;
     loop->nodes = new BasicBlock*[count];
     for (int i = 0; i < count; i++) {
@@ -487,7 +487,7 @@ TEST_F(SchedulerRPOTest, LoopOutloops1) {
     schedule.AddSuccessorForTesting(A, loop1->header());
     schedule.AddSuccessorForTesting(loop1->last(), E);
 
-    TestLoop** loopN = new TestLoop*[size];
+    auto** loopN = new TestLoop*[size];
     for (int j = 0; j < size; j++) {
       loopN[j] = CreateLoop(&schedule, 2);
       schedule.AddSuccessorForTesting(loop1->nodes[j], loopN[j]->header());

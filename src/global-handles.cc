@@ -288,7 +288,7 @@ class GlobalHandles::Node {
     DCHECK(weakness_type() == PHANTOM_WEAK_RESET_HANDLE);
     DCHECK(state() == PENDING);
     DCHECK_NULL(weak_callback_);
-    Object*** handle = reinterpret_cast<Object***>(parameter());
+    auto*** handle = reinterpret_cast<Object***>(parameter());
     *handle = nullptr;
     Release();
   }
@@ -445,9 +445,9 @@ GlobalHandles* GlobalHandles::Node::GetGlobalHandles() {
 
 
 GlobalHandles::NodeBlock* GlobalHandles::Node::FindBlock() {
-  intptr_t ptr = reinterpret_cast<intptr_t>(this);
+  auto ptr = reinterpret_cast<intptr_t>(this);
   ptr = ptr - index_ * sizeof(Node);
-  NodeBlock* block = reinterpret_cast<NodeBlock*>(ptr);
+  auto* block = reinterpret_cast<NodeBlock*>(ptr);
   DCHECK(block->node_at(index_) == this);
   return block;
 }
@@ -991,7 +991,7 @@ void GlobalHandles::IterateNewSpaceRoots(RootVisitor* v, size_t start,
 DISABLE_CFI_PERF
 void GlobalHandles::ApplyPersistentHandleVisitor(
     v8::PersistentHandleVisitor* visitor, GlobalHandles::Node* node) {
-  v8::Value* value = ToApi<v8::Value>(Handle<Object>(node->location()));
+  auto* value = ToApi<v8::Value>(Handle<Object>(node->location()));
   visitor->VisitPersistentHandle(
       reinterpret_cast<v8::Persistent<v8::Value>*>(&value),
       node->wrapper_class_id());
@@ -1139,7 +1139,7 @@ void EternalHandles::Create(Isolate* isolate, Object* object, int* index) {
   int offset = size_ & kMask;
   // need to resize
   if (offset == 0) {
-    Object** next_block = new Object*[kSize];
+    auto** next_block = new Object*[kSize];
     MemsetPointer(next_block, the_hole, kSize);
     blocks_.push_back(next_block);
   }

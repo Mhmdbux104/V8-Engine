@@ -537,7 +537,7 @@ class TestEnvironment : public HandleAndZoneScope {
     // differentiate between a pointer to a HeapNumber and a integer. For this
     // reason, we make sure all integers are Smis, including constants.
     for (int i = 0; i < kSmiConstantCount; i++) {
-      intptr_t smi_value = reinterpret_cast<intptr_t>(
+      auto smi_value = reinterpret_cast<intptr_t>(
           Smi::FromInt(rng_->NextInt(Smi::kMaxValue)));
       Constant constant = kPointerSize == 8
                               ? Constant(static_cast<int64_t>(smi_value))
@@ -840,7 +840,7 @@ class TestEnvironment : public HandleAndZoneScope {
   // Generate parallel moves at random. Note that they may not be compatible
   // between each other as this doesn't matter to the code generator.
   ParallelMove* GenerateRandomMoves(int size) {
-    ParallelMove* parallel_move = new (main_zone()) ParallelMove(main_zone());
+    auto* parallel_move = new (main_zone()) ParallelMove(main_zone());
 
     for (int i = 0; i < size;) {
       MachineRepresentation rep = CreateRandomMachineRepresentation();
@@ -858,7 +858,7 @@ class TestEnvironment : public HandleAndZoneScope {
   }
 
   ParallelMove* GenerateRandomSwaps(int size) {
-    ParallelMove* parallel_move = new (main_zone()) ParallelMove(main_zone());
+    auto* parallel_move = new (main_zone()) ParallelMove(main_zone());
 
     for (int i = 0; i < size;) {
       MachineRepresentation rep = CreateRandomMachineRepresentation();

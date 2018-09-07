@@ -77,7 +77,7 @@ class CWasmEntryArgTester {
     CHECK_EQ(0, Smi::ToInt(*return_obj.ToHandleChecked()));
 
     // Check the result.
-    ReturnType result = ReadUnalignedValue<ReturnType>(
+    auto result = ReadUnalignedValue<ReturnType>(
         reinterpret_cast<Address>(arg_buffer.data()));
     ReturnType expected = expected_fn_(args...);
     if (std::is_floating_point<ReturnType>::value) {

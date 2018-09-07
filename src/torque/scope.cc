@@ -20,7 +20,7 @@ Scope::Scope(ScopeChain& scope_chain)
       private_label_number_(0) {}
 
 Scope* ScopeChain::NewScope() {
-  Scope* new_scope = new Scope(*this);
+  auto* new_scope = new Scope(*this);
   scopes_.emplace_back(std::unique_ptr<Scope>(new_scope));
   return new_scope;
 }

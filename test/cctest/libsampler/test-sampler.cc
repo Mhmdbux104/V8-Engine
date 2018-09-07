@@ -55,7 +55,7 @@ class TestSampler : public Sampler {
 
 class TestApiCallbacks {
  public:
-  TestApiCallbacks() {}
+  TestApiCallbacks() = default;
 
   static void Getter(v8::Local<v8::String> name,
                      const v8::PropertyCallbackInfo<v8::Value>& info) {
@@ -74,8 +74,8 @@ static void RunSampler(v8::Local<v8::Context> env,
                        unsigned min_js_samples = 0,
                        unsigned min_external_samples = 0) {
   Sampler::SetUp();
-  TestSampler* sampler = new TestSampler(env->GetIsolate());
-  TestSamplingThread* thread = new TestSamplingThread(sampler);
+  auto* sampler = new TestSampler(env->GetIsolate());
+  auto* thread = new TestSamplingThread(sampler);
   sampler->IncreaseProfilingDepth();
   sampler->Start();
   sampler->StartCountingSamples();

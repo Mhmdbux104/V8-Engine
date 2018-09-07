@@ -76,8 +76,7 @@ AllocationTraceTree::AllocationTraceTree()
 }
 
 
-AllocationTraceTree::~AllocationTraceTree() {
-}
+AllocationTraceTree::~AllocationTraceTree() = default;
 
 
 AllocationTraceNode* AllocationTraceTree::AddPathFromEnd(
@@ -143,7 +142,7 @@ void AddressToTraceMap::Clear() {
 
 void AddressToTraceMap::Print() {
   PrintF("[AddressToTraceMap (%" PRIuS "): \n", ranges_.size());
-  for (RangeMap::iterator it = ranges_.begin(); it != ranges_.end(); ++it) {
+  for (auto it = ranges_.begin(); it != ranges_.end(); ++it) {
     PrintF("[%p - %p] => %u\n", reinterpret_cast<void*>(it->second.start),
            reinterpret_cast<void*>(it->first), it->second.trace_node_id);
   }
@@ -152,12 +151,12 @@ void AddressToTraceMap::Print() {
 
 
 void AddressToTraceMap::RemoveRange(Address start, Address end) {
-  RangeMap::iterator it = ranges_.upper_bound(start);
+  auto it = ranges_.upper_bound(start);
   if (it == ranges_.end()) return;
 
   RangeStack prev_range(0, 0);
 
-  RangeMap::iterator to_remove_begin = it;
+  auto to_remove_begin = it;
   if (it->second.start < start) {
     prev_range = it->second;
   }
@@ -183,7 +182,7 @@ AllocationTracker::AllocationTracker(HeapObjectsMap* ids, StringsStorage* names)
       names_(names),
       id_to_function_info_index_(),
       info_index_for_other_state_(0) {
-  FunctionInfo* info = new FunctionInfo();
+  auto* info = new FunctionInfo();
   info->name = "(root)";
   function_info_list_.push_back(info);
 }
@@ -248,7 +247,7 @@ unsigned AllocationTracker::AddFunctionInfo(SharedFunctionInfo* shared,
   base::HashMap::Entry* entry = id_to_function_info_index_.LookupOrInsert(
       reinterpret_cast<void*>(id), SnapshotObjectIdHash(id));
   if (entry->value == nullptr) {
-    FunctionInfo* info = new FunctionInfo();
+    auto* info = new FunctionInfo();
     info->name = names_->GetName(shared->DebugName());
     info->function_id = id;
     if (shared->script()->IsScript()) {
@@ -273,7 +272,7 @@ unsigned AllocationTracker::AddFunctionInfo(SharedFunctionInfo* shared,
 unsigned AllocationTracker::functionInfoIndexForVMState(StateTag state) {
   if (state != OTHER) return 0;
   if (info_index_for_other_state_ == 0) {
-    FunctionInfo* info = new FunctionInfo();
+    auto* info = new FunctionInfo();
     info->name = "(V8 API)";
     info_index_for_other_state_ =
         static_cast<unsigned>(function_info_list_.size());
@@ -309,7 +308,7 @@ void AllocationTracker::UnresolvedLocation::Resolve() {
 
 void AllocationTracker::UnresolvedLocation::HandleWeakScript(
     const v8::WeakCallbackInfo<void>& data) {
-  UnresolvedLocation* loc =
+  auto* loc =
       reinterpret_cast<UnresolvedLocation*>(data.GetParameter());
   GlobalHandles::Destroy(reinterpret_cast<Object**>(loc->script_.location()));
   loc->script_ = Handle<Script>::null();

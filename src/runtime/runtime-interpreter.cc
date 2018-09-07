@@ -35,7 +35,7 @@ RUNTIME_FUNCTION(Runtime_InterpreterDeserializeLazy) {
   using interpreter::OperandScale;
 
   Bytecode bytecode = Bytecodes::FromByte(bytecode_int);
-  OperandScale operand_scale = static_cast<OperandScale>(operand_scale_int);
+  auto operand_scale = static_cast<OperandScale>(operand_scale_int);
 
   return isolate->interpreter()->GetAndMaybeDeserializeBytecodeHandler(
       bytecode, operand_scale);

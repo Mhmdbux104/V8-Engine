@@ -965,11 +965,11 @@ void AsmJsParser::ValidateFunctionLocals(size_t param_count,
             info->type = AsmType::Float();
             info->index = static_cast<uint32_t>(param_count + locals->size());
             locals->push_back(kWasmF32);
-            int32_t value = static_cast<int32_t>(uvalue);
+            auto value = static_cast<int32_t>(uvalue);
             if (negate) {
               value = -value;
             }
-            float fvalue = static_cast<float>(value);
+            auto fvalue = static_cast<float>(value);
             current_function_builder_->EmitF32Const(fvalue);
             current_function_builder_->EmitSetLocal(info->index);
           } else {
@@ -991,7 +991,7 @@ void AsmJsParser::ValidateFunctionLocals(size_t param_count,
         info->type = AsmType::Int();
         info->index = static_cast<uint32_t>(param_count + locals->size());
         locals->push_back(kWasmI32);
-        int32_t value = static_cast<int32_t>(uvalue);
+        auto value = static_cast<int32_t>(uvalue);
         current_function_builder_->EmitI32Const(value);
         current_function_builder_->EmitSetLocal(info->index);
       } else {
@@ -1344,7 +1344,7 @@ void AsmJsParser::ValidateCase() {
   if ((negate && uvalue > 0x80000000) || (!negate && uvalue > 0x7FFFFFFF)) {
     FAIL("Numeric literal out of range");
   }
-  int32_t value = static_cast<int32_t>(uvalue);
+  auto value = static_cast<int32_t>(uvalue);
   DCHECK_IMPLIES(negate && uvalue == 0x80000000, value == kMinInt);
   if (negate && value != kMinInt) {
     value = -value;
@@ -1645,7 +1645,7 @@ AsmType* AsmJsParser::MultiplicativeExpression() {
       if (!a->IsA(AsmType::Int())) {
         FAILn("Expected int");
       }
-      int32_t value = static_cast<int32_t>(uvalue);
+      auto value = static_cast<int32_t>(uvalue);
       current_function_builder_->EmitI32Const(value);
       current_function_builder_->Emit(kExprI32Mul);
       return AsmType::Intish();
@@ -1694,7 +1694,7 @@ AsmType* AsmJsParser::MultiplicativeExpression() {
         if (!a->IsA(AsmType::Int())) {
           FAILn("Integer multiply of expects int");
         }
-        int32_t value = static_cast<int32_t>(uvalue);
+        auto value = static_cast<int32_t>(uvalue);
         current_function_builder_->EmitI32Const(value);
         current_function_builder_->Emit(kExprI32Mul);
         return AsmType::Intish();
@@ -2507,7 +2507,7 @@ void AsmJsParser::GatherCases(ZoneVector<int32_t>* cases) {
       if (!CheckForUnsigned(&uvalue)) {
         break;
       }
-      int32_t value = static_cast<int32_t>(uvalue);
+      auto value = static_cast<int32_t>(uvalue);
       DCHECK_IMPLIES(negate && uvalue == 0x80000000, value == kMinInt);
       if (negate && value != kMinInt) {
         value = -value;

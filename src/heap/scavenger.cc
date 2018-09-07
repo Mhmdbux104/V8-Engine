@@ -48,7 +48,7 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
 
   inline void HandleSlot(HeapObject* host, Address slot_address,
                          HeapObject* target) {
-    HeapObjectReference** slot =
+    auto** slot =
         reinterpret_cast<HeapObjectReference**>(slot_address);
     scavenger_->PageMemoryFence(reinterpret_cast<MaybeObject*>(target));
 

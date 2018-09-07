@@ -33,7 +33,7 @@ bool Snapshot::HasContextSnapshot(Isolate* isolate, size_t index) {
   const v8::StartupData* blob = isolate->snapshot_blob();
   if (blob == nullptr) return false;
   if (blob->data == nullptr) return false;
-  size_t num_contexts = static_cast<size_t>(ExtractNumContexts(blob));
+  auto num_contexts = static_cast<size_t>(ExtractNumContexts(blob));
   return index < num_contexts;
 }
 
@@ -231,7 +231,7 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
     const SnapshotData* startup_snapshot,
     const BuiltinSnapshotData* builtin_snapshot,
     const std::vector<SnapshotData*>& context_snapshots, bool can_be_rehashed) {
-  uint32_t num_contexts = static_cast<uint32_t>(context_snapshots.size());
+  auto num_contexts = static_cast<uint32_t>(context_snapshots.size());
   uint32_t startup_snapshot_offset = StartupSnapshotOffset(num_contexts);
   uint32_t total_length = startup_snapshot_offset;
   total_length += static_cast<uint32_t>(startup_snapshot->RawData().length());
@@ -399,7 +399,7 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
                 Builtins::name(i));
       }
 
-      uint32_t length = static_cast<uint32_t>(code->raw_instruction_size());
+      auto length = static_cast<uint32_t>(code->raw_instruction_size());
 
       DCHECK_EQ(0, raw_data_size % kCodeAlignment);
       metadata[i].instructions_offset = raw_data_size;
@@ -418,7 +418,7 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
       "If in doubt, ask jgruber@");
 
   const uint32_t blob_size = RawDataOffset() + raw_data_size;
-  uint8_t* blob = new uint8_t[blob_size];
+  auto* blob = new uint8_t[blob_size];
   std::memset(blob, 0, blob_size);
 
   // Write the metadata tables.
@@ -688,7 +688,7 @@ Vector<const uint32_t> BuiltinSnapshotData::BuiltinOffsets() const {
   uint32_t payload_length = GetHeaderValue(kPayloadLengthOffset);
   DCHECK_EQ(data_ + size_, payload + payload_length);
   DCHECK_GT(payload_length, builtin_offsets_size);
-  const uint32_t* data = reinterpret_cast<const uint32_t*>(
+  const auto* data = reinterpret_cast<const uint32_t*>(
       payload + payload_length - builtin_offsets_size);
   return Vector<const uint32_t>(data,
                                 BuiltinSnapshotUtils::kNumberOfCodeObjects);

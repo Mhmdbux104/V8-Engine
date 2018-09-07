@@ -195,7 +195,7 @@ bool LoadElimination::AbstractChecks::Equals(AbstractChecks const* that) const {
 LoadElimination::AbstractChecks const* LoadElimination::AbstractChecks::Merge(
     AbstractChecks const* that, Zone* zone) const {
   if (this->Equals(that)) return this;
-  AbstractChecks* copy = new (zone) AbstractChecks(zone);
+  auto* copy = new (zone) AbstractChecks(zone);
   for (Node* const this_node : this->nodes_) {
     if (this_node == nullptr) continue;
     for (Node* const that_node : that->nodes_) {
@@ -246,7 +246,7 @@ LoadElimination::AbstractElements::Kill(Node* object, Node* index,
   for (Element const element : this->elements_) {
     if (element.object == nullptr) continue;
     if (MayAlias(object, element.object)) {
-      AbstractElements* that = new (zone) AbstractElements(zone);
+      auto* that = new (zone) AbstractElements(zone);
       for (Element const element : this->elements_) {
         if (element.object == nullptr) continue;
         DCHECK_NOT_NULL(element.index);
@@ -300,7 +300,7 @@ LoadElimination::AbstractElements const*
 LoadElimination::AbstractElements::Merge(AbstractElements const* that,
                                          Zone* zone) const {
   if (this->Equals(that)) return this;
-  AbstractElements* copy = new (zone) AbstractElements(zone);
+  auto* copy = new (zone) AbstractElements(zone);
   for (Element const this_element : this->elements_) {
     if (this_element.object == nullptr) continue;
     for (Element const that_element : that->elements_) {
@@ -367,7 +367,7 @@ LoadElimination::AbstractField const* LoadElimination::AbstractField::Kill(
   for (auto pair : this->info_for_node_) {
     if (pair.first->IsDead()) continue;
     if (alias_info.MayAlias(pair.first)) {
-      AbstractField* that = new (zone) AbstractField(zone);
+      auto* that = new (zone) AbstractField(zone);
       for (auto pair : this->info_for_node_) {
         if (!alias_info.MayAlias(pair.first) ||
             !MayAlias(name, pair.second.name)) {
@@ -410,7 +410,7 @@ LoadElimination::AbstractMaps const* LoadElimination::AbstractMaps::Kill(
     const AliasStateInfo& alias_info, Zone* zone) const {
   for (auto pair : this->info_for_node_) {
     if (alias_info.MayAlias(pair.first)) {
-      AbstractMaps* that = new (zone) AbstractMaps(zone);
+      auto* that = new (zone) AbstractMaps(zone);
       for (auto pair : this->info_for_node_) {
         if (!alias_info.MayAlias(pair.first)) that->info_for_node_.insert(pair);
       }
@@ -423,7 +423,7 @@ LoadElimination::AbstractMaps const* LoadElimination::AbstractMaps::Kill(
 LoadElimination::AbstractMaps const* LoadElimination::AbstractMaps::Merge(
     AbstractMaps const* that, Zone* zone) const {
   if (this->Equals(that)) return this;
-  AbstractMaps* copy = new (zone) AbstractMaps(zone);
+  auto* copy = new (zone) AbstractMaps(zone);
   for (auto this_it : this->info_for_node_) {
     Node* this_object = this_it.first;
     ZoneHandleSet<Map> this_maps = this_it.second;
@@ -437,7 +437,7 @@ LoadElimination::AbstractMaps const* LoadElimination::AbstractMaps::Merge(
 
 LoadElimination::AbstractMaps const* LoadElimination::AbstractMaps::Extend(
     Node* object, ZoneHandleSet<Map> maps, Zone* zone) const {
-  AbstractMaps* that = new (zone) AbstractMaps(zone);
+  auto* that = new (zone) AbstractMaps(zone);
   that->info_for_node_ = this->info_for_node_;
   object = ResolveRenames(object);
   that->info_for_node_[object] = maps;
@@ -528,7 +528,7 @@ Node* LoadElimination::AbstractState::LookupCheck(Node* node) const {
 
 LoadElimination::AbstractState const* LoadElimination::AbstractState::AddCheck(
     Node* node, Zone* zone) const {
-  AbstractState* that = new (zone) AbstractState(*this);
+  auto* that = new (zone) AbstractState(*this);
   if (that->checks_) {
     that->checks_ = that->checks_->Extend(node, zone);
   } else {
@@ -544,7 +544,7 @@ bool LoadElimination::AbstractState::LookupMaps(
 
 LoadElimination::AbstractState const* LoadElimination::AbstractState::SetMaps(
     Node* object, ZoneHandleSet<Map> maps, Zone* zone) const {
-  AbstractState* that = new (zone) AbstractState(*this);
+  auto* that = new (zone) AbstractState(*this);
   if (that->maps_) {
     that->maps_ = that->maps_->Extend(object, maps, zone);
   } else {
@@ -558,7 +558,7 @@ LoadElimination::AbstractState const* LoadElimination::AbstractState::KillMaps(
   if (this->maps_) {
     AbstractMaps const* that_maps = this->maps_->Kill(alias_info, zone);
     if (this->maps_ != that_maps) {
-      AbstractState* that = new (zone) AbstractState(*this);
+      auto* that = new (zone) AbstractState(*this);
       that->maps_ = that_maps;
       return that;
     }
@@ -585,7 +585,7 @@ LoadElimination::AbstractState::AddElement(Node* object, Node* index,
                                            Node* value,
                                            MachineRepresentation representation,
                                            Zone* zone) const {
-  AbstractState* that = new (zone) AbstractState(*this);
+  auto* that = new (zone) AbstractState(*this);
   if (that->elements_) {
     that->elements_ =
         that->elements_->Extend(object, index, value, representation, zone);
@@ -603,7 +603,7 @@ LoadElimination::AbstractState::KillElement(Node* object, Node* index,
     AbstractElements const* that_elements =
         this->elements_->Kill(object, index, zone);
     if (this->elements_ != that_elements) {
-      AbstractState* that = new (zone) AbstractState(*this);
+      auto* that = new (zone) AbstractState(*this);
       that->elements_ = that_elements;
       return that;
     }
@@ -614,7 +614,7 @@ LoadElimination::AbstractState::KillElement(Node* object, Node* index,
 LoadElimination::AbstractState const* LoadElimination::AbstractState::AddField(
     Node* object, size_t index, Node* value, MaybeHandle<Name> name,
     Zone* zone) const {
-  AbstractState* that = new (zone) AbstractState(*this);
+  auto* that = new (zone) AbstractState(*this);
   if (that->fields_[index]) {
     that->fields_[index] =
         that->fields_[index]->Extend(object, value, name, zone);
@@ -636,7 +636,7 @@ LoadElimination::AbstractState const* LoadElimination::AbstractState::KillField(
   if (AbstractField const* this_field = this->fields_[index]) {
     this_field = this_field->Kill(alias_info, name, zone);
     if (this->fields_[index] != this_field) {
-      AbstractState* that = new (zone) AbstractState(*this);
+      auto* that = new (zone) AbstractState(*this);
       that->fields_[index] = this_field;
       return that;
     }
@@ -654,7 +654,7 @@ LoadElimination::AbstractState::KillFields(Node* object, MaybeHandle<Name> name,
       AbstractField const* that_field =
           this_field->Kill(alias_info, name, zone);
       if (that_field != this_field) {
-        AbstractState* that = new (zone) AbstractState(*this);
+        auto* that = new (zone) AbstractState(*this);
         that->fields_[i] = that_field;
         while (++i < arraysize(fields_)) {
           if (this->fields_[i] != nullptr) {
@@ -1121,7 +1121,7 @@ Reduction LoadElimination::ReduceEffectPhi(Node* node) {
 
   // Make a copy of the first input's state and merge with the state
   // from other inputs.
-  AbstractState* state = new (zone()) AbstractState(*state0);
+  auto* state = new (zone()) AbstractState(*state0);
   for (int i = 1; i < input_count; ++i) {
     Node* const input = NodeProperties::GetEffectInput(node, i);
     state->Merge(node_states_.Get(input), zone());

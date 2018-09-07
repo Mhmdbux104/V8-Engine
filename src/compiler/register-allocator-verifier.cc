@@ -21,7 +21,7 @@ size_t OperandCount(const Instruction* instr) {
 void VerifyEmptyGaps(const Instruction* instr) {
   for (int i = Instruction::FIRST_GAP_POSITION;
        i <= Instruction::LAST_GAP_POSITION; i++) {
-    Instruction::GapPosition inner_pos =
+    auto inner_pos =
         static_cast<Instruction::GapPosition>(i);
     CHECK_NULL(instr->GetParallelMove(inner_pos));
   }
@@ -30,7 +30,7 @@ void VerifyEmptyGaps(const Instruction* instr) {
 void VerifyAllocatedGaps(const Instruction* instr, const char* caller_info) {
   for (int i = Instruction::FIRST_GAP_POSITION;
        i <= Instruction::LAST_GAP_POSITION; i++) {
-    Instruction::GapPosition inner_pos =
+    auto inner_pos =
         static_cast<Instruction::GapPosition>(i);
     const ParallelMove* moves = instr->GetParallelMove(inner_pos);
     if (moves == nullptr) continue;
@@ -63,7 +63,7 @@ RegisterAllocatorVerifier::RegisterAllocatorVerifier(
     // All gaps should be totally unallocated at this point.
     VerifyEmptyGaps(instr);
     const size_t operand_count = OperandCount(instr);
-    OperandConstraint* op_constraints =
+    auto* op_constraints =
         zone->NewArray<OperandConstraint>(operand_count);
     size_t count = 0;
     for (size_t i = 0; i < instr->InputCount(); ++i, ++count) {
@@ -336,7 +336,7 @@ BlockAssessments* RegisterAllocatorVerifier::CreateForBlock(
     const InstructionBlock* block) {
   RpoNumber current_block_id = block->rpo_number();
 
-  BlockAssessments* ret = new (zone()) BlockAssessments(zone());
+  auto* ret = new (zone()) BlockAssessments(zone());
   if (block->PredecessorCount() == 0) {
     // TODO(mtrofin): the following check should hold, however, in certain
     // unit tests it is invalidated by the last block. Investigate and

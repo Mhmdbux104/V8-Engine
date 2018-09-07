@@ -50,12 +50,12 @@ TEST(DefaultPlatformTest, PumpMessageLoop) {
   InSequence s;
 
   int dummy;
-  Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
+  auto* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   DefaultPlatform platform;
   EXPECT_FALSE(platform.PumpMessageLoop(isolate));
 
-  StrictMock<MockTask>* task = new StrictMock<MockTask>;
+  auto* task = new StrictMock<MockTask>;
   platform.CallOnForegroundThread(isolate, task);
   EXPECT_CALL(*task, Run());
   EXPECT_CALL(*task, Die());
@@ -67,14 +67,14 @@ TEST(DefaultPlatformTest, PumpMessageLoopWithTaskRunner) {
   InSequence s;
 
   int dummy;
-  Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
+  auto* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   DefaultPlatform platform;
   std::shared_ptr<TaskRunner> taskrunner =
       platform.GetForegroundTaskRunner(isolate);
   EXPECT_FALSE(platform.PumpMessageLoop(isolate));
 
-  StrictMock<MockTask>* task = new StrictMock<MockTask>;
+  auto* task = new StrictMock<MockTask>;
   taskrunner->PostTask(std::unique_ptr<Task>(task));
   EXPECT_CALL(*task, Run());
   EXPECT_CALL(*task, Die());
@@ -86,13 +86,13 @@ TEST(DefaultPlatformTest, PumpMessageLoopDelayed) {
   InSequence s;
 
   int dummy;
-  Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
+  auto* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   DefaultPlatformWithMockTime platform;
   EXPECT_FALSE(platform.PumpMessageLoop(isolate));
 
-  StrictMock<MockTask>* task1 = new StrictMock<MockTask>;
-  StrictMock<MockTask>* task2 = new StrictMock<MockTask>;
+  auto* task1 = new StrictMock<MockTask>;
+  auto* task2 = new StrictMock<MockTask>;
   platform.CallDelayedOnForegroundThread(isolate, task2, 100);
   platform.CallDelayedOnForegroundThread(isolate, task1, 10);
 
@@ -115,15 +115,15 @@ TEST(DefaultPlatformTest, PumpMessageLoopDelayedWithTaskRunner) {
   InSequence s;
 
   int dummy;
-  Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
+  auto* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   DefaultPlatformWithMockTime platform;
   std::shared_ptr<TaskRunner> taskrunner =
       platform.GetForegroundTaskRunner(isolate);
   EXPECT_FALSE(platform.PumpMessageLoop(isolate));
 
-  StrictMock<MockTask>* task1 = new StrictMock<MockTask>;
-  StrictMock<MockTask>* task2 = new StrictMock<MockTask>;
+  auto* task1 = new StrictMock<MockTask>;
+  auto* task2 = new StrictMock<MockTask>;
   taskrunner->PostDelayedTask(std::unique_ptr<Task>(task2), 100);
   taskrunner->PostDelayedTask(std::unique_ptr<Task>(task1), 10);
 
@@ -146,14 +146,14 @@ TEST(DefaultPlatformTest, PumpMessageLoopNoStarvation) {
   InSequence s;
 
   int dummy;
-  Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
+  auto* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   DefaultPlatformWithMockTime platform;
   EXPECT_FALSE(platform.PumpMessageLoop(isolate));
 
-  StrictMock<MockTask>* task1 = new StrictMock<MockTask>;
-  StrictMock<MockTask>* task2 = new StrictMock<MockTask>;
-  StrictMock<MockTask>* task3 = new StrictMock<MockTask>;
+  auto* task1 = new StrictMock<MockTask>;
+  auto* task2 = new StrictMock<MockTask>;
+  auto* task3 = new StrictMock<MockTask>;
   platform.CallOnForegroundThread(isolate, task1);
   platform.CallDelayedOnForegroundThread(isolate, task2, 10);
   platform.IncreaseTime(11);
@@ -177,11 +177,11 @@ TEST(DefaultPlatformTest, PendingDelayedTasksAreDestroyedOnShutdown) {
   InSequence s;
 
   int dummy;
-  Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
+  auto* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   {
     DefaultPlatformWithMockTime platform;
-    StrictMock<MockTask>* task = new StrictMock<MockTask>;
+    auto* task = new StrictMock<MockTask>;
     platform.CallDelayedOnForegroundThread(isolate, task, 10);
     EXPECT_CALL(*task, Die());
   }
@@ -191,11 +191,11 @@ TEST(DefaultPlatformTest, RunIdleTasks) {
   InSequence s;
 
   int dummy;
-  Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
+  auto* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   DefaultPlatformWithMockTime platform;
 
-  StrictMock<MockIdleTask>* task = new StrictMock<MockIdleTask>;
+  auto* task = new StrictMock<MockIdleTask>;
   platform.CallIdleOnForegroundThread(isolate, task);
   EXPECT_CALL(*task, Run(42.0 + 23.0));
   EXPECT_CALL(*task, Die());
@@ -207,13 +207,13 @@ TEST(DefaultPlatformTest, RunIdleTasksWithTaskRunner) {
   InSequence s;
 
   int dummy;
-  Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
+  auto* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   DefaultPlatformWithMockTime platform;
   std::shared_ptr<TaskRunner> taskrunner =
       platform.GetForegroundTaskRunner(isolate);
 
-  StrictMock<MockIdleTask>* task = new StrictMock<MockIdleTask>;
+  auto* task = new StrictMock<MockIdleTask>;
   taskrunner->PostIdleTask(std::unique_ptr<IdleTask>(task));
   EXPECT_CALL(*task, Run(42.0 + 23.0));
   EXPECT_CALL(*task, Die());
@@ -225,11 +225,11 @@ TEST(DefaultPlatformTest, PendingIdleTasksAreDestroyedOnShutdown) {
   InSequence s;
 
   int dummy;
-  Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
+  auto* isolate = reinterpret_cast<Isolate*>(&dummy);
 
   {
     DefaultPlatformWithMockTime platform;
-    StrictMock<MockIdleTask>* task = new StrictMock<MockIdleTask>;
+    auto* task = new StrictMock<MockIdleTask>;
     platform.CallIdleOnForegroundThread(isolate, task);
     EXPECT_CALL(*task, Die());
   }
@@ -242,10 +242,10 @@ class TestBackgroundTask : public Task {
   explicit TestBackgroundTask(base::Semaphore* sem, bool* executed)
       : sem_(sem), executed_(executed) {}
 
-  virtual ~TestBackgroundTask() { Die(); }
+  ~TestBackgroundTask() override { Die(); }
   MOCK_METHOD0(Die, void());
 
-  void Run() {
+  void Run() override {
     *executed_ = true;
     sem_->Signal();
   }
@@ -277,22 +277,22 @@ TEST(DefaultPlatformTest, PostForegroundTaskAfterPlatformTermination) {
     DefaultPlatformWithMockTime platform;
 
     int dummy;
-    Isolate* isolate = reinterpret_cast<Isolate*>(&dummy);
+    auto* isolate = reinterpret_cast<Isolate*>(&dummy);
 
     platform.SetThreadPoolSize(1);
     foreground_taskrunner = platform.GetForegroundTaskRunner(isolate);
   }
   // It should still be possible to post foreground tasks, even when the
   // platform does not exist anymore.
-  StrictMock<MockTask>* task1 = new StrictMock<MockTask>;
+  auto* task1 = new StrictMock<MockTask>;
   EXPECT_CALL(*task1, Die());
   foreground_taskrunner->PostTask(std::unique_ptr<Task>(task1));
 
-  StrictMock<MockTask>* task2 = new StrictMock<MockTask>;
+  auto* task2 = new StrictMock<MockTask>;
   EXPECT_CALL(*task2, Die());
   foreground_taskrunner->PostDelayedTask(std::unique_ptr<Task>(task2), 10);
 
-  StrictMock<MockIdleTask>* task3 = new StrictMock<MockIdleTask>;
+  auto* task3 = new StrictMock<MockIdleTask>;
   EXPECT_CALL(*task3, Die());
   foreground_taskrunner->PostIdleTask(std::unique_ptr<IdleTask>(task3));
 }

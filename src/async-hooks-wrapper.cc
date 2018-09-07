@@ -97,7 +97,7 @@ Local<Object> AsyncHooks::CreateHook(
     return Local<Object>();
   }
 
-  AsyncHooksWrap* wrap = new AsyncHooksWrap(isolate);
+  auto* wrap = new AsyncHooksWrap(isolate);
 
   Local<Object> fn_obj = args[0].As<Object>();
 
@@ -233,7 +233,7 @@ void AsyncHooks::PromiseHookDispatch(PromiseHookType type,
   TryCatch try_catch(hooks->isolate_);
   try_catch.SetVerbose(true);
 
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(hooks->isolate_);
+  auto* isolate = reinterpret_cast<i::Isolate*>(hooks->isolate_);
   if (isolate->has_scheduled_exception()) {
     isolate->ScheduleThrow(isolate->scheduled_exception());
 

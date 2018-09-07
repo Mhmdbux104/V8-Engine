@@ -102,7 +102,7 @@ BUILTIN(TypedArrayPrototypeCopyWithin) {
   from = from * element_size;
   count = count * element_size;
 
-  uint8_t* data = static_cast<uint8_t*>(elements->DataPtr());
+  auto* data = static_cast<uint8_t*>(elements->DataPtr());
   std::memmove(data + to, data + from, count);
 
   return *array;

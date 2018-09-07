@@ -84,7 +84,7 @@ static void VerifyMemoryChunk(Isolate* isolate, Heap* heap,
                               CodeRange* code_range, size_t reserve_area_size,
                               size_t commit_area_size, Executability executable,
                               Space* space) {
-  MemoryAllocator* memory_allocator =
+  auto* memory_allocator =
       new MemoryAllocator(isolate, heap->MaxReserved(), 0);
   {
     TestMemoryAllocatorScope test_allocator_scope(isolate, memory_allocator);
@@ -122,12 +122,12 @@ static void VerifyMemoryChunk(Isolate* isolate, Heap* heap,
 TEST(Regress3540) {
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = isolate->heap();
-  MemoryAllocator* memory_allocator =
+  auto* memory_allocator =
       new MemoryAllocator(isolate, heap->MaxReserved(), 0);
   TestMemoryAllocatorScope test_allocator_scope(isolate, memory_allocator);
   size_t code_range_size =
       kMinimumCodeRangeSize > 0 ? kMinimumCodeRangeSize : 3 * Page::kPageSize;
-  CodeRange* code_range = new CodeRange(isolate, code_range_size);
+  auto* code_range = new CodeRange(isolate, code_range_size);
 
   Address address;
   size_t size;
@@ -171,7 +171,7 @@ TEST(MemoryChunk) {
 
     // With CodeRange.
     const size_t code_range_size = 32 * MB;
-    CodeRange* code_range = new CodeRange(isolate, code_range_size);
+    auto* code_range = new CodeRange(isolate, code_range_size);
 
     VerifyMemoryChunk(isolate, heap, code_range, reserve_area_size,
                       initial_commit_area_size, EXECUTABLE, heap->code_space());
@@ -188,7 +188,7 @@ TEST(MemoryAllocator) {
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = isolate->heap();
 
-  MemoryAllocator* memory_allocator =
+  auto* memory_allocator =
       new MemoryAllocator(isolate, heap->MaxReserved(), 0);
   CHECK_NOT_NULL(memory_allocator);
   TestMemoryAllocatorScope test_scope(isolate, memory_allocator);
@@ -236,7 +236,7 @@ TEST(MemoryAllocator) {
 TEST(NewSpace) {
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = isolate->heap();
-  MemoryAllocator* memory_allocator =
+  auto* memory_allocator =
       new MemoryAllocator(isolate, heap->MaxReserved(), 0);
   TestMemoryAllocatorScope test_scope(isolate, memory_allocator);
 
@@ -260,11 +260,11 @@ TEST(NewSpace) {
 TEST(OldSpace) {
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = isolate->heap();
-  MemoryAllocator* memory_allocator =
+  auto* memory_allocator =
       new MemoryAllocator(isolate, heap->MaxReserved(), 0);
   TestMemoryAllocatorScope test_scope(isolate, memory_allocator);
 
-  OldSpace* s = new OldSpace(heap);
+  auto* s = new OldSpace(heap);
   CHECK_NOT_NULL(s);
 
   while (s->Available() > 0) {
@@ -496,7 +496,7 @@ UNINITIALIZED_TEST(AllocationObserver) {
     v8::HandleScope handle_scope(isolate);
     v8::Context::New(isolate)->Enter();
 
-    Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+    auto* i_isolate = reinterpret_cast<Isolate*>(isolate);
 
     testAllocationObserver<NewSpace>(i_isolate, i_isolate->heap()->new_space());
     // Old space is used but the code path is shared for all
@@ -518,7 +518,7 @@ UNINITIALIZED_TEST(InlineAllocationObserverCadence) {
     v8::HandleScope handle_scope(isolate);
     v8::Context::New(isolate)->Enter();
 
-    Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+    auto* i_isolate = reinterpret_cast<Isolate*>(isolate);
 
     // Clear out any pre-existing garbage to make the test consistent
     // across snapshot/no-snapshot builds.

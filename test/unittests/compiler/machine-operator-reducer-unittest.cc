@@ -41,8 +41,8 @@ class MachineOperatorReducerTest : public GraphTest {
                                  const int32_t divisor) {
     base::MagicNumbersForDivision<uint32_t> const mag =
         base::SignedDivisionByConstant(bit_cast<uint32_t>(divisor));
-    int32_t const multiplier = bit_cast<int32_t>(mag.multiplier);
-    int32_t const shift = bit_cast<int32_t>(mag.shift);
+    auto const multiplier = bit_cast<int32_t>(mag.multiplier);
+    auto const shift = bit_cast<int32_t>(mag.shift);
     Matcher<Node*> quotient_matcher =
         IsInt32MulHigh(dividend_matcher, IsInt32Constant(multiplier));
     if (divisor > 0 && multiplier < 0) {
@@ -71,7 +71,7 @@ class MachineOperatorReducerTestWithParam
  public:
   explicit MachineOperatorReducerTestWithParam(int num_parameters = 2)
       : MachineOperatorReducerTest(num_parameters) {}
-  ~MachineOperatorReducerTestWithParam() override {}
+  ~MachineOperatorReducerTestWithParam() override = default;
 };
 
 
@@ -958,7 +958,7 @@ TEST_F(MachineOperatorReducerTest, Word32ShlWithWord32Sar) {
         Int32Constant(x));
     Reduction r = Reduce(node);
     ASSERT_TRUE(r.Changed());
-    int32_t m = bit_cast<int32_t>(~((1U << x) - 1U));
+    auto m = bit_cast<int32_t>(~((1U << x) - 1U));
     EXPECT_THAT(r.replacement(), IsWord32And(p0, IsInt32Constant(m)));
   }
 }
@@ -996,7 +996,7 @@ TEST_F(MachineOperatorReducerTest, Word32ShlWithWord32Shr) {
         Int32Constant(x));
     Reduction r = Reduce(node);
     ASSERT_TRUE(r.Changed());
-    int32_t m = bit_cast<int32_t>(~((1U << x) - 1U));
+    auto m = bit_cast<int32_t>(~((1U << x) - 1U));
     EXPECT_THAT(r.replacement(), IsWord32And(p0, IsInt32Constant(m)));
   }
 }
@@ -1244,7 +1244,7 @@ TEST_F(MachineOperatorReducerTest, Int32ModWithConstant) {
         machine()->Int32Mod(), p0,
         Uint32Constant(bit_cast<uint32_t, int32_t>(-1) << shift),
         graph()->start()));
-    int32_t const mask = bit_cast<int32_t, uint32_t>((1U << shift) - 1);
+    auto const mask = bit_cast<int32_t, uint32_t>((1U << shift) - 1);
     ASSERT_TRUE(r.Changed());
     EXPECT_THAT(
         r.replacement(),

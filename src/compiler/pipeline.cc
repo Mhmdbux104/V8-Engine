@@ -696,7 +696,7 @@ class SourcePositionWrapper final : public Reducer {
  public:
   SourcePositionWrapper(Reducer* reducer, SourcePositionTable* table)
       : reducer_(reducer), table_(table) {}
-  ~SourcePositionWrapper() final {}
+  ~SourcePositionWrapper() final = default;
 
   const char* reducer_name() const override { return reducer_->reducer_name(); }
 
@@ -719,7 +719,7 @@ class NodeOriginsWrapper final : public Reducer {
  public:
   NodeOriginsWrapper(Reducer* reducer, NodeOriginTable* table)
       : reducer_(reducer), table_(table) {}
-  ~NodeOriginsWrapper() final {}
+  ~NodeOriginsWrapper() final = default;
 
   const char* reducer_name() const override { return reducer_->reducer_name(); }
 
@@ -741,13 +741,13 @@ void AddReducer(PipelineData* data, GraphReducer* graph_reducer,
                 Reducer* reducer) {
   if (data->info()->is_source_positions_enabled()) {
     void* const buffer = data->graph_zone()->New(sizeof(SourcePositionWrapper));
-    SourcePositionWrapper* const wrapper =
+    auto* const wrapper =
         new (buffer) SourcePositionWrapper(reducer, data->source_positions());
     reducer = wrapper;
   }
   if (data->info()->trace_turbo_json_enabled()) {
     void* const buffer = data->graph_zone()->New(sizeof(NodeOriginsWrapper));
-    NodeOriginsWrapper* const wrapper =
+    auto* const wrapper =
         new (buffer) NodeOriginsWrapper(reducer, data->node_origins());
     reducer = wrapper;
   }
@@ -2232,7 +2232,7 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
   // table, then remove this conditional allocation.
   if (!source_positions)
     source_positions = new (info->zone()) SourcePositionTable(graph);
-  NodeOriginTable* node_positions = new (info->zone()) NodeOriginTable(graph);
+  auto* node_positions = new (info->zone()) NodeOriginTable(graph);
   PipelineData data(&zone_stats, info, isolate, graph, schedule,
                     source_positions, node_positions, nullptr, options);
   std::unique_ptr<PipelineStatistics> pipeline_statistics;

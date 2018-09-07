@@ -170,7 +170,7 @@ IC::IC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot)
     constant_pool = reinterpret_cast<Address*>(
         entry + ExitFrameConstants::kConstantPoolOffset);
   }
-  Address* pc_address =
+  auto* pc_address =
       reinterpret_cast<Address*>(entry + ExitFrameConstants::kCallerPCOffset);
   Address fp = Memory::Address_at(entry + ExitFrameConstants::kCallerFPOffset);
 #ifdef DEBUG
@@ -2051,7 +2051,7 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
         key->IsSmi() && (Smi::ToInt(*key) >= 0 || object->IsJSTypedArray());
     if (!is_arguments && !is_proxy) {
       if (key_is_valid_index) {
-        uint32_t index = static_cast<uint32_t>(Smi::ToInt(*key));
+        auto index = static_cast<uint32_t>(Smi::ToInt(*key));
         Handle<JSObject> receiver_object = Handle<JSObject>::cast(object);
         store_mode = GetStoreMode(receiver_object, index, value);
       }
@@ -2131,7 +2131,7 @@ void StoreInArrayLiteralIC::Store(Handle<JSArray> array, Handle<Object> index,
   KeyedAccessStoreMode store_mode = STANDARD_STORE;
   if (index->IsSmi()) {
     DCHECK_GE(Smi::ToInt(*index), 0);
-    uint32_t index32 = static_cast<uint32_t>(Smi::ToInt(*index));
+    auto index32 = static_cast<uint32_t>(Smi::ToInt(*index));
     store_mode = GetStoreMode(array, index32, value);
   }
 

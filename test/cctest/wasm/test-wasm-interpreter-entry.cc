@@ -130,8 +130,8 @@ TEST(TestArgumentPassing_double_int64) {
   }
 
   FOR_INT64_INPUTS(v) {
-    int32_t v1 = static_cast<int32_t>(*v);
-    int32_t v2 = static_cast<int32_t>(*v >> 32);
+    auto v1 = static_cast<int32_t>(*v);
+    auto v2 = static_cast<int32_t>(*v >> 32);
     helper.CheckCall(v1, v2);
     helper.CheckCall(v2, v1);
   }
@@ -228,8 +228,8 @@ TEST(TestArgumentPassing_AllTypes) {
       });
 
   auto CheckCall = [&](int32_t a, int64_t b, float c, double d) {
-    int32_t b0 = static_cast<int32_t>(b);
-    int32_t b1 = static_cast<int32_t>(b >> 32);
+    auto b0 = static_cast<int32_t>(b);
+    auto b1 = static_cast<int32_t>(b >> 32);
     helper.CheckCall(a, b0, b1, c, d);
     helper.CheckCall(a, b1, b0, c, d);
   };

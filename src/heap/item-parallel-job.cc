@@ -88,7 +88,7 @@ void ItemParallelJob::Run(std::shared_ptr<Counters> async_counters) {
   const size_t items_per_task = num_tasks_processing_items > 0
                                     ? num_items / num_tasks_processing_items
                                     : 0;
-  CancelableTaskManager::Id* task_ids =
+  auto* task_ids =
       new CancelableTaskManager::Id[num_tasks];
   std::unique_ptr<Task> main_task;
   for (size_t i = 0, start_index = 0; i < num_tasks;

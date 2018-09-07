@@ -133,7 +133,7 @@ HeapObject* Factory::AllocateRawWithAllocationSite(
       space == NEW_SPACE ? SKIP_WRITE_BARRIER : UPDATE_WRITE_BARRIER;
   result->set_map_after_allocation(*map, write_barrier_mode);
   if (!allocation_site.is_null()) {
-    AllocationMemento* alloc_memento = reinterpret_cast<AllocationMemento*>(
+    auto* alloc_memento = reinterpret_cast<AllocationMemento*>(
         reinterpret_cast<Address>(result) + map->instance_size());
     InitializeAllocationMemento(alloc_memento, *allocation_site);
   }
@@ -1918,7 +1918,7 @@ Handle<JSObject> Factory::CopyJSObjectWithAllocationSite(
   Handle<JSObject> clone(JSObject::cast(raw_clone), isolate());
 
   if (!site.is_null()) {
-    AllocationMemento* alloc_memento = reinterpret_cast<AllocationMemento*>(
+    auto* alloc_memento = reinterpret_cast<AllocationMemento*>(
         reinterpret_cast<Address>(raw_clone) + object_size);
     InitializeAllocationMemento(alloc_memento, *site);
   }
@@ -2172,7 +2172,7 @@ Handle<Object> Factory::NewNumberFromInt(int32_t value,
 
 Handle<Object> Factory::NewNumberFromUint(uint32_t value,
                                           PretenureFlag pretenure) {
-  int32_t int32v = static_cast<int32_t>(value);
+  auto int32v = static_cast<int32_t>(value);
   if (int32v >= 0 && Smi::IsValid(int32v)) {
     return handle(Smi::FromInt(int32v), isolate());
   }
@@ -3558,7 +3558,7 @@ static inline int NumberCacheHash(Handle<FixedArray> cache,
   if (number->IsSmi()) {
     return Handle<Smi>::cast(number)->value() & mask;
   } else {
-    int64_t bits = bit_cast<int64_t>(number->Number());
+    auto bits = bit_cast<int64_t>(number->Number());
     return (static_cast<int>(bits) ^ static_cast<int>(bits >> 32)) & mask;
   }
 }
@@ -3904,11 +3904,11 @@ Handle<Map> Factory::CreateSloppyFunctionMap(
   //
   Map::EnsureDescriptorSlack(isolate(), map, descriptors_count);
 
-  PropertyAttributes ro_attribs =
+  auto ro_attribs =
       static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
-  PropertyAttributes rw_attribs =
+  auto rw_attribs =
       static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE);
-  PropertyAttributes roc_attribs =
+  auto roc_attribs =
       static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY);
 
   int field_index = 0;
@@ -3980,11 +3980,11 @@ Handle<Map> Factory::CreateStrictFunctionMap(
   //
   Map::EnsureDescriptorSlack(isolate(), map, descriptors_count);
 
-  PropertyAttributes rw_attribs =
+  auto rw_attribs =
       static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE);
-  PropertyAttributes ro_attribs =
+  auto ro_attribs =
       static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
-  PropertyAttributes roc_attribs =
+  auto roc_attribs =
       static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY);
 
   int field_index = 0;
@@ -4045,9 +4045,9 @@ Handle<Map> Factory::CreateClassFunctionMap(Handle<JSFunction> empty_function) {
   //
   Map::EnsureDescriptorSlack(isolate(), map, 2);
 
-  PropertyAttributes ro_attribs =
+  auto ro_attribs =
       static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
-  PropertyAttributes roc_attribs =
+  auto roc_attribs =
       static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY);
 
   STATIC_ASSERT(JSFunction::kLengthDescriptorIndex == 0);

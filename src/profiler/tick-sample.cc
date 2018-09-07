@@ -52,7 +52,7 @@ bool IsNoFrameRegion(i::Address address) {
 #endif
     {0, {}, {}}
   };
-  i::byte* pc = reinterpret_cast<i::byte*>(address);
+  auto* pc = reinterpret_cast<i::byte*>(address);
   for (Pattern* pattern = patterns; pattern->bytes_count; ++pattern) {
     for (int* offset_ptr = pattern->offsets; *offset_ptr != -1; ++offset_ptr) {
       int offset = *offset_ptr;
@@ -185,7 +185,7 @@ bool TickSample::GetStackSample(Isolate* v8_isolate, RegisterState* regs,
                                 void** frames, size_t frames_limit,
                                 v8::SampleInfo* sample_info,
                                 bool use_simulator_reg_state) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   sample_info->frames_count = 0;
   sample_info->vm_state = isolate->current_vm_state();
   sample_info->external_callback_entry = nullptr;
@@ -249,7 +249,7 @@ bool TickSample::GetStackSample(Isolate* v8_isolate, RegisterState* regs,
     if (i == frames_limit) break;
     if (it.frame()->is_interpreted()) {
       // For interpreted frames use the bytecode array pointer as the pc.
-      i::InterpretedFrame* frame =
+      auto* frame =
           static_cast<i::InterpretedFrame*>(it.frame());
       // Since the sampler can interrupt execution at any point the
       // bytecode_array might be garbage, so don't actually dereference it. We

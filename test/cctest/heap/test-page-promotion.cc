@@ -56,7 +56,7 @@ UNINITIALIZED_TEST(PagePromotion_NewToOld) {
   ManualGCScope manual_gc_scope;
 
   v8::Isolate* isolate = NewIsolateForPagePromotion();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   {
     v8::Isolate::Scope isolate_scope(isolate);
     v8::HandleScope handle_scope(isolate);
@@ -94,7 +94,7 @@ UNINITIALIZED_TEST(PagePromotion_NewToNew) {
   if (!i::FLAG_page_promotion) return;
 
   v8::Isolate* isolate = NewIsolateForPagePromotion();
-  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<Isolate*>(isolate);
   {
     v8::Isolate::Scope isolate_scope(isolate);
     v8::HandleScope handle_scope(isolate);
@@ -124,7 +124,7 @@ UNINITIALIZED_TEST(PagePromotion_NewToNewJSArrayBuffer) {
   // Test makes sure JSArrayBuffer backing stores are still tracked after
   // new-to-new promotion.
   v8::Isolate* isolate = NewIsolateForPagePromotion();
-  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<Isolate*>(isolate);
   {
     v8::Isolate::Scope isolate_scope(isolate);
     v8::HandleScope handle_scope(isolate);
@@ -166,7 +166,7 @@ UNINITIALIZED_TEST(PagePromotion_NewToOldJSArrayBuffer) {
   // Test makes sure JSArrayBuffer backing stores are still tracked after
   // new-to-old promotion.
   v8::Isolate* isolate = NewIsolateForPagePromotion();
-  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<Isolate*>(isolate);
   {
     v8::Isolate::Scope isolate_scope(isolate);
     v8::HandleScope handle_scope(isolate);
@@ -207,7 +207,7 @@ UNINITIALIZED_HEAP_TEST(Regress658718) {
   if (!i::FLAG_page_promotion) return;
 
   v8::Isolate* isolate = NewIsolateForPagePromotion(4, 8);
-  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  auto* i_isolate = reinterpret_cast<Isolate*>(isolate);
   {
     v8::Isolate::Scope isolate_scope(isolate);
     v8::HandleScope handle_scope(isolate);

@@ -132,13 +132,13 @@ size_t HeapController::CalculateOldGenerationAllocationLimit(
 
   CHECK_LT(1.0, factor);
   CHECK_LT(0, old_gen_size);
-  uint64_t limit = static_cast<uint64_t>(old_gen_size * factor);
+  auto limit = static_cast<uint64_t>(old_gen_size * factor);
   limit = Max(limit, static_cast<uint64_t>(old_gen_size) +
                          MinimumAllocationLimitGrowingStep(growing_mode));
   limit += new_space_capacity;
   uint64_t halfway_to_the_max =
       (static_cast<uint64_t>(old_gen_size) + max_old_generation_size) / 2;
-  size_t result = static_cast<size_t>(Min(limit, halfway_to_the_max));
+  auto result = static_cast<size_t>(Min(limit, halfway_to_the_max));
 
   if (FLAG_trace_gc_verbose) {
     heap_->isolate()->PrintWithTimestamp(

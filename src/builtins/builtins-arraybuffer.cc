@@ -271,9 +271,9 @@ static Object* SliceHelper(BuiltinArguments args, Isolate* isolate,
     USE(from_byte_length);
     DCHECK(first_size <= from_byte_length);
     DCHECK(from_byte_length - first_size >= new_len_size);
-    uint8_t* from_data =
+    auto* from_data =
         reinterpret_cast<uint8_t*>(array_buffer->backing_store());
-    uint8_t* to_data =
+    auto* to_data =
         reinterpret_cast<uint8_t*>(new_array_buffer->backing_store());
     CopyBytes(to_data, from_data + first_size, new_len_size);
   }

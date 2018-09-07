@@ -184,7 +184,7 @@ TEST_F(AsmTypeTest, SaneParentsMap) {
 
   // Handy-dandy lambda for counting bits. Code borrowed from stack overflow.
   auto NumberOfSetBits = [](uintptr_t parent_mask) -> uint32_t {
-    uint32_t parent_mask32 = static_cast<uint32_t>(parent_mask);
+    auto parent_mask32 = static_cast<uint32_t>(parent_mask);
     CHECK_EQ(parent_mask, parent_mask32);
     parent_mask32 = parent_mask32 - ((parent_mask32 >> 1) & 0x55555555);
     parent_mask32 =

@@ -2025,7 +2025,7 @@ uint32_t WasmGraphBuilder::GetExceptionEncodedSize(
   const wasm::WasmExceptionSig* sig = exception->sig;
   uint32_t encoded_size = 0;
   for (size_t i = 0; i < sig->parameter_count(); ++i) {
-    size_t byte_size = static_cast<size_t>(
+    auto byte_size = static_cast<size_t>(
         wasm::ValueTypes::ElementSizeInBytes(sig->GetParam(i)));
     DCHECK_EQ(byte_size % kBytesPerExceptionValuesArrayElement, 0);
     DCHECK_LE(1, byte_size / kBytesPerExceptionValuesArrayElement);
@@ -2621,7 +2621,7 @@ Node* WasmGraphBuilder::CallDirect(uint32_t index, Node** args, Node*** rets,
 
   // A direct call to a wasm function defined in this module.
   // Just encode the function index. This will be patched at instantiation.
-  Address code = static_cast<Address>(index);
+  auto code = static_cast<Address>(index);
   args[0] = mcgraph()->RelocatableIntPtrConstant(code, RelocInfo::WASM_CALL);
 
   return BuildWasmCall(sig, args, rets, position, nullptr, kNoRetpoline);
@@ -5027,7 +5027,7 @@ SourcePositionTable* TurbofanWasmCompilationUnit::BuildGraphForWasmFunction(
   }
 
   // Create a TF graph during decoding.
-  SourcePositionTable* source_position_table =
+  auto* source_position_table =
       new (mcgraph->zone()) SourcePositionTable(mcgraph->graph());
   WasmGraphBuilder builder(wasm_unit_->env_, mcgraph->zone(), mcgraph,
                            wasm_unit_->func_body_.sig, source_position_table);

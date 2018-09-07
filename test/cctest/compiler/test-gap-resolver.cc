@@ -114,7 +114,7 @@ class InterpreterState {
   typedef std::map<Key, Value> OperandMap;
 
   Value read(const InstructionOperand& op) const {
-    OperandMap::const_iterator it = values_.find(KeyFor(op));
+    auto it = values_.find(KeyFor(op));
     return (it == values_.end()) ? ValueFor(op) : it->second;
   }
 
@@ -165,7 +165,7 @@ class InterpreterState {
 
   friend std::ostream& operator<<(std::ostream& os,
                                   const InterpreterState& is) {
-    for (OperandMap::const_iterator it = is.values_.begin();
+    for (auto it = is.values_.begin();
          it != is.values_.end(); ++it) {
       if (it != is.values_.begin()) os << " ";
       InstructionOperand source = FromKey(it->second);
@@ -187,14 +187,14 @@ class MoveInterpreter : public GapResolver::Assembler {
 
   void AssembleMove(InstructionOperand* source,
                     InstructionOperand* destination) override {
-    ParallelMove* moves = new (zone_) ParallelMove(zone_);
+    auto* moves = new (zone_) ParallelMove(zone_);
     moves->AddMove(*source, *destination);
     state_.ExecuteInParallel(moves);
   }
 
   void AssembleSwap(InstructionOperand* source,
                     InstructionOperand* destination) override {
-    ParallelMove* moves = new (zone_) ParallelMove(zone_);
+    auto* moves = new (zone_) ParallelMove(zone_);
     moves->AddMove(*source, *destination);
     moves->AddMove(*destination, *source);
     state_.ExecuteInParallel(moves);
@@ -219,7 +219,7 @@ class ParallelMoveCreator : public HandleAndZoneScope {
   // Creates a ParallelMove with 'size' random MoveOperands. Note that illegal
   // moves will be rejected, so the actual number of MoveOperands may be less.
   ParallelMove* Create(int size) {
-    ParallelMove* parallel_move = new (main_zone()) ParallelMove(main_zone());
+    auto* parallel_move = new (main_zone()) ParallelMove(main_zone());
     // Valid ParallelMoves can't have interfering destination ops.
     std::set<InstructionOperand, CompareOperandModuloType> destinations;
     // Valid ParallelMoves can't have interfering source ops of different reps.
@@ -285,7 +285,7 @@ class ParallelMoveCreator : public HandleAndZoneScope {
   // Creates a ParallelMove from a list of operand pairs. Even operands are
   // destinations, odd ones are sources.
   ParallelMove* Create(const std::vector<InstructionOperand>& operand_pairs) {
-    ParallelMove* parallel_move = new (main_zone()) ParallelMove(main_zone());
+    auto* parallel_move = new (main_zone()) ParallelMove(main_zone());
     for (size_t i = 0; i < operand_pairs.size(); i += 2) {
       const InstructionOperand& dst = operand_pairs[i];
       const InstructionOperand& src = operand_pairs[i + 1];

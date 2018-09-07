@@ -278,7 +278,7 @@ void RelocInfoWriter::Write(const RelocInfo* rinfo) {
   DCHECK(rinfo->rmode() < RelocInfo::NUMBER_OF_MODES);
   DCHECK_GE(rinfo->pc() - reinterpret_cast<Address>(last_pc_), 0);
   // Use unsigned delta-encoding for pc.
-  uint32_t pc_delta =
+  auto pc_delta =
       static_cast<uint32_t>(rinfo->pc() - reinterpret_cast<Address>(last_pc_));
 
   // The two most common modes are given small tags, and usually fit in a byte.
@@ -722,7 +722,7 @@ ConstantPoolEntry::Access ConstantPoolBuilder::AddEntry(
 
   if (entry.sharing_ok()) {
     // Try to merge entries
-    std::vector<ConstantPoolEntry>::iterator it = info.shared_entries.begin();
+    auto it = info.shared_entries.begin();
     int end = static_cast<int>(info.shared_entries.size());
     for (int i = 0; i < end; i++, it++) {
       if ((entry_size == kPointerSize) ? entry.value() == it->value()
@@ -769,7 +769,7 @@ void ConstantPoolBuilder::EmitSharedEntries(Assembler* assm,
   int base = emitted_label_.pos();
   DCHECK_GT(base, 0);
   int shared_end = static_cast<int>(shared_entries.size());
-  std::vector<ConstantPoolEntry>::iterator shared_it = shared_entries.begin();
+  auto shared_it = shared_entries.begin();
   for (int i = 0; i < shared_end; i++, shared_it++) {
     int offset = assm->pc_offset() - base;
     shared_it->set_offset(offset);  // Save offset for merged entries.
@@ -814,7 +814,7 @@ void ConstantPoolBuilder::EmitGroup(Assembler* assm,
     end = static_cast<int>(entries.size());
   }
 
-  std::vector<ConstantPoolEntry>::iterator it = entries.begin();
+  auto it = entries.begin();
   if (begin > 0) std::advance(it, begin);
   for (int i = begin; i < end; i++, it++) {
     // Update constant pool if necessary and get the entry's offset.

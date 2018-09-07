@@ -40,7 +40,7 @@ const int g_num_builtin_categories = 4;
 // Skip default categories.
 v8::base::AtomicWord g_category_index = g_num_builtin_categories;
 
-TracingController::TracingController() {}
+TracingController::TracingController() = default;
 
 TracingController::~TracingController() { StopTracing(); }
 
@@ -114,9 +114,9 @@ const char* TracingController::GetCategoryGroupName(
     const uint8_t* category_group_enabled) {
   // Calculate the index of the category group by finding
   // category_group_enabled in g_category_group_enabled array.
-  uintptr_t category_begin =
+  auto category_begin =
       reinterpret_cast<uintptr_t>(g_category_group_enabled);
-  uintptr_t category_ptr = reinterpret_cast<uintptr_t>(category_group_enabled);
+  auto category_ptr = reinterpret_cast<uintptr_t>(category_group_enabled);
   // Check for out of bounds category pointers.
   DCHECK(category_ptr >= category_begin &&
          category_ptr < reinterpret_cast<uintptr_t>(g_category_group_enabled +

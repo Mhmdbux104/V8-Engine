@@ -998,9 +998,9 @@ bool WasmMemoryObject::has_full_guard_region(Isolate* isolate) {
           array_buffer()->backing_store());
   CHECK_NOT_NULL(allocation);
 
-  Address allocation_base =
+  auto allocation_base =
       reinterpret_cast<Address>(allocation->allocation_base);
-  Address buffer_start = reinterpret_cast<Address>(allocation->buffer_start);
+  auto buffer_start = reinterpret_cast<Address>(allocation->buffer_start);
 
   // Return whether the allocation covers every possible Wasm heap index.
   //
@@ -1293,9 +1293,9 @@ Handle<WasmInstanceObject> WasmInstanceObject::New(
 namespace {
 void InstanceFinalizer(const v8::WeakCallbackInfo<void>& data) {
   DisallowHeapAllocation no_gc;
-  JSObject** p = reinterpret_cast<JSObject**>(data.GetParameter());
-  WasmInstanceObject* instance = reinterpret_cast<WasmInstanceObject*>(*p);
-  Isolate* isolate = reinterpret_cast<Isolate*>(data.GetIsolate());
+  auto** p = reinterpret_cast<JSObject**>(data.GetParameter());
+  auto* instance = reinterpret_cast<WasmInstanceObject*>(*p);
+  auto* isolate = reinterpret_cast<Isolate*>(data.GetIsolate());
   // If a link to shared memory instances exists, update the list of memory
   // instances before the instance is destroyed.
   TRACE("Finalizing instance of %p {\n",

@@ -2523,7 +2523,7 @@ struct TransitionToDataConstantOperator {
   PropertyAttributes attributes_;
   Handle<JSFunction> value_;
 
-  TransitionToDataConstantOperator(Handle<JSFunction> value,
+  explicit TransitionToDataConstantOperator(Handle<JSFunction> value,
                                    PropertyAttributes attributes = NONE)
       : attributes_(attributes), value_(value) {}
 
@@ -2537,7 +2537,7 @@ struct TransitionToAccessorConstantOperator {
   PropertyAttributes attributes_;
   Handle<AccessorPair> pair_;
 
-  TransitionToAccessorConstantOperator(Handle<AccessorPair> pair,
+  explicit TransitionToAccessorConstantOperator(Handle<AccessorPair> pair,
                                        PropertyAttributes attributes = NONE)
       : attributes_(attributes), pair_(pair) {}
 
@@ -2576,7 +2576,7 @@ struct ReconfigureAsAccessorPropertyOperator {
   int descriptor_;
   PropertyAttributes attributes_;
 
-  ReconfigureAsAccessorPropertyOperator(int descriptor,
+  explicit ReconfigureAsAccessorPropertyOperator(int descriptor,
                                         PropertyAttributes attributes = NONE)
       : descriptor_(descriptor), attributes_(attributes) {}
 

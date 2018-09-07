@@ -13,7 +13,7 @@ namespace internal {
 
 
 TEST(Marking, TransitionWhiteBlackWhite) {
-  Bitmap* bitmap = reinterpret_cast<Bitmap*>(
+  auto* bitmap = reinterpret_cast<Bitmap*>(
       calloc(Bitmap::kSize / kPointerSize, kPointerSize));
   const int kLocationsSize = 3;
   int position[kLocationsSize] = {
@@ -33,7 +33,7 @@ TEST(Marking, TransitionWhiteBlackWhite) {
 }
 
 TEST(Marking, TransitionWhiteGreyBlack) {
-  Bitmap* bitmap = reinterpret_cast<Bitmap*>(
+  auto* bitmap = reinterpret_cast<Bitmap*>(
       calloc(Bitmap::kSize / kPointerSize, kPointerSize));
   const int kLocationsSize = 3;
   int position[kLocationsSize] = {
@@ -59,7 +59,7 @@ TEST(Marking, TransitionWhiteGreyBlack) {
 }
 
 TEST(Marking, SetAndClearRange) {
-  Bitmap* bitmap = reinterpret_cast<Bitmap*>(
+  auto* bitmap = reinterpret_cast<Bitmap*>(
       calloc(Bitmap::kSize / kPointerSize, kPointerSize));
   for (int i = 0; i < 3; i++) {
     bitmap->SetRange(i, Bitmap::kBitsPerCell + i);
@@ -73,7 +73,7 @@ TEST(Marking, SetAndClearRange) {
 }
 
 TEST(Marking, ClearMultipleRanges) {
-  Bitmap* bitmap = reinterpret_cast<Bitmap*>(
+  auto* bitmap = reinterpret_cast<Bitmap*>(
       calloc(Bitmap::kSize / kPointerSize, kPointerSize));
   CHECK(bitmap->AllBitsClearInRange(0, Bitmap::kBitsPerCell * 3));
   bitmap->SetRange(0, Bitmap::kBitsPerCell * 3);

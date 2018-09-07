@@ -821,7 +821,7 @@ int FeedbackNexus::GetCallCount() {
 
   Object* call_count = GetFeedbackExtra()->ToObject();
   CHECK(call_count->IsSmi());
-  uint32_t value = static_cast<uint32_t>(Smi::ToInt(call_count));
+  auto value = static_cast<uint32_t>(Smi::ToInt(call_count));
   return CallCountField::decode(value);
 }
 
@@ -830,7 +830,7 @@ void FeedbackNexus::SetSpeculationMode(SpeculationMode mode) {
 
   Object* call_count = GetFeedbackExtra()->ToObject();
   CHECK(call_count->IsSmi());
-  uint32_t count = static_cast<uint32_t>(Smi::ToInt(call_count));
+  auto count = static_cast<uint32_t>(Smi::ToInt(call_count));
   uint32_t value = CallCountField::encode(CallCountField::decode(count));
   int result = static_cast<int>(value | SpeculationModeField::encode(mode));
   SetFeedbackExtra(Smi::FromInt(result), SKIP_WRITE_BARRIER);
@@ -841,7 +841,7 @@ SpeculationMode FeedbackNexus::GetSpeculationMode() {
 
   Object* call_count = GetFeedbackExtra()->ToObject();
   CHECK(call_count->IsSmi());
-  uint32_t value = static_cast<uint32_t>(Smi::ToInt(call_count));
+  auto value = static_cast<uint32_t>(Smi::ToInt(call_count));
   return SpeculationModeField::decode(value);
 }
 

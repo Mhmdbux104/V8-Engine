@@ -91,7 +91,7 @@ void Scanner::LiteralBuffer::ConvertToTwoByte() {
     new_store = backing_store_;
   }
   uint8_t* src = backing_store_.start();
-  uint16_t* dst = reinterpret_cast<uint16_t*>(new_store.start());
+  auto* dst = reinterpret_cast<uint16_t*>(new_store.start());
   for (int i = position_ - 1; i >= 0; i--) {
     dst[i] = src[i];
   }
@@ -596,7 +596,7 @@ void Scanner::Scan() {
   Token::Value token;
   do {
     if (static_cast<unsigned>(c0_) <= 0x7F) {
-      Token::Value token = static_cast<Token::Value>(one_char_tokens[c0_]);
+      auto token = static_cast<Token::Value>(one_char_tokens[c0_]);
       if (token != Token::ILLEGAL) {
         int pos = source_pos();
         next_.token = token;

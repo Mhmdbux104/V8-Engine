@@ -229,7 +229,7 @@ int PlatformCodeStub::GenerateHandlerTable(MacroAssembler* masm) { return 0; }
 
 static void InitializeDescriptorDispatchedCall(CodeStub* stub,
                                                void** value_out) {
-  CodeStubDescriptor* descriptor_out =
+  auto* descriptor_out =
       reinterpret_cast<CodeStubDescriptor*>(value_out);
   descriptor_out->set_call_descriptor(stub->GetCallInterfaceDescriptor());
 }
@@ -243,7 +243,7 @@ void CodeStub::InitializeDescriptor(Isolate* isolate, uint32_t key,
 
 
 void CodeStub::GetCodeDispatchCall(CodeStub* stub, void** value_out) {
-  Handle<Code>* code_out = reinterpret_cast<Handle<Code>*>(value_out);
+  auto* code_out = reinterpret_cast<Handle<Code>*>(value_out);
   *code_out = stub->GetCode();
 }
 
@@ -441,7 +441,7 @@ void StoreFastElementStub::GenerateAheadOfTime(Isolate* isolate) {
                        STORE_AND_GROW_NO_TRANSITION_HANDLE_COW)
       .GetCode();
   for (int i = FIRST_FAST_ELEMENTS_KIND; i <= LAST_FAST_ELEMENTS_KIND; i++) {
-    ElementsKind kind = static_cast<ElementsKind>(i);
+    auto kind = static_cast<ElementsKind>(i);
     StoreFastElementStub(isolate, true, kind, STANDARD_STORE).GetCode();
     StoreFastElementStub(isolate, true, kind,
                          STORE_AND_GROW_NO_TRANSITION_HANDLE_COW)

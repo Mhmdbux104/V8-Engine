@@ -406,7 +406,7 @@ bool AddDescriptorsByTemplate(
     return false;
   }
   if (install_name_accessor) {
-    PropertyAttributes attribs =
+    auto attribs =
         static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY);
     PropertyDetails details(kAccessor, attribs, PropertyCellType::kNoCell);
     Handle<NameDictionary> dict = NameDictionary::Add(

@@ -188,7 +188,7 @@ void ImplementationVisitor::Visit(ConstDeclaration* decl) {
 
 void ImplementationVisitor::Visit(StructDeclaration* decl) {
   header_out() << "  struct " << decl->name << " {\n";
-  const StructType* struct_type =
+  const auto* struct_type =
       static_cast<const StructType*>(declarations()->LookupType(decl->name));
   for (auto& field : struct_type->fields()) {
     header_out() << "    " << field.type->GetGeneratedTypeName();
@@ -504,7 +504,7 @@ VisitResult ImplementationVisitor::Visit(AssignmentExpression* expr) {
 VisitResult ImplementationVisitor::Visit(NumberLiteralExpression* expr) {
   // TODO(tebbi): Do not silently loose precision; support 64bit literals.
   double d = std::stod(expr->number.c_str());
-  int32_t i = static_cast<int32_t>(d);
+  auto i = static_cast<int32_t>(d);
   const Type* result_type =
       declarations()->LookupType(CONST_FLOAT64_TYPE_STRING);
   if (i == d) {

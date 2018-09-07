@@ -143,7 +143,7 @@ RUNTIME_FUNCTION(Runtime_StringTrim) {
   DCHECK_EQ(2, args.length());
   Handle<String> string = args.at<String>(0);
   CONVERT_SMI_ARG_CHECKED(mode, 1);
-  String::TrimMode trim_mode = static_cast<String::TrimMode>(mode);
+  auto trim_mode = static_cast<String::TrimMode>(mode);
   return *String::Trim(isolate, string, trim_mode);
 }
 
@@ -582,7 +582,7 @@ static int CopyCachedOneByteCharsToArray(Heap* heap, const uint8_t* chars,
     elements->set(i, value, mode);
   }
   if (i < length) {
-    static_assert(Smi::kZero == 0, "Can use memset since Smi::kZero is 0");
+    static_assert(Smi::kZero == nullptr, "Can use memset since Smi::kZero is 0");
     memset(elements->data_start() + i, 0, kPointerSize * (length - i));
   }
 #ifdef DEBUG

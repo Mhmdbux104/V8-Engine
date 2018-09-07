@@ -113,8 +113,8 @@ class ThreadWithSharedMutexAndConditionVariable final : public Thread {
       : Thread(Options("ThreadWithSharedMutexAndConditionVariable")),
         running_(false),
         finished_(false),
-        cv_(NULL),
-        mutex_(NULL) {}
+        cv_(nullptr),
+        mutex_(nullptr) {}
 
   void Run() override {
     LockGuard<Mutex> lock_guard(mutex_);
@@ -273,7 +273,7 @@ TEST(ConditionVariable, LoopIncrement) {
     int counter = 0;
 
     // Setup the threads.
-    Thread** threads = new Thread* [thread_count];
+    auto** threads = new Thread* [thread_count];
     for (int n = 0; n < thread_count; ++n) {
       threads[n] = new LoopIncrementThread(n, &counter, limit, thread_count,
                                            &cv, &mutex);

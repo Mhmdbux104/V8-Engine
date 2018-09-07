@@ -74,7 +74,7 @@ ScriptCompiler::CachedData* CodeSerializer::Serialize(
     PrintF("[Serializing to %d bytes took %0.3f ms]\n", length, ms);
   }
 
-  ScriptCompiler::CachedData* result =
+  auto* result =
       new ScriptCompiler::CachedData(script_data->data(), script_data->length(),
                                      ScriptCompiler::CachedData::BufferOwned);
   script_data->ReleaseDataOwnership();
@@ -114,7 +114,7 @@ bool CodeSerializer::SerializeReadOnlyObject(HeapObject* obj,
     if (p == page) break;
     ++chunk_index;
   }
-  uint32_t chunk_offset = static_cast<uint32_t>(page->Offset(address));
+  auto chunk_offset = static_cast<uint32_t>(page->Offset(address));
   SerializerReference back_reference =
       SerializerReference::BackReference(RO_SPACE, chunk_index, chunk_offset);
   reference_map()->Add(obj, back_reference);
@@ -347,7 +347,7 @@ class Checksum {
     // Fletcher's checksum. Modified to reduce 64-bit sums to 32-bit.
     uintptr_t a = 1;
     uintptr_t b = 0;
-    const uintptr_t* cur = reinterpret_cast<const uintptr_t*>(payload.start());
+    const auto* cur = reinterpret_cast<const uintptr_t*>(payload.start());
     DCHECK(IsAligned(payload.length(), kIntptrSize));
     const uintptr_t* end = cur + payload.length() / kIntptrSize;
     while (cur < end) {
@@ -384,7 +384,7 @@ SerializedCodeData::SerializedCodeData(const std::vector<byte>* payload,
   // Calculate sizes.
   uint32_t reservation_size =
       static_cast<uint32_t>(reservations.size()) * kUInt32Size;
-  uint32_t num_stub_keys = static_cast<uint32_t>(stub_keys->size());
+  auto num_stub_keys = static_cast<uint32_t>(stub_keys->size());
   uint32_t stub_keys_size = num_stub_keys * kUInt32Size;
   uint32_t payload_offset = kHeaderSize + reservation_size + stub_keys_size;
   uint32_t padded_payload_offset = POINTER_SIZE_ALIGN(payload_offset);
@@ -472,7 +472,7 @@ uint32_t SerializedCodeData::SourceHash(Handle<String> source,
 // Return ScriptData object and relinquish ownership over it to the caller.
 ScriptData* SerializedCodeData::GetScriptData() {
   DCHECK(owns_data_);
-  ScriptData* result = new ScriptData(data_, size_);
+  auto* result = new ScriptData(data_, size_);
   result->AcquireDataOwnership();
   owns_data_ = false;
   data_ = nullptr;

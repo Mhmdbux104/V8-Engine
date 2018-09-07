@@ -251,13 +251,13 @@ class SamplerManager {
                                         ThreadHash(thread_id));
     DCHECK_NOT_NULL(entry);
     if (entry->value == nullptr) {
-      SamplerList* samplers = new SamplerList();
+      auto* samplers = new SamplerList();
       samplers->push_back(sampler);
       entry->value = samplers;
     } else {
-      SamplerList* samplers = reinterpret_cast<SamplerList*>(entry->value);
+      auto* samplers = reinterpret_cast<SamplerList*>(entry->value);
       bool exists = false;
-      for (SamplerListIterator iter = samplers->begin();
+      for (auto iter = samplers->begin();
            iter != samplers->end(); ++iter) {
         if (*iter == sampler) {
           exists = true;
@@ -279,8 +279,8 @@ class SamplerManager {
     uint32_t thread_hash = ThreadHash(thread_id);
     base::HashMap::Entry* entry = sampler_map_.Lookup(thread_key, thread_hash);
     DCHECK_NOT_NULL(entry);
-    SamplerList* samplers = reinterpret_cast<SamplerList*>(entry->value);
-    for (SamplerListIterator iter = samplers->begin(); iter != samplers->end();
+    auto* samplers = reinterpret_cast<SamplerList*>(entry->value);
+    for (auto iter = samplers->begin(); iter != samplers->end();
          ++iter) {
       if (*iter == sampler) {
         samplers->erase(iter);
@@ -423,7 +423,7 @@ class SignalHandler {
 
   static void Restore() {
     if (signal_handler_installed_) {
-      sigaction(SIGPROF, &old_signal_handler_, 0);
+      sigaction(SIGPROF, &old_signal_handler_, nullptr);
       signal_handler_installed_ = false;
     }
   }
@@ -455,7 +455,7 @@ void SignalHandler::HandleProfilerSignal(int signal, siginfo_t* info,
 
 void SignalHandler::FillRegisterState(void* context, RegisterState* state) {
   // Extracting the sample from the context is extremely machine dependent.
-  ucontext_t* ucontext = reinterpret_cast<ucontext_t*>(context);
+  auto* ucontext = reinterpret_cast<ucontext_t*>(context);
 #if !(V8_OS_OPENBSD || (V8_OS_LINUX && (V8_HOST_ARCH_PPC || V8_HOST_ARCH_S390)))
   mcontext_t& mcontext = ucontext->uc_mcontext;
 #endif

@@ -26,7 +26,7 @@ class UInt128 {
     uint64_t accumulator;
 
     accumulator = (low_bits_ & kMask32) * multiplicand;
-    uint32_t part = static_cast<uint32_t>(accumulator & kMask32);
+    auto part = static_cast<uint32_t>(accumulator & kMask32);
     accumulator >>= 32;
     accumulator = accumulator + (low_bits_ >> 32) * multiplicand;
     low_bits_ = (accumulator << 32) + part;
@@ -137,10 +137,10 @@ static void FillDigits64FixedLength(uint64_t number, int requested_length,
                                     Vector<char> buffer, int* length) {
   const uint32_t kTen7 = 10000000;
   // For efficiency cut the number into 3 uint32_t parts, and print those.
-  uint32_t part2 = static_cast<uint32_t>(number % kTen7);
+  auto part2 = static_cast<uint32_t>(number % kTen7);
   number /= kTen7;
-  uint32_t part1 = static_cast<uint32_t>(number % kTen7);
-  uint32_t part0 = static_cast<uint32_t>(number / kTen7);
+  auto part1 = static_cast<uint32_t>(number % kTen7);
+  auto part0 = static_cast<uint32_t>(number / kTen7);
 
   FillDigits32FixedLength(part0, 3, buffer, length);
   FillDigits32FixedLength(part1, 7, buffer, length);
@@ -151,10 +151,10 @@ static void FillDigits64FixedLength(uint64_t number, int requested_length,
 static void FillDigits64(uint64_t number, Vector<char> buffer, int* length) {
   const uint32_t kTen7 = 10000000;
   // For efficiency cut the number into 3 uint32_t parts, and print those.
-  uint32_t part2 = static_cast<uint32_t>(number % kTen7);
+  auto part2 = static_cast<uint32_t>(number % kTen7);
   number /= kTen7;
-  uint32_t part1 = static_cast<uint32_t>(number % kTen7);
-  uint32_t part0 = static_cast<uint32_t>(number / kTen7);
+  auto part1 = static_cast<uint32_t>(number % kTen7);
+  auto part0 = static_cast<uint32_t>(number / kTen7);
 
   if (part0 != 0) {
     FillDigits32(part0, buffer, length);

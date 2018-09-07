@@ -210,7 +210,7 @@ class WasmGenerator {
   template <WasmOpcode memory_op, ValueType... arg_types>
   void memop(DataRange& data) {
     const uint8_t align = data.get<uint8_t>() % (max_alignment(memory_op) + 1);
-    const uint32_t offset = data.get<uint32_t>();
+    const auto offset = data.get<uint32_t>();
 
     // Generate the index and the arguments, if any.
     Generate<kWasmI32, arg_types...>(data);
@@ -302,9 +302,9 @@ class WasmGenerator {
   };
 
   Var GetRandomLocal(DataRange& data) {
-    uint32_t num_params =
+    auto num_params =
         static_cast<uint32_t>(builder_->signature()->parameter_count());
-    uint32_t num_locals = static_cast<uint32_t>(locals_.size());
+    auto num_locals = static_cast<uint32_t>(locals_.size());
     if (num_params + num_locals == 0) return {};
     uint32_t index = data.get<uint8_t>() % (num_params + num_locals);
     ValueType type = index < num_params ? builder_->signature()->GetParam(index)

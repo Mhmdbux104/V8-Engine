@@ -30,7 +30,7 @@ class LiveRangeUnitTest : public TestWithZone {
   TopLevelLiveRange* Splinter(TopLevelLiveRange* top, int start, int end,
                               int new_id = 0) {
     if (top->splinter() == nullptr) {
-      TopLevelLiveRange* ret = new (zone())
+      auto* ret = new (zone())
           TopLevelLiveRange(new_id, MachineRepresentation::kTagged);
       top->SetSplinter(ret);
     }
@@ -69,7 +69,7 @@ class LiveRangeUnitTest : public TestWithZone {
 
 TEST_F(LiveRangeUnitTest, InvalidConstruction) {
   // Build a range manually, because the builder guards against empty cases.
-  TopLevelLiveRange* range =
+  auto* range =
       new (zone()) TopLevelLiveRange(1, MachineRepresentation::kTagged);
   V8_ASSERT_DEBUG_DEATH(
       range->AddUseInterval(LifetimePosition::FromInt(0),
@@ -406,7 +406,7 @@ TEST_F(LiveRangeUnitTest, IDGeneration) {
   EXPECT_EQ(2, vreg->vreg());
   EXPECT_EQ(0, vreg->relative_id());
 
-  TopLevelLiveRange* splinter =
+  auto* splinter =
       new (zone()) TopLevelLiveRange(101, MachineRepresentation::kTagged);
   vreg->SetSplinter(splinter);
   vreg->Splinter(LifetimePosition::FromInt(4), LifetimePosition::FromInt(12),

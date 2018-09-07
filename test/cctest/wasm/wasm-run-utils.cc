@@ -95,7 +95,7 @@ uint32_t TestingModuleBuilder::AddFunction(FunctionSig* sig, const char* name,
     // structs from moving.
     test_module_->functions.reserve(kMaxFunctions);
   }
-  uint32_t index = static_cast<uint32_t>(test_module_->functions.size());
+  auto index = static_cast<uint32_t>(test_module_->functions.size());
   test_module_->functions.push_back({sig, index, 0, {0, 0}, false, false});
   if (type == kImport) {
     DCHECK_EQ(0, test_module_->num_declared_functions);
@@ -178,7 +178,7 @@ void TestingModuleBuilder::PopulateIndirectFunctionTable() {
 
 uint32_t TestingModuleBuilder::AddBytes(Vector<const byte> bytes) {
   Vector<const uint8_t> old_bytes = native_module_->wire_bytes();
-  uint32_t old_size = static_cast<uint32_t>(old_bytes.size());
+  auto old_size = static_cast<uint32_t>(old_bytes.size());
   // Avoid placing strings at offset 0, this might be interpreted as "not
   // set", e.g. for function names.
   uint32_t bytes_offset = old_size ? old_size : 1;
@@ -449,7 +449,7 @@ WasmFunctionCompiler::WasmFunctionCompiler(Zone* zone, FunctionSig* sig,
   function_ = builder_->GetFunctionAt(index);
 }
 
-WasmFunctionCompiler::~WasmFunctionCompiler() {}
+WasmFunctionCompiler::~WasmFunctionCompiler() = default;
 
 FunctionSig* WasmRunnerBase::CreateSig(MachineType return_type,
                                        Vector<MachineType> param_types) {
@@ -457,7 +457,7 @@ FunctionSig* WasmRunnerBase::CreateSig(MachineType return_type,
   int param_count = param_types.length();
 
   // Allocate storage array in zone.
-  ValueType* sig_types = zone_.NewArray<ValueType>(return_count + param_count);
+  auto* sig_types = zone_.NewArray<ValueType>(return_count + param_count);
 
   // Convert machine types to local types, and check that there are no
   // MachineType::None()'s in the parameters.

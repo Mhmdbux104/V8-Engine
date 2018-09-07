@@ -8,7 +8,7 @@ namespace v8 {
 namespace internal {
 
 void Bitmap::Clear() {
-  base::Atomic32* cell_base = reinterpret_cast<base::Atomic32*>(cells());
+  auto* cell_base = reinterpret_cast<base::Atomic32*>(cells());
   for (int i = 0; i < CellsCount(); i++) {
     base::Relaxed_Store(cell_base + i, 0);
   }
@@ -18,7 +18,7 @@ void Bitmap::Clear() {
 }
 
 void Bitmap::MarkAllBits() {
-  base::Atomic32* cell_base = reinterpret_cast<base::Atomic32*>(cells());
+  auto* cell_base = reinterpret_cast<base::Atomic32*>(cells());
   for (int i = 0; i < CellsCount(); i++) {
     base::Relaxed_Store(cell_base + i, 0xffffffff);
   }
@@ -38,7 +38,7 @@ void Bitmap::SetRange(uint32_t start_index, uint32_t end_index) {
     SetBitsInCell<AccessMode::ATOMIC>(start_cell_index,
                                       ~(start_index_mask - 1));
     // Then fill all in between cells with 1s.
-    base::Atomic32* cell_base = reinterpret_cast<base::Atomic32*>(cells());
+    auto* cell_base = reinterpret_cast<base::Atomic32*>(cells());
     for (unsigned int i = start_cell_index + 1; i < end_cell_index; i++) {
       base::Relaxed_Store(cell_base + i, ~0u);
     }
@@ -66,7 +66,7 @@ void Bitmap::ClearRange(uint32_t start_index, uint32_t end_index) {
     ClearBitsInCell<AccessMode::ATOMIC>(start_cell_index,
                                         ~(start_index_mask - 1));
     // Then fill all in between cells with 0s.
-    base::Atomic32* cell_base = reinterpret_cast<base::Atomic32*>(cells());
+    auto* cell_base = reinterpret_cast<base::Atomic32*>(cells());
     for (unsigned int i = start_cell_index + 1; i < end_cell_index; i++) {
       base::Relaxed_Store(cell_base + i, 0);
     }

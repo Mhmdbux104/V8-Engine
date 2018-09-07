@@ -103,7 +103,7 @@ static void RunInt32AddTest(WasmExecutionMode execution_mode, const byte* code,
   r.Build(code, code + size);
   FOR_INT32_INPUTS(i) {
     FOR_INT32_INPUTS(j) {
-      int32_t expected = static_cast<int32_t>(static_cast<uint32_t>(*i) +
+      auto expected = static_cast<int32_t>(static_cast<uint32_t>(*i) +
                                               static_cast<uint32_t>(*j));
       CHECK_EQ(expected, r.Call(*i, *j));
     }
@@ -1013,7 +1013,7 @@ WASM_EXEC_TEST(BrTable_loop_target) {
 
 WASM_EXEC_TEST(F32ReinterpretI32) {
   WasmRunner<int32_t> r(execution_mode);
-  int32_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<int32_t>(kWasmPageSize / sizeof(int32_t));
 
   BUILD(r, WASM_I32_REINTERPRET_F32(
@@ -1028,7 +1028,7 @@ WASM_EXEC_TEST(F32ReinterpretI32) {
 
 WASM_EXEC_TEST(I32ReinterpretF32) {
   WasmRunner<int32_t, int32_t> r(execution_mode);
-  int32_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<int32_t>(kWasmPageSize / sizeof(int32_t));
 
   BUILD(r, WASM_STORE_MEM(MachineType::Float32(), WASM_ZERO,
@@ -1070,7 +1070,7 @@ WASM_EXEC_TEST(LoadMaxUint32Offset) {
 
 WASM_EXEC_TEST(LoadStoreLoad) {
   WasmRunner<int32_t> r(execution_mode);
-  int32_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<int32_t>(kWasmPageSize / sizeof(int32_t));
 
   BUILD(r, WASM_STORE_MEM(MachineType::Int32(), WASM_ZERO,
@@ -1462,7 +1462,7 @@ WASM_EXEC_TEST(IfBreak2) {
 
 WASM_EXEC_TEST(LoadMemI32) {
   WasmRunner<int32_t, int32_t> r(execution_mode);
-  int32_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<int32_t>(kWasmPageSize / sizeof(int32_t));
   r.builder().RandomizeMemory(1111);
 
@@ -1481,7 +1481,7 @@ WASM_EXEC_TEST(LoadMemI32) {
 WASM_EXEC_TEST(LoadMemI32_alignment) {
   for (byte alignment = 0; alignment <= 2; ++alignment) {
     WasmRunner<int32_t, int32_t> r(execution_mode);
-    int32_t* memory =
+    auto* memory =
         r.builder().AddMemoryElems<int32_t>(kWasmPageSize / sizeof(int32_t));
     r.builder().RandomizeMemory(1111);
 
@@ -1501,7 +1501,7 @@ WASM_EXEC_TEST(LoadMemI32_alignment) {
 
 WASM_EXEC_TEST(LoadMemI32_oob) {
   WasmRunner<int32_t, uint32_t> r(execution_mode);
-  int32_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<int32_t>(kWasmPageSize / sizeof(int32_t));
   r.builder().RandomizeMemory(1111);
 
@@ -1550,7 +1550,7 @@ WASM_EXEC_TEST(LoadMem_offset_oob) {
 
 WASM_EXEC_TEST(LoadMemI32_offset) {
   WasmRunner<int32_t, int32_t> r(execution_mode);
-  int32_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<int32_t>(kWasmPageSize / sizeof(int32_t));
   r.builder().RandomizeMemory(1111);
 
@@ -1625,7 +1625,7 @@ WASM_EXEC_TEST(StoreMemI32_alignment) {
 
   for (byte i = 0; i <= 2; ++i) {
     WasmRunner<int32_t, int32_t> r(execution_mode);
-    int32_t* memory =
+    auto* memory =
         r.builder().AddMemoryElems<int32_t>(kWasmPageSize / sizeof(int32_t));
     BUILD(r, WASM_STORE_MEM_ALIGNMENT(MachineType::Int32(), WASM_ZERO, i,
                                       WASM_GET_LOCAL(0)),
@@ -1640,7 +1640,7 @@ WASM_EXEC_TEST(StoreMemI32_alignment) {
 
 WASM_EXEC_TEST(StoreMemI32_offset) {
   WasmRunner<int32_t, int32_t> r(execution_mode);
-  int32_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<int32_t>(kWasmPageSize / sizeof(int32_t));
   const int32_t kWritten = 0xAABBCCDD;
 
@@ -1701,7 +1701,7 @@ WASM_EXEC_TEST(Store_i32_narrowed) {
     constexpr int kBytes = 24;
     uint8_t expected_memory[kBytes] = {0};
     WasmRunner<int32_t, int32_t, int32_t> r(execution_mode);
-    uint8_t* memory = r.builder().AddMemoryElems<uint8_t>(kWasmPageSize);
+    auto* memory = r.builder().AddMemoryElems<uint8_t>(kWasmPageSize);
     constexpr uint32_t kPattern = 0x12345678;
 
     BUILD(r, WASM_GET_LOCAL(0),                 // index
@@ -1725,7 +1725,7 @@ WASM_EXEC_TEST(Store_i32_narrowed) {
 WASM_EXEC_TEST(LoadMemI32_P) {
   const int kNumElems = 8;
   WasmRunner<int32_t, int32_t> r(execution_mode);
-  int32_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<int32_t>(kWasmPageSize / sizeof(int32_t));
   r.builder().RandomizeMemory(2222);
 
@@ -1739,7 +1739,7 @@ WASM_EXEC_TEST(LoadMemI32_P) {
 WASM_EXEC_TEST(MemI32_Sum) {
   const int kNumElems = 20;
   WasmRunner<uint32_t, int32_t> r(execution_mode);
-  uint32_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<uint32_t>(kWasmPageSize / sizeof(int32_t));
   const byte kSum = r.AllocateLocal(kWasmI32);
 
@@ -1798,7 +1798,7 @@ WASM_EXEC_TEST(MemF32_Sum) {
   const int kSize = 5;
   WasmRunner<int32_t, int32_t> r(execution_mode);
   r.builder().AddMemoryElems<float>(kWasmPageSize / sizeof(float));
-  float* buffer = r.builder().raw_mem_start<float>();
+  auto* buffer = r.builder().raw_mem_start<float>();
   r.builder().WriteMemory(&buffer[0], -99.25f);
   r.builder().WriteMemory(&buffer[1], -888.25f);
   r.builder().WriteMemory(&buffer[2], -77.25f);
@@ -1854,7 +1854,7 @@ T GenerateAndRunFold(WasmExecutionMode execution_mode, WasmOpcode binop,
 WASM_EXEC_TEST(MemF64_Mul) {
   const size_t kSize = 6;
   double buffer[kSize] = {1, 2, 2, 2, 2, 2};
-  double result =
+  auto result =
       GenerateAndRunFold<double>(execution_mode, kExprF64Mul, buffer, kSize,
                                  kWasmF64, MachineType::Float64());
   CHECK_EQ(32, result);
@@ -2007,7 +2007,7 @@ TEST(Build_Wasm_SimpleExprs) {
 WASM_EXEC_TEST(Int32LoadInt8_signext) {
   WasmRunner<int32_t, int32_t> r(execution_mode);
   const int kNumElems = kWasmPageSize;
-  int8_t* memory = r.builder().AddMemoryElems<int8_t>(kNumElems);
+  auto* memory = r.builder().AddMemoryElems<int8_t>(kNumElems);
   r.builder().RandomizeMemory();
   memory[0] = -1;
   BUILD(r, WASM_LOAD_MEM(MachineType::Int8(), WASM_GET_LOCAL(0)));
@@ -2060,7 +2060,7 @@ WASM_EXEC_TEST(Int32LoadInt16_zeroext) {
 
 WASM_EXEC_TEST(Int32Global) {
   WasmRunner<int32_t, int32_t> r(execution_mode);
-  int32_t* global = r.builder().AddGlobal<int32_t>();
+  auto* global = r.builder().AddGlobal<int32_t>();
   // global = global + p0
   BUILD(r,
         WASM_SET_GLOBAL(0, WASM_I32_ADD(WASM_GET_GLOBAL(0), WASM_GET_LOCAL(0))),
@@ -2105,7 +2105,7 @@ WASM_EXEC_TEST(Int32Globals_DontAlias) {
 
 WASM_EXEC_TEST(Float32Global) {
   WasmRunner<int32_t, int32_t> r(execution_mode);
-  float* global = r.builder().AddGlobal<float>();
+  auto* global = r.builder().AddGlobal<float>();
   // global = global + p0
   BUILD(r, WASM_SET_GLOBAL(
                0, WASM_F32_ADD(WASM_GET_GLOBAL(0),
@@ -2122,7 +2122,7 @@ WASM_EXEC_TEST(Float32Global) {
 
 WASM_EXEC_TEST(Float64Global) {
   WasmRunner<int32_t, int32_t> r(execution_mode);
-  double* global = r.builder().AddGlobal<double>();
+  auto* global = r.builder().AddGlobal<double>();
   // global = global + p0
   BUILD(r, WASM_SET_GLOBAL(
                0, WASM_F64_ADD(WASM_GET_GLOBAL(0),
@@ -2140,13 +2140,13 @@ WASM_EXEC_TEST(Float64Global) {
 WASM_EXEC_TEST(MixedGlobals) {
   WasmRunner<int32_t, int32_t> r(execution_mode);
 
-  int32_t* unused = r.builder().AddGlobal<int32_t>();
+  auto* unused = r.builder().AddGlobal<int32_t>();
   byte* memory = r.builder().AddMemory(kWasmPageSize);
 
-  int32_t* var_int32 = r.builder().AddGlobal<int32_t>();
-  uint32_t* var_uint32 = r.builder().AddGlobal<uint32_t>();
-  float* var_float = r.builder().AddGlobal<float>();
-  double* var_double = r.builder().AddGlobal<double>();
+  auto* var_int32 = r.builder().AddGlobal<int32_t>();
+  auto* var_uint32 = r.builder().AddGlobal<uint32_t>();
+  auto* var_float = r.builder().AddGlobal<float>();
+  auto* var_double = r.builder().AddGlobal<double>();
 
   BUILD(r, WASM_SET_GLOBAL(1, WASM_LOAD_MEM(MachineType::Int32(), WASM_ZERO)),
         WASM_SET_GLOBAL(2, WASM_LOAD_MEM(MachineType::Uint32(), WASM_ZERO)),
@@ -2241,7 +2241,7 @@ WASM_EXEC_TEST(CallVoid) {
   const int32_t kExpected = 414444;
   // Build the target function.
   TestSignatures sigs;
-  int32_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<int32_t>(kWasmPageSize / sizeof(int32_t));
   r.builder().RandomizeMemory();
   WasmFunctionCompiler& t = r.NewFunction(sigs.v_v());
@@ -2271,7 +2271,7 @@ WASM_EXEC_TEST(Call_Int32Add) {
 
   FOR_INT32_INPUTS(i) {
     FOR_INT32_INPUTS(j) {
-      int32_t expected = static_cast<int32_t>(static_cast<uint32_t>(*i) +
+      auto expected = static_cast<int32_t>(static_cast<uint32_t>(*i) +
                                               static_cast<uint32_t>(*j));
       CHECK_EQ(expected, r.Call(*i, *j));
     }
@@ -2296,7 +2296,7 @@ WASM_EXEC_TEST(Call_Float32Sub) {
 
 WASM_EXEC_TEST(Call_Float64Sub) {
   WasmRunner<int32_t> r(execution_mode);
-  double* memory =
+  auto* memory =
       r.builder().AddMemoryElems<double>(kWasmPageSize / sizeof(double));
 
   BUILD(r, WASM_STORE_MEM(
@@ -2441,7 +2441,7 @@ WASM_EXEC_TEST(MultiReturnSub) {
 
   FOR_INT32_INPUTS(i) {
     FOR_INT32_INPUTS(j) {
-      int32_t expected = static_cast<int32_t>(static_cast<uint32_t>(*j) -
+      auto expected = static_cast<int32_t>(static_cast<uint32_t>(*j) -
                                               static_cast<uint32_t>(*i));
       CHECK_EQ(expected, r.Call(*i, *j));
     }
@@ -2750,9 +2750,9 @@ WASM_EXEC_TEST(CallIndirect_canonical) {
   r.builder().AddSignature(sigs.f_ff());
 
   // Function table.
-  uint16_t i1 = static_cast<uint16_t>(t1.function_index());
-  uint16_t i2 = static_cast<uint16_t>(t2.function_index());
-  uint16_t i3 = static_cast<uint16_t>(t3.function_index());
+  auto i1 = static_cast<uint16_t>(t1.function_index());
+  auto i2 = static_cast<uint16_t>(t2.function_index());
+  auto i3 = static_cast<uint16_t>(t3.function_index());
   uint16_t indirect_function_table[] = {i1, i2, i3, i1, i2};
 
   r.builder().AddIndirectFunctionTable(indirect_function_table,
@@ -3203,7 +3203,7 @@ void BinOpOnDifferentRegisters(
     for (int lhs = 0; lhs < num_locals; ++lhs) {
       for (int rhs = 0; rhs < num_locals; ++rhs) {
         WasmRunner<int32_t> r(execution_mode);
-        ctype* memory =
+        auto* memory =
             r.builder().AddMemoryElems<ctype>(kWasmPageSize / sizeof(ctype));
         for (int i = 0; i < num_locals; ++i) {
           r.AllocateLocal(type);

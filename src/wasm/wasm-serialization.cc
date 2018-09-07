@@ -450,17 +450,17 @@ bool NativeModuleDeserializer::ReadHeader(Reader* reader) {
 }
 
 bool NativeModuleDeserializer::ReadCode(uint32_t fn_index, Reader* reader) {
-  size_t code_section_size = reader->Read<size_t>();
+  auto code_section_size = reader->Read<size_t>();
   if (code_section_size == 0) return true;
-  size_t constant_pool_offset = reader->Read<size_t>();
-  size_t safepoint_table_offset = reader->Read<size_t>();
-  size_t handler_table_offset = reader->Read<size_t>();
-  uint32_t stack_slot_count = reader->Read<uint32_t>();
-  size_t code_size = reader->Read<size_t>();
-  size_t reloc_size = reader->Read<size_t>();
-  size_t source_position_size = reader->Read<size_t>();
-  size_t protected_instructions_size = reader->Read<size_t>();
-  WasmCode::Tier tier = reader->Read<WasmCode::Tier>();
+  auto constant_pool_offset = reader->Read<size_t>();
+  auto safepoint_table_offset = reader->Read<size_t>();
+  auto handler_table_offset = reader->Read<size_t>();
+  auto stack_slot_count = reader->Read<uint32_t>();
+  auto code_size = reader->Read<size_t>();
+  auto reloc_size = reader->Read<size_t>();
+  auto source_position_size = reader->Read<size_t>();
+  auto protected_instructions_size = reader->Read<size_t>();
+  auto tier = reader->Read<WasmCode::Tier>();
 
   Vector<const byte> code_buffer = {reader->current_location(), code_size};
   reader->Skip(code_size);

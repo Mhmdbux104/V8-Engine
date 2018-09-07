@@ -24,7 +24,7 @@ BasicBlockProfiler::Data::Data(size_t n_blocks)
     : n_blocks_(n_blocks), block_ids_(n_blocks_), counts_(n_blocks_, 0) {}
 
 
-BasicBlockProfiler::Data::~Data() {}
+BasicBlockProfiler::Data::~Data() = default;
 
 
 static void InsertIntoString(std::ostringstream* os, std::string* string) {
@@ -66,7 +66,7 @@ void BasicBlockProfiler::Data::ResetCounts() {
 }
 
 
-BasicBlockProfiler::BasicBlockProfiler() {}
+BasicBlockProfiler::BasicBlockProfiler() = default;
 
 
 BasicBlockProfiler::Data* BasicBlockProfiler::NewData(size_t n_blocks) {
@@ -77,14 +77,14 @@ BasicBlockProfiler::Data* BasicBlockProfiler::NewData(size_t n_blocks) {
 
 
 BasicBlockProfiler::~BasicBlockProfiler() {
-  for (DataList::iterator i = data_list_.begin(); i != data_list_.end(); ++i) {
+  for (auto i = data_list_.begin(); i != data_list_.end(); ++i) {
     delete (*i);
   }
 }
 
 
 void BasicBlockProfiler::ResetCounts() {
-  for (DataList::iterator i = data_list_.begin(); i != data_list_.end(); ++i) {
+  for (auto i = data_list_.begin(); i != data_list_.end(); ++i) {
     (*i)->ResetCounts();
   }
 }
@@ -92,8 +92,7 @@ void BasicBlockProfiler::ResetCounts() {
 
 std::ostream& operator<<(std::ostream& os, const BasicBlockProfiler& p) {
   os << "---- Start Profiling Data ----" << std::endl;
-  typedef BasicBlockProfiler::DataList::const_iterator iterator;
-  for (iterator i = p.data_list_.begin(); i != p.data_list_.end(); ++i) {
+  for (auto i = p.data_list_.begin(); i != p.data_list_.end(); ++i) {
     os << **i;
   }
   os << "---- End Profiling Data ----" << std::endl;

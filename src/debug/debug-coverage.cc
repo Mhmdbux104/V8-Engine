@@ -463,7 +463,7 @@ std::unique_ptr<Coverage> Coverage::Collect(
         FeedbackVector* vector = FeedbackVector::cast(list->Get(i));
         SharedFunctionInfo* shared = vector->shared_function_info();
         DCHECK(shared->IsSubjectToDebugging());
-        uint32_t count = static_cast<uint32_t>(vector->invocation_count());
+        auto count = static_cast<uint32_t>(vector->invocation_count());
         if (reset_count) vector->clear_invocation_count();
         counter_map.Add(shared, count);
       }
@@ -480,7 +480,7 @@ std::unique_ptr<Coverage> Coverage::Collect(
         FeedbackVector* vector = FeedbackVector::cast(current_obj);
         SharedFunctionInfo* shared = vector->shared_function_info();
         if (!shared->IsSubjectToDebugging()) continue;
-        uint32_t count = static_cast<uint32_t>(vector->invocation_count());
+        auto count = static_cast<uint32_t>(vector->invocation_count());
         counter_map.Add(shared, count);
       }
       break;
