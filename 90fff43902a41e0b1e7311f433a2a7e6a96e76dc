@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10f471aa_0af0cab3",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-09-07T11:44:02Z",
+      "side": 1,
+      "message": "Consider creating constants kLowWordOffset, kHighWordOffset in the header with different values for little endian and big endian and using these constantsa instead of these #ifdef",
+      "revId": "90fff43902a41e0b1e7311f433a2a7e6a96e76dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ad88562_735167db",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-09-07T11:44:02Z",
+      "side": 1,
+      "message": "Similar to above comments",
+      "revId": "90fff43902a41e0b1e7311f433a2a7e6a96e76dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
