@@ -170,6 +170,7 @@ struct V8_EXPORT_PRIVATE WasmModule {
   SignatureMap signature_map;  // canonicalizing map for signature indexes.
 
   ModuleOrigin origin = kWasmOrigin;  // origin of the module
+  mutable base::Mutex function_names_mutex;
   mutable std::unique_ptr<std::unordered_map<uint32_t, WireBytesRef>>
       function_names;
 
@@ -223,6 +224,8 @@ struct V8_EXPORT_PRIVATE ModuleWireBytes {
   const byte* start() const { return module_bytes_.start(); }
   const byte* end() const { return module_bytes_.end(); }
   size_t length() const { return module_bytes_.length(); }
+
+  bool is_empty() const { return module_bytes_.is_empty(); }
 
  private:
   Vector<const byte> module_bytes_;
