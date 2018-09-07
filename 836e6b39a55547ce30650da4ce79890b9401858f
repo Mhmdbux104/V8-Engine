@@ -22,6 +22,30 @@
       "revId": "836e6b39a55547ce30650da4ce79890b9401858f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7ca8e0e_a225251c",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3291,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-09-07T06:56:48Z",
+      "side": 1,
+      "message": "This name seems OK to me; if you want something untypable, maybe something like \"\u003cstatic fields initializer\u003e\"? For bonus points, you could include the name of the class, but that\u0027s somewhat complicated and also may be unnecessary if the class name is further down in the stack trace (I imagine that will be the case for the instance fields initializer and not the static field initializer, right?), and memory handling becomes a little more complicated.",
+      "parentUuid": "e0ef81ee_e53037b6",
+      "range": {
+        "startLine": 3291,
+        "startChar": 9,
+        "endLine": 3291,
+        "endChar": 35
+      },
+      "revId": "836e6b39a55547ce30650da4ce79890b9401858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
