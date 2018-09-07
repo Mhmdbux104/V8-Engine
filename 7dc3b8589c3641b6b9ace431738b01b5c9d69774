@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f6974d5_2aae8feb",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-09-07T09:35:59Z",
+      "side": 1,
+      "message": "I guess this function picks an offset such that a value with `size` bits still fits into a 64-bit memory slot, but this is not obvious. Would it be easier to say:\n// Pick an offset in bytes between 0 and 7.\nlet offset \u003d Math.floor(Math.random() * 8);\n// Make sure the offset matches the required alignment by masking out the lower bits.\nlet size_in_bytes \u003d size / 8;\nlet mask \u003d ~(size_in_bytes - 1);\noffset \u003d offset \u0026 mask;\nreturn offset;",
+      "revId": "7dc3b8589c3641b6b9ace431738b01b5c9d69774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b1a159f_b8f851cc",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-09-07T09:35:59Z",
+      "side": 1,
+      "message": "Do you mean \"greater four\"?",
+      "range": {
+        "startLine": 125,
+        "startChar": 53,
+        "endLine": 125,
+        "endChar": 57
+      },
+      "revId": "7dc3b8589c3641b6b9ace431738b01b5c9d69774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3381b00c_6dd9212d",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-09-07T09:35:59Z",
+      "side": 1,
+      "message": "Can you run the formatter over the file once more?",
+      "revId": "7dc3b8589c3641b6b9ace431738b01b5c9d69774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "274a25b4_f115c223",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-09-07T09:35:59Z",
+      "side": 1,
+      "message": "it",
+      "range": {
+        "startLine": 191,
+        "startChar": 33,
+        "endLine": 191,
+        "endChar": 34
+      },
+      "revId": "7dc3b8589c3641b6b9ace431738b01b5c9d69774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a3aea17_b9d8a5d9",
+        "filename": "test/mjsunit/wasm/atomics-stress.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-09-07T09:35:59Z",
+      "side": 1,
+      "message": "Personally I prefer to just spell out most names, e.g. count.",
+      "range": {
+        "startLine": 234,
+        "startChar": 13,
+        "endLine": 234,
+        "endChar": 16
+      },
+      "revId": "7dc3b8589c3641b6b9ace431738b01b5c9d69774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
