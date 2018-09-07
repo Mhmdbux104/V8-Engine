@@ -175,6 +175,19 @@ class V8_EXPORT_PRIVATE VirtualMemory final {
   // object.
   ~VirtualMemory();
 
+  // Move constructor.
+  VirtualMemory(VirtualMemory&& other) V8_NOEXCEPT : page_allocator_(nullptr),
+                                                     address_(kNullAddress),
+                                                     size_(0) {
+    TakeControl(&other);
+  }
+
+  // Move assignment operator.
+  VirtualMemory& operator=(VirtualMemory&& other) V8_NOEXCEPT {
+    TakeControl(&other);
+    return *this;
+  }
+
   // Returns whether the memory has been reserved.
   bool IsReserved() const { return address_ != kNullAddress; }
 
@@ -227,6 +240,8 @@ class V8_EXPORT_PRIVATE VirtualMemory final {
   v8::PageAllocator* page_allocator_;
   Address address_;  // Start address of the virtual memory.
   size_t size_;    // Size of the virtual memory.
+
+  DISALLOW_COPY_AND_ASSIGN(VirtualMemory);
 };
 
 bool AllocVirtualMemory(v8::PageAllocator* page_allocator, size_t size,
