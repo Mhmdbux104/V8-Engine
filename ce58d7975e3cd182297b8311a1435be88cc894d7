@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a6bd7fe_511baa68",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ac05f88_e1cf6696",
+      "range": {
+        "startLine": 302,
+        "startChar": 47,
+        "endLine": 302,
+        "endChar": 53
+      },
+      "revId": "ce58d7975e3cd182297b8311a1435be88cc894d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42b53577_7e7da5bb",
         "filename": "src/heap/object-stats.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ce58d7975e3cd182297b8311a1435be88cc894d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b639a6b_c23e3ec4",
+        "filename": "src/heap/object-stats.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:44Z",
+      "side": 1,
+      "message": "I swear I sorted them! :)",
+      "parentUuid": "42b53577_7e7da5bb",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "ce58d7975e3cd182297b8311a1435be88cc894d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
