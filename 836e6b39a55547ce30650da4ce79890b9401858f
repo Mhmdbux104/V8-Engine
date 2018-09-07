@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1027df1e_dc00b67c",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3291,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-09-07T09:39:37Z",
+      "side": 1,
+      "message": "I like how \u003cstatic fields initializer\u003e matches \u003canonymous\u003e. But then again, maybe the two are different enough that a different naming scheme is justified 🤔 What\u0027s the reason to deviate from that notation?",
+      "parentUuid": "d7ca8e0e_a225251c",
+      "range": {
+        "startLine": 3291,
+        "startChar": 9,
+        "endLine": 3291,
+        "endChar": 35
+      },
+      "revId": "836e6b39a55547ce30650da4ce79890b9401858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb4e879a_bd0af406",
         "filename": "test/mjsunit/stack-traces-class-fields.js",
         "patchSetId": 1
