@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5996ed2d_75b246db",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T10:39:49Z",
+      "side": 1,
+      "message": "add pre and post op length checks",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea98d3ad_500f7f8f",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T10:39:49Z",
+      "side": 1,
+      "message": "add pre and post op length check",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b6de87f_dc654ab5",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T10:39:49Z",
+      "side": 1,
+      "message": "check initial length !\u003d 0",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f6070f3_feed3750",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T10:39:49Z",
+      "side": 1,
+      "message": "check the length",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46e46466_78c3dd0a",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T10:39:49Z",
+      "side": 1,
+      "message": "check length and initial initial length of extra_test_list",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "959c715c_4c80fc46",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T10:39:49Z",
+      "side": 1,
+      "message": "also check the length",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19cac18c_4d2f55cc",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T10:39:49Z",
+      "side": 1,
+      "message": "check the length of extra_test_list and the m_list2",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19945af7_11dc9c3a",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T10:39:49Z",
+      "side": 1,
+      "message": "- please also add the check for the initial length.\n- also check explicitly for the two remaining items in the list AtForTest(0), AtForTest(1)",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
