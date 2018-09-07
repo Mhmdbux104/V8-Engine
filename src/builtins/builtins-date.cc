@@ -852,7 +852,7 @@ BUILTIN(DatePrototypeToLocaleDateString) {
                                args.atOrUndefined(isolate, 2),   // options
                                JSDateTimeFormat::kRequiredDate,  // required
                                JSDateTimeFormat::kDefaultsDate,  // defaults
-                               "dateformatdate"));               // service
+                               Intl::kDateTimeFormatForDateToLocaleDateString));
 }
 
 // ecma402 #sup-date.prototype.tolocalestring
@@ -867,7 +867,7 @@ BUILTIN(DatePrototypeToLocaleString) {
                                args.atOrUndefined(isolate, 2),  // options
                                JSDateTimeFormat::kRequiredAny,  // required
                                JSDateTimeFormat::kDefaultsAll,  // defaults
-                               "dateformatall"));               // service
+                               Intl::kDateTimeFormatForDateToLocaleString));
 }
 
 // ecma402 #sup-date.prototype.tolocaletimestring
@@ -882,7 +882,7 @@ BUILTIN(DatePrototypeToLocaleTimeString) {
                                args.atOrUndefined(isolate, 2),   // options
                                JSDateTimeFormat::kRequiredTime,  // required
                                JSDateTimeFormat::kDefaultsTime,  // defaults
-                               "dateformattime"));               // service
+                               Intl::kDateTimeFormatForDateToLocaleTimeString));
 }
 #endif  // V8_INTL_SUPPORT
 
