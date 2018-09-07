@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2502f99d_4010e655",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-07T23:55:40Z",
+      "side": 1,
+      "message": "It looks like you could avoid this argument by renaming InitializeNumberFormat and InitialiazeDateFormat to \"Initialize\", and then just calling T::Initialize(). Any reason that won\u0027t work?",
+      "revId": "ea30c68bf1f1516375894cc79087365d0f60091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ba467c_e1344cb7",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-07T23:55:40Z",
+      "side": 1,
+      "message": "This should be a Handle\u003cJSDateTimeFormat\u003e, with the right side also using JSDateTimeFormat in place of JSObject.\n\nThe JSDateTimeFormat::cast() call will take care of the assert, so you can move that comment up here.\n\nSee NumberFormat to see the same pattern.",
+      "range": {
+        "startLine": 766,
+        "startChar": 2,
+        "endLine": 766,
+        "endChar": 18
+      },
+      "revId": "ea30c68bf1f1516375894cc79087365d0f60091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9557e45_9b1e7439",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-07T23:55:40Z",
+      "side": 1,
+      "message": "You won\u0027t need this check anymore after the above.",
+      "revId": "ea30c68bf1f1516375894cc79087365d0f60091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f7a655_5417882a",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-07T23:55:40Z",
+      "side": 1,
+      "message": "You can shorten code like this like so:\n\nHandle\u003cString\u003e locale(format-\u003elocale(), isolate);",
+      "revId": "ea30c68bf1f1516375894cc79087365d0f60091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c32a6c2c_9389b9f1",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-07T23:55:40Z",
+      "side": 1,
+      "message": "Why did this change?",
+      "revId": "ea30c68bf1f1516375894cc79087365d0f60091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70edf1dc_739ad70e",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-07T23:55:40Z",
+      "side": 1,
+      "message": "This should take a JSDateTimeFormat.",
+      "range": {
+        "startLine": 426,
+        "startChar": 42,
+        "endLine": 426,
+        "endChar": 50
+      },
+      "revId": "ea30c68bf1f1516375894cc79087365d0f60091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b95de391_33295648",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-07T23:55:40Z",
+      "side": 1,
+      "message": "And no need for this check.",
+      "revId": "ea30c68bf1f1516375894cc79087365d0f60091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e5b3f2_d54770b2",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-07T23:55:40Z",
+      "side": 1,
+      "message": "This should just take a Handle\u003cJSDateTimeFormat\u003e",
+      "range": {
+        "startLine": 452,
+        "startChar": 29,
+        "endLine": 452,
+        "endChar": 37
+      },
+      "revId": "ea30c68bf1f1516375894cc79087365d0f60091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92d225d5_47b90eb7",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-07T23:55:40Z",
+      "side": 1,
+      "message": "Then you won\u0027t need this check.",
+      "revId": "ea30c68bf1f1516375894cc79087365d0f60091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b2ee3e1_b911aee1",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-07T23:55:40Z",
+      "side": 1,
+      "message": "What\u0027s this about?",
+      "revId": "ea30c68bf1f1516375894cc79087365d0f60091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd436d5f_54a64e1b",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-07T23:55:40Z",
+      "side": 1,
+      "message": "Why did this change in this CL?",
+      "revId": "ea30c68bf1f1516375894cc79087365d0f60091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
