@@ -1988,8 +1988,10 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
   if (MigrateDeprecated(object)) {
     Handle<Object> result;
     ASSIGN_RETURN_ON_EXCEPTION(
-        isolate(), result, Runtime::SetObjectProperty(isolate(), object, key,
-                                                      value, language_mode()),
+        isolate(), result,
+        Runtime::SetObjectProperty(
+            isolate(), object, key, value, language_mode(),
+            Object::StoreFromKeyed::kMayBeStoreFromKeyed),
         Object);
     return result;
   }
@@ -2007,7 +2009,7 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate(), store_handle,
         StoreIC::Store(object, Handle<Name>::cast(key), value,
-                       JSReceiver::MAY_BE_STORE_FROM_KEYED),
+                       JSReceiver::StoreFromKeyed::kMayBeStoreFromKeyed),
         Object);
     if (vector_needs_update()) {
       if (ConfigureVectorState(MEGAMORPHIC, key)) {
@@ -2062,10 +2064,11 @@ MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
   bool receiver_was_cow =
       object->IsJSArray() &&
       Handle<JSArray>::cast(object)->elements()->IsCowArray();
-  ASSIGN_RETURN_ON_EXCEPTION(isolate(), store_handle,
-                             Runtime::SetObjectProperty(isolate(), object, key,
-                                                        value, language_mode()),
-                             Object);
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate(), store_handle,
+      Runtime::SetObjectProperty(isolate(), object, key, value, language_mode(),
+                                 Object::StoreFromKeyed::kMayBeStoreFromKeyed),
+      Object);
 
   if (use_ic) {
     if (!old_receiver_map.is_null()) {
@@ -2359,7 +2362,8 @@ RUNTIME_FUNCTION(Runtime_StoreGlobalIC_Slow) {
   LanguageMode language_mode = vector->GetLanguageMode(vector_slot);
   RETURN_RESULT_OR_FAILURE(
       isolate,
-      Runtime::SetObjectProperty(isolate, global, name, value, language_mode));
+      Runtime::SetObjectProperty(isolate, global, name, value, language_mode,
+                                 Object::StoreFromKeyed::kMayBeStoreFromKeyed));
 }
 
 RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Miss) {
@@ -2406,7 +2410,8 @@ RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Slow) {
   LanguageMode language_mode = GetLanguageModeFromSlotKind(kind);
   RETURN_RESULT_OR_FAILURE(
       isolate,
-      Runtime::SetObjectProperty(isolate, object, key, value, language_mode));
+      Runtime::SetObjectProperty(isolate, object, key, value, language_mode,
+                                 Object::StoreFromKeyed::kMayBeStoreFromKeyed));
 }
 
 RUNTIME_FUNCTION(Runtime_StoreInArrayLiteralIC_Slow) {
@@ -2444,9 +2449,10 @@ RUNTIME_FUNCTION(Runtime_ElementsTransitionAndStoreIC_Miss) {
   } else {
     DCHECK(IsKeyedStoreICKind(kind) || IsStoreICKind(kind));
     LanguageMode language_mode = GetLanguageModeFromSlotKind(kind);
-    RETURN_RESULT_OR_FAILURE(
-        isolate,
-        Runtime::SetObjectProperty(isolate, object, key, value, language_mode));
+    RETURN_RESULT_OR_FAILURE(isolate,
+                             Runtime::SetObjectProperty(
+                                 isolate, object, key, value, language_mode,
+                                 Object::StoreFromKeyed::kMayBeStoreFromKeyed));
   }
 }
 
@@ -2594,9 +2600,10 @@ RUNTIME_FUNCTION(Runtime_StoreCallbackProperty) {
   HandleScope scope(isolate);
 
   if (V8_UNLIKELY(FLAG_runtime_stats)) {
-    RETURN_RESULT_OR_FAILURE(
-        isolate, Runtime::SetObjectProperty(isolate, receiver, name, value,
-                                            language_mode));
+    RETURN_RESULT_OR_FAILURE(isolate,
+                             Runtime::SetObjectProperty(
+                                 isolate, receiver, name, value, language_mode,
+                                 Object::StoreFromKeyed::kMayBeStoreFromKeyed));
   }
 
   DCHECK(info->IsCompatibleReceiver(*receiver));
@@ -2747,9 +2754,11 @@ RUNTIME_FUNCTION(Runtime_StorePropertyWithInterceptor) {
   DCHECK_EQ(LookupIterator::INTERCEPTOR, it.state());
   it.Next();
 
-  MAYBE_RETURN(Object::SetProperty(&it, value, language_mode,
-                                   JSReceiver::CERTAINLY_NOT_STORE_FROM_KEYED),
-               ReadOnlyRoots(isolate).exception());
+  MAYBE_RETURN(
+      Object::SetProperty(
+          &it, value, language_mode,
+          JSReceiver::Object::StoreFromKeyed::kCertainlyNotStoreFromKeyed),
+      ReadOnlyRoots(isolate).exception());
   return *value;
 }
 

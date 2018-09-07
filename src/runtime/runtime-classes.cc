@@ -731,8 +731,9 @@ MaybeHandle<Object> StoreToSuper(Isolate* isolate, Handle<JSObject> home_object,
                                             SuperMode::kStore, name, 0),
                              Object);
   LookupIterator it(receiver, name, holder);
-  MAYBE_RETURN(Object::SetSuperProperty(&it, value, language_mode,
-                                        Object::CERTAINLY_NOT_STORE_FROM_KEYED),
+  MAYBE_RETURN(Object::SetSuperProperty(
+                   &it, value, language_mode,
+                   Object::StoreFromKeyed::kCertainlyNotStoreFromKeyed),
                MaybeHandle<Object>());
   return value;
 }
@@ -749,9 +750,10 @@ MaybeHandle<Object> StoreElementToSuper(Isolate* isolate,
                      MaybeHandle<Name>(), index),
       Object);
   LookupIterator it(isolate, receiver, index, holder);
-  MAYBE_RETURN(Object::SetSuperProperty(&it, value, language_mode,
-                                        Object::MAY_BE_STORE_FROM_KEYED),
-               MaybeHandle<Object>());
+  MAYBE_RETURN(
+      Object::SetSuperProperty(&it, value, language_mode,
+                               Object::StoreFromKeyed::kMayBeStoreFromKeyed),
+      MaybeHandle<Object>());
   return value;
 }
 

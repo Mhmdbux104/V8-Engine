@@ -372,7 +372,7 @@ class Expectations {
     Handle<String> name = MakeName("prop", property_index);
     return Map::TransitionToDataProperty(
         isolate_, map, name, value, attributes, constness,
-        Object::CERTAINLY_NOT_STORE_FROM_KEYED);
+        Object::StoreFromKeyed::kMayBeStoreFromKeyed);
   }
 
   Handle<Map> TransitionToDataConstant(Handle<Map> map,
@@ -385,7 +385,7 @@ class Expectations {
     Handle<String> name = MakeName("prop", property_index);
     return Map::TransitionToDataProperty(
         isolate_, map, name, value, attributes, PropertyConstness::kConst,
-        Object::CERTAINLY_NOT_STORE_FROM_KEYED);
+        Object::StoreFromKeyed::kMayBeStoreFromKeyed);
   }
 
   Handle<Map> FollowDataTransition(Handle<Map> map,

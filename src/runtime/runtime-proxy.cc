@@ -78,7 +78,7 @@ RUNTIME_FUNCTION(Runtime_SetPropertyWithReceiver) {
     return ReadOnlyRoots(isolate).exception();
   }
   Maybe<bool> result = Object::SetSuperProperty(
-      &it, value, language_mode, Object::MAY_BE_STORE_FROM_KEYED);
+      &it, value, language_mode, Object::StoreFromKeyed::kMayBeStoreFromKeyed);
   MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
