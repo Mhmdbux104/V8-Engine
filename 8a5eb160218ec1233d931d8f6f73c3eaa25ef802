@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50413024_84eda57f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5102,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d70f0fe6_530501af",
+      "range": {
+        "startLine": 5101,
+        "startChar": 0,
+        "endLine": 5102,
+        "endChar": 10
+      },
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3acc431d_46c5047a",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3e0ff52f_654aa619",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5117,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3acc431d_46c5047a",
+      "range": {
+        "startLine": 5116,
+        "startChar": 3,
+        "endLine": 5117,
+        "endChar": 10
+      },
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86646517_8ebff000",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505f6966_43adaaa2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2699,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86646517_8ebff000",
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "f3f577a2_f009423d",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:27:17Z",
+      "side": 1,
+      "message": "I hope to get back to a version where we do not always decode them. That is more entangled than one would expect, though.",
+      "parentUuid": "7bcc3db0_4bf5eca1",
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62051927_39cb0ec6",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 4
@@ -96,6 +180,24 @@
       "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d130e08_7acd18fa",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:27:17Z",
+      "side": 1,
+      "message": "Because I needed a local to prepare the map in until I assign it to the field. I wrote this so that the local is a unique_ptr but that looks silly, as I dereference it into a raw pointer right afterwards before I move it into the field. So I went with the raw pointer again.",
+      "parentUuid": "62051927_39cb0ec6",
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
