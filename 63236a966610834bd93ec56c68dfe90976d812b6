@@ -46,6 +46,30 @@
       "revId": "63236a966610834bd93ec56c68dfe90976d812b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1845d351_e9cf618a",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3489,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:43Z",
+      "side": 1,
+      "message": "As discussed offline, this would \"only\" affect top-level code. As soon as we enter functions we have separate timer scopes in place. Which makes us underestimate parse time, but for Marja\u0027s lazy inner function work this is fine.\nI\u0027d expect to see some regressions on GWT applications which have quite large portions of toplevel code (if it even gets background parsed).",
+      "parentUuid": "64e30a58_d02b1daa",
+      "range": {
+        "startLine": 3489,
+        "startChar": 2,
+        "endLine": 3489,
+        "endChar": 23
+      },
+      "revId": "63236a966610834bd93ec56c68dfe90976d812b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
