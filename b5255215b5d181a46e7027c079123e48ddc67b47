@@ -22,6 +22,30 @@
       "revId": "b5255215b5d181a46e7027c079123e48ddc67b47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4113d717_6df19b6a",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-09-07T10:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef89d88_38b177a6",
+      "range": {
+        "startLine": 488,
+        "startChar": 26,
+        "endLine": 488,
+        "endChar": 39
+      },
+      "revId": "b5255215b5d181a46e7027c079123e48ddc67b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
