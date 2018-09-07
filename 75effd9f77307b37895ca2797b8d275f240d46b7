@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "07dee4f2_9cad57fe",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-07T10:15:41Z",
+      "side": 1,
+      "message": "I think this should return deoptimize.control() instead. Fixing this will let you keep the BuildSoftDeopt function in https://chromium-review.googlesource.com/c/v8/v8/+/1196725.",
+      "revId": "75effd9f77307b37895ca2797b8d275f240d46b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7de901e0_4a1cf7ca",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 19
