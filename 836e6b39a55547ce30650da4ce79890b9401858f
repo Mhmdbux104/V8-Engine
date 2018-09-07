@@ -46,6 +46,29 @@
       "revId": "836e6b39a55547ce30650da4ce79890b9401858f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb4e879a_bd0af406",
+        "filename": "test/mjsunit/stack-traces-class-fields.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-09-07T06:59:15Z",
+      "side": 1,
+      "message": "It would actually be nicer if we could have `X.$static_fields_initializer` as the function name :)",
+      "range": {
+        "startLine": 52,
+        "startChar": 15,
+        "endLine": 52,
+        "endChar": 50
+      },
+      "revId": "836e6b39a55547ce30650da4ce79890b9401858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
