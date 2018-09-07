@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9d02b41c_aa22cb3a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5367,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:57Z",
+      "side": 1,
+      "message": "I think it would be nicer to have an overloaded IsNumberPositive for Number, Smi and HeapNumber",
+      "parentUuid": "8e091372_394af4b7",
+      "revId": "4bd54072dedae22ff0f515c18bc8fb0baa0999d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fa4d542_6ddc439d",
         "filename": "test/cctest/test-code-stub-assembler.cc",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "4bd54072dedae22ff0f515c18bc8fb0baa0999d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de26a828_6d34c807",
+        "filename": "test/cctest/test-code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2922,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fa4d542_6ddc439d",
+      "range": {
+        "startLine": 2922,
+        "startChar": 27,
+        "endLine": 2922,
+        "endChar": 33
+      },
+      "revId": "4bd54072dedae22ff0f515c18bc8fb0baa0999d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
