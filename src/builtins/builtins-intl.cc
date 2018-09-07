@@ -497,6 +497,14 @@ BUILTIN(NumberFormatPrototypeFormatToParts) {
       isolate, FormatNumberToParts(isolate, icu_number_format, x->Number()));
 }
 
+BUILTIN(DateTimeFormatPrototypeResolvedOptions) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSDateTimeFormat, format_holder,
+                 "Intl.DateTimeFormat.prototype.resolvedOptions");
+  RETURN_RESULT_OR_FAILURE(
+      isolate, JSDateTimeFormat::ResolvedOptions(isolate, format_holder));
+}
+
 BUILTIN(DateTimeFormatSupportedLocalesOf) {
   HandleScope scope(isolate);
   RETURN_RESULT_OR_FAILURE(
