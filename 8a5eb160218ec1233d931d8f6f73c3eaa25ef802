@@ -184,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "3eebc06b_afc972e6",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15e5e524_3c9dc224",
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62051927_39cb0ec6",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 4
@@ -231,6 +249,24 @@
       "side": 1,
       "message": "Why not store it to the field directly, instead of holding it in a local before? It\u0027s all synchronized anyway.",
       "parentUuid": "9d130e08_7acd18fa",
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44969bbf_d404ff75",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:51:33Z",
+      "side": 1,
+      "message": "We only grab the lock if function_names is not set. As soon as I set it, to the potentially empty map, concurrent threads will start lookup in the map, even though it is still being constructed. To make this atomic, I hence first construct the map and then update the field.",
+      "parentUuid": "cb89f151_3edb3226",
       "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
