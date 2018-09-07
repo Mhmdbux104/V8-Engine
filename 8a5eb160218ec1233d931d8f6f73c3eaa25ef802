@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d70f0fe6_530501af",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T08:04:07Z",
+      "side": 1,
+      "message": "The style guide discourages \"else after return\". Instead, it favors early returns:\nif (!name.is_empty()) return name;",
+      "range": {
+        "startLine": 5101,
+        "startChar": 0,
+        "endLine": 5102,
+        "endChar": 10
+      },
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3acc431d_46c5047a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5117,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T08:04:07Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 5116,
+        "startChar": 3,
+        "endLine": 5117,
+        "endChar": 10
+      },
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86646517_8ebff000",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2699,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T08:04:07Z",
+      "side": 1,
+      "message": "Indentation is wrong here. It was already wrong before, but this CL makes it even worse.",
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bcc3db0_4bf5eca1",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T08:04:07Z",
+      "side": 1,
+      "message": "Now that we always decode the function names anyway, is there any value in doing this lazily? Otherwise, we would not need this mutex.",
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62051927_39cb0ec6",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T08:04:07Z",
+      "side": 1,
+      "message": "{map} is a raw pointer, no need to move here. But I actually liked the style before better, where it\u0027s put in a unique_ptr right away. Why did you change it?\n[edit: obsolete after addressing the comment above]",
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
