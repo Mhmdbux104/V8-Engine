@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "63368b91_2da60947",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2902,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-09-07T17:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1315eca0_cff7cc66",
+      "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36f1cd58_6022512b",
         "filename": "src/objects.h",
         "patchSetId": 5
@@ -82,6 +100,24 @@
       "side": 1,
       "message": "I think we agreed on something like:\n\nenum class StoreOrigin { kKeyed, kNotKeyed }",
       "parentUuid": "36f1cd58_6022512b",
+      "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48feea19_65c45cb0",
+        "filename": "src/objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-09-07T17:07:02Z",
+      "side": 1,
+      "message": "Added enum class StoreOrigin { kMayBeKeyed, kNotKeyed }; \nand moved it to globals.h",
+      "parentUuid": "2e9da696_14938d6f",
       "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -120,6 +156,24 @@
       "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "733f99d1_2a67de1f",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-09-07T17:07:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dad4bde8_acb38775",
+      "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
