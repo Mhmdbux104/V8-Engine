@@ -16,6 +16,47 @@
       "revId": "457e7caf13a1bfc1539c433c7153fcf1ac7a50d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "951e0aec_e9c8f072",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-09-07T15:50:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11975424_c784dfef",
+      "revId": "457e7caf13a1bfc1539c433c7153fcf1ac7a50d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75e0e319_ad7415cc",
+        "filename": "src/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-09-07T15:50:39Z",
+      "side": 1,
+      "message": "When I try to enforce the 2GB limit, I get wasm test failures. Apparently some ArrayBuffers can be \u003e\u003d 2GB in size.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 61
+      },
+      "revId": "457e7caf13a1bfc1539c433c7153fcf1ac7a50d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
