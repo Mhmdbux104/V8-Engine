@@ -105,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "dad4bde8_acb38775",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T14:11:18Z",
+      "side": 1,
+      "message": "I\u0027d rather suggest SetKeyedProperty and SetNamedProperty",
+      "parentUuid": "5b059123_a716f66e",
+      "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25fcb2bd_c5b2ff65",
         "filename": "test/cctest/interpreter/bytecode_expectations/PropertyLoadStoreOneShot.golden",
         "patchSetId": 5
