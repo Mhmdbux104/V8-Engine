@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3e5bd1f9_b40ec6ef",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:45:30Z",
+      "side": 1,
+      "message": "True but it also does not hurt :)",
+      "parentUuid": "7e5044c0_730aa576",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bad1144_4b3c5b16",
         "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bc24bb5b_f4f5180d",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bad1144_4b3c5b16",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f7a158d_b0b00a88",
         "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
         "patchSetId": 3
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "afa3596c_c5953e9a",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f7a158d_b0b00a88",
+      "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e42094da_ba3efb5f",
         "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
         "patchSetId": 3
@@ -79,6 +145,24 @@
       "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "960c8e77_2a1e4ad4",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:45:30Z",
+      "side": 1,
+      "message": "ran it though code formatting again...",
+      "parentUuid": "e42094da_ba3efb5f",
+      "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "e3349dcb_c2ae80cb",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:45:30Z",
+      "side": 1,
+      "message": "This is the size of the opcode. Hence it is in bits.",
+      "parentUuid": "27f9b582_1ec8ec05",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 12
+      },
+      "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff6d8103_2f924607",
         "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
         "patchSetId": 3
@@ -125,6 +233,30 @@
       "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6927e8_04a4020e",
+        "filename": "test/mjsunit/wasm/compare-exchange-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-07T08:45:30Z",
+      "side": 1,
+      "message": "It simply made debugging easier, because you can print the actual values in each step :)\n\nI think this is still valuable.",
+      "parentUuid": "ff6d8103_2f924607",
+      "range": {
+        "startLine": 183,
+        "startChar": 25,
+        "endLine": 183,
+        "endChar": 39
+      },
+      "revId": "6b9105e87dd054d4d85ddd9991a2b45ee64e1fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
