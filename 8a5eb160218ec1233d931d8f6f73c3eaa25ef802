@@ -166,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "15e5e524_3c9dc224",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T08:30:31Z",
+      "side": 1,
+      "message": "Please leave a TODO about this somewhere.",
+      "parentUuid": "f3f577a2_f009423d",
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62051927_39cb0ec6",
         "filename": "src/wasm/wasm-module.cc",
         "patchSetId": 4
@@ -195,6 +213,24 @@
       "side": 1,
       "message": "Because I needed a local to prepare the map in until I assign it to the field. I wrote this so that the local is a unique_ptr but that looks silly, as I dereference it into a raw pointer right afterwards before I move it into the field. So I went with the raw pointer again.",
       "parentUuid": "62051927_39cb0ec6",
+      "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb89f151_3edb3226",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T08:30:31Z",
+      "side": 1,
+      "message": "Why not store it to the field directly, instead of holding it in a local before? It\u0027s all synchronized anyway.",
+      "parentUuid": "9d130e08_7acd18fa",
       "revId": "8a5eb160218ec1233d931d8f6f73c3eaa25ef802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
