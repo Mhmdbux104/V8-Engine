@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "67b1d226_5ce5ca71",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e28a4fa_1162c6a2",
+      "range": {
+        "startLine": 82,
+        "startChar": 13,
+        "endLine": 82,
+        "endChar": 23
+      },
+      "revId": "fe94ce12365ab5fff5adbd56ce865dc282ad3625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33763b78_1b68eb9c",
         "filename": "src/objects-printer.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-02-15T15:18:58Z",
       "side": 1,
       "message": "Are you using this still?",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 44
+      },
+      "revId": "fe94ce12365ab5fff5adbd56ce865dc282ad3625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc106e4_cb1542ed",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:45Z",
+      "side": 1,
+      "message": "removing it.",
+      "parentUuid": "33763b78_1b68eb9c",
       "range": {
         "startLine": 379,
         "startChar": 0,
