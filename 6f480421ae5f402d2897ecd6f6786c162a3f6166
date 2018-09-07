@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58406712_69de660e",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-09-07T09:50:26Z",
+      "side": 1,
+      "message": "According to http://ecma-international.org/ecma-402/#sec-intl.datetimeformat.prototype.resolvedoptions, this will probably not suffice. You\u0027ll have to Unwrap properly.\n\n  CHECK_RECEIVER(Object, format_holder_obj, method);\n  if (!format_holder_obj-\u003eIsJSReceiver())  { // throw TypeError }\n  Handle\u003cJSReceiver\u003e format_holder \u003d Handle\u003cJSReceiver\u003e::cast(format_holder_obj);\n\n  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, date_time_format, \n    JSDateTimeFormat::Unwrap(isolate, format_holder));",
+      "range": {
+        "startLine": 502,
+        "startChar": 2,
+        "endLine": 503,
+        "endChar": 66
+      },
+      "revId": "6f480421ae5f402d2897ecd6f6786c162a3f6166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
