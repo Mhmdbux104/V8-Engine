@@ -41,8 +41,13 @@ inline void Load(LiftoffAssembler* assm, LiftoffRegister dst, Register base,
       assm->lw(dst.gp(), src);
       break;
     case kWasmI64:
+#if defined(V8_TARGET_BIG_ENDIAN)
+      assm->lw(dst.high_gp(), src);
+      assm->lw(dst.low_gp(), MemOperand(base, offset + 4));
+#else
       assm->lw(dst.low_gp(), src);
       assm->lw(dst.high_gp(), MemOperand(base, offset + 4));
+#endif
       break;
     case kWasmF32:
       assm->lwc1(dst.fp(), src);
@@ -63,8 +68,13 @@ inline void Store(LiftoffAssembler* assm, Register base, int32_t offset,
       assm->Usw(src.gp(), dst);
       break;
     case kWasmI64:
+#if defined(V8_TARGET_BIG_ENDIAN)
+      assm->Usw(src.high_gp(), dst);
+      assm->Usw(src.low_gp(), MemOperand(base, offset + 4));
+#else
       assm->Usw(src.low_gp(), dst);
       assm->Usw(src.high_gp(), MemOperand(base, offset + 4));
+#endif
       break;
     case kWasmF32:
       assm->Uswc1(src.fp(), dst, t8);
@@ -193,8 +203,10 @@ inline void ChangeEndiannessStore(LiftoffAssembler* assm, LiftoffRegister src,
       assm->emit_type_conversion(kExprI32ReinterpretF32, tmp, src);
       V8_FALLTHROUGH;
     case StoreType::kI32Store:
-    case StoreType::kI32Store16:
       assm->TurboAssembler::ByteSwapSigned(tmp.gp(), tmp.gp(), 4);
+      break;
+    case StoreType::kI32Store16:
+      assm->TurboAssembler::ByteSwapSigned(tmp.gp(), tmp.gp(), 2);
       break;
     case StoreType::kF64Store:
       is_float = true;
@@ -202,11 +214,17 @@ inline void ChangeEndiannessStore(LiftoffAssembler* assm, LiftoffRegister src,
       assm->emit_type_conversion(kExprI64ReinterpretF64, tmp, src);
       V8_FALLTHROUGH;
     case StoreType::kI64Store:
-    case StoreType::kI64Store32:
-    case StoreType::kI64Store16:
       assm->TurboAssembler::Move(kScratchReg, tmp.low_gp());
       assm->TurboAssembler::ByteSwapSigned(tmp.low_gp(), tmp.high_gp(), 4);
       assm->TurboAssembler::ByteSwapSigned(tmp.high_gp(), kScratchReg, 4);
+      break;
+    case StoreType::kI64Store32:
+      assm->TurboAssembler::ByteSwapSigned(tmp.low_gp(), tmp.high_gp(), 4);
+      assm->sra(tmp.high_gp(), tmp.high_gp(), 31);
+      break;
+    case StoreType::kI64Store16:
+      assm->TurboAssembler::ByteSwapSigned(tmp.low_gp(), tmp.high_gp(), 2);
+      assm->sra(tmp.high_gp(), tmp.high_gp(), 31);
       break;
     default:
       UNREACHABLE();
@@ -361,8 +379,13 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
       MemOperand src_op_upper = (offset_reg != no_reg)
                                     ? MemOperand(src, offset_imm + 4)
                                     : MemOperand(src_addr, offset_imm + 4);
+#if defined(V8_TARGET_BIG_ENDIAN)
+      TurboAssembler::Ulw(dst.high_gp(), src_op);
+      TurboAssembler::Ulw(dst.low_gp(), src_op_upper);
+#else
       TurboAssembler::Ulw(dst.high_gp(), src_op_upper);
       TurboAssembler::Ulw(dst.low_gp(), src_op);
+#endif
       break;
     }
     case LoadType::kF32Load:
@@ -377,6 +400,7 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
 
 #if defined(V8_TARGET_BIG_ENDIAN)
   if (is_load_mem) {
+    pinned.set(src_op.rm());
     liftoff::ChangeEndiannessLoad(this, dst, type, pinned);
   }
 #endif
@@ -396,6 +420,7 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
 
 #if defined(V8_TARGET_BIG_ENDIAN)
   if (is_store_mem) {
+    pinned.set(dst_op.rm());
     LiftoffRegister tmp = GetUnusedRegister(src.reg_class(), pinned);
     // Save original value.
     Move(tmp, src, type.value_type());
@@ -430,8 +455,13 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
       MemOperand dst_op_upper = (offset_reg != no_reg)
                                     ? MemOperand(dst, offset_imm + 4)
                                     : MemOperand(dst_addr, offset_imm + 4);
+#if defined(V8_TARGET_BIG_ENDIAN)
+      TurboAssembler::Usw(src.high_gp(), dst_op);
+      TurboAssembler::Usw(src.low_gp(), dst_op_upper);
+#else
       TurboAssembler::Usw(src.high_gp(), dst_op_upper);
       TurboAssembler::Usw(src.low_gp(), dst_op);
+#endif
       break;
     }
     case StoreType::kF32Store:
