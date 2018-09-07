@@ -46,6 +46,40 @@
       "revId": "0a028aa30f4582ad521126fd7fb4de70be77e6cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eef80d6b_386a4362",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:56Z",
+      "side": 1,
+      "message": "You could just access the factory in these cases:\n\n  type \u003d isolate-\u003efactory()-\u003enull_string()",
+      "revId": "0a028aa30f4582ad521126fd7fb4de70be77e6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63f79dbd_09ec736f",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:56Z",
+      "side": 1,
+      "message": "no need for handle( here :)",
+      "revId": "0a028aa30f4582ad521126fd7fb4de70be77e6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
