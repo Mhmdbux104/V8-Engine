@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cf6a91a6_72b528ba",
+        "filename": "src/elements.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3310,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "174f2a9d_caee1a0b",
+      "range": {
+        "startLine": 3310,
+        "startChar": 7,
+        "endLine": 3310,
+        "endChar": 31
+      },
+      "revId": "804702bfbe6c2009a04b392a10f76890658e4654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a6553c5_170f8671",
         "filename": "test/mjsunit/arguments.js",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "804702bfbe6c2009a04b392a10f76890658e4654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78318506_dda03f8f",
+        "filename": "test/mjsunit/arguments.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:01:02Z",
+      "side": 1,
+      "message": "Folowing Toon\u0027s advice we just fall on the slow path if we ever get slow-properties.",
+      "parentUuid": "9a6553c5_170f8671",
+      "range": {
+        "startLine": 326,
+        "startChar": 30,
+        "endLine": 326,
+        "endChar": 53
+      },
+      "revId": "804702bfbe6c2009a04b392a10f76890658e4654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
