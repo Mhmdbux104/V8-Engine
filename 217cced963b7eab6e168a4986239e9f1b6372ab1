@@ -16,6 +16,24 @@
       "revId": "217cced963b7eab6e168a4986239e9f1b6372ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a594d34_506d87be",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-07T12:53:27Z",
+      "side": 0,
+      "message": "Updated all obvious sites now. There\u0027s a few remaining sites that do tricky computations with unnamed integer constants; I don\u0027t want to touch those without more research \u0026 input from Jaro.",
+      "parentUuid": "ac55b971_99dde214",
+      "revId": "217cced963b7eab6e168a4986239e9f1b6372ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
