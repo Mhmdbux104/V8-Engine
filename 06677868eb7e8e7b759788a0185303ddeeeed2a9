@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ac44c76_d02b4866",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T10:17:51Z",
+      "side": 1,
+      "message": "nit: The style guide recommends against the dot at the end (http://go/chromium-commit-messages).",
+      "revId": "06677868eb7e8e7b759788a0185303ddeeeed2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f79363c2_b9c46053",
+        "filename": "src/allocation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T10:17:51Z",
+      "side": 1,
+      "message": "You could just call the default constructor to default-initialize the fields. Or even better: Assign default values at the definition of the fields below, then you don\u0027t need any initialization here, and the default constructor can use \"\u003d default\".",
+      "range": {
+        "startLine": 179,
+        "startChar": 53,
+        "endLine": 181,
+        "endChar": 61
+      },
+      "revId": "06677868eb7e8e7b759788a0185303ddeeeed2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e90036a7_7ab3981b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T10:17:51Z",
+      "side": 1,
+      "message": "This is a weird style, since it\u0027s totally non-obvious to the caller that we clear the passed VirtualMemory*. This was already bad style before, but now that we have move semantics, we could actually just receive the VirtualMemory by value, which forces the caller to std::move the argument, thus making it obvious that ownership is transferred here.",
+      "revId": "06677868eb7e8e7b759788a0185303ddeeeed2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7c68aca_45b18ebe",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-07T10:17:51Z",
+      "side": 1,
+      "message": "You can get rid of the {empty_mem} by just doing \"owned_code_space_.emplace_back()\".",
+      "revId": "06677868eb7e8e7b759788a0185303ddeeeed2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
