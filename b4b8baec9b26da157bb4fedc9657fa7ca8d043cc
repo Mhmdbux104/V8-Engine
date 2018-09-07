@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "dd7282a5_f2e3cf0e",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T11:00:19Z",
+      "side": 1,
+      "message": "add length check here as well.",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e1d94d_8e1f25a7",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T11:00:19Z",
+      "side": 1,
+      "message": "add length check.",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ea2ce89_d2ce2500",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T11:00:19Z",
+      "side": 1,
+      "message": "explicitly compare first() here to show that it changes.",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92cf890c_29d91db6",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T11:00:19Z",
+      "side": 1,
+      "message": "check first() before and after the op.",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5996ed2d_75b246db",
         "filename": "test/unittests/utils/threaded-list.cc",
         "patchSetId": 11
@@ -115,6 +183,23 @@
       "writtenOn": "2018-09-07T10:39:49Z",
       "side": 1,
       "message": "check the length of extra_test_list and the m_list2",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f681fb01_0930dbf1",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T11:00:19Z",
+      "side": 1,
+      "message": "check first() before and after op",
       "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
