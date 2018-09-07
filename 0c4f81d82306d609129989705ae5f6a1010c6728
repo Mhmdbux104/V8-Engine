@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "162f1344_664ebe10",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:54Z",
+      "side": 1,
+      "message": "Sorry, this was unclear :P. I was confused about the last sentence in the comment. Nothing serious.",
+      "parentUuid": "c17e2b06_acbe991f",
+      "revId": "0c4f81d82306d609129989705ae5f6a1010c6728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8610574c_b1257be1",
         "filename": "src/objects/hash-table.h",
         "patchSetId": 3
