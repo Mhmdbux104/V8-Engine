@@ -22,6 +22,30 @@
       "revId": "17ad34a6486c865b990f33095cd1e3a7fa2b7886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "097a3032_0e7bb120",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:01:08Z",
+      "side": 1,
+      "message": "Yes, it prints the debug_info of a variable if available.",
+      "parentUuid": "678ca38d_97fe1d1c",
+      "range": {
+        "startLine": 1054,
+        "startChar": 38,
+        "endLine": 1054,
+        "endChar": 47
+      },
+      "revId": "17ad34a6486c865b990f33095cd1e3a7fa2b7886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
