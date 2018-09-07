@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7c34e0b9_42ba56b0",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7621,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:39Z",
+      "side": 1,
+      "message": "maybe just increment some static variable and check that?",
+      "parentUuid": "9d29d83a_a3711779",
+      "range": {
+        "startLine": 7621,
+        "startChar": 5,
+        "endLine": 7621,
+        "endChar": 9
+      },
+      "revId": "c0327215b49faacf4ab06c924ca57af7dc56133e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39f12b4d_ee6926d8",
         "filename": "test/unittests/base/logging-unittest.cc",
         "patchSetId": 7
