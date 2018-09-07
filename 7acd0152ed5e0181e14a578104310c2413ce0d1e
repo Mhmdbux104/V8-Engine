@@ -22,6 +22,30 @@
       "revId": "7acd0152ed5e0181e14a578104310c2413ce0d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5238c67_b1d769be",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:42Z",
+      "side": 1,
+      "message": "I was under the assumption that this is the bottleneck, probably wrong :).\nYeah, I am more aggressive in logging here than necessary, since I don\u0027t want to sprinkle logging code all over the bootstrapper.",
+      "parentUuid": "967bae6f_07c22d9e",
+      "range": {
+        "startLine": 89,
+        "startChar": 17,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "7acd0152ed5e0181e14a578104310c2413ce0d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
