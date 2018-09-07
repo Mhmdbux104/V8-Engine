@@ -110,32 +110,6 @@ RUNTIME_FUNCTION(Runtime_GetDefaultICULocale) {
       Intl::DefaultLocale(isolate).c_str());
 }
 
-// ecma402/#sec-intl.datetimeformat.prototype.resolvedoptions
-RUNTIME_FUNCTION(Runtime_DateTimeFormatResolvedOptions) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
-  // 1. Let dtf be this value.
-  CONVERT_ARG_HANDLE_CHECKED(Object, dtf, 0);
-
-  // 2. If Type(dtf) is not Object, throw a TypeError exception.
-  if (!dtf->IsJSReceiver()) {
-    printf("ERR1\n");
-    Handle<String> method_str = isolate->factory()->NewStringFromStaticChars(
-        "Intl.DateTimeFormat.prototype.resolvedOptions");
-    THROW_NEW_ERROR_RETURN_FAILURE(
-        isolate, NewTypeError(MessageTemplate::kIncompatibleMethodReceiver,
-                              method_str, dtf));
-  }
-  // 3. Let nf be ? UnwrapDateTimeFormat(nf).
-  Handle<JSReceiver> format_holder = Handle<JSReceiver>::cast(dtf);
-  Handle<JSDateTimeFormat> date_time_format;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, date_time_format,
-      JSDateTimeFormat::UnwrapDateTimeFormat(isolate, format_holder));
-
-  return *JSDateTimeFormat::ResolvedOptions(isolate, date_time_format);
-}
-
 RUNTIME_FUNCTION(Runtime_NumberFormatResolvedOptions) {
   HandleScope scope(isolate);
 
