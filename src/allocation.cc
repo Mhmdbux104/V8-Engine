@@ -225,11 +225,12 @@ VirtualMemory::VirtualMemory(v8::PageAllocator* page_allocator, size_t size,
     : page_allocator_(page_allocator), address_(kNullAddress), size_(0) {
   DCHECK_NOT_NULL(page_allocator);
   size_t page_size = page_allocator_->AllocatePageSize();
-  size_t alloc_size = RoundUp(size, page_size);
+  alignment = RoundUp(alignment, page_size);
+  size = RoundUp(size, page_size);
   address_ = reinterpret_cast<Address>(AllocatePages(
-      page_allocator_, hint, alloc_size, alignment, PageAllocator::kNoAccess));
+      page_allocator_, hint, size, alignment, PageAllocator::kNoAccess));
   if (address_ != kNullAddress) {
-    size_ = alloc_size;
+    size_ = size;
   }
 }
 
@@ -260,12 +261,13 @@ size_t VirtualMemory::Release(Address free_start) {
   // Notice: Order is important here. The VirtualMemory object might live
   // inside the allocated region.
   const size_t free_size = size_ - (free_start - address_);
+  size_t old_size = size_;
   CHECK(InVM(free_start, free_size));
   DCHECK_LT(address_, free_start);
   DCHECK_LT(free_start, address_ + size_);
-  CHECK(ReleasePages(page_allocator_, reinterpret_cast<void*>(address_), size_,
-                     size_ - free_size));
   size_ -= free_size;
+  CHECK(ReleasePages(page_allocator_, reinterpret_cast<void*>(address_),
+                     old_size, size_));
   return free_size;
 }
 

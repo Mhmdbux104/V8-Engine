@@ -1975,6 +1975,8 @@ v8_source_set("v8_base") {
     "src/heap/array-buffer-tracker.cc",
     "src/heap/array-buffer-tracker.h",
     "src/heap/barrier.h",
+    "src/heap/bounded-page-allocator.cc",
+    "src/heap/bounded-page-allocator.h",
     "src/heap/code-stats.cc",
     "src/heap/code-stats.h",
     "src/heap/concurrent-marking.cc",
