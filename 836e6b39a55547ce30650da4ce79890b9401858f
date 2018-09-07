@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0ef81ee_e53037b6",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3291,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-09-07T05:58:56Z",
+      "side": 1,
+      "message": "Considering that this is also a valid identifier name in JS, maybe we should choose a different naming scheme? I don\u0027t have a strong opinion on this though.",
+      "range": {
+        "startLine": 3291,
+        "startChar": 9,
+        "endLine": 3291,
+        "endChar": 35
+      },
+      "revId": "836e6b39a55547ce30650da4ce79890b9401858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
