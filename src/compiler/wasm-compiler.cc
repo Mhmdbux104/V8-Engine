@@ -5082,23 +5082,24 @@ SourcePositionTable* TurbofanWasmCompilationUnit::BuildGraphForWasmFunction(
 }
 
 namespace {
-Vector<const char> GetDebugName(Zone* zone, wasm::WasmName name, int index) {
-  if (!name.is_empty()) {
-    return name;
-  }
-#ifdef DEBUG
-  constexpr int kBufferLength = 15;
+
+Vector<const char> GetDebugName(Zone* zone, int index) {
+  constexpr int kBufferLength = 32;
 
   EmbeddedVector<char, kBufferLength> name_vector;
-  int name_len = SNPrintF(name_vector, "wasm#%d", index);
+  int name_len = SNPrintF(name_vector, "wasm-function#%d", index);
   DCHECK(name_len > 0 && name_len < name_vector.length());
 
   char* index_name = zone->NewArray<char>(name_len);
   memcpy(index_name, name_vector.start(), name_len);
   return Vector<const char>(index_name, name_len);
-#else
-  return {};
-#endif
+}
+
+std::unique_ptr<char[]> GetDebugName(int index) {
+  constexpr int kBufferLength = 32;
+  char* name_str = new char[kBufferLength];
+  snprintf(name_str, kBufferLength, "wasm-function#%d", index);
+  return std::unique_ptr<char[]>(name_str);
 }
 
 }  // namespace
@@ -5124,8 +5125,7 @@ void TurbofanWasmCompilationUnit::ExecuteCompilation(
     Zone compilation_zone(wasm_unit_->wasm_engine_->allocator(), ZONE_NAME);
 
     OptimizedCompilationInfo info(
-        GetDebugName(&compilation_zone, wasm_unit_->func_name_,
-                     wasm_unit_->func_index_),
+        GetDebugName(&compilation_zone, wasm_unit_->func_index_),
         &compilation_zone, Code::WASM_FUNCTION);
     if (wasm_unit_->env_->runtime_exception_support) {
       info.SetWasmRuntimeExceptionSupport();
@@ -5192,16 +5192,13 @@ wasm::WasmCode* TurbofanWasmCompilationUnit::FinishCompilation(
   if (!ok_) {
     if (graph_construction_result_.failed()) {
       // Add the function as another context for the exception.
+      auto name = GetDebugName(wasm_unit_->func_index_);
       EmbeddedVector<char, 128> message;
-      if (wasm_unit_->func_name_.start() == nullptr) {
-        SNPrintF(message, "Compiling wasm function #%d failed",
-                 wasm_unit_->func_index_);
-      } else {
-        wasm::TruncatedUserString<> trunc_name(wasm_unit_->func_name_);
-        SNPrintF(message, "Compiling wasm function #%d:%.*s failed",
-                 wasm_unit_->func_index_, trunc_name.length(),
-                 trunc_name.start());
-      }
+      wasm::TruncatedUserString<> trunc_name(name.get(),
+                                             std::strlen(name.get()));
+      SNPrintF(message, "Compiling wasm function #%d:%.*s failed",
+               wasm_unit_->func_index_, trunc_name.length(),
+               trunc_name.start());
       thrower->CompileFailed(message.start(), graph_construction_result_);
     }
 

@@ -27,12 +27,17 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+// TODO(herhut): Refactor so this is only called for non-debug uses.
 WireBytesRef WasmModule::LookupFunctionName(const ModuleWireBytes& wire_bytes,
                                             uint32_t function_index) const {
+  if (wire_bytes.is_empty()) return WireBytesRef();
   if (!function_names) {
-    function_names.reset(new std::unordered_map<uint32_t, WireBytesRef>());
-    DecodeFunctionNames(wire_bytes.start(), wire_bytes.end(),
-                        function_names.get());
+    base::LockGuard<base::Mutex> lock_guard(&function_names_mutex);
+    if (!function_names) {
+      auto map = new std::unordered_map<uint32_t, WireBytesRef>();
+      DecodeFunctionNames(wire_bytes.start(), wire_bytes.end(), map);
+      function_names.reset(map);
+    }
   }
   auto it = function_names->find(function_index);
   if (it == function_names->end()) return WireBytesRef();
