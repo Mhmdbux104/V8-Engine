@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea3fb483_86b580f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbfa6a59_02dfdc94",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "78b8a59565275d6bc000b500c0aa14a026984112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7c99eeb_55a8dd6a",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 14
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2dec3b84_d01b4cd5",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:01:25Z",
+      "side": 1,
+      "message": "argh.. I forget that every time :P",
+      "parentUuid": "f7c99eeb_55a8dd6a",
+      "range": {
+        "startLine": 796,
+        "startChar": 28,
+        "endLine": 796,
+        "endChar": 62
+      },
+      "revId": "78b8a59565275d6bc000b500c0aa14a026984112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31f1bbfc_a73e787a",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 14
@@ -59,6 +107,30 @@
       "writtenOn": "2017-08-18T13:40:46Z",
       "side": 1,
       "message": "Will there be other usages than this one? I\u0027d just inline it here.",
+      "range": {
+        "startLine": 800,
+        "startChar": 17,
+        "endLine": 800,
+        "endChar": 45
+      },
+      "revId": "78b8a59565275d6bc000b500c0aa14a026984112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "379960e3_1c875852",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:01:25Z",
+      "side": 1,
+      "message": "yes, the corresponding bytecode uses the same helper (will add a comment on the helper).",
+      "parentUuid": "31f1bbfc_a73e787a",
       "range": {
         "startLine": 800,
         "startChar": 17,
