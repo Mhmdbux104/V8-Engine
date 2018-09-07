@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d10328ba_39e5074e",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-07T18:13:02Z",
+      "side": 1,
+      "message": "Can you refactor this to share code with NumberFormatConstructor?",
+      "range": {
+        "startLine": 752,
+        "startChar": 0,
+        "endLine": 793,
+        "endChar": 3
+      },
+      "revId": "b8a6941a17131e5e01bd17ffdbfa59adf47b6126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
