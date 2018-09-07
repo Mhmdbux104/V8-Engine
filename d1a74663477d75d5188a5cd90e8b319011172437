@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "13c72a41_59dd5481",
+        "filename": "src/compiler/frame-states.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-07T09:53:49Z",
+      "side": 1,
+      "message": "hehe, this was a assumption I also made... but then a loooot of tests crashed :D. Turns out the count can be negative, so I added a check to only reserve size if it makes sense.\n\nThere are cases where stack_parameter_count is -1",
+      "parentUuid": "9b27658d_992cb41a",
+      "range": {
+        "startLine": 148,
+        "startChar": 28,
+        "endLine": 151,
+        "endChar": 35
+      },
+      "revId": "d1a74663477d75d5188a5cd90e8b319011172437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "604ae5b4_9714aea4",
         "filename": "src/compiler/js-generic-lowering.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-07T08:41:29Z",
       "side": 1,
       "message": "question: A {Callable} is a pair of two pointers, shouldn\u0027t the compiler in the optimal case pass these two values directly in registers anyways instead of \"creating a copy\" of {Callable}? Will the same be true when it is passed by reference here?",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 40,
+        "endChar": 56
+      },
+      "revId": "d1a74663477d75d5188a5cd90e8b319011172437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "137900c5_e56772ac",
+        "filename": "src/compiler/js-generic-lowering.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-07T09:53:49Z",
+      "side": 1,
+      "message": "hmm, not sure if he can still resolve it, I would assume, but I can just remove it to be save?",
+      "parentUuid": "604ae5b4_9714aea4",
       "range": {
         "startLine": 40,
         "startChar": 39,
