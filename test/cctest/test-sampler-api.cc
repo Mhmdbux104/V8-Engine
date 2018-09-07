@@ -17,7 +17,7 @@ class Sample {
  public:
   enum { kFramesLimit = 255 };
 
-  Sample() {}
+  Sample() = default;
 
   typedef const void* const* const_iterator;
   const_iterator begin() const { return data_.start(); }
@@ -168,7 +168,7 @@ class SamplingTestHelper {
         break;
       }
       case v8::JitCodeEvent::CODE_MOVED: {
-        CodeEntries::iterator it = code_entries_.find(event->code_start);
+        auto it = code_entries_.find(event->code_start);
         CHECK(it != code_entries_.end());
         code_entries_.erase(it);
         CodeEventEntry entry;

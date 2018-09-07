@@ -114,7 +114,7 @@ CodeProtectionInfo* CreateHandlerData(
     Address base, size_t size, size_t num_protected_instructions,
     const ProtectedInstructionData* protected_instructions) {
   const size_t alloc_size = HandlerDataSize(num_protected_instructions);
-  CodeProtectionInfo* data =
+  auto* data =
       reinterpret_cast<CodeProtectionInfo*>(malloc(alloc_size));
 
   if (data == nullptr) {

@@ -1354,7 +1354,7 @@ SIMD_FORMAT_LIST(SIMD_SHIFT_OPS)
 
 const Operator* MachineOperatorBuilder::S8x16Shuffle(
     const uint8_t shuffle[16]) {
-  uint8_t* array = zone_->NewArray<uint8_t>(16);
+  auto* array = zone_->NewArray<uint8_t>(16);
   memcpy(array, shuffle, 16);
   return new (zone_)
       Operator1<uint8_t*>(IrOpcode::kS8x16Shuffle, Operator::kPure, "Shuffle",

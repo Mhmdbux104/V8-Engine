@@ -92,7 +92,7 @@ RUNTIME_FUNCTION(Runtime_RunMicrotaskCallback) {
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_CHECKED(Object, microtask_callback, 0);
   CONVERT_ARG_CHECKED(Object, microtask_data, 1);
-  MicrotaskCallback callback = ToCData<MicrotaskCallback>(microtask_callback);
+  auto callback = ToCData<MicrotaskCallback>(microtask_callback);
   void* data = ToCData<void*>(microtask_data);
   callback(data);
   RETURN_FAILURE_IF_SCHEDULED_EXCEPTION(isolate);

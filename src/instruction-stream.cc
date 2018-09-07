@@ -14,7 +14,7 @@ namespace internal {
 // static
 bool InstructionStream::PcIsOffHeap(Isolate* isolate, Address pc) {
   if (FLAG_embedded_builtins) {
-    const Address start = reinterpret_cast<Address>(isolate->embedded_blob());
+    const auto start = reinterpret_cast<Address>(isolate->embedded_blob());
     return start <= pc && pc < start + isolate->embedded_blob_size();
   } else {
     return false;
@@ -51,10 +51,10 @@ void InstructionStream::CreateOffHeapInstructionStream(Isolate* isolate,
                                                        uint32_t* size) {
   EmbeddedData d = EmbeddedData::FromIsolate(isolate);
 
-  const uint32_t page_size = static_cast<uint32_t>(AllocatePageSize());
+  const auto page_size = static_cast<uint32_t>(AllocatePageSize());
   const uint32_t allocated_size = RoundUp(d.size(), page_size);
 
-  uint8_t* allocated_bytes = static_cast<uint8_t*>(
+  auto* allocated_bytes = static_cast<uint8_t*>(
       AllocatePages(GetRandomMmapAddr(), allocated_size, page_size,
                     PageAllocator::kReadWrite));
   CHECK_NOT_NULL(allocated_bytes);
@@ -72,7 +72,7 @@ void InstructionStream::CreateOffHeapInstructionStream(Isolate* isolate,
 // static
 void InstructionStream::FreeOffHeapInstructionStream(uint8_t* data,
                                                      uint32_t size) {
-  const uint32_t page_size = static_cast<uint32_t>(AllocatePageSize());
+  const auto page_size = static_cast<uint32_t>(AllocatePageSize());
   CHECK(FreePages(data, RoundUp(size, page_size)));
 }
 

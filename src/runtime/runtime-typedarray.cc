@@ -160,7 +160,7 @@ RUNTIME_FUNCTION(Runtime_TypedArraySet) {
   DCHECK(!obj->IsJSTypedArray());  // Should be handled by CSA.
   DCHECK_LE(0, offset->value());
 
-  const uint32_t uint_offset = static_cast<uint32_t>(offset->value());
+  const auto uint_offset = static_cast<uint32_t>(offset->value());
 
   if (obj->IsNumber()) {
     // For number as a first argument, throw TypeError

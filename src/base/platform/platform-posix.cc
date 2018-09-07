@@ -86,7 +86,7 @@ namespace base {
 namespace {
 
 // 0 is never a valid thread id.
-const pthread_t kNoThread = (pthread_t) 0;
+const pthread_t kNoThread = static_cast<pthread_t>(0);
 
 bool g_hard_abort = false;
 
@@ -312,11 +312,11 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
   if (result == nullptr) return nullptr;
 
   // Unmap memory allocated before the aligned base address.
-  uint8_t* base = static_cast<uint8_t*>(result);
+  auto* base = static_cast<uint8_t*>(result);
   uint8_t* aligned_base = RoundUp(base, alignment);
   if (aligned_base != base) {
     DCHECK_LT(base, aligned_base);
-    size_t prefix_size = static_cast<size_t>(aligned_base - base);
+    auto prefix_size = static_cast<size_t>(aligned_base - base);
     CHECK(Free(base, prefix_size));
     request_size -= prefix_size;
   }
@@ -537,7 +537,7 @@ double OS::TimeCurrentMillis() {
 
 double PosixTimezoneCache::DaylightSavingsOffset(double time) {
   if (std::isnan(time)) return std::numeric_limits<double>::quiet_NaN();
-  time_t tv = static_cast<time_t>(std::floor(time/msPerSecond));
+  auto tv = static_cast<time_t>(std::floor(time/msPerSecond));
   struct tm tm;
   struct tm* t = localtime_r(&tv, &tm);
   if (nullptr == t) return std::numeric_limits<double>::quiet_NaN();
@@ -733,7 +733,7 @@ static void SetThreadName(const char* name) {
 
 
 static void* ThreadEntry(void* arg) {
-  Thread* thread = reinterpret_cast<Thread*>(arg);
+  auto* thread = reinterpret_cast<Thread*>(arg);
   // We take the lock here to make sure that pthread_create finished first since
   // we don't know which thread will run first (the original thread or the new
   // one).

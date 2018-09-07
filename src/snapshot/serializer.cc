@@ -516,7 +516,7 @@ void Serializer<AllocatorT>::ObjectSerializer::SerializeExternalString() {
   } else {
     ExternalOneByteString* string = ExternalOneByteString::cast(object_);
     DCHECK(string->is_short());
-    const NativesExternalStringResource* resource =
+    const auto* resource =
         reinterpret_cast<const NativesExternalStringResource*>(
             string->resource());
     // Replace the resource field with the type and index of the native source.
@@ -570,7 +570,7 @@ void Serializer<
   sink_->PutInt(bytes_to_output, "length");
 
   // Serialize string header (except for map).
-  uint8_t* string_start = reinterpret_cast<uint8_t*>(string->address());
+  auto* string_start = reinterpret_cast<uint8_t*>(string->address());
   for (int i = HeapObject::kHeaderSize; i < SeqString::kHeaderSize; i++) {
     sink_->PutSection(string_start[i], "StringHeader");
   }

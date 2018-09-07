@@ -20,11 +20,11 @@ class SimpleStringResource : public Base {
       : data_(data),
         length_(length) {}
 
-  virtual ~SimpleStringResource() { delete[] data_; }
+  ~SimpleStringResource() override { delete[] data_; }
 
-  virtual const Char* data() const { return data_; }
+  const Char* data() const override { return data_; }
 
-  virtual size_t length() const { return length_; }
+  size_t length() const override { return length_; }
 
  private:
   Char* const data_;
@@ -94,16 +94,16 @@ void ExternalizeStringExtension::Externalize(
     return;
   }
   if (string->IsOneByteRepresentation() && !force_two_byte) {
-    uint8_t* data = new uint8_t[string->length()];
+    auto* data = new uint8_t[string->length()];
     String::WriteToFlat(*string, data, 0, string->length());
-    SimpleOneByteStringResource* resource = new SimpleOneByteStringResource(
+    auto* resource = new SimpleOneByteStringResource(
         reinterpret_cast<char*>(data), string->length());
     result = Utils::ToLocal(string)->MakeExternal(resource);
     if (!result) delete resource;
   } else {
     uc16* data = new uc16[string->length()];
     String::WriteToFlat(*string, data, 0, string->length());
-    SimpleTwoByteStringResource* resource = new SimpleTwoByteStringResource(
+    auto* resource = new SimpleTwoByteStringResource(
         data, string->length());
     result = Utils::ToLocal(string)->MakeExternal(resource);
     if (!result) delete resource;

@@ -258,7 +258,7 @@ MaybeHandle<JSObject> ConfigureInstance(Isolate* isolate, Handle<JSObject> obj,
       PropertyAttributes attributes = details.attributes();
       DCHECK_EQ(kData, details.kind());
 
-      v8::Intrinsic intrinsic =
+      auto intrinsic =
           static_cast<v8::Intrinsic>(Smi::ToInt(properties->get(i++)));
       auto prop_data = handle(GetIntrinsic(isolate, intrinsic), isolate);
 

@@ -402,7 +402,7 @@ class BytecodeGenerator::ControlScopeForIteration final
         loop_builder_(loop_builder) {
     generator->loop_depth_++;
   }
-  ~ControlScopeForIteration() { generator()->loop_depth_--; }
+  ~ControlScopeForIteration() override { generator()->loop_depth_--; }
 
  protected:
   bool Execute(Command command, Statement* statement,
@@ -969,7 +969,7 @@ void BytecodeGenerator::AllocateDeferredConstants(Isolate* isolate,
   for (std::pair<NativeFunctionLiteral*, size_t> literal :
        native_function_literals_) {
     NativeFunctionLiteral* expr = literal.first;
-    v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+    auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
 
     // Compute the function template for the native function.
     v8::Local<v8::FunctionTemplate> info =

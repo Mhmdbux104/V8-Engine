@@ -418,7 +418,7 @@ void V8Debugger::terminateExecutionCompletedCallback(v8::Isolate* isolate) {
       &V8Debugger::terminateExecutionCompletedCallback);
   isolate->RemoveMicrotasksCompletedCallback(
       &V8Debugger::terminateExecutionCompletedCallback);
-  V8InspectorImpl* inspector =
+  auto* inspector =
       static_cast<V8InspectorImpl*>(v8::debug::GetInspector(isolate));
   V8Debugger* debugger = inspector->debugger();
   debugger->m_isolate->CancelTerminateExecution();
@@ -558,7 +558,7 @@ size_t HeapLimitForDebugging(size_t initial_heap_limit) {
 
 size_t V8Debugger::nearHeapLimitCallback(void* data, size_t current_heap_limit,
                                          size_t initial_heap_limit) {
-  V8Debugger* thisPtr = static_cast<V8Debugger*>(data);
+  auto* thisPtr = static_cast<V8Debugger*>(data);
   thisPtr->m_originalHeapLimit = current_heap_limit;
   thisPtr->m_scheduledOOMBreak = true;
   v8::Local<v8::Context> context = thisPtr->m_isolate->GetEnteredContext();
@@ -977,7 +977,7 @@ void V8Debugger::asyncTaskStartedForStack(void* task) {
   //   <-- async stack requested here -->
   // - asyncTaskFinished
   m_currentTasks.push_back(task);
-  AsyncTaskToStackTrace::iterator stackIt = m_asyncTaskStacks.find(task);
+  auto stackIt = m_asyncTaskStacks.find(task);
   if (stackIt != m_asyncTaskStacks.end() && !stackIt->second.expired()) {
     std::shared_ptr<AsyncStackTrace> stack(stackIt->second);
     stack->setSuspendedTaskId(nullptr);

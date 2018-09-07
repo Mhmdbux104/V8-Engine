@@ -236,7 +236,7 @@ class WasmSectionIterator {
 
     if (section_code_ == kUnknownSectionCode && section_end_ > decoder_.pc()) {
       // skip to the end of the unknown section.
-      uint32_t remaining = static_cast<uint32_t>(section_end_ - decoder_.pc());
+      auto remaining = static_cast<uint32_t>(section_end_ - decoder_.pc());
       decoder_.consume_bytes(remaining, "section payload");
     }
   }
@@ -261,7 +261,7 @@ class ModuleDecoderImpl : public Decoder {
     }
   }
 
-  virtual void onFirstError() {
+  void onFirstError() override {
     pc_ = end_;  // On error, terminate section decoding loop.
   }
 
@@ -539,7 +539,7 @@ class ModuleDecoderImpl : public Decoder {
     module_->functions.reserve(total_function_count);
     module_->num_declared_functions = functions_count;
     for (uint32_t i = 0; i < functions_count; ++i) {
-      uint32_t func_index = static_cast<uint32_t>(module_->functions.size());
+      auto func_index = static_cast<uint32_t>(module_->functions.size());
       module_->functions.push_back({nullptr,     // sig
                                     func_index,  // func_index
                                     0,           // sig_index
@@ -587,7 +587,7 @@ class ModuleDecoderImpl : public Decoder {
 
   void DecodeGlobalSection() {
     uint32_t globals_count = consume_count("globals count", kV8MaxWasmGlobals);
-    uint32_t imported_globals = static_cast<uint32_t>(module_->globals.size());
+    auto imported_globals = static_cast<uint32_t>(module_->globals.size());
     module_->globals.reserve(imported_globals + globals_count);
     for (uint32_t i = 0; ok() && i < globals_count; ++i) {
       TRACE("DecodeGlobal[%d] module+%d\n", i, static_cast<int>(pc_ - start_));
@@ -1284,7 +1284,7 @@ class ModuleDecoderImpl : public Decoder {
   // Reads a single 8-bit integer, interpreting it as a local type.
   ValueType consume_value_type() {
     byte val = consume_u8("value type");
-    ValueTypeCode t = static_cast<ValueTypeCode>(val);
+    auto t = static_cast<ValueTypeCode>(val);
     switch (t) {
       case kLocalI32:
         return kWasmI32;
@@ -1318,7 +1318,7 @@ class ModuleDecoderImpl : public Decoder {
   // Reads a single 8-bit integer, interpreting it as a reference type.
   ValueType consume_reference_type() {
     byte val = consume_u8("reference type");
-    ValueTypeCode t = static_cast<ValueTypeCode>(val);
+    auto t = static_cast<ValueTypeCode>(val);
     switch (t) {
       case kLocalAnyFunc:
         return kWasmAnyFunc;
@@ -1376,7 +1376,7 @@ class ModuleDecoderImpl : public Decoder {
     if (failed()) return nullptr;
 
     // FunctionSig stores the return types first.
-    ValueType* buffer = zone->NewArray<ValueType>(param_count + return_count);
+    auto* buffer = zone->NewArray<ValueType>(param_count + return_count);
     uint32_t b = 0;
     for (uint32_t i = 0; i < return_count; ++i) buffer[b++] = returns[i];
     for (uint32_t i = 0; i < param_count; ++i) buffer[b++] = params[i];

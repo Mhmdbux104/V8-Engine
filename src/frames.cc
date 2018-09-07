@@ -157,7 +157,7 @@ void StackTraceFrameIterator::Advance() {
 
 bool StackTraceFrameIterator::IsValidFrame(StackFrame* frame) const {
   if (frame->is_java_script()) {
-    JavaScriptFrame* jsFrame = static_cast<JavaScriptFrame*>(frame);
+    auto* jsFrame = static_cast<JavaScriptFrame*>(frame);
     if (!jsFrame->function()->IsJSFunction()) return false;
     return jsFrame->function()->shared()->IsSubjectToDebugging();
   }
@@ -404,7 +404,7 @@ void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
                            Address* constant_pool_address, Code* holder) {
   Address pc = *pc_address;
   DCHECK(holder->GetHeap()->GcSafeCodeContains(holder, pc));
-  unsigned pc_offset = static_cast<unsigned>(pc - holder->InstructionStart());
+  auto pc_offset = static_cast<unsigned>(pc - holder->InstructionStart());
   Object* code = holder;
   v->VisitRootPointer(Root::kTop, nullptr, &code);
   if (code == holder) return;
@@ -645,9 +645,9 @@ StackFrame::Type ExitFrame::ComputeFrameType(Address fp) {
     return EXIT;
   }
 
-  intptr_t marker_int = bit_cast<intptr_t>(marker);
+  auto marker_int = bit_cast<intptr_t>(marker);
 
-  StackFrame::Type frame_type = static_cast<StackFrame::Type>(marker_int >> 1);
+  auto frame_type = static_cast<StackFrame::Type>(marker_int >> 1);
   if (frame_type == EXIT || frame_type == BUILTIN_EXIT) {
     return frame_type;
   }
@@ -1142,7 +1142,7 @@ void JavaScriptFrame::PrintTop(Isolate* isolate, FILE* file, bool print_args,
       JSFunction* function = frame->function();
       int code_offset = 0;
       if (frame->is_interpreted()) {
-        InterpretedFrame* iframe = reinterpret_cast<InterpretedFrame*>(frame);
+        auto* iframe = reinterpret_cast<InterpretedFrame*>(frame);
         code_offset = iframe->GetBytecodeOffset();
       } else {
         Code* code = frame->unchecked_code();
@@ -1200,7 +1200,7 @@ void JavaScriptFrame::CollectTopFrameForICStats(Isolate* isolate) {
       JSFunction* function = frame->function();
       int code_offset = 0;
       if (frame->is_interpreted()) {
-        InterpretedFrame* iframe = reinterpret_cast<InterpretedFrame*>(frame);
+        auto* iframe = reinterpret_cast<InterpretedFrame*>(frame);
         code_offset = iframe->GetBytecodeOffset();
       } else {
         Code* code = frame->unchecked_code();
@@ -1605,7 +1605,7 @@ void OptimizedFrame::GetFunctions(
 
   TranslationIterator it(data->TranslationByteArray(),
                          data->TranslationIndex(deopt_index)->value());
-  Translation::Opcode opcode = static_cast<Translation::Opcode>(it.Next());
+  auto opcode = static_cast<Translation::Opcode>(it.Next());
   DCHECK_EQ(Translation::BEGIN, opcode);
   it.Next();  // Skip frame count.
   int jsframe_count = it.Next();
@@ -1984,7 +1984,7 @@ void JavaScriptFrame::Print(StringStream* accumulator,
     accumulator->PrintName(script->name());
 
     if (is_interpreted()) {
-      const InterpretedFrame* iframe =
+      const auto* iframe =
           reinterpret_cast<const InterpretedFrame*>(this);
       BytecodeArray* bytecodes = iframe->GetBytecodeArray();
       int offset = iframe->GetBytecodeOffset();

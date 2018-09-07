@@ -42,7 +42,7 @@ void SimpleStringBuilder::AddPadding(char c, int count) {
 
 
 void SimpleStringBuilder::AddDecimalInteger(int32_t value) {
-  uint32_t number = static_cast<uint32_t>(value);
+  auto number = static_cast<uint32_t>(value);
   if (value < 0) {
     AddCharacter('-');
     number = static_cast<uint32_t>(-value);

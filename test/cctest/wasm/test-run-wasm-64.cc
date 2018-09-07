@@ -127,7 +127,7 @@ WASM_EXEC_TEST(I64ShlUseOnlyLowWord) {
                WASM_I64_SHL(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1))));
   FOR_INT64_INPUTS(i) {
     FOR_INT64_INPUTS(j) {
-      int32_t expected = static_cast<int32_t>((*i) << (*j & 0x3F));
+      auto expected = static_cast<int32_t>((*i) << (*j & 0x3F));
       CHECK_EQ(expected, r.Call(*i, *j));
     }
   }
@@ -139,7 +139,7 @@ WASM_EXEC_TEST(I64ShrUseOnlyLowWord) {
                WASM_I64_SHR(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1))));
   FOR_UINT64_INPUTS(i) {
     FOR_UINT64_INPUTS(j) {
-      int32_t expected = static_cast<int32_t>((*i) >> (*j & 0x3F));
+      auto expected = static_cast<int32_t>((*i) >> (*j & 0x3F));
       CHECK_EQ(expected, r.Call(*i, *j));
     }
   }
@@ -151,7 +151,7 @@ WASM_EXEC_TEST(I64SarUseOnlyLowWord) {
                WASM_I64_SAR(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1))));
   FOR_INT64_INPUTS(i) {
     FOR_INT64_INPUTS(j) {
-      int32_t expected = static_cast<int32_t>((*i) >> (*j & 0x3F));
+      auto expected = static_cast<int32_t>((*i) >> (*j & 0x3F));
       CHECK_EQ(expected, r.Call(*i, *j));
     }
   }
@@ -1171,7 +1171,7 @@ WASM_EXEC_TEST(Call_Int64Sub) {
       int64_t b = static_cast<int64_t>(*j) << 32 |
                   (static_cast<int64_t>(*i) | 0xFFFFFFFF);
 
-      int64_t expected = static_cast<int64_t>(static_cast<uint64_t>(a) -
+      auto expected = static_cast<int64_t>(static_cast<uint64_t>(a) -
                                               static_cast<uint64_t>(b));
       CHECK_EQ(expected, r.Call(a, b));
     }
@@ -1223,7 +1223,7 @@ WASM_EXEC_TEST(LoadStoreI64_sx) {
 
 WASM_EXEC_TEST(I64ReinterpretF64) {
   WasmRunner<int64_t> r(execution_mode);
-  int64_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<int64_t>(kWasmPageSize / sizeof(int64_t));
 
   BUILD(r, WASM_I64_REINTERPRET_F64(
@@ -1247,7 +1247,7 @@ WASM_EXEC_TEST(SignallingNanSurvivesI64ReinterpretF64) {
 
 WASM_EXEC_TEST(F64ReinterpretI64) {
   WasmRunner<int64_t, int64_t> r(execution_mode);
-  int64_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<int64_t>(kWasmPageSize / sizeof(int64_t));
 
   BUILD(r, WASM_STORE_MEM(MachineType::Float64(), WASM_ZERO,
@@ -1263,7 +1263,7 @@ WASM_EXEC_TEST(F64ReinterpretI64) {
 
 WASM_EXEC_TEST(LoadMemI64) {
   WasmRunner<int64_t> r(execution_mode);
-  int64_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<int64_t>(kWasmPageSize / sizeof(int64_t));
   r.builder().RandomizeMemory(1111);
 
@@ -1282,7 +1282,7 @@ WASM_EXEC_TEST(LoadMemI64) {
 WASM_EXEC_TEST(LoadMemI64_alignment) {
   for (byte alignment = 0; alignment <= 3; alignment++) {
     WasmRunner<int64_t> r(execution_mode);
-    int64_t* memory =
+    auto* memory =
         r.builder().AddMemoryElems<int64_t>(kWasmPageSize / sizeof(int64_t));
     r.builder().RandomizeMemory(1111);
 
@@ -1303,7 +1303,7 @@ WASM_EXEC_TEST(LoadMemI64_alignment) {
 WASM_EXEC_TEST(MemI64_Sum) {
   const int kNumElems = 20;
   WasmRunner<uint64_t, int32_t> r(execution_mode);
-  uint64_t* memory =
+  auto* memory =
       r.builder().AddMemoryElems<uint64_t>(kWasmPageSize / sizeof(uint64_t));
   const byte kSum = r.AllocateLocal(kWasmI64);
 
@@ -1335,7 +1335,7 @@ WASM_EXEC_TEST(StoreMemI64_alignment) {
 
   for (byte i = 0; i <= 3; i++) {
     WasmRunner<int64_t, int64_t> r(execution_mode);
-    int64_t* memory =
+    auto* memory =
         r.builder().AddMemoryElems<int64_t>(kWasmPageSize / sizeof(int64_t));
     BUILD(r, WASM_STORE_MEM_ALIGNMENT(MachineType::Int64(), WASM_ZERO, i,
                                       WASM_GET_LOCAL(0)),
@@ -1350,7 +1350,7 @@ WASM_EXEC_TEST(StoreMemI64_alignment) {
 
 WASM_EXEC_TEST(I64Global) {
   WasmRunner<int32_t, int32_t> r(execution_mode);
-  int64_t* global = r.builder().AddGlobal<int64_t>();
+  auto* global = r.builder().AddGlobal<int64_t>();
   // global = global + p0
   BUILD(r, WASM_SET_GLOBAL(
                0, WASM_I64_AND(WASM_GET_GLOBAL(0),
@@ -1437,7 +1437,7 @@ WASM_EXEC_TEST(Store_i64_narrowed) {
     constexpr int kBytes = 24;
     uint8_t expected_memory[kBytes] = {0};
     WasmRunner<int32_t, int32_t, int64_t> r(execution_mode);
-    uint8_t* memory = r.builder().AddMemoryElems<uint8_t>(kWasmPageSize);
+    auto* memory = r.builder().AddMemoryElems<uint8_t>(kWasmPageSize);
     constexpr uint64_t kPattern = 0x0123456789abcdef;
 
     BUILD(r, WASM_GET_LOCAL(0),                 // index

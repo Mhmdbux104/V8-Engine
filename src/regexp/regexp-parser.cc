@@ -273,7 +273,7 @@ RegExpTree* RegExpParser::ParseDisjunction() {
       }
       case '.': {
         Advance();
-        ZoneList<CharacterRange>* ranges =
+        auto* ranges =
             new (zone()) ZoneList<CharacterRange>(2, zone());
 
         if (builder->dotall()) {
@@ -328,7 +328,7 @@ RegExpTree* RegExpParser::ParseDisjunction() {
           case 'W': {
             uc32 c = Next();
             Advance(2);
-            ZoneList<CharacterRange>* ranges =
+            auto* ranges =
                 new (zone()) ZoneList<CharacterRange>(2, zone());
             CharacterRange::AddClassEscape(
                 c, ranges, unicode() && builder->ignore_case(), zone());
@@ -342,7 +342,7 @@ RegExpTree* RegExpParser::ParseDisjunction() {
             uc32 p = Next();
             Advance(2);
             if (unicode()) {
-              ZoneList<CharacterRange>* ranges =
+              auto* ranges =
                   new (zone()) ZoneList<CharacterRange>(2, zone());
               if (!ParsePropertyClass(ranges, p == 'P')) {
                 return ReportError(CStrVector("Invalid property name"));
@@ -820,7 +820,7 @@ static void push_code_unit(ZoneVector<uc16>* v, uint32_t code_unit) {
 }
 
 const ZoneVector<uc16>* RegExpParser::ParseCaptureGroupName() {
-  ZoneVector<uc16>* name =
+  auto* name =
       new (zone()->New(sizeof(ZoneVector<uc16>))) ZoneVector<uc16>(zone());
 
   bool at_start = true;
@@ -1622,7 +1622,7 @@ RegExpTree* RegExpParser::ParseCharacterClass(const RegExpBuilder* builder) {
     is_negated = true;
     Advance();
   }
-  ZoneList<CharacterRange>* ranges =
+  auto* ranges =
       new (zone()) ZoneList<CharacterRange>(2, zone());
   bool add_unicode_case_equivalents = unicode() && builder->ignore_case();
   while (has_more() && current() != ']') {
@@ -1784,7 +1784,7 @@ void RegExpBuilder::FlushText() {
   } else if (num_text == 1) {
     terms_.Add(text_.last(), zone());
   } else {
-    RegExpText* text = new (zone()) RegExpText(zone());
+    auto* text = new (zone()) RegExpText(zone());
     for (int i = 0; i < num_text; i++) text_.Get(i)->AppendToText(text, zone());
     terms_.Add(text, zone());
   }

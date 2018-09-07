@@ -85,7 +85,7 @@ DefaultPlatform::DefaultPlatform(
       page_allocator_(new v8::base::PageAllocator()),
       time_function_for_testing_(nullptr) {
   if (!tracing_controller_) {
-    tracing::TracingController* controller = new tracing::TracingController();
+    auto* controller = new tracing::TracingController();
     controller->Initialize(nullptr);
     tracing_controller_.reset(controller);
   }

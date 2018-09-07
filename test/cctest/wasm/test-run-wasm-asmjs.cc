@@ -114,7 +114,7 @@ WASM_EXEC_TEST(I32AsmjsUConvertF64) {
 WASM_EXEC_TEST(LoadMemI32_oob_asm) {
   WasmRunner<int32_t, uint32_t> r(execution_mode);
   r.builder().ChangeOriginToAsmjs();
-  int32_t* memory = r.builder().AddMemoryElems<int32_t>(8);
+  auto* memory = r.builder().AddMemoryElems<int32_t>(8);
   r.builder().RandomizeMemory(1112);
 
   BUILD(r, WASM_UNOP(kExprI32AsmjsLoadMem, WASM_GET_LOCAL(0)));
@@ -134,7 +134,7 @@ WASM_EXEC_TEST(LoadMemI32_oob_asm) {
 WASM_EXEC_TEST(LoadMemF32_oob_asm) {
   WasmRunner<float, uint32_t> r(execution_mode);
   r.builder().ChangeOriginToAsmjs();
-  float* memory = r.builder().AddMemoryElems<float>(8);
+  auto* memory = r.builder().AddMemoryElems<float>(8);
   r.builder().RandomizeMemory(1112);
 
   BUILD(r, WASM_UNOP(kExprF32AsmjsLoadMem, WASM_GET_LOCAL(0)));
@@ -154,7 +154,7 @@ WASM_EXEC_TEST(LoadMemF32_oob_asm) {
 WASM_EXEC_TEST(LoadMemF64_oob_asm) {
   WasmRunner<double, uint32_t> r(execution_mode);
   r.builder().ChangeOriginToAsmjs();
-  double* memory = r.builder().AddMemoryElems<double>(8);
+  auto* memory = r.builder().AddMemoryElems<double>(8);
   r.builder().RandomizeMemory(1112);
 
   BUILD(r, WASM_UNOP(kExprF64AsmjsLoadMem, WASM_GET_LOCAL(0)));
@@ -176,7 +176,7 @@ WASM_EXEC_TEST(LoadMemF64_oob_asm) {
 WASM_EXEC_TEST(StoreMemI32_oob_asm) {
   WasmRunner<int32_t, uint32_t, uint32_t> r(execution_mode);
   r.builder().ChangeOriginToAsmjs();
-  int32_t* memory = r.builder().AddMemoryElems<int32_t>(8);
+  auto* memory = r.builder().AddMemoryElems<int32_t>(8);
   r.builder().RandomizeMemory(1112);
 
   BUILD(r, WASM_BINOP(kExprI32AsmjsStoreMem, WASM_GET_LOCAL(0),

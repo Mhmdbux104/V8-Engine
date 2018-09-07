@@ -100,7 +100,7 @@ RUNTIME_FUNCTION(Runtime_BigIntBinaryOp) {
   CONVERT_ARG_HANDLE_CHECKED(Object, left_obj, 0);
   CONVERT_ARG_HANDLE_CHECKED(Object, right_obj, 1);
   CONVERT_SMI_ARG_CHECKED(opcode, 2);
-  Operation op = static_cast<Operation>(opcode);
+  auto op = static_cast<Operation>(opcode);
 
   if (!left_obj->IsBigInt() || !right_obj->IsBigInt()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -157,7 +157,7 @@ RUNTIME_FUNCTION(Runtime_BigIntUnaryOp) {
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_HANDLE_CHECKED(BigInt, x, 0);
   CONVERT_SMI_ARG_CHECKED(opcode, 1);
-  Operation op = static_cast<Operation>(opcode);
+  auto op = static_cast<Operation>(opcode);
 
   MaybeHandle<BigInt> result;
   switch (op) {

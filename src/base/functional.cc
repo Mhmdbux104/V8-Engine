@@ -80,7 +80,7 @@ size_t hash_combine(size_t seed, size_t value) {
   seed = bits::RotateRight32(seed, 13);
   seed = seed * 5 + 0xE6546B64;
 #else
-  const uint64_t m = uint64_t{0xC6A4A7935BD1E995};
+  const auto m = uint64_t{0xC6A4A7935BD1E995};
   const uint32_t r = 47;
 
   value *= m;

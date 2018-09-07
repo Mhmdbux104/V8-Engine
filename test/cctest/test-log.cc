@@ -83,11 +83,11 @@ static const char* FindLogLine(const char* start, const char* end,
   // Loop through the input until we find /{prefix}[^\n]+{suffix}/.
   while (start < end) {
     const char* prefixResult = strstr(start, prefix);
-    if (!prefixResult) return NULL;
+    if (!prefixResult) return nullptr;
     if (suffix == nullptr) return prefixResult;
     const char* suffixResult =
         StrNStr(prefixResult, suffix, (end - prefixResult));
-    if (!suffixResult) return NULL;
+    if (!suffixResult) return nullptr;
     // Check that there are no newlines in between the {prefix} and the {suffix}
     // results.
     const char* newlineResult =
@@ -96,7 +96,7 @@ static const char* FindLogLine(const char* start, const char* end,
     if (newlineResult > suffixResult) return prefixResult;
     start = prefixResult + prefixLength;
   }
-  return NULL;
+  return nullptr;
 }
 
 class ScopedLoggerInitializer {
@@ -504,9 +504,9 @@ class SimpleExternalString : public v8::String::ExternalStringResource {
     for (int i = 0; i < utf_source_.length(); ++i)
       utf_source_[i] = source[i];
   }
-  virtual ~SimpleExternalString() {}
-  virtual size_t length() const { return utf_source_.length(); }
-  virtual const uint16_t* data() const { return utf_source_.start(); }
+  ~SimpleExternalString() override = default;
+  size_t length() const override { return utf_source_.length(); }
+  const uint16_t* data() const override { return utf_source_.start(); }
  private:
   i::ScopedVector<uint16_t> utf_source_;
 };
@@ -575,7 +575,7 @@ TEST(LogCallbacks) {
 
     logger.StopLogging();
 
-    Address ObjMethod1_entry = reinterpret_cast<Address>(ObjMethod1);
+    auto ObjMethod1_entry = reinterpret_cast<Address>(ObjMethod1);
 #if USES_FUNCTION_DESCRIPTORS
     ObjMethod1_entry = *FUNCTION_ENTRYPOINT_ADDRESS(ObjMethod1_entry);
 #endif
@@ -620,7 +620,7 @@ TEST(LogAccessorCallbacks) {
 
     logger.StopLogging();
 
-    Address Prop1Getter_entry = reinterpret_cast<Address>(Prop1Getter);
+    auto Prop1Getter_entry = reinterpret_cast<Address>(Prop1Getter);
 #if USES_FUNCTION_DESCRIPTORS
     Prop1Getter_entry = *FUNCTION_ENTRYPOINT_ADDRESS(Prop1Getter_entry);
 #endif
@@ -630,7 +630,7 @@ TEST(LogAccessorCallbacks) {
     CHECK(logger.FindLine("code-creation,Callback,-2,",
                           prop1_getter_record.start()));
 
-    Address Prop1Setter_entry = reinterpret_cast<Address>(Prop1Setter);
+    auto Prop1Setter_entry = reinterpret_cast<Address>(Prop1Setter);
 #if USES_FUNCTION_DESCRIPTORS
     Prop1Setter_entry = *FUNCTION_ENTRYPOINT_ADDRESS(Prop1Setter_entry);
 #endif
@@ -640,7 +640,7 @@ TEST(LogAccessorCallbacks) {
     CHECK(logger.FindLine("code-creation,Callback,-2,",
                           prop1_setter_record.start()));
 
-    Address Prop2Getter_entry = reinterpret_cast<Address>(Prop2Getter);
+    auto Prop2Getter_entry = reinterpret_cast<Address>(Prop2Getter);
 #if USES_FUNCTION_DESCRIPTORS
     Prop2Getter_entry = *FUNCTION_ENTRYPOINT_ADDRESS(Prop2Getter_entry);
 #endif
@@ -1009,7 +1009,7 @@ TEST(LogMaps) {
          obj = iterator.next()) {
       i++;
       if (!obj->IsMap()) continue;
-      uintptr_t address = reinterpret_cast<uintptr_t>(obj);
+      auto address = reinterpret_cast<uintptr_t>(obj);
       if (map_addresses.find(address) != map_addresses.end()) continue;
       logger.PrintLog(200);
       i::Map::cast(obj)->Print();

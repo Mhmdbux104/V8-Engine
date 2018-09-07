@@ -72,7 +72,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   v8::Context::Scope context_scope(support->GetContext());
   v8::TryCatch try_catch(isolate);
 
-  v8::internal::Isolate* i_isolate =
+  auto* i_isolate =
       reinterpret_cast<v8::internal::Isolate*>(isolate);
   v8::internal::Factory* factory = i_isolate->factory();
 

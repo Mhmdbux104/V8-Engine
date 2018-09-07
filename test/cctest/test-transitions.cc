@@ -204,7 +204,7 @@ TEST(TransitionArray_SameFieldNamesDifferentAttributesSimple) {
 
   // Add transitions for same field name but different attributes.
   for (int i = 0; i < ATTRS_COUNT; i++) {
-    PropertyAttributes attributes = static_cast<PropertyAttributes>(i);
+    auto attributes = static_cast<PropertyAttributes>(i);
 
     Handle<Map> map =
         Map::CopyWithField(isolate, map0, name, FieldType::Any(isolate),
@@ -219,7 +219,7 @@ TEST(TransitionArray_SameFieldNamesDifferentAttributesSimple) {
   // Ensure that transitions for |name| field are valid.
   TransitionsAccessor transitions(isolate, map0);
   for (int i = 0; i < ATTRS_COUNT; i++) {
-    PropertyAttributes attributes = static_cast<PropertyAttributes>(i);
+    auto attributes = static_cast<PropertyAttributes>(i);
     CHECK_EQ(*attr_maps[i],
              transitions.SearchTransition(*name, kData, attributes));
     // All transitions use the same key, so this check doesn't need to
@@ -268,7 +268,7 @@ TEST(TransitionArray_SameFieldNamesDifferentAttributes) {
 
   // Add transitions for same field name but different attributes.
   for (int i = 0; i < ATTRS_COUNT; i++) {
-    PropertyAttributes attributes = static_cast<PropertyAttributes>(i);
+    auto attributes = static_cast<PropertyAttributes>(i);
 
     Handle<Map> map =
         Map::CopyWithField(isolate, map0, name,
@@ -284,7 +284,7 @@ TEST(TransitionArray_SameFieldNamesDifferentAttributes) {
   // Ensure that transitions for |name| field are valid.
   TransitionsAccessor transitions(isolate, map0);
   for (int i = 0; i < ATTRS_COUNT; i++) {
-    PropertyAttributes attr = static_cast<PropertyAttributes>(i);
+    auto attr = static_cast<PropertyAttributes>(i);
     CHECK_EQ(*attr_maps[i], transitions.SearchTransition(*name, kData, attr));
   }
 

@@ -196,7 +196,7 @@ void GcAndSweep(Heap* heap, AllocationSpace space) {
 void ForceEvacuationCandidate(Page* page) {
   CHECK(FLAG_manual_evacuation_candidates_selection);
   page->SetFlag(MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
-  PagedSpace* space = static_cast<PagedSpace*>(page->owner());
+  auto* space = static_cast<PagedSpace*>(page->owner());
   Address top = space->top();
   Address limit = space->limit();
   if (top < limit && Page::FromAllocationAreaAddress(top) == page) {

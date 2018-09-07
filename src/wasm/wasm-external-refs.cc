@@ -52,13 +52,13 @@ void f64_nearest_int_wrapper(Address data) {
 }
 
 void int64_to_float32_wrapper(Address data) {
-  int64_t input = ReadUnalignedValue<int64_t>(data);
+  auto input = ReadUnalignedValue<int64_t>(data);
   WriteUnalignedValue<float>(data, static_cast<float>(input));
 }
 
 void uint64_to_float32_wrapper(Address data) {
-  uint64_t input = ReadUnalignedValue<uint64_t>(data);
-  float result = static_cast<float>(input);
+  auto input = ReadUnalignedValue<uint64_t>(data);
+  auto result = static_cast<float>(input);
 
 #if V8_CC_MSVC
   // With MSVC we use static_cast<float>(uint32_t) instead of
@@ -92,13 +92,13 @@ void uint64_to_float32_wrapper(Address data) {
 }
 
 void int64_to_float64_wrapper(Address data) {
-  int64_t input = ReadUnalignedValue<int64_t>(data);
+  auto input = ReadUnalignedValue<int64_t>(data);
   WriteUnalignedValue<double>(data, static_cast<double>(input));
 }
 
 void uint64_to_float64_wrapper(Address data) {
-  uint64_t input = ReadUnalignedValue<uint64_t>(data);
-  double result = static_cast<double>(input);
+  auto input = ReadUnalignedValue<uint64_t>(data);
+  auto result = static_cast<double>(input);
 
 #if V8_CC_MSVC
   // With MSVC we use static_cast<double>(uint32_t) instead of
@@ -122,7 +122,7 @@ int32_t float32_to_int64_wrapper(Address data) {
   // We use "<" here to check the upper bound because of rounding problems: With
   // "<=" some inputs would be considered within int64 range which are actually
   // not within int64 range.
-  float input = ReadUnalignedValue<float>(data);
+  auto input = ReadUnalignedValue<float>(data);
   if (input >= static_cast<float>(std::numeric_limits<int64_t>::min()) &&
       input < static_cast<float>(std::numeric_limits<int64_t>::max())) {
     WriteUnalignedValue<int64_t>(data, static_cast<int64_t>(input));
@@ -132,7 +132,7 @@ int32_t float32_to_int64_wrapper(Address data) {
 }
 
 int32_t float32_to_uint64_wrapper(Address data) {
-  float input = ReadUnalignedValue<float>(data);
+  auto input = ReadUnalignedValue<float>(data);
   // We use "<" here to check the upper bound because of rounding problems: With
   // "<=" some inputs would be considered within uint64 range which are actually
   // not within uint64 range.
@@ -148,7 +148,7 @@ int32_t float64_to_int64_wrapper(Address data) {
   // We use "<" here to check the upper bound because of rounding problems: With
   // "<=" some inputs would be considered within int64 range which are actually
   // not within int64 range.
-  double input = ReadUnalignedValue<double>(data);
+  auto input = ReadUnalignedValue<double>(data);
   if (input >= static_cast<double>(std::numeric_limits<int64_t>::min()) &&
       input < static_cast<double>(std::numeric_limits<int64_t>::max())) {
     WriteUnalignedValue<int64_t>(data, static_cast<int64_t>(input));
@@ -161,7 +161,7 @@ int32_t float64_to_uint64_wrapper(Address data) {
   // We use "<" here to check the upper bound because of rounding problems: With
   // "<=" some inputs would be considered within uint64 range which are actually
   // not within uint64 range.
-  double input = ReadUnalignedValue<double>(data);
+  auto input = ReadUnalignedValue<double>(data);
   if (input > -1.0 &&
       input < static_cast<double>(std::numeric_limits<uint64_t>::max())) {
     WriteUnalignedValue<uint64_t>(data, static_cast<uint64_t>(input));
@@ -171,8 +171,8 @@ int32_t float64_to_uint64_wrapper(Address data) {
 }
 
 int32_t int64_div_wrapper(Address data) {
-  int64_t dividend = ReadUnalignedValue<int64_t>(data);
-  int64_t divisor = ReadUnalignedValue<int64_t>(data + sizeof(dividend));
+  auto dividend = ReadUnalignedValue<int64_t>(data);
+  auto divisor = ReadUnalignedValue<int64_t>(data + sizeof(dividend));
   if (divisor == 0) {
     return 0;
   }
@@ -184,8 +184,8 @@ int32_t int64_div_wrapper(Address data) {
 }
 
 int32_t int64_mod_wrapper(Address data) {
-  int64_t dividend = ReadUnalignedValue<int64_t>(data);
-  int64_t divisor = ReadUnalignedValue<int64_t>(data + sizeof(dividend));
+  auto dividend = ReadUnalignedValue<int64_t>(data);
+  auto divisor = ReadUnalignedValue<int64_t>(data + sizeof(dividend));
   if (divisor == 0) {
     return 0;
   }
@@ -194,8 +194,8 @@ int32_t int64_mod_wrapper(Address data) {
 }
 
 int32_t uint64_div_wrapper(Address data) {
-  uint64_t dividend = ReadUnalignedValue<uint64_t>(data);
-  uint64_t divisor = ReadUnalignedValue<uint64_t>(data + sizeof(dividend));
+  auto dividend = ReadUnalignedValue<uint64_t>(data);
+  auto divisor = ReadUnalignedValue<uint64_t>(data + sizeof(dividend));
   if (divisor == 0) {
     return 0;
   }
@@ -204,8 +204,8 @@ int32_t uint64_div_wrapper(Address data) {
 }
 
 int32_t uint64_mod_wrapper(Address data) {
-  uint64_t dividend = ReadUnalignedValue<uint64_t>(data);
-  uint64_t divisor = ReadUnalignedValue<uint64_t>(data + sizeof(dividend));
+  auto dividend = ReadUnalignedValue<uint64_t>(data);
+  auto divisor = ReadUnalignedValue<uint64_t>(data + sizeof(dividend));
   if (divisor == 0) {
     return 0;
   }
@@ -230,20 +230,20 @@ uint32_t word64_popcnt_wrapper(Address data) {
 }
 
 uint32_t word32_rol_wrapper(Address data) {
-  uint32_t input = ReadUnalignedValue<uint32_t>(data);
+  auto input = ReadUnalignedValue<uint32_t>(data);
   uint32_t shift = ReadUnalignedValue<uint32_t>(data + sizeof(input)) & 31;
   return (input << shift) | (input >> (32 - shift));
 }
 
 uint32_t word32_ror_wrapper(Address data) {
-  uint32_t input = ReadUnalignedValue<uint32_t>(data);
+  auto input = ReadUnalignedValue<uint32_t>(data);
   uint32_t shift = ReadUnalignedValue<uint32_t>(data + sizeof(input)) & 31;
   return (input >> shift) | (input << (32 - shift));
 }
 
 void float64_pow_wrapper(Address data) {
-  double x = ReadUnalignedValue<double>(data);
-  double y = ReadUnalignedValue<double>(data + sizeof(x));
+  auto x = ReadUnalignedValue<double>(data);
+  auto y = ReadUnalignedValue<double>(data + sizeof(x));
   WriteUnalignedValue<double>(data, Pow(x, y));
 }
 

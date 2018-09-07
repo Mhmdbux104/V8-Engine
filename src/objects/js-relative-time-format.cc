@@ -144,7 +144,7 @@ JSRelativeTimeFormat::InitializeRelativeTimeFormat(
   // Change UDISPCTX_CAPITALIZATION_NONE to other values if
   // ECMA402 later include option to change capitalization.
   // Ref: https://github.com/tc39/proposal-intl-relative-time/issues/11
-  icu::RelativeDateTimeFormatter* icu_formatter =
+  auto* icu_formatter =
       new icu::RelativeDateTimeFormatter(icu_locale, number_format,
                                          getIcuStyle(style_enum),
                                          UDISPCTX_CAPITALIZATION_NONE, status);

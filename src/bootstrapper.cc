@@ -82,7 +82,7 @@ Bootstrapper::Bootstrapper(Isolate* isolate)
       extensions_cache_(Script::TYPE_EXTENSION) {}
 
 Handle<String> Bootstrapper::GetNativeSource(NativeType type, int index) {
-  NativesExternalStringResource* resource =
+  auto* resource =
       new NativesExternalStringResource(type, index);
   Handle<ExternalOneByteString> source_code =
       isolate_->factory()->NewNativeSourceString(resource);
@@ -153,7 +153,7 @@ class Genesis BASE_EMBEDDED {
           GlobalContextType context_type);
   Genesis(Isolate* isolate, MaybeHandle<JSGlobalProxy> maybe_global_proxy,
           v8::Local<v8::ObjectTemplate> global_proxy_template);
-  ~Genesis() { }
+  ~Genesis() = default;
 
   Isolate* isolate() const { return isolate_; }
   Factory* factory() const { return isolate_->factory(); }
@@ -1137,7 +1137,7 @@ void ReplaceAccessors(Isolate* isolate, Handle<Map> map, Handle<String> name,
 }  // namespace
 
 void Genesis::AddRestrictedFunctionProperties(Handle<JSFunction> empty) {
-  PropertyAttributes rw_attribs = static_cast<PropertyAttributes>(DONT_ENUM);
+  auto rw_attribs = static_cast<PropertyAttributes>(DONT_ENUM);
   Handle<JSFunction> thrower = GetThrowTypeErrorIntrinsic();
   Handle<AccessorPair> accessors = factory()->NewAccessorPair();
   accessors->set_getter(*thrower);
@@ -1680,7 +1680,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     DCHECK(initial_map->elements_kind() == GetInitialFastElementsKind());
     Map::EnsureDescriptorSlack(isolate_, initial_map, 1);
 
-    PropertyAttributes attribs = static_cast<PropertyAttributes>(
+    auto attribs = static_cast<PropertyAttributes>(
         DONT_ENUM | DONT_DELETE);
 
     STATIC_ASSERT(JSArray::kLengthDescriptorIndex == 0);
@@ -1962,7 +1962,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     string_map->set_elements_kind(FAST_STRING_WRAPPER_ELEMENTS);
     Map::EnsureDescriptorSlack(isolate_, string_map, 1);
 
-    PropertyAttributes attribs = static_cast<PropertyAttributes>(
+    auto attribs = static_cast<PropertyAttributes>(
         DONT_ENUM | DONT_DELETE | READ_ONLY);
 
     {  // Add length.
@@ -2622,7 +2622,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Map::EnsureDescriptorSlack(isolate_, initial_map, 1);
 
     // ECMA-262, section 15.10.7.5.
-    PropertyAttributes writable =
+    auto writable =
         static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE);
     Descriptor d = Descriptor::DataField(isolate(), factory->lastIndex_string(),
                                          JSRegExp::kLastIndexFieldIndex,
@@ -3336,7 +3336,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     native_context()->set_js_module_namespace_map(*map);
 
     {  // Install @@toStringTag.
-      PropertyAttributes attribs =
+      auto attribs =
           static_cast<PropertyAttributes>(DONT_DELETE | DONT_ENUM | READ_ONLY);
       Descriptor d =
           Descriptor::DataField(isolate(), factory->to_string_tag_symbol(),
@@ -3525,7 +3525,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     map->set_is_callable(true);
     Map::SetPrototype(isolate(), map, empty_function);
 
-    PropertyAttributes roc_attribs =
+    auto roc_attribs =
         static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY);
     Map::EnsureDescriptorSlack(isolate_, map, 2);
 
@@ -3597,7 +3597,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   }
 
   {  // --- strict mode arguments map
-    const PropertyAttributes attributes =
+    const auto attributes =
       static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
 
     // Create the ThrowTypeError function.
@@ -4196,7 +4196,7 @@ void Bootstrapper::ExportFromRuntime(Isolate* isolate,
           {"isToplevel", Builtins::kCallSitePrototypeIsToplevel},
           {"toString", Builtins::kCallSitePrototypeToString}};
 
-      PropertyAttributes attrs =
+      auto attrs =
           static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
 
       Handle<JSFunction> fun;
@@ -4727,7 +4727,7 @@ Handle<JSFunction> Genesis::InstallInternalArray(Handle<JSObject> target,
   // Make "length" magic on instances.
   Map::EnsureDescriptorSlack(isolate(), initial_map, 1);
 
-  PropertyAttributes attribs = static_cast<PropertyAttributes>(
+  auto attribs = static_cast<PropertyAttributes>(
       DONT_ENUM | DONT_DELETE);
 
   {  // Add length.

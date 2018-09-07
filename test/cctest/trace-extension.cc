@@ -84,7 +84,7 @@ Address TraceExtension::GetFP(const v8::FunctionCallbackInfo<v8::Value>& args) {
       (*reinterpret_cast<Smi**>(*args[0]))->value() & kSmiValueMask;
   uint64_t high_bits =
       (*reinterpret_cast<Smi**>(*args[1]))->value() & kSmiValueMask;
-  Address fp =
+  auto fp =
       static_cast<Address>((high_bits << (kSmiValueSize - 1)) | low_bits);
 #else
 #error Host architecture is neither 32-bit nor 64-bit.
@@ -112,9 +112,9 @@ void TraceExtension::DoTrace(Address fp) {
 
 
 void TraceExtension::Trace(const v8::FunctionCallbackInfo<v8::Value>& args) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(args.GetIsolate());
+  auto* isolate = reinterpret_cast<i::Isolate*>(args.GetIsolate());
   i::VMState<EXTERNAL> state(isolate);
-  Address address = reinterpret_cast<Address>(&TraceExtension::Trace);
+  auto address = reinterpret_cast<Address>(&TraceExtension::Trace);
   i::ExternalCallbackScope call_scope(isolate, address);
   DoTrace(GetFP(args));
 }
@@ -133,9 +133,9 @@ static void DoTraceHideCEntryFPAddress(Address fp) {
 
 
 void TraceExtension::JSTrace(const v8::FunctionCallbackInfo<v8::Value>& args) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(args.GetIsolate());
+  auto* isolate = reinterpret_cast<i::Isolate*>(args.GetIsolate());
   i::VMState<EXTERNAL> state(isolate);
-  Address address = reinterpret_cast<Address>(&TraceExtension::JSTrace);
+  auto address = reinterpret_cast<Address>(&TraceExtension::JSTrace);
   i::ExternalCallbackScope call_scope(isolate, address);
   DoTraceHideCEntryFPAddress(GetFP(args));
 }

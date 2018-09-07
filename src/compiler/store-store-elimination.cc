@@ -100,7 +100,7 @@ class UnobservablesSet final {
   static UnobservablesSet Unvisited();
   static UnobservablesSet VisitedEmpty(Zone* zone);
   UnobservablesSet();  // unvisited
-  UnobservablesSet(const UnobservablesSet& other) : set_(other.set_) {}
+  UnobservablesSet(const UnobservablesSet& other)  = default;
 
   UnobservablesSet Intersect(UnobservablesSet other, Zone* zone) const;
   UnobservablesSet Add(UnobservableStore obs, Zone* zone) const;
@@ -463,7 +463,7 @@ UnobservablesSet::UnobservablesSet() : set_(nullptr) {}
 UnobservablesSet UnobservablesSet::VisitedEmpty(Zone* zone) {
   // Create a new empty UnobservablesSet. This allocates in the zone, and
   // can probably be optimized to use a global singleton.
-  ZoneSet<UnobservableStore>* empty_set =
+  auto* empty_set =
       new (zone->New(sizeof(ZoneSet<UnobservableStore>)))
           ZoneSet<UnobservableStore>(zone);
   return UnobservablesSet(empty_set);
@@ -477,7 +477,7 @@ UnobservablesSet UnobservablesSet::Intersect(UnobservablesSet other,
   if (IsEmpty() || other.IsEmpty()) {
     return Unvisited();
   } else {
-    ZoneSet<UnobservableStore>* intersection =
+    auto* intersection =
         new (zone->New(sizeof(ZoneSet<UnobservableStore>)))
             ZoneSet<UnobservableStore>(zone);
     // Put the intersection of set() and other.set() in intersection.
@@ -496,7 +496,7 @@ UnobservablesSet UnobservablesSet::Add(UnobservableStore obs,
     return *this;
   } else {
     // Make a new empty set.
-    ZoneSet<UnobservableStore>* new_set =
+    auto* new_set =
         new (zone->New(sizeof(ZoneSet<UnobservableStore>)))
             ZoneSet<UnobservableStore>(zone);
     // Copy the old elements over.
@@ -513,7 +513,7 @@ UnobservablesSet UnobservablesSet::Add(UnobservableStore obs,
 UnobservablesSet UnobservablesSet::RemoveSameOffset(StoreOffset offset,
                                                     Zone* zone) const {
   // Make a new empty set.
-  ZoneSet<UnobservableStore>* new_set =
+  auto* new_set =
       new (zone->New(sizeof(ZoneSet<UnobservableStore>)))
           ZoneSet<UnobservableStore>(zone);
   // Copy all elements over that have a different offset.

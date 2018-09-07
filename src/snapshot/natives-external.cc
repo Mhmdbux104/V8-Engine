@@ -57,7 +57,7 @@ class NativesStore {
   }
 
   static NativesStore* MakeFromScriptsSource(SnapshotByteSource* source) {
-    NativesStore* store = new NativesStore;
+    auto* store = new NativesStore;
 
     // We expect the libraries in the following format:
     //   int: # of debugger sources.

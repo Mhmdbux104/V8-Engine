@@ -699,7 +699,7 @@ class BytecodeGraphBuilder::OsrIteratorState {
     // We save some iterators states at the offsets of the loop headers of the
     // outer loops (the ones containing the OSR loop). They will be used for
     // jumping back in the bytecode.
-    for (ZoneVector<int>::const_reverse_iterator it =
+    for (auto it =
              outer_loop_offsets.crbegin();
          it != outer_loop_offsets.crend(); ++it) {
       int next_loop_offset = *it;
@@ -762,8 +762,8 @@ class BytecodeGraphBuilder::OsrIteratorState {
 void BytecodeGraphBuilder::RemoveMergeEnvironmentsBeforeOffset(
     int limit_offset) {
   if (!merge_environments_.empty()) {
-    ZoneMap<int, Environment*>::iterator it = merge_environments_.begin();
-    ZoneMap<int, Environment*>::iterator stop_it = merge_environments_.end();
+    auto it = merge_environments_.begin();
+    auto stop_it = merge_environments_.end();
     while (it != stop_it && it->first <= limit_offset) {
       it = merge_environments_.erase(it);
     }
@@ -1295,10 +1295,10 @@ void BytecodeGraphBuilder::VisitStaLookupSlot() {
   Node* name = jsgraph()->Constant(
       handle(bytecode_iterator().GetConstantForIndexOperand(0), isolate()));
   int bytecode_flags = bytecode_iterator().GetFlagOperand(1);
-  LanguageMode language_mode = static_cast<LanguageMode>(
+  auto language_mode = static_cast<LanguageMode>(
       interpreter::StoreLookupSlotFlags::LanguageModeBit::decode(
           bytecode_flags));
-  LookupHoistingMode lookup_hoisting_mode = static_cast<LookupHoistingMode>(
+  auto lookup_hoisting_mode = static_cast<LookupHoistingMode>(
       interpreter::StoreLookupSlotFlags::LookupHoistingModeBit::decode(
           bytecode_flags));
   DCHECK_IMPLIES(lookup_hoisting_mode == LookupHoistingMode::kLegacySloppy,
@@ -2064,7 +2064,7 @@ void BytecodeGraphBuilder::VisitThrow() {
 void BytecodeGraphBuilder::VisitAbort() {
   BuildLoopExitsForFunctionExit(bytecode_analysis()->GetInLivenessFor(
       bytecode_iterator().current_offset()));
-  AbortReason reason =
+  auto reason =
       static_cast<AbortReason>(bytecode_iterator().GetIndexOperand(0));
   NewNode(simplified()->RuntimeAbort(reason));
   Node* control = NewNode(common()->Throw());

@@ -76,7 +76,7 @@ class Sweeper::SweeperTask final : public CancelableTask {
         space_to_start_(space_to_start),
         tracer_(isolate->heap()->tracer()) {}
 
-  virtual ~SweeperTask() {}
+  ~SweeperTask() override = default;
 
  private:
   void RunInternal() final {
@@ -85,7 +85,7 @@ class Sweeper::SweeperTask final : public CancelableTask {
     DCHECK(IsValidSweepingSpace(space_to_start_));
     const int offset = space_to_start_ - FIRST_GROWABLE_PAGED_SPACE;
     for (int i = 0; i < kNumberOfSweepingSpaces; i++) {
-      const AllocationSpace space_id = static_cast<AllocationSpace>(
+      const auto space_id = static_cast<AllocationSpace>(
           FIRST_GROWABLE_PAGED_SPACE +
           ((i + offset) % kNumberOfSweepingSpaces));
       // Do not sweep code space concurrently.
@@ -111,7 +111,7 @@ class Sweeper::IncrementalSweeperTask final : public CancelableTask {
   IncrementalSweeperTask(Isolate* isolate, Sweeper* sweeper)
       : CancelableTask(isolate), isolate_(isolate), sweeper_(sweeper) {}
 
-  virtual ~IncrementalSweeperTask() {}
+  ~IncrementalSweeperTask() override = default;
 
  private:
   void RunInternal() final {
@@ -277,7 +277,7 @@ int Sweeper::RawSweep(Page* p, FreeListRebuildingMode free_list_mode,
     Address free_end = object->address();
     if (free_end != free_start) {
       CHECK_GT(free_end, free_start);
-      size_t size = static_cast<size_t>(free_end - free_start);
+      auto size = static_cast<size_t>(free_end - free_start);
       if (free_space_mode == ZAP_FREE_SPACE) {
         memset(reinterpret_cast<void*>(free_start), 0xCC, size);
       }
@@ -317,7 +317,7 @@ int Sweeper::RawSweep(Page* p, FreeListRebuildingMode free_list_mode,
 
   if (free_start != p->area_end()) {
     CHECK_GT(p->area_end(), free_start);
-    size_t size = static_cast<size_t>(p->area_end() - free_start);
+    auto size = static_cast<size_t>(p->area_end() - free_start);
     if (free_space_mode == ZAP_FREE_SPACE) {
       memset(reinterpret_cast<void*>(free_start), 0xCC, size);
     }
@@ -447,9 +447,9 @@ int Sweeper::ParallelSweepPage(Page* page, AllocationSpace identity) {
 void Sweeper::ScheduleIncrementalSweepingTask() {
   if (!incremental_sweeper_pending_) {
     incremental_sweeper_pending_ = true;
-    IncrementalSweeperTask* task =
+    auto* task =
         new IncrementalSweeperTask(heap_->isolate(), this);
-    v8::Isolate* isolate = reinterpret_cast<v8::Isolate*>(heap_->isolate());
+    auto* isolate = reinterpret_cast<v8::Isolate*>(heap_->isolate());
     V8::GetCurrentPlatform()->CallOnForegroundThread(isolate, task);
   }
 }
@@ -530,7 +530,7 @@ class Sweeper::IterabilityTask final : public CancelableTask {
         pending_iterability_task_(pending_iterability_task),
         tracer_(isolate->heap()->tracer()) {}
 
-  virtual ~IterabilityTask() {}
+  ~IterabilityTask() override = default;
 
  private:
   void RunInternal() final {

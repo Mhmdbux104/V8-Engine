@@ -728,7 +728,7 @@ RUNTIME_FUNCTION(Runtime_GetOwnPropertyKeys) {
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSReceiver, object, 0);
   CONVERT_SMI_ARG_CHECKED(filter_value, 1);
-  PropertyFilter filter = static_cast<PropertyFilter>(filter_value);
+  auto filter = static_cast<PropertyFilter>(filter_value);
 
   Handle<FixedArray> keys;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(

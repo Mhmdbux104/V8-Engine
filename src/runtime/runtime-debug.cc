@@ -54,7 +54,7 @@ RUNTIME_FUNCTION_RETURN_PAIR(Runtime_DebugBreakOnBytecode) {
 
   // Return the handler from the original bytecode array.
   DCHECK(it.frame()->is_interpreted());
-  InterpretedFrame* interpreted_frame =
+  auto* interpreted_frame =
       reinterpret_cast<InterpretedFrame*>(it.frame());
   SharedFunctionInfo* shared = interpreted_frame->function()->shared();
   BytecodeArray* bytecode_array = shared->GetBytecodeArray();
@@ -398,7 +398,7 @@ RUNTIME_FUNCTION(Runtime_IsBreakOnException) {
   DCHECK_EQ(1, args.length());
   CONVERT_NUMBER_CHECKED(uint32_t, type_arg, Uint32, args[0]);
 
-  ExceptionBreakType type = static_cast<ExceptionBreakType>(type_arg);
+  auto type = static_cast<ExceptionBreakType>(type_arg);
   bool result = isolate->debug()->IsBreakOnException(type);
   return Smi::FromInt(result);
 }

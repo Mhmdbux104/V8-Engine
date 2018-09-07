@@ -130,7 +130,7 @@ v8::Local<v8::Context> CreateShellContext(v8::Isolate* isolate) {
           .ToLocalChecked(),
       v8::FunctionTemplate::New(isolate, Version));
 
-  return v8::Context::New(isolate, NULL, global);
+  return v8::Context::New(isolate, nullptr, global);
 }
 
 
@@ -166,7 +166,7 @@ void Read(const v8::FunctionCallbackInfo<v8::Value>& args) {
     return;
   }
   v8::String::Utf8Value file(args.GetIsolate(), args[0]);
-  if (*file == NULL) {
+  if (*file == nullptr) {
     args.GetIsolate()->ThrowException(
         v8::String::NewFromUtf8(args.GetIsolate(), "Error loading file",
                                 v8::NewStringType::kNormal).ToLocalChecked());
@@ -190,7 +190,7 @@ void Load(const v8::FunctionCallbackInfo<v8::Value>& args) {
   for (int i = 0; i < args.Length(); i++) {
     v8::HandleScope handle_scope(args.GetIsolate());
     v8::String::Utf8Value file(args.GetIsolate(), args[i]);
-    if (*file == NULL) {
+    if (*file == nullptr) {
       args.GetIsolate()->ThrowException(
           v8::String::NewFromUtf8(args.GetIsolate(), "Error loading file",
                                   v8::NewStringType::kNormal).ToLocalChecked());
@@ -236,7 +236,7 @@ void Version(const v8::FunctionCallbackInfo<v8::Value>& args) {
 // Reads a file into a v8 string.
 v8::MaybeLocal<v8::String> ReadFile(v8::Isolate* isolate, const char* name) {
   FILE* file = fopen(name, "rb");
-  if (file == NULL) return v8::MaybeLocal<v8::String>();
+  if (file == nullptr) return v8::MaybeLocal<v8::String>();
 
   fseek(file, 0, SEEK_END);
   size_t size = ftell(file);
@@ -319,7 +319,7 @@ void RunShell(v8::Local<v8::Context> context, v8::Platform* platform) {
     char buffer[kBufferSize];
     fprintf(stderr, "> ");
     char* str = fgets(buffer, kBufferSize, stdin);
-    if (str == NULL) break;
+    if (str == nullptr) break;
     v8::HandleScope handle_scope(context->GetIsolate());
     ExecuteString(
         context->GetIsolate(),

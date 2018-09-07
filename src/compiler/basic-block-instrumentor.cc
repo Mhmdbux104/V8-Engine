@@ -22,7 +22,7 @@ namespace compiler {
 // Find the first place to insert new nodes in a block that's already been
 // scheduled that won't upset the register allocator.
 static NodeVector::iterator FindInsertionPoint(BasicBlock* block) {
-  NodeVector::iterator i = block->begin();
+  auto i = block->begin();
   for (; i != block->end(); ++i) {
     const Operator* op = (*i)->op();
     if (OperatorProperties::IsBasicBlockBegin(op)) continue;
@@ -73,7 +73,7 @@ BasicBlockProfiler::Data* BasicBlockInstrumentor::Instrument(
   MachineOperatorBuilder machine(graph->zone());
   BasicBlockVector* blocks = schedule->rpo_order();
   size_t block_number = 0;
-  for (BasicBlockVector::iterator it = blocks->begin(); block_number < n_blocks;
+  for (auto it = blocks->begin(); block_number < n_blocks;
        ++it, ++block_number) {
     BasicBlock* block = (*it);
     data->SetBlockId(block_number, block->id().ToSize());
@@ -92,7 +92,7 @@ BasicBlockProfiler::Data* BasicBlockInstrumentor::Instrument(
     static const int kArraySize = 6;
     Node* to_insert[kArraySize] = {zero, one, base, load, inc, store};
     int insertion_start = block_number == 0 ? 0 : 2;
-    NodeVector::iterator insertion_point = FindInsertionPoint(block);
+    auto insertion_point = FindInsertionPoint(block);
     block->InsertNodes(insertion_point, &to_insert[insertion_start],
                        &to_insert[kArraySize]);
     // Tell the scheduler about the new nodes.

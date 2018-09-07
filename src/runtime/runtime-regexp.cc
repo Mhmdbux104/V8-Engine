@@ -1143,7 +1143,7 @@ static Object* SearchRegExpMultiple(Isolate* isolate, Handle<String> subject,
         RegExpResultsCache::REGEXP_MULTIPLE_INDICES);
     if (cached_answer->IsFixedArray()) {
       int capture_registers = (capture_count + 1) * 2;
-      int32_t* last_match = NewArray<int32_t>(capture_registers);
+      auto* last_match = NewArray<int32_t>(capture_registers);
       for (int i = 0; i < capture_registers; i++) {
         last_match[i] = Smi::ToInt(last_match_cache->get(i));
       }

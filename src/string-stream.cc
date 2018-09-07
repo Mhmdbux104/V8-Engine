@@ -387,7 +387,7 @@ void StringStream::PrintMentionedObjectCache(Isolate* isolate) {
         JSArray* array = JSArray::cast(printee);
         if (array->HasObjectElements()) {
           unsigned int limit = FixedArray::cast(array->elements())->length();
-          unsigned int length =
+          auto length =
             static_cast<uint32_t>(JSArray::cast(array)->length()->Number());
           if (length < limit) limit = length;
           PrintFixedArray(FixedArray::cast(array->elements()), limit);

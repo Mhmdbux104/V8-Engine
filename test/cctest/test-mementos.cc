@@ -49,7 +49,7 @@ static void SetUpNewSpaceWithPoisonedMementoAtTop() {
 
   // Create an allocation memento behind the string with a garbage allocation
   // site pointer.
-  AllocationMemento* memento =
+  auto* memento =
       reinterpret_cast<AllocationMemento*>(new_space->top() + kHeapObjectTag);
   memento->set_map_after_allocation(
       ReadOnlyRoots(heap).allocation_memento_map(), SKIP_WRITE_BARRIER);

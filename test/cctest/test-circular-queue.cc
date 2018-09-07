@@ -44,7 +44,7 @@ TEST(SamplingCircularQueue) {
   // Fill up the first chunk.
   CHECK(!scq.Peek());
   for (Record i = 1; i < 1 + kMaxRecordsInQueue; ++i) {
-    Record* rec = reinterpret_cast<Record*>(scq.StartEnqueue());
+    auto* rec = reinterpret_cast<Record*>(scq.StartEnqueue());
     CHECK(rec);
     *rec = i;
     scq.FinishEnqueue();
@@ -56,14 +56,14 @@ TEST(SamplingCircularQueue) {
   // Try to enqueue when the the queue is full. Consumption must be available.
   CHECK(scq.Peek());
   for (int i = 0; i < 10; ++i) {
-    Record* rec = reinterpret_cast<Record*>(scq.StartEnqueue());
+    auto* rec = reinterpret_cast<Record*>(scq.StartEnqueue());
     CHECK(!rec);
     CHECK(scq.Peek());
   }
 
   // Consume all records.
   for (Record i = 1; i < 1 + kMaxRecordsInQueue; ++i) {
-    Record* rec = reinterpret_cast<Record*>(scq.Peek());
+    auto* rec = reinterpret_cast<Record*>(scq.Peek());
     CHECK(rec);
     CHECK_EQ(static_cast<int64_t>(i), static_cast<int64_t>(*rec));
     CHECK_EQ(rec, reinterpret_cast<Record*>(scq.Peek()));
@@ -76,7 +76,7 @@ TEST(SamplingCircularQueue) {
 
   CHECK(!scq.Peek());
   for (Record i = 0; i < kMaxRecordsInQueue / 2; ++i) {
-    Record* rec = reinterpret_cast<Record*>(scq.StartEnqueue());
+    auto* rec = reinterpret_cast<Record*>(scq.StartEnqueue());
     CHECK(rec);
     *rec = i;
     scq.FinishEnqueue();
@@ -85,7 +85,7 @@ TEST(SamplingCircularQueue) {
   // Consume all available kMaxRecordsInQueue / 2 records.
   CHECK(scq.Peek());
   for (Record i = 0; i < kMaxRecordsInQueue / 2; ++i) {
-    Record* rec = reinterpret_cast<Record*>(scq.Peek());
+    auto* rec = reinterpret_cast<Record*>(scq.Peek());
     CHECK(rec);
     CHECK_EQ(static_cast<int64_t>(i), static_cast<int64_t>(*rec));
     CHECK_EQ(rec, reinterpret_cast<Record*>(scq.Peek()));
@@ -113,9 +113,9 @@ class ProducerThread: public v8::base::Thread {
         value_(value),
         finished_(finished) {}
 
-  virtual void Run() {
+  void Run() override {
     for (Record i = value_; i < value_ + records_per_chunk_; ++i) {
-      Record* rec = reinterpret_cast<Record*>(scq_->StartEnqueue());
+      auto* rec = reinterpret_cast<Record*>(scq_->StartEnqueue());
       CHECK(rec);
       *rec = i;
       scq_->FinishEnqueue();
@@ -151,7 +151,7 @@ TEST(SamplingCircularQueueMultithreading) {
   producer1.Start();
   semaphore.Wait();
   for (Record i = 1; i < 1 + kRecordsPerChunk; ++i) {
-    Record* rec = reinterpret_cast<Record*>(scq.Peek());
+    auto* rec = reinterpret_cast<Record*>(scq.Peek());
     CHECK(rec);
     CHECK_EQ(static_cast<int64_t>(i), static_cast<int64_t>(*rec));
     CHECK_EQ(rec, reinterpret_cast<Record*>(scq.Peek()));
@@ -163,7 +163,7 @@ TEST(SamplingCircularQueueMultithreading) {
   producer2.Start();
   semaphore.Wait();
   for (Record i = 10; i < 10 + kRecordsPerChunk; ++i) {
-    Record* rec = reinterpret_cast<Record*>(scq.Peek());
+    auto* rec = reinterpret_cast<Record*>(scq.Peek());
     CHECK(rec);
     CHECK_EQ(static_cast<int64_t>(i), static_cast<int64_t>(*rec));
     CHECK_EQ(rec, reinterpret_cast<Record*>(scq.Peek()));
@@ -175,7 +175,7 @@ TEST(SamplingCircularQueueMultithreading) {
   producer3.Start();
   semaphore.Wait();
   for (Record i = 20; i < 20 + kRecordsPerChunk; ++i) {
-    Record* rec = reinterpret_cast<Record*>(scq.Peek());
+    auto* rec = reinterpret_cast<Record*>(scq.Peek());
     CHECK(rec);
     CHECK_EQ(static_cast<int64_t>(i), static_cast<int64_t>(*rec));
     CHECK_EQ(rec, reinterpret_cast<Record*>(scq.Peek()));

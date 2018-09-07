@@ -28,7 +28,7 @@ char const* DeoptimizeReasonToString(DeoptimizeReason reason) {
       DEOPTIMIZE_REASON_LIST(DEOPTIMIZE_REASON)
 #undef DEOPTIMIZE_REASON
   };
-  size_t const index = static_cast<size_t>(reason);
+  auto const index = static_cast<size_t>(reason);
   DCHECK_LT(index, arraysize(kDeoptimizeReasonStrings));
   return kDeoptimizeReasonStrings[index];
 }

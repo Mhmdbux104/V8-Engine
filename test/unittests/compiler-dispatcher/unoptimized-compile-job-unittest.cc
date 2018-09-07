@@ -27,7 +27,7 @@ namespace internal {
 class UnoptimizedCompileJobTest : public TestWithNativeContext {
  public:
   UnoptimizedCompileJobTest() : tracer_(isolate()) {}
-  ~UnoptimizedCompileJobTest() override {}
+  ~UnoptimizedCompileJobTest() override = default;
 
   CompilerDispatcherTracer* tracer() { return &tracer_; }
 
@@ -88,7 +88,7 @@ TEST_F(UnoptimizedCompileJobTest, StateTransitions) {
 }
 
 TEST_F(UnoptimizedCompileJobTest, SyntaxError) {
-  test::ScriptResource* script = new test::ScriptResource("^^^", strlen("^^^"));
+  auto* script = new test::ScriptResource("^^^", strlen("^^^"));
   std::unique_ptr<UnoptimizedCompileJob> job(new UnoptimizedCompileJob(
       isolate(), tracer(), test::CreateSharedFunctionInfo(isolate(), script),
       FLAG_stack_size));
@@ -148,7 +148,7 @@ TEST_F(UnoptimizedCompileJobTest, CompileFailureToAnalyse) {
     raw_script += "'x' + 'x' - ";
   }
   raw_script += " 'x'; }";
-  test::ScriptResource* script =
+  auto* script =
       new test::ScriptResource(raw_script.c_str(), strlen(raw_script.c_str()));
   std::unique_ptr<UnoptimizedCompileJob> job(new UnoptimizedCompileJob(
       isolate(), tracer(), test::CreateSharedFunctionInfo(isolate(), script),
@@ -175,7 +175,7 @@ TEST_F(UnoptimizedCompileJobTest, CompileFailureToFinalize) {
     raw_script += "'x' + 'x' - ";
   }
   raw_script += " 'x'; }";
-  test::ScriptResource* script =
+  auto* script =
       new test::ScriptResource(raw_script.c_str(), strlen(raw_script.c_str()));
   std::unique_ptr<UnoptimizedCompileJob> job(new UnoptimizedCompileJob(
       isolate(), tracer(), test::CreateSharedFunctionInfo(isolate(), script),
@@ -199,7 +199,7 @@ class CompileTask : public Task {
  public:
   CompileTask(UnoptimizedCompileJob* job, base::Semaphore* semaphore)
       : job_(job), semaphore_(semaphore) {}
-  ~CompileTask() override {}
+  ~CompileTask() override = default;
 
   void Run() override {
     job_->Compile(true);
@@ -221,7 +221,7 @@ TEST_F(UnoptimizedCompileJobTest, CompileOnBackgroundThread) {
       "  var d = { foo: 100, bar : bar() }\n"
       "  return bar;"
       "}";
-  test::ScriptResource* script =
+  auto* script =
       new test::ScriptResource(raw_script, strlen(raw_script));
   std::unique_ptr<UnoptimizedCompileJob> job(new UnoptimizedCompileJob(
       isolate(), tracer(), test::CreateSharedFunctionInfo(isolate(), script),

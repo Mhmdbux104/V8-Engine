@@ -288,7 +288,7 @@ static void CheckToI32(Node* old_input, Node* new_input, bool is_signed) {
     CHECK_EQ(old_input, new_input);
   } else if (new_input->opcode() == IrOpcode::kNumberConstant) {
     double v = OpParameter<double>(new_input->op());
-    double e = static_cast<double>(is_signed ? FastD2I(v) : FastD2UI(v));
+    auto e = static_cast<double>(is_signed ? FastD2I(v) : FastD2UI(v));
     CHECK_EQ(e, v);
   }
 }

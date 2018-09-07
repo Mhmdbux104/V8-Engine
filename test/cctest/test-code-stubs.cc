@@ -56,16 +56,16 @@ int STDCALL ConvertDToICVersion(double d) {
   uint32_t u[2];
   memcpy(u, &d, sizeof(d));
   uint32_t exponent_bits = u[kExponentIndex];
-  int32_t shifted_mask = static_cast<int32_t>(Double::kExponentMask >> 32);
+  auto shifted_mask = static_cast<int32_t>(Double::kExponentMask >> 32);
   int32_t exponent = (((exponent_bits & shifted_mask) >>
                        (Double::kPhysicalSignificandSize - 32)) -
                       HeapNumber::kExponentBias);
   if (exponent < 0) {
     return 0;
   }
-  uint32_t unsigned_exponent = static_cast<uint32_t>(exponent);
+  auto unsigned_exponent = static_cast<uint32_t>(exponent);
   int result = 0;
-  uint32_t max_exponent =
+  auto max_exponent =
     static_cast<uint32_t>(Double::kPhysicalSignificandSize);
   if (unsigned_exponent >= max_exponent) {
     if ((exponent - Double::kPhysicalSignificandSize) < 32) {

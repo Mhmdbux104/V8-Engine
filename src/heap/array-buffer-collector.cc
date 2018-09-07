@@ -33,7 +33,7 @@ class ArrayBufferCollector::FreeingTask final : public CancelableTask {
   explicit FreeingTask(Heap* heap)
       : CancelableTask(heap->isolate()), heap_(heap) {}
 
-  virtual ~FreeingTask() {}
+  ~FreeingTask() override = default;
 
  private:
   void RunInternal() final {

@@ -2501,7 +2501,7 @@ std::ostream& operator<<(std::ostream& os, const Brief& v) {
     Smi::cast(v.value)->SmiPrint(os);
   } else {
     // TODO(svenpanne) Const-correct HeapObjectShortPrint!
-    HeapObject* obj = const_cast<HeapObject*>(HeapObject::cast(v.value));
+    auto* obj = const_cast<HeapObject*>(HeapObject::cast(v.value));
     obj->HeapObjectShortPrint(os);
   }
   return os;
@@ -2509,7 +2509,7 @@ std::ostream& operator<<(std::ostream& os, const Brief& v) {
 
 std::ostream& operator<<(std::ostream& os, const MaybeObjectBrief& v) {
   // TODO(marja): const-correct this the same way as the Object* version.
-  MaybeObject* maybe_object = const_cast<MaybeObject*>(v.value);
+  auto* maybe_object = const_cast<MaybeObject*>(v.value);
   Smi* smi;
   HeapObject* heap_object;
   if (maybe_object->ToSmi(&smi)) {
@@ -9014,7 +9014,7 @@ MaybeHandle<FixedArray> GetOwnValuesOrEntries(Isolate* isolate,
     if (fast_values_or_entries.FromJust()) return values_or_entries;
   }
 
-  PropertyFilter key_filter =
+  auto key_filter =
       static_cast<PropertyFilter>(filter & ~ONLY_ENUMERABLE);
 
   Handle<FixedArray> keys;
@@ -9095,7 +9095,7 @@ bool Map::DictionaryElementsInPrototypeChainOnly(Isolate* isolate) {
     if (iter.GetCurrent()->IsJSProxy()) return true;
     // String wrappers have non-configurable, non-writable elements.
     if (iter.GetCurrent()->IsStringWrapper()) return true;
-    JSObject* current = iter.GetCurrent<JSObject>();
+    auto* current = iter.GetCurrent<JSObject>();
 
     if (current->HasDictionaryElements() &&
         current->element_dictionary()->requires_slow_elements()) {
@@ -11255,7 +11255,7 @@ FlatStringReader::FlatStringReader(Isolate* isolate, Handle<String> str)
 
 FlatStringReader::FlatStringReader(Isolate* isolate, Vector<const char> input)
     : Relocatable(isolate),
-      str_(0),
+      str_(nullptr),
       is_one_byte_(true),
       length_(input.length()),
       start_(input.start()) {}
@@ -11705,12 +11705,12 @@ class StringComparator {
   };
 
  public:
-  inline StringComparator() {}
+  inline StringComparator() = default;
 
   template<typename Chars1, typename Chars2>
   static inline bool Equals(State* state_1, State* state_2, int to_check) {
-    const Chars1* a = reinterpret_cast<const Chars1*>(state_1->buffer8_);
-    const Chars2* b = reinterpret_cast<const Chars2*>(state_2->buffer8_);
+    const auto* a = reinterpret_cast<const Chars1*>(state_1->buffer8_);
+    const auto* b = reinterpret_cast<const Chars2*>(state_2->buffer8_);
     return RawStringComparator<Chars1, Chars2>::compare(a, b, to_check);
   }
 
@@ -12509,12 +12509,12 @@ void IteratingStringHasher::VisitConsString(ConsString* cons_string) {
   const int max_length = String::kMaxHashCalcLength;
   int length = std::min(cons_string->length(), max_length);
   if (cons_string->HasOnlyOneByteChars()) {
-    uint8_t* buffer = new uint8_t[length];
+    auto* buffer = new uint8_t[length];
     String::WriteToFlat(cons_string, buffer, 0, length);
     AddCharacters(buffer, length);
     delete[] buffer;
   } else {
-    uint16_t* buffer = new uint16_t[length];
+    auto* buffer = new uint16_t[length];
     String::WriteToFlat(cons_string, buffer, 0, length);
     AddCharacters(buffer, length);
     delete[] buffer;
@@ -14223,7 +14223,7 @@ std::ostream& operator<<(std::ostream& os, const SourceCodeOf& v) {
   // Get the source for the script which this function came from.
   // Don't use String::cast because we don't want more assertion errors while
   // we are already creating a stack dump.
-  String* script_source =
+  auto* script_source =
       reinterpret_cast<String*>(Script::cast(s->script())->source());
 
   if (!script_source->LooksValid()) return os << "<Invalid Source>";
@@ -14658,7 +14658,7 @@ const char* Code::Kind2String(Kind kind) {
 // Identify kind of code.
 const char* AbstractCode::Kind2String(Kind kind) {
   if (kind < AbstractCode::INTERPRETED_FUNCTION)
-    return Code::Kind2String((Code::Kind)kind);
+    return Code::Kind2String(static_cast<Code::Kind>(kind));
   if (kind == AbstractCode::INTERPRETED_FUNCTION) return "INTERPRETED_FUNCTION";
   UNREACHABLE();
 }
@@ -15786,7 +15786,7 @@ static bool ShouldConvertToSlowElements(JSObject* object, uint32_t capacity,
 
 bool JSObject::WouldConvertToSlowElements(uint32_t index) {
   if (!HasFastElements()) return false;
-  uint32_t capacity = static_cast<uint32_t>(elements()->length());
+  auto capacity = static_cast<uint32_t>(elements()->length());
   uint32_t new_capacity;
   return ShouldConvertToSlowElements(this, capacity, index, &new_capacity);
 }
@@ -15906,7 +15906,7 @@ void JSObject::AddDataElement(Handle<JSObject> object, uint32_t index,
 
 bool JSArray::SetLengthWouldNormalize(uint32_t new_length) {
   if (!HasFastElements()) return false;
-  uint32_t capacity = static_cast<uint32_t>(elements()->length());
+  auto capacity = static_cast<uint32_t>(elements()->length());
   uint32_t new_capacity;
   return JSArray::SetLengthWouldNormalize(GetHeap(), new_length) &&
          ShouldConvertToSlowElements(this, capacity, new_length - 1,
@@ -16076,7 +16076,7 @@ void JSObject::TransitionElementsKind(Handle<JSObject> object,
   } else {
     DCHECK((IsSmiElementsKind(from_kind) && IsDoubleElementsKind(to_kind)) ||
            (IsDoubleElementsKind(from_kind) && IsObjectElementsKind(to_kind)));
-    uint32_t c = static_cast<uint32_t>(object->elements()->length());
+    auto c = static_cast<uint32_t>(object->elements()->length());
     ElementsAccessor::ForKind(to_kind)->GrowCapacityAndConvert(object, c);
   }
 }
@@ -16322,7 +16322,7 @@ class StringSharedKey : public HashTableKey {
     DisallowHeapAllocation no_allocation;
     if (!other->IsFixedArray()) {
       DCHECK(other->IsNumber());
-      uint32_t other_hash = static_cast<uint32_t>(other->Number());
+      auto other_hash = static_cast<uint32_t>(other->Number());
       return Hash() == other_hash;
     }
     FixedArray* other_array = FixedArray::cast(other);
@@ -16330,7 +16330,7 @@ class StringSharedKey : public HashTableKey {
     if (shared != *shared_) return false;
     int language_unchecked = Smi::ToInt(other_array->get(2));
     DCHECK(is_valid_language_mode(language_unchecked));
-    LanguageMode language_mode = static_cast<LanguageMode>(language_unchecked);
+    auto language_mode = static_cast<LanguageMode>(language_unchecked);
     if (language_mode != language_mode_) return false;
     int position = Smi::ToInt(other_array->get(3));
     if (position != position_) return false;
@@ -16886,7 +16886,7 @@ Handle<Derived> HashTable<Derived, Shape>::NewInternal(
     Isolate* isolate, int capacity, PretenureFlag pretenure) {
   Factory* factory = isolate->factory();
   int length = EntryToIndex(capacity);
-  Heap::RootListIndex map_root_index =
+  auto map_root_index =
       static_cast<Heap::RootListIndex>(Shape::GetMapRootIndex());
   Handle<FixedArray> array =
       factory->NewFixedArrayWithMap(map_root_index, length, pretenure);
@@ -17275,7 +17275,7 @@ class TwoCharHashTableKey : public StringTableKey {
  private:
   uint32_t ComputeHashField(uint16_t c1, uint16_t c2, uint64_t seed) {
     // Char 1.
-    uint32_t hash = static_cast<uint32_t>(seed);
+    auto hash = static_cast<uint32_t>(seed);
     hash += c1;
     hash += hash << 10;
     hash ^= hash >> 6;
@@ -17518,7 +17518,7 @@ class StringTableNoAllocateKey : public StringTableKey {
     set_hash_field(string->hash_field());
   }
 
-  ~StringTableNoAllocateKey() {
+  ~StringTableNoAllocateKey() override {
     if (one_byte_) {
       if (one_byte_content_ != one_byte_buffer_) delete[] one_byte_content_;
     } else {
@@ -18250,7 +18250,7 @@ void BaseNameDictionary<Derived, Shape>::CopyEnumKeysTo(
   EnumIndexComparator<Derived> cmp(raw_dictionary);
   // Use AtomicElement wrapper to ensure that std::sort uses atomic load and
   // store operations that are safe for concurrent marking.
-  base::AtomicElement<Smi*>* start =
+  auto* start =
       reinterpret_cast<base::AtomicElement<Smi*>*>(
           storage->GetFirstElementAddress());
   std::sort(start, start + length, cmp);
@@ -18282,7 +18282,7 @@ Handle<FixedArray> BaseNameDictionary<Derived, Shape>::IterationIndices(
     EnumIndexComparator<Derived> cmp(raw_dictionary);
     // Use AtomicElement wrapper to ensure that std::sort uses atomic load and
     // store operations that are safe for concurrent marking.
-    base::AtomicElement<Smi*>* start =
+    auto* start =
         reinterpret_cast<base::AtomicElement<Smi*>*>(
             array->GetFirstElementAddress());
     std::sort(start, start + array_size, cmp);
@@ -18324,7 +18324,7 @@ void BaseNameDictionary<Derived, Shape>::CollectKeysTo(
     EnumIndexComparator<Derived> cmp(raw_dictionary);
     // Use AtomicElement wrapper to ensure that std::sort uses atomic load and
     // store operations that are safe for concurrent marking.
-    base::AtomicElement<Smi*>* start =
+    auto* start =
         reinterpret_cast<base::AtomicElement<Smi*>*>(
             array->GetFirstElementAddress());
     std::sort(start, start + array_size, cmp);
@@ -18711,7 +18711,7 @@ Object* JSDate::GetUTCField(FieldIndex index,
 
   if (std::isnan(value)) return GetReadOnlyRoots().nan_value();
 
-  int64_t time_ms = static_cast<int64_t>(value);
+  auto time_ms = static_cast<int64_t>(value);
 
   if (index == kTimezoneOffset) {
     return Smi::FromInt(date_cache->TimezoneOffset(time_ms));

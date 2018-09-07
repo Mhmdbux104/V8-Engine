@@ -77,7 +77,7 @@ class InstructionTester : public HandleAndZoneScope {
   }
 
   int NewInstr() {
-    InstructionCode opcode = static_cast<InstructionCode>(110);
+    auto opcode = static_cast<InstructionCode>(110);
     TestInstr* instr = TestInstr::New(zone(), opcode);
     return code->AddInstruction(instr);
   }

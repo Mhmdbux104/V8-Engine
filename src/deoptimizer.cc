@@ -47,7 +47,7 @@ class FrameWriter {
   }
 
   void PushRawObject(Object* obj, const char* debug_hint) {
-    intptr_t value = reinterpret_cast<intptr_t>(obj);
+    auto value = reinterpret_cast<intptr_t>(obj);
     PushValue(value);
     if (trace_scope_ != nullptr) {
       DebugPrintOutputObject(obj, top_offset_, debug_hint);
@@ -179,7 +179,7 @@ Code* Deoptimizer::FindDeoptimizingCode(Address addr) {
 Deoptimizer* Deoptimizer::New(JSFunction* function, DeoptimizeKind kind,
                               unsigned bailout_id, Address from,
                               int fp_to_sp_delta, Isolate* isolate) {
-  Deoptimizer* deoptimizer = new Deoptimizer(isolate, function, kind,
+  auto* deoptimizer = new Deoptimizer(isolate, function, kind,
                                              bailout_id, from, fp_to_sp_delta);
   CHECK_NULL(isolate->deoptimizer_data()->current_);
   isolate->deoptimizer_data()->current_ = deoptimizer;
@@ -204,7 +204,7 @@ DeoptimizedFrameInfo* Deoptimizer::DebuggerInspectableFrame(
   TranslatedState translated_values(frame);
   translated_values.Prepare(frame->fp());
 
-  TranslatedState::iterator frame_it = translated_values.end();
+  auto frame_it = translated_values.end();
   int counter = jsframe_index;
   for (auto it = translated_values.begin(); it != translated_values.end();
        it++) {
@@ -224,7 +224,7 @@ DeoptimizedFrameInfo* Deoptimizer::DebuggerInspectableFrame(
   // counting right.
   CHECK_EQ(frame_it->kind(), TranslatedFrame::kInterpretedFunction);
 
-  DeoptimizedFrameInfo* info =
+  auto* info =
       new DeoptimizedFrameInfo(&translated_values, frame_it, isolate);
 
   return info;
@@ -253,7 +253,7 @@ class ActivationsFinder : public ThreadVisitor {
   // Find the frames with activations of codes marked for deoptimization, search
   // for the trampoline to the deoptimizer call respective to each code, and use
   // it to replace the current pc on the stack.
-  void VisitThread(Isolate* isolate, ThreadLocalTop* top) {
+  void VisitThread(Isolate* isolate, ThreadLocalTop* top) override {
     for (StackFrameIterator it(isolate, top); !it.done(); it.Advance()) {
       if (it.frame()->type() == StackFrame::OPTIMIZED) {
         Code* code = it.frame()->LookupCode();
@@ -867,7 +867,7 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
 
   // Allocate and store the output frame description.
   int parameter_count = shared->internal_formal_parameter_count() + 1;
-  FrameDescription* output_frame = new (output_frame_size)
+  auto* output_frame = new (output_frame_size)
       FrameDescription(output_frame_size, parameter_count);
   FrameWriter frame_writer(this, output_frame, trace_scope_);
 
@@ -1034,7 +1034,7 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
 
   // Update constant pool.
   if (FLAG_enable_embedded_constant_pool) {
-    intptr_t constant_pool_value =
+    auto constant_pool_value =
         static_cast<intptr_t>(dispatch_builtin->constant_pool());
     output_frame->SetConstantPool(constant_pool_value);
     if (is_topmost) {
@@ -1048,7 +1048,7 @@ void Deoptimizer::DoComputeInterpretedFrame(TranslatedFrame* translated_frame,
   // and will be materialized by {Runtime_NotifyDeoptimized}. For additional
   // safety we use Smi(0) instead of the potential {arguments_marker} here.
   if (is_topmost) {
-    intptr_t context_value = reinterpret_cast<intptr_t>(Smi::kZero);
+    auto context_value = reinterpret_cast<intptr_t>(Smi::kZero);
     Register context_reg = JavaScriptFrame::context_register();
     output_frame->SetRegister(context_reg.code(), context_value);
     // Set the continuation for the topmost frame.
@@ -1078,7 +1078,7 @@ void Deoptimizer::DoComputeArgumentsAdaptorFrame(
   unsigned output_frame_size = height_in_bytes + fixed_frame_size;
 
   // Allocate and store the output frame description.
-  FrameDescription* output_frame = new (output_frame_size)
+  auto* output_frame = new (output_frame_size)
       FrameDescription(output_frame_size, parameter_count);
   FrameWriter frame_writer(this, output_frame, trace_scope_);
 
@@ -1149,12 +1149,12 @@ void Deoptimizer::DoComputeArgumentsAdaptorFrame(
   Builtins* builtins = isolate_->builtins();
   Code* adaptor_trampoline =
       builtins->builtin(Builtins::kArgumentsAdaptorTrampoline);
-  intptr_t pc_value = static_cast<intptr_t>(
+  auto pc_value = static_cast<intptr_t>(
       adaptor_trampoline->InstructionStart() +
       isolate_->heap()->arguments_adaptor_deopt_pc_offset()->value());
   output_frame->SetPc(pc_value);
   if (FLAG_enable_embedded_constant_pool) {
-    intptr_t constant_pool_value =
+    auto constant_pool_value =
         static_cast<intptr_t>(adaptor_trampoline->constant_pool());
     output_frame->SetConstantPool(constant_pool_value);
   }
@@ -1201,7 +1201,7 @@ void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
   unsigned output_frame_size = height_in_bytes + fixed_frame_size;
 
   // Allocate and store the output frame description.
-  FrameDescription* output_frame = new (output_frame_size)
+  auto* output_frame = new (output_frame_size)
       FrameDescription(output_frame_size, parameter_count);
   FrameWriter frame_writer(this, output_frame, trace_scope_);
 
@@ -1260,7 +1260,7 @@ void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
   frame_writer.PushRawValue(marker, "context (construct stub sentinel)\n");
 
   // The context can be gotten from the previous frame.
-  Object* context =
+  auto* context =
       reinterpret_cast<Object*>(output_[frame_index - 1]->GetContext());
   frame_writer.PushRawObject(context, "context\n");
 
@@ -1304,12 +1304,12 @@ void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
       bailout_id == BailoutId::ConstructStubCreate()
           ? isolate_->heap()->construct_stub_create_deopt_pc_offset()->value()
           : isolate_->heap()->construct_stub_invoke_deopt_pc_offset()->value();
-  intptr_t pc_value = static_cast<intptr_t>(start + pc_offset);
+  auto pc_value = static_cast<intptr_t>(start + pc_offset);
   output_frame->SetPc(pc_value);
 
   // Update constant pool.
   if (FLAG_enable_embedded_constant_pool) {
-    intptr_t constant_pool_value =
+    auto constant_pool_value =
         static_cast<intptr_t>(construct_stub->constant_pool());
     output_frame->SetConstantPool(constant_pool_value);
     if (is_topmost) {
@@ -1323,7 +1323,7 @@ void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
   // and will be materialized by {Runtime_NotifyDeoptimized}. For additional
   // safety we use Smi(0) instead of the potential {arguments_marker} here.
   if (is_topmost) {
-    intptr_t context_value = reinterpret_cast<intptr_t>(Smi::kZero);
+    auto context_value = reinterpret_cast<intptr_t>(Smi::kZero);
     Register context_reg = JavaScriptFrame::context_register();
     output_frame->SetRegister(context_reg.code(), context_value);
   }
@@ -1542,7 +1542,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
            stack_param_count);
   }
 
-  FrameDescription* output_frame = new (output_frame_size)
+  auto* output_frame = new (output_frame_size)
       FrameDescription(output_frame_size, stack_param_count);
   output_[frame_index] = output_frame;
   FrameWriter frame_writer(this, output_frame, trace_scope_);
@@ -1560,7 +1560,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   // Get the possible JSFunction for the case that this is a
   // JavaScriptBuiltinContinuationFrame, which needs the JSFunction pointer
   // like a normal JavaScriptFrame.
-  const intptr_t maybe_function =
+  const auto maybe_function =
       reinterpret_cast<intptr_t>(value_iterator->GetRawValue());
   ++value_iterator;
 
@@ -1613,7 +1613,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   // set (it was automatically added at the end of the FrameState by the
   // instruction selector).
   Object* context = value_iterator->GetRawValue();
-  const intptr_t value = reinterpret_cast<intptr_t>(context);
+  const auto value = reinterpret_cast<intptr_t>(context);
   TranslatedFrame::iterator context_register_value = value_iterator++;
   register_values[kContextRegister.code()] = context_register_value;
   output_frame->SetContext(value);
@@ -1714,7 +1714,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   // and will be materialized by {Runtime_NotifyDeoptimized}. For additional
   // safety we use Smi(0) instead of the potential {arguments_marker} here.
   if (is_topmost) {
-    intptr_t context_value = reinterpret_cast<intptr_t>(Smi::kZero);
+    auto context_value = reinterpret_cast<intptr_t>(Smi::kZero);
     Register context_reg = JavaScriptFrame::context_register();
     output_frame->SetRegister(context_reg.code(), context_value);
   }
@@ -2703,7 +2703,7 @@ void TranslatedFrame::Handlify() {
 TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     TranslationIterator* iterator, FixedArray* literal_array, Address fp,
     FILE* trace_file) {
-  Translation::Opcode opcode =
+  auto opcode =
       static_cast<Translation::Opcode>(iterator->Next());
   switch (opcode) {
     case Translation::INTERPRETED_FRAME: {
@@ -2940,7 +2940,7 @@ int TranslatedState::CreateNextTranslatedValue(
   TranslatedFrame& frame = frames_[frame_index];
   int value_index = static_cast<int>(frame.values_.size());
 
-  Translation::Opcode opcode =
+  auto opcode =
       static_cast<Translation::Opcode>(iterator->Next());
   switch (opcode) {
     case Translation::BEGIN:
@@ -2967,7 +2967,7 @@ int TranslatedState::CreateNextTranslatedValue(
     }
 
     case Translation::ARGUMENTS_ELEMENTS: {
-      CreateArgumentsType arguments_type =
+      auto arguments_type =
           static_cast<CreateArgumentsType>(iterator->Next());
       CreateArgumentsElementsTranslatedValues(frame_index, fp, arguments_type,
                                               trace_file);
@@ -2975,7 +2975,7 @@ int TranslatedState::CreateNextTranslatedValue(
     }
 
     case Translation::ARGUMENTS_LENGTH: {
-      CreateArgumentsType arguments_type =
+      auto arguments_type =
           static_cast<CreateArgumentsType>(iterator->Next());
       int length;
       ComputeArgumentsPosition(fp, arguments_type, &length);
@@ -3236,7 +3236,7 @@ void TranslatedState::Init(Isolate* isolate, Address input_frame_pointer,
   isolate_ = isolate;
 
   // Read out the 'header' translation.
-  Translation::Opcode opcode =
+  auto opcode =
       static_cast<Translation::Opcode>(iterator->Next());
   CHECK(opcode == Translation::BEGIN);
 

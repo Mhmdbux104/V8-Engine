@@ -74,7 +74,7 @@ inline bool HasOnlySimpleElements(Isolate* isolate, JSReceiver* receiver) {
   PrototypeIterator iter(isolate, receiver, kStartAtReceiver);
   for (; !iter.IsAtEnd(); iter.Advance()) {
     if (iter.GetCurrent()->IsJSProxy()) return false;
-    JSObject* current = iter.GetCurrent<JSObject>();
+    auto* current = iter.GetCurrent<JSObject>();
     if (!HasSimpleElements(current)) return false;
   }
   return true;
@@ -382,7 +382,7 @@ BUILTIN(ArrayPush) {
   // Fast Elements Path
   int to_add = args.length() - 1;
   Handle<JSArray> array = Handle<JSArray>::cast(receiver);
-  uint32_t len = static_cast<uint32_t>(array->length()->Number());
+  auto len = static_cast<uint32_t>(array->length()->Number());
   if (to_add == 0) return *isolate->factory()->NewNumberFromUint(len);
 
   // Currently fixed arrays cannot grow too big, so we should never hit this.
@@ -464,7 +464,7 @@ BUILTIN(ArrayPop) {
   }
   Handle<JSArray> array = Handle<JSArray>::cast(receiver);
 
-  uint32_t len = static_cast<uint32_t>(array->length()->Number());
+  auto len = static_cast<uint32_t>(array->length()->Number());
   if (len == 0) return ReadOnlyRoots(isolate).undefined_value();
 
   if (JSArray::HasReadOnlyLength(array)) {
@@ -729,7 +729,7 @@ class ArrayConcatVisitor {
     Handle<FixedArray> current_storage = storage_fixed_array();
     Handle<NumberDictionary> slow_storage(
         NumberDictionary::New(isolate_, current_storage->length()));
-    uint32_t current_length = static_cast<uint32_t>(current_storage->length());
+    auto current_length = static_cast<uint32_t>(current_storage->length());
     FOR_WITH_HANDLE_SCOPE(
         isolate_, uint32_t, i = 0, i, i < current_length, i++, {
           Handle<Object> element(current_storage->get(i), isolate_);
@@ -786,7 +786,7 @@ class ArrayConcatVisitor {
 
 uint32_t EstimateElementCount(Isolate* isolate, Handle<JSArray> array) {
   DisallowHeapAllocation no_gc;
-  uint32_t length = static_cast<uint32_t>(array->length()->Number());
+  auto length = static_cast<uint32_t>(array->length()->Number());
   int element_count = 0;
   switch (array->GetElementsKind()) {
     case PACKED_SMI_ELEMENTS:
@@ -860,7 +860,7 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
     case HOLEY_ELEMENTS: {
       DisallowHeapAllocation no_gc;
       FixedArray* elements = FixedArray::cast(object->elements());
-      uint32_t length = static_cast<uint32_t>(elements->length());
+      auto length = static_cast<uint32_t>(elements->length());
       if (range < length) length = range;
       for (uint32_t i = 0; i < length; i++) {
         if (!elements->get(i)->IsTheHole(isolate)) {
@@ -877,7 +877,7 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
       }
       Handle<FixedDoubleArray> elements(
           FixedDoubleArray::cast(object->elements()), isolate);
-      uint32_t length = static_cast<uint32_t>(elements->length());
+      auto length = static_cast<uint32_t>(elements->length());
       if (range < length) length = range;
       for (uint32_t i = 0; i < length; i++) {
         if (!elements->is_the_hole(i)) {
@@ -895,7 +895,7 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
         Object* k = dict->KeyAt(j);
         if (!dict->IsKey(roots, k)) continue;
         DCHECK(k->IsNumber());
-        uint32_t index = static_cast<uint32_t>(k->Number());
+        auto index = static_cast<uint32_t>(k->Number());
         if (index < range) {
           indices->push_back(index);
         }
@@ -907,7 +907,7 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
       TYPED_ARRAYS(TYPED_ARRAY_CASE)
 #undef TYPED_ARRAY_CASE
       {
-        uint32_t length = static_cast<uint32_t>(
+        auto length = static_cast<uint32_t>(
             FixedArrayBase::cast(object->elements())->length());
         if (range <= length) {
           length = range;
@@ -940,7 +940,7 @@ void CollectElementIndices(Isolate* isolate, Handle<JSObject> object,
       Handle<JSValue> js_value = Handle<JSValue>::cast(object);
       DCHECK(js_value->value()->IsString());
       Handle<String> string(String::cast(js_value->value()), isolate);
-      uint32_t length = static_cast<uint32_t>(string->length());
+      auto length = static_cast<uint32_t>(string->length());
       uint32_t i = 0;
       uint32_t limit = Min(length, range);
       for (; i < limit; i++) {
@@ -1231,7 +1231,7 @@ Object* Slow_ArrayConcat(BuiltinArguments* args, Handle<Object> species,
         } else {
           DisallowHeapAllocation no_gc;
           JSArray* array = JSArray::cast(*obj);
-          uint32_t length = static_cast<uint32_t>(array->length()->Number());
+          auto length = static_cast<uint32_t>(array->length()->Number());
           switch (array->GetElementsKind()) {
             case HOLEY_DOUBLE_ELEMENTS:
             case PACKED_DOUBLE_ELEMENTS: {

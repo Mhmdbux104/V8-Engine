@@ -223,7 +223,7 @@ const AbstractType* Declarations::DeclareAbstractType(
 
 void Declarations::DeclareType(const std::string& name, const Type* type) {
   CheckAlreadyDeclared(name, "type");
-  TypeAlias* result = new TypeAlias(type);
+  auto* result = new TypeAlias(type);
   Declare(name, std::unique_ptr<TypeAlias>(result));
 }
 
@@ -235,7 +235,7 @@ void Declarations::DeclareStruct(Module* module, const std::string& name,
 
 Label* Declarations::DeclareLabel(const std::string& name) {
   CheckAlreadyDeclared(name, "label");
-  Label* result = new Label(name);
+  auto* result = new Label(name);
   Declare(name, std::unique_ptr<Declarable>(result));
   return result;
 }
@@ -283,7 +283,7 @@ Builtin* Declarations::DeclareBuiltin(const std::string& name,
                                       Builtin::Kind kind, bool external,
                                       const Signature& signature) {
   CheckAlreadyDeclared(name, "builtin");
-  Builtin* result = new Builtin(name, kind, external, signature);
+  auto* result = new Builtin(name, kind, external, signature);
   Declare(name, std::unique_ptr<Declarable>(result));
   return result;
 }
@@ -291,7 +291,7 @@ Builtin* Declarations::DeclareBuiltin(const std::string& name,
 RuntimeFunction* Declarations::DeclareRuntimeFunction(
     const std::string& name, const Signature& signature) {
   CheckAlreadyDeclared(name, "runtime function");
-  RuntimeFunction* result = new RuntimeFunction(name, signature);
+  auto* result = new RuntimeFunction(name, signature);
   Declare(name, std::unique_ptr<Declarable>(result));
   return result;
 }
@@ -302,7 +302,7 @@ Variable* Declarations::DeclareVariable(const std::string& var,
                    std::to_string(GetNextUniqueDeclarationNumber()));
   std::replace(name.begin(), name.end(), '.', '_');
   CheckAlreadyDeclared(var, "variable");
-  Variable* result = new Variable(var, name, type, is_const);
+  auto* result = new Variable(var, name, type, is_const);
   Declare(var, std::unique_ptr<Declarable>(result));
   return result;
 }
@@ -311,7 +311,7 @@ Parameter* Declarations::DeclareParameter(const std::string& name,
                                           const std::string& var_name,
                                           const Type* type) {
   CheckAlreadyDeclared(name, "parameter");
-  Parameter* result = new Parameter(name, type, var_name);
+  auto* result = new Parameter(name, type, var_name);
   Declare(name, std::unique_ptr<Declarable>(result));
   return result;
 }
@@ -320,7 +320,7 @@ Label* Declarations::DeclarePrivateLabel(const std::string& raw_name) {
   std::string name =
       raw_name + "_" + std::to_string(GetNextUniqueDeclarationNumber());
   CheckAlreadyDeclared(name, "label");
-  Label* result = new Label(name);
+  auto* result = new Label(name);
   Declare(name, std::unique_ptr<Declarable>(result));
   return result;
 }
@@ -329,14 +329,14 @@ void Declarations::DeclareExternConstant(const std::string& name,
                                          const Type* type,
                                          const std::string& value) {
   CheckAlreadyDeclared(name, "constant, parameter or arguments");
-  ExternConstant* result = new ExternConstant(name, type, value);
+  auto* result = new ExternConstant(name, type, value);
   Declare(name, std::unique_ptr<Declarable>(result));
 }
 
 ModuleConstant* Declarations::DeclareModuleConstant(const std::string& name,
                                                     const Type* type) {
   CheckAlreadyDeclared(name, "module constant");
-  ModuleConstant* result = new ModuleConstant(name, type);
+  auto* result = new ModuleConstant(name, type);
   Declare(name, std::unique_ptr<Declarable>(result));
   return result;
 }

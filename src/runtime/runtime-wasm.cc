@@ -245,7 +245,7 @@ RUNTIME_FUNCTION(Runtime_WasmRunInterpreter) {
   // cast it back to the raw pointer.
   CHECK(!arg_buffer_obj->IsHeapObject());
   CHECK(arg_buffer_obj->IsSmi());
-  Address arg_buffer = reinterpret_cast<Address>(*arg_buffer_obj);
+  auto arg_buffer = reinterpret_cast<Address>(*arg_buffer_obj);
 
   ClearThreadInWasmScope wasm_flag(true);
 

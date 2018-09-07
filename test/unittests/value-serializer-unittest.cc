@@ -58,7 +58,7 @@ class ValueSerializerTest : public TestWithIsolate {
     isolate_ = reinterpret_cast<i::Isolate*>(isolate());
   }
 
-  ~ValueSerializerTest() {
+  ~ValueSerializerTest() override {
     // In some cases unhandled scheduled exceptions from current test produce
     // that Context::New(isolate()) from next test's constructor returns NULL.
     // In order to prevent that, we added destructor which will clear scheduled
@@ -2024,7 +2024,7 @@ TEST_F(ValueSerializerTestWithSharedArrayBufferClone,
   {
     Context::Scope scope(serialization_context());
     const int32_t kMaxPages = 1;
-    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate());
+    auto* i_isolate = reinterpret_cast<i::Isolate*>(isolate());
     i::Handle<i::JSArrayBuffer> obj = Utils::OpenHandle(*input_buffer());
     input = Utils::Convert<i::WasmMemoryObject, Value>(
         i::WasmMemoryObject::New(i_isolate, obj, kMaxPages));
@@ -2385,7 +2385,7 @@ class ValueSerializerTestWithWasm : public ValueSerializerTest {
 
   class SerializeToTransfer : public ValueSerializer::Delegate {
    public:
-    SerializeToTransfer(
+    explicit SerializeToTransfer(
         std::vector<WasmCompiledModule::TransferrableModule>* modules)
         : modules_(modules) {}
     Maybe<uint32_t> GetWasmModuleTransferId(
@@ -2402,7 +2402,7 @@ class ValueSerializerTestWithWasm : public ValueSerializerTest {
 
   class DeserializeFromTransfer : public ValueDeserializer::Delegate {
    public:
-    DeserializeFromTransfer(
+    explicit DeserializeFromTransfer(
         std::vector<WasmCompiledModule::TransferrableModule>* modules)
         : modules_(modules) {}
 

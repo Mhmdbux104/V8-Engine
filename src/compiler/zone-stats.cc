@@ -16,7 +16,7 @@ ZoneStats::StatsScope::StatsScope(ZoneStats* zone_stats)
       max_allocated_bytes_(0) {
   zone_stats_->stats_.push_back(this);
   for (Zone* zone : zone_stats_->zones_) {
-    size_t size = static_cast<size_t>(zone->allocation_size());
+    auto size = static_cast<size_t>(zone->allocation_size());
     std::pair<InitialValues::iterator, bool> res =
         initial_values_.insert(std::make_pair(zone, size));
     USE(res);
@@ -38,7 +38,7 @@ size_t ZoneStats::StatsScope::GetCurrentAllocatedBytes() {
   for (Zone* zone : zone_stats_->zones_) {
     total += static_cast<size_t>(zone->allocation_size());
     // Adjust for initial values.
-    InitialValues::iterator it = initial_values_.find(zone);
+    auto it = initial_values_.find(zone);
     if (it != initial_values_.end()) {
       total -= it->second;
     }
@@ -56,7 +56,7 @@ void ZoneStats::StatsScope::ZoneReturned(Zone* zone) {
   // Update max.
   max_allocated_bytes_ = std::max(max_allocated_bytes_, current_total);
   // Drop zone from initial value map.
-  InitialValues::iterator it = initial_values_.find(zone);
+  auto it = initial_values_.find(zone);
   if (it != initial_values_.end()) {
     initial_values_.erase(it);
   }
@@ -101,7 +101,7 @@ void ZoneStats::ReturnZone(Zone* zone) {
     stat_scope->ZoneReturned(zone);
   }
   // Remove from used.
-  Zones::iterator it = std::find(zones_.begin(), zones_.end(), zone);
+  auto it = std::find(zones_.begin(), zones_.end(), zone);
   DCHECK(it != zones_.end());
   zones_.erase(it);
   total_deleted_bytes_ += static_cast<size_t>(zone->allocation_size());

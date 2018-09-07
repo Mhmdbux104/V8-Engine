@@ -63,7 +63,7 @@ static bool IsAddressWithinFuncCode(v8::Local<v8::Context> context,
 // from the calling function.  When this function runs, the stack contains
 // a C_Entry frame and a Construct frame above the calling function's frame.
 static void construct_call(const v8::FunctionCallbackInfo<v8::Value>& args) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(args.GetIsolate());
+  auto* isolate = reinterpret_cast<i::Isolate*>(args.GetIsolate());
   i::StackFrameIterator frame_iterator(isolate);
   CHECK(frame_iterator.frame()->is_exit() ||
         frame_iterator.frame()->is_builtin_exit());
@@ -87,9 +87,9 @@ static void construct_call(const v8::FunctionCallbackInfo<v8::Value>& args) {
   Address fp = calling_frame->fp();
   uint64_t kSmiValueMask =
       (static_cast<uintptr_t>(1) << (kSmiValueSize - 1)) - 1;
-  int32_t low_bits = static_cast<int32_t>(fp & kSmiValueMask);
+  auto low_bits = static_cast<int32_t>(fp & kSmiValueMask);
   fp >>= kSmiValueSize - 1;
-  int32_t high_bits = static_cast<int32_t>(fp & kSmiValueMask);
+  auto high_bits = static_cast<int32_t>(fp & kSmiValueMask);
   fp >>= kSmiValueSize - 1;
   CHECK_EQ(fp, 0);  // Ensure all the bits are successfully encoded.
   args.This()->Set(context, v8_str("low_bits"), v8_int(low_bits)).FromJust();

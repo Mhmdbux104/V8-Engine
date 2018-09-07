@@ -157,8 +157,8 @@ TEST(CodeEvents) {
   i::AbstractCode* comment2_code = CreateCode(&env);
   i::AbstractCode* moved_code = CreateCode(&env);
 
-  CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
-  ProfileGenerator* generator = new ProfileGenerator(profiles);
+  auto* profiles = new CpuProfilesCollection(isolate);
+  auto* generator = new ProfileGenerator(profiles);
   ProfilerEventsProcessor* processor = new ProfilerEventsProcessor(
       isolate, generator, v8::base::TimeDelta::FromMicroseconds(100));
   CpuProfiler profiler(isolate, profiles, generator, processor);
@@ -218,8 +218,8 @@ TEST(TickEvents) {
   i::AbstractCode* frame2_code = CreateCode(&env);
   i::AbstractCode* frame3_code = CreateCode(&env);
 
-  CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
-  ProfileGenerator* generator = new ProfileGenerator(profiles);
+  auto* profiles = new CpuProfilesCollection(isolate);
+  auto* generator = new ProfileGenerator(profiles);
   ProfilerEventsProcessor* processor =
       new ProfilerEventsProcessor(CcTest::i_isolate(), generator,
                                   v8::base::TimeDelta::FromMicroseconds(100));
@@ -287,8 +287,8 @@ TEST(Issue1398) {
 
   i::AbstractCode* code = CreateCode(&env);
 
-  CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
-  ProfileGenerator* generator = new ProfileGenerator(profiles);
+  auto* profiles = new CpuProfilesCollection(isolate);
+  auto* generator = new ProfileGenerator(profiles);
   ProfilerEventsProcessor* processor =
       new ProfilerEventsProcessor(CcTest::i_isolate(), generator,
                                   v8::base::TimeDelta::FromMicroseconds(100));
@@ -354,8 +354,8 @@ TEST(DeleteAllCpuProfiles) {
 
 static bool FindCpuProfile(v8::CpuProfiler* v8profiler,
                            const v8::CpuProfile* v8profile) {
-  i::CpuProfiler* profiler = reinterpret_cast<i::CpuProfiler*>(v8profiler);
-  const i::CpuProfile* profile =
+  auto* profiler = reinterpret_cast<i::CpuProfiler*>(v8profiler);
+  const auto* profile =
       reinterpret_cast<const i::CpuProfile*>(v8profile);
   int length = profiler->GetProfilesCount();
   for (int i = 0; i < length; i++) {
@@ -370,7 +370,7 @@ TEST(DeleteCpuProfile) {
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
   v8::CpuProfiler* cpu_profiler = v8::CpuProfiler::New(env->GetIsolate());
-  i::CpuProfiler* iprofiler = reinterpret_cast<i::CpuProfiler*>(cpu_profiler);
+  auto* iprofiler = reinterpret_cast<i::CpuProfiler*>(cpu_profiler);
 
   CHECK_EQ(0, iprofiler->GetProfilesCount());
   v8::Local<v8::String> name1 = v8_str("1");
@@ -456,7 +456,7 @@ v8::CpuProfile* ProfilerHelper::Run(v8::Local<v8::Function> function,
   profiler_->SetSamplingInterval(100);
   profiler_->StartProfiling(profile_name, mode, collect_samples);
 
-  v8::internal::CpuProfiler* iprofiler =
+  auto* iprofiler =
       reinterpret_cast<v8::internal::CpuProfiler*>(profiler_);
   v8::sampler::Sampler* sampler = iprofiler->processor()->sampler();
   sampler->StartCountingSamples();
@@ -1140,8 +1140,8 @@ static void TickLines(bool optimize) {
   i::Address code_address = code->raw_instruction_start();
   CHECK(code_address);
 
-  CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
-  ProfileGenerator* generator = new ProfileGenerator(profiles);
+  auto* profiles = new CpuProfilesCollection(isolate);
+  auto* generator = new ProfileGenerator(profiles);
   ProfilerEventsProcessor* processor =
       new ProfilerEventsProcessor(CcTest::i_isolate(), generator,
                                   v8::base::TimeDelta::FromMicroseconds(100));
@@ -1889,7 +1889,7 @@ TEST(DontStopOnFinishedProfileDelete) {
   v8::Context::Scope context_scope(env);
 
   v8::CpuProfiler* profiler = v8::CpuProfiler::New(env->GetIsolate());
-  i::CpuProfiler* iprofiler = reinterpret_cast<i::CpuProfiler*>(profiler);
+  auto* iprofiler = reinterpret_cast<i::CpuProfiler*>(profiler);
 
   CHECK_EQ(0, iprofiler->GetProfilesCount());
   v8::Local<v8::String> outer = v8_str("outer");
@@ -1920,7 +1920,7 @@ TEST(DontStopOnFinishedProfileDelete) {
 const char* GetBranchDeoptReason(v8::Local<v8::Context> context,
                                  i::CpuProfile* iprofile, const char* branch[],
                                  int length) {
-  v8::CpuProfile* profile = reinterpret_cast<v8::CpuProfile*>(iprofile);
+  auto* profile = reinterpret_cast<v8::CpuProfile*>(iprofile);
   const ProfileNode* iopt_function = nullptr;
   iopt_function = GetSimpleBranch(context, profile, branch, length);
   CHECK_EQ(1U, iopt_function->deopt_infos().size());
@@ -1936,7 +1936,7 @@ TEST(CollectDeoptEvents) {
   v8::Local<v8::Context> env = CcTest::NewContext(PROFILER_EXTENSION);
   v8::Context::Scope context_scope(env);
   ProfilerHelper helper(env);
-  i::CpuProfiler* iprofiler =
+  auto* iprofiler =
       reinterpret_cast<i::CpuProfiler*>(helper.profiler());
 
   const char opt_source[] =
@@ -2069,7 +2069,7 @@ TEST(DeoptAtFirstLevelInlinedSource) {
   v8::Local<v8::Context> env = CcTest::NewContext(PROFILER_EXTENSION);
   v8::Context::Scope context_scope(env);
   ProfilerHelper helper(env);
-  i::CpuProfiler* iprofiler =
+  auto* iprofiler =
       reinterpret_cast<i::CpuProfiler*>(helper.profiler());
 
   //   0.........1.........2.........3.........4.........5.........6.........7
@@ -2109,7 +2109,7 @@ TEST(DeoptAtFirstLevelInlinedSource) {
                 ;;;     Inline point: script_id 30 position: 36.
       4        opt_function 29 #4
   */
-  v8::CpuProfile* profile = reinterpret_cast<v8::CpuProfile*>(iprofile);
+  auto* profile = reinterpret_cast<v8::CpuProfile*>(iprofile);
 
   const char* branch[] = {"", "test"};
   const ProfileNode* itest_node =
@@ -2139,7 +2139,7 @@ TEST(DeoptAtSecondLevelInlinedSource) {
   v8::Local<v8::Context> env = CcTest::NewContext(PROFILER_EXTENSION);
   v8::Context::Scope context_scope(env);
   ProfilerHelper helper(env);
-  i::CpuProfiler* iprofiler =
+  auto* iprofiler =
       reinterpret_cast<i::CpuProfiler*>(helper.profiler());
 
   //   0.........1.........2.........3.........4.........5.........6.........7
@@ -2183,7 +2183,7 @@ TEST(DeoptAtSecondLevelInlinedSource) {
       3          opt_function 29 #5
   */
 
-  v8::CpuProfile* profile = reinterpret_cast<v8::CpuProfile*>(iprofile);
+  auto* profile = reinterpret_cast<v8::CpuProfile*>(iprofile);
 
   const char* branch[] = {"", "test1"};
   const ProfileNode* itest_node =
@@ -2214,7 +2214,7 @@ TEST(DeoptUntrackedFunction) {
   v8::Local<v8::Context> env = CcTest::NewContext(PROFILER_EXTENSION);
   v8::Context::Scope context_scope(env);
   ProfilerHelper helper(env);
-  i::CpuProfiler* iprofiler =
+  auto* iprofiler =
       reinterpret_cast<i::CpuProfiler*>(helper.profiler());
 
   //   0.........1.........2.........3.........4.........5.........6.........7
@@ -2242,7 +2242,7 @@ TEST(DeoptUntrackedFunction) {
 
   i::CpuProfile* iprofile = iprofiler->GetProfile(0);
   iprofile->Print();
-  v8::CpuProfile* profile = reinterpret_cast<v8::CpuProfile*>(iprofile);
+  auto* profile = reinterpret_cast<v8::CpuProfile*>(iprofile);
 
   const char* branch[] = {"", "test"};
   const ProfileNode* itest_node =
@@ -2294,11 +2294,11 @@ TEST(TracingCpuProfiler) {
   static_cast<v8::platform::DefaultPlatform*>(default_platform.get())
       ->SetTracingController(std::move(tracing));
 
-  CpuProfileEventChecker* event_checker = new CpuProfileEventChecker();
+  auto* event_checker = new CpuProfileEventChecker();
   TraceBuffer* ring_buffer =
       TraceBuffer::CreateTraceBufferRingBuffer(1, event_checker);
   tracing_controller->Initialize(ring_buffer);
-  TraceConfig* trace_config = new TraceConfig();
+  auto* trace_config = new TraceConfig();
   trace_config->AddIncludedCategory(
       TRACE_DISABLED_BY_DEFAULT("v8.cpu_profiler"));
 
@@ -2443,7 +2443,7 @@ TEST(CodeEntriesMemoryLeak) {
     profile->Delete();
   }
 
-  i::CpuProfiler* profiler =
+  auto* profiler =
       reinterpret_cast<i::CpuProfiler*>(helper.profiler());
   CHECK(!profiler->profiler_listener_for_test());
 }

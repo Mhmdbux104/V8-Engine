@@ -58,7 +58,7 @@ namespace {
 
 bool ExtractStringSetting(Isolate* isolate, Handle<JSObject> options,
                           const char* key, icu::UnicodeString* setting) {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   Handle<String> str = isolate->factory()->NewStringFromAsciiChecked(key);
   Handle<Object> object =
       JSReceiver::GetProperty(isolate, options, str).ToHandleChecked();
@@ -95,7 +95,7 @@ bool ExtractBooleanSetting(Isolate* isolate, Handle<JSObject> options,
 }
 
 icu::Locale CreateICULocale(Isolate* isolate, Handle<String> bcp47_locale_str) {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   v8::String::Utf8Value bcp47_locale(v8_isolate,
                                      v8::Utils::ToLocal(bcp47_locale_str));
   CHECK_NOT_NULL(*bcp47_locale);
@@ -142,7 +142,7 @@ icu::SimpleDateFormat* CreateICUDateFormat(Isolate* isolate,
 
   if (calendar->getDynamicClassID() ==
       icu::GregorianCalendar::getStaticClassID()) {
-    icu::GregorianCalendar* gc = (icu::GregorianCalendar*)calendar;
+    auto* gc = (icu::GregorianCalendar*)calendar;
     UErrorCode status = U_ZERO_ERROR;
     // The beginning of ECMAScript time, namely -(2**53)
     const double start_of_time = -9007199254740992;
@@ -733,7 +733,7 @@ bool CreateICUPluralRules(Isolate* isolate, const icu::Locale& icu_locale,
     return false;
   }
 
-  icu::DecimalFormat* number_format = static_cast<icu::DecimalFormat*>(
+  auto* number_format = static_cast<icu::DecimalFormat*>(
       icu::NumberFormat::createInstance(icu_locale, UNUM_DECIMAL, status));
 
   if (U_FAILURE(status)) {
@@ -1049,7 +1049,7 @@ bool Intl::RemoveLocaleScriptTag(const std::string& icu_locale,
                                  std::string* locale_less_script) {
   icu::Locale new_locale = icu::Locale::createCanonical(icu_locale.c_str());
   const char* icu_script = new_locale.getScript();
-  if (icu_script == NULL || strlen(icu_script) == 0) {
+  if (icu_script == nullptr || strlen(icu_script) == 0) {
     *locale_less_script = std::string();
     return false;
   }
@@ -1777,7 +1777,7 @@ MaybeHandle<String> Intl::CanonicalizeLanguageTag(Isolate* isolate,
 
 // ecma-402/#sec-currencydigits
 Handle<Smi> Intl::CurrencyDigits(Isolate* isolate, Handle<String> currency) {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   v8::String::Value currency_string(v8_isolate, v8::Utils::ToLocal(currency));
   CHECK_NOT_NULL(*currency_string);
 

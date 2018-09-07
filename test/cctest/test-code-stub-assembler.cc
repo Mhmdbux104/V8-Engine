@@ -902,7 +902,7 @@ TEST(TransitionLookup) {
 
     if ((i & 2) == 0) {
       for (int j = 0; j < ATTRS_COUNT; j++) {
-        PropertyAttributes attributes = static_cast<PropertyAttributes>(j);
+        auto attributes = static_cast<PropertyAttributes>(j);
         if (attributes == base_attributes) continue;
         // Don't add private symbols with enumerable attributes.
         if (is_private && ((attributes & DONT_ENUM) == 0)) continue;
@@ -2828,7 +2828,7 @@ TEST(LoadJSArrayElementsMap) {
   for (int kind = 0; kind <= HOLEY_DOUBLE_ELEMENTS; kind++) {
     Handle<Map> csa_result =
         ft.CallChecked<Map>(handle(Smi::FromInt(kind), isolate));
-    ElementsKind elements_kind = static_cast<ElementsKind>(kind);
+    auto elements_kind = static_cast<ElementsKind>(kind);
     Handle<Map> result(
         isolate->native_context()->GetInitialJSArrayMap(elements_kind),
         isolate);

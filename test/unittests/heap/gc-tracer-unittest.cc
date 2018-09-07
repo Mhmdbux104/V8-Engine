@@ -76,7 +76,7 @@ TEST_F(GCTracerTest, AllocationThroughput) {
   size_t counter2 = 2000;
   SampleAndAddAllocaton(tracer, time2, counter2, counter2);
   // Will only consider the current sample.
-  size_t throughput = static_cast<size_t>(
+  auto throughput = static_cast<size_t>(
       tracer->AllocationThroughputInBytesPerMillisecond(100));
   EXPECT_EQ(2 * (counter2 - counter1) / (time2 - time1), throughput);
   int time3 = 1000;
@@ -142,7 +142,7 @@ TEST_F(GCTracerTest, OldGenerationAllocationThroughputWithProvidedTime) {
   size_t counter2 = 2000;
   SampleAndAddAllocaton(tracer, time2, 0, counter2);
   // Will only consider the current sample.
-  size_t throughput = static_cast<size_t>(
+  auto throughput = static_cast<size_t>(
       tracer->OldGenerationAllocationThroughputInBytesPerMillisecond(100));
   EXPECT_EQ((counter2 - counter1) / (time2 - time1), throughput);
   int time3 = 1000;

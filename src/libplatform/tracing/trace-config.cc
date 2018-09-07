@@ -15,7 +15,7 @@ namespace platform {
 namespace tracing {
 
 TraceConfig* TraceConfig::CreateDefaultTraceConfig() {
-  TraceConfig* trace_config = new TraceConfig();
+  auto* trace_config = new TraceConfig();
   trace_config->included_categories_.push_back("v8");
   return trace_config;
 }

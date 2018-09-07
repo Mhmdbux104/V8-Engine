@@ -187,7 +187,7 @@ ProfileNode* ProfileNode::FindChild(CodeEntry* entry, int line_number) {
 ProfileNode* ProfileNode::FindOrAddChild(CodeEntry* entry, int line_number) {
   auto map_entry = children_.find({entry, line_number});
   if (map_entry == children_.end()) {
-    ProfileNode* node = new ProfileNode(tree_, entry, this, line_number);
+    auto* node = new ProfileNode(tree_, entry, this, line_number);
     children_[{entry, line_number}] = node;
     children_list_.push_back(node);
     return node;
@@ -214,7 +214,7 @@ bool ProfileNode::GetLineTicks(v8::CpuProfileNode::LineTick* entries,
                                unsigned int length) const {
   if (entries == nullptr || length == 0) return false;
 
-  unsigned line_count = static_cast<unsigned>(line_ticks_.size());
+  auto line_count = static_cast<unsigned>(line_ticks_.size());
 
   if (line_count == 0) return true;
   if (length < line_count) return false;
@@ -710,7 +710,7 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
           {FindEntry(reinterpret_cast<Address>(sample.external_callback_entry)),
            no_line_info});
     } else {
-      Address attributed_pc = reinterpret_cast<Address>(sample.pc);
+      auto attributed_pc = reinterpret_cast<Address>(sample.pc);
       CodeEntry* pc_entry = FindEntry(attributed_pc);
       // If there is no pc_entry, we're likely in native code. Find out if the
       // top of the stack (the return address) was pointing inside a JS
@@ -751,7 +751,7 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
     }
 
     for (unsigned i = 0; i < sample.frames_count; ++i) {
-      Address stack_pos = reinterpret_cast<Address>(sample.stack[i]);
+      auto stack_pos = reinterpret_cast<Address>(sample.stack[i]);
       CodeEntry* entry = FindEntry(stack_pos);
       int line_number = no_line_info;
       if (entry) {

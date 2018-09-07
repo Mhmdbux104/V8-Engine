@@ -961,8 +961,8 @@ uint32_t Literal::Hash() {
 
 // static
 bool Literal::Match(void* a, void* b) {
-  Literal* x = static_cast<Literal*>(a);
-  Literal* y = static_cast<Literal*>(b);
+  auto* x = static_cast<Literal*>(a);
+  auto* y = static_cast<Literal*>(b);
   return (x->IsString() && y->IsString() &&
           x->AsRawString() == y->AsRawString()) ||
          (x->IsNumber() && y->IsNumber() && x->AsNumber() == y->AsNumber());

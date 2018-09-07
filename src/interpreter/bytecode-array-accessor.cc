@@ -236,7 +236,7 @@ bool BytecodeArrayAccessor::OffsetWithinBytecode(int offset) const {
 }
 
 std::ostream& BytecodeArrayAccessor::PrintTo(std::ostream& os) const {
-  const uint8_t* bytecode_addr = reinterpret_cast<const uint8_t*>(
+  const auto* bytecode_addr = reinterpret_cast<const uint8_t*>(
       bytecode_array()->GetFirstBytecodeAddress() + bytecode_offset_);
   return BytecodeDecoder::Decode(os, bytecode_addr,
                                  bytecode_array()->parameter_count());

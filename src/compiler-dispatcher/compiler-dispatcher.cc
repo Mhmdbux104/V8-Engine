@@ -88,7 +88,7 @@ MemoryPressureTask::MemoryPressureTask(CancelableTaskManager* task_manager,
                                        CompilerDispatcher* dispatcher)
     : CancelableTask(task_manager), dispatcher_(dispatcher) {}
 
-MemoryPressureTask::~MemoryPressureTask() {}
+MemoryPressureTask::~MemoryPressureTask() = default;
 
 void MemoryPressureTask::RunInternal() {
   dispatcher_->AbortAll(BlockingBehavior::kDontBlock);
@@ -115,7 +115,7 @@ CompilerDispatcher::AbortTask::AbortTask(CancelableTaskManager* task_manager,
                                          CompilerDispatcher* dispatcher)
     : CancelableTask(task_manager), dispatcher_(dispatcher) {}
 
-CompilerDispatcher::AbortTask::~AbortTask() {}
+CompilerDispatcher::AbortTask::~AbortTask() = default;
 
 void CompilerDispatcher::AbortTask::RunInternal() {
   dispatcher_->AbortInactiveJobs();
@@ -140,7 +140,7 @@ CompilerDispatcher::WorkerTask::WorkerTask(CancelableTaskManager* task_manager,
                                            CompilerDispatcher* dispatcher)
     : CancelableTask(task_manager), dispatcher_(dispatcher) {}
 
-CompilerDispatcher::WorkerTask::~WorkerTask() {}
+CompilerDispatcher::WorkerTask::~WorkerTask() = default;
 
 void CompilerDispatcher::WorkerTask::RunInternal() {
   dispatcher_->DoBackgroundWork();
@@ -164,7 +164,7 @@ CompilerDispatcher::IdleTask::IdleTask(CancelableTaskManager* task_manager,
                                        CompilerDispatcher* dispatcher)
     : CancelableIdleTask(task_manager), dispatcher_(dispatcher) {}
 
-CompilerDispatcher::IdleTask::~IdleTask() {}
+CompilerDispatcher::IdleTask::~IdleTask() = default;
 
 void CompilerDispatcher::IdleTask::RunInternal(double deadline_in_seconds) {
   dispatcher_->DoIdleWork(deadline_in_seconds);
@@ -229,7 +229,7 @@ bool CompilerDispatcher::CanEnqueue(Handle<SharedFunctionInfo> function) {
 CompilerDispatcher::JobId CompilerDispatcher::Enqueue(
     std::unique_ptr<CompilerDispatcherJob> job) {
   DCHECK(!job->IsFinished());
-  JobMap::const_iterator it = InsertJob(std::move(job));
+  auto it = InsertJob(std::move(job));
   ConsiderJobForBackgroundProcessing(it->second.get());
   ScheduleIdleTaskIfNeeded();
   return it->first;
@@ -238,7 +238,7 @@ CompilerDispatcher::JobId CompilerDispatcher::Enqueue(
 CompilerDispatcher::JobId CompilerDispatcher::EnqueueAndStep(
     std::unique_ptr<CompilerDispatcherJob> job) {
   DCHECK(!job->IsFinished());
-  JobMap::const_iterator it = InsertJob(std::move(job));
+  auto it = InsertJob(std::move(job));
   if (trace_compiler_dispatcher_) {
     PrintF("CompilerDispatcher: stepping ");
     it->second->ShortPrintOnMainThread();
@@ -332,7 +332,7 @@ bool CompilerDispatcher::FinishNow(CompilerDispatcherJob* job) {
 bool CompilerDispatcher::FinishNow(Handle<SharedFunctionInfo> function) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompilerDispatcherFinishNow");
-  JobMap::const_iterator job = GetJobFor(function);
+  auto job = GetJobFor(function);
   CHECK(job != jobs_.end());
   bool result = FinishNow(job->second.get());
   RemoveIfFinished(job);
@@ -467,7 +467,7 @@ void CompilerDispatcher::MemoryPressureNotification(
 CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::GetJobFor(
     Handle<SharedFunctionInfo> shared) const {
   JobId* job_id_ptr = shared_to_unoptimized_job_id_.Find(shared);
-  JobMap::const_iterator job = jobs_.end();
+  auto job = jobs_.end();
   if (job_id_ptr) {
     job = jobs_.find(*job_id_ptr);
     DCHECK(job == jobs_.end() ||
@@ -477,7 +477,7 @@ CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::GetJobFor(
 }
 
 void CompilerDispatcher::ScheduleIdleTaskFromAnyThread() {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+  auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   if (!platform_->IdleTasksEnabled(v8_isolate)) return;
   {
     base::LockGuard<base::Mutex> lock(&mutex_);
@@ -494,7 +494,7 @@ void CompilerDispatcher::ScheduleIdleTaskIfNeeded() {
 }
 
 void CompilerDispatcher::ScheduleAbortTask() {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
+  auto* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   platform_->CallOnForegroundThread(v8_isolate,
                                     new AbortTask(task_manager_.get(), this));
 }

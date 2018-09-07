@@ -1019,8 +1019,8 @@ void AccessorAssembler::CheckFieldType(TNode<DescriptorArray> descriptors,
     GotoIf(TaggedIsSmi(value), bailout);
     TNode<MaybeObject> field_type = LoadFieldTypeByKeyIndex(
         descriptors, UncheckedCast<IntPtrT>(name_index));
-    intptr_t kNoneType = reinterpret_cast<intptr_t>(FieldType::None());
-    intptr_t kAnyType = reinterpret_cast<intptr_t>(FieldType::Any());
+    auto kNoneType = reinterpret_cast<intptr_t>(FieldType::None());
+    auto kAnyType = reinterpret_cast<intptr_t>(FieldType::Any());
     DCHECK_NE(kNoneType, kClearedWeakHeapObject);
     DCHECK_NE(kAnyType, kClearedWeakHeapObject);
     // FieldType::None can't hold any value.
@@ -2259,7 +2259,7 @@ void AccessorAssembler::TryProbeStubCacheTable(
     StubCache* stub_cache, StubCacheTable table_id, Node* entry_offset,
     Node* name, Node* map, Label* if_handler,
     TVariable<MaybeObject>* var_handler, Label* if_miss) {
-  StubCache::Table table = static_cast<StubCache::Table>(table_id);
+  auto table = static_cast<StubCache::Table>(table_id);
 #ifdef DEBUG
   if (FLAG_test_secondary_stub_cache && table == StubCache::kPrimary) {
     Goto(if_miss);

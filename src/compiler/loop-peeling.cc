@@ -166,7 +166,7 @@ class PeeledIterationImpl : public PeeledIteration {
 Node* PeeledIteration::map(Node* node) {
   // TODO(turbofan): we use a simple linear search, since the peeled iteration
   // is really only used in testing.
-  PeeledIterationImpl* impl = static_cast<PeeledIterationImpl*>(this);
+  auto* impl = static_cast<PeeledIterationImpl*>(this);
   for (size_t i = 0; i < impl->node_pairs_.size(); i += 2) {
     if (impl->node_pairs_[i] == node) return impl->node_pairs_[i + 1];
   }
@@ -216,7 +216,7 @@ PeeledIteration* LoopPeeler::Peel(LoopTree::Loop* loop) {
   //============================================================================
   // Construct the peeled iteration.
   //============================================================================
-  PeeledIterationImpl* iter = new (tmp_zone_) PeeledIterationImpl(tmp_zone_);
+  auto* iter = new (tmp_zone_) PeeledIterationImpl(tmp_zone_);
   size_t estimated_peeled_size = 5 + (loop->TotalSize()) * 2;
   Peeling peeling(graph_, estimated_peeled_size, &iter->node_pairs_);
 

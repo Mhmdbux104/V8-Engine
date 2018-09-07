@@ -53,7 +53,7 @@ typedef bool (*CallbackFn)(Local<v8::Context>, Local<v8::String>);
 CallbackFn Callback[kNumTestValues] = {nullptr, FalseCallback, TrueCallback};
 
 void BuildTrivialModule(Zone* zone, ZoneBuffer* buffer) {
-  WasmModuleBuilder* builder = new (zone) WasmModuleBuilder(zone);
+  auto* builder = new (zone) WasmModuleBuilder(zone);
   builder->WriteTo(*buffer);
 }
 

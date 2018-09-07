@@ -937,7 +937,7 @@ class BackgroundCompileTask : public ScriptCompiler::ScriptStreamingTask {
  public:
   BackgroundCompileTask(ScriptStreamingData* source, Isolate* isolate);
 
-  virtual void Run();
+  void Run() override;
 
  private:
   ScriptStreamingData* source_;  // Not owned.
@@ -957,7 +957,7 @@ BackgroundCompileTask::BackgroundCompileTask(ScriptStreamingData* source,
 
   // Prepare the data for the internalization phase and compilation phase, which
   // will happen in the main thread after parsing.
-  ParseInfo* info = new ParseInfo(isolate);
+  auto* info = new ParseInfo(isolate);
   LOG(isolate, ScriptEvent(Logger::ScriptEventType::kStreamingCompile,
                            info->script_id()));
   if (V8_UNLIKELY(FLAG_runtime_stats)) {
@@ -1918,7 +1918,7 @@ ScriptStreamingData::ScriptStreamingData(
     ScriptCompiler::StreamedSource::Encoding encoding)
     : source_stream(source_stream), encoding(encoding) {}
 
-ScriptStreamingData::~ScriptStreamingData() {}
+ScriptStreamingData::~ScriptStreamingData() = default;
 
 void ScriptStreamingData::Release() {
   parser.reset();

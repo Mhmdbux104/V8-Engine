@@ -245,8 +245,8 @@ class TyperTest : public TypedGraphTest {
       Type r2 = RandomRange(true);
       Type expected_type = TypeBinaryOp(op, r1, r2);
       for (int i = 0; i < 10; i++) {
-        int32_t x1 = static_cast<int32_t>(RandomInt(r1.AsRange()));
-        int32_t x2 = static_cast<int32_t>(RandomInt(r2.AsRange()));
+        auto x1 = static_cast<int32_t>(RandomInt(r1.AsRange()));
+        auto x2 = static_cast<int32_t>(RandomInt(r2.AsRange()));
         double result_value = opfun(x1, x2);
         Type result_type = Type::NewConstant(
             &js_heap_broker_, isolate()->factory()->NewNumber(result_value),

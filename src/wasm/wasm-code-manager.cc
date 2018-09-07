@@ -327,7 +327,7 @@ NativeModule::NativeModule(Isolate* isolate, bool can_request_more,
 
 void NativeModule::ReserveCodeTableForTesting(uint32_t max_functions) {
   DCHECK_LE(num_functions(), max_functions);
-  WasmCode** new_table = new WasmCode*[max_functions];
+  auto** new_table = new WasmCode*[max_functions];
   memset(new_table, 0, max_functions * sizeof(*new_table));
   memcpy(new_table, code_table_.get(),
          module_->num_declared_functions * sizeof(*new_table));
@@ -676,7 +676,7 @@ Address NativeModule::AllocateForCode(size_t size) {
       commit_end = start;
     }
 #else
-    size_t commit_size = static_cast<size_t>(commit_end - commit_start);
+    auto commit_size = static_cast<size_t>(commit_end - commit_start);
     DCHECK(IsAligned(commit_size, AllocatePageSize()));
     if (!wasm_code_manager_->Commit(commit_start, commit_size)) {
       return kNullAddress;
@@ -719,7 +719,7 @@ Address NativeModule::GetCallTargetForFunction(uint32_t func_index) const {
 uint32_t NativeModule::GetFunctionIndexFromJumpTableSlot(
     Address slot_address) const {
   DCHECK(is_jump_table_slot(slot_address));
-  uint32_t offset =
+  auto offset =
       static_cast<uint32_t>(slot_address - jump_table_->instruction_start());
   uint32_t slot_idx = offset / JumpTableAssembler::kJumpTableSlotSize;
   DCHECK_LT(slot_idx, module_->num_declared_functions);
@@ -814,7 +814,7 @@ namespace {
 
 void ModuleSamplingCallback(v8::Isolate* v8_isolate, v8::GCType type,
                             v8::GCCallbackFlags flags, void* data) {
-  Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate);
+  auto* isolate = reinterpret_cast<Isolate*>(v8_isolate);
   isolate->wasm_engine()->code_manager()->SampleModuleSizes(isolate);
 }
 

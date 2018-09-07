@@ -20,8 +20,8 @@ StateValuesCache::StateValuesCache(JSGraph* js_graph)
 
 // static
 bool StateValuesCache::AreKeysEqual(void* key1, void* key2) {
-  NodeKey* node_key1 = reinterpret_cast<NodeKey*>(key1);
-  NodeKey* node_key2 = reinterpret_cast<NodeKey*>(key2);
+  auto* node_key1 = reinterpret_cast<NodeKey*>(key1);
+  auto* node_key2 = reinterpret_cast<NodeKey*>(key2);
 
   if (node_key1->node == nullptr) {
     if (node_key2->node == nullptr) {
@@ -126,7 +126,7 @@ Node* StateValuesCache::GetValuesNodeFromCache(Node** nodes, size_t count,
     int node_count = static_cast<int>(count);
     node = graph()->NewNode(common()->StateValues(node_count, mask), node_count,
                             nodes);
-    NodeKey* new_key = new (zone()->New(sizeof(NodeKey))) NodeKey(node);
+    auto* new_key = new (zone()->New(sizeof(NodeKey))) NodeKey(node);
     lookup->key = new_key;
     lookup->value = node;
   } else {

@@ -259,7 +259,7 @@ void ProducedPreParsedScopeData::SaveScopeAllocationData(
     return;
   }
 
-  uint32_t scope_data_start = static_cast<uint32_t>(byte_data_->size());
+  auto scope_data_start = static_cast<uint32_t>(byte_data_->size());
 
   // If there are no skippable inner functions, we don't need to save anything.
   if (scope_data_start == kPlaceholderSize) {
@@ -489,7 +489,7 @@ size_t ConsumedPreParsedScopeData::ByteData::RemainingBytes() const {
 ConsumedPreParsedScopeData::ConsumedPreParsedScopeData()
     : isolate_(nullptr), scope_data_(new ByteData()), child_index_(0) {}
 
-ConsumedPreParsedScopeData::~ConsumedPreParsedScopeData() {}
+ConsumedPreParsedScopeData::~ConsumedPreParsedScopeData() = default;
 
 void ConsumedPreParsedScopeData::SetData(Isolate* isolate,
                                          Handle<PreParsedScopeData> data) {

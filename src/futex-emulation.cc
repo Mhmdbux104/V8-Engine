@@ -92,7 +92,7 @@ Object* FutexEmulation::Wait(Isolate* isolate,
   DCHECK(addr < NumberToSize(array_buffer->byte_length()));
 
   void* backing_store = array_buffer->backing_store();
-  int32_t* p =
+  auto* p =
       reinterpret_cast<int32_t*>(static_cast<int8_t*>(backing_store) + addr);
 
   FutexWaitListNode* node = isolate->futex_wait_list_node();
@@ -223,7 +223,7 @@ Object* FutexEmulation::Wait(Isolate* isolate,
     }
 
     wait_list_.Pointer()->RemoveNode(node);
-  } while (0);
+  } while (false);
 
   isolate->RunAtomicsWaitCallback(callback_result, array_buffer, addr, value,
                                   rel_timeout_ms, nullptr);

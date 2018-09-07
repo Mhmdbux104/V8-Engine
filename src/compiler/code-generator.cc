@@ -495,7 +495,7 @@ void CodeGenerator::GetPushCompatibleMoves(Instruction* instr,
   pushes->clear();
   for (int i = Instruction::FIRST_GAP_POSITION;
        i <= Instruction::LAST_GAP_POSITION; ++i) {
-    Instruction::GapPosition inner_pos =
+    auto inner_pos =
         static_cast<Instruction::GapPosition>(i);
     ParallelMove* parallel_move = instr->GetParallelMove(inner_pos);
     if (parallel_move != nullptr) {
@@ -761,7 +761,7 @@ StubCallMode CodeGenerator::DetermineStubCallMode() const {
 void CodeGenerator::AssembleGaps(Instruction* instr) {
   for (int i = Instruction::FIRST_GAP_POSITION;
        i <= Instruction::LAST_GAP_POSITION; i++) {
-    Instruction::GapPosition inner_pos =
+    auto inner_pos =
         static_cast<Instruction::GapPosition>(i);
     ParallelMove* move = instr->GetParallelMove(inner_pos);
     if (move != nullptr) resolver()->Resolve(move);
@@ -880,7 +880,7 @@ void CodeGenerator::RecordCallPosition(Instruction* instr) {
     int deopt_state_id = BuildTranslation(instr, pc_offset, frame_state_offset,
                                           descriptor->state_combine());
 
-    DeoptimizationExit* const exit = new (zone())
+    auto* const exit = new (zone())
         DeoptimizationExit(deopt_state_id, current_source_position_);
     deoptimization_exits_.push_back(exit);
     safepoints()->RecordLazyDeoptimizationIndex(deopt_state_id);
@@ -905,14 +905,14 @@ DeoptimizationEntry const& CodeGenerator::GetDeoptimizationEntry(
 
 DeoptimizeKind CodeGenerator::GetDeoptimizationKind(
     int deoptimization_id) const {
-  size_t const index = static_cast<size_t>(deoptimization_id);
+  auto const index = static_cast<size_t>(deoptimization_id);
   DCHECK_LT(index, deoptimization_states_.size());
   return deoptimization_states_[index]->kind();
 }
 
 DeoptimizeReason CodeGenerator::GetDeoptimizationReason(
     int deoptimization_id) const {
-  size_t const index = static_cast<size_t>(deoptimization_id);
+  auto const index = static_cast<size_t>(deoptimization_id);
   DCHECK_LT(index, deoptimization_states_.size());
   return deoptimization_states_[index]->reason();
 }
@@ -1222,7 +1222,7 @@ DeoptimizationExit* CodeGenerator::AddDeoptimizationExit(
   int const deoptimization_id = BuildTranslation(
       instr, -1, frame_state_offset, OutputFrameStateCombine::Ignore());
 
-  DeoptimizationExit* const exit = new (zone())
+  auto* const exit = new (zone())
       DeoptimizationExit(deoptimization_id, current_source_position_);
   deoptimization_exits_.push_back(exit);
   return exit;
@@ -1256,7 +1256,7 @@ OutOfLineCode::OutOfLineCode(CodeGenerator* gen)
   gen->ools_ = this;
 }
 
-OutOfLineCode::~OutOfLineCode() {}
+OutOfLineCode::~OutOfLineCode() = default;
 
 Handle<Object> DeoptimizationLiteral::Reify(Isolate* isolate) const {
   return object_.is_null() ? isolate->factory()->NewNumber(number_) : object_;

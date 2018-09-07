@@ -24,8 +24,7 @@ RegExpMacroAssembler::RegExpMacroAssembler(Isolate* isolate, Zone* zone)
       zone_(zone) {}
 
 
-RegExpMacroAssembler::~RegExpMacroAssembler() {
-}
+RegExpMacroAssembler::~RegExpMacroAssembler() = default;
 
 
 int RegExpMacroAssembler::CaseInsensitiveCompareUC16(Address byte_offset1,
@@ -118,8 +117,7 @@ NativeRegExpMacroAssembler::NativeRegExpMacroAssembler(Isolate* isolate,
     : RegExpMacroAssembler(isolate, zone) {}
 
 
-NativeRegExpMacroAssembler::~NativeRegExpMacroAssembler() {
-}
+NativeRegExpMacroAssembler::~NativeRegExpMacroAssembler() = default;
 
 
 bool NativeRegExpMacroAssembler::CanReadUnaligned() {
