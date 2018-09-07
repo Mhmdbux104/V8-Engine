@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffdd8ff4_5a6dc7ac",
+        "filename": "src/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T17:33:41Z",
+      "side": 1,
+      "message": "I\u0027m sorry but how about kMaybeKeyed and kNamed? Camillo?",
+      "range": {
+        "startLine": 344,
+        "startChar": 26,
+        "endLine": 344,
+        "endChar": 31
+      },
+      "revId": "c7861212b7d401acb37a1aaa67e10990668f408e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e57800d7_b406b379",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T17:33:41Z",
+      "side": 1,
+      "message": "Why?",
+      "revId": "c7861212b7d401acb37a1aaa67e10990668f408e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70453a79_7bd40085",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T17:33:41Z",
+      "side": 1,
+      "message": "Why did this change? Shouldn\u0027t this be kNotKeyed?",
+      "revId": "c7861212b7d401acb37a1aaa67e10990668f408e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b4e2869_c9d7b18f",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-07T17:33:41Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c7861212b7d401acb37a1aaa67e10990668f408e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
