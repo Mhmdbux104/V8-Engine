@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6a3ab20_15b7458a",
+        "filename": "src/libplatform/default-platform.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:01:19Z",
+      "side": 1,
+      "message": "nit: missing braces",
+      "revId": "005281e7583e66a1ab531422a4e80937c7c386d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
