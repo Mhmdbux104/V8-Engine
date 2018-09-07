@@ -70,6 +70,41 @@
     },
     {
       "key": {
+        "uuid": "2e9da696_14938d6f",
+        "filename": "src/objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T13:59:30Z",
+      "side": 1,
+      "message": "I think we agreed on something like:\n\nenum class StoreOrigin { kKeyed, kNotKeyed }",
+      "parentUuid": "36f1cd58_6022512b",
+      "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b059123_a716f66e",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T13:59:30Z",
+      "side": 1,
+      "message": "As discussed offline: \n- Runtime_SetProperty \u003d\u003e KeyedStore\n- Runtime_SetNamedProperty \u003d\u003e NamedStore\n\nAnd make sure there is an adequate comment to not confuse future users.",
+      "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25fcb2bd_c5b2ff65",
         "filename": "test/cctest/interpreter/bytecode_expectations/PropertyLoadStoreOneShot.golden",
         "patchSetId": 5
