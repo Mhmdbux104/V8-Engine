@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b27658d_992cb41a",
+        "filename": "src/compiler/frame-states.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-07T08:41:29Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand the reason for this ternary. Shouldn\u0027t this just always be {stack_parameter_count + descriptor.GetRegisterParameterCount}. We should be able to assume that {stack_parameter_count \u003e\u003d 0} here, and could even DCHECK that to make sure.",
+      "range": {
+        "startLine": 148,
+        "startChar": 28,
+        "endLine": 151,
+        "endChar": 35
+      },
+      "revId": "d1a74663477d75d5188a5cd90e8b319011172437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604ae5b4_9714aea4",
+        "filename": "src/compiler/js-generic-lowering.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-07T08:41:29Z",
+      "side": 1,
+      "message": "question: A {Callable} is a pair of two pointers, shouldn\u0027t the compiler in the optimal case pass these two values directly in registers anyways instead of \"creating a copy\" of {Callable}? Will the same be true when it is passed by reference here?",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 40,
+        "endChar": 56
+      },
+      "revId": "d1a74663477d75d5188a5cd90e8b319011172437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
