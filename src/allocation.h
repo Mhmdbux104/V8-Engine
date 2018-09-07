@@ -161,7 +161,7 @@ class V8_EXPORT_PRIVATE VirtualMemory final {
   // aligned per alignment. This may not be at the position returned by
   // address().
   VirtualMemory(v8::PageAllocator* page_allocator, size_t size, void* hint,
-                size_t alignment = AllocatePageSize());
+                size_t alignment = 2);
 
   // Construct a virtual memory by assigning it some already mapped address
   // and size.
