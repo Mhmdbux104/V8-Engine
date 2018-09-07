@@ -22,6 +22,30 @@
       "revId": "6f480421ae5f402d2897ecd6f6786c162a3f6166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ab508a_ba3df1da",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-07T18:22:30Z",
+      "side": 1,
+      "message": "good point. Could you write a unit test to break that? I still have problem to create a js test to make the code fail w/o that.\nI address this issue inside the JSDateTimeFormat::ResolvedOptoins in the upstream branch cl  https://chromium-review.googlesource.com/c/v8/v8/+/1205835 PS19 now. Not here.",
+      "parentUuid": "58406712_69de660e",
+      "range": {
+        "startLine": 502,
+        "startChar": 2,
+        "endLine": 503,
+        "endChar": 66
+      },
+      "revId": "6f480421ae5f402d2897ecd6f6786c162a3f6166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
