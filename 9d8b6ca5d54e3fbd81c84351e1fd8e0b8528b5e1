@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2f726013_91ad9e7d",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2949,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:01:10Z",
+      "side": 1,
+      "message": "\u003d\u003e also follow-up performance CL if you want.",
+      "parentUuid": "3cbe22f7_acbfe42d",
+      "revId": "9d8b6ca5d54e3fbd81c84351e1fd8e0b8528b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bcd8c9f2_b7b448c8",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 12
