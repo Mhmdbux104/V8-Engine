@@ -22,6 +22,30 @@
       "revId": "0fcf19ee61145333cb1613eb8f19f9f991612b52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ecae854_7e4c4346",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-07T12:20:09Z",
+      "side": 1,
+      "message": "Apparently that was also a dead declaration. I moved it to just before the CEntry comment.",
+      "parentUuid": "42b06e7f_2290b2d9",
+      "range": {
+        "startLine": 472,
+        "startChar": 2,
+        "endLine": 472,
+        "endChar": 56
+      },
+      "revId": "0fcf19ee61145333cb1613eb8f19f9f991612b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
