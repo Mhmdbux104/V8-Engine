@@ -16,6 +16,24 @@
       "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f3d58e_bd1ff78d",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-07T13:01:58Z",
+      "side": 1,
+      "message": "I think we still need it for some purposes such as varargs methods. See for example https://cs.chromium.org/chromium/src/v8/src/compiler/js-create-lowering.cc?l\u003d679\u0026rcl\u003dc61b09bff2b2b191dc54e3d7f9a9ef7afc2844b0.",
+      "parentUuid": "cccfbb6b_383bf8bf",
+      "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
