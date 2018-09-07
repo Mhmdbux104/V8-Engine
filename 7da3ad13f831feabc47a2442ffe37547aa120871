@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ce724e4f_f9ca73b7",
+        "filename": "src/elements.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:05:11Z",
+      "side": 1,
+      "message": "This is a good question :) might have to do some sampling.\nThere are cases of benchmarks where the same number (also doubles!) are converting to Strings over and over again...\nMight make more sense to just do this check locally here.",
+      "parentUuid": "01357b31_fc064ef4",
+      "range": {
+        "startLine": 1180,
+        "startChar": 11,
+        "endLine": 1181,
+        "endChar": 54
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "331d6ea7_36729b5d",
         "filename": "src/heap/factory.cc",
         "patchSetId": 5
@@ -117,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "fa6a13d2_3c0232d9",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3369,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:05:11Z",
+      "side": 1,
+      "message": "Number* is CSA only... there\u0027s not such thing in C++ code ;)",
+      "parentUuid": "d076eb58_00186516",
+      "range": {
+        "startLine": 3369,
+        "startChar": 2,
+        "endLine": 3369,
+        "endChar": 29
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "471e64e0_5c69321e",
         "filename": "src/heap/factory.cc",
         "patchSetId": 5
@@ -128,6 +176,30 @@
       "writtenOn": "2018-05-11T11:16:56Z",
       "side": 1,
       "message": "What\u0027s up with magic *2? Can you document that here?\n\nOh I get it now that\u0027s how you look up the index, because it is an array of alternating keys and values. I guess it\u0027s fine then.",
+      "range": {
+        "startLine": 3382,
+        "startChar": 48,
+        "endLine": 3382,
+        "endChar": 51
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0553704e_4a921d06",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:05:11Z",
+      "side": 1,
+      "message": "this code is a mess :/ let me clean this up properly...",
+      "parentUuid": "471e64e0_5c69321e",
       "range": {
         "startLine": 3382,
         "startChar": 48,
@@ -220,6 +292,30 @@
       "writtenOn": "2018-05-11T11:16:56Z",
       "side": 1,
       "message": "Can you refer to this as \u0027number to string cache\u0027 everywhere, as it is much clearer than \u0027number string cache\u0027 which just sounds like a bunch of numbers and strings hanging out",
+      "range": {
+        "startLine": 976,
+        "startChar": 15,
+        "endLine": 976,
+        "endChar": 34
+      },
+      "revId": "7da3ad13f831feabc47a2442ffe37547aa120871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af28b49b_442ad03f",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:05:11Z",
+      "side": 1,
+      "message": "yes! I confused myself a few times as well...",
+      "parentUuid": "9c74c374_0b525b91",
       "range": {
         "startLine": 976,
         "startChar": 15,
