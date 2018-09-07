@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "f7d50763_c713f65b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3291,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-07T18:08:10Z",
+      "side": 1,
+      "message": "\u003e What\u0027s the reason to deviate from that notation?\n\nJava uses this for similar purposes.\n\nAnyways, change to use \u003cfoo\u003e",
+      "parentUuid": "1027df1e_dc00b67c",
+      "range": {
+        "startLine": 3291,
+        "startChar": 9,
+        "endLine": 3291,
+        "endChar": 35
+      },
+      "revId": "836e6b39a55547ce30650da4ce79890b9401858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb4e879a_bd0af406",
         "filename": "test/mjsunit/stack-traces-class-fields.js",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "836e6b39a55547ce30650da4ce79890b9401858f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e062604f_40930529",
+        "filename": "test/mjsunit/stack-traces-class-fields.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-07T18:08:10Z",
+      "side": 1,
+      "message": "FNI doesn\u0027t really work for this. I\u0027ll have to hack in the class name. I don\u0027t think this is worth it for now. I removed the \"Function.\" prefix for now.",
+      "parentUuid": "cb4e879a_bd0af406",
+      "range": {
+        "startLine": 52,
+        "startChar": 15,
+        "endLine": 52,
+        "endChar": 50
+      },
+      "revId": "836e6b39a55547ce30650da4ce79890b9401858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
