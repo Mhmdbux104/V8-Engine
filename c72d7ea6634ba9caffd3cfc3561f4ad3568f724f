@@ -22,6 +22,30 @@
       "revId": "c72d7ea6634ba9caffd3cfc3561f4ad3568f724f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ed2bee1_2981fa18",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-07T14:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ecb9427_bb52a9b1",
+      "range": {
+        "startLine": 857,
+        "startChar": 15,
+        "endLine": 857,
+        "endChar": 37
+      },
+      "revId": "c72d7ea6634ba9caffd3cfc3561f4ad3568f724f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
