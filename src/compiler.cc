@@ -397,7 +397,8 @@ void EnsureSharedFunctionInfosArrayOnScript(ParseInfo* parse_info,
   parse_info->script()->set_shared_function_infos(*infos);
 }
 
-void SetSharedFunctionFlagsFromLiteral(FunctionLiteral* literal,
+void SetSharedFunctionFlagsFromLiteral(Isolate* isolate,
+                                       FunctionLiteral* literal,
                                        Handle<SharedFunctionInfo> shared_info) {
   // Don't overwrite values set by the bootstrapper.
   if (!shared_info->HasLength()) {
@@ -417,7 +418,8 @@ CompilationJob::Status FinalizeUnoptimizedCompilationJob(
   UnoptimizedCompilationInfo* compilation_info = job->compilation_info();
   ParseInfo* parse_info = job->parse_info();
 
-  SetSharedFunctionFlagsFromLiteral(compilation_info->literal(), shared_info);
+  SetSharedFunctionFlagsFromLiteral(isolate, compilation_info->literal(),
+                                    shared_info);
 
   CompilationJob::Status status = job->FinalizeJob(shared_info, isolate);
   if (status == CompilationJob::SUCCEEDED) {

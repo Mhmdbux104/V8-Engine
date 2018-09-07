@@ -389,6 +389,8 @@ class SharedFunctionInfo : public HeapObject, public NeverReadOnlySpaceObject {
   inline DebugInfo* GetDebugInfo() const;
   inline void SetDebugInfo(DebugInfo* debug_info);
 
+  DECL_ACCESSORS(context_references, FixedArray)
+
   // The offset of the 'function' token in the script source relative to the
   // start position. Can return kFunctionTokenOutOfRange if offset doesn't
   // fit in 16 bits.
@@ -604,6 +606,7 @@ class SharedFunctionInfo : public HeapObject, public NeverReadOnlySpaceObject {
   V(kNameOrScopeInfoOffset, kPointerSize)                  \
   V(kOuterScopeInfoOrFeedbackMetadataOffset, kPointerSize) \
   V(kScriptOrDebugInfoOffset, kPointerSize)                \
+  V(kContextReferencesOffset, kPointerSize)                \
   V(kEndOfPointerFieldsOffset, 0)                          \
   /* Raw data fields. */                                   \
   V(kUniqueIdOffset, kUniqueIdFieldSize)                   \

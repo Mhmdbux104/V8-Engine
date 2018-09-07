@@ -169,12 +169,37 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitFreeSpace(
   return static_cast<ResultType>(FreeSpace::cast(object)->size());
 }
 
+template <typename Visitor>
+void VisitJSFunctionContextSlots(Visitor* visitor, JSFunction* function) {
+  SharedFunctionInfo* shared = function->shared();
+  Context* base_context = function->context();
+  FixedArray* references = shared->context_references();
+  if (references->length() == 1) {
+    DCHECK(Smi::cast(references->get(0))->value() == -1);
+    for (Context* context = base_context; ;context = context->previous()) {
+      visitor->VisitPointers(
+          context, context->RawFieldOfElementAt(Context::MIN_CONTEXT_SLOTS),
+          context->RawFieldOfElementAt(context->length()));
+      if (context->IsNativeContext()) break;
+    }
+    return;
+  }
+  for (int i = 0; i < references->length(); i += 2) {
+    int depth = Smi::cast(references->get(i))->value();
+    int index = Smi::cast(references->get(i + 1))->value();
+    Context* context = base_context;
+    for (; depth > 0; depth--) context = context->previous();
+    visitor->VisitPointer(context, context->RawFieldOfElementAt(index));
+  }
+}
+
 template <typename ConcreteVisitor>
 int NewSpaceVisitor<ConcreteVisitor>::VisitJSFunction(Map* map,
                                                       JSFunction* object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
   int size = JSFunction::BodyDescriptorWeak::SizeOf(map, object);
   JSFunction::BodyDescriptorWeak::IterateBody(map, object, size, visitor);
+  VisitJSFunctionContextSlots(visitor, object);
   return size;
 }
 

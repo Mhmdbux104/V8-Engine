@@ -1886,6 +1886,7 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     ClearFullMapTransitions();
   }
   ClearWeakReferences();
+  ClearContextSlots();
   MarkDependentCodeForDeoptimization();
 
   ClearWeakCollections();
@@ -2081,6 +2082,28 @@ void MarkCompactCollector::ClearWeakCollections() {
 #endif
       if (!non_atomic_marking_state()->IsBlackOrGrey(key)) {
         table->RemoveEntry(i);
+      }
+    }
+  }
+}
+
+void MarkCompactCollector::ClearContextSlots() {
+  TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_CLEAR_CONTEXT_SLOTS);
+  Context* context;
+  while (weak_objects_.contexts_.Pop(kMainThread, &context)) {
+    for (int i = Context::MIN_CONTEXT_SLOTS; i < context->length(); i++) {
+      Object* value = context->get(i);
+      if (value->IsSmi()) continue;
+      HeapObject* obj = HeapObject::cast(value);
+      if (non_atomic_marking_state()->IsBlackOrGrey(obj)) {
+        Object** slot = context->RawFieldOfElementAt(i);
+        RecordSlot(context, slot, obj);
+      } else {
+        // Slot value is dead, clear the slot.
+#if DEBUG
+        printf("Clearing a context slot %d\n", i);
+#endif
+        context->set(i, ReadOnlyRoots(heap()).optimized_out());
       }
     }
   }

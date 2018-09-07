@@ -2580,6 +2580,26 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   bool should_preparse =
       (parse_lazily() && is_lazy_top_level_function) || should_preparse_inner;
 
+
+
+  // Turning off preparsing here gets us correct information when "nested"
+  // is compiled. However it breaks the accidental magic of getting correct
+  // information during the first parse (when "outer" is compiled).
+
+  // Plan A: persist raw variable names in PreparsedScopeData, and use them
+  // to re-create unresolved VariableProxies later.
+  // Difficult: string encodings.
+
+  // Plan B: persist context depth/slot pairs in PreparsedScopeData.
+  // How to store them when the function gets compiled?
+  // Difficult: Variables aren't resolved when PreparsedScopeData is created.
+
+  // Plan C: keep preparsing hard-turned-off and implement accumulation of
+  // inner-scope variable info.
+  // => THIS^^ (for now)
+
+  should_preparse = false;
+
   ZonePtrList<Statement>* body = nullptr;
   int expected_property_count = -1;
   int suspend_count = -1;
@@ -2602,8 +2622,8 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
     // the previous zone is always restored after parsing the body. To be able
     // to do scope analysis correctly after full parsing, we migrate needed
     // information when the function is parsed.
-    Zone temp_zone(zone()->allocator(), ZONE_NAME);
-    DiscardableZoneScope zone_scope(this, &temp_zone, should_preparse);
+    //Zone temp_zone(zone()->allocator(), ZONE_NAME);
+    //DiscardableZoneScope zone_scope(this, &temp_zone, should_preparse);
 
     // This Scope lives in the main zone. We'll migrate data into that zone
     // later.
@@ -2640,7 +2660,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
         // should also eager-compile this function.
         eager_compile_hint = FunctionLiteral::kShouldEagerCompile;
         scope->ResetAfterPreparsing(ast_value_factory(), true);
-        zone_scope.Reset();
+        //zone_scope.Reset();
         // Trigger eager (re-)parsing, just below this block.
         should_preparse = false;
       }
@@ -2655,7 +2675,7 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
           &suspend_count, arguments_for_wrapped_function, CHECK_OK);
     }
 
-    DCHECK_EQ(should_preparse, temp_zoned_);
+    //DCHECK_EQ(should_preparse, temp_zoned_);
     if (V8_UNLIKELY(FLAG_log_function_events)) {
       double ms = timer.Elapsed().InMillisecondsF();
       const char* event_name = should_preparse
