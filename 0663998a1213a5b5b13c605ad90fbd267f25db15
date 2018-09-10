@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa78d49d_a1b54053",
+        "filename": "test/mjsunit/array-sort-fast-call-builtin.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T13:31:48Z",
+      "side": 1,
+      "message": "A bit hard to read, suggestion: \u0027Use assertTrue since ...\u0027. We could also add an \u0027assertStrictEquals\u0027 to mjsunit instead.",
+      "revId": "0663998a1213a5b5b13c605ad90fbd267f25db15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
