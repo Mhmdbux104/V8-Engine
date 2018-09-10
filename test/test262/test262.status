@@ -631,9 +631,6 @@
   'intl402/RelativeTimeFormat/prototype/formatToParts/pl-pl-style-short': [FAIL],
   'intl402/RelativeTimeFormat/prototype/formatToParts/unit-plural': [FAIL],
 
-  # https://bugs.chromium.org/p/v8/issues/detail?id=7871
-  'intl402/ListFormat/prototype/formatToParts/en-us-disjunction': [FAIL],
-
   ######################## NEEDS INVESTIGATION ###########################
 
   # These test failures are specific to the intl402 suite and need investigation
