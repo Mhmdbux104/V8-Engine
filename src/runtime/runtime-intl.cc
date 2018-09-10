@@ -169,8 +169,9 @@ RUNTIME_FUNCTION(Runtime_CreateDateTimeFormat) {
       isolate->native_context()->intl_date_time_format_function(), isolate);
 
   Handle<JSObject> local_object;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, local_object,
-                                     JSObject::New(constructor, constructor));
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, local_object,
+      JSObject::New(constructor, constructor, Handle<AllocationSite>::null()));
 
   // Set date time formatter as embedder field of the resulting JS object.
   Maybe<icu::SimpleDateFormat*> maybe_date_format =
