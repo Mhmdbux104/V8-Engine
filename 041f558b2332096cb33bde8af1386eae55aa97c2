@@ -22,6 +22,30 @@
       "revId": "041f558b2332096cb33bde8af1386eae55aa97c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0065bd0_af5b2254",
+        "filename": "src/ic/ic.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-10T09:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0034cd6_1588c53d",
+      "range": {
+        "startLine": 300,
+        "startChar": 10,
+        "endLine": 300,
+        "endChar": 30
+      },
+      "revId": "041f558b2332096cb33bde8af1386eae55aa97c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

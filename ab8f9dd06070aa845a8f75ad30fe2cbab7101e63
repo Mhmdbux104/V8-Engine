@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "f1bbe438_ded03bf1",
+        "filename": "src/objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-10T09:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48feea19_65c45cb0",
+      "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b059123_a716f66e",
         "filename": "src/runtime/runtime-object.cc",
         "patchSetId": 5
@@ -227,6 +245,24 @@
       "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a159fbb5_b3ec4f7d",
+        "filename": "test/cctest/interpreter/bytecode_expectations/PropertyLoadStoreOneShot.golden",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-10T09:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25fcb2bd_c5b2ff65",
+      "revId": "ab8f9dd06070aa845a8f75ad30fe2cbab7101e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
