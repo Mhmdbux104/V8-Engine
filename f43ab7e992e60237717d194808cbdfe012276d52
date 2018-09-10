@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eb64065_8df68cbc",
+        "filename": "test/mjsunit/wasm/exceptions-export.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-10T09:39:55Z",
+      "side": 1,
+      "message": "question: Please note that we can choose not to export {WebAssembly.Exception} as a named function yet. But the constructor function will leak via {instance.exports.ex.constructor} anyways, so I wasn\u0027t sure it is worth it to not expose it. I am torn and not sure whether we should add {WebAssembly.Exception} already. Please let me know what you think about this.",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "f43ab7e992e60237717d194808cbdfe012276d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
