@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ddf66517_6ca25917",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1761,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Since it\u0027s probably quite common to omit the separator argument, we could pass adapt\u003dfalse here to avoid the arg-adaptor frame.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5339014b_ee4c1db0",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 19
@@ -13,6 +30,312 @@
       "writtenOn": "2018-09-10T05:11:39Z",
       "side": 1,
       "message": "I tried using a Torque function pointer (PS - https://chromium-review.googlesource.com/c/v8/v8/+/1196693/9..10), but ran into 32-bit mksnapshot OOMs https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8936488203048339520/+/steps/compile/0/stdout\n\nDo you think https://chromium-review.googlesource.com/c/v8/v8/+/1209287 may solve this?",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28f0d1d5_f65f45c6",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "I think we have to be careful around these TFJ-\u003eTFS tail calls. If the called builtin can throw, I think the ObjectPrototypeToString frame would be missing from the stack, i.e. it would not show up on the stack trace.\n\nWhat about either \u0027return CallBuiltin\u0027 or inlining the logic twice if performance is important?",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75311b91_a780b192",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Should we use the new helper here? :)",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4849e001_133ad0dd",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 5482,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "This could be collapsed into a single check sequence that combines kOneByteDataHintMask and kStringEncodingMask.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f88fd1df_64f7e7a3",
+        "filename": "src/elements.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4565,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "What are the assumptions we are making on the types of a/b here? Are only Smi/HeapNumber/Undefined allowed? \n\nIt\u0027d be nice to document \u0026 check them, especially now that we are adding another call site.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6230d93_4cf02423",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Nit: string_write_fixed_array_to_flat_seq. Seems like we aren\u0027t completely consistent with the naming scheme unfortunately but I think it should include the class name.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c63f4b99_9c87b077",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Previously the join stack was by-context, not by-isolate. Is it safe to change that? Otherwise I\u0027d do this similarly to the RegExp last match info object stored on the native context, look for \u0027regexp_last_match_info\u0027 and \u0027Context::REGEXP_LAST_MATCH_INFO_INDEX\u0027.\n\nAnd a general question: would it make sense to lazy-alloc the join stack? It could be tri-state and store either undefined (unused), an array ptr (saw one array), or a fixed array (once recursion actually happened). That way we\u0027d avoid allocation in most cases. If it doesn\u0027t add much complexity to the code this might be nice to have :)",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e316f176_65af1e30",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11563,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Might make sense to additionally pass in the isolate and DisallowJavascriptExecution.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0216cd63_92346b9b",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11584,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "IMO these could be CHECKs, and we should also CHECK that dest is exactly the right size.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a13537a_e5bb52c7",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11591,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "separator here and elsewhere",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32008c41_bce840d4",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11596,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Please also repeat the length check",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37db60a4_2f69778f",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11603,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Let\u0027s call this something like current_element_is_separator_sequence (maybe you can find a better name).",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ed53ce7_2bd5cc8c",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11614,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Nit: are the parentheses needed?",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a016121_2e98973c",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11621,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": ".",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd529eda_e4a7d01b",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11623,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Why not DCHECK_LE(sink + num_separators, sink_end)? Same below. We could also just rely on the final DCHECK_EQ(sink, sink_end).",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "383a2baf_876c25cd",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11625,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Nit: for clarity I\u0027d DCHECK separator_length \u003d\u003d 1and just +\u003d num_separators here.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9e36da9_fafca5a7",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11646,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "at least",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52cd7097_a9f71f45",
+        "filename": "src/objects/string.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Please add more documentation - what does it do? What assumptions does it make (e.g. it isn\u0027t clear that dest is expected to be exactly the right size, including separator inserts, and the format of fixed_array uses a special encoding).",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "230323e3_f811ea72",
+        "filename": "src/objects/string.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Could this be hidden in an anonymous namespace?",
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +359,41 @@
     },
     {
       "key": {
+        "uuid": "2789e1db_ad4d2d2c",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad0c55c8_ae3bddc9",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67b5a54c_8b7af902",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Might be worth calling out the difference to GetArrayKeys, e.g. that this always returns an array of indices even for fast / fixed-typed-array / fast-string-wrapper elements. Could that lead to issues in your implementation? Do we expect this to be called in those cases, and if not should we DCHECK that?",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83c56d02_2e9ea150",
         "filename": "src/runtime/runtime-array.cc",
         "patchSetId": 19
@@ -47,6 +405,211 @@
       "writtenOn": "2018-09-10T05:04:49Z",
       "side": 1,
       "message": "Note to reviewer: This replaces array.js GetSortedArrayKeys/InnerArraySort/QuickSort/InsertionSort. Once we port TA.p.join to Torque all the stuff can be removed.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a538b9fb_ca224909",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Ack I know Simon is looking forward to that :)",
+      "parentUuid": "83c56d02_2e9ea150",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae789009_12078284",
+        "filename": "test/mjsunit/array-join-element-tostring-prototype-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Please also test deletion of an element from a packed array during iteration.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c8fd0dd_548d3857",
+        "filename": "test/mjsunit/array-join-element-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Previously we only had cycle detection for JSArray receivers, right? Was it easy to extend to all object kinds?",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5a4d43_7ad97687",
+        "filename": "test/mjsunit/array-join-element-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "See %SetForceSlowPath(). We should also ensure that your new code respects --force-slow-path.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a738fab7_3074f694",
+        "filename": "test/mjsunit/array-join-index-getter-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Should all of these tests be called with the same receiver as when the exception was thrown? We are testing for the case when the receiver incorrectly remains on the stack, right?",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f562e0a_847c4827",
+        "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "\u0027separator\u0027 ;)",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd343eb3_8a7c3300",
+        "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Interesting.. does this not trigger our recursion detection because we call ToString on the separator prior to pushing the receiver on the recursion stack?",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "068e9361_c6d7ab48",
+        "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Please assert expected elements kinds here and below.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a8d00ff_263dc256",
+        "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "This doesn\u0027t really transition to doubles, no?",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7258a24_f782a65d",
+        "filename": "test/mjsunit/array-join-sparse-gc.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6d44df_57cab172",
+        "filename": "test/mjsunit/array-join-sparse.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "Nit: Rename to SPARSE_LENGTH or similar.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "334b6738_adc020ee",
+        "filename": "test/mjsunit/array-join-sparse.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:09:53Z",
+      "side": 1,
+      "message": "How long do these tests take? Creating a 32MB string seems a bit excessive.",
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
