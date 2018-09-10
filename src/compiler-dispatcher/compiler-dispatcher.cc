@@ -4,8 +4,7 @@
 
 #include "src/compiler-dispatcher/compiler-dispatcher.h"
 
-#include "include/v8-platform.h"
-#include "include/v8.h"
+#include "src/ast/ast.h"
 #include "src/base/platform/time.h"
 #include "src/base/template-utils.h"
 #include "src/cancelable-task.h"
@@ -13,6 +12,7 @@
 #include "src/compiler-dispatcher/compiler-dispatcher-tracer.h"
 #include "src/compiler-dispatcher/unoptimized-compile-job.h"
 #include "src/flags.h"
+#include "src/global-handles.h"
 #include "src/objects-inl.h"
 
 namespace v8 {
@@ -23,23 +23,24 @@ namespace {
 enum class ExceptionHandling { kSwallow, kThrow };
 
 bool DoNextStepOnMainThread(Isolate* isolate, CompilerDispatcherJob* job,
+                            Handle<SharedFunctionInfo> shared,
                             ExceptionHandling exception_handling) {
   DCHECK(ThreadId::Current().Equals(isolate->thread_id()));
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompilerDispatcherForgroundStep");
+  bool did_step = false;
   switch (job->status()) {
     case CompilerDispatcherJob::Status::kInitial:
-      job->PrepareOnMainThread(isolate);
-      break;
-    case CompilerDispatcherJob::Status::kPrepared:
       job->Compile(false);
+      did_step = true;
       break;
-    case CompilerDispatcherJob::Status::kCompiled:
-      job->FinalizeOnMainThread(isolate);
+    case CompilerDispatcherJob::Status::kReadyToFinalize: {
+      if (!shared.is_null()) {
+        job->FinalizeOnMainThread(isolate, shared);
+        did_step = true;
+      }
       break;
-    case CompilerDispatcherJob::Status::kHasErrorsToReport:
-      job->ReportErrorsOnMainThread(isolate);
-      break;
+    }
     case CompilerDispatcherJob::Status::kFailed:
     case CompilerDispatcherJob::Status::kDone:
       UNREACHABLE();
@@ -49,7 +50,7 @@ bool DoNextStepOnMainThread(Isolate* isolate, CompilerDispatcherJob* job,
   if (job->IsFailed() && exception_handling == ExceptionHandling::kSwallow) {
     isolate->clear_pending_exception();
   }
-  return job->IsFailed();
+  return did_step;
 }
 
 void DoNextStepOnBackgroundThread(CompilerDispatcherJob* job) {
@@ -57,7 +58,7 @@ void DoNextStepOnBackgroundThread(CompilerDispatcherJob* job) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompilerDispatcherBackgroundStep");
   switch (job->status()) {
-    case CompilerDispatcherJob::Status::kPrepared:
+    case CompilerDispatcherJob::Status::kInitial:
       job->Compile(true);
       break;
     default:
@@ -173,6 +174,9 @@ void CompilerDispatcher::IdleTask::RunInternal(double deadline_in_seconds) {
 CompilerDispatcher::CompilerDispatcher(Isolate* isolate, Platform* platform,
                                        size_t max_stack_size)
     : isolate_(isolate),
+      allocator_(isolate->allocator()),
+      worker_thread_runtime_call_stats_(
+          isolate->counters()->worker_thread_runtime_call_stats()),
       platform_(platform),
       max_stack_size_(max_stack_size),
       trace_compiler_dispatcher_(FLAG_trace_compiler_dispatcher),
@@ -201,6 +205,8 @@ CompilerDispatcher::~CompilerDispatcher() {
 bool CompilerDispatcher::CanEnqueue() {
   if (!IsEnabled()) return false;
 
+  // TODO(rmcilroy): Investigate if MemoryPressureLevel::kNone is ever sent on
+  // Android, if not, remove this check.
   if (memory_pressure_level_.Value() != MemoryPressureLevel::kNone) {
     return false;
   }
@@ -213,79 +219,31 @@ bool CompilerDispatcher::CanEnqueue() {
   return true;
 }
 
-bool CompilerDispatcher::CanEnqueue(Handle<SharedFunctionInfo> function) {
-  if (!CanEnqueue()) return false;
-
-  // We only handle functions (no eval / top-level code / native) that are
-  // attached to a script.
-  if (!function->script()->IsScript() || function->is_toplevel() ||
-      function->native()) {
-    return false;
-  }
-
-  return true;
-}
-
-CompilerDispatcher::JobId CompilerDispatcher::Enqueue(
-    std::unique_ptr<CompilerDispatcherJob> job) {
-  DCHECK(!job->IsFinished());
-  JobMap::const_iterator it = InsertJob(std::move(job));
-  ConsiderJobForBackgroundProcessing(it->second.get());
-  ScheduleIdleTaskIfNeeded();
-  return it->first;
-}
-
-CompilerDispatcher::JobId CompilerDispatcher::EnqueueAndStep(
-    std::unique_ptr<CompilerDispatcherJob> job) {
-  DCHECK(!job->IsFinished());
-  JobMap::const_iterator it = InsertJob(std::move(job));
-  if (trace_compiler_dispatcher_) {
-    PrintF("CompilerDispatcher: stepping ");
-    it->second->ShortPrintOnMainThread();
-    PrintF("\n");
-  }
-  DoNextStepOnMainThread(isolate_, it->second.get(),
-                         ExceptionHandling::kSwallow);
-  ConsiderJobForBackgroundProcessing(it->second.get());
-  RemoveIfFinished(it);
-  ScheduleIdleTaskIfNeeded();
-  return it->first;
-}
-
-bool CompilerDispatcher::Enqueue(Handle<SharedFunctionInfo> function) {
+base::Optional<CompilerDispatcher::JobId> CompilerDispatcher::Enqueue(
+    const ParseInfo* outer_parse_info, const AstRawString* function_name,
+    const FunctionLiteral* function_literal) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompilerDispatcherEnqueue");
-  if (!CanEnqueue(function)) return false;
-  if (IsEnqueued(function)) return true;
+  RuntimeCallTimerScope runtimeTimer(
+      isolate_, RuntimeCallCounterId::kCompileEnqueueOnDispatcher);
 
-  if (trace_compiler_dispatcher_) {
-    PrintF("CompilerDispatcher: enqueuing ");
-    function->ShortPrint();
-    PrintF(" for parse and compile\n");
-  }
+  if (!CanEnqueue()) return {};
 
   std::unique_ptr<CompilerDispatcherJob> job(new UnoptimizedCompileJob(
-      isolate_, tracer_.get(), function, max_stack_size_));
-  Enqueue(std::move(job));
-  return true;
-}
-
-bool CompilerDispatcher::EnqueueAndStep(Handle<SharedFunctionInfo> function) {
-  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
-               "V8.CompilerDispatcherEnqueueAndStep");
-  if (!CanEnqueue(function)) return false;
-  if (IsEnqueued(function)) return true;
-
+      tracer_.get(), allocator_, outer_parse_info, function_name,
+      function_literal, worker_thread_runtime_call_stats_, max_stack_size_));
+  JobMap::const_iterator it = InsertJob(std::move(job));
+  JobId id = it->first;
   if (trace_compiler_dispatcher_) {
-    PrintF("CompilerDispatcher: enqueuing ");
-    function->ShortPrint();
-    PrintF(" for parse and compile\n");
+    PrintF("CompilerDispatcher: enqueued job %lu for function literal id %d\n",
+           id, function_literal->function_literal_id());
   }
 
-  std::unique_ptr<CompilerDispatcherJob> job(new UnoptimizedCompileJob(
-      isolate_, tracer_.get(), function, max_stack_size_));
-  EnqueueAndStep(std::move(job));
-  return true;
+  // Post a idle task and a background worker task to perform the compilation
+  // either on the worker thread or during idle time (whichever is first).
+  ConsiderJobForBackgroundProcessing(it->second.get());
+  ScheduleIdleTaskIfNeeded();
+  return {id};
 }
 
 bool CompilerDispatcher::IsEnabled() const { return FLAG_compiler_dispatcher; }
@@ -293,6 +251,32 @@ bool CompilerDispatcher::IsEnabled() const { return FLAG_compiler_dispatcher; }
 bool CompilerDispatcher::IsEnqueued(Handle<SharedFunctionInfo> function) const {
   if (jobs_.empty()) return false;
   return GetJobFor(function) != jobs_.end();
+}
+
+bool CompilerDispatcher::IsEnqueued(JobId job_id) const {
+  return jobs_.find(job_id) != jobs_.end();
+}
+void CompilerDispatcher::RegisterSharedFunctionInfo(
+    JobId job_id, SharedFunctionInfo* function) {
+  DCHECK_NE(jobs_.find(job_id), jobs_.end());
+  DCHECK_EQ(job_id_to_shared_.find(job_id), job_id_to_shared_.end());
+
+  if (trace_compiler_dispatcher_) {
+    PrintF("CompilerDispatcher: registering ");
+    function->ShortPrint();
+    PrintF(" with job id %lu\n", job_id);
+  }
+
+  // Make a global handle to the function.
+  Handle<SharedFunctionInfo> function_handle =
+      isolate_->global_handles()->Create(function);
+
+  // Register mapping.
+  job_id_to_shared_.insert(std::make_pair(job_id, function_handle));
+  shared_to_unoptimized_job_id_.Set(function_handle, job_id);
+
+  // Schedule an idle task to finalize job if it is ready.
+  ScheduleIdleTaskIfNeeded();
 }
 
 void CompilerDispatcher::WaitForJobIfRunningOnBackground(
@@ -316,54 +300,28 @@ void CompilerDispatcher::WaitForJobIfRunningOnBackground(
   DCHECK(running_background_jobs_.find(job) == running_background_jobs_.end());
 }
 
-bool CompilerDispatcher::FinishNow(CompilerDispatcherJob* job) {
-  if (trace_compiler_dispatcher_) {
-    PrintF("CompilerDispatcher: finishing ");
-    job->ShortPrintOnMainThread();
-    PrintF(" now\n");
-  }
-  WaitForJobIfRunningOnBackground(job);
-  while (!job->IsFinished()) {
-    DoNextStepOnMainThread(isolate_, job, ExceptionHandling::kThrow);
-  }
-  return !job->IsFailed();
-}
-
 bool CompilerDispatcher::FinishNow(Handle<SharedFunctionInfo> function) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                "V8.CompilerDispatcherFinishNow");
-  JobMap::const_iterator job = GetJobFor(function);
-  CHECK(job != jobs_.end());
-  bool result = FinishNow(job->second.get());
-  RemoveIfFinished(job);
-  return result;
-}
+  RuntimeCallTimerScope runtimeTimer(
+      isolate_, RuntimeCallCounterId::kCompileFinishNowOnDispatcher);
+  if (trace_compiler_dispatcher_) {
+    PrintF("CompilerDispatcher: finishing ");
+    function->ShortPrint();
+    PrintF(" now\n");
+  }
 
-void CompilerDispatcher::FinishAllNow() {
-  // First finish all jobs not running in background
-  for (auto it = jobs_.cbegin(); it != jobs_.cend();) {
-    CompilerDispatcherJob* job = it->second.get();
-    bool is_running_in_background;
-    {
-      base::LockGuard<base::Mutex> lock(&mutex_);
-      is_running_in_background =
-          running_background_jobs_.find(job) != running_background_jobs_.end();
-      pending_background_jobs_.erase(job);
-    }
-    if (!is_running_in_background) {
-      while (!job->IsFinished()) {
-        DoNextStepOnMainThread(isolate_, job, ExceptionHandling::kThrow);
-      }
-      it = RemoveIfFinished(it);
-    } else {
-      ++it;
-    }
+  JobMap::const_iterator it = GetJobFor(function);
+  CHECK(it != jobs_.end());
+  CompilerDispatcherJob* job = it->second.get();
+  WaitForJobIfRunningOnBackground(job);
+  while (!job->IsFinished()) {
+    CHECK(DoNextStepOnMainThread(isolate_, job, function,
+                                 ExceptionHandling::kThrow));
   }
-  // Potentially wait for jobs that were running in background
-  for (auto it = jobs_.cbegin(); it != jobs_.cend();
-       it = RemoveIfFinished(it)) {
-    FinishNow(it->second.get());
-  }
+  bool result = !job->IsFailed();
+  RemoveIfFinished(it);
+  return result;
 }
 
 void CompilerDispatcher::AbortAll(BlockingBehavior blocking) {
@@ -373,9 +331,7 @@ void CompilerDispatcher::AbortAll(BlockingBehavior blocking) {
     for (auto& it : jobs_) {
       WaitForJobIfRunningOnBackground(it.second.get());
       if (trace_compiler_dispatcher_) {
-        PrintF("CompilerDispatcher: aborted ");
-        it.second->ShortPrintOnMainThread();
-        PrintF("\n");
+        PrintF("CompilerDispatcher: aborted job %lu\n", it.first);
       }
       it.second->ResetOnMainThread(isolate_);
     }
@@ -394,6 +350,7 @@ void CompilerDispatcher::AbortAll(BlockingBehavior blocking) {
     base::LockGuard<base::Mutex> lock(&mutex_);
     abort_ = true;
     pending_background_jobs_.clear();
+    idle_task_scheduled_ = false;  // Idle task cancelled by TryAbortAll.
   }
   AbortInactiveJobs();
 
@@ -421,9 +378,7 @@ void CompilerDispatcher::AbortInactiveJobs() {
       }
     }
     if (trace_compiler_dispatcher_) {
-      PrintF("CompilerDispatcher: aborted ");
-      job->second->ShortPrintOnMainThread();
-      PrintF("\n");
+      PrintF("CompilerDispatcher: aborted job %lu\n", job->first);
     }
     it = RemoveJob(job);
   }
@@ -470,8 +425,6 @@ CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::GetJobFor(
   JobMap::const_iterator job = jobs_.end();
   if (job_id_ptr) {
     job = jobs_.find(*job_id_ptr);
-    DCHECK(job == jobs_.end() ||
-           job->second->AsUnoptimizedCompileJob()->IsAssociatedWith(shared));
   }
   return job;
 }
@@ -481,7 +434,7 @@ void CompilerDispatcher::ScheduleIdleTaskFromAnyThread() {
   if (!platform_->IdleTasksEnabled(v8_isolate)) return;
   {
     base::LockGuard<base::Mutex> lock(&mutex_);
-    if (idle_task_scheduled_) return;
+    if (idle_task_scheduled_ || abort_) return;
     idle_task_scheduled_ = true;
   }
   platform_->CallIdleOnForegroundThread(
@@ -525,6 +478,8 @@ void CompilerDispatcher::ScheduleMoreWorkerTasksIfNeeded() {
 }
 
 void CompilerDispatcher::DoBackgroundWork() {
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+               "V8.CompilerDispatcherDoBackgroundWork");
   for (;;) {
     CompilerDispatcherJob* job = nullptr;
     {
@@ -579,6 +534,8 @@ void CompilerDispatcher::DoBackgroundWork() {
 }
 
 void CompilerDispatcher::DoIdleWork(double deadline_in_seconds) {
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
+               "V8.CompilerDispatcherDoIdleWork");
   bool aborted = false;
   {
     base::LockGuard<base::Mutex> lock(&mutex_);
@@ -593,11 +550,11 @@ void CompilerDispatcher::DoIdleWork(double deadline_in_seconds) {
 
   // Number of jobs that are unlikely to make progress during any idle callback
   // due to their estimated duration.
-  size_t too_long_jobs = 0;
+  size_t jobs_unlikely_to_progress = 0;
 
   // Iterate over all available jobs & remaining time. For each job, decide
   // whether to 1) skip it (if it would take too long), 2) erase it (if it's
-  // finished), or 3) make progress on it.
+  // finished), or 3) make progress on it if possible.
   double idle_time_in_seconds =
       deadline_in_seconds - platform_->MonotonicallyIncreasingTime();
 
@@ -628,7 +585,10 @@ void CompilerDispatcher::DoIdleWork(double deadline_in_seconds) {
       // If there's not enough time left, try to estimate whether we would
       // have managed to finish the job in a large idle task to assess
       // whether we should ask for another idle callback.
-      if (estimate_in_ms > kMaxIdleTimeToExpectInMs) ++too_long_jobs;
+      // TODO(rmcilroy): Consider running the job anyway when we have a long
+      // idle time since this would probably be the best time to run.
+      if (estimate_in_ms > kMaxIdleTimeToExpectInMs)
+        ++jobs_unlikely_to_progress;
       if (it == pending_background_jobs_.end()) {
         lock.reset();
         ConsiderJobForBackgroundProcessing(job->second.get());
@@ -646,11 +606,22 @@ void CompilerDispatcher::DoIdleWork(double deadline_in_seconds) {
         pending_background_jobs_.erase(it);
       }
       lock.reset();
-      DoNextStepOnMainThread(isolate_, job->second.get(),
-                             ExceptionHandling::kSwallow);
+
+      Handle<SharedFunctionInfo> shared;
+      auto shared_it = job_id_to_shared_.find(job->first);
+      if (shared_it != job_id_to_shared_.end()) {
+        shared = shared_it->second;
+      }
+
+      if (!DoNextStepOnMainThread(isolate_, job->second.get(), shared,
+                                  ExceptionHandling::kSwallow)) {
+        // If we can't step the job yet, go to the next job.
+        ++job;
+        ++jobs_unlikely_to_progress;
+      }
     }
   }
-  if (jobs_.size() > too_long_jobs) ScheduleIdleTaskIfNeeded();
+  if (jobs_.size() > jobs_unlikely_to_progress) ScheduleIdleTaskIfNeeded();
 }
 
 CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::RemoveIfFinished(
@@ -661,9 +632,8 @@ CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::RemoveIfFinished(
 
   if (trace_compiler_dispatcher_) {
     bool result = !job->second->IsFailed();
-    PrintF("CompilerDispatcher: finished working on ");
-    job->second->ShortPrintOnMainThread();
-    PrintF(": %s\n", result ? "success" : "failure");
+    PrintF("CompilerDispatcher: finished working on job %lu: %s\n", job->first,
+           result ? "success" : "failure");
     tracer_->DumpStatistics();
   }
 
@@ -677,44 +647,34 @@ CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::InsertJob(
   std::tie(it, added) =
       jobs_.insert(std::make_pair(next_job_id_++, std::move(job)));
   DCHECK(added);
-
-  JobId id = it->first;
-  CompilerDispatcherJob* inserted_job = it->second.get();
-
-  // Maps unoptimized jobs' SFIs to their job id.
-  if (inserted_job->type() ==
-      CompilerDispatcherJob::Type::kUnoptimizedCompile) {
-    Handle<SharedFunctionInfo> shared =
-        inserted_job->AsUnoptimizedCompileJob()->shared();
-    if (!shared.is_null()) {
-      shared_to_unoptimized_job_id_.Set(shared, id);
-    }
-  }
-
   return it;
 }
 
 CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::RemoveJob(
     CompilerDispatcher::JobMap::const_iterator it) {
   CompilerDispatcherJob* job = it->second.get();
-  job->ResetOnMainThread(isolate_);
 
-  // Unmaps unoptimized jobs' SFIs to their job id.
-  if (job->type() == CompilerDispatcherJob::Type::kUnoptimizedCompile) {
-    Handle<SharedFunctionInfo> shared =
-        job->AsUnoptimizedCompileJob()->shared();
-    if (!shared.is_null()) {
-      JobId deleted_id;
-      shared_to_unoptimized_job_id_.Delete(shared, &deleted_id);
-      DCHECK_EQ(it->first, deleted_id);
-    }
+  // Delete SFI associated with job if its been registered.
+  auto shared_it = job_id_to_shared_.find(it->first);
+  if (shared_it != job_id_to_shared_.end()) {
+    Handle<SharedFunctionInfo> shared = shared_it->second;
+
+    JobId deleted_id;
+    shared_to_unoptimized_job_id_.Delete(shared, &deleted_id);
+    DCHECK_EQ(it->first, deleted_id);
+
+    GlobalHandles::Destroy(Handle<Object>::cast(shared).location());
+    job_id_to_shared_.erase(shared_it);
   }
+
+  job->ResetOnMainThread(isolate_);
 
   it = jobs_.erase(it);
   if (jobs_.empty()) {
     base::LockGuard<base::Mutex> lock(&mutex_);
     if (num_worker_tasks_ == 0) abort_ = false;
   }
+
   return it;
 }
 
