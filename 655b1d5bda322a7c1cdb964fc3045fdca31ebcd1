@@ -169,6 +169,30 @@
       "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4e9c8e_05f63f6e",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-10T13:01:35Z",
+      "side": 1,
+      "message": "Ack. I don\u0027t have anything against \"undeprecating\" it. I wasn\u0027t involved (nor do I have a strong opinion) about the decision to deprecate it. All I have to go on is this CL:\n\nhttps://codereview.chromium.org/1475033003\n\nFeel free to disregard my comment here and upload a separate CL to \"undeprecate\" if you want to.",
+      "parentUuid": "e588c641_fffa52ed",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 13
+      },
+      "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
