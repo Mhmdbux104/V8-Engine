@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "767d5d1a_454b4e37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-10T22:21:50Z",
+      "side": 1,
+      "message": "Reland \"[intl] Port collator#resolvedOptions to C++\"",
+      "revId": "67ee91277828e985493ed2269338a37043dfc33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
