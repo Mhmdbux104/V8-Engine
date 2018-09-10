@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "812c6779_a52c7495",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-10T18:46:55Z",
+      "side": 1,
+      "message": "Add spec comments",
+      "revId": "856f0804b9a8a9a24160a24c262fc5698e3e12dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2395e02_0a023960",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-10T18:46:55Z",
+      "side": 1,
+      "message": "double number \u003d value-\u003eNumber() + 0.0",
+      "revId": "856f0804b9a8a9a24160a24c262fc5698e3e12dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "521262e2_732049a9",
+        "filename": "src/objects/js-plural-rules.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-10T18:46:55Z",
+      "side": 1,
+      "message": "Why is this called number_double instead of just number?",
+      "range": {
+        "startLine": 39,
+        "startChar": 13,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "856f0804b9a8a9a24160a24c262fc5698e3e12dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
