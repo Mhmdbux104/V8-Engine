@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca784800_1e85c628",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4806,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-10T12:57:43Z",
+      "side": 1,
+      "message": "what about encoding the signature instead of this magical id?",
+      "revId": "c61764555727478b6775eb5b4615935bdae2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d077450_510104ba",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4873,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-10T12:57:43Z",
+      "side": 1,
+      "message": "Here we could in fact use the wasm function index.",
+      "revId": "c61764555727478b6775eb5b4615935bdae2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6837f4e_47b509ae",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5074,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-10T12:57:43Z",
+      "side": 1,
+      "message": "Let\u0027s skip the {native_module} parameter as long as it\u0027s unused.",
+      "revId": "c61764555727478b6775eb5b4615935bdae2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce014fc_b57e368b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5077,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-10T12:57:43Z",
+      "side": 1,
+      "message": "kBufferLength only has a single use, we could just inline that, similar to other occurrences of this pattern.",
+      "revId": "c61764555727478b6775eb5b4615935bdae2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6abd381_f55fa4e7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5187,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-10T12:57:43Z",
+      "side": 1,
+      "message": "Is it guaranteed that the names are available at this point?",
+      "revId": "c61764555727478b6775eb5b4615935bdae2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7efb1c42_1a66ac9c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-10T12:57:43Z",
+      "side": 1,
+      "message": "This is just debug output, I think we could simplify this to \"Compiling wasm function #%d.\\n\".",
+      "revId": "c61764555727478b6775eb5b4615935bdae2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
