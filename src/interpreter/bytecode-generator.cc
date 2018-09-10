@@ -1820,7 +1820,7 @@ bool BytecodeGenerator::ShouldOptimizeAsOneShot() const {
 
   if (loop_depth_ > 0) return false;
 
-  return info()->literal()->is_top_level() || info()->literal()->is_iife();
+  return info()->literal()->is_toplevel() || info()->literal()->is_iife();
 }
 
 void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
