@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c38c9a95_b9ae93e5",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 23816,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-10T09:22:20Z",
+      "side": 1,
+      "message": "can you also use the other %SetNamedProperty RT function here?",
+      "revId": "f41f1c9365c95ce723f2b42a1c963401e1f1f070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6713e5f9_fc3c5dac",
+        "filename": "src/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-10T09:22:20Z",
+      "side": 1,
+      "message": "SGTM, kNamed is even more consistent with the rest of the system.",
+      "parentUuid": "ffdd8ff4_5a6dc7ac",
+      "range": {
+        "startLine": 344,
+        "startChar": 26,
+        "endLine": 344,
+        "endChar": 31
+      },
+      "revId": "c7861212b7d401acb37a1aaa67e10990668f408e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e57800d7_b406b379",
         "filename": "src/runtime/runtime.h",
         "patchSetId": 8
