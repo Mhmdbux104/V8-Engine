@@ -55,7 +55,7 @@ def GenerateBuildFiles(options):
   gn_args = list(GN_ARGS)
   target_os = FindTargetOs(options.flag)
   if target_os != "win":
-    gn_args.append("use_sysroot=false")
+    gn_args.append("use_custom_libcxx=true")
 
   for flag in options.flag:
     flag = flag.replace("=1", "=true")
