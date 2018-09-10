@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "186353f4_311ffaf8",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-10T07:12:45Z",
+      "side": 1,
+      "message": "Right, the function was called FetchFreeVariables before, which clearly states it\u0027s going to do scope resolution. I think it could still be called FetchFreeVariables unless you have a better name :)",
+      "range": {
+        "startLine": 1466,
+        "startChar": 2,
+        "endLine": 1466,
+        "endChar": 21
+      },
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0878385_a3a1a040",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 11
@@ -58,6 +81,29 @@
         "startChar": 15,
         "endLine": 1543,
         "endChar": 32
+      },
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b102dd06_53ae28f2",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-10T07:12:45Z",
+      "side": 1,
+      "message": "Side nit: It\u0027s unfortunate that we now need to std::move; it\u0027s quite easy to just forget it. Will that copy the whole list or what will happen if one forgets it?",
+      "range": {
+        "startLine": 1567,
+        "startChar": 17,
+        "endLine": 1567,
+        "endChar": 26
       },
       "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -105,6 +151,98 @@
     },
     {
       "key": {
+        "uuid": "d37e0e12_713be30d",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-10T07:12:45Z",
+      "side": 1,
+      "message": "Style: no camel case var names, use underscores instead.",
+      "range": {
+        "startLine": 1061,
+        "startChar": 34,
+        "endLine": 1061,
+        "endChar": 59
+      },
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a41c71bc_d19b23c7",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-10T07:12:45Z",
+      "side": 1,
+      "message": "It\u0027s surprising to see this code in a function called ForEachFreeVariable. (Reading on to see how this is used... Maybe this can be refactored somehow to appear in a less surprising place.)",
+      "range": {
+        "startLine": 1062,
+        "startChar": 1,
+        "endLine": 1066,
+        "endChar": 3
+      },
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78535391_ef3ad895",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-10T07:12:45Z",
+      "side": 1,
+      "message": "Aha, so we do normal scope resolution as a side effect of this function. Maybe then just the name of this func is wrong, and should reflect the fact that we do scope resolution first and then call the passed func param w/ free vars.",
+      "range": {
+        "startLine": 1093,
+        "startChar": 2,
+        "endLine": 1093,
+        "endChar": 3
+      },
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e313acf3_1b53c902",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-10T07:12:45Z",
+      "side": 1,
+      "message": "Here it\u0027s not possible to forget std::move, right? Because Append requires rvalue ref?",
+      "range": {
+        "startLine": 129,
+        "startChar": 25,
+        "endLine": 129,
+        "endChar": 31
+      },
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25540ebb_186719f3",
         "filename": "src/utils.h",
         "patchSetId": 11
@@ -116,6 +254,29 @@
       "writtenOn": "2018-09-07T11:08:57Z",
       "side": 1,
       "message": "I think this class is already big enough to live in its own header file. Maybe as in a follow-up CL.",
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bde7b7e_df4a3214",
+        "filename": "src/utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-10T07:12:45Z",
+      "side": 1,
+      "message": "Can this be made constant - don\u0027t you always have the tail pointer at hand?",
+      "range": {
+        "startLine": 1656,
+        "startChar": 44,
+        "endLine": 1656,
+        "endChar": 59
+      },
       "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -167,6 +328,30 @@
       "writtenOn": "2018-09-07T11:08:57Z",
       "side": 1,
       "message": "\u003d\u003d",
+      "range": {
+        "startLine": 1797,
+        "startChar": 20,
+        "endLine": 1797,
+        "endChar": 22
+      },
+      "revId": "b4b8baec9b26da157bb4fedc9657fa7ca8d043cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a3d2144_a8b8f36f",
+        "filename": "src/utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-10T07:12:45Z",
+      "side": 1,
+      "message": "Moreover, that this bug went unnoticed shows that there\u0027s some missing test coverage! Can you add tests to make sure it\u0027ll be caught? (E.g., ThreadedList unit tests, now that you\u0027re expanding the class.)",
+      "parentUuid": "30be9d1e_7df511be",
       "range": {
         "startLine": 1797,
         "startChar": 20,
