@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad0c55c8_ae3bddc9",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-10T05:04:49Z",
+      "side": 1,
+      "message": "Note to reviewer: Extracted from Runtime_GetArrayKeys (below).",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83c56d02_2e9ea150",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-10T05:04:49Z",
+      "side": 1,
+      "message": "Note to reviewer: This replaces array.js GetSortedArrayKeys/InnerArraySort/QuickSort/InsertionSort. Once we port TA.p.join to Torque all the stuff can be removed.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
