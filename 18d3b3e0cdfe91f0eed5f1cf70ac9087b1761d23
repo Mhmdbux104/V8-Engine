@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e3b978b_82061a11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-10T08:50:32Z",
+      "side": 1,
+      "message": "Please add one sentence to explain that this will replace \"\u003c?\u003e\" by \"\".",
+      "revId": "18d3b3e0cdfe91f0eed5f1cf70ac9087b1761d23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
