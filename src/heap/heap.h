@@ -2269,6 +2269,7 @@ class Heap {
   friend class EphemeronHashTableMarkingTask;
   friend class GCCallbacksScope;
   friend class GCTracer;
+  template <typename Client>
   friend class MemoryController;
   friend class HeapIterator;
   friend class IdleScavengeObserver;
