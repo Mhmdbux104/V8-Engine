@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9d6bd8c_68667959",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4806,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-10T13:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca784800_1e85c628",
+      "revId": "c61764555727478b6775eb5b4615935bdae2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d077450_510104ba",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "c61764555727478b6775eb5b4615935bdae2d248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ab5437_e329c76f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4873,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-10T13:26:44Z",
+      "side": 1,
+      "message": "Yeah, why not.",
+      "parentUuid": "5d077450_510104ba",
+      "revId": "c61764555727478b6775eb5b4615935bdae2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "05c39e5d_bf20d6a3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5074,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-10T13:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6837f4e_47b509ae",
+      "revId": "c61764555727478b6775eb5b4615935bdae2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ce014fc_b57e368b",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "c61764555727478b6775eb5b4615935bdae2d248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a3ccba9_5f6a4d28",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5077,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-10T13:26:44Z",
+      "side": 1,
+      "message": "I got used to it as I otherwise got the \"give a name to this magic constant\" comment.",
+      "parentUuid": "1ce014fc_b57e368b",
+      "revId": "c61764555727478b6775eb5b4615935bdae2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "9cc29f69_2c37484a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5187,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-10T13:26:44Z",
+      "side": 1,
+      "message": "No, but at least this is guaranteed to run on the main thread, so accessing them is safe.",
+      "parentUuid": "d6abd381_f55fa4e7",
+      "revId": "c61764555727478b6775eb5b4615935bdae2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7efb1c42_1a66ac9c",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 4
@@ -101,6 +191,24 @@
       "revId": "c61764555727478b6775eb5b4615935bdae2d248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47549c4d_7c8859df",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-10T13:26:44Z",
+      "side": 1,
+      "message": "My grep foo really enjoys symmetry. I can remove the first function, though.",
+      "parentUuid": "7efb1c42_1a66ac9c",
+      "revId": "c61764555727478b6775eb5b4615935bdae2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
