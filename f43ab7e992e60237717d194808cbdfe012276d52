@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "48f3732e_b6a8cac8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-10T09:50:08Z",
+      "side": 1,
+      "message": "nit: missing \"_\" suffix.",
+      "range": {
+        "startLine": 1864,
+        "startChar": 29,
+        "endLine": 1864,
+        "endChar": 47
+      },
+      "revId": "f43ab7e992e60237717d194808cbdfe012276d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8eb64065_8df68cbc",
         "filename": "test/mjsunit/wasm/exceptions-export.js",
         "patchSetId": 1
@@ -22,6 +45,30 @@
       "revId": "f43ab7e992e60237717d194808cbdfe012276d52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb76bba3_df369f75",
+        "filename": "test/mjsunit/wasm/exceptions-export.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-10T09:50:08Z",
+      "side": 1,
+      "message": "There is not much the user can currently do with that function, except for using it in \"instanceof\". But hiding it does not simplify anything, and since it will probably be visible eventually anyway, I would just expose it right away (behind a flag). So I vote for just leaving it as it is in this CL.",
+      "parentUuid": "8eb64065_8df68cbc",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "f43ab7e992e60237717d194808cbdfe012276d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
