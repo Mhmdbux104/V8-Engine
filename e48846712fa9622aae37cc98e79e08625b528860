@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6961451b_727a8015",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-10T21:08:06Z",
+      "side": 1,
+      "message": "This needs to be after the if (!IsJSreceiver()) check. We do a check and then cast. They\u0027re part of the same op\n\nThen after a newline, add the comment \n\n// 3. Let nf be ? ...",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 50
+      },
+      "revId": "e48846712fa9622aae37cc98e79e08625b528860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c72b5e28_d03ed101",
+        "filename": "test/intl/number-format/resolved-options-unwrap.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-10T21:08:06Z",
+      "side": 1,
+      "message": "You need to check all the values of resolvedOptions and assert that they are correct",
+      "revId": "e48846712fa9622aae37cc98e79e08625b528860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
