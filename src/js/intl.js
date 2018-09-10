@@ -504,16 +504,6 @@ DEFINE_METHOD(
 );
 
 /**
- * NumberFormat resolvedOptions method.
- */
-DEFINE_METHOD(
-  GlobalIntlNumberFormat.prototype,
-  resolvedOptions() {
-    return %NumberFormatResolvedOptions(this);
-  }
-);
-
-/**
  * Initializes the given object so it's a valid DateTimeFormat instance.
  * Useful for subclassing.
  */
