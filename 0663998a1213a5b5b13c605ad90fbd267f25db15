@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6cad611d_99d395ad",
+        "filename": "test/mjsunit/array-sort-fast-call-builtin.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-10T18:34:43Z",
+      "side": 1,
+      "message": "You can safe a few characters here without reducing debuggability:\n\n  (function TestClassConstructorAsCmpFn() {\n    ...\n  })();",
+      "revId": "0663998a1213a5b5b13c605ad90fbd267f25db15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa78d49d_a1b54053",
         "filename": "test/mjsunit/array-sort-fast-call-builtin.js",
         "patchSetId": 6
@@ -13,6 +30,40 @@
       "writtenOn": "2018-09-10T13:31:48Z",
       "side": 1,
       "message": "A bit hard to read, suggestion: \u0027Use assertTrue since ...\u0027. We could also add an \u0027assertStrictEquals\u0027 to mjsunit instead.",
+      "revId": "0663998a1213a5b5b13c605ad90fbd267f25db15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b376c63_2b14af54",
+        "filename": "test/mjsunit/array-sort-fast-call-builtin.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-10T18:34:43Z",
+      "side": 1,
+      "message": "I\u0027d go for \u003d\u003d\u003d here, undefined is a loose term in JS :P",
+      "revId": "0663998a1213a5b5b13c605ad90fbd267f25db15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b5a46ca_afaa4149",
+        "filename": "test/mjsunit/array-sort-fast-call-builtin.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-10T18:34:43Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d here as well probably.",
       "revId": "0663998a1213a5b5b13c605ad90fbd267f25db15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
