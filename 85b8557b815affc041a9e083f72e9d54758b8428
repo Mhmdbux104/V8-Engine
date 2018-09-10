@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "992995fc_c888f689",
+        "filename": "src/globals.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-10T10:19:58Z",
+      "side": 1,
+      "message": "I\u0027d prefer this to be Maybe (lowercase B).",
+      "range": {
+        "startLine": 344,
+        "startChar": 26,
+        "endLine": 344,
+        "endChar": 31
+      },
+      "revId": "85b8557b815affc041a9e083f72e9d54758b8428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
