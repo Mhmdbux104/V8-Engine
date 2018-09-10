@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5339014b_ee4c1db0",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-10T05:11:39Z",
+      "side": 1,
+      "message": "I tried using a Torque function pointer (PS - https://chromium-review.googlesource.com/c/v8/v8/+/1196693/9..10), but ran into 32-bit mksnapshot OOMs https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8936488203048339520/+/steps/compile/0/stdout\n\nDo you think https://chromium-review.googlesource.com/c/v8/v8/+/1209287 may solve this?",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad0c55c8_ae3bddc9",
         "filename": "src/runtime/runtime-array.cc",
         "patchSetId": 19
