@@ -1342,10 +1342,9 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
                                 size_t alignment, Executability executable,
                                 void* hint, VirtualMemory* controller);
 
-  bool CommitMemory(Address addr, size_t size);
+  bool CommitMemory(VirtualMemory* reservation, Address addr, size_t size);
 
-  void FreeMemory(VirtualMemory* reservation, Executability executable);
-  void FreeMemory(Address addr, size_t size, Executability executable);
+  void FreeMemory(v8::PageAllocator* page_allocator, Address addr, size_t size);
 
   // Partially release |bytes_to_free| bytes starting at |start_free|. Note that
   // internally memory is freed from |start_free| to the end of the reservation.
@@ -1358,7 +1357,7 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
   // the address is not kNullAddress, the size is greater than zero, and that
   // the block is contained in the initial chunk.  Returns true if it succeeded
   // and false otherwise.
-  bool CommitBlock(Address start, size_t size);
+  bool CommitBlock(VirtualMemory* reservation, Address start, size_t size);
 
   // Checks if an allocated MemoryChunk was intended to be used for executable
   // memory.
