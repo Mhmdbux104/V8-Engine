@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "61174758_decbc449",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-10T22:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b57efaca_2af53dd5",
+      "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1eafc29_3b89ce19",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 27
@@ -30,6 +48,30 @@
       "writtenOn": "2018-09-10T18:54:40Z",
       "side": 1,
       "message": "If you inline this to JSDateTimeFormat::Initialize then we can get closer to spec comformance with respect to the order in which the properties are taken from the Options object. \n\nThis can wait for a follow up CL though, as it doesn\u0027t break anything that wasn\u0027t already broken.\n\nIn the ideal world, out JSDateTimeFormat::Initialize will exactly follow along the spec define InitialzieDateTimeFormat operation.",
+      "range": {
+        "startLine": 394,
+        "startChar": 37,
+        "endLine": 394,
+        "endChar": 54
+      },
+      "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13d75405_65183368",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-10T22:05:31Z",
+      "side": 1,
+      "message": "What do you mean \"inline this to JSDateTimeFormat::Initialize\" ? do you mean not put them into a separate function?",
+      "parentUuid": "f1eafc29_3b89ce19",
       "range": {
         "startLine": 394,
         "startChar": 37,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "87e47abb_37061f4f",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-10T22:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8484b38_7280af83",
+      "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "242d2e91_c5db5c0b",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 27
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "2c9b49fe_6dba947d",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-10T22:05:31Z",
+      "side": 1,
+      "message": "do you mean not to split into a separate function but keep all inside JSDateTimeFormat::Initialize ?",
+      "parentUuid": "242d2e91_c5db5c0b",
+      "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26003c4e_d08f2f59",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 27
@@ -87,6 +165,24 @@
       "writtenOn": "2018-09-10T18:54:40Z",
       "side": 1,
       "message": "As mentioned elsewhere, this function should ideally follow the spec as such (or at least as much as possible) similar to all the other Intl code. This would make it easier to review and also maintain this going forward. Currently we have chunks in different functions and out of order operations (which are observable) which should all be cleaned up. \n\nIt\u0027s fine to land this CL as is for now, but we should look into cleaning this up in a follow up CL.",
+      "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c707b9_f7f365e2",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-10T22:05:31Z",
+      "side": 1,
+      "message": "ok sure. it is so far a half bake from the old code.",
+      "parentUuid": "26003c4e_d08f2f59",
       "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "93e7c054_40dd8b1f",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-10T22:05:31Z",
+      "side": 1,
+      "message": "It is not used but we have to read it so we won\u0027t break unit test.",
+      "parentUuid": "5528e2fe_9f3aaa66",
+      "range": {
+        "startLine": 825,
+        "startChar": 55,
+        "endLine": 825,
+        "endChar": 66
+      },
+      "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01bdcbd7_57d978c7",
         "filename": "src/objects/js-date-time-format.h",
         "patchSetId": 27
@@ -127,6 +247,24 @@
       "writtenOn": "2018-09-10T18:54:40Z",
       "side": 1,
       "message": "If you make these an enum class, then the naming becomes cleaner and we get namespacing as well:\n enum class RequiredOption { kDate, kTime, kAny };\n enum class DefaultOption { kDate, kTime, kAny };\n\nAlso looks like this is only used in date-time-format.cc, can it be part of the anonymous namespace of that class?",
+      "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb40fcfd_c8bedad3",
+        "filename": "src/objects/js-date-time-format.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-10T22:05:31Z",
+      "side": 1,
+      "message": "no, it is also used in src/builtins/builtins-date.cc",
+      "parentUuid": "01bdcbd7_57d978c7",
       "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -147,6 +285,24 @@
       "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edcd45f0_0e4b82e0",
+        "filename": "src/objects/js-date-time-format.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-10T22:05:31Z",
+      "side": 1,
+      "message": "I agree w/ you. I remember I attempted to do that (get the numbering system from icu::simpledateformat directly) before and somehow have difficulty. Maybe because it is complicated with the Locale. Put in as TODO(ftang): for now.",
+      "parentUuid": "25679bb4_394fd594",
+      "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
