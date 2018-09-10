@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "include/v8.h"
+#include "src/compiler-dispatcher/compiler-dispatcher.h"
 #include "src/globals.h"
 #include "src/handles.h"
 #include "src/objects/script.h"
@@ -38,10 +39,14 @@ class Zone;
 // A container for the inputs, configuration options, and outputs of parsing.
 class V8_EXPORT_PRIVATE ParseInfo {
  public:
-  ParseInfo(Isolate*);
+  explicit ParseInfo(AccountingAllocator* zone_allocator);
+  explicit ParseInfo(Isolate*);
   ParseInfo(Isolate*, AccountingAllocator* zone_allocator);
   ParseInfo(Isolate* isolate, Handle<Script> script);
   ParseInfo(Isolate* isolate, Handle<SharedFunctionInfo> shared);
+  ParseInfo(AccountingAllocator* zone_allocator,
+            const ParseInfo* outer_parse_info, const FunctionLiteral* literal,
+            const AstRawString* function_name);
 
   ~ParseInfo();
 
@@ -198,6 +203,10 @@ class V8_EXPORT_PRIVATE ParseInfo {
     return &pending_error_handler_;
   }
 
+  std::unordered_map<int, CompilerDispatcher::JobId>* pending_parallel_tasks() {
+    return &pending_parallel_tasks_;
+  }
+
   //--------------------------------------------------------------------------
   // TODO(titzer): these should not be part of ParseInfo.
   //--------------------------------------------------------------------------
@@ -224,6 +233,11 @@ class V8_EXPORT_PRIVATE ParseInfo {
 
  private:
   void SetScriptForToplevelCompile(Isolate* isolate, Handle<Script> script);
+
+  // Set function info flags based on those in either FunctionLiteral or
+  // SharedFunctionInfo |function|
+  template <typename T>
+  void SetFunctionInfo(T function);
 
   // Various configuration flags for parsing.
   enum Flag {
@@ -281,6 +295,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
   //----------- Output of parsing and scope analysis ------------------------
   FunctionLiteral* literal_;
   PendingCompilationErrorHandler pending_error_handler_;
+  std::unordered_map<int, CompilerDispatcher::JobId> pending_parallel_tasks_;
 
   void SetFlag(Flag f) { flags_ |= f; }
   void SetFlag(Flag f, bool v) { flags_ = v ? flags_ | f : flags_ & ~f; }

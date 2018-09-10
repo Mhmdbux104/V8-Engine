@@ -297,6 +297,8 @@ class AstValueFactory {
     return GetTwoByteStringInternal(literal);
   }
   const AstRawString* GetString(Handle<String> literal);
+  const AstRawString* GetRawString(const AstRawString* raw_string);
+
   V8_EXPORT_PRIVATE AstConsString* NewConsString();
   AstConsString* NewConsString(const AstRawString* str);
   AstConsString* NewConsString(const AstRawString* str1,
