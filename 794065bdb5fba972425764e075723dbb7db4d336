@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2287663e_56713453",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4778,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-10T13:53:21Z",
+      "side": 1,
+      "message": "You could actually avoid more duplication by putting the \"ShortNameOf\" into the lambda.",
+      "revId": "794065bdb5fba972425764e075723dbb7db4d336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e86cb482_cfc38519",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4823,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-10T13:53:21Z",
+      "side": 1,
+      "message": "This is a very low-level (c-like) way of doing it. I think it would be easier to see that there are not buffer overflows by using our EmbeddedVector and Vector abstractions, so having one EmbeddedVector holding the actual data, and then either a \"size_t current_position\" or a \"Vector\u003cchar\u003e remaining_buffer\". WDYT?",
+      "revId": "794065bdb5fba972425764e075723dbb7db4d336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
