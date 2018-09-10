@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16bd41b3_1572315b",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-10T14:23:25Z",
+      "side": 1,
+      "message": "non-actionable remark: I am not entirely sure about motivation for this particular piece of this change. This comment here explains why copying an {UnobservablesSet} and hence passing it by-value is OK and an intended use. While this change certainly doesn\u0027t make things worse (other than potentially readability of the code), I am not sure where and how the change makes things better. Making a \"copy\" of a one-word object should be the same as passing it by-reference, shouldn\u0027t it? Or am I missing some C++ magic here?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "7021c6b21ba93522a42b4e07c6ad3252367c98cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
