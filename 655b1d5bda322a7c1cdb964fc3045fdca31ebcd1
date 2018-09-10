@@ -211,6 +211,30 @@
       "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "024ce570_e96bf30e",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T13:19:44Z",
+      "side": 1,
+      "message": "C++17 will contain a static_assert overload without a message, looking forward to that.",
+      "parentUuid": "ec4e9c8e_05f63f6e",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 13
+      },
+      "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
