@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ec5bd32d_cadf04c5",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T14:11:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be90629e_cac4d153",
+      "range": {
+        "startLine": 241,
+        "startChar": 15,
+        "endLine": 241,
+        "endChar": 18
+      },
+      "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ba13df7_b0c97429",
         "filename": "src/compiler/memory-optimizer.cc",
         "patchSetId": 3
@@ -116,6 +140,30 @@
       "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31fe6054_d445f753",
+        "filename": "src/compiler/memory-optimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T14:11:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba13df7_b0c97429",
+      "range": {
+        "startLine": 298,
+        "startChar": 11,
+        "endLine": 298,
+        "endChar": 14
+      },
+      "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +274,30 @@
       "side": 1,
       "message": "C++17 will contain a static_assert overload without a message, looking forward to that.",
       "parentUuid": "ec4e9c8e_05f63f6e",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 13
+      },
+      "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89e0aed_e24933cd",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T14:11:29Z",
+      "side": 1,
+      "message": "Undeprecation: https://crrev.com/c/1216183",
+      "parentUuid": "024ce570_e96bf30e",
       "range": {
         "startLine": 326,
         "startChar": 0,
