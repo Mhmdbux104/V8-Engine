@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "9073b301_030c66c0",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T13:08:53Z",
+      "side": 1,
+      "message": "Opened https://crbug.com/v8/8154.",
+      "parentUuid": "6381f1ad_abff255a",
+      "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be90629e_cac4d153",
         "filename": "src/compiler/memory-optimizer.cc",
         "patchSetId": 3
