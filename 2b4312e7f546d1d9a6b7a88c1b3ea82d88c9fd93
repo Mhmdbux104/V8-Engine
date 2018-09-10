@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "00448440_a5aa44e5",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T13:27:05Z",
+      "side": 1,
+      "message": "I\u0027d just remove the mode argument. Please also add at least a comment pointing out the builtin that performs required checks. Ideally, that\u0027d be an assertion but I don\u0027t know how easy that\u0027d be.",
+      "revId": "2b4312e7f546d1d9a6b7a88c1b3ea82d88c9fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bce79455_ea7f8d32",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T13:27:05Z",
+      "side": 1,
+      "message": "This isn\u0027t needed (also on other arches)",
+      "revId": "2b4312e7f546d1d9a6b7a88c1b3ea82d88c9fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe598d7_f06669f9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T13:27:05Z",
+      "side": 1,
+      "message": "FYI we have named constants for these registers by now:\n\n rcx: kJavaScriptCallCodeStartRegister\n rdx: kJavaScriptCallNewTargetRegister\n rdi: kJavaScriptCallTargetRegister\n rsi: kContextRegister\n\nThey may make the code a bit more readable, and they should also be consistent across arches. Feel free to use them if you like.",
+      "revId": "2b4312e7f546d1d9a6b7a88c1b3ea82d88c9fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b76d33b3_43ce44f0",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 4
@@ -34,6 +85,23 @@
       "revId": "2b4312e7f546d1d9a6b7a88c1b3ea82d88c9fd93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "182f122e_1053f563",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T13:27:05Z",
+      "side": 1,
+      "message": "We could also remove the receiver argument here to make it immediately clear at callsites no receiver is passed.",
+      "revId": "2b4312e7f546d1d9a6b7a88c1b3ea82d88c9fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
