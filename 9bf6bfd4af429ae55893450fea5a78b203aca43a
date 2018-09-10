@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b04402ee_4d42b1d7",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-10T14:51:46Z",
+      "side": 1,
+      "message": "Camel case is still there.",
+      "range": {
+        "startLine": 601,
+        "startChar": 42,
+        "endLine": 601,
+        "endChar": 67
+      },
+      "revId": "9bf6bfd4af429ae55893450fea5a78b203aca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1dc5bc8_ca8bf91b",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-10T14:51:46Z",
+      "side": 1,
+      "message": "Variable class seems to be a better place for these constants. BTW, they can even be defined as Variable*.",
+      "revId": "9bf6bfd4af429ae55893450fea5a78b203aca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0b09d3_71dbd269",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-10T14:51:46Z",
+      "side": 1,
+      "message": "unresolved_list_",
+      "range": {
+        "startLine": 1096,
+        "startChar": 11,
+        "endLine": 1096,
+        "endChar": 22
+      },
+      "revId": "9bf6bfd4af429ae55893450fea5a78b203aca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "268b3561_7986a08f",
+        "filename": "src/utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-10T14:51:46Z",
+      "side": 1,
+      "message": "This is still not addressed.",
+      "range": {
+        "startLine": 1832,
+        "startChar": 32,
+        "endLine": 1832,
+        "endChar": 46
+      },
+      "revId": "9bf6bfd4af429ae55893450fea5a78b203aca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9acb55fe_b3919aad",
+        "filename": "src/ast/scopes-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-10T14:51:46Z",
+      "side": 1,
+      "message": "It seems that you should also update BUILD.gn.",
+      "revId": "3ddfee6c21147bdacf35777dae7b4314ced96af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
