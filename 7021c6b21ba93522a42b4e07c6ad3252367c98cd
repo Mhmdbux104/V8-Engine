@@ -22,6 +22,30 @@
       "revId": "7021c6b21ba93522a42b4e07c6ad3252367c98cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2079a213_7f26d1b8",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-10T14:32:41Z",
+      "side": 1,
+      "message": "Hmm, oh yeah if it is only kept in the zone and we only have 1 ptr to copy this will most likley not save anything. One could use const UnobservableSet instead of a const \u0026 to indicate that this copy will not change.",
+      "parentUuid": "16bd41b3_1572315b",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "7021c6b21ba93522a42b4e07c6ad3252367c98cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
