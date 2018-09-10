@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34ca4df7_350b182f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-10T12:49:53Z",
+      "side": 1,
+      "message": "Nit: Please rename this to js_array to avoid name collisions.",
+      "revId": "63c2ec1a7dc8c94c011f4ce9cb8b28a493e18dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
