@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df4190f8_99cb9b28",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-10T07:51:49Z",
+      "side": 1,
+      "message": "Neat!",
+      "range": {
+        "startLine": 1585,
+        "startChar": 2,
+        "endLine": 1586,
+        "endChar": 47
+      },
+      "revId": "00566ed460021c39b833b9fa405805379554be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96d58a4b_a105d6fd",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-10T07:51:49Z",
+      "side": 1,
+      "message": "I was wondering whether it makes sense to just make Append(nullptr) do the right thing instead of having to branch here. Maybe it already does the right thing. If Append is inlined, might that be more efficient? (Is that even possible once you land your next threadedlist cl?)",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 7
+      },
+      "revId": "00566ed460021c39b833b9fa405805379554be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f35eac3e_e0134000",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-10T07:51:49Z",
+      "side": 1,
+      "message": "This code is not inside a test, so it should not use a ***ForTest function! Rename to SlowLength maybe?",
+      "range": {
+        "startLine": 339,
+        "startChar": 31,
+        "endLine": 339,
+        "endChar": 44
+      },
+      "revId": "00566ed460021c39b833b9fa405805379554be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82541696_46dd05e6",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-10T07:51:49Z",
+      "side": 1,
+      "message": "Unrelated to your changes, but... when does this branch happen?",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 5
+      },
+      "revId": "00566ed460021c39b833b9fa405805379554be4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
