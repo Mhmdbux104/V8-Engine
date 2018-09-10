@@ -145,6 +145,30 @@
       "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e588c641_fffa52ed",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-10T12:58:27Z",
+      "side": 1,
+      "message": "I guess I\u0027m actually proposing to un-deprecate STATIC_ASSERT.",
+      "parentUuid": "e6f1e1d4_76343afc",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 13
+      },
+      "revId": "655b1d5bda322a7c1cdb964fc3045fdca31ebcd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
