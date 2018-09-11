@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "eba75e18_c860d4a8",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-11T12:56:55Z",
+      "side": 1,
+      "message": "Peter: Let me check out the test case locally once I finally get around to reviewing this. So far my understanding has been that TFJ-TFS tailcalls can be problematic, but I may be wrong.\n\nSimon: C++ builtins also have JS linkage so that case is a bit different. You may be right though that it\u0027s okay to tailcall. I need to investigate further..",
+      "parentUuid": "6d3ea6ae_39c4a9c4",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75311b91_a780b192",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 19
