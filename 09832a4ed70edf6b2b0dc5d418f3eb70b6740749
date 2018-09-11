@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "d89be78a_cd148eac",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T04:06:17Z",
+      "side": 1,
+      "message": "Yeah, exactly -- not having it in a separate function. It\u0027s fine for now, let\u0027s revisit this when we try to fix Initialize to be consistent with the spec.",
+      "parentUuid": "13d75405_65183368",
+      "range": {
+        "startLine": 394,
+        "startChar": 37,
+        "endLine": 394,
+        "endChar": 54
+      },
+      "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8484b38_7280af83",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 27
@@ -154,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "8c18e2ef_878222cf",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T04:06:17Z",
+      "side": 1,
+      "message": "Yep, then we can follow the spec along with the comments and the implementation. It\u0027s fine for now, let\u0027s revisit when we fix the Initialize function.",
+      "parentUuid": "2c9b49fe_6dba947d",
+      "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26003c4e_d08f2f59",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 27
@@ -186,6 +228,24 @@
       "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78fa728f_c86041a6",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T04:06:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "21c707b9_f7f365e2",
+      "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -233,6 +293,30 @@
       "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a8fce5_a8f246ea",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T04:06:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93e7c054_40dd8b1f",
+      "range": {
+        "startLine": 825,
+        "startChar": 55,
+        "endLine": 825,
+        "endChar": 66
+      },
+      "revId": "09832a4ed70edf6b2b0dc5d418f3eb70b6740749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
