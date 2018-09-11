@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f6da8a9_f43603df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-11T13:32:37Z",
+      "side": 1,
+      "message": "nit: A better title would be: \"[torque] Fix all current lint errors\"\n\nFor more thoughts about commit messages, see http://go/chromium-commit-messages and the linked post https://chris.beams.io/posts/git-commit/",
+      "revId": "d82ccbcbb597b9dc17134aafe6edf9efc2796bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
