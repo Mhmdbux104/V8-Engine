@@ -122,6 +122,16 @@ size_t MemoryController::MinimumAllocationLimitGrowingStep(
                       : kRegularAllocationLimitGrowingStep);
 }
 
+AvailableAllocationSpace MemoryController::CheckAllocationLimit(
+    size_t used_memory, size_t allocation_limit, size_t new_space_capacity) {
+  if (used_memory > allocation_limit) {
+    return AvailableAllocationSpace::kAboveAllocationLimit;
+  } else if ((allocation_limit - used_memory) < new_space_capacity) {
+    return AvailableAllocationSpace::kCloseToAllocationLimit;
+  }
+  return AvailableAllocationSpace::kBelowAllocationLimit;
+}
+
 double HeapController::MaxGrowingFactor(size_t curr_max_size) {
   const double min_small_factor = 1.3;
   const double max_small_factor = 2.0;
