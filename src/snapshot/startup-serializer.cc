@@ -26,7 +26,6 @@ StartupSerializer::~StartupSerializer() {
 
 void StartupSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
                                         WhereToPoint where_to_point, int skip) {
-  DCHECK(!ObjectIsBytecodeHandler(obj));  // Only referenced in dispatch table.
   DCHECK(!obj->IsJSFunction());
 
   if (SerializeBuiltinReference(obj, how_to_code, where_to_point, skip)) {

@@ -50,13 +50,11 @@ class Builtins {
 #undef DEF_ENUM
         builtin_count,
 
-#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
 #define EXTRACT_NAME(Name, ...) k##Name,
     // Define kFirstBytecodeHandler,
     kFirstBytecodeHandler =
         FirstFromVarArgs(BUILTIN_LIST_BYTECODE_HANDLERS(EXTRACT_NAME) 0)
 #undef EXTRACT_NAME
-#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
   };
 
   static const int32_t kNoBuiltinId = -1;
@@ -120,6 +118,33 @@ class Builtins {
   // This is true in general for most builtins with the exception of a few
   // special cases such as CompileLazy and DeserializeLazy.
   static bool IsLazy(int index);
+
+  // Returns the index of the appropriate lazy deserializer in the builtins
+  // table.
+  static constexpr int LazyDeserializerForBuiltin(const int index) {
+    constexpr int first_handler = Builtins::kFirstBytecodeHandler;
+    constexpr int first_wide_handler = first_handler + kNumberOfBytecodes;
+    constexpr int first_extra_wide_handler =
+        first_wide_handler + kNumberOfWideBytecodes;
+    STATIC_ASSERT(first_extra_wide_handler + kNumberOfWideBytecodes ==
+                  Builtins::builtin_count);
+    if (index < Builtins::kFirstBytecodeHandler) {
+      return Builtins::kDeserializeLazy;
+    } else if (index < first_wide_handler) {
+      return Builtins::kDeserializeLazyHandler;
+    } else if (index < first_extra_wide_handler) {
+      return Builtins::kDeserializeLazyWideHandler;
+    } else {
+      return Builtins::kDeserializeLazyExtraWideHandler;
+    }
+  }
+
+  bool IsLazyDeserializer(Code* code) {
+    return code == builtin(kDeserializeLazy) ||
+           code == builtin(kDeserializeLazyHandler) ||
+           code == builtin(kDeserializeLazyWideHandler) ||
+           code == builtin(kDeserializeLazyExtraWideHandler);
+  }
 
   // Helper methods used for testing isolate-independent builtins.
   // TODO(jgruber,v8:6666): Remove once all builtins have been migrated.
