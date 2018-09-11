@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c56b2197_a48bf3a5",
+        "filename": "tools/testrunner/local/android.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-09-11T10:59:26Z",
+      "side": 1,
+      "message": "Where is this output specified? I didn\u0027t find it here:\nhttps://cs.chromium.org/chromium/src/third_party/catapult/devil/devil/android/device_errors.py?type\u003dcs\u0026q\u003dCommandTimeoutError\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d149\nhttps://cs.chromium.org/chromium/src/third_party/catapult/devil/devil/base_error.py",
+      "revId": "f55514727b19ec73e4affe5e3e2fb2814494f09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
