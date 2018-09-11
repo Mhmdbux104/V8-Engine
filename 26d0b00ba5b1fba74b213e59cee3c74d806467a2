@@ -22,6 +22,30 @@
       "revId": "26d0b00ba5b1fba74b213e59cee3c74d806467a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6894d7f2_4cf240d8",
+        "filename": "src/objects/js-relative-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-11T09:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c04ccae_7664a275",
+      "range": {
+        "startLine": 215,
+        "startChar": 15,
+        "endLine": 215,
+        "endChar": 28
+      },
+      "revId": "26d0b00ba5b1fba74b213e59cee3c74d806467a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
