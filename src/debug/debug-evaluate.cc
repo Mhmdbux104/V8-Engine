@@ -315,6 +315,7 @@ bool IntrinsicHasNoSideEffect(Runtime::FunctionId id) {
   V(GetOwnPropertyDescriptor)                 \
   V(GlobalPrint)                              \
   V(HasProperty)                              \
+  V(SetNamedProperty)                         \
   V(ObjectCreate)                             \
   V(ObjectEntries)                            \
   V(ObjectEntriesSkipFastPath)                \
