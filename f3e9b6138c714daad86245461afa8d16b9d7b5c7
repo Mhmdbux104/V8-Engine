@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "368c2a13_4ff9b365",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-09-11T14:45:15Z",
+      "side": 1,
+      "message": "imm8 is signed. Maybe make unsigned? Actually, now that I look at it, are 0 and 1 the only allowable values?",
+      "revId": "f3e9b6138c714daad86245461afa8d16b9d7b5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
