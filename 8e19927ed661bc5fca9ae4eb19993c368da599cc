@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "871cde22_7fcbf9e8",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-11T13:27:46Z",
+      "side": 1,
+      "message": "Maybe also a couple of CHECK_EQ(..AtForTest ).",
+      "revId": "8e19927ed661bc5fca9ae4eb19993c368da599cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
