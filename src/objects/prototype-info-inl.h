@@ -31,7 +31,7 @@ void PrototypeInfo::SetObjectCreateMap(Handle<PrototypeInfo> info,
 
 bool PrototypeInfo::HasObjectCreateMap() {
   MaybeObject* cache = object_create_map();
-  return cache->IsWeakHeapObject();
+  return cache->IsWeak();
 }
 
 ACCESSORS(PrototypeInfo, module_namespace, Object, kJSModuleNamespaceOffset)

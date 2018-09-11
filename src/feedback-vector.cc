@@ -42,7 +42,7 @@ bool FeedbackVectorSpec::HasTypeProfileSlot() const {
 
 static bool IsPropertyNameFeedback(MaybeObject* feedback) {
   HeapObject* heap_object;
-  if (!feedback->ToStrongHeapObject(&heap_object)) return false;
+  if (!feedback->ToHeapObjectIfStrong(&heap_object)) return false;
   if (heap_object->IsString()) return true;
   if (!heap_object->IsSymbol()) return false;
   Symbol* symbol = Symbol::cast(heap_object);
@@ -331,7 +331,7 @@ void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
     return;
   }
 
-  if (slot->IsClearedWeakHeapObject()) {
+  if (slot->IsCleared()) {
     ClearOptimizationMarker();
     return;
   }
@@ -384,7 +384,7 @@ void FeedbackVector::AssertNoLegacyTypes(MaybeObject* object) {
 Handle<WeakFixedArray> FeedbackNexus::EnsureArrayOfSize(int length) {
   Isolate* isolate = GetIsolate();
   HeapObject* heap_object;
-  if (GetFeedback()->ToStrongHeapObject(&heap_object) &&
+  if (GetFeedback()->ToHeapObjectIfStrong(&heap_object) &&
       heap_object->IsWeakFixedArray() &&
       WeakFixedArray::cast(heap_object)->length() == length) {
     return handle(WeakFixedArray::cast(heap_object), isolate);
@@ -397,7 +397,7 @@ Handle<WeakFixedArray> FeedbackNexus::EnsureArrayOfSize(int length) {
 Handle<WeakFixedArray> FeedbackNexus::EnsureExtraArrayOfSize(int length) {
   Isolate* isolate = GetIsolate();
   HeapObject* heap_object;
-  if (GetFeedbackExtra()->ToStrongHeapObject(&heap_object) &&
+  if (GetFeedbackExtra()->ToHeapObjectIfStrong(&heap_object) &&
       heap_object->IsWeakFixedArray() &&
       WeakFixedArray::cast(heap_object)->length() == length) {
     return handle(WeakFixedArray::cast(heap_object), isolate);
@@ -557,9 +557,9 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
     case FeedbackSlotKind::kLoadGlobalInsideTypeof: {
       if (feedback->IsSmi()) return MONOMORPHIC;
 
-      DCHECK(feedback->IsWeakOrClearedHeapObject());
+      DCHECK(feedback->IsWeakOrCleared());
       MaybeObject* extra = GetFeedbackExtra();
-      if (!feedback->IsClearedWeakHeapObject() ||
+      if (!feedback->IsCleared() ||
           extra != MaybeObject::FromObject(
                        *FeedbackVector::UninitializedSentinel(isolate))) {
         return MONOMORPHIC;
@@ -587,12 +587,12 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
                           *FeedbackVector::PremonomorphicSentinel(isolate))) {
         return PREMONOMORPHIC;
       }
-      if (feedback->IsWeakOrClearedHeapObject()) {
+      if (feedback->IsWeakOrCleared()) {
         // Don't check if the map is cleared.
         return MONOMORPHIC;
       }
       HeapObject* heap_object;
-      if (feedback->ToStrongHeapObject(&heap_object)) {
+      if (feedback->ToHeapObjectIfStrong(&heap_object)) {
         if (heap_object->IsWeakFixedArray()) {
           // Determine state purely by our structure, don't check if the maps
           // are cleared.
@@ -612,8 +612,8 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
       if (feedback == MaybeObject::FromObject(
                           *FeedbackVector::MegamorphicSentinel(isolate))) {
         return GENERIC;
-      } else if (feedback->IsWeakOrClearedHeapObject() ||
-                 (feedback->ToStrongHeapObject(&heap_object) &&
+      } else if (feedback->IsWeakOrCleared() ||
+                 (feedback->ToHeapObjectIfStrong(&heap_object) &&
                   heap_object->IsAllocationSite())) {
         return MONOMORPHIC;
       }
@@ -666,7 +666,7 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
       if (feedback == MaybeObject::FromObject(
                           *FeedbackVector::UninitializedSentinel(isolate))) {
         return UNINITIALIZED;
-      } else if (feedback->IsWeakOrClearedHeapObject()) {
+      } else if (feedback->IsWeakOrCleared()) {
         // Don't check if the map is cleared.
         return MONOMORPHIC;
       }
@@ -690,7 +690,7 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
                           *FeedbackVector::MegamorphicSentinel(isolate))) {
         return MEGAMORPHIC;
       }
-      if (feedback->IsWeakOrClearedHeapObject()) {
+      if (feedback->IsWeakOrCleared()) {
         return MONOMORPHIC;
       }
 
@@ -744,7 +744,7 @@ void FeedbackNexus::ConfigureCloneObject(Handle<Map> source_map,
                                          Handle<Map> result_map) {
   Isolate* isolate = GetIsolate();
   MaybeObject* maybe_feedback = GetFeedback();
-  Handle<HeapObject> feedback(maybe_feedback->IsStrongOrWeakHeapObject()
+  Handle<HeapObject> feedback(maybe_feedback->IsStrongOrWeak()
                                   ? maybe_feedback->GetHeapObject()
                                   : nullptr,
                               isolate);
@@ -755,8 +755,7 @@ void FeedbackNexus::ConfigureCloneObject(Handle<Map> source_map,
       SetFeedbackExtra(*result_map);
       break;
     case MONOMORPHIC:
-      if (maybe_feedback->IsClearedWeakHeapObject() ||
-          feedback.is_identical_to(source_map) ||
+      if (maybe_feedback->IsCleared() || feedback.is_identical_to(source_map) ||
           Map::cast(*feedback)->is_deprecated()) {
         // Remain in MONOMORPHIC state if previous feedback has been collected.
         SetFeedback(HeapObjectReference::Weak(*source_map));
@@ -779,7 +778,7 @@ void FeedbackNexus::ConfigureCloneObject(Handle<Map> source_map,
       int i = 0;
       for (; i < array->length(); i += kCloneObjectPolymorphicEntrySize) {
         MaybeObject* feedback = array->Get(i);
-        if (feedback->IsClearedWeakHeapObject()) break;
+        if (feedback->IsCleared()) break;
         Handle<Map> cached_map(Map::cast(feedback->GetHeapObject()), isolate);
         if (cached_map.is_identical_to(source_map) ||
             cached_map->is_deprecated())
@@ -910,7 +909,7 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
   MaybeObject* feedback = GetFeedback();
   bool is_named_feedback = IsPropertyNameFeedback(feedback);
   HeapObject* heap_object;
-  if ((feedback->ToStrongHeapObject(&heap_object) &&
+  if ((feedback->ToHeapObjectIfStrong(&heap_object) &&
        heap_object->IsWeakFixedArray()) ||
       is_named_feedback) {
     int found = 0;
@@ -923,22 +922,22 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
     const int increment = 2;
     HeapObject* heap_object;
     for (int i = 0; i < array->length(); i += increment) {
-      DCHECK(array->Get(i)->IsWeakOrClearedHeapObject());
-      if (array->Get(i)->ToWeakHeapObject(&heap_object)) {
+      DCHECK(array->Get(i)->IsWeakOrCleared());
+      if (array->Get(i)->ToHeapObjectIfWeak(&heap_object)) {
         Map* map = Map::cast(heap_object);
         maps->push_back(handle(map, isolate));
         found++;
       }
     }
     return found;
-  } else if (feedback->ToWeakHeapObject(&heap_object)) {
+  } else if (feedback->ToHeapObjectIfWeak(&heap_object)) {
     Map* map = Map::cast(heap_object);
     maps->push_back(handle(map, isolate));
     return 1;
-  } else if (feedback->ToStrongHeapObject(&heap_object) &&
+  } else if (feedback->ToHeapObjectIfStrong(&heap_object) &&
              heap_object ==
                  heap_object->GetReadOnlyRoots().premonomorphic_symbol()) {
-    if (GetFeedbackExtra()->ToWeakHeapObject(&heap_object)) {
+    if (GetFeedbackExtra()->ToHeapObjectIfWeak(&heap_object)) {
       Map* map = Map::cast(heap_object);
       maps->push_back(handle(map, isolate));
       return 1;
@@ -957,7 +956,7 @@ MaybeObjectHandle FeedbackNexus::FindHandlerForMap(Handle<Map> map) const {
   Isolate* isolate = GetIsolate();
   bool is_named_feedback = IsPropertyNameFeedback(feedback);
   HeapObject* heap_object;
-  if ((feedback->ToStrongHeapObject(&heap_object) &&
+  if ((feedback->ToHeapObjectIfStrong(&heap_object) &&
        heap_object->IsWeakFixedArray()) ||
       is_named_feedback) {
     WeakFixedArray* array;
@@ -969,20 +968,19 @@ MaybeObjectHandle FeedbackNexus::FindHandlerForMap(Handle<Map> map) const {
     const int increment = 2;
     HeapObject* heap_object;
     for (int i = 0; i < array->length(); i += increment) {
-      DCHECK(array->Get(i)->IsWeakOrClearedHeapObject());
-      if (array->Get(i)->ToWeakHeapObject(&heap_object)) {
+      DCHECK(array->Get(i)->IsWeakOrCleared());
+      if (array->Get(i)->ToHeapObjectIfWeak(&heap_object)) {
         Map* array_map = Map::cast(heap_object);
-        if (array_map == *map &&
-            !array->Get(i + increment - 1)->IsClearedWeakHeapObject()) {
+        if (array_map == *map && !array->Get(i + increment - 1)->IsCleared()) {
           MaybeObject* handler = array->Get(i + increment - 1);
           DCHECK(IC::IsHandler(handler));
           return handle(handler, isolate);
         }
       }
     }
-  } else if (feedback->ToWeakHeapObject(&heap_object)) {
+  } else if (feedback->ToHeapObjectIfWeak(&heap_object)) {
     Map* cell_map = Map::cast(heap_object);
-    if (cell_map == *map && !GetFeedbackExtra()->IsClearedWeakHeapObject()) {
+    if (cell_map == *map && !GetFeedbackExtra()->IsCleared()) {
       MaybeObject* handler = GetFeedbackExtra();
       DCHECK(IC::IsHandler(handler));
       return handle(handler, isolate);
@@ -1004,7 +1002,7 @@ bool FeedbackNexus::FindHandlers(MaybeObjectHandles* code_list,
   int count = 0;
   bool is_named_feedback = IsPropertyNameFeedback(feedback);
   HeapObject* heap_object;
-  if ((feedback->ToStrongHeapObject(&heap_object) &&
+  if ((feedback->ToHeapObjectIfStrong(&heap_object) &&
        heap_object->IsWeakFixedArray()) ||
       is_named_feedback) {
     WeakFixedArray* array;
@@ -1017,18 +1015,18 @@ bool FeedbackNexus::FindHandlers(MaybeObjectHandles* code_list,
     HeapObject* heap_object;
     for (int i = 0; i < array->length(); i += increment) {
       // Be sure to skip handlers whose maps have been cleared.
-      DCHECK(array->Get(i)->IsWeakOrClearedHeapObject());
-      if (array->Get(i)->ToWeakHeapObject(&heap_object) &&
-          !array->Get(i + increment - 1)->IsClearedWeakHeapObject()) {
+      DCHECK(array->Get(i)->IsWeakOrCleared());
+      if (array->Get(i)->ToHeapObjectIfWeak(&heap_object) &&
+          !array->Get(i + increment - 1)->IsCleared()) {
         MaybeObject* handler = array->Get(i + increment - 1);
         DCHECK(IC::IsHandler(handler));
         code_list->push_back(handle(handler, isolate));
         count++;
       }
     }
-  } else if (feedback->ToWeakHeapObject(&heap_object)) {
+  } else if (feedback->ToHeapObjectIfWeak(&heap_object)) {
     MaybeObject* extra = GetFeedbackExtra();
-    if (!extra->IsClearedWeakHeapObject()) {
+    if (!extra->IsCleared()) {
       DCHECK(IC::IsHandler(extra));
       code_list->push_back(handle(extra, isolate));
       count++;
@@ -1149,7 +1147,7 @@ MaybeHandle<JSObject> FeedbackNexus::GetConstructorFeedback() const {
   Isolate* isolate = GetIsolate();
   MaybeObject* feedback = GetFeedback();
   HeapObject* heap_object;
-  if (feedback->ToWeakHeapObject(&heap_object)) {
+  if (feedback->ToHeapObjectIfWeak(&heap_object)) {
     return handle(JSObject::cast(heap_object), isolate);
   }
   return MaybeHandle<JSObject>();

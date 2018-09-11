@@ -22,8 +22,8 @@ MaybeObjectHandle::MaybeObjectHandle()
 
 MaybeObjectHandle::MaybeObjectHandle(MaybeObject* object, Isolate* isolate) {
   HeapObject* heap_object;
-  DCHECK(!object->IsClearedWeakHeapObject());
-  if (object->ToWeakHeapObject(&heap_object)) {
+  DCHECK(!object->IsCleared());
+  if (object->ToHeapObjectIfWeak(&heap_object)) {
     handle_ = handle(heap_object, isolate);
     reference_type_ = HeapObjectReferenceType::WEAK;
   } else {

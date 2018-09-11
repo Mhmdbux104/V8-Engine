@@ -730,8 +730,7 @@ void Serializer<AllocatorT>::ObjectSerializer::VisitPointers(
     HeapObject* host, MaybeObject** start, MaybeObject** end) {
   MaybeObject** current = start;
   while (current < end) {
-    while (current < end &&
-           ((*current)->IsSmi() || (*current)->IsClearedWeakHeapObject())) {
+    while (current < end && ((*current)->IsSmi() || (*current)->IsCleared())) {
       current++;
     }
     if (current < end) {

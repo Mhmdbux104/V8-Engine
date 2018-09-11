@@ -26,20 +26,21 @@ class MaybeObject {
   inline bool ToSmi(Smi** value);
   inline Smi* ToSmi();
 
-  bool IsClearedWeakHeapObject() const {
+  bool IsCleared() const {
     return ::v8::internal::IsClearedWeakHeapObject(this);
   }
 
-  inline bool IsStrongOrWeakHeapObject() const;
-  inline bool ToStrongOrWeakHeapObject(HeapObject** result);
-  inline bool ToStrongOrWeakHeapObject(HeapObject** result,
+  inline bool IsStrongOrWeak() const;
+  inline bool ToStrongOrWeakHeapObject(
+      HeapObject** result);  // FIXME: remove, use GetHeapObject
+  inline bool ToStrongOrWeakHeapObject(HeapObject** result,  // FIXME: ditto
                                        HeapObjectReferenceType* reference_type);
-  inline bool IsStrongHeapObject() const;
-  inline bool ToStrongHeapObject(HeapObject** result);
+  inline bool IsStrong() const;
+  inline bool ToHeapObjectIfStrong(HeapObject** result);
   inline HeapObject* ToStrongHeapObject();
-  inline bool IsWeakHeapObject() const;
-  inline bool IsWeakOrClearedHeapObject() const;
-  inline bool ToWeakHeapObject(HeapObject** result);
+  inline bool IsWeak() const;
+  inline bool IsWeakOrCleared() const;
+  inline bool ToHeapObjectIfWeak(HeapObject** result);
   inline HeapObject* ToWeakHeapObject();
 
   // Returns the HeapObject pointed to (either strongly or weakly).

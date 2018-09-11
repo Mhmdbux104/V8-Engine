@@ -116,8 +116,7 @@ void FeedbackVector::increment_deopt_count() {
 
 Code* FeedbackVector::optimized_code() const {
   MaybeObject* slot = optimized_code_weak_or_smi();
-  DCHECK(slot->IsSmi() || slot->IsClearedWeakHeapObject() ||
-         slot->IsWeakHeapObject());
+  DCHECK(slot->IsSmi() || slot->IsCleared() || slot->IsWeak());
   HeapObject* heap_object;
   return slot->ToStrongOrWeakHeapObject(&heap_object) ? Code::cast(heap_object)
                                                       : nullptr;
@@ -279,8 +278,8 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
       case FeedbackSlotKind::kStoreDataPropertyInLiteral:
       case FeedbackSlotKind::kTypeProfile: {
         HeapObject* heap_object;
-        if (obj->IsWeakOrClearedHeapObject() ||
-            (obj->ToStrongHeapObject(&heap_object) &&
+        if (obj->IsWeakOrCleared() ||
+            (obj->ToHeapObjectIfStrong(&heap_object) &&
              (heap_object->IsWeakFixedArray() || heap_object->IsString()))) {
           with++;
         } else if (obj == megamorphic_sentinel) {
@@ -327,7 +326,7 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
         break;
       }
       case FeedbackSlotKind::kInstanceOf: {
-        if (obj->IsWeakOrClearedHeapObject()) {
+        if (obj->IsWeakOrCleared()) {
           with++;
         } else if (obj == megamorphic_sentinel) {
           gen++;
