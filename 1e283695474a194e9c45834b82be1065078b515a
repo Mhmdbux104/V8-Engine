@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e482179d_228bca62",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T18:39:48Z",
+      "side": 1,
+      "message": "Add spec operation link as comment",
+      "revId": "1e283695474a194e9c45834b82be1065078b515a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "889d6eee_2bfb98a5",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T18:39:48Z",
+      "side": 1,
+      "message": "Do all the tests pass if you don\u0027t add this? The spec doesn\u0027t say we need to normalize this. Can you check if you get different results for -0.0 and 0.0 without this? I\u0027m wondering if this is some legacy ICU cruft that got fixed somewhere.",
+      "range": {
+        "startLine": 818,
+        "startChar": 42,
+        "endLine": 818,
+        "endChar": 48
+      },
+      "revId": "1e283695474a194e9c45834b82be1065078b515a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
