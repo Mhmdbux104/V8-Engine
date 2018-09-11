@@ -1103,10 +1103,52 @@ bool ObjectRef::equals(const ObjectRef& other) const {
 }
 
 StringRef ObjectRef::TypeOf() const {
-  AllowHandleAllocation handle_allocation;
-  AllowHandleDereference handle_dereference;
-  return StringRef(broker(),
-                   Object::TypeOf(broker()->isolate(), object<Object>()));
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleAllocation handle_allocation;
+    AllowHandleDereference handle_dereference;
+    return StringRef(broker(),
+                     Object::TypeOf(broker()->isolate(), object<Object>()));
+  }
+
+  Factory* f = broker()->isolate()->factory();
+  if (IsSmi()) return StringRef(broker(), f->number_string());
+  if (IsString()) return StringRef(broker(), f->string_string());
+
+  InstanceType type = AsHeapObject().map().instance_type();
+  if (AsHeapObject().type().is_callable()) {
+    return StringRef(broker(), f->undefined_string());
+  }
+  if (AsHeapObject().type().is_undetectable()) {
+    return StringRef(broker(), f->function_string());
+  }
+  if (InstanceTypeChecker::IsSymbol(type)) {
+    return StringRef(broker(), f->symbol_string());
+  }
+  if (InstanceTypeChecker::IsBigInt(type)) {
+    return StringRef(broker(), f->bigint_string());
+  }
+  if (InstanceTypeChecker::IsOddball(type)) {
+    if (equals(ObjectRef(broker(), f->undefined_value()))) {
+      return StringRef(broker(), f->undefined_string());
+    }
+    if (equals(ObjectRef(broker(), f->null_value()))) {
+      return StringRef(broker(), f->null_string());
+    }
+    if (equals(ObjectRef(broker(), f->true_value()))) {
+      return StringRef(broker(), f->true_string());
+    }
+    if (equals(ObjectRef(broker(), f->false_value()))) {
+      return StringRef(broker(), f->false_string());
+    }
+    if (equals(ObjectRef(broker(), f->the_hole_value()))) {
+      // There's no "hole" string on the factory but It doesn't really matter
+      // which string we return in this case. We should only get here for code
+      // that'll throw a ReferenceError.
+      return StringRef(broker(), f->empty_string());
+    }
+    UNREACHABLE();
+  }
+  return StringRef(broker(), f->object_string());
 }
 
 Isolate* ObjectRef::isolate() const { return broker()->isolate(); }
