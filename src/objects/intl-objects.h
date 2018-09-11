@@ -95,6 +95,10 @@ class Intl {
   static bool IsObjectOfType(Isolate* isolate, Handle<Object> object,
                              Intl::Type expected_type);
 
+  // ecma402 #sec-isstructurallyvalidlanguagetag
+  static bool IsStructurallyValidLanguageTag(Isolate* isolate,
+                                             const std::string& locale);
+
   static IcuService StringToIcuService(Handle<String> service);
 
   // Gets the ICU locales for a given service. If there is a locale with a

@@ -873,6 +873,8 @@ char AsciiToLower(char c) {
   return c | (1 << 5);
 }
 
+}  // namespace
+
 /**
  * Check the structural Validity of the language tag per ECMA 402 6.2.2:
  *   - Well-formed per RFC 5646 2.1
@@ -889,8 +891,9 @@ char AsciiToLower(char c) {
  *
  * Returns false if the language tag is invalid.
  */
-bool IsStructurallyValidLanguageTag(Isolate* isolate,
-                                    const std::string& locale_in) {
+// ecma402 #sec-isstructurallyvalidlanguagetag
+bool Intl::IsStructurallyValidLanguageTag(Isolate* isolate,
+                                          const std::string& locale_in) {
   if (!String::IsAscii(locale_in.c_str(),
                        static_cast<int>(locale_in.length()))) {
     return false;
@@ -975,6 +978,8 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
 
   return true;
 }
+
+namespace {
 
 bool IsLowerAscii(char c) { return c >= 'a' && c < 'z'; }
 
