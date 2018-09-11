@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f50d852_cc1009e3",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 13609,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-09-11T16:13:52Z",
+      "side": 0,
+      "message": "script-\u003etype() !\u003d Script::TYPE_WASM || script-\u003esource_mapping_url()-\u003eIsString()",
+      "range": {
+        "startLine": 13609,
+        "startChar": 31,
+        "endLine": 13609,
+        "endChar": 45
+      },
+      "revId": "f7df60d5616b3e8066cdf16d6848830946411855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
