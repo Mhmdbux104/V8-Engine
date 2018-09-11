@@ -45,6 +45,30 @@
       "revId": "5e59ab4d611b94f04594a8e51edae9d4fd60ac8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b67d552_837089a7",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T05:59:53Z",
+      "side": 1,
+      "message": "Yeah, we could use this, before doing the unwrap. It\u0027s doing pretty much the same thing:\nhttps://cs.chromium.org/chromium/src/v8/src/builtins/builtins-utils.h?l\u003d98-106\u0026rcl\u003d33b726db1e2a5b7de8ddca88e165596c34d08a0d\n\nFeel free to send a clean up CL",
+      "parentUuid": "1dc954f4_a6ad15a2",
+      "range": {
+        "startLine": 625,
+        "startChar": 2,
+        "endLine": 625,
+        "endChar": 47
+      },
+      "revId": "5e59ab4d611b94f04594a8e51edae9d4fd60ac8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
