@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b381f50_39ba1316",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-09-11T00:23:52Z",
+      "side": 1,
+      "message": "nit: nullptr \n\nOr, pass |parsed_length| and CHECK(parsed_length \u003d\u003d input_length)",
+      "range": {
+        "startLine": 324,
+        "startChar": 50,
+        "endLine": 324,
+        "endChar": 54
+      },
+      "revId": "a8bb35e8fee5d5afe0adf6deaebae1ca1d835ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
