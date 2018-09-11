@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "7c0dd273_0ff1a12c",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-09-11T08:58:14Z",
+      "side": 1,
+      "message": "Just a cursory glance, this will roughly generate 8 versions of the builtin (4 accessors times 2 ToString strategies). Could you sum up all the builtins that are involved here using \"--print-builtin-size\"?",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdd8e0b3_10f14122",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-09-11T08:58:14Z",
+      "side": 1,
+      "message": "Nitting some more: Maybe it would be more readable to check and early return:\n\nif (kind !\u003d DICTIONARY_ELEMENTS) return false;\nif (HasComplexElements(context, array) \u003d\u003d True) return false;\n...\n\nThe calculation could also be extracted into \"EstimateNofElements\" or similar. No strong opinion though.",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b30a7063_ad450527",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
