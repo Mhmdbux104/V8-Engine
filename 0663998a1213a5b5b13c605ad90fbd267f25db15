@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f548927_73d9807c",
+        "filename": "test/mjsunit/array-sort-fast-call-builtin.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-09-11T06:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cad611d_99d395ad",
+      "revId": "0663998a1213a5b5b13c605ad90fbd267f25db15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa78d49d_a1b54053",
         "filename": "test/mjsunit/array-sort-fast-call-builtin.js",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "0663998a1213a5b5b13c605ad90fbd267f25db15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f175f628_c3fc1681",
+        "filename": "test/mjsunit/array-sort-fast-call-builtin.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-09-11T06:45:30Z",
+      "side": 1,
+      "message": "Used \"assertSame\" here and below which does strict equality for non-numeric values.",
+      "parentUuid": "aa78d49d_a1b54053",
+      "revId": "0663998a1213a5b5b13c605ad90fbd267f25db15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8485e7a1_82913f90",
+        "filename": "test/mjsunit/array-sort-fast-call-builtin.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-09-11T06:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b376c63_2b14af54",
+      "revId": "0663998a1213a5b5b13c605ad90fbd267f25db15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b5a46ca_afaa4149",
         "filename": "test/mjsunit/array-sort-fast-call-builtin.js",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "0663998a1213a5b5b13c605ad90fbd267f25db15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfe9f67d_af7a8657",
+        "filename": "test/mjsunit/array-sort-fast-call-builtin.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-09-11T06:45:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b5a46ca_afaa4149",
+      "revId": "0663998a1213a5b5b13c605ad90fbd267f25db15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
