@@ -16,6 +16,24 @@
       "revId": "f55514727b19ec73e4affe5e3e2fb2814494f09d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12ae72c_a60dbcf1",
+        "filename": "tools/testrunner/local/android.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-09-11T14:29:11Z",
+      "side": 1,
+      "message": "See description. This CL depends on https://chromium-review.googlesource.com/c/catapult/+/1217424",
+      "parentUuid": "c56b2197_a48bf3a5",
+      "revId": "f55514727b19ec73e4affe5e3e2fb2814494f09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
