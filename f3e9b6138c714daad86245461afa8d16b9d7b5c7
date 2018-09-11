@@ -16,6 +16,24 @@
       "revId": "f3e9b6138c714daad86245461afa8d16b9d7b5c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e3e8b0c_0818d3cd",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-11T16:11:35Z",
+      "side": 1,
+      "message": "Oh, true. This is actually the only group of instructions where it\u0027s signed. I will make them all unsigned in a separate CL.\nRegarding the valid values: I think with SIMD you can have values bigger than 1, but not without AVX and SSE.",
+      "parentUuid": "368c2a13_4ff9b365",
+      "revId": "f3e9b6138c714daad86245461afa8d16b9d7b5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
