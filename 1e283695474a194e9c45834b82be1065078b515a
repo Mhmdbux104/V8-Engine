@@ -81,6 +81,30 @@
       "revId": "1e283695474a194e9c45834b82be1065078b515a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9403532a_48df72de",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T20:59:05Z",
+      "side": 1,
+      "message": "What are the results? Are the results the same or different? Maybe the test coverage isn\u0027t good enough. Passing all the tests doesn\u0027t necessarily mean this is the correct behavior.\n\nCan you add a test for -0 and +0?",
+      "parentUuid": "aab8e934_51500152",
+      "range": {
+        "startLine": 818,
+        "startChar": 42,
+        "endLine": 818,
+        "endChar": 48
+      },
+      "revId": "1e283695474a194e9c45834b82be1065078b515a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
