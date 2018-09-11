@@ -25,6 +25,47 @@
     },
     {
       "key": {
+        "uuid": "94d854ba_7a7b9695",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-11T14:13:17Z",
+      "side": 1,
+      "message": "SGTM :)",
+      "parentUuid": "86693677_e89f2c71",
+      "range": {
+        "startLine": 1758,
+        "startChar": 20,
+        "endLine": 1758,
+        "endChar": 43
+      },
+      "revId": "25780e3a8b82cef2f5926b02ede907d84d76aad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfcb0b9b_b3e502f9",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-11T14:13:17Z",
+      "side": 1,
+      "message": "I\u0027ll keep this one here since it\u0027s rather simple and quite readable.",
+      "revId": "25780e3a8b82cef2f5926b02ede907d84d76aad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2cf8bf05_63eff9f9",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 3
@@ -36,6 +77,30 @@
       "writtenOn": "2018-09-06T16:59:29Z",
       "side": 1,
       "message": "Now that this is only used in DCHECKs, does it still make sense to have it? That might allow us to avoid naming it :)\n\nIf you do need it, I think IsIdentifierOrStrictReservedWord() is probably the best name for it.",
+      "range": {
+        "startLine": 1876,
+        "startChar": 20,
+        "endLine": 1876,
+        "endChar": 37
+      },
+      "revId": "25780e3a8b82cef2f5926b02ede907d84d76aad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95bc89fd_53dc78bb",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-11T14:13:17Z",
+      "side": 1,
+      "message": "turning those into DCHECK(IsInRange(...)) here since I just want to make sure we don\u0027t accidentally break the possible switch optimization.",
+      "parentUuid": "2cf8bf05_63eff9f9",
       "range": {
         "startLine": 1876,
         "startChar": 20,
