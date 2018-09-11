@@ -22,6 +22,30 @@
       "revId": "3ef917bce26f654ab74163742eed9f718ba599ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b62e789_cb8ba8bf",
+        "filename": "tools/run-clang-tidy.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-11T13:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97fb4619_2d2b56cd",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 37
+      },
+      "revId": "3ef917bce26f654ab74163742eed9f718ba599ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
