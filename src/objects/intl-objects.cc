@@ -684,6 +684,11 @@ void BuildLanguageTagRegexps(Isolate* isolate) {
   constexpr char kLanguageTagVariantRegexp[] = "^" BCP47_VARIANT "$";
   constexpr char kLanguageTagRegexp[] =
       "^(?:" BCP47_LANG_TAG "|" BCP47_PRIVATE_USE "|" BCP47_GRANDFATHERED ")$";
+  constexpr char kLanguageRegexp[] = "^" BCP47_LANGUAGE "$";
+  constexpr char kRegionRegexp[] = "^" BCP47_REGION "$";
+  constexpr char kScriptRegexp[] = "^" BCP47_SCRIPT "$";
+  constexpr char kGrandfatheredRegexp[] = "^" BCP47_GRANDFATHERED "$";
+  constexpr char kPrivateUseRegexp[] = "^" BCP47_PRIVATE_USE "$";
 
   UErrorCode status = U_ZERO_ERROR;
   icu::RegexMatcher* language_singleton_regexp_matcher = new icu::RegexMatcher(
@@ -692,11 +697,23 @@ void BuildLanguageTagRegexps(Isolate* isolate) {
       icu::UnicodeString(kLanguageTagRegexp, -1, US_INV), 0, status);
   icu::RegexMatcher* language_variant_regexp_matcher = new icu::RegexMatcher(
       icu::UnicodeString(kLanguageTagVariantRegexp, -1, US_INV), 0, status);
+  icu::RegexMatcher* language_regexp_matcher = new icu::RegexMatcher(
+      icu::UnicodeString(kLanguageRegexp, -1, US_INV), 0, status);
+  icu::RegexMatcher* region_regexp_matcher = new icu::RegexMatcher(
+      icu::UnicodeString(kRegionRegexp, -1, US_INV), 0, status);
+  icu::RegexMatcher* script_regexp_matcher = new icu::RegexMatcher(
+      icu::UnicodeString(kScriptRegexp, -1, US_INV), 0, status);
+  icu::RegexMatcher* grandfathered_regexp_matcher = new icu::RegexMatcher(
+      icu::UnicodeString(kGrandfatheredRegexp, -1, US_INV), 0, status);
+  icu::RegexMatcher* private_use_regexp_matcher = new icu::RegexMatcher(
+      icu::UnicodeString(kPrivateUseRegexp, -1, US_INV), 0, status);
   CHECK(U_SUCCESS(status));
 
-  isolate->set_language_tag_regexp_matchers(language_singleton_regexp_matcher,
-                                            language_tag_regexp_matcher,
-                                            language_variant_regexp_matcher);
+  isolate->set_language_tag_regexp_matchers(
+      language_singleton_regexp_matcher, language_tag_regexp_matcher,
+      language_variant_regexp_matcher, language_regexp_matcher,
+      region_regexp_matcher, script_regexp_matcher,
+      grandfathered_regexp_matcher, private_use_regexp_matcher);
 // Undefine the language tag regexp macros.
 #undef BCP47_EXTENSION
 #undef BCP47_EXT_LANG
@@ -718,35 +735,75 @@ void BuildLanguageTagRegexps(Isolate* isolate) {
 #undef REGEX_ALPHANUM
 
 icu::RegexMatcher* GetLanguageSingletonRegexMatcher(Isolate* isolate) {
-  icu::RegexMatcher* language_singleton_regexp_matcher =
-      isolate->language_singleton_regexp_matcher();
-  if (language_singleton_regexp_matcher == nullptr) {
+  icu::RegexMatcher* matcher = isolate->language_singleton_regexp_matcher();
+  if (matcher == nullptr) {
     BuildLanguageTagRegexps(isolate);
-    language_singleton_regexp_matcher =
-        isolate->language_singleton_regexp_matcher();
+    matcher = isolate->language_singleton_regexp_matcher();
   }
-  return language_singleton_regexp_matcher;
+  return matcher;
 }
 
 icu::RegexMatcher* GetLanguageTagRegexMatcher(Isolate* isolate) {
-  icu::RegexMatcher* language_tag_regexp_matcher =
-      isolate->language_tag_regexp_matcher();
-  if (language_tag_regexp_matcher == nullptr) {
+  icu::RegexMatcher* matcher = isolate->language_tag_regexp_matcher();
+  if (matcher == nullptr) {
     BuildLanguageTagRegexps(isolate);
-    language_tag_regexp_matcher = isolate->language_tag_regexp_matcher();
+    matcher = isolate->language_tag_regexp_matcher();
   }
-  return language_tag_regexp_matcher;
+  return matcher;
 }
 
 icu::RegexMatcher* GetLanguageVariantRegexMatcher(Isolate* isolate) {
-  icu::RegexMatcher* language_variant_regexp_matcher =
-      isolate->language_variant_regexp_matcher();
-  if (language_variant_regexp_matcher == nullptr) {
+  icu::RegexMatcher* matcher = isolate->language_variant_regexp_matcher();
+  if (matcher == nullptr) {
     BuildLanguageTagRegexps(isolate);
-    language_variant_regexp_matcher =
-        isolate->language_variant_regexp_matcher();
+    matcher = isolate->language_variant_regexp_matcher();
   }
-  return language_variant_regexp_matcher;
+  return matcher;
+}
+
+icu::RegexMatcher* GetLanguageRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* matcher = isolate->language_regexp_matcher();
+  if (matcher == nullptr) {
+    BuildLanguageTagRegexps(isolate);
+    matcher = isolate->language_regexp_matcher();
+  }
+  return matcher;
+}
+
+icu::RegexMatcher* GetRegionRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* matcher = isolate->region_regexp_matcher();
+  if (matcher == nullptr) {
+    BuildLanguageTagRegexps(isolate);
+    matcher = isolate->region_regexp_matcher();
+  }
+  return matcher;
+}
+
+icu::RegexMatcher* GetScriptRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* matcher = isolate->script_regexp_matcher();
+  if (matcher == nullptr) {
+    BuildLanguageTagRegexps(isolate);
+    matcher = isolate->script_regexp_matcher();
+  }
+  return matcher;
+}
+
+icu::RegexMatcher* GetGrandfatheredRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* matcher = isolate->grandfathered_regexp_matcher();
+  if (matcher == nullptr) {
+    BuildLanguageTagRegexps(isolate);
+    matcher = isolate->grandfathered_regexp_matcher();
+  }
+  return matcher;
+}
+
+icu::RegexMatcher* GetPrivateUseRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* matcher = isolate->private_use_regexp_matcher();
+  if (matcher == nullptr) {
+    BuildLanguageTagRegexps(isolate);
+    matcher = isolate->private_use_regexp_matcher();
+  }
+  return matcher;
 }
 
 }  // anonymous namespace
@@ -873,6 +930,8 @@ char AsciiToLower(char c) {
   return c | (1 << 5);
 }
 
+}  // namespace
+
 /**
  * Check the structural Validity of the language tag per ECMA 402 6.2.2:
  *   - Well-formed per RFC 5646 2.1
@@ -889,13 +948,15 @@ char AsciiToLower(char c) {
  *
  * Returns false if the language tag is invalid.
  */
-bool IsStructurallyValidLanguageTag(Isolate* isolate,
-                                    const std::string& locale_in) {
+// ecma402 #sec-isstructurallyvalidlanguagetag
+bool Intl::IsStructurallyValidLanguageTag(Isolate* isolate,
+                                          const std::string& locale_in) {
   if (!String::IsAscii(locale_in.c_str(),
                        static_cast<int>(locale_in.length()))) {
     return false;
   }
   std::string locale(locale_in);
+  std::transform(locale.begin(), locale.end(), locale.begin(), AsciiToLower);
   icu::RegexMatcher* language_tag_regexp_matcher =
       GetLanguageTagRegexMatcher(isolate);
 
@@ -975,6 +1036,47 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
 
   return true;
 }
+
+namespace {
+
+bool Matches(icu::RegexMatcher* matcher, const std::string& text) {
+  // Because per BCP 47 2.1.1 language tags are case-insensitive, lowercase
+  // the input before any more check.
+  std::string lower(text);
+  std::transform(lower.begin(), lower.end(), lower.begin(), AsciiToLower);
+  matcher->reset(icu::UnicodeString(lower.c_str(), -1, US_INV));
+  UErrorCode status = U_ZERO_ERROR;
+  return matcher->matches(status) && !V8_UNLIKELY(U_FAILURE(status));
+}
+
+}  // namespace
+
+bool Intl::MatchesLanguageProduction(Isolate* isolate,
+                                     const std::string& language) {
+  return Matches(GetLanguageRegexMatcher(isolate), language);
+}
+
+bool Intl::MatchesRegionProduction(Isolate* isolate,
+                                   const std::string& region) {
+  return Matches(GetRegionRegexMatcher(isolate), region);
+}
+
+bool Intl::MatchesScriptProduction(Isolate* isolate,
+                                   const std::string& script) {
+  return Matches(GetScriptRegexMatcher(isolate), script);
+}
+
+bool Intl::MatchesGrandfatheredProduction(Isolate* isolate,
+                                          const std::string& language) {
+  return Matches(GetGrandfatheredRegexMatcher(isolate), language);
+}
+
+bool Intl::MatchesPrivateUseProduction(Isolate* isolate,
+                                       const std::string& language) {
+  return Matches(GetPrivateUseRegexMatcher(isolate), language);
+}
+
+namespace {
 
 bool IsLowerAscii(char c) { return c >= 'a' && c < 'z'; }
 
