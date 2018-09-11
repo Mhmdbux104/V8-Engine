@@ -684,6 +684,11 @@ void BuildLanguageTagRegexps(Isolate* isolate) {
   constexpr char kLanguageTagVariantRegexp[] = "^" BCP47_VARIANT "$";
   constexpr char kLanguageTagRegexp[] =
       "^(?:" BCP47_LANG_TAG "|" BCP47_PRIVATE_USE "|" BCP47_GRANDFATHERED ")$";
+  constexpr char kLanguageRegexp[] = "^" BCP47_LANGUAGE "$";
+  constexpr char kRegionRegexp[] = "^" BCP47_REGION "$";
+  constexpr char kScriptRegexp[] = "^" BCP47_SCRIPT "$";
+  constexpr char kGrandfatheredRegexp[] = "^" BCP47_GRANDFATHERED "$";
+  constexpr char kPrivateUseRegexp[] = "^" BCP47_PRIVATE_USE "$";
 
   UErrorCode status = U_ZERO_ERROR;
   icu::RegexMatcher* language_singleton_regexp_matcher = new icu::RegexMatcher(
@@ -692,11 +697,23 @@ void BuildLanguageTagRegexps(Isolate* isolate) {
       icu::UnicodeString(kLanguageTagRegexp, -1, US_INV), 0, status);
   icu::RegexMatcher* language_variant_regexp_matcher = new icu::RegexMatcher(
       icu::UnicodeString(kLanguageTagVariantRegexp, -1, US_INV), 0, status);
+  icu::RegexMatcher* language_regexp_matcher = new icu::RegexMatcher(
+      icu::UnicodeString(kLanguageRegexp, -1, US_INV), 0, status);
+  icu::RegexMatcher* region_regexp_matcher = new icu::RegexMatcher(
+      icu::UnicodeString(kRegionRegexp, -1, US_INV), 0, status);
+  icu::RegexMatcher* script_regexp_matcher = new icu::RegexMatcher(
+      icu::UnicodeString(kScriptRegexp, -1, US_INV), 0, status);
+  icu::RegexMatcher* grandfathered_regexp_matcher = new icu::RegexMatcher(
+      icu::UnicodeString(kGrandfatheredRegexp, -1, US_INV), 0, status);
+  icu::RegexMatcher* private_use_regexp_matcher = new icu::RegexMatcher(
+      icu::UnicodeString(kPrivateUseRegexp, -1, US_INV), 0, status);
   CHECK(U_SUCCESS(status));
 
-  isolate->set_language_tag_regexp_matchers(language_singleton_regexp_matcher,
-                                            language_tag_regexp_matcher,
-                                            language_variant_regexp_matcher);
+  isolate->set_language_tag_regexp_matchers(
+      language_singleton_regexp_matcher, language_tag_regexp_matcher,
+      language_variant_regexp_matcher, language_regexp_matcher,
+      region_regexp_matcher, script_regexp_matcher,
+      grandfathered_regexp_matcher, private_use_regexp_matcher);
 // Undefine the language tag regexp macros.
 #undef BCP47_EXTENSION
 #undef BCP47_EXT_LANG
@@ -747,6 +764,54 @@ icu::RegexMatcher* GetLanguageVariantRegexMatcher(Isolate* isolate) {
         isolate->language_variant_regexp_matcher();
   }
   return language_variant_regexp_matcher;
+}
+
+icu::RegexMatcher* GetLanguageRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* language_regexp_matcher =
+      isolate->language_regexp_matcher();
+  if (language_regexp_matcher == nullptr) {
+    BuildLanguageTagRegexps(isolate);
+    language_regexp_matcher = isolate->language_regexp_matcher();
+  }
+  return language_regexp_matcher;
+}
+
+icu::RegexMatcher* GetRegionRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* region_regexp_matcher = isolate->region_regexp_matcher();
+  if (region_regexp_matcher == nullptr) {
+    BuildLanguageTagRegexps(isolate);
+    region_regexp_matcher = isolate->region_regexp_matcher();
+  }
+  return region_regexp_matcher;
+}
+
+icu::RegexMatcher* GetScriptRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* script_regexp_matcher = isolate->script_regexp_matcher();
+  if (script_regexp_matcher == nullptr) {
+    BuildLanguageTagRegexps(isolate);
+    script_regexp_matcher = isolate->script_regexp_matcher();
+  }
+  return script_regexp_matcher;
+}
+
+icu::RegexMatcher* GetGrandfatheredRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* grandfathered_regexp_matcher =
+      isolate->grandfathered_regexp_matcher();
+  if (grandfathered_regexp_matcher == nullptr) {
+    BuildLanguageTagRegexps(isolate);
+    grandfathered_regexp_matcher = isolate->grandfathered_regexp_matcher();
+  }
+  return grandfathered_regexp_matcher;
+}
+
+icu::RegexMatcher* GetPrivateUseRegexMatcher(Isolate* isolate) {
+  icu::RegexMatcher* private_use_regexp_matcher =
+      isolate->private_use_regexp_matcher();
+  if (private_use_regexp_matcher == nullptr) {
+    BuildLanguageTagRegexps(isolate);
+    private_use_regexp_matcher = isolate->private_use_regexp_matcher();
+  }
+  return private_use_regexp_matcher;
 }
 
 }  // anonymous namespace
@@ -873,6 +938,8 @@ char AsciiToLower(char c) {
   return c | (1 << 5);
 }
 
+}  // namespace
+
 /**
  * Check the structural Validity of the language tag per ECMA 402 6.2.2:
  *   - Well-formed per RFC 5646 2.1
@@ -889,8 +956,9 @@ char AsciiToLower(char c) {
  *
  * Returns false if the language tag is invalid.
  */
-bool IsStructurallyValidLanguageTag(Isolate* isolate,
-                                    const std::string& locale_in) {
+// ecma402 #sec-isstructurallyvalidlanguagetag
+bool Intl::IsStructurallyValidLanguageTag(Isolate* isolate,
+                                          const std::string& locale_in) {
   if (!String::IsAscii(locale_in.c_str(),
                        static_cast<int>(locale_in.length()))) {
     return false;
@@ -975,6 +1043,48 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
 
   return true;
 }
+
+bool Intl::MatchesLanguageProduction(Isolate* isolate,
+                                     const std::string& language) {
+  icu::RegexMatcher* matcher = GetLanguageRegexMatcher(isolate);
+  matcher->reset(icu::UnicodeString(language.c_str(), -1, US_INV));
+  UErrorCode status = U_ZERO_ERROR;
+  return matcher->matches(status) && !V8_UNLIKELY(U_FAILURE(status));
+}
+
+bool Intl::MatchesRegionProduction(Isolate* isolate,
+                                   const std::string& region) {
+  icu::RegexMatcher* matcher = GetRegionRegexMatcher(isolate);
+  matcher->reset(icu::UnicodeString(region.c_str(), -1, US_INV));
+  UErrorCode status = U_ZERO_ERROR;
+  return matcher->matches(status) && !V8_UNLIKELY(U_FAILURE(status));
+}
+
+bool Intl::MatchesScriptProduction(Isolate* isolate,
+                                   const std::string& script) {
+  icu::RegexMatcher* matcher = GetScriptRegexMatcher(isolate);
+  matcher->reset(icu::UnicodeString(script.c_str(), -1, US_INV));
+  UErrorCode status = U_ZERO_ERROR;
+  return matcher->matches(status) && !V8_UNLIKELY(U_FAILURE(status));
+}
+
+bool Intl::MatchesGrandfatheredProduction(Isolate* isolate,
+                                          const std::string& language) {
+  icu::RegexMatcher* matcher = GetGrandfatheredRegexMatcher(isolate);
+  matcher->reset(icu::UnicodeString(language.c_str(), -1, US_INV));
+  UErrorCode status = U_ZERO_ERROR;
+  return matcher->matches(status) && !V8_UNLIKELY(U_FAILURE(status));
+}
+
+bool Intl::MatchesPrivateUseProduction(Isolate* isolate,
+                                       const std::string& language) {
+  icu::RegexMatcher* matcher = GetPrivateUseRegexMatcher(isolate);
+  matcher->reset(icu::UnicodeString(language.c_str(), -1, US_INV));
+  UErrorCode status = U_ZERO_ERROR;
+  return matcher->matches(status) && !V8_UNLIKELY(U_FAILURE(status));
+}
+
+namespace {
 
 bool IsLowerAscii(char c) { return c >= 'a' && c < 'z'; }
 
