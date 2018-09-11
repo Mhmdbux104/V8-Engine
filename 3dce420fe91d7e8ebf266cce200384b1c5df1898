@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b30a7063_ad450527",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-09-11T08:18:42Z",
+      "side": 1,
+      "message": "FYI: There is \"ToObject_Inline\" which will omit the stub call if receiver is already a JSReceiver (here and below).",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40a0ff8c_f4971723",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-09-11T08:18:42Z",
+      "side": 1,
+      "message": "Nit: kEmptyString",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c33b7f04_c9b425d8",
+        "filename": "src/builtins/builtins-array-gen.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-09-11T08:18:42Z",
+      "side": 1,
+      "message": "Nit: // Isolate* isolate",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
