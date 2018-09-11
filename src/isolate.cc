@@ -2470,6 +2470,10 @@ Isolate::Isolate()
       language_singleton_regexp_matcher_(nullptr),
       language_tag_regexp_matcher_(nullptr),
       language_variant_regexp_matcher_(nullptr),
+      language_regexp_matcher_(nullptr),
+      region_regexp_matcher_(nullptr),
+      script_regexp_matcher_(nullptr),
+      grandfathered_regexp_matcher_(nullptr),
       default_locale_(""),
 #endif  // V8_INTL_SUPPORT
       serializer_enabled_(false),
@@ -2702,6 +2706,18 @@ Isolate::~Isolate() {
 
   delete language_variant_regexp_matcher_;
   language_variant_regexp_matcher_ = nullptr;
+
+  delete language_regexp_matcher_;
+  language_regexp_matcher_ = nullptr;
+
+  delete region_regexp_matcher_;
+  region_regexp_matcher_ = nullptr;
+
+  delete script_regexp_matcher_;
+  script_regexp_matcher_ = nullptr;
+
+  delete grandfathered_regexp_matcher_;
+  grandfathered_regexp_matcher_ = nullptr;
 #endif  // V8_INTL_SUPPORT
 
   delete regexp_stack_;

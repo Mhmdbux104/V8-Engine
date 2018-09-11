@@ -161,6 +161,167 @@ bool PopulateLocaleWithUnicodeTags(Isolate* isolate, const char* icu_locale,
 
   return true;
 }
+
+namespace {
+
+char AsciiToLower(char c) {
+  if (c < 'A' || c > 'Z') {
+    return c;
+  }
+  return c | (1 << 5);
+}
+
+}  // namespace
+
+MaybeHandle<String> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
+                                      Handle<JSReceiver> options) {
+  const char* method = "Intl.Locale";
+  Factory* factory = isolate->factory();
+  std::string tag_str(tag->ToCString().get());
+
+  // Because per BCP 47 2.1.1 language tags are case-insensitive, lowercase
+  // the input before any more check.
+  std::transform(tag_str.begin(), tag_str.end(), tag_str.begin(), AsciiToLower);
+
+  // 2. If IsStructurallyValidLanguageTag(tag) is false, throw a RangeError
+  // exception.
+  if (!Intl::IsStructurallyValidLanguageTag(isolate, tag_str)) {
+    THROW_NEW_ERROR(isolate,
+                    NewRangeError(MessageTemplate::kInvalidLanguageTag, tag),
+                    String);
+  }
+
+  // 3. Let language be ? GetOption(options, "language", "string",
+  // undefined, undefined).
+  static std::vector<const char*> empty_values = {};
+  std::unique_ptr<char[]> language_str = nullptr;
+  Maybe<bool> maybe_found_language = Intl::GetStringOption(
+      isolate, options, "language", empty_values, method, &language_str);
+  // 4. If language is not undefined, then
+  if (!maybe_found_language.IsNothing() && language_str.get() != nullptr) {
+    std::string lang(language_str.get());
+    std::transform(lang.begin(), lang.end(), lang.begin(), AsciiToLower);
+    // a. If language does not match the language production, throw a RangeError
+    // exception.
+    // b. If  language matches the grandfathered production, throw a RangeError
+    // exception.
+    if (!Intl::MatchesLanguageProduction(isolate, lang) ||
+        Intl::MatchesGrandfatheredProduction(isolate, lang)) {
+      THROW_NEW_ERROR(
+          isolate,
+          NewRangeError(MessageTemplate::kValueOutOfRange,
+                        factory->NewStringFromAsciiChecked(language_str.get()),
+                        factory->NewStringFromAsciiChecked(method),
+                        factory->NewStringFromStaticChars("language")),
+          String);
+    }
+  }
+
+  // 5. Let script be ? GetOption(options, "script", "string", undefined,
+  // undefined).
+  std::unique_ptr<char[]> script_str = nullptr;
+  Maybe<bool> maybe_found_script =
+      Intl::GetStringOption(isolate, options, "script", empty_values,
+                            "ApplyOptionsToTag", &script_str);
+
+  // 6. If script is not undefined, then
+  if (!maybe_found_script.IsNothing() && script_str.get() != nullptr) {
+    // a. If script does not match the script production, throw a RangeError
+    // exception.
+    std::string script(script_str.get());
+    std::transform(script.begin(), script.end(), script.begin(), AsciiToLower);
+    if (!Intl::MatchesScriptProduction(isolate, script)) {
+      THROW_NEW_ERROR(
+          isolate,
+          NewRangeError(MessageTemplate::kValueOutOfRange,
+                        factory->NewStringFromAsciiChecked(script_str.get()),
+                        factory->NewStringFromAsciiChecked(method),
+                        factory->NewStringFromStaticChars("script")),
+          String);
+    }
+  }
+
+  // 7. Let region be ? GetOption(options, "region", "string", undefined,
+  // undefined).
+  std::unique_ptr<char[]> region_str = nullptr;
+  Maybe<bool> maybe_found_region =
+      Intl::GetStringOption(isolate, options, "region", empty_values,
+                            "ApplyOptionsToTag", &region_str);
+
+  // 8. If region is not undefined, then
+  if (!maybe_found_region.IsNothing() && region_str.get() != nullptr) {
+    // a. If region does not match the region production, throw a RangeError
+    // exception.
+    std::string region(region_str.get());
+    std::transform(region.begin(), region.end(), region.begin(), AsciiToLower);
+    if (!Intl::MatchesRegionProduction(isolate, region)) {
+      THROW_NEW_ERROR(
+          isolate,
+          NewRangeError(MessageTemplate::kValueOutOfRange,
+                        factory->NewStringFromAsciiChecked(region_str.get()),
+                        factory->NewStringFromAsciiChecked(method),
+                        factory->NewStringFromStaticChars("region")),
+          String);
+    }
+  }
+
+  // 9. If tag matches the grandfathered production,
+
+  // a. Set tag to CanonicalizeLanguageTag(tag).
+
+  // 10. If language is not undefined,
+  if (!maybe_found_language.IsNothing() && language_str.get() != nullptr) {
+    // a. If tag matches the privateuse or grandfathered production,
+
+    // i. Set tag to language.
+
+    // ii. If tag matches the grandfathered production,
+
+    // 1. Set tag to CanonicalizeLanguageTag(tag).
+
+    // b. Else,
+
+    // i. Assert: tag matches the langtag production.
+
+    // ii. Set tag to tag with the substring corresponding to the language
+    // production replaced by the string language.
+  }
+  // 11. If tag matches the privateuse or grandfathered production,
+
+  // a. If script is not undefined, or if region is not undefined, throw a
+  // RangeError exception.
+
+  // 12. Else,
+
+  // a. If script is not undefined, then
+
+  // i. If tag does not contain a script production, then
+
+  // 1. Set tag to the concatenation of the language production of tag, "-",
+  // script, and the rest of tag.
+
+  // ii. Else,
+
+  // 1. Set tag to tag with the substring corresponding to the script production
+  // replaced by the string script.
+
+  // b. If region is not undefined, then
+
+  // i. If tag does not contain a region production, then
+
+  // 1. Set tag to the concatenation of the language production of tag, the
+  // substring corresponding to the "-" script production if present, "-",
+  // region, and the rest of tag.
+
+  // ii. Else,
+
+  // 1. Set tag to tag with the substring corresponding to the region production
+  // replaced by the string region.
+
+  // 13. Return CanonicalizeLanguageTag(tag).
+  return tag;
+}
+
 }  // namespace
 
 MaybeHandle<JSLocale> JSLocale::InitializeLocale(Isolate* isolate,
@@ -170,6 +331,8 @@ MaybeHandle<JSLocale> JSLocale::InitializeLocale(Isolate* isolate,
   static const char* const kMethod = "Intl.Locale";
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   UErrorCode status = U_ZERO_ERROR;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, locale, ApplyOptionsToTag(isolate, locale, options), JSLocale);
 
   // Get ICU locale format, and canonicalize it.
   char icu_result[ULOC_FULLNAME_CAPACITY];
