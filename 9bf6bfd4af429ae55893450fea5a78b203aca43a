@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17c29c55_ffd2ea90",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-11T07:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b04402ee_4d42b1d7",
+      "range": {
+        "startLine": 601,
+        "startChar": 42,
+        "endLine": 601,
+        "endChar": 67
+      },
+      "revId": "9bf6bfd4af429ae55893450fea5a78b203aca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1dc5bc8_ca8bf91b",
         "filename": "src/ast/scopes.h",
         "patchSetId": 13
@@ -36,6 +60,24 @@
       "writtenOn": "2018-09-10T14:51:46Z",
       "side": 1,
       "message": "Variable class seems to be a better place for these constants. BTW, they can even be defined as Variable*.",
+      "revId": "9bf6bfd4af429ae55893450fea5a78b203aca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb396950_f461717d",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-11T07:15:10Z",
+      "side": 1,
+      "message": "What do you mean by variable class?",
+      "parentUuid": "c1dc5bc8_ca8bf91b",
       "revId": "9bf6bfd4af429ae55893450fea5a78b203aca43a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "e7530d56_c6ae9d1e",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-11T07:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d0b09d3_71dbd269",
+      "range": {
+        "startLine": 1096,
+        "startChar": 11,
+        "endLine": 1096,
+        "endChar": 22
+      },
+      "revId": "9bf6bfd4af429ae55893450fea5a78b203aca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "268b3561_7986a08f",
         "filename": "src/utils.h",
         "patchSetId": 13
@@ -85,6 +151,30 @@
       "revId": "9bf6bfd4af429ae55893450fea5a78b203aca43a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0cae3a_11d3b1fe",
+        "filename": "src/utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-11T07:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "268b3561_7986a08f",
+      "range": {
+        "startLine": 1832,
+        "startChar": 32,
+        "endLine": 1832,
+        "endChar": 46
+      },
+      "revId": "9bf6bfd4af429ae55893450fea5a78b203aca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
