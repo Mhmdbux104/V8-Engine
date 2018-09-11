@@ -19,7 +19,7 @@ void TransitionsAccessor::Initialize() {
     encoding_ = kUninitialized;
   } else if (raw_transitions_->IsWeakHeapObject()) {
     encoding_ = kWeakRef;
-  } else if (raw_transitions_->ToStrongHeapObject(&heap_object)) {
+  } else if (raw_transitions_->ToHeapObjectIfStrong(&heap_object)) {
     if (heap_object->IsTransitionArray()) {
       encoding_ = kFullTransitionArray;
     } else {

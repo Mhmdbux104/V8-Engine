@@ -2558,10 +2558,10 @@ std::ostream& operator<<(std::ostream& os, const Brief& v) {
     smi->SmiPrint(os);
   } else if (maybe_object->IsClearedWeakHeapObject()) {
     os << "[cleared]";
-  } else if (maybe_object->ToWeakHeapObject(&heap_object)) {
+  } else if (maybe_object->ToHeapObjectIfWeak(&heap_object)) {
     os << "[weak] ";
     heap_object->HeapObjectShortPrint(os);
-  } else if (maybe_object->ToStrongHeapObject(&heap_object)) {
+  } else if (maybe_object->ToHeapObjectIfStrong(&heap_object)) {
     heap_object->HeapObjectShortPrint(os);
   } else {
     UNREACHABLE();
@@ -3953,7 +3953,7 @@ FieldType* Map::UnwrapFieldType(MaybeObject* wrapped_type) {
     return FieldType::None();
   }
   HeapObject* heap_object;
-  if (wrapped_type->ToWeakHeapObject(&heap_object)) {
+  if (wrapped_type->ToHeapObjectIfWeak(&heap_object)) {
     return FieldType::cast(heap_object);
   }
   return FieldType::cast(wrapped_type->ToObject());
@@ -6434,7 +6434,7 @@ MaybeHandle<Map> NormalizedMapCache::Get(Handle<Map> fast_map,
   DisallowHeapAllocation no_gc;
   MaybeObject* value = WeakFixedArray::Get(GetIndex(fast_map));
   HeapObject* heap_object;
-  if (!value->ToWeakHeapObject(&heap_object)) {
+  if (!value->ToHeapObjectIfWeak(&heap_object)) {
     return MaybeHandle<Map>();
   }
 
@@ -10260,7 +10260,7 @@ Handle<DescriptorArray> DescriptorArray::CopyUpToAddAttributes(
         // READ_ONLY is an invalid attribute for JS setters/getters.
         HeapObject* heap_object;
         if (details.kind() != kAccessor ||
-            !(value_or_field_type->ToStrongHeapObject(&heap_object) &&
+            !(value_or_field_type->ToHeapObjectIfStrong(&heap_object) &&
               heap_object->IsAccessorPair())) {
           mask |= READ_ONLY;
         }
@@ -12862,7 +12862,7 @@ void InvalidatePrototypeChainsInternal(Map* map) {
   for (int i = PrototypeUsers::kFirstIndex; i < prototype_users->length();
        ++i) {
     HeapObject* heap_object;
-    if (prototype_users->Get(i)->ToWeakHeapObject(&heap_object) &&
+    if (prototype_users->Get(i)->ToHeapObjectIfWeak(&heap_object) &&
         heap_object->IsMap()) {
       // Walk the prototype chain (backwards, towards leaf objects) if
       // necessary.
@@ -13938,7 +13938,7 @@ void SharedFunctionInfo::SetScript(Handle<SharedFunctionInfo> shared,
     DCHECK_LT(function_literal_id, list->length());
     MaybeObject* maybe_object = list->Get(function_literal_id);
     HeapObject* heap_object;
-    if (maybe_object->ToWeakHeapObject(&heap_object)) {
+    if (maybe_object->ToHeapObjectIfWeak(&heap_object)) {
       DCHECK_EQ(heap_object, *shared);
     }
 #endif
@@ -13978,7 +13978,7 @@ void SharedFunctionInfo::SetScript(Handle<SharedFunctionInfo> shared,
       MaybeObject* raw =
           old_script->shared_function_infos()->Get(function_literal_id);
       HeapObject* heap_object;
-      if (raw->ToWeakHeapObject(&heap_object) && heap_object == *shared) {
+      if (raw->ToHeapObjectIfWeak(&heap_object) && heap_object == *shared) {
         old_script->shared_function_infos()->Set(
             function_literal_id, HeapObjectReference::Strong(
                                      ReadOnlyRoots(isolate).undefined_value()));

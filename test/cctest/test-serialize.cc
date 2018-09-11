@@ -3584,7 +3584,7 @@ void CheckSFIsAreWeak(WeakFixedArray* sfis, Isolate* isolate) {
     HeapObject* heap_object;
     CHECK(maybe_object->IsWeakHeapObject() ||
           maybe_object->IsClearedWeakHeapObject() ||
-          (maybe_object->ToStrongHeapObject(&heap_object) &&
+          (maybe_object->ToHeapObjectIfStrong(&heap_object) &&
            heap_object->IsUndefined(isolate)));
     if (maybe_object->IsWeakHeapObject()) {
       ++no_of_weak;

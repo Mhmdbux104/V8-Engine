@@ -280,7 +280,7 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
       case FeedbackSlotKind::kTypeProfile: {
         HeapObject* heap_object;
         if (obj->IsWeakOrClearedHeapObject() ||
-            (obj->ToStrongHeapObject(&heap_object) &&
+            (obj->ToHeapObjectIfStrong(&heap_object) &&
              (heap_object->IsWeakFixedArray() || heap_object->IsString()))) {
           with++;
         } else if (obj == megamorphic_sentinel) {

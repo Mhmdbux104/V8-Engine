@@ -729,10 +729,11 @@ void DescriptorArray::DescriptorArrayVerify(Isolate* isolate) {
       MaybeObject* value = get(ToValueIndex(descriptor));
       HeapObject* heap_object;
       if (details.location() == kField) {
-        CHECK(value == MaybeObject::FromObject(FieldType::None()) ||
-              value == MaybeObject::FromObject(FieldType::Any()) ||
-              value->IsClearedWeakHeapObject() ||
-              (value->ToWeakHeapObject(&heap_object) && heap_object->IsMap()));
+        CHECK(
+            value == MaybeObject::FromObject(FieldType::None()) ||
+            value == MaybeObject::FromObject(FieldType::Any()) ||
+            value->IsClearedWeakHeapObject() ||
+            (value->ToHeapObjectIfWeak(&heap_object) && heap_object->IsMap()));
       } else {
         CHECK(!value->IsWeakOrClearedHeapObject());
         CHECK(!value->ToObject()->IsMap());
@@ -1602,7 +1603,7 @@ void PrototypeUsers::Verify(WeakArrayList* array) {
   for (int i = kFirstIndex; i < array->length(); ++i) {
     HeapObject* heap_object;
     MaybeObject* object = array->Get(i);
-    if ((object->ToWeakHeapObject(&heap_object) && heap_object->IsMap()) ||
+    if ((object->ToHeapObjectIfWeak(&heap_object) && heap_object->IsMap()) ||
         object->IsClearedWeakHeapObject()) {
       ++weak_maps_count;
     } else {
@@ -1819,7 +1820,7 @@ void Script::ScriptVerify(Isolate* isolate) {
     HeapObject* heap_object;
     CHECK(maybe_object->IsWeakHeapObject() ||
           maybe_object->IsClearedWeakHeapObject() ||
-          (maybe_object->ToStrongHeapObject(&heap_object) &&
+          (maybe_object->ToHeapObjectIfStrong(&heap_object) &&
            heap_object->IsUndefined(isolate)));
   }
 }
@@ -1830,11 +1831,11 @@ void NormalizedMapCache::NormalizedMapCacheVerify(Isolate* isolate) {
     for (int i = 0; i < length(); i++) {
       MaybeObject* e = WeakFixedArray::Get(i);
       HeapObject* heap_object;
-      if (e->ToWeakHeapObject(&heap_object)) {
+      if (e->ToHeapObjectIfWeak(&heap_object)) {
         Map::cast(heap_object)->DictionaryMapVerify(isolate);
       } else {
         CHECK(e->IsClearedWeakHeapObject() ||
-              (e->ToStrongHeapObject(&heap_object) &&
+              (e->ToHeapObjectIfStrong(&heap_object) &&
                heap_object->IsUndefined(isolate)));
       }
     }

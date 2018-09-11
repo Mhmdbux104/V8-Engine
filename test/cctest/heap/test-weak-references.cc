@@ -62,14 +62,14 @@ TEST(WeakReferencesBasic) {
 
     fv->set_optimized_code_weak_or_smi(HeapObjectReference::Weak(*code));
     HeapObject* code_heap_object;
-    CHECK(
-        fv->optimized_code_weak_or_smi()->ToWeakHeapObject(&code_heap_object));
+    CHECK(fv->optimized_code_weak_or_smi()->ToHeapObjectIfWeak(
+        &code_heap_object));
     CHECK_EQ(*code, code_heap_object);
 
     CcTest::CollectAllGarbage();
 
-    CHECK(
-        fv->optimized_code_weak_or_smi()->ToWeakHeapObject(&code_heap_object));
+    CHECK(fv->optimized_code_weak_or_smi()->ToHeapObjectIfWeak(
+        &code_heap_object));
     CHECK_EQ(*code, code_heap_object);
   }  // code will go out of scope.
 
@@ -103,7 +103,7 @@ TEST(WeakReferencesOldToOld) {
   CHECK(heap->InOldSpace(*fixed_array));
 
   HeapObject* heap_object;
-  CHECK(fv->optimized_code_weak_or_smi()->ToWeakHeapObject(&heap_object));
+  CHECK(fv->optimized_code_weak_or_smi()->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(heap_object, *fixed_array);
 }
 
@@ -128,7 +128,7 @@ TEST(WeakReferencesOldToNew) {
   CcTest::CollectAllGarbage();
 
   HeapObject* heap_object;
-  CHECK(fv->optimized_code_weak_or_smi()->ToWeakHeapObject(&heap_object));
+  CHECK(fv->optimized_code_weak_or_smi()->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(heap_object, *fixed_array);
 }
 
@@ -153,7 +153,7 @@ TEST(WeakReferencesOldToNewScavenged) {
   CcTest::CollectGarbage(NEW_SPACE);
 
   HeapObject* heap_object;
-  CHECK(fv->optimized_code_weak_or_smi()->ToWeakHeapObject(&heap_object));
+  CHECK(fv->optimized_code_weak_or_smi()->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(heap_object, *fixed_array);
 }
 
@@ -277,7 +277,7 @@ TEST(ObjectWithWeakReferencePromoted) {
   CHECK(heap->InOldSpace(*fixed_array));
 
   HeapObject* heap_object;
-  CHECK(fv->optimized_code_weak_or_smi()->ToWeakHeapObject(&heap_object));
+  CHECK(fv->optimized_code_weak_or_smi()->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(heap_object, *fixed_array);
 }
 
@@ -375,7 +375,7 @@ TEST(WeakArraysBasic) {
 
   for (int i = 0; i < length; ++i) {
     HeapObject* heap_object;
-    CHECK(array->Get(i)->ToStrongHeapObject(&heap_object));
+    CHECK(array->Get(i)->ToHeapObjectIfStrong(&heap_object));
     CHECK_EQ(heap_object, ReadOnlyRoots(heap).undefined_value());
   }
 
@@ -407,21 +407,21 @@ TEST(WeakArraysBasic) {
   // space.
   CcTest::CollectGarbage(NEW_SPACE);
   HeapObject* heap_object;
-  CHECK(array->Get(0)->ToWeakHeapObject(&heap_object));
+  CHECK(array->Get(0)->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(Smi::cast(FixedArray::cast(heap_object)->get(0))->value(), 2016);
-  CHECK(array->Get(1)->ToWeakHeapObject(&heap_object));
+  CHECK(array->Get(1)->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(Smi::cast(FixedArray::cast(heap_object)->get(0))->value(), 2017);
-  CHECK(array->Get(2)->ToStrongHeapObject(&heap_object));
+  CHECK(array->Get(2)->ToHeapObjectIfStrong(&heap_object));
   CHECK_EQ(Smi::cast(FixedArray::cast(heap_object)->get(0))->value(), 2018);
-  CHECK(array->Get(3)->ToWeakHeapObject(&heap_object));
+  CHECK(array->Get(3)->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(Smi::cast(FixedArray::cast(heap_object)->get(0))->value(), 2019);
 
   CcTest::CollectAllGarbage();
   CHECK(heap->InOldSpace(*array));
   CHECK(array->Get(0)->IsClearedWeakHeapObject());
-  CHECK(array->Get(1)->ToWeakHeapObject(&heap_object));
+  CHECK(array->Get(1)->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(Smi::cast(FixedArray::cast(heap_object)->get(0))->value(), 2017);
-  CHECK(array->Get(2)->ToStrongHeapObject(&heap_object));
+  CHECK(array->Get(2)->ToHeapObjectIfStrong(&heap_object));
   CHECK_EQ(Smi::cast(FixedArray::cast(heap_object)->get(0))->value(), 2018);
   CHECK(array->Get(3)->IsClearedWeakHeapObject());
 }
@@ -502,19 +502,19 @@ TEST(WeakArrayListBasic) {
   CcTest::CollectGarbage(NEW_SPACE);
   HeapObject* heap_object;
   CHECK_EQ(array->length(), 8);
-  CHECK(array->Get(0)->ToWeakHeapObject(&heap_object));
+  CHECK(array->Get(0)->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(Smi::cast(FixedArray::cast(heap_object)->get(0))->value(), 2016);
   CHECK_EQ(Smi::ToInt(array->Get(1)->ToSmi()), 1);
 
-  CHECK(array->Get(2)->ToWeakHeapObject(&heap_object));
+  CHECK(array->Get(2)->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(Smi::cast(FixedArray::cast(heap_object)->get(0))->value(), 2017);
   CHECK_EQ(Smi::ToInt(array->Get(3)->ToSmi()), 3);
 
-  CHECK(array->Get(4)->ToWeakHeapObject(&heap_object));
+  CHECK(array->Get(4)->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(Smi::cast(FixedArray::cast(heap_object)->get(0))->value(), 2018);
   CHECK_EQ(Smi::ToInt(array->Get(5)->ToSmi()), 5);
 
-  CHECK(array->Get(6)->ToWeakHeapObject(&heap_object));
+  CHECK(array->Get(6)->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(Smi::cast(FixedArray::cast(heap_object)->get(0))->value(), 2019);
   CHECK_EQ(Smi::ToInt(array->Get(7)->ToSmi()), 7);
 
@@ -524,7 +524,7 @@ TEST(WeakArrayListBasic) {
   CHECK(array->Get(0)->IsClearedWeakHeapObject());
   CHECK_EQ(Smi::ToInt(array->Get(1)->ToSmi()), 1);
 
-  CHECK(array->Get(2)->ToWeakHeapObject(&heap_object));
+  CHECK(array->Get(2)->ToHeapObjectIfWeak(&heap_object));
   CHECK_EQ(Smi::cast(FixedArray::cast(heap_object)->get(0))->value(), 2017);
   CHECK_EQ(Smi::ToInt(array->Get(3)->ToSmi()), 3);
 

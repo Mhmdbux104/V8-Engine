@@ -35,11 +35,11 @@ class MaybeObject {
   inline bool ToStrongOrWeakHeapObject(HeapObject** result,
                                        HeapObjectReferenceType* reference_type);
   inline bool IsStrongHeapObject() const;
-  inline bool ToStrongHeapObject(HeapObject** result);
+  inline bool ToHeapObjectIfStrong(HeapObject** result);
   inline HeapObject* ToStrongHeapObject();
   inline bool IsWeakHeapObject() const;
   inline bool IsWeakOrClearedHeapObject() const;
-  inline bool ToWeakHeapObject(HeapObject** result);
+  inline bool ToHeapObjectIfWeak(HeapObject** result);
   inline HeapObject* ToWeakHeapObject();
 
   // Returns the HeapObject pointed to (either strongly or weakly).

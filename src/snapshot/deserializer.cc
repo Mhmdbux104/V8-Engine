@@ -364,7 +364,7 @@ Object* Deserializer<AllocatorT>::ReadDataSingle() {
 
   CHECK(ReadData(start, end, source_space, current_object));
   HeapObject* heap_object;
-  bool success = o->ToStrongHeapObject(&heap_object);
+  bool success = o->ToHeapObjectIfStrong(&heap_object);
   DCHECK(success);
   USE(success);
   return heap_object;
