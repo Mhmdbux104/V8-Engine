@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c077035_be939ecb",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-09-11T05:05:16Z",
+      "side": 1,
+      "message": "🔥",
+      "range": {
+        "startLine": 466,
+        "startChar": 8,
+        "endLine": 466,
+        "endChar": 25
+      },
+      "revId": "5e59ab4d611b94f04594a8e51edae9d4fd60ac8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1dc954f4_a6ad15a2",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-09-11T05:05:16Z",
+      "side": 1,
+      "message": "sathya@: Is this equivalent to what we\u0027ve used in resolvedOptions for both DateTimeFormat and NumberFormat (i.e. does this throw a TypeError before casting to JSReceiver)?\n\nIf so, can we use this in the two functions instead (for brevity)?\nIf not, doesn\u0027t the spec require us to do it that way?",
+      "range": {
+        "startLine": 625,
+        "startChar": 2,
+        "endLine": 625,
+        "endChar": 47
+      },
+      "revId": "5e59ab4d611b94f04594a8e51edae9d4fd60ac8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
