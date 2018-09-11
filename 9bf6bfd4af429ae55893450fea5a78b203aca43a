@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "944106eb_9765133f",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-11T07:31:33Z",
+      "side": 1,
+      "message": "Your idea is to move these two dummies into ast/variable.h into the Variable class?\n\nThey both are preparser specific and an implementation detail so I think we should keep them only around the preparser where they are needed. But I don\u0027t have a strong opinion here.\n\nWhat is your reasoning for moving them? How strong is your opinion?",
+      "parentUuid": "cb396950_f461717d",
+      "revId": "9bf6bfd4af429ae55893450fea5a78b203aca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d0b09d3_71dbd269",
         "filename": "src/ast/scopes.h",
         "patchSetId": 13
