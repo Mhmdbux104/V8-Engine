@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7f6de81_0442f8d5",
+        "filename": "tools/run-clang-tidy.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-11T13:36:29Z",
+      "side": 1,
+      "message": "include/ cannot be handled directly because clang-tidy needs a cc file to compile, these are checked \"transitive\" if we compile a src file that includes the header.\n\nsamples/ not sure how use full it is to check those, +some of them we currently don\u0027t compile so we cannot check them\n\nsrc/third_party I could exclude folders by building a more complicated regex but the folder only contains ~7 .h files so they will not be compiled by clang-tidy anyway",
+      "parentUuid": "5139e111_a1a40f46",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 23
+      },
+      "revId": "1e254d3f6ecffb6a5f2ef80588380174c597d2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87625d65_26921cec",
         "filename": "tools/run-clang-tidy.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1e254d3f6ecffb6a5f2ef80588380174c597d2bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4370d6e2_4f663674",
+        "filename": "tools/run-clang-tidy.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-11T13:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87625d65_26921cec",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 15
+      },
+      "revId": "1e254d3f6ecffb6a5f2ef80588380174c597d2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
