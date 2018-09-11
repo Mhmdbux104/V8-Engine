@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b7d11cb6_4a1dbf7e",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1761,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddf66517_6ca25917",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5339014b_ee4c1db0",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 19
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "bc9639b7_9dcfe2a1",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Maybe my test case is wrong, but I\u0027m not seeing a difference in this case with TailCallBuiltin vs Return(CallBuiltin).\n\n# Test JS\n\n(function TestOuter() {\n  (function TestInner() {\n    \u0027\u0027 + ({ toString(){ throw new Error(\u0027pwong\u0027); }});\n  })();\n})();\n\n# Output Return(CallBuiltin(...))\n\n/p/google/test.js:3: Error: pwong\n    \u0027\u0027 + ({ toString(){ throw new Error(\u0027pwong\u0027); }});\n                        ^\nError: pwong\n    at Object.toString (/p/google/test.js:3:31)\n    at TestInner (/p/google/test.js:3:8)\n    at TestOuter (/p/google/test.js:4:5)\n    at /p/google/test.js:5:3\n\n# Output TailCallBuiltin(...)\n\n/p/google/test.js:3: Error: pwong\n    \u0027\u0027 + ({ toString(){ throw new Error(\u0027pwong\u0027); }});\n                        ^\nError: pwong\n    at Object.toString (/p/google/test.js:3:31)\n    at TestInner (/p/google/test.js:3:8)\n    at TestOuter (/p/google/test.js:4:5)\n    at /p/google/test.js:5:3",
+      "parentUuid": "28f0d1d5_f65f45c6",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75311b91_a780b192",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 19
@@ -67,6 +103,24 @@
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8774fbde_0174c933",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75311b91_a780b192",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "7f17a69f_f66ca125",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 5482,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4849e001_133ad0dd",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f88fd1df_64f7e7a3",
         "filename": "src/elements.cc",
         "patchSetId": 19
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "5f5e44e4_2a896fd4",
+        "filename": "src/elements.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4565,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done\n\nAdded method comment:\n\n// Helper method for numerically sorting element indices.  Indices in the fixed\n// array are assumed be either a Smi, HeapNumber, or Undefined.\n\nAdded DCHECKs:\n\nDCHECK(a-\u003eIsSmi() || a-\u003eIsHeapNumber() || a-\u003eIsUndefined());\nDCHECK(b-\u003eIsSmi() || b-\u003eIsHeapNumber() || b-\u003eIsUndefined());",
+      "parentUuid": "f88fd1df_64f7e7a3",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6230d93_4cf02423",
         "filename": "src/external-reference.cc",
         "patchSetId": 19
@@ -118,6 +208,24 @@
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09fad0e_6afb3b57",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6230d93_4cf02423",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "13c541c7_50b5c67c",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11563,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e316f176_65af1e30",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0216cd63_92346b9b",
         "filename": "src/objects.cc",
         "patchSetId": 19
@@ -189,6 +315,24 @@
     },
     {
       "key": {
+        "uuid": "a4efb31e_370509d6",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11591,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a13537a_e5bb52c7",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32008c41_bce840d4",
         "filename": "src/objects.cc",
         "patchSetId": 19
@@ -203,6 +347,24 @@
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e56dd53_8ead979e",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11596,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32008c41_bce840d4",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +385,24 @@
     },
     {
       "key": {
+        "uuid": "711c34a3_863f3544",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11603,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done, went with element_is_separator_sequence, since the current element is named `element`.",
+      "parentUuid": "37db60a4_2f69778f",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ed53ce7_2bd5cc8c",
         "filename": "src/objects.cc",
         "patchSetId": 19
@@ -237,6 +417,24 @@
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df853ccd_b23d41b0",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11614,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done. Nope removed.",
+      "parentUuid": "7ed53ce7_2bd5cc8c",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +472,24 @@
     },
     {
       "key": {
+        "uuid": "573c4650_d3098494",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11623,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done. Changed to DCHECK_LE(sink + num_separators, sink_end).  I\u0027m indifferent with removing this check and just relying on the final DCHECK_EQ(sink, sink_end). I was thinking with this intermediate DCHECK, if whatever reason the logic was flawed, having this additional DCHECK would help narrow it down.  Let me know if you\u0027d rather remove it.",
+      "parentUuid": "cd529eda_e4a7d01b",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383a2baf_876c25cd",
         "filename": "src/objects.cc",
         "patchSetId": 19
@@ -291,6 +507,24 @@
     },
     {
       "key": {
+        "uuid": "2a52b46f_dbcae98a",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11625,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383a2baf_876c25cd",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9e36da9_fafca5a7",
         "filename": "src/objects.cc",
         "patchSetId": 19
@@ -305,6 +539,24 @@
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8e336c_abdb8631",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11646,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e36da9_fafca5a7",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -339,6 +591,24 @@
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ce7850_cea14be3",
+        "filename": "src/objects/string.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "230323e3_f811ea72",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -446,6 +716,24 @@
     },
     {
       "key": {
+        "uuid": "a9120a5b_9309c930",
+        "filename": "test/mjsunit/array-join-element-tostring-prototype-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Were you thinking of something like ArrayLengthDecreased() in array-join-element-tostring-side-effects.js\n\n(function ArrayLengthDecreased() {\n  let callCount \u003d 0;\n  const a \u003d [\n    {\n      toString() {\n        callCount++;\n        a.pop();\n        return \u00271\u0027;\n      }\n    },\n    \u00272\u0027\n  ];\n  assertSame(\u00271,\u0027, a.join());\n  assertSame(1, callCount);\n  assertSame(\u00271\u0027, a.join());\n})();\n\n\n... or like deleting from the Array.prototype?",
+      "parentUuid": "ae789009_12078284",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c8fd0dd_548d3857",
         "filename": "test/mjsunit/array-join-element-tostring-side-effects.js",
         "patchSetId": 19
@@ -457,6 +745,24 @@
       "writtenOn": "2018-09-10T12:09:53Z",
       "side": 1,
       "message": "Previously we only had cycle detection for JSArray receivers, right? Was it easy to extend to all object kinds?",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "711a208d_5d2548cc",
+        "filename": "test/mjsunit/array-join-element-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "It made it easier, as I didn\u0027t need to conditionally perform cycle detection, but simple always perform cycle detection.",
+      "parentUuid": "2c8fd0dd_548d3857",
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -480,6 +786,24 @@
     },
     {
       "key": {
+        "uuid": "fcd54701_f7eeacb4",
+        "filename": "test/mjsunit/array-join-element-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Ah great, that\u0027s what I\u0027ve been looking for. Replaced with %SetForceSlowPath.\n\nWhat\u0027s the best way to check `--force-slow-path`? Is this a build option or run-tests.py option?",
+      "parentUuid": "4e5a4d43_7ad97687",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a738fab7_3074f694",
         "filename": "test/mjsunit/array-join-index-getter-side-effects.js",
         "patchSetId": 19
@@ -491,6 +815,24 @@
       "writtenOn": "2018-09-10T12:09:53Z",
       "side": 1,
       "message": "Should all of these tests be called with the same receiver as when the exception was thrown? We are testing for the case when the receiver incorrectly remains on the stack, right?",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "052437d9_b3d6a486",
+        "filename": "test/mjsunit/array-join-index-getter-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Yes, but it seems hastily copy-pasta-ed the comment which doesn\u0027t make sense for all the tests but the first test as no error is thrown.\n\nI\u0027ve updated the comment to more accurately describe we\u0027re verifying that  entering the generic continuation doesn\u0027t leave the receiver on cycle detection stack (join stack).",
+      "parentUuid": "a738fab7_3074f694",
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -514,6 +856,24 @@
     },
     {
       "key": {
+        "uuid": "736cb24e_d43024c7",
+        "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Yikes...",
+      "parentUuid": "9f562e0a_847c4827",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd343eb3_8a7c3300",
         "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
         "patchSetId": 19
@@ -525,6 +885,24 @@
       "writtenOn": "2018-09-10T12:09:53Z",
       "side": 1,
       "message": "Interesting.. does this not trigger our recursion detection because we call ToString on the separator prior to pushing the receiver on the recursion stack?",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aebd3ee8_78572974",
+        "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Yup, that\u0027s what it did before, so I maintained that behavior.",
+      "parentUuid": "fd343eb3_8a7c3300",
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -548,6 +926,24 @@
     },
     {
       "key": {
+        "uuid": "6686872b_20b0cf46",
+        "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "068e9361_c6d7ab48",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a8d00ff_263dc256",
         "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
         "patchSetId": 19
@@ -562,6 +958,24 @@
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c348974_47084237",
+        "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Blarg, you\u0027re right. Replaced with an ElementsKindDoublesToObjects test. WDYT?",
+      "parentUuid": "4a8d00ff_263dc256",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -582,6 +996,24 @@
     },
     {
       "key": {
+        "uuid": "e961ffa7_f2fb55b0",
+        "filename": "test/mjsunit/array-join-sparse-gc.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7258a24_f782a65d",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d6d44df_57cab172",
         "filename": "test/mjsunit/array-join-sparse.js",
         "patchSetId": 19
@@ -599,6 +1031,24 @@
     },
     {
       "key": {
+        "uuid": "d7a89c10_e7d6fbb0",
+        "filename": "test/mjsunit/array-join-sparse.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d6d44df_57cab172",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "334b6738_adc020ee",
         "filename": "test/mjsunit/array-join-sparse.js",
         "patchSetId": 19
@@ -610,6 +1060,24 @@
       "writtenOn": "2018-09-10T12:09:53Z",
       "side": 1,
       "message": "How long do these tests take? Creating a 32MB string seems a bit excessive.",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a3d52e0_e3978b5b",
+        "filename": "test/mjsunit/array-join-sparse.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-11T06:26:50Z",
+      "side": 1,
+      "message": "This, surprisingly, only takes about ~0.42 seconds on my MacBookPro 2016 (2.5Ghz Core i7) for an optdebug build.\n\n\u003e\u003e time out.gn/x64.optdebug/d8 --test --nohard-abort --enable-slow-asserts --verify-heap --allow-natives-syntax test/mjsunit/mjsunit.js test/mjsunit/array-join-sparse.js\nout.gn/x64.optdebug/d8 --test --nohard-abort --enable-slow-asserts      0.25s user 0.17s system 99% cpu 0.419 total",
+      "parentUuid": "334b6738_adc020ee",
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
