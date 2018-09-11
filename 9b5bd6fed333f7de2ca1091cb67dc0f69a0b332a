@@ -16,6 +16,24 @@
       "revId": "9b5bd6fed333f7de2ca1091cb67dc0f69a0b332a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ee1ebf_557d8047",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-11T09:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "785d6bf0_37e710e0",
+      "revId": "9b5bd6fed333f7de2ca1091cb67dc0f69a0b332a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
