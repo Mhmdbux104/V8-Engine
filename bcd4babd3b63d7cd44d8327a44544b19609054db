@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93140290_bb6a84e6",
+        "filename": "src/utils.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-11T10:28:08Z",
+      "side": 1,
+      "message": "It would be nice to have a comment here. How about DropTail[At]()?",
+      "revId": "bcd4babd3b63d7cd44d8327a44544b19609054db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e47d011f_61cbde1c",
+        "filename": "src/utils.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-11T10:28:08Z",
+      "side": 1,
+      "message": "It would be nice to have a comment about whose tail goes where and which list does this iterator belongs to. Although the code is small it really requires a lot of reader\u0027s efforts to understand what\u0027s going on.\n\nMaybe parameter renaming would help: from[_list], from_location.",
+      "revId": "bcd4babd3b63d7cd44d8327a44544b19609054db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8db93d0a_edc6da52",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-11T10:28:08Z",
+      "side": 1,
+      "message": "also CHECK_EQ(list.AtForTest(5), \u0026new_node);",
+      "revId": "bcd4babd3b63d7cd44d8327a44544b19609054db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2205dd4c_921013cc",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-11T10:28:08Z",
+      "side": 1,
+      "message": "AtForTest",
+      "revId": "bcd4babd3b63d7cd44d8327a44544b19609054db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "259455e6_e9c96611",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-11T10:28:08Z",
+      "side": 1,
+      "message": "Maybe also a couple of AtForTest checks to ensure that the extra test list appeared where expected.",
+      "revId": "bcd4babd3b63d7cd44d8327a44544b19609054db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84394dd1_cf413e51",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-11T10:28:08Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "bcd4babd3b63d7cd44d8327a44544b19609054db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02daeacc_bdaef4e2",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-11T10:28:08Z",
+      "side": 1,
+      "message": "Please also check nodes around the deleted one to ensure that the right one was deleted.",
+      "revId": "bcd4babd3b63d7cd44d8327a44544b19609054db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "376c802d_ec4d16a7",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-11T10:28:08Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "bcd4babd3b63d7cd44d8327a44544b19609054db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "141540cc_79eb8817",
+        "filename": "test/unittests/utils/threaded-list.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-11T10:28:08Z",
+      "side": 1,
+      "message": "Please also check Rewind(begin()) case.",
+      "revId": "bcd4babd3b63d7cd44d8327a44544b19609054db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
