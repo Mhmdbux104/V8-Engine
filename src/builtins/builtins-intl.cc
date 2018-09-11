@@ -186,6 +186,29 @@ BUILTIN(NumberFormatPrototypeFormatToParts) {
                                         isolate, number_format, x->Number()));
 }
 
+BUILTIN(DateTimeFormatPrototypeResolvedOptions) {
+  const char* const method = "Intl.DateTimeFormat.prototype.resolvedOptions";
+  HandleScope scope(isolate);
+  Factory* factory = isolate->factory();
+  CHECK_RECEIVER(Object, format_holder_obj, method);
+  if (!format_holder_obj->IsJSReceiver()) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kIncompatibleMethodReceiver,
+                              factory->NewStringFromAsciiChecked(method),
+                              format_holder_obj));
+  }
+  Handle<JSReceiver> format_holder =
+      Handle<JSReceiver>::cast(format_holder_obj);
+
+  Handle<JSDateTimeFormat> date_time_format;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, date_time_format,
+      JSDateTimeFormat::UnwrapDateTimeFormat(isolate, format_holder));
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate, JSDateTimeFormat::ResolvedOptions(isolate, date_time_format));
+}
+
 BUILTIN(DateTimeFormatSupportedLocalesOf) {
   HandleScope scope(isolate);
   RETURN_RESULT_OR_FAILURE(
