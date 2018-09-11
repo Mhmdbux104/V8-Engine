@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ed9da5f1_819b2381",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T06:15:23Z",
+      "side": 1,
+      "message": "nit: can you move this cast above right below the type check? slightly worried that a future refactoring might cause this to be moved away without the safety of the type check",
+      "revId": "5e59ab4d611b94f04594a8e51edae9d4fd60ac8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c077035_be939ecb",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 29
@@ -69,6 +86,63 @@
       "revId": "5e59ab4d611b94f04594a8e51edae9d4fd60ac8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8573ed_764cdd1a",
+        "filename": "src/objects/js-date-time-format.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T06:15:23Z",
+      "side": 1,
+      "message": "nit: date_time_format",
+      "range": {
+        "startLine": 31,
+        "startChar": 74,
+        "endLine": 31,
+        "endChar": 77
+      },
+      "revId": "5e59ab4d611b94f04594a8e51edae9d4fd60ac8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26af5818_b8a247c2",
+        "filename": "src/objects/js-date-time-format.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T06:15:23Z",
+      "side": 1,
+      "message": "nit: It\u0027d be great to have consistent naming for this object. In this file I see format_holder, date_time_format_holder, and date_format. Can we just use date_time_format?",
+      "revId": "5e59ab4d611b94f04594a8e51edae9d4fd60ac8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fee0c76_1268901d",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T06:15:23Z",
+      "side": 1,
+      "message": "Just to get some more background on this: When the JSNumberFormat object is initially created, every slot in this object is initialized to undefined. But, the flags offset can\u0027t have this as per our definition of the flags accessors (DECL_INT_ACCESSORS(flags)), as it expects a Smi not undefined.\n\nLater in JSNumberFormat::Initialize we call set_style, which reads the flags offset, and tries to cast undefined to a Smi causing a type check failure. \n\nTo prevent this, we immediately set flags to 0 after this object is created to prevent any such future type mismatch when setting individual bit fields in this flag.",
+      "revId": "5e59ab4d611b94f04594a8e51edae9d4fd60ac8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
