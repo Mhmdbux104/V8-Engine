@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6d3ea6ae_39c4a9c4",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-09-11T07:34:47Z",
+      "side": 1,
+      "message": "Isn\u0027t the tail call ok here? We do the same thing for a lot of the other array builtins where we start in a TFJ and then tail call into C++ fast-path builtins.\nAs far as I understood it the ObjectPrototypeToString frame will be there but ObjectToString won\u0027t get its own?",
+      "parentUuid": "bc9639b7_9dcfe2a1",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75311b91_a780b192",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 19
@@ -699,6 +717,24 @@
     },
     {
       "key": {
+        "uuid": "ae1fe999_69c6a9fd",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-09-11T07:34:47Z",
+      "side": 1,
+      "message": "*cheering* :)",
+      "parentUuid": "a538b9fb_ca224909",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae789009_12078284",
         "filename": "test/mjsunit/array-join-element-tostring-prototype-side-effects.js",
         "patchSetId": 19
@@ -798,6 +834,24 @@
       "side": 1,
       "message": "Ah great, that\u0027s what I\u0027ve been looking for. Replaced with %SetForceSlowPath.\n\nWhat\u0027s the best way to check `--force-slow-path`? Is this a build option or run-tests.py option?",
       "parentUuid": "4e5a4d43_7ad97687",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6e77f7_0ad211d9",
+        "filename": "test/mjsunit/array-join-element-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1273453
+      },
+      "writtenOn": "2018-09-11T07:34:47Z",
+      "side": 1,
+      "message": "If you run all tests with \"run-tests.py\" you can pass it in with \"--extra-flags\". If you run only a single test using \"d8\" you can simply pass \"--force-slow-path\" directly.",
+      "parentUuid": "fcd54701_f7eeacb4",
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
