@@ -586,8 +586,9 @@ void Heap::IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                               size_t amount) {
   DCHECK_GE(backing_store_bytes_ + amount, backing_store_bytes_);
   backing_store_bytes_ += amount;
-  // TODO(mlippautz): Implement interrupt for global memory allocations that can
-  // trigger garbage collections.
+  if (backing_store_bytes_ > backing_store_bytes_limit_) {
+    CheckGlobalMemoryLimit();
+  }
 }
 
 void Heap::DecrementExternalBackingStoreBytes(ExternalBackingStoreType type,
