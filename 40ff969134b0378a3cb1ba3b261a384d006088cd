@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9beecfc4_90b638c7",
+        "filename": "src/allocation-site-scopes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-11T10:53:12Z",
+      "side": 1,
+      "message": "question: Why the change to \"V8_INLINE\" here? IIUC then this is a stronger signal than \"inline\" and forces inlining more aggressively. If this was not intentional then I\u0027d vote for going back to \"inline\", because I feel that V8\u0027s overuse of the \"V8_INLINE\" macro is actually hurting us overall.",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "40ff969134b0378a3cb1ba3b261a384d006088cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
