@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83ade32a_10b7bff2",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-11T18:17:09Z",
+      "side": 1,
+      "message": "Change this to JSReceiver and remove the IsJSReceiver check below as we discussed on Frank\u0027s CL.",
+      "range": {
+        "startLine": 346,
+        "startChar": 17,
+        "endLine": 346,
+        "endChar": 23
+      },
+      "revId": "aa1a4e420be3bb9baa43f96c88a36943e6a33e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
