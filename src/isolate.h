@@ -1196,6 +1196,22 @@ class Isolate : private HiddenFactory {
     return language_variant_regexp_matcher_;
   }
 
+  icu::RegexMatcher* language_regexp_matcher() {
+    return language_regexp_matcher_;
+  }
+
+  icu::RegexMatcher* region_regexp_matcher() { return region_regexp_matcher_; }
+
+  icu::RegexMatcher* script_regexp_matcher() { return script_regexp_matcher_; }
+
+  icu::RegexMatcher* grandfathered_regexp_matcher() {
+    return grandfathered_regexp_matcher_;
+  }
+
+  icu::RegexMatcher* private_use_regexp_matcher() {
+    return private_use_regexp_matcher_;
+  }
+
   const std::string& default_locale() { return default_locale_; }
 
   void set_default_locale(const std::string& locale) {
@@ -1206,13 +1222,28 @@ class Isolate : private HiddenFactory {
   void set_language_tag_regexp_matchers(
       icu::RegexMatcher* language_singleton_regexp_matcher,
       icu::RegexMatcher* language_tag_regexp_matcher,
-      icu::RegexMatcher* language_variant_regexp_matcher) {
+      icu::RegexMatcher* language_variant_regexp_matcher,
+      icu::RegexMatcher* language_regexp_matcher,
+      icu::RegexMatcher* region_regexp_matcher,
+      icu::RegexMatcher* script_regexp_matcher,
+      icu::RegexMatcher* grandfathered_regexp_matcher,
+      icu::RegexMatcher* private_use_regexp_matcher) {
     DCHECK_NULL(language_singleton_regexp_matcher_);
     DCHECK_NULL(language_tag_regexp_matcher_);
     DCHECK_NULL(language_variant_regexp_matcher_);
+    DCHECK_NULL(language_regexp_matcher_);
+    DCHECK_NULL(region_regexp_matcher_);
+    DCHECK_NULL(script_regexp_matcher_);
+    DCHECK_NULL(grandfathered_regexp_matcher_);
+    DCHECK_NULL(private_use_regexp_matcher_);
     language_singleton_regexp_matcher_ = language_singleton_regexp_matcher;
     language_tag_regexp_matcher_ = language_tag_regexp_matcher;
     language_variant_regexp_matcher_ = language_variant_regexp_matcher;
+    language_regexp_matcher_ = language_regexp_matcher;
+    region_regexp_matcher_ = region_regexp_matcher;
+    script_regexp_matcher_ = script_regexp_matcher;
+    grandfathered_regexp_matcher_ = grandfathered_regexp_matcher;
+    private_use_regexp_matcher_ = private_use_regexp_matcher;
   }
 #endif  // V8_INTL_SUPPORT
 
@@ -1716,6 +1747,11 @@ class Isolate : private HiddenFactory {
   icu::RegexMatcher* language_singleton_regexp_matcher_;
   icu::RegexMatcher* language_tag_regexp_matcher_;
   icu::RegexMatcher* language_variant_regexp_matcher_;
+  icu::RegexMatcher* language_regexp_matcher_;
+  icu::RegexMatcher* region_regexp_matcher_;
+  icu::RegexMatcher* script_regexp_matcher_;
+  icu::RegexMatcher* grandfathered_regexp_matcher_;
+  icu::RegexMatcher* private_use_regexp_matcher_;
   std::string default_locale_;
 #endif  // V8_INTL_SUPPORT
 
