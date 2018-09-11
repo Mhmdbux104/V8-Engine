@@ -22,6 +22,30 @@
       "revId": "a8bb35e8fee5d5afe0adf6deaebae1ca1d835ab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d27a6330_8ab76b36",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-09-11T00:26:10Z",
+      "side": 1,
+      "message": "CHECK(parsed_length \u003d\u003d input_length) means that input language tag is valid (no structural issue). It should be because it must have been checked before reaching here.",
+      "parentUuid": "3b381f50_39ba1316",
+      "range": {
+        "startLine": 324,
+        "startChar": 50,
+        "endLine": 324,
+        "endChar": 54
+      },
+      "revId": "a8bb35e8fee5d5afe0adf6deaebae1ca1d835ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
