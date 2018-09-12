@@ -959,6 +959,11 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
         TNode<Context> native_context = LoadNativeContext(microtask_context);
 
         CSA_ASSERT(this, IsNativeContext(native_context));
+
+        TNode<Smi> disabled_flag =
+            CAST(LoadContextElement(native_context, Context::DISABLED_INDEX));
+        GotoIf(SmiToInt32(disabled_flag), &loop_next);
+
         EnterMicrotaskContext(microtask_context);
         SetCurrentContext(native_context);
 
@@ -1004,6 +1009,10 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             microtask, PromiseResolveThenableJobTask::kContextOffset);
         TNode<Context> native_context = LoadNativeContext(microtask_context);
         CSA_ASSERT(this, IsNativeContext(native_context));
+        TNode<Smi> disabled_flag =
+            CAST(LoadContextElement(native_context, Context::DISABLED_INDEX));
+        GotoIf(SmiToInt32(disabled_flag), &loop_next);
+
         EnterMicrotaskContext(microtask_context);
         SetCurrentContext(native_context);
 
@@ -1030,6 +1039,11 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             microtask, PromiseReactionJobTask::kContextOffset);
         TNode<Context> native_context = LoadNativeContext(microtask_context);
         CSA_ASSERT(this, IsNativeContext(native_context));
+
+        TNode<Smi> disabled_flag =
+            CAST(LoadContextElement(native_context, Context::DISABLED_INDEX));
+        GotoIf(SmiToInt32(disabled_flag), &loop_next);
+
         EnterMicrotaskContext(microtask_context);
         SetCurrentContext(native_context);
 
@@ -1065,6 +1079,11 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             microtask, PromiseReactionJobTask::kContextOffset);
         TNode<Context> native_context = LoadNativeContext(microtask_context);
         CSA_ASSERT(this, IsNativeContext(native_context));
+
+        TNode<Smi> disabled_flag =
+            CAST(LoadContextElement(native_context, Context::DISABLED_INDEX));
+        GotoIf(SmiToInt32(disabled_flag), &loop_next);
+
         EnterMicrotaskContext(microtask_context);
         SetCurrentContext(native_context);
 

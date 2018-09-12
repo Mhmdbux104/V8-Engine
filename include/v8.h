@@ -8910,6 +8910,11 @@ class V8_EXPORT Context {
   void DetachGlobal();
 
   /**
+   * Mark the context disabled. No microtask runs on this context.
+   */
+  void Disable();
+
+  /**
    * Creates a new context and returns a handle to the newly allocated
    * context.
    *
