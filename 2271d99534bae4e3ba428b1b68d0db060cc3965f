@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "401b0ee5_2eaf37d9",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-12T06:30:05Z",
+      "side": 1,
+      "message": "What\u0027s the reason for declaring this as const and then doing the const cast, and not only to double but to volatile double? Wat?",
+      "range": {
+        "startLine": 1179,
+        "startChar": 9,
+        "endLine": 1179,
+        "endChar": 14
+      },
+      "revId": "2271d99534bae4e3ba428b1b68d0db060cc3965f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
