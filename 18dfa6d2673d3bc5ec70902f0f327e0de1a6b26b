@@ -16,6 +16,24 @@
       "revId": "18dfa6d2673d3bc5ec70902f0f327e0de1a6b26b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae466e5c_dd0cae1f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-09-12T07:49:48Z",
+      "side": 1,
+      "message": "Yes, I would prefer some non-empty string. Perhaps add a string that would convey it is an impossible value.",
+      "parentUuid": "27d8a37f_5e44da7d",
+      "revId": "18dfa6d2673d3bc5ec70902f0f327e0de1a6b26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
