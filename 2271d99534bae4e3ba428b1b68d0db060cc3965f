@@ -46,6 +46,30 @@
       "revId": "2271d99534bae4e3ba428b1b68d0db060cc3965f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63178c26_59c786c1",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-12T08:08:24Z",
+      "side": 1,
+      "message": "In that case, why is the cast to volatile double needed?",
+      "parentUuid": "558ba7f4_cd5114f7",
+      "range": {
+        "startLine": 1179,
+        "startChar": 9,
+        "endLine": 1179,
+        "endChar": 14
+      },
+      "revId": "2271d99534bae4e3ba428b1b68d0db060cc3965f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
