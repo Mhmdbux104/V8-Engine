@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eec26b7_2832823c",
+        "filename": "src/interpreter/bytecode-array-accessor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-12T12:03:25Z",
+      "side": 1,
+      "message": "nit - could you move this below SetOffset.",
+      "revId": "a19180c6bdd2c15e9441a7623acdd74d646706b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
