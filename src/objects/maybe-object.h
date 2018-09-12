@@ -24,30 +24,33 @@ class MaybeObject {
  public:
   bool IsSmi() const { return HAS_SMI_TAG(this); }
   inline bool ToSmi(Smi** value);
-  inline Smi* ToSmi();
 
-  bool IsClearedWeakHeapObject() const {
+  bool IsCleared() const {
     return ::v8::internal::IsClearedWeakHeapObject(this);
   }
 
-  inline bool IsStrongOrWeakHeapObject() const;
-  inline bool ToStrongOrWeakHeapObject(HeapObject** result);
-  inline bool ToStrongOrWeakHeapObject(HeapObject** result,
-                                       HeapObjectReferenceType* reference_type);
-  inline bool IsStrongHeapObject() const;
-  inline bool ToStrongHeapObject(HeapObject** result);
-  inline HeapObject* ToStrongHeapObject();
-  inline bool IsWeakHeapObject() const;
-  inline bool IsWeakOrClearedHeapObject() const;
-  inline bool ToWeakHeapObject(HeapObject** result);
-  inline HeapObject* ToWeakHeapObject();
+  inline bool IsStrongOrWeak() const;
+  inline bool IsStrong() const;
+  inline bool GetHeapObjectIfStrong(HeapObject** result);
+  inline HeapObject* GetHeapObjectAssumeStrong();
+  inline bool IsWeak() const;
+  inline bool IsWeakOrCleared() const;
+  inline bool GetHeapObjectIfWeak(HeapObject** result);
+  inline HeapObject* GetHeapObjectAssumeWeak();
 
   // Returns the HeapObject pointed to (either strongly or weakly).
   inline HeapObject* GetHeapObject();
+  inline bool GetHeapObject(HeapObject** result);
+  inline bool GetHeapObject(HeapObject** result,
+                            HeapObjectReferenceType* reference_type);
   inline Object* GetHeapObjectOrSmi();
 
   inline bool IsObject() const;
-  inline Object* ToObject();
+  template <typename T>
+  T* cast() {
+    DCHECK(!HasWeakHeapObjectTag(this));
+    return T::cast(reinterpret_cast<Object*>(this));
+  }
 
   static MaybeObject* FromSmi(Smi* smi) {
     DCHECK(HAS_SMI_TAG(smi));
