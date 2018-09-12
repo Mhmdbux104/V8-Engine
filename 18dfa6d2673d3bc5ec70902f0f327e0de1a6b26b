@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f52ed316_8b3675b9",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-12T14:41:58Z",
+      "side": 1,
+      "message": "Why do we return undefined_string for callable and function_string for undetectable?",
+      "range": {
+        "startLine": 1119,
+        "startChar": 34,
+        "endLine": 1119,
+        "endChar": 50
+      },
+      "revId": "18dfa6d2673d3bc5ec70902f0f327e0de1a6b26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "27d8a37f_5e44da7d",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 1
