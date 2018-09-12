@@ -6251,6 +6251,10 @@ void Context::DetachGlobal() {
   isolate->bootstrapper()->DetachGlobal(context);
 }
 
+void Context::Disable() {
+  i::Handle<i::Context> context = Utils::OpenHandle(this);
+  context->set_disabled(i::Smi::FromInt(1));
+}
 
 Local<v8::Object> Context::GetExtrasBindingObject() {
   i::Handle<i::Context> context = Utils::OpenHandle(this);
