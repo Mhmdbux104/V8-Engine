@@ -22,6 +22,30 @@
       "revId": "40ff969134b0378a3cb1ba3b261a384d006088cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251d7c95_923f2f12",
+        "filename": "src/allocation-site-scopes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-12T10:35:42Z",
+      "side": 1,
+      "message": "I was confused \u0026 unaware that V8_INLINE is stronger -\u003e reverted this.",
+      "parentUuid": "9beecfc4_90b638c7",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "40ff969134b0378a3cb1ba3b261a384d006088cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
