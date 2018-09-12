@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1736249f_bd5c864b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-12T14:28:43Z",
+      "side": 1,
+      "message": "Nit: How about keeping this typed, in order to be consistent with maybe_proto_info? Do we have a policy for using auto for non-iterator cases?",
+      "range": {
+        "startLine": 146,
+        "startChar": 6,
+        "endLine": 146,
+        "endChar": 10
+      },
+      "revId": "1231ab71df8bc7df6600ac07b750a8fd444305f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f42f3410_f95d35c8",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-12T14:28:43Z",
+      "side": 1,
+      "message": "Can you please specify where to?",
+      "range": {
+        "startLine": 568,
+        "startChar": 36,
+        "endLine": 568,
+        "endChar": 47
+      },
+      "revId": "1231ab71df8bc7df6600ac07b750a8fd444305f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
