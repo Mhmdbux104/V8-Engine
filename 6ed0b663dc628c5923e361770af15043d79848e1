@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea6f834f_9baab1dc",
+        "filename": "test/mjsunit/regress/regress-883059.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-12T13:14:15Z",
+      "side": 1,
+      "message": "I don\u0027t think these are needed.",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 69
+      },
+      "revId": "6ed0b663dc628c5923e361770af15043d79848e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
