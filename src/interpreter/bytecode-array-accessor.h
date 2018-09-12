@@ -68,6 +68,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayAccessor {
   BytecodeArrayAccessor(Handle<BytecodeArray> bytecode_array,
                         int initial_offset);
 
+  void ApplyDebugBreak();
+
   void SetOffset(int offset);
 
   Bytecode current_bytecode() const;
