@@ -533,6 +533,7 @@ TNode<Float64T> Float64Add(TNode<Float64T> a, TNode<Float64T> b);
   V(BitcastFloat32ToInt32, Word32T, Float32T)                  \
   V(RoundFloat64ToInt32, Int32T, Float64T)                     \
   V(RoundInt32ToFloat32, Int32T, Float32T)                     \
+  V(RoundInt64ToFloat64, Float64T, Int64T)                     \
   V(Float64SilenceNaN, Float64T, Float64T)                     \
   V(Float64RoundDown, Float64T, Float64T)                      \
   V(Float64RoundUp, Float64T, Float64T)                        \
@@ -700,6 +701,9 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   TNode<IntPtrT> IntPtrConstant(intptr_t value);
   TNode<Uint32T> Uint32Constant(uint32_t value) {
     return Unsigned(Int32Constant(bit_cast<int32_t>(value)));
+  }
+  TNode<UintPtrT> UintPtrConstant(uintptr_t value) {
+    return Unsigned(IntPtrConstant(bit_cast<intptr_t>(value)));
   }
   TNode<Number> NumberConstant(double value);
   TNode<Smi> SmiConstant(Smi* value);
@@ -979,6 +983,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   // outside Smi range in a HeapNumber. Lossless on 32-bit,
   // rounds on 64-bit (which doesn't affect valid element indices).
   Node* RoundIntPtrToFloat64(Node* value);
+  // Same for uintptr_t.
+  TNode<Float64T> RoundUintPtrToFloat64(TNode<UintPtrT> value);
   // No-op on 32-bit, otherwise zero extend.
   TNode<UintPtrT> ChangeUint32ToWord(SloppyTNode<Word32T> value);
   // No-op on 32-bit, otherwise sign extend.
