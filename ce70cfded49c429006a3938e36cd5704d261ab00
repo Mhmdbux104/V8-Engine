@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31ab0a3d_3aa1e757",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-12T20:35:48Z",
+      "side": 1,
+      "message": "This is hacky.\n\nWithout this one there\u0027s no progress on allocation. Another way to tackle this problem, at least for ABs, is to just have a GC-retry loop around the AB allocation. Then we do not need to enforce progress as we would have a last resort GC.\n\nwdyt?",
+      "range": {
+        "startLine": 513,
+        "startChar": 31,
+        "endLine": 513,
+        "endChar": 56
+      },
+      "revId": "ce70cfded49c429006a3938e36cd5704d261ab00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
