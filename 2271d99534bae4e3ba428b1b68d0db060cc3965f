@@ -22,6 +22,30 @@
       "revId": "2271d99534bae4e3ba428b1b68d0db060cc3965f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "558ba7f4_cd5114f7",
+        "filename": "src/base/ieee754.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-12T08:05:52Z",
+      "side": 1,
+      "message": "I\u0027m not sure, did not touch this. But I would argue that it makes sense so the compiler can optimize, furthermore, it makes the code more bug resistant because no one can actually change it.",
+      "parentUuid": "401b0ee5_2eaf37d9",
+      "range": {
+        "startLine": 1179,
+        "startChar": 9,
+        "endLine": 1179,
+        "endChar": 14
+      },
+      "revId": "2271d99534bae4e3ba428b1b68d0db060cc3965f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
