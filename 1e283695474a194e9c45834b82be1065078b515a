@@ -129,6 +129,30 @@
       "revId": "1e283695474a194e9c45834b82be1065078b515a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8463e85e_c82ecbeb",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-09-12T05:04:31Z",
+      "side": 1,
+      "message": "No tests fail when I remove the + 0.0 part, so I removed it, believing that it\u0027s no longer needed.\n\nThat said, I didn\u0027t quite understand how\n\n\u003e ✔ eshost -se \u0027new Intl.PluralRules().select(0) \u003d\u003d\u003d new Intl.PluralRules().select(-0)\u0027                                                      \n\u003e #### Chakra, JavaScriptCore, SpiderMonkey, V8                                                                                                                 \n\u003e true    \n\nExplains it. I mean, we were coercing both +0 and -0 to +0 *inside* the body of select, weren\u0027t we?\n\nThat said, I guess it was done because of an ICU quirk that might\u0027ve got fixed later?",
+      "parentUuid": "31b4b057_21e26df9",
+      "range": {
+        "startLine": 818,
+        "startChar": 42,
+        "endLine": 818,
+        "endChar": 48
+      },
+      "revId": "1e283695474a194e9c45834b82be1065078b515a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
