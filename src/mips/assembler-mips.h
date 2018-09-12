@@ -644,10 +644,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   static constexpr int kCallTargetAddressOffset = 4 * kInstrSize;
 #endif
 
-  // Difference between address of current opcode and value read from pc
-  // register.
-  static constexpr int kPcLoadDelta = 4;
-
   // Max offset for instructions with 16-bit offset field
   static constexpr int kMaxBranchOffset = (1 << (18 - 1)) - 1;
 
@@ -702,9 +698,9 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   inline void b(Label* L) { b(shifted_branch_offset(L)); }
   void bal(int16_t offset);
   inline void bal(Label* L) { bal(shifted_branch_offset(L)); }
-  void bc(int32_t offset);
+  void bc(int32_t offset, RelocInfo::Mode rmode = RelocInfo::NONE);
   inline void bc(Label* L) { bc(shifted_branch_offset26(L)); }
-  void balc(int32_t offset);
+  void balc(int32_t offset, RelocInfo::Mode rmode = RelocInfo::NONE);
   inline void balc(Label* L) { balc(shifted_branch_offset26(L)); }
 
   void beq(Register rs, Register rt, int16_t offset);
@@ -1731,6 +1727,9 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   static int RelocateInternalReference(RelocInfo::Mode rmode, Address pc,
                                        intptr_t pc_delta);
 
+  static int RelocateRelativeReference(RelocInfo::Mode rmode, Address pc,
+                                       intptr_t pc_delta);
+
   // Writes a single byte or word of data in the code stream.  Used for
   // inline tables, e.g., jump-tables.
   void db(uint8_t data);
@@ -1845,6 +1844,10 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   static bool IsCompactBranchSupported() {
     return IsMipsArchVariant(kMips32r6);
   }
+
+  // Get the code target object for a pc-relative call or jump.
+  V8_INLINE Handle<Code> relative_code_target_object_handle_at(
+      Address pc_) const;
 
   inline int UnboundLabelsCount() { return unbound_labels_count_; }
 
