@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fa90495_22dea776",
+        "filename": "test/intl/plural-rules/check-to-number.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-12T20:06:25Z",
+      "side": 1,
+      "message": "It\u0027s 2018 now",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "b72f24c94d358dcbf1df2800123f5eeb61fb1844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b36b357_fed38ac4",
+        "filename": "test/intl/plural-rules/check-to-number.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-12T20:06:25Z",
+      "side": 1,
+      "message": "is this from a copy paste?",
+      "revId": "b72f24c94d358dcbf1df2800123f5eeb61fb1844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
