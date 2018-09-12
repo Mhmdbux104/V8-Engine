@@ -195,9 +195,6 @@ class Serializer : public SerializerDeserializer {
   bool SerializeBuiltinReference(HeapObject* obj, HowToCode how_to_code,
                                  WhereToPoint where_to_point, int skip);
 
-  // Returns true if the given heap object is a bytecode handler code object.
-  bool ObjectIsBytecodeHandler(HeapObject* obj) const;
-
   inline void FlushSkip(int skip) {
     if (skip != 0) {
       sink_.Put(kSkip, "SkipFromSerializeObject");
