@@ -49,9 +49,6 @@ void ArrayBufferTracker::Unregister(Heap* heap, JSArrayBuffer* buffer) {
     DCHECK_NOT_NULL(tracker);
     tracker->Remove(buffer, length);
   }
-
-  // TODO(wez): Remove backing-store from external memory accounting.
-  heap->update_external_memory(-static_cast<intptr_t>(length));
 }
 
 Space* LocalArrayBufferTracker::space() { return page_->owner(); }
@@ -76,10 +73,6 @@ void LocalArrayBufferTracker::Free(Callback should_free) {
   if (freed_memory > 0) {
     page_->DecrementExternalBackingStoreBytes(
         ExternalBackingStoreType::kArrayBuffer, freed_memory);
-
-    // TODO(wez): Remove backing-store from external memory accounting.
-    page_->heap()->update_external_memory_concurrently_freed(
-        static_cast<intptr_t>(freed_memory));
   }
 }
 
