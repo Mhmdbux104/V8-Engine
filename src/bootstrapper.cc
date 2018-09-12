@@ -5778,6 +5778,7 @@ Genesis::Genesis(
     if (!InstallExtraNatives()) return;
     if (!ConfigureGlobalObjects(global_proxy_template)) return;
 
+    native_context()->set_disabled(Smi::FromInt(0));
     isolate->counters()->contexts_created_from_scratch()->Increment();
 
     if (FLAG_profile_deserialization) {
