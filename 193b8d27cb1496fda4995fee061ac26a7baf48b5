@@ -22,6 +22,30 @@
       "revId": "193b8d27cb1496fda4995fee061ac26a7baf48b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658a0d3b_434e24e5",
+        "filename": "src/objects/name.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-09-12T11:49:24Z",
+      "side": 1,
+      "message": "It makes sense to be consistent. Fixed.",
+      "parentUuid": "aaf4583d_a3729937",
+      "range": {
+        "startLine": 180,
+        "startChar": 48,
+        "endLine": 180,
+        "endChar": 56
+      },
+      "revId": "193b8d27cb1496fda4995fee061ac26a7baf48b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
