@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e722568b_898a8624",
+        "filename": "src/compiler/js-heap-copy-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-12T14:22:22Z",
+      "side": 1,
+      "message": "Nit: Please group this together with IrOpcode::kJSCreateBlockContext and IrOpcode::kJSCreateWithContext, unless we\u0027re planning to do different things in the 3 cases in the future.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "39cd95bda2ae64b65c919e78652e15a2745ccc7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
