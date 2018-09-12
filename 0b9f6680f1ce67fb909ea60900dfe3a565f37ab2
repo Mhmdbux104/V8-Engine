@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12e0012b_7e970650",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-09-12T07:59:42Z",
+      "side": 1,
+      "message": "Ah, I see the bug. This is the second time where atomic operations looking like non-atomic tricked us.",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 48
+      },
+      "revId": "0b9f6680f1ce67fb909ea60900dfe3a565f37ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
