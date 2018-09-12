@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4efc3c5_5be4e85c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4778,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-12T13:06:13Z",
+      "side": 1,
+      "message": "this is also used to append the \u0027:\u0027 below.",
+      "parentUuid": "2287663e_56713453",
+      "revId": "794065bdb5fba972425764e075723dbb7db4d336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e86cb482_cfc38519",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "794065bdb5fba972425764e075723dbb7db4d336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f659403a_18df3586",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4823,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-09-12T13:06:13Z",
+      "side": 1,
+      "message": "It makes this all much more verbose and other than keeping the buffer and max closer together does not add much extra safety.",
+      "parentUuid": "e86cb482_cfc38519",
+      "revId": "794065bdb5fba972425764e075723dbb7db4d336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
