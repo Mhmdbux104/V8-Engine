@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e3afbce_5332f234",
+        "filename": "test/intl/plural-rules/check-to-number.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-09-12T22:43:20Z",
+      "side": 1,
+      "message": "😅 copy-paste fail.",
+      "parentUuid": "5fa90495_22dea776",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "b72f24c94d358dcbf1df2800123f5eeb61fb1844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b36b357_fed38ac4",
         "filename": "test/intl/plural-rules/check-to-number.js",
         "patchSetId": 10
@@ -39,6 +63,24 @@
       "revId": "b72f24c94d358dcbf1df2800123f5eeb61fb1844",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a3a11ad_998754c8",
+        "filename": "test/intl/plural-rules/check-to-number.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-09-12T22:43:20Z",
+      "side": 1,
+      "message": "Oops, yes it was. I just wanted to copy the license text from somewhere.",
+      "parentUuid": "7b36b357_fed38ac4",
+      "revId": "b72f24c94d358dcbf1df2800123f5eeb61fb1844",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
