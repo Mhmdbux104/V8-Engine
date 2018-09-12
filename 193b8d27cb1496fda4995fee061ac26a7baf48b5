@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaf4583d_a3729937",
+        "filename": "src/objects/name.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-12T11:37:05Z",
+      "side": 1,
+      "message": "What is the difference to kInt32Size? Shouldn\u0027t this always be 32 bit to ensure alignment of subsequent fields?",
+      "range": {
+        "startLine": 180,
+        "startChar": 48,
+        "endLine": 180,
+        "endChar": 56
+      },
+      "revId": "193b8d27cb1496fda4995fee061ac26a7baf48b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
