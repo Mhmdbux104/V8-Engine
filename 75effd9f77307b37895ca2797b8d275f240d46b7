@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0f629046_ba86b761",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-09-12T09:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07dee4f2_9cad57fe",
+      "revId": "75effd9f77307b37895ca2797b8d275f240d46b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7de901e0_4a1cf7ca",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 19
@@ -33,6 +51,24 @@
       "revId": "75effd9f77307b37895ca2797b8d275f240d46b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a2b5786_a8967d44",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3723,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-09-12T09:54:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7de901e0_4a1cf7ca",
+      "revId": "75effd9f77307b37895ca2797b8d275f240d46b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
