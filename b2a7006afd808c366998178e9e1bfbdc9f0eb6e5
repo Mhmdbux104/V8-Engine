@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e2a010f_06224e27",
+        "filename": "src/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 9254,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-12T08:48:14Z",
+      "side": 1,
+      "message": "nit: avoid else after return.",
+      "range": {
+        "startLine": 9251,
+        "startChar": 0,
+        "endLine": 9254,
+        "endChar": 12
+      },
+      "revId": "b2a7006afd808c366998178e9e1bfbdc9f0eb6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73d718c4_345b7182",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-12T08:48:14Z",
+      "side": 1,
+      "message": "So we consider the whole module \"bad\" if the source mapping URL is invalid? Is this spec\u0027ed somewhere? Or should be do the same as for names, and ignore invalid data here?\n\nI am not suggesting anything here, just want to ensure that this implements the expected behaviour. You may also add a comment here that mentions that an invalid source mapping section invalidates the whole module.",
+      "revId": "b2a7006afd808c366998178e9e1bfbdc9f0eb6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
