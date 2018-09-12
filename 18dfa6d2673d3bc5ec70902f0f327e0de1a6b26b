@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27d8a37f_5e44da7d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-12T07:36:25Z",
+      "side": 1,
+      "message": "Perhaps I should just add a \"hole\" string? Would make it easier to debug when this string appears somewhere.\n\nAlso I\u0027m not sure if my second comment is accurate. At least that\u0027s the only case that I observed in our tests (ReferenceError due to TDZ access).",
+      "revId": "18dfa6d2673d3bc5ec70902f0f327e0de1a6b26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
