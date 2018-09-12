@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76e2b572_3dbb0357",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5854,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-12T10:46:56Z",
+      "side": 1,
+      "message": "or even \n  IsSetWord32\u003cSymbol::IsPrivateBit\u003e(flags)",
+      "range": {
+        "startLine": 5854,
+        "startChar": 32,
+        "endLine": 5854,
+        "endChar": 43
+      },
+      "revId": "b4493883a7dc6ce4e2301a6cbd705baa917c4511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
