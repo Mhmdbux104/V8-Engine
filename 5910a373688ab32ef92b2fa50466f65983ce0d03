@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afeafd77_c04cbe5c",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-class-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-09-13T21:14:02Z",
+      "side": 1,
+      "message": "We have special method: session.logBreakLocations.\nPlease take a look on get-possible-breakpoints-master.js test and on step-into.js tests, most likely you can add your tests cases to break-locations.js file.",
+      "revId": "5910a373688ab32ef92b2fa50466f65983ce0d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
