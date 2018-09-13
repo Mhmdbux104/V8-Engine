@@ -146,7 +146,6 @@ Reduction JSContextSpecialization::ReduceJSLoadContext(Node* node) {
   ContextRef concrete = maybe_concrete.value();
   concrete.Serialize();  // TODO(neis): Remove later.
   for (; depth > 0; --depth) {
-    concrete.Serialize();  // TODO(neis): Remove later.
     concrete = concrete.previous();
   }
 
