@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe540b20_c0460a42",
+        "filename": "test/inspector/debugger/wasm-stepping-with-source-map.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-09-13T04:29:22Z",
+      "side": 1,
+      "message": "btw, can we dump source mapping url here and compare it with url in custom section?",
+      "revId": "9320b69ad440071d8ac0dd6cdf520219d00ffcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
