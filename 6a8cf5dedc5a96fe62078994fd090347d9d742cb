@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "96f0cc0d_53cd7977",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-13T18:37:14Z",
+      "side": 1,
+      "message": "You can get by without this label if you change the Branch right below to:\n\n  GotoIf(IsSpecial..., if_bailout);",
+      "range": {
+        "startLine": 1247,
+        "startChar": 8,
+        "endLine": 1247,
+        "endChar": 38
+      },
+      "revId": "6a8cf5dedc5a96fe62078994fd090347d9d742cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c57f7983_06249ce8",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 1
