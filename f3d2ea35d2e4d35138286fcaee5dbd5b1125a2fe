@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4fb8926_6dec7bbd",
+        "filename": "src/parsing/parse-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-13T20:00:26Z",
+      "side": 1,
+      "message": "Hmm weird, shouldn\u0027t this be in the header?",
+      "range": {
+        "startLine": 102,
+        "startChar": 26,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "f3d2ea35d2e4d35138286fcaee5dbd5b1125a2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
