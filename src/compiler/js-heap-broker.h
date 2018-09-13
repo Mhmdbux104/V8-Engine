@@ -64,7 +64,7 @@ class HeapObjectType {
   V(JSRegExp)                      \
   /* Subtypes of Context */        \
   V(NativeContext)                 \
-  /* Subtypes of FixedArray */ \
+  /* Subtypes of FixedArray */     \
   V(Context)                       \
   V(ScopeInfo)                     \
   V(ScriptContextTable)            \

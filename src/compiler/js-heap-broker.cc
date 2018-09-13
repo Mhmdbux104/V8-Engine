@@ -233,7 +233,8 @@ class MutableHeapNumberData : public HeapObjectData {
 
 class ContextData : public HeapObjectData {
  public:
-  ContextData(JSHeapBroker* broker, Handle<Context> object, HeapObjectType type);
+  ContextData(JSHeapBroker* broker, Handle<Context> object,
+              HeapObjectType type);
   void Serialize();
 
   ContextData* previous() const {
@@ -246,9 +247,9 @@ class ContextData : public HeapObjectData {
   ContextData* previous_ = nullptr;
 };
 
-ContextData::ContextData(
-    JSHeapBroker* broker, Handle<Context> object, HeapObjectType type)
-      : HeapObjectData(broker, object, type) {}
+ContextData::ContextData(JSHeapBroker* broker, Handle<Context> object,
+                         HeapObjectType type)
+    : HeapObjectData(broker, object, type) {}
 
 void ContextData::Serialize() {
   if (serialized_) return;
