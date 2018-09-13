@@ -374,7 +374,6 @@
   # Uses too much memory.
   'test-api/NewStringRangeError': [SKIP],
   # https://crbug.com/v8/8157
-  'test-assembler-arm64/abs': [FAIL],
   'test-assembler-arm64/adcs_sbcs_w': [FAIL],
   'test-assembler-arm64/adcs_sbcs_x': [FAIL],
   'test-assembler-arm64/default_nan_double': [FAIL],
