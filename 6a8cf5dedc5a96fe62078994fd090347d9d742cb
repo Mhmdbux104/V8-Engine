@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d0485e8_471cb607",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T13:14:47Z",
+      "side": 1,
+      "message": "Doesn\u0027t this check fail on potentially valid in-bounds dictionary lookups?  The interface of LoadFixedArrayBaseElement is a bit weird in that it expects index to be bounds-checked for packed/holey elements but not for dictionary elements.",
+      "revId": "6a8cf5dedc5a96fe62078994fd090347d9d742cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62622c84_b7991da9",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T13:14:47Z",
+      "side": 1,
+      "message": "When does this happen? LoadFixedArrayBaseElementAsTagged already takes an \u0027if_hole\u0027 label. Should this be a CSA_ASSERT?",
+      "revId": "6a8cf5dedc5a96fe62078994fd090347d9d742cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
