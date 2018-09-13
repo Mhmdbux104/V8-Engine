@@ -1,0 +1,183 @@
+Test for Debugger.getPossibleBreakpoints in class fields
+
+Running test: simpleClassFields
+#class X {
+ x = #1;
+ y = #2;
+}#
+
+Running test: classFieldsWithFunctionCallInInitializer
+#class X {
+ x = #foo();
+ y = #2;
+ z = #bar(#);
+}#
+
+Running test: classFieldsWithConstructor
+class X {
+ x = #foo();
+ y = #2;
+ z = #bar(#);
+ constructor() { this.#x; #}
+}#
+
+Running test: classFieldsWithConstructorInTheMiddle
+class X {
+ x = #foo();
+ y = #2;
+ constructor() { this.#x; #};
+ z = #bar(#);
+}#
+
+Running test: classFieldsWithMethods
+#class X {
+ x = #1;
+ foo() {#}
+ y = #2;
+}#
+
+Running test: classFieldsWithIIFEInitializer
+#class X {
+ x = (function() { #foo(); #})#();
+ y = (() => { #bar(); #})#(#);
+}#
+
+Running test: classFieldWithFunctionDeclaration
+#class X {
+ x = #function() { #foo(); #}
+}#
+
+Running test: classFieldWithAsyncFunctionDeclaration
+#class X {
+ x = #async function() { #await #foo(); #}
+}#
+
+Running test: classFieldWithArrowFunctionDeclaration
+#class X {
+ x = #() => { #foo(); #};
+ y = #() => #bar(#)#;
+}#
+
+Running test: classFieldWithAsyncArrowFunctionDeclaration
+#class X {
+ x = #async () => { #await #foo(); #};
+ y = #async () => #await #bar(#)#;
+}#
+
+Running test: classFieldsWithComputedProp
+#class X {
+ [#x] = #1;
+ [#foo()] = #2;
+}#
+
+Running test: classFieldsWithSpread
+#class X {
+ [#x] = #[...this#];
+}#
+
+Running test: classFieldsWithoutInitializer
+#class X {
+ x;
+ [#foo()#];
+}#
+
+Running test: classFieldsWithGeneratorIntializer
+#class X {
+ x = #function* #() { #yield 1; #};
+}#
+
+Running test: simpleStaticClassFields
+#class X {
+ static x = #1;
+ static y = #2;
+}#
+
+Running test: staticClassFieldsWithFunctionCallInInitializer
+#class X {
+ static x = #foo();
+ static y = #2;
+ static z = #bar(#);
+}#
+
+Running test: staticClassFieldsWithConstructor
+class X {
+ static x = #foo();
+ static y = #2;
+ static z = #bar(#);
+ constructor() { this.#x; #}
+}#
+
+Running test: staticClassFieldsWithConstructorInTheMiddle
+class X {
+ static x = #foo();
+ static y = #2;
+ constructor() { this.#x; #};
+ static z = #bar(#);
+}#
+
+Running test: staticClassFieldsWithMethods
+#class X {
+ static x = #1;
+ static foo() {#}
+ bar() {#} static y = #2;
+}#
+
+Running test: staticClassFieldsWithIIFEInitializer
+#class X {
+ static x = (function() { #foo(); #})#();
+ static y = (() => { #bar(); #})#(#);
+}#
+
+Running test: staticClassFieldWithFunctionDeclaration
+#class X {
+ static x = #function() { #foo(); #}
+}#
+
+Running test: staticClassFieldWithAsyncFunctionDeclaration
+#class X {
+ static x = #async function() { #await #foo(); #}
+}#
+
+Running test: staticClassFieldWithArrowFunctionDeclaration
+#class X {
+ static x = #() => { #foo(); #};
+ static y = #() => #bar(#)#;
+}#
+
+Running test: staticClassFieldWithAsyncArrowFunctionDeclaration
+#class X {
+ static x = #async () => { #await #foo(); #};
+ static y = #async () => #await #bar(#)#;
+}#
+
+Running test: staticClassFieldsWithComputedProp
+#class X {
+ static [#x] = #1;
+ static [#foo()] = #2;
+}#
+
+Running test: staticClassFieldsWithSpread
+#class X {
+ static [#x] = #[...this#];
+}#
+
+Running test: staticClassFieldsWithoutInitializer
+#class X {
+ static x;
+ static [#foo()#];
+}#
+
+Running test: staticClassFieldsWithGeneratorIntializer
+#class X {
+ static x = #function* #() { #yield 1; #};
+}#
+
+Running test: staticClassFieldsAndInstanceFields
+#class X {
+ static x = #1;
+ y = #2;
+ static [#z] = #3;
+ [#p] = #4;
+ static [#foo()] = #5;
+ [#bar()] = #6;
+}#
