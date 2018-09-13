@@ -15105,7 +15105,6 @@ TEST(call_no_relocation) {
 static void AbsHelperX(int64_t value) {
   int64_t expected;
 
-  SETUP();
   START();
 
   Label fail;
@@ -15145,88 +15144,15 @@ static void AbsHelperX(int64_t value) {
 
   END();
   RUN();
-
-  CHECK_EQUAL_64(0, x0);
-  CHECK_EQUAL_64(value, x1);
-  CHECK_EQUAL_64(expected, x10);
-  CHECK_EQUAL_64(expected, x11);
-  CHECK_EQUAL_64(expected, x12);
-  CHECK_EQUAL_64(expected, x13);
-
-  TEARDOWN();
-}
-
-
-static void AbsHelperW(int32_t value) {
-  int32_t expected;
-
-  SETUP();
-  START();
-
-  Label fail;
-  Label done;
-
-  __ Mov(w0, 0);
-  // TODO(jbramley): The cast is needed to avoid a sign-extension bug in VIXL.
-  // Once it is fixed, we should remove the cast.
-  __ Mov(w1, static_cast<uint32_t>(value));
-
-  if (value != kWMinInt) {
-    expected = abs(value);
-
-    Label next;
-    // The result is representable.
-    __ Abs(w10, w1);
-    __ Abs(w11, w1, &fail);
-    __ Abs(w12, w1, &fail, &next);
-    __ Bind(&next);
-    __ Abs(w13, w1, nullptr, &done);
-  } else {
-    // abs is undefined for kWMinInt but our implementation in the
-    // MacroAssembler will return kWMinInt in such a case.
-    expected = kWMinInt;
-
-    Label next;
-    // The result is not representable.
-    __ Abs(w10, w1);
-    __ Abs(w11, w1, nullptr, &fail);
-    __ Abs(w12, w1, &next, &fail);
-    __ Bind(&next);
-    __ Abs(w13, w1, &done);
-  }
-
-  __ Bind(&fail);
-  __ Mov(w0, -1);
-
-  __ Bind(&done);
-
-  END();
-  RUN();
-
-  CHECK_EQUAL_32(0, w0);
-  CHECK_EQUAL_32(value, w1);
-  CHECK_EQUAL_32(expected, w10);
-  CHECK_EQUAL_32(expected, w11);
-  CHECK_EQUAL_32(expected, w12);
-  CHECK_EQUAL_32(expected, w13);
-
-  TEARDOWN();
 }
 
 
 TEST(abs) {
   INIT_V8();
+  SETUP();
   AbsHelperX(0);
   AbsHelperX(42);
-  AbsHelperX(-42);
-  AbsHelperX(kXMinInt);
-  AbsHelperX(kXMaxInt);
-
-  AbsHelperW(0);
-  AbsHelperW(42);
-  AbsHelperW(-42);
-  AbsHelperW(kWMinInt);
-  AbsHelperW(kWMaxInt);
+  TEARDOWN();
 }
 
 
