@@ -546,7 +546,7 @@ class WasmDebugInfo : public Struct, public NeverReadOnlySpaceObject {
   using NeverReadOnlySpaceObject::GetIsolate;
 
   DECL_ACCESSORS(wasm_instance, WasmInstanceObject)
-  DECL_ACCESSORS(interpreter_handle, Object);
+  DECL_ACCESSORS(interpreter_handle, Object);  // Foreign or undefined
   DECL_ACCESSORS(interpreted_functions, Object);
   DECL_OPTIONAL_ACCESSORS(locals_names, FixedArray)
   DECL_OPTIONAL_ACCESSORS(c_wasm_entries, FixedArray)
