@@ -15216,6 +15216,8 @@ static void AbsHelperW(int32_t value) {
 
 TEST(abs) {
   INIT_V8();
+  Isolate* isolate = CcTest::i_isolate();
+  HandleScope scope(isolate);
   AbsHelperX(0);
   AbsHelperX(42);
   AbsHelperX(-42);
