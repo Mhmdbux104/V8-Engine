@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1652d8bd_f7787a3c",
+        "filename": "src/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 9254,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-09-13T00:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e2a010f_06224e27",
+      "range": {
+        "startLine": 9251,
+        "startChar": 0,
+        "endLine": 9254,
+        "endChar": 12
+      },
+      "revId": "b2a7006afd808c366998178e9e1bfbdc9f0eb6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73d718c4_345b7182",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 10
@@ -39,6 +63,24 @@
       "revId": "b2a7006afd808c366998178e9e1bfbdc9f0eb6e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ba2723_e5624897",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-09-13T00:04:59Z",
+      "side": 1,
+      "message": "Great catch! Checked the spec and you are right. We are supposed to ignore.",
+      "parentUuid": "73d718c4_345b7182",
+      "revId": "b2a7006afd808c366998178e9e1bfbdc9f0eb6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
