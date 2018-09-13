@@ -2,6 +2,108 @@
   "comments": [
     {
       "key": {
+        "uuid": "96bb211b_73012319",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Would we have naming conflicts with array-sort if these were just called \u0027Load\u0027? That\u0027d be my preference if possible.",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a34f24a_4e95f7c3",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Are the subclasses valid here? The unsafe_cast already contains a type assertion btw, also below.",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af9c3fd3_05c9916f",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "A brief comment would be useful for future readers :)",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3039c45f_e2a01956",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Also full words here please (or at least nofSeparators)",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c89e81af_6806d2f5",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Nit: please pass initialK instead of 0 here for clarity.",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b57c5290_7e1dee8a",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Nit: line width",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c0dd273_0ff1a12c",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -13,6 +115,92 @@
       "writtenOn": "2018-09-11T08:58:14Z",
       "side": 1,
       "message": "Just a cursory glance, this will roughly generate 8 versions of the builtin (4 accessors times 2 ToString strategies). Could you sum up all the builtins that are involved here using \"--print-builtin-size\"?",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6acbd73a_2c7a0d27",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "From a quick look a x64 release build uses at least 30K. Wdyt about going with function pointers as used e.g. in Array.p.sort?",
+      "parentUuid": "7c0dd273_0ff1a12c",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d15a8342_5cedd287",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "It makes sense to stick with spec names in general, but once we diverge I\u0027d prefer to use full words, e.g. lengthNumber and separator.",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b687058_f855298b",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "It\u0027s a uintptr :)",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c7d21c_57cc083d",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "separatorLength, nofSeparators",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd78c959_acfd9933",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Nit: buffer",
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -36,6 +224,193 @@
     },
     {
       "key": {
+        "uuid": "30f5ce40_84d3a2e8",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Nit: The \u0027cast\u003cJSArray\u003e ... otherwise\u0027 pattern (with explicit gotos instead of the implicit fall-throughs below) seems more natural here.",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a4aa42_6624fbcf",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Nit: this is what we just checked in the previous line and it\u0027s actually asserted 2 lines down once again ;)",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31af079e_4e6c029a",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Nit: space. Why do we need the convert\u003c\u003e operator? Both sides are Number. I\u0027d also prefer to invert this condition and explicitly goto the generic path on failure.\n\nFinally, it might be more readable to store the ArrayJoinImpl result, merge all paths, and then \n\n GotoIfException(..)\n return result;",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "956997e0_575debda",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Please use the Is*ElementsKind predicates, if you need one that we don\u0027t have yet feel free to add it.",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdb3c2b5_fc2abc9e",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Just as a reminder, I think this should be stored on the native context.",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7454143a_7fc17c2b",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "automatically, accommodate",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da6fe9c5_ee785b8b",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "A suggestion: Why not take the same approach as ArrayList and store length as the first element of the fixed array? That\u0027d simplify the pop operation and would let us add more consistency checks everywhere (e.g. array[length] \u003d\u003d hole)",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5923a857_1f48afa5",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Nit: \u0027capacity\u0027 may be clearer",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75df1fdb_e706c995",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "This line seems redundant.",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b08adf_2b9dcd94",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "automatically",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b58bf9_cb07011c",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Nit: \u003cNumber\u003e",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b30a7063_ad450527",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -47,6 +422,24 @@
       "writtenOn": "2018-09-11T08:18:42Z",
       "side": 1,
       "message": "FYI: There is \"ToObject_Inline\" which will omit the stub call if receiver is already a JSReceiver (here and below).",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d74b89d_5786d191",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "+1. maybe we could pull ToObject into CycleProtectedArrayJoin.",
+      "parentUuid": "b30a7063_ad450527",
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -81,6 +474,41 @@
       "writtenOn": "2018-09-11T08:18:42Z",
       "side": 1,
       "message": "Nit: // Isolate* isolate",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be3e5f8a_2ff465b9",
+        "filename": "src/builtins/builtins-array-gen.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Also, this isn\u0027t a tagged ptr.",
+      "parentUuid": "c33b7f04_c9b425d8",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4635f298_2052f1eb",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-13T15:00:09Z",
+      "side": 1,
+      "message": "Reminder: let\u0027s remove the comment once this is cleared up.",
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
