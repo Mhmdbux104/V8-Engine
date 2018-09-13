@@ -15216,6 +15216,7 @@ static void AbsHelperW(int32_t value) {
 
 TEST(abs) {
   INIT_V8();
+  SETUP();
   AbsHelperX(0);
   AbsHelperX(42);
   AbsHelperX(-42);
