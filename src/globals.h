@@ -152,6 +152,8 @@ constexpr int kDoubleSizeLog2 = 3;
 #if V8_TARGET_ARCH_ARM64
 // ARM64 only supports direct calls within a 128 MB range.
 constexpr size_t kMaxWasmCodeMemory = 128 * MB;
+#if V8_TARGET_ARCH_MIPS64
+constexpr size_t kMaxWasmCodeMemory = 256 * MB;
 #else
 constexpr size_t kMaxWasmCodeMemory = 512 * MB;
 #endif

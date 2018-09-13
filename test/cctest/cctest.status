@@ -314,11 +314,6 @@
 }],  # 'arch == mips'
 
 ##############################################################################
-['arch == mips64', {
-  # TODO(mips-team): Currently fails on mips64 board.
-  'test-run-wasm/RunWasmLiftoff_I32Binop*': [SKIP],
-}],  # 'arch == mips64'
-##############################################################################
 ['arch == mips64el or arch == mips64', {
   # BUG(v8:3154).
   'test-heap/ReleaseOverReservedPages': [PASS, FAIL],
