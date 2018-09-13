@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b77b85bc_8473d047",
+        "filename": "test/inspector/debugger/wasm-stepping-with-source-map.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-09-13T01:21:16Z",
+      "side": 1,
+      "message": "2018.\n\nAnd please take a look on test written using latest features of harness [1] and feel free to use it, CL contains a little changed -expected file and trivial diff for protocol-test.js.\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/1223146/3/test/inspector/debugger/wasm-stepping-with-source-map.js",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "37aacf056962489c4a89f390439e0090ca122dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
