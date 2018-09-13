@@ -2776,6 +2776,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kX64Word64AtomicCompareExchangeUint64: {
       __ lock();
       __ cmpxchgq(i.MemoryOperand(2), i.InputRegister(1));
+      __ pause();
       break;
     }
 #define ATOMIC64_BINOP_CASE(op, inst)              \
