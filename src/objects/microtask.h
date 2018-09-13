@@ -57,6 +57,7 @@ class CallableTask : public Microtask {
 
   static const int kCallableOffset = Microtask::kHeaderSize;
   static const int kContextOffset = kCallableOffset + kPointerSize;
+  // TODO(tzik): Add a slot for the incumbent context here.
   static const int kSize = kContextOffset + kPointerSize;
 
   // Dispatched behavior.

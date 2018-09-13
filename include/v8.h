@@ -8910,6 +8910,11 @@ class V8_EXPORT Context {
   void DetachGlobal();
 
   /**
+   * Mark the context disposed, so that no microtask runs on this context.
+   */
+  void Dispose();
+
+  /**
    * Creates a new context and returns a handle to the newly allocated
    * context.
    *

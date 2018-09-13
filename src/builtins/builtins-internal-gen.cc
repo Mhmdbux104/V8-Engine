@@ -632,6 +632,8 @@ class InternalBuiltinsAssembler : public CodeStubAssembler {
   TNode<Context> GetCurrentContext();
   void SetCurrentContext(TNode<Context> context);
 
+  TNode<IntPtrT> IsContextDisposed(TNode<Context> context);
+
   void EnterMicrotaskContext(TNode<Context> context);
   void LeaveMicrotaskContext();
 
@@ -757,6 +759,13 @@ void InternalBuiltinsAssembler::SetCurrentContext(TNode<Context> context) {
   auto ref = ExternalReference::Create(kContextAddress, isolate());
   StoreNoWriteBarrier(MachineRepresentation::kTagged, ExternalConstant(ref),
                       context);
+}
+
+TNode<IntPtrT> InternalBuiltinsAssembler::IsContextDisposed(
+    TNode<Context> context) {
+  TNode<Smi> disposed_flag =
+      CAST(LoadContextElement(context, Context::DISPOSED_FLAG_INDEX));
+  return SmiUntag(disposed_flag);
 }
 
 void InternalBuiltinsAssembler::EnterMicrotaskContext(
@@ -959,6 +968,9 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
         TNode<Context> native_context = LoadNativeContext(microtask_context);
 
         CSA_ASSERT(this, IsNativeContext(native_context));
+
+        GotoIf(IsContextDisposed(native_context), &loop_next);
+
         EnterMicrotaskContext(microtask_context);
         SetCurrentContext(native_context);
 
@@ -1004,6 +1016,9 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             microtask, PromiseResolveThenableJobTask::kContextOffset);
         TNode<Context> native_context = LoadNativeContext(microtask_context);
         CSA_ASSERT(this, IsNativeContext(native_context));
+
+        GotoIf(IsContextDisposed(native_context), &loop_next);
+
         EnterMicrotaskContext(microtask_context);
         SetCurrentContext(native_context);
 
@@ -1030,6 +1045,9 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             microtask, PromiseReactionJobTask::kContextOffset);
         TNode<Context> native_context = LoadNativeContext(microtask_context);
         CSA_ASSERT(this, IsNativeContext(native_context));
+
+        GotoIf(IsContextDisposed(native_context), &loop_next);
+
         EnterMicrotaskContext(microtask_context);
         SetCurrentContext(native_context);
 
@@ -1065,6 +1083,9 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             microtask, PromiseReactionJobTask::kContextOffset);
         TNode<Context> native_context = LoadNativeContext(microtask_context);
         CSA_ASSERT(this, IsNativeContext(native_context));
+
+        GotoIf(IsContextDisposed(native_context), &loop_next);
+
         EnterMicrotaskContext(microtask_context);
         SetCurrentContext(native_context);
 

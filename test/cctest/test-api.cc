@@ -22612,6 +22612,18 @@ static void MicrotasksCompletedCallback(v8::Isolate* isolate) {
   ++microtasks_completed_callback_count;
 }
 
+TEST(RunMicrotasksDropsOnDisposedContext) {
+  LocalContext env;
+  v8::Isolate* isolate = CcTest::isolate();
+  isolate->SetMicrotasksPolicy(v8::MicrotasksPolicy::kExplicit);
+  v8::HandleScope scope(isolate);
+
+  // TODO(tzik): Check microtask behaviors on the disposed context here.
+  // CompileRun("var done = false;"
+  //            "Promise.resolve().then(()=>{done = true});");
+  // isolate->RunMicrotasks();
+  // CHECK(CompileRun("done")->BooleanValue(env.local()).FromJust());
+}
 
 TEST(SetAutorunMicrotasks) {
   LocalContext env;
