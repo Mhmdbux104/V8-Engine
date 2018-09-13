@@ -90,6 +90,7 @@ void ArrayBufferTracker::PrepareToFreeDeadInNewSpace(Heap* heap) {
 }
 
 void ArrayBufferTracker::FreeAll(Page* page) {
+  base::LockGuard<base::Mutex> guard(page->mutex());
   LocalArrayBufferTracker* tracker = page->local_tracker();
   if (tracker == nullptr) return;
   tracker->Free([](JSArrayBuffer* buffer) { return true; });
