@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2245c74f_39c7c408",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-09-13T13:59:44Z",
+      "side": 1,
+      "message": "Should be Max?",
+      "range": {
+        "startLine": 514,
+        "startChar": 12,
+        "endLine": 514,
+        "endChar": 15
+      },
+      "revId": "75a08105b897036136ca45ce58ebb75732147006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
