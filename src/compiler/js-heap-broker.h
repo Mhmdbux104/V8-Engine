@@ -222,7 +222,7 @@ class ContextRef : public HeapObjectRef {
   using HeapObjectRef::HeapObjectRef;
   void Serialize();
 
-  base::Optional<ContextRef> previous() const;
+  ContextRef previous() const;
   ObjectRef get(int index) const;
 };
 

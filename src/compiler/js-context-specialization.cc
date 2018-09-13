@@ -146,7 +146,7 @@ Reduction JSContextSpecialization::ReduceJSLoadContext(Node* node) {
   ContextRef concrete = maybe_concrete.value();
   for (; depth > 0; --depth) {
     concrete.Serialize();  // TODO(neis): Remove later.
-    concrete = concrete.previous().value();
+    concrete = concrete.previous();
   }
 
   if (!access.immutable()) {
@@ -208,7 +208,7 @@ Reduction JSContextSpecialization::ReduceJSStoreContext(Node* node) {
   ContextRef concrete = maybe_concrete.value();
   for (; depth > 0; --depth) {
     concrete.Serialize();  // TODO(neis): Remove later.
-    concrete = concrete.previous().value();
+    concrete = concrete.previous();
   }
 
   return SimplifyJSStoreContext(node, jsgraph()->Constant(concrete), depth);

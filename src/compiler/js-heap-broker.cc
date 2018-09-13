@@ -1130,16 +1130,14 @@ bool ObjectRef::equals(const ObjectRef& other) const {
 
 Isolate* ObjectRef::isolate() const { return broker()->isolate(); }
 
-base::Optional<ContextRef> ContextRef::previous() const {
+ContextRef ContextRef::previous() const {
   if (broker()->mode() == JSHeapBroker::kDisabled) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference handle_dereference;
-    Handle<Context> context = object<Context>();
-    if (context->IsNativeContext()) return base::Optional<ContextRef>();
-    return ContextRef(broker(), handle(context->previous(), broker()->isolate()));
+    return ContextRef(
+        broker(), handle(object<Context>()->previous(), broker()->isolate()));
   }
-  ContextData* prev = data()->AsContext()->previous();
-  return prev != nullptr ? ContextRef(prev) : base::Optional<ContextRef>();
+  return ContextRef(data()->AsContext()->previous());
 }
 
 // Not needed for TypedLowering.
