@@ -261,6 +261,7 @@ void ContextData::Serialize() {
   // Context::previous DCHECK-fails when called on the native context.
   if (!context->IsNativeContext()) {
     previous_ = broker()->GetOrCreateData(context->previous())->AsContext();
+    previous_->Serialize();
   }
 }
 

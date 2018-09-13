@@ -145,7 +145,6 @@ Reduction JSContextSpecialization::ReduceJSLoadContext(Node* node) {
   // Now walk up the concrete context chain for the remaining depth.
   ContextRef concrete = maybe_concrete.value();
   for (; depth > 0; --depth) {
-    concrete.Serialize();  // TODO(neis): Remove later.
     concrete = concrete.previous();
   }
 
@@ -207,7 +206,6 @@ Reduction JSContextSpecialization::ReduceJSStoreContext(Node* node) {
   // Now walk up the concrete context chain for the remaining depth.
   ContextRef concrete = maybe_concrete.value();
   for (; depth > 0; --depth) {
-    concrete.Serialize();  // TODO(neis): Remove later.
     concrete = concrete.previous();
   }
 
