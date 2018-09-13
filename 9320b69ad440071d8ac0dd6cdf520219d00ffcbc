@@ -16,6 +16,24 @@
       "revId": "9320b69ad440071d8ac0dd6cdf520219d00ffcbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "648a99e8_5c39187d",
+        "filename": "test/inspector/debugger/wasm-stepping-with-source-map.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-09-13T19:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe540b20_c0460a42",
+      "revId": "9320b69ad440071d8ac0dd6cdf520219d00ffcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
