@@ -231,6 +231,10 @@ MaybeHandle<Object> Object::ConvertToNumberOrNumeric(Isolate* isolate,
   }
 }
 
+struct F {
+  void *p = NULL;
+};
+
 // static
 MaybeHandle<Object> Object::ConvertToInteger(Isolate* isolate,
                                              Handle<Object> input) {
