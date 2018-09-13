@@ -33,27 +33,27 @@ struct StillTriviallyCopyable {
 ASSERT_TRIVIALLY_COPYABLE(StillTriviallyCopyable);
 
 struct NonTrivialDestructor {
-  ~NonTrivialDestructor() {}
+  ~NonTrivialDestructor() {};
 };
 ASSERT_NOT_TRIVIALLY_COPYABLE(NonTrivialDestructor);
 
 struct NonTrivialCopyConstructor {
-  NonTrivialCopyConstructor(const NonTrivialCopyConstructor&) {}
+  NonTrivialCopyConstructor(const NonTrivialCopyConstructor&) {};
 };
 ASSERT_NOT_TRIVIALLY_COPYABLE(NonTrivialCopyConstructor);
 
 struct NonTrivialMoveConstructor {
-  NonTrivialMoveConstructor(const NonTrivialMoveConstructor&) {}
+  NonTrivialMoveConstructor(const NonTrivialMoveConstructor&) {};
 };
 ASSERT_NOT_TRIVIALLY_COPYABLE(NonTrivialMoveConstructor);
 
 struct NonTrivialCopyAssignment {
-  NonTrivialCopyAssignment(const NonTrivialCopyAssignment&) {}
+  NonTrivialCopyAssignment(const NonTrivialCopyAssignment&) {};
 };
 ASSERT_NOT_TRIVIALLY_COPYABLE(NonTrivialCopyAssignment);
 
 struct NonTrivialMoveAssignment {
-  NonTrivialMoveAssignment(const NonTrivialMoveAssignment&) {}
+  NonTrivialMoveAssignment(const NonTrivialMoveAssignment&) {};
 };
 ASSERT_NOT_TRIVIALLY_COPYABLE(NonTrivialMoveAssignment);
 
