@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4082146c_43f4df8c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-13T11:05:37Z",
+      "side": 1,
+      "message": "nit - remove extra newline",
+      "revId": "5208066dd96dceaf51db2a058dee97232ce37b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "283481b9_d417c18b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3723,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-13T11:05:37Z",
+      "side": 1,
+      "message": "nit - inline \"feedback_index(feedback_spec()-\u003eAddCallICSlot())\" into Call...(...) (for this and all below).",
+      "range": {
+        "startLine": 3723,
+        "startChar": 30,
+        "endLine": 3723,
+        "endChar": 78
+      },
+      "revId": "5208066dd96dceaf51db2a058dee97232ce37b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
