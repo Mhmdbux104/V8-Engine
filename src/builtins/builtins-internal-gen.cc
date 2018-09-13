@@ -1244,9 +1244,28 @@ TF_BUILTIN(GetProperty, CodeStubAssembler) {
       [=](Node* receiver, Node* holder, Node* holder_map,
           Node* holder_instance_type, Node* index, Label* next_holder,
           Label* if_bailout) {
-        // Not supported yet.
-        Use(next_holder);
-        Goto(if_bailout);
+        Label if_objectisdirect(this);
+        Branch(IsSpecialReceiverInstanceType(
+                   UncheckedCast<Int32T>(holder_instance_type)),
+               if_bailout, &if_objectisdirect);
+        BIND(&if_objectisdirect);
+
+        Label lookup(this);
+        TNode<Int32T> kind = LoadMapElementsKind(holder_map);
+        Branch(IsElementsKindGreaterThan(kind, DICTIONARY_ELEMENTS), if_bailout,
+               &lookup);
+        BIND(&lookup);
+
+        TNode<FixedArrayBase> elements = LoadElements(holder);
+        TNode<IntPtrT> length = LoadAndUntagFixedArrayBaseLength(elements);
+        GotoIfNot(UintPtrLessThan(index, length), if_bailout);
+        GotoIf(IntPtrLessThan(index, IntPtrConstant(0)), if_bailout);
+
+        TNode<Object> element = LoadFixedArrayBaseElementAsTagged(
+            elements, UncheckedCast<IntPtrT>(index), kind, if_bailout,
+            next_holder);
+        GotoIf(WordEqual(element, TheHoleConstant()), next_holder);
+        Return(element);
       };
 
   TryPrototypeChainLookup(object, key, lookup_property_in_holder,
