@@ -565,7 +565,7 @@ void JSFunctionData::Serialize() {
     }
     // TODO(neis): This is currently only needed for native_context's
     // object_function, as used by GetObjectCreateMap. If no further use sites
-    // show up, we should move this into NativeContextData::Serialize.
+    // show up, we should move this out of here.
     initial_map_->SerializePrototype();
   }
 }
@@ -1100,13 +1100,6 @@ HeapObjectData* HeapObjectData::Serialize(JSHeapBroker* broker,
 
 bool ObjectRef::equals(const ObjectRef& other) const {
   return data_ == other.data_;
-}
-
-StringRef ObjectRef::TypeOf() const {
-  AllowHandleAllocation handle_allocation;
-  AllowHandleDereference handle_dereference;
-  return StringRef(broker(),
-                   Object::TypeOf(broker()->isolate(), object<Object>()));
 }
 
 Isolate* ObjectRef::isolate() const { return broker()->isolate(); }
