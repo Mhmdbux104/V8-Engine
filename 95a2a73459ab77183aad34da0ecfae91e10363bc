@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "505a9978_d8de6f8d",
+        "filename": "src/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2018-09-13T02:45:02Z",
+      "side": 1,
+      "message": "top_backup_incumbent_scope() points to the address of a stack-allocated object, and we\u0027d like to confirm that the latest JavaScriptFrame is newer than it.  So, we must have been comparing |frame()-\u003esp()|.",
+      "revId": "95a2a73459ab77183aad34da0ecfae91e10363bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
