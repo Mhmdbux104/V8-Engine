@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "283410b2_de864863",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-09-13T10:15:28Z",
+      "side": 1,
+      "message": "Please don\u0027t introduce new distinguishing between release and debug, as trybots are tricky (they are somewhat in the middle).\n\nAlso the CL description says this marks the test as slow, but the line above skips it. How about just marking it as generally slow as suggested by comment below?\n\nIf the test should be permanently skipped in stress mode only, the line should be move to the section \"variant \u003d\u003d stress\" below (but also then, please skip in release and debug).",
+      "range": {
+        "startLine": 63,
+        "startChar": 41,
+        "endLine": 63,
+        "endChar": 56
+      },
+      "revId": "6b29f90d7758f2771aa9ebe117d731a22cdc9e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9fdd2c3_c387a095",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-09-13T10:15:28Z",
+      "side": 1,
+      "message": "You could also just move this line to the ALWAYS block to generally mark this test as slow.",
+      "range": {
+        "startLine": 664,
+        "startChar": 2,
+        "endLine": 664,
+        "endChar": 46
+      },
+      "revId": "6b29f90d7758f2771aa9ebe117d731a22cdc9e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
