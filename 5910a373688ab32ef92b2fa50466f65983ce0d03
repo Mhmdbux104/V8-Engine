@@ -16,6 +16,24 @@
       "revId": "5910a373688ab32ef92b2fa50466f65983ce0d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4189d808_0f3f57e3",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-class-fields.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-13T22:09:17Z",
+      "side": 1,
+      "message": "Aha, thanks. Updated to use session.logBreakLocations. \n\nI think it\u0027s better have this in a separate file because it\u0027s gated behind a flag and I don\u0027t want to run all the other tests with the flag.",
+      "parentUuid": "afeafd77_c04cbe5c",
+      "revId": "5910a373688ab32ef92b2fa50466f65983ce0d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
