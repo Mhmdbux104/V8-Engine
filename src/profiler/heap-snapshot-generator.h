@@ -116,7 +116,7 @@ class HeapEntry {
   };
   static const int kNoEntry;
 
-  HeapEntry() { }
+  HeapEntry() = default;
   HeapEntry(HeapSnapshot* snapshot,
             Type type,
             const char* name,
@@ -294,7 +294,7 @@ typedef void* HeapThing;
 // An interface that creates HeapEntries by HeapThings.
 class HeapEntriesAllocator {
  public:
-  virtual ~HeapEntriesAllocator() { }
+  virtual ~HeapEntriesAllocator() = default;
   virtual HeapEntry* AllocateEntry(HeapThing ptr) = 0;
 };
 
@@ -340,7 +340,7 @@ class HeapObjectsSet {
 
 class SnapshottingProgressReportingInterface {
  public:
-  virtual ~SnapshottingProgressReportingInterface() { }
+  virtual ~SnapshottingProgressReportingInterface() = default;
   virtual void ProgressStep() = 0;
   virtual bool ProgressReport(bool force) = 0;
 };
