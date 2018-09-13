@@ -16,6 +16,24 @@
       "revId": "34526a2c176b776ac6b053fd7a7cda18e769e6f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d29d17ec_75fc08e9",
+        "filename": "test/unittests/api/isolate-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2018-09-13T15:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83e8647a_8458bfe5",
+      "revId": "34526a2c176b776ac6b053fd7a7cda18e769e6f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
