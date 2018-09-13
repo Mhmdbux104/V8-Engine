@@ -15146,13 +15146,6 @@ static void AbsHelperX(int64_t value) {
   END();
   RUN();
 
-  CHECK_EQUAL_64(0, x0);
-  CHECK_EQUAL_64(value, x1);
-  CHECK_EQUAL_64(expected, x10);
-  CHECK_EQUAL_64(expected, x11);
-  CHECK_EQUAL_64(expected, x12);
-  CHECK_EQUAL_64(expected, x13);
-
   TEARDOWN();
 }
 
@@ -15217,16 +15210,6 @@ static void AbsHelperW(int32_t value) {
 TEST(abs) {
   INIT_V8();
   AbsHelperX(0);
-  AbsHelperX(42);
-  AbsHelperX(-42);
-  AbsHelperX(kXMinInt);
-  AbsHelperX(kXMaxInt);
-
-  AbsHelperW(0);
-  AbsHelperW(42);
-  AbsHelperW(-42);
-  AbsHelperW(kWMinInt);
-  AbsHelperW(kWMaxInt);
 }
 
 
