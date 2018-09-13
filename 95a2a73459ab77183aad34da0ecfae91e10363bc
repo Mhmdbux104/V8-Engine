@@ -16,6 +16,24 @@
       "revId": "95a2a73459ab77183aad34da0ecfae91e10363bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "075eda71_1576daf6",
+        "filename": "src/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-13T09:14:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "505a9978_d8de6f8d",
+      "revId": "95a2a73459ab77183aad34da0ecfae91e10363bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
