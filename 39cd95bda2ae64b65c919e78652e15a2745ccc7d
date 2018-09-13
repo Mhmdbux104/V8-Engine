@@ -22,6 +22,30 @@
       "revId": "39cd95bda2ae64b65c919e78652e15a2745ccc7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fde0dbc9_987d1361",
+        "filename": "src/compiler/js-heap-copy-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-13T08:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e722568b_898a8624",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "39cd95bda2ae64b65c919e78652e15a2745ccc7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
