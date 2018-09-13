@@ -34,7 +34,8 @@ import node_common
 TARGET_SUBDIR = os.path.join("deps", "v8")
 
 SUB_REPOSITORIES = [ ["base", "trace_event", "common"],
-                     ["third_party", "googletest", "src"] ]
+                     ["third_party", "googletest", "src"],
+                     ["third_party", "catapult"] ]
 
 DELETE_FROM_GITIGNORE = [ "/base",
                           "/third_party/googletest/src" ]
