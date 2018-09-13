@@ -16,6 +16,24 @@
       "revId": "c6796a83f9ea391ef2abe70fdd1f68a17512a8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "588395e9_b2b6cd95",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4354,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-09-13T11:03:08Z",
+      "side": 1,
+      "message": "Ack. I turned it to a verify function because it is difficult to make a readable predicate.",
+      "parentUuid": "55006b50_11915222",
+      "revId": "c6796a83f9ea391ef2abe70fdd1f68a17512a8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
