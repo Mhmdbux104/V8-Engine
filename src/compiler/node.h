@@ -430,7 +430,7 @@ class Node::InputEdges::iterator final {
 
   iterator() : use_(nullptr), input_ptr_(nullptr) {}
   iterator(const iterator& other)
-      : use_(other.use_), input_ptr_(other.input_ptr_) {}
+       = default;
 
   Edge operator*() const { return Edge(use_, input_ptr_); }
   bool operator==(const iterator& other) const {
@@ -488,7 +488,7 @@ class Node::Inputs::const_iterator final {
   typedef const value_type* pointer;
   typedef value_type& reference;
 
-  const_iterator(const const_iterator& other) : input_ptr_(other.input_ptr_) {}
+  const_iterator(const const_iterator& other)  = default;
 
   Node* operator*() const { return *input_ptr_; }
   bool operator==(const const_iterator& other) const {
@@ -537,7 +537,7 @@ Node* Node::Inputs::operator[](int index) const { return input_root_[index]; }
 class Node::UseEdges::iterator final {
  public:
   iterator(const iterator& other)
-      : current_(other.current_), next_(other.next_) {}
+       = default;
 
   Edge operator*() const { return Edge(current_, current_->input_ptr()); }
   bool operator==(const iterator& other) const {
