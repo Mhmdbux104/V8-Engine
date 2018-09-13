@@ -49,34 +49,23 @@ void* TryAllocateBackingStore(WasmMemoryTracker* memory_tracker, Heap* heap,
   DCHECK_GE(*allocation_length, size);
   DCHECK_GE(*allocation_length, kWasmPageSize);
 
-  // Let the WasmMemoryTracker know we are going to reserve a bunch of
-  // address space.
-  // Try up to three times; getting rid of dead JSArrayBuffer allocations might
-  // require two GCs.
-  // TODO(ulan): Fix this to only require one GC (crbug.com/v8/7621).
-  bool did_retry = false;
-  for (int trial = 0;; ++trial) {
-    if (memory_tracker->ReserveAddressSpace(*allocation_length)) break;
-
-    did_retry = true;
-    // After first and second GC: retry.
-    if (trial < 2) {
-      // Collect garbage and retry.
-      heap->MemoryPressureNotification(MemoryPressureLevel::kCritical, true);
-      continue;
+  if (!memory_tracker->ReserveAddressSpace(*allocation_length)) {
+    // Collect garbage and retry.
+    heap->MemoryPressureNotification(MemoryPressureLevel::kCritical, true);
+    if (!memory_tracker->ReserveAddressSpace(*allocation_length)) {
+      // We are over the address space limit. Fail.
+      //
+      // When running under the correctness fuzzer (i.e.
+      // --abort-on-stack-or-string-length-overflow is preset), we crash instead
+      // so it is not incorrectly reported as a correctness violation. See
+      // https://crbug.com/828293#c4
+      if (FLAG_abort_on_stack_or_string_length_overflow) {
+        FATAL("could not allocate wasm memory");
+      }
+      AddAllocationStatusSample(
+          heap->isolate(), AllocationStatus::kAddressSpaceLimitReachedFailure);
+      return nullptr;
     }
-    // We are over the address space limit. Fail.
-    //
-    // When running under the correctness fuzzer (i.e.
-    // --abort-on-stack-or-string-length-overflow is preset), we crash instead
-    // so it is not incorrectly reported as a correctness violation. See
-    // https://crbug.com/828293#c4
-    if (FLAG_abort_on_stack_or_string_length_overflow) {
-      FATAL("could not allocate wasm memory");
-    }
-    AddAllocationStatusSample(
-        heap->isolate(), AllocationStatus::kAddressSpaceLimitReachedFailure);
-    return nullptr;
   }
 
   // The Reserve makes the whole region inaccessible by default.
