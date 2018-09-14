@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbb7c7c3_b9249224",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2178,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-14T14:14:57Z",
+      "side": 1,
+      "message": "We could also use the WasmExceptionObject itself as identity, but that might potentially keep more stuff alive since the user may set properties on that. Is that why you prefer a separate \"tag\" object?",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5102bed7_a848bb09",
+        "filename": "test/mjsunit/wasm/exceptions-shared.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-14T14:14:57Z",
+      "side": 1,
+      "message": "You could even use assertThrowsEquals with ex_obj.",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c568e99_240ceece",
+        "filename": "test/mjsunit/wasm/exceptions-shared.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-14T14:14:57Z",
+      "side": 1,
+      "message": "again: assertThrowsEquals",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e03602d_c6d06c53",
+        "filename": "test/mjsunit/wasm/exceptions-shared.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-14T14:14:57Z",
+      "side": 1,
+      "message": "again: assertThrowsEquals",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6f2e84c_889f6030",
+        "filename": "test/mjsunit/wasm/exceptions-shared.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-14T14:14:57Z",
+      "side": 1,
+      "message": "again: assertThrowsEquals",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfbdc60a_b293719e",
+        "filename": "test/mjsunit/wasm/exceptions-shared.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-14T14:14:57Z",
+      "side": 1,
+      "message": "again: assertThrowsEquals",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
