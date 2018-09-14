@@ -33,5 +33,12 @@ void MicrotaskQueue::RunMicrotasks(Handle<MicrotaskQueue> microtask_queue) {
   UNIMPLEMENTED();
 }
 
+// static
+void MicrotaskQueue::Clear(Isolate* isolate,
+                           Handle<MicrotaskQueue> microtask_queue) {
+  microtask_queue->set_queue(ReadOnlyRoots(isolate).empty_fixed_array());
+  microtask_queue->set_pending_microtask_count(0);
+}
+
 }  // namespace internal
 }  // namespace v8
