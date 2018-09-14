@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "5601cd93_4af87204",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T08:59:44Z",
+      "side": 1,
+      "message": "sentence seems incomplete",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3039c45f_e2a01956",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -81,6 +98,91 @@
       "writtenOn": "2018-09-13T15:00:09Z",
       "side": 1,
       "message": "Nit: please pass initialK instead of 0 here for clarity.",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425b5705_95ad6557",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T08:59:44Z",
+      "side": 1,
+      "message": "flat",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5663782_545212aa",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T08:59:44Z",
+      "side": 1,
+      "message": "Nit: totalStringLength",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d38f04_3f44fa14",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T08:59:44Z",
+      "side": 1,
+      "message": "Does this also include the separator string?",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0f177e6_46338058",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T08:59:44Z",
+      "side": 1,
+      "message": "Why not store separator length on the buffer?",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81255fca_535a3b23",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T08:59:44Z",
+      "side": 1,
+      "message": "Full words please.",
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -201,6 +303,91 @@
       "writtenOn": "2018-09-13T15:00:09Z",
       "side": 1,
       "message": "Nit: buffer",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa2b9b1c_c085db55",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T08:59:44Z",
+      "side": 1,
+      "message": "space",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a9bcda4_503fcf85",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T08:59:44Z",
+      "side": 1,
+      "message": "Is there a reason to keep the real number of separators split between the iterator (which always contains nofSeps\u003d\u003d1 afaict) and here? Why not store the real separator count in the iterator and reset to 0 when writing out a string? Why not merge BufferAddSeparators into BufferAdd (except for writing out the final trailing separators)?",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2575eb4b_dae2a3b3",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T08:59:44Z",
+      "side": 1,
+      "message": "Could this condition be pulled into a second ConvertToString template argument + specialization?",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5394d5b6_c8521e90",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T08:59:44Z",
+      "side": 1,
+      "message": "Add unreachable here for clarity.",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47a3adc6_7be0dc52",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T08:59:44Z",
+      "side": 1,
+      "message": "If we were to use function pointers, could we do this bailout-while-preserving-state by just swapping out function pointers?",
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
