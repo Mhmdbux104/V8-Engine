@@ -37,6 +37,9 @@ class V8_EXPORT_PRIVATE MicrotaskQueue : public Struct {
   // Runs all enqueued microtasks.
   static void RunMicrotasks(Handle<MicrotaskQueue> microtask_queue);
 
+  // Clears all microtasks in the queue.
+  static void Clear(Isolate* isolate, Handle<MicrotaskQueue> microtask_queue);
+
   static constexpr int kMinimumQueueCapacity = 8;
 
   static const int kQueueOffset = HeapObject::kHeaderSize;
