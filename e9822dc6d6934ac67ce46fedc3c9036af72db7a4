@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4842072_5be1c118",
+        "filename": "test/unittests/libplatform/default-platform-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-14T15:48:57Z",
+      "side": 1,
+      "message": "Your right it should be.\nThe problem is that if we make this override the compiler requires also Run to be override.\nAs far as I know, gmock (in our version) cannot handle correct mocking of functions that need to be marked override.\nThis was reported from firefox to see: https://bugzilla.mozilla.org/show_bug.cgi?id\u003d1169974",
+      "parentUuid": "ad2e1c74_ac4cfe10",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "e9822dc6d6934ac67ce46fedc3c9036af72db7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5a0774c_1d268863",
         "filename": "test/unittests/libplatform/default-platform-unittest.cc",
         "patchSetId": 1
