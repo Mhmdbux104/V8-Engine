@@ -113,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "3623c933_3163aa87",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T12:11:22Z",
+      "side": 1,
+      "message": "Yes I\u0027m aware of that. IMO the problem is that LoadFixedArrayBaseElementAsTagged assumes a preceding bounds-check that is only possible for JSArrays, yet that is not reflected in comments or its signature. I\u0027d suggest the following changes:\n\n1. Change LoadFixedArrayBaseElementsAsTagged(TNode\u003cFixedArrayBase\u003e,...) to LoadJSArrayElementAsTagged(TNode\u003cJSArray\u003e,...) and use that for the single call-site in builtins-array-gen. Then we can also add a CSA_ASSERT(index \u003c jsarray.length).\n\n2. Add a new LoadElementAsTagged(TNode\u003cJSObject\u003e,...) containing similar logic, but which handles oob indices appropriately for all relevant elements kinds. For packed and holey, all indices \u003e\u003d elements.length are considered a hole (in addition to actual hole reads).\n\nWdyt?",
+      "parentUuid": "7fdc42e1_fe2580bc",
+      "revId": "6a8cf5dedc5a96fe62078994fd090347d9d742cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62622c84_b7991da9",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 1
