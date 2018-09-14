@@ -13,6 +13,12 @@
 namespace v8 {
 namespace internal {
 
+enum class AvailableAllocationSpace {
+  kAboveAllocationLimit,
+  kCloseToAllocationLimit,
+  kBelowAllocationLimit,
+};
+
 class V8_EXPORT_PRIVATE MemoryController {
  public:
   MemoryController(Heap* heap, double min_growing_factor,
@@ -35,6 +41,10 @@ class V8_EXPORT_PRIVATE MemoryController {
 
   // Computes the growing step when the limit increases.
   size_t MinimumAllocationLimitGrowingStep(Heap::HeapGrowingMode growing_mode);
+
+  AvailableAllocationSpace CheckAllocationLimit(size_t used_memory,
+                                                size_t allocation_limit,
+                                                size_t new_space_capacity);
 
  protected:
   double GrowingFactor(double gc_speed, double mutator_speed,
@@ -65,6 +75,15 @@ class V8_EXPORT_PRIVATE HeapController : public MemoryController {
 
  protected:
   const char* ControllerName() { return "HeapController"; }
+};
+
+class GlobalMemoryController : public MemoryController {
+ public:
+  explicit GlobalMemoryController(Heap* heap)
+      : MemoryController(heap, 1.1, 4.0, 1.3, 0.97) {}
+
+ protected:
+  const char* ControllerName() { return "GlobalMemoryController"; }
 };
 
 }  // namespace internal

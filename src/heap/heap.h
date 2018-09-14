@@ -174,6 +174,7 @@ class GCIdleTimeAction;
 class GCIdleTimeHandler;
 class GCIdleTimeHeapState;
 class GCTracer;
+class GlobalMemoryController;
 class HeapController;
 class HeapObjectAllocationTracker;
 class HeapObjectsFilter;
@@ -182,6 +183,7 @@ class HistogramTimer;
 class Isolate;
 class LocalEmbedderHeapTracer;
 class MemoryAllocator;
+class MemoryController;
 class MemoryReducer;
 class MinorMarkCompactCollector;
 class ObjectIterator;
@@ -239,7 +241,8 @@ enum class GarbageCollectionReason {
   kSamplingProfiler = 19,
   kSnapshotCreator = 20,
   kTesting = 21,
-  kExternalFinalize = 22
+  kExternalFinalize = 22,
+  kGlobalAllocationLimit = 23
   // If you add new items here, then update the incremental_marking_reason,
   // mark_compact_reason, and scavenge_reason counters in counters.h.
   // Also update src/tools/metrics/histograms/histograms.xml in chromium.
@@ -681,17 +684,7 @@ class Heap {
 
   int64_t external_memory_hard_limit() { return MaxOldGenerationSize() / 2; }
 
-  int64_t external_memory() { return external_memory_; }
-  void update_external_memory(int64_t delta) { external_memory_ += delta; }
-
-  void update_external_memory_concurrently_freed(intptr_t freed) {
-    external_memory_concurrently_freed_ += freed;
-  }
-
-  void account_external_memory_concurrently_freed() {
-    external_memory_ -= external_memory_concurrently_freed_;
-    external_memory_concurrently_freed_ = 0;
-  }
+  int64_t external_memory() const { return external_memory_; }
 
   size_t backing_store_bytes() const { return backing_store_bytes_; }
 
@@ -1329,9 +1322,13 @@ class Heap {
 
   int gc_count() const { return gc_count_; }
 
-  // Returns the size of objects residing in non-new spaces.
-  // Excludes external memory held by those objects.
+  // Returns the size of objects residing in non-new spaces. Excludes external
+  // memory held by those objects.
   size_t OldGenerationSizeOfObjects();
+
+  // Returns the size of objects residing in non-new spaces including external
+  // backing store memory held by those objects.
+  size_t GlobalSizeOfObjects();
 
   // ===========================================================================
   // Prologue/epilogue callback methods.========================================
@@ -1590,6 +1587,10 @@ class Heap {
 
   static const int kMaxScavengerTasks = 8;
 
+  // Amount of externally allocated bytes before checking the global memory
+  // limit.
+  static constexpr size_t kCheckGlobalMemoryBytes = size_t{1} << kPageSizeBits;
+
   Heap();
 
   static String* UpdateNewSpaceReferenceInExternalStringTableEntry(
@@ -1701,7 +1702,8 @@ class Heap {
   // Flush the number to string cache.
   void FlushNumberStringCache();
 
-  void ConfigureInitialOldGenerationSize();
+  size_t ComputeInitialLimit(MemoryController* controller, size_t curr_limit);
+  void ConfigureInitialAllocationLimits();
 
   bool HasLowYoungGenerationAllocationRate();
   bool HasLowOldGenerationAllocationRate();
@@ -1851,11 +1853,16 @@ class Heap {
   inline void DecrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                                  size_t amount);
 
+  void CheckGlobalMemoryLimit();
+
   // ===========================================================================
   // Growing strategy. =========================================================
   // ===========================================================================
 
   HeapController* heap_controller() { return heap_controller_; }
+  GlobalMemoryController* global_memory_controller() const {
+    return global_memory_controller_;
+  }
   MemoryReducer* memory_reducer() { return memory_reducer_; }
 
   // For some webpages RAIL mode does not switch from PERFORMANCE_LOAD.
@@ -2014,6 +2021,7 @@ class Heap {
   size_t max_semi_space_size_;
   size_t initial_semispace_size_;
   size_t max_old_generation_size_;
+  size_t max_global_memory_size_;
   size_t initial_max_old_generation_size_;
   size_t initial_old_generation_size_;
   bool old_generation_size_configured_;
@@ -2021,6 +2029,8 @@ class Heap {
 
   // Backing store bytes (array buffers and external strings).
   std::atomic<size_t> backing_store_bytes_;
+  // Limit to check for global memory pressure.
+  std::atomic<size_t> backing_store_bytes_limit_;
 
   // For keeping track of how much data has survived
   // scavenge since last new space expansion.
@@ -2117,6 +2127,10 @@ class Heap {
   // generation and on every allocation in large object space.
   size_t old_generation_allocation_limit_;
 
+  // Limit triggers a global GC based on JS memory and external backing store
+  // memory.
+  size_t global_memory_allocation_limit_;
+
   // Indicates that inline bump-pointer allocation has been globally disabled
   // for all spaces. This is used to disable allocations in generated code.
   bool inline_allocation_disabled_;
@@ -2169,7 +2183,8 @@ class Heap {
 
   StoreBuffer* store_buffer_;
 
-  HeapController* heap_controller_;
+  HeapController* heap_controller_ = nullptr;
+  GlobalMemoryController* global_memory_controller_ = nullptr;
 
   IncrementalMarking* incremental_marking_;
   ConcurrentMarking* concurrent_marking_;

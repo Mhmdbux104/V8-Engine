@@ -146,6 +146,9 @@ Heap::Heap()
       max_semi_space_size_(8 * (kPointerSize / 4) * MB),
       initial_semispace_size_(kMinSemiSpaceSizeInKB * KB),
       max_old_generation_size_(700ul * (kPointerSize / 4) * MB),
+      max_global_memory_size_(
+          Min(static_cast<uint64_t>(std::numeric_limits<size_t>::max()),
+              static_cast<uint64_t>(16) * GB)),
       initial_max_old_generation_size_(max_old_generation_size_),
       initial_old_generation_size_(max_old_generation_size_ /
                                    kInitalOldGenerationLimitFactor),
@@ -156,6 +159,7 @@ Heap::Heap()
       // generation can be aligned to its size.
       maximum_committed_(0),
       backing_store_bytes_(0),
+      backing_store_bytes_limit_(kCheckGlobalMemoryBytes),
       survived_since_last_expansion_(0),
       survived_last_scavenge_(0),
       always_allocate_scope_count_(0),
@@ -185,6 +189,7 @@ Heap::Heap()
       mmap_region_base_(0),
       remembered_unmapped_pages_index_(0),
       old_generation_allocation_limit_(initial_old_generation_size_),
+      global_memory_allocation_limit_(initial_old_generation_size_),
       inline_allocation_disabled_(false),
       tracer_(nullptr),
       promoted_objects_size_(0),
@@ -484,6 +489,48 @@ void Heap::PrintShortHeapStatistics() {
                external_memory_callback_() / KB);
   PrintIsolate(isolate_, "Total time spent in GC  : %.1f ms\n",
                total_gc_time_ms_);
+}
+
+void Heap::CheckGlobalMemoryLimit() {
+  backing_store_bytes_limit_.store(backing_store_bytes_.load());
+  base::CheckedIncrement(&backing_store_bytes_limit_, kCheckGlobalMemoryBytes);
+
+  // Bail out during garbage collection.
+  if (gc_state() != NOT_IN_GC) return;
+
+  const AvailableAllocationSpace available =
+      global_memory_controller_->CheckAllocationLimit(
+          GlobalSizeOfObjects(), global_memory_allocation_limit_,
+          new_space()->Capacity());
+  switch (available) {
+    case AvailableAllocationSpace::kAboveAllocationLimit:
+      if (incremental_marking()->IsStopped()) {
+        isolate()->stack_guard()->RequestGC();
+      } else {
+        // Allow going above the limit once incremental marking is started. This
+        // step here ensures progress in the case where external allocations
+        // dominate the JS heap and no tasks are available.
+        const double kStepSizeInMs =
+            Max(1.0, static_cast<double>(backing_store_bytes_ -
+                                         backing_store_bytes_limit_) /
+                         kCheckGlobalMemoryBytes);
+        incremental_marking()->AdvanceIncrementalMarking(
+            MonotonicallyIncreasingTimeInMs() + kStepSizeInMs,
+            IncrementalMarking::GC_VIA_STACK_GUARD, StepOrigin::kV8);
+      }
+      break;
+    case AvailableAllocationSpace::kCloseToAllocationLimit:
+      if (incremental_marking()->IsStopped()) {
+        StartIncrementalMarking(
+            GCFlagsForIncrementalMarking(),
+            GarbageCollectionReason::kGlobalAllocationLimit,
+            GCCallbackFlags::kGCCallbackFlagCollectAllExternalMemory);
+      }
+      break;
+    case AvailableAllocationSpace::kBelowAllocationLimit:
+      // Far away from limit. Nothing to do.
+      break;
+  }
 }
 
 void Heap::ReportStatisticsAfterGC() {
@@ -1079,6 +1126,13 @@ void Heap::HandleGCRequest() {
     incremental_marking()->reset_request_type();
     FinalizeIncrementalMarkingIncrementally(
         GarbageCollectionReason::kFinalizeMarkingViaStackGuard);
+  } else if (global_memory_controller()->CheckAllocationLimit(
+                 GlobalSizeOfObjects(), global_memory_allocation_limit_,
+                 new_space()->Capacity()) ==
+             AvailableAllocationSpace::kAboveAllocationLimit) {
+    CollectAllGarbage(current_gc_flags_,
+                      GarbageCollectionReason::kGlobalAllocationLimit,
+                      GCCallbackFlags::kGCCallbackFlagCollectAllExternalMemory);
   }
 }
 
@@ -1466,9 +1520,12 @@ void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
     if (reached_limit == IncrementalMarkingLimit::kSoftLimit) {
       incremental_marking()->incremental_marking_job()->ScheduleTask(this);
     } else if (reached_limit == IncrementalMarkingLimit::kHardLimit) {
-      StartIncrementalMarking(gc_flags,
-                              GarbageCollectionReason::kAllocationLimit,
-                              gc_callback_flags);
+      StartIncrementalMarking(
+          gc_flags,
+          OldGenerationSpaceAvailable() <= new_space_->Capacity()
+              ? GarbageCollectionReason::kAllocationLimit
+              : GarbageCollectionReason::kGlobalAllocationLimit,
+          gc_callback_flags);
     }
   }
 }
@@ -1749,7 +1806,7 @@ bool Heap::PerformGarbageCollection(
   }
 
   UpdateSurvivalStatistics(static_cast<int>(start_new_space_size));
-  ConfigureInitialOldGenerationSize();
+  ConfigureInitialAllocationLimits();
 
   if (collector != MARK_COMPACTOR) {
     // Objects that died in the new space might have been accounted
@@ -1782,31 +1839,40 @@ bool Heap::PerformGarbageCollection(
   double gc_speed = tracer()->CombinedMarkCompactSpeedInBytesPerMillisecond();
   double mutator_speed =
       tracer()->CurrentOldGenerationAllocationThroughputInBytesPerMillisecond();
+  double max_factor =
+      heap_controller()->MaxGrowingFactor(max_old_generation_size_);
   size_t old_gen_size = OldGenerationSizeOfObjects();
   if (collector == MARK_COMPACTOR) {
     // Register the amount of external allocated memory.
     external_memory_at_last_mark_compact_ = external_memory_;
     external_memory_limit_ = external_memory_ + kExternalAllocationSoftLimit;
 
-    double max_factor =
-        heap_controller()->MaxGrowingFactor(max_old_generation_size_);
-    size_t new_limit = heap_controller()->CalculateAllocationLimit(
-        old_gen_size, max_old_generation_size_, max_factor, gc_speed,
-        mutator_speed, new_space()->Capacity(), CurrentHeapGrowingMode());
-    old_generation_allocation_limit_ = new_limit;
+    old_generation_allocation_limit_ =
+        heap_controller()->CalculateAllocationLimit(
+            old_gen_size, max_old_generation_size_, max_factor, gc_speed,
+            mutator_speed, new_space()->Capacity(), CurrentHeapGrowingMode());
+    global_memory_allocation_limit_ =
+        global_memory_controller()->CalculateAllocationLimit(
+            GlobalSizeOfObjects(), max_global_memory_size_, max_factor,
+            gc_speed, mutator_speed, new_space()->Capacity(),
+            CurrentHeapGrowingMode());
 
     CheckIneffectiveMarkCompact(
         old_gen_size, tracer()->AverageMarkCompactMutatorUtilization());
   } else if (HasLowYoungGenerationAllocationRate() &&
              old_generation_size_configured_) {
-    double max_factor =
-        heap_controller()->MaxGrowingFactor(max_old_generation_size_);
-    size_t new_limit = heap_controller()->CalculateAllocationLimit(
+    const size_t new_limit = heap_controller()->CalculateAllocationLimit(
         old_gen_size, max_old_generation_size_, max_factor, gc_speed,
         mutator_speed, new_space()->Capacity(), CurrentHeapGrowingMode());
-    if (new_limit < old_generation_allocation_limit_) {
-      old_generation_allocation_limit_ = new_limit;
-    }
+    const size_t new_global_limit =
+        global_memory_controller()->CalculateAllocationLimit(
+            GlobalSizeOfObjects(), max_global_memory_size_, max_factor,
+            gc_speed, mutator_speed, new_space()->Capacity(),
+            CurrentHeapGrowingMode());
+    old_generation_allocation_limit_ =
+        Min(old_generation_allocation_limit_, new_limit);
+    global_memory_allocation_limit_ =
+        Min(global_memory_allocation_limit_, new_global_limit);
   }
 
   {
@@ -2637,14 +2703,20 @@ void Heap::UnregisterArrayBuffer(JSArrayBuffer* buffer) {
   ArrayBufferTracker::Unregister(this, buffer);
 }
 
-void Heap::ConfigureInitialOldGenerationSize() {
+size_t Heap::ComputeInitialLimit(MemoryController* controller,
+                                 size_t curr_limit) {
+  return Max(
+      controller->MinimumAllocationLimitGrowingStep(CurrentHeapGrowingMode()),
+      static_cast<size_t>(static_cast<double>(curr_limit) *
+                          (tracer()->AverageSurvivalRatio() / 100)));
+}
+
+void Heap::ConfigureInitialAllocationLimits() {
   if (!old_generation_size_configured_ && tracer()->SurvivalEventsRecorded()) {
-    old_generation_allocation_limit_ =
-        Max(heap_controller()->MinimumAllocationLimitGrowingStep(
-                CurrentHeapGrowingMode()),
-            static_cast<size_t>(
-                static_cast<double>(old_generation_allocation_limit_) *
-                (tracer()->AverageSurvivalRatio() / 100)));
+    old_generation_allocation_limit_ = ComputeInitialLimit(
+        heap_controller(), old_generation_allocation_limit_);
+    global_memory_allocation_limit_ = ComputeInitialLimit(
+        global_memory_controller(), global_memory_allocation_limit_);
   }
 }
 
@@ -3581,8 +3653,8 @@ void Heap::CollectGarbageOnMemoryPressure() {
   double end = MonotonicallyIncreasingTimeInMs();
 
   // Estimate how much memory we can free.
-  int64_t potential_garbage =
-      (CommittedMemory() - SizeOfObjects()) + external_memory_;
+  const int64_t potential_garbage = (CommittedMemory() - SizeOfObjects()) +
+                                    external_memory() + backing_store_bytes();
   // If we can potentially free large amount of memory, then start GC right
   // away instead of waiting for memory reducer.
   if (potential_garbage >= kGarbageThresholdInBytes &&
@@ -3741,6 +3813,8 @@ const char* Heap::GarbageCollectionReasonToString(
       return "testing";
     case GarbageCollectionReason::kExternalFinalize:
       return "external finalize";
+    case GarbageCollectionReason::kGlobalAllocationLimit:
+      return "global allocation limit";
     case GarbageCollectionReason::kUnknown:
       return "unknown";
   }
@@ -4426,6 +4500,13 @@ size_t Heap::OldGenerationSizeOfObjects() {
   return total + lo_space_->SizeOfObjects();
 }
 
+size_t Heap::GlobalSizeOfObjects() {
+  const size_t global_size =
+      OldGenerationSizeOfObjects() + backing_store_bytes_;
+  CHECK_GE(global_size, backing_store_bytes_);
+  return global_size;
+}
+
 uint64_t Heap::PromotedExternalMemorySize() {
   if (external_memory_ <= external_memory_at_last_mark_compact_) return 0;
   return static_cast<uint64_t>(external_memory_ -
@@ -4539,8 +4620,13 @@ Heap::IncrementalMarkingLimit Heap::IncrementalMarkingLimitReached() {
   }
 
   size_t old_generation_space_available = OldGenerationSpaceAvailable();
+  AvailableAllocationSpace global_available =
+      global_memory_controller_->CheckAllocationLimit(
+          GlobalSizeOfObjects(), global_memory_allocation_limit_,
+          new_space()->Capacity());
 
-  if (old_generation_space_available > new_space_->Capacity()) {
+  if (old_generation_space_available > new_space_->Capacity() &&
+      global_available == AvailableAllocationSpace::kBelowAllocationLimit) {
     return IncrementalMarkingLimit::kNoLimit;
   }
   if (ShouldOptimizeForMemoryUsage()) {
@@ -4706,6 +4792,7 @@ void Heap::SetUp() {
   store_buffer_ = new StoreBuffer(this);
 
   heap_controller_ = new HeapController(this);
+  global_memory_controller_ = new GlobalMemoryController(this);
 
   mark_compact_collector_ = new MarkCompactCollector(this);
   incremental_marking_ =
@@ -4948,6 +5035,11 @@ void Heap::TearDown() {
   if (heap_controller_ != nullptr) {
     delete heap_controller_;
     heap_controller_ = nullptr;
+  }
+
+  if (global_memory_controller_) {
+    delete global_memory_controller_;
+    global_memory_controller_ = nullptr;
   }
 
   if (mark_compact_collector_ != nullptr) {

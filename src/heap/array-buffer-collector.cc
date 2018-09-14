@@ -61,8 +61,6 @@ class ArrayBufferCollector::FreeingTask final : public CancelableTask {
 };
 
 void ArrayBufferCollector::FreeAllocations() {
-  // TODO(wez): Remove backing-store from external memory accounting.
-  heap_->account_external_memory_concurrently_freed();
   if (!heap_->IsTearingDown() && !heap_->ShouldReduceMemory() &&
       FLAG_concurrent_array_buffer_freeing) {
     V8::GetCurrentPlatform()->CallOnWorkerThread(

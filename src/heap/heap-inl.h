@@ -587,13 +587,15 @@ int Heap::MaxNumberToStringCacheSize() const {
 void Heap::IncrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                               size_t amount) {
   base::CheckedIncrement(&backing_store_bytes_, amount);
-  // TODO(mlippautz): Implement interrupt for global memory allocations that can
-  // trigger garbage collections.
+  if (backing_store_bytes_ > backing_store_bytes_limit_) {
+    CheckGlobalMemoryLimit();
+  }
 }
 
 void Heap::DecrementExternalBackingStoreBytes(ExternalBackingStoreType type,
                                               size_t amount) {
   base::CheckedDecrement(&backing_store_bytes_, amount);
+  base::CheckedDecrement(&backing_store_bytes_limit_, amount);
 }
 
 AlwaysAllocateScope::AlwaysAllocateScope(Isolate* isolate)
