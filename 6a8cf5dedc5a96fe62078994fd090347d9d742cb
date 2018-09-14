@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "9fbbf505_11776c6d",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-09-14T13:30:43Z",
+      "side": 1,
+      "message": "No, you always need a bounds check. For JSArray that\u0027s against JSArray::length, for JSTypedArray that\u0027s JSTypedArray::length (or optionally the length on the backing store, but that might change soon...), and for the rest you need to bounds check against the backing store length.",
+      "parentUuid": "3623c933_3163aa87",
+      "revId": "6a8cf5dedc5a96fe62078994fd090347d9d742cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62622c84_b7991da9",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 1
