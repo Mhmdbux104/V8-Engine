@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30e6ad2a_68bef5fe",
+        "filename": "src/compiler/representation-change.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-09-14T07:21:02Z",
+      "side": 1,
+      "message": "This does not seem to be used anywhere, perhaps delete?",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "ea96eb79ad48e3a65cbdc089132b4aa223dc2f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
