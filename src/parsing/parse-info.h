@@ -43,7 +43,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
   ParseInfo(Isolate* isolate, Handle<Script> script);
   ParseInfo(Isolate* isolate, Handle<SharedFunctionInfo> shared);
 
-  ~ParseInfo();
+  ~ParseInfo() = default;
 
   Handle<Script> CreateScript(Isolate* isolate, Handle<String> source,
                               ScriptOriginOptions origin_options,
