@@ -22,6 +22,30 @@
       "revId": "836773c0e33e79417a7b28f84015ce84cc578ab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac7b04c8_2d62c882",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-14T13:24:16Z",
+      "side": 0,
+      "message": "It doesn\u0027t have it so can\u0027t remove it :)",
+      "parentUuid": "f08ad259_013e274a",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 43
+      },
+      "revId": "836773c0e33e79417a7b28f84015ce84cc578ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
