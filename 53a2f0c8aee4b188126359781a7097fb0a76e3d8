@@ -22,6 +22,30 @@
       "revId": "53a2f0c8aee4b188126359781a7097fb0a76e3d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f398858_8b1b32a3",
+        "filename": "test/unittests/base/macros-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-14T13:12:44Z",
+      "side": 1,
+      "message": "No, some test actually want non trivial members. I\u0027m not sure what they test but if refactored they fail but the names of the structs at least give a hint that this is wished.",
+      "parentUuid": "1f4d2197_f62b2dbe",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "53a2f0c8aee4b188126359781a7097fb0a76e3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
