@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14de165b_3b9adf36",
+        "filename": "src/snapshot/builtin-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T11:50:57Z",
+      "side": 0,
+      "message": "This should remain as-is, handler tables are for exception handling.",
+      "revId": "ec532ac28080eb728ae07e2be49616faa27808eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b65beb_b6d4597f",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T11:50:57Z",
+      "side": 0,
+      "message": "Could we keep this? There still shouldn\u0027t be a reference to handlers anywhere else in the heap AFAIK.",
+      "revId": "ec532ac28080eb728ae07e2be49616faa27808eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20f3d038_2862a643",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T11:50:57Z",
+      "side": 0,
+      "message": "Same here.",
+      "revId": "ec532ac28080eb728ae07e2be49616faa27808eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

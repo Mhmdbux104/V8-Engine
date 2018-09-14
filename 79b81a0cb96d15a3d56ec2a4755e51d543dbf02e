@@ -2,6 +2,91 @@
   "comments": [
     {
       "key": {
+        "uuid": "da2b04fa_a0ae4bb3",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T11:50:57Z",
+      "side": 1,
+      "message": "Nit: pseudo",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b2dce76_ef8114af",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T11:50:57Z",
+      "side": 1,
+      "message": "This could be static as well if you check against code-\u003ebuiltin_index() instead of pointer identity.",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c0c3d4_fdb9908b",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T11:50:57Z",
+      "side": 1,
+      "message": "Nit: Why not a trailing newline on the previous line",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "550f69ed_b3812bdd",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T11:50:57Z",
+      "side": 1,
+      "message": "Also possible: single_count \u003d\u003d Bytecodes::kBytecodeCount",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf31e837_1dca2de5",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T11:50:57Z",
+      "side": 1,
+      "message": "We already have this in the Bytecodes class, should we deduplicate? Should this be in the interpreter namespace?\n\nAlso isn\u0027t this really the number of bytecode *handlers*? For completeness, should we also define kNumberOfExtraWideBytecodeHandlers?",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9650fc92_0023780a",
         "filename": "src/builtins/setup-builtins-internal.cc",
         "patchSetId": 10
@@ -88,6 +173,24 @@
     },
     {
       "key": {
+        "uuid": "9b4d2688_0fca207a",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T11:50:57Z",
+      "side": 1,
+      "message": "+1 we could return Builtins::k#Stitched#HandlerName using the macro list. And to save code size (of the generated switch-case) non-wide handlers could just be kFirstHandlerIndex + bytecode. Would it make sense to move this into the Builtins class?",
+      "parentUuid": "184f8b44_5b8c76e2",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ba956aa_84df9849",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 10
@@ -128,6 +231,40 @@
         "endLine": 3036,
         "endChar": 5
       },
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c5123cf_b269a6d5",
+        "filename": "src/snapshot/builtin-deserializer-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T11:50:57Z",
+      "side": 1,
+      "message": "This suggests a minor refactoring: \n\n Builtins::IsLazyDeserializerId(int) {...}\n Builtins::IsLazyDeserializer(Code* code) {\n  return IsLazyDeserializerId(code-\u003ebuiltin_index());\n }",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c631b04c_b1de64fc",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T11:50:57Z",
+      "side": 1,
+      "message": "It\u0027s probably good to handle this in some consistent way now. GetAndMaybeDeserializeBytecodeHandler has the assumption that the dispatch table always matches the builtins table contents. We could either update it here or iterate only until reaching the first handler index (and ensuring that nothing comes after handlers in the builtins table).",
       "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
