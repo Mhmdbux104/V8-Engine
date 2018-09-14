@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "262311af_dddade23",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-09-14T07:33:32Z",
+      "side": 1,
+      "message": "How much do we regress if you put Any here? (As you pointed out, this would be safer if we ever go to indexes that are outside Unsigned32.)",
+      "range": {
+        "startLine": 162,
+        "startChar": 55,
+        "endLine": 162,
+        "endChar": 73
+      },
+      "revId": "3fae386fec18c78cc1c5b74d75de9134839116b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
