@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4282263a_1a54393f",
+        "filename": "src/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3970,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-14T19:03:06Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this be a good time to move RunMicrotasks into the MicrotaskQueue implementation? That\u0027d let you avoid adding Clear() to its public API.",
+      "revId": "a2f3bbe6a47d580a41375face7935065b3e890e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
