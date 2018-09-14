@@ -1389,10 +1389,9 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
                                     : data_page_allocator_;
   }
 
-  V8_INLINE bool code_range_valid() const;
-  V8_INLINE Address code_range_start() const;
-  V8_INLINE size_t code_range_size() const;
-  V8_INLINE bool code_range_contains(Address address) const;
+  // A region of memory that may contain executable code including reserved
+  // OS page with read-write access in the beginning.
+  const base::AddressRegion& code_range() const { return code_range_; }
 
   Unmapper* unmapper() { return &unmapper_; }
 
@@ -1469,12 +1468,14 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
   // can be used for call and jump instructions).
   v8::PageAllocator* code_page_allocator_;
 
+  // A part of the |heap_reservation_| that may contain executable code
+  // including reserved page with read-write access in the beginning.
+  base::AddressRegion code_range_;
+
   // This unique pointer owns the instance of bounded code allocator
-  // that controls executable pages allocation.
+  // that controls executable pages allocation. It does not control the
+  // optionally existing page in the beginning of the |code_region_|.
   std::unique_ptr<base::BoundedPageAllocator> code_page_allocator_instance_;
-  // TODO(ishell): introduce base::AddressRange.
-  Address code_range_start_;
-  size_t code_range_size_;
 
   // Maximum space size in bytes.
   size_t capacity_;
