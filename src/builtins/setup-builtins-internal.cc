@@ -247,11 +247,11 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
   }
 }
 
-#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
 namespace {
 Code* GenerateBytecodeHandler(Isolate* isolate, int builtin_index,
-                              const char* name, interpreter::Bytecode bytecode,
-                              interpreter::OperandScale operand_scale) {
+                              const char* name,
+                              interpreter::OperandScale operand_scale,
+                              interpreter::Bytecode bytecode) {
   DCHECK(interpreter::Bytecodes::BytecodeHasHandler(bytecode, operand_scale));
 
   Handle<Code> code = interpreter::GenerateBytecodeHandler(
@@ -262,8 +262,21 @@ Code* GenerateBytecodeHandler(Isolate* isolate, int builtin_index,
 
   return *code;
 }
+
+// With no bytecode specified, this generates the lazy bytecode deserializer for
+// the given |operand_scale|.
+Code* GenerateBytecodeHandler(Isolate* isolate, int builtin_index,
+                              const char* name,
+                              interpreter::OperandScale operand_scale) {
+  Handle<Code> code = interpreter::GenerateDeserializeLazyHandler(
+      isolate, operand_scale, builtin_index,
+      BuiltinAssemblerOptions(isolate, builtin_index));
+
+  PostBuildProfileAndTracing(isolate, *code, name);
+
+  return *code;
+}
 }  // namespace
-#endif
 
 // static
 void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
@@ -307,14 +320,13 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
       CallDescriptors::InterfaceDescriptor, #Name, 1);     \
   AddBuiltin(builtins, index++, code);
 
-#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
-#define BUILD_BCH(Code, Bytecode, OperandScale)                         \
+// BUILD_BCH uses VA_ARGS to pass it arguments to GenerateBytecodeHandler, so
+// that the compiler will choose a different function for normal bytecode
+// handlers vs lazy bytecode deserializers.
+#define BUILD_BCH(Name, ...)                                            \
   code = GenerateBytecodeHandler(isolate, index, Builtins::name(index), \
-                                 Bytecode, OperandScale);               \
+                                 __VA_ARGS__);                          \
   AddBuiltin(builtins, index++, code);
-#else
-#define BUILD_BCH(Code, ...) UNREACHABLE();
-#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 
 #define BUILD_ASM(Name)                                                     \
   code = BuildWithMacroAssembler(isolate, index, Builtins::Generate_##Name, \

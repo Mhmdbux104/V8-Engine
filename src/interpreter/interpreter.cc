@@ -7,6 +7,7 @@
 #include <fstream>
 #include <memory>
 
+#include "builtins-generated/bytecodes-builtins-list.h"
 #include "src/ast/prettyprinter.h"
 #include "src/bootstrapper.h"
 #include "src/compiler.h"
@@ -59,32 +60,27 @@ Interpreter::Interpreter(Isolate* isolate) : isolate_(isolate) {
   }
 }
 
+#ifndef V8_EMBEDDED_BYTECODE_HANDLERS
+namespace {
+int BuiltinIndexFromBytecode(Bytecode bytecode, OperandScale operand_scale) {
+  int dispatch_index = static_cast<int>(operand_scale) * kNumberOfBytecodes +
+                       static_cast<int>(bytecode);
+  switch (dispatch_index) {
+#define BYTECODE_CASE(Name, OperandScale, Bytecode)          \
+  case static_cast<int>(OperandScale) * kNumberOfBytecodes + \
+      static_cast<int>(Bytecode):                            \
+    return Builtins::k##Name;
+    BUILTIN_LIST_BYTECODE_HANDLERS(BYTECODE_CASE)
+#undef BYTECODE_CASE
+    default:
+      UNREACHABLE();
+  }
+}
+}  // namespace
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
+
 Code* Interpreter::GetAndMaybeDeserializeBytecodeHandler(
     Bytecode bytecode, OperandScale operand_scale) {
-#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
-  return GetBytecodeHandler(bytecode, operand_scale);
-#else
-  Code* code = GetBytecodeHandler(bytecode, operand_scale);
-
-  // Already deserialized? Then just return the handler.
-  if (!isolate_->heap()->IsDeserializeLazyHandler(code)) return code;
-
-  DCHECK(FLAG_lazy_handler_deserialization);
-  DCHECK(Bytecodes::BytecodeHasHandler(bytecode, operand_scale));
-  code = Snapshot::DeserializeHandler(isolate_, bytecode, operand_scale);
-
-  DCHECK(code->IsCode());
-  DCHECK_EQ(code->kind(), Code::BYTECODE_HANDLER);
-  DCHECK(!isolate_->heap()->IsDeserializeLazyHandler(code));
-
-  SetBytecodeHandler(bytecode, operand_scale, code);
-
-  return code;
-#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
-}
-
-Code* Interpreter::GetBytecodeHandler(Bytecode bytecode,
-                                      OperandScale operand_scale) {
 #ifdef V8_EMBEDDED_BYTECODE_HANDLERS
   size_t index = GetDispatchTableIndex(bytecode, operand_scale);
   Address pc = dispatch_table_[index];
@@ -92,12 +88,26 @@ Code* Interpreter::GetBytecodeHandler(Bytecode bytecode,
   DCHECK(builtin->IsCode());
   return builtin;
 #else
-  DCHECK(IsDispatchTableInitialized());
+  int builtin_index = BuiltinIndexFromBytecode(bytecode, operand_scale);
+  Builtins* builtins = isolate_->builtins();
+  Code* code = builtins->builtin(builtin_index);
+
+  // Already deserialized? Then just return the handler.
+  if (!builtins->IsLazyDeserializer(code)) return code;
+
+  DCHECK(FLAG_lazy_handler_deserialization);
   DCHECK(Bytecodes::BytecodeHasHandler(bytecode, operand_scale));
-  size_t index = GetDispatchTableIndex(bytecode, operand_scale);
-  Address code_entry = dispatch_table_[index];
-  return Code::GetCodeFromTargetAddress(code_entry);
-#endif
+  code = Snapshot::DeserializeBuiltin(
+      isolate_, BuiltinIndexFromBytecode(bytecode, operand_scale));
+
+  DCHECK(code->IsCode());
+  DCHECK_EQ(code->kind(), Code::BYTECODE_HANDLER);
+  DCHECK(!builtins->IsLazyDeserializer(code));
+
+  SetBytecodeHandler(bytecode, operand_scale, code);
+
+  return code;
+#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 }
 
 void Interpreter::SetBytecodeHandler(Bytecode bytecode,
@@ -252,11 +262,11 @@ void Interpreter::ForEachBytecode(
 }
 
 void Interpreter::InitializeDispatchTable() {
-#ifdef V8_EMBEDDED_BYTECODE_HANDLERS
   Builtins* builtins = isolate_->builtins();
   Code* illegal = builtins->builtin(Builtins::kIllegalHandler);
   int builtin_id = Builtins::kFirstBytecodeHandler;
-  ForEachBytecode([&](Bytecode bytecode, OperandScale operand_scale) {
+  ForEachBytecode([=, &builtin_id](Bytecode bytecode,
+                                   OperandScale operand_scale) {
     Code* handler = illegal;
     if (Bytecodes::BytecodeHasHandler(bytecode, operand_scale)) {
 #ifdef DEBUG
@@ -270,7 +280,6 @@ void Interpreter::InitializeDispatchTable() {
     SetBytecodeHandler(bytecode, operand_scale, handler);
   });
   DCHECK(builtin_id == Builtins::builtin_count);
-#endif  // V8_EMBEDDED_BYTECODE_HANDLERS
 }
 
 bool Interpreter::IsDispatchTableInitialized() const {
