@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "401804b6_dd374f75",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-class-fields-expected.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-09-14T15:43:07Z",
+      "side": 1,
+      "message": "Hm, how does it work? please move license to the top of file.",
+      "revId": "c3e5c7070ac6d0f224e57b9018391b3e2a335fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08e36f6e_13bd0013",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-class-fields-expected.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-09-14T15:43:07Z",
+      "side": 1,
+      "message": "Why this position is return position? Will be return value in scopes available here?",
+      "range": {
+        "startLine": 6,
+        "startChar": 9,
+        "endLine": 6,
+        "endChar": 10
+      },
+      "revId": "c3e5c7070ac6d0f224e57b9018391b3e2a335fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "547b1e59_11953b52",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-class-fields-expected.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-09-14T15:43:07Z",
+      "side": 1,
+      "message": "looks like off by 1 but most likely existing issue.",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "c3e5c7070ac6d0f224e57b9018391b3e2a335fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b14ccf1_84b8dc45",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-class-fields.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-09-14T15:43:07Z",
+      "side": 1,
+      "message": "(async function test() {\n  session.setupScriptMap();\n  await Protocol.Debugger.enable();\n  const source \u003d utils.read(\n    \u0027test/inspector/debugger/resources/break-locations-class-fields.js\u0027\n  );\n  contextGroup.addScript(source);\n  const {params:{scriptId}} \u003d await Protocol.Debugger.onceScriptParsed();\n  const {result:{locations}} \u003d await Protocol.Debugger.getPossibleBreakpoints({\n    start: {lineNumber: 0, columnNumber: 0, scriptId }\n  });\n  session.logBreakLocations(locations);\n  InspectorTest.completeTest();\n});\n\nWe prefer to write new tests using async/await instead of promises :)",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "c3e5c7070ac6d0f224e57b9018391b3e2a335fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
