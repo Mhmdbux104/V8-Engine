@@ -70,6 +70,30 @@
       "revId": "53a2f0c8aee4b188126359781a7097fb0a76e3d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a85b274_3f05358e",
+        "filename": "test/unittests/base/macros-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-14T13:16:27Z",
+      "side": 1,
+      "message": "Oh, good catch forgot to remove it.",
+      "parentUuid": "14babf15_d708723b",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "53a2f0c8aee4b188126359781a7097fb0a76e3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
