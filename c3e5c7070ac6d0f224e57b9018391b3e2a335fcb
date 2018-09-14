@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "6218cad3_0698dae7",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-class-fields-expected.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-09-14T17:50:26Z",
+      "side": 1,
+      "message": "You may try to generate bytecode for given code using generate-bytecode-expectations tool and take a look from where this statement position came from, debugger returns them as is.",
+      "parentUuid": "c2772df6_4bd1fe8c",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "c3e5c7070ac6d0f224e57b9018391b3e2a335fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b14ccf1_84b8dc45",
         "filename": "test/inspector/debugger/get-possible-breakpoints-class-fields.js",
         "patchSetId": 9
