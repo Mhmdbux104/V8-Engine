@@ -95,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "7fdc42e1_fe2580bc",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-09-14T07:37:04Z",
+      "side": 1,
+      "message": "You need to handle both JSArray and other objects here. For JSArrays comparing to the backing store length will read out-of-bounds below and result in holes (probably even get it wrong for double packed).",
+      "parentUuid": "e5097589_d5848441",
+      "revId": "6a8cf5dedc5a96fe62078994fd090347d9d742cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62622c84_b7991da9",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 1
