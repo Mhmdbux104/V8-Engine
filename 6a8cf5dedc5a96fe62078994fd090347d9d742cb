@@ -77,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "e5097589_d5848441",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T07:33:19Z",
+      "side": 1,
+      "message": "What about non-JSArrays? I don\u0027t think we can expect callers to follow an undocumented bounds-checking scheme that depends on both elements kinds and instance type.\n\nFor this CL, I\u0027d be okay with local changes that only bounds-check for non-dictionary elements kinds.",
+      "parentUuid": "6a70c6d1_8743275e",
+      "revId": "6a8cf5dedc5a96fe62078994fd090347d9d742cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62622c84_b7991da9",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 1
