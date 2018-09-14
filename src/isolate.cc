@@ -3027,8 +3027,14 @@ bool Isolate::Init(StartupDeserializer* des) {
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();
     interpreter_->InitializeDispatchTable();
-    setup_delegate_->SetupInterpreter(interpreter_);
-
+#if defined(V8_USE_SNAPSHOT) && !defined(V8_USE_SNAPSHOT_WITH_UNWINDING_INFO)
+    if (!serializer_enabled() && FLAG_perf_prof_unwinding_info) {
+      StdoutStream{}
+          << "Warning: The --perf-prof-unwinding-info flag can be passed at "
+             "mksnapshot time to get better results."
+          << std::endl;
+    }
+#endif
     heap_.NotifyDeserializationComplete();
   }
   delete setup_delegate_;
