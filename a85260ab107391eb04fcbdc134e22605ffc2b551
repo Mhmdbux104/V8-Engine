@@ -16,6 +16,24 @@
       "revId": "a85260ab107391eb04fcbdc134e22605ffc2b551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae2bd86_728e5b4b",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-09-14T07:39:09Z",
+      "side": 0,
+      "message": "Yes, I explicitly covered all of them with cctests.",
+      "parentUuid": "c934b161_43768d58",
+      "revId": "a85260ab107391eb04fcbdc134e22605ffc2b551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

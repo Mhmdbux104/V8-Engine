@@ -22,6 +22,30 @@
       "revId": "3fae386fec18c78cc1c5b74d75de9134839116b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d902b64_ca0ba921",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-09-14T07:39:09Z",
+      "side": 1,
+      "message": "I haven\u0027t measured yet. As per yesterday\u0027s discussion I\u0027d like to do this change separately to keep the risk low for this CL.",
+      "parentUuid": "262311af_dddade23",
+      "range": {
+        "startLine": 162,
+        "startChar": 55,
+        "endLine": 162,
+        "endChar": 73
+      },
+      "revId": "3fae386fec18c78cc1c5b74d75de9134839116b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
