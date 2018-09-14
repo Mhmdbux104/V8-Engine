@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d7aad96_ec1a8c40",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3255,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-09-14T20:04:39Z",
+      "side": 1,
+      "message": "I remember I fixed similar error in some different part, maybe it is time to replace this flag with trivial enum.",
+      "revId": "2cdf48b96c1f9e402fb8470b8baa931f43add972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
