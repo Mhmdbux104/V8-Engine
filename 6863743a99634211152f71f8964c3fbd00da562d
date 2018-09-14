@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "d8d7b199_cac6329a",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-14T09:27:28Z",
+      "side": 1,
+      "message": "Here\u0027s a test case to repro the missing frame:\n\n const o \u003d {};\n Object.defineProperty(o, Symbol.toStringTag, {\n   get() { throw new Error(\u0027pwong\u0027); }\n });\n console.log(Object.prototype.toString.call(o));\n\nWith the tail-call, the stack trace is\n\n Error: pwong\n     at Object.get (tmp.js:3:17)\n     at tmp.js:5:39\n\nWith Return(CallBuiltin()) it\u0027s\n\n Error: pwong\n     at Object.get (tmp.js:3:17)\n     at Object.toString (\u003canonymous\u003e)\n     at tmp.js:5:39",
+      "parentUuid": "eba75e18_c860d4a8",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75311b91_a780b192",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 19
