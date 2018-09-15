@@ -26,11 +26,6 @@
 // TODO(gsathya): determine if %RegExpInternalReplace can be removed?
 // TODO(gsathya): determine if %StringLastIndexOf can be removed?
 
-// TODO(gsathya): determine if HAS_OWN_PROPERTY can be removed?
-// TODO(gsathya): determine if IS_NULL can be removed?
-// TODO(gsathya): determine if TO_BOOLEAN can be removed?
-// TODO(gsathya): determine if TO_STRING can be removed?
-
 %CheckIsBootstrapping();
 
 // -------------------------------------------------------------------
