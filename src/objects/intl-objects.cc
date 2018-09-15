@@ -1540,46 +1540,10 @@ Maybe<Intl::ResolvedLocale*> Intl::ResolveLocale(
   CHECK(U_SUCCESS(status));
 
   // (5) Iterate over the extensions using icu::Locale::createKeywords
-  std::unique_ptr<icu::StringEnumeration> keywords(
-      icu_locale.createKeywords(status));
-  if (U_SUCCESS(status) && keywords) {
-    char value[ULOC_FULLNAME_CAPACITY];
+  // (6) Store the value for the extension if the extension is present in
+  // the relevant_extension_keys
+  r->extensions = LookupUnicodeExtensions(icu_locale, relevant_extension_keys);
 
-    int32_t length;
-    status = U_ZERO_ERROR;
-    for (const char* keyword = keywords->next(&length, status);
-         keyword != nullptr; keyword = keywords->next(&length, status)) {
-      // Ignore failures in ICU and skip to the next keyword.
-      //
-      // This is fine.™
-      if (U_FAILURE(status)) {
-        status = U_ZERO_ERROR;
-        continue;
-      }
-
-      icu_locale.getKeywordValue(keyword, value, ULOC_FULLNAME_CAPACITY,
-                                 status);
-
-      // Ignore failures in ICU and skip to the next keyword.
-      //
-      // This is fine.™
-      if (U_FAILURE(status)) {
-        status = U_ZERO_ERROR;
-        continue;
-      }
-
-      const char* bcp47_key = uloc_toUnicodeLocaleKey(keyword);
-
-      // (6) Store the value for the extension if the extension is present in
-      // the relevant_extension_keys
-      if (bcp47_key && (relevant_extension_keys.find(bcp47_key) !=
-                        relevant_extension_keys.end())) {
-        std::string bcp47_value = uloc_toUnicodeLocaleType(bcp47_key, value);
-        r->extensions.insert(
-            std::pair<std::string, std::string>(bcp47_key, bcp47_value));
-      }
-    }
-  }
   // (7) Return the std::map of extension value pairs and the locale.
   // The concatenated version is also returned since this is what the callers
   // (currently) expect.
