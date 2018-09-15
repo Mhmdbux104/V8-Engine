@@ -17,7 +17,6 @@
 // TODO(gsathya): determine if kWrongServiceType can be removed?
 // TODO(gsathya): determine if kWrongValueType can be removed?
 
-// TODO(gsathya): determine if %AvailableLocalesOf can be removed?
 // TODO(gsathya): determine if %GetDefaultICULocale can be removed?
 // TODO(gsathya): determine if %make_error can be removed?
 // TODO(gsathya): determine if %make_range_error can be removed?
