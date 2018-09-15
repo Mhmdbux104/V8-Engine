@@ -12,25 +12,6 @@
 
 "use strict";
 
-// TODO(gsathya): determine if kDefaultOptionsMissing can be removed?
-// TODO(gsathya): determine if kValueOutOfRange can be removed?
-// TODO(gsathya): determine if kWrongServiceType can be removed?
-// TODO(gsathya): determine if kWrongValueType can be removed?
-
-// TODO(gsathya): determine if %AvailableLocalesOf can be removed?
-// TODO(gsathya): determine if %GetDefaultICULocale can be removed?
-// TODO(gsathya): determine if %make_error can be removed?
-// TODO(gsathya): determine if %make_range_error can be removed?
-// TODO(gsathya): determine if %object_define_property can be removed?
-// TODO(gsathya): determine if %regexp_internal_match can be removed?
-// TODO(gsathya): determine if %RegExpInternalReplace can be removed?
-// TODO(gsathya): determine if %StringLastIndexOf can be removed?
-
-// TODO(gsathya): determine if HAS_OWN_PROPERTY can be removed?
-// TODO(gsathya): determine if IS_NULL can be removed?
-// TODO(gsathya): determine if TO_BOOLEAN can be removed?
-// TODO(gsathya): determine if TO_STRING can be removed?
-
 %CheckIsBootstrapping();
 
 // -------------------------------------------------------------------
