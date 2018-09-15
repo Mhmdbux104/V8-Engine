@@ -12,7 +12,6 @@
 
 "use strict";
 
-// TODO(gsathya): determine if kDefaultOptionsMissing can be removed?
 // TODO(gsathya): determine if kValueOutOfRange can be removed?
 // TODO(gsathya): determine if kWrongServiceType can be removed?
 // TODO(gsathya): determine if kWrongValueType can be removed?
