@@ -26,11 +26,13 @@ namespace internal {
 // TFH: Handlers in Turbofan, with CodeStub linkage.
 //      Args: name, interface descriptor
 // BCH: Bytecode Handlers, with bytecode dispatch linkage.
-//      Args: name, Bytecode, OperandScale
+//      Args: name, OperandScale, Bytecode
+//      (if Bytecode is not specified then it denotes the DeserializeHandler
+//      pseudo-bytecode).
 // ASM: Builtin in platform-dependent assembly.
 //      Args: name
 
-#define BUILTIN_LIST_BASE(CPP, API, TFJ, TFC, TFS, TFH, ASM)                   \
+#define BUILTIN_LIST_BASE(CPP, API, TFJ, TFC, TFS, TFH, BCH, ASM)              \
   /* GC write barrirer */                                                      \
   TFC(RecordWrite, RecordWrite, 1)                                             \
                                                                                \
@@ -129,6 +131,10 @@ namespace internal {
   TFC(CompileLazy, JSTrampoline, 1)                                            \
   TFC(CompileLazyDeoptimizedCode, JSTrampoline, 1)                             \
   TFC(DeserializeLazy, JSTrampoline, 1)                                        \
+  /* The three lazy bytecode handlers do not declare a bytecode. */            \
+  BCH(DeserializeLazyHandler, interpreter::OperandScale::kSingle)              \
+  BCH(DeserializeLazyWideHandler, interpreter::OperandScale::kDouble)          \
+  BCH(DeserializeLazyExtraWideHandler, interpreter::OperandScale::kQuadruple)  \
   ASM(InstantiateAsmJs)                                                        \
   ASM(NotifyDeoptimized)                                                       \
                                                                                \
@@ -1455,7 +1461,7 @@ namespace internal {
 #endif  // V8_INTL_SUPPORT
 
 #define BUILTIN_LIST(CPP, API, TFJ, TFC, TFS, TFH, BCH, ASM) \
-  BUILTIN_LIST_BASE(CPP, API, TFJ, TFC, TFS, TFH, ASM)       \
+  BUILTIN_LIST_BASE(CPP, API, TFJ, TFC, TFS, TFH, BCH, ASM)  \
   BUILTIN_LIST_FROM_DSL(CPP, API, TFJ, TFC, TFS, TFH, ASM)   \
   BUILTIN_LIST_INTL(CPP, TFJ, TFS)                           \
   BUILTIN_LIST_BYTECODE_HANDLERS(BCH)
