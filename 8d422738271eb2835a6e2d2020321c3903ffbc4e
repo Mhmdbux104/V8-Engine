@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b237c53c_e7b10d5d",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-09-17T12:07:08Z",
+      "side": 1,
+      "message": "\"RegExp Unicode sequence properties\"",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7bfe312_375ecec1",
+        "filename": "src/regexp/property-sequences.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-09-17T12:07:08Z",
+      "side": 1,
+      "message": "Nit (in my own code :P): this should\u0027ve been `const`.",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b6c9ed_f1e64079",
+        "filename": "src/regexp/property-sequences.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-09-17T12:07:08Z",
+      "side": 1,
+      "message": "Looks like we\u0027re not using `size` anymore. Let\u0027s drop this line.",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ce862d7_1e0f3831",
+        "filename": "src/regexp/property-sequences.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-09-17T12:07:08Z",
+      "side": 1,
+      "message": "...and this one too.",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
