@@ -16,6 +16,24 @@
       "revId": "82400e4303d03aaa6c1756b7e6145665c56beca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5485531f_78018af5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5015,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-09-17T13:01:36Z",
+      "side": 1,
+      "message": "I was planning to put this onto PropertyAccessBuilder once I have a way to avoid the deoptimization loop in the array buffer view accessors below. It\u0027s on the TODO list. :-)",
+      "parentUuid": "d8fa7b9d_50e7b9d4",
+      "revId": "82400e4303d03aaa6c1756b7e6145665c56beca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
