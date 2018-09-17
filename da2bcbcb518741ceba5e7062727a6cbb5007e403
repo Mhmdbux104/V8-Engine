@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5a87eeb8_c64f22b2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2178,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-17T08:19:25Z",
+      "side": 1,
+      "message": "Yes, my reasoning here was along the following lines. The WasmExceptionObject contains a serialized signature, which we only need for exported exceptions. If we allocate such an object for every exception (not just the exported ones), then we incur this small overhead for every declared exception in the module. Also the user-mutable nature you pointed out makes the exported objects somewhat unpredictable, agreed.\n\nThat being said, I was also toying with the idea to just allocate a WasmExceptionObject for all exceptions and use that throughout the system for simplicity. Let me know what you think, I am still torn. :)",
+      "parentUuid": "fbb7c7c3_b9249224",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5102bed7_a848bb09",
         "filename": "test/mjsunit/wasm/exceptions-shared.js",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda475ca_b38561a8",
+        "filename": "test/mjsunit/wasm/exceptions-shared.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-17T08:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5102bed7_a848bb09",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ceef4756_bc2248f0",
+        "filename": "test/mjsunit/wasm/exceptions-shared.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-17T08:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c568e99_240ceece",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e03602d_c6d06c53",
         "filename": "test/mjsunit/wasm/exceptions-shared.js",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63888102_cf9ff54d",
+        "filename": "test/mjsunit/wasm/exceptions-shared.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-17T08:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e03602d_c6d06c53",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "0b3ae63f_7b21eecc",
+        "filename": "test/mjsunit/wasm/exceptions-shared.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-17T08:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f2e84c_889f6030",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfbdc60a_b293719e",
         "filename": "test/mjsunit/wasm/exceptions-shared.js",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be3e622_4304f8d6",
+        "filename": "test/mjsunit/wasm/exceptions-shared.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-17T08:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfbdc60a_b293719e",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
