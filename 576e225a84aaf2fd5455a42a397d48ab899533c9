@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdcd15a8_52c9e36f",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-17T20:44:58Z",
+      "side": 1,
+      "message": "This check incorrectly fails for non-Array objects with dictionary elements, because a dictionary\u0027s backing store can be much smaller than the indexes it contains.\n\nAccessorAssembler::GenericElementLoad has all the logic required for a given receiver (it doesn\u0027t handle the prototype chain). I would recommend to use that implementation as source of truth -- and medium-term, unify the implementations.",
+      "range": {
+        "startLine": 1273,
+        "startChar": 8,
+        "endLine": 1273,
+        "endChar": 62
+      },
+      "revId": "576e225a84aaf2fd5455a42a397d48ab899533c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
