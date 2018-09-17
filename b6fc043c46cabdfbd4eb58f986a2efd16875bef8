@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "8de5ab6a_06b161f4",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-17T23:17:06Z",
+      "side": 1,
+      "message": "This is done as part of the JSDateTimeFormat::ResolvedOptions.\n\nI\u0027d actually remove it from JSDateTimeFormat::ResolvedOptions and leave this here. Then you can change JSDateTimeFormat::ResolvedOptions to return a Handle\u003cJSObject\u003e (instead of a MaybeHandle\u003c\u003e) as it can no longer throw, which is consistent with the ResolvedOptions methods of all the other intl objects.",
+      "revId": "b6fc043c46cabdfbd4eb58f986a2efd16875bef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "466478ff_74d1d5c0",
         "filename": "test/intl/date-format/resolved-options-unwrap.js",
         "patchSetId": 13
