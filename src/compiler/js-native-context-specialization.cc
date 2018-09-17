@@ -668,7 +668,7 @@ Reduction JSNativeContextSpecialization::ReduceGlobalAccess(
                 Handle<HeapObject>::cast(property_cell_value)->map(),
                 isolate());
             property_cell_value_type =
-                Type::For(js_heap_broker(), property_cell_value_map);
+                Type::For(MapRef(js_heap_broker(), property_cell_value_map));
             representation = MachineRepresentation::kTaggedPointer;
 
             // We can only use the property cell value map for map check
@@ -780,8 +780,8 @@ Reduction JSNativeContextSpecialization::ReduceJSLoadGlobal(Node* node) {
       native_context().script_context_table().lookup(name);
   if (result) {
     ObjectRef contents = result->context.get(result->index);
-    OddballType oddball_type = contents.oddball_type();
-    if (oddball_type == OddballType::kHole) {
+    if (contents.IsSmi() ||
+        contents.AsHeapObject().map().oddball_type() == OddballType::kHole) {
       return NoChange();
     }
     Node* context = jsgraph()->Constant(result->context);
@@ -809,8 +809,9 @@ Reduction JSNativeContextSpecialization::ReduceJSStoreGlobal(Node* node) {
       native_context().script_context_table().lookup(name);
   if (result) {
     ObjectRef contents = result->context.get(result->index);
-    OddballType oddball_type = contents.oddball_type();
-    if (oddball_type == OddballType::kHole || result->immutable) {
+    if (contents.IsSmi() ||
+        contents.AsHeapObject().map().oddball_type() == OddballType::kHole ||
+        result->immutable) {
       return NoChange();
     }
     Node* context = jsgraph()->Constant(result->context);
