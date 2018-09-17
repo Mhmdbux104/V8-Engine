@@ -1244,9 +1244,41 @@ TF_BUILTIN(GetProperty, CodeStubAssembler) {
       [=](Node* receiver, Node* holder, Node* holder_map,
           Node* holder_instance_type, Node* index, Label* next_holder,
           Label* if_bailout) {
-        // Not supported yet.
-        Use(next_holder);
-        Goto(if_bailout);
+        GotoIf(IsSpecialReceiverInstanceType(
+                   UncheckedCast<Int32T>(holder_instance_type)),
+               if_bailout);
+
+        TNode<Int32T> kind = LoadMapElementsKind(holder_map);
+        GotoIf(IsElementsKindGreaterThan(kind, DICTIONARY_ELEMENTS),
+               if_bailout);
+
+        // Handle negative indices in the runtime.
+        GotoIf(IntPtrLessThan(index, IntPtrConstant(0)), if_bailout);
+
+        TNode<FixedArrayBase> elements = LoadElements(holder);
+
+        // OOB check depends on instance type:
+        //  - for JSArrays we use JSArray::length.
+        //  - for anything else we use the length of the backing store.
+        Label is_jsarray(this), is_other(this), oob_check_done(this);
+        Branch(IsJSArrayInstanceType(holder_instance_type), &is_jsarray,
+               &is_other);
+        BIND(&is_jsarray);
+        TNode<Number> array_length = LoadJSArrayLength(holder);
+        GotoIfNumberGreaterThanOrEqual(SmiTag(index), array_length, if_bailout);
+        Goto(&oob_check_done);
+
+        BIND(&is_other);
+        TNode<IntPtrT> length = LoadAndUntagFixedArrayBaseLength(elements);
+        GotoIfNot(UintPtrLessThan(index, length), if_bailout);
+        Goto(&oob_check_done);
+
+        BIND(&oob_check_done);
+        // Use the next "holder" in the prototype chain if we load the hole.
+        TNode<Object> element = LoadFixedArrayBaseElementAsTagged(
+            elements, UncheckedCast<IntPtrT>(index), kind, if_bailout,
+            next_holder);
+        Return(element);
       };
 
   TryPrototypeChainLookup(object, key, lookup_property_in_holder,
