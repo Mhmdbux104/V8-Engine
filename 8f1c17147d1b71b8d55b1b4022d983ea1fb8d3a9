@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9889ec66_6ebd3b52",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-09-17T15:00:50Z",
+      "side": 1,
+      "message": "Can we document why this can be called while in GC?",
+      "range": {
+        "startLine": 499,
+        "startChar": 20,
+        "endLine": 499,
+        "endChar": 29
+      },
+      "revId": "8f1c17147d1b71b8d55b1b4022d983ea1fb8d3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
