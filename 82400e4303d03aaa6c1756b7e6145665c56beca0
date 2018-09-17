@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8fa7b9d_50e7b9d4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5015,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-17T12:45:57Z",
+      "side": 1,
+      "message": "Is it possible to move this code into a function (e.g. on JSGraph) that can then be reused further down as well as in JSNativeContextSpecialization?",
+      "revId": "82400e4303d03aaa6c1756b7e6145665c56beca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
