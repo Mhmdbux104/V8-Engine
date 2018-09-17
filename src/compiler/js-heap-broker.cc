@@ -213,6 +213,17 @@ class JSRegExpData : public JSObjectData {
   ObjectData* last_index_ = nullptr;
 };
 
+class BigIntData : public HeapObjectData {
+ public:
+  BigIntData(JSHeapBroker* broker, Handle<BigInt> object, HeapObjectType type)
+      : HeapObjectData(broker, object, type), length_(object->length()) {}
+
+  int length() const { return length_; }
+
+ private:
+  int const length_;
+};
+
 class HeapNumberData : public HeapObjectData {
  public:
   HeapNumberData(JSHeapBroker* broker, Handle<HeapNumber> object,
@@ -1796,9 +1807,24 @@ MapRef NativeContextRef::GetInitialJSArrayMap(ElementsKind kind) const {
   }
 }
 
+// This mirrors Object::BooleanValue.
 bool ObjectRef::BooleanValue() {
-  AllowHandleDereference allow_handle_dereference;
-  return object<Object>()->BooleanValue(broker()->isolate());
+  if (IsSmi()) return AsSmi() != 0;
+  if (oddball_type() == OddballType::kBoolean) {
+    ObjectRef true_r(broker(), broker()->isolate()->factory()->true_value());
+    ObjectRef false_r(broker(), broker()->isolate()->factory()->false_value());
+    CHECK(equals(true_r) || equals(false_r));
+    return equals(true_r);
+  }
+  if (oddball_type() == OddballType::kNull ||
+      oddball_type() == OddballType::kUndefined) {
+    return false;
+  }
+  if (AsHeapObject().type().is_undetectable()) return false;
+  if (IsString()) return AsString().length() != 0;
+  if (IsHeapNumber()) return DoubleToBoolean(AsHeapNumber().value());
+  if (IsBigInt()) return AsBigInt().length() != 0;
+  return true;
 }
 
 double ObjectRef::OddballToNumber() const {
@@ -1824,6 +1850,11 @@ double ObjectRef::OddballToNumber() const {
       break;
     }
   }
+}
+
+int BigIntRef::length() const {
+  IF_BROKER_DISABLED_ACCESS_HANDLE_C(BigInt, length);
+  return data()->AsBigInt()->length();
 }
 
 double HeapNumberRef::value() const {

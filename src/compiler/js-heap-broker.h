@@ -77,18 +77,19 @@ class HeapObjectType {
   V(String)                        \
   /* Subtypes of HeapObject */     \
   V(AllocationSite)                \
+  V(BigInt)                        \
   V(Cell)                          \
   V(Code)                          \
   V(FeedbackVector)                \
-  V(Map)                           \
-  V(Module)                        \
-  V(SharedFunctionInfo)            \
   V(FixedArrayBase)                \
   V(HeapNumber)                    \
   V(JSObject)                      \
+  V(Map)                           \
+  V(Module)                        \
   V(MutableHeapNumber)             \
   V(Name)                          \
   V(PropertyCell)                  \
+  V(SharedFunctionInfo)            \
   /* Subtypes of Object */         \
   V(HeapObject)
 
@@ -201,6 +202,13 @@ class JSRegExpRef : public JSObjectRef {
   ObjectRef source() const;
   ObjectRef flags() const;
   ObjectRef last_index() const;
+};
+
+class BigIntRef : public HeapObjectRef {
+ public:
+  using HeapObjectRef::HeapObjectRef;
+
+  int length() const;
 };
 
 class HeapNumberRef : public HeapObjectRef {
