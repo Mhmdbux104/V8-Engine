@@ -78,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "53235bc9_6e8b66e1",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-17T21:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28b466f0_5a76c020",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 26
+      },
+      "revId": "2cdf48b96c1f9e402fb8470b8baa931f43add972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1acc1785_4a9253ff",
         "filename": "test/debugger/debug/debug-break-class-fields.js",
         "patchSetId": 11
@@ -98,6 +122,30 @@
       "revId": "2cdf48b96c1f9e402fb8470b8baa931f43add972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb6d48a4_44cdeccc",
+        "filename": "test/debugger/debug/debug-break-class-fields.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-17T21:47:12Z",
+      "side": 1,
+      "message": "Here\u0027s the test for this:\nhttps://cs.chromium.org/chromium/src/v8/test/mjsunit/stack-traces-class-fields.js?l\u003d56-66\u0026rcl\u003d07c0b65aba10260894e38c514ad9c6129ae114a6\n\nIt\u0027s similar to when static class fields throw .. except we don\u0027t have an initializer function. Added a blurb to the doc here: https://docs.google.com/document/d/1dy715ijxVUSMAlz_0ObjVhj0dFMTFvvS2v-fJAcKbP8/edit?ts\u003d5b8f4684#heading\u003dh.k4xisog9tjt\n\nLet\u0027s discuss in the doc if there\u0027s something we need to change.",
+      "parentUuid": "1acc1785_4a9253ff",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 57
+      },
+      "revId": "2cdf48b96c1f9e402fb8470b8baa931f43add972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
