@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a276a30a_07612c86",
+        "filename": "src/isolate.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-17T23:29:28Z",
+      "side": 1,
+      "message": "We shouldn\u0027t add more regexps to the isolate. Jungshik already working on removing the existing ones. \n\nI initially worked on this here:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1172205\n\nYou can reuse most of it. Let\u0027s discuss this once you\u0027re back before you hack this more.",
+      "revId": "7c3dadb4f7a8bfbef43797de8536bc3e215c19ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
