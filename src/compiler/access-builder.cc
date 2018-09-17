@@ -337,7 +337,7 @@ FieldAccess AccessBuilder::ForJSArrayBufferBackingStore() {
 FieldAccess AccessBuilder::ForJSArrayBufferBitField() {
   FieldAccess access = {
       kTaggedBase,        JSArrayBuffer::kBitFieldOffset, MaybeHandle<Name>(),
-      MaybeHandle<Map>(), TypeCache::Get().kUint8,        MachineType::Uint32(),
+      MaybeHandle<Map>(), TypeCache::Get().kUint32,       MachineType::Uint32(),
       kNoWriteBarrier};
   return access;
 }
