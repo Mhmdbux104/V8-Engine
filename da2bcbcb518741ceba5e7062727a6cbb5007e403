@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3d6d1867_e3075b57",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2178,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-17T08:35:49Z",
+      "side": 1,
+      "message": "Thanks for the explanation. The encoded signature is an additional overhead I did not think about yet. In that case I think it makes sense to leave it as it is, and try to use the smallest possible heap object (an empty struct?) for the tag.",
+      "parentUuid": "5a87eeb8_c64f22b2",
+      "revId": "da2bcbcb518741ceba5e7062727a6cbb5007e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5102bed7_a848bb09",
         "filename": "test/mjsunit/wasm/exceptions-shared.js",
         "patchSetId": 3
