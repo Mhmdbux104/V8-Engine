@@ -59,7 +59,8 @@ class SigUnmaskStack {
   void operator=(const SigUnmaskStack&) = delete;
 };
 
-bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
+bool TryHandleWebAssemblyTrapLinux(int signum, siginfo_t* info,
+                                   ucontext_t* context) {
   // Bail out early in case we got called for the wrong kind of signal.
   if (signum != SIGSEGV) {
     return false;
@@ -111,7 +112,7 @@ bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
 void HandleSignal(int signum, siginfo_t* info, void* context) {
   ucontext_t* uc = reinterpret_cast<ucontext_t*>(context);
 
-  if (!TryHandleSignal(signum, info, uc)) {
+  if (!TryHandleWebAssemblyTrapLinux(signum, info, uc)) {
     // Since V8 didn't handle this signal, we want to re-raise the same signal.
     // For kernel-generated SEGV signals, we do this by restoring the original
     // SEGV handler and then returning. The fault will happen again and the

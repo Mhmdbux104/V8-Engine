@@ -74,6 +74,20 @@ bool TryFindLandingPad(uintptr_t fault_addr, uintptr_t* landing_pad) {
 }
 #endif  // V8_TRAP_HANDLER_SUPPORTED
 
+LeaveWasmScope::LeaveWasmScope() : original_flag_(IsThreadInWasm()) {
+  if (original_flag_) {
+    ClearThreadInWasm();
+  }
+}
+
+LeaveWasmScope::~LeaveWasmScope() {
+  if (original_flag_) {
+    SetThreadInWasm();
+  }
+}
+
+bool LeaveWasmScope::WasThreadInWasm() const { return original_flag_; }
+
 }  // namespace trap_handler
 }  // namespace internal
 }  // namespace v8
