@@ -755,6 +755,11 @@ class RepresentationSelector {
     return IsAnyTagged(representation);
   }
 
+  bool IsNodeRepresentationWord64(Node* node) {
+    MachineRepresentation representation = GetInfo(node)->representation();
+    return representation == MachineRepresentation::kWord64;
+  }
+
   bool OneInputCannotBe(Node* node, Type type) {
     DCHECK_EQ(2, node->op()->ValueInputCount());
     return !GetUpperBound(node->InputAt(0)).Maybe(type) ||
@@ -930,6 +935,36 @@ class RepresentationSelector {
   void VisitWord32TruncatingBinop(Node* node) {
     VisitBinop(node, UseInfo::TruncatingWord32(),
                MachineRepresentation::kWord32);
+  }
+  void VisitInt32Cmp(Node* node) {
+    // If one of the inputs to {node} has Word64 representation,
+    // we'll do the operation on the full 64 bits instead.
+    if (IsNodeRepresentationWord64(node->InputAt(0)) ||
+        IsNodeRepresentationWord64(node->InputAt(1))) {
+      VisitBinop(node,
+                 UseInfo(MachineRepresentation::kWord64, Truncation::Word32()),
+                 MachineRepresentation::kBit);
+      if (lower()) ChangeToPureOp(node, Int64Op(node));
+    } else {
+      VisitBinop(node, UseInfo::TruncatingWord32(),
+                 MachineRepresentation::kBit);
+      if (lower()) ChangeToPureOp(node, Int32Op(node));
+    }
+  }
+  void VisitUint32Cmp(Node* node) {
+    // If one of the inputs to {node} has Word64 representation,
+    // we'll do the operation on the full 64 bits instead.
+    if (IsNodeRepresentationWord64(node->InputAt(0)) ||
+        IsNodeRepresentationWord64(node->InputAt(1))) {
+      VisitBinop(node,
+                 UseInfo(MachineRepresentation::kWord64, Truncation::Word32()),
+                 MachineRepresentation::kBit);
+      if (lower()) ChangeToPureOp(node, Uint64Op(node));
+    } else {
+      VisitBinop(node, UseInfo::TruncatingWord32(),
+                 MachineRepresentation::kBit);
+      if (lower()) ChangeToPureOp(node, Uint32Op(node));
+    }
   }
 
   // Infer representation for phi-like nodes.
@@ -1199,6 +1234,9 @@ class RepresentationSelector {
     return changer_->Uint32OverflowOperatorFor(node->opcode());
   }
 
+  const Operator* Uint64Op(Node* node) {
+    return changer_->Uint64OperatorFor(node->opcode());
+  }
   const Operator* Float64Op(Node* node) {
     return changer_->Float64OperatorFor(node->opcode());
   }
@@ -1633,20 +1671,14 @@ class RepresentationSelector {
              rhs_type.Is(Type::Unsigned32OrMinusZeroOrNaN()) &&
              OneInputCannotBe(node, type_cache_.kZeroish))) {
           // => unsigned Int32Cmp
-          VisitBinop(node, UseInfo::TruncatingWord32(),
-                     MachineRepresentation::kBit);
-          if (lower()) NodeProperties::ChangeOp(node, Uint32Op(node));
-          return;
+          return VisitUint32Cmp(node);
         }
         if ((lhs_type.Is(Type::Signed32()) && rhs_type.Is(Type::Signed32())) ||
             (lhs_type.Is(Type::Signed32OrMinusZeroOrNaN()) &&
              rhs_type.Is(Type::Signed32OrMinusZeroOrNaN()) &&
              OneInputCannotBe(node, type_cache_.kZeroish))) {
           // => signed Int32Cmp
-          VisitBinop(node, UseInfo::TruncatingWord32(),
-                     MachineRepresentation::kBit);
-          if (lower()) NodeProperties::ChangeOp(node, Int32Op(node));
-          return;
+          return VisitInt32Cmp(node);
         }
         // => Float64Cmp
         VisitBinop(node, UseInfo::TruncatingFloat64(),
@@ -1660,15 +1692,11 @@ class RepresentationSelector {
         if (TypeOf(node->InputAt(0)).Is(Type::Unsigned32()) &&
             TypeOf(node->InputAt(1)).Is(Type::Unsigned32())) {
           // => unsigned Int32Cmp
-          VisitBinop(node, UseInfo::TruncatingWord32(),
-                     MachineRepresentation::kBit);
-          if (lower()) NodeProperties::ChangeOp(node, Uint32Op(node));
+          return VisitUint32Cmp(node);
         } else if (TypeOf(node->InputAt(0)).Is(Type::Signed32()) &&
                    TypeOf(node->InputAt(1)).Is(Type::Signed32())) {
           // => signed Int32Cmp
-          VisitBinop(node, UseInfo::TruncatingWord32(),
-                     MachineRepresentation::kBit);
-          if (lower()) NodeProperties::ChangeOp(node, Int32Op(node));
+          return VisitInt32Cmp(node);
         } else {
           // => Float64Cmp
           VisitBinop(node, UseInfo::TruncatingFloat64(),
@@ -1693,17 +1721,11 @@ class RepresentationSelector {
         if (TypeOf(node->InputAt(0)).Is(Type::Unsigned32()) &&
             TypeOf(node->InputAt(1)).Is(Type::Unsigned32())) {
           // => unsigned Int32Cmp
-          VisitBinop(node, UseInfo::TruncatingWord32(),
-                     MachineRepresentation::kBit);
-          if (lower()) ChangeToPureOp(node, Uint32Op(node));
-          return;
+          return VisitUint32Cmp(node);
         } else if (TypeOf(node->InputAt(0)).Is(Type::Signed32()) &&
                    TypeOf(node->InputAt(1)).Is(Type::Signed32())) {
           // => signed Int32Cmp
-          VisitBinop(node, UseInfo::TruncatingWord32(),
-                     MachineRepresentation::kBit);
-          if (lower()) ChangeToPureOp(node, Int32Op(node));
-          return;
+          return VisitInt32Cmp(node);
         }
         // Try to use type feedback.
         NumberOperationHint hint = NumberOperationHintOf(node->op());

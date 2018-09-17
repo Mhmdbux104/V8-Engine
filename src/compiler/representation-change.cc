@@ -1078,6 +1078,15 @@ const Operator* RepresentationChanger::Int64OperatorFor(
     case IrOpcode::kSpeculativeSafeIntegerSubtract:
     case IrOpcode::kNumberSubtract:
       return machine()->Int64Sub();
+    case IrOpcode::kSpeculativeNumberEqual:
+    case IrOpcode::kNumberEqual:
+      return machine()->Word64Equal();
+    case IrOpcode::kSpeculativeNumberLessThan:
+    case IrOpcode::kNumberLessThan:
+      return machine()->Int64LessThan();
+    case IrOpcode::kSpeculativeNumberLessThanOrEqual:
+    case IrOpcode::kNumberLessThanOrEqual:
+      return machine()->Int64LessThanOrEqual();
     default:
       UNREACHABLE();
   }
@@ -1141,6 +1150,23 @@ const Operator* RepresentationChanger::Uint32OverflowOperatorFor(
       return simplified()->CheckedUint32Div();
     case IrOpcode::kSpeculativeNumberModulus:
       return simplified()->CheckedUint32Mod();
+    default:
+      UNREACHABLE();
+  }
+}
+
+const Operator* RepresentationChanger::Uint64OperatorFor(
+    IrOpcode::Value opcode) {
+  switch (opcode) {
+    case IrOpcode::kNumberEqual:
+    case IrOpcode::kSpeculativeNumberEqual:
+      return machine()->Word64Equal();
+    case IrOpcode::kNumberLessThan:
+    case IrOpcode::kSpeculativeNumberLessThan:
+      return machine()->Uint64LessThan();
+    case IrOpcode::kNumberLessThanOrEqual:
+    case IrOpcode::kSpeculativeNumberLessThanOrEqual:
+      return machine()->Uint64LessThanOrEqual();
     default:
       UNREACHABLE();
   }
