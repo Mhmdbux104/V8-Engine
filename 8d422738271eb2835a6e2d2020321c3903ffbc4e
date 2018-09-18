@@ -157,6 +157,24 @@
     },
     {
       "key": {
+        "uuid": "5702ad69_7f84ba5c",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T10:49:09Z",
+      "side": 1,
+      "message": "These are lists of uc32 sequences, why not have the data structure reflect that? The literal initialization could be:\n\n typedef uc32* UnicodePropertySequence;\n\n const UnicodePropertySequence UnicodePropertySequences::kEmojiFlagSequences[] \u003d {\n    {0x01F1E6, 0x01F1E8, 0x0},\n    {0x01F1FF, 0x01F1FC, 0x0},\n    ...\n };\n\nUnicodePropertySequence could even be replaced by a C++ class to avoid the terminating 0.\n\nThat said, it\u0027s probably not worth spending time on this since the current way works \u0026 will be replaced in the mid-term.",
+      "parentUuid": "03507b38_d3c38235",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a600001_2f07be3d",
         "filename": "test/mjsunit/harmony/regexp-property-emoji-flag-sequence-generated.js",
         "patchSetId": 1
