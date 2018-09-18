@@ -4,6 +4,7 @@
 
 #include "src/objects/microtask-queue.h"
 
+#include "src/api.h"
 #include "src/objects/microtask-queue-inl.h"
 
 namespace v8 {
@@ -32,15 +33,24 @@ void MicrotaskQueue::EnqueueMicrotask(Isolate* isolate,
 }
 
 // static
-void MicrotaskQueue::RunMicrotasks(Handle<MicrotaskQueue> microtask_queue) {
-  UNIMPLEMENTED();
-}
+void MicrotaskQueue::RunMicrotasks(Isolate* isolate,
+                                   Handle<MicrotaskQueue> microtask_queue,
+                                   bool* needs_clean_up) {
+  MaybeHandle<Object> maybe_exception;
+  MaybeHandle<Object> maybe_result = Execution::RunMicrotasks(
+      isolate, microtask_queue, Execution::MessageHandling::kReport,
+      &maybe_exception);
+  // If execution is terminating, bail out, clean up, and propagate to
+  // TryCatch scope.
+  if (maybe_result.is_null() && maybe_exception.is_null()) {
+    microtask_queue->set_queue(ReadOnlyRoots(isolate).empty_fixed_array());
+    microtask_queue->set_pending_microtask_count(0);
+    *needs_clean_up = true;
+  }
+  CHECK_EQ(0, microtask_queue->pending_microtask_count());
+  CHECK_EQ(0, microtask_queue->queue()->length());
 
-// static
-void MicrotaskQueue::Clear(Isolate* isolate,
-                           Handle<MicrotaskQueue> microtask_queue) {
-  microtask_queue->set_queue(ReadOnlyRoots(isolate).empty_fixed_array());
-  microtask_queue->set_pending_microtask_count(0);
+  // TODO(tzik): Return the number of microtasks run in this round.
 }
 
 }  // namespace internal
