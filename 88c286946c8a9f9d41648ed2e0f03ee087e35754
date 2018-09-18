@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98121256_19e686fe",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T16:05:02Z",
+      "side": 1,
+      "message": "If I understood correctly all of these are pseudo-ebx references. They\u0027re used when we want to easily output the register code \u00273\u0027. ebx is not actually referenced by the generated instruction.",
+      "revId": "88c286946c8a9f9d41648ed2e0f03ee087e35754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ba8f150_d462bbc3",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3172,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T16:05:02Z",
+      "side": 1,
+      "message": "Kinda similar, we reuse code for emitting regcode \u00273\u0027, this time for xmm3.",
+      "revId": "88c286946c8a9f9d41648ed2e0f03ee087e35754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
