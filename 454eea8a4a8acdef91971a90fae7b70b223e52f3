@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e9b171ab_6fffd66e",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T10:19:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d5c87c_65770fee",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78cb4272_88f9493e",
         "filename": "src/builtins/builtins.cc",
         "patchSetId": 15
@@ -33,6 +51,24 @@
       "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e9c983d_c7b6247c",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T10:19:13Z",
+      "side": 1,
+      "message": "I\u0027ve removed Bytecodes::IsLazy. I had already removed all references to it.",
+      "parentUuid": "78cb4272_88f9493e",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "717e27be_9932e006",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T10:19:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f8426a9c_237de5f1",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8792d038_2950f905",
         "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
         "patchSetId": 15
@@ -67,6 +121,24 @@
       "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed3cedc4_83188263",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T10:19:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8792d038_2950f905",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "44fc7850_65ea9205",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T10:19:13Z",
+      "side": 1,
+      "message": "Not exactly. The dispatch table index is calculated as bytecode + OperandScaleAsIndex * 0x100, whereas this is bytecode + OperandScaleAsIndex * |Bytecodes| so this gives a denser form.",
+      "parentUuid": "3767ad0d_ee63d5fa",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c43e02d0_e35dcc33",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 15
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "b857cb8b_2e2022d0",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T10:19:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c43e02d0_e35dcc33",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5829fcc1_09c5ece1",
         "filename": "test/cctest/interpreter/test-interpreter.cc",
         "patchSetId": 15
@@ -118,6 +226,24 @@
       "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d5a6b66_1a2f64d8",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5063,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T10:19:13Z",
+      "side": 1,
+      "message": "Lol. You\u0027re mostly right.\n\nIt can still fail if GetAndMaybeDeserializeBytecodeHandler returns the wrong object, but yes your check is better.",
+      "parentUuid": "5829fcc1_09c5ece1",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
