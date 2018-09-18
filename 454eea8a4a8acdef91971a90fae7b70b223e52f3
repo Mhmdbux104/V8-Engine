@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35d5c87c_65770fee",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T09:14:05Z",
+      "side": 1,
+      "message": "This should stay consistent with kinds used in the BUILTIN_LIST, i.e. there should be a a DLH kind added to the kinds enum and that should be used here.",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78cb4272_88f9493e",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T09:14:05Z",
+      "side": 1,
+      "message": "We already have Bytecodes::IsLazy which is currently constant true. IMO we should either remove it and use this list as source of truth for all builtins (+handlers), or add the Illegal exception there.",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8426a9c_237de5f1",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T09:14:05Z",
+      "side": 1,
+      "message": "Nitting: This method is turning into a bit of a frankenstein write-to-file-but-also-collect-metadata thing :) If we end up extending this in the future I think we should refactor to first collect all needed metadata and then write it out.",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8792d038_2950f905",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T09:14:05Z",
+      "side": 1,
+      "message": "It\u0027s not obvious what this is, could you add a brief explanation of this table somewhere?",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3767ad0d_ee63d5fa",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T09:14:05Z",
+      "side": 1,
+      "message": "q: this is basically a dispatch-table-index to builtins-table-index mapping, right? Would it simplify things to do below transformation (substituting -1 by illegal and adding kFirstBytecodeHandler) when generating the table?",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c43e02d0_e35dcc33",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T09:14:05Z",
+      "side": 1,
+      "message": "From the offline discussion yesterday, it\u0027d be nice to have stricter consistency checks here. I was thinking:\n\n CHECK(Bytecodes::BytecodeHasHandler(bytecode, operand_scale))\n // Deserialize ...\n CHECK_EQ(code-\u003ebuiltin_index(), BuiltinIndexFromBytecode(...));\n\nBoth checks are cheap and give us more safety than we currently have. It\u0027s fine to do this in another CL also.",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5829fcc1_09c5ece1",
+        "filename": "test/cctest/interpreter/test-interpreter.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5063,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T09:14:05Z",
+      "side": 1,
+      "message": "IIUC the check above can never fail since we are comparing the builtin index from the same code object.\n\nWhy not\n\n CHECK_EQ(wide_handler-\u003ebuiltin_index(), Builtins::kWideHandler)\n\n? :) Same below.",
+      "revId": "454eea8a4a8acdef91971a90fae7b70b223e52f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
