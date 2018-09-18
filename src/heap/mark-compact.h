@@ -464,7 +464,11 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
 #else
   using MarkingState = MajorNonAtomicMarkingState;
 #endif  // V8_CONCURRENT_MARKING
+
   using NonAtomicMarkingState = MajorNonAtomicMarkingState;
+
+  using EmbedderTracingWorklist = Worklist<JSObject*, 16>;
+
   // Wrapper for the shared and bailout worklists.
   class MarkingWorklist {
    public:
@@ -643,6 +647,8 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   MarkingWorklist* marking_worklist() { return &marking_worklist_; }
 
   WeakObjects* weak_objects() { return &weak_objects_; }
+
+  EmbedderTracingWorklist* embedder_objects() { return &embedder_objects_; }
 
   void AddTransitionArray(TransitionArray* array) {
     weak_objects_.transition_arrays.Push(kMainThread, array);
@@ -870,6 +876,7 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   MarkingWorklist marking_worklist_;
   WeakObjects weak_objects_;
   EphemeronMarking ephemeron_marking_;
+  EmbedderTracingWorklist embedder_objects_;
 
   // Candidates for pages that should be evacuated.
   std::vector<Page*> evacuation_candidates_;
@@ -911,6 +918,8 @@ class MarkingVisitor final
   V8_INLINE int VisitEphemeronHashTable(Map* map, EphemeronHashTable* object);
   V8_INLINE int VisitFixedArray(Map* map, FixedArray* object);
   V8_INLINE int VisitJSApiObject(Map* map, JSObject* object);
+  V8_INLINE int VisitJSArrayBuffer(Map* map, JSArrayBuffer* object);
+  V8_INLINE int VisitJSArrayBufferView(Map* map, JSObject* object);
   V8_INLINE int VisitMap(Map* map, Map* object);
   V8_INLINE int VisitNativeContext(Map* map, Context* object);
   V8_INLINE int VisitTransitionArray(Map* map, TransitionArray* object);

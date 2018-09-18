@@ -36,6 +36,7 @@ namespace internal {
   V(FixedTypedArrayBase)                 \
   V(FreeSpace)                           \
   V(JSApiObject)                         \
+  V(JSArrayBufferView)                   \
   V(JSArrayBuffer)                       \
   V(JSObject)                            \
   V(JSObjectFast)                        \

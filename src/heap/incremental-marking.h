@@ -86,9 +86,10 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   static const AccessMode kAtomicity = AccessMode::NON_ATOMIC;
 #endif
 
-  IncrementalMarking(Heap* heap,
-                     MarkCompactCollector::MarkingWorklist* marking_worklist,
-                     WeakObjects* weak_objects);
+  IncrementalMarking(
+      Heap* heap, MarkCompactCollector::MarkingWorklist* marking_worklist,
+      WeakObjects* weak_objects,
+      MarkCompactCollector::EmbedderTracingWorklist* embedder_objects);
 
   MarkingState* marking_state() { return &marking_state_; }
 
@@ -193,6 +194,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   size_t Step(size_t bytes_to_process, CompletionAction action,
               StepOrigin step_origin,
               WorklistToProcess worklist_to_process = WorklistToProcess::kAll);
+  void EmbedderStep(double duration);
 
   inline void RestartIfNotMarking();
 
@@ -312,6 +314,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   Heap* const heap_;
   MarkCompactCollector::MarkingWorklist* const marking_worklist_;
   WeakObjects* weak_objects_;
+  MarkCompactCollector::EmbedderTracingWorklist* const embedder_objects_;
 
   double start_time_ms_;
   size_t initial_old_generation_size_;
