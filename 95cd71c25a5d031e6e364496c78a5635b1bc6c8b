@@ -16,6 +16,24 @@
       "revId": "95cd71c25a5d031e6e364496c78a5635b1bc6c8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc4ee66a_9943e1ea",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-18T15:53:45Z",
+      "side": 0,
+      "message": "Can you explain why you think we will need that? Currently the live time of the WasmCodeManager is always bound to the WasmEngine, and it is always allocated together with the engine.\nI just chatted with Michi, and he is fine with this change. It also follows the YAGNI principle which I just learned about in the latest LotL episode :)",
+      "parentUuid": "14e5d3ec_ec990cb0",
+      "revId": "95cd71c25a5d031e6e364496c78a5635b1bc6c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
