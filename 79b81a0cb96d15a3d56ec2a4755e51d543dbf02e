@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f1f12580_ecdf1771",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da2b04fa_a0ae4bb3",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b2dce76_ef8114af",
         "filename": "src/builtins/builtins.h",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "232f993b_badcbfd4",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "To do this, builtins.h would have to depend on objects/code.h, which would create a circular dependency. So I\u0027ve moved this function to the cc file. (and created an inline function that takes an int as discussed elsewhere).",
+      "parentUuid": "2b2dce76_ef8114af",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "06a8d929_b56f67d0",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "I thought it made it more obvious there was a newline, but I guess it makes this line harder to read.",
+      "parentUuid": "50c0c3d4_fdb9908b",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "550f69ed_b3812bdd",
         "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
         "patchSetId": 10
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "cecefcca_115fef7e",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "550f69ed_b3812bdd",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf31e837_1dca2de5",
         "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
         "patchSetId": 10
@@ -84,6 +156,24 @@
       "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eed2b74f_48a7bf16",
+        "filename": "src/builtins/generate-bytecodes-builtins-list.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "The reason I didn\u0027t add kNumberOfExtraWideBytecodes was because there\u0027s a CHECK above that says it redundant. If that CHECK ever fails I think we could add it then.\n\nIt\u0027s not really an interpreter detail here. It would be in the builtins namespace, but that doesn\u0027t exist...\n\nI\u0027ll add \"Handler\" to names.",
+      "parentUuid": "cf31e837_1dca2de5",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +200,54 @@
     },
     {
       "key": {
+        "uuid": "b92e8efd_3ae07a0e",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9650fc92_0023780a",
+      "range": {
+        "startLine": 326,
+        "startChar": 8,
+        "endLine": 326,
+        "endChar": 29
+      },
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4badd353_c37a16cb",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9650fc92_0023780a",
+      "range": {
+        "startLine": 326,
+        "startChar": 8,
+        "endLine": 326,
+        "endChar": 29
+      },
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "565941d7_74b7f343",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 10
@@ -133,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "108cbb7e_f9a752ee",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "If the code isn\u0027t used, then you get unused code warnings for functions in anonymous namespaces.",
+      "parentUuid": "565941d7_74b7f343",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 37
+      },
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bd0e8d0_1ccac991",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 10
@@ -153,6 +315,30 @@
       "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97dcd3e0_a99bf280",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bd0e8d0_1ccac991",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 11
+      },
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -191,6 +377,24 @@
     },
     {
       "key": {
+        "uuid": "8d306ab2_4bdcd58d",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "It\u0027s not possible to use a macro here to solve this as we need to convert an index to sparse list into an index into a dense list. The switch statement method does solve this problem but probably generates quite inefficient code.\n\nI\u0027ve instead changed the bytecode header file generator to generate a mapping, which can be used instead.",
+      "parentUuid": "9b4d2688_0fca207a",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ba956aa_84df9849",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 10
@@ -211,6 +415,30 @@
       "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "969b4abf_57d7fa01",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ba956aa_84df9849",
+      "range": {
+        "startLine": 101,
+        "startChar": 16,
+        "endLine": 101,
+        "endChar": 65
+      },
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +465,30 @@
     },
     {
       "key": {
+        "uuid": "98c06909_bb184441",
+        "filename": "src/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3036,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15b9fb91_03e9af94",
+      "range": {
+        "startLine": 3031,
+        "startChar": 0,
+        "endLine": 3036,
+        "endChar": 5
+      },
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c5123cf_b269a6d5",
         "filename": "src/snapshot/builtin-deserializer-allocator.cc",
         "patchSetId": 10
@@ -254,6 +506,24 @@
     },
     {
       "key": {
+        "uuid": "6db8a5dd_5a567381",
+        "filename": "src/snapshot/builtin-deserializer-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5123cf_b269a6d5",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c631b04c_b1de64fc",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 10
@@ -268,6 +538,24 @@
       "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "631979ce_6bb01848",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-18T06:17:04Z",
+      "side": 1,
+      "message": "I think it\u0027s easiest to just re-initialize the dispatch table after this loop is complete.",
+      "parentUuid": "c631b04c_b1de64fc",
+      "revId": "79b81a0cb96d15a3d56ec2a4755e51d543dbf02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
