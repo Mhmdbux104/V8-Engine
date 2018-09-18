@@ -49,11 +49,6 @@ TEST_F(MicrotaskQueueTest, EnqueueMicrotask) {
   for (int i = 0; i < num_tasks; ++i) {
     EXPECT_EQ(*microtasks[i], microtask_queue->queue()->get(i));
   }
-
-  MicrotaskQueue::Clear(isolate(), microtask_queue);
-
-  EXPECT_EQ(0, microtask_queue->pending_microtask_count());
-  EXPECT_EQ(0, microtask_queue->queue()->length());
 }
 
 }  // namespace internal

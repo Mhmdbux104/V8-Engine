@@ -3975,22 +3975,18 @@ void Isolate::RunMicrotasks() {
   Handle<MicrotaskQueue> microtask_queue(heap()->default_microtask_queue(),
                                          this);
   if (microtask_queue->pending_microtask_count()) {
-    is_running_microtasks_ = true;
     TRACE_EVENT0("v8.execute", "RunMicrotasks");
     TRACE_EVENT_CALL_STATS_SCOPED(this, "v8", "V8.RunMicrotasks");
 
-    MaybeHandle<Object> maybe_exception;
-    MaybeHandle<Object> maybe_result = Execution::RunMicrotasks(
-        this, Execution::MessageHandling::kReport, &maybe_exception);
-    // If execution is terminating, bail out, clean up, and propagate to
-    // TryCatch scope.
-    if (maybe_result.is_null() && maybe_exception.is_null()) {
-      MicrotaskQueue::Clear(this, microtask_queue);
+    is_running_microtasks_ = true;
+
+    bool needs_clean_up = false;
+    MicrotaskQueue::RunMicrotasks(this, microtask_queue, &needs_clean_up);
+    if (needs_clean_up) {
       handle_scope_implementer()->LeaveMicrotaskContext();
       SetTerminationOnExternalTryCatch();
     }
-    CHECK_EQ(0, microtask_queue->pending_microtask_count());
-    CHECK_EQ(0, microtask_queue->queue()->length());
+
     is_running_microtasks_ = false;
   }
   FireMicrotasksCompletedCallback();

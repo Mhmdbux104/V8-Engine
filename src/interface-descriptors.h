@@ -1073,7 +1073,7 @@ class FrameDropperTrampolineDescriptor final : public CallInterfaceDescriptor {
 
 class RunMicrotasksDescriptor final : public CallInterfaceDescriptor {
  public:
-  DEFINE_PARAMETERS()
+  DEFINE_PARAMETERS(kReceiver)
   DECLARE_DEFAULT_DESCRIPTOR(RunMicrotasksDescriptor, CallInterfaceDescriptor)
 };
 
