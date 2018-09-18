@@ -192,6 +192,24 @@
     },
     {
       "key": {
+        "uuid": "c1e0ecda_e2b689c4",
+        "filename": "test/mjsunit/harmony/regexp-property-emoji-flag-sequence-generated.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-09-18T10:45:36Z",
+      "side": 1,
+      "message": "Minimal test file: https://paste.googleplex.com/5336867763388416 Happy to submit it as a follow-up CL.",
+      "parentUuid": "88173bc1_e04ac653",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "397c8781_dff19dd0",
         "filename": "test/mjsunit/harmony/regexp-property-emoji-modifier-sequence-generated.js",
         "patchSetId": 1
