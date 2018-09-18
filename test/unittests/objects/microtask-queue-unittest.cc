@@ -35,7 +35,7 @@ TEST_F(MicrotaskQueueTest, EnqueueMicrotask) {
   std::vector<Handle<Microtask>> microtasks;
   microtasks.push_back(microtask);
 
-  // Queue microtasks until the reallocation.
+  // Queue microtasks until the reallocation happens.
   int queue_capacity = microtask_queue->queue()->length();
   for (int i = 0; i < queue_capacity; ++i) {
     microtask = NewMicrotask();
@@ -49,6 +49,11 @@ TEST_F(MicrotaskQueueTest, EnqueueMicrotask) {
   for (int i = 0; i < num_tasks; ++i) {
     EXPECT_EQ(*microtasks[i], microtask_queue->queue()->get(i));
   }
+
+  MicrotaskQueue::Clear(isolate(), microtask_queue);
+
+  EXPECT_EQ(0, microtask_queue->pending_microtask_count());
+  EXPECT_EQ(0, microtask_queue->queue()->length());
 }
 
 }  // namespace internal
