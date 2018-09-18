@@ -67,6 +67,91 @@
       "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b4deb4_81afcd5c",
+        "filename": "src/regexp/property-sequences.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T10:03:57Z",
+      "side": 1,
+      "message": "q: How often do you expect this will need to be updated?",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fe2ec0d_7c22db8f",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T10:03:57Z",
+      "side": 1,
+      "message": "I had a longer comment here suggesting to rename name_1/name_2 to property_name/property_name_value, but after some thought it seems more a candidate for possible follow-up cleanup work.",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "157f60f2_c3b724fa",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T10:03:57Z",
+      "side": 1,
+      "message": "So sequence_list is terminated by two zeroes? Interesting. I get that we don\u0027t want to modify the .js generator source too much but the format is a bit unorthodox for C++ :).",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a600001_2f07be3d",
+        "filename": "test/mjsunit/harmony/regexp-property-emoji-flag-sequence-generated.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T10:03:57Z",
+      "side": 1,
+      "message": "Do we have any coverage for the negative case (assertFalse(re.test(...)))?",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "397c8781_dff19dd0",
+        "filename": "test/mjsunit/harmony/regexp-property-emoji-modifier-sequence-generated.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-18T10:03:57Z",
+      "side": 1,
+      "message": "q: Will these tests be slow on e.g. simulator builds?",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
