@@ -185,12 +185,14 @@
       "resources": [
         "super.js",
         "default-constructor.js",
-        "leaf-constructors.js"],
+        "leaf-constructors.js",
+        "class-fields.js"],
       "results_regexp": "^%s\\-Classes\\(Score\\): (.+)$",
       "tests": [
         {"name": "Super"},
         {"name": "DefaultConstructor"},
-        {"name": "LeafConstructors"}
+        {"name": "LeafConstructors"},
+        {"name": "ClassFields"}
       ]
     },
     {

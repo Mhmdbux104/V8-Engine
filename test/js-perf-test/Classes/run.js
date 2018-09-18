@@ -4,9 +4,10 @@
 
 
 load('../base.js');
-load('super.js');
-load('default-constructor.js');
-load('leaf-constructors.js');
+// load('super.js');
+// load('default-constructor.js');
+// load('leaf-constructors.js');
+load('class-fields.js');
 
 
 var success = true;
