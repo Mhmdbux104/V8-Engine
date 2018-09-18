@@ -1441,6 +1441,43 @@ void Shell::WorkerNew(const v8::FunctionCallbackInfo<v8::Value>& args) {
     return;
   }
 
+  // d8 honors `options={type: inline}`, which means the first argument is
+  // not a filename but string of script to be run.
+  bool load_from_file = true;
+  if (args.Length() > 1 && args[1]->IsObject()) {
+    Local<Object> object = args[1].As<Object>();
+    Local<Context> context = isolate->GetCurrentContext();
+    Local<String> key =
+        String::NewFromUtf8(args.GetIsolate(), "type", NewStringType::kNormal)
+            .ToLocalChecked();
+    Local<Value> value;
+    if (object->Get(context, key).ToLocal(&value) && value->IsString()) {
+      Local<String> inline_type =
+          String::NewFromUtf8(args.GetIsolate(), "string",
+                              NewStringType::kNormal)
+              .ToLocalChecked();
+      if (value->StrictEquals(inline_type)) load_from_file = false;
+    }
+  }
+
+  Local<Value> source;
+  if (load_from_file) {
+    String::Utf8Value filename(args.GetIsolate(), args[0]);
+    source = ReadFile(args.GetIsolate(), *filename);
+    if (source.IsEmpty()) {
+      Throw(args.GetIsolate(), "Error loading worker script");
+      return;
+    }
+  } else {
+    source = args[0];
+  }
+
+  String::Utf8Value script(args.GetIsolate(), source);
+  if (!*script) {
+    Throw(args.GetIsolate(), "Can't get worker script");
+    return;
+  }
+
   if (!args.IsConstructCall()) {
     Throw(args.GetIsolate(), "Worker must be constructed with new");
     return;
@@ -1464,11 +1501,6 @@ void Shell::WorkerNew(const v8::FunctionCallbackInfo<v8::Value>& args) {
     args.Holder()->SetAlignedPointerInInternalField(0, worker);
     workers_.push_back(worker);
 
-    String::Utf8Value script(args.GetIsolate(), args[0]);
-    if (!*script) {
-      Throw(args.GetIsolate(), "Can't get worker script");
-      return;
-    }
     worker->StartExecuteInThread(*script);
   }
 }
