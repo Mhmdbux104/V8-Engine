@@ -46,6 +46,64 @@
       "revId": "532eaf00eb126708daec4259ccd68a2b12686c18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68df295c_94b3e5da",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-18T09:41:15Z",
+      "side": 1,
+      "message": "The actual type would be:\nconst std::pair\u003cconst int, v8::internal::compiler::LoopInfo\u003e \u0026\n\nThe change is related to the first int being const, if you think this should explicit I can change it.",
+      "parentUuid": "bcb844b5_8d032b75",
+      "range": {
+        "startLine": 669,
+        "startChar": 15,
+        "endLine": 669,
+        "endChar": 19
+      },
+      "revId": "532eaf00eb126708daec4259ccd68a2b12686c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc00e7d_45600773",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-18T09:41:15Z",
+      "side": 1,
+      "message": "auto \u003d const pair\u003cconst int, v8::internal::compiler::LoopInfo\u003e \u0026",
+      "revId": "532eaf00eb126708daec4259ccd68a2b12686c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "475f2537_e4796cfe",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-18T09:41:15Z",
+      "side": 1,
+      "message": "auto \u003d const pair\u003cconst int, int\u003e \u0026",
+      "revId": "532eaf00eb126708daec4259ccd68a2b12686c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
