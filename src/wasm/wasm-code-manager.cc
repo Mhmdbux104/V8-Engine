@@ -656,7 +656,9 @@ Address NativeModule::AllocateForCode(size_t size) {
 
     Address hint = owned_code_space_.empty() ? kNullAddress
                                              : owned_code_space_.back().end();
-
+    if (!wasm_code_manager_->memory_tracker()->ReserveAddressSpace(size)) {
+      return kNullAddress;
+    }
     owned_code_space_.emplace_back(
         wasm_code_manager_->TryAllocate(size, reinterpret_cast<void*>(hint)));
     VirtualMemory& new_mem = owned_code_space_.back();
@@ -767,9 +769,11 @@ NativeModule::~NativeModule() {
   wasm_code_manager_->FreeNativeModule(this);
 }
 
-WasmCodeManager::WasmCodeManager(size_t max_committed) {
+WasmCodeManager::WasmCodeManager(WasmMemoryTracker* memory_tracker,
+                                 size_t max_committed)
+    : memory_tracker_(memory_tracker),
+      remaining_uncommitted_code_space_(max_committed) {
   DCHECK_LE(max_committed, kMaxWasmCodeMemory);
-  remaining_uncommitted_code_space_.store(max_committed);
 }
 
 bool WasmCodeManager::Commit(Address start, size_t size) {
@@ -898,13 +902,25 @@ std::unique_ptr<NativeModule> WasmCodeManager::NewNativeModule(
   // require two GCs because the first GC maybe incremental and may have
   // floating garbage.
   static constexpr int kAllocationRetries = 2;
+  for (int retries = 0;; ++retries) {
+    if (memory_tracker_->ReserveAddressSpace(vmem_size)) break;
+    if (retries == kAllocationRetries) {
+      V8::FatalProcessOutOfMemory(
+          isolate, "WasmCodeManager::NewNativeModule reservation");
+      UNREACHABLE();
+    }
+    // Run one GC, then try the allocation again.
+    isolate->heap()->MemoryPressureNotification(MemoryPressureLevel::kCritical,
+                                                true);
+  }
   VirtualMemory mem;
   for (int retries = 0;; ++retries) {
     mem = TryAllocate(vmem_size);
     if (mem.IsReserved()) break;
     if (retries == kAllocationRetries) {
-      V8::FatalProcessOutOfMemory(isolate, "WasmCodeManager::NewNativeModule");
-      return nullptr;
+      V8::FatalProcessOutOfMemory(
+          isolate, "WasmCodeManager::NewNativeModule allocation");
+      UNREACHABLE();
     }
     // Run one GC, then try the allocation again.
     isolate->heap()->MemoryPressureNotification(MemoryPressureLevel::kCritical,
@@ -1030,6 +1046,7 @@ void WasmCodeManager::Free(VirtualMemory* mem) {
   void* end = reinterpret_cast<void*>(mem->end());
   size_t size = mem->size();
   mem->Free();
+  memory_tracker_->ReleaseReservation(size);
   TRACE_HEAP("VMem Release: %p:%p (%zu)\n", start, end, size);
 }
 
