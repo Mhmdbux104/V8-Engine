@@ -53,6 +53,9 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(Map* map,
     case kVisitJSApiObject:
       return visitor->VisitJSApiObject(
           map, ConcreteVisitor::template Cast<JSObject>(object));
+    case kVisitJSArrayBufferView:
+      return visitor->VisitJSArrayBufferView(
+          map, ConcreteVisitor::template Cast<JSObject>(object));
     case kVisitStruct:
       return visitor->VisitStruct(map, object);
     case kVisitFreeSpace:
@@ -137,6 +140,18 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitJSObjectFast(
 
 template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitJSApiObject(
+    Map* map, JSObject* object) {
+  ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
+  if (!visitor->ShouldVisit(object)) return ResultType();
+  int size = JSObject::BodyDescriptor::SizeOf(map, object);
+  if (visitor->ShouldVisitMapPointer())
+    visitor->VisitMapPointer(object, object->map_slot());
+  JSObject::BodyDescriptor::IterateBody(map, object, size, visitor);
+  return static_cast<ResultType>(size);
+}
+
+template <typename ResultType, typename ConcreteVisitor>
+ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitJSArrayBufferView(
     Map* map, JSObject* object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
   if (!visitor->ShouldVisit(object)) return ResultType();
