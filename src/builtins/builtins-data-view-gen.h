@@ -17,14 +17,6 @@ class DataViewBuiltinsAssembler : public BaseBuiltinsFromDSLAssembler {
   explicit DataViewBuiltinsAssembler(compiler::CodeAssemblerState* state)
       : BaseBuiltinsFromDSLAssembler(state) {}
 
-  TNode<Number> LoadDataViewByteOffset(TNode<JSDataView> data_view) {
-    return CAST(LoadObjectField(data_view, JSDataView::kByteOffsetOffset));
-  }
-
-  TNode<Number> LoadDataViewByteLength(TNode<JSDataView> data_view) {
-    return CAST(LoadObjectField(data_view, JSDataView::kByteLengthOffset));
-  }
-
   TNode<Int32T> LoadUint8(TNode<RawPtrT> data_pointer, TNode<IntPtrT> offset) {
     return UncheckedCast<Int32T>(
         Load(MachineType::Uint8(), data_pointer, offset));
