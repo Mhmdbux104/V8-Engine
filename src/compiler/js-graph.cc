@@ -112,6 +112,12 @@ Node* JSGraph::Constant(uint32_t value) {
   return NumberConstant(value);
 }
 
+Node* JSGraph::Constant(uint64_t value) {
+  double const fvalue = static_cast<double>(value);
+  DCHECK_EQ(value, static_cast<uint64_t>(fvalue));
+  return Constant(fvalue);
+}
+
 Node* JSGraph::NumberConstant(double value) {
   Node** loc = cache_.FindNumberConstant(value);
   if (*loc == nullptr) {
