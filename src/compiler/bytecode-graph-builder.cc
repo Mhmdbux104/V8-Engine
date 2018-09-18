@@ -1339,6 +1339,10 @@ void BytecodeGraphBuilder::VisitLdaNamedProperty() {
   environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
 
+void BytecodeGraphBuilder::VisitLdaNamedPropertyNoFeedback() {
+  BuildSoftDeopt();
+}
+
 void BytecodeGraphBuilder::VisitLdaKeyedProperty() {
   PrepareEagerCheckpoint();
   Node* key = environment()->LookupAccumulator();
@@ -1400,6 +1404,10 @@ void BytecodeGraphBuilder::BuildNamedStore(StoreMode store_mode) {
 
 void BytecodeGraphBuilder::VisitStaNamedProperty() {
   BuildNamedStore(StoreMode::kNormal);
+}
+
+void BytecodeGraphBuilder::VisitStaNamedPropertyNoFeedback() {
+  BuildSoftDeopt();
 }
 
 void BytecodeGraphBuilder::VisitStaNamedOwnProperty() {
@@ -1790,20 +1798,22 @@ void BytecodeGraphBuilder::VisitCallAnyReceiver() {
   BuildCallVarArgs(ConvertReceiverMode::kAny);
 }
 
-void BytecodeGraphBuilder::VisitCallNoFeedback() {
+void BytecodeGraphBuilder::BuildSoftDeopt() {
   PrepareEagerCheckpoint();
-  // CallNoFeedback is emitted only for one-shot code. Normally the compiler
-  // will not have to optimize one-shot code. But when the --always-opt or
-  // --stress-opt flags are set compiler is forced to optimize one-shot code.
-  // Emiting SoftDeopt to prevent compiler from inlining CallNoFeedback in
-  // one-shot.
   Node* effect = environment()->GetEffectDependency();
   Node* control = environment()->GetControlDependency();
 
-  JSTypeHintLowering::LoweringResult deoptimize =
+  JSTypeHintLowering::LoweringResult deopt =
       type_hint_lowering().BuildSoftDeopt(effect, control,
                                           DeoptimizeReason::kDeoptimizeNow);
-  ApplyEarlyReduction(deoptimize);
+
+  ApplyEarlyReduction(deopt);
+}
+
+void BytecodeGraphBuilder::VisitCallNoFeedback() {
+  // Emiting SoftDeopt to prevent compiler from inlining CallNoFeedback in
+  // one-shot.
+  BuildSoftDeopt();
 }
 
 void BytecodeGraphBuilder::VisitCallProperty() {
