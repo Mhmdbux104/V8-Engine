@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "3a6e5fc1_86814a95",
+        "filename": "src/regexp/property-sequences.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-09-18T10:37:00Z",
+      "side": 1,
+      "message": "Once a year, with each Unicode version update. Hopefully ICU will add support for these properties before the next Unicode bump happens, at which point we no longer have to hardcode the data.",
+      "parentUuid": "15b4deb4_81afcd5c",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0fe2ec0d_7c22db8f",
         "filename": "src/regexp/regexp-parser.cc",
         "patchSetId": 1
@@ -121,6 +139,24 @@
     },
     {
       "key": {
+        "uuid": "03507b38_d3c38235",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-09-18T10:37:00Z",
+      "side": 1,
+      "message": "Please elaborate on the C++ unorthodox-ness :) I can easily tweak the generator scripts accordingly if you have specific suggestions.",
+      "parentUuid": "157f60f2_c3b724fa",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a600001_2f07be3d",
         "filename": "test/mjsunit/harmony/regexp-property-emoji-flag-sequence-generated.js",
         "patchSetId": 1
@@ -132,6 +168,24 @@
       "writtenOn": "2018-09-18T10:03:57Z",
       "side": 1,
       "message": "Do we have any coverage for the negative case (assertFalse(re.test(...)))?",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88173bc1_e04ac653",
+        "filename": "test/mjsunit/harmony/regexp-property-emoji-flag-sequence-generated.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-09-18T10:37:00Z",
+      "side": 1,
+      "message": "Ack. We should add a non-generated test file that includes some negative tests, as well as things like \\P{SomeSequenceProperty} and [\\p{SomeSequenceProperty}]. Will suggest something.",
+      "parentUuid": "0a600001_2f07be3d",
       "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
