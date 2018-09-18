@@ -175,6 +175,24 @@
     },
     {
       "key": {
+        "uuid": "f02d9f61_2aef1c90",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-09-18T11:43:20Z",
+      "side": 1,
+      "message": "Yeah I prefer not to over-engineer this. One zero to terminate a sequence, another zero to terminate the sequence of sequences :)",
+      "parentUuid": "5702ad69_7f84ba5c",
+      "revId": "8d422738271eb2835a6e2d2020321c3903ffbc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a600001_2f07be3d",
         "filename": "test/mjsunit/harmony/regexp-property-emoji-flag-sequence-generated.js",
         "patchSetId": 1
