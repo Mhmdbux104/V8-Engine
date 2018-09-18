@@ -6807,6 +6807,8 @@ Reduction JSCallReducer::ReduceDataViewPrototypeGet(
   // Only do stuff if the {receiver} is really a DataView.
   if (NodeProperties::HasInstanceTypeWitness(isolate(), receiver, effect,
                                              JS_DATA_VIEW_TYPE)) {
+    Node* external_pointer;
+
     // Check that the {offset} is within range for the {receiver}.
     HeapObjectMatcher m(receiver);
     if (m.HasValue()) {
@@ -6818,11 +6820,6 @@ Reduction JSCallReducer::ReduceDataViewPrototypeGet(
         return NoChange();
       }
 
-      // The {receiver}s [[ByteOffset]] must be within Unsigned31 range.
-      if (dataview->byte_offset() > kMaxInt) {
-        return NoChange();
-      }
-
       // Check that the {offset} is within range of the {byte_length}.
       Node* byte_length =
           jsgraph()->Constant(dataview->byte_length() - (element_size - 1));
@@ -6830,9 +6827,9 @@ Reduction JSCallReducer::ReduceDataViewPrototypeGet(
           graph()->NewNode(simplified()->CheckBounds(p.feedback()), offset,
                            byte_length, effect, control);
 
-      // Add the [[ByteOffset]] to compute the effective offset.
-      Node* byte_offset = jsgraph()->Constant(dataview->byte_offset());
-      offset = graph()->NewNode(simplified()->NumberAdd(), offset, byte_offset);
+      // Determine the external pointer from the {dataview}.
+      external_pointer =
+          jsgraph()->PointerConstant(dataview->external_pointer());
     } else {
       // We only deal with DataViews here that have Smi [[ByteLength]]s.
       Node* byte_length = effect =
@@ -6843,11 +6840,11 @@ Reduction JSCallReducer::ReduceDataViewPrototypeGet(
           simplified()->CheckSmi(p.feedback()), byte_length, effect, control);
 
       // Check that the {offset} is within range of the {byte_length}.
-      offset = effect =
-          graph()->NewNode(simplified()->CheckBounds(p.feedback()), offset,
-                           byte_length, effect, control);
-
       if (element_size > 0) {
+        offset = effect = graph()->NewNode(
+            simplified()->CheckBounds(p.feedback()), offset,
+            jsgraph()->Constant(kMaxInt - (element_size - 1)), effect, control);
+
         // For non-byte accesses we also need to check that the {offset}
         // plus the {element_size}-1 fits within the given {byte_length}.
         Node* end_offset =
@@ -6855,18 +6852,17 @@ Reduction JSCallReducer::ReduceDataViewPrototypeGet(
                              jsgraph()->Constant(element_size - 1));
         effect = graph()->NewNode(simplified()->CheckBounds(p.feedback()),
                                   end_offset, byte_length, effect, control);
+      } else {
+        offset = effect =
+            graph()->NewNode(simplified()->CheckBounds(p.feedback()), offset,
+                             byte_length, effect, control);
       }
 
-      // The {receiver}s [[ByteOffset]] also needs to be a (positive) Smi.
-      Node* byte_offset = effect =
+      // Determine the external pointer for the {receiver}.
+      external_pointer = effect =
           graph()->NewNode(simplified()->LoadField(
-                               AccessBuilder::ForJSArrayBufferViewByteOffset()),
+                               AccessBuilder::ForJSDataViewExternalPointer()),
                            receiver, effect, control);
-      byte_offset = effect = graph()->NewNode(
-          simplified()->CheckSmi(p.feedback()), byte_offset, effect, control);
-
-      // Compute the buffer index at which we'll read.
-      offset = graph()->NewNode(simplified()->NumberAdd(), offset, byte_offset);
     }
 
     // Coerce {is_little_endian} to boolean.
@@ -6900,15 +6896,10 @@ Reduction JSCallReducer::ReduceDataViewPrototypeGet(
           check, effect, control);
     }
 
-    // Get the buffer's backing store.
-    Node* backing_store = effect = graph()->NewNode(
-        simplified()->LoadField(AccessBuilder::ForJSArrayBufferBackingStore()),
-        buffer, effect, control);
-
     // Perform the load.
     Node* value = effect = graph()->NewNode(
-        simplified()->LoadDataViewElement(element_type), buffer, backing_store,
-        offset, is_little_endian, effect, control);
+        simplified()->LoadDataViewElement(element_type), buffer,
+        external_pointer, offset, is_little_endian, effect, control);
 
     // Continue on the regular path.
     ReplaceWithValue(node, value, effect, control);
@@ -6945,6 +6936,8 @@ Reduction JSCallReducer::ReduceDataViewPrototypeSet(
   // Only do stuff if the {receiver} is really a DataView.
   if (NodeProperties::HasInstanceTypeWitness(isolate(), receiver, effect,
                                              JS_DATA_VIEW_TYPE)) {
+    Node* external_pointer;
+
     // Check that the {offset} is within range for the {receiver}.
     HeapObjectMatcher m(receiver);
     if (m.HasValue()) {
@@ -6956,11 +6949,6 @@ Reduction JSCallReducer::ReduceDataViewPrototypeSet(
         return NoChange();
       }
 
-      // The {receiver}s [[ByteOffset]] must be within Unsigned31 range.
-      if (dataview->byte_offset() > kMaxInt) {
-        return NoChange();
-      }
-
       // Check that the {offset} is within range of the {byte_length}.
       Node* byte_length =
           jsgraph()->Constant(dataview->byte_length() - (element_size - 1));
@@ -6968,9 +6956,9 @@ Reduction JSCallReducer::ReduceDataViewPrototypeSet(
           graph()->NewNode(simplified()->CheckBounds(p.feedback()), offset,
                            byte_length, effect, control);
 
-      // Add the [[ByteOffset]] to compute the effective offset.
-      Node* byte_offset = jsgraph()->Constant(dataview->byte_offset());
-      offset = graph()->NewNode(simplified()->NumberAdd(), offset, byte_offset);
+      // Determine the external pointer from the {dataview}.
+      external_pointer =
+          jsgraph()->PointerConstant(dataview->external_pointer());
     } else {
       // We only deal with DataViews here that have Smi [[ByteLength]]s.
       Node* byte_length = effect =
@@ -6995,16 +6983,11 @@ Reduction JSCallReducer::ReduceDataViewPrototypeSet(
                                   end_offset, byte_length, effect, control);
       }
 
-      // The {receiver}s [[ByteOffset]] also needs to be a (positive) Smi.
-      Node* byte_offset = effect =
+      // Determine the external pointer for the {receiver}.
+      external_pointer = effect =
           graph()->NewNode(simplified()->LoadField(
-                               AccessBuilder::ForJSArrayBufferViewByteOffset()),
+                               AccessBuilder::ForJSDataViewExternalPointer()),
                            receiver, effect, control);
-      byte_offset = effect = graph()->NewNode(
-          simplified()->CheckSmi(p.feedback()), byte_offset, effect, control);
-
-      // Compute the buffer index at which we'll read.
-      offset = graph()->NewNode(simplified()->NumberAdd(), offset, byte_offset);
     }
 
     // Coerce {is_little_endian} to boolean.
@@ -7044,19 +7027,13 @@ Reduction JSCallReducer::ReduceDataViewPrototypeSet(
           check, effect, control);
     }
 
-    // Get the buffer's backing store.
-    Node* backing_store = effect = graph()->NewNode(
-        simplified()->LoadField(AccessBuilder::ForJSArrayBufferBackingStore()),
-        buffer, effect, control);
-
     // Perform the store.
     effect = graph()->NewNode(simplified()->StoreDataViewElement(element_type),
-                              buffer, backing_store, offset, value,
+                              buffer, external_pointer, offset, value,
                               is_little_endian, effect, control);
 
-    Node* value = jsgraph()->UndefinedConstant();
-
     // Continue on the regular path.
+    Node* value = jsgraph()->UndefinedConstant();
     ReplaceWithValue(node, value, effect, control);
     return Changed(value);
   }
