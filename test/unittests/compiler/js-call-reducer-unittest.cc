@@ -26,7 +26,11 @@ class JSCallReducerTest : public TypedGraphTest {
       js_heap_broker()->SerializeStandardObjects();
     }
   }
+<<<<<<< HEAD
+  ~JSCallReducerTest() override {}
+=======
   ~JSCallReducerTest() override = default;
+>>>>>>> 0dd2a1712162de72da0f413b4de9056cbe31ef29
 
  protected:
   Reduction Reduce(Node* node) {
