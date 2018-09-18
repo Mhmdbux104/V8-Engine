@@ -16,6 +16,24 @@
       "revId": "a2f3bbe6a47d580a41375face7935065b3e890e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ebb87c0_d76514b5",
+        "filename": "src/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3970,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-09-18T13:34:15Z",
+      "side": 1,
+      "message": "Let me drop Clear() for now.\n\nAs it seems non-trivial to move RunMicrotasks to MicrotaskQueue, can I do it in a separate CL?\nHere is a WIP CL for that: https://crrev.com/c/1229655",
+      "parentUuid": "4282263a_1a54393f",
+      "revId": "a2f3bbe6a47d580a41375face7935065b3e890e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
