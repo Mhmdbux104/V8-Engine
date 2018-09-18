@@ -22,6 +22,30 @@
       "revId": "532eaf00eb126708daec4259ccd68a2b12686c18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb844b5_8d032b75",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-18T09:33:40Z",
+      "side": 1,
+      "message": "Also, for context on the usage of auto in TurboFan see here: https://cs.chromium.org/chromium/src/v8/src/compiler/STYLE?sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1",
+      "parentUuid": "2eb55e6d_001a00ba",
+      "range": {
+        "startLine": 669,
+        "startChar": 15,
+        "endLine": 669,
+        "endChar": 19
+      },
+      "revId": "532eaf00eb126708daec4259ccd68a2b12686c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
