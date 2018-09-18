@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14e5d3ec_ec990cb0",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-09-18T14:51:43Z",
+      "side": 0,
+      "message": "I still think it\u0027s worthwhile that the engine can accept a code manager from the outside.",
+      "revId": "95cd71c25a5d031e6e364496c78a5635b1bc6c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
