@@ -1,0 +1,4 @@
+Remove WasNeutered() from the JSArrayBuffer field accessors!
+Optimize the builtin code?
+Limit JSArrayBuffer::kMaxLength to UnsignedSmall range on 32-bit?
+  Then CheckBounds doesn't need to change
