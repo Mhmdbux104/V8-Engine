@@ -34,6 +34,24 @@
       "revId": "95cd71c25a5d031e6e364496c78a5635b1bc6c8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be1c88e6_ad249d0c",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-09-18T15:56:46Z",
+      "side": 0,
+      "message": "Sure, makes sense. Fine to land this way, and refactoring is easy if we do need it later.",
+      "parentUuid": "bc4ee66a_9943e1ea",
+      "revId": "95cd71c25a5d031e6e364496c78a5635b1bc6c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
