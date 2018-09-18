@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d276feef_ad35553c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-09-18T06:38:41Z",
+      "side": 1,
+      "message": "What was the reason for not serializing Object::BooleanValue? This seems to be quite a bit of code to duplicate here.",
+      "range": {
+        "startLine": 1812,
+        "startChar": 0,
+        "endLine": 1827,
+        "endChar": 14
+      },
+      "revId": "d9350b8277a2d3dd5c5c28ee3f7d169050de4d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
