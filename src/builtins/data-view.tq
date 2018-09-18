@@ -5,13 +5,13 @@
 module data_view {
 
   extern operator '.buffer'
-      macro LoadArrayBufferViewBuffer(JSArrayBufferView): JSArrayBuffer;
+      macro LoadJSArrayBufferViewBuffer(JSArrayBufferView): JSArrayBuffer;
   extern operator '.byte_length'
-      macro LoadDataViewByteLength(JSDataView): Number;
+      macro LoadJSArrayBufferViewByteLength(JSArrayBufferView): uintptr;
   extern operator '.byte_offset'
-      macro LoadDataViewByteOffset(JSDataView): Number;
+      macro LoadJSArrayBufferViewByteOffset(JSArrayBufferView): uintptr;
   extern operator '.backing_store'
-      macro LoadArrayBufferBackingStore(JSArrayBuffer): RawPtr;
+      macro LoadJSArrayBufferBackingStore(JSArrayBuffer): RawPtr;
 
   macro MakeDataViewGetterNameString(kind: constexpr ElementsKind): String {
     if constexpr (kind == UINT8_ELEMENTS) {
@@ -97,7 +97,7 @@ module data_view {
       // here if the JSArrayBuffer of the {dataView} was neutered.
       return 0;
     }
-    return dataView.byte_length;
+    return Convert<Number>(dataView.byte_length);
   }
 
   // ES6 section 24.2.4.3 get DataView.prototype.byteOffset
@@ -110,7 +110,7 @@ module data_view {
       // here if the JSArrayBuffer of the {dataView} was neutered.
       return 0;
     }
-    return dataView.byte_offset;
+    return Convert<Number>(dataView.byte_offset);
   }
 
   extern macro BitcastInt32ToFloat32(uint32): float32;
@@ -414,20 +414,18 @@ module data_view {
                      MakeDataViewGetterNameString(kind));
     }
 
-    let viewOffset: Number = dataView.byte_offset;
-    let viewSize: Number = dataView.byte_length;
-    let elementSize: Number = DataViewElementSize(kind);
+    let getIndexFloat: float64 = Convert<float64>(getIndex);
+    let getIndexIntptr: intptr = Signed(Convert<uintptr>(getIndexFloat));
 
-    if (getIndex + elementSize > viewSize) {
+    let viewOffset: intptr = Signed(dataView.byte_offset);
+    let viewSize: intptr = Signed(dataView.byte_length);
+    let elementSize: intptr = DataViewElementSize(kind);
+
+    if (getIndexIntptr + elementSize > viewSize) {
       ThrowRangeError(context, kInvalidDataViewAccessorOffset);
     }
 
-    let getIndexFloat: float64 = Convert<float64>(getIndex);
-    let getIndexIntptr: intptr = Signed(Convert<uintptr>(getIndexFloat));
-    let viewOffsetFloat: float64 = Convert<float64>(viewOffset);
-    let viewOffsetIntptr: intptr = Signed(Convert<uintptr>(viewOffsetFloat));
-
-    let bufferIndex: intptr = getIndexIntptr + viewOffsetIntptr;
+    let bufferIndex: intptr = getIndexIntptr + viewOffset;
 
     if constexpr (kind == UINT8_ELEMENTS) {
       return LoadDataView8(buffer, bufferIndex, false);
@@ -736,20 +734,18 @@ module data_view {
                      MakeDataViewSetterNameString(kind));
     }
 
-    let viewOffset: Number = dataView.byte_offset;
-    let viewSize: Number = dataView.byte_length;
-    let elementSize: Number = DataViewElementSize(kind);
+    let getIndexFloat: float64 = Convert<float64>(getIndex);
+    let getIndexIntptr: intptr = Signed(Convert<uintptr>(getIndexFloat));
 
-    if (getIndex + elementSize > viewSize) {
+    let viewOffset: intptr = Signed(dataView.byte_offset);
+    let viewSize: intptr = Signed(dataView.byte_length);
+    let elementSize: intptr = DataViewElementSize(kind);
+
+    if (getIndexIntptr + elementSize > viewSize) {
       ThrowRangeError(context, kInvalidDataViewAccessorOffset);
     }
 
-    let getIndexFloat: float64 = Convert<float64>(getIndex);
-    let getIndexIntptr: intptr = Signed(Convert<uintptr>(getIndexFloat));
-    let viewOffsetFloat: float64 = Convert<float64>(viewOffset);
-    let viewOffsetIntptr: intptr = Signed(Convert<uintptr>(viewOffsetFloat));
-
-    let bufferIndex: intptr = getIndexIntptr + viewOffsetIntptr;
+    let bufferIndex: intptr = getIndexIntptr + viewOffset;
 
     if constexpr (kind == BIGUINT64_ELEMENTS || kind == BIGINT64_ELEMENTS) {
       StoreDataViewBigInt(buffer, bufferIndex, bigIntValue,
