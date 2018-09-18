@@ -22,6 +22,30 @@
       "revId": "4de56c41c2eaebc1b11394351de9e8a17e052396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c26ec93_34e27d96",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-18T13:40:37Z",
+      "side": 1,
+      "message": "These are pointer values though.",
+      "parentUuid": "95d0d932_51d9d2a6",
+      "range": {
+        "startLine": 1954,
+        "startChar": 0,
+        "endLine": 1973,
+        "endChar": 29
+      },
+      "revId": "4de56c41c2eaebc1b11394351de9e8a17e052396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
