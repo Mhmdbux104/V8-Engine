@@ -945,7 +945,11 @@ class ParserBase {
 
   void ReportClassifierError(
       const typename ExpressionClassifier::Error& error) {
-    impl()->ReportMessageAt(error.location, error.message, error.arg);
+    // TODO(sattlerf): clean up
+    if (classifier()->does_error_reporting())
+      impl()->ReportMessageAt(error.location, error.message, error.arg);
+    else
+      impl()->ReportMessageAt2(error.location, error.message, error.arg);
   }
 
   void ValidateExpression(bool* ok) {
@@ -4407,7 +4411,11 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
             nullptr, kind, FunctionLiteral::kAnonymousExpression,
             formal_parameters.scope, &dummy_num_parameters,
             &produced_preparsed_scope_data, false, false, CHECK_OK);
-        DCHECK_NE(result, kLazyParsingAborted);
+        if (pending_error_handler()->error_is_unkown()) {
+          // TODO (sattlerf): needs extra handling?
+        } else {
+          DCHECK_NE(result, kLazyParsingAborted);
+        }
         DCHECK_NULL(produced_preparsed_scope_data);
         USE(result);
         formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,

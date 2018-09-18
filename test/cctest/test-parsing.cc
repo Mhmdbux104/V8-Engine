@@ -1551,7 +1551,8 @@ void TestParserSyncWithFlags(i::Handle<i::String> source,
           source->ToCString().get(), message_string->ToCString().get());
     }
     // Check that preparser and parser produce the same error.
-    if (test_preparser && !ignore_error_msg) {
+    if (test_preparser && !ignore_error_msg &&
+        !pending_error_handler.error_is_unkown()) {
       i::Handle<i::String> preparser_message =
           pending_error_handler.FormatErrorMessageForTest(CcTest::i_isolate());
       if (!i::String::Equals(isolate, message_string, preparser_message)) {

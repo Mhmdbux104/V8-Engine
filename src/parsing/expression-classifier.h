@@ -46,7 +46,7 @@ class DuplicateFinder;
 // by calling the method Discard.  Both actions result in removing the
 // classifier from the parser's stack.
 
-template <typename Types>
+template <typename Types, bool ReportErrors = Types::ReportErrors>
 class ExpressionClassifier {
  public:
   enum ErrorKind : unsigned {
@@ -89,7 +89,7 @@ class ExpressionClassifier {
                                 DuplicateFinder* duplicate_finder = nullptr)
       : base_(base),
         previous_(base->classifier_),
-        zone_(base->impl()->zone()),
+        // zone_(base->impl()->zone()),
         reported_errors_(base->impl()->GetReportedErrorList()),
         duplicate_finder_(duplicate_finder),
         invalid_productions_(0),
@@ -102,6 +102,8 @@ class ExpressionClassifier {
     Discard();
     if (base_->classifier_ == this) base_->classifier_ = previous_;
   }
+
+  V8_INLINE bool does_error_reporting() { return ReportErrors; }
 
   V8_INLINE bool is_valid(unsigned productions) const {
     return (invalid_productions_ & productions) == 0;
@@ -274,7 +276,8 @@ class ExpressionClassifier {
     Add(Error(loc, message, kLetPatternProduction, arg));
   }
 
-  void Accumulate(ExpressionClassifier* inner, unsigned productions) {
+  V8_INLINE void Accumulate(ExpressionClassifier* const inner,
+                            unsigned productions) {
     DCHECK_EQ(inner->reported_errors_, reported_errors_);
     DCHECK_EQ(inner->reported_errors_begin_, reported_errors_end_);
     DCHECK_EQ(inner->reported_errors_end_, reported_errors_->length());
@@ -298,48 +301,60 @@ class ExpressionClassifier {
           invalid_productions_ |= ArrowFormalParametersProduction;
         }
       }
-      // Traverse the list of errors reported by the inner classifier
-      // to copy what's necessary.
-      if (errors != 0 || copy_BP_to_AFP) {
-        invalid_productions_ |= errors;
-        int binding_pattern_index = inner->reported_errors_end_;
-        for (int i = inner->reported_errors_begin_;
-             i < inner->reported_errors_end_; i++) {
-          int k = reported_errors_->at(i).kind;
-          if (errors & (1 << k)) Copy(i);
-          // Check if it's a BP error that has to be copied to an AFP error.
-          if (k == kBindingPatternProduction && copy_BP_to_AFP) {
-            if (reported_errors_end_ <= i) {
-              // If the BP error itself has not already been copied,
-              // copy it now and change it to an AFP error.
-              Copy(i);
-              reported_errors_->at(reported_errors_end_-1).kind =
-                  kArrowFormalParametersProduction;
-            } else {
-              // Otherwise, if the BP error was already copied, keep its
-              // position and wait until the end of the traversal.
-              DCHECK_EQ(reported_errors_end_, i+1);
-              binding_pattern_index = i;
-            }
-          }
+      if (ReportErrors) {
+        if (errors != 0 || copy_BP_to_AFP) {
+          AccImpl(inner, productions, errors, copy_BP_to_AFP);
         }
-        // Do we still have to copy the BP error to an AFP error?
-        if (binding_pattern_index < inner->reported_errors_end_) {
-          // If there's still unused space in the list of the inner
-          // classifier, copy it there, otherwise add it to the end
-          // of the list.
-          if (reported_errors_end_ < inner->reported_errors_end_)
-            Copy(binding_pattern_index);
-          else
-            Add(reported_errors_->at(binding_pattern_index));
-          reported_errors_->at(reported_errors_end_-1).kind =
-              kArrowFormalParametersProduction;
+      } else {
+        if (errors != 0 || copy_BP_to_AFP) {
+          invalid_productions_ |= errors;
         }
       }
     }
     reported_errors_->Rewind(reported_errors_end_);
     inner->reported_errors_begin_ = inner->reported_errors_end_ =
         reported_errors_end_;
+  }
+
+  void AccImpl(ExpressionClassifier* const inner, unsigned productions,
+               unsigned errors, bool copy_BP_to_AFP) {
+    // Traverse the list of errors reported by the inner classifier
+    // to copy what's necessary.
+
+    invalid_productions_ |= errors;
+    int binding_pattern_index = inner->reported_errors_end_;
+    for (int i = inner->reported_errors_begin_; i < inner->reported_errors_end_;
+         i++) {
+      int k = reported_errors_->at(i).kind;
+      if (errors & (1 << k)) Copy(i);
+      // Check if it's a BP error that has to be copied to an AFP error.
+      if (k == kBindingPatternProduction && copy_BP_to_AFP) {
+        if (reported_errors_end_ <= i) {
+          // If the BP error itself has not already been copied,
+          // copy it now and change it to an AFP error.
+          Copy(i);
+          reported_errors_->at(reported_errors_end_ - 1).kind =
+              kArrowFormalParametersProduction;
+        } else {
+          // Otherwise, if the BP error was already copied, keep its
+          // position and wait until the end of the traversal.
+          DCHECK_EQ(reported_errors_end_, i + 1);
+          binding_pattern_index = i;
+        }
+      }
+    }
+    // Do we still have to copy the BP error to an AFP error?
+    if (binding_pattern_index < inner->reported_errors_end_) {
+      // If there's still unused space in the list of the inner
+      // classifier, copy it there, otherwise add it to the end
+      // of the list.
+      if (reported_errors_end_ < inner->reported_errors_end_)
+        Copy(binding_pattern_index);
+      else
+        Add(reported_errors_->at(binding_pattern_index));
+      reported_errors_->at(reported_errors_end_ - 1).kind =
+          kArrowFormalParametersProduction;
+    }
   }
 
   V8_INLINE void Discard() {
@@ -354,17 +369,20 @@ class ExpressionClassifier {
 
  private:
   V8_INLINE const Error& reported_error(ErrorKind kind) const {
-    if (invalid_productions_ & (1 << kind)) {
-      for (int i = reported_errors_begin_; i < reported_errors_end_; i++) {
-        if (reported_errors_->at(i).kind == kind)
-          return reported_errors_->at(i);
+    if (ReportErrors) {
+      if (invalid_productions_ & (1 << kind)) {
+        for (int i = reported_errors_begin_; i < reported_errors_end_; i++) {
+          if (reported_errors_->at(i).kind == kind)
+            return reported_errors_->at(i);
+        }
+        UNREACHABLE();
       }
+      // We should only be looking for an error when we know that one has
+      // been reported.  But we're not...  So this is to make sure we have
+      // the same behaviour.
       UNREACHABLE();
     }
-    // We should only be looking for an error when we know that one has
-    // been reported.  But we're not...  So this is to make sure we have
-    // the same behaviour.
-    UNREACHABLE();
+    // TODO(sattlerf): handle only for exper used in parser
 
     // Make MSVC happy by returning an error from this inaccessible path.
     static Error none;
@@ -375,7 +393,7 @@ class ExpressionClassifier {
   // It is expected that this classifier is the last one in the stack.
   V8_INLINE void Add(const Error& e) {
     DCHECK_EQ(reported_errors_end_, reported_errors_->length());
-    reported_errors_->Add(e, zone_);
+    reported_errors_->Add(e, base_->impl()->zone());
     reported_errors_end_++;
   }
 
@@ -393,7 +411,8 @@ class ExpressionClassifier {
 
   typename Types::Base* base_;
   ExpressionClassifier* previous_;
-  Zone* zone_;
+  // TODO(sattlerf): clean up
+  //Zone* zone_;
   ZoneList<Error>* reported_errors_;
   DuplicateFinder* duplicate_finder_;
   unsigned invalid_productions_ : 15;
@@ -410,7 +429,6 @@ class ExpressionClassifier {
 
   DISALLOW_COPY_AND_ASSIGN(ExpressionClassifier);
 };
-
 
 #undef ERROR_CODES
 

@@ -128,7 +128,8 @@ PreParser::PreParseResult PreParser::PreParseFunction(
   function_scope->set_is_being_lazily_parsed(true);
 #endif
 
-  DCHECK(!track_unresolved_variables_);
+  // TODO(sattlerf): needed?
+  //DCHECK(!track_unresolved_variables_);
   track_unresolved_variables_ =
       ShouldTrackUnresolvedVariables(is_inner_function);
 
@@ -225,6 +226,9 @@ PreParser::PreParseResult PreParser::PreParseFunction(
   } else if (stack_overflow()) {
     return kPreParseStackOverflow;
   } else if (!*ok) {
+    if (pending_error_handler()->error_is_unkown()) {
+      return kPreParseAbort;
+    }
     DCHECK(pending_error_handler()->has_pending_error());
   } else {
     DCHECK_EQ(Token::RBRACE, scanner()->peek());
@@ -237,7 +241,15 @@ PreParser::PreParseResult PreParser::PreParseFunction(
           !IsConciseMethod(kind);
       ValidateFormalParameters(function_scope->language_mode(),
                                allow_duplicate_parameters,
-                               CHECK_OK_VALUE(kPreParseSuccess));
+                               // TODO(sattlerf): clean up
+                               // CHECK_OK_VALUE(kPreParseSuccess));
+                               ok);
+      if (!*ok) {
+        if (pending_error_handler()->error_is_unkown()) {
+          return kPreParseAbort;
+        }
+        return kPreParseSuccess;
+      }
 
       *produced_preparsed_scope_data = ProducedPreParsedScopeData::For(
           preparsed_scope_data_builder_, main_zone());
