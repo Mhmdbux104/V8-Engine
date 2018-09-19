@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca5dee5b_7772b246",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2618,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-19T08:36:43Z",
+      "side": 1,
+      "message": "Jaro: ebx is callee-saved, this comment looks wrong.",
+      "revId": "ded08bc8fb504f69d565ff19fe9c9e3e298ffa16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edafc52f_57641853",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-19T08:36:43Z",
+      "side": 1,
+      "message": "This is the bugfix. I missed this when changing CEntry call interface descriptors.",
+      "revId": "ded08bc8fb504f69d565ff19fe9c9e3e298ffa16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
