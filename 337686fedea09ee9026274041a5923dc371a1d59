@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "890b677f_6cf10fe7",
+        "filename": "test/mjsunit/harmony/atomics-notify.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-19T19:05:35Z",
+      "side": 1,
+      "message": "Can you explain what this test aims to...test?\n\nCould you instead/also add a little cctest to test/cctest/test-usecounters?",
+      "revId": "337686fedea09ee9026274041a5923dc371a1d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
