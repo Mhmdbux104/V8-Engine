@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2997215e_f20f0d6d",
+        "filename": "test/mjsunit/regress/regress-crbug-885404.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-09-19T08:36:39Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 32
+      },
+      "revId": "a9ebc4b1eb718d5511a44e65bc4298104e1dcc95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
