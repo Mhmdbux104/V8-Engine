@@ -533,7 +533,7 @@ class JSEntryStub : public PlatformCodeStub {
                    ? BUILTIN_CODE(isolate(), JSConstructEntryTrampoline)
                    : BUILTIN_CODE(isolate(), JSEntryTrampoline);
       case SpecialTarget::kRunMicrotasks:
-        return BUILTIN_CODE(isolate(), RunMicrotasks);
+        return BUILTIN_CODE(isolate(), RunMicrotasksTrampoline);
     }
     UNREACHABLE();
     return Handle<Code>();
