@@ -365,29 +365,33 @@ constexpr inline T AddressFrom(intptr_t x) {
   return static_cast<T>(static_cast<T>(0) + x);
 }
 
-
 // Return the largest multiple of m which is <= x.
+// Dynamic {m} must be a power of two.
 template <typename T>
 inline T RoundDown(T x, intptr_t m) {
-  // m must be a power of two.
   DCHECK(m != 0 && ((m & (m - 1)) == 0));
   return AddressFrom<T>(OffsetFrom(x) & -m);
 }
+// Static {m}, no constraints.
 template <intptr_t m, typename T>
 constexpr inline T RoundDown(T x) {
-  // m must be a power of two.
-  STATIC_ASSERT(m != 0 && ((m & (m - 1)) == 0));
-  return AddressFrom<T>(OffsetFrom(x) & -m);
+  return m != 0 && ((m & (m - 1)) == 0)  // power of two?
+             ? AddressFrom<T>(OffsetFrom(x) & -m)
+             : AddressFrom<T>(((OffsetFrom(x) / m) * m));
 }
 
 // Return the smallest multiple of m which is >= x.
+// Dynamic {m} must be a power of two.
 template <typename T>
 inline T RoundUp(T x, intptr_t m) {
   return RoundDown<T>(static_cast<T>(x + m - 1), m);
 }
+// Static {m}, no constraints.
 template <intptr_t m, typename T>
 constexpr inline T RoundUp(T x) {
-  return RoundDown<m, T>(static_cast<T>(x + m - 1));
+  return m != 0 && ((m & (m - 1)) == 0)  // power of two?
+             ? AddressFrom<T>((OffsetFrom(x) + (m - 1)) & -m)
+             : AddressFrom<T>(((OffsetFrom(x) + (m - 1) / m) * m));
 }
 
 template <typename T, typename U>

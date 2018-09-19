@@ -48,11 +48,7 @@ class JumpTableAssembler : public TurboAssembler {
 
   // Determine the size of a jump table containing the given number of slots.
   static constexpr uint32_t SizeForNumberOfSlots(uint32_t slot_count) {
-    // TODO(wasm): Once the {RoundUp} utility handles non-powers of two values,
-    // use: {RoundUp<kJumpTableSlotsPerLine>(slot_count) * kJumpTableLineSize}
-    return ((slot_count + kJumpTableSlotsPerLine - 1) /
-            kJumpTableSlotsPerLine) *
-           kJumpTableLineSize;
+    return RoundUp<kJumpTableSlotsPerLine>(slot_count) * kJumpTableLineSize;
   }
 
   static void EmitLazyCompileJumpSlot(Address base, uint32_t slot_index,
