@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ece4c52a_f3492dee",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1002666
+      },
+      "writtenOn": "2018-09-19T00:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3925d440_52d6e095",
+      "range": {
+        "startLine": 1420,
+        "startChar": 50,
+        "endLine": 1420,
+        "endChar": 56
+      },
+      "revId": "871b2709dfaac8a3ca338d8c3d06a7bf1ad5286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1214c56a_56378343",
         "filename": "src/d8.cc",
         "patchSetId": 4
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "38acc269_6b97d16c",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1002666
+      },
+      "writtenOn": "2018-09-19T00:09:45Z",
+      "side": 1,
+      "message": "Refactored to use GetValue() which was already in this file.",
+      "parentUuid": "1214c56a_56378343",
+      "revId": "871b2709dfaac8a3ca338d8c3d06a7bf1ad5286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f20f535d_95a92008",
         "filename": "src/d8.cc",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "871b2709dfaac8a3ca338d8c3d06a7bf1ad5286b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e426ac_1e3f67dd",
+        "filename": "src/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1002666
+      },
+      "writtenOn": "2018-09-19T00:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f20f535d_95a92008",
+      "revId": "871b2709dfaac8a3ca338d8c3d06a7bf1ad5286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
