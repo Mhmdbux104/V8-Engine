@@ -93,12 +93,24 @@ class ObjectVisitor {
   virtual void VisitPointers(HeapObject* host, MaybeObject** start,
                              MaybeObject** end) = 0;
 
+  // We maintain lists of some object types and recreate those lists after
+  // GC. Thus, we need to mark which pointers belong to such lists. The default
+  // implementation treats them as strong pointers. Visitors who want to ignore
+  // them must override this function with empty.
+  virtual void VisitWeakListPointers(HeapObject* host, Object** start,
+                                     Object** end) {
+    VisitPointers(host, start, end);
+  }
+
   // Handy shorthand for visiting a single pointer.
   virtual void VisitPointer(HeapObject* host, Object** p) {
     VisitPointers(host, p, p + 1);
   }
   virtual void VisitPointer(HeapObject* host, MaybeObject** p) {
     VisitPointers(host, p, p + 1);
+  }
+  virtual void VisitWeakListPointer(HeapObject* host, Object** p) {
+    VisitWeakListPointers(host, p, p + 1);
   }
 
   // To allow lazy clearing of inline caches the visitor has
