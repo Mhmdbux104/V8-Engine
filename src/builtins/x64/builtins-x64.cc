@@ -481,6 +481,27 @@ void Builtins::Generate_JSConstructEntryTrampoline(MacroAssembler* masm) {
   Generate_JSEntryTrampolineHelper(masm, true);
 }
 
+void Builtins::Generate_RunMicrotasksTrampoline(MacroAssembler* masm) {
+// Expects a `MicrotaskQueue*` for the C++ function parameter.
+// (see Handle::Invoke in execution.cc).
+
+#ifdef _WIN64
+  // MSVC parameters in:
+  // rcx: microtask_queue
+  __ movp(rax, rcx);
+
+#else  // _WIN64
+  // GCC parameters in:
+  // rdi: microtask_queue
+  __ movp(rax, rdi);
+#endif
+
+  // ----------- S t a t e -------------
+  //  -- rax : microtask queue
+  // -----------------------------------
+  __ Jump(BUILTIN_CODE(masm->isolate(), RunMicrotasks), RelocInfo::CODE_TARGET);
+}
+
 static void GetSharedFunctionInfoBytecode(MacroAssembler* masm,
                                           Register sfi_data,
                                           Register scratch1) {
