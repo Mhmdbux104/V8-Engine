@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c6b8ea2_0afaec63",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-19T14:21:54Z",
+      "side": 1,
+      "message": "Semantics change if the check is moved to before scratch +\u003d 1, no? Also, if left here the stack_overflow case will restore eax without having spilled it first.",
+      "revId": "57db6829d48c261cfe256d48fef3d5b8f74f05c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
