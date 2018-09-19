@@ -439,6 +439,15 @@ void Builtins::Generate_JSConstructEntryTrampoline(MacroAssembler* masm) {
   Generate_JSEntryTrampolineHelper(masm, true);
 }
 
+void Builtins::Generate_RunMicrotasksTrampoline(MacroAssembler* masm) {
+  CallInterfaceDescriptorData* descriptor =
+      CallDescriptors::call_descriptor_data(CallDescriptors::RunMicrotasks);
+  DCHECK_LT(0, descriptor->register_param_count());
+  Register first_param_register = descriptor->register_param(0);
+  __ mov(first_param_register, a0);
+  __ Jump(BUILTIN_CODE(masm->isolate(), RunMicrotasks), RelocInfo::CODE_TARGET);
+}
+
 static void GetSharedFunctionInfoBytecode(MacroAssembler* masm,
                                           Register sfi_data,
                                           Register scratch1) {
