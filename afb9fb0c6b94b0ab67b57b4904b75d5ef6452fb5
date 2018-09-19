@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74b83d1c_fa2e4eee",
+        "filename": "test/mjsunit/d8/d8-worker-script.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-09-19T00:27:23Z",
+      "side": 1,
+      "message": "s/names/named/",
+      "revId": "afb9fb0c6b94b0ab67b57b4904b75d5ef6452fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
