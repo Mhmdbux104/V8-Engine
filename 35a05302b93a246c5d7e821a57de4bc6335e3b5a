@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a680f938_b0b576e8",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-19T14:29:39Z",
+      "side": 1,
+      "message": "q: Do you think it\u0027d be clearer to reference kRootRegister instead of ebx?",
+      "revId": "35a05302b93a246c5d7e821a57de4bc6335e3b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d6be83_ad571f78",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-19T14:29:39Z",
+      "side": 1,
+      "message": "This, LoadRoot, TailCallRuntime, and the external reference access above will need an initialized kRootRegister. I think we\u0027ll have to keep it initialized in this builtin if possible.",
+      "revId": "35a05302b93a246c5d7e821a57de4bc6335e3b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6720abd4_d50ed7cd",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-19T14:29:39Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "35a05302b93a246c5d7e821a57de4bc6335e3b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
