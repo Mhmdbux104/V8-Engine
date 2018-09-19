@@ -40,10 +40,10 @@ void DebugCodegen::GenerateFrameDropperTrampoline(MacroAssembler* masm) {
   __ movzx_w(
       eax, FieldOperand(eax, SharedFunctionInfo::kFormalParameterCountOffset));
 
-  ParameterCount dummy(eax);
-  __ InvokeFunction(edi, dummy, dummy, JUMP_FUNCTION);
+  ParameterCount dummy(0);
+  __ mov(esi, FieldOperand(edi, JSFunction::kContextOffset));
+  __ InvokeFunctionCode(edi, no_reg, dummy, dummy, JUMP_FUNCTION);
 }
-
 
 const bool LiveEdit::kFrameDropperSupported = true;
 
