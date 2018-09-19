@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a591edb_3eccafad",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-19T18:48:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be changed to const std::set\u003cstd::string\u003e\u0026, const std:vector\u003cstd::string\u003e\u0026 and then just be forwarded on to LookupSupportedLocales?",
+      "revId": "b66992eac93d1244d152acda628ec68df2627048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
