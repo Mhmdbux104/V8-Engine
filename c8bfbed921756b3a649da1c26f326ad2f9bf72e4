@@ -16,6 +16,24 @@
       "revId": "c8bfbed921756b3a649da1c26f326ad2f9bf72e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe7fbf6c_332e46d1",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-09-19T12:34:39Z",
+      "side": 0,
+      "message": "Yes. JSTypedArray::length() is a Smi.",
+      "parentUuid": "1675bb94_64146584",
+      "revId": "c8bfbed921756b3a649da1c26f326ad2f9bf72e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
