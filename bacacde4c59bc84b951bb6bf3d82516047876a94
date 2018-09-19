@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "959d49ce_534a52da",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-19T14:03:06Z",
+      "side": 1,
+      "message": "Could we make this movd and remove the following line?",
+      "revId": "bacacde4c59bc84b951bb6bf3d82516047876a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e52acb42_fdcd0dcd",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 1
@@ -19,6 +36,23 @@
         "endLine": 1404,
         "endChar": 23
       },
+      "revId": "bacacde4c59bc84b951bb6bf3d82516047876a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c991f0_44c94c38",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-19T14:03:06Z",
+      "side": 1,
+      "message": "Let\u0027s just remove this :)",
       "revId": "bacacde4c59bc84b951bb6bf3d82516047876a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
