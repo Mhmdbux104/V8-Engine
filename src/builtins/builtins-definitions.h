@@ -89,6 +89,7 @@ namespace internal {
   /* Apply and entries */                                                      \
   ASM(JSEntryTrampoline)                                                       \
   ASM(JSConstructEntryTrampoline)                                              \
+  ASM(RunMicrotasksTrampoline)                                                 \
   ASM(ResumeGeneratorTrampoline)                                               \
                                                                                \
   /* Stack and interrupt check */                                              \
