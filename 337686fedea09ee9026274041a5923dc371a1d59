@@ -52,6 +52,24 @@
       "revId": "337686fedea09ee9026274041a5923dc371a1d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cca58770_3d60e59f",
+        "filename": "test/mjsunit/harmony/atomics-notify.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-19T19:56:51Z",
+      "side": 1,
+      "message": "Makes sense in the context of you wishing the test already existed, thanks for the background.",
+      "parentUuid": "70715d75_70dfcdb5",
+      "revId": "337686fedea09ee9026274041a5923dc371a1d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
