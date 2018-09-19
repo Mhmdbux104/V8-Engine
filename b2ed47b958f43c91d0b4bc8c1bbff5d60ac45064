@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9290ff4_5b03e8e0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-19T11:03:05Z",
+      "side": 1,
+      "message": "nit - fullstop and capital at start of comment.",
+      "range": {
+        "startLine": 1824,
+        "startChar": 35,
+        "endLine": 1824,
+        "endChar": 39
+      },
+      "revId": "b2ed47b958f43c91d0b4bc8c1bbff5d60ac45064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
