@@ -22,6 +22,25 @@ enum class CopyAndForwardResult {
   FAILURE
 };
 
+class ScavengerCollector {
+ public:
+  static const int kMaxScavengerTasks = 8;
+
+  explicit ScavengerCollector(Heap* heap)
+      : isolate_(heap->isolate()),
+        heap_(heap),
+        parallel_scavenge_semaphore_(0) {}
+
+  void CollectGarbage();
+
+ private:
+  int NumberOfScavengeTasks();
+
+  Isolate* isolate_;
+  Heap* heap_;
+  base::Semaphore parallel_scavenge_semaphore_;
+};
+
 class Scavenger {
  public:
   static const int kCopiedListSegmentSize = 256;
