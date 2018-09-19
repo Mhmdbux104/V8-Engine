@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e52acb42_fdcd0dcd",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-09-19T13:26:40Z",
+      "side": 1,
+      "message": "nit: Spill receiver to use edi as scratch register.",
+      "range": {
+        "startLine": 1402,
+        "startChar": 4,
+        "endLine": 1404,
+        "endChar": 23
+      },
+      "revId": "bacacde4c59bc84b951bb6bf3d82516047876a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
