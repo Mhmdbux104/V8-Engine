@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e465e79e_e137515e",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2618,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-09-19T09:40:43Z",
+      "side": 1,
+      "message": "I believe this refers to the JavaScript calling convention, where it is caller-save. Without poisoning, the handler does not care what ebx is.",
+      "parentUuid": "ca5dee5b_7772b246",
+      "revId": "ded08bc8fb504f69d565ff19fe9c9e3e298ffa16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edafc52f_57641853",
         "filename": "src/ia32/macro-assembler-ia32.cc",
         "patchSetId": 2
