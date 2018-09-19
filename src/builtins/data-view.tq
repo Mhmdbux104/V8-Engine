@@ -10,8 +10,8 @@ module data_view {
       macro LoadJSArrayBufferViewByteLength(JSArrayBufferView): uintptr;
   extern operator '.byte_offset'
       macro LoadJSArrayBufferViewByteOffset(JSArrayBufferView): uintptr;
-  extern operator '.backing_store'
-      macro LoadJSArrayBufferBackingStore(JSArrayBuffer): RawPtr;
+  extern operator '.external_pointer'
+      macro LoadJSDataViewExternalPointer(JSDataView): RawPtr;
 
   macro MakeDataViewGetterNameString(kind: constexpr ElementsKind): String {
     if constexpr (kind == UINT8_ELEMENTS) {
@@ -123,20 +123,18 @@ module data_view {
   extern macro LoadUint8(RawPtr, uintptr): uint32;
   extern macro LoadInt8(RawPtr, uintptr): int32;
 
-  macro LoadDataView8(buffer: JSArrayBuffer, offset: uintptr,
-                          signed: constexpr bool): Smi {
+  macro LoadDataView8(dataPointer: RawPtr, offset: uintptr,
+                      signed: constexpr bool): Smi {
     if constexpr (signed) {
-      return Convert<Smi>(LoadInt8(buffer.backing_store, offset));
+      return Convert<Smi>(LoadInt8(dataPointer, offset));
     } else {
-      return Convert<Smi>(LoadUint8(buffer.backing_store, offset));
+      return Convert<Smi>(LoadUint8(dataPointer, offset));
     }
   }
 
-  macro LoadDataView16(buffer: JSArrayBuffer, offset: uintptr,
+  macro LoadDataView16(dataPointer: RawPtr, offset: uintptr,
                        requestedLittleEndian: bool,
                        signed: constexpr bool): Number {
-    let dataPointer: RawPtr = buffer.backing_store;
-
     let b0: int32;
     let b1: int32;
     let result: int32;
@@ -159,11 +157,9 @@ module data_view {
     }
   }
 
-  macro LoadDataView32(buffer: JSArrayBuffer, offset: uintptr,
+  macro LoadDataView32(dataPointer: RawPtr, offset: uintptr,
                        requestedLittleEndian: bool,
                        kind: constexpr ElementsKind): Number {
-    let dataPointer: RawPtr = buffer.backing_store;
-
     let b0: uint32 = LoadUint8(dataPointer, offset);
     let b1: uint32 = LoadUint8(dataPointer, offset + 1);
     let b2: uint32 = LoadUint8(dataPointer, offset + 2);
@@ -188,10 +184,8 @@ module data_view {
     }
   }
 
-  macro LoadDataViewFloat64(buffer: JSArrayBuffer, offset: uintptr,
+  macro LoadDataViewFloat64(dataPointer: RawPtr, offset: uintptr,
                             requestedLittleEndian: bool): Number {
-    let dataPointer: RawPtr = buffer.backing_store;
-
     let b0: uint32 = LoadUint8(dataPointer, offset);
     let b1: uint32 = LoadUint8(dataPointer, offset + 1);
     let b2: uint32 = LoadUint8(dataPointer, offset + 2);
@@ -359,11 +353,9 @@ module data_view {
     }
   }
 
-  macro LoadDataViewBigInt(buffer: JSArrayBuffer, offset: uintptr,
+  macro LoadDataViewBigInt(dataPointer: RawPtr, offset: uintptr,
                            requestedLittleEndian: bool,
                            signed: constexpr bool): BigInt {
-    let dataPointer: RawPtr = buffer.backing_store;
-
     let b0: uint32 = LoadUint8(dataPointer, offset);
     let b1: uint32 = LoadUint8(dataPointer, offset + 1);
     let b2: uint32 = LoadUint8(dataPointer, offset + 2);
@@ -417,7 +409,6 @@ module data_view {
     let getIndexFloat: float64 = Convert<float64>(getIndex);
     let getIndexWord: uintptr = Convert<uintptr>(getIndexFloat);
 
-    let viewOffsetWord: uintptr = dataView.byte_offset;
     let viewSizeFloat: float64 = Convert<float64>(dataView.byte_length);
     let elementSizeFloat: float64 = Convert<float64>(DataViewElementSize(kind));
 
@@ -425,28 +416,28 @@ module data_view {
       ThrowRangeError(context, kInvalidDataViewAccessorOffset);
     }
 
-    let bufferIndex: uintptr = getIndexWord + viewOffsetWord;
+    let dataPointer: RawPtr = dataView.external_pointer;
 
     if constexpr (kind == UINT8_ELEMENTS) {
-      return LoadDataView8(buffer, bufferIndex, false);
+      return LoadDataView8(dataPointer, getIndexWord, false);
     } else if constexpr (kind == INT8_ELEMENTS) {
-      return LoadDataView8(buffer, bufferIndex, true);
+      return LoadDataView8(dataPointer, getIndexWord, true);
     } else if constexpr (kind == UINT16_ELEMENTS) {
-      return LoadDataView16(buffer, bufferIndex, littleEndian, false);
+      return LoadDataView16(dataPointer, getIndexWord, littleEndian, false);
     } else if constexpr (kind == INT16_ELEMENTS) {
-      return LoadDataView16(buffer, bufferIndex, littleEndian, true);
+      return LoadDataView16(dataPointer, getIndexWord, littleEndian, true);
     } else if constexpr (kind == UINT32_ELEMENTS) {
-      return LoadDataView32(buffer, bufferIndex, littleEndian, kind);
+      return LoadDataView32(dataPointer, getIndexWord, littleEndian, kind);
     } else if constexpr (kind == INT32_ELEMENTS) {
-      return LoadDataView32(buffer, bufferIndex, littleEndian, kind);
+      return LoadDataView32(dataPointer, getIndexWord, littleEndian, kind);
     } else if constexpr (kind == FLOAT32_ELEMENTS) {
-      return LoadDataView32(buffer, bufferIndex, littleEndian, kind);
+      return LoadDataView32(dataPointer, getIndexWord, littleEndian, kind);
     } else if constexpr (kind == FLOAT64_ELEMENTS) {
-      return LoadDataViewFloat64(buffer, bufferIndex, littleEndian);
+      return LoadDataViewFloat64(dataPointer, getIndexWord, littleEndian);
     } else if constexpr (kind == BIGUINT64_ELEMENTS) {
-      return LoadDataViewBigInt(buffer, bufferIndex, littleEndian, false);
+      return LoadDataViewBigInt(dataPointer, getIndexWord, littleEndian, false);
     } else if constexpr (kind == BIGINT64_ELEMENTS) {
-      return LoadDataViewBigInt(buffer, bufferIndex, littleEndian, true);
+      return LoadDataViewBigInt(dataPointer, getIndexWord, littleEndian, true);
     } else {
       unreachable;
     }
@@ -571,15 +562,13 @@ module data_view {
 
   extern macro StoreWord8(RawPtr, uintptr, uint32): void;
 
-  macro StoreDataView8(buffer: JSArrayBuffer, offset: uintptr,
+  macro StoreDataView8(dataPointer: RawPtr, offset: uintptr,
                        value: uint32) {
-    StoreWord8(buffer.backing_store, offset, value & 0xFF);
+    StoreWord8(dataPointer, offset, value & 0xFF);
   }
 
-  macro StoreDataView16(buffer: JSArrayBuffer, offset: uintptr, value: uint32,
+  macro StoreDataView16(dataPointer: RawPtr, offset: uintptr, value: uint32,
                         requestedLittleEndian: bool) {
-    let dataPointer: RawPtr = buffer.backing_store;
-
     let b0: uint32 = value & 0xFF;
     let b1: uint32 = (value >>> 8) & 0xFF;
 
@@ -592,10 +581,8 @@ module data_view {
     }
   }
 
-  macro StoreDataView32(buffer: JSArrayBuffer, offset: uintptr, value: uint32,
+  macro StoreDataView32(dataPointer: RawPtr, offset: uintptr, value: uint32,
                         requestedLittleEndian: bool) {
-    let dataPointer: RawPtr = buffer.backing_store;
-
     let b0: uint32 = value & 0xFF;
     let b1: uint32 = (value >>> 8) & 0xFF;
     let b2: uint32 = (value >>> 16) & 0xFF;
@@ -614,11 +601,9 @@ module data_view {
     }
   }
 
-  macro StoreDataView64(buffer: JSArrayBuffer, offset: uintptr,
+  macro StoreDataView64(dataPointer: RawPtr, offset: uintptr,
                         lowWord: uint32, highWord: uint32,
                         requestedLittleEndian: bool) {
-    let dataPointer: RawPtr = buffer.backing_store;
-
     let b0: uint32 = lowWord & 0xFF;
     let b1: uint32 = (lowWord >>> 8) & 0xFF;
     let b2: uint32 = (lowWord >>> 16) & 0xFF;
@@ -658,7 +643,7 @@ module data_view {
   // We might get here a BigInt that is bigger than 64 bits, but we're only
   // interested in the 64 lowest ones. This means the lowest BigInt digit
   // on 64-bit platforms, and the 2 lowest BigInt digits on 32-bit ones.
-  macro StoreDataViewBigInt(buffer: JSArrayBuffer, offset: uintptr,
+  macro StoreDataViewBigInt(dataPointer: RawPtr, offset: uintptr,
                             bigIntValue: BigInt,
                             requestedLittleEndian: bool) {
 
@@ -694,7 +679,7 @@ module data_view {
       lowWord = Unsigned(0 - Signed(lowWord));
     }
 
-    StoreDataView64(buffer, offset, lowWord, highWord,
+    StoreDataView64(dataPointer, offset, lowWord, highWord,
                     requestedLittleEndian);
   }
 
@@ -737,7 +722,6 @@ module data_view {
     let getIndexFloat: float64 = Convert<float64>(getIndex);
     let getIndexWord: uintptr = Convert<uintptr>(getIndexFloat);
 
-    let viewOffsetWord: uintptr = dataView.byte_offset;
     let viewSizeFloat: float64 = Convert<float64>(dataView.byte_length);
     let elementSizeFloat: float64 = Convert<float64>(DataViewElementSize(kind));
 
@@ -745,36 +729,36 @@ module data_view {
       ThrowRangeError(context, kInvalidDataViewAccessorOffset);
     }
 
-    let bufferIndex: uintptr = getIndexWord + viewOffsetWord;
+    let dataPointer: RawPtr = dataView.external_pointer;
 
     if constexpr (kind == BIGUINT64_ELEMENTS || kind == BIGINT64_ELEMENTS) {
-      StoreDataViewBigInt(buffer, bufferIndex, bigIntValue,
+      StoreDataViewBigInt(dataPointer, getIndexWord, bigIntValue,
                           littleEndian);
     }
     else {
       let doubleValue: float64 = ChangeNumberToFloat64(numValue);
 
       if constexpr (kind == UINT8_ELEMENTS || kind == INT8_ELEMENTS) {
-        StoreDataView8(buffer, bufferIndex,
+        StoreDataView8(dataPointer, getIndexWord,
                       TruncateFloat64ToWord32(doubleValue));
       }
       else if constexpr (kind == UINT16_ELEMENTS || kind == INT16_ELEMENTS) {
-        StoreDataView16(buffer, bufferIndex,
+        StoreDataView16(dataPointer, getIndexWord,
                         TruncateFloat64ToWord32(doubleValue), littleEndian);
       }
       else if constexpr (kind == UINT32_ELEMENTS || kind == INT32_ELEMENTS) {
-        StoreDataView32(buffer, bufferIndex,
+        StoreDataView32(dataPointer, getIndexWord,
                         TruncateFloat64ToWord32(doubleValue), littleEndian);
       }
       else if constexpr (kind == FLOAT32_ELEMENTS) {
         let floatValue: float32 = TruncateFloat64ToFloat32(doubleValue);
-        StoreDataView32(buffer, bufferIndex,
+        StoreDataView32(dataPointer, getIndexWord,
                         BitcastFloat32ToInt32(floatValue), littleEndian);
       }
       else if constexpr (kind == FLOAT64_ELEMENTS) {
         let lowWord: uint32 = Float64ExtractLowWord32(doubleValue);
         let highWord: uint32 = Float64ExtractHighWord32(doubleValue);
-        StoreDataView64(buffer, bufferIndex, lowWord, highWord,
+        StoreDataView64(dataPointer, getIndexWord, lowWord, highWord,
                         littleEndian);
       }
     }
