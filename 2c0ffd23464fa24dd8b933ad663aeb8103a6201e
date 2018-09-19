@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "579db9f5_4fa7be54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-19T09:33:27Z",
+      "side": 1,
+      "message": "Was it really crashing? I thought it would just reject the modules as invalid.",
+      "range": {
+        "startLine": 9,
+        "startChar": 66,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "2c0ffd23464fa24dd8b933ad663aeb8103a6201e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c523392_a948ecf4",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-19T09:33:27Z",
+      "side": 1,
+      "message": "Can we merge these three variables in a bitfield, something like:\nuint32_t seen_unordered_sections_;\nSTATIC_ASSERT(8*sizeof(ModuleDecoderImpl::seen_unordered_sections_) \u003e kLastKnownModuleSection);\n\nAnd please move this after the static_assert below, because that static_assert belongs to the definition of the next_ordered_section_ field.",
+      "range": {
+        "startLine": 996,
+        "startChar": 0,
+        "endLine": 998,
+        "endChar": 45
+      },
+      "revId": "2c0ffd23464fa24dd8b933ad663aeb8103a6201e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
