@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9ad8736_eea1f08c",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-19T16:34:50Z",
+      "side": 1,
+      "message": "Why movd which takes ~2-9 cycles according to https://www.agner.org/optimize/instruction_tables.pdf instead of push / pop which only takes 1 cycle if the stack is in L1 cache (which it will be)?",
+      "range": {
+        "startLine": 1126,
+        "startChar": 3,
+        "endLine": 1126,
+        "endChar": 54
+      },
+      "revId": "de1423b036f85d5f93822a38de7fdb94127bab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
