@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d28edf1c_6e5476d3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-19T08:57:31Z",
+      "side": 1,
+      "message": "Please add a comment that non-top-level iife are likely to be executed multiple times and so shouldn\u0027t be optimized as one-shot.",
+      "range": {
+        "startLine": 1823,
+        "startChar": 2,
+        "endLine": 1823,
+        "endChar": 24
+      },
+      "revId": "b03f0b34e6c68937c25961003b7bc790752ecc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
