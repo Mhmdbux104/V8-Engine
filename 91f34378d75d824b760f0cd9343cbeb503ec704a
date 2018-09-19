@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c578216f_d15acb83",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-19T12:16:53Z",
+      "side": 1,
+      "message": "Can we avoid passing around RawPtr if it is avoidable? If I see it correctly, then this is just loaded at the callsite and only used once.",
+      "range": {
+        "startLine": 126,
+        "startChar": 22,
+        "endLine": 126,
+        "endChar": 41
+      },
+      "revId": "91f34378d75d824b760f0cd9343cbeb503ec704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d818997_22c0fe96",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-19T12:16:53Z",
+      "side": 1,
+      "message": "This should go after line 715, no?",
+      "revId": "91f34378d75d824b760f0cd9343cbeb503ec704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
