@@ -16,6 +16,40 @@
       "revId": "b66992eac93d1244d152acda628ec68df2627048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f100abdc_04a84bbb",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-19T20:02:39Z",
+      "side": 1,
+      "message": "Could we also fix cases like this (and above/below) by taking in const references instead of values? That seems like it\u0027d be less change overall.",
+      "revId": "b66992eac93d1244d152acda628ec68df2627048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74bcc158_4115c7f6",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-19T20:02:39Z",
+      "side": 1,
+      "message": "This is a pointer, is it really necessary to use std:move? Same goes below in PatternData.",
+      "revId": "b66992eac93d1244d152acda628ec68df2627048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
