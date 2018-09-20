@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "360cac11_d353c771",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-09-20T11:21:25Z",
+      "side": 1,
+      "message": "Not a big fan of identifiers that only differ by casing. Could you come with some other name (either for this or for the Trace method)?",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 13
+      },
+      "revId": "473e0395e91b12aa0efa565354ab07f82dbc3cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
