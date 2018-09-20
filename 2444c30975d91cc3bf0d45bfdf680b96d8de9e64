@@ -22,6 +22,30 @@
       "revId": "2444c30975d91cc3bf0d45bfdf680b96d8de9e64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8779d9da_3571bd79",
+        "filename": "gni/v8.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-09-20T16:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d71246_50d89b2d",
+      "range": {
+        "startLine": 124,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "2444c30975d91cc3bf0d45bfdf680b96d8de9e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
