@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d1a6f91_d7748261",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-20T22:31:27Z",
+      "side": 1,
+      "message": "My first approach was to always emit a Word64AtomicLoad here and then use the Int64Lowering pass to handle the 32-bit specific adaptations, but that doesn\u0027t work because Int64Lowering (like all lowerings) requires an unscheduled graph, whereas the RawMachineAssembler / CodeAssembler / CodeStubAssembler produce scheduled graphs.\n\nSo what you see here is plan B: manually emit the right instructions for each platform.",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 28
+      },
+      "revId": "786eaaeacd5df7b7314396f58650158c7be382ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37841b21_c4c5aa36",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-20T22:31:27Z",
+      "side": 1,
+      "message": "Wrapping these functions in structs is required for making the second-order templatization of GetModifySetValueInBuffer below work (C++ does not permit higher-order function templates).",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 17
+      },
+      "revId": "786eaaeacd5df7b7314396f58650158c7be382ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
