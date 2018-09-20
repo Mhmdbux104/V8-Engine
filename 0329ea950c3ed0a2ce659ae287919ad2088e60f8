@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b85bdc42_e8b5b786",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-20T12:50:57Z",
+      "side": 1,
+      "message": "Does this cleanup also apply to other arches?",
+      "revId": "0329ea950c3ed0a2ce659ae287919ad2088e60f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
