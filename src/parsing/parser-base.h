@@ -354,7 +354,11 @@ class ParserBase {
     kDontAllowRestrictedIdentifiers
   };
 
-  enum LazyParsingResult { kLazyParsingComplete, kLazyParsingAborted };
+  enum LazyParsingResult {
+    kLazyParsingComplete,
+    kLazyParsingUnknownError,
+    kLazyParsingAborted
+  };
 
   enum VariableDeclarationContext {
     kStatementListItem,
@@ -945,7 +949,11 @@ class ParserBase {
 
   void ReportClassifierError(
       const typename ExpressionClassifier::Error& error) {
-    impl()->ReportMessageAt(error.location, error.message, error.arg);
+    // TODO(sattlerf): clean up
+    if (classifier()->does_error_reporting())
+      impl()->ReportMessageAt(error.location, error.message, error.arg);
+    else
+      impl()->ReportMessageAt2(error.location, error.message, error.arg);
   }
 
   void ValidateExpression(bool* ok) {
@@ -3901,6 +3909,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
     int decl_pos = peek_position();
     {
       ExpressionClassifier pattern_classifier(this);
+      pattern_classifier.setReport();
       pattern = ParsePrimaryExpression(CHECK_OK_CUSTOM(NullStatement));
 
       ValidateBindingPattern(CHECK_OK_CUSTOM(NullStatement));
@@ -4408,6 +4417,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
             formal_parameters.scope, &dummy_num_parameters,
             &produced_preparsed_scope_data, false, false, CHECK_OK);
         DCHECK_NE(result, kLazyParsingAborted);
+        DCHECK_NE(result, kLazyParsingUnknownError);
         DCHECK_NULL(produced_preparsed_scope_data);
         USE(result);
         formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,
