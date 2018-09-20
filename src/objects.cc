@@ -4877,6 +4877,10 @@ MaybeHandle<Map> Map::TryUpdate(Isolate* isolate, Handle<Map> old_map) {
 
   if (!old_map->is_deprecated()) return old_map;
 
+  if (TransitionsAccessor(isolate, old_map).IsMigrationTarget()) {
+    return handle(old_map->raw_transitions()->cast<Map>(), isolate);
+  }
+
   // Check the state of the root map.
   Map* root_map = old_map->FindRootMap(isolate);
   if (root_map->is_deprecated()) {

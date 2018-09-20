@@ -706,6 +706,10 @@ MapUpdater::State MapUpdater::ConstructNewMap() {
   Handle<Map> new_map = Map::AddMissingTransitions(
       isolate_, split_map, new_descriptors, new_layout_descriptor);
 
+  if (old_map_->is_deprecated() && old_map_->raw_transitions() == nullptr) {
+    old_map_->set_raw_transitions(MaybeObject::FromObject(*new_map));
+  }
+
   // Deprecated part of the transition tree is no longer reachable, so replace
   // current instance descriptors in the "survived" part of the tree with
   // the new descriptors to maintain descriptors sharing invariant.
