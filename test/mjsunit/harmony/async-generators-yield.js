@@ -6,47 +6,9 @@
 
 load('test/mjsunit/test-async.js');
 
-// Yield a thenable which is never settled
-testAsync(test => {
-  test.plan(0);
-
-  let awaitedThenable = { then() { } };
-
-  async function* gen() {
-    yield awaitedThenable;
-    test.unreachable();
-  }
-
-  gen().next().then(
-      (iterResult) => test.unreachable(),
-      test.unexpectedRejection());
-}, "yield-await-thenable-pending");
-
-// Yield a thenable which is fulfilled later
-testAsync(test => {
-  test.plan(1);
-
-  let resolve;
-  let awaitedThenable = { then(resolveFn) { resolve = resolveFn; } };
-
-  async function* gen() {
-    let input = yield awaitedThenable;
-    test.equals("resolvedPromise", input);
-  }
-
-  gen().next().then(
-      (iterResult) => {
-        test.equals({ value: "resolvedPromise", done: false }, iterResult);
-      },
-      test.unexpectedRejection());
-
-  test.drainMicrotasks();
-  resolve("resolvedPromise");
-}, "yield-await-thenable-resolved");
-
 // Yield a thenable which is rejected later
 testAsync(test => {
-  test.plan(2);
+  test.plan(3);
 
   let reject;
   let awaitedThenable = { then(resolveFn, rejectFn) { reject = rejectFn; } };
@@ -61,7 +23,8 @@ testAsync(test => {
 
   gen().next().then(
       (iterResult) => {
-        test.equals({ value: "rejection", done: true }, iterResult);
+        test.equals(true, iterResult.done);
+        test.equals("rejection", iterResult.value);
       },
       test.unexpectedRejection());
 
