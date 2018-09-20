@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2a793b5_3432293a",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-20T18:47:22Z",
+      "side": 1,
+      "message": "Same here as above about allowed_values (it\u0027s a ptr)",
+      "revId": "26f3afdb3654fb6db2c6da7cdc04045f41e02f37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
