@@ -22,6 +22,30 @@
       "revId": "de1423b036f85d5f93822a38de7fdb94127bab87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12ce9ddf_f485bda9",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-20T08:30:36Z",
+      "side": 1,
+      "message": "The stack is immediately modified after the spill so I\u0027m not sure how a naive push/pop would work? We *could* refactor these to be moves from esp-offsets instead, but I doubt it\u0027s worth the extra complexity.. Something like:\n\n push(eax);\n mov(kJavaScriptCallTargetRegister, Operand(esp, offset_to_target));\n ... load other regs ...\n ... now move the return address ...\n mov(eax, [operand to return address]);\n mov([operand to new return address location], eax);\n ... restore eax ...\n pop(eax);\n Drop([# of slots]);",
+      "parentUuid": "c9ad8736_eea1f08c",
+      "range": {
+        "startLine": 1126,
+        "startChar": 3,
+        "endLine": 1126,
+        "endChar": 54
+      },
+      "revId": "de1423b036f85d5f93822a38de7fdb94127bab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
