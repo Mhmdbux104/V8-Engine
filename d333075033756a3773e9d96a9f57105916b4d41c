@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1652f80e_af5dd0aa",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-20T09:11:21Z",
+      "side": 1,
+      "message": "Same comment here as in https://chromium-review.googlesource.com/c/v8/v8/+/1233754/5/src/builtins/ia32/builtins-ia32.cc#1126, can we use esi as a scratch instead of eax to avoid having to spill number of arguements.",
+      "range": {
+        "startLine": 979,
+        "startChar": 2,
+        "endLine": 979,
+        "endChar": 73
+      },
+      "revId": "d333075033756a3773e9d96a9f57105916b4d41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
