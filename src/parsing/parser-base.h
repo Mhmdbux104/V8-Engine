@@ -354,7 +354,11 @@ class ParserBase {
     kDontAllowRestrictedIdentifiers
   };
 
-  enum LazyParsingResult { kLazyParsingComplete, kLazyParsingAborted };
+  enum LazyParsingResult {
+    kLazyParsingComplete,
+    kLazyParsingUnknownError,
+    kLazyParsingAborted
+  };
 
   enum VariableDeclarationContext {
     kStatementListItem,
@@ -945,7 +949,11 @@ class ParserBase {
 
   void ReportClassifierError(
       const typename ExpressionClassifier::Error& error) {
-    impl()->ReportMessageAt(error.location, error.message, error.arg);
+    // TODO(sattlerf): clean up
+    if (classifier()->does_error_reporting())
+      impl()->ReportMessageAt(error.location, error.message, error.arg);
+    else
+      impl()->ReportMessageAt2(error.location, error.message, error.arg);
   }
 
   void ValidateExpression(bool* ok) {
@@ -4399,6 +4407,9 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
         // body is preparsed; move relevant parts of parameter handling to
         // simulate consistent parameter handling.
 
+        Scanner::BookmarkScope bookmark(scanner());
+        bookmark.Set();
+
         // For arrow functions, we don't need to retrieve data about function
         // parameters.
         int dummy_num_parameters = -1;
@@ -4406,16 +4417,46 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
         LazyParsingResult result = impl()->SkipFunction(
             nullptr, kind, FunctionLiteral::kAnonymousExpression,
             formal_parameters.scope, &dummy_num_parameters,
-            &produced_preparsed_scope_data, false, false, CHECK_OK);
+            //&produced_preparsed_scope_data, false, false, CHECK_OK);
+            &produced_preparsed_scope_data, false, false, ok);
+
+        if (!*ok) {
+          if (result == kLazyParsingAborted) {
+            return impl()->NullExpression();
+          }
+        }
+
         DCHECK_NE(result, kLazyParsingAborted);
+        //DCHECK_NE(result, kLazyParsingUnknownError);
+        if (result == kLazyParsingUnknownError) {
+        }
+
         DCHECK_NULL(produced_preparsed_scope_data);
         USE(result);
-        formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,
+        if (result != kLazyParsingUnknownError) {
+          formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,
                                                       false);
         // Discard any queued destructuring assignments which appeared
         // in this function's parameter list, and which were adopted
         // into this function state, above.
-        function_state.RewindDestructuringAssignments(0);
+          function_state.RewindDestructuringAssignments(0);
+        }
+
+        if (result == kLazyParsingUnknownError) {
+          formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,
+                                                        true);
+
+          bookmark.Apply();
+          pending_error_handler()->ResetErrorUnkown();
+          *ok = true;
+
+          Consume(Token::LBRACE);
+          body = impl()->NewStatementList(8);
+          ParseFunctionBody(body, impl()->NullIdentifier(), kNoSourcePosition,
+                            formal_parameters, kind,
+                            FunctionLiteral::kAnonymousExpression, CHECK_OK);
+          expected_property_count = function_state.expected_property_count();
+        }
       } else {
         Consume(Token::LBRACE);
         body = impl()->NewStatementList(8);

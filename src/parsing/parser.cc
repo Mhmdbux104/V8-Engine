@@ -2631,10 +2631,19 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
       LazyParsingResult result = SkipFunction(
           function_name, kind, function_type, scope, &num_parameters,
           &produced_preparsed_scope_data, is_lazy_inner_function,
-          is_lazy_top_level_function, CHECK_OK);
+          //is_lazy_top_level_function, CHECK_OK);
+          is_lazy_top_level_function, ok);
+      if (!*ok) {
+        if (!pending_error_handler()->error_is_unkown()) {
+          return nullptr;
+        } else {
+          // need to back here
+        }
+      }
 
       if (result == kLazyParsingAborted) {
-        DCHECK(is_lazy_top_level_function);
+        // TODO(sattlerf): needed?
+        //DCHECK(is_lazy_top_level_function);
         bookmark.Apply();
         // This is probably an initialization function. Inform the compiler it
         // should also eager-compile this function.
@@ -2643,6 +2652,23 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
         zone_scope.Reset();
         // Trigger eager (re-)parsing, just below this block.
         should_preparse = false;
+        pending_error_handler()->ResetErrorUnkown();
+      }
+      if (result == kLazyParsingUnknownError) {  // TODO(sattlerf): merge
+        bookmark.Apply();
+
+        scope->ResetAfterPreparsing(ast_value_factory(), true);
+        zone_scope.Reset();
+
+        eager_compile_hint =
+            FunctionLiteral::kShouldEagerCompile;  // TODO not needed!
+        should_preparse = false;
+
+        // Reset error state before triggering full parse
+        pending_error_handler()->ResetErrorUnkown();
+        *ok = true;
+      } else {
+        DCHECK(!pending_error_handler()->error_is_unkown());
       }
     }
 
@@ -2753,6 +2779,10 @@ Parser::LazyParsingResult Parser::SkipFunction(
       function_scope->RecordSuperPropertyUsage();
     }
     SkipFunctionLiterals(num_inner_functions);
+    if (pending_error_handler()->error_is_unkown()) {
+      DCHECK(false); // TODO(sattlerf): hit?
+      return kLazyParsingUnknownError;
+    }
     return kLazyParsingComplete;
   }
 
@@ -2769,13 +2799,22 @@ Parser::LazyParsingResult Parser::SkipFunction(
       may_abort, use_counts_, produced_preparsed_scope_data, this->script_id());
 
   // Return immediately if pre-parser decided to abort parsing.
-  if (result == PreParser::kPreParseAbort) return kLazyParsingAborted;
+  if (result == PreParser::kPreParseAbort) {
+    DCHECK(!pending_error_handler()->error_is_unkown());
+    return kLazyParsingAborted;
+  }
   if (result == PreParser::kPreParseStackOverflow) {
     // Propagate stack overflow.
     set_stack_overflow();
     *ok = false;
     return kLazyParsingComplete;
   }
+  if (result == PreParser::kPreParseUnknownError) {
+    *ok = false;
+    return kLazyParsingUnknownError;
+  }
+  DCHECK(!pending_error_handler()->error_is_unkown());
+
   if (pending_error_handler()->has_pending_error()) {
     *ok = false;
     return kLazyParsingComplete;

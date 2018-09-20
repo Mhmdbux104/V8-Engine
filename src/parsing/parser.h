@@ -141,6 +141,8 @@ struct ParserTypes<Parser> {
 
   typedef ParserTarget Target;
   typedef ParserTargetScope TargetScope;
+
+  static constexpr bool ReportErrors = true;
 };
 
 class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
@@ -785,6 +787,13 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     pending_error_handler()->ReportMessageAt(source_location.beg_pos,
                                              source_location.end_pos, message,
                                              arg, error_type);
+  }
+
+  void ReportMessageAt2(Scanner::Location source_location,
+                        MessageTemplate::Template message,
+                        const char* arg = nullptr,
+                        ParseErrorType error_type = kSyntaxError) {
+    UNREACHABLE();
   }
 
   void ReportMessageAt(Scanner::Location source_location,
