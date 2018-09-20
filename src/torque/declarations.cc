@@ -233,9 +233,10 @@ void Declarations::DeclareStruct(Module* module, const std::string& name,
   DeclareType(name, new_type);
 }
 
-Label* Declarations::DeclareLabel(const std::string& name) {
+Label* Declarations::DeclareLabel(const std::string& name,
+                                  Statement* statement) {
   CheckAlreadyDeclared(name, "label");
-  Label* result = new Label(name);
+  Label* result = new Label(name, statement);
   Declare(name, std::unique_ptr<Declarable>(result));
   return result;
 }
