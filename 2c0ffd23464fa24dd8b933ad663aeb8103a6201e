@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e5346548_a887f09f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-09-20T21:50:14Z",
+      "side": 1,
+      "message": "Throwing error. Fixed msg.",
+      "parentUuid": "579db9f5_4fa7be54",
+      "range": {
+        "startLine": 9,
+        "startChar": 66,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "2c0ffd23464fa24dd8b933ad663aeb8103a6201e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c523392_a948ecf4",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "2c0ffd23464fa24dd8b933ad663aeb8103a6201e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23fc24a9_f448ac3e",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-09-20T21:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c523392_a948ecf4",
+      "range": {
+        "startLine": 996,
+        "startChar": 0,
+        "endLine": 998,
+        "endChar": 45
+      },
+      "revId": "2c0ffd23464fa24dd8b933ad663aeb8103a6201e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
