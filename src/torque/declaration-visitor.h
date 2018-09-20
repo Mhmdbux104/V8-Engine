@@ -114,7 +114,9 @@ class DeclarationVisitor : public FileVisitor {
 
   void Visit(LogicalOrExpression* expr);
   void Visit(LogicalAndExpression* expr);
-  void DeclareExpressionForBranch(Expression* node);
+  void DeclareExpressionForBranch(Expression* node,
+                                  Statement* true_statement = nullptr,
+                                  Statement* false_statement = nullptr);
 
   void Visit(ConditionalExpression* expr);
   void Visit(IfStatement* stmt);

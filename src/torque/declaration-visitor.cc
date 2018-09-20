@@ -372,7 +372,8 @@ void DeclarationVisitor::Visit(LogicalAndExpression* expr) {
   Visit(expr->right);
 }
 
-void DeclarationVisitor::DeclareExpressionForBranch(Expression* node) {
+void DeclarationVisitor::DeclareExpressionForBranch(
+    Expression* node, Statement* true_statement, Statement* false_statement) {
   Declarations::NodeScopeActivator scope(declarations(), node);
   // Conditional expressions can either explicitly return a bit
   // type, or they can be backed by macros that don't return but
@@ -380,8 +381,8 @@ void DeclarationVisitor::DeclareExpressionForBranch(Expression* node) {
   // visiting the conditional expression, those label-based
   // macro conditionals will be able to find them through normal
   // label lookups.
-  declarations()->DeclareLabel(kTrueLabelName);
-  declarations()->DeclareLabel(kFalseLabelName);
+  declarations()->DeclareLabel(kTrueLabelName, true_statement);
+  declarations()->DeclareLabel(kFalseLabelName, false_statement);
   Visit(node);
 }
 
@@ -400,9 +401,10 @@ void DeclarationVisitor::Visit(IfStatement* stmt) {
   if (!stmt->is_constexpr) {
     PushControlSplit();
   }
-  DeclareExpressionForBranch(stmt->condition);
+  Statement* false_statement = stmt->if_false ? *stmt->if_false : nullptr;
+  DeclareExpressionForBranch(stmt->condition, stmt->if_true, false_statement);
   Visit(stmt->if_true);
-  if (stmt->if_false) Visit(*stmt->if_false);
+  if (false_statement != nullptr) Visit(false_statement);
   if (!stmt->is_constexpr) {
     auto changed_vars = PopControlSplit();
     global_context_.AddControlSplitChangedVariables(
@@ -465,7 +467,8 @@ void DeclarationVisitor::Visit(TryLabelStatement* stmt) {
     // Declare labels
     for (LabelBlock* block : stmt->label_blocks) {
       CurrentSourcePosition::Scope scope(block->pos);
-      Label* shared_label = declarations()->DeclareLabel(block->label);
+      Label* shared_label =
+          declarations()->DeclareLabel(block->label, block->body);
       {
         Declarations::NodeScopeActivator scope(declarations(), block->body);
         if (block->parameters.has_varargs) {
