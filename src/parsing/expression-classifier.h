@@ -5,6 +5,8 @@
 #ifndef V8_PARSING_EXPRESSION_CLASSIFIER_H_
 #define V8_PARSING_EXPRESSION_CLASSIFIER_H_
 
+#include <type_traits>
+
 #include "src/messages.h"
 #include "src/parsing/scanner.h"
 
@@ -47,7 +49,8 @@ class DuplicateFinder;
 // classifier from the parser's stack.
 
 template <typename Types>
-class ExpressionClassifier {
+struct ExpressionClassifierBase {
+
  public:
   enum ErrorKind : unsigned {
 #define DEFINE_ERROR_KIND(NAME, CODE) k##NAME = CODE,
@@ -85,23 +88,18 @@ class ExpressionClassifier {
   };
   // clang-format on
 
-  explicit ExpressionClassifier(typename Types::Base* base,
+  explicit ExpressionClassifierBase(typename Types::Base* base,
                                 DuplicateFinder* duplicate_finder = nullptr)
       : base_(base),
-        previous_(base->classifier_),
-        zone_(base->impl()->zone()),
-        reported_errors_(base->impl()->GetReportedErrorList()),
+        //previous_(base->classifier_),
+        // zone_(base->impl()->zone()),
+        //reported_errors_(base->impl()->GetReportedErrorList()),
         duplicate_finder_(duplicate_finder),
         invalid_productions_(0),
         is_non_simple_parameter_list_(0) {
-    base->classifier_ = this;
-    reported_errors_begin_ = reported_errors_end_ = reported_errors_->length();
   }
 
-  V8_INLINE ~ExpressionClassifier() {
-    Discard();
-    if (base_->classifier_ == this) base_->classifier_ = previous_;
-  }
+  virtual ~ExpressionClassifierBase() {}
 
   V8_INLINE bool is_valid(unsigned productions) const {
     return (invalid_productions_ & productions) == 0;
@@ -149,42 +147,6 @@ class ExpressionClassifier {
     return is_valid(AsyncArrowFormalParametersProduction);
   }
 
-  V8_INLINE const Error& expression_error() const {
-    return reported_error(kExpressionProduction);
-  }
-
-  V8_INLINE const Error& formal_parameter_initializer_error() const {
-    return reported_error(kFormalParameterInitializerProduction);
-  }
-
-  V8_INLINE const Error& binding_pattern_error() const {
-    return reported_error(kBindingPatternProduction);
-  }
-
-  V8_INLINE const Error& assignment_pattern_error() const {
-    return reported_error(kAssignmentPatternProduction);
-  }
-
-  V8_INLINE const Error& arrow_formal_parameters_error() const {
-    return reported_error(kArrowFormalParametersProduction);
-  }
-
-  V8_INLINE const Error& duplicate_formal_parameter_error() const {
-    return reported_error(kDistinctFormalParametersProduction);
-  }
-
-  V8_INLINE const Error& strict_mode_formal_parameter_error() const {
-    return reported_error(kStrictModeFormalParametersProduction);
-  }
-
-  V8_INLINE const Error& let_pattern_error() const {
-    return reported_error(kLetPatternProduction);
-  }
-
-  V8_INLINE const Error& async_arrow_formal_parameters_error() const {
-    return reported_error(kAsyncArrowFormalParametersProduction);
-  }
-
   V8_INLINE bool is_simple_parameter_list() const {
     return !is_non_simple_parameter_list_;
   }
@@ -193,153 +155,115 @@ class ExpressionClassifier {
     is_non_simple_parameter_list_ = 1;
   }
 
-  void RecordExpressionError(const Scanner::Location& loc,
-                             MessageTemplate::Template message,
-                             const char* arg = nullptr) {
-    if (!is_valid_expression()) return;
-    invalid_productions_ |= ExpressionProduction;
-    Add(Error(loc, message, kExpressionProduction, arg));
+
+  typename Types::Base* base_;
+  // TODO(sattlerf): clean up
+  //Zone* zone_;
+  DuplicateFinder* duplicate_finder_;
+  unsigned invalid_productions_ : 15;
+  unsigned is_non_simple_parameter_list_ : 1;
+};
+
+template <typename Types>
+class ExpressionClassifier;
+
+template <typename Types>
+struct ErrorTracking : public ExpressionClassifierBase<Types> {
+  using BaseType = ExpressionClassifierBase<Types>;
+  using typename BaseType::ErrorKind;
+  using typename BaseType::Error;
+  using TP = typename BaseType::TargetProduction;
+
+  ErrorTracking(typename Types::Base* base, DuplicateFinder* duplicate_finder)
+      : ExpressionClassifierBase<Types>(base, duplicate_finder),
+        reported_errors_(base->impl()->GetReportedErrorList()) {
+    reported_errors_begin_ = reported_errors_end_ = reported_errors_->length();
   }
 
-  void RecordFormalParameterInitializerError(const Scanner::Location& loc,
-                                             MessageTemplate::Template message,
-                                             const char* arg = nullptr) {
-    if (!is_valid_formal_parameter_initializer()) return;
-    invalid_productions_ |= FormalParameterInitializerProduction;
-    Add(Error(loc, message, kFormalParameterInitializerProduction, arg));
-  }
+  ~ErrorTracking() override { Discard(); }
 
-  void RecordBindingPatternError(const Scanner::Location& loc,
-                                 MessageTemplate::Template message,
-                                 const char* arg = nullptr) {
-    if (!is_valid_binding_pattern()) return;
-    invalid_productions_ |= BindingPatternProduction;
-    Add(Error(loc, message, kBindingPatternProduction, arg));
-  }
+  void foo() {}
 
-  void RecordAssignmentPatternError(const Scanner::Location& loc,
-                                    MessageTemplate::Template message,
-                                    const char* arg = nullptr) {
-    if (!is_valid_assignment_pattern()) return;
-    invalid_productions_ |= AssignmentPatternProduction;
-    Add(Error(loc, message, kAssignmentPatternProduction, arg));
-  }
-
-  void RecordPatternError(const Scanner::Location& loc,
-                          MessageTemplate::Template message,
-                          const char* arg = nullptr) {
-    RecordBindingPatternError(loc, message, arg);
-    RecordAssignmentPatternError(loc, message, arg);
-  }
-
-  void RecordArrowFormalParametersError(const Scanner::Location& loc,
-                                        MessageTemplate::Template message,
-                                        const char* arg = nullptr) {
-    if (!is_valid_arrow_formal_parameters()) return;
-    invalid_productions_ |= ArrowFormalParametersProduction;
-    Add(Error(loc, message, kArrowFormalParametersProduction, arg));
-  }
-
-  void RecordAsyncArrowFormalParametersError(const Scanner::Location& loc,
-                                             MessageTemplate::Template message,
-                                             const char* arg = nullptr) {
-    if (!is_valid_async_arrow_formal_parameters()) return;
-    invalid_productions_ |= AsyncArrowFormalParametersProduction;
-    Add(Error(loc, message, kAsyncArrowFormalParametersProduction, arg));
-  }
-
-  void RecordDuplicateFormalParameterError(const Scanner::Location& loc) {
-    if (!is_valid_formal_parameter_list_without_duplicates()) return;
-    invalid_productions_ |= DistinctFormalParametersProduction;
-    Add(Error(loc, MessageTemplate::kParamDupe,
-              kDistinctFormalParametersProduction));
-  }
-
-  // Record a binding that would be invalid in strict mode.  Confusingly this
-  // is not the same as StrictFormalParameterList, which simply forbids
-  // duplicate bindings.
-  void RecordStrictModeFormalParameterError(const Scanner::Location& loc,
-                                            MessageTemplate::Template message,
-                                            const char* arg = nullptr) {
-    if (!is_valid_strict_mode_formal_parameters()) return;
-    invalid_productions_ |= StrictModeFormalParametersProduction;
-    Add(Error(loc, message, kStrictModeFormalParametersProduction, arg));
-  }
-
-  void RecordLetPatternError(const Scanner::Location& loc,
-                             MessageTemplate::Template message,
-                             const char* arg = nullptr) {
-    if (!is_valid_let_pattern()) return;
-    invalid_productions_ |= LetPatternProduction;
-    Add(Error(loc, message, kLetPatternProduction, arg));
-  }
-
-  void Accumulate(ExpressionClassifier* inner, unsigned productions) {
-    DCHECK_EQ(inner->reported_errors_, reported_errors_);
-    DCHECK_EQ(inner->reported_errors_begin_, reported_errors_end_);
-    DCHECK_EQ(inner->reported_errors_end_, reported_errors_->length());
+  V8_INLINE void Accumulate(ExpressionClassifier<Types>* const inner,
+                            unsigned productions) {
+    DCHECK_EQ(inner->reported_errors_, this->reported_errors_);
+    DCHECK_EQ(inner->reported_errors_begin_, this->reported_errors_end_);
+    DCHECK_EQ(inner->reported_errors_end_, this->reported_errors_->length());
     // Propagate errors from inner, but don't overwrite already recorded
     // errors.
     unsigned non_arrow_inner_invalid_productions =
-        inner->invalid_productions_ & ~ArrowFormalParametersProduction;
+        inner->invalid_productions_ & ~TP::ArrowFormalParametersProduction;
     if (non_arrow_inner_invalid_productions) {
       unsigned errors = non_arrow_inner_invalid_productions & productions &
-                        ~invalid_productions_;
+                        ~this->invalid_productions_;
       // The result will continue to be a valid arrow formal parameters if the
       // inner expression is a valid binding pattern.
       bool copy_BP_to_AFP = false;
-      if (productions & ArrowFormalParametersProduction &&
-          is_valid_arrow_formal_parameters()) {
+      if (productions & TP::ArrowFormalParametersProduction &&
+          this->is_valid_arrow_formal_parameters()) {
         // Also whether we've seen any non-simple parameters
         // if expecting an arrow function parameter.
-        is_non_simple_parameter_list_ |= inner->is_non_simple_parameter_list_;
+        this->is_non_simple_parameter_list_ |= inner->is_non_simple_parameter_list_;
         if (!inner->is_valid_binding_pattern()) {
           copy_BP_to_AFP = true;
-          invalid_productions_ |= ArrowFormalParametersProduction;
+          this->invalid_productions_ |= TP::ArrowFormalParametersProduction;
         }
       }
-      // Traverse the list of errors reported by the inner classifier
-      // to copy what's necessary.
-      if (errors != 0 || copy_BP_to_AFP) {
-        invalid_productions_ |= errors;
-        int binding_pattern_index = inner->reported_errors_end_;
-        for (int i = inner->reported_errors_begin_;
-             i < inner->reported_errors_end_; i++) {
-          int k = reported_errors_->at(i).kind;
-          if (errors & (1 << k)) Copy(i);
-          // Check if it's a BP error that has to be copied to an AFP error.
-          if (k == kBindingPatternProduction && copy_BP_to_AFP) {
-            if (reported_errors_end_ <= i) {
-              // If the BP error itself has not already been copied,
-              // copy it now and change it to an AFP error.
-              Copy(i);
-              reported_errors_->at(reported_errors_end_-1).kind =
-                  kArrowFormalParametersProduction;
-            } else {
-              // Otherwise, if the BP error was already copied, keep its
-              // position and wait until the end of the traversal.
-              DCHECK_EQ(reported_errors_end_, i+1);
-              binding_pattern_index = i;
-            }
-          }
+      // TODO: fix
+      //if (ReportErrors) {
+        if (errors != 0 || copy_BP_to_AFP) {
+          AccImpl(inner, productions, errors, copy_BP_to_AFP);
         }
-        // Do we still have to copy the BP error to an AFP error?
-        if (binding_pattern_index < inner->reported_errors_end_) {
-          // If there's still unused space in the list of the inner
-          // classifier, copy it there, otherwise add it to the end
-          // of the list.
-          if (reported_errors_end_ < inner->reported_errors_end_)
-            Copy(binding_pattern_index);
-          else
-            Add(reported_errors_->at(binding_pattern_index));
-          reported_errors_->at(reported_errors_end_-1).kind =
-              kArrowFormalParametersProduction;
+      //} else {
+      //  if (errors != 0 || copy_BP_to_AFP) {
+      //    this->invalid_productions_ |= errors;
+      //  }
+      //}
+    }
+    this->reported_errors_->Rewind(this->reported_errors_end_);
+    inner->reported_errors_begin_ = inner->reported_errors_end_ =
+        this->reported_errors_end_;
+  }
+
+  void AccImpl(ExpressionClassifier<Types>* const inner, unsigned productions,
+               unsigned errors, bool copy_BP_to_AFP) {
+    // Traverse the list of errors reported by the inner classifier
+    // to copy what's necessary.
+
+    this->invalid_productions_ |= errors;
+    int binding_pattern_index = inner->reported_errors_end_;
+    for (int i = inner->reported_errors_begin_; i < inner->reported_errors_end_;
+         i++) {
+      int k = this->reported_errors_->at(i).kind;
+      if (errors & (1 << k)) this->Copy(i);
+      // Check if it's a BP error that has to be copied to an AFP error.
+      if (k == ErrorKind::kBindingPatternProduction && copy_BP_to_AFP) {
+        if (this->reported_errors_end_ <= i) {
+          // If the BP error itself has not already been copied,
+          // copy it now and change it to an AFP error.
+          this->Copy(i);
+          this->reported_errors_->at(this->reported_errors_end_ - 1).kind =
+              ErrorKind::kArrowFormalParametersProduction;
+        } else {
+          // Otherwise, if the BP error was already copied, keep its
+          // position and wait until the end of the traversal.
+          DCHECK_EQ(this->reported_errors_end_, i + 1);
+          binding_pattern_index = i;
         }
       }
     }
-    reported_errors_->Rewind(reported_errors_end_);
-    inner->reported_errors_begin_ = inner->reported_errors_end_ =
-        reported_errors_end_;
+    // Do we still have to copy the BP error to an AFP error?
+    if (binding_pattern_index < inner->reported_errors_end_) {
+      // If there's still unused space in the list of the inner
+      // classifier, copy it there, otherwise add it to the end
+      // of the list.
+      if (this->reported_errors_end_ < inner->reported_errors_end_)
+        this->Copy(binding_pattern_index);
+      else
+        Add(this->reported_errors_->at(binding_pattern_index));
+      this->reported_errors_->at(this->reported_errors_end_ - 1).kind =
+          ErrorKind::kArrowFormalParametersProduction;
+    }
   }
 
   V8_INLINE void Discard() {
@@ -349,12 +273,9 @@ class ExpressionClassifier {
     }
     DCHECK_EQ(reported_errors_begin_, reported_errors_end_);
   }
-
-  ExpressionClassifier* previous() const { return previous_; }
-
- private:
+protected:
   V8_INLINE const Error& reported_error(ErrorKind kind) const {
-    if (invalid_productions_ & (1 << kind)) {
+    if (BaseType::invalid_productions_ & (1 << kind)) {
       for (int i = reported_errors_begin_; i < reported_errors_end_; i++) {
         if (reported_errors_->at(i).kind == kind)
           return reported_errors_->at(i);
@@ -365,6 +286,7 @@ class ExpressionClassifier {
     // been reported.  But we're not...  So this is to make sure we have
     // the same behaviour.
     UNREACHABLE();
+    // TODO(sattlerf): handle only for exper used in parser
 
     // Make MSVC happy by returning an error from this inaccessible path.
     static Error none;
@@ -375,7 +297,7 @@ class ExpressionClassifier {
   // It is expected that this classifier is the last one in the stack.
   V8_INLINE void Add(const Error& e) {
     DCHECK_EQ(reported_errors_end_, reported_errors_->length());
-    reported_errors_->Add(e, zone_);
+    reported_errors_->Add(e, BaseType::base_->impl()->zone());
     reported_errors_end_++;
   }
 
@@ -391,13 +313,9 @@ class ExpressionClassifier {
     reported_errors_end_++;
   }
 
-  typename Types::Base* base_;
-  ExpressionClassifier* previous_;
-  Zone* zone_;
+
+private:
   ZoneList<Error>* reported_errors_;
-  DuplicateFinder* duplicate_finder_;
-  unsigned invalid_productions_ : 15;
-  unsigned is_non_simple_parameter_list_ : 1;
   // The uint16_t for reported_errors_begin_ and reported_errors_end_ will
   // not be enough in the case of a long series of expressions using nested
   // classifiers, e.g., a long sequence of assignments, as in:
@@ -407,10 +325,236 @@ class ExpressionClassifier {
   // stack overflow while parsing.
   uint16_t reported_errors_begin_;
   uint16_t reported_errors_end_;
+};
+
+template <typename Types>
+struct NoErrorTracking : public ExpressionClassifierBase<Types> {
+  using BaseType = ExpressionClassifierBase<Types>;
+  using typename BaseType::ErrorKind;
+  using typename BaseType::Error;
+  using TP = typename BaseType::TargetProduction;
+
+  NoErrorTracking(typename Types::Base* base, DuplicateFinder* duplicate_finder)
+      : ExpressionClassifierBase<Types>(base, duplicate_finder) {}
+
+  void foo() {}
+
+  V8_INLINE void Discard() {}
+
+  V8_INLINE void Add(const Error& e) {}
+
+  V8_INLINE void Accumulate(ExpressionClassifier<Types>* const inner,
+                            unsigned productions) {
+    //DCHECK_EQ(inner->reported_errors_, this->reported_errors_);
+    //DCHECK_EQ(inner->reported_errors_begin_, this->reported_errors_end_);
+    //DCHECK_EQ(inner->reported_errors_end_, this->reported_errors_->length());
+
+    // Propagate errors from inner, but don't overwrite already recorded
+    // errors.
+    unsigned non_arrow_inner_invalid_productions =
+        inner->invalid_productions_ & ~TP::ArrowFormalParametersProduction;
+    if (non_arrow_inner_invalid_productions) {
+      unsigned errors = non_arrow_inner_invalid_productions & productions &
+                        ~this->invalid_productions_;
+      // The result will continue to be a valid arrow formal parameters if the
+      // inner expression is a valid binding pattern.
+      bool copy_BP_to_AFP = false;
+      if (productions & TP::ArrowFormalParametersProduction &&
+          this->is_valid_arrow_formal_parameters()) {
+        // Also whether we've seen any non-simple parameters
+        // if expecting an arrow function parameter.
+        this->is_non_simple_parameter_list_ |= inner->is_non_simple_parameter_list_;
+        if (!inner->is_valid_binding_pattern()) {
+          copy_BP_to_AFP = true;
+          this->invalid_productions_ |= TP::ArrowFormalParametersProduction;
+        }
+      }
+      // TODO: fix
+      //if (ReportErrors) {
+        //if (errors != 0 || copy_BP_to_AFP) {
+        //  AccImpl(inner, productions, errors, copy_BP_to_AFP);
+        //}
+      //} else {
+        if (errors != 0 || copy_BP_to_AFP) {
+          this->invalid_productions_ |= errors;
+        }
+      //}
+    }
+
+    //this->reported_errors_->Rewind(this->reported_errors_end_);
+    //inner->reported_errors_begin_ = inner->reported_errors_end_ =
+    //    this->reported_errors_end_;
+  }
+
+  V8_INLINE const Error& reported_error(ErrorKind kind) const {
+    // Make MSVC happy by returning an error from this inaccessible path.
+    static Error none;
+    return none;
+  }
+};
+
+template <typename Types>
+class ExpressionClassifier
+    : public std::conditional_t<Types::ReportErrors, ErrorTracking<Types>,
+                                NoErrorTracking<Types>> {
+  static constexpr bool ReportErrors = Types::ReportErrors;
+
+ public:
+  // TODO(sattlerf): shoudl point to next base
+  using BaseType = ExpressionClassifierBase<Types>;
+  using typename BaseType::ErrorKind;
+  using typename BaseType::Error;
+  using TP = typename BaseType::TargetProduction;
+
+  explicit ExpressionClassifier(typename Types::Base* base,
+                                DuplicateFinder* duplicate_finder = nullptr)
+      : std::conditional_t<Types::ReportErrors, ErrorTracking<Types>,
+                           NoErrorTracking<Types>>(base, duplicate_finder),
+        // base_(base),
+        previous_(base->classifier_)
+  // zone_(base->impl()->zone()),
+  // reported_errors_(base->impl()->GetReportedErrorList()),
+  // duplicate_finder_(duplicate_finder),
+  // invalid_productions_(0),
+  // is_non_simple_parameter_list_(0)
+  {
+    base->classifier_ = this;
+    //reported_errors_begin_ = reported_errors_end_ = reported_errors_->length();
+  }
+
+  V8_INLINE ~ExpressionClassifier() override {
+    // Discard();
+    if (BaseType::base_->classifier_ == this)
+      BaseType::base_->classifier_ = previous_;
+  }
+
+  V8_INLINE const Error& expression_error() const {
+    return this->reported_error(ErrorKind::kExpressionProduction);
+  }
+
+  V8_INLINE const Error& formal_parameter_initializer_error() const {
+    return this->reported_error(ErrorKind::kFormalParameterInitializerProduction);
+  }
+
+  V8_INLINE const Error& binding_pattern_error() const {
+    return this->reported_error(ErrorKind::kBindingPatternProduction);
+  }
+
+  V8_INLINE const Error& assignment_pattern_error() const {
+    return this->reported_error(ErrorKind::kAssignmentPatternProduction);
+  }
+
+  V8_INLINE const Error& arrow_formal_parameters_error() const {
+    return this->reported_error(ErrorKind::kArrowFormalParametersProduction);
+  }
+
+  V8_INLINE const Error& duplicate_formal_parameter_error() const {
+    return this->reported_error(ErrorKind::kDistinctFormalParametersProduction);
+  }
+
+  V8_INLINE const Error& strict_mode_formal_parameter_error() const {
+    return this->reported_error(ErrorKind::kStrictModeFormalParametersProduction);
+  }
+
+  V8_INLINE const Error& let_pattern_error() const {
+    return this->reported_error(ErrorKind::kLetPatternProduction);
+  }
+
+  V8_INLINE const Error& async_arrow_formal_parameters_error() const {
+    return this->reported_error(ErrorKind::kAsyncArrowFormalParametersProduction);
+  }
+
+  V8_INLINE bool does_error_reporting() { return ReportErrors; }
+
+  void RecordExpressionError(const Scanner::Location& loc,
+                             MessageTemplate::Template message,
+                             const char* arg = nullptr) {
+    if (!this->is_valid_expression()) return;
+    this->invalid_productions_ |= TP::ExpressionProduction;
+    this->Add(Error(loc, message, ErrorKind::kExpressionProduction, arg));
+  }
+
+  void RecordFormalParameterInitializerError(const Scanner::Location& loc,
+                                             MessageTemplate::Template message,
+                                             const char* arg = nullptr) {
+    if (!this->is_valid_formal_parameter_initializer()) return;
+    this->invalid_productions_ |= TP::FormalParameterInitializerProduction;
+    this->Add(Error(loc, message, ErrorKind::kFormalParameterInitializerProduction, arg));
+  }
+
+  void RecordBindingPatternError(const Scanner::Location& loc,
+                                 MessageTemplate::Template message,
+                                 const char* arg = nullptr) {
+    if (!this->is_valid_binding_pattern()) return;
+    this->invalid_productions_ |= TP::BindingPatternProduction;
+    this->Add(Error(loc, message, ErrorKind::kBindingPatternProduction, arg));
+  }
+
+  void RecordAssignmentPatternError(const Scanner::Location& loc,
+                                    MessageTemplate::Template message,
+                                    const char* arg = nullptr) {
+    if (!this->is_valid_assignment_pattern()) return;
+    this->invalid_productions_ |= TP::AssignmentPatternProduction;
+    this->Add(Error(loc, message, ErrorKind::kAssignmentPatternProduction, arg));
+  }
+
+  void RecordPatternError(const Scanner::Location& loc,
+                          MessageTemplate::Template message,
+                          const char* arg = nullptr) {
+    RecordBindingPatternError(loc, message, arg);
+    RecordAssignmentPatternError(loc, message, arg);
+  }
+
+  void RecordArrowFormalParametersError(const Scanner::Location& loc,
+                                        MessageTemplate::Template message,
+                                        const char* arg = nullptr) {
+    if (!this->is_valid_arrow_formal_parameters()) return;
+    this->invalid_productions_ |= TP::ArrowFormalParametersProduction;
+    this->Add(Error(loc, message, ErrorKind::kArrowFormalParametersProduction, arg));
+  }
+
+  void RecordAsyncArrowFormalParametersError(const Scanner::Location& loc,
+                                             MessageTemplate::Template message,
+                                             const char* arg = nullptr) {
+    if (!this->is_valid_async_arrow_formal_parameters()) return;
+    this->invalid_productions_ |= TP::AsyncArrowFormalParametersProduction;
+    this->Add(Error(loc, message, ErrorKind::kAsyncArrowFormalParametersProduction, arg));
+  }
+
+  void RecordDuplicateFormalParameterError(const Scanner::Location& loc) {
+    if (!this->is_valid_formal_parameter_list_without_duplicates()) return;
+    this->invalid_productions_ |= TP::DistinctFormalParametersProduction;
+    this->Add(Error(loc, MessageTemplate::kParamDupe,
+              ErrorKind::kDistinctFormalParametersProduction));
+  }
+
+  // Record a binding that would be invalid in strict mode.  Confusingly this
+  // is not the same as StrictFormalParameterList, which simply forbids
+  // duplicate bindings.
+  void RecordStrictModeFormalParameterError(const Scanner::Location& loc,
+                                            MessageTemplate::Template message,
+                                            const char* arg = nullptr) {
+    if (!this->is_valid_strict_mode_formal_parameters()) return;
+    this->invalid_productions_ |= TP::StrictModeFormalParametersProduction;
+    this->Add(Error(loc, message, ErrorKind::kStrictModeFormalParametersProduction, arg));
+  }
+
+  void RecordLetPatternError(const Scanner::Location& loc,
+                             MessageTemplate::Template message,
+                             const char* arg = nullptr) {
+    if (!this->is_valid_let_pattern()) return;
+    this->invalid_productions_ |= TP::LetPatternProduction;
+    this->Add(Error(loc, message, ErrorKind::kLetPatternProduction, arg));
+  }
+
+ public:
+  ExpressionClassifier* previous() const { return previous_; }
+
+ private:
+  ExpressionClassifier* previous_;
 
   DISALLOW_COPY_AND_ASSIGN(ExpressionClassifier);
 };
-
 
 #undef ERROR_CODES
 
