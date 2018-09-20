@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0b009c7b_3f6320f8",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-20T07:32:31Z",
+      "side": 1,
+      "message": "sure, now they are called with const\u0026 so it makes more sense to also convert them",
+      "parentUuid": "6a591edb_3eccafad",
+      "revId": "b66992eac93d1244d152acda628ec68df2627048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f100abdc_04a84bbb",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-09-19T20:02:39Z",
       "side": 1,
       "message": "Could we also fix cases like this (and above/below) by taking in const references instead of values? That seems like it\u0027d be less change overall.",
+      "revId": "b66992eac93d1244d152acda628ec68df2627048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a85a322_4651fb01",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-20T07:32:31Z",
+      "side": 1,
+      "message": "That depends on the lifetime of the passed string. If the caller will keep the string object alive as long as we need it, const\u0026 is fine. If not, we need to copy it into the member. \nIn the case that we need a copy, it is better to pass it by copy and then move it because the caller can now pass us either a value or a rvalue ref(\u0026\u0026) where in the \u0026 case it needs to be passed by ptr(ref) and copied.\n\nTake by value cost \u0027best\u0027 case: move + move\n                    worst case: copy + move\n\nTake by ref const: pass 1 ptr + copy into the member\n\nFurthermore, the best case for by value is hit when we pass rvalue refs directly, e.g., lines ~65-74, where we construct PatternItem by passing a rvalue string.\n\nIn this case, tests start crashing when we take it via reference so I think we need the copy here.",
+      "parentUuid": "f100abdc_04a84bbb",
       "revId": "b66992eac93d1244d152acda628ec68df2627048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "b66992eac93d1244d152acda628ec68df2627048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc6e378_8b942494",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-20T07:32:31Z",
+      "side": 1,
+      "message": "Oh your right, have overlooked the *. removed it.",
+      "parentUuid": "74bcc158_4115c7f6",
+      "revId": "b66992eac93d1244d152acda628ec68df2627048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
