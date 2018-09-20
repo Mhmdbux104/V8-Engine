@@ -70,6 +70,30 @@
       "revId": "de1423b036f85d5f93822a38de7fdb94127bab87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46a17335_d56c969d",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-20T09:16:10Z",
+      "side": 1,
+      "message": "Ah. +1 that\u0027s the best solution, nice.",
+      "parentUuid": "b26b4d21_4d56fe8b",
+      "range": {
+        "startLine": 1126,
+        "startChar": 3,
+        "endLine": 1126,
+        "endChar": 54
+      },
+      "revId": "de1423b036f85d5f93822a38de7fdb94127bab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
