@@ -22,6 +22,30 @@
       "revId": "d333075033756a3773e9d96a9f57105916b4d41c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72b280f2_edfc1a9b",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-09-20T12:22:20Z",
+      "side": 1,
+      "message": "Depending on mode, this builtin will \n\n  __ Jump(BUILTIN_CODE(masm-\u003eisolate(), CallWithSpread),\n            RelocInfo::CODE_TARGET);\n\nand CallWithSpread expects the context in esi.",
+      "parentUuid": "1652f80e_af5dd0aa",
+      "range": {
+        "startLine": 979,
+        "startChar": 2,
+        "endLine": 979,
+        "endChar": 73
+      },
+      "revId": "d333075033756a3773e9d96a9f57105916b4d41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
