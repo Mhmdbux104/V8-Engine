@@ -348,6 +348,7 @@ V8_INLINE A implicit_cast(A x) {
 #define V8_2PART_UINT64_C(a, b) (((static_cast<uint64_t>(a) << 32) + 0x##b##u))
 
 // Return the largest multiple of m which is <= x.
+// Dynamic {m} must be a power of two.
 template <typename T>
 inline T RoundDown(T x, intptr_t m) {
   STATIC_ASSERT(std::is_integral<T>::value);
@@ -355,23 +356,24 @@ inline T RoundDown(T x, intptr_t m) {
   DCHECK(m != 0 && ((m & (m - 1)) == 0));
   return x & -m;
 }
+// Static {m} must be positive.
 template <intptr_t m, typename T>
 constexpr inline T RoundDown(T x) {
   STATIC_ASSERT(std::is_integral<T>::value);
-  // m must be a power of two.
-  STATIC_ASSERT(m != 0 && ((m & (m - 1)) == 0));
-  return x & -m;
+  STATIC_ASSERT(m > 0);
+  // Special case for power of two.
+  return (m & (m - 1)) == 0 ? x & -m : (x / m) * m;
 }
 
 // Return the smallest multiple of m which is >= x.
+// Dynamic {m} must be a power of two.
 template <typename T>
 inline T RoundUp(T x, intptr_t m) {
-  STATIC_ASSERT(std::is_integral<T>::value);
-  return RoundDown<T>(static_cast<T>(x + m - 1), m);
+  return RoundDown<T>(static_cast<T>(x + (m - 1)), m);
 }
+// Static {m} must be positive.
 template <intptr_t m, typename T>
 constexpr inline T RoundUp(T x) {
-  STATIC_ASSERT(std::is_integral<T>::value);
   return RoundDown<m, T>(static_cast<T>(x + (m - 1)));
 }
 
