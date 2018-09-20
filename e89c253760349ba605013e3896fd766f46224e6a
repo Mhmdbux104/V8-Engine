@@ -22,6 +22,30 @@
       "revId": "e89c253760349ba605013e3896fd766f46224e6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95352d54_ed8ecb8e",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-09-20T08:41:35Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "f405125b_c5f29dc0",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 5
+      },
+      "revId": "e89c253760349ba605013e3896fd766f46224e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
