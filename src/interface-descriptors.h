@@ -1073,8 +1073,13 @@ class FrameDropperTrampolineDescriptor final : public CallInterfaceDescriptor {
 
 class RunMicrotasksDescriptor final : public CallInterfaceDescriptor {
  public:
-  DEFINE_PARAMETERS()
-  DECLARE_DEFAULT_DESCRIPTOR(RunMicrotasksDescriptor, CallInterfaceDescriptor)
+  // Update Execution::Invoke and RunMicrotasksTrampoline when updating the
+  // parameter of RunMicrotasks.
+  // Unlike other JS function, RunMicrotasksTrampoline is used to call
+  // RunMicrotasks, and that relays the first parameter only.
+  DEFINE_PARAMETERS(kReceiver)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged())
+  DECLARE_DESCRIPTOR(RunMicrotasksDescriptor, CallInterfaceDescriptor)
 };
 
 class WasmGrowMemoryDescriptor final : public CallInterfaceDescriptor {
