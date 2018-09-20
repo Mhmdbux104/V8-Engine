@@ -24,7 +24,7 @@ testAsync(test => {
 
 // Yield a thenable which is fulfilled later
 testAsync(test => {
-  test.plan(1);
+  test.plan(2);
 
   let resolve;
   let awaitedThenable = { then(resolveFn) { resolve = resolveFn; } };
@@ -36,7 +36,8 @@ testAsync(test => {
 
   gen().next().then(
       (iterResult) => {
-        test.equals({ value: "resolvedPromise", done: false }, iterResult);
+        test.equals("resolvedPromise", iterResult.value);
+        test.equals(false, iterResult.done);
       },
       test.unexpectedRejection());
 
@@ -46,7 +47,7 @@ testAsync(test => {
 
 // Yield a thenable which is rejected later
 testAsync(test => {
-  test.plan(2);
+  test.plan(3);
 
   let reject;
   let awaitedThenable = { then(resolveFn, rejectFn) { reject = rejectFn; } };
@@ -61,7 +62,8 @@ testAsync(test => {
 
   gen().next().then(
       (iterResult) => {
-        test.equals({ value: "rejection", done: true }, iterResult);
+        test.equals(true, iterResult.done);
+        test.equals("rejection", iterResult.value);
       },
       test.unexpectedRejection());
 

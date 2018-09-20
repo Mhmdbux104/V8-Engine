@@ -18,7 +18,8 @@ testAsync(test => {
   gen().next().then(
       (iterResult) => {
         test.equals(false, didResolvePromise);
-        test.equals({ value: undefined, done: true }, iterResult);
+        test.equals(undefined, iterResult.value);
+        test.equals(true. iterResult.done);
       },
       test.unexpectedRejection());
 
@@ -41,7 +42,8 @@ testAsync(test => {
   gen().next().then(
       (iterResult) => {
         test.equals(true, didResolvePromise);
-        test.equals({ value: undefined, done: true }, iterResult);
+        test.equals(undefined, iterResult.value);
+        test.equals(true. iterResult.done);
       },
       test.unexpectedRejection());
 
@@ -113,7 +115,8 @@ testAsync(test => {
 
   gen().next().then(
       (iterResult) => {
-        test.equals({ value: "rejection", done: true }, iterResult);
+        test.equals("rejection", iterResult.value);
+        test.equals(true. iterResult.done);
       },
       test.unexpectedRejection());
 

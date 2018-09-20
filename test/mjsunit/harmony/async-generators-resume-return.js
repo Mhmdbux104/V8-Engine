@@ -8,7 +8,7 @@ load('test/mjsunit/test-async.js');
 
 // .return() from state suspendedStart with undefined
 testAsync(test => {
-  test.plan(3);
+  test.plan(5);
 
   async function* gen() {
     test.unreachable();
@@ -19,13 +19,15 @@ testAsync(test => {
   g.return(undefined).then(
       (iterResult) => {
         test.equals(true, didResolvePromise);
-        test.equals({ value: undefined, done: true }, iterResult);
+        test.equals(undefined, iterResult.value);
+        test.equals(true, iterResult.done);
       },
       test.unexpectedRejection());
 
   g.next().then(
       (iterResult) => {
-        test.equals({ value: undefined, done: true }, iterResult);
+        test.equals(undefined, iterResult.value);
+        test.equals(true, iterResult.done);
       },
       test.unexpectedRejection());
 
@@ -38,7 +40,7 @@ testAsync(test => {
 
 // .return() from state suspendedStart with thenable
 testAsync(test => {
-  test.plan(3);
+  test.plan(5);
 
   async function* gen() {
     test.unreachable();
@@ -53,13 +55,15 @@ testAsync(test => {
   g.return(awaitedThenable).then(
       (iterResult) => {
         test.equals(true, didResolvePromise);
-        test.equals({ value: "resolvedPromise", done: true }, iterResult);
+        test.equals("resolvedPromise", iterResult.value);
+        test.equals(true, iterResult.done);
       },
       test.unexpectedRejection());
 
   g.next().then(
       (iterResult) => {
-        test.equals({ value: undefined, done: true }, iterResult);
+        test.equals(undefined, iterResult.value);
+        test.equals(true, iterResult.done);
       },
       test.unexpectedRejection());
 
@@ -75,7 +79,7 @@ testAsync(test => {
 
 // .return() from state suspendedYield with undefined
 testAsync(test => {
-  test.plan(4);
+  test.plan(7);
 
   async function* gen() {
     yield;
@@ -86,18 +90,21 @@ testAsync(test => {
   let g = gen();
   g.next().then(
       (iterResult) => {
-        test.equals({ value: undefined, done: false }, iterResult);
+        test.equals(undefined, iterResult.value);
+        test.equals(false, iterResult.done);
       },
       test.unexpectedRejection());
   g.return(undefined).then(
       (iterResult) => {
         test.equals(true, didResolvePromise);
-        test.equals({ value: undefined, done: true }, iterResult);
+        test.equals(undefined, iterResult.value);
+        test.equals(true, iterResult.done);
       },
       test.unexpectedRejection());
   g.next().then(
       (iterResult) => {
-        test.equals({ value: undefined, done: true }, iterResult);
+        test.equals(undefined, iterResult.value);
+        test.equals(true, iterResult.done);
       },
       test.unexpectedRejection());
 
@@ -110,7 +117,7 @@ testAsync(test => {
 
 // .return() from state suspendedYield with thenable
 testAsync(test => {
-  test.plan(4);
+  test.plan(7);
 
   async function* gen() {
     yield;
@@ -125,19 +132,22 @@ testAsync(test => {
 
   g.next().then(
       (iterResult) => {
-        test.equals({ value: undefined, done: false }, iterResult);
+        test.equals(undefined, iterResult.value);
+        test.equals(false, iterResult.done);
       },
       test.unexpectedRejection());
   g.return(awaitedThenable).then(
       (iterResult) => {
         test.equals(true, didResolvePromise);
-        test.equals({ value: "resolvedPromise", done: true }, iterResult);
+        test.equals("resolvedPromise", iterResult.value);
+        test.equals(true, iterResult.done);
       },
       test.unexpectedRejection());
 
   g.next().then(
       (iterResult) => {
-        test.equals({ value: undefined, done: true }, iterResult);
+        test.equals(undefined, iterResult.value);
+        test.equals(true, iterResult.done);
       },
       test.unexpectedRejection());
 

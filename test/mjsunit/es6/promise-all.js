@@ -53,9 +53,9 @@ load('test/mjsunit/test-async.js');
   const a = new MyPromise(() => {}, 'a');
   const b = new MyPromise(() => {}, 'b');
   testAsync(assert => {
-    assert.plan(1);
+    assert.plan(2);
     MyPromise.all([a, b]).then(
-        v => assert.equals(['a', 'b'], v),
+        v => { assert.equals('a', v[0]); assert.equals('b', v[1]) },
         assert.unexpectedRejection());
   });
 })();
