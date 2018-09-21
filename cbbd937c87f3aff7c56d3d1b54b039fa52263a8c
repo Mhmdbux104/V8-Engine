@@ -22,6 +22,30 @@
       "revId": "cbbd937c87f3aff7c56d3d1b54b039fa52263a8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d444e06_eb3ddc9d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:51:20Z",
+      "side": 1,
+      "message": "Right, done.",
+      "parentUuid": "b1119975_b1d73158",
+      "range": {
+        "startLine": 1169,
+        "startChar": 4,
+        "endLine": 1169,
+        "endChar": 24
+      },
+      "revId": "cbbd937c87f3aff7c56d3d1b54b039fa52263a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
