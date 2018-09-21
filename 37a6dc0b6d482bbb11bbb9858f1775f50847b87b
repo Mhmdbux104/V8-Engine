@@ -22,6 +22,30 @@
       "revId": "37a6dc0b6d482bbb11bbb9858f1775f50847b87b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ab05b33_39091f31",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-09-21T13:29:02Z",
+      "side": 1,
+      "message": "Rewrote as discussed offline.",
+      "parentUuid": "5e88dbb8_01f4ccda",
+      "range": {
+        "startLine": 421,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 5
+      },
+      "revId": "37a6dc0b6d482bbb11bbb9858f1775f50847b87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
