@@ -22,6 +22,9 @@ enum class CopyAndForwardResult {
   FAILURE
 };
 
+using SurvivingNewLargeObjectsMap = std::unordered_map<HeapObject*, Map*>;
+using SurvivingNewLargeObjectMapEntry = std::pair<HeapObject*, Map*>;
+
 class ScavengerCollector {
  public:
   static const int kMaxScavengerTasks = 8;
@@ -30,12 +33,18 @@ class ScavengerCollector {
 
   void CollectGarbage();
 
+  void MergeSurvivingNewLargeObjects(
+      const SurvivingNewLargeObjectsMap& objects);
+
  private:
   int NumberOfScavengeTasks();
+
+  void HandleSurvivingNewLargeObjects();
 
   Isolate* const isolate_;
   Heap* const heap_;
   base::Semaphore parallel_scavenge_semaphore_;
+  SurvivingNewLargeObjectsMap surviving_new_large_objects_;
 };
 
 class Scavenger {
@@ -47,8 +56,9 @@ class Scavenger {
   using CopiedList = Worklist<ObjectAndSize, kCopiedListSegmentSize>;
   using PromotionList = Worklist<ObjectAndSize, kPromotionListSegmentSize>;
 
-  Scavenger(Heap* heap, bool is_logging, CopiedList* copied_list,
-            PromotionList* promotion_list, int task_id);
+  Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
+            CopiedList* copied_list, PromotionList* promotion_list,
+            int task_id);
 
   // Entry point for scavenging an old generation page. For scavenging single
   // objects see RootScavengingVisitor and ScavengeVisitor below.
@@ -106,6 +116,9 @@ class Scavenger {
   V8_INLINE SlotCallbackResult EvacuateObject(HeapObjectReference** slot,
                                               Map* map, HeapObject* source);
 
+  V8_INLINE bool HandleLargeObject(Map* map, HeapObject* object,
+                                   int object_size);
+
   // Different cases for object evacuation.
   V8_INLINE SlotCallbackResult EvacuateObjectDefault(Map* map,
                                                      HeapObjectReference** slot,
@@ -125,6 +138,7 @@ class Scavenger {
 
   static inline bool ContainsOnlyData(VisitorId visitor_id);
 
+  ScavengerCollector* const collector_;
   Heap* const heap_;
   PromotionList::View promotion_list_;
   CopiedList::View copied_list_;
@@ -132,6 +146,7 @@ class Scavenger {
   size_t copied_size_;
   size_t promoted_size_;
   LocalAllocator allocator_;
+  SurvivingNewLargeObjectsMap surviving_new_large_objects_;
   const bool is_logging_;
   const bool is_incremental_marking_;
   const bool is_compacting_;
