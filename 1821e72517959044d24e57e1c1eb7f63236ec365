@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "919605e1_51f5cead",
+        "filename": "src/execution.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-21T21:17:17Z",
+      "side": 1,
+      "message": "This seems like a lot of duplication, I feel like you could structure the function slightly differently and still share most of this code (by, e.g., moving the code selection further down).",
+      "revId": "1821e72517959044d24e57e1c1eb7f63236ec365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52322548_0195c60a",
+        "filename": "src/objects/microtask-queue.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-21T21:17:17Z",
+      "side": 1,
+      "message": "Since this is a void method, I\u0027d propose that you change the return type to bool, and flip the meaning of this (where false means \"bail out\"). That change would also be accompanied by an explanation of the return value in the header file.\n\n\u003cupdate\u003e\nI just read your TODO at the bottom. If you want the return value to be number of microtasks run, could you use -1 as a sentinel value meaning \"bail out\"?",
+      "range": {
+        "startLine": 37,
+        "startChar": 35,
+        "endLine": 37,
+        "endChar": 55
+      },
+      "revId": "1821e72517959044d24e57e1c1eb7f63236ec365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f333f7_be4094fe",
+        "filename": "src/objects/microtask-queue.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-21T21:17:17Z",
+      "side": 1,
+      "message": "I feel like these should be DCHECKs. I realize they weren\u0027t in the existing code, but since you\u0027re touching it could you change them?",
+      "revId": "1821e72517959044d24e57e1c1eb7f63236ec365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
