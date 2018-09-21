@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "addb00ab_ce606132",
+        "filename": "src/identity-map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-21T09:04:06Z",
+      "side": 1,
+      "message": "Is the disabled warning the C-style case warning? Why do we need the C style cast?",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 57
+      },
+      "revId": "da3d81e065b7ab796689af5a11191f199e1fec1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
