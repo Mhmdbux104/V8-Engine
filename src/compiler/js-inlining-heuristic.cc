@@ -164,8 +164,9 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   // Don't consider a {candidate} whose frequency is below the
   // threshold, i.e. a call site that is only hit once every N
   // invocations of the caller.
-  if (candidate.frequency.IsKnown() &&
-      candidate.frequency.value() < FLAG_min_inlining_frequency) {
+  if ((candidate.frequency.IsKnown() &&
+       candidate.frequency.value() < FLAG_min_inlining_frequency) ||
+      candidate.frequency.IsUnknown()) {
     return NoChange();
   }
 
