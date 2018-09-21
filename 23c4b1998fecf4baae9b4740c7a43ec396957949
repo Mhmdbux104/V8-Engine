@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28293e8d_d24dc2e4",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-21T11:49:13Z",
+      "side": 1,
+      "message": "Can we add a DCHECK that index is less than module-\u003enum_imported_functions?",
+      "revId": "23c4b1998fecf4baae9b4740c7a43ec396957949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ac1de69_d02a806d",
+        "filename": "test/cctest/compiler/test-multiple-return.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-21T11:49:13Z",
+      "side": 1,
+      "message": "This now \"abuses\" the AddImportWrapper method, right? It just adds arbitrary code. Can we add a comment about that please? Maybe even a TODO to use AddOwnedCode, and use the CodeDesc directly. Or we add a method \"AddCodeForTesting\" where we can pass the code kind again.",
+      "revId": "23c4b1998fecf4baae9b4740c7a43ec396957949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
