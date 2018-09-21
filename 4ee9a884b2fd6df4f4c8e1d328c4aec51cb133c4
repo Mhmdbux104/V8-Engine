@@ -2,6 +2,109 @@
   "comments": [
     {
       "key": {
+        "uuid": "0a9d5da6_95f9b1d2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T11:17:43Z",
+      "side": 1,
+      "message": "original",
+      "range": {
+        "startLine": 4008,
+        "startChar": 34,
+        "endLine": 4008,
+        "endChar": 38
+      },
+      "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5221d50_75fd7825",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T11:17:43Z",
+      "side": 1,
+      "message": "If the array type didn\u0027t change, use the original elements kind.",
+      "range": {
+        "startLine": 4008,
+        "startChar": 8,
+        "endLine": 4008,
+        "endChar": 24
+      },
+      "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da32db88_7dbfa084",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4013,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T11:17:43Z",
+      "side": 1,
+      "message": "Use the canonical map for the chosen elements kind.",
+      "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1430407_4c287832",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4260,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T11:17:43Z",
+      "side": 1,
+      "message": "Does this code assume that the variable is set to false (if its not nullptr)?",
+      "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33f59445_fdfd0574",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4503,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T11:17:43Z",
+      "side": 1,
+      "message": "Does it make more sense to name this var_array_type_changed?\nIf I understand correctly, this is true iff we found a hole in a double fixed array, which is the only case in which we change the array type (from FixedDouble to Fixed).",
+      "range": {
+        "startLine": 4503,
+        "startChar": 22,
+        "endLine": 4503,
+        "endChar": 54
+      },
+      "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4f41146_ed636f62",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 11
@@ -64,6 +167,63 @@
       "writtenOn": "2018-09-21T10:58:39Z",
       "side": 1,
       "message": "Remove this comment.",
+      "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b70edd9_0cc35b31",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4604,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T11:17:43Z",
+      "side": 1,
+      "message": "was found and continue the loop.",
+      "range": {
+        "startLine": 4604,
+        "startChar": 47,
+        "endLine": 4604,
+        "endChar": 70
+      },
+      "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d432277_45dba48f",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4655,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T11:17:43Z",
+      "side": 1,
+      "message": "else if",
+      "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "971feb07_c9149a44",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4658,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T11:17:43Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this always be true here? This goes back to my question why we need to boolean at all.",
       "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
