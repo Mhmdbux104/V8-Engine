@@ -760,6 +760,40 @@ void JsonStringifier::SerializeStringUnchecked_(
     SrcChar c = src[i];
     if (DoNotEscape(c)) {
       dest->Append(c);
+    } else if (FLAG_harmony_json_stringify) {
+      if (c >= 0xD800 && c <= 0xDBFF) {
+        // The current character is a high surrogate.
+        if (i + 1 < src.length()) {
+          // There is a next character.
+          SrcChar next = src[i + 1];
+          if (next >= 0xDC00 && next <= 0xDFFF) {
+            // The next character is a low surrogate, meaning this is a
+            // surrogate pair.
+            dest->Append(c);
+            dest->Append(next);
+            i++;
+          } else {
+            // The next character is not a low surrogate. Thus, the current
+            // character is a lone high surrogate.
+            dest->AppendCString("\\u");
+            dest->AppendCString(DoubleToRadixCString(c, 16));
+          }
+        } else {
+          // There is no next character. Thus, the current character is a lone
+          // high surrogate.
+          dest->AppendCString("\\u");
+          dest->AppendCString(DoubleToRadixCString(c, 16));
+        }
+      } else if (c >= 0xDC00 && c <= 0xDFFF) {
+        // The current character is a lone low surrogate. (If it had been
+        // preceded by a high surrogate, we would've ended up in the other
+        // branch earlier on, and the current character would've been handled
+        // as part of the surrogate pair already.)
+        dest->AppendCString("\\u");
+        dest->AppendCString(DoubleToRadixCString(c, 16));
+      } else {
+        dest->AppendCString(&JsonEscapeTable[c * kJsonEscapeTableEntrySize]);
+      }
     } else {
       dest->AppendCString(&JsonEscapeTable[c * kJsonEscapeTableEntrySize]);
     }
@@ -784,6 +818,41 @@ void JsonStringifier::SerializeString_(Handle<String> string) {
       SrcChar c = reader.Get<SrcChar>(i);
       if (DoNotEscape(c)) {
         builder_.Append<SrcChar, DestChar>(c);
+      } else if (FLAG_harmony_json_stringify) {
+        if (c >= 0xD800 && c <= 0xDBFF) {
+          // The current character is a high surrogate.
+          if (i + 1 < reader.length()) {
+            // There is a next character.
+            SrcChar next = reader.Get<SrcChar>(i + 1);
+            if (next >= 0xDC00 && next <= 0xDFFF) {
+              // The next character is a low surrogate, meaning this is a
+              // surrogate pair.
+              builder_.Append<SrcChar, DestChar>(c);
+              builder_.Append<SrcChar, DestChar>(next);
+              i++;
+            } else {
+              // The next character is not a low surrogate. Thus, the current
+              // character is a lone high surrogate.
+              builder_.AppendCString("\\u");
+              builder_.AppendCString(DoubleToRadixCString(c, 16));
+            }
+          } else {
+            // There is no next character. Thus, the current character is a lone
+            // high surrogate.
+            builder_.AppendCString("\\u");
+            builder_.AppendCString(DoubleToRadixCString(c, 16));
+          }
+        } else if (c >= 0xDC00 && c <= 0xDFFF) {
+          // The current character is a lone low surrogate. (If it had been
+          // preceded by a high surrogate, we would've ended up in the other
+          // branch earlier on, and the current character would've been handled
+          // as part of the surrogate pair already.)
+          builder_.AppendCString("\\u");
+          builder_.AppendCString(DoubleToRadixCString(c, 16));
+        } else {
+          builder_.AppendCString(
+              &JsonEscapeTable[c * kJsonEscapeTableEntrySize]);
+        }
       } else {
         builder_.AppendCString(&JsonEscapeTable[c * kJsonEscapeTableEntrySize]);
       }
@@ -794,12 +863,13 @@ void JsonStringifier::SerializeString_(Handle<String> string) {
 
 template <>
 bool JsonStringifier::DoNotEscape(uint8_t c) {
-  return c >= '#' && c <= '~' && c != '\\';
+  return c >= 0x23 && c <= 0x7E && c != 0x5C;
 }
 
 template <>
 bool JsonStringifier::DoNotEscape(uint16_t c) {
-  return c >= '#' && c != '\\' && c != 0x7F;
+  return c >= 0x23 && c != 0x5C && c != 0x7F &&
+         (!FLAG_harmony_json_stringify || (c < 0xD800 || c > 0xDFFF));
 }
 
 void JsonStringifier::NewLine() {
