@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a94db3c_89224beb",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-21T12:25:28Z",
+      "side": 1,
+      "message": "LGTM as long as this is consistent with the comment in the related builtin.",
+      "revId": "e04e0084f2c891d4453f57e5c21797af08f03111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
