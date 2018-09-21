@@ -1415,6 +1415,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
                          ParameterMode mode = INTPTR_PARAMETERS,
                          Node* allocation_site = nullptr);
 
+  Node* CloneFastJSArrayFillingHoles(Node* context, Node* array,
+                                     ParameterMode mode = INTPTR_PARAMETERS,
+                                     Node* allocation_site = nullptr);
+
   Node* ExtractFastJSArray(Node* context, Node* array, Node* begin, Node* count,
                            ParameterMode mode = INTPTR_PARAMETERS,
                            Node* capacity = nullptr,
@@ -1515,7 +1519,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
       ElementsKind from_kind, Node* from_array, ElementsKind to_kind,
       Node* to_array, Node* first_element, Node* element_count, Node* capacity,
       WriteBarrierMode barrier_mode = UPDATE_WRITE_BARRIER,
-      ParameterMode mode = INTPTR_PARAMETERS);
+      ParameterMode mode = INTPTR_PARAMETERS,
+      bool use_undefined_for_hole = false,
+      TVariable<BoolT>* var_transitioned = nullptr);
 
   void CopyFixedArrayElements(
       ElementsKind from_kind, TNode<FixedArrayBase> from_array,
@@ -1580,7 +1586,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
       Node* capacity = nullptr,
       ExtractFixedArrayFlags extract_flags =
           ExtractFixedArrayFlag::kAllFixedArrays,
-      ParameterMode parameter_mode = INTPTR_PARAMETERS);
+      ParameterMode parameter_mode = INTPTR_PARAMETERS,
+      TVariable<BoolT>* var_undefined_for_hole = nullptr);
 
   TNode<FixedArrayBase> ExtractFixedArray(
       TNode<FixedArrayBase> source, TNode<Smi> first, TNode<Smi> count,
@@ -1606,14 +1613,52 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // non-double, so as to distinguish FixedDoubleArray vs. FixedArray. It does
   // not care about holeyness. For example, when |source| is a FixedArray,
   // PACKED/HOLEY_ELEMENTS can be used, but not PACKED_DOUBLE_ELEMENTS.
-  // * The function uses |allocation_flags| and |extract_flags| to decide how to
-  // allocate the result FixedArray.
+  // * |allocation_flags| and |extract_flags| influence how the target
+  // FixedArray is allocated.
   // * |parameter_mode| determines the parameter mode of |first|, |count| and
   // |capacity|.
+  // * |use_undefined_for_hole| is used to signify that the target array should
+  // use undefined in places of holes.
+  // * |var_holes_converted_to_undefined| is used to signify that the replace of
+  // holes with undefined in deed has happened. This is useful to tell the
+  // caller that the resulting FixedArray does contain undefined, so that if
+  // the original array is of Smi elements Smi, its map should be updated to
+  // Object elements kind (because both Smi and Object elements kind arrays
+  // use FixedArray as their backing store). If the original array is of Double
+  // elements kind, the caller should have anticipated this map change, and so
+  // in that case |var_holes_converted_to_undefined| is less useful.
   TNode<FixedArray> ExtractToFixedArray(
       Node* source, Node* first, Node* count, Node* capacity, Node* source_map,
       ElementsKind from_kind = PACKED_ELEMENTS,
       AllocationFlags allocation_flags = AllocationFlag::kNone,
+      ExtractFixedArrayFlags extract_flags =
+          ExtractFixedArrayFlag::kAllFixedArrays,
+      ParameterMode parameter_mode = INTPTR_PARAMETERS,
+      bool use_undefined_for_hole = false,
+      TVariable<BoolT>* var_holes_converted_to_undefined = nullptr);
+
+  // Attempt to copy a FixedDoubleArray to another FixedDoubleArray. In the case
+  // where the source array has a hole, produce a FixedArray instead where holes
+  // are replaced with undefined.
+  // * |source| is a FixedDoubleArray from which to copy elements.
+  // * |first| is the starting element index to copy from.
+  // * |count| is the number of elements to copy out of the source array
+  // starting from and including the element indexed by |start|.
+  // * |capacity| determines the size of the allocated result array, with
+  // |capacity| >= |count|.
+  // * |source_map| is the map of |source|. It will be used as the map of the
+  // target array if the target can stay a FixedDoubleArray. Otherwise if the
+  // target array needs to be a FixedArray, the FixedArrayMap will be used.
+  // * |var_holes_converted_to_undefined| is used to signal whether a FixedAray
+  // is produced or not.
+  // * |allocation_flags| and |extract_flags| influence how the target array is
+  // allocated.
+  // * |parameter_mode| determines the parameter mode of |first|, |count| and
+  // |capacity|.
+  TNode<FixedArrayBase> ExtractFixedDoubleArrayWithUndefined(
+      Node* source, Node* first, Node* count, Node* capacity, Node* source_map,
+      TVariable<BoolT>* var_holes_converted_to_undefined,
+      AllocationFlags allocation_flags,
       ExtractFixedArrayFlags extract_flags =
           ExtractFixedArrayFlag::kAllFixedArrays,
       ParameterMode parameter_mode = INTPTR_PARAMETERS);
