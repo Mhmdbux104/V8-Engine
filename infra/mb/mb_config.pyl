@@ -281,8 +281,7 @@
       'debug', 'arm', 'android', 'v8_enable_slow_dchecks', 'v8_full_debug'],
     'default_optdebug_android_arm': [
       'debug', 'arm', 'android', 'v8_enable_slow_dchecks' ],
-    'default_release_android_arm': [
-      'release', 'arm', 'android'],
+    'default_release_android_arm': ['release_android', 'arm'],
     'default_debug_arm64': [
       'debug', 'simulate_arm64', 'v8_enable_slow_dchecks', 'v8_full_debug'],
     'default_optdebug_arm64': [
@@ -715,7 +714,7 @@
     },
 
     'release': {
-      'gn_args': 'is_debug=false android_unstripped_runtime_outputs=false',
+      'gn_args': 'is_debug=false',
     },
 
     'release_bot': {
@@ -724,6 +723,11 @@
 
     'release_trybot': {
       'mixins': ['release_bot', 'minimal_symbols', 'dcheck_always_on'],
+    },
+
+    'release_android': {
+      'mixins': ['release', 'android'],
+      'gn_args': 'android_unstripped_runtime_outputs=false',
     },
 
     'shared': {
