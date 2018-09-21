@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ee97ba2_180962ff",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:11:18Z",
+      "side": 1,
+      "message": "Let\u0027s call it fast_path_holey.",
+      "range": {
+        "startLine": 269,
+        "startChar": 25,
+        "endLine": 269,
+        "endChar": 35
+      },
+      "revId": "66d59bdabf51b25cb0d1583574569a53d316fea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce115d8_ce8db387",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:11:18Z",
+      "side": 1,
+      "message": "Remove this comment.",
+      "revId": "66d59bdabf51b25cb0d1583574569a53d316fea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899719b7_facc4639",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:11:18Z",
+      "side": 1,
+      "message": "fast",
+      "range": {
+        "startLine": 281,
+        "startChar": 28,
+        "endLine": 281,
+        "endChar": 29
+      },
+      "revId": "66d59bdabf51b25cb0d1583574569a53d316fea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64dc2f71_53c1cc96",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:11:18Z",
+      "side": 1,
+      "message": "... and any holes are replaced with undefined to reflect iteration semantics.",
+      "revId": "66d59bdabf51b25cb0d1583574569a53d316fea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad6465e_3e16463f",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:11:18Z",
+      "side": 1,
+      "message": "I still prefer convert_hole_to_undefined.",
+      "range": {
+        "startLine": 1523,
+        "startChar": 11,
+        "endLine": 1523,
+        "endChar": 33
+      },
+      "revId": "66d59bdabf51b25cb0d1583574569a53d316fea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
