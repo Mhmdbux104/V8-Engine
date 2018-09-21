@@ -961,7 +961,7 @@ class V8_EXPORT_PRIVATE Factory {
     // Downcast to the privately inherited sub-class using c-style casts to
     // avoid undefined behavior (as static_cast cannot cast across private
     // bases).
-    return (Isolate*)this;  // NOLINT(readability/casting)
+    return (Isolate*)this;  // NOLINT(google-readability-casting)
   }
 
   HeapObject* AllocateRawWithImmortalMap(
