@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ee4330b2_5563e1f4",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-21T12:02:48Z",
+      "side": 1,
+      "message": "Done. With the addition of {AddCodeForTesting} this should be possible now.",
+      "parentUuid": "28293e8d_d24dc2e4",
+      "revId": "23c4b1998fecf4baae9b4740c7a43ec396957949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ac1de69_d02a806d",
         "filename": "test/cctest/compiler/test-multiple-return.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "23c4b1998fecf4baae9b4740c7a43ec396957949",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f62a878_eb875922",
+        "filename": "test/cctest/compiler/test-multiple-return.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-21T12:02:48Z",
+      "side": 1,
+      "message": "Done. Yep, it was totally abusing this method. I added a separate {AddCodeForTesting} that takes the minimal set of parameters.",
+      "parentUuid": "8ac1de69_d02a806d",
+      "revId": "23c4b1998fecf4baae9b4740c7a43ec396957949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
