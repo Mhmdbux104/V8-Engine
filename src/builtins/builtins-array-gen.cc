@@ -1694,6 +1694,23 @@ TF_BUILTIN(CloneFastJSArray, ArrayBuiltinsAssembler) {
   Return(CloneFastJSArray(context, array, mode));
 }
 
+// This builtin copies the backing store of holey arrays, and at the same time
+// replaces the holes with undefined. If there is an actual hole in the array
+// this builtin will create a PACKED_ELEMENTS array so that the array can
+// contain undefined. If the array does not have an actual hole, the builtin
+// will maintain the same elements-kind for the output array, because there is
+// no need to store an undefined. In that case this builtin should perform as
+// fast as CloneFastJSArray.
+TF_BUILTIN(CloneFastJSArrayFillingHoles, ArrayBuiltinsAssembler) {
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<JSArray> array = CAST(Parameter(Descriptor::kSource));
+
+  CSA_ASSERT(this, Word32BinaryNot(IsNoElementsProtectorCellInvalid()));
+
+  ParameterMode mode = OptimalParameterMode();
+  Return(CloneFastJSArrayFillingHoles(context, array, mode));
+}
+
 TF_BUILTIN(ArrayFindLoopContinuation, ArrayBuiltinsAssembler) {
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
   TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));

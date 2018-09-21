@@ -260,24 +260,30 @@ TF_BUILTIN(IterableToListMayPreserveHoles, IteratorBuiltinsAssembler) {
   TailCallBuiltin(Builtins::kIterableToList, context, iterable, iterator_fn);
 }
 
-// This builtin uses the default Symbol.iterator for the iterator, and takes
-// the fast path only if the iterable is a fast _packed_ array.
+// This builtin uses the default Symbol.iterator for the iterator, and has
+// fast paths for fast _packed_ arrays and fast _holey_ arrays. In case of holey
+// arrays, holes will be converted to undefined to reflect iteration semantics.
 TF_BUILTIN(IterableToListWithSymbolLookup, IteratorBuiltinsAssembler) {
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
   TNode<Object> iterable = CAST(Parameter(Descriptor::kIterable));
 
-  Label slow_path(this);
+  Label slow_path(this), fast_path_holey(this);
 
   GotoIfNot(IsFastJSArrayWithNoCustomIteration(iterable, context), &slow_path);
   // Here we are guaranteed that iterable is a fast JSArray with an original
   // iterator.
   Node* elements_kind = LoadMapElementsKind(LoadMap(CAST(iterable)));
-  // Take the slow path if the array is holey.
-  GotoIf(IsHoleyFastElementsKind(elements_kind), &slow_path);
+  GotoIf(IsHoleyFastElementsKind(elements_kind), &fast_path_holey);
 
-  // This is a fast-path for ignoring the iterator. Here we are guaranteed that
-  // {iterable} is a fast _packed_ JSArray.
+  // This is a fast-path for fast packed arrays, ignoring the iterator.
   TailCallBuiltin(Builtins::kCloneFastJSArray, context, iterable);
+
+  // This is a fast-path for fast holey arrays. The iterator is ignored and any
+  // holes are replaced with undefined to reflect iteration semantics.
+  BIND(&fast_path_holey);
+  {
+    TailCallBuiltin(Builtins::kCloneFastJSArrayFillingHoles, context, iterable);
+  }
 
   BIND(&slow_path);
   {
