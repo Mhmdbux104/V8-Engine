@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "0115cd5a_dfb53dc5",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4661,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-21T10:44:08Z",
+      "side": 1,
+      "message": "I think it also makes sense to clear the transitions pointer here since the transition tree is no longer needed.",
+      "revId": "2e01a506508c5d2b60744a06dba12be28e0b5dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "95b64547_0617a75d",
         "filename": "src/objects.cc",
         "patchSetId": 4
