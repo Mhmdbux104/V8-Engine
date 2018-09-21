@@ -22,6 +22,30 @@
       "revId": "e92a14a43537f23b9d0e861b0a118ff418fa995e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9271cd5b_5b625f6d",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-21T13:45:03Z",
+      "side": 1,
+      "message": "My understanding is that kRootRegister has already been restored at this point, see https://cs.chromium.org/chromium/src/v8/src/ia32/deoptimizer-ia32.cc?l\u003d46\u0026rcl\u003d0664f0cf67ea54e0dfdc4a3eafd47082d7ffe847\n\nWe pushad / popad all general purpose registers around the deoptimizer call. That includes ebx. Also, ebx is callee-saved so C functions will always restore its original value.\n\nThat Deoptimizer::TableEntryGenerator::Generate itself uses ebx is another issue. CL for that: https://crrev.com/c/1238653\n\nWdyt?",
+      "parentUuid": "1a7af3c9_a7437605",
+      "range": {
+        "startLine": 1369,
+        "startChar": 15,
+        "endLine": 1369,
+        "endChar": 41
+      },
+      "revId": "e92a14a43537f23b9d0e861b0a118ff418fa995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
