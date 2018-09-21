@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cd099f9_a7a84dc4",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 8
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-09-21T08:24:00Z",
+      "side": 1,
+      "message": "This only exists when Android toolchain is used. Everywhere else gn spits out an error, e.g.:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8934790047979569344/+/steps/generate_build_files/0/stdout",
+      "revId": "587ffe5f793a88a3872bfe0289421ca1280a06ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
