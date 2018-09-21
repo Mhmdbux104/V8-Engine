@@ -16,6 +16,24 @@
       "revId": "587ffe5f793a88a3872bfe0289421ca1280a06ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5f969b1_1883c356",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 8
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-09-21T11:00:03Z",
+      "side": 1,
+      "message": "Fixed in https://crrev.com/c/1238474",
+      "parentUuid": "2cd099f9_a7a84dc4",
+      "revId": "587ffe5f793a88a3872bfe0289421ca1280a06ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
