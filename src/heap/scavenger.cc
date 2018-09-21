@@ -166,8 +166,8 @@ void ScavengerCollector::CollectGarbage() {
   Scavenger::CopiedList copied_list(num_scavenge_tasks);
   Scavenger::PromotionList promotion_list(num_scavenge_tasks);
   for (int i = 0; i < num_scavenge_tasks; i++) {
-    scavengers[i] =
-        new Scavenger(heap_, is_logging, &copied_list, &promotion_list, i);
+    scavengers[i] = new Scavenger(this, heap_, is_logging, &copied_list,
+                                  &promotion_list, i);
     job.AddTask(new ScavengingTask(heap_, scavengers[i], &barrier));
   }
 
@@ -228,9 +228,16 @@ void ScavengerCollector::CollectGarbage() {
               &root_scavenge_visitor, &IsUnscavengedHeapObject);
     }
 
-    for (int i = 0; i < num_scavenge_tasks; i++) {
-      scavengers[i]->Finalize();
-      delete scavengers[i];
+    {
+      // Finalize parallel scavenging.
+      TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_FINALIZE);
+
+      for (int i = 0; i < num_scavenge_tasks; i++) {
+        scavengers[i]->Finalize();
+        delete scavengers[i];
+      }
+
+      HandleSurvivingNewLargeObjects();
     }
   }
 
@@ -280,6 +287,26 @@ void ScavengerCollector::CollectGarbage() {
   heap_->local_embedder_heap_tracer()->RegisterWrappersWithRemoteTracer();
 }
 
+void ScavengerCollector::HandleSurvivingNewLargeObjects() {
+  for (std::pair<HeapObject*, Map*> update_info :
+       surviving_new_large_objects_) {
+    HeapObject* object = update_info.first;
+    Map* map = update_info.second;
+    LargePage* page =
+        static_cast<LargePage*>(LargePage::FromHeapObject(object));
+    heap_->lo_space()->PromoteNewLargeObject(page);
+    object->set_map(map);
+  }
+  DCHECK(heap_->new_lo_space()->IsEmpty());
+}
+
+void ScavengerCollector::MergeSurvivingNewLargeObjects(
+    std::unordered_map<HeapObject*, Map*>* objects) {
+  for (std::pair<HeapObject*, Map*> object : *objects) {
+    DCHECK(surviving_new_large_objects_.insert(object).second);
+  }
+}
+
 int ScavengerCollector::NumberOfScavengeTasks() {
   if (!FLAG_parallel_scavenge) return 1;
   const int num_scavenge_tasks =
@@ -295,9 +322,11 @@ int ScavengerCollector::NumberOfScavengeTasks() {
   return tasks;
 }
 
-Scavenger::Scavenger(Heap* heap, bool is_logging, CopiedList* copied_list,
-                     PromotionList* promotion_list, int task_id)
-    : heap_(heap),
+Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
+                     CopiedList* copied_list, PromotionList* promotion_list,
+                     int task_id)
+    : collector_(collector),
+      heap_(heap),
       promotion_list_(promotion_list, task_id),
       copied_list_(copied_list, task_id),
       local_pretenuring_feedback_(kInitialLocalPretenuringFeedbackCapacity),
@@ -394,6 +423,7 @@ void Scavenger::Finalize() {
   heap()->MergeAllocationSitePretenuringFeedback(local_pretenuring_feedback_);
   heap()->IncrementSemiSpaceCopiedObjectSize(copied_size_);
   heap()->IncrementPromotedObjectsSize(promoted_size_);
+  collector_->MergeSurvivingNewLargeObjects(&surviving_new_large_objects_);
   allocator_.Finalize();
 }
 

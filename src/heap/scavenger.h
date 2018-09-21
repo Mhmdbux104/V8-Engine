@@ -30,12 +30,18 @@ class ScavengerCollector {
 
   void CollectGarbage();
 
+  void MergeSurvivingNewLargeObjects(
+      std::unordered_map<HeapObject*, Map*>* objects);
+
  private:
   int NumberOfScavengeTasks();
+
+  void HandleSurvivingNewLargeObjects();
 
   Isolate* const isolate_;
   Heap* const heap_;
   base::Semaphore parallel_scavenge_semaphore_;
+  std::unordered_map<HeapObject*, Map*> surviving_new_large_objects_;
 };
 
 class Scavenger {
@@ -47,8 +53,9 @@ class Scavenger {
   using CopiedList = Worklist<ObjectAndSize, kCopiedListSegmentSize>;
   using PromotionList = Worklist<ObjectAndSize, kPromotionListSegmentSize>;
 
-  Scavenger(Heap* heap, bool is_logging, CopiedList* copied_list,
-            PromotionList* promotion_list, int task_id);
+  Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
+            CopiedList* copied_list, PromotionList* promotion_list,
+            int task_id);
 
   // Entry point for scavenging an old generation page. For scavenging single
   // objects see RootScavengingVisitor and ScavengeVisitor below.
@@ -106,6 +113,8 @@ class Scavenger {
   V8_INLINE SlotCallbackResult EvacuateObject(HeapObjectReference** slot,
                                               Map* map, HeapObject* source);
 
+  V8_INLINE bool HandleLargeObject(Map* map, HeapObject* object);
+
   // Different cases for object evacuation.
   V8_INLINE SlotCallbackResult EvacuateObjectDefault(Map* map,
                                                      HeapObjectReference** slot,
@@ -125,6 +134,7 @@ class Scavenger {
 
   static inline bool ContainsOnlyData(VisitorId visitor_id);
 
+  ScavengerCollector* collector_;
   Heap* const heap_;
   PromotionList::View promotion_list_;
   CopiedList::View copied_list_;
@@ -132,6 +142,7 @@ class Scavenger {
   size_t copied_size_;
   size_t promoted_size_;
   LocalAllocator allocator_;
+  std::unordered_map<HeapObject*, Map*> surviving_new_large_objects_;
   const bool is_logging_;
   const bool is_incremental_marking_;
   const bool is_compacting_;
