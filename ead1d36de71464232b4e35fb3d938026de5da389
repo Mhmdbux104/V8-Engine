@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea5ba40d_7911f527",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-21T12:20:16Z",
+      "side": 1,
+      "message": "nit: Add DCHECK (SLOW_DCHECK?) for checking space?",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 17
+      },
+      "revId": "ead1d36de71464232b4e35fb3d938026de5da389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7badfbd_f768909b",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-21T12:20:16Z",
+      "side": 1,
+      "message": "Maybe move to private and make Scavenger a friend class. then our only public API for it is CollectGarbage.",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "ead1d36de71464232b4e35fb3d938026de5da389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00772506_e3d464e5",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5687,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-21T12:20:16Z",
+      "side": 1,
+      "message": "mega nit: expect value on the left side",
+      "range": {
+        "startLine": 5687,
+        "startChar": 39,
+        "endLine": 5687,
+        "endChar": 47
+      },
+      "revId": "ead1d36de71464232b4e35fb3d938026de5da389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0653fa5_83c0efba",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5692,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-21T12:20:16Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 5692,
+        "startChar": 2,
+        "endLine": 5692,
+        "endChar": 10
+      },
+      "revId": "ead1d36de71464232b4e35fb3d938026de5da389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
