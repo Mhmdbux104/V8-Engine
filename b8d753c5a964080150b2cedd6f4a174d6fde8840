@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b81c3fc5_d1f24ea2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3998,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:48:04Z",
+      "side": 1,
+      "message": "Copy |array|\u0027s elements store. The copy will be compatible with the original elements kind unless there are holes in the source. Any holes get converted to undefined, hence in that case the copy is compatible only with PACKED_ELEMENTS and HOLEY_ELEMENTS, and we will choose PACKED_ELEMENTS.",
+      "revId": "b8d753c5a964080150b2cedd6f4a174d6fde8840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "957df2d9_3a3a7851",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4005,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:48:04Z",
+      "side": 1,
+      "message": "What are unreal holes? You can remove the comment as it\u0027s already explained above.",
+      "range": {
+        "startLine": 4005,
+        "startChar": 18,
+        "endLine": 4005,
+        "endChar": 22
+      },
+      "revId": "b8d753c5a964080150b2cedd6f4a174d6fde8840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "133f2090_b145157d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:48:04Z",
+      "side": 1,
+      "message": "dito",
+      "revId": "b8d753c5a964080150b2cedd6f4a174d6fde8840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1943a0e9_d1ce9cc4",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4012,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:48:04Z",
+      "side": 1,
+      "message": "Let\u0027s call this allocate_jsarray.",
+      "range": {
+        "startLine": 4012,
+        "startChar": 8,
+        "endLine": 4012,
+        "endChar": 15
+      },
+      "revId": "b8d753c5a964080150b2cedd6f4a174d6fde8840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f3f4a35_525f9c64",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4200,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:48:04Z",
+      "side": 1,
+      "message": "You should update this.",
+      "range": {
+        "startLine": 4200,
+        "startChar": 13,
+        "endLine": 4200,
+        "endChar": 35
+      },
+      "revId": "b8d753c5a964080150b2cedd6f4a174d6fde8840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f4a0598_5e7596b2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4322,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:48:04Z",
+      "side": 1,
+      "message": "I guess this should be outside the if.",
+      "revId": "b8d753c5a964080150b2cedd6f4a174d6fde8840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5b40cc9_77ad49b3",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1662,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:48:04Z",
+      "side": 1,
+      "message": "s/WithUndefined/FillingHoles/",
+      "range": {
+        "startLine": 1662,
+        "startChar": 47,
+        "endLine": 1662,
+        "endChar": 60
+      },
+      "revId": "b8d753c5a964080150b2cedd6f4a174d6fde8840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
