@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b1baed6_5d441307",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-21T08:13:02Z",
+      "side": 1,
+      "message": "Nit: outdated now",
+      "revId": "f57e48c1bf61756abeaec54da3fd8d66f120a011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
