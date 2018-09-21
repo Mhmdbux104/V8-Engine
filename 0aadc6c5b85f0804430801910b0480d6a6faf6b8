@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8e7d0af_d3d3b6c0",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3574,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-21T17:54:41Z",
+      "side": 1,
+      "message": "These two lines are not needed. Smi is already handled inside of Object::BooleanValue.",
+      "range": {
+        "startLine": 3573,
+        "startChar": 2,
+        "endLine": 3574,
+        "endChar": 30
+      },
+      "revId": "0aadc6c5b85f0804430801910b0480d6a6faf6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ed7ec4_17860284",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3588,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-21T17:54:41Z",
+      "side": 1,
+      "message": "I think I would prefer a simple \"return ToApiHandle\u003cBoolean\u003e(isolate-\u003efactory()-\u003eToBoolean(BooleanValue(v8_isolate)));\". Note that this never allocates, not even a handle. So there is not really a need to optimize.",
+      "revId": "0aadc6c5b85f0804430801910b0480d6a6faf6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
