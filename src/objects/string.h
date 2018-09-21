@@ -374,6 +374,12 @@ class String : public Name {
   template <typename sinkchar>
   static void WriteToFlat(String* source, sinkchar* sink, int from, int to);
 
+  // Support for Array.prototype.join().
+  static String* WriteFixedArrayToFlatSeq(Isolate* isolate,
+                                          FixedArray* fixed_array,
+                                          intptr_t length, String* separator,
+                                          String* dest);
+
   // The return value may point to the first aligned word containing the first
   // non-one-byte character, rather than directly to the non-one-byte character.
   // If the return value is >= the passed length, the entire string was
