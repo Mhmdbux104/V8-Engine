@@ -3980,6 +3980,48 @@ Node* CodeStubAssembler::CloneFastJSArray(Node* context, Node* array,
   return result;
 }
 
+Node* CodeStubAssembler::CloneFastJSArrayFillingHoles(Node* context,
+                                                      Node* array,
+                                                      ParameterMode mode,
+                                                      Node* allocation_site) {
+  CSA_ASSERT(this, IsFastJSArray(array, context));
+  CSA_ASSERT(this, Word32BinaryNot(IsNoElementsProtectorCellInvalid()));
+  CSA_ASSERT(this,
+             IsHoleyFastElementsKind(LoadMapElementsKind(LoadMap(array))));
+
+  TVARIABLE(BoolT, var_holes_converted_to_undefined, Int32FalseConstant());
+  TVARIABLE(Int32T, var_elements_kind, Int32Constant(PACKED_ELEMENTS));
+
+  Node* length = LoadJSArrayLength(array);
+  // This will copy |array|'s elements to |new_elements| for the same elements
+  // kind, except if it finds a hole in |array|'s elements, it will
+  // create a PACKED_ELEMENTS array where the holes are replaced with undefined.
+  Node* new_elements =
+      ExtractFixedArray(LoadElements(array), IntPtrOrSmiConstant(0, mode),
+                        TaggedToParameter(length, mode), nullptr,
+                        ExtractFixedArrayFlag::kAllFixedArrays, mode,
+                        &var_holes_converted_to_undefined);
+
+  Label wrap_up(this);
+  // If there are real holes, the new array is now PACKED_ELEMENTS to store
+  // undefined.
+  GotoIf(var_holes_converted_to_undefined.value(), &wrap_up);
+  // If there is no real hole, use the same elements kind.
+  var_elements_kind = LoadMapElementsKind(LoadMap(array));
+  Goto(&wrap_up);
+
+  BIND(&wrap_up);
+  // Use the cannonical map for the Array's ElementsKind
+  Node* native_context = LoadNativeContext(context);
+  Node* array_map =
+      LoadJSArrayElementsMap(var_elements_kind.value(), native_context);
+
+  Node* result = AllocateUninitializedJSArrayWithoutElements(array_map, length,
+                                                             allocation_site);
+  StoreObjectField(result, JSObject::kElementsOffset, new_elements);
+  return result;
+}
+
 TNode<FixedArrayBase> CodeStubAssembler::AllocateFixedArray(
     ElementsKind kind, Node* capacity, ParameterMode mode,
     AllocationFlags flags, SloppyTNode<Map> fixed_array_map) {
@@ -4019,7 +4061,9 @@ TNode<FixedArrayBase> CodeStubAssembler::AllocateFixedArray(
 TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
     Node* source, Node* first, Node* count, Node* capacity, Node* source_map,
     ElementsKind from_kind, AllocationFlags allocation_flags,
-    ExtractFixedArrayFlags extract_flags, ParameterMode parameter_mode) {
+    ExtractFixedArrayFlags extract_flags, ParameterMode parameter_mode,
+    bool convert_holes_to_undefined,
+    TVariable<BoolT>* var_holes_converted_to_undefined) {
   DCHECK_NE(first, nullptr);
   DCHECK_NE(count, nullptr);
   DCHECK_NE(capacity, nullptr);
@@ -4097,7 +4141,9 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
                            AllocationFlag::kNone, var_target_map.value());
     var_result.Bind(to_elements);
     CopyFixedArrayElements(from_kind, source, to_kind, to_elements, first,
-                           count, capacity, SKIP_WRITE_BARRIER, parameter_mode);
+                           count, capacity, SKIP_WRITE_BARRIER, parameter_mode,
+                           convert_holes_to_undefined,
+                           var_holes_converted_to_undefined);
     Goto(&done);
 
     if (handle_old_space) {
@@ -4111,7 +4157,8 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
         var_result.Bind(to_elements);
         CopyFixedArrayElements(from_kind, source, to_kind, to_elements, first,
                                count, capacity, UPDATE_WRITE_BARRIER,
-                               parameter_mode);
+                               parameter_mode, convert_holes_to_undefined,
+                               var_holes_converted_to_undefined);
         Goto(&done);
       }
     }
@@ -4121,11 +4168,100 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
   return UncheckedCast<FixedArray>(var_result.value());
 }
 
+TNode<FixedArrayBase> CodeStubAssembler::ExtractFixedDoubleArrayWithUndefined(
+    Node* from_array, Node* first, Node* count, Node* capacity,
+    Node* fixed_array_map, TVariable<BoolT>* var_holes_converted_to_undefined,
+    AllocationFlags allocation_flags, ExtractFixedArrayFlags extract_flags,
+    ParameterMode mode) {
+  DCHECK_NE(first, nullptr);
+  DCHECK_NE(count, nullptr);
+  DCHECK_NE(capacity, nullptr);
+  DCHECK_NE(var_holes_converted_to_undefined, nullptr);
+  CSA_ASSERT(this, IsFixedDoubleArrayMap(fixed_array_map));
+
+  VARIABLE(var_result, MachineRepresentation::kTagged);
+  ElementsKind kind = PACKED_DOUBLE_ELEMENTS;
+  Node* to_elements = AllocateFixedArray(kind, capacity, mode, allocation_flags,
+                                         fixed_array_map);
+  var_result.Bind(to_elements);
+  // We first try to copy the FixedDoubleArray to a new FixedDoubleArray.
+  // |var_holes_converted_to_undefined| is set to False to say that we have not
+  // created a FixedArray to contain undefined.
+  *var_holes_converted_to_undefined = Int32FalseConstant();
+
+  // This includes duplication CopyFixedArrayElements. Specifically the
+  // construction of the loop and the offsets for double elements is extracted
+  // from CopyFixedArrayElements.
+  CSA_SLOW_ASSERT(this, MatchesParameterMode(count, mode));
+  CSA_SLOW_ASSERT(this, MatchesParameterMode(capacity, mode));
+  CSA_SLOW_ASSERT(this, IsFixedArrayWithKindOrEmpty(from_array, kind));
+  STATIC_ASSERT(FixedArray::kHeaderSize == FixedDoubleArray::kHeaderSize);
+
+  const int first_element_offset = FixedArray::kHeaderSize - kHeapObjectTag;
+  Comment("[ CopyFixedArrayElements");
+
+  // This copy can triggered GC, so we pre-initialize the array with holes.
+  FillFixedArrayWithValue(kind, to_elements, IntPtrOrSmiConstant(0, mode),
+                          capacity, RootIndex::kTheHoleValue, mode);
+
+  Node* first_from_element_offset =
+      ElementOffsetFromIndex(first, kind, mode, 0);
+  Node* limit_offset = IntPtrAdd(first_from_element_offset,
+                                 IntPtrConstant(first_element_offset));
+  VARIABLE(var_from_offset, MachineType::PointerRepresentation(),
+           ElementOffsetFromIndex(IntPtrOrSmiAdd(first, count, mode), kind,
+                                  mode, first_element_offset));
+
+  Label decrement(this, {&var_from_offset}), done(this);
+  Node* to_array_adjusted =
+      IntPtrSub(BitcastTaggedToWord(to_elements), first_from_element_offset);
+
+  Branch(WordEqual(var_from_offset.value(), limit_offset), &done, &decrement);
+
+  BIND(&decrement);
+  {
+    Node* from_offset =
+        IntPtrSub(var_from_offset.value(), IntPtrConstant(kDoubleSize));
+    var_from_offset.Bind(from_offset);
+
+    Node* to_offset = from_offset;
+
+    Label if_hole(this);
+
+    Node* value = LoadElementAndPrepareForStore(
+        from_array, var_from_offset.value(), kind, kind, &if_hole);
+
+    StoreNoWriteBarrier(MachineRepresentation::kFloat64, to_array_adjusted,
+                        to_offset, value);
+
+    Node* compare = WordNotEqual(from_offset, limit_offset);
+    Branch(compare, &decrement, &done);
+
+    BIND(&if_hole);
+    // We are unlucky: there are real holes! We need to restart the copy,
+    // this time we will copy the FixedDoubleArray to a new FixedArray with
+    // undefined replacing holes. We signal this to the caller through
+    // |var_holes_converted_to_undefined|.
+    *var_holes_converted_to_undefined = Int32TrueConstant();
+    to_elements =
+        ExtractToFixedArray(from_array, first, count, capacity, fixed_array_map,
+                            kind, allocation_flags, extract_flags, mode, true);
+    var_result.Bind(to_elements);
+    Goto(&done);
+  }
+
+  BIND(&done);
+  Comment("] CopyFixedArrayElements");
+  return UncheckedCast<FixedArrayBase>(var_result.value());
+}
+
 TNode<FixedArrayBase> CodeStubAssembler::ExtractFixedArray(
     Node* source, Node* first, Node* count, Node* capacity,
-    ExtractFixedArrayFlags extract_flags, ParameterMode parameter_mode) {
+    ExtractFixedArrayFlags extract_flags, ParameterMode parameter_mode,
+    TVariable<BoolT>* var_holes_converted_to_undefined) {
   DCHECK(extract_flags & ExtractFixedArrayFlag::kFixedArrays ||
          extract_flags & ExtractFixedArrayFlag::kFixedDoubleArrays);
+  bool convert_holes_to_undefined = var_holes_converted_to_undefined != nullptr;
   VARIABLE(var_result, MachineRepresentation::kTagged);
   const AllocationFlags allocation_flags =
       (extract_flags & ExtractFixedArrayFlag::kNewSpaceAllocationOnly)
@@ -4164,11 +4300,12 @@ TNode<FixedArrayBase> CodeStubAssembler::ExtractFixedArray(
   }
 
   if (extract_flags & ExtractFixedArrayFlag::kFixedArrays) {
-    // Here we can only get source as FixedArray, never FixedDoubleArray.
+    // Here we can only get |source| as FixedArray, never FixedDoubleArray.
     // PACKED_ELEMENTS is used to signify that the source is a FixedArray.
     Node* to_elements = ExtractToFixedArray(
         source, first, count, capacity, source_map, PACKED_ELEMENTS,
-        allocation_flags, extract_flags, parameter_mode);
+        allocation_flags, extract_flags, parameter_mode,
+        convert_holes_to_undefined, var_holes_converted_to_undefined);
     var_result.Bind(to_elements);
     Goto(&done);
   }
@@ -4176,15 +4313,24 @@ TNode<FixedArrayBase> CodeStubAssembler::ExtractFixedArray(
   if (extract_flags & ExtractFixedArrayFlag::kFixedDoubleArrays) {
     BIND(&if_fixed_double_array);
 
-    Comment("Copy FixedDoubleArray");
-    // We use PACKED_DOUBLE_ELEMENTS to signify that the source is
-    // FixedDoubleArray. That it is PACKED or HOLEY does not matter.
-    ElementsKind kind = PACKED_DOUBLE_ELEMENTS;
-    Node* to_elements = AllocateFixedArray(kind, capacity, parameter_mode,
-                                           allocation_flags, source_map);
-    var_result.Bind(to_elements);
-    CopyFixedArrayElements(kind, source, kind, to_elements, first, count,
-                           capacity, SKIP_WRITE_BARRIER, parameter_mode);
+    if (convert_holes_to_undefined) {
+      Node* to_elements = ExtractFixedDoubleArrayWithUndefined(
+          source, first, count, capacity, source_map,
+          var_holes_converted_to_undefined, allocation_flags, extract_flags,
+          parameter_mode);
+      var_result.Bind(to_elements);
+    } else {
+      Comment("Copy FixedDoubleArray");
+
+      // We use PACKED_DOUBLE_ELEMENTS to signify that the source is
+      // FixedDoubleArray. That it is PACKED or HOLEY does not matter.
+      ElementsKind kind = PACKED_DOUBLE_ELEMENTS;
+      Node* to_elements = AllocateFixedArray(kind, capacity, parameter_mode,
+                                             allocation_flags, source_map);
+      var_result.Bind(to_elements);
+      CopyFixedArrayElements(kind, source, kind, to_elements, first, count,
+                             capacity, SKIP_WRITE_BARRIER, parameter_mode);
+    }
 
     Goto(&done);
   }
@@ -4354,7 +4500,9 @@ void CodeStubAssembler::FillFixedDoubleArrayWithZero(
 void CodeStubAssembler::CopyFixedArrayElements(
     ElementsKind from_kind, Node* from_array, ElementsKind to_kind,
     Node* to_array, Node* first_element, Node* element_count, Node* capacity,
-    WriteBarrierMode barrier_mode, ParameterMode mode) {
+    WriteBarrierMode barrier_mode, ParameterMode mode,
+    bool convert_holes_to_undefined,
+    TVariable<BoolT>* var_holes_converted_to_undefined) {
   CSA_SLOW_ASSERT(this, MatchesParameterMode(element_count, mode));
   CSA_SLOW_ASSERT(this, MatchesParameterMode(capacity, mode));
   CSA_SLOW_ASSERT(this, IsFixedArrayWithKindOrEmpty(from_array, from_kind));
@@ -4382,7 +4530,16 @@ void CodeStubAssembler::CopyFixedArrayElements(
       Is64() ? ReinterpretCast<UintPtrT>(Int64Constant(kHoleNanInt64))
              : ReinterpretCast<UintPtrT>(Int32Constant(kHoleNanLower32));
 
-  if (doubles_to_objects_conversion) {
+  if (convert_holes_to_undefined) {
+    DCHECK(!to_double_elements);
+    DCHECK(IsObjectElementsKind(to_kind));
+    // The copy might trigger GC, pre-initialize with undefined for the copying
+    // range, and holes for the rest.
+    FillFixedArrayWithValue(to_kind, to_array, IntPtrOrSmiConstant(0, mode),
+                            element_count, RootIndex::kUndefinedValue, mode);
+    FillFixedArrayWithValue(to_kind, to_array, element_count, capacity,
+                            RootIndex::kTheHoleValue, mode);
+  } else if (doubles_to_objects_conversion) {
     // If the copy might trigger a GC, make sure that the FixedArray is
     // pre-initialized with holes to make sure that it's always in a
     // consistent state.
@@ -4411,8 +4568,12 @@ void CodeStubAssembler::CopyFixedArrayElements(
                                               first_element_offset));
   }
 
-  Variable* vars[] = {&var_from_offset, &var_to_offset};
-  Label decrement(this, 2, vars);
+  Variable* vars[] = {&var_from_offset, &var_to_offset,
+                      var_holes_converted_to_undefined};
+  int num_vars = var_holes_converted_to_undefined != nullptr
+                     ? arraysize(vars)
+                     : arraysize(vars) - 1;
+  Label decrement(this, num_vars, vars);
 
   Node* to_array_adjusted =
       element_offset_matches
@@ -4438,9 +4599,13 @@ void CodeStubAssembler::CopyFixedArrayElements(
       var_to_offset.Bind(to_offset);
     }
 
-    Label next_iter(this), store_double_hole(this);
+    Label next_iter(this), store_double_hole(this), signal_hole(this);
     Label* if_hole;
-    if (doubles_to_objects_conversion) {
+    if (convert_holes_to_undefined) {
+      // The target elements array is already preinitialized with undefined
+      // so we only need to signal that a hole has appears and move on.
+      if_hole = &signal_hole;
+    } else if (doubles_to_objects_conversion) {
       // The target elements array is already preinitialized with holes, so we
       // can just proceed with the next iteration.
       if_hole = &next_iter;
@@ -4485,6 +4650,15 @@ void CodeStubAssembler::CopyFixedArrayElements(
         StoreNoWriteBarrier(MachineRepresentation::kWord32, to_array_adjusted,
                             IntPtrAdd(to_offset, IntPtrConstant(kPointerSize)),
                             double_hole);
+      }
+      Goto(&next_iter);
+    }
+
+    if (if_hole == &signal_hole) {
+      DCHECK(!IsDoubleElementsKind(to_kind));
+      BIND(&signal_hole);
+      if (var_holes_converted_to_undefined != nullptr) {
+        *var_holes_converted_to_undefined = Int32TrueConstant();
       }
       Goto(&next_iter);
     }
