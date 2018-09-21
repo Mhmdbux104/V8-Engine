@@ -13,6 +13,7 @@ namespace internal {
 
 template <typename T>
 class Handle;
+class MicrotaskQueue;
 
 class Execution final : public AllStatic {
  public:
@@ -53,9 +54,9 @@ class Execution final : public AllStatic {
                                      MaybeHandle<Object>* exception_out,
                                      Target target = Target::kCallable);
   // Convenience method for performing RunMicrotasks
-  static MaybeHandle<Object> RunMicrotasks(Isolate* isolate,
-                                           MessageHandling message_handling,
-                                           MaybeHandle<Object>* exception_out);
+  static MaybeHandle<Object> RunMicrotasks(
+      Isolate* isolate, Handle<MicrotaskQueue> microtask_queue,
+      MessageHandling message_handling, MaybeHandle<Object>* exception_out);
 };
 
 
