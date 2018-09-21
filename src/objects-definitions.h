@@ -298,41 +298,56 @@ namespace internal {
 // Note that for subtle reasons related to the ordering or numerical values of
 // type tags, elements in this list have to be added to the INSTANCE_TYPE_LIST
 // manually.
-#define STRUCT_LIST(V)                                                       \
-  V(ACCESS_CHECK_INFO, AccessCheckInfo, access_check_info)                   \
-  V(ACCESSOR_INFO, AccessorInfo, accessor_info)                              \
-  V(ACCESSOR_PAIR, AccessorPair, accessor_pair)                              \
-  V(ALIASED_ARGUMENTS_ENTRY, AliasedArgumentsEntry, aliased_arguments_entry) \
-  V(ALLOCATION_MEMENTO, AllocationMemento, allocation_memento)               \
-  V(ASYNC_GENERATOR_REQUEST, AsyncGeneratorRequest, async_generator_request) \
-  V(DEBUG_INFO, DebugInfo, debug_info)                                       \
-  V(FUNCTION_TEMPLATE_INFO, FunctionTemplateInfo, function_template_info)    \
-  V(INTERCEPTOR_INFO, InterceptorInfo, interceptor_info)                     \
-  V(INTERPRETER_DATA, InterpreterData, interpreter_data)                     \
-  V(MODULE_INFO_ENTRY, ModuleInfoEntry, module_info_entry)                   \
-  V(MODULE, Module, module)                                                  \
-  V(OBJECT_TEMPLATE_INFO, ObjectTemplateInfo, object_template_info)          \
-  V(PROMISE_CAPABILITY, PromiseCapability, promise_capability)               \
-  V(PROMISE_REACTION, PromiseReaction, promise_reaction)                     \
-  V(PROTOTYPE_INFO, PrototypeInfo, prototype_info)                           \
-  V(SCRIPT, Script, script)                                                  \
-  V(STACK_FRAME_INFO, StackFrameInfo, stack_frame_info)                      \
-  V(TUPLE2, Tuple2, tuple2)                                                  \
-  V(TUPLE3, Tuple3, tuple3)                                                  \
-  V(ARRAY_BOILERPLATE_DESCRIPTION, ArrayBoilerplateDescription,              \
+#define STRUCT_LIST_GENERATOR(V, _)                                          \
+  V(_, ACCESS_CHECK_INFO, AccessCheckInfo, access_check_info)                \
+  V(_, ACCESSOR_INFO, AccessorInfo, accessor_info)                           \
+  V(_, ACCESSOR_PAIR, AccessorPair, accessor_pair)                           \
+  V(_, ALIASED_ARGUMENTS_ENTRY, AliasedArgumentsEntry,                       \
+    aliased_arguments_entry)                                                 \
+  V(_, ALLOCATION_MEMENTO, AllocationMemento, allocation_memento)            \
+  V(_, ASYNC_GENERATOR_REQUEST, AsyncGeneratorRequest,                       \
+    async_generator_request)                                                 \
+  V(_, DEBUG_INFO, DebugInfo, debug_info)                                    \
+  V(_, FUNCTION_TEMPLATE_INFO, FunctionTemplateInfo, function_template_info) \
+  V(_, INTERCEPTOR_INFO, InterceptorInfo, interceptor_info)                  \
+  V(_, INTERPRETER_DATA, InterpreterData, interpreter_data)                  \
+  V(_, MODULE_INFO_ENTRY, ModuleInfoEntry, module_info_entry)                \
+  V(_, MODULE, Module, module)                                               \
+  V(_, OBJECT_TEMPLATE_INFO, ObjectTemplateInfo, object_template_info)       \
+  V(_, PROMISE_CAPABILITY, PromiseCapability, promise_capability)            \
+  V(_, PROMISE_REACTION, PromiseReaction, promise_reaction)                  \
+  V(_, PROTOTYPE_INFO, PrototypeInfo, prototype_info)                        \
+  V(_, SCRIPT, Script, script)                                               \
+  V(_, STACK_FRAME_INFO, StackFrameInfo, stack_frame_info)                   \
+  V(_, TUPLE2, Tuple2, tuple2)                                               \
+  V(_, TUPLE3, Tuple3, tuple3)                                               \
+  V(_, ARRAY_BOILERPLATE_DESCRIPTION, ArrayBoilerplateDescription,           \
     array_boilerplate_description)                                           \
-  V(WASM_DEBUG_INFO, WasmDebugInfo, wasm_debug_info)                         \
-  V(WASM_EXPORTED_FUNCTION_DATA, WasmExportedFunctionData,                   \
+  V(_, WASM_DEBUG_INFO, WasmDebugInfo, wasm_debug_info)                      \
+  V(_, WASM_EXPORTED_FUNCTION_DATA, WasmExportedFunctionData,                \
     wasm_exported_function_data)                                             \
-  V(CALLABLE_TASK, CallableTask, callable_task)                              \
-  V(CALLBACK_TASK, CallbackTask, callback_task)                              \
-  V(PROMISE_FULFILL_REACTION_JOB_TASK, PromiseFulfillReactionJobTask,        \
+  V(_, CALLABLE_TASK, CallableTask, callable_task)                           \
+  V(_, CALLBACK_TASK, CallbackTask, callback_task)                           \
+  V(_, PROMISE_FULFILL_REACTION_JOB_TASK, PromiseFulfillReactionJobTask,     \
     promise_fulfill_reaction_job_task)                                       \
-  V(PROMISE_REJECT_REACTION_JOB_TASK, PromiseRejectReactionJobTask,          \
+  V(_, PROMISE_REJECT_REACTION_JOB_TASK, PromiseRejectReactionJobTask,       \
     promise_reject_reaction_job_task)                                        \
-  V(PROMISE_RESOLVE_THENABLE_JOB_TASK, PromiseResolveThenableJobTask,        \
+  V(_, PROMISE_RESOLVE_THENABLE_JOB_TASK, PromiseResolveThenableJobTask,     \
     promise_resolve_thenable_job_task)                                       \
-  V(MICROTASK_QUEUE, MicrotaskQueue, microtask_queue)
+  V(_, MICROTASK_QUEUE, MicrotaskQueue, microtask_queue)
+
+// Adapts one STRUCT_LIST_GENERATOR entry to the STRUCT_LIST entry
+#define STRUCT_LIST_ADAPTER(_, NAME, Name, name) _(NAME, Name, name)
+
+// Produces (NAME, Name, name) entries.
+#define STRUCT_LIST(V) STRUCT_LIST_GENERATOR(STRUCT_LIST_ADAPTER, V)
+
+// Adapts one STRUCT_LIST_GENERATOR entry to the STRUCT_MAPS_LIST entry
+#define STRUCT_MAPS_LIST_ADAPTER(V, NAME, Name, name) \
+  V(Map, name##_map, Name##Map)
+
+// Produces (Map, struct_name_map, StructNameMap) entries
+#define STRUCT_MAPS_LIST(V) STRUCT_LIST_GENERATOR(STRUCT_MAPS_LIST_ADAPTER, V)
 
 //
 // The following macros define list of allocation size objects and list of
@@ -344,8 +359,8 @@ namespace internal {
     allocation_site_without_weaknext)
 
 // Adapts one ALLOCATION_SITE_LIST entry to the ALLOCATION_SITE_MAPS_LIST entry
-#define ALLOCATION_SITE_MAPS_LIST_ADAPTER(_, NAME, Name, Size, name_size) \
-  _(Map, name_size##_map, Name##Size##Map)
+#define ALLOCATION_SITE_MAPS_LIST_ADAPTER(V, NAME, Name, Size, name_size) \
+  V(Map, name_size##_map, Name##Size##Map)
 
 // Produces (Map, allocation_site_name_map, AllocationSiteNameMap) entries
 #define ALLOCATION_SITE_MAPS_LIST(V) \
@@ -365,8 +380,8 @@ namespace internal {
   V(_, STORE_HANDLER, StoreHandler, 3, store_handler3)
 
 // Adapts one DATA_HANDLER_LIST entry to the DATA_HANDLER_MAPS_LIST entry.
-#define DATA_HANDLER_MAPS_LIST_ADAPTER(_, NAME, Name, Size, name_size) \
-  _(Map, name_size##_map, Name##Size##Map)
+#define DATA_HANDLER_MAPS_LIST_ADAPTER(V, NAME, Name, Size, name_size) \
+  V(Map, name_size##_map, Name##Size##Map)
 
 // Produces (Map, handler_name_map, HandlerNameMap) entries
 #define DATA_HANDLER_MAPS_LIST(V) \
