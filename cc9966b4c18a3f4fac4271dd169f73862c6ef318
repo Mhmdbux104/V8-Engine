@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fe5eb02_98a183c3",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-09-21T12:50:17Z",
+      "side": 1,
+      "message": "could this reasonably be moved into ParseInfo::FromParent?",
+      "range": {
+        "startLine": 927,
+        "startChar": 0,
+        "endLine": 946,
+        "endChar": 3
+      },
+      "revId": "cc9966b4c18a3f4fac4271dd169f73862c6ef318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
