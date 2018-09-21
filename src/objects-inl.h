@@ -83,9 +83,9 @@ INSTANCE_TYPE_CHECKERS_SINGLE(INSTANCE_TYPE_CHECKER);
 TYPED_ARRAYS(TYPED_ARRAY_INSTANCE_TYPE_CHECKER)
 #undef TYPED_ARRAY_INSTANCE_TYPE_CHECKER
 
-#define STRUCT_INSTANCE_TYPE_CHECKER(NAME, Name, name) \
+#define STRUCT_INSTANCE_TYPE_CHECKER(_, NAME, Name, name) \
   INSTANCE_TYPE_CHECKER(Name, NAME##_TYPE)
-STRUCT_LIST(STRUCT_INSTANCE_TYPE_CHECKER)
+STRUCT_LIST_GENERATOR(STRUCT_INSTANCE_TYPE_CHECKER, /* not used */)
 #undef STRUCT_INSTANCE_TYPE_CHECKER
 
 // Define type checkers for classes with ranges of instance types.
@@ -432,10 +432,10 @@ bool HeapObject::IsAccessCheckNeeded() const {
 
 bool HeapObject::IsStruct() const {
   switch (map()->instance_type()) {
-#define MAKE_STRUCT_CASE(NAME, Name, name) \
-  case NAME##_TYPE:                        \
+#define MAKE_STRUCT_CASE(_, NAME, Name, name) \
+  case NAME##_TYPE:                           \
     return true;
-    STRUCT_LIST(MAKE_STRUCT_CASE)
+    STRUCT_LIST_GENERATOR(MAKE_STRUCT_CASE, /* not used */)
 #undef MAKE_STRUCT_CASE
     default:
       return false;
