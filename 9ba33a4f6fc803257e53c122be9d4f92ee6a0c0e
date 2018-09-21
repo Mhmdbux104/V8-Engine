@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87031a4e_b9219a72",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-21T12:11:14Z",
+      "side": 1,
+      "message": "Why is this one and the following checks runtime and not debug?",
+      "range": {
+        "startLine": 1147,
+        "startChar": 2,
+        "endLine": 1147,
+        "endChar": 10
+      },
+      "revId": "9ba33a4f6fc803257e53c122be9d4f92ee6a0c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
