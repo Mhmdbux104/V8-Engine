@@ -22,6 +22,30 @@
       "revId": "9ba33a4f6fc803257e53c122be9d4f92ee6a0c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af066084_4bcbb1a0",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-09-21T12:16:04Z",
+      "side": 1,
+      "message": "At some point, we should measure how much the checks hurt us. \n\nThe checks will detect if something breaks once we ship to Canary. With debug checks, you will not get this benefit.",
+      "parentUuid": "87031a4e_b9219a72",
+      "range": {
+        "startLine": 1147,
+        "startChar": 2,
+        "endLine": 1147,
+        "endChar": 10
+      },
+      "revId": "9ba33a4f6fc803257e53c122be9d4f92ee6a0c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
