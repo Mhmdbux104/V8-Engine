@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8841bdc0_414eba46",
+        "filename": "src/map-updater.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-21T10:42:06Z",
+      "side": 1,
+      "message": "I think this condition is not necessary and the updating must be done only for the MapUpdater::Update() case. Otherwise we may create a migration target shortcut between incompatible maps.\n\nPlease also make this code a part of TransitionAccessor as this store is related to the transitions encoding.",
+      "range": {
+        "startLine": 709,
+        "startChar": 35,
+        "endLine": 709,
+        "endChar": 73
+      },
+      "revId": "2e01a506508c5d2b60744a06dba12be28e0b5dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95b64547_0617a75d",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4881,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-21T10:42:06Z",
+      "side": 1,
+      "message": "This map can also be deprecated. I guess we should walk this list till the end and update stale migration targets on the way. \nI\u0027m also worried that since the reference is strong here GC will not be able to reclaim deprecated maps that are not used anywhere except this list.\n\nPlease move add this code to bool TransitionsAccessor::GetMigrationTarget(Handle\u003cMap\u003e* migration_target); \nand combine it with IsMigrationTarget() check.\n\nIt would also be nice to SLOW_DCHECK that the result of this function is the same as of the \"slow\" version below.",
+      "revId": "2e01a506508c5d2b60744a06dba12be28e0b5dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "698062c5_dcc7d144",
+        "filename": "src/transitions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-21T10:42:06Z",
+      "side": 1,
+      "message": "DCHECK(map-\u003eis_deprecated());\nDCHECK(heap_object-\u003eIsMap());",
+      "revId": "2e01a506508c5d2b60744a06dba12be28e0b5dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
