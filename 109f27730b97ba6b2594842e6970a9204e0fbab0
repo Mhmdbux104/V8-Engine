@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2aabf4db_ff6c35cd",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-09-21T13:36:03Z",
+      "side": 1,
+      "message": "nit: Maybe invert the logic in this name? The flag is set to false, so maybe call it:\nandroid_stripped_runtime_outputs\nor\nandroid_no_unstripped_runtime_outputs",
+      "range": {
+        "startLine": 589,
+        "startChar": 5,
+        "endLine": 589,
+        "endChar": 31
+      },
+      "revId": "109f27730b97ba6b2594842e6970a9204e0fbab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
