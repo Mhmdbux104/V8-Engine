@@ -1421,10 +1421,13 @@ class V8_EXPORT ScriptCompiler {
 
   enum CompileOptions {
     kNoCompileOptions = 0,
-    kProduceParserCache,
-    kConsumeParserCache,
-    kProduceCodeCache,
-    kProduceFullCodeCache,
+    V8_DEPRECATED("Parser caches are not supported", kProduceParserCache),
+    V8_DEPRECATED("Parser caches are not supported", kConsumeParserCache),
+    V8_DEPRECATED("Use CreateCodeCache after compile to produce cache",
+                  kProduceCodeCache),
+    V8_DEPRECATED("Use kEagerCompile compile options and use CreateCodeCache "
+                  "after the compile to produce full code cache",
+                  kProduceFullCodeCache),
     kConsumeCodeCache,
     kEagerCompile
   };
