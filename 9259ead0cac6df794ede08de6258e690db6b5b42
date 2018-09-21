@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a52c8425_c9250e13",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-21T08:07:48Z",
+      "side": 1,
+      "message": "Nit: esi",
+      "revId": "9259ead0cac6df794ede08de6258e690db6b5b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dc601b9_7ff55b23",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-21T08:07:48Z",
+      "side": 1,
+      "message": "Nit: PopReturnAddressTo/Push..From.",
+      "revId": "9259ead0cac6df794ede08de6258e690db6b5b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
