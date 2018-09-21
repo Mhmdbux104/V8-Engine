@@ -70,6 +70,30 @@
       "revId": "2444c30975d91cc3bf0d45bfdf680b96d8de9e64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e1eac4f_49142ba7",
+        "filename": "gni/v8.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-09-21T07:19:38Z",
+      "side": 1,
+      "message": "No. Gerrit has implemented new list on top of the start page that shows CLs with unpublished drafts. Apparently I had a dozen or so and this was one of them. I\u0027ve discarded comments on most CLs that were older than 2-3 months, but decided to publish them on this one for some reason.\n\nMy script (or rather a search query) is not looking for CLs with missed replies, but rather looks for CLs that were TBR\u0027d and that I\u0027ve not had a look at.",
+      "parentUuid": "83270be1_af65e33f",
+      "range": {
+        "startLine": 124,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "2444c30975d91cc3bf0d45bfdf680b96d8de9e64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
