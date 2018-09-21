@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e05788ab_2da3382b",
+        "filename": "src/snapshot/builtin-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-09-21T08:24:17Z",
+      "side": 1,
+      "message": "Drive-by consistency check.",
+      "revId": "01e053e6f1bd584200065110adb10fb873514212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
