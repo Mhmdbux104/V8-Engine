@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a7af3c9_a7437605",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-09-21T10:47:36Z",
+      "side": 1,
+      "message": "The problem here is that kRootRegister (ebx) is not an allocatable register, so it won\u0027t get initialized here (and your change to the deoptimizer below makes sure that it does not get saved, which is fine). I\u0027d suggest that we reinitialize the root register here (remember this is entered from the deoptimizer, which is C++ code that has overwritten ebx).",
+      "range": {
+        "startLine": 1369,
+        "startChar": 15,
+        "endLine": 1369,
+        "endChar": 41
+      },
+      "revId": "e92a14a43537f23b9d0e861b0a118ff418fa995e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
