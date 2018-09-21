@@ -3143,6 +3143,7 @@ enum class BuiltinFunctionId : uint8_t {
   kStringIteratorNext,
   kStringToLowerCaseIntl,
   kStringToUpperCaseIntl,
+  kWeakFactoryConstructor,
   kInvalidBuiltinFunctionId = static_cast<uint8_t>(-1),
 };
 
