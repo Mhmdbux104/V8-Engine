@@ -284,7 +284,7 @@ class Serializer<AllocatorT>::ObjectSerializer : public ObjectVisitor {
     serializer_->PushStack(obj);
 #endif  // DEBUG
   }
-  ~ObjectSerializer() override {
+  ~ObjectSerializer() override {  // NOLINT(modernize-use-equals-default)
 #ifdef DEBUG
     serializer_->PopStack();
 #endif  // DEBUG
