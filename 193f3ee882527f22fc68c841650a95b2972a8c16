@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1224e280_aa961cba",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-21T08:12:13Z",
+      "side": 1,
+      "message": "If DeclareExpressionForBranch(...) and DeclareLabel(...) took a base::Optional\u003cStatement*\u003e as argument, then this line could be avoided.",
+      "range": {
+        "startLine": 404,
+        "startChar": 2,
+        "endLine": 404,
+        "endChar": 74
+      },
+      "revId": "193f3ee882527f22fc68c841650a95b2972a8c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
