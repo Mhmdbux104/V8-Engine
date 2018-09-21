@@ -144,10 +144,10 @@ function CreateBenchmark(name, f) {
   new BenchmarkSuite(name, [1000], [ new Benchmark(name, false, false, 0, f) ]);
 }
 
-CreateBenchmark('Spread', SpreadSmallHoley);
 CreateBenchmark('ForLength', ForLengthSmallHoley);
 CreateBenchmark('ForLengthEmpty', ForLengthEmptySmallHoley);
 CreateBenchmark('Slice', SliceSmallHoley);
+CreateBenchmark('Spread', SpreadSmallHoley);
 CreateBenchmark('Slice0', Slice0SmallHoley);
 CreateBenchmark('ConcatReceive', ConcatReceiveSmallHoley);
 CreateBenchmark('ConcatArg', ConcatArgSmallHoley);
