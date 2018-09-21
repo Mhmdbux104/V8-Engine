@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4f41146_ed636f62",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4531,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T10:58:39Z",
+      "side": 1,
+      "message": "Put comment above this line saying \"If copying might trigger a GC, we pre-initialize the FixedArray such that it\u0027s always in a consistent state.\"",
+      "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a605d64_153ad7e6",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4532,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T10:58:39Z",
+      "side": 1,
+      "message": "Nit: Remove since that\u0027s subsumed by the next check.",
+      "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "538662b0_7ee46b40",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4535,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T10:58:39Z",
+      "side": 1,
+      "message": "Replace this with \"Use undefined for the part that we copy and holes for the rest.\" Even better if you can explain why.",
+      "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99a8acf4_c13d07cb",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4543,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T10:58:39Z",
+      "side": 1,
+      "message": "Remove this comment.",
+      "revId": "4ee9a884b2fd6df4f4c8e1d328c4aec51cb133c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
