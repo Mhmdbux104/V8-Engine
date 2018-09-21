@@ -1804,6 +1804,8 @@ void BytecodeGraphBuilder::VisitCallNoFeedback() {
       type_hint_lowering().BuildSoftDeopt(effect, control,
                                           DeoptimizeReason::kDeoptimizeNow);
   ApplyEarlyReduction(deoptimize);
+
+  isolate()->counters()->one_shot_soft_deopts()->Increment();
 }
 
 void BytecodeGraphBuilder::VisitCallProperty() {
