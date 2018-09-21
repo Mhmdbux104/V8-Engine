@@ -1094,7 +1094,7 @@ class Isolate : private HiddenFactory {
   v8::internal::Factory* factory() {
     // Upcast to the privately inherited base-class using c-style casts to avoid
     // undefined behavior (as static_cast cannot cast across private bases).
-    return (v8::internal::Factory*)this;  // NOLINT(readability/casting)
+    return (v8::internal::Factory*)this;  // NOLINT(google-readability-casting)
   }
 
   static const int kJSRegexpStaticOffsetsVectorSize = 128;
