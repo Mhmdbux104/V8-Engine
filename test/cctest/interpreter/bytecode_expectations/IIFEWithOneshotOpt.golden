@@ -742,3 +742,43 @@ constant pool: [
 handlers: [
 ]
 
+---
+snippet: "
+  
+          var f = (function() {
+            l = {};
+            l.a = 3;
+            l.b = l.a;
+            return l;
+          });
+          f;
+  
+"
+frame size: 2
+parameter count: 1
+bytecode array length: 38
+bytecodes: [
+  /*   26 E> */ B(StackCheck),
+  /*   41 S> */ B(CreateEmptyObjectLiteral),
+  /*   43 E> */ B(StaGlobal), U8(0), U8(0),
+  /*   59 S> */ B(LdaGlobal), U8(0), U8(2),
+                B(Star), R(0),
+                B(LdaSmi), I8(3),
+  /*   63 E> */ B(StaNamedProperty), R(0), U8(1), U8(4),
+  /*   78 S> */ B(LdaGlobal), U8(0), U8(2),
+                B(Star), R(0),
+  /*   84 E> */ B(LdaGlobal), U8(0), U8(2),
+                B(Star), R(1),
+  /*   86 E> */ B(LdaNamedProperty), R(1), U8(1), U8(6),
+  /*   82 E> */ B(StaNamedProperty), R(0), U8(2), U8(8),
+  /*   99 S> */ B(LdaGlobal), U8(0), U8(2),
+  /*  108 S> */ B(Return),
+]
+constant pool: [
+  ONE_BYTE_INTERNALIZED_STRING_TYPE ["l"],
+  ONE_BYTE_INTERNALIZED_STRING_TYPE ["a"],
+  ONE_BYTE_INTERNALIZED_STRING_TYPE ["b"],
+]
+handlers: [
+]
+

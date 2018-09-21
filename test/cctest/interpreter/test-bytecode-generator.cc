@@ -690,6 +690,16 @@ TEST(IIFEWithOneshotOpt) {
         }
         f();
     )",
+      // No one-shot opt for top-level functions enclosed in parentheses
+      R"(
+        var f = (function() {
+          l = {};
+          l.a = 3;
+          l.b = l.a;
+          return l;
+        });
+        f;
+    )",
   };
   CHECK(CompareTexts(BuildActual(printer, snippets),
                      LoadGolden("IIFEWithOneshotOpt.golden")));
