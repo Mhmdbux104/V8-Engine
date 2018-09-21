@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "55f57d27_f603bf65",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:23:09Z",
+      "side": 1,
+      "message": "For fast packed arrays, this builtin does the same as CloneFastJSArray, right? Please mention that.",
+      "revId": "d4f29ca85fb863f6f160f35caea26f6c010e7691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "097c6c43_21abab4b",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:23:09Z",
+      "side": 1,
+      "message": "Can\u0027t we move this into the CSA function?",
+      "revId": "d4f29ca85fb863f6f160f35caea26f6c010e7691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4dafffd_5d385a78",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-21T09:23:09Z",
+      "side": 1,
+      "message": "Nit: inline this.",
+      "range": {
+        "startLine": 1711,
+        "startChar": 54,
+        "endLine": 1711,
+        "endChar": 58
+      },
+      "revId": "d4f29ca85fb863f6f160f35caea26f6c010e7691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3ca69e3_9e21e226",
         "filename": "test/js-perf-test/ArrayLiteralInitialSpreadSmallHoley/run.js",
         "patchSetId": 8
