@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b83b7002_e79b645a",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-09-22T00:35:22Z",
+      "side": 1,
+      "message": "As discussed offline, I think this is brittle. Consider adding a DCHECK to ensure that projections exist.",
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51199590_55c5a6d4",
+        "filename": "src/compiler/machine-graph-verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-09-22T00:35:22Z",
+      "side": 1,
+      "message": "DCHECK that node-\u003eop()).representation() !\u003d kWord64? If I understand correctly, those should have been replaced by pair nodes.",
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08358f7f_bde2290e",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-09-22T00:35:22Z",
+      "side": 1,
+      "message": "Is the SAB length guaranteed to fit in 32-bit space? This assumption is made for code-gen because that\u0027s currently true for Wasm. I\u0027m guessing that\u0027s the case as the tests pass - do you know if Test262 tests boundary conditions for index? See - https://cs.chromium.org/chromium/src/v8/src/compiler/ia32/instruction-selector-ia32.cc?q\u003dinstruction-selector-\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1347",
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
