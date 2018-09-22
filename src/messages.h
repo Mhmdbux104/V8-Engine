@@ -133,6 +133,8 @@ class JSStackFrame : public StackFrameBase {
 
 class WasmStackFrame : public StackFrameBase {
  public:
+  WasmStackFrame(Isolate* isolate, Handle<WasmInstanceObject> instance,
+                 uint32_t wasm_func_index, wasm::WasmCode* code, int offset);
   ~WasmStackFrame() override = default;
 
   Handle<Object> GetReceiver() const override;

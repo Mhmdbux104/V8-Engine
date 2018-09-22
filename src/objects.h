@@ -4006,6 +4006,7 @@ class StackFrameInfo : public Struct, public NeverReadOnlySpaceObject {
   DECL_BOOLEAN_ACCESSORS(is_wasm)
   DECL_INT_ACCESSORS(flag)
   DECL_INT_ACCESSORS(id)
+  DECL_ACCESSORS(stack_string, Object)
 
   DECL_CAST(StackFrameInfo)
 
@@ -4023,7 +4024,8 @@ class StackFrameInfo : public Struct, public NeverReadOnlySpaceObject {
       kScriptNameOrSourceUrlIndex + kPointerSize;
   static const int kFlagIndex = kFunctionNameIndex + kPointerSize;
   static const int kIdIndex = kFlagIndex + kPointerSize;
-  static const int kSize = kIdIndex + kPointerSize;
+  static const int kStackStringIndex = kIdIndex + kPointerSize;
+  static const int kSize = kStackStringIndex + kPointerSize;
 
  private:
   // Bit position in the flag, from least significant bit position.
