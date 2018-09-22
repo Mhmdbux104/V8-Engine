@@ -1789,6 +1789,11 @@ class V8_EXPORT StackFrame {
    * Returns whether or not the associated functions is defined in wasm.
    */
   bool IsWasm() const;
+
+  /**
+   * Returns the string representing this stack frame in a stack trace.
+   */
+  Local<String> ToString();
 };
 
 

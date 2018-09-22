@@ -18620,6 +18620,42 @@ TEST(InlineScriptWithSourceURLInStackTrace) {
   CHECK(CompileRunWithOrigin(code.start(), "url", 0, 1)->IsUndefined());
 }
 
+void AnalyzeStackForFrameString(
+    const v8::FunctionCallbackInfo<v8::Value>& args) {
+  v8::Isolate* isolate = args.GetIsolate();
+  Local<v8::StackTrace> stackTrace =
+      v8::StackTrace::CurrentStackTrace(isolate, 10, v8::StackTrace::kDetailed);
+  Local<v8::StackFrame> frame = stackTrace->GetFrame(isolate, 0);
+  Local<v8::String> s = frame->ToString();
+  v8::String::Utf8Value utf(isolate, s);
+  CHECK_NOT_NULL(strstr(*utf, "bar (<anonymous>:3:3)"));
+}
+
+TEST(StackFrameToString) {
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+  Local<ObjectTemplate> templ = ObjectTemplate::New(isolate);
+  templ->Set(
+      v8_str("AnalyzeStackForFrameString"),
+      v8::FunctionTemplate::New(CcTest::isolate(), AnalyzeStackForFrameString));
+  LocalContext context(nullptr, templ);
+
+  const char* source =
+      "function outer() {\n"
+      "function bar() {\n"
+      "  AnalyzeStackForFrameString();\n"
+      "}\n"
+      "function foo() {\n"
+      "\n"
+      "  bar();\n"
+      "}\n"
+      "foo();\n"
+      "}\n"
+      "outer()\n%s";
+
+  CHECK(CompileRun(source)->IsUndefined());
+}
+
 void SetPromise(const char* name, v8::Local<v8::Promise> promise) {
   CcTest::global()
       ->Set(CcTest::isolate()->GetCurrentContext(), v8_str(name), promise)

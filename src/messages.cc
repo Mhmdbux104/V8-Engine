@@ -659,6 +659,16 @@ void WasmStackFrame::FromFrameArray(Isolate* isolate, Handle<FrameArray> array,
   offset_ = array->Offset(frame_ix)->value();
 }
 
+WasmStackFrame::WasmStackFrame(Isolate* isolate,
+                               Handle<WasmInstanceObject> wasm_instance,
+                               uint32_t wasm_func_index, wasm::WasmCode* code,
+                               int offset)
+    : StackFrameBase(isolate),
+      wasm_instance_(wasm_instance),
+      wasm_func_index_(wasm_func_index),
+      code_(code),
+      offset_(offset) {}
+
 Handle<Object> WasmStackFrame::GetReceiver() const { return wasm_instance_; }
 
 Handle<Object> WasmStackFrame::GetFunction() const {
