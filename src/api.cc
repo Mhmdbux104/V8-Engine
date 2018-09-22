@@ -2994,6 +2994,15 @@ bool StackFrame::IsConstructor() const {
 
 bool StackFrame::IsWasm() const { return Utils::OpenHandle(this)->is_wasm(); }
 
+Local<String> StackFrame::ToString() {
+  i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
+  EscapableHandleScope scope(reinterpret_cast<Isolate*>(isolate));
+  i::Handle<i::StackFrameInfo> self = Utils::OpenHandle(this);
+  i::Handle<i::Object> obj(self->stack_string(), isolate);
+  return obj->IsString()
+             ? scope.Escape(Local<String>::Cast(Utils::ToLocal(obj)))
+             : Local<String>();
+}
 
 // --- J S O N ---
 

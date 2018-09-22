@@ -779,6 +779,14 @@ class CaptureStackTraceHelper {
       }
     }
     frame->set_id(next_id());
+    {
+      JSStackFrame sf(isolate_, summ.receiver(), summ.function(),
+                      summ.abstract_code(), summ.code_offset());
+      Handle<String> s;
+      if (sf.ToString().ToHandle(&s)) {
+        frame->set_stack_string(*s);
+      }
+    }
     return frame;
   }
 
@@ -801,6 +809,14 @@ class CaptureStackTraceHelper {
     info->set_script_id(summ.script()->id());
     info->set_is_wasm(true);
     info->set_id(next_id());
+    {
+      WasmStackFrame wf(isolate_, summ.wasm_instance(), summ.function_index(),
+                        nullptr, summ.byte_offset());
+      Handle<String> s;
+      if (wf.ToString().ToHandle(&s)) {
+        info->set_stack_string(*s);
+      }
+    }
     return info;
   }
 
