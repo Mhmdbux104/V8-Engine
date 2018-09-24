@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ca335ef_5476e238",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-24T19:32:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66bb5038_440a948e",
+      "revId": "b6fc043c46cabdfbd4eb58f986a2efd16875bef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8de5ab6a_06b161f4",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "b6fc043c46cabdfbd4eb58f986a2efd16875bef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "532bc5e2_67347e8a",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-24T19:32:08Z",
+      "side": 1,
+      "message": "I removed the calling of JSDateTimeFormat::UnwrapDateTimeFormat from JSDateTimeFormat::ResolvedOptions and change the parameter type. But I cannot change the return type since there are code still throw exception inside that function.",
+      "parentUuid": "8de5ab6a_06b161f4",
+      "revId": "b6fc043c46cabdfbd4eb58f986a2efd16875bef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
