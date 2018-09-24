@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83a017e1_7da01ad0",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-24T09:28:51Z",
+      "side": 1,
+      "message": "Can we not use BuildCall with an empty feedback vector slot or similar to avoid duplicating code?",
+      "range": {
+        "startLine": 1798,
+        "startChar": 2,
+        "endLine": 1816,
+        "endChar": 72
+      },
+      "revId": "644f9a37345ddfc052a65db7af8de82c819e2146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
