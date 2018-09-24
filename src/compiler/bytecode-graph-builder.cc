@@ -1723,12 +1723,19 @@ void BytecodeGraphBuilder::BuildCall(ConvertReceiverMode receiver_mode,
             receiver_mode);
   PrepareEagerCheckpoint();
 
-  VectorSlotPair feedback = CreateVectorSlotPair(slot_id);
-
-  CallFrequency frequency = ComputeCallFrequency(slot_id);
-  const Operator* op =
-      javascript()->Call(arg_count, frequency, feedback, receiver_mode,
-                         GetSpeculationMode(slot_id));
+  bool valid_slot = slot_id != FeedbackSlot::kInvalidSlot;
+  VectorSlotPair feedback =
+      valid_slot ? CreateVectorSlotPair(slot_id) : VectorSlotPair();
+  // Call frequency is set to a value than min_inlining_frequency to prevent
+  // inlining of one-shot call nodes without any feedback.
+  CallFrequency frequency =
+      valid_slot ? ComputeCallFrequency(slot_id)
+                 : CallFrequency(FLAG_min_inlining_frequency - 0.1);
+  SpeculationMode speculation_mode =
+      valid_slot ? GetSpeculationMode(slot_id)
+                 : SpeculationMode::kDisallowSpeculation;
+  const Operator* op = javascript()->Call(arg_count, frequency, feedback,
+                                          receiver_mode, speculation_mode);
   JSTypeHintLowering::LoweringResult lowering = TryBuildSimplifiedCall(
       op, args, static_cast<int>(arg_count), feedback.slot());
   if (lowering.IsExit()) return;
@@ -1767,7 +1774,8 @@ Node* const* BytecodeGraphBuilder::ProcessCallVarArgs(
   return call_args;
 }
 
-void BytecodeGraphBuilder::BuildCallVarArgs(ConvertReceiverMode receiver_mode) {
+void BytecodeGraphBuilder::BuildCallVarArgs(ConvertReceiverMode receiver_mode,
+                                            bool has_feedback_slot) {
   DCHECK_EQ(interpreter::Bytecodes::GetReceiverMode(
                 bytecode_iterator().current_bytecode()),
             receiver_mode);
@@ -1775,7 +1783,8 @@ void BytecodeGraphBuilder::BuildCallVarArgs(ConvertReceiverMode receiver_mode) {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   interpreter::Register first_reg = bytecode_iterator().GetRegisterOperand(1);
   size_t reg_count = bytecode_iterator().GetRegisterCountOperand(2);
-  int const slot_id = bytecode_iterator().GetIndexOperand(3);
+  int const slot_id = has_feedback_slot ? bytecode_iterator().GetIndexOperand(3)
+                                        : FeedbackSlot::kInvalidSlot;
 
   int arg_count = receiver_mode == ConvertReceiverMode::kNullOrUndefined
                       ? static_cast<int>(reg_count)
@@ -1791,19 +1800,7 @@ void BytecodeGraphBuilder::VisitCallAnyReceiver() {
 }
 
 void BytecodeGraphBuilder::VisitCallNoFeedback() {
-  PrepareEagerCheckpoint();
-  // CallNoFeedback is emitted only for one-shot code. Normally the compiler
-  // will not have to optimize one-shot code. But when the --always-opt or
-  // --stress-opt flags are set compiler is forced to optimize one-shot code.
-  // Emiting SoftDeopt to prevent compiler from inlining CallNoFeedback in
-  // one-shot.
-  Node* effect = environment()->GetEffectDependency();
-  Node* control = environment()->GetControlDependency();
-
-  JSTypeHintLowering::LoweringResult deoptimize =
-      type_hint_lowering().BuildSoftDeopt(effect, control,
-                                          DeoptimizeReason::kDeoptimizeNow);
-  ApplyEarlyReduction(deoptimize);
+  BuildCallVarArgs(ConvertReceiverMode::kAny, false);
 }
 
 void BytecodeGraphBuilder::VisitCallProperty() {

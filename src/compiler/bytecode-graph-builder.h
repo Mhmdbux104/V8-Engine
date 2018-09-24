@@ -173,7 +173,8 @@ class BytecodeGraphBuilder {
   void BuildLdaLookupSlot(TypeofMode typeof_mode);
   void BuildLdaLookupContextSlot(TypeofMode typeof_mode);
   void BuildLdaLookupGlobalSlot(TypeofMode typeof_mode);
-  void BuildCallVarArgs(ConvertReceiverMode receiver_mode);
+  void BuildCallVarArgs(ConvertReceiverMode receiver_mode,
+                        bool has_feedback_slot = true);
   void BuildCall(ConvertReceiverMode receiver_mode, Node* const* args,
                  size_t arg_count, int slot_id);
   void BuildCall(ConvertReceiverMode receiver_mode,

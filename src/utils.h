@@ -989,9 +989,9 @@ class FeedbackSlot {
   friend size_t hash_value(FeedbackSlot slot) { return slot.ToInt(); }
   friend std::ostream& operator<<(std::ostream& os, FeedbackSlot);
 
- private:
   static const int kInvalidSlot = -1;
 
+ private:
   int id_;
 };
 
