@@ -22,6 +22,29 @@
       "revId": "644f9a37345ddfc052a65db7af8de82c819e2146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74456d71_86fcb6e4",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-09-24T10:41:40Z",
+      "side": 1,
+      "message": "This looks wrong. We might have some legitimate cases where the frequency is not known; e.g., getter/setter inlining. Your CL changes behavior for those cases.\n\nHow about supplying some small frequency to the Call operator instead?",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 37
+      },
+      "revId": "644f9a37345ddfc052a65db7af8de82c819e2146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
