@@ -33,6 +33,29 @@
       "revId": "4aaff44fefbe8b4a8fc28a124f5b6f7a6d11a1df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd69871f_aa6c21ad",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-09-24T14:25:50Z",
+      "side": 1,
+      "message": "Does not some small frequency work here? (For example, define a constant for 1e-6 or some such.)\n\nWhat you have here might be a bit surprising if someone tinkers with --min-inlining-frequency or if we inline into other inlined functions (then the frequency is scaled by the callers frequency).",
+      "range": {
+        "startLine": 1733,
+        "startChar": 33,
+        "endLine": 1733,
+        "endChar": 66
+      },
+      "revId": "4aaff44fefbe8b4a8fc28a124f5b6f7a6d11a1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
