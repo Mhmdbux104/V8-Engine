@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "818b5f37_b8c0a13a",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T14:38:52Z",
+      "side": 1,
+      "message": "This sounds a bit weird, as if the code is only correct when Symbol.iterator yields the default iterator.",
+      "range": {
+        "startLine": 263,
+        "startChar": 3,
+        "endLine": 263,
+        "endChar": 65
+      },
+      "revId": "effd52ec049d4e5fecda2b35e17c7cd8e3d8bd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44d62255_147d577b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3979,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T14:38:52Z",
+      "side": 1,
+      "message": "extraction",
+      "range": {
+        "startLine": 3979,
+        "startChar": 12,
+        "endLine": 3979,
+        "endChar": 19
+      },
+      "revId": "effd52ec049d4e5fecda2b35e17c7cd8e3d8bd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5c3bda_60d5d809",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3979,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T14:38:52Z",
+      "side": 1,
+      "message": "preserves",
+      "range": {
+        "startLine": 3979,
+        "startChar": 25,
+        "endLine": 3979,
+        "endChar": 33
+      },
+      "revId": "effd52ec049d4e5fecda2b35e17c7cd8e3d8bd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "516b4e4b_33e4a142",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3989,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T14:38:52Z",
+      "side": 1,
+      "message": "Given the surrounding if, you can remove the braces here.",
+      "revId": "effd52ec049d4e5fecda2b35e17c7cd8e3d8bd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fae1f062_024a6c11",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4062,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T14:38:52Z",
+      "side": 1,
+      "message": "Use the enum here.",
+      "range": {
+        "startLine": 4062,
+        "startChar": 5,
+        "endLine": 4062,
+        "endChar": 35
+      },
+      "revId": "effd52ec049d4e5fecda2b35e17c7cd8e3d8bd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5df7d76_d80bd762",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4184,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T14:38:52Z",
+      "side": 1,
+      "message": "preliminarily.",
+      "range": {
+        "startLine": 4183,
+        "startChar": 43,
+        "endLine": 4184,
+        "endChar": 47
+      },
+      "revId": "effd52ec049d4e5fecda2b35e17c7cd8e3d8bd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ee25604_5c04ccd8",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4187,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T14:38:52Z",
+      "side": 1,
+      "message": "Remove the highlighted part.",
+      "range": {
+        "startLine": 4187,
+        "startChar": 5,
+        "endLine": 4187,
+        "endChar": 68
+      },
+      "revId": "effd52ec049d4e5fecda2b35e17c7cd8e3d8bd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac97b944_abfb394a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4498,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T14:38:52Z",
+      "side": 1,
+      "message": "Dito",
+      "range": {
+        "startLine": 4498,
+        "startChar": 9,
+        "endLine": 4498,
+        "endChar": 35
+      },
+      "revId": "effd52ec049d4e5fecda2b35e17c7cd8e3d8bd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f407b73_021d8966",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T14:38:52Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to give this a more generic name, HoleConversionMode, even if it\u0027s only used here at the moment.",
+      "range": {
+        "startLine": 1414,
+        "startChar": 13,
+        "endLine": 1414,
+        "endChar": 38
+      },
+      "revId": "effd52ec049d4e5fecda2b35e17c7cd8e3d8bd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a29d22d6_32c8aabd",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T14:38:52Z",
+      "side": 1,
+      "message": "Can\u0027t you use a default value in the first function and remove the second function?",
+      "revId": "effd52ec049d4e5fecda2b35e17c7cd8e3d8bd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9f92d0_ebf63c7e",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T14:38:52Z",
+      "side": 1,
+      "message": "Use the enum here and name the argument hole_conversion or so. Also please adapt the comment.",
+      "range": {
+        "startLine": 1533,
+        "startChar": 6,
+        "endLine": 1533,
+        "endChar": 45
+      },
+      "revId": "effd52ec049d4e5fecda2b35e17c7cd8e3d8bd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce723e8_0fbc0161",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T14:38:52Z",
+      "side": 1,
+      "message": "* If |var_holes_converted| is given, any holes will be converted to undefined and the variable will be set according to whether or not there were any.",
+      "revId": "effd52ec049d4e5fecda2b35e17c7cd8e3d8bd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
