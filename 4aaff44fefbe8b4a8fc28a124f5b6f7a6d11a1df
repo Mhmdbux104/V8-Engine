@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bfb4e9c_72d79052",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-24T14:14:55Z",
+      "side": 1,
+      "message": "Would it be tricky to add a kNoSlot value and pipe that through, I think this would be nicer instead of all of a sudden allowing kInvalidSlot.",
+      "revId": "4aaff44fefbe8b4a8fc28a124f5b6f7a6d11a1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66a83364_65e85c64",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-24T14:14:55Z",
+      "side": 1,
+      "message": "I\u0027d prefer this being a constant somewhere.",
+      "revId": "4aaff44fefbe8b4a8fc28a124f5b6f7a6d11a1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
