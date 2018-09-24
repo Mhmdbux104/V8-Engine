@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b5ac9d3_9b8eba6b",
+        "filename": "tools/torque/format-torque.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-24T09:05:42Z",
+      "side": 1,
+      "message": "How does replacing otherwise with _OtHeRwI_ help? Both are JS identifiers.",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 67
+      },
+      "revId": "58f17e25dc30e19848b10fe785fda4b05dc4ed6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
