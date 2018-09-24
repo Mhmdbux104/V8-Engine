@@ -48,6 +48,7 @@ class JSPromise;
 class JSProxy;
 class JSSet;
 class JSSetIterator;
+class JSWeakFactory;
 class JSWeakMap;
 class LoadHandler;
 class ModuleInfo;
@@ -935,6 +936,8 @@ class V8_EXPORT_PRIVATE Factory {
   Handle<JSPromise> NewJSPromise(PretenureFlag pretenure = NOT_TENURED);
 
   Handle<CallHandlerInfo> NewCallHandlerInfo(bool has_no_side_effect = false);
+
+  Handle<JSWeakFactory> NewJSWeakFactory(Handle<Object> cleanup);
 
   HeapObject* NewForTest(Handle<Map> map, PretenureFlag pretenure) {
     return New(map, pretenure);

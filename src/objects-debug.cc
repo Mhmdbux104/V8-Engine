@@ -39,6 +39,7 @@
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-relative-time-format-inl.h"
 #endif  // V8_INTL_SUPPORT
+#include "src/objects/js-weak-refs.h"
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/maybe-object.h"
 #include "src/objects/microtask-inl.h"
@@ -303,6 +304,10 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
     case JS_ASYNC_FROM_SYNC_ITERATOR_TYPE:
       JSAsyncFromSyncIterator::cast(this)->JSAsyncFromSyncIteratorVerify(
           isolate);
+      break;
+    case JS_WEAK_FACTORY_TYPE:
+      UNREACHABLE();
+      // JSWeakFactory::cast(this)->JSWeakFactoryVerify(isolate);
       break;
     case JS_WEAK_MAP_TYPE:
       JSWeakMap::cast(this)->JSWeakMapVerify(isolate);
@@ -1206,6 +1211,12 @@ void JSMapIterator::JSMapIteratorVerify(Isolate* isolate) {
   CHECK(table()->IsOrderedHashMap());
   CHECK(index()->IsSmi());
 }
+
+// void JSWeakFactory::JSWeakFactoryVerify(Isolate* isolate) {
+//   // CHECK(IsJSWeakFactory());
+//   JSObjectVerify(isolate);
+//   VerifyHeapPointer(isolate, cleanup());
+// }
 
 void JSWeakMap::JSWeakMapVerify(Isolate* isolate) {
   CHECK(IsJSWeakMap());

@@ -39,6 +39,7 @@
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-relative-time-format-inl.h"
 #endif  // V8_INTL_SUPPORT
+#include "src/objects/js-weak-refs-inl.h"
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/microtask-inl.h"
 #include "src/objects/microtask-queue-inl.h"
@@ -264,6 +265,10 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {  // NOLINT
     case JS_MAP_KEY_VALUE_ITERATOR_TYPE:
     case JS_MAP_VALUE_ITERATOR_TYPE:
       JSMapIterator::cast(this)->JSMapIteratorPrint(os);
+      break;
+    case JS_WEAK_FACTORY_TYPE:
+      UNREACHABLE();
+      // JSWeakFactory::cast(this)->JSWeakFactoryPrint(os);
       break;
     case JS_WEAK_MAP_TYPE:
       JSWeakMap::cast(this)->JSWeakMapPrint(os);
@@ -1255,6 +1260,11 @@ void JSMapIterator::JSMapIteratorPrint(std::ostream& os) {  // NOLINT
   JSObjectPrintHeader(os, this, "JSMapIterator");
   JSCollectionIteratorPrint(os);
 }
+
+// void JSWeakFactory::JSWeakFactoryPrint(std::ostream& os) {
+//   JSObjectPrintHeader(os, this, "JSWeakFactory");
+//   os << "\n - cleanup: " << Brief(cleanup());
+// }
 
 void JSWeakMap::JSWeakMapPrint(std::ostream& os) {  // NOLINT
   JSObjectPrintHeader(os, this, "JSWeakMap");

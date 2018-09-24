@@ -1,0 +1,43 @@
+// Copyright 2018 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_OBJECTS_JS_WEAK_REFS_H_
+#define V8_OBJECTS_JS_WEAK_REFS_H_
+
+#include "src/objects/js-objects.h"
+
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
+namespace v8 {
+namespace internal {
+
+// FIXME: add comment
+class JSWeakFactory : public JSObject {
+  public:
+
+  // TODO(marja): maybe change to JSFunction if the spec changes to detect the
+  // error earlier.
+  // FIXME: maybe JSObject?
+  DECL_ACCESSORS(cleanup, Object)
+
+  DECL_PRINTER(JSWeakFactory)
+  DECL_VERIFIER(JSWeakFactory)
+
+  DECL_CAST(JSWeakFactory)
+
+  static const int kCleanupOffset = JSObject::kHeaderSize;
+  static const int kSize = kCleanupOffset + kPointerSize;
+
+  private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(JSWeakFactory);
+};
+
+
+}  // namespace internal
+}  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
+
+#endif  // V8_OBJECTS_JS_WEAK_REFS_H_

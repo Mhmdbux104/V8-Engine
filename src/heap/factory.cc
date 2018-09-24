@@ -25,6 +25,7 @@
 #include "src/objects/js-collection-inl.h"
 #include "src/objects/js-generator-inl.h"
 #include "src/objects/js-regexp-inl.h"
+#include "src/objects/js-weak-refs-inl.h"
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/microtask-inl.h"
 #include "src/objects/microtask-queue-inl.h"
@@ -4071,6 +4072,12 @@ Handle<CallHandlerInfo> Factory::NewCallHandlerInfo(bool has_no_side_effect) {
   info->set_js_callback(undefined_value);
   info->set_data(undefined_value);
   return info;
+}
+
+Handle<JSWeakFactory> Factory::NewJSWeakFactory(Handle<Object> cleanup) {
+  Handle<JSWeakFactory> weak_factory(JSWeakFactory::cast(New(js_weak_factory_map(), TENURED)), isolate());
+  weak_factory->set_cleanup(*cleanup);
+  return weak_factory;
 }
 
 // static

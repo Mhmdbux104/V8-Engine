@@ -4621,6 +4621,27 @@ void Genesis::InitializeGlobal_harmony_await_optimization() {
       *async_from_sync_iterator_map);
 }
 
+void Genesis::InitializeGlobal_harmony_weak_refs() {
+  if (!FLAG_harmony_weak_refs) return;
+
+  Factory* factory = isolate()->factory();
+  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
+
+  Handle<JSFunction> weak_factory_fun = InstallFunction(
+      isolate(), global, "WeakFactory", JS_VALUE_TYPE, JSValue::kSize, 0,
+      factory->the_hole_value(), Builtins::kWeakFactoryConstructor);
+  weak_factory_fun->shared()->set_builtin_function_id(
+      BuiltinFunctionId::kWeakFactoryConstructor);
+
+  weak_factory_fun->shared()->DontAdaptArguments();
+  weak_factory_fun->shared()->set_length(1);
+  InstallWithIntrinsicDefaultProto(isolate(), weak_factory_fun,
+                                   Context::WEAK_FACTORY_FUNCTION_INDEX);
+
+  // FIXME: need to set the prototype?
+  // FIXME: install properties
+}
+
 #ifdef V8_INTL_SUPPORT
 void Genesis::InitializeGlobal_harmony_intl_list_format() {
   if (!FLAG_harmony_intl_list_format) return;
