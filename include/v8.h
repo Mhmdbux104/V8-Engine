@@ -1945,9 +1945,36 @@ struct SampleInfo {
                                   // executing an external callback.
 };
 
+struct SavedRegisters {
+  SavedRegisters() : rsp(0), rbp(0), rip(0) {}
+  uintptr_t rsp;
+  uintptr_t rbp;
+  uintptr_t rip;
+};
+
 struct MemoryRange {
   const void* start;
   size_t length_in_bytes;
+};
+
+struct JSEntryStub {
+  MemoryRange code;
+  size_t safe_offset_in_bytes;
+};
+
+struct UnwindState {
+  RegisterState register_state;
+  MemoryRange code_range;
+  MemoryRange builtins_range;
+  JSEntryStub js_entry_stub;
+};
+
+struct UnwindResult {
+  // Whether V8 could successfully unwind to a C++ frame. If false, the other
+  // fields in this struct will not contain meaningful values.
+  bool unwound;
+  // The saved registers of the above frame.
+  SavedRegisters saved_registers;
 };
 
 /**
@@ -9358,6 +9385,37 @@ class V8_EXPORT Locker {
   internal::Isolate* isolate_;
 };
 
+class V8_EXPORT Unwinder {
+ public:
+  /**
+   * Attempt to unwind the stack to the most recent C++ frame. This function is
+   * signal-safe and does not access any V8 state and thus doesn't require an
+   * Isolate.
+   *
+   * The unwinder needs to know the location of the JS Entry Stub (a piece of
+   * code that is run when C++ code calls into generated JS code). This is used
+   * for edge cases where the current frame is being constructed or torn down
+   * when the stack sample occurs. The V8 API provides this information via
+   * Isolate::GetJSEntryStub().
+   *
+   * The unwinder also need the virtual memory range of all possible V8 code
+   * objects. There are two ranges required - the heap code range and the range
+   * for code embedded in the binary. The V8 API provides these via
+   * Isolate::GetCodeRange() and Isolate::GetBuiltinsCodeRange().
+   */
+  static void UnwindV8Frames(const UnwindState& state,
+                             UnwindResult* unwind_result);
+
+  /**
+   * Whether state.register_state.pc is within the V8 code range represented by
+   * state.code_range or state.builtins_range.
+   *
+   * If this returns false, then calling UnwindV8Frames() with the same
+   * UnwindState will always fail. If it returns true, then unwinding may (but
+   * not necessarily) be successful.
+   */
+  static bool PCIsInV8(const v8::UnwindState& state);
+};
 
 // --- Implementation ---
 

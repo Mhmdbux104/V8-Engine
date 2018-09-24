@@ -7,6 +7,7 @@
 
 #include <unordered_set>
 #include <vector>
+
 #include "v8.h"  // NOLINT(build/include)
 
 /**
@@ -102,6 +103,15 @@ struct TickSample {
                              void** frames, size_t frames_limit,
                              v8::SampleInfo* sample_info,
                              bool use_simulator_reg_state = true);
+
+  static void UnwindV8Frames(const v8::UnwindState& state,
+                             v8::UnwindResult* unwind_result);
+
+  // Checks if a pc is within the code space of the heap or within the embedded
+  // builtins blob.
+  static bool PCIsInV8(const v8::MemoryRange& code_range,
+                       const v8::MemoryRange& builtins_range, void* pc);
+
   StateTag state;  // The state of the VM.
   void* pc;        // Instruction pointer.
   union {
