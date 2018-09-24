@@ -62,6 +62,12 @@ class PendingCompilationErrorHandler {
 
   Handle<String> FormatErrorMessageForTest(Isolate* isolate) const;
 
+  bool SetErrorUnknown() { return unknown_error_ = true; }
+
+  bool ResetErrorUnknown() { return unknown_error_ = false; }
+
+  bool IsErrorUnknown() { return unknown_error_; }
+
  private:
   class MessageDetails {
    public:
@@ -97,6 +103,8 @@ class PendingCompilationErrorHandler {
 
   bool has_pending_error_;
   bool stack_overflow_;
+
+  bool unknown_error_ = false;
 
   MessageDetails error_details_;
   ParseErrorType error_type_;

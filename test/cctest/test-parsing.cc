@@ -1551,7 +1551,8 @@ void TestParserSyncWithFlags(i::Handle<i::String> source,
           source->ToCString().get(), message_string->ToCString().get());
     }
     // Check that preparser and parser produce the same error.
-    if (test_preparser && !ignore_error_msg) {
+    if (test_preparser && !ignore_error_msg &&
+        !pending_error_handler.IsErrorUnknown()) {
       i::Handle<i::String> preparser_message =
           pending_error_handler.FormatErrorMessageForTest(CcTest::i_isolate());
       if (!i::String::Equals(isolate, message_string, preparser_message)) {
@@ -1776,6 +1777,13 @@ void RunParserSyncTest(
                                context_data[i][0],
                                statement_data[j],
                                context_data[i][1]);
+// TODO(sattlerf): remove
+//      std::cout << "-------\n";
+//      for (auto c : program) {
+//        std::cout << c;
+//      }
+//      std::cout << '\n';
+//      std::cout << "-------\n";
       CHECK_EQ(length, kProgramSize);
       TestParserSync(program.start(), flags, flags_len, result,
                      always_true_flags, always_true_len, always_false_flags,
