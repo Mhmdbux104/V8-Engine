@@ -67,8 +67,7 @@ bool StringShape::IsInternalized() {
 }
 
 bool StringShape::HasOnlyOneByteChars() {
-  return (type_ & kStringEncodingMask) == kOneByteStringTag ||
-         (type_ & kOneByteDataHintMask) == kOneByteDataHintTag;
+  return (type_ & kStringEncodingMask) == kOneByteStringTag;
 }
 
 bool StringShape::IsCons() {
@@ -180,8 +179,7 @@ bool String::IsTwoByteRepresentationUnderneath() {
 
 bool String::HasOnlyOneByteChars() {
   uint32_t type = map()->instance_type();
-  return (type & kOneByteDataHintMask) == kOneByteDataHintTag ||
-         IsOneByteRepresentation();
+  return IsOneByteRepresentation();
 }
 
 uc32 FlatStringReader::Get(int index) {

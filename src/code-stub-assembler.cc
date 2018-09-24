@@ -3316,18 +3316,14 @@ TNode<String> CodeStubAssembler::NewConsString(TNode<Uint32T> length,
   // 2. if one of the strings has the one-byte data hint set and the other
   //    string is one-byte.
   STATIC_ASSERT(kOneByteStringTag != 0);
-  STATIC_ASSERT(kOneByteDataHintTag != 0);
   Label one_byte_map(this);
   Label two_byte_map(this);
   TVARIABLE(String, result);
   Label done(this, &result);
-  GotoIf(IsSetWord32(anded_instance_types,
-                     kStringEncodingMask | kOneByteDataHintTag),
-         &one_byte_map);
+  GotoIf(IsSetWord32(anded_instance_types, kStringEncodingMask), &one_byte_map);
   Branch(Word32NotEqual(Word32And(xored_instance_types,
-                                  Int32Constant(kStringEncodingMask |
-                                                kOneByteDataHintMask)),
-                        Int32Constant(kOneByteStringTag | kOneByteDataHintTag)),
+                                  Int32Constant(kStringEncodingMask)),
+                        Int32Constant(kOneByteStringTag)),
          &two_byte_map, &one_byte_map);
 
   BIND(&one_byte_map);

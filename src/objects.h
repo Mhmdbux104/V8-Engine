@@ -350,11 +350,6 @@ STATIC_ASSERT((kSlicedStringTag &
                kIsIndirectStringMask) == kIsIndirectStringTag);  // NOLINT
 STATIC_ASSERT((kThinStringTag & kIsIndirectStringMask) == kIsIndirectStringTag);
 
-// If bit 7 is clear, then bit 4 indicates whether this two-byte
-// string actually contains one byte data.
-const uint32_t kOneByteDataHintMask = 0x10;
-const uint32_t kOneByteDataHintTag = 0x10;
-
 // If bit 7 is clear and string representation indicates an external string,
 // then bit 5 indicates whether the data pointer is cached.
 const uint32_t kUncachedExternalStringMask = 0x20;
@@ -387,8 +382,7 @@ enum InstanceType : uint16_t {
   EXTERNAL_ONE_BYTE_INTERNALIZED_STRING_TYPE =
       kOneByteStringTag | kExternalStringTag | kInternalizedTag,
   EXTERNAL_INTERNALIZED_STRING_WITH_ONE_BYTE_DATA_TYPE =
-      EXTERNAL_INTERNALIZED_STRING_TYPE | kOneByteDataHintTag |
-      kInternalizedTag,
+      EXTERNAL_INTERNALIZED_STRING_TYPE | kInternalizedTag,
   UNCACHED_EXTERNAL_INTERNALIZED_STRING_TYPE =
       EXTERNAL_INTERNALIZED_STRING_TYPE | kUncachedExternalStringTag |
       kInternalizedTag,
