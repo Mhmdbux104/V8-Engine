@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0812a0dd_25aabc9f",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3574,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-24T11:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e7d0af_d3d3b6c0",
+      "range": {
+        "startLine": 3573,
+        "startChar": 2,
+        "endLine": 3574,
+        "endChar": 30
+      },
+      "revId": "0aadc6c5b85f0804430801910b0480d6a6faf6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44ed7ec4_17860284",
         "filename": "src/api.cc",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "0aadc6c5b85f0804430801910b0480d6a6faf6b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ec65bbc_0319c49b",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3588,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-09-24T11:09:30Z",
+      "side": 1,
+      "message": "Done.\n\nI think I did it this way because I was cribbing from the original parameter-less forms of the function that had to work with Smis without an Isolate being passed in. Not a problem any more.",
+      "parentUuid": "44ed7ec4_17860284",
+      "revId": "0aadc6c5b85f0804430801910b0480d6a6faf6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
