@@ -246,8 +246,8 @@ class ParserBase {
   typedef typename Types::StatementList StatementListT;
   typedef typename Types::Block BlockT;
   typedef typename Types::ForStatement ForStatementT;
-  typedef typename v8::internal::ExpressionClassifier<Types>
-      ExpressionClassifier;
+  //typedef typename v8::internal::ExpressionClassifier<Types>
+  using ExpressionClassifier = ExpressionClassifier<Types>;
 
   // All implementation-specific methods must be called through this.
   Impl* impl() { return static_cast<Impl*>(this); }
@@ -354,7 +354,11 @@ class ParserBase {
     kDontAllowRestrictedIdentifiers
   };
 
-  enum LazyParsingResult { kLazyParsingComplete, kLazyParsingAborted };
+  enum LazyParsingResult {
+    kLazyParsingComplete,
+    kLazyParsingUnknownError,
+    kLazyParsingAborted
+  };
 
   enum VariableDeclarationContext {
     kStatementListItem,
@@ -945,7 +949,11 @@ class ParserBase {
 
   void ReportClassifierError(
       const typename ExpressionClassifier::Error& error) {
-    impl()->ReportMessageAt(error.location, error.message, error.arg);
+    if (classifier()->does_error_reporting()) {
+      impl()->ReportMessageAt(error.location, error.message, error.arg);
+    } else {
+      impl()->ReportUnknownError();
+    }
   }
 
   void ValidateExpression(bool* ok) {
@@ -1487,7 +1495,7 @@ class ParserBase {
 
   // Stack of expression classifiers.
   // The top of the stack is always pointed to by classifier().
-  V8_INLINE ExpressionClassifier* classifier() const {
+  V8_INLINE v8::internal::ExpressionClassifier<Types>* classifier() const {
     DCHECK_NOT_NULL(classifier_);
     return classifier_;
   }
@@ -1496,7 +1504,8 @@ class ParserBase {
   // the one that is right below (outer) and pops the inner.
   V8_INLINE void Accumulate(unsigned productions) {
     DCHECK_NOT_NULL(classifier_);
-    ExpressionClassifier* previous = classifier_->previous();
+    v8::internal::ExpressionClassifier<Types>* previous =
+        classifier_->previous();
     DCHECK_NOT_NULL(previous);
     previous->Accumulate(classifier_, productions);
     classifier_ = previous;
@@ -1549,7 +1558,7 @@ class ParserBase {
 
  private:
   Zone* zone_;
-  ExpressionClassifier* classifier_;
+  v8::internal::ExpressionClassifier<Types>* classifier_;
 
   Scanner* scanner_;
 
@@ -4399,6 +4408,9 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
         // body is preparsed; move relevant parts of parameter handling to
         // simulate consistent parameter handling.
 
+        Scanner::BookmarkScope bookmark(scanner());
+        bookmark.Set();
+
         // For arrow functions, we don't need to retrieve data about function
         // parameters.
         int dummy_num_parameters = -1;
@@ -4406,16 +4418,46 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
         LazyParsingResult result = impl()->SkipFunction(
             nullptr, kind, FunctionLiteral::kAnonymousExpression,
             formal_parameters.scope, &dummy_num_parameters,
-            &produced_preparsed_scope_data, false, false, CHECK_OK);
+            //&produced_preparsed_scope_data, false, false, CHECK_OK);
+            &produced_preparsed_scope_data, false, false, ok);
+
+        if (!*ok) {
+          if (result == kLazyParsingAborted) {
+            return impl()->NullExpression();
+          }
+        }
+
         DCHECK_NE(result, kLazyParsingAborted);
+        //DCHECK_NE(result, kLazyParsingUnknownError);
+        if (result == kLazyParsingUnknownError) {
+        }
+
         DCHECK_NULL(produced_preparsed_scope_data);
         USE(result);
-        formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,
+        if (result != kLazyParsingUnknownError) {
+          formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,
                                                       false);
         // Discard any queued destructuring assignments which appeared
         // in this function's parameter list, and which were adopted
         // into this function state, above.
-        function_state.RewindDestructuringAssignments(0);
+          function_state.RewindDestructuringAssignments(0);
+        }
+
+        if (result == kLazyParsingUnknownError) {
+          formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,
+                                                        true);
+
+          bookmark.Apply();
+          pending_error_handler()->ResetErrorUnknown();
+          *ok = true;
+
+          Consume(Token::LBRACE);
+          body = impl()->NewStatementList(8);
+          ParseFunctionBody(body, impl()->NullIdentifier(), kNoSourcePosition,
+                            formal_parameters, kind,
+                            FunctionLiteral::kAnonymousExpression, CHECK_OK);
+          expected_property_count = function_state.expected_property_count();
+        }
       } else {
         Consume(Token::LBRACE);
         body = impl()->NewStatementList(8);

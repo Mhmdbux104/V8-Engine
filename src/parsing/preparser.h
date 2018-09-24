@@ -916,6 +916,8 @@ struct ParserTypes<PreParser> {
 
   typedef PreParserTarget Target;
   typedef PreParserTargetScope TargetScope;
+
+  static constexpr bool ExpressionClassifierReportErrors = false;
 };
 
 
@@ -943,6 +945,7 @@ class PreParser : public ParserBase<PreParser> {
   enum PreParseResult {
     kPreParseStackOverflow,
     kPreParseAbort,
+    kPreParseUnknownError,
     kPreParseSuccess
   };
 
@@ -1517,6 +1520,10 @@ class PreParser : public ParserBase<PreParser> {
     pending_error_handler()->ReportMessageAt(source_location.beg_pos,
                                              source_location.end_pos, message,
                                              arg, error_type);
+  }
+
+  V8_INLINE void ReportUnknownError() {
+    pending_error_handler()->SetErrorUnknown();
   }
 
   V8_INLINE void ReportMessageAt(Scanner::Location source_location,
