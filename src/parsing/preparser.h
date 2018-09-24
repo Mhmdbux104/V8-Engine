@@ -1042,7 +1042,8 @@ class PreParser : public ParserBase<PreParser> {
                FunctionLiteral::FunctionType function_type,
                DeclarationScope* function_scope, int* num_parameters,
                ProducedPreParsedScopeData** produced_preparsed_scope_data,
-               bool is_inner_function, bool may_abort, bool* ok) {
+               bool is_inner_function, bool may_abort,
+               FunctionLiteral::EagerCompileHint* hint, bool* ok) {
     UNREACHABLE();
   }
 
