@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f1ea698_534cac37",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-24T09:11:07Z",
+      "side": 1,
+      "message": "var f \u003d function(o){ o.a \u003d 1 };\nvar f \u003d (function(o){ o.a \u003d 1 });\nvar f \u003d function foo(o){ o.a \u003d 1 };\nvar f \u003d (function foo(o){ o.a \u003d 1 });",
+      "revId": "88d14d5791738a2fe2128fa5fb962b01a8c4f3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
