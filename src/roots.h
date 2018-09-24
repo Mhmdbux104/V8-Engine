@@ -333,8 +333,14 @@ enum class RootIndex : uint16_t {
 
   // Helper aliases.
   kRootsStart = 0,
-  kStrongRootListLength = kStringTable,
-  kSmiRootsStart = kStringTable + 1
+  kRootsEnd = kRootListLength,
+
+  // kStringTable is not a strong root.
+  kStrongRootsStart = kRootsStart,
+  kStrongRootsEnd = kStringTable,
+
+  kSmiRootsStart = kStringTable + 1,
+  kSmiRootsEnd = kRootsEnd
 };
 // clang-format on
 
@@ -349,13 +355,17 @@ class RootsTable {
 
   RootsTable() : roots_{} {}
 
-  template <typename T>
-  bool IsRootHandle(Handle<T> handle, RootIndex* index) const {
-    Object** const handle_location = bit_cast<Object**>(handle.address());
+  bool IsRootHandleLocation(Object** handle_location, RootIndex* index) const {
     if (handle_location >= &roots_[kEntriesCount]) return false;
     if (handle_location < &roots_[0]) return false;
     *index = static_cast<RootIndex>(handle_location - &roots_[0]);
     return true;
+  }
+
+  template <typename T>
+  bool IsRootHandle(Handle<T> handle, RootIndex* index) const {
+    Object** handle_location = bit_cast<Object**>(handle.address());
+    return IsRootHandleLocation(handle_location, index);
   }
 
   Object* const& operator[](RootIndex root_index) const {

@@ -3846,8 +3846,8 @@ void Heap::IterateStrongRoots(RootVisitor* v, VisitMode mode) {
                          mode == VISIT_ALL_IN_MINOR_MC_MARK ||
                          mode == VISIT_ALL_IN_MINOR_MC_UPDATE;
   v->VisitRootPointers(Root::kStrongRootList, nullptr,
-                       &roots_[RootIndex::kRootsStart],
-                       &roots_[RootIndex::kStrongRootListLength]);
+                       &roots_[RootIndex::kStrongRootsStart],
+                       &roots_[RootIndex::kStrongRootsEnd]);
   v->Synchronize(VisitorSynchronization::kStrongRootList);
 
   isolate_->bootstrapper()->Iterate(v);
