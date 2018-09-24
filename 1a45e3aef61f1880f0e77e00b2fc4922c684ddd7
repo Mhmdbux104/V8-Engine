@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a4368cb_e9b7a13d",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T10:43:31Z",
+      "side": 1,
+      "message": "This builtin copies the backing store of fast arrays, while converting any holes to undefined.\n\n- If there are no holes in the source, its ElementsKind will be preserved. In that case, this builtin should perform as\n fast as CloneFastJSArray. (In fact, for fast packed arrays, the behavior is equivalent to CloneFastJSArray.)\n- If there are holes in the source, the ElementsKind of the \"copy\" will be PACKED_ELEMENTS (such that undefined can be stored).",
+      "range": {
+        "startLine": 1697,
+        "startChar": 0,
+        "endLine": 1704,
+        "endChar": 28
+      },
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2612eb5_6677d900",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T10:43:31Z",
+      "side": 1,
+      "message": "Please add a justification to the last sentence for why undefined is correct: \" (this fast path applies only when the NoElements protector is valid).\"",
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d4096f3_3b93b5d9",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T10:43:31Z",
+      "side": 1,
+      "message": "Call this hole_conversion or something, see next comment.",
+      "range": {
+        "startLine": 1415,
+        "startChar": 31,
+        "endLine": 1415,
+        "endChar": 57
+      },
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74afd1b2_c6a6f767",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T10:43:31Z",
+      "side": 1,
+      "message": "Please define constants kConvertHolesToUndefined and kDontConvertHoles instead of using 0 and 1.",
+      "range": {
+        "startLine": 1422,
+        "startChar": 64,
+        "endLine": 1422,
+        "endChar": 65
+      },
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ff56f89_9f4c3684",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T10:43:31Z",
+      "side": 1,
+      "message": "(i.e., that there were holes).",
+      "range": {
+        "startLine": 1524,
+        "startChar": 20,
+        "endLine": 1524,
+        "endChar": 28
+      },
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37054515_f7e9dc46",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T10:43:31Z",
+      "side": 1,
+      "message": "Isn\u0027t that situation an error that should never happen?",
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64eed8f3_7c00ce89",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T10:43:31Z",
+      "side": 1,
+      "message": "Let\u0027s just call this var_holes_converted.",
+      "range": {
+        "startLine": 1532,
+        "startChar": 24,
+        "endLine": 1532,
+        "endChar": 56
+      },
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0305a0c3_568d9b68",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T10:43:31Z",
+      "side": 1,
+      "message": "Let\u0027s use the same name here, no?",
+      "range": {
+        "startLine": 1598,
+        "startChar": 24,
+        "endLine": 1598,
+        "endChar": 46
+      },
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6222b639_e874eac8",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1629,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T10:43:31Z",
+      "side": 1,
+      "message": "next line",
+      "range": {
+        "startLine": 1629,
+        "startChar": 46,
+        "endLine": 1629,
+        "endChar": 47
+      },
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e1c172_6b065bd9",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T10:43:31Z",
+      "side": 1,
+      "message": "replacement",
+      "range": {
+        "startLine": 1630,
+        "startChar": 68,
+        "endLine": 1630,
+        "endChar": 75
+      },
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ce0e1c7_4dbd2edd",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T10:43:31Z",
+      "side": 1,
+      "message": "How about this:\n\n* If |convert_holes_to_undefined| is true and |var_holes_converted| not-nullptr, then this variable is used to signal whether any holes were found (and converted). The caller should use this information to decide which map is compatible with the result array. For example, if the input was of HOLEY_SMI_ELEMENTS kind, and a conversion took place, the result will be compatible only with HOLEY_ELEMENTS and PACKED_ELEMENTS.",
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
