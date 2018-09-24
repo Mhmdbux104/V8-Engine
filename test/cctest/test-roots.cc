@@ -35,31 +35,33 @@ TEST(TestStrongReadOnlyRoots) {
 TEST(TestInternalizedStrings) {
   ReadOnlyRoots roots(CcTest::i_isolate());
 
-#define TEST_ROOT(name, str) CHECK_IN_RO_SPACE(name)
-  INTERNALIZED_STRING_LIST(TEST_ROOT)
+#define TEST_ROOT(type, name, CamelName) CHECK_IN_RO_SPACE(name)
+  INTERNALIZED_STRING_ROOT_LIST(TEST_ROOT)
 #undef TEST_ROOT
 }
 
 TEST(TestPrivateSymbols) {
   ReadOnlyRoots roots(CcTest::i_isolate());
 
-  PRIVATE_SYMBOL_LIST(CHECK_IN_RO_SPACE)
+#define TEST_ROOT(type, name, CamelName) CHECK_IN_RO_SPACE(name)
+  PRIVATE_SYMBOL_ROOT_LIST(TEST_ROOT)
+#undef TEST_ROOT
 }
 
 TEST(TestPublicSymbols) {
   ReadOnlyRoots roots(CcTest::i_isolate());
 
-#define TEST_ROOT(name, description) CHECK_IN_RO_SPACE(name)
-  PUBLIC_SYMBOL_LIST(TEST_ROOT)
-  WELL_KNOWN_SYMBOL_LIST(TEST_ROOT)
+#define TEST_ROOT(type, name, CamelName) CHECK_IN_RO_SPACE(name)
+  PUBLIC_SYMBOL_ROOT_LIST(TEST_ROOT)
+  WELL_KNOWN_SYMBOL_ROOT_LIST(TEST_ROOT)
 #undef TEST_ROOT
 }
 
 TEST(TestStructMaps) {
   ReadOnlyRoots roots(CcTest::i_isolate());
 
-#define TEST_ROOT(NAME, Name, name) CHECK_IN_RO_SPACE(name##_map)
-  STRUCT_LIST(TEST_ROOT)
+#define TEST_ROOT(type, name, CamelName) CHECK_IN_RO_SPACE(name)
+  STRUCT_MAPS_LIST(TEST_ROOT)
 #undef TEST_ROOT
 }
 
