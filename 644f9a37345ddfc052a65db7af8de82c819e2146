@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f282138c_da790929",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-09-24T14:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a017e1_7da01ad0",
+      "range": {
+        "startLine": 1798,
+        "startChar": 2,
+        "endLine": 1816,
+        "endChar": 72
+      },
+      "revId": "644f9a37345ddfc052a65db7af8de82c819e2146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74456d71_86fcb6e4",
         "filename": "src/compiler/js-inlining-heuristic.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "644f9a37345ddfc052a65db7af8de82c819e2146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c626baa8_8d825d2d",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-09-24T14:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74456d71_86fcb6e4",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 37
+      },
+      "revId": "644f9a37345ddfc052a65db7af8de82c819e2146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
