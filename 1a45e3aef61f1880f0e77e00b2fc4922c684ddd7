@@ -42,6 +42,57 @@
     },
     {
       "key": {
+        "uuid": "682d583a_ae55e00c",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4504,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T11:14:35Z",
+      "side": 1,
+      "message": "Let\u0027s add this check here and elsewhere.\nDCHECK_IMPLIES(var_holes_converted !\u003d nullptr, convert_holes_to_undefined);",
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2845acba_88e51762",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4542,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T11:14:35Z",
+      "side": 1,
+      "message": "Can\u0027t we just put undefined everywhere, even at the end?",
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0942667b_068a9330",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4656,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-24T11:14:35Z",
+      "side": 1,
+      "message": "Nit: You already checked IsObjectElementsKind earlier.",
+      "revId": "1a45e3aef61f1880f0e77e00b2fc4922c684ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d4096f3_3b93b5d9",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 15
