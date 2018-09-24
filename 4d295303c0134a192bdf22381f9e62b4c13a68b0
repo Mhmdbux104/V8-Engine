@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a156e8b_5e3da7c7",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-24T22:10:47Z",
+      "side": 1,
+      "message": "Should we also wrap the following with \n\"#if USE_CHROMIUM_ICU \u003d\u003d 0 \u0026\u0026 U_ICU_VERSION_MAJOR_NUM \u003c 63\"?\nsrc/v8/src/isolate.h\n  icu::RegexMatcher* language_singleton_regexp_matcher_;\n  icu::RegexMatcher* language_tag_regexp_matcher_;\n  icu::RegexMatcher* language_variant_regexp_matcher_;\nand\n  icu::RegexMatcher* language_singleton_regexp_matcher() {\n    return language_singleton_regexp_matcher_;\n  }\n\n  icu::RegexMatcher* language_tag_regexp_matcher() {\n    return language_tag_regexp_matcher_;\n  }\n\n  icu::RegexMatcher* language_variant_regexp_matcher() {\n    return language_variant_regexp_matcher_;\n  }\nand\n  void set_language_tag_regexp_matchers(\n      icu::RegexMatcher* language_singleton_regexp_matcher,\n      icu::RegexMatcher* language_tag_regexp_matcher,\n      icu::RegexMatcher* language_variant_regexp_matcher) {\n    DCHECK_NULL(language_singleton_regexp_matcher_);\n    DCHECK_NULL(language_tag_regexp_matcher_);\n    DCHECK_NULL(language_variant_regexp_matcher_);\n    language_singleton_regexp_matcher_ \u003d language_singleton_regexp_matcher;\n    language_tag_regexp_matcher_ \u003d language_tag_regexp_matcher;\n    language_variant_regexp_matcher_ \u003d language_variant_regexp_matcher;\n  }\n\nsrc/isolate.cc:\n      language_singleton_regexp_matcher_(nullptr),\n      language_tag_regexp_matcher_(nullptr),\n      language_variant_regexp_matcher_(nullptr),\n\nand\n  delete language_singleton_regexp_matcher_;\n  language_singleton_regexp_matcher_ \u003d nullptr;\n\n  delete language_tag_regexp_matcher_;\n  language_tag_regexp_matcher_ \u003d nullptr;\n\n  delete language_variant_regexp_matcher_;\n  language_variant_regexp_matcher_ \u003d nullptr;",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 57
+      },
+      "revId": "4d295303c0134a192bdf22381f9e62b4c13a68b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beaaf32c_58a8aff3",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-24T22:10:47Z",
+      "side": 1,
+      "message": "please remove",
+      "range": {
+        "startLine": 176,
+        "startChar": 24,
+        "endLine": 176,
+        "endChar": 46
+      },
+      "revId": "4d295303c0134a192bdf22381f9e62b4c13a68b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
