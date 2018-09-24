@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9483dc9d_2c65a8fb",
+        "filename": "src/ia32/deoptimizer-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-09-24T11:19:05Z",
+      "side": 1,
+      "message": "This assumes scratch3 \u003d\u003d eax. Could you static_assert that here?\n\n(To be honest, I am not a big fan of this renaming because it gives an impression you can change the register assignments and it will work. But usually, it will not because of subtle dependencies like the one above.)",
+      "range": {
+        "startLine": 98,
+        "startChar": 27,
+        "endLine": 98,
+        "endChar": 35
+      },
+      "revId": "f5af82882fe29f5b6d687aeb91d1ef0f36432822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16a83e8d_09bdeef8",
+        "filename": "src/ia32/deoptimizer-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-09-24T11:19:05Z",
+      "side": 1,
+      "message": "Why is this not scratch3?",
+      "range": {
+        "startLine": 168,
+        "startChar": 27,
+        "endLine": 168,
+        "endChar": 30
+      },
+      "revId": "f5af82882fe29f5b6d687aeb91d1ef0f36432822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e634293_6442b799",
+        "filename": "src/ia32/deoptimizer-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-09-24T11:19:05Z",
+      "side": 1,
+      "message": "Why is this not scratch2?",
+      "range": {
+        "startLine": 169,
+        "startChar": 37,
+        "endLine": 169,
+        "endChar": 40
+      },
+      "revId": "f5af82882fe29f5b6d687aeb91d1ef0f36432822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
