@@ -8717,8 +8717,10 @@ void Isolate::GetCodeRange(void** start, size_t* length_in_bytes) {
 
 MemoryRange Isolate::GetEmbeddedCodeRange() {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
-  return {reinterpret_cast<const void*>(isolate->embedded_blob()),
-          isolate->embedded_blob_size()};
+  MemoryRange range;
+  range.start = reinterpret_cast<const void*>(isolate->embedded_blob());
+  range.length_in_bytes = isolate->embedded_blob_size();
+  return range;
 }
 
 #define CALLBACK_SETTER(ExternalName, Type, InternalName)      \
@@ -10543,6 +10545,16 @@ bool EmbedderHeapTracer::IsTracingDone() {
 #if __clang__
 #pragma clang diagnostic pop
 #endif
+}
+
+void Unwinder::UnwindV8Frames(const v8::UnwindState& state,
+                              v8::UnwindResult* unwind_result) {
+  return TickSample::UnwindV8Frames(state, unwind_result);
+}
+
+bool Unwinder::PCIsInV8(const v8::UnwindState& state) {
+  return TickSample::PCIsInV8(state.code_range, state.embedded_code_range,
+                              state.register_state.pc);
 }
 
 namespace internal {
