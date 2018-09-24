@@ -10545,6 +10545,16 @@ bool EmbedderHeapTracer::IsTracingDone() {
 #endif
 }
 
+void Unwinder::UnwindV8Frames(const v8::UnwindState& state,
+                              v8::UnwindResult* unwind_result) {
+  return TickSample::UnwindV8Frames(state, unwind_result);
+}
+
+bool Unwinder::PCIsInV8(const v8::UnwindState& state) {
+  return TickSample::PCIsInV8(state.code_range, state.embedded_code_range,
+                              state.register_state.pc);
+}
+
 namespace internal {
 
 void HandleScopeImplementer::FreeThreadResources() {
