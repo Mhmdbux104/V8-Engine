@@ -129,6 +129,7 @@
   V(literal_string, "literal")                                     \
   V(locale_string, "locale")                                       \
   V(long_string, "long")                                           \
+  V(makeCell_string, "makeCell")                                   \
   V(Map_string, "Map")                                             \
   V(MapIterator_string, "Map Iterator")                            \
   V(maximumFractionDigits_string, "maximumFractionDigits")         \
@@ -247,6 +248,8 @@
   V(value_string, "value")                                         \
   V(valueOf_string, "valueOf")                                     \
   V(values_string, "values")                                       \
+  V(WeakCell_string, "WeakCell")                                   \
+  V(WeakFactory_string, "WeakFactory")                             \
   V(WeakMap_string, "WeakMap")                                     \
   V(WeakSet_string, "WeakSet")                                     \
   V(week_string, "week")                                           \
