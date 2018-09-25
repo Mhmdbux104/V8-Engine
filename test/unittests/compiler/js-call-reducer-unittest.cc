@@ -36,7 +36,6 @@ class JSCallReducerTest : public TypedGraphTest {
                     &machine);
     // TODO(titzer): mock the GraphReducer here for better unit testing.
     GraphReducer graph_reducer(zone(), graph());
-
     JSCallReducer reducer(&graph_reducer, &jsgraph, js_heap_broker(),
                           JSCallReducer::kNoFlags, native_context(), &deps_);
     return reducer.Reduce(node);
