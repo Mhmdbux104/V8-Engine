@@ -353,7 +353,11 @@ class ParserBase {
     kDontAllowRestrictedIdentifiers
   };
 
-  enum LazyParsingResult { kLazyParsingComplete, kLazyParsingAborted };
+  enum LazyParsingResult {
+    kLazyParsingComplete,
+    kLazyParsingUnknownError,
+    kLazyParsingAborted
+  };
 
   enum VariableDeclarationContext {
     kStatementListItem,
@@ -943,7 +947,11 @@ class ParserBase {
 
   void ReportClassifierError(
       const typename ExpressionClassifier::Error& error) {
-    impl()->ReportMessageAt(error.location, error.message, error.arg);
+    if (classifier()->does_error_reporting()) {
+      impl()->ReportMessageAt(error.location, error.message, error.arg);
+    } else {
+      impl()->ReportUnknownError();
+    }
   }
 
   void ValidateExpression(bool* ok) {
@@ -4404,15 +4412,24 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
             nullptr, kind, FunctionLiteral::kAnonymousExpression,
             formal_parameters.scope, &dummy_num_parameters,
             &produced_preparsed_scope_data, false, false, &hint, CHECK_OK);
-        DCHECK(parse_result);
-        USE(parse_result);
+
         DCHECK_NULL(produced_preparsed_scope_data);
-        formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,
-                                                      false);
-        // Discard any queued destructuring assignments which appeared
-        // in this function's parameter list, and which were adopted
-        // into this function state, above.
-        function_state.RewindDestructuringAssignments(0);
+
+        if (parse_result) {
+          formal_parameters.scope->ResetAfterPreparsing(ast_value_factory_,
+                                                        false);
+          // Discard any queued destructuring assignments which appeared
+          // in this function's parameter list, and which were adopted
+          // into this function state, above.
+          function_state.RewindDestructuringAssignments(0);
+        } else {
+          Consume(Token::LBRACE);
+          body = impl()->NewStatementList(8);
+          ParseFunctionBody(body, impl()->NullIdentifier(), kNoSourcePosition,
+                            formal_parameters, kind,
+                            FunctionLiteral::kAnonymousExpression, CHECK_OK);
+          expected_property_count = function_state.expected_property_count();
+        }
       } else {
         Consume(Token::LBRACE);
         body = impl()->NewStatementList(8);
