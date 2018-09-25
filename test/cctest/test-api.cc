@@ -28837,3 +28837,14 @@ TEST(TestGetEmbeddedCodeRange) {
     CHECK_EQ(0, builtins_range.length_in_bytes);
   }
 }
+
+TEST(TestGetJSEntryStub) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+
+  v8::JSEntryStub js_entry_stub = isolate->GetJSEntryStub();
+
+  CHECK_EQ(i_isolate->heap()->js_entry_code()->InstructionStart(),
+           reinterpret_cast<i::Address>(js_entry_stub.code.start));
+}
