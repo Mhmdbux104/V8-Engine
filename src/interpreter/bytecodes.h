@@ -819,6 +819,10 @@ class V8_EXPORT_PRIVATE Bytecodes final : public AllStatic {
   // Returns true if the bytecode is a debug break.
   static bool IsDebugBreak(Bytecode bytecode);
 
+  // Returns true if the bytecode is either CallNoFeedback |
+  // LdaNamedPropertyNoFeedback | StaNamedPropertyNoFeedback.
+  static bool IsOneShotBytecode(Bytecode bytecode);
+
   // Returns true if |operand_type| is any type of register operand.
   static bool IsRegisterOperandType(OperandType operand_type);
 
