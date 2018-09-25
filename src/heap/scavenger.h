@@ -22,6 +22,10 @@ enum class CopyAndForwardResult {
   FAILURE
 };
 
+using ObjectAndSize = std::pair<HeapObject*, int>;
+using SurvivingNewLargeObjectsMap = std::unordered_map<HeapObject*, Map*>;
+using SurvivingNewLargeObjectMapEntry = std::pair<HeapObject*, Map*>;
+
 class ScavengerCollector {
  public:
   static const int kMaxScavengerTasks = 8;
@@ -31,24 +35,99 @@ class ScavengerCollector {
   void CollectGarbage();
 
  private:
+  void MergeSurvivingNewLargeObjects(
+      const SurvivingNewLargeObjectsMap& objects);
+
   int NumberOfScavengeTasks();
+
+  void HandleSurvivingNewLargeObjects();
 
   Isolate* const isolate_;
   Heap* const heap_;
   base::Semaphore parallel_scavenge_semaphore_;
+  SurvivingNewLargeObjectsMap surviving_new_large_objects_;
+
+  friend class Scavenger;
 };
 
 class Scavenger {
  public:
+  struct PromotionListEntry {
+    HeapObject* heap_object;
+    Map* map;
+    int size;
+  };
+
+  class PromotionList {
+   public:
+    static const int kRegularObjectPromotionListSegmentSize = 256;
+    static const int kLargeObjectPromotionListSegmentSize = 4;
+
+    using RegularObjectPromotionList =
+        Worklist<ObjectAndSize, kRegularObjectPromotionListSegmentSize>;
+    using LargeObjectPromotionList =
+        Worklist<PromotionListEntry, kLargeObjectPromotionListSegmentSize>;
+
+    explicit PromotionList(int num_tasks)
+        : regular_object_promotion_list_(num_tasks),
+          large_object_promotion_list_(num_tasks) {}
+
+    void PushRegularObject(int task_id, HeapObject* object, int size) {
+      regular_object_promotion_list_.Push(task_id, ObjectAndSize(object, size));
+    }
+
+    void PushLargeObject(int task_id, HeapObject* object, Map* map, int size) {
+      struct PromotionListEntry entry = {
+          .heap_object = object, .map = map, .size = size};
+      large_object_promotion_list_.Push(task_id, entry);
+    }
+
+    bool IsEmpty() {
+      return regular_object_promotion_list_.IsEmpty() &&
+             large_object_promotion_list_.IsEmpty();
+    }
+
+    size_t LocalPushSegmentSize(int task_id) {
+      return regular_object_promotion_list_.LocalPushSegmentSize(task_id) +
+             large_object_promotion_list_.LocalPushSegmentSize(task_id);
+    }
+
+    bool Pop(int task_id, struct PromotionListEntry* entry) {
+      ObjectAndSize regular_object;
+      if (regular_object_promotion_list_.Pop(task_id, &regular_object)) {
+        entry->heap_object = regular_object.first;
+        entry->size = regular_object.second;
+        entry->map = regular_object.first->map();
+        return true;
+      }
+      return large_object_promotion_list_.Pop(task_id, entry);
+    }
+
+    bool IsGlobalPoolEmpty() {
+      return regular_object_promotion_list_.IsGlobalPoolEmpty() &&
+             large_object_promotion_list_.IsGlobalPoolEmpty();
+    }
+
+    bool ShouldEagerlyProcessPromotionList(int task_id) {
+      // Threshold when to prioritize processing of the promotion list. Right
+      // now we only look into the regular object list.
+      const int kProcessPromotionListThreshold =
+          kRegularObjectPromotionListSegmentSize / 2;
+      return LocalPushSegmentSize(task_id) < kProcessPromotionListThreshold;
+    }
+
+   private:
+    RegularObjectPromotionList regular_object_promotion_list_;
+    LargeObjectPromotionList large_object_promotion_list_;
+  };
+
   static const int kCopiedListSegmentSize = 256;
-  static const int kPromotionListSegmentSize = 256;
 
-  using ObjectAndSize = std::pair<HeapObject*, int>;
   using CopiedList = Worklist<ObjectAndSize, kCopiedListSegmentSize>;
-  using PromotionList = Worklist<ObjectAndSize, kPromotionListSegmentSize>;
 
-  Scavenger(Heap* heap, bool is_logging, CopiedList* copied_list,
-            PromotionList* promotion_list, int task_id);
+  Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
+            CopiedList* copied_list, PromotionList* promotion_list,
+            int task_id);
 
   // Entry point for scavenging an old generation page. For scavenging single
   // objects see RootScavengingVisitor and ScavengeVisitor below.
@@ -106,6 +185,9 @@ class Scavenger {
   V8_INLINE SlotCallbackResult EvacuateObject(HeapObjectReference** slot,
                                               Map* map, HeapObject* source);
 
+  V8_INLINE bool HandleLargeObject(Map* map, HeapObject* object,
+                                   int object_size);
+
   // Different cases for object evacuation.
   V8_INLINE SlotCallbackResult EvacuateObjectDefault(Map* map,
                                                      HeapObjectReference** slot,
@@ -121,20 +203,23 @@ class Scavenger {
                                                       ConsString* object,
                                                       int object_size);
 
-  void IterateAndScavengePromotedObject(HeapObject* target, int size);
+  void IterateAndScavengePromotedObject(HeapObject* target, Map* map, int size);
 
   static inline bool ContainsOnlyData(VisitorId visitor_id);
 
+  ScavengerCollector* const collector_;
   Heap* const heap_;
-  PromotionList::View promotion_list_;
+  PromotionList* promotion_list_;
   CopiedList::View copied_list_;
   Heap::PretenuringFeedbackMap local_pretenuring_feedback_;
   size_t copied_size_;
   size_t promoted_size_;
   LocalAllocator allocator_;
+  SurvivingNewLargeObjectsMap surviving_new_large_objects_;
   const bool is_logging_;
   const bool is_incremental_marking_;
   const bool is_compacting_;
+  const int task_id_;
 
   friend class IterateAndScavengePromotedObjectsVisitor;
   friend class RootScavengeVisitor;
