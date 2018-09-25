@@ -41,6 +41,7 @@
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-relative-time-format.h"
 #endif  // V8_INTL_SUPPORT
+#include "src/objects/js-weak-refs.h"
 #include "src/objects/templates.h"
 #include "src/snapshot/natives.h"
 #include "src/snapshot/snapshot.h"
@@ -4619,6 +4620,49 @@ void Genesis::InitializeGlobal_harmony_await_optimization() {
                     async_from_sync_iterator_prototype);
   native_context()->set_async_from_sync_iterator_map(
       *async_from_sync_iterator_map);
+}
+
+void Genesis::InitializeGlobal_harmony_weak_refs() {
+  if (!FLAG_harmony_weak_refs) return;
+
+  Factory* factory = isolate()->factory();
+  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
+  Handle<String> name = factory->WeakFactory_string();
+
+  // Create %WeakFactoryPrototype%
+  // Setup the {prototype} with the given {name} for @@toStringTag.
+  Handle<JSObject> prototype =
+      factory->NewJSObject(isolate()->object_function(), TENURED);
+  JSObject::AddProperty(isolate(), prototype, factory->to_string_tag_symbol(),
+                        name,
+                        static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
+
+  // Allocate the constructor with the given {prototype}.
+  Handle<JSFunction> weak_factory_fun = CreateFunction(
+      isolate(), name, JS_WEAK_FACTORY_TYPE, JSWeakFactory::kSize, 0, prototype,
+      Builtins::kWeakFactoryConstructor);
+
+  // FIXME: wat?
+  // weak_factory_fun->shared()->set_builtin_function_id(
+  //     BuiltinFunctionId::kWeakFactoryConstructor);
+
+  weak_factory_fun->shared()->DontAdaptArguments();
+  weak_factory_fun->shared()->set_length(1);
+
+  // Install the "constructor" property on the {prototype}.
+  JSObject::AddProperty(isolate(), prototype, factory->constructor_string(),
+                        weak_factory_fun, DONT_ENUM);
+
+  JSObject::AddProperty(isolate(), global, name, weak_factory_fun, DONT_ENUM);
+
+  // FIXME: wat?
+  InstallWithIntrinsicDefaultProto(isolate(), weak_factory_fun,
+                                   Context::WEAK_FACTORY_FUNCTION_INDEX);
+
+  // FIXME: installspeciesgetter? needed?
+
+  // SimpleInstallFunction(isolate(), prototype, "makeCell",
+  //                       Builtins::kWeakFactoryMakeCell, 1, false);
 }
 
 #ifdef V8_INTL_SUPPORT

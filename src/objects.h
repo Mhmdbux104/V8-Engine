@@ -583,6 +583,7 @@ enum InstanceType : uint16_t {
   JS_SET_KEY_VALUE_ITERATOR_TYPE,
   JS_SET_VALUE_ITERATOR_TYPE,
   JS_STRING_ITERATOR_TYPE,
+  JS_WEAK_FACTORY_TYPE,
   JS_WEAK_MAP_TYPE,
   JS_WEAK_SET_TYPE,
 
@@ -845,6 +846,7 @@ class ZoneForwardList;
   V(JSTypedArray)                              \
   V(JSValue)                                   \
   V(JSWeakCollection)                          \
+  V(JSWeakFactory)                             \
   V(JSWeakMap)                                 \
   V(JSWeakSet)                                 \
   V(LoadHandler)                               \
@@ -996,6 +998,7 @@ class ZoneForwardList;
   V(JSStringIterator, JS_STRING_ITERATOR_TYPE)                         \
   V(JSTypedArray, JS_TYPED_ARRAY_TYPE)                                 \
   V(JSValue, JS_VALUE_TYPE)                                            \
+  V(JSWeakFactory, JS_WEAK_FACTORY_TYPE)                               \
   V(JSWeakMap, JS_WEAK_MAP_TYPE)                                       \
   V(JSWeakSet, JS_WEAK_SET_TYPE)                                       \
   V(LoadHandler, LOAD_HANDLER_TYPE)                                    \
@@ -2284,6 +2287,7 @@ enum class BuiltinFunctionId : uint8_t {
   kStringIteratorNext,
   kStringToLowerCaseIntl,
   kStringToUpperCaseIntl,
+  kWeakFactoryConstructor,
   kInvalidBuiltinFunctionId = static_cast<uint8_t>(-1),
 };
 

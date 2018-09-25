@@ -247,6 +247,7 @@
   V(value_string, "value")                                         \
   V(valueOf_string, "valueOf")                                     \
   V(values_string, "values")                                       \
+  V(WeakFactory_string, "WeakFactory")                             \
   V(WeakMap_string, "WeakMap")                                     \
   V(WeakSet_string, "WeakSet")                                     \
   V(week_string, "week")                                           \
