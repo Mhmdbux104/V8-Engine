@@ -4659,6 +4659,7 @@ void Map::DeprecateTransitionTree(Isolate* isolate) {
   dependent_code()->DeoptimizeDependentCodeGroup(
       isolate, DependentCode::kTransitionGroup);
   NotifyLeafMapLayoutChange(isolate);
+  transitions.ClearTransitions();
 }
 
 
@@ -4876,6 +4877,24 @@ MaybeHandle<Map> Map::TryUpdate(Isolate* isolate, Handle<Map> old_map) {
   DisallowDeoptimization no_deoptimization(isolate);
 
   if (!old_map->is_deprecated()) return old_map;
+
+  Handle<Map> target = old_map;
+  do {
+    target = TransitionsAccessor(isolate, target).GetMigrationTarget();
+  } while (!target.is_null() && target->is_deprecated());
+  if (!target.is_null()) {
+    Handle<Map> map;
+    SLOW_DCHECK(TryUpdateSlow(isolate, old_map).ToHandle(&map) &&
+                *map == *target);
+    return target;
+  }
+
+  return TryUpdateSlow(isolate, old_map);
+}
+
+MaybeHandle<Map> Map::TryUpdateSlow(Isolate* isolate, Handle<Map> old_map) {
+  DisallowHeapAllocation no_allocation;
+  DisallowDeoptimization no_deoptimization(isolate);
 
   // Check the state of the root map.
   Map* root_map = old_map->FindRootMap(isolate);
