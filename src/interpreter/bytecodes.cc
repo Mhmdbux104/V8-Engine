@@ -183,6 +183,16 @@ bool Bytecodes::IsDebugBreak(Bytecode bytecode) {
 }
 
 // static
+bool Bytecodes::IsOneShotBytecode(Bytecode bytecode) {
+  if (bytecode == Bytecode::kCallNoFeedback ||
+      bytecode == Bytecode::kLdaNamedPropertyNoFeedback ||
+      bytecode == Bytecode::kStaNamedPropertyNoFeedback) {
+    return true;
+  }
+  return false;
+}
+
+// static
 bool Bytecodes::IsRegisterOperandType(OperandType operand_type) {
   switch (operand_type) {
 #define CASE(Name, _)        \
