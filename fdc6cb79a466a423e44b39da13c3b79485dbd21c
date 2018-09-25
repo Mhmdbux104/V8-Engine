@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4a98f1a_f5121106",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4529,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-25T12:36:34Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be V8_FALLTHROUGH?",
+      "range": {
+        "startLine": 4529,
+        "startChar": 8,
+        "endLine": 4529,
+        "endChar": 21
+      },
+      "revId": "fdc6cb79a466a423e44b39da13c3b79485dbd21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "105f672f_bd273c36",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4570,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-25T12:36:34Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 4570,
+        "startChar": 8,
+        "endLine": 4570,
+        "endChar": 21
+      },
+      "revId": "fdc6cb79a466a423e44b39da13c3b79485dbd21c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
