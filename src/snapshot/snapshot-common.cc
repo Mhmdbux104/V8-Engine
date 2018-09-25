@@ -44,6 +44,7 @@ bool Snapshot::Initialize(Isolate* isolate) {
 
   const v8::StartupData* blob = isolate->snapshot_blob();
   CheckVersion(blob);
+  CHECK(VerifyChecksum(blob));
   Vector<const byte> startup_data = ExtractStartupData(blob);
   SnapshotData startup_snapshot_data(startup_data);
   Vector<const byte> builtin_data = ExtractBuiltinData(blob);
@@ -259,6 +260,13 @@ v8::StartupData Snapshot::CreateSnapshotBlob(
     }
     payload_offset += payload_length;
   }
+
+  // Checksum
+  Checksum checksum(
+      Vector<const byte>(reinterpret_cast<byte*>(data + kChecksumStart),
+                         total_length - kChecksumStart));
+  SetHeaderValue(data, kChecksum1Offset, checksum.a());
+  SetHeaderValue(data, kChecksum2Offset, checksum.b());
 
   v8::StartupData result = {data, static_cast<int>(total_length)};
   DCHECK_EQ(total_length, payload_offset);
@@ -479,6 +487,21 @@ uint32_t Snapshot::ExtractNumContexts(const v8::StartupData* data) {
   CHECK_LT(kNumberOfContextsOffset, data->raw_size);
   uint32_t num_contexts = GetHeaderValue(data, kNumberOfContextsOffset);
   return num_contexts;
+}
+
+bool Snapshot::VerifyChecksum(const v8::StartupData* data) {
+  base::ElapsedTimer timer;
+  if (FLAG_profile_deserialization) timer.Start();
+  uint32_t expected_a = GetHeaderValue(data, kChecksum1Offset);
+  uint32_t expected_b = GetHeaderValue(data, kChecksum2Offset);
+  Checksum checksum(Vector<const byte>(
+      reinterpret_cast<const byte*>(data->data + kChecksumStart),
+      data->raw_size - kChecksumStart));
+  if (FLAG_profile_deserialization) {
+    double ms = timer.Elapsed().InMillisecondsF();
+    PrintF("[Verifying snapshot checksum took %0.3f ms]\n", ms);
+  }
+  return checksum.a() == expected_a && checksum.b() == expected_b;
 }
 
 void EmbeddedData::PrintStatistics() const {
