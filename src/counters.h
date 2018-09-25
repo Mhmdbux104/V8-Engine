@@ -1434,6 +1434,8 @@ class RuntimeCallTimerScope {
   SC(soft_deopts_requested, V8.SoftDeoptsRequested)                            \
   SC(soft_deopts_inserted, V8.SoftDeoptsInserted)                              \
   SC(soft_deopts_executed, V8.SoftDeoptsExecuted)                              \
+  SC(compiled_closure_with_one_shot_bytecode,                                  \
+     V8.CompiledClosureWithOneShotBytecode)                                    \
   /* Number of write barriers in generated code. */                            \
   SC(write_barriers_dynamic, V8.WriteBarriersDynamic)                          \
   SC(write_barriers_static, V8.WriteBarriersStatic)                            \

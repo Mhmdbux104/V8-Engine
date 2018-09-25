@@ -874,6 +874,15 @@ void BytecodeGraphBuilder::VisitSingleBytecode(
   }
 }
 
+bool IsOneShotBytecode(interpreter::Bytecode bytecode) {
+  if (bytecode == interpreter::Bytecode::kCallNoFeedback ||
+      bytecode == interpreter::Bytecode::kLdaNamedPropertyNoFeedback ||
+      bytecode == interpreter::Bytecode::kStaNamedPropertyNoFeedback) {
+    return true;
+  }
+  return false;
+}
+
 void BytecodeGraphBuilder::VisitBytecodes() {
   BytecodeAnalysis bytecode_analysis(bytecode_array(), local_zone(),
                                      analyze_environment_liveness());
@@ -903,9 +912,20 @@ void BytecodeGraphBuilder::VisitBytecodes() {
     AdvanceToOsrEntryAndPeelLoops(&iterator, &source_position_iterator);
   }
 
+  bool has_one_shot_bytecode = false;
   for (; !iterator.done(); iterator.Advance()) {
+    if (IsOneShotBytecode(iterator.current_bytecode()))
+      has_one_shot_bytecode = true;
     VisitSingleBytecode(&source_position_iterator);
   }
+
+  if (has_one_shot_bytecode) {
+    isolate()
+        ->counters()
+        ->compiled_closure_with_one_shot_bytecode()
+        ->Increment();
+  }
+
   set_bytecode_analysis(nullptr);
   set_bytecode_iterator(nullptr);
   DCHECK(exception_handlers_.empty());
