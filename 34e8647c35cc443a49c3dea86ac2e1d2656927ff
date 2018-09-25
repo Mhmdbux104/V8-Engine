@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad204c1b_7520d4b0",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-09-25T08:28:28Z",
+      "side": 1,
+      "message": "You could call checksum.Check(expected_a, expected_b); here right?",
+      "range": {
+        "startLine": 504,
+        "startChar": 9,
+        "endLine": 504,
+        "endChar": 65
+      },
+      "revId": "34e8647c35cc443a49c3dea86ac2e1d2656927ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9e134e_2642c79c",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-09-25T08:28:28Z",
+      "side": 1,
+      "message": "Can you name these kChecksumPartA/PartB or something similar? The checksum class calls the two values a and b, and here they are 1 and 2 - it\u0027s not clear if they are two different checksums or something until you look at the checksum algorithm and realize it produces two values. Also update the comment above explaining the layout ^^.",
+      "range": {
+        "startLine": 240,
+        "startChar": 24,
+        "endLine": 240,
+        "endChar": 40
+      },
+      "revId": "34e8647c35cc443a49c3dea86ac2e1d2656927ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c30ce4b_d20d1710",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-09-25T08:28:28Z",
+      "side": 1,
+      "message": "This name is kind of confusing because it makes it sound like this is where the checksum lives, not where we should start checksumming from.\n\nWhat about \u0027kChecksummableContentOffset\u0027... also kind of terrible.",
+      "range": {
+        "startLine": 249,
+        "startChar": 24,
+        "endLine": 249,
+        "endChar": 38
+      },
+      "revId": "34e8647c35cc443a49c3dea86ac2e1d2656927ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
