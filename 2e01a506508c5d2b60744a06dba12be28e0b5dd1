@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "7039ebce_e2285291",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4881,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-25T12:51:45Z",
+      "side": 1,
+      "message": "Yes, but till that moment the old_map will keep the whole chain of potentially unused deprecated maps alive.\nOk, let\u0027s keep it as is for now and change the encoding to weak reference in a follow-up CL once we see memory regressions.",
+      "parentUuid": "bef1d380_180ca0b8",
+      "revId": "2e01a506508c5d2b60744a06dba12be28e0b5dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "698062c5_dcc7d144",
         "filename": "src/transitions.cc",
         "patchSetId": 4

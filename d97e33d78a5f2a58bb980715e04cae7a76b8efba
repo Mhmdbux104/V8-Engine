@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f60ae1a_d312bae1",
+        "filename": "src/map-updater.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-25T12:51:45Z",
+      "side": 1,
+      "message": "We can cache the migration target only if the reconfiguration did not change property kind (the property could be an accessor before) and attributes. Otherwise we may cache completely incompatible migration target here.\nBasically, if we decide to cache anything anywhere then this must be true\n  SLOW_DCHECK(TryUpdateSlow(isolate, old_map_).ToHandle(\u0026map) \u0026\u0026\n              *map \u003d\u003d *result_map_);\n\nPlease write regression tests for the mentioned cases. I think test-field-type-tracking.cc is the right place for such tests.\n\n\nI\u0027m actually surprised why it is so important to remember the migration target here. I think the caching should happen next time we try to update the deprecated map.\nAre there any deopts involved?",
+      "revId": "d97e33d78a5f2a58bb980715e04cae7a76b8efba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c8b68b5_ed0fe767",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4873,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-25T12:51:45Z",
+      "side": 1,
+      "message": "Please add\n// TODO(ishell): Move TryUpdate() and friends to MapUpdater",
+      "revId": "d97e33d78a5f2a58bb980715e04cae7a76b8efba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3536f4f4_223d1e0a",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4881,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-25T12:51:45Z",
+      "side": 1,
+      "message": "We are inside no_allocation scope, please use raw pointers and TransitionAccessor(..., \u0026no_allocation) constructor.",
+      "revId": "d97e33d78a5f2a58bb980715e04cae7a76b8efba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d06b6e5_99ef69d9",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4883,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-25T12:51:45Z",
+      "side": 1,
+      "message": "Please move the whole loop to separate function so that we can also use it in Map::Update().",
+      "revId": "d97e33d78a5f2a58bb980715e04cae7a76b8efba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b6c839e_a50590bc",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4892,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-25T12:51:45Z",
+      "side": 1,
+      "message": "I think we should also update the cache in old_map here if we managed to update the map. Probably this is the missing piece that enforced you to update the cache in MapUpdater::ReconfigureToDataField().",
+      "revId": "d97e33d78a5f2a58bb980715e04cae7a76b8efba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5fc117a_98f28a65",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4895,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-25T12:51:45Z",
+      "side": 1,
+      "message": "I think the code can be simplified if you make it return Map*. And since the please also make the |old_map| argument Map* since this function does not allocate.",
+      "range": {
+        "startLine": 4895,
+        "startChar": 0,
+        "endLine": 4895,
+        "endChar": 16
+      },
+      "revId": "d97e33d78a5f2a58bb980715e04cae7a76b8efba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535eff22_c01962b0",
+        "filename": "src/transitions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-25T12:51:45Z",
+      "side": 1,
+      "message": "Map*",
+      "range": {
+        "startLine": 450,
+        "startChar": 45,
+        "endLine": 450,
+        "endChar": 57
+      },
+      "revId": "d97e33d78a5f2a58bb980715e04cae7a76b8efba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79358b04_679a80f9",
+        "filename": "src/transitions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-25T12:51:45Z",
+      "side": 1,
+      "message": "Please Map* to avoid creation of unnecessary handles.",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 11
+      },
+      "revId": "d97e33d78a5f2a58bb980715e04cae7a76b8efba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c496ce22_a0c1d786",
+        "filename": "src/transitions.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-25T12:51:45Z",
+      "side": 1,
+      "message": "Smi::kZero to make it explicit.",
+      "range": {
+        "startLine": 464,
+        "startChar": 45,
+        "endLine": 464,
+        "endChar": 52
+      },
+      "revId": "d97e33d78a5f2a58bb980715e04cae7a76b8efba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
