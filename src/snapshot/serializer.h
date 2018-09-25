@@ -172,6 +172,9 @@ class Serializer : public SerializerDeserializer {
                          Object** end) override;
   void SerializeRootObject(Object* object);
 
+  bool SerializeReadOnlyObject(HeapObject* obj, HowToCode how_to_code,
+                               WhereToPoint where_to_point, int skip);
+
   void PutRoot(int index, HeapObject* object, HowToCode how, WhereToPoint where,
                int skip);
   void PutSmi(Smi* smi);
