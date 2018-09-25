@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e212bd43_87d1dcc6",
+        "filename": "src/map-updater.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-09-25T08:36:13Z",
+      "side": 1,
+      "message": "For Speedometer2 Elm-TodoMVC case, the critical map updating happens in MapUpdater::ReconfigureToDataField(). I think we should also create the shortcut there so as to achieve performance improvement for Elm-TodoMVC. What do you think?",
+      "parentUuid": "8841bdc0_414eba46",
+      "range": {
+        "startLine": 709,
+        "startChar": 35,
+        "endLine": 709,
+        "endChar": 73
+      },
+      "revId": "2e01a506508c5d2b60744a06dba12be28e0b5dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0115cd5a_dfb53dc5",
         "filename": "src/objects.cc",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "2e01a506508c5d2b60744a06dba12be28e0b5dd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cef8855_d989b266",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4661,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-09-25T08:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0115cd5a_dfb53dc5",
+      "revId": "2e01a506508c5d2b60744a06dba12be28e0b5dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "bef1d380_180ca0b8",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4881,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-09-25T08:36:13Z",
+      "side": 1,
+      "message": "I think these deprecated maps in the migration-target list will eventually get reclaimed by GC one by one once all instances with old_map are updated (i.e. no reference to the old_map). I am not expert on GC, please correct me if I am wrong.",
+      "parentUuid": "95b64547_0617a75d",
+      "revId": "2e01a506508c5d2b60744a06dba12be28e0b5dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "698062c5_dcc7d144",
         "filename": "src/transitions.cc",
         "patchSetId": 4
@@ -73,6 +133,24 @@
       "revId": "2e01a506508c5d2b60744a06dba12be28e0b5dd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a968479_2c649e14",
+        "filename": "src/transitions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-09-25T08:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "698062c5_dcc7d144",
+      "revId": "2e01a506508c5d2b60744a06dba12be28e0b5dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
