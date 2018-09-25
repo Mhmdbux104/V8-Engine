@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cde7443_ca5a6724",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-25T11:06:56Z",
+      "side": 1,
+      "message": "nit/suggestion: Lets move this up a couple of lines to keep the static functions at the bottom.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 39
+      },
+      "revId": "c07c278dc116212abb50e71bc67b49025a22157a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
