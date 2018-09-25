@@ -2971,6 +2971,13 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     }
   }
 
+//  Turn off runtime Spectre mitigations by default on platforms that ship
+//  with site isolation.
+#if V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_X64
+  i::FLAG_untrusted_code_mitigations = false;
+  i::FLAG_branch_load_poisoning = false;
+#endif
+
   v8::V8::SetFlagsFromCommandLine(&argc, argv, true);
   options.mock_arraybuffer_allocator = i::FLAG_mock_arraybuffer_allocator;
   options.mock_arraybuffer_allocator_limit =
