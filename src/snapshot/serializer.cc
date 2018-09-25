@@ -103,6 +103,46 @@ void Serializer<AllocatorT>::SerializeDeferredObjects() {
 }
 
 template <class AllocatorT>
+bool Serializer<AllocatorT>::SerializeReadOnlyObject(
+    HeapObject* obj, HowToCode how_to_code, WhereToPoint where_to_point,
+    int skip) {
+  PagedSpace* read_only_space = isolate()->heap()->read_only_space();
+  if (!read_only_space->Contains(obj)) return false;
+
+  // For objects in RO_SPACE, never serialize the object, but instead create a
+  // back reference that encodes the page number as the chunk_index and the
+  // offset within the page as the chunk_offset.
+  Address address = obj->address();
+  Page* page = Page::FromAddress(address);
+  uint32_t chunk_index = 0;
+  for (Page* p : *read_only_space) {
+    if (p == page) break;
+    ++chunk_index;
+  }
+  uint32_t chunk_offset = static_cast<uint32_t>(page->Offset(address));
+  SerializerReference reference =
+      SerializerReference::BackReference(RO_SPACE, chunk_index, chunk_offset);
+
+  if (FLAG_trace_serializer) {
+    PrintF(" Encoding back reference to read-only object: ");
+    obj->ShortPrint();
+    PrintF("\n");
+  }
+
+  PutAlignmentPrefix(obj);
+  AllocationSpace space = reference.space();
+  if (skip == 0) {
+    sink_.Put(kBackref + how_to_code + where_to_point + space, "BackRef");
+  } else {
+    sink_.Put(kBackrefWithSkip + how_to_code + where_to_point + space,
+              "BackRefWithSkip");
+    sink_.PutInt(skip, "BackRefSkipDistance");
+  }
+  PutBackReference(obj, reference);
+  return true;
+}
+
+template <class AllocatorT>
 bool Serializer<AllocatorT>::MustBeDeferred(HeapObject* object) {
   return false;
 }
@@ -397,7 +437,9 @@ void Serializer<AllocatorT>::ObjectSerializer::SerializePrologue(
 #endif  // OBJECT_PRINT
 
   // Mark this object as already serialized.
-  serializer_->reference_map()->Add(object_, back_reference);
+  if (space != RO_SPACE) {
+    serializer_->reference_map()->Add(object_, back_reference);
+  }
 
   // Serialize the map (first word of the object).
   serializer_->SerializeObject(map, kPlain, kStartOfObject, 0);

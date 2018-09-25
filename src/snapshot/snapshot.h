@@ -186,6 +186,7 @@ class Snapshot : public AllStatic {
   // ---------------- Serialization ----------------
 
   static v8::StartupData CreateSnapshotBlob(
+      const SnapshotData* read_only_snapshot,
       const SnapshotData* startup_snapshot,
       const BuiltinSnapshotData* builtin_snapshot,
       const std::vector<SnapshotData*>& context_snapshots,
@@ -201,6 +202,7 @@ class Snapshot : public AllStatic {
                                        uint32_t index);
   static bool ExtractRehashability(const v8::StartupData* data);
   static Vector<const byte> ExtractStartupData(const v8::StartupData* data);
+  static Vector<const byte> ExtractReadOnlyData(const v8::StartupData* data);
   static Vector<const byte> ExtractBuiltinData(const v8::StartupData* data);
   static Vector<const byte> ExtractContextData(const v8::StartupData* data,
                                                uint32_t index);
@@ -220,12 +222,14 @@ class Snapshot : public AllStatic {
   // [1] rehashability
   // [2] (128 bytes) version string
   // [3] offset to builtins
-  // [4] offset to context 0
-  // [5] offset to context 1
+  // [4] offset to readonly
+  // [5] offset to context 0
+  // [6] offset to context 1
   // ...
   // ... offset to context N - 1
   // ... startup snapshot data
   // ... builtin snapshot data
+  // ... read-only snapshot data
   // ... context 0 snapshot data
   // ... context 1 snapshot data
 
@@ -238,8 +242,10 @@ class Snapshot : public AllStatic {
   static const uint32_t kVersionStringLength = 64;
   static const uint32_t kBuiltinOffsetOffset =
       kVersionStringOffset + kVersionStringLength;
-  static const uint32_t kFirstContextOffsetOffset =
+  static const uint32_t kReadOnlyOffsetOffset =
       kBuiltinOffsetOffset + kUInt32Size;
+  static const uint32_t kFirstContextOffsetOffset =
+      kReadOnlyOffsetOffset + kUInt32Size;
 
   static uint32_t StartupSnapshotOffset(int num_contexts) {
     return kFirstContextOffsetOffset + num_contexts * kInt32Size;
