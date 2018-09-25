@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "547078ab_3446937e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4529,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-25T12:41:17Z",
+      "side": 1,
+      "message": "nit: V8_FALLTHROUGH",
+      "range": {
+        "startLine": 4529,
+        "startChar": 8,
+        "endLine": 4529,
+        "endChar": 21
+      },
+      "revId": "bd8445b01a2d5bf384716c1ae7998560ea6204c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a151a7a_90ee3fca",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4530,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-25T12:41:17Z",
+      "side": 1,
+      "message": "I think we are missing the \"BuildModifyThreadInWasmFlag(false)\" call in this case if I am not mistaken. Would it make sense to hoist this out of the switch, because I think it should happen in all of the cases. WDYT?",
+      "range": {
+        "startLine": 4530,
+        "startChar": 6,
+        "endLine": 4530,
+        "endChar": 58
+      },
+      "revId": "bd8445b01a2d5bf384716c1ae7998560ea6204c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "217612aa_c7748d29",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4570,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-25T12:41:17Z",
+      "side": 1,
+      "message": "nit: V8_FALLTHROUGH",
+      "range": {
+        "startLine": 4570,
+        "startChar": 8,
+        "endLine": 4570,
+        "endChar": 21
+      },
+      "revId": "bd8445b01a2d5bf384716c1ae7998560ea6204c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3739a4_d2c6727b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-25T12:41:17Z",
+      "side": 1,
+      "message": "nit: Lets just use \"Handle\u003cJSReceiver\u003e::cast(value)\" here, no need to create a new handle location.",
+      "range": {
+        "startLine": 1497,
+        "startChar": 8,
+        "endLine": 1497,
+        "endChar": 74
+      },
+      "revId": "bd8445b01a2d5bf384716c1ae7998560ea6204c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c66b5dd8_293af0b7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-25T12:41:17Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 1509,
+        "startChar": 16,
+        "endLine": 1509,
+        "endChar": 50
+      },
+      "revId": "bd8445b01a2d5bf384716c1ae7998560ea6204c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
