@@ -7,6 +7,7 @@
 
 #include <unordered_set>
 #include <vector>
+
 #include "v8.h"  // NOLINT(build/include)
 
 /**
@@ -102,6 +103,7 @@ struct TickSample {
                              void** frames, size_t frames_limit,
                              v8::SampleInfo* sample_info,
                              bool use_simulator_reg_state = true);
+
   StateTag state;  // The state of the VM.
   void* pc;        // Instruction pointer.
   union {

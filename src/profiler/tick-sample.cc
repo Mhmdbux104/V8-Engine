@@ -7,6 +7,7 @@
 #include "include/v8-profiler.h"
 #include "src/counters.h"
 #include "src/frames-inl.h"
+#include "src/instruction-stream.h"
 #include "src/msan.h"
 #include "src/simulator.h"
 #include "src/vm-state-inl.h"
