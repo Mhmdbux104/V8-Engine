@@ -2708,6 +2708,11 @@ bool Parser::SkipFunction(
     // Propagate stack overflow.
     set_stack_overflow();
     *ok = false;
+  } else if (pending_error_handler()->IsErrorUnknown()) {
+    bookmark.Apply();
+    function_scope->ResetAfterPreparsing(ast_value_factory(), true);
+    pending_error_handler()->ResetErrorUnknown();
+    return false;
   } else if (pending_error_handler()->has_pending_error()) {
     *ok = false;
   } else {
