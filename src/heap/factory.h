@@ -48,6 +48,7 @@ class JSPromise;
 class JSProxy;
 class JSSet;
 class JSSetIterator;
+class JSWeakFactory;
 class JSWeakMap;
 class LoadHandler;
 class ModuleInfo;
