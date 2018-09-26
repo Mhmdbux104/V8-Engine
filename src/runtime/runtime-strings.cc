@@ -295,7 +295,8 @@ RUNTIME_FUNCTION(Runtime_StringBuilderConcat) {
   }
 
   int length;
-  bool one_byte = special->HasOnlyOneByteChars();
+  // bool one_byte = special->HasOnlyOneByteChars();
+  bool one_byte = false;
 
   {
     DisallowHeapAllocation no_gc;

@@ -5187,8 +5187,9 @@ int String::Length() const {
 
 
 bool String::IsOneByte() const {
-  i::Handle<i::String> str = Utils::OpenHandle(this);
-  return str->HasOnlyOneByteChars();
+  // i::Handle<i::String> str = Utils::OpenHandle(this);
+  // return str->HasOnlyOneByteChars();
+  return false;
 }
 
 
@@ -5303,7 +5304,7 @@ class ContainsOnlyOneByteHelper {
 
 bool String::ContainsOnlyOneByte() const {
   i::Handle<i::String> str = Utils::OpenHandle(this);
-  if (str->HasOnlyOneByteChars()) return true;
+  // if (str->HasOnlyOneByteChars()) return true;
   ContainsOnlyOneByteHelper helper;
   return helper.Check(*str);
 }

@@ -1082,16 +1082,16 @@ MaybeHandle<String> Factory::NewConsString(Handle<String> left,
   bool right_is_one_byte = right->IsOneByteRepresentation();
   bool is_one_byte = left_is_one_byte && right_is_one_byte;
   bool is_one_byte_data_in_two_byte_string = false;
-  if (!is_one_byte) {
-    // At least one of the strings uses two-byte representation so we
-    // can't use the fast case code for uncached one-byte strings below, but
-    // we can try to save memory if all chars actually fit in one-byte.
-    is_one_byte_data_in_two_byte_string =
-        left->HasOnlyOneByteChars() && right->HasOnlyOneByteChars();
-    if (is_one_byte_data_in_two_byte_string) {
-      isolate()->counters()->string_add_runtime_ext_to_one_byte()->Increment();
-    }
-  }
+  // if (!is_one_byte) {
+  //   // At least one of the strings uses two-byte representation so we
+  //   // can't use the fast case code for uncached one-byte strings below, but
+  //   // we can try to save memory if all chars actually fit in one-byte.
+  //   is_one_byte_data_in_two_byte_string =
+  //       left->HasOnlyOneByteChars() && right->HasOnlyOneByteChars();
+  //   if (is_one_byte_data_in_two_byte_string) {
+  //     isolate()->counters()->string_add_runtime_ext_to_one_byte()->Increment();
+  //   }
+  // }
 
   // If the resulting string is small make a flat string.
   if (length < ConsString::kMinLength) {

@@ -12277,17 +12277,17 @@ void IteratingStringHasher::VisitConsString(ConsString* cons_string) {
   // Slow case.
   const int max_length = String::kMaxHashCalcLength;
   int length = std::min(cons_string->length(), max_length);
-  if (cons_string->HasOnlyOneByteChars()) {
-    uint8_t* buffer = new uint8_t[length];
-    String::WriteToFlat(cons_string, buffer, 0, length);
-    AddCharacters(buffer, length);
-    delete[] buffer;
-  } else {
-    uint16_t* buffer = new uint16_t[length];
-    String::WriteToFlat(cons_string, buffer, 0, length);
-    AddCharacters(buffer, length);
-    delete[] buffer;
-  }
+  // if (cons_string->HasOnlyOneByteChars()) {
+  //   uint8_t* buffer = new uint8_t[length];
+  //   String::WriteToFlat(cons_string, buffer, 0, length);
+  //   AddCharacters(buffer, length);
+  //   delete[] buffer;
+  // } else {
+  uint16_t* buffer = new uint16_t[length];
+  String::WriteToFlat(cons_string, buffer, 0, length);
+  AddCharacters(buffer, length);
+  delete[] buffer;
+  // }
 }
 
 
@@ -17110,7 +17110,8 @@ class StringTableNoAllocateKey : public StringTableKey {
   StringTableNoAllocateKey(String* string, uint64_t seed)
       : StringTableKey(0), string_(string) {
     StringShape shape(string);
-    one_byte_ = shape.HasOnlyOneByteChars();
+    // one_byte_ = shape.HasOnlyOneByteChars();
+    one_byte_ = false;
     DCHECK(!shape.IsInternalized());
     DCHECK(!shape.IsThin());
     int length = string->length();

@@ -203,7 +203,7 @@ MaybeHandle<String> LocaleConvertCase(Handle<String> s, Isolate* isolate,
 // Called from TF builtins.
 V8_WARN_UNUSED_RESULT String* ConvertOneByteToLower(String* src, String* dst) {
   DCHECK_EQ(src->length(), dst->length());
-  DCHECK(src->HasOnlyOneByteChars());
+  // DCHECK(src->HasOnlyOneByteChars());
   DCHECK(src->IsFlat());
   DCHECK(dst->IsSeqOneByteString());
 
@@ -247,10 +247,10 @@ V8_WARN_UNUSED_RESULT String* ConvertOneByteToLower(String* src, String* dst) {
 }
 
 MaybeHandle<String> ConvertToLower(Handle<String> s, Isolate* isolate) {
-  if (!s->HasOnlyOneByteChars()) {
-    // Use a slower implementation for strings with characters beyond U+00FF.
-    return LocaleConvertCase(s, isolate, false, "");
-  }
+  // if (!s->HasOnlyOneByteChars()) {
+  //   // Use a slower implementation for strings with characters beyond U+00FF.
+  //   return LocaleConvertCase(s, isolate, false, "");
+  // }
 
   int length = s->length();
 
@@ -278,65 +278,68 @@ MaybeHandle<String> ConvertToLower(Handle<String> s, Isolate* isolate) {
 }
 
 MaybeHandle<String> ConvertToUpper(Handle<String> s, Isolate* isolate) {
-  int32_t length = s->length();
-  if (s->HasOnlyOneByteChars() && length > 0) {
-    Handle<SeqOneByteString> result =
-        isolate->factory()->NewRawOneByteString(length).ToHandleChecked();
+  // int32_t length = s->length();
+  // if (s->HasOnlyOneByteChars() && length > 0) {
+  //   Handle<SeqOneByteString> result =
+  //       isolate->factory()->NewRawOneByteString(length).ToHandleChecked();
 
-    DCHECK(s->IsFlat());
-    int sharp_s_count;
-    bool is_result_single_byte;
-    {
-      DisallowHeapAllocation no_gc;
-      String::FlatContent flat = s->GetFlatContent();
-      uint8_t* dest = result->GetChars();
-      if (flat.IsOneByte()) {
-        Vector<const uint8_t> src = flat.ToOneByteVector();
-        bool has_changed_character = false;
-        int index_to_first_unprocessed =
-            FastAsciiConvert<false>(reinterpret_cast<char*>(result->GetChars()),
-                                    reinterpret_cast<const char*>(src.start()),
-                                    length, &has_changed_character);
-        if (index_to_first_unprocessed == length) {
-          return has_changed_character ? result : s;
-        }
-        // If not ASCII, we keep the result up to index_to_first_unprocessed and
-        // process the rest.
-        is_result_single_byte =
-            ToUpperOneByte(src.SubVector(index_to_first_unprocessed, length),
-                           dest + index_to_first_unprocessed, &sharp_s_count);
-      } else {
-        DCHECK(flat.IsTwoByte());
-        Vector<const uint16_t> src = flat.ToUC16Vector();
-        if (ToUpperFastASCII(src, result)) return result;
-        is_result_single_byte = ToUpperOneByte(src, dest, &sharp_s_count);
-      }
-    }
+  //   DCHECK(s->IsFlat());
+  //   int sharp_s_count;
+  //   bool is_result_single_byte;
+  //   {
+  //     DisallowHeapAllocation no_gc;
+  //     String::FlatContent flat = s->GetFlatContent();
+  //     uint8_t* dest = result->GetChars();
+  //     if (flat.IsOneByte()) {
+  //       Vector<const uint8_t> src = flat.ToOneByteVector();
+  //       bool has_changed_character = false;
+  //       int index_to_first_unprocessed =
+  //           FastAsciiConvert<false>(reinterpret_cast<char*>(result->GetChars()),
+  //                                   reinterpret_cast<const
+  //                                   char*>(src.start()), length,
+  //                                   &has_changed_character);
+  //       if (index_to_first_unprocessed == length) {
+  //         return has_changed_character ? result : s;
+  //       }
+  //       // If not ASCII, we keep the result up to index_to_first_unprocessed
+  //       and
+  //       // process the rest.
+  //       is_result_single_byte =
+  //           ToUpperOneByte(src.SubVector(index_to_first_unprocessed, length),
+  //                          dest + index_to_first_unprocessed,
+  //                          &sharp_s_count);
+  //     } else {
+  //       DCHECK(flat.IsTwoByte());
+  //       Vector<const uint16_t> src = flat.ToUC16Vector();
+  //       if (ToUpperFastASCII(src, result)) return result;
+  //       is_result_single_byte = ToUpperOneByte(src, dest, &sharp_s_count);
+  //     }
+  //   }
 
-    // Go to the full Unicode path if there are characters whose uppercase
-    // is beyond the Latin-1 range (cannot be represented in OneByteString).
-    if (V8_UNLIKELY(!is_result_single_byte)) {
-      return LocaleConvertCase(s, isolate, true, "");
-    }
+  //   // Go to the full Unicode path if there are characters whose uppercase
+  //   // is beyond the Latin-1 range (cannot be represented in OneByteString).
+  //   if (V8_UNLIKELY(!is_result_single_byte)) {
+  //     return LocaleConvertCase(s, isolate, true, "");
+  //   }
 
-    if (sharp_s_count == 0) return result;
+  //   if (sharp_s_count == 0) return result;
 
-    // We have sharp_s_count sharp-s characters, but the result is still
-    // in the Latin-1 range.
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, result,
-        isolate->factory()->NewRawOneByteString(length + sharp_s_count),
-        String);
-    DisallowHeapAllocation no_gc;
-    String::FlatContent flat = s->GetFlatContent();
-    if (flat.IsOneByte()) {
-      ToUpperWithSharpS(flat.ToOneByteVector(), result);
-    } else {
-      ToUpperWithSharpS(flat.ToUC16Vector(), result);
-    }
+  //   // We have sharp_s_count sharp-s characters, but the result is still
+  //   // in the Latin-1 range.
+  //   ASSIGN_RETURN_ON_EXCEPTION(
+  //       isolate, result,
+  //       isolate->factory()->NewRawOneByteString(length + sharp_s_count),
+  //       String);
+  //   DisallowHeapAllocation no_gc;
+  //   String::FlatContent flat = s->GetFlatContent();
+  //   if (flat.IsOneByte()) {
+  //     ToUpperWithSharpS(flat.ToOneByteVector(), result);
+  //   } else {
+  //     ToUpperWithSharpS(flat.ToUC16Vector(), result);
+  //   }
 
-    return result;
-  }
+  //   return result;
+  // }
 
   return LocaleConvertCase(s, isolate, true, "");
 }
