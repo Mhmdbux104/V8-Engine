@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6e08360_9e2805ab",
+        "filename": "src/execution.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-09-26T17:47:05Z",
+      "side": 1,
+      "message": "I don\u0027t think it should be too hard to do this, if you\u0027d like to do it in a followup CL.\n\nI think you can make this work by adding a parameter to the RunMicrotasks interface descriptor, and add extra special casings to JSEntryStub so that if the special target is RunMicrotasks, assert that parameter count is 1 (in a debug build) and write that parameter to the register defined by the interface descriptor, before calling the stub.\n\nDon\u0027t do that in this patch set as it would require changes to a number of arch-specific JSEntryStub implementations.",
+      "revId": "7ecf03ffa1a5e57f3d4ea3782a64d77fcae973b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
