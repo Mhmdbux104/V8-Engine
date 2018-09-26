@@ -65,6 +65,7 @@ void PartialSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
     return;
   }
 
+  if (SerializeReadOnlyObject(obj, how_to_code, where_to_point, skip)) return;
   if (SerializeBackReference(obj, how_to_code, where_to_point, skip)) return;
 
   if (ShouldBeInThePartialSnapshotCache(obj)) {
