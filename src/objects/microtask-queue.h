@@ -34,8 +34,9 @@ class V8_EXPORT_PRIVATE MicrotaskQueue : public Struct {
                                Handle<MicrotaskQueue> microtask_queue,
                                Handle<Microtask> microtask);
 
-  // Runs all enqueued microtasks.
-  static void RunMicrotasks(Handle<MicrotaskQueue> microtask_queue);
+  // Runs all enqueued microtasks, returns -1 if the execution is terminating.
+  static int RunMicrotasks(Isolate* isolate,
+                           Handle<MicrotaskQueue> microtask_queue);
 
   static constexpr int kMinimumQueueCapacity = 8;
 
