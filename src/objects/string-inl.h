@@ -66,10 +66,10 @@ bool StringShape::IsInternalized() {
          (kStringTag | kInternalizedTag);
 }
 
-bool StringShape::HasOnlyOneByteChars() {
-  return (type_ & kStringEncodingMask) == kOneByteStringTag ||
-         (type_ & kOneByteDataHintMask) == kOneByteDataHintTag;
-}
+// bool StringShape::HasOnlyOneByteChars() {
+//   return (type_ & kStringEncodingMask) == kOneByteStringTag ||
+//          (type_ & kOneByteDataHintMask) == kOneByteDataHintTag;
+// }
 
 bool StringShape::IsCons() {
   return (type_ & kStringRepresentationMask) == kConsStringTag;
@@ -178,11 +178,11 @@ bool String::IsTwoByteRepresentationUnderneath() {
   }
 }
 
-bool String::HasOnlyOneByteChars() {
-  uint32_t type = map()->instance_type();
-  return (type & kOneByteDataHintMask) == kOneByteDataHintTag ||
-         IsOneByteRepresentation();
-}
+// bool String::HasOnlyOneByteChars() {
+//   uint32_t type = map()->instance_type();
+//   return (type & kOneByteDataHintMask) == kOneByteDataHintTag ||
+//          IsOneByteRepresentation();
+// }
 
 uc32 FlatStringReader::Get(int index) {
   if (is_one_byte_) {

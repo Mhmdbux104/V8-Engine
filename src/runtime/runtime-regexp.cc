@@ -627,13 +627,14 @@ V8_WARN_UNUSED_RESULT static Object* StringReplaceGlobalRegExpWithString(
 
   // Shortcut for simple non-regexp global replacements
   if (typeTag == JSRegExp::ATOM && simple_replace) {
-    if (subject->HasOnlyOneByteChars() && replacement->HasOnlyOneByteChars()) {
-      return StringReplaceGlobalAtomRegExpWithString<SeqOneByteString>(
-          isolate, subject, regexp, replacement, last_match_info);
-    } else {
-      return StringReplaceGlobalAtomRegExpWithString<SeqTwoByteString>(
-          isolate, subject, regexp, replacement, last_match_info);
-    }
+    // if (subject->HasOnlyOneByteChars() && replacement->HasOnlyOneByteChars())
+    // {
+    //   return StringReplaceGlobalAtomRegExpWithString<SeqOneByteString>(
+    //       isolate, subject, regexp, replacement, last_match_info);
+    // } else {
+    return StringReplaceGlobalAtomRegExpWithString<SeqTwoByteString>(
+        isolate, subject, regexp, replacement, last_match_info);
+    // }
   }
 
   RegExpImpl::GlobalCache global_cache(regexp, subject, isolate);
@@ -798,13 +799,13 @@ Object* StringReplaceGlobalRegExpWithStringHelper(
   subject = String::Flatten(isolate, subject);
 
   if (replacement->length() == 0) {
-    if (subject->HasOnlyOneByteChars()) {
-      return StringReplaceGlobalRegExpWithEmptyString<SeqOneByteString>(
-          isolate, subject, regexp, last_match_info);
-    } else {
-      return StringReplaceGlobalRegExpWithEmptyString<SeqTwoByteString>(
-          isolate, subject, regexp, last_match_info);
-    }
+    // if (subject->HasOnlyOneByteChars()) {
+    //   return StringReplaceGlobalRegExpWithEmptyString<SeqOneByteString>(
+    //       isolate, subject, regexp, last_match_info);
+    // } else {
+    return StringReplaceGlobalRegExpWithEmptyString<SeqTwoByteString>(
+        isolate, subject, regexp, last_match_info);
+    // }
   }
 
   replacement = String::Flatten(isolate, replacement);
@@ -1372,17 +1373,17 @@ V8_WARN_UNUSED_RESULT MaybeHandle<String> RegExpReplace(
                         String);
 
     if (replace->length() == 0) {
-      if (string->HasOnlyOneByteChars()) {
-        Object* result =
-            StringReplaceGlobalRegExpWithEmptyString<SeqOneByteString>(
-                isolate, string, regexp, last_match_info);
-        return handle(String::cast(result), isolate);
-      } else {
-        Object* result =
-            StringReplaceGlobalRegExpWithEmptyString<SeqTwoByteString>(
-                isolate, string, regexp, last_match_info);
-        return handle(String::cast(result), isolate);
-      }
+      // if (string->HasOnlyOneByteChars()) {
+      //   Object* result =
+      //       StringReplaceGlobalRegExpWithEmptyString<SeqOneByteString>(
+      //           isolate, string, regexp, last_match_info);
+      //   return handle(String::cast(result), isolate);
+      // } else {
+      Object* result =
+          StringReplaceGlobalRegExpWithEmptyString<SeqTwoByteString>(
+              isolate, string, regexp, last_match_info);
+      return handle(String::cast(result), isolate);
+      // }
     }
 
     Object* result = StringReplaceGlobalRegExpWithString(

@@ -88,9 +88,9 @@ int StringBuilderConcatLength(int special_length, FixedArray* fixed_array,
       String* element = String::cast(elt);
       int element_length = element->length();
       increment = element_length;
-      if (*one_byte && !element->HasOnlyOneByteChars()) {
-        *one_byte = false;
-      }
+      // if (*one_byte && !element->HasOnlyOneByteChars()) {
+      //   *one_byte = false;
+      // }
     } else {
       return -1;
     }
