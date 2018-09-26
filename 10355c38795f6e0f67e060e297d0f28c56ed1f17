@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56fa9485_aeed49f9",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4885,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-26T08:59:19Z",
+      "side": 1,
+      "message": "SLOW_DCHECK(target \u003d\u003d nullptr || Map::TryUpdateSlow(isolate, old_map) \u003d\u003d target);",
+      "revId": "10355c38795f6e0f67e060e297d0f28c56ed1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57cb50cf_fda7bc23",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4899,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-26T08:59:19Z",
+      "side": 1,
+      "message": "Let\u0027s move the check to SearchMigrationTarget.",
+      "revId": "10355c38795f6e0f67e060e297d0f28c56ed1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31b11b8c_bf655fef",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4905,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-26T08:59:19Z",
+      "side": 1,
+      "message": "Please also \u0026no_allocation",
+      "revId": "10355c38795f6e0f67e060e297d0f28c56ed1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab2cbfc2_cf47c685",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5017,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-26T08:59:19Z",
+      "side": 1,
+      "message": "Please move it after the if",
+      "revId": "10355c38795f6e0f67e060e297d0f28c56ed1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f021397e_2b7abace",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5020,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-26T08:59:19Z",
+      "side": 1,
+      "message": "TryUpdateSlow(isolate, *map)\n\nIf the migration target exists then even the TryUpdateSlow() must be able to find it. Let\u0027s move the check to SearchMigrationTarget.",
+      "range": {
+        "startLine": 5020,
+        "startChar": 16,
+        "endLine": 5020,
+        "endChar": 28
+      },
+      "revId": "10355c38795f6e0f67e060e297d0f28c56ed1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4212eba_c5d83c2c",
+        "filename": "src/transitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-26T08:59:19Z",
+      "side": 1,
+      "message": "Please add a comment about MigrationTarget shortcut we access here.",
+      "revId": "10355c38795f6e0f67e060e297d0f28c56ed1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
