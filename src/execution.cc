@@ -266,9 +266,14 @@ MaybeHandle<Object> Execution::TryCall(
 }
 
 MaybeHandle<Object> Execution::RunMicrotasks(
-    Isolate* isolate, MessageHandling message_handling,
-    MaybeHandle<Object>* exception_out) {
+    Isolate* isolate, Handle<MicrotaskQueue> microtask_queue,
+    MessageHandling message_handling, MaybeHandle<Object>* exception_out) {
   auto undefined = isolate->factory()->undefined_value();
+
+  // TODO(tzik): Pass |microtask_queue| as a parameter, instead of using a
+  // global variable.
+  isolate->heap()->SetMicrotaskQueueParam(microtask_queue);
+
   return TryCall(isolate, undefined, undefined, 0, {}, message_handling,
                  exception_out, Target::kRunMicrotasks);
 }
