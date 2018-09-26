@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae1fd281_f080343a",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-09-26T06:50:10Z",
+      "side": 1,
+      "message": "this should be: optimized_closure_with_one_shot_bytecode since if you have bytecodes the function must have been compiled before :)",
+      "revId": "601b85b83e5e72ce426836d1748aa464d03eecf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
