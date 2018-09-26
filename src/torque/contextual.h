@@ -35,21 +35,37 @@ class ContextualVariable {
   // have to follow a stack discipline:  A {Scope} has to be destructed before
   // any older scope is destructed.
   class Scope {
+   private:
+    // PushScope is a separate class to allow the new pointer to be pushed
+    // before the constructor of {VarType} is executed. Thus calling
+    // ContextualVariable::Get() inside of the constructor of {VarType} will
+    // return a reference to the currently constructed object.
+    class PushScope {
+     public:
+      explicit PushScope(VarType* storage) : previous_(Top()) {
+        Top() = storage;
+      }
+      ~PushScope() { Top() = previous_; }
+
+     private:
+      VarType* previous_;
+
+      DISALLOW_NEW_AND_DELETE();
+      DISALLOW_COPY_AND_ASSIGN(PushScope);
+    };
+
    public:
     template <class... Args>
     explicit Scope(Args&&... args)
-        : current_(std::forward<Args>(args)...), previous_(Top()) {
-      Top() = &current_;
-    }
+        : push_scope_(&current_), current_(std::forward<Args>(args)...) {}
     ~Scope() {
       // Ensure stack discipline.
       DCHECK_EQ(&current_, Top());
-      Top() = previous_;
     }
 
    private:
+    PushScope push_scope_;
     VarType current_;
-    VarType* previous_;
 
     static_assert(std::is_base_of<ContextualVariable, Derived>::value,
                   "Curiously Recurring Template Pattern");
