@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "59990f21_b8e7b66d",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T16:20:36Z",
+      "side": 1,
+      "message": "oh yeah missed re adding that after debugging.\n\nstd::conditional\u003cbool, Type1, Type2\u003e is a switch to choose types in a template, meaning during template instantiation if true Type1 will be used, if false Type2.\n\nIs basically sets a local typedef type to either Type1 or Type2 depending on bool. So afterwards we use ::type to get the choosen type.",
+      "parentUuid": "06d6d67b_3062f02f",
+      "revId": "a896b501ad90f3a72e5586ffa9107fbded8e5f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9455e971_6184ef35",
         "filename": "src/parsing/expression-classifier.h",
         "patchSetId": 20
@@ -33,6 +51,24 @@
       "revId": "a896b501ad90f3a72e5586ffa9107fbded8e5f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d68e24a_46791015",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T16:20:36Z",
+      "side": 1,
+      "message": "yes, I did not change any logic. I only split the actual error handling from the invalid_productions handling. Where productions are always present but error tracking only in the specific specialization.",
+      "parentUuid": "9455e971_6184ef35",
+      "revId": "a896b501ad90f3a72e5586ffa9107fbded8e5f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "1ed22228_80c92cc9",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 4398,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T16:20:36Z",
+      "side": 1,
+      "message": "I used did_preparse_successfully because we use this also in the parse.cc in a similar situation where we can also skip the preparsing",
+      "parentUuid": "acd8428f_35d3058a",
+      "range": {
+        "startLine": 4398,
+        "startChar": 13,
+        "endLine": 4398,
+        "endChar": 25
+      },
+      "revId": "a896b501ad90f3a72e5586ffa9107fbded8e5f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab62d4fd_90dc425f",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 20
@@ -73,6 +133,24 @@
       "revId": "a896b501ad90f3a72e5586ffa9107fbded8e5f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39286347_af8e9078",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 4415,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T16:20:36Z",
+      "side": 1,
+      "message": "yes, this will \"fail\" and return the correct error.",
+      "parentUuid": "ab62d4fd_90dc425f",
+      "revId": "a896b501ad90f3a72e5586ffa9107fbded8e5f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "1986817a_771ccee6",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T16:20:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b002f7d9_776518f6",
+      "revId": "a896b501ad90f3a72e5586ffa9107fbded8e5f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c1138e5_e182dee9",
         "filename": "src/parsing/parser.h",
         "patchSetId": 20
@@ -107,6 +203,24 @@
       "revId": "a896b501ad90f3a72e5586ffa9107fbded8e5f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab757b13_3920a823",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T16:20:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c1138e5_e182dee9",
+      "revId": "a896b501ad90f3a72e5586ffa9107fbded8e5f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -133,6 +247,30 @@
     },
     {
       "key": {
+        "uuid": "8bf6b4df_5751adb4",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T16:20:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6631e0e_b27d205e",
+      "range": {
+        "startLine": 788,
+        "startChar": 51,
+        "endLine": 788,
+        "endChar": 64
+      },
+      "revId": "a896b501ad90f3a72e5586ffa9107fbded8e5f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1f60888_8ca82b7e",
         "filename": "src/pending-compilation-error-handler.h",
         "patchSetId": 20
@@ -153,6 +291,30 @@
       "revId": "a896b501ad90f3a72e5586ffa9107fbded8e5f22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f0b78f_d03097bc",
+        "filename": "src/pending-compilation-error-handler.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T16:20:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1f60888_8ca82b7e",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 25
+      },
+      "revId": "a896b501ad90f3a72e5586ffa9107fbded8e5f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
