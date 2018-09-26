@@ -43,7 +43,6 @@ Zone::Zone(AccountingAllocator* allocator, const char* name,
 
 Zone::~Zone() {
   allocator_->ZoneDestruction(this);
-
   DeleteAll();
 
   DCHECK_EQ(segment_bytes_allocated_, 0);
@@ -77,6 +76,12 @@ void* Zone::New(size_t size) {
   return reinterpret_cast<void*>(result);
 }
 
+void Zone::ReleaseMemory() {
+  allocator_->ZoneDestruction(this);
+  DeleteAll();
+  allocator_->ZoneCreation(this);
+}
+
 void Zone::DeleteAll() {
   // Traverse the chained list of segments and return them all to the allocator.
   for (Segment* current = segment_head_; current;) {
@@ -100,6 +105,7 @@ void Zone::DeleteAll() {
 // Creates a new segment, sets it size, and pushes it to the front
 // of the segment chain. Returns the new segment.
 Segment* Zone::NewSegment(size_t requested_size) {
+  PrintF("Segment: %lu\n", requested_size);
   Segment* result = allocator_->GetSegment(requested_size);
   if (result != nullptr) {
     DCHECK_GE(result->size(), requested_size);
