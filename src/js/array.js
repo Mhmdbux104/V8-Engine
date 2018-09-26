@@ -52,25 +52,46 @@ function GetSortedArrayKeys(array, indices) {
 
 
 function SparseJoinWithSeparatorJS(
-    array, keys, length, use_locale, separator, locales, options) {
+    array, keys, length, separator) {
   var keys_length = keys.length;
   var elements = new InternalArray(keys_length * 2);
   for (var i = 0; i < keys_length; i++) {
     var key = keys[i];
     elements[i * 2] = key;
-    elements[i * 2 + 1] = ConvertToString(
-        use_locale, array[key], locales, options);
+    elements[i * 2 + 1] = ConvertToString(array[key]);
+  }
+  return %SparseJoinWithSeparator(elements, length, separator);
+}
+
+function SparseJoinWithSeparatorLocalesJS(
+    array, keys, length, separator, locales, options) {
+  var keys_length = keys.length;
+  var elements = new InternalArray(keys_length * 2);
+  for (var i = 0; i < keys_length; i++) {
+    var key = keys[i];
+    elements[i * 2] = key;
+    elements[i * 2 + 1] = ConvertToLocaleString(
+        array[key], locales, options);
   }
   return %SparseJoinWithSeparator(elements, length, separator);
 }
 
 
 // Optimized for sparse arrays if separator is ''.
-function SparseJoin(array, keys, use_locale, locales, options) {
+function SparseJoin(array, keys) {
   var keys_length = keys.length;
   var elements = new InternalArray(keys_length);
   for (var i = 0; i < keys_length; i++) {
-    elements[i] = ConvertToString(use_locale, array[keys[i]], locales, options);
+    elements[i] = ConvertToString(array[keys[i]]);
+  }
+  return %StringBuilderConcat(elements, keys_length, '');
+}
+
+function SparseJoinWithLocales(array, keys, locales, options) {
+  var keys_length = keys.length;
+  var elements = new InternalArray(keys_length);
+  for (var i = 0; i < keys_length; i++) {
+    elements[i] = ConvertToLocaleString(array[keys[i]], locales, options);
   }
   return %StringBuilderConcat(elements, keys_length, '');
 }
@@ -123,29 +144,29 @@ function StackHas(stack, v) {
 // join invocations.
 var visited_arrays = new Stack();
 
-function DoJoin(
-    array, length, is_array, separator, use_locale, locales, options) {
+function DoJoinWithLocales(
+    array, length, is_array, separator, locales, options) {
   if (UseSparseVariant(array, length, is_array, length)) {
     %NormalizeElements(array);
     var keys = GetSortedArrayKeys(array, %GetArrayKeys(array, length));
     if (separator === '') {
       if (keys.length === 0) return '';
-      return SparseJoin(array, keys, use_locale, locales, options);
+      return SparseJoinWithLocales(array, keys, locales, options);
     } else {
-      return SparseJoinWithSeparatorJS(
-          array, keys, length, use_locale, separator, locales, options);
+      return SparseJoinWithSeparatorLocalesJS(
+            array, keys, length, separator, locales, options);
     }
   }
 
   // Fast case for one-element arrays.
   if (length === 1) {
-    return ConvertToString(use_locale, array[0], locales, options);
+    return ConvertToLocaleString(array[0], locales, options);
   }
 
   // Construct an array for the elements.
   var elements = new InternalArray(length);
   for (var i = 0; i < length; i++) {
-    elements[i] = ConvertToString(use_locale, array[i], locales, options);
+    elements[i] = ConvertToLocaleString(array[i], locales, options);
   }
 
   if (separator === '') {
@@ -155,7 +176,62 @@ function DoJoin(
   }
 }
 
-function Join(array, length, separator, use_locale, locales, options) {
+function DoJoin(
+    array, length, is_array, separator) {
+  if (UseSparseVariant(array, length, is_array, length)) {
+    %NormalizeElements(array);
+    var keys = GetSortedArrayKeys(array, %GetArrayKeys(array, length));
+    if (separator === '') {
+      if (keys.length === 0) return '';
+      return SparseJoin(array, keys);
+    } else {
+      return SparseJoinWithSeparatorJS(
+            array, keys, length, separator);
+    }
+  }
+
+  // Fast case for one-element arrays.
+  if (length === 1) {
+    return ConvertToString(array[0]);
+  }
+
+  // Construct an array for the elements.
+  var elements = new InternalArray(length);
+  for (var i = 0; i < length; i++) {
+    elements[i] = ConvertToString(array[i]);
+  }
+
+  if (separator === '') {
+    return %StringBuilderConcat(elements, length, '');
+  } else {
+    return %StringBuilderJoin(elements, length, separator);
+  }
+}
+
+function JoinWithLocales(array, length, separator, locales, options) {
+  if (length === 0) return '';
+
+  var is_array = IS_ARRAY(array);
+
+  if (is_array) {
+    // If the array is cyclic, return the empty string for already
+    // visited arrays.
+    if (StackHas(visited_arrays, array)) return '';
+    StackPush(visited_arrays, array);
+  }
+
+  // Attempt to convert the elements.
+  try {
+    return DoJoinWithLocales(
+          array, length, is_array, separator, locales, options);
+  } finally {
+    // Make sure to remove the last element of the visited array no
+    // matter what happens.
+    if (is_array) StackPop(visited_arrays);
+  }
+}
+
+function Join(array, length, separator) {
   if (length === 0) return '';
 
   var is_array = IS_ARRAY(array);
@@ -170,7 +246,7 @@ function Join(array, length, separator, use_locale, locales, options) {
   // Attempt to convert the elements.
   try {
     return DoJoin(
-        array, length, is_array, separator, use_locale, locales, options);
+          array, length, is_array, separator);
   } finally {
     // Make sure to remove the last element of the visited array no
     // matter what happens.
@@ -179,16 +255,18 @@ function Join(array, length, separator, use_locale, locales, options) {
 }
 
 
-function ConvertToString(use_locale, x, locales, options) {
+function ConvertToLocaleString(x, locales, options) {
   if (IS_NULL_OR_UNDEFINED(x)) return '';
-  if (use_locale) {
-    if (IS_NULL_OR_UNDEFINED(locales)) {
-      return TO_STRING(x.toLocaleString());
-    } else if (IS_NULL_OR_UNDEFINED(options)) {
-      return TO_STRING(x.toLocaleString(locales));
-    }
-    return TO_STRING(x.toLocaleString(locales, options));
+  if (IS_NULL_OR_UNDEFINED(locales)) {
+    return TO_STRING(x.toLocaleString());
+  } else if (IS_NULL_OR_UNDEFINED(options)) {
+    return TO_STRING(x.toLocaleString(locales));
   }
+  return TO_STRING(x.toLocaleString(locales, options));
+}
+
+function ConvertToString(x) {
+  if (IS_NULL_OR_UNDEFINED(x)) return '';
 
   return TO_STRING(x);
 }
@@ -205,7 +283,7 @@ DEFINE_METHOD(
     if (IS_ARRAY(this)) {
       func = this.join;
       if (func === ArrayJoin) {
-        return Join(this, this.length, ',', false);
+        return Join(this, this.length, ',');
       }
       array = this;
     } else {
@@ -221,7 +299,7 @@ DEFINE_METHOD(
 
 // ecma402 #sup-array.prototype.tolocalestring
 function InnerArrayToLocaleString(array, length, locales, options) {
-  return Join(array, TO_LENGTH(length), ',', true, locales, options);
+  return JoinWithLocales(array, TO_LENGTH(length), ',', locales, options);
 }
 
 
@@ -252,7 +330,7 @@ function InnerArrayJoin(separator, array, length) {
     return TO_STRING(e);
   }
 
-  return Join(array, length, separator, false);
+  return Join(array, length, separator);
 }
 
 
