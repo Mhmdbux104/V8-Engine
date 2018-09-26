@@ -122,13 +122,14 @@ MemoryAllocator::MemoryAllocator(Isolate* isolate, size_t capacity,
                                  size_t code_range_size)
     : isolate_(isolate),
       data_page_allocator_(GetPlatformPageAllocator()),
-      code_page_allocator_(nullptr),
       capacity_(RoundUp(capacity, Page::kPageSize)),
       size_(0),
       size_executable_(0),
       lowest_ever_allocated_(static_cast<Address>(-1ll)),
       highest_ever_allocated_(kNullAddress),
       unmapper_(isolate->heap(), this) {
+  isolate_data_instance_ = base::make_unique<IsolateData>(isolate_);
+  isolate_data_ = isolate_data_instance_.get();
   InitializeCodePageAllocator(data_page_allocator_, code_range_size);
 }
 

@@ -15,6 +15,7 @@
 #include "src/disasm.h"
 #include "src/ic/ic.h"
 #include "src/instruction-stream.h"
+#include "src/isolate-data.h"
 #include "src/macro-assembler.h"
 #include "src/objects-inl.h"
 #include "src/snapshot/serializer-common.h"
@@ -88,10 +89,10 @@ const char* V8NameConverter::NameInCode(byte* addr) const {
 const char* V8NameConverter::RootRelativeName(int offset) const {
   if (isolate_ == nullptr) return nullptr;
 
-  const int kRootsStart = 0;
-  const int kRootsEnd = Heap::roots_to_external_reference_table_offset();
-  const int kExtRefsStart = Heap::roots_to_external_reference_table_offset();
-  const int kExtRefsEnd = Heap::roots_to_builtins_offset();
+  const int kRootsStart = IsolateData::roots_offset();
+  const int kRootsEnd = IsolateData::roots_end_offset();
+  const int kExtRefsStart = IsolateData::external_reference_table_offset();
+  const int kExtRefsEnd = IsolateData::external_reference_table_end_offset();
 
   if (kRootsStart <= offset && offset < kRootsEnd) {
     uint32_t offset_in_roots_table = offset - kRootsStart;

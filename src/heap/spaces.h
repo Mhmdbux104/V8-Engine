@@ -24,6 +24,7 @@
 #include "src/heap/heap.h"
 #include "src/heap/invalidated-slots.h"
 #include "src/heap/marking.h"
+#include "src/isolate-data.h"
 #include "src/objects.h"
 #include "src/objects/map.h"
 #include "src/utils.h"
@@ -1399,6 +1400,8 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
     return code_range_;
   }
 
+  IsolateData* isolate_data() const { return isolate_data_; }
+
   Unmapper* unmapper() { return &unmapper_; }
 
  private:
@@ -1451,7 +1454,7 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
     chunk->heap()->UnregisterUnprotectedMemoryChunk(chunk);
   }
 
-  Isolate* isolate_;
+  Isolate* isolate_ = nullptr;
 
   // This object controls virtual space reserved for V8 heap instance.
   // Depending on the configuration it may contain the following:
@@ -1465,14 +1468,14 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
   // Page allocator used for allocating data pages. Depending on the
   // configuration it may be a page allocator instance provided by v8::Platform
   // or a BoundedPageAllocator (when pointer compression is enabled).
-  v8::PageAllocator* data_page_allocator_;
+  v8::PageAllocator* data_page_allocator_ = nullptr;
 
   // Page allocator used for allocating code pages. Depending on the
   // configuration it may be a page allocator instance provided by v8::Platform
   // or a BoundedPageAllocator (when pointer compression is enabled or
   // on those 64-bit architectures where pc-relative 32-bit displacement
   // can be used for call and jump instructions).
-  v8::PageAllocator* code_page_allocator_;
+  v8::PageAllocator* code_page_allocator_ = nullptr;
 
   // A part of the |heap_reservation_| that may contain executable code
   // including reserved page with read-write access in the beginning.
@@ -1489,6 +1492,17 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
   // 4) |code_page_allocator_instance_| is MemoryChunk::kAlignment-aligned
   // 5) |code_range_| is CommitPageSize()-aligned
   std::unique_ptr<base::BoundedPageAllocator> code_page_allocator_instance_;
+
+  // Address of the IsolateData object which depending on the configuration
+  // may be allocated
+  // - somewhere inside the |heap_reservation_| (when pointer compression is
+  //   enabled)
+  // - in C++ heap (in this case |isolate_data_instance_| owns the instance)
+  IsolateData* isolate_data_ = nullptr;
+
+  // This unique pointer owns the instance of IsolateData object when it's
+  // allocated in C++ heap.
+  std::unique_ptr<IsolateData> isolate_data_instance_;
 
   // Maximum space size in bytes.
   size_t capacity_;

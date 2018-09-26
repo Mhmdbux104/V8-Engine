@@ -2937,9 +2937,6 @@ bool Isolate::Init(StartupDeserializer* des) {
   // The initialization process does not handle memory exhaustion.
   AlwaysAllocateScope always_allocate(this);
 
-  // Safe after setting Heap::isolate_, and initializing StackGuard
-  heap_.SetStackLimits();
-
 #define ASSIGN_ELEMENT(CamelName, hacker_name)                  \
   isolate_addresses_[IsolateAddressId::k##CamelName##Address] = \
       reinterpret_cast<Address>(hacker_name##_address());
@@ -2969,6 +2966,13 @@ bool Isolate::Init(StartupDeserializer* des) {
   // Enable logging before setting up the heap
   logger_->SetUp(this);
 
+  // SetUp the object heap.
+  DCHECK(!heap_.HasBeenSetUp());
+  heap_.SetUp();
+
+  // Safe after setting Heap::isolate_, and initializing StackGuard
+  heap_.SetStackLimits();
+
   { // NOLINT
     // Ensure that the thread has a valid stack guard.  The v8::Locker object
     // will ensure this too, but we don't have to use lockers if we are only
@@ -2976,10 +2980,6 @@ bool Isolate::Init(StartupDeserializer* des) {
     ExecutionAccess lock(this);
     stack_guard_.InitThread(lock);
   }
-
-  // SetUp the object heap.
-  DCHECK(!heap_.HasBeenSetUp());
-  heap_.SetUp();
 
   // Setup the wasm engine.
   if (wasm_engine_ == nullptr) {
@@ -3078,8 +3078,8 @@ bool Isolate::Init(StartupDeserializer* des) {
 
   CHECK_EQ(static_cast<int>(OFFSET_OF(Isolate, embedder_data_)),
            Internals::kIsolateEmbedderDataOffset);
-  CHECK_EQ(static_cast<int>(OFFSET_OF(Isolate, heap_.roots_)),
-           Internals::kIsolateRootsOffset);
+  CHECK_EQ(static_cast<int>(OFFSET_OF(Isolate, heap_.roots_table_)),
+           Internals::kIsolateRootsTableOffset);
   CHECK_EQ(static_cast<int>(OFFSET_OF(Isolate, heap_.external_memory_)),
            Internals::kExternalMemoryOffset);
   CHECK_EQ(static_cast<int>(OFFSET_OF(Isolate, heap_.external_memory_limit_)),
@@ -3087,12 +3087,6 @@ bool Isolate::Init(StartupDeserializer* des) {
   CHECK_EQ(static_cast<int>(
                OFFSET_OF(Isolate, heap_.external_memory_at_last_mark_compact_)),
            Internals::kExternalMemoryAtLastMarkCompactOffset);
-  CHECK_EQ(
-      static_cast<int>(OFFSET_OF(Isolate, heap_.external_reference_table_)),
-      Internals::kIsolateRootsOffset +
-          Heap::kRootsExternalReferenceTableOffset);
-  CHECK_EQ(static_cast<int>(OFFSET_OF(Isolate, heap_.builtins_)),
-           Internals::kIsolateRootsOffset + Heap::kRootsBuiltinsOffset);
 
   {
     HandleScope scope(this);
