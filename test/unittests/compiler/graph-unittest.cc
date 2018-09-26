@@ -70,8 +70,6 @@ Node* GraphTest::HeapConstant(const Handle<HeapObject>& value) {
   Node* node = graph()->NewNode(common()->HeapConstant(value));
   Type type = Type::NewConstant(js_heap_broker(), value, zone());
   NodeProperties::SetType(node, type);
-  JSHeapCopyReducer heap_copy_reducer(js_heap_broker());
-  heap_copy_reducer.Reduce(node);
   return node;
 }
 
