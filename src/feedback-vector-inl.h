@@ -64,6 +64,7 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
     case FeedbackSlotKind::kLiteral:
     case FeedbackSlotKind::kCreateClosure:
     case FeedbackSlotKind::kTypeProfile:
+    case FeedbackSlotKind::kCreateArrayFromIterable:
       return 1;
 
     case FeedbackSlotKind::kCall:
@@ -324,6 +325,7 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
         total++;
         break;
       }
+      case FeedbackSlotKind::kCreateArrayFromIterable:
       case FeedbackSlotKind::kInstanceOf: {
         if (obj->IsWeakOrCleared()) {
           with++;
