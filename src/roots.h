@@ -238,7 +238,6 @@ namespace internal {
   V(SimpleNumberDictionary, code_stubs, CodeStubs)                           \
   V(FixedArray, materialized_objects, MaterializedObjects)                   \
   V(MicrotaskQueue, default_microtask_queue, DefaultMicrotaskQueue)          \
-  V(Object, microtask_queue_param, MicrotaskQueueParam)                      \
   V(WeakArrayList, detached_contexts, DetachedContexts)                      \
   V(WeakArrayList, retaining_path_targets, RetainingPathTargets)             \
   V(WeakArrayList, retained_maps, RetainedMaps)                              \
