@@ -35,11 +35,11 @@ namespace internal {
 // parsing inner function bodies.
 class PreParserZoneScope {
  public:
-  explicit PreParserZoneScope(PreParser* preparser) : preparser_(preparser) {}
-  ~PreParserZoneScope() { preparser_->zone()->DeleteAll(); }
+  explicit PreParserZoneScope(Zone* zone) : zone_(zone) {}
+  ~PreParserZoneScope() { zone_->DeleteAll(); }
 
  private:
-  PreParser* preparser_;
+  Zone* zone_;
 
   DISALLOW_COPY_AND_ASSIGN(PreParserZoneScope);
 };
@@ -379,6 +379,7 @@ Parser::Parser(ParseInfo* info)
                          info->is_module(), true),
       scanner_(info->unicode_cache(), info->character_stream(),
                info->is_module()),
+      preparser_zone_(info->zone()->allocator(), ZONE_NAME),
       reusable_preparser_(nullptr),
       mode_(PARSE_EAGERLY),  // Lazy mode must be set explicitly.
       source_range_map_(info->source_range_map()),
@@ -2551,17 +2552,16 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   int function_literal_id = GetNextFunctionLiteralId();
   ProducedPreParsedScopeData* produced_preparsed_scope_data = nullptr;
 
-  DeclarationScope* scope;
-
   // This Scope lives in the main zone. We'll migrate data into that zone later.
-  scope = NewFunctionScope(kind);
+  Zone* parse_zone = should_preparse ? &preparser_zone_ : zone();
+  DeclarationScope* scope = NewFunctionScope(kind, parse_zone);
   SetLanguageMode(scope, language_mode);
 #ifdef DEBUG
   scope->SetScopeName(function_name);
 #endif
 
   if (!is_wrapped) Expect(Token::LPAREN, CHECK_OK);
-  scope->set_start_position(scanner()->location().beg_pos);
+  scope->set_start_position(position());
 
   // Eager or lazy parse? If is_lazy_top_level_function, we'll parse
   // lazily. We'll call SkipFunction, which may decide to
@@ -2643,6 +2643,7 @@ bool Parser::SkipFunction(
     ProducedPreParsedScopeData** produced_preparsed_scope_data,
     bool is_inner_function, bool may_abort,
     FunctionLiteral::EagerCompileHint* hint, bool* ok) {
+  PreParserZoneScope zone_scope(&preparser_zone_);
   FunctionState function_state(&function_state_, &scope_, function_scope);
 
   DCHECK_NE(kNoSourcePosition, function_scope->start_position());
@@ -2679,7 +2680,6 @@ bool Parser::SkipFunction(
   }
 
   PreParser* preparser = reusable_preparser();
-  PreParserZoneScope zone_scope(preparser);
 
   Scanner::BookmarkScope bookmark(scanner());
   bookmark.Set();
