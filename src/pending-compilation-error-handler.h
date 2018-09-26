@@ -62,6 +62,12 @@ class PendingCompilationErrorHandler {
 
   Handle<String> FormatErrorMessageForTest(Isolate* isolate) const;
 
+  bool SetNotIdentifiableError() { return not_identifiable_error_ = true; }
+
+  bool ResetNotIdentifiableError() { return not_identifiable_error_ = false; }
+
+  bool ErrorNotIdentifiableByPreParser() { return not_identifiable_error_; }
+
  private:
   class MessageDetails {
    public:
@@ -97,6 +103,7 @@ class PendingCompilationErrorHandler {
 
   bool has_pending_error_;
   bool stack_overflow_;
+  bool not_identifiable_error_ = false;
 
   MessageDetails error_details_;
   ParseErrorType error_type_;
