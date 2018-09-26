@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "482cca1e_5eed1460",
+        "filename": "src/isolate.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-26T14:58:29Z",
+      "side": 1,
+      "message": "Jungshik, general question on these defines: At what point do we drop support for these and remove all the regexps altogether? Is this just for Node? I would say that Node should cherry pick ICU fixes when they update V8 and not have us maintain support older ICU versions",
+      "revId": "a32dadb92f452a4bd4a634ced7d7b17718ae75fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eba181ba_3307cd69",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-26T14:58:29Z",
+      "side": 1,
+      "message": "I think using v8::String::Utf8Value::length() might be better here.",
+      "revId": "a32dadb92f452a4bd4a634ced7d7b17718ae75fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f0866ae_470c0de1",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-26T14:58:29Z",
+      "side": 1,
+      "message": "I find this a little hard to read with all the duplication. How about something like this:\n\n  int parsed_length;\n  uloc_forLanguageTag(locale.c_str(), icu_result, ULOC_FULLNAME_CAPACITY, \u0026parsed_length, \u0026error);\n  if (U_FAILURE(error)) ||\n  #if ...\n     static_cast\u003csize_t\u003e(parsed_length) \u003c locale.length() ||\n  #endif\n     error \u003d\u003d U_STRING_NOT_TERMINATED_WARNING) {\n    ...\n  }",
+      "revId": "a32dadb92f452a4bd4a634ced7d7b17718ae75fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
