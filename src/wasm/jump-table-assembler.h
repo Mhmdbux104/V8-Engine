@@ -5,6 +5,7 @@
 #ifndef V8_WASM_JUMP_TABLE_ASSEMBLER_H_
 #define V8_WASM_JUMP_TABLE_ASSEMBLER_H_
 
+#include "src/base/macros.h"
 #include "src/macro-assembler.h"
 #include "src/wasm/wasm-code-manager.h"
 
@@ -48,10 +49,7 @@ class JumpTableAssembler : public TurboAssembler {
 
   // Determine the size of a jump table containing the given number of slots.
   static constexpr uint32_t SizeForNumberOfSlots(uint32_t slot_count) {
-    // TODO(wasm): Once the {RoundUp} utility handles non-powers of two values,
-    // use: {RoundUp<kJumpTableSlotsPerLine>(slot_count) * kJumpTableLineSize}
-    return ((slot_count + kJumpTableSlotsPerLine - 1) /
-            kJumpTableSlotsPerLine) *
+    return (slot_count + kJumpTableSlotsPerLine - 1) / kJumpTableSlotsPerLine *
            kJumpTableLineSize;
   }
 
