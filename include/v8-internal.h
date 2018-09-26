@@ -149,9 +149,9 @@ class Internals {
       kExternalMemoryOffset + kApiInt64Size;
   static const int kExternalMemoryAtLastMarkCompactOffset =
       kExternalMemoryLimitOffset + kApiInt64Size;
-  static const int kIsolateRootsOffset = kExternalMemoryLimitOffset +
-                                         kApiInt64Size + kApiInt64Size +
-                                         kApiPointerSize + kApiPointerSize;
+  static const int kIsolateRootsTableOffset =
+      kExternalMemoryLimitOffset + kApiInt64Size + kApiInt64Size +
+      kApiPointerSize + kApiPointerSize + kApiPointerSize;
   static const int kUndefinedValueRootIndex = 4;
   static const int kTheHoleValueRootIndex = 5;
   static const int kNullValueRootIndex = 6;
@@ -261,8 +261,12 @@ class Internals {
   }
 
   V8_INLINE static internal::Object** GetRoot(v8::Isolate* isolate, int index) {
-    uint8_t* addr = reinterpret_cast<uint8_t*>(isolate) + kIsolateRootsOffset;
-    return reinterpret_cast<internal::Object**>(addr + index * kApiPointerSize);
+    // Read through roots table pointer.
+    uint8_t* addr =
+        reinterpret_cast<uint8_t*>(isolate) + kIsolateRootsTableOffset;
+    uint8_t* roots_addr = *reinterpret_cast<uint8_t**>(addr);
+    return reinterpret_cast<internal::Object**>(roots_addr +
+                                                index * kApiPointerSize);
   }
 
   template <typename T>

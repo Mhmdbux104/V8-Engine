@@ -7,6 +7,7 @@
 #include "src/builtins/builtins.h"
 #include "src/builtins/constants-table-builder.h"
 #include "src/heap/heap-inl.h"
+#include "src/isolate-data.h"
 #include "src/lsan.h"
 #include "src/snapshot/serializer-common.h"
 
@@ -92,7 +93,7 @@ int32_t TurboAssemblerBase::RootRegisterOffset(RootIndex root_index) {
 // static
 int32_t TurboAssemblerBase::RootRegisterOffsetForExternalReferenceIndex(
     int reference_index) {
-  return Heap::roots_to_external_reference_table_offset() - kRootRegisterBias +
+  return IsolateData::external_reference_table_offset() - kRootRegisterBias +
          ExternalReferenceTable::OffsetOfEntry(reference_index);
 }
 
@@ -106,16 +107,13 @@ intptr_t TurboAssemblerBase::RootRegisterOffsetForExternalReference(
 // static
 bool TurboAssemblerBase::IsAddressableThroughRootRegister(
     Isolate* isolate, const ExternalReference& reference) {
-  Address start = reinterpret_cast<Address>(isolate);
-  Address end = isolate->heap()->root_register_addressable_end();
-  Address address = reference.address();
-  return start <= address && address < end;
+  return isolate->heap()->isolate_data()->contains(reference.address());
 }
 
 // static
 int32_t TurboAssemblerBase::RootRegisterOffsetForBuiltinIndex(
     int builtin_index) {
-  return Heap::roots_to_builtins_offset() - kRootRegisterBias +
+  return IsolateData::builtins_offset() - kRootRegisterBias +
          builtin_index * kPointerSize;
 }
 
