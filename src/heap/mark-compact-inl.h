@@ -10,6 +10,7 @@
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/remembered-set.h"
 #include "src/objects/js-collection-inl.h"
+#include "src/objects/js-weak-refs-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -172,6 +173,23 @@ int MarkingVisitor<fixed_array_mode, retaining_path_mode,
   int size = TransitionArray::BodyDescriptor::SizeOf(map, array);
   TransitionArray::BodyDescriptor::IterateBody(map, array, size, this);
   collector_->AddTransitionArray(array);
+  return size;
+}
+
+template <FixedArrayVisitationMode fixed_array_mode,
+          TraceRetainingPathMode retaining_path_mode, typename MarkingState>
+int MarkingVisitor<fixed_array_mode, retaining_path_mode,
+                   MarkingState>::VisitJSWeakCell(Map* map,
+                                                  JSWeakCell* weak_cell) {
+  // FIXME: here... check the color of the object pointed to and so on. Do we
+  // actually need to iterate the body? I guess the JSWeakCell needs to keep the
+  // JSWeakFactory alive. And the other WeakCells too, which are in the linked
+  // list.
+  int size = JSWeakCell::BodyDescriptor::SizeOf(map, weak_cell);
+  // FIXME: here we should't treat the object pointer as strong! So actually
+  // should prob make it a weak pointer anyway, so that I don't need to
+  // implement special handling here. Or maybe make it a GC-ignored weak ptr.
+  JSWeakCell::BodyDescriptor::IterateBody(map, weak_cell, size, this);
   return size;
 }
 

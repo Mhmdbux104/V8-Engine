@@ -313,6 +313,11 @@ class ConcurrentMarkingVisitor final
     return size;
   }
 
+  int VisitJSWeakCell(Map* map, JSWeakCell* object) {
+    // FIXME: implement here too.
+    UNREACHABLE();
+  }
+
   int VisitJSWeakCollection(Map* map, JSWeakCollection* object) {
     return VisitJSObjectSubclass(map, object);
   }
