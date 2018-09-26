@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40a4446c_df0fcd61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-26T15:17:19Z",
+      "side": 1,
+      "message": "Please add more context to this commit msg. Something like:\n\n  [Intl] Add tests for \u0027quarter\u0027 unit in Intl.RelativeTimeFormat#format",
+      "revId": "04de34ab7bbb71eb5b8573d6db59d0153f49d9d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
