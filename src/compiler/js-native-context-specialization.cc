@@ -82,6 +82,8 @@ Reduction JSNativeContextSpecialization::Reduce(Node* node) {
   switch (node->opcode()) {
     case IrOpcode::kJSAdd:
       return ReduceJSAdd(node);
+    case IrOpcode::kJSCreateArrayFromIterable:
+      return ReduceJSCreateArrayFromIterable(node);
     case IrOpcode::kJSGetSuperConstructor:
       return ReduceJSGetSuperConstructor(node);
     case IrOpcode::kJSInstanceOf:
@@ -236,6 +238,84 @@ Reduction JSNativeContextSpecialization::ReduceJSAdd(Node* node) {
   }
 
   return NoChange();
+}
+
+Reduction JSNativeContextSpecialization::ReduceJSCreateArrayFromIterable(
+    Node* node) {
+  DCHECK_EQ(IrOpcode::kJSCreateArrayFromIterable, node->opcode());
+
+  // Only reduce fast packed arrays with no custom iterator. These conditions
+  // sync with IterableToListWithSymbolLookup.
+
+  // Array's iterator is untouched.
+  if (!isolate()->IsArrayIteratorLookupChainIntact()) return NoChange();
+
+  FeedbackParameter const& p = FeedbackParameterOf(node->op());
+
+  // Extract |iterable|'s maps using the FeedbackNexus.
+  if (!p.feedback().IsValid()) return NoChange();
+  FeedbackNexus nexus(p.feedback().vector(), p.feedback().slot());
+
+  Node* iterable = NodeProperties::GetValueInput(node, 0);
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  MapHandles iterable_maps;
+  if (!ExtractReceiverMaps(iterable, effect, nexus, &iterable_maps)) {
+    return NoChange();
+  } else if (iterable_maps.empty()) {
+    if (flags() & kBailoutOnUninitialized) {
+      return ReduceSoftDeoptimize(
+          node,
+          DeoptimizeReason::kInsufficientTypeFeedbackForGenericKeyedAccess);
+    }
+    return NoChange();
+  }
+  DCHECK(!nexus.IsUninitialized());
+
+  if (nexus.IsMegamorphic()) return NoChange();
+
+  for (Handle<Map> iterable_map : iterable_maps) {
+    // |iterable| must be a fast packed array.
+    if (!iterable_map->prototype()->IsJSArray() ||
+        iterable_map->instance_type() != JS_ARRAY_TYPE ||
+        !IsFastElementsKind(iterable_map->elements_kind()) ||
+        IsHoleyElementsKind(iterable_map->elements_kind())) {
+      return NoChange();
+    }
+    // The array's prototype must be original.
+    Handle<JSArray> iterable_prototype(JSArray::cast(iterable_map->prototype()),
+                                       isolate());
+    if (!isolate()->IsAnyInitialArrayPrototype(iterable_prototype))
+      return NoChange();
+  }
+
+  // Install a protector for Array's iterator. Note that we don't need a
+  // no-elements protector because we only reduce packed arrays.
+  dependencies()->DependOnProtector(
+      PropertyCellRef(js_heap_broker(), factory()->array_iterator_protector()));
+
+  // Install CheckMaps.
+  PropertyAccessBuilder access_builder(jsgraph(), js_heap_broker(),
+                                       dependencies());
+  // TODO(dhai): Is CheckHeapObject neccessary?
+  iterable = access_builder.BuildCheckHeapObject(iterable, &effect, control);
+  access_builder.BuildCheckMaps(iterable, &effect, control, iterable_maps);
+
+  // Reduce to a direct call of CloneFastJSArray.
+  Node* context = NodeProperties::GetContextInput(node);
+  Callable callable =
+      Builtins::CallableFor(isolate(), Builtins::kCloneFastJSArrayFillingHoles);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(), 0, CallDescriptor::kNoFlags,
+      Operator::kNoThrow | Operator::kNoDeopt);
+
+  Node* clone = effect = graph()->NewNode(
+      common()->Call(call_descriptor), jsgraph()->HeapConstant(callable.code()),
+      iterable, context, effect, control);
+
+  ReplaceWithValue(node, clone, effect, control);
+  return Replace(clone);
 }
 
 Reduction JSNativeContextSpecialization::ReduceJSGetSuperConstructor(

@@ -228,7 +228,8 @@ std::ostream& operator<<(std::ostream& os, FeedbackParameter const& p) {
 }
 
 FeedbackParameter const& FeedbackParameterOf(const Operator* op) {
-  DCHECK(op->opcode() == IrOpcode::kJSCreateEmptyLiteralArray ||
+  DCHECK(op->opcode() == IrOpcode::kJSCreateArrayFromIterable ||
+         op->opcode() == IrOpcode::kJSCreateEmptyLiteralArray ||
          op->opcode() == IrOpcode::kJSInstanceOf ||
          op->opcode() == IrOpcode::kJSStoreDataPropertyInLiteral ||
          op->opcode() == IrOpcode::kJSStoreInArrayLiteral);
@@ -1189,12 +1190,15 @@ const Operator* JSOperatorBuilder::CreateEmptyLiteralArray(
       parameters);                                   // parameter
 }
 
-const Operator* JSOperatorBuilder::CreateArrayFromIterable() {
-  return new (zone()) Operator(              // --
-      IrOpcode::kJSCreateArrayFromIterable,  // opcode
-      Operator::kNoProperties,               // properties
-      "JSCreateArrayFromIterable",           // name
-      1, 1, 1, 1, 1, 2);                     // counts
+const Operator* JSOperatorBuilder::CreateArrayFromIterable(
+    VectorSlotPair const& feedback) {
+  FeedbackParameter parameters(feedback);
+  return new (zone()) Operator1<FeedbackParameter>(  // --
+      IrOpcode::kJSCreateArrayFromIterable,          // opcode
+      Operator::kNoProperties,                       // properties
+      "JSCreateArrayFromIterable",                   // name
+      1, 1, 1, 1, 1, 2,                              // counts
+      parameters);                                   // parameter
 }
 
 const Operator* JSOperatorBuilder::CreateLiteralObject(
