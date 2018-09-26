@@ -22,6 +22,30 @@
       "revId": "c2088790aee758417c63532aa931447959af954e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1141fec4_49c2130e",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-26T18:56:49Z",
+      "side": 1,
+      "message": "I\u0027ve tested with GCC-7.3, maybe yours is older and doesn\u0027t know that option yet? You could put the #pragma stuff behind an #if checking for GCC version?\n\nOr maybe the problem can be solved recursively by inserting a line in between the two existing #pragmas (I haven\u0027t tested this):\n#pragma GCC diagnostic ignored \"-Wpragmas\"\n\nI\u0027m also fine with dropping the #pragma entirely if it causes more trouble than benefit; I was just trying to be helpful to non-officially-supported platforms ;-)",
+      "parentUuid": "d491b222_2f32f0c2",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "c2088790aee758417c63532aa931447959af954e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
