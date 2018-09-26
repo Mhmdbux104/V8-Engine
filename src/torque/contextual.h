@@ -29,30 +29,38 @@ class ContextualVariable {
  public:
   using VariableType = VarType;
 
+  class ScopeBase {
+   public:
+    explicit ScopeBase(VarType* storage) : previous_(Top()) { Top() = storage; }
+    ~ScopeBase() { Top() = previous_; }
+
+   private:
+    VarType* previous_;
+
+    static_assert(std::is_base_of<ContextualVariable, Derived>::value,
+                  "Curiously Recurring Template Pattern");
+
+    DISALLOW_NEW_AND_DELETE();
+    DISALLOW_COPY_AND_ASSIGN(ScopeBase);
+  };
+
   // A {Scope} contains a new object of type {VarType} and gives
   // ContextualVariable::Get() access to it. Upon destruction, the contextual
   // variable is restored to the state before the {Scope} was created. Scopes
   // have to follow a stack discipline:  A {Scope} has to be destructed before
   // any older scope is destructed.
-  class Scope {
+  class Scope : public ScopeBase {
    public:
     template <class... Args>
     explicit Scope(Args&&... args)
-        : current_(std::forward<Args>(args)...), previous_(Top()) {
-      Top() = &current_;
-    }
+        : ScopeBase(&current_), current_(std::forward<Args>(args)...) {}
     ~Scope() {
       // Ensure stack discipline.
       DCHECK_EQ(&current_, Top());
-      Top() = previous_;
     }
 
    private:
     VarType current_;
-    VarType* previous_;
-
-    static_assert(std::is_base_of<ContextualVariable, Derived>::value,
-                  "Curiously Recurring Template Pattern");
 
     DISALLOW_NEW_AND_DELETE();
     DISALLOW_COPY_AND_ASSIGN(Scope);

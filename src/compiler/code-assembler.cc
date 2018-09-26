@@ -1735,6 +1735,20 @@ void CodeAssemblerLabel::UpdateVariablesAfterBind() {
   bound_ = true;
 }
 
+// static
+Node* PhiNodeCreation::UntypedNewPhiNode(CodeAssemblerState* state,
+                                         MachineRepresentation rep,
+                                         const std::vector<Node*>& inputs) {
+  return state->raw_assembler_->Phi(rep, static_cast<int>(inputs.size()),
+                                    &inputs.front());
+}
+
+// static
+void PhiNodeCreation::UntypedAppendPhiInput(CodeAssemblerState* state,
+                                            Node* phi, Node* input) {
+  state->raw_assembler_->AppendPhiInput(phi, input);
+}
+
 }  // namespace compiler
 
 Smi* CheckObjectType(Object* value, Smi* type, String* location) {
