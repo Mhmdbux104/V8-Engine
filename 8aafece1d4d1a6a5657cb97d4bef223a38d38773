@@ -46,6 +46,29 @@
       "revId": "8aafece1d4d1a6a5657cb97d4bef223a38d38773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0d802c4_21ad531b",
+        "filename": "src/utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-26T09:10:45Z",
+      "side": 1,
+      "message": "Here you expect only parents with the default traits type. Just remove the template args.",
+      "range": {
+        "startLine": 1710,
+        "startChar": 32,
+        "endLine": 1710,
+        "endChar": 46
+      },
+      "revId": "8aafece1d4d1a6a5657cb97d4bef223a38d38773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
