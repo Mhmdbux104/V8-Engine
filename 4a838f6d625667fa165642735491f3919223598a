@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4c4a99b_4cd0893c",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-26T13:28:04Z",
+      "side": 1,
+      "message": "Perhaps this TODO can be removed as well?",
+      "revId": "4a838f6d625667fa165642735491f3919223598a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
