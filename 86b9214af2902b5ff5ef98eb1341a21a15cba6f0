@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0847aaf8_bab60547",
+        "filename": "src/heap/factory-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-26T11:39:14Z",
+      "side": 1,
+      "message": "Not for this CL but would it make sense to just access roots through Isolate, or IsolateData somehow?",
+      "range": {
+        "startLine": 22,
+        "startChar": 28,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "86b9214af2902b5ff5ef98eb1341a21a15cba6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d81dd9db_e83046e3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4339,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-26T11:39:14Z",
+      "side": 1,
+      "message": "Now, I see what you mean. I see that this is not ideal but I also think that it somehow belongs to Heap, as Heap is used to configure constraints (and their defaults).",
+      "range": {
+        "startLine": 4339,
+        "startChar": 18,
+        "endLine": 4339,
+        "endChar": 35
+      },
+      "revId": "86b9214af2902b5ff5ef98eb1341a21a15cba6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a6e3644_346fb727",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-26T11:39:14Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 775,
+        "startChar": 30,
+        "endLine": 775,
+        "endChar": 31
+      },
+      "revId": "86b9214af2902b5ff5ef98eb1341a21a15cba6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e426519_02a5100d",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-26T11:39:14Z",
+      "side": 1,
+      "message": "isolate_data_instance_(std::move(....)) ?",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 24
+      },
+      "revId": "86b9214af2902b5ff5ef98eb1341a21a15cba6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b48f07c4_da1919c6",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-26T11:39:14Z",
+      "side": 1,
+      "message": "Why not initializer list?",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "86b9214af2902b5ff5ef98eb1341a21a15cba6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d135bc8_71dd55ef",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-26T11:39:14Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 1403,
+        "startChar": 29,
+        "endLine": 1403,
+        "endChar": 30
+      },
+      "revId": "86b9214af2902b5ff5ef98eb1341a21a15cba6f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
