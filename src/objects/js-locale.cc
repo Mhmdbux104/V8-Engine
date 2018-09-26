@@ -161,15 +161,466 @@ bool PopulateLocaleWithUnicodeTags(Isolate* isolate, const char* icu_locale,
 
   return true;
 }
+
+std::string ReplaceCommon(const std::string& tag, const icu::Locale& tag_locale,
+                          const icu::Locale& replaced_locale) {
+  CHECK(!replaced_locale.isBogus());
+  char langtag[ULOC_FULLNAME_CAPACITY];
+  UErrorCode status = U_ZERO_ERROR;
+  int length = uloc_toLanguageTag(replaced_locale.getName(), langtag,
+                                  ULOC_FULLNAME_CAPACITY, false, &status);
+  CHECK(U_SUCCESS(status));
+  DCHECK_GT(length, 0);
+  std::string replaced(langtag, length);
+  size_t region_length = strlen(tag_locale.getCountry());
+  size_t script_length = strlen(tag_locale.getScript());
+  size_t other_pos = strlen(tag_locale.getLanguage()) +
+                     (script_length > 0 ? 1 : 0)                    // for '-'
+                     + script_length + (region_length > 0 ? 1 : 0)  // for '-'
+                     + region_length;
+  replaced += tag.substr(other_pos);
+  return replaced;
+}
+
+// ecma402 #sec-apply-options-to-tag
+// 10.b.ii. Set tag to tag with the substring corresponding to the language
+// production replaced by the string language.
+std::string ReplaceLanguage(const std::string& tag,
+                            const std::string& language) {
+  icu::Locale tag_locale(tag.c_str());
+  std::string lang = language;
+  if (strlen(tag_locale.getScript()) > 0) {
+    lang += "-";
+    lang += tag_locale.getScript();
+  }
+  icu::Locale replaced_locale(lang.c_str(), tag_locale.getCountry());
+  return ReplaceCommon(tag, tag_locale, replaced_locale);
+}
+
+// ecma402 #sec-apply-options-to-tag
+// 12.b.
+// i. If tag does not contain a region production, then
+//  1. Set tag to tag with the substring corresponding to the region
+//     production replaced by the string region.
+// ii. Else,
+//  1. Set tag to tag with the substring corresponding to the region production
+//     replaced by the string region.
+std::string ReplaceRegion(const std::string& tag, const std::string& region) {
+  icu::Locale tag_locale(tag.c_str());
+  std::string lang = tag_locale.getLanguage();
+  if (strlen(tag_locale.getScript()) > 0) {
+    lang += "-";
+    lang += tag_locale.getScript();
+  }
+  icu::Locale replaced_locale(lang.c_str(), region.c_str());
+  return ReplaceCommon(tag, tag_locale, replaced_locale);
+}
+
+// ecma402 #sec-apply-options-to-tag
+// 12.a.
+// i. If tag does not contain a script production, then
+// 1. Set tag to the concatenation of the language production of tag, "-",
+// script, and the rest of tag.
+// ii. Else,
+// 1. Set tag to tag with the substring corresponding to the script
+std::string ReplaceScript(const std::string& tag, const std::string& script) {
+  icu::Locale tag_locale(tag.c_str());
+  std::string lang = tag_locale.getLanguage();
+  if (script.length() > 0) {
+    lang += "-";
+    lang += script.c_str();
+  }
+  icu::Locale replaced_locale(lang.c_str(), tag_locale.getCountry());
+  return ReplaceCommon(tag, tag_locale, replaced_locale);
+}
+
+bool IsLowerAscii(char c) { return c >= 'a' && c < 'z'; }
+bool IsDigit(char digit) { return '0' <= digit && digit <= '9'; }
+bool IsAlphaNum(char c) { return IsLowerAscii(c) || IsDigit(c); }
+
+// Return the length of alpha matched.
+size_t ScanAlpha(const std::string& tag, size_t pos) {
+  size_t length = 0;
+  while (pos < tag.length() && IsLowerAscii(tag[pos++])) length++;
+  return length;
+}
+
+// Return the length of digit matched.
+size_t ScanDigit(const std::string& tag, size_t pos) {
+  size_t length = 0;
+  while (pos < tag.length() && IsDigit(tag[pos++])) length++;
+  return length;
+}
+
+// Return the length of Alphanum matched.
+size_t ScanAlphaNum(const std::string& tag, size_t pos) {
+  size_t length = 0;
+  while (pos < tag.length() && IsAlphaNum(tag[pos++])) length++;
+  return length;
+}
+
+// Return the length of extlang matched.
+size_t ScanExtLang(const std::string& tag, size_t pos) {
+  // extlang   = 3ALPHA              ; selected ISO 639 codes
+  //             *2("-" 3ALPHA)      ; permanently reserved
+  if (ScanAlpha(tag, pos) != 3) return 0;
+  pos += 3;  // length of 3ALPHA
+  for (int i = 0; i < 2; i++) {
+    if ((tag.length() >= pos + 4) && tag[pos] == '-') {
+      if (ScanAlpha(tag, pos + 1) != 3) return 0;
+      pos += 4;  // length of "-" 3ALPHA
+    }
+  }
+  return pos;
+}
+
+// Assumes the input is a lowercase ascii string.
+bool MatchesLanguageProduction(const std::string& tag) {
+  // Based on https://tools.ietf.org/html/rfc5646#section-2.1:
+  //
+  // language  = 2*3ALPHA            ; shortest ISO 639 code
+  //             ["-" extlang]       ; sometimes followed by
+  //                                 ; extended language subtags
+  //           / 4ALPHA              ; or reserved for future use
+  //           / 5*8ALPHA            ; or registered language subtag
+  //
+
+  size_t alpha_length = ScanAlpha(tag, 0);
+  if (alpha_length == 2 || alpha_length == 3) {
+    if ((tag.length() >= alpha_length + 4) && (tag[alpha_length] == '-')) {
+      // extlang
+      return tag.length() ==
+             alpha_length + 1 + ScanExtLang(tag, alpha_length + 1);
+    } else {
+      return tag.length() == alpha_length;
+    }
+  } else if (4 <= alpha_length && alpha_length <= 8) {
+    return tag.length() == alpha_length;
+  }
+  return false;
+}
+
+// Assumes the input is a lowercase ascii string
+bool MatchesScriptProduction(const std::string& tag) {
+  // Based on https://tools.ietf.org/html/rfc5646#section-2.1:
+  //
+  // script        = 4ALPHA              ; ISO 15924 code
+  return tag.length() == 4 && ScanAlpha(tag, 0) == 4;
+}
+
+// Assumes the input is a lowercase ascii string
+bool MatchesRegionProduction(const std::string& tag) {
+  // Based on https://tools.ietf.org/html/rfc5646#section-2.1:
+  //
+  // region        = 2ALPHA              ; ISO 3166-1 code
+  //               / 3DIGIT              ; UN M.49 code
+
+  return (tag.length() == 2 && ScanAlpha(tag, 0) == 2) ||
+         (tag.length() == 3 && ScanDigit(tag, 0) == 3);
+}
+
+// Assumes the input is a lowercase ascii string
+bool MatchesGrandfatheredProduction(const std::string& tag) {
+  // Based on https://tools.ietf.org/html/rfc5646#section-2.1:
+  //
+  // grandfathered = irregular           ; non-redundant tags registered
+  //               / regular             ; during the RFC 3066 era
+  //
+  // irregular     = "en-GB-oed"         ; irregular tags do not match
+  //               / "i-ami"             ; the 'langtag' production and
+  //               / "i-bnn"             ; would not otherwise be
+  //               / "i-default"         ; considered 'well-formed'
+  //               / "i-enochian"        ; These tags are all valid,
+  //               / "i-hak"             ; but most are deprecated
+  //               / "i-klingon"         ; in favor of more modern
+  //               / "i-lux"             ; subtags or subtag
+  //               / "i-mingo"           ; combination
+  //               / "i-navajo"
+  //               / "i-pwn"
+  //               / "i-tao"
+  //               / "i-tay"
+  //               / "i-tsu"
+  //               / "sgn-BE-FR"
+  //               / "sgn-BE-NL"
+  //               / "sgn-CH-DE"
+  //
+  // regular       = "art-lojban"        ; these tags match the 'langtag'
+  //               / "cel-gaulish"       ; production, but their subtags
+  //               / "no-bok"            ; are not extended language
+  //               / "no-nyn"            ; or variant subtags: their meaning
+  //               / "zh-guoyu"          ; is defined by their registration
+  //               / "zh-hakka"          ; and all of these are deprecated
+  //               / "zh-min"            ; in favor of a more modern
+  //               / "zh-min-nan"        ; subtag or sequence of subtags
+  //               / "zh-xiang"
+
+  const char* tag_cstr = tag.c_str();
+
+#define GRANDFATHERED_TAGS_LIST(V) \
+  V("art-lojban", 10)              \
+  V("cel-gaulish", 11)             \
+  V("en-gb-oed", 9)                \
+  V("i-ami", 5)                    \
+  V("i-bnn", 5)                    \
+  V("i-default", 9)                \
+  V("i-enochian", 10)              \
+  V("i-hak", 5)                    \
+  V("i-klingon", 9)                \
+  V("i-lux", 5)                    \
+  V("i-mingo", 7)                  \
+  V("i-navajo", 8)                 \
+  V("i-pwn", 5)                    \
+  V("i-tao", 5)                    \
+  V("i-tay", 5)                    \
+  V("i-tsu", 5)                    \
+  V("no-bok", 6)                   \
+  V("no-nyn", 6)                   \
+  V("sgn-be-fr", 9)                \
+  V("sgn-be-nl", 9)                \
+  V("sgn-ch-de", 9)                \
+  V("zh-guoyu", 8)                 \
+  V("zh-hakka", 8)                 \
+  V("zh-min", 6)                   \
+  V("zh-min-nan", 10)              \
+  V("zh-xiang", 8)
+
+#define CHECK_IF_GRANDFATHERED_TAG(T, S) \
+  if (strncmp(tag_cstr, T, S) == 0) {    \
+    return true;                         \
+  }
+  GRANDFATHERED_TAGS_LIST(CHECK_IF_GRANDFATHERED_TAG);
+  return false;
+#undef GRANDFATHERED_TAGS_LIST
+#undef CHECK_IF_GRANDFATHERED_TAG
+}
+
+// Assumes the input is a lowercase ascii string
+bool MatchesPrivateUseProduction(const std::string& tag) {
+  // Based on https://tools.ietf.org/html/rfc5646#section-2.1:
+  //
+  // privateuse    = "x" 1*("-" (1*8alphanum))
+
+  if (tag.length() < 3 || tag[0] != 'x') return false;
+  size_t pos = 2;
+  while (pos < tag.length()) {
+    if (tag[pos++] != '-') return false;
+    size_t alphanum_len = ScanAlphaNum(tag, pos);
+    if ((alphanum_len < 1) || (8 < alphanum_len)) return false;
+    pos += alphanum_len;
+  }
+  return pos == tag.length();
+}
+
+char AsciiToLower(char c) {
+  if (c < 'A' || c > 'Z') {
+    return c;
+  }
+  return c | (1 << 5);
+}
+
+MaybeHandle<String> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
+                                      Handle<JSReceiver> options) {
+  const char* method = "Intl.Locale";
+  Factory* factory = isolate->factory();
+  std::string tag_str(tag->ToCString().get());
+
+  // 2. If IsStructurallyValidLanguageTag(tag) is false, throw a RangeError
+  // exception.
+  if (!Intl::IsStructurallyValidLanguageTag(isolate, tag_str)) {
+    THROW_NEW_ERROR(isolate,
+                    NewRangeError(MessageTemplate::kInvalidLanguageTag, tag),
+                    String);
+  }
+
+  // 3. Let language be ? GetOption(options, "language", "string",
+  // undefined, undefined).
+  static std::vector<const char*> empty_values = {};
+  std::unique_ptr<char[]> language_str = nullptr;
+  Maybe<bool> maybe_found_language = Intl::GetStringOption(
+      isolate, options, "language", empty_values, method, &language_str);
+  // 4. If language is not undefined, then
+  if (!maybe_found_language.IsNothing() && language_str.get() != nullptr) {
+    std::string lang(language_str.get());
+    std::transform(lang.begin(), lang.end(), lang.begin(), AsciiToLower);
+    // a. If language does not match the language production, throw a RangeError
+    // exception.
+    // b. If  language matches the grandfathered production, throw a RangeError
+    // exception.
+    if (!MatchesLanguageProduction(lang) ||
+        MatchesGrandfatheredProduction(lang)) {
+      THROW_NEW_ERROR(
+          isolate,
+          NewRangeError(MessageTemplate::kValueOutOfRange,
+                        factory->NewStringFromAsciiChecked(language_str.get()),
+                        factory->NewStringFromAsciiChecked(method),
+                        factory->NewStringFromStaticChars("language")),
+          String);
+    }
+  }
+
+  // 5. Let script be ? GetOption(options, "script", "string", undefined,
+  // undefined).
+  std::unique_ptr<char[]> script_str = nullptr;
+  Maybe<bool> maybe_found_script =
+      Intl::GetStringOption(isolate, options, "script", empty_values,
+                            "ApplyOptionsToTag", &script_str);
+
+  // 6. If script is not undefined, then
+  if (!maybe_found_script.IsNothing() && script_str.get() != nullptr) {
+    // a. If script does not match the script production, throw a RangeError
+    // exception.
+    std::string script(script_str.get());
+    std::transform(script.begin(), script.end(), script.begin(), AsciiToLower);
+    if (!MatchesScriptProduction(script)) {
+      THROW_NEW_ERROR(
+          isolate,
+          NewRangeError(MessageTemplate::kValueOutOfRange,
+                        factory->NewStringFromAsciiChecked(script_str.get()),
+                        factory->NewStringFromAsciiChecked(method),
+                        factory->NewStringFromStaticChars("script")),
+          String);
+    }
+  }
+
+  // 7. Let region be ? GetOption(options, "region", "string", undefined,
+  // undefined).
+  std::unique_ptr<char[]> region_str = nullptr;
+  Maybe<bool> maybe_found_region =
+      Intl::GetStringOption(isolate, options, "region", empty_values,
+                            "ApplyOptionsToTag", &region_str);
+
+  // 8. If region is not undefined, then
+  if (!maybe_found_region.IsNothing() && region_str.get() != nullptr) {
+    // a. If region does not match the region production, throw a RangeError
+    // exception.
+    std::string region(region_str.get());
+    std::transform(region.begin(), region.end(), region.begin(), AsciiToLower);
+    if (!MatchesRegionProduction(region)) {
+      THROW_NEW_ERROR(
+          isolate,
+          NewRangeError(MessageTemplate::kValueOutOfRange,
+                        factory->NewStringFromAsciiChecked(region_str.get()),
+                        factory->NewStringFromAsciiChecked(method),
+                        factory->NewStringFromStaticChars("region")),
+          String);
+    }
+  }
+
+  // 9. If tag matches the grandfathered production,
+  std::transform(tag_str.begin(), tag_str.end(), tag_str.begin(), AsciiToLower);
+  if (MatchesGrandfatheredProduction(tag_str)) {
+    // a. Set tag to CanonicalizeLanguageTag(tag).
+    Maybe<std::string> maybe_canonicalize_language_tag =
+        Intl::CanonicalizeLanguageTag(isolate, tag);
+    MAYBE_RETURN(maybe_canonicalize_language_tag, Handle<String>());
+    tag_str = maybe_canonicalize_language_tag.FromJust();
+    tag = factory->NewStringFromAsciiChecked(tag_str.c_str());
+  }
+
+  // 10. If language is not undefined,
+  if (!maybe_found_language.IsNothing() && language_str.get() != nullptr) {
+    std::transform(tag_str.begin(), tag_str.end(), tag_str.begin(),
+                   AsciiToLower);
+    // a. If tag matches the privateuse or grandfathered production,
+    if (MatchesGrandfatheredProduction(tag_str) ||
+        MatchesPrivateUseProduction(tag_str)) {
+      // i. Set tag to language.
+      tag_str = language_str.get();
+      tag = factory->NewStringFromAsciiChecked(tag_str.c_str());
+      std::transform(tag_str.begin(), tag_str.end(), tag_str.begin(),
+                     AsciiToLower);
+      // ii. If tag matches the grandfathered production,
+      if (MatchesGrandfatheredProduction(tag_str)) {
+        // 1. Set tag to CanonicalizeLanguageTag(tag).
+        Maybe<std::string> maybe_canonicalize_language_tag =
+            Intl::CanonicalizeLanguageTag(isolate, tag);
+        MAYBE_RETURN(maybe_canonicalize_language_tag, Handle<String>());
+        tag_str = maybe_canonicalize_language_tag.FromJust();
+        tag = factory->NewStringFromAsciiChecked(tag_str.c_str());
+      }
+    } else {
+      // b. Else,
+      // i. Assert: tag matches the langtag production.
+      // ii. Set tag to tag with the substring corresponding to the language
+      // production replaced by the string language.
+      tag_str = ReplaceLanguage(tag_str, language_str.get());
+      tag = factory->NewStringFromAsciiChecked(tag_str.c_str());
+    }
+  }
+
+  // 11. If tag matches the privateuse or grandfathered production,
+  std::transform(tag_str.begin(), tag_str.end(), tag_str.begin(), AsciiToLower);
+  if (MatchesGrandfatheredProduction(tag_str) ||
+      MatchesPrivateUseProduction(tag_str)) {
+    // a. If script is not undefined, or if region is not undefined, throw a
+    // RangeError exception.
+    if (!maybe_found_script.IsNothing() && script_str.get() != nullptr) {
+      THROW_NEW_ERROR(
+          isolate,
+          NewRangeError(MessageTemplate::kValueOutOfRange,
+                        factory->NewStringFromAsciiChecked(script_str.get()),
+                        factory->NewStringFromAsciiChecked(method),
+                        factory->NewStringFromStaticChars("script")),
+          String);
+    }
+    if (!maybe_found_region.IsNothing() && region_str.get() != nullptr) {
+      THROW_NEW_ERROR(
+          isolate,
+          NewRangeError(MessageTemplate::kValueOutOfRange,
+                        factory->NewStringFromAsciiChecked(region_str.get()),
+                        factory->NewStringFromAsciiChecked(method),
+                        factory->NewStringFromStaticChars("region")),
+          String);
+    }
+  } else {
+    // 12. Else,
+    // a. If script is not undefined, then
+    if (!maybe_found_script.IsNothing() && script_str.get() != nullptr) {
+      // i. If tag does not contain a script production, then
+      // 1. Set tag to the concatenation of the language production of tag, "-",
+      // script, and the rest of tag.
+      // ii. Else,
+      // 1. Set tag to tag with the substring corresponding to the script
+      // production replaced by the string script.
+      tag_str = ReplaceScript(tag_str, script_str.get());
+      tag = factory->NewStringFromAsciiChecked(tag_str.c_str());
+    }
+
+    // b. If region is not undefined, then
+    if (!maybe_found_region.IsNothing() && region_str.get() != nullptr) {
+      // i. If tag does not contain a region production, then
+      // 1. Set tag to the concatenation of the language production of tag, the
+      // substring corresponding to the "-" script production if present, "-",
+      // region, and the rest of tag.
+      // ii. Else,
+      // 1. Set tag to tag with the substring corresponding to the region
+      // production replaced by the string region.
+      tag_str = ReplaceRegion(tag_str, region_str.get());
+      tag = factory->NewStringFromAsciiChecked(tag_str.c_str());
+    }
+  }
+
+  // 13. Return CanonicalizeLanguageTag(tag).
+  Maybe<std::string> maybe_canonicalize_language_tag =
+      Intl::CanonicalizeLanguageTag(isolate, tag);
+  MAYBE_RETURN(maybe_canonicalize_language_tag, Handle<String>());
+  tag_str = maybe_canonicalize_language_tag.FromJust();
+  return factory->NewStringFromAsciiChecked(tag_str.c_str());
+}
+
 }  // namespace
 
 MaybeHandle<JSLocale> JSLocale::InitializeLocale(Isolate* isolate,
                                                  Handle<JSLocale> locale_holder,
-                                                 Handle<String> locale,
+                                                 Handle<String> in_locale,
                                                  Handle<JSReceiver> options) {
   static const char* const kMethod = "Intl.Locale";
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   UErrorCode status = U_ZERO_ERROR;
+  Handle<String> locale;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, locale,
+                             ApplyOptionsToTag(isolate, in_locale, options),
+                             JSLocale);
 
   // Get ICU locale format, and canonicalize it.
   char icu_result[ULOC_FULLNAME_CAPACITY];
