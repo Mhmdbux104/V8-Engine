@@ -116,43 +116,59 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(
   // Placeholder for return value.
   Object* value = nullptr;
 
-  using JSEntryFunction =
-      GeneratedCode<Object*(Object * new_target, Object * target,
-                            Object * receiver, int argc, Object*** args)>;
-
-  Handle<Code> code;
-  switch (execution_target) {
-    case Execution::Target::kCallable:
-      code = is_construct ? isolate->factory()->js_construct_entry_code()
-                          : isolate->factory()->js_entry_code();
-      break;
-    case Execution::Target::kRunMicrotasks:
-      code = isolate->factory()->js_run_microtasks_entry_code();
-      break;
-    default:
-      UNREACHABLE();
-  }
-
   {
     // Save and restore context around invocation and block the
     // allocation of handles without explicit handle scopes.
     SaveContext save(isolate);
     SealHandleScope shs(isolate);
-    JSEntryFunction stub_entry =
-        JSEntryFunction::FromAddress(isolate, code->entry());
 
     if (FLAG_clear_exceptions_on_js_entry) isolate->clear_pending_exception();
 
-    // Call the function through the right JS entry stub.
-    Object* orig_func = *new_target;
-    Object* func = *target;
-    Object* recv = *receiver;
-    Object*** argv = reinterpret_cast<Object***>(args);
-    if (FLAG_profile_deserialization && target->IsJSFunction()) {
-      PrintDeserializedCodeInfo(Handle<JSFunction>::cast(target));
+    switch (execution_target) {
+      case Execution::Target::kCallable: {
+        Handle<Code> code = is_construct
+                                ? isolate->factory()->js_construct_entry_code()
+                                : isolate->factory()->js_entry_code();
+        using JSEntryFunction =
+            GeneratedCode<Object*(Object * new_target, Object * target,
+                                  Object * receiver, int argc, Object*** args)>;
+        JSEntryFunction stub_entry =
+            JSEntryFunction::FromAddress(isolate, code->entry());
+
+        // Call the function through the right JS entry stub.
+        Object* orig_func = *new_target;
+        Object* func = *target;
+        Object* recv = *receiver;
+        Object*** argv = reinterpret_cast<Object***>(args);
+        if (FLAG_profile_deserialization && target->IsJSFunction()) {
+          PrintDeserializedCodeInfo(Handle<JSFunction>::cast(target));
+        }
+        RuntimeCallTimerScope timer(isolate,
+                                    RuntimeCallCounterId::kJS_Execution);
+        value = stub_entry.Call(orig_func, func, recv, argc, argv);
+        break;
+      }
+      case Execution::Target::kRunMicrotasks: {
+        Handle<Code> code = isolate->factory()->js_run_microtasks_entry_code();
+        using RunMicrotaskFunction = GeneratedCode<Object*(Object * receiver)>;
+        RunMicrotaskFunction stub_entry =
+            RunMicrotaskFunction::FromAddress(isolate, code->entry());
+
+        RuntimeCallTimerScope timer(isolate,
+                                    RuntimeCallCounterId::kJS_Execution);
+#if defined(V8_TARGET_ARCH_IA32)
+        // RunMicrotask needs register parameters instead of stack parameters,
+        // and all but ia32 cdecl calling convention uses register parameters.
+        // Use fastcall on ia32 to pass the first parameter via a register.
+        value = stub_entry.CallAsFastCall(*receiver);
+#else
+        value = stub_entry.Call(*receiver);
+#endif
+        break;
+      }
+      default:
+        UNREACHABLE();
     }
-    RuntimeCallTimerScope timer(isolate, RuntimeCallCounterId::kJS_Execution);
-    value = stub_entry.Call(orig_func, func, recv, argc, argv);
   }
 
 #ifdef VERIFY_HEAP
@@ -266,10 +282,10 @@ MaybeHandle<Object> Execution::TryCall(
 }
 
 MaybeHandle<Object> Execution::RunMicrotasks(
-    Isolate* isolate, MessageHandling message_handling,
-    MaybeHandle<Object>* exception_out) {
+    Isolate* isolate, Handle<MicrotaskQueue> microtask_queue,
+    MessageHandling message_handling, MaybeHandle<Object>* exception_out) {
   auto undefined = isolate->factory()->undefined_value();
-  return TryCall(isolate, undefined, undefined, 0, {}, message_handling,
+  return TryCall(isolate, undefined, microtask_queue, 0, {}, message_handling,
                  exception_out, Target::kRunMicrotasks);
 }
 

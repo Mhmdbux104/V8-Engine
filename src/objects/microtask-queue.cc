@@ -32,8 +32,25 @@ void MicrotaskQueue::EnqueueMicrotask(Isolate* isolate,
 }
 
 // static
-void MicrotaskQueue::RunMicrotasks(Handle<MicrotaskQueue> microtask_queue) {
-  UNIMPLEMENTED();
+int MicrotaskQueue::RunMicrotasks(Isolate* isolate,
+                                  Handle<MicrotaskQueue> microtask_queue) {
+  MaybeHandle<Object> maybe_exception;
+  MaybeHandle<Object> maybe_result = Execution::RunMicrotasks(
+      isolate, microtask_queue, Execution::MessageHandling::kReport,
+      &maybe_exception);
+
+  // If execution is terminating, bail out, clean up, and propagate to
+  // TryCatch scope.
+  if (maybe_result.is_null() && maybe_exception.is_null()) {
+    microtask_queue->set_queue(ReadOnlyRoots(isolate).empty_fixed_array());
+    microtask_queue->set_pending_microtask_count(0);
+    return -1;
+  }
+  DCHECK_EQ(0, microtask_queue->pending_microtask_count());
+  DCHECK_EQ(0, microtask_queue->queue()->length());
+
+  // TODO(tzik): Return the number of microtasks run in this round.
+  return 0;
 }
 
 }  // namespace internal
