@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88cdf779_7adbd3b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-26T15:13:11Z",
+      "side": 1,
+      "message": "This isn\u0027t quite grammatically correct. Please fix this line.",
+      "revId": "abdd8c7ab339e18c2da30138a87239dbde3222df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0937fcf9_92205106",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-26T15:13:11Z",
+      "side": 1,
+      "message": "Please add some more text on the motivation for this change",
+      "revId": "abdd8c7ab339e18c2da30138a87239dbde3222df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
