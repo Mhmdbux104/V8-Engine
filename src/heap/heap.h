@@ -1393,6 +1393,11 @@ class Heap {
   // Mostly useful for debugging.
   bool GcSafeCodeContains(HeapObject* code, Address addr);
 
+  // ===========================================================================
+  // MicrotaskQueue access. ====================================================
+  // ===========================================================================
+  void SetMicrotaskQueueParam(Handle<MicrotaskQueue> microtask_queue);
+
 // =============================================================================
 #ifdef VERIFY_HEAP
   // Verify the heap is in its normal state before or after a GC.
