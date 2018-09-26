@@ -112,6 +112,18 @@ class GeneratedCode {
     // When running without a simulator we call the entry directly.
     return fn_ptr_(args...);
   }
+
+#if defined(V8_TARGET_ARCH_IA32)
+  Return CallAsFastCall(Args... args) {
+#if defined(_WIN32)
+    using FastCallSignature = __fastcall Signature;
+#else
+    using FastCallSignature = __attribute__((fastcall)) Signature;
+#endif
+    return reinterpret_cast<FastCallSignature*>(fn_ptr_)(args...);
+  }
+#endif
+
 #endif
 
  private:

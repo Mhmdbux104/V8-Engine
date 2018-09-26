@@ -630,7 +630,6 @@ class InternalBuiltinsAssembler : public CodeStubAssembler {
       : CodeStubAssembler(state) {}
 
   TNode<MicrotaskQueue> GetDefaultMicrotaskQueue();
-  TNode<MicrotaskQueue> TakeMicrotaskQueueParam();
   TNode<IntPtrT> GetPendingMicrotaskCount(
       TNode<MicrotaskQueue> microtask_queue);
   void SetPendingMicrotaskCount(TNode<MicrotaskQueue> microtask_queue,
@@ -727,13 +726,6 @@ TF_BUILTIN(AdaptorWithBuiltinExitFrame, InternalBuiltinsAssembler) {
 TNode<MicrotaskQueue> InternalBuiltinsAssembler::GetDefaultMicrotaskQueue() {
   return TNode<MicrotaskQueue>::UncheckedCast(
       LoadRoot(RootIndex::kDefaultMicrotaskQueue));
-}
-
-TNode<MicrotaskQueue> InternalBuiltinsAssembler::TakeMicrotaskQueueParam() {
-  TNode<MicrotaskQueue> microtask_queue = TNode<MicrotaskQueue>::UncheckedCast(
-      LoadRoot(RootIndex::kMicrotaskQueueParam));
-  StoreRoot(RootIndex::kMicrotaskQueueParam, UndefinedConstant());
-  return microtask_queue;
 }
 
 TNode<IntPtrT> InternalBuiltinsAssembler::GetPendingMicrotaskCount(
@@ -914,7 +906,8 @@ TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
 TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
   // Load the current context from the isolate.
   TNode<Context> current_context = GetCurrentContext();
-  TNode<MicrotaskQueue> microtask_queue = TakeMicrotaskQueueParam();
+  TNode<MicrotaskQueue> microtask_queue =
+      UncheckedCast<MicrotaskQueue>(Parameter(Descriptor::kReceiver));
 
   Label init_queue_loop(this);
   Goto(&init_queue_loop);
