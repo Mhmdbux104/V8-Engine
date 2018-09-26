@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// Flags: --allow-natives-syntax
+
 // Test spreading of holey arrays. Holes should be replaced with undefined.
 
 var a = [, 2];
@@ -35,6 +37,15 @@ assertTrue(foo0(...a));
 
 function foo1() { return arguments.hasOwnProperty(1); }
 assertTrue(foo1(2, ...a));
+
+function spread(x) { return [...x]; }
+spread([1,2]);
+spread([2,3]);
+// Trigger optimization for fast packed array.
+%OptimizeFunctionOnNextCall(spread);
+spread([4,5]);
+// CheckMaps trigger deopt here.
+assertTrue(spread([4.5, , 5.5]).hasOwnProperty(1));
 
 // This test pollutes the Array prototype. No more tests should be run in the
 // same instance after this.
