@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d4279ad_914fa7de",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T09:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d92573b_9fbbffda",
+      "range": {
+        "startLine": 53,
+        "startChar": 46,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "900becbd_51902496",
         "filename": "src/parsing/expression-classifier.h",
         "patchSetId": 17
@@ -45,6 +69,30 @@
       "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "739a987b_e6c4c260",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T09:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "900becbd_51902496",
+      "range": {
+        "startLine": 54,
+        "startChar": 47,
+        "endLine": 54,
+        "endChar": 54
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "da01dddf_ec663842",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T09:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f11ef79e_0686e7a6",
+      "range": {
+        "startLine": 55,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44eee972_f192783e",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 17
@@ -91,6 +163,30 @@
       "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3caa39cb_9a010b5b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T09:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44eee972_f192783e",
+      "range": {
+        "startLine": 949,
+        "startChar": 14,
+        "endLine": 949,
+        "endChar": 32
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e6093669_ae294ed1",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 4398,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T09:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeaa4aef_97b34961",
+      "range": {
+        "startLine": 4398,
+        "startChar": 13,
+        "endLine": 4398,
+        "endChar": 25
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b0a10be_9845a292",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 17
@@ -128,6 +248,30 @@
       "writtenOn": "2018-09-26T08:34:51Z",
       "side": 1,
       "message": "Why don\u0027t we need to RewindDestructuringAssingments in this branch?\n\nCan you add / make sure there\u0027s a relevant test case: Destructuring assignment happens in the function parameter list + we abort preparsing and hit this branch.\n\n(Note after writing this comment: ah we only full parse the function body, not the function parameters so maybe that\u0027s why? But prob makes sense to add the test case anyway?)",
+      "range": {
+        "startLine": 4413,
+        "startChar": 0,
+        "endLine": 4418,
+        "endChar": 77
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a99fe005_c0ddc2a3",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 4418,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T09:00:53Z",
+      "side": 1,
+      "message": "I moved the full reset to SkipFunction there everything get\u0027s reset to the state before we tried the parse. Do I have to reset this explicitly as well?",
+      "parentUuid": "3b0a10be_9845a292",
       "range": {
         "startLine": 4413,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "3cdfe5c5_991ebd18",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T09:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5606b72c_8c758325",
+      "range": {
+        "startLine": 789,
+        "startChar": 17,
+        "endLine": 789,
+        "endChar": 35
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f66c4940_7952f6ba",
         "filename": "src/parsing/preparser.h",
         "patchSetId": 17
@@ -183,6 +351,30 @@
       "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e4322e5_ab4aa1a5",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T09:00:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f66c4940_7952f6ba",
+      "range": {
+        "startLine": 987,
+        "startChar": 4,
+        "endLine": 987,
+        "endChar": 25
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
