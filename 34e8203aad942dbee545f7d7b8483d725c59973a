@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9774a26_955d33a1",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-26T14:46:50Z",
+      "side": 1,
+      "message": "What\u0027s the case when this fails? Can you please add a test for this?",
+      "range": {
+        "startLine": 310,
+        "startChar": 26,
+        "endLine": 310,
+        "endChar": 43
+      },
+      "revId": "34e8203aad942dbee545f7d7b8483d725c59973a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6672fb_72cc4b58",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-26T14:46:50Z",
+      "side": 1,
+      "message": "It\u0027d be great to fix this in ICU. Can you please file an ICU bug for this?",
+      "revId": "34e8203aad942dbee545f7d7b8483d725c59973a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "549f6c1a_bcd49505",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-26T14:46:50Z",
+      "side": 1,
+      "message": "Why do we need to create a new icu::Locale here? Can we not use date_time_format-\u003elocale()?",
+      "revId": "34e8203aad942dbee545f7d7b8483d725c59973a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2172e3b9_0e401959",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-26T14:46:50Z",
+      "side": 1,
+      "message": "This requires a NULL check for error as per http://www.icu-project.org/apiref/icu4c/classicu_1_1Locale.html#a26e1b7a9f1377d52d2d78f5509afbfce",
+      "range": {
+        "startLine": 842,
+        "startChar": 51,
+        "endLine": 842,
+        "endChar": 69
+      },
+      "revId": "34e8203aad942dbee545f7d7b8483d725c59973a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
