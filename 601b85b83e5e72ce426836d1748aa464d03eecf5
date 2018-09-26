@@ -16,6 +16,24 @@
       "revId": "601b85b83e5e72ce426836d1748aa464d03eecf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e5703dc_d1137cd0",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-09-26T07:52:28Z",
+      "side": 1,
+      "message": "Also can we call it function, not closure, and can you upload the follow-up Chromium CL which adds the counter to the list which is uploaded.",
+      "parentUuid": "ae1fd281_f080343a",
+      "revId": "601b85b83e5e72ce426836d1748aa464d03eecf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
