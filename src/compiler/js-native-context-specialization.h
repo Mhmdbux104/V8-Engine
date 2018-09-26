@@ -69,6 +69,7 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
 
  private:
   Reduction ReduceJSAdd(Node* node);
+  Reduction ReduceJSCreateArrayFromIterable(Node* node);
   Reduction ReduceJSGetSuperConstructor(Node* node);
   Reduction ReduceJSInstanceOf(Node* node);
   Reduction ReduceJSHasInPrototypeChain(Node* node);
