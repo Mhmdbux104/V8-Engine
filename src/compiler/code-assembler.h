@@ -47,6 +47,7 @@ class JSWeakCollection;
 class JSWeakMap;
 class JSWeakSet;
 class MaybeObject;
+class ParameterizedLabelBase;
 class PromiseCapability;
 class PromiseFulfillReactionJobTask;
 class PromiseReaction;
@@ -1399,10 +1400,13 @@ class CodeAssemblerLabel {
   inline bool is_bound() const { return bound_; }
   inline bool is_used() const { return merge_count_ != 0; }
 
+ protected:
+  void Bind();
+  CodeAssemblerState* state() const { return state_; }
+
  private:
   friend class CodeAssembler;
 
-  void Bind();
 #if DEBUG
   void Bind(AssemblerDebugInfo debug_info);
 #endif  // DEBUG
@@ -1454,6 +1458,7 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   friend class CodeAssemblerLabel;
   friend class CodeAssemblerVariable;
   friend class CodeAssemblerTester;
+  friend class PhiNodeCreation;
 
   CodeAssemblerState(Isolate* isolate, Zone* zone,
                      CallDescriptor* call_descriptor, Code::Kind kind,
@@ -1471,6 +1476,14 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   CodeAssemblerCallback call_epilogue_;
 
   DISALLOW_COPY_AND_ASSIGN(CodeAssemblerState);
+};
+
+class PhiNodeCreation {
+ private:
+  friend class internal::ParameterizedLabelBase;
+  static Node* NewPhiNode(CodeAssemblerState* state, MachineRepresentation rep,
+                          const std::vector<Node*>& inputs);
+  static void AppendPhiInput(CodeAssemblerState* state, Node* phi, Node* input);
 };
 
 }  // namespace compiler
