@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bcb2b7dd_afcd815c",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T11:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38ef3fe3_610dc519",
+      "revId": "8769209fd1bdf4b9cf6aa2a2866d28bce063d3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de1200e3_afa48cbd",
         "filename": "src/parsing/expression-classifier.h",
         "patchSetId": 19
@@ -33,6 +51,24 @@
       "revId": "8769209fd1bdf4b9cf6aa2a2866d28bce063d3ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7283f3b1_cf45f222",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T11:57:04Z",
+      "side": 1,
+      "message": "Merged it into the base class",
+      "parentUuid": "de1200e3_afa48cbd",
+      "revId": "8769209fd1bdf4b9cf6aa2a2866d28bce063d3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

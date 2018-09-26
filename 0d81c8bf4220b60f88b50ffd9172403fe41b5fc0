@@ -16,6 +16,24 @@
       "revId": "0d81c8bf4220b60f88b50ffd9172403fe41b5fc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c2e097b_beafc2cb",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-26T11:57:04Z",
+      "side": 0,
+      "message": "I talked with marja, this was only added as a sanity check but actually it\u0027s not important to be set to false. Not all paths of this function will do it because CHECK_OK_* does not enforce resetting on it\u0027s return paths. Furthermore, the state of this member will be set in the next line to the expected value anyhow.",
+      "parentUuid": "f79108fe_4604f906",
+      "revId": "0d81c8bf4220b60f88b50ffd9172403fe41b5fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
