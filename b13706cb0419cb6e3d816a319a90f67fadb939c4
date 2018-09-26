@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "91110f4a_922ef64c",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-26T00:31:54Z",
+      "side": 1,
+      "message": "Added a DCHECK to CodeAssembler::Projection().",
+      "parentUuid": "b83b7002_e79b645a",
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b3cd0bf_8c196c96",
         "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d9a0fc5_7d662bea",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-26T00:31:54Z",
+      "side": 1,
+      "message": "No; AtomicLoad is unimplemented for MachineType::Int64 (see MachineOperatorBuilder::Word64AtomicLoad), which is fine because the machine instruction only cares about words (not sign bits).\nAdded a comment to that effect.",
+      "parentUuid": "2b3cd0bf_8c196c96",
+      "range": {
+        "startLine": 220,
+        "startChar": 52,
+        "endLine": 220,
+        "endChar": 58
+      },
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "15be62b4_60a73e9b",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-26T00:31:54Z",
+      "side": 1,
+      "message": "same",
+      "parentUuid": "631004f2_9df506cc",
+      "range": {
+        "startLine": 392,
+        "startChar": 56,
+        "endLine": 392,
+        "endChar": 62
+      },
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2c33136_854513ea",
         "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
         "patchSetId": 4
@@ -79,6 +145,24 @@
       "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "046ed60a_4a096faf",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-26T00:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2c33136_854513ea",
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "e77ee7bf_c2de4886",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-26T00:31:54Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "57d36eb7_323577c9",
+      "range": {
+        "startLine": 508,
+        "startChar": 19,
+        "endLine": 508,
+        "endChar": 25
+      },
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "596cbca0_29c24ece",
         "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
         "patchSetId": 4
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "40f15aaa_0776957c",
+        "filename": "src/builtins/builtins-sharedarraybuffer-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-26T00:31:54Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "596cbca0_29c24ece",
+      "range": {
+        "startLine": 628,
+        "startChar": 37,
+        "endLine": 628,
+        "endChar": 43
+      },
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9357dd99_96e891b0",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 4
@@ -142,6 +274,24 @@
       "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c76fe2a7_607e62f4",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2605,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-26T00:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9357dd99_96e891b0",
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "e4922b7e_3d2eb73d",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-26T00:31:54Z",
+      "side": 1,
+      "message": "But it doesn\u0027t do any of the validation and index computation, and I think doing a little more than the name implies is less dangerous (for future reuse) than doing fewer checks than the spec says.\n\nI\u0027ve added a comment to clarify.",
+      "parentUuid": "b99a0803_92461a69",
+      "range": {
+        "startLine": 298,
+        "startChar": 8,
+        "endLine": 298,
+        "endChar": 33
+      },
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08358f7f_bde2290e",
         "filename": "src/runtime/runtime-atomics.cc",
         "patchSetId": 4
@@ -220,6 +394,24 @@
     },
     {
       "key": {
+        "uuid": "682f4d83_00f78c13",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-26T00:31:54Z",
+      "side": 1,
+      "message": "Yes, ArrayBuffer (and SharedArrayBuffer) length is guaranteed to fit in a size_t (currently even into a Smi, but I believe there are plans to raise the limit to size_t).",
+      "parentUuid": "08358f7f_bde2290e",
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aea2eb4f_b9be31dd",
         "filename": "src/runtime/runtime-atomics.cc",
         "patchSetId": 4
@@ -234,6 +426,24 @@
       "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3440592a_58cb221e",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-09-26T00:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea2eb4f_b9be31dd",
+      "revId": "b13706cb0419cb6e3d816a319a90f67fadb939c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
