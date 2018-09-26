@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d92573b_9fbbffda",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-26T08:34:51Z",
+      "side": 1,
+      "message": "nit: typo (-\u003e actual)",
+      "range": {
+        "startLine": 53,
+        "startChar": 46,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "900becbd_51902496",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-26T08:34:51Z",
+      "side": 1,
+      "message": "-\u003e without",
+      "range": {
+        "startLine": 54,
+        "startChar": 47,
+        "endLine": 54,
+        "endChar": 54
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11ef79e_0686e7a6",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-26T08:34:51Z",
+      "side": 1,
+      "message": "... this part of the comment is not clear to me... combines how? Isn\u0027t it one or the other based on the bool you pass?",
+      "range": {
+        "startLine": 55,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44eee972_f192783e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-26T08:34:51Z",
+      "side": 1,
+      "message": "Ditto, looks like UnknownError is still a thing",
+      "range": {
+        "startLine": 949,
+        "startChar": 14,
+        "endLine": 949,
+        "endChar": 32
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeaa4aef_97b34961",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 4398,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-26T08:34:51Z",
+      "side": 1,
+      "message": "Can you rename this to did_preparse?",
+      "range": {
+        "startLine": 4398,
+        "startChar": 13,
+        "endLine": 4398,
+        "endChar": 25
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0a10be_9845a292",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 4418,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-26T08:34:51Z",
+      "side": 1,
+      "message": "Why don\u0027t we need to RewindDestructuringAssingments in this branch?\n\nCan you add / make sure there\u0027s a relevant test case: Destructuring assignment happens in the function parameter list + we abort preparsing and hit this branch.\n\n(Note after writing this comment: ah we only full parse the function body, not the function parameters so maybe that\u0027s why? But prob makes sense to add the test case anyway?)",
+      "range": {
+        "startLine": 4413,
+        "startChar": 0,
+        "endLine": 4418,
+        "endChar": 77
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5606b72c_8c758325",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-26T08:34:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this have been touched by the renaming too? Why does this work if this function was not renamed?",
+      "range": {
+        "startLine": 789,
+        "startChar": 17,
+        "endLine": 789,
+        "endChar": 35
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f66c4940_7952f6ba",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-09-26T08:34:51Z",
+      "side": 1,
+      "message": "Ditto, this should be renamed too",
+      "range": {
+        "startLine": 987,
+        "startChar": 4,
+        "endLine": 987,
+        "endChar": 25
+      },
+      "revId": "44ea2bbd4b0181dc188f338ce34b99c02b360fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
