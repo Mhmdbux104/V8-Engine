@@ -524,6 +524,10 @@ void Heap::AddRetainingRoot(Root root, HeapObject* object) {
   }
 }
 
+void Heap::SetMicrotaskQueueParam(Handle<MicrotaskQueue> microtask_queue) {
+  set_microtask_queue_param(*microtask_queue);
+}
+
 void Heap::IncrementDeferredCount(v8::Isolate::UseCounterFeature feature) {
   deferred_counters_[feature]++;
 }
@@ -2387,6 +2391,7 @@ bool Heap::RootCanBeWrittenAfterInitialization(RootIndex root_index) {
     case RootIndex::kScriptList:
     case RootIndex::kMaterializedObjects:
     case RootIndex::kDetachedContexts:
+    case RootIndex::kMicrotaskQueueParam:
     case RootIndex::kRetainedMaps:
     case RootIndex::kRetainingPathTargets:
     case RootIndex::kFeedbackVectorsForProfilingTools:
