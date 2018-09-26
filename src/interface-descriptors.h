@@ -1074,8 +1074,9 @@ class FrameDropperTrampolineDescriptor final : public CallInterfaceDescriptor {
 
 class RunMicrotasksDescriptor final : public CallInterfaceDescriptor {
  public:
-  DEFINE_PARAMETERS()
-  DECLARE_DEFAULT_DESCRIPTOR(RunMicrotasksDescriptor, CallInterfaceDescriptor)
+  DEFINE_PARAMETERS(kReceiver)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged())
+  DECLARE_DESCRIPTOR(RunMicrotasksDescriptor, CallInterfaceDescriptor)
 };
 
 class WasmGrowMemoryDescriptor final : public CallInterfaceDescriptor {

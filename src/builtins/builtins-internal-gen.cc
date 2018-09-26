@@ -906,7 +906,8 @@ TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
 TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
   // Load the current context from the isolate.
   TNode<Context> current_context = GetCurrentContext();
-  TNode<MicrotaskQueue> microtask_queue = GetDefaultMicrotaskQueue();
+  TNode<MicrotaskQueue> microtask_queue =
+      UncheckedCast<MicrotaskQueue>(Parameter(Descriptor::kReceiver));
 
   Label init_queue_loop(this);
   Goto(&init_queue_loop);
