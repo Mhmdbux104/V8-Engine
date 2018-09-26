@@ -284,18 +284,13 @@ HeapObject* Deserializer<AllocatorT>::GetBackReferencedObject(int space) {
     case RO_SPACE: {
       uint32_t chunk_index = source_.GetInt();
       uint32_t chunk_offset = source_.GetInt();
-      if (isolate()->heap()->deserialization_complete()) {
-        PagedSpace* read_only_space = isolate()->heap()->read_only_space();
-        Page* page = read_only_space->first_page();
-        for (uint32_t i = 0; i < chunk_index; ++i) {
-          page = page->next_page();
-        }
-        Address address = page->OffsetToAddress(chunk_offset);
-        obj = HeapObject::FromAddress(address);
-      } else {
-        obj = allocator()->GetObject(static_cast<AllocationSpace>(space),
-                                     chunk_index, chunk_offset);
+      PagedSpace* read_only_space = isolate()->heap()->read_only_space();
+      Page* page = read_only_space->first_page();
+      for (uint32_t i = 0; i < chunk_index; ++i) {
+        page = page->next_page();
       }
+      Address address = page->OffsetToAddress(chunk_offset);
+      obj = HeapObject::FromAddress(address);
       break;
     }
     default: {

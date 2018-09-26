@@ -2268,6 +2268,7 @@ class Foreign: public HeapObject {
   friend class Factory;
   friend class SerializerDeserializer;
   friend class StartupSerializer;
+  friend class ReadOnlySerializer;
 
   inline void set_foreign_address(Address value);
 
