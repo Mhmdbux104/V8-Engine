@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_ALLOCATION_SITE_H_
 #define V8_OBJECTS_ALLOCATION_SITE_H_
 
+#include "src/elements-kind.h"
 #include "src/objects.h"
 
 // Has to be the last include (doesn't have include guards):
