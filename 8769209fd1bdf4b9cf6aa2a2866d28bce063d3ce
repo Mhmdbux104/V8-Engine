@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38ef3fe3_610dc519",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-09-26T09:57:25Z",
+      "side": 1,
+      "message": "Only use _ postfix for private fields. Just keep them without _ if they are publicly accessible struct fields.",
+      "revId": "8769209fd1bdf4b9cf6aa2a2866d28bce063d3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de1200e3_afa48cbd",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-09-26T09:57:25Z",
+      "side": 1,
+      "message": "I would prefer an implementation that doesn\u0027t split out Accumulate but rather specializes a single implementation to uses. If it\u0027s somewhat possible of course...\n\nAs discussed offline I think we should reduce reliance on the ExpressionClassifier by specializing the parser for the places where we do know what we\u0027re doing (e.g., \"let destructuring \u003d ...\"). That will likely simplify what we need to do here; and rewriting it when there are 2 implementations is going to be increasingly difficult.\n\nIf it\u0027s too hard though, we can probably keep it as it is now (for now).",
+      "revId": "8769209fd1bdf4b9cf6aa2a2866d28bce063d3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

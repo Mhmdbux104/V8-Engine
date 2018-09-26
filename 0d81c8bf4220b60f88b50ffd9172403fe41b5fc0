@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f79108fe_4604f906",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-09-26T09:57:25Z",
+      "side": 0,
+      "message": "Why is this gone?",
+      "revId": "0d81c8bf4220b60f88b50ffd9172403fe41b5fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
