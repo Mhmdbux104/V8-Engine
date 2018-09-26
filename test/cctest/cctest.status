@@ -96,6 +96,9 @@
   # BUG(v8:8209). Flaky
   'test-cpu-profiler/Issue1398': [SKIP],
 
+  # BUG(v8:8220). Flaky
+  'test-log/LogAll': [SKIP],
+
   # BUG(7702). Flaky data race and other test failures.
   'test-cpu-profiler/MultipleProfilers': [SKIP],
 
