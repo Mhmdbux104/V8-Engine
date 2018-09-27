@@ -22,6 +22,30 @@
       "revId": "8a04f2df50998634d81c68a74727b420f10ca15b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e9563ba_93b2e99c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-27T08:25:36Z",
+      "side": 1,
+      "message": "Yes, moving it in the conditional totally makes sense. The DCHECK is not really needed then, right? Since commit_start and commit_end are just rounded-up versions of mem.begin() and mem.end(), it should be obvious that commit_start \u003c\u003d commit_end. Do you agree?",
+      "parentUuid": "9ab14d9e_a89af76d",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 696,
+        "endChar": 67
+      },
+      "revId": "8a04f2df50998634d81c68a74727b420f10ca15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
