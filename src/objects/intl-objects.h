@@ -159,6 +159,8 @@ class Intl {
   // including type check and structural validity check.
   static Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
                                                     Handle<Object> locale_in);
+  static Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
+                                                    const std::string& locale);
 
   // https://tc39.github.io/ecma402/#sec-canonicalizelocalelist
   // {only_return_one_result} is an optimization for callers that only
@@ -244,6 +246,9 @@ class Intl {
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> CachedOrNewService(
       Isolate* isolate, Handle<String> service, Handle<Object> locales,
       Handle<Object> options, Handle<Object> internal_options);
+
+  static bool IsStructurallyValidLanguageTag(Isolate* isolate,
+                                             const std::string& locale_in);
 };
 
 }  // namespace internal
