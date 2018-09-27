@@ -41,8 +41,10 @@ namespace internal {
 #define INSTANCE_TYPE_LIST_BEFORE_INTL(V)                          \
   V(INTERNALIZED_STRING_TYPE)                                      \
   V(EXTERNAL_INTERNALIZED_STRING_TYPE)                             \
+  V(SLICED_INTERNALIZED_STRING_TYPE)                               \
   V(ONE_BYTE_INTERNALIZED_STRING_TYPE)                             \
   V(EXTERNAL_ONE_BYTE_INTERNALIZED_STRING_TYPE)                    \
+  V(SLICED_ONE_BYTE_INTERNALIZED_STRING_TYPE)                      \
   V(EXTERNAL_INTERNALIZED_STRING_WITH_ONE_BYTE_DATA_TYPE)          \
   V(UNCACHED_EXTERNAL_INTERNALIZED_STRING_TYPE)                    \
   V(UNCACHED_EXTERNAL_ONE_BYTE_INTERNALIZED_STRING_TYPE)           \
@@ -266,6 +268,10 @@ namespace internal {
     InternalizedString)                                                        \
   V(ONE_BYTE_INTERNALIZED_STRING_TYPE, kVariableSizeSentinel,                  \
     one_byte_internalized_string, OneByteInternalizedString)                   \
+  V(SLICED_INTERNALIZED_STRING_TYPE, SlicedString::kSize,                      \
+    sliced_internalized_string, SlicedInternalizedString)                      \
+  V(SLICED_ONE_BYTE_INTERNALIZED_STRING_TYPE, SlicedString::kSize,             \
+    sliced_one_byte_internalized_string, SlicedOneByteInternalizedString)      \
   V(EXTERNAL_INTERNALIZED_STRING_TYPE, ExternalTwoByteString::kSize,           \
     external_internalized_string, ExternalInternalizedString)                  \
   V(EXTERNAL_ONE_BYTE_INTERNALIZED_STRING_TYPE, ExternalOneByteString::kSize,  \

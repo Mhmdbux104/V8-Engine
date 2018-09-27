@@ -933,7 +933,8 @@ void ConsString::ConsStringVerify(Isolate* isolate) {
 
 void ThinString::ThinStringVerify(Isolate* isolate) {
   CHECK(this->actual()->IsInternalizedString());
-  CHECK(this->actual()->IsSeqString() || this->actual()->IsExternalString());
+  CHECK(this->actual()->IsSeqString() || this->actual()->IsExternalString() ||
+        this->actual()->IsSlicedString());
 }
 
 void SlicedString::SlicedStringVerify(Isolate* isolate) {

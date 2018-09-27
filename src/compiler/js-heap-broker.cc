@@ -368,6 +368,7 @@ class StringData : public NameData {
   base::Optional<double> to_number() const { return to_number_; }
   bool is_external_string() const { return is_external_string_; }
   bool is_seq_string() const { return is_seq_string_; }
+  bool is_sliced_string() const { return is_sliced_string_; }
 
  private:
   int const length_;
@@ -375,6 +376,7 @@ class StringData : public NameData {
   base::Optional<double> to_number_;
   bool const is_external_string_;
   bool const is_seq_string_;
+  bool const is_sliced_string_;
 
   static constexpr int kMaxLengthForDoubleConversion = 23;
 };
@@ -385,7 +387,8 @@ StringData::StringData(JSHeapBroker* broker, ObjectData** storage,
       length_(object->length()),
       first_char_(length_ > 0 ? object->Get(0) : 0),
       is_external_string_(object->IsExternalString()),
-      is_seq_string_(object->IsSeqString()) {
+      is_seq_string_(object->IsSeqString()),
+      is_sliced_string_(object->IsSlicedString()) {
   int flags = ALLOW_HEX | ALLOW_OCTAL | ALLOW_BINARY;
   if (length_ <= kMaxLengthForDoubleConversion) {
     to_number_ = StringToDouble(
@@ -1951,6 +1954,11 @@ bool StringRef::IsExternalString() const {
 bool StringRef::IsSeqString() const {
   IF_BROKER_DISABLED_ACCESS_HANDLE_C(String, IsSeqString);
   return data()->AsString()->is_seq_string();
+}
+
+bool StringRef::IsSlicedString() const {
+  IF_BROKER_DISABLED_ACCESS_HANDLE_C(String, IsSlicedString);
+  return data()->AsString()->is_sliced_string();
 }
 
 MapRef NativeContextRef::GetFunctionMapFromIndex(int index) const {
