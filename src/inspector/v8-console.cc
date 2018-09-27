@@ -45,6 +45,7 @@ class ConsoleHelper {
 
   int contextId() const { return m_contextId; }
   int groupId() const { return m_groupId; }
+  v8::Local<v8::Context> context() const { return m_context; }
 
   InjectedScript* injectedScript(int sessionId) {
     InspectedContext* context = m_inspector->getContext(m_groupId, m_contextId);
@@ -632,6 +633,58 @@ void V8Console::queryObjectsCallback(
   inspectImpl(info, arg, sessionId, kQueryObjects, m_inspector);
 }
 
+namespace {
+void resolveData(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  v8::Local<v8::Context> context = info.GetIsolate()->GetCurrentContext();
+  v8::Local<v8::Value> value =
+      info.Length() > 0
+          ? info[0]
+          : v8::Local<v8::Value>::Cast(v8::Undefined(info.GetIsolate()));
+  v8::Local<v8::Promise::Resolver> resolver =
+      v8::Local<v8::Promise::Resolver>::Cast(info.Data());
+  if (resolver->Resolve(context, value).IsJust()) return;
+}
+}  // namespace
+
+void V8Console::runSnippetCallback(
+    const v8::FunctionCallbackInfo<v8::Value>& info, int sessionId) {
+  if (info.Length() < 1 || !info[0]->IsString()) return;
+
+  v8::debug::ConsoleCallArguments args(info);
+  ConsoleHelper helper(args, v8::debug::ConsoleContext(), m_inspector);
+  v8::Local<v8::Context> context = helper.context();
+
+  v8::Local<v8::Promise::Resolver> resolver;
+  if (!v8::Promise::Resolver::New(context).ToLocal(&resolver)) return;
+
+  v8::Local<v8::Function> resolveDataFunction;
+  if (!v8::Function::New(context, resolveData, resolver, 0,
+                         v8::ConstructorBehavior::kThrow,
+                         v8::SideEffectType::kHasNoSideEffect)
+           .ToLocal(&resolveDataFunction)) {
+    return;
+  }
+
+  InjectedScript* injectedScript = helper.injectedScript(sessionId);
+  if (!injectedScript) return;
+  std::unique_ptr<protocol::Runtime::RemoteObject> wrappedObject;
+  protocol::Response response = injectedScript->wrapObject(
+      resolveDataFunction, "", false /** forceValueType */,
+      false /** generatePreview */, &wrappedObject);
+  if (!response.isSuccess()) return;
+
+  std::unique_ptr<protocol::DictionaryValue> hints =
+      protocol::DictionaryValue::create();
+  hints->setString("runSnippet",
+                   toProtocolString(info.GetIsolate(),
+                                    v8::Local<v8::String>::Cast(info[0])));
+  if (V8InspectorSessionImpl* session = helper.session(sessionId)) {
+    session->runtimeAgent()->inspect(std::move(wrappedObject),
+                                     std::move(hints));
+  }
+  info.GetReturnValue().Set(resolver->GetPromise());
+}
+
 void V8Console::inspectedObject(const v8::FunctionCallbackInfo<v8::Value>& info,
                                 int sessionId, unsigned num) {
   DCHECK_GT(V8InspectorSessionImpl::kInspectedObjectBufferSize, num);
@@ -736,6 +789,10 @@ v8::Local<v8::Object> V8Console::createCommandLineAPI(
       context, commandLineAPI, data, "queryObjects",
       &V8Console::call<&V8Console::queryObjectsCallback>,
       "function queryObjects(constructor) { [Command Line API] }");
+  createBoundFunctionProperty(
+      context, commandLineAPI, data, "runSnippet",
+      &V8Console::call<&V8Console::runSnippetCallback>,
+      "function runSnippet(name) { [Command Line API] }");
   createBoundFunctionProperty(
       context, commandLineAPI, data, "$_",
       &V8Console::call<&V8Console::lastEvaluationResultCallback>, nullptr,

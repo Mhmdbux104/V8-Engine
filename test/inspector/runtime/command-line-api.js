@@ -58,6 +58,17 @@ InspectorTest.runAsyncTestSuite([
     await Protocol.Runtime.disable();
   },
 
+  async function testRunSnippet() {
+    InspectorTest.logMessage(await Protocol.Runtime.evaluate({expression: 'runSnippet', includeCommandLineAPI: true}));
+    await Protocol.Runtime.enable();
+    InspectorTest.logMessage(await Protocol.Runtime.evaluate({expression: `runSnippet()`, includeCommandLineAPI: true, awaitPromise: false}));
+    const promise = Protocol.Runtime.evaluate({expression: `runSnippet('name')`, includeCommandLineAPI: true, awaitPromise: true});
+    const request = await Protocol.Runtime.onInspectRequested();
+    InspectorTest.logMessage(request);
+    // InspectorTest.logMessage(await Protocol.Runtime.evaluate({expression: `runSnippet(123)`, includeCommandLineAPI: true, awaitPromise: false}));
+    InspectorTest.completeTest();
+  },
+
   async function testEvaluationResult() {
     InspectorTest.logMessage(await Protocol.Runtime.evaluate({expression: '$_', includeCommandLineAPI: true}));
     await Protocol.Runtime.evaluate({expression: '42', objectGroup: 'console', includeCommandLineAPI: true});
