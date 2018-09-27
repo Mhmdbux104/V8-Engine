@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fab543fa_053afef2",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4614,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-09-27T14:36:33Z",
+      "side": 1,
+      "message": "nit: This does not need a branch.",
+      "range": {
+        "startLine": 4614,
+        "startChar": 6,
+        "endLine": 4614,
+        "endChar": 26
+      },
+      "revId": "fa5df0642a2cb042672d27b80829d9af1cb6f788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
