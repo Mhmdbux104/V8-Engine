@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3bfb027_ed4da43c",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-09-27T07:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8873490_441713aa",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 62
+      },
+      "revId": "fe9509a77d169bd4e56d3d7c56f6f0d90ba5a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1763791f_5b89004a",
         "filename": "src/torque/declaration-visitor.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "fe9509a77d169bd4e56d3d7c56f6f0d90ba5a567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b469ca4c_fca28e44",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-09-27T07:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1763791f_5b89004a",
+      "range": {
+        "startLine": 156,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 62
+      },
+      "revId": "fe9509a77d169bd4e56d3d7c56f6f0d90ba5a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "95de422d_284c928f",
+        "filename": "src/torque/file-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-09-27T07:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b63a86_bea2a135",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 67
+      },
+      "revId": "fe9509a77d169bd4e56d3d7c56f6f0d90ba5a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "512c1a7a_cc3ab5e5",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f87f705c_547b6238",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-09-27T07:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "512c1a7a_cc3ab5e5",
+      "range": {
+        "startLine": 1355,
+        "startChar": 51,
+        "endLine": 1355,
+        "endChar": 56
+      },
+      "revId": "fe9509a77d169bd4e56d3d7c56f6f0d90ba5a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7670515_0016895e",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "fe9509a77d169bd4e56d3d7c56f6f0d90ba5a567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa7e134_3fe316bd",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-09-27T07:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7670515_0016895e",
+      "range": {
+        "startLine": 1529,
+        "startChar": 0,
+        "endLine": 1536,
+        "endChar": 3
+      },
+      "revId": "fe9509a77d169bd4e56d3d7c56f6f0d90ba5a567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
