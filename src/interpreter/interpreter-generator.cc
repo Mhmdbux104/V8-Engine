@@ -2426,16 +2426,16 @@ IGNITION_HANDLER(CreateEmptyArrayLiteral, InterpreterAssembler) {
   Dispatch();
 }
 
-// CreateArrayFromIterable
+// CreateArrayFromIterable <slot>
 //
 // Spread the given iterable from the accumulator into a new JSArray.
+// <slot> is the feedback on the iterable's map.
 IGNITION_HANDLER(CreateArrayFromIterable, InterpreterAssembler) {
   Node* iterable = GetAccumulator();
+  Node* slot_id = BytecodeOperandIdx(0);
+  Node* feedback_vector = LoadFeedbackVector();
   Node* context = GetContext();
-  Node* result =
-      CallBuiltin(Builtins::kIterableToListWithSymbolLookup, context, iterable);
-  SetAccumulator(result);
-  Dispatch();
+  CreateArrayFromIterable(iterable, context, slot_id, feedback_vector);
 }
 
 // CreateObjectLiteral <element_idx> <literal_idx> <flags>
