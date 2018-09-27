@@ -543,6 +543,7 @@ Token::Value Scanner::ScanString() {
   Advance();  // consume quote
 
   LiteralScope literal(this);
+  next().literal_source_pos = source_pos();
   while (true) {
     if (c0_ == quote) {
       literal.Complete();
@@ -553,6 +554,7 @@ Token::Value Scanner::ScanString() {
       return Token::ILLEGAL;
     }
     if (c0_ == '\\') {
+      next().literal_source_pos = kNoSourcePosition;
       Advance();
       // TODO(verwaest): Check whether we can remove the additional check.
       if (c0_ == kEndOfInput || !ScanEscape<false>()) {
@@ -1149,25 +1151,31 @@ Maybe<RegExp::Flags> Scanner::ScanRegExpFlags() {
 const AstRawString* Scanner::CurrentSymbol(
     AstValueFactory* ast_value_factory) const {
   if (is_literal_one_byte()) {
-    return ast_value_factory->GetOneByteString(literal_one_byte_string());
+    return ast_value_factory->GetOneByteString(literal_one_byte_string(),
+                                               literal_source_pos());
   }
-  return ast_value_factory->GetTwoByteString(literal_two_byte_string());
+  return ast_value_factory->GetTwoByteString(literal_two_byte_string(),
+                                             literal_source_pos());
 }
 
 const AstRawString* Scanner::NextSymbol(
     AstValueFactory* ast_value_factory) const {
   if (is_next_literal_one_byte()) {
-    return ast_value_factory->GetOneByteString(next_literal_one_byte_string());
+    return ast_value_factory->GetOneByteString(next_literal_one_byte_string(),
+                                               next_literal_source_pos());
   }
-  return ast_value_factory->GetTwoByteString(next_literal_two_byte_string());
+  return ast_value_factory->GetTwoByteString(next_literal_two_byte_string(),
+                                             next_literal_source_pos());
 }
 
 const AstRawString* Scanner::CurrentRawSymbol(
     AstValueFactory* ast_value_factory) const {
   if (is_raw_literal_one_byte()) {
-    return ast_value_factory->GetOneByteString(raw_literal_one_byte_string());
+    return ast_value_factory->GetOneByteString(raw_literal_one_byte_string(),
+                                               raw_literal_source_pos());
   }
-  return ast_value_factory->GetTwoByteString(raw_literal_two_byte_string());
+  return ast_value_factory->GetTwoByteString(raw_literal_two_byte_string(),
+                                             raw_literal_source_pos());
 }
 
 

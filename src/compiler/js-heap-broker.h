@@ -438,6 +438,7 @@ class StringRef : public NameRef {
   base::Optional<double> ToNumber();
   bool IsSeqString() const;
   bool IsExternalString() const;
+  bool IsSlicedString() const;
 };
 
 class ModuleRef : public HeapObjectRef {
