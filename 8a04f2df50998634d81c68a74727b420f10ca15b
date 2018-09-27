@@ -70,6 +70,30 @@
       "revId": "8a04f2df50998634d81c68a74727b420f10ca15b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0749a18f_8ad48210",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-09-27T09:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "317b2d1f_4b6a9a52",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 696,
+        "endChar": 67
+      },
+      "revId": "8a04f2df50998634d81c68a74727b420f10ca15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
