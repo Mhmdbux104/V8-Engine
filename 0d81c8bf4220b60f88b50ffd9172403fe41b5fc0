@@ -46,6 +46,30 @@
       "revId": "0d81c8bf4220b60f88b50ffd9172403fe41b5fc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3480feda_5dff20da",
+        "filename": "test/unittests/compiler/graph-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-09-27T08:17:50Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "7acb2949_56daeb1c",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "revId": "0d81c8bf4220b60f88b50ffd9172403fe41b5fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
