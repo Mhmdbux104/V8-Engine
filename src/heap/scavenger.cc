@@ -279,6 +279,8 @@ void ScavengerCollector::CollectGarbage() {
     }
   });
 
+  heap_->new_lo_space()->FreeDeadObjects();
+
   // Update how much has survived scavenge.
   heap_->IncrementYoungSurvivorsCounter(heap_->SurvivedNewSpaceObjectSize());
 
