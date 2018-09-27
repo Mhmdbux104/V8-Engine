@@ -608,9 +608,8 @@ void V8Debugger::BreakProgramRequested(
 
 void V8Debugger::ExceptionThrown(v8::Local<v8::Context> pausedContext,
                                  v8::Local<v8::Value> exception,
-                                 v8::Local<v8::Value> promise,
-                                 bool isUncaught) {
-  bool isPromiseRejection = promise->IsPromise();
+                                 v8::Local<v8::Value> promise, bool isUncaught,
+                                 bool isPromiseRejection) {
   std::vector<v8::debug::BreakpointId> break_points_hit;
   handleProgramBreak(pausedContext, exception, break_points_hit,
                      isPromiseRejection, isUncaught);
