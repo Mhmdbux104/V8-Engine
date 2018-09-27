@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a88d4732_5156461e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-09-27T07:06:14Z",
+      "side": 1,
+      "message": "You can add a line with NOTRY\u003dtrue for such changes.",
+      "revId": "8652d611166fcc13947f278fa5ff57b29dbc04af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad74742e_dd897919",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-09-27T07:06:14Z",
+      "side": 1,
+      "message": "Maybe move this to the windows section, since it has problems only on windows?",
+      "range": {
+        "startLine": 100,
+        "startChar": 22,
+        "endLine": 100,
+        "endChar": 26
+      },
+      "revId": "8652d611166fcc13947f278fa5ff57b29dbc04af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
