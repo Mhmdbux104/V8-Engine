@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f14ca058_587f502c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-27T06:28:08Z",
+      "side": 1,
+      "message": "Please summarize what\u0027s changed.",
+      "revId": "ef491821d4a07ddf3cff2bb1d1a2621225f4e64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a254e20_eea37762",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-27T06:28:08Z",
+      "side": 1,
+      "message": "Please remove.",
+      "revId": "ef491821d4a07ddf3cff2bb1d1a2621225f4e64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
