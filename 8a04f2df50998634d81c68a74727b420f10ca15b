@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ab14d9e_a89af76d",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-09-27T08:06:01Z",
+      "side": 1,
+      "message": "nit: IIUC then DCHECK_LE(commit_start, comment_end) should hold here, correct? Could we add it? Also, we could move the {fetch_add} into the conditional below because it only has a real effect if the difference is non-zero. I think this would improve readability. WDYT?",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 696,
+        "endChar": 67
+      },
+      "revId": "8a04f2df50998634d81c68a74727b420f10ca15b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
