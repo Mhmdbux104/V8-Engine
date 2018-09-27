@@ -90,6 +90,10 @@ class Intl {
   static bool RemoveLocaleScriptTag(const std::string& icu_locale,
                                     std::string* locale_less_script);
 
+  // Helper function to convert a vector of ASCII only string to JSArray
+  static Handle<JSArray> AsciiVectorToJSArray(Isolate* isolate,
+                                              std::vector<std::string>& items);
+
   // The ResolveLocale abstract operation compares a BCP 47 language
   // priority list requestedLocales against the locales in
   // availableLocales and determines the best available language to
@@ -108,15 +112,9 @@ class Intl {
       Isolate* isolate, const char* service, Handle<Object> requestedLocales,
       Handle<Object> options);
 
-  // This currently calls out to the JavaScript implementation of
-  // CanonicalizeLocaleList.
-  // Note: This is deprecated glue code, required only as long as ResolveLocale
-  // still calls a JS implementation. The C++ successor is the overloaded
-  // version below that returns a Maybe<std::vector<std::string>>.
-  //
-  // ecma402/#sec-canonicalizelocalelist
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> CanonicalizeLocaleListJS(
-      Isolate* isolate, Handle<Object> locales);
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> ResolveLocale(
+      Isolate* isolate, const char* service,
+      std::vector<std::string>& requestedLocales, Handle<Object> options);
 
   // ECMA402 9.2.10. GetOption( options, property, type, values, fallback)
   // ecma402/#sec-getoption
