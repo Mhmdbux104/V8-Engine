@@ -545,6 +545,7 @@ class Scanner {
     Token::Value contextual_token = Token::UNINITIALIZED;
     uint32_t smi_value_ = 0;
     bool after_line_terminator = false;
+    int literal_source_pos = kNoSourcePosition;
   };
 
   enum NumberKind {
@@ -681,6 +682,10 @@ class Scanner {
     DCHECK(current().literal_chars.is_used());
     return current().literal_chars.two_byte_literal();
   }
+  int literal_source_pos() const {
+    if (!current().literal_chars.is_used()) return kNoSourcePosition;
+    return current().literal_source_pos;
+  }
   bool is_literal_one_byte() const {
     return !current().literal_chars.is_used() ||
            current().literal_chars.is_one_byte();
@@ -695,6 +700,10 @@ class Scanner {
     DCHECK(next().literal_chars.is_used());
     return next().literal_chars.two_byte_literal();
   }
+  int next_literal_source_pos() const {
+    if (!next().literal_chars.is_used()) return kNoSourcePosition;
+    return next().literal_source_pos;
+  }
   bool is_next_literal_one_byte() const {
     DCHECK(next().literal_chars.is_used());
     return next().literal_chars.is_one_byte();
@@ -706,6 +715,10 @@ class Scanner {
   Vector<const uint16_t> raw_literal_two_byte_string() const {
     DCHECK(current().raw_literal_chars.is_used());
     return current().raw_literal_chars.two_byte_literal();
+  }
+  int raw_literal_source_pos() const {
+    // TODO(leszeks): Support raw literal source slices.
+    return kNoSourcePosition;
   }
   bool is_raw_literal_one_byte() const {
     DCHECK(current().raw_literal_chars.is_used());
@@ -770,7 +783,7 @@ class Scanner {
   Token::Value ScanTemplateSpan();
 
   // Return the current source position.
-  int source_pos() {
+  int source_pos() const {
     return static_cast<int>(source_->pos()) - kCharacterLookaheadBufferSize;
   }
 

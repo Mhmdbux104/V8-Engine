@@ -23,6 +23,7 @@
   V(BYTECODE_ARRAY_CONSTANT_POOL_TYPE)           \
   V(BYTECODE_ARRAY_HANDLER_TABLE_TYPE)           \
   V(CODE_STUBS_TABLE_TYPE)                       \
+  V(COLLECTABLE_SLICE_PARENT_TYPE)               \
   V(COW_ARRAY_TYPE)                              \
   V(DEOPTIMIZATION_DATA_TYPE)                    \
   V(DEPENDENT_CODE_TYPE)                         \
@@ -40,6 +41,7 @@
   V(FEEDBACK_VECTOR_SLOT_OTHER_TYPE)             \
   V(FEEDBACK_VECTOR_SLOT_STORE_TYPE)             \
   V(FEEDBACK_VECTOR_SLOT_STORE_UNUSED_TYPE)      \
+  V(FLATTENED_SLICED_STRING_TYPE)                \
   V(FUNCTION_TEMPLATE_INFO_ENTRIES_TYPE)         \
   V(GLOBAL_ELEMENTS_TYPE)                        \
   V(GLOBAL_PROPERTIES_TYPE)                      \

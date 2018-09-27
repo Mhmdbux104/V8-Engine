@@ -382,6 +382,10 @@ enum InstanceType : uint16_t {
                              kInternalizedTag,  // FIRST_PRIMITIVE_TYPE
   ONE_BYTE_INTERNALIZED_STRING_TYPE =
       kOneByteStringTag | kSeqStringTag | kInternalizedTag,
+  SLICED_INTERNALIZED_STRING_TYPE =
+      kTwoByteStringTag | kSlicedStringTag | kInternalizedTag,
+  SLICED_ONE_BYTE_INTERNALIZED_STRING_TYPE =
+      kOneByteStringTag | kSlicedStringTag | kInternalizedTag,
   EXTERNAL_INTERNALIZED_STRING_TYPE =
       kTwoByteStringTag | kExternalStringTag | kInternalizedTag,
   EXTERNAL_ONE_BYTE_INTERNALIZED_STRING_TYPE =
@@ -404,10 +408,9 @@ enum InstanceType : uint16_t {
   CONS_STRING_TYPE = kTwoByteStringTag | kConsStringTag | kNotInternalizedTag,
   CONS_ONE_BYTE_STRING_TYPE =
       kOneByteStringTag | kConsStringTag | kNotInternalizedTag,
-  SLICED_STRING_TYPE =
-      kTwoByteStringTag | kSlicedStringTag | kNotInternalizedTag,
+  SLICED_STRING_TYPE = SLICED_INTERNALIZED_STRING_TYPE | kNotInternalizedTag,
   SLICED_ONE_BYTE_STRING_TYPE =
-      kOneByteStringTag | kSlicedStringTag | kNotInternalizedTag,
+      SLICED_ONE_BYTE_INTERNALIZED_STRING_TYPE | kNotInternalizedTag,
   EXTERNAL_STRING_TYPE =
       EXTERNAL_INTERNALIZED_STRING_TYPE | kNotInternalizedTag,
   EXTERNAL_ONE_BYTE_STRING_TYPE =

@@ -15,6 +15,7 @@
 #include "src/heap/heap-inl.h"
 #include "src/heap/mark-compact.h"
 #include "src/isolate.h"
+#include "src/objects-body-descriptors-inl.h"
 #include "src/objects/compilation-cache-inl.h"
 #include "src/objects/js-collection-inl.h"
 #include "src/objects/literal-objects-inl.h"
@@ -316,6 +317,8 @@ Isolate* ObjectStats::isolate() { return heap()->isolate(); }
 class ObjectStatsCollectorImpl {
  public:
   enum Phase {
+    kFindCollectableSlicesPhase,
+    kTraceCollectableSlicesPhase,
     kPhase1,
     kPhase2,
   };
@@ -388,11 +391,15 @@ class ObjectStatsCollectorImpl {
 
   void RecordVirtualArrayBoilerplateDescription(
       ArrayBoilerplateDescription* description);
+  void RecordVirtualCollectableSliceParentDetails(String* string);
+  void RecordFlattenedSliceDetails(SlicedString* string);
+
   Heap* heap_;
   ObjectStats* stats_;
   MarkCompactCollector::NonAtomicMarkingState* marking_state_;
   std::unordered_set<HeapObject*> virtual_objects_;
   std::unordered_set<Address> external_resources_;
+  std::unordered_set<String*> not_just_sliced_strings_;
   FieldStatsCollector field_stats_collector_;
 };
 
@@ -650,7 +657,59 @@ void ObjectStatsCollectorImpl::CollectStatistics(
     HeapObject* obj, Phase phase, CollectFieldStats collect_field_stats) {
   Map* map = obj->map();
   switch (phase) {
+    case kFindCollectableSlicesPhase:
+      if (!obj->IsSlicedString()) {
+        struct SliceParentVisitor : public ObjectVisitor {
+          explicit SliceParentVisitor(ObjectStatsCollectorImpl* collector)
+              : collector_(collector) {}
+
+          void VisitPointers(HeapObject* host, Object** start,
+                             Object** end) final {
+            for (Object** current = start; current < end; current++) {
+              if ((*current)->IsHeapObject()) {
+                VisitImpl(HeapObject::cast(*current));
+              }
+            }
+          }
+
+          void VisitPointers(HeapObject* host, MaybeObject** start,
+                             MaybeObject** end) final {
+            for (MaybeObject** current = start; current < end; current++) {
+              HeapObject* obj;
+              if ((*current)->GetHeapObject(&obj)) {
+                VisitImpl(obj);
+              }
+            }
+          }
+
+          void VisitImpl(HeapObject* obj) {
+            if (obj->IsString()) {
+              collector_->not_just_sliced_strings_.insert(String::cast(obj));
+            }
+          }
+
+          ObjectStatsCollectorImpl* collector_;
+        };
+
+        SliceParentVisitor slice_parent_visitor(this);
+        obj->IterateBodyFast(&slice_parent_visitor);
+      }
+      break;
+    case kTraceCollectableSlicesPhase:
+      if (obj->IsString() && not_just_sliced_strings_.find(String::cast(obj)) ==
+                                 not_just_sliced_strings_.end()) {
+        RecordVirtualCollectableSliceParentDetails(String::cast(obj));
+      }
+      if (obj->IsSlicedString()) {
+        SlicedString* s = SlicedString::cast(obj);
+        if (not_just_sliced_strings_.find(s->parent()) ==
+            not_just_sliced_strings_.end()) {
+          RecordFlattenedSliceDetails(s);
+        }
+      }
+      break;
     case kPhase1:
+
       if (obj->IsFeedbackVector()) {
         RecordVirtualFeedbackVectorDetails(FeedbackVector::cast(obj));
       } else if (obj->IsMap()) {
@@ -855,6 +914,33 @@ void ObjectStatsCollectorImpl::RecordVirtualArrayBoilerplateDescription(
   RecordVirtualObjectsForConstantPoolOrEmbeddedObjects(
       description, description->constant_elements(),
       ObjectStats::ARRAY_BOILERPLATE_DESCRIPTION_ELEMENTS_TYPE);
+}
+
+void ObjectStatsCollectorImpl::RecordVirtualCollectableSliceParentDetails(
+    String* string) {
+  if (string->IsExternalString()) {
+    ExternalString* external_source_string = ExternalString::cast(string);
+    size_t off_heap_size = external_source_string->ExternalPayloadSize();
+    size_t on_heap_size = external_source_string->Size();
+    RecordVirtualObjectStats(nullptr, external_source_string,
+                             ObjectStats::COLLECTABLE_SLICE_PARENT_TYPE,
+                             on_heap_size + off_heap_size,
+                             ObjectStats::kNoOverAllocation);
+
+  } else {
+    RecordSimpleVirtualObjectStats(nullptr, string,
+                                   ObjectStats::COLLECTABLE_SLICE_PARENT_TYPE);
+  }
+}
+
+void ObjectStatsCollectorImpl::RecordFlattenedSliceDetails(
+    SlicedString* string) {
+  RecordVirtualObjectStats(nullptr, string,
+                           ObjectStats::FLATTENED_SLICED_STRING_TYPE,
+                           string->IsTwoByteRepresentationUnderneath()
+                               ? SeqTwoByteString::SizeFor(string->length())
+                               : SeqOneByteString::SizeFor(string->length()),
+                           ObjectStats::kNoOverAllocation);
 }
 
 void ObjectStatsCollectorImpl::
