@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff32a2c4_8d18c3bc",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-09-27T16:12:20Z",
+      "side": 1,
+      "message": "The lower part of Scavenger deserves a couple of timer scopes. I will add them in a follow-up CL.",
+      "range": {
+        "startLine": 282,
+        "startChar": 9,
+        "endLine": 282,
+        "endChar": 21
+      },
+      "revId": "baf4b6bbb704f3ea1d480c59c34a6dc916325d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
