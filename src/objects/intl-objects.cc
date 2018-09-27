@@ -512,21 +512,24 @@ MaybeHandle<JSObject> Intl::ResolveLocale(Isolate* isolate, const char* service,
   return Handle<JSObject>::cast(result);
 }
 
-MaybeHandle<JSObject> Intl::CanonicalizeLocaleListJS(Isolate* isolate,
-                                                     Handle<Object> locales) {
-  Handle<JSFunction> canonicalize_locale_list_function =
-      isolate->canonicalize_locale_list();
+Handle<JSArray> Intl::AsciiVectorToJSArray(Isolate* isolate,
+                                           std::vector<std::string>& items) {
+  Factory* factory = isolate->factory();
+  Handle<JSArray> array = factory->NewJSArray(0);
+  PropertyAttributes attr = static_cast<PropertyAttributes>(NONE);
+  int i = 0;
+  for (auto item : items) {
+    JSObject::AddDataElement(
+        array, i++, factory->NewStringFromAsciiChecked(item.c_str()), attr);
+  }
+  return array;
+}
 
-  Handle<Object> result;
-  Handle<Object> undefined_value = isolate->factory()->undefined_value();
-  Handle<Object> args[] = {locales};
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, result,
-      Execution::Call(isolate, canonicalize_locale_list_function,
-                      undefined_value, arraysize(args), args),
-      JSObject);
-
-  return Handle<JSObject>::cast(result);
+MaybeHandle<JSObject> Intl::ResolveLocale(
+    Isolate* isolate, const char* service,
+    std::vector<std::string>& requestedLocales, Handle<Object> options) {
+  Handle<JSArray> array = Intl::AsciiVectorToJSArray(isolate, requestedLocales);
+  return ResolveLocale(isolate, service, array, options);
 }
 
 Maybe<bool> Intl::GetStringOption(Isolate* isolate, Handle<JSReceiver> options,
@@ -874,8 +877,11 @@ Maybe<std::vector<std::string>> Intl::CanonicalizeLocaleList(
     // 7a. Let Pk be ToString(k).
     // 7b. Let kPresent be ? HasProperty(O, Pk).
     LookupIterator it(isolate, o, k);
+    Maybe<bool> maybe_has_property = JSReceiver::HasProperty(&it);
+    MAYBE_RETURN(maybe_has_property, Nothing<std::vector<std::string>>());
+
     // 7c. If kPresent is true, then
-    if (!it.IsFound()) continue;
+    if (!maybe_has_property.FromJust()) continue;
     // 7c i. Let kValue be ? Get(O, Pk).
     Handle<Object> k_value;
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, k_value, Object::GetProperty(&it),
