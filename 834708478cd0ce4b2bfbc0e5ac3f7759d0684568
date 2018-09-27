@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe5cd7fd_9c20b8bb",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-09-27T09:16:19Z",
+      "side": 1,
+      "message": "What about early-bailout if instance_type !\u003d JS_ARGUMENTS_TYPE?",
+      "revId": "834708478cd0ce4b2bfbc0e5ac3f7759d0684568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3509a8be_58728aa3",
+        "filename": "src/objects/arguments.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-09-27T09:16:19Z",
+      "side": 1,
+      "message": "What about making the length only available in a parallel class that\u0027s named something like StandardJSArgumentsObject or JSArgumentsObjectWithKnownMap? As you explained offline, the current setup seems pretty brittle. That would also make it clear that GetSloppyArgumentsLength only makes sense for the KnownMap case. It\u0027s currently unclear that the bool there indicates whether it\u0027s the common case rather than whether it\u0027s present.",
+      "revId": "834708478cd0ce4b2bfbc0e5ac3f7759d0684568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
