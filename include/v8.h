@@ -1827,7 +1827,7 @@ struct SampleInfo {
 };
 
 struct MemoryRange {
-  const void* start;
+  void* start;
   size_t length_in_bytes;
 };
 

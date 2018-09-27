@@ -8727,7 +8727,8 @@ MemoryRange Isolate::GetCodeRange() {
 
 MemoryRange Isolate::GetEmbeddedCodeRange() {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
-  return {reinterpret_cast<const void*>(isolate->embedded_blob()),
+  return {const_cast<void*>(
+              reinterpret_cast<const void*>(isolate->embedded_blob())),
           isolate->embedded_blob_size()};
 }
 
