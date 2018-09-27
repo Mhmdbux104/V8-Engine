@@ -166,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "d3f7d418_e56bfde3",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-09-27T13:13:45Z",
+      "side": 1,
+      "message": "Ah, that CL is useful context. It seems some of the comments I asked you to add, on SkipFunction, are due to Toon\u0027s change.\n\nGiven that we don\u0027t know which way to \"continue\", this looks OK for now.",
+      "parentUuid": "0cbd2b67_f3f01399",
+      "revId": "abc5586516528b1bf950a95b5148762f15d5e10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "826f67a9_c5b98c7d",
         "filename": "src/parsing/parser.h",
         "patchSetId": 21
