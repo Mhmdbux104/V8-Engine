@@ -33,6 +33,8 @@ class JSArgumentsObject : public JSObject {
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSArgumentsObject);
 };
 
+typedef JSArgumentsObject JSArgumentsObjectWithLength;
+
 // JSSloppyArgumentsObject is just a JSObject with specific initial map.
 // This initial map adds in-object properties for "length" and "callee".
 class JSSloppyArgumentsObject : public JSArgumentsObject {
