@@ -121,16 +121,23 @@ JSListFormat::Type get_type(const char* str) {
 
 MaybeHandle<JSListFormat> JSListFormat::InitializeListFormat(
     Isolate* isolate, Handle<JSListFormat> list_format_holder,
-    Handle<Object> input_locales, Handle<Object> input_options) {
+    Handle<Object> locales, Handle<Object> input_options) {
   Factory* factory = isolate->factory();
   list_format_holder->set_flags(0);
 
+  // 3. Let requestedLocales be ? CanonicalizeLocaleList(locales).
+  Maybe<std::vector<std::string>> maybe_canonicalize_locale_list =
+      Intl::CanonicalizeLocaleList(isolate, locales);
+  MAYBE_RETURN(maybe_canonicalize_locale_list, Handle<JSListFormat>());
+  std::vector<std::string> requested_locales =
+      maybe_canonicalize_locale_list.FromJust();
+
   Handle<JSReceiver> options;
-  // 2. If options is undefined, then
+  // 4. If options is undefined, then
   if (input_options->IsUndefined(isolate)) {
     // a. Let options be ObjectCreate(null).
     options = isolate->factory()->NewJSObjectWithNullProto();
-    // 3. Else
+    // 5. Else
   } else {
     // a. Let options be ? ToObject(options).
     ASSIGN_RETURN_ON_EXCEPTION(isolate, options,
@@ -138,7 +145,7 @@ MaybeHandle<JSListFormat> JSListFormat::InitializeListFormat(
                                JSListFormat);
   }
 
-  // 5. Let t be GetOption(options, "type", "string", «"conjunction",
+  // 7. Let type be GetOption(options, "type", "string", «"conjunction",
   //    "disjunction", "unit"», "conjunction").
   std::unique_ptr<char[]> type_str = nullptr;
   std::vector<const char*> type_values = {"conjunction", "disjunction", "unit"};
@@ -150,11 +157,11 @@ MaybeHandle<JSListFormat> JSListFormat::InitializeListFormat(
     DCHECK_NOT_NULL(type_str.get());
     type_enum = get_type(type_str.get());
   }
-  // 6. Set listFormat.[[Type]] to t.
+  // 8. Set listFormat.[[Type]] to type.
   list_format_holder->set_type(type_enum);
 
-  // 7. Let s be ? GetOption(options, "style", "string",
-  //                          «"long", "short", "narrow"», "long").
+  // 9. Let style be ? GetOption(options, "style", "string",
+  //                             «"long", "short", "narrow"», "long").
   std::unique_ptr<char[]> style_str = nullptr;
   std::vector<const char*> style_values = {"long", "short", "narrow"};
   Maybe<bool> maybe_found_style = Intl::GetStringOption(
@@ -165,15 +172,15 @@ MaybeHandle<JSListFormat> JSListFormat::InitializeListFormat(
     DCHECK_NOT_NULL(style_str.get());
     style_enum = get_style(style_str.get());
   }
-  // 15. Set listFormat.[[Style]] to s.
+  // 10. Set listFormat.[[Style]] to style.
   list_format_holder->set_style(style_enum);
 
-  // 10. Let r be ResolveLocale(%ListFormat%.[[AvailableLocales]],
+  // 12. Let r be ResolveLocale(%ListFormat%.[[AvailableLocales]],
   // requestedLocales, opt, undefined, localeData).
   Handle<JSObject> r;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, r,
-      Intl::ResolveLocale(isolate, "listformat", input_locales, options),
+      Intl::ResolveLocale(isolate, "listformat", requested_locales, options),
       JSListFormat);
 
   Handle<Object> locale_obj =
@@ -182,7 +189,7 @@ MaybeHandle<JSListFormat> JSListFormat::InitializeListFormat(
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, locale, Object::ToString(isolate, locale_obj), JSListFormat);
 
-  // 18. Set listFormat.[[Locale]] to the value of r.[[Locale]].
+  // 21. Set listFormat.[[Locale]] to the value of r.[[Locale]].
   list_format_holder->set_locale(*locale);
 
   std::unique_ptr<char[]> locale_name = locale->ToCString();
@@ -200,6 +207,7 @@ MaybeHandle<JSListFormat> JSListFormat::InitializeListFormat(
       Managed<icu::ListFormatter>::FromRawPtr(isolate, 0, formatter);
 
   list_format_holder->set_formatter(*managed_formatter);
+  // 22. Return listFormat.
   return list_format_holder;
 }
 
