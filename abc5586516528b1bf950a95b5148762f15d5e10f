@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f56a1414_3da4f060",
+        "filename": "src/parsing/expression-classifier.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-27T08:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ef1f18_6f98e567",
+      "range": {
+        "startLine": 213,
+        "startChar": 24,
+        "endLine": 213,
+        "endChar": 28
+      },
+      "revId": "abc5586516528b1bf950a95b5148762f15d5e10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f972c84d_2b2ad964",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 21
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e76b8c0a_936636e2",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 4419,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-27T08:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f972c84d_2b2ad964",
+      "range": {
+        "startLine": 4419,
+        "startChar": 67,
+        "endLine": 4419,
+        "endChar": 75
+      },
+      "revId": "abc5586516528b1bf950a95b5148762f15d5e10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01c0cb87_529aeb35",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 21
@@ -62,6 +110,24 @@
       "revId": "abc5586516528b1bf950a95b5148762f15d5e10f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3fb4aab_62b0756c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 4420,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-27T08:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c0cb87_529aeb35",
+      "revId": "abc5586516528b1bf950a95b5148762f15d5e10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "0cbd2b67_f3f01399",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-27T08:21:58Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure which code you want to move from the caller to SkipFunction but if you intend to do reparsing in SkipFunction we get the problem that different callers need different reparsing functions to be called, e.g., ParseFunction and ParseFunctionBody.\n\nFurthermore, toon[1] actually moved the bookmarking to the SkipFunction so we do not need to do reset handling for every caller but can do in one place.\n\nI talked to marja about doing the error handling at the caller site but this has the same problem that now every caller needs to do error handling him self.\n\nDo you have any ideas how this could be handled simpler?\n\n[1]: https://chromium-review.googlesource.com/c/v8/v8/+/1240136",
+      "parentUuid": "e5b50c94_bef5f6fa",
+      "revId": "abc5586516528b1bf950a95b5148762f15d5e10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "826f67a9_c5b98c7d",
         "filename": "src/parsing/parser.h",
         "patchSetId": 21
@@ -96,6 +180,24 @@
       "revId": "abc5586516528b1bf950a95b5148762f15d5e10f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4445089_490d0757",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-09-27T08:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "826f67a9_c5b98c7d",
+      "revId": "abc5586516528b1bf950a95b5148762f15d5e10f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
