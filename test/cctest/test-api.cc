@@ -19244,10 +19244,10 @@ TEST(GetHeapSpaceStatistics) {
   v8::HeapStatistics heap_statistics;
 
   // Force allocation in LO_SPACE so that every space has non-zero size.
-  v8::internal::Isolate* i_isolate =
+  /*v8::internal::Isolate* i_isolate =
       reinterpret_cast<v8::internal::Isolate*>(isolate);
   auto unused = i_isolate->factory()->TryNewFixedArray(512 * 1024);
-  USE(unused);
+  USE(unused);*/
 
   isolate->GetHeapStatistics(&heap_statistics);
 
@@ -19262,14 +19262,17 @@ TEST(GetHeapSpaceStatistics) {
     isolate->GetHeapSpaceStatistics(&space_statistics, i);
     CHECK_NOT_NULL(space_statistics.space_name());
     if (strcmp(space_statistics.space_name(), "new_large_object_space") == 0) {
-      continue;
+      CHECK_EQ(space_statistics.space_size(), 0u);
+      CHECK_EQ(space_statistics.space_used_size(), 0u);
+      CHECK_EQ(space_statistics.physical_space_size(), 0u);
+    } else {
+      CHECK_GT(space_statistics.space_size(), 0u);
+      CHECK_GT(space_statistics.space_used_size(), 0u);
+      CHECK_GT(space_statistics.physical_space_size(), 0u);
     }
-    CHECK_GT(space_statistics.space_size(), 0u);
     total_size += space_statistics.space_size();
-    CHECK_GT(space_statistics.space_used_size(), 0u);
     total_used_size += space_statistics.space_used_size();
     total_available_size += space_statistics.space_available_size();
-    CHECK_GT(space_statistics.physical_space_size(), 0u);
     total_physical_size += space_statistics.physical_space_size();
   }
   CHECK_EQ(total_size, heap_statistics.total_heap_size());
