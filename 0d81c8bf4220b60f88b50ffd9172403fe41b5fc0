@@ -22,6 +22,30 @@
       "revId": "0d81c8bf4220b60f88b50ffd9172403fe41b5fc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7acb2949_56daeb1c",
+        "filename": "test/unittests/compiler/graph-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-09-27T06:51:41Z",
+      "side": 0,
+      "message": "Previously the test run with the broker enabled (when --concurrent-compiler-frontend was given) because the broker constructor looked at the flag. Now the broker starts disabled, and since we don\u0027t explicitly enable it via StartSerializing here it stays disabled.",
+      "parentUuid": "5ecbb6a2_eba777a2",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "revId": "0d81c8bf4220b60f88b50ffd9172403fe41b5fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
