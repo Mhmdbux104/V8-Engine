@@ -8113,8 +8113,8 @@ class V8_EXPORT Isolate {
    *
    * https://code.google.com/p/v8/issues/detail?id=3598
    */
-  V8_DEPRECATE_SOON("Use MemoryRange GetCodeRange()",
-                    void GetCodeRange(void** start, size_t* length_in_bytes));
+  V8_DEPRECATED("Use MemoryRange GetCodeRange()",
+                void GetCodeRange(void** start, size_t* length_in_bytes));
   MemoryRange GetCodeRange();
 
   /**
