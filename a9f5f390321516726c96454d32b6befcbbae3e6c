@@ -16,6 +16,24 @@
       "revId": "a9f5f390321516726c96454d32b6befcbbae3e6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80c7a47_e209b770",
+        "filename": "src/objects/arguments.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-09-27T20:29:16Z",
+      "side": 1,
+      "message": "Tried to make this just a bit better by moving the length fields into the subclass and using the super class for all cases where the object tag is JS_ARGUMENTS_TYPE, regardless of the object structure.",
+      "parentUuid": "64e7ad31_58cff9dd",
+      "revId": "a9f5f390321516726c96454d32b6befcbbae3e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
