@@ -16,6 +16,47 @@
       "revId": "7ecf03ffa1a5e57f3d4ea3782a64d77fcae973b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04dbd0a3_a4d7f42b",
+        "filename": "src/execution.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-09-27T10:34:22Z",
+      "side": 1,
+      "message": "Let\u0027s address this right away.",
+      "parentUuid": "e6e08360_9e2805ab",
+      "revId": "7ecf03ffa1a5e57f3d4ea3782a64d77fcae973b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07eb79d5_5ea9e9e2",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-09-27T10:34:22Z",
+      "side": 1,
+      "message": "Heap should not use Handle\u003c\u003e. The instances that do that on heap today have to be changed to enforce that design.",
+      "range": {
+        "startLine": 1399,
+        "startChar": 36,
+        "endLine": 1399,
+        "endChar": 37
+      },
+      "revId": "7ecf03ffa1a5e57f3d4ea3782a64d77fcae973b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
