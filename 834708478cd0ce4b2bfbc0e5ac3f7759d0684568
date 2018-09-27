@@ -19,6 +19,52 @@
     },
     {
       "key": {
+        "uuid": "8a2b3e12_3cae6ae0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-27T09:26:22Z",
+      "side": 1,
+      "message": "This could also be written as:\nif (BranchIfJSObjectWithLength(context, o)) {\n  return UnsafeCast\u003cJSObjectWithLength\u003e(context, o);\n} else {\n  goto CastError;\n}",
+      "range": {
+        "startLine": 734,
+        "startChar": 2,
+        "endLine": 739,
+        "endChar": 3
+      },
+      "revId": "834708478cd0ce4b2bfbc0e5ac3f7759d0684568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee7536e2_b88ffbfd",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-09-27T09:26:22Z",
+      "side": 1,
+      "message": "ToLength is only used once, so this could just be\nreturn ToLength_Inline(GetProperty(context, o, kLengthString));",
+      "range": {
+        "startLine": 979,
+        "startChar": 6,
+        "endLine": 979,
+        "endChar": 60
+      },
+      "revId": "834708478cd0ce4b2bfbc0e5ac3f7759d0684568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3509a8be_58728aa3",
         "filename": "src/objects/arguments.h",
         "patchSetId": 3
