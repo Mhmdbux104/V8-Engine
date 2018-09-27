@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "476a3dec_4734be24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-27T10:29:31Z",
+      "side": 1,
+      "message": "updating",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "d42548ac6a91624aa2d5a853e1e03fc299d5448b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e746541_5645ceb2",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-27T10:29:31Z",
+      "side": 1,
+      "message": "Right after updating the migration target must point directly to the updated map. So just \n  Map* target \u003d TransitionsAccessor(isolate, handle(target, isolate)).GetMigrationTarget();\n  CHECK_EQ(new_map, target);\n  CHECK_EQ(Map::TryUpdateSlow(isolate, old_map), target);",
+      "revId": "d42548ac6a91624aa2d5a853e1e03fc299d5448b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
