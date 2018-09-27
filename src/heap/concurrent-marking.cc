@@ -313,6 +313,28 @@ class ConcurrentMarkingVisitor final
     return size;
   }
 
+  int VisitJSWeakCell(Map* map, JSWeakCell* weak_cell) {
+    if (!ShouldVisit(weak_cell)) return 0;
+
+    if (weak_cell->object()->IsHeapObject()) {
+      HeapObject* object = HeapObject::cast(weak_cell->object());
+      if (marking_state_.IsBlackOrGrey(object)) {
+        // Record the slot inside the JSWeakCell, since the IterateBody below
+        // won't visit it.
+        Object** slot = HeapObject::RawField(object, JSWeakCell::kObjectOffset);
+        MarkCompactCollector::RecordSlot(object, slot, object);
+      } else {
+        // JSWeakCell points to a potentially dead object. We have to process
+        // them when we know the liveness of the whole transitive closure.
+        weak_objects_->js_weak_cells.Push(task_id_, weak_cell);
+      }
+    }
+
+    int size = JSWeakCell::BodyDescriptor::SizeOf(map, weak_cell);
+    JSWeakCell::BodyDescriptor::IterateBody(map, weak_cell, size, this);
+    return size;
+  }
+
   int VisitJSWeakCollection(Map* map, JSWeakCollection* object) {
     return VisitJSObjectSubclass(map, object);
   }
@@ -624,6 +646,7 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
     weak_objects_->next_ephemerons.FlushToGlobal(task_id);
     weak_objects_->discovered_ephemerons.FlushToGlobal(task_id);
     weak_objects_->weak_references.FlushToGlobal(task_id);
+    weak_objects_->js_weak_cells.FlushToGlobal(task_id);
     base::AsAtomicWord::Relaxed_Store<size_t>(&task_state->marked_bytes, 0);
     total_marked_bytes_ += marked_bytes;
 
