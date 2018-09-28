@@ -4342,7 +4342,7 @@ void Heap::SetUp() {
   memory_allocator_ =
       new MemoryAllocator(isolate_, MaxReserved(), code_range_size_);
 
-  store_buffer_ = new StoreBuffer(this);
+  store_buffer_ = new (isolate()->isolate_allocator()) StoreBuffer(this);
 
   heap_controller_ = new HeapController(this);
 
@@ -4681,7 +4681,7 @@ void Heap::TearDown() {
   }
   strong_roots_list_ = nullptr;
 
-  delete store_buffer_;
+  operator delete(store_buffer_, isolate()->isolate_allocator());
   store_buffer_ = nullptr;
 
   delete memory_allocator_;

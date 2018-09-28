@@ -80,7 +80,9 @@ class TestIsolate : public Isolate {
   static v8::Isolate* NewInitialized() {
     const bool kEnableSerializer = true;
     const bool kGenerateHeap = true;
-    i::Isolate* isolate = new TestIsolate(kEnableSerializer, kGenerateHeap);
+    std::unique_ptr<i::IsolateAllocator> isalloc = i::IsolateAllocator::New();
+    i::Isolate* isolate = new (isalloc.get())
+        TestIsolate(std::move(isalloc), kEnableSerializer, kGenerateHeap);
     v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
     v8::Isolate::Scope isolate_scope(v8_isolate);
     isolate->Init(nullptr);
@@ -93,12 +95,16 @@ class TestIsolate : public Isolate {
   static v8::Isolate* New(const v8::Isolate::CreateParams& params) {
     const bool kEnableSerializer = false;
     const bool kGenerateHeap = params.snapshot_blob == nullptr;
-    i::Isolate* isolate = new TestIsolate(kEnableSerializer, kGenerateHeap);
+    std::unique_ptr<i::IsolateAllocator> isalloc = i::IsolateAllocator::New();
+    i::Isolate* isolate = new (isalloc.get())
+        TestIsolate(std::move(isalloc), kEnableSerializer, kGenerateHeap);
     v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
     v8::Isolate::Initialize(v8_isolate, params);
     return v8_isolate;
   }
-  explicit TestIsolate(bool with_serializer, bool generate_heap) : Isolate() {
+  explicit TestIsolate(std::unique_ptr<i::IsolateAllocator>&& isalloc,
+                       bool with_serializer, bool generate_heap)
+      : Isolate(std::move(isalloc)) {
     if (with_serializer) enable_serializer();
     set_array_buffer_allocator(CcTest::array_buffer_allocator());
     setup_delegate_ = new SetupIsolateDelegateForTests(generate_heap);
@@ -275,7 +281,10 @@ v8::Isolate* InitializeFromBlob(StartupBlobs& blobs) {
     StartupDeserializer deserializer(&startup_snapshot, &builtin_snapshot);
     const bool kEnableSerializer = false;
     const bool kGenerateHeap = false;
-    TestIsolate* isolate = new TestIsolate(kEnableSerializer, kGenerateHeap);
+
+    std::unique_ptr<i::IsolateAllocator> isalloc = i::IsolateAllocator::New();
+    i::Isolate* isolate = new (isalloc.get())
+        TestIsolate(std::move(isalloc), kEnableSerializer, kGenerateHeap);
     v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
     v8::Isolate::Scope isolate_scope(v8_isolate);
     isolate->Init(&deserializer);

@@ -2434,8 +2434,9 @@ class VerboseAccountingAllocator : public AccountingAllocator {
 std::atomic<size_t> Isolate::non_disposed_isolates_;
 #endif  // DEBUG
 
-Isolate::Isolate()
+Isolate::Isolate(std::unique_ptr<i::IsolateAllocator>&& isalloc)
     : embedder_data_(),
+      isalloc_(std::move(isalloc)),
       entry_stack_(nullptr),
       stack_trace_nesting_level_(0),
       incomplete_message_(nullptr),
@@ -2553,6 +2554,18 @@ Isolate::Isolate()
   SetEmbeddedBlob(DefaultEmbeddedBlob(), DefaultEmbeddedBlobSize());
 #endif
   }
+
+  if (!isalloc_->committed_region().is_empty()) {
+    // If the IsolateAllocator is in kAllocateInV8Heap mode, allow the whole
+    // committed region to be addressible via the root register.
+    root_register_addressable_region_ = isalloc_->committed_region();
+
+  } else {
+    // If the IsolateAllocator is in kAllocateInCppHeap mode, allow only
+    // Isolate object's contents to be addressible via the root register.
+    root_register_addressable_region_ =
+        base::AddressRegion(reinterpret_cast<Address>(this), sizeof(Isolate));
+  }
 }
 
 
@@ -2585,7 +2598,11 @@ void Isolate::TearDown() {
   non_disposed_isolates_--;
 #endif  // DEBUG
 
-  delete this;
+  // Take ownership of the IsolateAllocator to ensure it's alive during
+  // Isolate deletion.
+  std::unique_ptr<i::IsolateAllocator> isalloc = std::move(isalloc_);
+  operator delete(this, isalloc.get());
+  isalloc.reset();  // Now delete the allocator.
 
   // Restore the previous current isolate.
   SetIsolateThreadLocals(saved_isolate, saved_data);
