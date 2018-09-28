@@ -2423,8 +2423,12 @@ void BytecodeGenerator::BuildCreateArrayLiteral(
   if (!is_empty && (*current)->IsSpread()) {
     // If we have a leading spread, use CreateArrayFromIterable to create
     // an array from it and then add the remaining components to that array.
+    int iterable_slot =
+        feedback_index(feedback_spec()->AddCreateArrayFromIterableSlot());
     VisitForAccumulatorValue(*current);
-    builder()->CreateArrayFromIterable().StoreAccumulatorInRegister(array);
+    builder()
+        ->CreateArrayFromIterable(iterable_slot)
+        .StoreAccumulatorInRegister(array);
 
     if (++current != end) {
       // If there are remaning elements, prepare the index register that is
