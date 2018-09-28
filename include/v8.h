@@ -4364,7 +4364,7 @@ class V8_EXPORT WasmStreaming final {
   ~WasmStreaming();
 
   /**
-   * Pass a new chunck of bytes to WebAssembly streaming compilation.
+   * Pass a new chunk of bytes to WebAssembly streaming compilation.
    * The buffer passed into {OnBytesReceived} is owned by the caller.
    */
   void OnBytesReceived(const uint8_t* bytes, size_t size);
@@ -4382,6 +4382,40 @@ class V8_EXPORT WasmStreaming final {
    * {exception} does not have value, the promise does not get rejected.
    */
   void Abort(MaybeLocal<Value> exception);
+
+  /**
+   * Callback for module compiled notifications. |module_id| is the identifier
+   * passed to {SetModuleCompiledCallback}.
+   */
+  typedef void (*WasmModuleCompiledCallback)(intptr_t module_id);
+
+  /**
+   * Sets a callback for when compilation of the Wasm module has been completed
+   * to the highest tier. The module_id can be used by the embedder to identify
+   * the compiled module.
+   */
+  void SetModuleCompiledCallback(WasmModuleCompiledCallback callback,
+                                 intptr_t module_id);
+
+  /**
+   * Gets the compiled module size. Only valid after receiving the callback
+   * passed in {SetModuleCompiledCallback}.
+   */
+  size_t GetCompiledModuleSize();
+
+  /**
+   * Gets the compiled module bytes. The buffer is owned by the caller. Only
+   * valid after receiving the callback passed in {SetModuleCompiledCallback}.
+   */
+  void GetCompiledModuleBytes(uint8_t* bytes, size_t size);
+
+  /**
+   * Passes compiled module bytes from the embedder's cache, which may be used
+   * to skip the compilation step. Returns true if successful, false if the
+   * bytes are no longer valid and the module must be recompiled. The buffer
+   * passed into {OnCompiledModuleBytesReceived} is owned by the caller.
+   */
+  bool OnCompiledModuleBytesReceived(const uint8_t* bytes, size_t size);
 
   /**
    * Unpacks a {WasmStreaming} object wrapped in a  {Managed} for the embedder.

@@ -2552,6 +2552,10 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
                   return;
                 }
                 job->isolate_->wasm_engine()->RemoveCompileJob(job);
+                // Pass the native module on to the streaming decoder to support
+                // embedder caching via the WasmStreaming API.
+                job->stream_->OnModuleCompiled(
+                    job->module_object_->managed_native_module()->get());
                 return;
               case CompilationEvent::kFailedCompilation: {
                 // Tier-up compilation should not fail if baseline compilation
