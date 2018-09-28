@@ -22,6 +22,30 @@
       "revId": "f51f00df6bd1aaa0d63421fca73a4f0506802b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae6b10e_d74e67c6",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-28T06:08:50Z",
+      "side": 1,
+      "message": "Maybe then just check above that the target is not in dictionary mode and not even call the TryMigrateSlow().",
+      "parentUuid": "7befb423_2e6160bf",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "f51f00df6bd1aaa0d63421fca73a4f0506802b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

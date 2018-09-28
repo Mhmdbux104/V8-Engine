@@ -22,6 +22,64 @@
       "revId": "49c9f4c956e7ac11d9cfc09171a703ebc373940b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b97e26f_aa43d1ce",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-28T06:08:50Z",
+      "side": 1,
+      "message": "ok. but for case 1) it would be nice not to call this check function at all.",
+      "parentUuid": "6bfbb45a_c5465c49",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 22
+      },
+      "revId": "49c9f4c956e7ac11d9cfc09171a703ebc373940b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c313fd5c_b7cf0e8d",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-28T06:08:50Z",
+      "side": 1,
+      "message": "Update should return the same map.",
+      "revId": "49c9f4c956e7ac11d9cfc09171a703ebc373940b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e6d688_ef302c45",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-28T06:08:50Z",
+      "side": 1,
+      "message": "... like here, although comment says that |map| is deprecated, the check above ensures that it\u0027s actually not.",
+      "revId": "49c9f4c956e7ac11d9cfc09171a703ebc373940b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
