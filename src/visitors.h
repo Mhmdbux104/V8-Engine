@@ -69,6 +69,8 @@ class RootVisitor BASE_EMBEDDED {
     VisitRootPointers(root, description, p, p + 1);
   }
 
+  virtual void VisitRootContext(Context* context) {}
+
   // Intended for serialization/deserialization checking: insert, or
   // check for the presence of, a tag at this position in the stream.
   // Also used for marking up GC roots in heap snapshots.

@@ -614,7 +614,9 @@ class Context : public FixedArray, public NeverReadOnlySpaceObject {
   static const int kNotFound = -1;
 
   // GC support.
-  typedef FixedBodyDescriptor<kHeaderSize, kSize, kSize> BodyDescriptor;
+  typedef FixedBodyDescriptor<kHeaderSize, kSize, kSize>
+      NativeContextBodyDescriptor;
+  typedef FlexibleBodyDescriptor<kHeaderSize> BodyDescriptor;
 
   typedef FixedBodyDescriptor<
       kHeaderSize, kHeaderSize + FIRST_WEAK_SLOT * kPointerSize, kSize>

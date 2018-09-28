@@ -124,8 +124,8 @@ Node* ProxiesCodeStubAssembler::AllocateJSArrayForCodeStubArguments(
 Node* ProxiesCodeStubAssembler::CreateProxyRevokeFunctionContext(
     Node* proxy, Node* native_context) {
   Node* const context = Allocate(FixedArray::SizeFor(kProxyContextLength));
-  StoreMapNoWriteBarrier(context, Heap::kFunctionContextMapRootIndex);
   InitializeFunctionContext(native_context, context, kProxyContextLength);
+  StoreMapNoWriteBarrier(context, Heap::kStrongrefContextMapRootIndex);
   StoreContextElementNoWriteBarrier(context, kProxySlot, proxy);
   return context;
 }

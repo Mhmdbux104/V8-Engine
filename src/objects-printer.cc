@@ -125,6 +125,7 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {  // NOLINT
     case MODULE_CONTEXT_TYPE:
     case NATIVE_CONTEXT_TYPE:
     case SCRIPT_CONTEXT_TYPE:
+    case STRONGREF_CONTEXT_TYPE:
     case WITH_CONTEXT_TYPE:
     case SCRIPT_CONTEXT_TABLE_TYPE:
       FixedArray::cast(this)->FixedArrayPrint(os);

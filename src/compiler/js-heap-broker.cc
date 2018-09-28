@@ -945,6 +945,7 @@ void JSHeapBroker::SerializeStandardObjects() {
   GetOrCreateData(f->name_dictionary_map());
   GetOrCreateData(f->one_pointer_filler_map());
   GetOrCreateData(f->sloppy_arguments_elements_map());
+  GetOrCreateData(f->strongref_context_map());
   GetOrCreateData(f->with_context_map());
 
   // Stuff used by TypedOptimization:

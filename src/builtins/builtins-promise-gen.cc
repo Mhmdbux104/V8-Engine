@@ -196,6 +196,7 @@ Node* PromiseBuiltinsAssembler::CreatePromiseContext(Node* native_context,
 
   Node* const context = AllocateInNewSpace(FixedArray::SizeFor(slots));
   InitializeFunctionContext(native_context, context, slots);
+  StoreMapNoWriteBarrier(context, Heap::kStrongrefContextMapRootIndex);
   return context;
 }
 

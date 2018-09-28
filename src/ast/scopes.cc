@@ -1370,6 +1370,8 @@ bool DeclarationScope::AllocateVariables(ParseInfo* info) {
   }
   AllocateVariablesRecursively();
 
+  PrintContextVariablesRecursively();
+
   return true;
 }
 
@@ -2057,6 +2059,7 @@ bool Scope::ResolveVariablesRecursively(ParseInfo* info) {
         var->ForceContextAllocation();
         if (proxy->is_assigned()) var->set_maybe_assigned();
       }
+      proxy->BindTo(var);
     }
   } else {
     // Resolve unresolved variables for this scope.
@@ -2340,6 +2343,59 @@ void Scope::AllocateVariablesRecursively() {
 
   // Allocation done.
   DCHECK(num_heap_slots_ == 0 || num_heap_slots_ >= Context::MIN_CONTEXT_SLOTS);
+}
+
+void Scope::PrintContextVariablesRecursively() {
+#if DEBUG
+  if (!FLAG_trace_context_slots) return;
+  printf("Context variables for scope ");
+  if (scope_name_ != nullptr && !scope_name_->IsEmpty()) {
+    PrintName(scope_name_);
+    printf("\n");
+  } else {
+    printf("#\n");
+  }
+  for (VariableProxy* p = unresolved_; p != nullptr; p = p->next_unresolved()) {
+    Variable* var = p->var();
+    if (var->location() == VariableLocation::CONTEXT) {
+      int depth = ContextChainLength(var->scope());
+      int index = var->index();
+      printf("depth= %d index= %d name= %.*s \n", depth, index,
+             var->raw_name()->byte_length(), var->raw_name()->raw_data());
+    }
+  }
+
+  for (Scope* scope = inner_scope_; scope != nullptr; scope = scope->sibling_) {
+    scope->PrintContextVariablesRecursively();
+  }
+#endif
+}
+
+void Scope::CollectContextReferencesRecursively(Scope* base,
+                                                std::vector<int>* refs) {
+  int base_depth = ContextChainLength(base);
+  int min_depth = base->NeedsContext() ? 1 : 0;
+  for (VariableProxy* p = unresolved_; p != nullptr; p = p->next_unresolved()) {
+    Variable* var = p->var();
+    if (var->location() != VariableLocation::CONTEXT) continue;
+    int depth = ContextChainLength(var->scope()) - base_depth;
+    if (depth < min_depth) continue;
+    depth -= min_depth;
+    int index = var->index();
+    bool found = false;
+    for (size_t i = 0; i < refs->size(); i += 2) {
+      if (refs->at(i) == depth && refs->at(i + 1) == index) {
+        found = true;
+        break;
+      }
+    }
+    if (found) continue;
+    refs->push_back(depth);
+    refs->push_back(index);
+  }
+  for (Scope* scope = inner_scope_; scope != nullptr; scope = scope->sibling_) {
+    scope->CollectContextReferencesRecursively(base, refs);
+  }
 }
 
 void Scope::AllocateScopeInfosRecursively(Isolate* isolate,

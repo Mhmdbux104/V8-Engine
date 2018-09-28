@@ -3397,6 +3397,7 @@ void TranslatedState::InitializeCapturedObjectAt(
     case MODULE_CONTEXT_TYPE:
     case NATIVE_CONTEXT_TYPE:
     case SCRIPT_CONTEXT_TYPE:
+    case STRONGREF_CONTEXT_TYPE:
     case WITH_CONTEXT_TYPE:
     case OBJECT_BOILERPLATE_DESCRIPTION_TYPE:
     case HASH_TABLE_TYPE:
@@ -3540,6 +3541,7 @@ void TranslatedState::EnsureCapturedObjectAllocatedAt(
     case MODULE_CONTEXT_TYPE:
     case NATIVE_CONTEXT_TYPE:
     case SCRIPT_CONTEXT_TYPE:
+    case STRONGREF_CONTEXT_TYPE:
     case WITH_CONTEXT_TYPE:
     case HASH_TABLE_TYPE:
     case ORDERED_HASH_MAP_TYPE:

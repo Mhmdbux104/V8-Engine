@@ -2580,6 +2580,11 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   bool should_preparse =
       (parse_lazily() && is_lazy_top_level_function) || should_preparse_inner;
 
+  // TODO(FLAG_mark_context_slots): Figure out how to get correct inner-scope
+  // variable info for the needs of per-slot marking of contexts from the
+  // preparser (and without making preparsing too slow).
+  should_preparse = false;
+
   ZonePtrList<Statement>* body = nullptr;
   int expected_property_count = -1;
   int suspend_count = -1;
@@ -2602,8 +2607,11 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
     // the previous zone is always restored after parsing the body. To be able
     // to do scope analysis correctly after full parsing, we migrate needed
     // information when the function is parsed.
-    Zone temp_zone(zone()->allocator(), ZONE_NAME);
-    DiscardableZoneScope zone_scope(this, &temp_zone, should_preparse);
+
+    // TODO(FLAG_mark_context_slots): When preparsing is turned on again,
+    // this will be needed:
+    // Zone temp_zone(zone()->allocator(), ZONE_NAME);
+    // DiscardableZoneScope zone_scope(this, &temp_zone, should_preparse);
 
     // This Scope lives in the main zone. We'll migrate data into that zone
     // later.
@@ -2640,7 +2648,11 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
         // should also eager-compile this function.
         eager_compile_hint = FunctionLiteral::kShouldEagerCompile;
         scope->ResetAfterPreparsing(ast_value_factory(), true);
-        zone_scope.Reset();
+
+        // TODO(FLAG_mark_context_slots): When preparsing is turned on again,
+        // this will be needed:
+        // zone_scope.Reset();
+
         // Trigger eager (re-)parsing, just below this block.
         should_preparse = false;
       }
@@ -2655,7 +2667,10 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
           &suspend_count, arguments_for_wrapped_function, CHECK_OK);
     }
 
-    DCHECK_EQ(should_preparse, temp_zoned_);
+    // TODO(FLAG_mark_context_slots): When preparsing is turned on again,
+    // this can be enabled again:
+    // DCHECK_EQ(should_preparse, temp_zoned_);
+
     if (V8_UNLIKELY(FLAG_log_function_events)) {
       double ms = timer.Elapsed().InMillisecondsF();
       const char* event_name = should_preparse

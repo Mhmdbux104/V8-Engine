@@ -66,6 +66,20 @@ int MarkingVisitor<fixed_array_mode, retaining_path_mode,
 template <FixedArrayVisitationMode fixed_array_mode,
           TraceRetainingPathMode retaining_path_mode, typename MarkingState>
 int MarkingVisitor<fixed_array_mode, retaining_path_mode,
+                   MarkingState>::VisitContext(Map* map, Context* object) {
+  if (FLAG_mark_context_slots && !Heap::InNewSpace(object)) {
+    VisitPointers(object, object->RawFieldOfElementAt(0),
+                  object->RawFieldOfElementAt(Context::MIN_CONTEXT_SLOTS));
+    collector_->AddContext(object);
+  } else {
+    VisitFixedArray(map, object);
+  }
+  return object->SizeFromMap(map);
+}
+
+template <FixedArrayVisitationMode fixed_array_mode,
+          TraceRetainingPathMode retaining_path_mode, typename MarkingState>
+int MarkingVisitor<fixed_array_mode, retaining_path_mode,
                    MarkingState>::VisitJSApiObject(Map* map, JSObject* object) {
   if (heap_->local_embedder_heap_tracer()->InUse()) {
     DCHECK(object->IsJSObject());
@@ -83,6 +97,7 @@ int MarkingVisitor<fixed_array_mode, retaining_path_mode,
                                                   JSFunction* object) {
   int size = JSFunction::BodyDescriptorWeak::SizeOf(map, object);
   JSFunction::BodyDescriptorWeak::IterateBody(map, object, size, this);
+  VisitJSFunctionContextSlots(this, object);
   return size;
 }
 

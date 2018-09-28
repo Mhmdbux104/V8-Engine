@@ -3091,6 +3091,10 @@ VisitorId Map::GetVisitorId(Map* map) {
     case STRING_TABLE_TYPE:
     case SCOPE_INFO_TYPE:
     case SCRIPT_CONTEXT_TABLE_TYPE:
+    case SCRIPT_CONTEXT_TYPE:
+    case STRONGREF_CONTEXT_TYPE:
+      return kVisitFixedArray;
+
     case BLOCK_CONTEXT_TYPE:
     case CATCH_CONTEXT_TYPE:
     case DEBUG_EVALUATE_CONTEXT_TYPE:
@@ -3098,9 +3102,8 @@ VisitorId Map::GetVisitorId(Map* map) {
     case FUNCTION_CONTEXT_TYPE:
     case MODULE_CONTEXT_TYPE:
     case NATIVE_CONTEXT_TYPE:
-    case SCRIPT_CONTEXT_TYPE:
     case WITH_CONTEXT_TYPE:
-      return kVisitFixedArray;
+      return kVisitContext;
 
     case EPHEMERON_HASH_TABLE_TYPE:
       return kVisitEphemeronHashTable;
@@ -3421,6 +3424,9 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {  // NOLINT
       break;
     case SCRIPT_CONTEXT_TYPE:
       os << "<ScriptContext[" << FixedArray::cast(this)->length() << "]>";
+      break;
+    case STRONGREF_CONTEXT_TYPE:
+      os << "<StrongrefContext[" << FixedArray::cast(this)->length() << "]>";
       break;
     case WITH_CONTEXT_TYPE:
       os << "<WithContext[" << FixedArray::cast(this)->length() << "]>";
@@ -14312,6 +14318,40 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
             lit->function_literal_id());
     shared_info->set_uncompiled_data(*data);
   }
+
+#if DEBUG
+  if (FLAG_trace_context_slots) {
+    printf("Context references for SFI ");
+    shared_info->DebugName()->Print();
+    printf(": ");
+  }
+#endif
+  DeclarationScope* scope = lit->scope();
+  std::vector<int> raw_references;
+  if (scope->inner_scope_calls_eval() || scope->calls_sloppy_eval()) {
+    raw_references.push_back(-1);
+#if DEBUG
+    if (FLAG_trace_context_slots) {
+      printf("everything\n");
+    }
+#endif
+  } else {
+    scope->CollectContextReferencesRecursively(scope, &raw_references);
+#if DEBUG
+    if (FLAG_trace_context_slots) {
+      for (size_t i = 0; i < raw_references.size(); i += 2) {
+        printf("[%d, %d] ", raw_references[i], raw_references[i + 1]);
+      }
+      printf("\n");
+    }
+#endif
+  }
+  int num_slots = static_cast<int>(raw_references.size());
+  Handle<FixedArray> references = isolate->factory()->NewFixedArray(num_slots);
+  for (int i = 0; i < num_slots; i++) {
+    references->set(i, Smi::FromInt(raw_references[i]));
+  }
+  shared_info->set_context_references(*references);
 }
 
 void SharedFunctionInfo::SetExpectedNofPropertiesFromEstimate(

@@ -713,13 +713,13 @@ DEFINE_BOOL(trace_parallel_scavenge, false, "trace parallel scavenge")
 DEFINE_BOOL(write_protect_code_memory, V8_WRITE_PROTECT_CODE_MEMORY_BOOL,
             "write protect code memory")
 #ifdef V8_CONCURRENT_MARKING
-#define V8_CONCURRENT_MARKING_BOOL true
+#define V8_CONCURRENT_MARKING_BOOL false
 #else
 #define V8_CONCURRENT_MARKING_BOOL false
 #endif
 DEFINE_BOOL(concurrent_marking, V8_CONCURRENT_MARKING_BOOL,
             "use concurrent marking")
-DEFINE_BOOL(parallel_marking, true, "use parallel marking in atomic pause")
+DEFINE_BOOL(parallel_marking, false, "use parallel marking in atomic pause")
 DEFINE_IMPLICATION(parallel_marking, concurrent_marking)
 DEFINE_INT(ephemeron_fixpoint_iterations, 10,
            "number of fixpoint iterations it takes to switch to linear "
@@ -760,6 +760,8 @@ DEFINE_BOOL(track_detached_contexts, true,
 DEFINE_BOOL(trace_detached_contexts, false,
             "trace native contexts that are expected to be garbage collected")
 DEFINE_IMPLICATION(trace_detached_contexts, track_detached_contexts)
+DEFINE_BOOL(mark_context_slots, false, "perform per-slot marking of contexts")
+DEFINE_BOOL(trace_context_slots, false, "trace context slot usage")
 #ifdef VERIFY_HEAP
 DEFINE_BOOL(verify_heap, false, "verify heap pointers before and after GC")
 DEFINE_BOOL(verify_heap_skip_remembered_set, false,

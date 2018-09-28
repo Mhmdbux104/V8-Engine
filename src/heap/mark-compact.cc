@@ -418,7 +418,6 @@ void MarkCompactCollector::AddEvacuationCandidate(Page* p) {
   evacuation_candidates_.push_back(p);
 }
 
-
 static void TraceFragmentation(PagedSpace* space) {
   int number_of_pages = space->CountTotalPages();
   intptr_t reserved = (number_of_pages * space->AreaSize());
@@ -887,6 +886,11 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
   void VisitRootPointers(Root root, const char* description, Object** start,
                          Object** end) final {
     for (Object** p = start; p < end; p++) MarkObjectByPointer(root, p);
+  }
+
+  void VisitRootContext(Context* context) override {
+    VisitRootPointers(Root::kTop, nullptr, context->RawFieldOfElementAt(0),
+                      context->RawFieldOfElementAt(context->length()));
   }
 
  private:
@@ -1886,6 +1890,7 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     ClearFullMapTransitions();
   }
   ClearWeakReferences();
+  ClearContextSlots();
   MarkDependentCodeForDeoptimization();
 
   ClearWeakCollections();
@@ -2081,6 +2086,30 @@ void MarkCompactCollector::ClearWeakCollections() {
 #endif
       if (!non_atomic_marking_state()->IsBlackOrGrey(key)) {
         table->RemoveEntry(i);
+      }
+    }
+  }
+}
+
+void MarkCompactCollector::ClearContextSlots() {
+  TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_CLEAR_CONTEXT_SLOTS);
+  Context* context;
+  while (weak_objects_.contexts_.Pop(kMainThread, &context)) {
+    for (int i = Context::MIN_CONTEXT_SLOTS; i < context->length(); i++) {
+      Object* value = context->get(i);
+      if (value->IsSmi()) continue;
+      HeapObject* obj = HeapObject::cast(value);
+      if (non_atomic_marking_state()->IsBlackOrGrey(obj)) {
+        Object** slot = context->RawFieldOfElementAt(i);
+        RecordSlot(context, slot, obj);
+      } else {
+#if DEBUG
+        if (FLAG_trace_context_slots) {
+          printf("Clearing a context slot %d\n", i);
+        }
+#endif
+        // Slot value is dead, clear the slot.
+        context->set(i, ReadOnlyRoots(heap()).optimized_out());
       }
     }
   }

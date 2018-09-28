@@ -416,6 +416,10 @@ void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
   }
 }
 
+void StackFrame::IterateContext(RootVisitor* v, Object* context_obj) {
+  DCHECK(context_obj->IsContext());
+  v->VisitRootContext(Context::cast(context_obj));
+}
 
 void StackFrame::SetReturnAddressLocationResolver(
     ReturnAddressLocationResolver resolver) {
@@ -991,7 +995,10 @@ int StubFrame::LookupExceptionHandlerInTable(int* stack_slots) {
   return table.LookupReturn(pc_offset);
 }
 
-void OptimizedFrame::Iterate(RootVisitor* v) const { IterateCompiledFrame(v); }
+void OptimizedFrame::Iterate(RootVisitor* v) const {
+  IterateCompiledFrame(v);
+  IterateContext(v, context());
+}
 
 void JavaScriptFrame::SetParameterValue(int index, Object* value) const {
   Memory<Object*>(GetParameterSlot(index)) = value;
@@ -2113,6 +2120,10 @@ void StandardFrame::IterateExpressions(RootVisitor* v) const {
 void JavaScriptFrame::Iterate(RootVisitor* v) const {
   IterateExpressions(v);
   IteratePc(v, pc_address(), constant_pool_address(), LookupCode());
+  if (type() == StandardFrame::INTERPRETED ||
+      type() == StandardFrame::OPTIMIZED) {
+    IterateContext(v, context());
+  }
 }
 
 void InternalFrame::Iterate(RootVisitor* v) const {

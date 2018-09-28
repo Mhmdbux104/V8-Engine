@@ -445,6 +445,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   int num_var() const { return variables_.occupancy(); }
 
+  void CollectContextReferencesRecursively(Scope* base, std::vector<int>* refs);
+
   // ---------------------------------------------------------------------------
   // Debugging.
 
@@ -611,6 +613,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   void AllocateDeclaredGlobal(Variable* var);
   void AllocateNonParameterLocalsAndDeclaredGlobals();
   void AllocateVariablesRecursively();
+
+  void PrintContextVariablesRecursively();
 
   void AllocateScopeInfosRecursively(Isolate* isolate,
                                      MaybeHandle<ScopeInfo> outer_scope);

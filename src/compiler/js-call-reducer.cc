@@ -5611,7 +5611,8 @@ Reduction JSCallReducer::ReducePromiseConstructor(Node* node) {
                            handle(native_context()->scope_info(), isolate()),
                            PromiseBuiltinsAssembler::kPromiseContextLength -
                                Context::MIN_CONTEXT_SLOTS,
-                           FUNCTION_SCOPE),
+                           // Hack: SCRIPT_SCOPE means STRONGREF_CONTEXT!
+                           SCRIPT_SCOPE),
                        context, effect, control);
   effect =
       graph()->NewNode(simplified()->StoreField(AccessBuilder::ForContextSlot(
@@ -5928,7 +5929,8 @@ Reduction JSCallReducer::ReducePromisePrototypeFinally(Node* node) {
             handle(native_context()->scope_info(), isolate()),
             PromiseBuiltinsAssembler::kPromiseFinallyContextLength -
                 Context::MIN_CONTEXT_SLOTS,
-            FUNCTION_SCOPE),
+            // Hack: SCRIPT_SCOPE means STRONGREF_CONTEXT!
+            SCRIPT_SCOPE),
         context, etrue, if_true);
     etrue =
         graph()->NewNode(simplified()->StoreField(AccessBuilder::ForContextSlot(

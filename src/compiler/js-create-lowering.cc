@@ -1244,6 +1244,10 @@ Reduction JSCreateLowering::ReduceJSCreateFunctionContext(Node* node) {
       case FUNCTION_SCOPE:
         map = factory()->function_context_map();
         break;
+      case SCRIPT_SCOPE:
+        // Hack: SCRIPT_SCOPE means STRONGREF_CONTEXT!
+        map = factory()->strongref_context_map();
+        break;
       default:
         UNREACHABLE();
     }

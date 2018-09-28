@@ -226,6 +226,11 @@ class IncrementalMarkingRootMarkingVisitor : public RootVisitor {
     for (Object** p = start; p < end; p++) MarkObjectByPointer(p);
   }
 
+  void VisitRootContext(Context* context) override {
+    VisitRootPointers(Root::kTop, nullptr, context->RawFieldOfElementAt(0),
+                      context->RawFieldOfElementAt(context->length()));
+  }
+
  private:
   void MarkObjectByPointer(Object** p) {
     Object* obj = *p;

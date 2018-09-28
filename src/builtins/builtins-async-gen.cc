@@ -47,6 +47,8 @@ Node* AsyncBuiltinsAssembler::Await(
   {
     // Initialize closure context
     InitializeFunctionContext(native_context, closure_context, context_length);
+    StoreMapNoWriteBarrier(closure_context,
+                           Heap::kStrongrefContextMapRootIndex);
     init_closure_context(closure_context);
   }
 
@@ -178,6 +180,8 @@ Node* AsyncBuiltinsAssembler::AwaitOptimized(
   {
     // Initialize closure context
     InitializeFunctionContext(native_context, closure_context, context_length);
+    StoreMapNoWriteBarrier(closure_context,
+                           Heap::kStrongrefContextMapRootIndex);
     init_closure_context(closure_context);
   }
 

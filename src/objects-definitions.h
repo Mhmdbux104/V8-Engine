@@ -147,6 +147,7 @@ namespace internal {
   V(MODULE_CONTEXT_TYPE)                                           \
   V(NATIVE_CONTEXT_TYPE)                                           \
   V(SCRIPT_CONTEXT_TYPE)                                           \
+  V(STRONGREF_CONTEXT_TYPE)                                        \
   V(WITH_CONTEXT_TYPE)                                             \
                                                                    \
   V(WEAK_FIXED_ARRAY_TYPE)                                         \

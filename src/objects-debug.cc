@@ -168,6 +168,7 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
     case MODULE_CONTEXT_TYPE:
     case NATIVE_CONTEXT_TYPE:
     case SCRIPT_CONTEXT_TYPE:
+    case STRONGREF_CONTEXT_TYPE:
     case WITH_CONTEXT_TYPE:
       FixedArray::cast(this)->FixedArrayVerify(isolate);
       break;
