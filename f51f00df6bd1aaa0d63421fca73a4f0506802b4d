@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7befb423_2e6160bf",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-09-28T03:01:45Z",
+      "side": 1,
+      "message": "Map::TryUpdateSlow is not fit for map updating in ReconfigurePropertySplitMapTransitionsOverflow case. So we do not check slow_target when it\u0027s not valid. WDYT?",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "f51f00df6bd1aaa0d63421fca73a4f0506802b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
