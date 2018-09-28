@@ -46,6 +46,30 @@
       "revId": "f51f00df6bd1aaa0d63421fca73a4f0506802b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9716688e_85ae6fa3",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-09-28T07:38:24Z",
+      "side": 1,
+      "message": "Since CHECK(updated_map-\u003eGetBackPointer()-\u003eIsUndefined(isolate)) is checked in ReconfigurePropertySplitMapTransitionsOverflow case, what about checking the existence of the target\u0027s backpointer here to determine if TryMigrateSlow() is valid?",
+      "parentUuid": "9ae6b10e_d74e67c6",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "f51f00df6bd1aaa0d63421fca73a4f0506802b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
