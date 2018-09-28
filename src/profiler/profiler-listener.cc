@@ -15,6 +15,8 @@
 namespace v8 {
 namespace internal {
 
+#ifndef SMALLER_PLZ
+
 ProfilerListener::ProfilerListener(Isolate* isolate,
                                    CodeEventObserver* observer)
     : isolate_(isolate), observer_(observer) {}
@@ -306,6 +308,8 @@ CodeEntry* ProfilerListener::NewCodeEntry(
   return new CodeEntry(tag, name, resource_name, line_number, column_number,
                        std::move(line_info), instruction_start);
 }
+
+#endif  // SMALLER_PLZ
 
 }  // namespace internal
 }  // namespace v8

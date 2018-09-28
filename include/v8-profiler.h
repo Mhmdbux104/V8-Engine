@@ -116,6 +116,8 @@ struct TickSample {
   bool update_stats : 1;  // Whether the sample should update aggregated stats.
 };
 
+#ifndef SMALLER_PLZ
+
 /**
  * CpuProfileNode represents a node in a call graph.
  */
@@ -348,6 +350,7 @@ class V8_EXPORT CpuProfiler {
   CpuProfiler& operator=(const CpuProfiler&);
 };
 
+#endif  // SMALLER_PLZ
 
 /**
  * HeapSnapshotEdge represents a directed connection between heap

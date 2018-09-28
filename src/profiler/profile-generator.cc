@@ -18,6 +18,8 @@
 namespace v8 {
 namespace internal {
 
+#ifndef SMALLER_PLZ
+
 void SourcePositionTable::SetPosition(int pc_offset, int line) {
   DCHECK_GE(pc_offset, 0);
   DCHECK_GT(line, 0);  // The 1-based number of the source line.
@@ -821,6 +823,8 @@ CodeEntry* ProfileGenerator::EntryForVMState(StateTag tag) {
   }
   UNREACHABLE();
 }
+
+#endif  // SMALLER_PLZ
 
 }  // namespace internal
 }  // namespace v8
