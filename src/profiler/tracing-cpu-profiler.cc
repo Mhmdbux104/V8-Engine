@@ -11,6 +11,8 @@
 namespace v8 {
 namespace internal {
 
+#ifndef SMALLER_PLZ
+
 TracingCpuProfilerImpl::TracingCpuProfilerImpl(Isolate* isolate)
     : isolate_(isolate), profiling_enabled_(false) {
   // Make sure tracing system notices profiler categories.
@@ -69,6 +71,8 @@ void TracingCpuProfilerImpl::StopProfiling() {
   profiler_->StopProfiling("");
   profiler_.reset();
 }
+
+#endif  // SMALLER_PLZ
 
 }  // namespace internal
 }  // namespace v8

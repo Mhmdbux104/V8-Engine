@@ -61,12 +61,18 @@ class V8ProfilerAgentImpl : public protocol::Profiler::Backend {
   String16 nextProfileId();
 
   void startProfiling(const String16& title);
+
+#ifndef SMALLER_PLZ
   std::unique_ptr<protocol::Profiler::Profile> stopProfiling(
       const String16& title, bool serialize);
+#endif  // SMALLER_PLZ
 
   V8InspectorSessionImpl* m_session;
   v8::Isolate* m_isolate;
+#ifndef SMALLER_PLZ
   v8::CpuProfiler* m_profiler = nullptr;
+  int m_startedProfilesCount = 0;
+#endif  // SMALLER_PLZ
   protocol::DictionaryValue* m_state;
   protocol::Profiler::Frontend m_frontend;
   bool m_enabled = false;
@@ -74,7 +80,6 @@ class V8ProfilerAgentImpl : public protocol::Profiler::Backend {
   class ProfileDescriptor;
   std::vector<ProfileDescriptor> m_startedProfiles;
   String16 m_frontendInitiatedProfileId;
-  int m_startedProfilesCount = 0;
 
   DISALLOW_COPY_AND_ASSIGN(V8ProfilerAgentImpl);
 };

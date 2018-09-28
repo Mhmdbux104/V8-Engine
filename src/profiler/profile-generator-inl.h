@@ -10,6 +10,8 @@
 namespace v8 {
 namespace internal {
 
+#ifndef SMALLER_PLZ
+
 CodeEntry::CodeEntry(CodeEventListener::LogEventsAndTags tag, const char* name,
                      const char* resource_name, int line_number,
                      int column_number,
@@ -48,6 +50,8 @@ inline unsigned ProfileNode::function_id() const {
 }
 
 inline Isolate* ProfileNode::isolate() const { return tree_->isolate(); }
+
+#endif  // SMALLER_PLZ
 
 }  // namespace internal
 }  // namespace v8

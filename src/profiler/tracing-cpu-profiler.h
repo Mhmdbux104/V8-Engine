@@ -13,6 +13,8 @@
 namespace v8 {
 namespace internal {
 
+#ifndef SMALLER_PLZ
+
 class CpuProfiler;
 class Isolate;
 
@@ -37,6 +39,8 @@ class TracingCpuProfilerImpl final
 
   DISALLOW_COPY_AND_ASSIGN(TracingCpuProfilerImpl);
 };
+
+#endif  // SMALLER_PLZ
 
 }  // namespace internal
 }  // namespace v8

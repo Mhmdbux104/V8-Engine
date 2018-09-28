@@ -1830,7 +1830,9 @@ class Isolate : private HiddenFactory {
 
   std::shared_ptr<wasm::WasmEngine> wasm_engine_;
 
+#ifndef SMALLER_PLZ
   std::unique_ptr<TracingCpuProfilerImpl> tracing_cpu_profiler_;
+#endif  // SMALLER_PLZ
 
   // The top entry of the v8::Context::BackupIncumbentScope stack.
   const v8::Context::BackupIncumbentScope* top_backup_incumbent_scope_ =

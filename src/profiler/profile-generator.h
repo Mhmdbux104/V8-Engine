@@ -23,6 +23,8 @@
 namespace v8 {
 namespace internal {
 
+#ifndef SMALLER_PLZ
+
 struct TickSample;
 
 // Provides a mapping from the offsets within generated code or a bytecode array
@@ -453,6 +455,8 @@ class ProfileGenerator {
 
   DISALLOW_COPY_AND_ASSIGN(ProfileGenerator);
 };
+
+#endif  // SMALLER_PLZ
 
 }  // namespace internal
 }  // namespace v8

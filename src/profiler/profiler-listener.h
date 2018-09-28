@@ -14,6 +14,8 @@
 namespace v8 {
 namespace internal {
 
+#ifndef SMALLER_PLZ
+
 class CodeEventsContainer;
 class CodeDeoptEventRecord;
 
@@ -89,6 +91,8 @@ class ProfilerListener : public CodeEventListener {
 
   DISALLOW_COPY_AND_ASSIGN(ProfilerListener);
 };
+
+#endif  // SMALLER_PLZ
 
 }  // namespace internal
 }  // namespace v8
