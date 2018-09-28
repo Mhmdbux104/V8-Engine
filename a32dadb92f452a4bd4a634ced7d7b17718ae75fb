@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "abc9646e_f2820158",
+        "filename": "src/isolate.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-09-28T07:31:32Z",
+      "side": 1,
+      "message": "Steven (Node;  cc\u0027d),  do you have any concern if I just got rid of preprocessing conditions for non-Chromium ICU and ICU version?   See my comment above.",
+      "parentUuid": "aac52881_4a205063",
+      "revId": "a32dadb92f452a4bd4a634ced7d7b17718ae75fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eba181ba_3307cd69",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 14
