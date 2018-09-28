@@ -1315,7 +1315,7 @@ bool ObjectRef::equals(const ObjectRef& other) const {
 Isolate* ObjectRef::isolate() const { return broker()->isolate(); }
 
 ContextRef ContextRef::previous() const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference handle_dereference;
     return ContextRef(
@@ -1379,6 +1379,7 @@ void JSHeapBroker::SetNativeContextRef() {
 
 void JSHeapBroker::SerializeStandardObjects() {
   if (mode() == kDisabled) return;
+  CHECK_EQ(mode(), kSerializing);
 
   TraceScope tracer(this, "JSHeapBroker::SerializeStandardObjects");
 
@@ -1550,7 +1551,7 @@ int ObjectRef::AsSmi() const {
 }
 
 base::Optional<MapRef> JSObjectRef::GetObjectCreateMap() const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference allow_handle_dereference;
     AllowHeapAllocation heap_allocation;
@@ -1568,26 +1569,25 @@ base::Optional<MapRef> JSObjectRef::GetObjectCreateMap() const {
 }
 
 base::Optional<MapRef> MapRef::AsElementsKind(ElementsKind kind) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation handle_allocation;
     AllowHeapAllocation heap_allocation;
     AllowHandleDereference allow_handle_dereference;
     return MapRef(broker(), Map::AsElementsKind(broker()->isolate(),
                                                 object<Map>(), kind));
-  } else {
-    if (kind == elements_kind()) return *this;
-    const ZoneVector<MapData*>& elements_kind_generalizations =
-        data()->AsMap()->elements_kind_generalizations();
-    for (auto data : elements_kind_generalizations) {
-      MapRef map(broker(), data);
-      if (map.elements_kind() == kind) return map;
-    }
-    return base::Optional<MapRef>();
   }
+  if (kind == elements_kind()) return *this;
+  const ZoneVector<MapData*>& elements_kind_generalizations =
+      data()->AsMap()->elements_kind_generalizations();
+  for (auto data : elements_kind_generalizations) {
+    MapRef map(broker(), data);
+    if (map.elements_kind() == kind) return map;
+  }
+  return base::Optional<MapRef>();
 }
 
 int JSFunctionRef::InitialMapInstanceSizeWithMinSlack() const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleDereference allow_handle_dereference;
     AllowHandleAllocation handle_allocation;
     return object<JSFunction>()->ComputeInstanceSizeWithMinSlack(
@@ -1644,7 +1644,7 @@ OddballType MapRef::oddball_type() const {
 }
 
 ObjectRef FeedbackVectorRef::get(FeedbackSlot slot) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference handle_dereference;
     Handle<Object> value(object<FeedbackVector>()->Get(slot)->cast<Object>(),
@@ -1656,7 +1656,7 @@ ObjectRef FeedbackVectorRef::get(FeedbackSlot slot) const {
 }
 
 double JSObjectRef::RawFastDoublePropertyAt(FieldIndex index) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleDereference handle_dereference;
     return object<JSObject>()->RawFastDoublePropertyAt(index);
   }
@@ -1666,7 +1666,7 @@ double JSObjectRef::RawFastDoublePropertyAt(FieldIndex index) const {
 }
 
 ObjectRef JSObjectRef::RawFastPropertyAt(FieldIndex index) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference handle_dereference;
     return ObjectRef(broker(),
@@ -1681,7 +1681,7 @@ ObjectRef JSObjectRef::RawFastPropertyAt(FieldIndex index) const {
 }
 
 bool AllocationSiteRef::IsFastLiteral() const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHeapAllocation allow_heap_allocation;  // For TryMigrateInstance.
     AllowHandleAllocation allow_handle_allocation;
     AllowHandleDereference allow_handle_dereference;
@@ -1692,7 +1692,7 @@ bool AllocationSiteRef::IsFastLiteral() const {
 }
 
 void JSObjectRef::EnsureElementsTenured() {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation allow_handle_allocation;
     AllowHandleDereference allow_handle_dereference;
     AllowHeapAllocation allow_heap_allocation;
@@ -1714,7 +1714,7 @@ void JSObjectRef::EnsureElementsTenured() {
 }
 
 FieldIndex MapRef::GetFieldIndexFor(int descriptor_index) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleDereference allow_handle_dereference;
     return FieldIndex::ForDescriptor(*object<Map>(), descriptor_index);
   }
@@ -1723,7 +1723,7 @@ FieldIndex MapRef::GetFieldIndexFor(int descriptor_index) const {
 }
 
 int MapRef::GetInObjectPropertyOffset(int i) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleDereference allow_handle_dereference;
     return object<Map>()->GetInObjectPropertyOffset(i);
   }
@@ -1731,7 +1731,7 @@ int MapRef::GetInObjectPropertyOffset(int i) const {
 }
 
 PropertyDetails MapRef::GetPropertyDetails(int descriptor_index) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleDereference allow_handle_dereference;
     return object<Map>()->instance_descriptors()->GetDetails(descriptor_index);
   }
@@ -1740,7 +1740,7 @@ PropertyDetails MapRef::GetPropertyDetails(int descriptor_index) const {
 }
 
 NameRef MapRef::GetPropertyKey(int descriptor_index) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference allow_handle_dereference;
     return NameRef(
@@ -1759,7 +1759,7 @@ bool MapRef::IsFixedCowArrayMap() const {
 }
 
 MapRef MapRef::FindFieldOwner(int descriptor_index) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference allow_handle_dereference;
     Handle<Map> owner(
@@ -1773,7 +1773,7 @@ MapRef MapRef::FindFieldOwner(int descriptor_index) const {
 }
 
 ObjectRef MapRef::GetFieldType(int descriptor_index) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference allow_handle_dereference;
     Handle<FieldType> field_type(
@@ -1787,7 +1787,7 @@ ObjectRef MapRef::GetFieldType(int descriptor_index) const {
 }
 
 bool MapRef::IsUnboxedDoubleField(int descriptor_index) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleDereference allow_handle_dereference;
     return object<Map>()->IsUnboxedDoubleField(
         FieldIndex::ForDescriptor(*object<Map>(), descriptor_index));
@@ -1797,7 +1797,7 @@ bool MapRef::IsUnboxedDoubleField(int descriptor_index) const {
 }
 
 uint16_t StringRef::GetFirstChar() {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleDereference allow_handle_dereference;
     return object<String>()->Get(0);
   }
@@ -1805,7 +1805,7 @@ uint16_t StringRef::GetFirstChar() {
 }
 
 base::Optional<double> StringRef::ToNumber() {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleDereference allow_handle_dereference;
     AllowHandleAllocation allow_handle_allocation;
     AllowHeapAllocation allow_heap_allocation;
@@ -1818,7 +1818,7 @@ base::Optional<double> StringRef::ToNumber() {
 }
 
 ObjectRef FixedArrayRef::get(int i) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference allow_handle_dereference;
     return ObjectRef(broker(),
@@ -1828,7 +1828,7 @@ ObjectRef FixedArrayRef::get(int i) const {
 }
 
 bool FixedDoubleArrayRef::is_the_hole(int i) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleDereference allow_handle_dereference;
     return object<FixedDoubleArray>()->is_the_hole(i);
   }
@@ -1836,7 +1836,7 @@ bool FixedDoubleArrayRef::is_the_hole(int i) const {
 }
 
 double FixedDoubleArrayRef::get_scalar(int i) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleDereference allow_handle_dereference;
     return object<FixedDoubleArray>()->get_scalar(i);
   }
@@ -1844,15 +1844,15 @@ double FixedDoubleArrayRef::get_scalar(int i) const {
   return data()->AsFixedDoubleArray()->Get(i).get_scalar();
 }
 
-#define IF_BROKER_DISABLED_ACCESS_HANDLE_C(holder, name) \
-  if (broker()->mode() == JSHeapBroker::kDisabled) {     \
-    AllowHandleAllocation handle_allocation;             \
-    AllowHandleDereference allow_handle_dereference;     \
-    return object<holder>()->name();                     \
+#define IF_BROKER_DISABLED_ACCESS_HANDLE_C(holder, name)      \
+  if (ObjectRef::data()->kind() == kUnserializedHeapObject) { \
+    AllowHandleAllocation handle_allocation;                  \
+    AllowHandleDereference allow_handle_dereference;          \
+    return object<holder>()->name();                          \
   }
 
 #define IF_BROKER_DISABLED_ACCESS_HANDLE(holder, result, name)                 \
-  if (broker()->mode() == JSHeapBroker::kDisabled) {                           \
+  if (ObjectRef::data()->kind() == kUnserializedHeapObject) {                  \
     AllowHandleAllocation handle_allocation;                                   \
     AllowHandleDereference allow_handle_dereference;                           \
     return result##Ref(broker(),                                               \
@@ -1982,7 +1982,7 @@ bool StringRef::IsSeqString() const {
 MapRef NativeContextRef::GetFunctionMapFromIndex(int index) const {
   DCHECK_GE(index, Context::FIRST_FUNCTION_MAP_INDEX);
   DCHECK_LE(index, Context::LAST_FUNCTION_MAP_INDEX);
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     return get(index).AsMap();
   }
   return MapRef(broker(), data()->AsNativeContext()->function_maps().at(
@@ -2009,7 +2009,7 @@ MapRef NativeContextRef::GetInitialJSArrayMap(ElementsKind kind) const {
 }
 
 bool ObjectRef::BooleanValue() const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleDereference allow_handle_dereference;
     return object<Object>()->BooleanValue(broker()->isolate());
   }
@@ -2052,7 +2052,7 @@ double MutableHeapNumberRef::value() const {
 }
 
 CellRef ModuleRef::GetCell(int cell_index) const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference allow_handle_dereference;
     return CellRef(broker(), handle(object<Module>()->GetCell(cell_index),
@@ -2118,7 +2118,7 @@ OddballType GetOddballType(Isolate* isolate, Map* map) {
 }  // namespace
 
 HeapObjectType HeapObjectRef::GetHeapObjectType() const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleDereference handle_dereference;
     Map* map = Handle<HeapObject>::cast(object())->map();
     HeapObjectType::Flags flags(0);
@@ -2133,7 +2133,7 @@ HeapObjectType HeapObjectRef::GetHeapObjectType() const {
   return HeapObjectType(map().instance_type(), flags, map().oddball_type());
 }
 base::Optional<JSObjectRef> AllocationSiteRef::boilerplate() const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference allow_handle_dereference;
     return JSObjectRef(broker(), handle(object<AllocationSite>()->boilerplate(),
@@ -2152,7 +2152,7 @@ ElementsKind JSObjectRef::GetElementsKind() const {
 }
 
 FixedArrayBaseRef JSObjectRef::elements() const {
-  if (broker()->mode() == JSHeapBroker::kDisabled) {
+  if (data()->kind() == kUnserializedHeapObject) {
     AllowHandleAllocation handle_allocation;
     AllowHandleDereference allow_handle_dereference;
     return FixedArrayBaseRef(
@@ -2207,7 +2207,7 @@ ObjectRef JSRegExpRef::source() const {
   return ObjectRef(broker(), ObjectRef::data()->AsJSRegExp()->source());
 }
 
-Handle<Object> ObjectRef::object() const { return data()->object(); }
+Handle<Object> ObjectRef::object() const { return data_->object(); }
 
 JSHeapBroker* ObjectRef::broker() const { return broker_; }
 
@@ -2221,7 +2221,7 @@ ObjectData* ObjectRef::data() const {
       CHECK_NE(data_->kind(), kUnserializedHeapObject);
       return data_;
     case JSHeapBroker::kRetired:
-      return data_;
+      UNREACHABLE();
   }
 }
 
