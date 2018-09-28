@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aac52881_4a205063",
+        "filename": "src/isolate.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-09-28T07:27:33Z",
+      "side": 1,
+      "message": "The conditional compilation is mainly for Node built with \"system ICU\" on Linux distros that tend to have a rather old version of ICU. \n\nI heard that Node plans to have the minimum ICU version requirement for each release. \nGiven that and the fact that the overall functionality should work fine despite a few test failures (for testing rare/edge cases),  perhaps I can just get rid of regex all together now.",
+      "parentUuid": "482cca1e_5eed1460",
+      "revId": "a32dadb92f452a4bd4a634ced7d7b17718ae75fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eba181ba_3307cd69",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 14
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "611b5ccc_42c6388a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-09-28T07:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eba181ba_3307cd69",
+      "revId": "a32dadb92f452a4bd4a634ced7d7b17718ae75fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f0866ae_470c0de1",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 14
@@ -50,6 +86,24 @@
       "revId": "a32dadb92f452a4bd4a634ced7d7b17718ae75fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c887b677_8f23fe19",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-09-28T07:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f0866ae_470c0de1",
+      "revId": "a32dadb92f452a4bd4a634ced7d7b17718ae75fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
