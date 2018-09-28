@@ -50,6 +50,23 @@ class ResultsTracker(base.TestProcObserver):
       self.failed += 1
 
 
+class MaxFailuresTracker(base.TestProcObserver):
+  """Filters all tests when maximum number of failures have been reached."""
+  def __init__(self, max_failures):
+    super(MaxFailuresTracker, self).__init__()
+
+    # When max_failures is None or 0, we allow any number of tests to fail.
+    self.max_failures = max_failures or sys.maxint
+    self.failures = 0
+
+  def _on_result_for(self, test, result):
+    if result.has_unexpected_output:
+      self.failures += 1
+      if self.failures >= self.max_failures:
+        print '>>> Too many failures, exiting...'
+        self.stop()
+
+
 class ProgressIndicator(base.TestProcObserver):
   def finished(self):
     pass

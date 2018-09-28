@@ -304,6 +304,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
         sigproc,
       ] + indicators + [
         results,
+        self._create_max_failures_tracker(options),
         self._create_timeout_proc(options),
         self._create_rerun_proc(options),
         execproc,
