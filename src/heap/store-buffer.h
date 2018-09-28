@@ -23,7 +23,7 @@ namespace internal {
 // one is the end address of the invalid range or null if there is just one slot
 // that needs to be removed from the remembered set. On buffer overflow the
 // slots are moved to the remembered set.
-class StoreBuffer {
+class StoreBuffer : public IsolateSatelliteObject {
  public:
   enum StoreBufferMode { IN_GC, NOT_IN_GC };
 
