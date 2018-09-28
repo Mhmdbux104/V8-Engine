@@ -9751,15 +9751,6 @@ debug::PostponeInterruptsScope::PostponeInterruptsScope(v8::Isolate* isolate)
 
 debug::PostponeInterruptsScope::~PostponeInterruptsScope() = default;
 
-Local<String> CpuProfileNode::GetFunctionName() const {
-  const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
-  i::Isolate* isolate = node->isolate();
-  const i::CodeEntry* entry = node->entry();
-  i::Handle<i::String> name =
-      isolate->factory()->InternalizeUtf8String(entry->name());
-  return ToApiHandle<String>(name);
-}
-
 int debug::Coverage::BlockData::StartOffset() const { return block_->start; }
 int debug::Coverage::BlockData::EndOffset() const { return block_->end; }
 uint32_t debug::Coverage::BlockData::Count() const { return block_->count; }
@@ -9912,6 +9903,17 @@ Local<debug::WeakMap> debug::WeakMap::New(v8::Isolate* isolate) {
 
 debug::WeakMap* debug::WeakMap::Cast(v8::Value* value) {
   return static_cast<debug::WeakMap*>(value);
+}
+
+#ifndef SMALLER_PLZ
+
+Local<String> CpuProfileNode::GetFunctionName() const {
+  const i::ProfileNode* node = reinterpret_cast<const i::ProfileNode*>(this);
+  i::Isolate* isolate = node->isolate();
+  const i::CodeEntry* entry = node->entry();
+  i::Handle<i::String> name =
+      isolate->factory()->InternalizeUtf8String(entry->name());
+  return ToApiHandle<String>(name);
 }
 
 const char* CpuProfileNode::GetFunctionNameStr() const {
@@ -10097,6 +10099,8 @@ void CpuProfiler::SetIdle(bool is_idle) {
   i::Isolate* isolate = profiler->isolate();
   isolate->SetIdle(is_idle);
 }
+
+#endif  // SMALLER_PLZ
 
 uintptr_t CodeEvent::GetCodeStartAddress() {
   return reinterpret_cast<i::CodeEvent*>(this)->code_start_address;

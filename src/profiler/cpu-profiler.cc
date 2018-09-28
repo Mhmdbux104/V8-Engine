@@ -21,6 +21,8 @@
 namespace v8 {
 namespace internal {
 
+#ifndef SMALLER_PLZ
+
 static const int kProfilerStackSize = 64 * KB;
 
 class CpuSampler : public sampler::Sampler {
@@ -431,6 +433,8 @@ void CpuProfiler::LogBuiltins() {
     processor_->Enqueue(evt_rec);
   }
 }
+
+#endif  // SMALLER_PLZ
 
 }  // namespace internal
 }  // namespace v8

@@ -15,6 +15,8 @@
 namespace v8 {
 namespace internal {
 
+#ifndef SMALLER_PLZ
+
 void CodeCreateEventRecord::UpdateCodeMap(CodeMap* code_map) {
   code_map->AddCode(instruction_start, entry, instruction_size);
 }
@@ -66,6 +68,8 @@ TickSample* ProfilerEventsProcessor::StartTickSample() {
 void ProfilerEventsProcessor::FinishTickSample() {
   ticks_buffer_.FinishEnqueue();
 }
+
+#endif  // SMALLER_PLZ
 
 }  // namespace internal
 }  // namespace v8

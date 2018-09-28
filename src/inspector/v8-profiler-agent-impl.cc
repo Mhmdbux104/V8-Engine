@@ -21,14 +21,16 @@
 namespace v8_inspector {
 
 namespace ProfilerAgentState {
+#ifndef SMALLER_PLZ
 static const char samplingInterval[] = "samplingInterval";
+#endif  //  SMALLER_PLZ
 static const char userInitiatedProfiling[] = "userInitiatedProfiling";
 static const char profilerEnabled[] = "profilerEnabled";
 static const char preciseCoverageStarted[] = "preciseCoverageStarted";
 static const char preciseCoverageCallCount[] = "preciseCoverageCallCount";
 static const char preciseCoverageDetailed[] = "preciseCoverageDetailed";
 static const char typeProfileStarted[] = "typeProfileStarted";
-}
+}  //  namespace ProfilerAgentState
 
 namespace {
 
@@ -40,6 +42,8 @@ String16 resourceNameToUrl(V8InspectorImpl* inspector,
       inspector->client()->resourceNameToUrl(toStringView(name));
   return url ? toString16(url->string()) : name;
 }
+
+#ifndef SMALLER_PLZ
 
 std::unique_ptr<protocol::Array<protocol::Profiler::PositionTickInfo>>
 buildInspectorObjectForPositionTicks(const v8::CpuProfileNode* node) {
@@ -140,6 +144,8 @@ std::unique_ptr<protocol::Profiler::Profile> createCPUProfile(
       .build();
 }
 
+#endif  // SMALLER_PLZ
+
 std::unique_ptr<protocol::Debugger::Location> currentDebugLocation(
     V8InspectorImpl* inspector) {
   std::unique_ptr<V8StackTraceImpl> callStack =
@@ -173,7 +179,9 @@ V8ProfilerAgentImpl::V8ProfilerAgentImpl(
       m_frontend(frontendChannel) {}
 
 V8ProfilerAgentImpl::~V8ProfilerAgentImpl() {
+#ifndef SMALLER_PLZ
   if (m_profiler) m_profiler->Dispose();
+#endif  // SMALLER_PLZ
 }
 
 void V8ProfilerAgentImpl::consoleProfile(const String16& title) {
@@ -186,6 +194,7 @@ void V8ProfilerAgentImpl::consoleProfile(const String16& title) {
 }
 
 void V8ProfilerAgentImpl::consoleProfileEnd(const String16& title) {
+#ifndef SMALLER_PLZ
   if (!m_enabled) return;
   String16 id;
   String16 resolvedTitle;
@@ -213,6 +222,7 @@ void V8ProfilerAgentImpl::consoleProfileEnd(const String16& title) {
       currentDebugLocation(m_session->inspector());
   m_frontend.consoleProfileFinished(id, std::move(location), std::move(profile),
                                     resolvedTitle);
+#endif  // SMALLER_PLZ
 }
 
 Response V8ProfilerAgentImpl::enable() {
@@ -224,22 +234,26 @@ Response V8ProfilerAgentImpl::enable() {
 
 Response V8ProfilerAgentImpl::disable() {
   if (!m_enabled) return Response::OK();
+#ifndef SMALLER_PLZ
   for (size_t i = m_startedProfiles.size(); i > 0; --i)
     stopProfiling(m_startedProfiles[i - 1].m_id, false);
   m_startedProfiles.clear();
   stop(nullptr);
   stopPreciseCoverage();
   DCHECK(!m_profiler);
+#endif  // SMALLER_PLZ
   m_enabled = false;
   m_state->setBoolean(ProfilerAgentState::profilerEnabled, false);
   return Response::OK();
 }
 
 Response V8ProfilerAgentImpl::setSamplingInterval(int interval) {
+#ifndef SMALLER_PLZ
   if (m_profiler) {
     return Response::Error("Cannot change sampling interval when profiling.");
   }
   m_state->setInteger(ProfilerAgentState::samplingInterval, interval);
+#endif  // SMALLER_PLZ
   return Response::OK();
 }
 
@@ -248,7 +262,9 @@ void V8ProfilerAgentImpl::restore() {
   if (!m_state->booleanProperty(ProfilerAgentState::profilerEnabled, false))
     return;
   m_enabled = true;
+#ifndef SMALLER_PLZ
   DCHECK(!m_profiler);
+#endif  // SMALLER_PLZ
   if (m_state->booleanProperty(ProfilerAgentState::userInitiatedProfiling,
                                false)) {
     start();
@@ -275,6 +291,7 @@ Response V8ProfilerAgentImpl::start() {
 
 Response V8ProfilerAgentImpl::stop(
     std::unique_ptr<protocol::Profiler::Profile>* profile) {
+#ifndef SMALLER_PLZ
   if (!m_recordingCPUProfile) {
     return Response::Error("No recording profiles found");
   }
@@ -288,6 +305,9 @@ Response V8ProfilerAgentImpl::stop(
   m_frontendInitiatedProfileId = String16();
   m_state->setBoolean(ProfilerAgentState::userInitiatedProfiling, false);
   return Response::OK();
+#else
+  return Response::Error("No soup for you!");
+#endif  // SMALLER_PLZ
 }
 
 Response V8ProfilerAgentImpl::startPreciseCoverage(Maybe<bool> callCount,
@@ -492,6 +512,7 @@ String16 V8ProfilerAgentImpl::nextProfileId() {
 }
 
 void V8ProfilerAgentImpl::startProfiling(const String16& title) {
+#ifndef SMALLER_PLZ
   v8::HandleScope handleScope(m_isolate);
   if (!m_startedProfilesCount) {
     DCHECK(!m_profiler);
@@ -502,8 +523,10 @@ void V8ProfilerAgentImpl::startProfiling(const String16& title) {
   }
   ++m_startedProfilesCount;
   m_profiler->StartProfiling(toV8String(m_isolate, title), true);
+#endif  // SMALLER_PLZ
 }
 
+#ifndef SMALLER_PLZ
 std::unique_ptr<protocol::Profiler::Profile> V8ProfilerAgentImpl::stopProfiling(
     const String16& title, bool serialize) {
   v8::HandleScope handleScope(m_isolate);
@@ -521,5 +544,6 @@ std::unique_ptr<protocol::Profiler::Profile> V8ProfilerAgentImpl::stopProfiling(
   }
   return result;
 }
+#endif  // SMALLER_PLZ
 
 }  // namespace v8_inspector

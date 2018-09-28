@@ -89,6 +89,9 @@ declare_args() {
   # Sets -dOBJECT_PRINT.
   v8_enable_object_print = ""
 
+  # Sets -dSMALLER_PLZ.
+  v8_smaller_plz = false
+
   # Sets -dV8_TRACE_MAPS.
   v8_enable_trace_maps = ""
 
@@ -328,6 +331,9 @@ config("features") {
   }
   if (v8_enable_object_print) {
     defines += [ "OBJECT_PRINT" ]
+  }
+  if (v8_smaller_plz) {
+    defines += [ "SMALLER_PLZ" ]
   }
   if (v8_enable_verify_heap) {
     defines += [ "VERIFY_HEAP" ]

@@ -2538,7 +2538,9 @@ Isolate::Isolate()
   InitializeLoggingAndCounters();
   debug_ = new Debug(this);
 
+#ifndef SMALLER_PLZ
   tracing_cpu_profiler_.reset(new TracingCpuProfilerImpl(this));
+#endif  // SMALLER_PLZ
 
   init_memcopy_functions();
 
@@ -2559,7 +2561,9 @@ Isolate::Isolate()
 void Isolate::TearDown() {
   TRACE_ISOLATE(tear_down);
 
+#ifndef SMALLER_PLZ
   tracing_cpu_profiler_.reset();
+#endif  // SMALLER_PLZ
   if (FLAG_stress_sampling_allocation_profiler > 0) {
     heap_profiler()->StopSamplingHeapProfiler();
   }

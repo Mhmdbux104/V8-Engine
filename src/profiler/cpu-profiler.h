@@ -21,6 +21,8 @@
 namespace v8 {
 namespace internal {
 
+#ifndef SMALLER_PLZ
+
 // Forward declarations.
 class CodeEntry;
 class CodeMap;
@@ -244,6 +246,8 @@ class CpuProfiler : public CodeEventObserver {
 
   DISALLOW_COPY_AND_ASSIGN(CpuProfiler);
 };
+
+#endif  // SMALLER_PLZ
 
 }  // namespace internal
 }  // namespace v8
