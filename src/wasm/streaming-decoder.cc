@@ -12,6 +12,7 @@
 #include "src/wasm/decoder.h"
 #include "src/wasm/leb-helper.h"
 #include "src/wasm/module-decoder.h"
+#include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-result.h"
@@ -87,6 +88,23 @@ void StreamingDecoder::Abort() {
     ok_ = false;
     processor_->OnAbort();
   }
+}
+
+void StreamingDecoder::SetModuleCompiledCallback(
+    WasmStreaming::WasmModuleCompiledCallback callback, intptr_t module_id) {
+  module_compiled_callback_ = callback;
+  module_id_ = module_id;
+}
+
+bool StreamingDecoder::OnCompiledModuleBytesReceived(const uint8_t* bytes,
+                                                     size_t size) {
+  return false;
+}
+
+void StreamingDecoder::OnModuleCompiled(
+    std::shared_ptr<NativeModule> native_module) {
+  DCHECK_NULL(native_module_.get());
+  native_module_ = std::move(native_module);
 }
 
 // An abstract class to share code among the states which decode VarInts. This
