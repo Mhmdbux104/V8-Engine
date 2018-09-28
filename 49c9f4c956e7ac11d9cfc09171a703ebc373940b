@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bfbb45a_c5465c49",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-09-28T02:24:03Z",
+      "side": 1,
+      "message": "target could be nullptr when 1) old_map is not deprecated, 2) MapUpdater::Update() returns the result of FindRootMap() or FindTargetMap(). So we return here to not check migration target when it\u0027s not valid. Is this OK?",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 22
+      },
+      "revId": "49c9f4c956e7ac11d9cfc09171a703ebc373940b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
