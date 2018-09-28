@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f28a8d0_89cc1250",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-09-28T05:51:04Z",
+      "side": 1,
+      "message": "Why can\u0027t we perform this check on maybe_promise in the DebugDelegate implementation? We have a v8::Value::IsPromise.",
+      "range": {
+        "startLine": 1657,
+        "startChar": 40,
+        "endLine": 1657,
+        "endChar": 68
+      },
+      "revId": "8cbc1dfe80bc581b17357499ae1d22aa40662d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
