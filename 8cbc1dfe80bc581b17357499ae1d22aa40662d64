@@ -22,6 +22,30 @@
       "revId": "8cbc1dfe80bc581b17357499ae1d22aa40662d64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2ccdd2a_e1046255",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-09-28T05:59:28Z",
+      "side": 1,
+      "message": "we can, but we have second call site in ::OnPromiseReject method and there we might have no promise in case when we just call Promise.reject and there is no promise on stack.",
+      "parentUuid": "6f28a8d0_89cc1250",
+      "range": {
+        "startLine": 1657,
+        "startChar": 40,
+        "endLine": 1657,
+        "endChar": 68
+      },
+      "revId": "8cbc1dfe80bc581b17357499ae1d22aa40662d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
