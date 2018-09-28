@@ -217,11 +217,6 @@ Handle<JSObject> JSListFormat::ResolvedOptions(
   return result;
 }
 
-icu::ListFormatter* JSListFormat::UnpackFormatter(Isolate* isolate,
-                                                  Handle<JSListFormat> holder) {
-  return Managed<icu::ListFormatter>::cast(holder->formatter())->raw();
-}
-
 Handle<String> JSListFormat::StyleAsString() const {
   switch (style()) {
     case Style::LONG:
@@ -353,7 +348,7 @@ Maybe<bool> FormatListCommon(Isolate* isolate,
   DCHECK(!list->IsUndefined());
 
   icu::ListFormatter* formatter =
-      JSListFormat::UnpackFormatter(isolate, format_holder);
+      Managed<icu::ListFormatter>::cast(format_holder->formatter())->raw();
   CHECK_NOT_NULL(formatter);
 
   *length = list->GetElementsAccessor()->NumberOfElements(*list);
