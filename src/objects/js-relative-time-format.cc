@@ -181,12 +181,6 @@ Handle<JSObject> JSRelativeTimeFormat::ResolvedOptions(
   return result;
 }
 
-icu::RelativeDateTimeFormatter* JSRelativeTimeFormat::UnpackFormatter(
-    Handle<JSRelativeTimeFormat> holder) {
-  return Managed<icu::RelativeDateTimeFormatter>::cast(holder->formatter())
-      ->raw();
-}
-
 Handle<String> JSRelativeTimeFormat::StyleAsString() const {
   switch (style()) {
     case Style::LONG:
@@ -362,7 +356,8 @@ MaybeHandle<Object> JSRelativeTimeFormat::Format(
   }
 
   icu::RelativeDateTimeFormatter* formatter =
-      JSRelativeTimeFormat::UnpackFormatter(format_holder);
+      Managed<icu::RelativeDateTimeFormatter>::cast(format_holder->formatter())
+          ->raw();
   CHECK_NOT_NULL(formatter);
 
   URelativeDateTimeUnit unit_enum;
