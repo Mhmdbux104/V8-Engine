@@ -27,6 +27,7 @@
 #include "src/handles.h"
 #include "src/heap/factory.h"
 #include "src/heap/heap.h"
+#include "src/isolate-allocator.h"
 #include "src/messages.h"
 #include "src/objects/code.h"
 #include "src/objects/debug-objects.h"
@@ -549,7 +550,7 @@ typedef std::vector<HeapObject*> DebugObjectCache;
 // Factory's members available to Isolate directly.
 class V8_EXPORT_PRIVATE HiddenFactory : private Factory {};
 
-class Isolate : private HiddenFactory {
+class Isolate : private HiddenFactory, public IsolateSatelliteObject {
   // These forward declarations are required to make the friend declarations in
   // PerIsolateThreadData work on some older versions of gcc.
   class ThreadDataTable;
@@ -993,7 +994,11 @@ class Isolate : private HiddenFactory {
     return logger_;
   }
   StackGuard* stack_guard() { return &stack_guard_; }
+  IsolateAllocator* isolate_allocator() { return isalloc_.get(); }
   Heap* heap() { return &heap_; }
+  const base::AddressRegion& root_register_addressable_region() const {
+    return root_register_addressable_region_;
+  }
   StubCache* load_stub_cache() { return load_stub_cache_; }
   StubCache* store_stub_cache() { return store_stub_cache_; }
   DeoptimizerData* deoptimizer_data() { return deoptimizer_data_; }
@@ -1522,7 +1527,7 @@ class Isolate : private HiddenFactory {
   void SetIdle(bool is_idle);
 
  protected:
-  Isolate();
+  explicit Isolate(std::unique_ptr<i::IsolateAllocator>&& isalloc);
   bool IsArrayOrObjectOrStringPrototype(Object* object);
 
  private:
@@ -1533,7 +1538,12 @@ class Isolate : private HiddenFactory {
   // with v8::internal::Internals (in include/v8.h) constants. This is also
   // verified in Isolate::Init() using runtime checks.
   void* embedder_data_[Internals::kNumIsolateDataSlots];
+
+  std::unique_ptr<i::IsolateAllocator> isalloc_;
+  STATIC_ASSERT(sizeof(isalloc_) == kPointerSize);
+
   Heap heap_;
+  base::AddressRegion root_register_addressable_region_;
 
   class ThreadDataTable {
    public:
