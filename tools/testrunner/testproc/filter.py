@@ -4,6 +4,7 @@
 
 from collections import defaultdict
 import fnmatch
+import sys
 
 from . import base
 
@@ -81,3 +82,23 @@ class NameFilterProc(base.TestProcFilter):
         return False
     exact_matches = self._exact_matches.get(test.suite.name, {})
     return test.path not in exact_matches
+
+
+class MaxFailuresFilter(base.TestProcFilter):
+  """Filters all tests when maximum number of failures have been reached."""
+  def __init__(self, max_failures):
+    super(MaxFailuresFilter, self).__init__()
+
+    # When max_failures is None or 0, we allow any number of tests to fail.
+    self.max_failures = max_failures or sys.maxint
+    self.failures = 0
+
+  def _filter(self, test):
+    return self.failures >= self.max_failures
+
+  def result_for(self, test, result):
+    super(MaxFailuresFilter, self).result_for(test, result)
+    if result.has_unexpected_output:
+      self.failures += 1
+      if self.failures == self.max_failures:
+        print '>>> Too many failures, exiting...'

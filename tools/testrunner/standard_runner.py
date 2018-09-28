@@ -100,6 +100,9 @@ class StandardTestRunner(base_runner.BaseTestRunner):
                         " simulator.",
                         default=False, action="store_true",
                         dest="dont_skip_simulator_slow_tests")
+      parser.add_option("--exit-after-n-failures", type="int",
+                        help="Exit after the first N failures instead of "
+                             "running all tests")
 
       # Stress modes
       parser.add_option("--gc-stress",
@@ -283,6 +286,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       loader = LoadProc()
       tests_counter = TestsCounter()
       results = ResultsTracker()
+      max_failures_filter = MaxFailuresFilter(options.exit_after_n_failures)
       indicators = self._create_progress_indicators(options)
 
       outproc_factory = None
@@ -304,6 +308,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
         sigproc,
       ] + indicators + [
         results,
+        max_failures_filter,
         self._create_timeout_proc(options),
         self._create_rerun_proc(options),
         execproc,

@@ -84,6 +84,9 @@ class NumFuzzer(base_runner.BaseTestRunner):
     # Miscellaneous
     parser.add_option("--variants", default='default',
                       help="Comma-separated list of testing variants")
+    parser.add_option("--exit-after-n-failures", type="int",
+                      help="Exit after the first N failures instead of "
+                           "running all tests")
 
     return parser
 
@@ -139,6 +142,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
 
     combiner = self._create_combiner(fuzzer_rng, options)
     results = ResultsTracker()
+    max_failures_filter = MaxFailuresFilter(options.exit_after_n_failures)
     execproc = ExecutionProc(options.j)
     sigproc = self._create_signal_proc()
     indicators = self._create_progress_indicators(options)
@@ -155,6 +159,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
       sigproc,
     ] + indicators + [
       results,
+      max_failures_filter,
       self._create_timeout_proc(options),
       self._create_rerun_proc(options),
       execproc,
