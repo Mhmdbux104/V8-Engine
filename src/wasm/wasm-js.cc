@@ -22,6 +22,7 @@
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-memory.h"
 #include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-serialization.h"
 
 using v8::internal::wasm::ErrorThrower;
 
@@ -58,6 +59,39 @@ class WasmStreaming::WasmStreamingImpl {
         Utils::OpenHandle(*exception.ToLocalChecked()));
   }
 
+  void SetModuleCompiledCallback(WasmModuleCompiledCallback callback,
+                                 intptr_t module_id) {
+    streaming_decoder_->SetModuleCompiledCallback(callback, module_id);
+  }
+
+  size_t GetCompiledModuleSize() {
+    i::wasm::NativeModule* native_module = streaming_decoder_->native_module();
+    if (native_module) {
+      i::wasm::WasmSerializer serializer(
+          reinterpret_cast<i::Isolate*>(isolate_), native_module);
+      return serializer.GetSerializedNativeModuleSize();
+    } else {
+      UNREACHABLE();
+    }
+    return 0;
+  }
+
+  void GetCompiledModuleBytes(uint8_t* bytes, size_t size) {
+    i::wasm::NativeModule* native_module = streaming_decoder_->native_module();
+    if (native_module) {
+      i::wasm::WasmSerializer serializer(
+          reinterpret_cast<i::Isolate*>(isolate_), native_module);
+      CHECK_GE(size, serializer.GetSerializedNativeModuleSize());
+      CHECK(serializer.SerializeNativeModule({bytes, size}));
+    } else {
+      UNREACHABLE();
+    }
+  }
+
+  bool OnCompiledModuleBytesReceived(const uint8_t* bytes, size_t size) {
+    return streaming_decoder_->OnCompiledModuleBytesReceived(bytes, size);
+  }
+
  private:
   Isolate* isolate_ = nullptr;
   std::shared_ptr<internal::wasm::StreamingDecoder> streaming_decoder_;
@@ -79,6 +113,24 @@ void WasmStreaming::Finish() { impl_->Finish(); }
 
 void WasmStreaming::Abort(MaybeLocal<Value> exception) {
   impl_->Abort(exception);
+}
+
+void WasmStreaming::SetModuleCompiledCallback(
+    WasmModuleCompiledCallback callback, intptr_t module_id) {
+  impl_->SetModuleCompiledCallback(callback, module_id);
+}
+
+size_t WasmStreaming::GetCompiledModuleSize() {
+  return impl_->GetCompiledModuleSize();
+}
+
+void WasmStreaming::GetCompiledModuleBytes(uint8_t* bytes, size_t size) {
+  impl_->GetCompiledModuleBytes(bytes, size);
+}
+
+bool WasmStreaming::OnCompiledModuleBytesReceived(const uint8_t* bytes,
+                                                  size_t size) {
+  return impl_->OnCompiledModuleBytesReceived(bytes, size);
 }
 
 // static

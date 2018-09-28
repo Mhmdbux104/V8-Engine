@@ -14,6 +14,8 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+class NativeModule;
+
 // This class is an interface for the StreamingDecoder to start the processing
 // of the incoming module bytes.
 class V8_EXPORT_PRIVATE StreamingProcessor {
@@ -67,6 +69,16 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
 
   // Notify the StreamingDecoder that there has been an compilation error.
   void NotifyError() { ok_ = false; }
+
+  // Caching support.
+  void SetModuleCompiledCallback(
+      WasmStreaming::WasmModuleCompiledCallback callback, intptr_t module_id);
+
+  bool OnCompiledModuleBytesReceived(const uint8_t* bytes, size_t size);
+
+  void OnModuleCompiled(std::shared_ptr<NativeModule> native_module);
+
+  NativeModule* native_module() { return native_module_.get(); }
 
  private:
   // TODO(ahaas): Put the whole private state of the StreamingDecoder into the
@@ -255,6 +267,11 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
   uint32_t module_offset_ = 0;
   size_t total_size_ = 0;
   uint8_t next_section_id_ = kFirstSectionInModule;
+
+  // Caching support.
+  WasmStreaming::WasmModuleCompiledCallback module_compiled_callback_;
+  intptr_t module_id_;
+  std::shared_ptr<NativeModule> native_module_;
 
   DISALLOW_COPY_AND_ASSIGN(StreamingDecoder);
 };
