@@ -22,6 +22,30 @@
       "revId": "2f492633a9c97a5937299eb62cf39483d50d5cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b3b18a9_d23ed3f9",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-09-28T15:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a978237_3dc26993",
+      "range": {
+        "startLine": 414,
+        "startChar": 8,
+        "endLine": 415,
+        "endChar": 72
+      },
+      "revId": "2f492633a9c97a5937299eb62cf39483d50d5cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
