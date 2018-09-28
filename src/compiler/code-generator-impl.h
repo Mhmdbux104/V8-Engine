@@ -105,6 +105,10 @@ class InstructionOperandConverter {
     return ToRegister(instr_->TempAt(index));
   }
 
+  Simd128Register TempSimd128Register(size_t index = 0) {
+    return ToSimd128Register(instr_->TempAt(index));
+  }
+
   FloatRegister OutputFloatRegister() {
     return ToFloatRegister(instr_->Output());
   }
