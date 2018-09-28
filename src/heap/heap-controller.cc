@@ -117,7 +117,8 @@ size_t MemoryController::MinimumAllocationLimitGrowingStep(
   const size_t kRegularAllocationLimitGrowingStep = 8;
   const size_t kLowMemoryAllocationLimitGrowingStep = 2;
   size_t limit = (Page::kPageSize > MB ? Page::kPageSize : MB);
-  return limit * (growing_mode == Heap::HeapGrowingMode::kConservative
+  return limit * (growing_mode == Heap::HeapGrowingMode::kConservative ||
+                          growing_mode == Heap::HeapGrowingMode::kMinimal
                       ? kLowMemoryAllocationLimitGrowingStep
                       : kRegularAllocationLimitGrowingStep);
 }
