@@ -141,7 +141,8 @@ void ScopeIterator::TryParseAndRetrieveScopes(ScopeIterator::Option option) {
 
   if (parsing::ParseAny(info_, shared_info, isolate_) &&
       Rewriter::Rewrite(info_)) {
-    info_->ast_value_factory()->Internalize(isolate_);
+    Handle<String> source(String::cast(info_->script()->source()), isolate_);
+    info_->ast_value_factory()->Internalize(isolate_, source);
     closure_scope_ = info_->literal()->scope();
 
     if (option == COLLECT_NON_LOCALS) {

@@ -759,7 +759,9 @@ bool ParseScript(Isolate* isolate, ParseInfo* parse_info, bool compile_as_well,
     success = parsing::ParseProgram(parse_info, isolate);
     if (success) {
       success = Compiler::Analyze(parse_info);
-      parse_info->ast_value_factory()->Internalize(isolate);
+      Handle<String> source(String::cast(parse_info->script()->source()),
+                            isolate);
+      parse_info->ast_value_factory()->Internalize(isolate, source);
     }
   }
   if (!success) {

@@ -540,6 +540,7 @@ void Scanner::Scan() {
   next().raw_literal_chars.Drop();
   next().contextual_token = Token::UNINITIALIZED;
   next().invalid_template_escape_message = MessageTemplate::kNone;
+  next().literal_source_pos = kNoSourcePosition;
 
   next().token = ScanSingleToken();
   next().location.end_pos = source_pos();
