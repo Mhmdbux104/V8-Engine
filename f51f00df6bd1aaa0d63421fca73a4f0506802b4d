@@ -70,6 +70,30 @@
       "revId": "f51f00df6bd1aaa0d63421fca73a4f0506802b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70a0c4b5_1762df3a",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-09-28T10:39:20Z",
+      "side": 1,
+      "message": "Since we don\u0027t expect migration target to be stored in that case let\u0027s also not call CheckMigrationTarget() from there.",
+      "parentUuid": "9716688e_85ae6fa3",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "f51f00df6bd1aaa0d63421fca73a4f0506802b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
