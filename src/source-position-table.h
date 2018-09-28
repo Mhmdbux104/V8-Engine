@@ -47,7 +47,10 @@ class V8_EXPORT_PRIVATE SourcePositionTableBuilder {
  private:
   void AddEntry(const PositionTableEntry& entry);
 
-  inline bool Omit() const { return mode_ == OMIT_SOURCE_POSITIONS; }
+  inline bool Omit() const {
+    USE(mode_);
+    return true;
+  }
 
   RecordingMode mode_;
   std::vector<byte> bytes_;
