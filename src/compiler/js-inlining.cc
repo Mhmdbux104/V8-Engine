@@ -314,8 +314,9 @@ bool JSInliner::DetermineCallTarget(
     // target.
     // TODO(turbofan): We might consider to eagerly create the feedback vector
     // in such a case (in {DetermineCallContext} below) eventually.
-    Handle<FeedbackCell> cell = p.feedback_cell();
-    if (!cell->value()->IsFeedbackVector()) return false;
+    Handle<HeapObject> cell = p.feedback_cell();
+    if (!cell->IsFeedbackCell()) return false;
+    if (!FeedbackCell::cast(*cell)->value()->IsFeedbackVector()) return false;
 
     shared_info_out = p.shared_info();
     return true;
@@ -353,13 +354,14 @@ void JSInliner::DetermineCallContext(
 
     // Load the feedback vector of the target by looking up its vector cell at
     // the instantiation site (we only decide to inline if it's populated).
-    Handle<FeedbackCell> cell = p.feedback_cell();
-    DCHECK(cell->value()->IsFeedbackVector());
+    Handle<HeapObject> cell = p.feedback_cell();
+    DCHECK(cell->IsFeedbackCell());
+    HeapObject* vector = FeedbackCell::cast(*cell)->value();
+    DCHECK(vector->IsFeedbackVector());
 
     // The inlinee uses the locally provided context at instantiation.
     context_out = NodeProperties::GetContextInput(match.node());
-    feedback_vector_out =
-        handle(FeedbackVector::cast(cell->value()), isolate());
+    feedback_vector_out = handle(FeedbackVector::cast(vector), isolate());
     return;
   }
 

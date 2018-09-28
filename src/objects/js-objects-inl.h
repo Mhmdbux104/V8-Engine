@@ -425,8 +425,8 @@ ACCESSORS(JSBoundFunction, bound_target_function, JSReceiver,
 ACCESSORS(JSBoundFunction, bound_this, Object, kBoundThisOffset)
 ACCESSORS(JSBoundFunction, bound_arguments, FixedArray, kBoundArgumentsOffset)
 
-ACCESSORS(JSFunction, shared, SharedFunctionInfo, kSharedFunctionInfoOffset)
-ACCESSORS(JSFunction, feedback_cell, FeedbackCell, kFeedbackCellOffset)
+ACCESSORS(JSFunction, raw_shared, SharedFunctionInfo, kSharedFunctionInfoOffset)
+ACCESSORS(JSFunction, feedback_cell, HeapObject, kFeedbackCellOffset)
 
 ACCESSORS(JSGlobalObject, native_context, Context, kNativeContextOffset)
 ACCESSORS(JSGlobalObject, global_proxy, JSObject, kGlobalProxyOffset)
@@ -435,7 +435,25 @@ ACCESSORS(JSGlobalProxy, native_context, Object, kNativeContextOffset)
 
 FeedbackVector* JSFunction::feedback_vector() const {
   DCHECK(has_feedback_vector());
-  return FeedbackVector::cast(feedback_cell()->value());
+  return FeedbackVector::cast(FeedbackCell::cast(feedback_cell())->value());
+}
+
+SharedFunctionInfo* JSFunction::shared() const {
+  SharedFunctionInfo* ret;
+  if (feedback_cell()->IsSharedFunctionInfo()) {
+    ret = SharedFunctionInfo::cast(feedback_cell());
+  } else {
+    DCHECK(feedback_cell()->IsFeedbackCell());
+    HeapObject* cell_value = FeedbackCell::cast(feedback_cell())->value();
+    if (cell_value->IsSharedFunctionInfo()) {
+      ret = SharedFunctionInfo::cast(cell_value);
+    } else {
+      DCHECK(cell_value->IsFeedbackVector());
+      ret = FeedbackVector::cast(cell_value)->shared_function_info();
+    }
+  }
+  DCHECK_EQ(ret, raw_shared());
+  return ret;
 }
 
 // Code objects that are marked for deoptimization are not considered to be
@@ -541,7 +559,8 @@ void JSFunction::SetOptimizationMarker(OptimizationMarker marker) {
 }
 
 bool JSFunction::has_feedback_vector() const {
-  return !feedback_cell()->value()->IsUndefined();
+  return feedback_cell()->IsFeedbackCell() &&
+         FeedbackCell::cast(feedback_cell())->value()->IsFeedbackVector();
 }
 
 Context* JSFunction::context() {

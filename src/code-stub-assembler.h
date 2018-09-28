@@ -2900,6 +2900,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
       SloppyTNode<SharedFunctionInfo> shared_info,
       Label* if_compile_lazy = nullptr);
 
+  TNode<SharedFunctionInfo> GetJSFunctionShared(
+      SloppyTNode<JSFunction> shared_info);
+
   Node* AllocateFunctionWithMapAndContext(Node* map, Node* shared_info,
                                           Node* context);
 

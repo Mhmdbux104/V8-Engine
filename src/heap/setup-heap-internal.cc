@@ -752,11 +752,6 @@ void Heap::CreateInitialObjects() {
   set_regexp_multiple_cache(*factory->NewFixedArray(
       RegExpResultsCache::kRegExpResultsCacheSize, TENURED));
 
-  // Allocate FeedbackCell for builtins.
-  Handle<FeedbackCell> many_closures_cell =
-      factory->NewManyClosuresCell(factory->undefined_value());
-  set_many_closures_cell(*many_closures_cell);
-
   set_default_microtask_queue(*factory->NewMicrotaskQueue());
 
   {

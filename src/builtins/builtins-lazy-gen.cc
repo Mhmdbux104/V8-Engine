@@ -128,8 +128,8 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   MaybeTailCallOptimizedCodeSlot(function, feedback_vector);
 
   // We found no optimized code. Infer the code object needed for the SFI.
-  TNode<SharedFunctionInfo> shared =
-      CAST(LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset));
+  TNode<SharedFunctionInfo> shared = CAST(LoadObjectField(
+      feedback_vector, FeedbackVector::kSharedFunctionInfoOffset));
   // If code entry points to anything other than CompileLazy, install that,
   // otherwise call runtime to compile the function.
   TNode<Code> code = GetSharedFunctionInfoCode(shared, &compile_function);

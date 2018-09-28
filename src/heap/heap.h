@@ -113,7 +113,6 @@ using v8::MemoryPressureLevel;
   V(JSMessageObjectMap)                     \
   V(JsConstructEntryCode)                   \
   V(JsEntryCode)                            \
-  V(ManyClosuresCell)                       \
   V(ManyClosuresCellMap)                    \
   V(MetaMap)                                \
   V(MinusInfinityValue)                     \

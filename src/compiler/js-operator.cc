@@ -1154,7 +1154,7 @@ const Operator* JSOperatorBuilder::CreateBoundFunction(size_t arity,
 }
 
 const Operator* JSOperatorBuilder::CreateClosure(
-    Handle<SharedFunctionInfo> shared_info, Handle<FeedbackCell> feedback_cell,
+    Handle<SharedFunctionInfo> shared_info, Handle<HeapObject> feedback_cell,
     Handle<Code> code, PretenureFlag pretenure) {
   CreateClosureParameters parameters(shared_info, feedback_cell, code,
                                      pretenure);

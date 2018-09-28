@@ -898,7 +898,7 @@ class JSFunction : public JSObject {
 
   // [shared]: The information about the function that
   // can be shared by instances.
-  DECL_ACCESSORS(shared, SharedFunctionInfo)
+  DECL_ACCESSORS(raw_shared, SharedFunctionInfo)
 
   static const int kLengthDescriptorIndex = 0;
   static const int kNameDescriptorIndex = 1;
@@ -983,12 +983,16 @@ class JSFunction : public JSObject {
 
   // [feedback_cell]: The FeedbackCell used to hold the FeedbackVector
   // eventually.
-  DECL_ACCESSORS(feedback_cell, FeedbackCell)
+  DECL_ACCESSORS(feedback_cell, HeapObject)
 
   // feedback_vector() can be used once the function is compiled.
   inline FeedbackVector* feedback_vector() const;
   inline bool has_feedback_vector() const;
   static void EnsureFeedbackVector(Handle<JSFunction> function);
+
+  // [shared]: The information about the function that can be shared by
+  // instances.
+  inline SharedFunctionInfo* shared() const;
 
   // Unconditionally clear the type feedback vector.
   void ClearTypeFeedbackInfo();

@@ -69,7 +69,8 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
   Node* feedback_cell = Parameter(Descriptor::kFeedbackCell);
   Node* context = Parameter(Descriptor::kContext);
 
-  CSA_ASSERT(this, IsFeedbackCell(feedback_cell));
+  CSA_ASSERT(this, Word32Or(IsFeedbackCell(feedback_cell),
+                            IsSharedFunctionInfo(feedback_cell)));
   CSA_ASSERT(this, IsSharedFunctionInfo(shared_function_info));
 
   IncrementCounter(isolate()->counters()->fast_new_closure_total(), 1);
@@ -81,12 +82,16 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
 
     GotoIf(IsNoClosuresCellMap(feedback_cell_map), &no_closures);
     GotoIf(IsOneClosureCellMap(feedback_cell_map), &one_closure);
-    CSA_ASSERT(this, IsManyClosuresCellMap(feedback_cell_map),
+    CSA_ASSERT(this,
+               Word32Or(IsManyClosuresCellMap(feedback_cell_map),
+                        IsSharedFunctionInfoMap(feedback_cell_map)),
                feedback_cell_map, feedback_cell);
     Goto(&cell_done);
 
     BIND(&no_closures);
     StoreMapNoWriteBarrier(feedback_cell, RootIndex::kOneClosureCellMap);
+    StoreObjectField(feedback_cell, FeedbackCell::kValueOffset,
+                     shared_function_info);
     Goto(&cell_done);
 
     BIND(&one_closure);

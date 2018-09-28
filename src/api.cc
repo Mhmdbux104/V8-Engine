@@ -781,8 +781,7 @@ StartupData SnapshotCreator::CreateBlob(
 
       // Also, clear out feedback vectors, or any optimized code.
       if (fun->has_feedback_vector()) {
-        fun->feedback_cell()->set_value(
-            i::ReadOnlyRoots(isolate).undefined_value());
+        fun->set_feedback_cell(fun->feedback_vector()->shared_function_info());
         fun->set_code(isolate->builtins()->builtin(i::Builtins::kCompileLazy));
       }
       if (function_code_handling == FunctionCodeHandling::kClear) {

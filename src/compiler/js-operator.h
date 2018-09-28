@@ -567,7 +567,7 @@ const CreateBoundFunctionParameters& CreateBoundFunctionParametersOf(
 class CreateClosureParameters final {
  public:
   CreateClosureParameters(Handle<SharedFunctionInfo> shared_info,
-                          Handle<FeedbackCell> feedback_cell, Handle<Code> code,
+                          Handle<HeapObject> feedback_cell, Handle<Code> code,
                           PretenureFlag pretenure)
       : shared_info_(shared_info),
         feedback_cell_(feedback_cell),
@@ -575,13 +575,13 @@ class CreateClosureParameters final {
         pretenure_(pretenure) {}
 
   Handle<SharedFunctionInfo> shared_info() const { return shared_info_; }
-  Handle<FeedbackCell> feedback_cell() const { return feedback_cell_; }
+  Handle<HeapObject> feedback_cell() const { return feedback_cell_; }
   Handle<Code> code() const { return code_; }
   PretenureFlag pretenure() const { return pretenure_; }
 
  private:
   Handle<SharedFunctionInfo> const shared_info_;
-  Handle<FeedbackCell> const feedback_cell_;
+  Handle<HeapObject> const feedback_cell_;
   Handle<Code> const code_;
   PretenureFlag const pretenure_;
 };
@@ -720,7 +720,7 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* CreateCollectionIterator(CollectionKind, IterationKind);
   const Operator* CreateBoundFunction(size_t arity, Handle<Map> map);
   const Operator* CreateClosure(Handle<SharedFunctionInfo> shared_info,
-                                Handle<FeedbackCell> feedback_cell,
+                                Handle<HeapObject> feedback_cell,
                                 Handle<Code> code,
                                 PretenureFlag pretenure = NOT_TENURED);
   const Operator* CreateIterResultObject();

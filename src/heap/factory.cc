@@ -2284,10 +2284,10 @@ Handle<JSFunction> Factory::NewFunction(Handle<Map> map,
 
   function->initialize_properties();
   function->initialize_elements();
-  function->set_shared(*info);
+  function->set_raw_shared(*info);
   function->set_code(info->GetCode());
   function->set_context(*context);
-  function->set_feedback_cell(*many_closures_cell());
+  function->set_feedback_cell(*info);
   int header_size;
   if (map->has_prototype_slot()) {
     header_size = JSFunction::kSizeWithPrototype;
@@ -2467,6 +2467,8 @@ Handle<JSFunction> Factory::NewFunctionFromSharedFunctionInfo(
   // Bump the closure count that is encoded in the feedback cell's map.
   if (feedback_cell->map() == *no_closures_cell_map()) {
     feedback_cell->set_map(*one_closure_cell_map());
+    DCHECK(feedback_cell->value()->IsUndefined(isolate()));
+    feedback_cell->set_value(*info);
   } else if (feedback_cell->map() == *one_closure_cell_map()) {
     feedback_cell->set_map(*many_closures_cell_map());
   } else {

@@ -844,7 +844,15 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   // Load the feedback vector from the closure.
   __ movp(feedback_vector,
           FieldOperand(closure, JSFunction::kFeedbackCellOffset));
+  if (FLAG_debug_code) {
+    __ CmpObjectType(feedback_vector, FEEDBACK_CELL_TYPE, rax);
+    __ Assert(equal, AbortReason::kExpectedFeedbackVector);
+  }
   __ movp(feedback_vector, FieldOperand(feedback_vector, Cell::kValueOffset));
+  if (FLAG_debug_code) {
+    __ CmpObjectType(feedback_vector, FEEDBACK_VECTOR_TYPE, rax);
+    __ Assert(equal, AbortReason::kExpectedFeedbackVector);
+  }
   // Read off the optimized code slot in the feedback vector, and if there
   // is optimized code or an optimization marker, call that instead.
   MaybeTailCallOptimizedCodeSlot(masm, feedback_vector, rcx, r14, r15);
@@ -1898,10 +1906,37 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   StackArgumentsAccessor args(rsp, rax);
   __ AssertFunction(rdi);
 
+  // Load the SharedFunctionInfo into rdx.
+  {
+    Label sfi_loaded;
+
+    // Load the FeedbackVector slot first.
+    __ movp(rdx, FieldOperand(rdi, JSFunction::kFeedbackCellOffset));
+
+    // If it's actually a SharedFunctionInfo, we're done.
+    __ CmpObjectType(rdx, SHARED_FUNCTION_INFO_TYPE, rbx);
+    __ j(equal, &sfi_loaded);
+
+    // Otherwise, load the cell.
+    __ movp(rdx, FieldOperand(rdx, FeedbackCell::kValueOffset));
+
+    // If the cell's value is a SharedFunctionInfo, we're done.
+    __ CmpObjectType(rdx, SHARED_FUNCTION_INFO_TYPE, rbx);
+    __ j(equal, &sfi_loaded);
+
+    // Otherwise, load it from the feedback vector.
+    if (FLAG_debug_code) {
+      __ CmpObjectType(rdx, FEEDBACK_VECTOR_TYPE, rbx);
+      __ Check(equal, AbortReason::kExpectedFeedbackVector);
+    }
+    __ movp(rdx, FieldOperand(rdx, FeedbackVector::kSharedFunctionInfoOffset));
+
+    __ bind(&sfi_loaded);
+  }
+
   // ES6 section 9.2.1 [[Call]] ( thisArgument, argumentsList)
   // Check that the function is not a "classConstructor".
   Label class_constructor;
-  __ movp(rdx, FieldOperand(rdi, JSFunction::kSharedFunctionInfoOffset));
   __ testl(FieldOperand(rdx, SharedFunctionInfo::kFlagsOffset),
            Immediate(SharedFunctionInfo::IsClassConstructorBit::kMask));
   __ j(not_zero, &class_constructor);

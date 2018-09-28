@@ -5639,21 +5639,19 @@ Reduction JSCallReducer::ReducePromiseConstructor(Node* node) {
   Handle<SharedFunctionInfo> resolve_shared(
       native_context()->promise_capability_default_resolve_shared_fun(),
       isolate());
-  Node* resolve = effect =
-      graph()->NewNode(javascript()->CreateClosure(
-                           resolve_shared, factory()->many_closures_cell(),
-                           handle(resolve_shared->GetCode(), isolate())),
-                       promise_context, effect, control);
+  Node* resolve = effect = graph()->NewNode(
+      javascript()->CreateClosure(resolve_shared, resolve_shared,
+                                  handle(resolve_shared->GetCode(), isolate())),
+      promise_context, effect, control);
 
   // Allocate the closure for the reject case.
   Handle<SharedFunctionInfo> reject_shared(
       native_context()->promise_capability_default_reject_shared_fun(),
       isolate());
-  Node* reject = effect =
-      graph()->NewNode(javascript()->CreateClosure(
-                           reject_shared, factory()->many_closures_cell(),
-                           handle(reject_shared->GetCode(), isolate())),
-                       promise_context, effect, control);
+  Node* reject = effect = graph()->NewNode(
+      javascript()->CreateClosure(reject_shared, reject_shared,
+                                  handle(reject_shared->GetCode(), isolate())),
+      promise_context, effect, control);
 
   const std::vector<Node*> checkpoint_parameters_continuation(
       {jsgraph()->UndefinedConstant() /* receiver */, promise, reject});
@@ -5953,18 +5951,17 @@ Reduction JSCallReducer::ReducePromisePrototypeFinally(Node* node) {
         native_context()->promise_catch_finally_shared_fun(), isolate());
     catch_true = etrue =
         graph()->NewNode(javascript()->CreateClosure(
-                             catch_finally, factory()->many_closures_cell(),
+                             catch_finally, catch_finally,
                              handle(catch_finally->GetCode(), isolate())),
                          context, etrue, if_true);
 
     // Allocate the closure for the fulfill case.
     Handle<SharedFunctionInfo> then_finally(
         native_context()->promise_then_finally_shared_fun(), isolate());
-    then_true = etrue =
-        graph()->NewNode(javascript()->CreateClosure(
-                             then_finally, factory()->many_closures_cell(),
-                             handle(then_finally->GetCode(), isolate())),
-                         context, etrue, if_true);
+    then_true = etrue = graph()->NewNode(
+        javascript()->CreateClosure(then_finally, then_finally,
+                                    handle(then_finally->GetCode(), isolate())),
+        context, etrue, if_true);
   }
 
   Node* if_false = graph()->NewNode(common()->IfFalse(), branch);

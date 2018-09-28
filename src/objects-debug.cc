@@ -443,11 +443,17 @@ void FeedbackCell::FeedbackCellVerify(Isolate* isolate) {
   CHECK(IsFeedbackCell());
 
   VerifyHeapPointer(isolate, value());
-  CHECK(value()->IsUndefined(isolate) || value()->IsFeedbackVector());
+  if (map() == GetReadOnlyRoots().no_closures_cell_map()) {
+    CHECK(value()->IsUndefined(isolate));
+  } else {
+    CHECK(value()->IsSharedFunctionInfo() || value()->IsFeedbackVector());
+  }
 }
 
 void FeedbackVector::FeedbackVectorVerify(Isolate* isolate) {
   CHECK(IsFeedbackVector());
+  VerifyHeapPointer(isolate, shared_function_info());
+  CHECK(shared_function_info()->IsSharedFunctionInfo());
   MaybeObject* code = optimized_code_weak_or_smi();
   MaybeObject::VerifyMaybeObjectPointer(isolate, code);
   CHECK(code->IsSmi() || code->IsWeakOrCleared());
@@ -960,7 +966,8 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   CHECK(IsJSFunction());
   JSObjectVerify(isolate);
   VerifyHeapPointer(isolate, feedback_cell());
-  CHECK(feedback_cell()->IsFeedbackCell());
+  CHECK(feedback_cell()->IsFeedbackCell() ||
+        feedback_cell()->IsSharedFunctionInfo());
   CHECK(code()->IsCode());
   CHECK(map()->is_callable());
   Handle<JSFunction> function(this, isolate);

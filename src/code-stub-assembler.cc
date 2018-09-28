@@ -9456,12 +9456,17 @@ TNode<BoolT> CodeStubAssembler::IsOffsetInBounds(SloppyTNode<IntPtrT> offset,
 
 TNode<FeedbackVector> CodeStubAssembler::LoadFeedbackVector(
     SloppyTNode<JSFunction> closure, Label* if_undefined) {
-  TNode<FeedbackCell> feedback_cell =
-      CAST(LoadObjectField(closure, JSFunction::kFeedbackCellOffset));
-  TNode<Object> maybe_vector =
-      LoadObjectField(feedback_cell, FeedbackCell::kValueOffset);
+  TNode<Object> maybe_cell =
+      LoadObjectField(closure, JSFunction::kFeedbackCellOffset);
   if (if_undefined) {
-    GotoIf(IsUndefined(maybe_vector), if_undefined);
+    GotoIfNot(IsFeedbackCell(CAST(maybe_cell)), if_undefined);
+  }
+  TNode<FeedbackCell> cell = CAST(maybe_cell);
+
+  TNode<Object> maybe_vector =
+      LoadObjectField(cell, FeedbackCell::kValueOffset);
+  if (if_undefined) {
+    GotoIfNot(IsFeedbackVector(CAST(maybe_vector)), if_undefined);
   }
   return CAST(maybe_vector);
 }
@@ -12725,6 +12730,27 @@ TNode<Code> CodeStubAssembler::LoadBuiltin(TNode<Smi> builtin_id) {
            table_index));
 }
 
+TNode<SharedFunctionInfo> CodeStubAssembler::GetJSFunctionShared(
+    SloppyTNode<JSFunction> function) {
+  TVARIABLE(Object, val,
+            LoadObjectField(function, SharedFunctionInfo::kFunctionDataOffset));
+
+  Label val_is_sfi(this);
+
+  GotoIf(IsSharedFunctionInfo(val.value()), &val_is_sfi);
+
+  TNode<FeedbackCell> cell = CAST(val.value());
+  val = LoadObjectField(cell, FeedbackCell::kValueOffset);
+  GotoIf(IsSharedFunctionInfo(val.value()), &val_is_sfi);
+
+  TNode<FeedbackVector> vector = CAST(val.value());
+  val = LoadObjectField(vector, FeedbackVector::kSharedFunctionInfoOffset);
+  Goto(&val_is_sfi);
+
+  BIND(&val_is_sfi);
+  return CAST(val.value());
+}
+
 TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
     SloppyTNode<SharedFunctionInfo> shared_info, Label* if_compile_lazy) {
   TNode<Object> sfi_data =
@@ -12836,8 +12862,8 @@ Node* CodeStubAssembler::AllocateFunctionWithMapAndContext(Node* map,
                        RootIndex::kEmptyFixedArray);
   StoreObjectFieldRoot(fun, JSObject::kElementsOffset,
                        RootIndex::kEmptyFixedArray);
-  StoreObjectFieldRoot(fun, JSFunction::kFeedbackCellOffset,
-                       RootIndex::kManyClosuresCell);
+  StoreObjectFieldNoWriteBarrier(fun, JSFunction::kFeedbackCellOffset,
+                                 shared_info);
   StoreObjectFieldNoWriteBarrier(fun, JSFunction::kSharedFunctionInfoOffset,
                                  shared_info);
   StoreObjectFieldNoWriteBarrier(fun, JSFunction::kContextOffset, context);
