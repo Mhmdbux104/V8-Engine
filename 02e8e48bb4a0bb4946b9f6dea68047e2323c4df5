@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0af03d12_e09bff1b",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-28T18:16:38Z",
+      "side": 1,
+      "message": "nit: Please add a link here to the bug as well. Googling for ICU-13431 gives me no matching results",
+      "revId": "02e8e48bb4a0bb4946b9f6dea68047e2323c4df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e9d8c40_6e679b11",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-28T18:16:38Z",
+      "side": 1,
+      "message": "nit: You can just re-use status from above. No need for this new variable",
+      "range": {
+        "startLine": 344,
+        "startChar": 2,
+        "endLine": 344,
+        "endChar": 34
+      },
+      "revId": "02e8e48bb4a0bb4946b9f6dea68047e2323c4df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6596cec2_14fd2250",
+        "filename": "src/objects/js-date-time-format.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-28T18:16:38Z",
+      "side": 1,
+      "message": "nit: `icu_locale` to be consistent with icu_simplate_date_format",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "02e8e48bb4a0bb4946b9f6dea68047e2323c4df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
