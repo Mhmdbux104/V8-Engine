@@ -78,6 +78,16 @@ static Handle<AccessorPair> CreateAccessorPair(bool with_getter,
   return pair;
 }
 
+// Check cached migration target map after Map::Update() and Map::TryUpdate()
+static void CheckMigrationTarget(Isolate* isolate, Map* old_map, Map* new_map) {
+  Map* target = TransitionsAccessor(isolate, handle(old_map, isolate))
+                    .GetMigrationTarget();
+  if (!target) return;
+  CHECK_EQ(new_map, target);
+  Map* slow_target = Map::TryUpdateSlow(isolate, old_map);
+  if (!slow_target) return;
+  CHECK_EQ(slow_target, target);
+}
 
 class Expectations {
   static const int MAX_PROPERTIES = 10;
@@ -707,6 +717,7 @@ static void TestGeneralizeField(int detach_property_at_index,
   // Update all deprecated maps and check that they are now the same.
   Handle<Map> updated_map = Map::Update(isolate, map);
   CHECK_EQ(*new_map, *updated_map);
+  CheckMigrationTarget(isolate, *map, *updated_map);
 }
 
 static void TestGeneralizeField(const CRFTData& from, const CRFTData& to,
@@ -967,9 +978,11 @@ TEST(GeneralizeFieldWithAccessorProperties) {
   // Update all deprecated maps and check that they are now the same.
   Handle<Map> updated_map = Map::Update(isolate, map);
   CHECK_EQ(*active_map, *updated_map);
+  CheckMigrationTarget(isolate, *map, *updated_map);
   for (int i = 0; i < kPropCount; i++) {
     updated_map = Map::Update(isolate, maps[i]);
     CHECK_EQ(*active_map, *updated_map);
+    CheckMigrationTarget(isolate, *maps[i], *updated_map);
   }
 }
 
@@ -1060,6 +1073,7 @@ static void TestReconfigureDataFieldAttribute_GeneralizeField(
   // Update deprecated |map|, it should become |new_map|.
   Handle<Map> updated_map = Map::Update(isolate, map);
   CHECK_EQ(*new_map, *updated_map);
+  CheckMigrationTarget(isolate, *map, *updated_map);
 }
 
 // This test ensures that trivial field generalization (from HeapObject to
@@ -1148,6 +1162,7 @@ static void TestReconfigureDataFieldAttribute_GeneralizeFieldTrivial(
 
   Handle<Map> updated_map = Map::Update(isolate, map);
   CHECK_EQ(*new_map, *updated_map);
+  CheckMigrationTarget(isolate, *map, *updated_map);
 }
 
 TEST(ReconfigureDataFieldAttribute_GeneralizeSmiFieldToDouble) {
@@ -1370,6 +1385,7 @@ struct CheckDeprecated {
     // Update deprecated |map|, it should become |new_map|.
     Handle<Map> updated_map = Map::Update(isolate, map);
     CHECK_EQ(*new_map, *updated_map);
+    CheckMigrationTarget(isolate, *map, *updated_map);
   }
 };
 
@@ -1390,6 +1406,7 @@ struct CheckSameMap {
     // Update deprecated |map|, it should become |new_map|.
     Handle<Map> updated_map = Map::Update(isolate, map);
     CHECK_EQ(*new_map, *updated_map);
+    CheckMigrationTarget(isolate, *map, *updated_map);
   }
 };
 
@@ -1828,6 +1845,7 @@ static void TestReconfigureElementsKind_GeneralizeField(
   // Update deprecated |map|, it should become |new_map|.
   Handle<Map> updated_map = Map::Update(isolate, map);
   CHECK_EQ(*new_map, *updated_map);
+  CheckMigrationTarget(isolate, *map, *updated_map);
 
   // Ensure Map::FindElementsKindTransitionedMap() is able to find the
   // transitioned map.
@@ -1926,6 +1944,7 @@ static void TestReconfigureElementsKind_GeneralizeFieldTrivial(
 
   Handle<Map> updated_map = Map::Update(isolate, map);
   CHECK_EQ(*new_map, *updated_map);
+  CheckMigrationTarget(isolate, *map, *updated_map);
 
   // Ensure Map::FindElementsKindTransitionedMap() is able to find the
   // transitioned map.
@@ -2224,6 +2243,7 @@ TEST(ReconfigurePropertySplitMapTransitionsOverflow) {
   // |map| should become "copy-generalized".
   Handle<Map> updated_map = Map::Update(isolate, map);
   CHECK(updated_map->GetBackPointer()->IsUndefined(isolate));
+  CheckMigrationTarget(isolate, *map, *updated_map);
 
   for (int i = 0; i < kPropCount; i++) {
     expectations.SetDataField(i, PropertyConstness::kMutable,
@@ -2311,12 +2331,14 @@ static void TestGeneralizeFieldWithSpecialTransition(TestConfig& config,
     Handle<Map> new_map2 = Map::Update(isolate, map2);
     CHECK(!new_map2->is_deprecated());
     CHECK(!new_map2->is_dictionary_map());
+    CheckMigrationTarget(isolate, *map2, *new_map2);
 
     Handle<Map> tmp_map;
     if (Map::TryUpdate(isolate, map2).ToHandle(&tmp_map)) {
       // If Map::TryUpdate() manages to succeed the result must match the result
       // of Map::Update().
       CHECK_EQ(*new_map2, *tmp_map);
+      CheckMigrationTarget(isolate, *map2, *tmp_map);
     }
 
     if (config.is_non_equevalent_transition()) {
@@ -2339,9 +2361,11 @@ static void TestGeneralizeFieldWithSpecialTransition(TestConfig& config,
   // Update all deprecated maps and check that they are now the same.
   Handle<Map> updated_map = Map::Update(isolate, map);
   CHECK_EQ(*active_map, *updated_map);
+  CheckMigrationTarget(isolate, *map, *updated_map);
   for (int i = 0; i < kPropCount; i++) {
     updated_map = Map::Update(isolate, maps[i]);
     CHECK_EQ(*active_map, *updated_map);
+    CheckMigrationTarget(isolate, *maps[i], *updated_map);
   }
 }
 
@@ -2623,6 +2647,7 @@ struct FieldGeneralizationChecker {
     CHECK_NE(*map1, *map2);
     Handle<Map> updated_map = Map::Update(isolate, map1);
     CHECK_EQ(*map2, *updated_map);
+    CheckMigrationTarget(isolate, *map1, *updated_map);
 
     expectations2.SetDataField(descriptor_, attributes_, constness_,
                                representation_, heap_type_);
