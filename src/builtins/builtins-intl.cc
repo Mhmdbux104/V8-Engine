@@ -565,7 +565,7 @@ MaybeHandle<JSLocale> CreateLocale(Isolate* isolate,
   }
 
   Handle<JSReceiver> options_object;
-  if (options->IsNullOrUndefined(isolate)) {
+  if (options->IsUndefined(isolate)) {
     // Make empty options bag.
     options_object = isolate->factory()->NewJSObjectWithNullProto();
   } else {
