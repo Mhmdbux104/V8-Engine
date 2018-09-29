@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "640c0268_2d119186",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-29T01:37:31Z",
+      "side": 1,
+      "message": "Can this function be templatized? Something like:\n\n  template\u003ctype T\u003e\n  MaybeHandle\u003cT\u003e Initialize(Isolate* isolate, \n                            Handle\u003cT\u003e obj, \n                            Handle\u003cObject\u003e locales, \n                            Handle\u003cObject\u003e options) {\n     return T::Initialize(isolate, obj, locales, options);\n  }\n\nYou\u0027d have to change JSCollator::InitializeCollator to JSCollator::Initialize but that seems like a good change.",
+      "revId": "c2e5023e31f673f2dad4e2da648ed5845507acdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d78f6a_ecfb3168",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-29T01:37:31Z",
+      "side": 1,
+      "message": "What is the use of the defaults? Aren\u0027t defaults the same as options? Why pass in both?",
+      "range": {
+        "startLine": 1499,
+        "startChar": 55,
+        "endLine": 1499,
+        "endChar": 63
+      },
+      "revId": "c2e5023e31f673f2dad4e2da648ed5845507acdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f9b45c_27819097",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-09-29T01:37:31Z",
+      "side": 1,
+      "message": "Do you know why these need different objects? As far as I can tell, we can use the same date time format object for all three right? Is there any difference in behavior?",
+      "range": {
+        "startLine": 244,
+        "startChar": 36,
+        "endLine": 247,
+        "endChar": 45
+      },
+      "revId": "c2e5023e31f673f2dad4e2da648ed5845507acdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
