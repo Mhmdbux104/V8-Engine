@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a9c875b2_2cb8382b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-29T02:14:58Z",
+      "side": 1,
+      "message": "not 100% sure this is what you ask me to do.",
+      "parentUuid": "640c0268_2d119186",
+      "revId": "c2e5023e31f673f2dad4e2da648ed5845507acdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8d78f6a_ecfb3168",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 12
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "bd08222c_fac55260",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-29T02:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8d78f6a_ecfb3168",
+      "range": {
+        "startLine": 1499,
+        "startChar": 55,
+        "endLine": 1499,
+        "endChar": 63
+      },
+      "revId": "c2e5023e31f673f2dad4e2da648ed5845507acdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8f9b45c_27819097",
         "filename": "src/objects/intl-objects.h",
         "patchSetId": 12
@@ -53,6 +95,30 @@
       "writtenOn": "2018-09-29T01:37:31Z",
       "side": 1,
       "message": "Do you know why these need different objects? As far as I can tell, we can use the same date time format object for all three right? Is there any difference in behavior?",
+      "range": {
+        "startLine": 244,
+        "startChar": 36,
+        "endLine": 247,
+        "endChar": 45
+      },
+      "revId": "c2e5023e31f673f2dad4e2da648ed5845507acdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92199a92_8d3592df",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-09-29T02:14:58Z",
+      "side": 1,
+      "message": "The setting for these three are different when we try to cache it. We cannot use the same key between them. See changes in src/builtins/builtins-date.cc",
+      "parentUuid": "e8f9b45c_27819097",
       "range": {
         "startLine": 244,
         "startChar": 36,
