@@ -16,6 +16,24 @@
       "revId": "61fe3351d1c5892029fbce0fadec86e5b33448c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "705d79e2_b85380e8",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-09-29T08:50:39Z",
+      "side": 1,
+      "message": "I was actually planning on using TNode for all of this in the future, which gives us the checks for free then (with less code).",
+      "parentUuid": "912c4f47_b57cd9d8",
+      "revId": "61fe3351d1c5892029fbce0fadec86e5b33448c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
