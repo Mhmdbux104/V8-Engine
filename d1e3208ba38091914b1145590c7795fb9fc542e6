@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b42c8f87_1e990721",
+        "filename": "src/compiler/schedule.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-09-29T12:11:43Z",
+      "side": 1,
+      "message": "How do you feel about landing the bulk of the changes in this file in a separate CL (i.e. all the changes to EliminateNoopPhiNodes)?",
+      "range": {
+        "startLine": 330,
+        "startChar": 5,
+        "endLine": 330,
+        "endChar": 13
+      },
+      "revId": "d1e3208ba38091914b1145590c7795fb9fc542e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d998b2d_001d4898",
+        "filename": "src/utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-09-29T12:11:43Z",
+      "side": 1,
+      "message": "Seems like a stray change.",
+      "revId": "d1e3208ba38091914b1145590c7795fb9fc542e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
