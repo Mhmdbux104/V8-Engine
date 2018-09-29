@@ -94,6 +94,30 @@
       "revId": "f51f00df6bd1aaa0d63421fca73a4f0506802b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17c00da4_dafdfea8",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-09-29T07:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70a0c4b5_1762df3a",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "f51f00df6bd1aaa0d63421fca73a4f0506802b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

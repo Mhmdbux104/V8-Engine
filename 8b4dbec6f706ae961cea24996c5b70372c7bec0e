@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd23fc44_fcff2224",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4662,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-09-29T07:39:42Z",
+      "side": 1,
+      "message": "Clearing transitoins here causes crash when running octane-gbemu test case with --verify-heap. Shall we give up clearing transitions in this CL since it\u0027s not essential for this migration target shortcut optimization?",
+      "range": {
+        "startLine": 4662,
+        "startChar": 2,
+        "endLine": 4662,
+        "endChar": 33
+      },
+      "revId": "8b4dbec6f706ae961cea24996c5b70372c7bec0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

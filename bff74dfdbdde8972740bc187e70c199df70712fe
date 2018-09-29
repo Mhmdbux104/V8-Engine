@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9060eb04_0560181b",
+        "filename": "src/objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4886,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-09-29T07:39:42Z",
+      "side": 1,
+      "message": "Octane-gbemu fails this check only in debug-version d8 due to TryUpdateSlow returns nullptr here while it returns normal migration target map (which is cached as shortcut) in the first time we TryUpdate the same old_map.\n\nDo you have any idea how could this happen? Shall we check \"Map::TryUpdateSlow(isolate, old_map) \u003d\u003d nullptr\" above that as a workaround, like\n\nSLOW_DCHECK(target \u003d\u003d nullptr ||\n            Map::TryUpdateSlow(isolate, old_map) \u003d\u003d nullptr ||\n            Map::TryUpdateSlow(isolate, old_map) \u003d\u003d target);",
+      "range": {
+        "startLine": 4886,
+        "startChar": 14,
+        "endLine": 4886,
+        "endChar": 60
+      },
+      "revId": "bff74dfdbdde8972740bc187e70c199df70712fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
