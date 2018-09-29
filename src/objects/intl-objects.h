@@ -240,10 +240,19 @@ class Intl {
       Isolate* isolate, Handle<JSReceiver> receiver,
       Handle<JSFunction> constructor, bool has_initialized_slot);
 
-  // A factory method to got cached objects.
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> CachedOrNewService(
-      Isolate* isolate, Handle<String> service, Handle<Object> locales,
-      Handle<Object> options, Handle<Object> internal_options);
+  enum CacheType {
+    kCollatorForStringLocaleCompare,
+    kDateTimeFormatForDateToLocaleString,
+    kDateTimeFormatForDateToLocaleDateString,
+    kDateTimeFormatForDateToLocaleTimeString,
+    kNumberFormatForNumberToLocaleString
+  };
+  // Factory method to create DateTimeFormat, NumberFormat and Collator
+  // for Date.prototype.toLocale(String|DateString|TimeString),
+  // Number.toLocaleString, and String.prototype.localeCompare.
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> CachedOrNew(
+      Isolate* isolate, Intl::CacheType cache_type, Handle<Object> locales,
+      Handle<Object> options);
 };
 
 }  // namespace internal
