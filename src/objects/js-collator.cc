@@ -221,10 +221,11 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
     Isolate* isolate, Handle<JSCollator> collator, Handle<Object> locales,
     Handle<Object> options_obj) {
   // 1. Let requestedLocales be ? CanonicalizeLocaleList(locales).
-  Handle<JSObject> requested_locales;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, requested_locales,
-                             Intl::CanonicalizeLocaleListJS(isolate, locales),
-                             JSCollator);
+  Maybe<std::vector<std::string>> maybe_canonicalize_locale_list =
+      Intl::CanonicalizeLocaleList(isolate, locales);
+  MAYBE_RETURN(maybe_canonicalize_locale_list, Handle<JSCollator>());
+  std::vector<std::string> requested_locales =
+      maybe_canonicalize_locale_list.FromJust();
 
   // 2. If options is undefined, then
   if (options_obj->IsUndefined(isolate)) {

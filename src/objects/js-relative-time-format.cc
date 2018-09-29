@@ -57,15 +57,22 @@ JSRelativeTimeFormat::Numeric JSRelativeTimeFormat::getNumeric(
 MaybeHandle<JSRelativeTimeFormat>
 JSRelativeTimeFormat::InitializeRelativeTimeFormat(
     Isolate* isolate, Handle<JSRelativeTimeFormat> relative_time_format_holder,
-    Handle<Object> input_locales, Handle<Object> input_options) {
+    Handle<Object> locales, Handle<Object> input_options) {
+  // 1. Let requestedLocales be ? CanonicalizeLocaleList(locales).
+  Maybe<std::vector<std::string>> maybe_canonicalize_locale_list =
+      Intl::CanonicalizeLocaleList(isolate, locales);
+  MAYBE_RETURN(maybe_canonicalize_locale_list, Handle<JSRelativeTimeFormat>());
+  std::vector<std::string> requested_locales =
+      maybe_canonicalize_locale_list.FromJust();
+
   Factory* factory = isolate->factory();
   relative_time_format_holder->set_flags(0);
-  // 4. If options is undefined, then
+  // 2. If options is undefined, then
   Handle<JSReceiver> options;
   if (input_options->IsUndefined(isolate)) {
     // a. Let options be ObjectCreate(null).
     options = isolate->factory()->NewJSObjectWithNullProto();
-    // 5. Else
+    // 3. Else
   } else {
     // a. Let options be ? ToObject(options).
     ASSIGN_RETURN_ON_EXCEPTION(isolate, options,
@@ -73,14 +80,14 @@ JSRelativeTimeFormat::InitializeRelativeTimeFormat(
                                JSRelativeTimeFormat);
   }
 
-  // 10. Let r be ResolveLocale(%RelativeTimeFormat%.[[AvailableLocales]],
-  //                            requestedLocales, opt,
-  //                            %RelativeTimeFormat%.[[RelevantExtensionKeys]],
-  //                            localeData).
+  // 8. Let r be ResolveLocale(%RelativeTimeFormat%.[[AvailableLocales]],
+  //                           requestedLocales, opt,
+  //                           %RelativeTimeFormat%.[[RelevantExtensionKeys]],
+  //                           localeData).
   Handle<JSObject> r;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, r,
                              Intl::ResolveLocale(isolate, "relativetimeformat",
-                                                 input_locales, options),
+                                                 requested_locales, options),
                              JSRelativeTimeFormat);
   Handle<Object> locale_obj =
       JSObject::GetDataProperty(r, factory->locale_string());
@@ -89,11 +96,11 @@ JSRelativeTimeFormat::InitializeRelativeTimeFormat(
                              Object::ToString(isolate, locale_obj),
                              JSRelativeTimeFormat);
 
-  // 11. Let locale be r.[[Locale]].
-  // 12. Set relativeTimeFormat.[[Locale]] to locale.
+  // 9. Let locale be r.[[Locale]].
+  // 10. Set relativeTimeFormat.[[Locale]] to locale.
   relative_time_format_holder->set_locale(*locale);
 
-  // 14. Let s be ? GetOption(options, "style", "string",
+  // 12. Let s be ? GetOption(options, "style", "string",
   //                          «"long", "short", "narrow"», "long").
   std::unique_ptr<char[]> style_str = nullptr;
   std::vector<const char*> style_values = {"long", "short", "narrow"};
@@ -107,10 +114,10 @@ JSRelativeTimeFormat::InitializeRelativeTimeFormat(
     style_enum = getStyle(style_str.get());
   }
 
-  // 15. Set relativeTimeFormat.[[Style]] to s.
+  // 13. Set relativeTimeFormat.[[Style]] to s.
   relative_time_format_holder->set_style(style_enum);
 
-  // 16. Let numeric be ? GetOption(options, "numeric", "string",
+  // 14. Let numeric be ? GetOption(options, "numeric", "string",
   //                                «"always", "auto"», "always").
   std::unique_ptr<char[]> numeric_str = nullptr;
   std::vector<const char*> numeric_values = {"always", "auto"};
@@ -124,14 +131,14 @@ JSRelativeTimeFormat::InitializeRelativeTimeFormat(
     numeric_enum = getNumeric(numeric_str.get());
   }
 
-  // 17. Set relativeTimeFormat.[[Numeric]] to numeric.
+  // 15. Set relativeTimeFormat.[[Numeric]] to numeric.
   relative_time_format_holder->set_numeric(numeric_enum);
 
   std::unique_ptr<char[]> locale_name = locale->ToCString();
   icu::Locale icu_locale(locale_name.get());
   UErrorCode status = U_ZERO_ERROR;
 
-  // 25. Let relativeTimeFormat.[[NumberFormat]] be
+  // 19. Let relativeTimeFormat.[[NumberFormat]] be
   //     ? Construct(%NumberFormat%, « nfLocale, nfOptions »).
   icu::NumberFormat* number_format =
       icu::NumberFormat::createInstance(icu_locale, UNUM_DECIMAL, status);
