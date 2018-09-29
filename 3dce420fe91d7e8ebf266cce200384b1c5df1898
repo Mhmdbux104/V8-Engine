@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b49e34cf_5e959f1b",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Yes, unfortunately naming these \u0027Load\u0027 yields the torque compile error...\n\nTorque error: cannot redeclare Load25ATFastSmiOrObjectElements (type builtin)",
+      "parentUuid": "96bb211b_73012319",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a34f24a_4e95f7c3",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -33,6 +51,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03efc644_c176ffcc",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done, removed.",
+      "parentUuid": "9a34f24a_4e95f7c3",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "606275fa_b599318f",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done, comment added. I\u0027m not thrilled with this approach. I originally tried to use a `constexpr bool useToLocaleString` as a parameter, but got a torque compiler error.",
+      "parentUuid": "af9c3fd3_05c9916f",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5601cd93_4af87204",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -67,6 +121,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6a4e868_d929f083",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done, removed, as there are comments for the individual properties below.",
+      "parentUuid": "5601cd93_4af87204",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "f313bb69_9100617c",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3039c45f_e2a01956",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c89e81af_6806d2f5",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -101,6 +191,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c2e9f52_cd96b790",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c89e81af_6806d2f5",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "a5c31bad_12b348a7",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "425b5705_95ad6557",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5663782_545212aa",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -135,6 +261,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3748080d_211b178e",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5663782_545212aa",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "3230299b_4df1896a",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done, yes, updated comment.",
+      "parentUuid": "35d38f04_3f44fa14",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0f177e6_46338058",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -169,6 +331,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e991a041_4f073d0c",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "I went back and forth on this. My reasoning with leaving out of the buffer was:\n\n1) An additional value each Buffer mutating method would need to pass along (because structs are immutable).\n2) Maybe philosophical, only properties that can *change* are stored in the struct.\n\nI don\u0027t feel strongly either way, let me know if I should move it into the struct.",
+      "parentUuid": "a0f177e6_46338058",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "c4866b76_1b9160c7",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81255fca_535a3b23",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b57c5290_7e1dee8a",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -203,6 +401,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d41d7096_d536655d",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b57c5290_7e1dee8a",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -241,6 +457,24 @@
     },
     {
       "key": {
+        "uuid": "351e3cdb_1f695c1a",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Yes, all builtins to support Array.p.join, Array.p.toLocaleString, Array.p.toString is 34.55 KB (x64.release).\n\nAfter moving to Function pointers (PS 33 - https://chromium-review.googlesource.com/c/v8/v8/+/1196693/32..33/src/builtins/array-join.tq) it\u0027s now about 17KB.  Performance-wise, it\u0027s a 10-30% drop (drop is greater with larger arrays).",
+      "parentUuid": "6acbd73a_2c7a0d27",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d15a8342_5cedd287",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -255,6 +489,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd760e7f_e4718e1f",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d15a8342_5cedd287",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -275,6 +527,24 @@
     },
     {
       "key": {
+        "uuid": "4f7252f4_072cf32f",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done, gah! Traces of earlier iterations when `k` and `len` had different types (intptr, Number, uint32).",
+      "parentUuid": "6b687058_f855298b",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65c7d21c_57cc083d",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -289,6 +559,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "805464f6_aee3d8a4",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c7d21c_57cc083d",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -309,6 +597,24 @@
     },
     {
       "key": {
+        "uuid": "cf8dc0b5_fcad7b14",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd78c959_acfd9933",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa2b9b1c_c085db55",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -323,6 +629,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05298325_0bf8e7d2",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa2b9b1c_c085db55",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -343,6 +667,24 @@
     },
     {
       "key": {
+        "uuid": "a2cac168_ec037be1",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done, is this what you had in mind? https://chromium-review.googlesource.com/c/v8/v8/+/1196693/25..26",
+      "parentUuid": "2a9bcda4_503fcf85",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2575eb4b_dae2a3b3",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -354,6 +696,24 @@
       "writtenOn": "2018-09-14T08:59:44Z",
       "side": 1,
       "message": "Could this condition be pulled into a second ConvertToString template argument + specialization?",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4e18df2_4c5ac26d",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Are you thinking something like this?\n\n\n  builtin ConvertToString\u003cElementsAccessor: type\u003e(\n      context: Context, element: Object, locales: Object,\n      options: Object, useToLocaleString: constexpr bool): String {\n    ...\n  }\n\n\nIf so, it displeases the compiler...\n\n\n# Fatal error in ../../src/torque/types.cc, line 78\n# Debug check failed: result.substr(0, 6) \u003d\u003d \"TNode\u003c\" (bool vs. 0x10f0aef0e).",
+      "parentUuid": "2575eb4b_dae2a3b3",
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -377,6 +737,24 @@
     },
     {
       "key": {
+        "uuid": "3cb40777_6e3060c7",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "The torque compiler prevents any statement (including `unreachable`) after the if-else. I guess it\u0027s smart enough to see the both if-else macro calls are `never`.",
+      "parentUuid": "5394d5b6_c8521e90",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47a3adc6_7be0dc52",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -391,6 +769,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c156952_58725aa9",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Yup, checkout PS 33: https://chromium-review.googlesource.com/c/v8/v8/+/1196693/32..33/src/builtins/array-join.tq#325. WDYT?",
+      "parentUuid": "47a3adc6_7be0dc52",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -411,6 +807,24 @@
     },
     {
       "key": {
+        "uuid": "0a68ae21_5fbe6390",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done. Changed to early returns, but in a later PS I\u0027m removing sparse (as discussed with Jakob)",
+      "parentUuid": "bdd8e0b3_10f14122",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30f5ce40_84d3a2e8",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -425,6 +839,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88ac7fc_a63c1894",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done, see PS 35: https://chromium-review.googlesource.com/c/v8/v8/+/1196693/34..35/src/builtins/array-join.tq#400",
+      "parentUuid": "30f5ce40_84d3a2e8",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -445,6 +877,24 @@
     },
     {
       "key": {
+        "uuid": "e8e7ea30_133c9ee2",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done, removed.",
+      "parentUuid": "76a4aa42_6624fbcf",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31af079e_4e6c029a",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -459,6 +909,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7065f3f_3d52e017",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "As for the convert\u003c\u003e, removed. I was trying to force a single fast WordEqual (instead of a Number equals that would generate and execute TaggedIsSmi, etc.).  I wanted to do this somewhere else, so I ended up adding a BranchIfNumberEqual, that optimizes if either input was a Smi constant, then generate a fast WordEqual.\n\nAs for the invert condition and explicit goto, see PS 35 https://chromium-review.googlesource.com/c/v8/v8/+/1196693/34..35/src/builtins/array-join.tq#400\n\nAs for the store a single ArrayJoinImpl result, I originally tried this and it didn\u0027t work.  I didn\u0027t have too much time to dig into the mksnapshot error, but suspected that I had to do GotoIfException right after the call. Thankfully, after moving to function pointers, I no longer have this long run of GotoIfExceptions.",
+      "parentUuid": "31af079e_4e6c029a",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -479,6 +947,24 @@
     },
     {
       "key": {
+        "uuid": "a59175b8_997ec45b",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "956997e0_575debda",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdb3c2b5_fc2abc9e",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -493,6 +979,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aae5a41_7b66d67d",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb3c2b5_fc2abc9e",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -513,6 +1017,24 @@
     },
     {
       "key": {
+        "uuid": "5525016b_c607dbf6",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7454143a_7fc17c2b",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da6fe9c5_ee785b8b",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -524,6 +1046,24 @@
       "writtenOn": "2018-09-13T15:00:09Z",
       "side": 1,
       "message": "A suggestion: Why not take the same approach as ArrayList and store length as the first element of the fixed array? That\u0027d simplify the pop operation and would let us add more consistency checks everywhere (e.g. array[length] \u003d\u003d hole)",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e1d4896_d95cd2f4",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "I originally had this, but went this way to optimize/favor the non-nested common case.  Currently only one load (stack[0] \u003d\u003d Hole) and one store (stack[0] \u003d receiver) is needed for JoinStackPushInline (and JoinStackPopInline).  There\u0027s not an additional store to update the length.  I don\u0027t feel to strongly about this, let me know if you\u0027d rather take the ArrayList approach.",
+      "parentUuid": "da6fe9c5_ee785b8b",
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -547,6 +1087,24 @@
     },
     {
       "key": {
+        "uuid": "878f28d3_fa3bd844",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5923a857_1f48afa5",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75df1fdb_e706c995",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -561,6 +1119,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e88ce1e8_63c0e30c",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done, removed.",
+      "parentUuid": "75df1fdb_e706c995",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -581,6 +1157,24 @@
     },
     {
       "key": {
+        "uuid": "a895e5a9_c4023a7b",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55b08adf_2b9dcd94",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73b58bf9_cb07011c",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -592,6 +1186,24 @@
       "writtenOn": "2018-09-13T15:00:09Z",
       "side": 1,
       "message": "Nit: \u003cNumber\u003e",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d57af91a_725b1e5a",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "This may be a trickier (hopefully sound?) then it\u0027s worth.\nI wanted a fast check, one that doesn\u0027t introduce the additional branch with TaggedIsSmi.  So, by changing the type of Smi zero to Object, the \u0027\u003d\u003d\u0027 operator generates a single WordEqual...\n\nTo avoid this trickiness here, I added that bit of optimization to a new `BranchIfNumberEqual` CSA helper...\n\n    void BranchIfNumberEqual(TNode\u003cNumber\u003e left, TNode\u003cNumber\u003e right,\n                              Label* if_true, Label* if_false) {\n\n      Smi* smi_constant;\n      if (ToSmiConstant(right, smi_constant) || ToSmiConstant(left, smi_constant)) {\n        Branch(WordEqual(UncheckedCast\u003cObject\u003e(left), UncheckedCast\u003cObject\u003e(right)), if_true, if_false);\n      } else {\n        BranchIfNumberRelationalComparison(Operation::kEqual, left, right, if_true,\n                                          if_false);\n      }\n    }\n\nWDYT?",
+      "parentUuid": "73b58bf9_cb07011c",
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -633,6 +1245,24 @@
     },
     {
       "key": {
+        "uuid": "ab6207ab_1e7bffe5",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d74b89d_5786d191",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40a0ff8c_f4971723",
         "filename": "src/builtins/base.tq",
         "patchSetId": 20
@@ -647,6 +1277,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36eb7a6a_c1693178",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40a0ff8c_f4971723",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -685,6 +1333,24 @@
     },
     {
       "key": {
+        "uuid": "5a833269_840f5f3e",
+        "filename": "src/builtins/builtins-array-gen.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be3e5f8a_2ff465b9",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4635f298_2052f1eb",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 20
@@ -699,6 +1365,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceaf36af_dcbe033d",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done, removed TailCallBuiltin.",
+      "parentUuid": "4635f298_2052f1eb",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

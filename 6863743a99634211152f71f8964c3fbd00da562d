@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "e6fc2530_69613d28",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done, removed TailCallBuiltin, now it\u0027s just a Return(CallBuiltin())",
+      "parentUuid": "d8d7b199_cac6329a",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75311b91_a780b192",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 19
@@ -300,6 +318,24 @@
     },
     {
       "key": {
+        "uuid": "afcbe876_c6097a45",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done. Good point, moved into context and lazy-allocated: https://chromium-review.googlesource.com/c/v8/v8/+/1196693/22..25",
+      "parentUuid": "c63f4b99_9c87b077",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e316f176_65af1e30",
         "filename": "src/objects.cc",
         "patchSetId": 19
@@ -349,6 +385,24 @@
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c211737_42439179",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11584,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done. To check whether the dest is exactly the right size, do you think the check at the bottom of the function (sink \u003d\u003d sink_end) is sufficient?",
+      "parentUuid": "0216cd63_92346b9b",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -509,6 +563,24 @@
     },
     {
       "key": {
+        "uuid": "75b18de2_fbdc3ca5",
+        "filename": "src/objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 11621,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a016121_2e98973c",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd529eda_e4a7d01b",
         "filename": "src/objects.cc",
         "patchSetId": 19
@@ -631,6 +703,24 @@
     },
     {
       "key": {
+        "uuid": "3c8728bf_5292a3e5",
+        "filename": "src/objects/string.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Added documentation in PS 36: https://chromium-review.googlesource.com/c/v8/v8/+/1196693/35..36/src/objects/string.h\n\nWDYT?",
+      "parentUuid": "52cd7097_a9f71f45",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "230323e3_f811ea72",
         "filename": "src/objects/string.h",
         "patchSetId": 19
@@ -715,6 +805,24 @@
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41c70463_9cf00b83",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Removed after removing sparse support. All changes in runtime-array.cc and elements.cc were reverted. See PS 30 - https://chromium-review.googlesource.com/c/v8/v8/+/1196693/29..30",
+      "parentUuid": "67b5a54c_8b7af902",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -841,6 +949,24 @@
     },
     {
       "key": {
+        "uuid": "b03d95a0_36558e11",
+        "filename": "test/mjsunit/array-join-element-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "711a208d_5d2548cc",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e5a4d43_7ad97687",
         "filename": "test/mjsunit/array-join-element-tostring-side-effects.js",
         "patchSetId": 19
@@ -929,6 +1055,24 @@
     },
     {
       "key": {
+        "uuid": "ad9c2596_e105da8a",
+        "filename": "test/mjsunit/array-join-index-getter-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "052437d9_b3d6a486",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f562e0a_847c4827",
         "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
         "patchSetId": 19
@@ -964,6 +1108,24 @@
     },
     {
       "key": {
+        "uuid": "db3839c0_9cf6e1cf",
+        "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "736cb24e_d43024c7",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd343eb3_8a7c3300",
         "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
         "patchSetId": 19
@@ -996,6 +1158,24 @@
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9451ebce_2e0d7280",
+        "filename": "test/mjsunit/array-join-seperator-tostring-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aebd3ee8_78572974",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1171,6 +1351,24 @@
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a2eb2a_cd47ef55",
+        "filename": "test/mjsunit/array-join-sparse.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-09-29T00:33:51Z",
+      "side": 1,
+      "message": "This test was removed with the removal of sparse support.",
+      "parentUuid": "4a3d52e0_e3978b5b",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
