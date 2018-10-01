@@ -1626,8 +1626,12 @@ Handle<MicrotaskQueue> Factory::NewMicrotaskQueue() {
   // as long-living as Context is.
   Handle<MicrotaskQueue> microtask_queue =
       Handle<MicrotaskQueue>::cast(NewStruct(MICROTASK_QUEUE_TYPE, TENURED));
-  microtask_queue->set_queue(*empty_fixed_array());
   microtask_queue->set_pending_microtask_count(0);
+  microtask_queue->set_inline_queue_head(0);
+  for (int i = 0; i < MicrotaskQueue::kInlineQueueCapacity; ++i) {
+    microtask_queue->set_inline_buffer_item(i, *undefined_value());
+  }
+  microtask_queue->set_queue(*empty_fixed_array());
   return microtask_queue;
 }
 
