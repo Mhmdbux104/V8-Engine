@@ -1423,6 +1423,15 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
       use_ic = false;
     }
   }
+  if (state() == UNINITIALIZED && it.IsFound() && !it.HolderIsReceiver() &&
+      it.IsReadOnly()) {
+    // "Override mistake" attempted, record a use count to track this per
+    // v8:8175
+    auto use = is_sloppy(language_mode())
+                   ? v8::Isolate::kAttemptOverrideReadOnlyOnPrototypeSloppy
+                   : v8::Isolate::kAttemptOverrideReadOnlyOnPrototypeStrict;
+    isolate()->CountUsage(use);
+  }
   if (use_ic) UpdateCaches(&it, value, store_origin);
 
   MAYBE_RETURN_NULL(
