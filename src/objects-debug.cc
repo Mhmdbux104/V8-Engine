@@ -1288,9 +1288,43 @@ void PromiseReactionJobTask::PromiseReactionJobTaskVerify(Isolate* isolate) {
 
 void MicrotaskQueue::MicrotaskQueueVerify(Isolate* isolate) {
   CHECK(IsMicrotaskQueue());
-  VerifyHeapPointer(isolate, queue());
   VerifySmiField(kPendingMicrotaskCountOffset);
+  VerifySmiField(kInlineQueueHeadOffset);
+  VerifyHeapPointer(isolate, queue());
   CHECK_LE(pending_microtask_count(), queue()->length());
+
+  if (pending_microtask_count() <= kInlineQueueCapacity) {
+    // Use the inline buffer for the small queue. The out-of-line queue should
+    // be empty.
+    CHECK_EQ(0, queue()->length());
+
+    // First |pending_microtask_count| items must be Microtask instances.
+    for (int i = 0; i < pending_microtask_count(); ++i) {
+      CHECK(inline_buffer_item(i)->IsMicrotask(isolate));
+    }
+
+    // Rest of items must be undefined.
+    for (int i = pending_microtask_count(); i < kInlineQueueCapacity; ++i) {
+      CHECK(inline_buffer_item(i)->IsUndefined(isolate));
+    }
+  } else {
+    // Use the out-of-line buffer when the number of tasks exceeds
+    // kInlineQueueCapacity. The inline buffer should be filled with undefined
+    // values.
+    for (int i = 0; i < kInlineQueueCapacity; ++i) {
+      CHECK(inline_buffer_item(i)->IsUndefined(isolate));
+    }
+
+    // First |pending_microtask_count| items must be Microtask instances.
+    for (int i = 0; i < pending_microtask_count(); ++i) {
+      CHECK(queue()->get(i)->IsMicrotask(isolate));
+    }
+
+    // Rest of items must be undefined.
+    for (int i = pending_microtask_count(); i < queue()->length(); ++i) {
+      CHECK(queue()->get(i)->IsUndefined(isolate));
+    }
+  }
 }
 
 void PromiseFulfillReactionJobTask::PromiseFulfillReactionJobTaskVerify(
