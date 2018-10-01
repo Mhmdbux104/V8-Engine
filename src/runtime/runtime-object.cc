@@ -365,6 +365,15 @@ MaybeHandle<Object> Runtime::SetObjectProperty(Isolate* isolate,
         Object);
   }
 
+  if (it.IsFound() && !it.HolderIsReceiver() && it.IsReadOnly()) {
+    // "Override mistake" attempted, record a use count to track this per
+    // v8:8175
+    auto use = is_sloppy(language_mode)
+                   ? v8::Isolate::kAttemptOverrideReadOnlyOnPrototypeSloppy
+                   : v8::Isolate::kAttemptOverrideReadOnlyOnPrototypeStrict;
+    isolate->CountUsage(use);
+  }
+
   MAYBE_RETURN_NULL(
       Object::SetProperty(&it, value, language_mode, store_origin));
 
