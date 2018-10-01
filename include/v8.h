@@ -1008,32 +1008,26 @@ class V8_EXPORT PrimitiveArray {
  */
 class ScriptOriginOptions {
  public:
-  V8_INLINE ScriptOriginOptions(bool is_shared_cross_origin = false,
-                                bool is_opaque = false, bool is_wasm = false,
-                                bool is_module = false)
-      : flags_((is_shared_cross_origin ? kIsSharedCrossOrigin : 0) |
-               (is_wasm ? kIsWasm : 0) | (is_opaque ? kIsOpaque : 0) |
+  V8_INLINE ScriptOriginOptions(bool should_mute_errors = true,
+                                bool is_wasm = false, bool is_module = false)
+      : flags_((is_wasm ? kIsWasm : 0) |
+               (should_mute_errors ? kMuteErrors : 0) |
                (is_module ? kIsModule : 0)) {}
   V8_INLINE ScriptOriginOptions(int flags)
-      : flags_(flags &
-               (kIsSharedCrossOrigin | kIsOpaque | kIsWasm | kIsModule)) {}
+      : flags_(flags & (kShouldMuteErrors | kIsWasm | kIsModule)) {}
 
-  bool IsSharedCrossOrigin() const {
-    return (flags_ & kIsSharedCrossOrigin) != 0;
-  }
-  bool IsOpaque() const { return (flags_ & kIsOpaque) != 0; }
+  bool ShouldMuteErrors() const { return (flags_ & kShouldMuteErrors) != 0; }
   bool IsWasm() const { return (flags_ & kIsWasm) != 0; }
   bool IsModule() const { return (flags_ & kIsModule) != 0; }
+
+  // Deprecated getters. Use ShouldMuteErrors().
+  bool IsOpaque() const { return ShouldMuteErrors(); }
+  bool IsSharedCrossOrigin() const { return !ShouldMuteErrors(); }
 
   int Flags() const { return flags_; }
 
  private:
-  enum {
-    kIsSharedCrossOrigin = 1,
-    kIsOpaque = 1 << 1,
-    kIsWasm = 1 << 2,
-    kIsModule = 1 << 3
-  };
+  enum { kShouldMuteErrors = 1 << 1, kIsWasm = 1 << 2, kIsModule = 1 << 3 };
   const int flags_;
 };
 
@@ -9703,9 +9697,7 @@ ScriptOrigin::ScriptOrigin(Local<Value> resource_name,
     : resource_name_(resource_name),
       resource_line_offset_(resource_line_offset),
       resource_column_offset_(resource_column_offset),
-      options_(!resource_is_shared_cross_origin.IsEmpty() &&
-                   resource_is_shared_cross_origin->IsTrue(),
-               !resource_is_opaque.IsEmpty() && resource_is_opaque->IsTrue(),
+      options_(!resource_is_opaque.IsEmpty() && resource_is_opaque->IsTrue(),
                !is_wasm.IsEmpty() && is_wasm->IsTrue(),
                !is_module.IsEmpty() && is_module->IsTrue()),
       script_id_(script_id),
