@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7bd66fe_8539a89d",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-01T13:59:27Z",
+      "side": 1,
+      "message": "This was previously dead code right? This change has the wrong behavior now if I\u0027m reading this correctly.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 11
+      },
+      "revId": "d4af42df23e23416b9d8f29b1c83a4d21ee62b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76ce052a_bc0409c4",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13349,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-01T13:59:27Z",
+      "side": 1,
+      "message": "Should this be renamed to SharedFunctionInfo::GetSourceCode and have the existing SharedFunctionInfo::GetSourceCode be removed?",
+      "range": {
+        "startLine": 13349,
+        "startChar": 26,
+        "endLine": 13349,
+        "endChar": 46
+      },
+      "revId": "d4af42df23e23416b9d8f29b1c83a4d21ee62b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
