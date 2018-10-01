@@ -381,12 +381,15 @@ class MemoryChunk {
       // FreeListCategory categories_[kNumberOfCategories]
       + kPointerSize  // LocalArrayBufferTracker* local_tracker_
       + kIntptrSize   // std::atomic<intptr_t> young_generation_live_byte_count_
-      + kPointerSize;  // Bitmap* young_generation_bitmap_
+      + kPointerSize  // Bitmap* young_generation_bitmap_
+      + kPointerSize;  // Bitmap* marking_bitmap_
+
+  static const intptr_t kMarkBitmapOffset = kMinHeaderSize - kPointerSize;
 
   // We add some more space to the computed header size to amount for missing
   // alignment requirements in our computation.
   // Try to get kHeaderSize properly aligned on 32-bit and 64-bit machines.
-  static const size_t kHeaderSize = kMinHeaderSize;
+  static const size_t kHeaderSize = kMinHeaderSize + kPointerSize;
 
   static const int kBodyOffset =
       CODE_POINTER_ALIGN(kHeaderSize + Bitmap::kSize);
@@ -523,6 +526,9 @@ class MemoryChunk {
 
   void AllocateYoungGenerationBitmap();
   void ReleaseYoungGenerationBitmap();
+
+  void AllocateMarkingBitmap();
+  void ReleaseMarkingBitmap();
 
   Address area_start() { return area_start_; }
   Address area_end() { return area_end_; }
@@ -733,6 +739,8 @@ class MemoryChunk {
 
   std::atomic<intptr_t> young_generation_live_byte_count_;
   Bitmap* young_generation_bitmap_;
+
+  Bitmap* marking_bitmap_;
 
  private:
   void InitializeReservedMemory() { reservation_.Reset(); }
