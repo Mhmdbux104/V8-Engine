@@ -129,6 +129,7 @@
   V(literal_string, "literal")                                     \
   V(locale_string, "locale")                                       \
   V(long_string, "long")                                           \
+  V(makeCell_string, "makeCell")                                   \
   V(Map_string, "Map")                                             \
   V(MapIterator_string, "Map Iterator")                            \
   V(maximumFractionDigits_string, "maximumFractionDigits")         \
@@ -247,6 +248,8 @@
   V(value_string, "value")                                         \
   V(valueOf_string, "valueOf")                                     \
   V(values_string, "values")                                       \
+  V(WeakCell_string, "WeakCell")                                   \
+  V(WeakFactory_string, "WeakFactory")                             \
   V(WeakMap_string, "WeakMap")                                     \
   V(WeakSet_string, "WeakSet")                                     \
   V(week_string, "week")                                           \
@@ -257,39 +260,40 @@
   V(year_string, "year")                                           \
   V(zero_string, "0")
 
-#define PRIVATE_SYMBOL_LIST(V)         \
-  V(call_site_frame_array_symbol)      \
-  V(call_site_frame_index_symbol)      \
-  V(console_context_id_symbol)         \
-  V(console_context_name_symbol)       \
-  V(class_fields_symbol)               \
-  V(class_positions_symbol)            \
-  V(detailed_stack_trace_symbol)       \
-  V(elements_transition_symbol)        \
-  V(error_end_pos_symbol)              \
-  V(error_script_symbol)               \
-  V(error_start_pos_symbol)            \
-  V(frozen_symbol)                     \
-  V(generic_symbol)                    \
-  V(home_object_symbol)                \
-  V(intl_initialized_marker_symbol)    \
-  V(intl_resolved_symbol)              \
-  V(interpreter_trampoline_symbol)     \
-  V(megamorphic_symbol)                \
-  V(native_context_index_symbol)       \
-  V(nonextensible_symbol)              \
-  V(not_mapped_symbol)                 \
-  V(premonomorphic_symbol)             \
-  V(promise_async_stack_id_symbol)     \
-  V(promise_debug_marker_symbol)       \
-  V(promise_forwarding_handler_symbol) \
-  V(promise_handled_by_symbol)         \
-  V(promise_async_id_symbol)           \
-  V(sealed_symbol)                     \
-  V(stack_trace_symbol)                \
-  V(strict_function_transition_symbol) \
-  V(wasm_exception_tag_symbol)         \
-  V(wasm_exception_values_symbol)      \
+#define PRIVATE_SYMBOL_LIST(V)                       \
+  V(call_site_frame_array_symbol)                    \
+  V(call_site_frame_index_symbol)                    \
+  V(console_context_id_symbol)                       \
+  V(console_context_name_symbol)                     \
+  V(class_fields_symbol)                             \
+  V(class_positions_symbol)                          \
+  V(detailed_stack_trace_symbol)                     \
+  V(elements_transition_symbol)                      \
+  V(error_end_pos_symbol)                            \
+  V(error_script_symbol)                             \
+  V(error_start_pos_symbol)                          \
+  V(frozen_symbol)                                   \
+  V(generic_symbol)                                  \
+  V(home_object_symbol)                              \
+  V(intl_initialized_marker_symbol)                  \
+  V(intl_resolved_symbol)                            \
+  V(interpreter_trampoline_symbol)                   \
+  V(js_weak_factory_cleanup_iterator_factory_symbol) \
+  V(megamorphic_symbol)                              \
+  V(native_context_index_symbol)                     \
+  V(nonextensible_symbol)                            \
+  V(not_mapped_symbol)                               \
+  V(premonomorphic_symbol)                           \
+  V(promise_async_stack_id_symbol)                   \
+  V(promise_debug_marker_symbol)                     \
+  V(promise_forwarding_handler_symbol)               \
+  V(promise_handled_by_symbol)                       \
+  V(promise_async_id_symbol)                         \
+  V(sealed_symbol)                                   \
+  V(stack_trace_symbol)                              \
+  V(strict_function_transition_symbol)               \
+  V(wasm_exception_tag_symbol)                       \
+  V(wasm_exception_values_symbol)                    \
   V(uninitialized_symbol)
 
 #define PUBLIC_SYMBOL_LIST(V)                    \

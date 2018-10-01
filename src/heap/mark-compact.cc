@@ -29,6 +29,7 @@
 #include "src/heap/worklist.h"
 #include "src/ic/stub-cache.h"
 #include "src/objects/hash-table-inl.h"
+#include "src/objects/js-objects-inl.h"
 #include "src/transitions-inl.h"
 #include "src/utils-inl.h"
 #include "src/v8.h"
@@ -469,6 +470,8 @@ void MarkCompactCollector::CollectGarbage() {
   Evacuate();
 
   Finish();
+
+  // FIXME: get the dirty factories here, cleanup them.
 }
 
 #ifdef VERIFY_HEAP
@@ -1864,9 +1867,12 @@ void MarkCompactCollector::ClearNonLiveReferences() {
 
   ClearWeakCollections();
 
+  ClearJSWeakCells();
+
   DCHECK(weak_objects_.transition_arrays.IsEmpty());
   DCHECK(weak_objects_.weak_references.IsEmpty());
   DCHECK(weak_objects_.weak_objects_in_code.IsEmpty());
+  DCHECK(weak_objects_.js_weak_cells.IsEmpty());
 }
 
 void MarkCompactCollector::MarkDependentCodeForDeoptimization() {
@@ -2082,6 +2088,29 @@ void MarkCompactCollector::ClearWeakReferences() {
   }
 }
 
+void MarkCompactCollector::ClearJSWeakCells() {
+  if (!FLAG_harmony_weak_refs) {
+    return;
+  }
+  JSWeakCell* weak_cell;
+  while (weak_objects_.js_weak_cells.Pop(kMainThread, &weak_cell)) {
+    // We do not insert cleared weak cells into the list, so the value
+    // cannot be a Smi here.
+    HeapObject* object = HeapObject::cast(weak_cell->object());
+    if (!non_atomic_marking_state()->IsBlackOrGrey(object)) {
+      // FIXME: a bit weird to create a handle here?
+      Handle<JSWeakCell> weak_cell_handle = handle(weak_cell, isolate());
+      JSWeakCell::NullifyAndScheduleCleanupTaskIfNeeded(weak_cell_handle,
+                                                        isolate());
+    } else {
+      // The value of the JSWeakCell is alive.
+      Object** slot =
+          HeapObject::RawField(weak_cell, JSWeakCell::kObjectOffset);
+      RecordSlot(weak_cell, slot, HeapObject::cast(*slot));
+    }
+  }
+}
+
 void MarkCompactCollector::AbortWeakObjects() {
   weak_objects_.transition_arrays.Clear();
   weak_objects_.ephemeron_hash_tables.Clear();
@@ -2090,6 +2119,7 @@ void MarkCompactCollector::AbortWeakObjects() {
   weak_objects_.discovered_ephemerons.Clear();
   weak_objects_.weak_references.Clear();
   weak_objects_.weak_objects_in_code.Clear();
+  weak_objects_.js_weak_cells.Clear();
 }
 
 void MarkCompactCollector::RecordRelocSlot(Code* host, RelocInfo* rinfo,
