@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8dfd4e9_e1079b11",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-01T15:42:19Z",
+      "side": 1,
+      "message": "TODO: use small bitmaps for large objects.",
+      "range": {
+        "startLine": 1326,
+        "startChar": 51,
+        "endLine": 1326,
+        "endChar": 64
+      },
+      "revId": "9e127a8632623539e89852638eb2dbced225d91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a55bc90_f8950a54",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-01T15:42:19Z",
+      "side": 1,
+      "message": "Please assert that kMarkBitmapOffset matches the offset of marking_bitmap_",
+      "range": {
+        "startLine": 349,
+        "startChar": 24,
+        "endLine": 349,
+        "endChar": 41
+      },
+      "revId": "9e127a8632623539e89852638eb2dbced225d91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
