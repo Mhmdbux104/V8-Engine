@@ -263,8 +263,8 @@ TF_BUILTIN(IterableToListMayPreserveHoles, IteratorBuiltinsAssembler) {
 
 // This builtin loads the property Symbol.iterator as the iterator, and has a
 // fast path for fast arrays and another one for strings. These fast paths will
-// only be taken Symbol.iterator and the Iterator prototype are not modified
-// in away that change the original iteration behavior.
+// only be taken if Symbol.iterator and the Iterator prototype are not modified
+// in a way that changes the original iteration behavior.
 // * In case of fast holey arrays, holes will be converted to undefined to
 // reflect iteration semantics. Note that replacement by undefined is only
 // correct when the NoElements protector is valid.

@@ -2508,7 +2508,6 @@ TNode<BoolT> StringBuiltinsAssembler::IsStringPrimitiveWithNoCustomIteration(
   var_result =
       WordEqual(LoadObjectField(protector_cell, PropertyCell::kValueOffset),
                 SmiConstant(Isolate::kProtectorValid));
-
   Goto(&exit);
 
   BIND(&if_false);
@@ -2535,7 +2534,6 @@ TNode<JSArray> StringBuiltinsAssembler::StringToList(TNode<Context> context,
   // Put the array in a valid state because the loop below can trigger GC.
   FillFixedArrayWithSmiZero(CAST(elements), length);
 
-  STATIC_ASSERT(FixedArray::kHeaderSize == FixedDoubleArray::kHeaderSize);
   const int first_element_offset = FixedArray::kHeaderSize - kHeapObjectTag;
   TNode<IntPtrT> first_to_element_offset =
       ElementOffsetFromIndex(IntPtrConstant(0), kind, INTPTR_PARAMETERS, 0);
@@ -2557,7 +2555,6 @@ TNode<JSArray> StringBuiltinsAssembler::StringToList(TNode<Context> context,
         LoadSurrogatePairAt(string, length, var_position.value(), encoding);
     TNode<String> value = StringFromSingleCodePoint(ch, encoding);
 
-    // TODO(dhai): this can be optimized to avoid the write barrier.
     Store(elements, var_offset.value(), value);
 
     // Increment the position.
