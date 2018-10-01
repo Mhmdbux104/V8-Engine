@@ -34,6 +34,24 @@
       "revId": "e7fbbaedace45520d6ba1d2409c700d58037813b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd3b49f4_ac4ad39d",
+        "filename": "test/mjsunit/regress/regress-889722.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-10-01T09:45:14Z",
+      "side": 1,
+      "message": "Good to know, thanks!",
+      "parentUuid": "968534e0_8ece88ac",
+      "revId": "e7fbbaedace45520d6ba1d2409c700d58037813b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
