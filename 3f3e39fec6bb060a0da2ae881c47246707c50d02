@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c1738eb2_52200e62",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-01T14:40:22Z",
+      "side": 1,
+      "message": "This is the modern way to define static functions (which we do use in many other places).",
+      "parentUuid": "7aa98b20_83a2c321",
+      "revId": "3f3e39fec6bb060a0da2ae881c47246707c50d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94eae858_be521f37",
         "filename": "src/string-constants.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-10-01T14:24:26Z",
       "side": 1,
       "message": "What about if we store a StringRef in this class instead of adding the length_ property?",
+      "revId": "3f3e39fec6bb060a0da2ae881c47246707c50d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d5089f_b4c416da",
+        "filename": "src/string-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-01T14:40:22Z",
+      "side": 1,
+      "message": "This is not possible because compiler headers cannot be included outside the compiler (and we do not want to pull the refs out of the compiler).",
+      "parentUuid": "94eae858_be521f37",
       "revId": "3f3e39fec6bb060a0da2ae881c47246707c50d02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
