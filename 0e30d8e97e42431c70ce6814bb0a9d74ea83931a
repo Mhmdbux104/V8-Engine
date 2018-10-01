@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a69924a9_e52065e4",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-01T11:48:42Z",
+      "side": 1,
+      "message": "I\u0027d just skip this resetting (here and below), as the control flow is now more complex + we don\u0027t set it was reset any more.",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 40
+      },
+      "revId": "0e30d8e97e42431c70ce6814bb0a9d74ea83931a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb68744_5f3aae42",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-01T11:48:42Z",
+      "side": 1,
+      "message": "Can you add the relevant check in this branch, e.g., DCHECK(*ok); since here we do assume *ok is not changed, right?",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 41
+      },
+      "revId": "0e30d8e97e42431c70ce6814bb0a9d74ea83931a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69d6ef03_a59ae3d9",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-01T11:48:42Z",
+      "side": 1,
+      "message": "Unnecessary, if both the \"if\" and \"else\" branches return, we believe it returns...",
+      "range": {
+        "startLine": 246,
+        "startChar": 8,
+        "endLine": 246,
+        "endChar": 22
+      },
+      "revId": "0e30d8e97e42431c70ce6814bb0a9d74ea83931a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
