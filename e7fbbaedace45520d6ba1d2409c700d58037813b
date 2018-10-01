@@ -16,6 +16,24 @@
       "revId": "e7fbbaedace45520d6ba1d2409c700d58037813b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "968534e0_8ece88ac",
+        "filename": "test/mjsunit/regress/regress-889722.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-01T09:35:41Z",
+      "side": 1,
+      "message": "All tests are run in various configurations, including --future, so we don\u0027t need to add any restrictions here.",
+      "parentUuid": "5c7417bd_47697676",
+      "revId": "e7fbbaedace45520d6ba1d2409c700d58037813b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
