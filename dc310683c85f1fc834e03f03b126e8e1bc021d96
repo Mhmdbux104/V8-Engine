@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e56e47c_c0cc655c",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-01T12:11:19Z",
+      "side": 1,
+      "message": "This can still be removed",
+      "range": {
+        "startLine": 238,
+        "startChar": 8,
+        "endLine": 238,
+        "endChar": 44
+      },
+      "revId": "dc310683c85f1fc834e03f03b126e8e1bc021d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "717cec93_647823b4",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-01T12:11:19Z",
+      "side": 1,
+      "message": "Isn\u0027t this now unnecessary? Can you add DCHECK_EQ(result, kLazyParsingComplete) around line 227? (That\u0027s true, right?)",
+      "range": {
+        "startLine": 246,
+        "startChar": 38,
+        "endLine": 246,
+        "endChar": 71
+      },
+      "revId": "dc310683c85f1fc834e03f03b126e8e1bc021d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbe5a9b9_f8ae1fe1",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-01T12:11:19Z",
+      "side": 1,
+      "message": "Can it actually be an unindentifiable error here?",
+      "range": {
+        "startLine": 247,
+        "startChar": 10,
+        "endLine": 247,
+        "endChar": 69
+      },
+      "revId": "dc310683c85f1fc834e03f03b126e8e1bc021d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20037938_d767d48b",
+        "filename": "test/mjsunit/regress/regress-890553.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-01T12:11:19Z",
+      "side": 1,
+      "message": "This can also be trimmed down, pls only include the relevant ones",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 245
+      },
+      "revId": "dc310683c85f1fc834e03f03b126e8e1bc021d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db15eda5_33a2fb85",
+        "filename": "test/mjsunit/regress/regress-890553.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-01T12:11:19Z",
+      "side": 1,
+      "message": "Should not be needed",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 17
+      },
+      "revId": "dc310683c85f1fc834e03f03b126e8e1bc021d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
