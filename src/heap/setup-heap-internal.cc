@@ -819,7 +819,7 @@ void Heap::CreateInitialObjects() {
   script->set_type(Script::TYPE_NATIVE);
   // This is used for exceptions thrown with no stack frames. Such exceptions
   // can be shared everywhere.
-  script->set_origin_options(ScriptOriginOptions(true, false));
+  script->set_origin_options(ScriptOriginOptions(false));
   set_empty_script(*script);
 
   Handle<Cell> array_constructor_cell = factory->NewCell(

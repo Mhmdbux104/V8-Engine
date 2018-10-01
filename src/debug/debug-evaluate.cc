@@ -28,7 +28,7 @@ MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
   DisableBreak disable_break_scope(isolate->debug(), throw_on_side_effect);
 
   Handle<Context> context = isolate->native_context();
-  ScriptOriginOptions origin_options(false, true);
+  ScriptOriginOptions origin_options(true);
   MaybeHandle<SharedFunctionInfo> maybe_function_info =
       Compiler::GetSharedFunctionInfoForScript(
           isolate, source,
