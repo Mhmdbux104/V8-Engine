@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eedbd777_972bc5d6",
+        "filename": "src/compiler/typed-optimization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-01T12:02:19Z",
+      "side": 1,
+      "message": "This should be deadcode now.",
+      "revId": "87147c8974a42b9beba143092856e638a50c3239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
