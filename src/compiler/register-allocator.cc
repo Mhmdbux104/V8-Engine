@@ -3506,8 +3506,34 @@ OperandAssigner::OperandAssigner(RegisterAllocationData* data) : data_(data) {}
 
 
 void OperandAssigner::AssignSpillSlots() {
+  // Try merge loop-phi ranges first to avoid reshuffling spill slots.
+  for (TopLevelLiveRange* top_level_range : data()->live_ranges()) {
+    if ((top_level_range == nullptr) || !top_level_range->is_phi() ||
+        top_level_range->is_non_loop_phi() || !top_level_range->HasSpillRange())
+      continue;
+    RegisterAllocationData::PhiMapValue* phi_map_value =
+        data()->GetPhiMapValueFor(top_level_range);
+    const PhiInstruction* phi = phi_map_value->phi();
+    const InstructionBlock* block = phi_map_value->block();
+    for (size_t i = 0; i < phi->operands().size(); i++) {
+      int op = phi->operands()[i];
+      LiveRange* op_range = data()->GetOrCreateLiveRangeFor(op);
+      if (!op_range->TopLevel()->HasSpillRange()) continue;
+      const InstructionBlock* pred =
+          data()->code()->InstructionBlockAt(block->predecessors()[i]);
+      LifetimePosition pred_end = LifetimePosition::GapFromInstructionIndex(
+          pred->last_instruction_index());
+      while (op_range != nullptr && !op_range->CanCover(pred_end)) {
+        op_range = op_range->next();
+      }
+      if (op_range != nullptr && op_range->spilled()) {
+        top_level_range->GetSpillRange()->TryMerge(
+            op_range->TopLevel()->GetSpillRange());
+      }
+    }
+  }
+  // Merge remaining disjoint spill ranges
   ZoneVector<SpillRange*>& spill_ranges = data()->spill_ranges();
-  // Merge disjoint spill ranges
   for (size_t i = 0; i < spill_ranges.size(); ++i) {
     SpillRange* range = spill_ranges[i];
     if (range == nullptr) continue;

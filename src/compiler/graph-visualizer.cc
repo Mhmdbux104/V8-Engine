@@ -167,17 +167,19 @@ std::unique_ptr<char[]> GetVisualizerLogFileName(OptimizedCompilationInfo* info,
                                                  const char* optional_base_dir,
                                                  const char* phase,
                                                  const char* suffix) {
+  static int counter = 0;
   EmbeddedVector<char, 256> filename(0);
   std::unique_ptr<char[]> debug_name = info->GetDebugName();
   int optimization_id = info->IsOptimizing() ? info->optimization_id() : 0;
   if (strlen(debug_name.get()) > 0) {
-    SNPrintF(filename, "turbo-%s-%i", debug_name.get(), optimization_id);
+    SNPrintF(filename, "turbo-%s-%i-%i", debug_name.get(), optimization_id,
+             counter++);
   } else if (info->has_shared_info()) {
-    SNPrintF(filename, "turbo-%p-%i",
+    SNPrintF(filename, "turbo-%p-%i-%i",
              reinterpret_cast<void*>(info->shared_info()->address()),
-             optimization_id);
+             optimization_id, counter++);
   } else {
-    SNPrintF(filename, "turbo-none-%i", optimization_id);
+    SNPrintF(filename, "turbo-none-%i-%i", optimization_id, counter++);
   }
   EmbeddedVector<char, 256> source_file(0);
   bool source_available = false;
