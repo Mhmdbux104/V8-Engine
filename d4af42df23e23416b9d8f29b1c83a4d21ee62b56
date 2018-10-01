@@ -93,6 +93,30 @@
       "revId": "d4af42df23e23416b9d8f29b1c83a4d21ee62b56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93ea4645_067ef478",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13349,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-10-01T15:55:38Z",
+      "side": 1,
+      "message": "\u003e For now, I propose leaving in the old %FunctionGetSourceCode to avoid\n\u003e breaking %FunctionGetSourceCode.\n\nThis should have said:\n\n\u003e For now, I propose leaving in the old GetSourceCode to avoid\n\u003e breaking %FunctionGetSourceCode.",
+      "parentUuid": "5d86d301_b13d2756",
+      "range": {
+        "startLine": 13349,
+        "startChar": 26,
+        "endLine": 13349,
+        "endChar": 46
+      },
+      "revId": "d4af42df23e23416b9d8f29b1c83a4d21ee62b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
