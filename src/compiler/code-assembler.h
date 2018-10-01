@@ -47,6 +47,8 @@ class JSWeakCollection;
 class JSWeakMap;
 class JSWeakSet;
 class MaybeObject;
+template <class... Types>
+class ParameterizedLabel;
 class PromiseCapability;
 class PromiseFulfillReactionJobTask;
 class PromiseReaction;
@@ -1401,6 +1403,8 @@ class CodeAssemblerLabel {
 
  private:
   friend class CodeAssembler;
+  template <class... Types>
+  friend class internal::ParameterizedLabel;
 
   void Bind();
 #if DEBUG
@@ -1454,6 +1458,7 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   friend class CodeAssemblerLabel;
   friend class CodeAssemblerVariable;
   friend class CodeAssemblerTester;
+  friend class PhiNodeCreation;
 
   CodeAssemblerState(Isolate* isolate, Zone* zone,
                      CallDescriptor* call_descriptor, Code::Kind kind,
@@ -1471,6 +1476,15 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   CodeAssemblerCallback call_epilogue_;
 
   DISALLOW_COPY_AND_ASSIGN(CodeAssemblerState);
+};
+
+class PhiNodeCreation {
+ private:
+  template <class... Types>
+  friend class internal::ParameterizedLabel;
+  static Node* NewPhiNode(CodeAssemblerState* state, MachineRepresentation rep,
+                          const std::vector<Node*>& inputs);
+  static void AppendPhiInput(CodeAssemblerState* state, Node* phi, Node* input);
 };
 
 }  // namespace compiler
