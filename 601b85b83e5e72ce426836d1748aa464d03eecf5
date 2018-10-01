@@ -34,6 +34,24 @@
       "revId": "601b85b83e5e72ce426836d1748aa464d03eecf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3df2838b_da6c1077",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1288285
+      },
+      "writtenOn": "2018-10-01T13:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e5703dc_d1137cd0",
+      "revId": "601b85b83e5e72ce426836d1748aa464d03eecf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
