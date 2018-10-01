@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9e565a0f_c68754c8",
+        "filename": "src/compiler/schedule.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-01T10:49:17Z",
+      "side": 1,
+      "message": "My change to this file triggered clang-format to be executed again, seemingly after a long time. There\u0027s nothing I can do about that.",
+      "parentUuid": "94d4f293_5f34f8a6",
+      "revId": "364d95968261ea2297e18cfcad531b1883bd025a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d6a67cd_fe3a9f76",
         "filename": "src/compiler/schedule.h",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "364d95968261ea2297e18cfcad531b1883bd025a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad1e6fa3_57013ed2",
+        "filename": "src/compiler/schedule.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-01T10:49:17Z",
+      "side": 1,
+      "message": "also clang-format caused",
+      "parentUuid": "9d6a67cd_fe3a9f76",
+      "revId": "364d95968261ea2297e18cfcad531b1883bd025a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "cedbafab_3cd33e1e",
+        "filename": "src/torque-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-01T10:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7277dc94_39944078",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "364d95968261ea2297e18cfcad531b1883bd025a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af6185b4_67c621e6",
         "filename": "src/torque-assembler.h",
         "patchSetId": 12
@@ -70,6 +130,30 @@
       "writtenOn": "2018-09-29T12:11:43Z",
       "side": 1,
       "message": "Why do you have to specify the arguments list here at all? Is this so that you can just specify the parameters to the constructor and infer the template type.",
+      "range": {
+        "startLine": 72,
+        "startChar": 12,
+        "endLine": 72,
+        "endChar": 17
+      },
+      "revId": "364d95968261ea2297e18cfcad531b1883bd025a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04b69408_a9c65c4d",
+        "filename": "src/torque-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-01T10:49:17Z",
+      "side": 1,
+      "message": "This forwards all arguments to the CodeAssemblerLabel constructors. This is more obvious in the next patchset.",
+      "parentUuid": "af6185b4_67c621e6",
       "range": {
         "startLine": 72,
         "startChar": 12,
