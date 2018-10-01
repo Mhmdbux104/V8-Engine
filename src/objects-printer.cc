@@ -2201,6 +2201,10 @@ void UncompiledDataWithPreParsedScope::UncompiledDataWithPreParsedScopePrint(
 void MicrotaskQueue::MicrotaskQueuePrint(std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "MicrotaskQueue");
   os << "\n - pending_microtask_count: " << pending_microtask_count();
+  os << "\n - inline_queue_head:" << inline_queue_head();
+  for (int i = 0; i < kInlineQueueCapacity; ++i) {
+    os << "\n - [" << i << "]: " << Brief(inline_buffer_item(i));
+  }
   os << "\n - queue: " << Brief(queue());
   os << "\n";
 }
