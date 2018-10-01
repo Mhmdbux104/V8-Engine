@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d57b8218_f0c14518",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-10-01T14:46:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1738eb2_52200e62",
+      "revId": "3f3e39fec6bb060a0da2ae881c47246707c50d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94eae858_be521f37",
         "filename": "src/string-constants.h",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "revId": "3f3e39fec6bb060a0da2ae881c47246707c50d02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66e0841f_ad3f077d",
+        "filename": "src/string-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-10-01T14:46:49Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "82d5089f_b4c416da",
+      "revId": "3f3e39fec6bb060a0da2ae881c47246707c50d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
