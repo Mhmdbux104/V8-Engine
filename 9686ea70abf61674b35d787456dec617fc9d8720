@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a90e6ee_e5b941ed",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-10-01T13:41:19Z",
+      "side": 1,
+      "message": "Do we emit one-shot code for the following expressions?\n\n  var f \u003d (function foo(l) {  l.a \u003d 3; return l; })({});",
+      "revId": "9686ea70abf61674b35d787456dec617fc9d8720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
