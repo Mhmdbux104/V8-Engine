@@ -12,6 +12,7 @@
 #include "src/wasm/decoder.h"
 #include "src/wasm/leb-helper.h"
 #include "src/wasm/module-decoder.h"
+#include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-result.h"
@@ -87,6 +88,31 @@ void StreamingDecoder::Abort() {
     ok_ = false;
     processor_->OnAbort();
   }
+}
+
+void StreamingDecoder::SetModuleCompiledCallback(
+    WasmStreaming::ModuleCompiledCallback callback, intptr_t module_id) {
+  module_compiled_callback_ = callback;
+  DCHECK(module_id_ == 0 || module_id_ == module_id);
+  module_id_ = module_id;
+}
+
+void StreamingDecoder::SetFetchCachedModuleCallback(
+    WasmStreaming::FetchCachedModuleCallback callback, intptr_t module_id) {
+  fetch_cached_module_callback_ = callback;
+  DCHECK(module_id_ == 0 || module_id_ == module_id);
+  module_id_ = module_id;
+}
+
+void StreamingDecoder::OnModuleCompiled(
+    std::shared_ptr<NativeModule> native_module) {
+  DCHECK_NULL(native_module_.get());
+  native_module_ = std::move(native_module);
+  module_compiled_callback_(module_id_);
+}
+
+void StreamingDecoder::OnFetchCachedModule(uint8_t** buffer, size_t* size) {
+  fetch_cached_module_callback_(module_id_, buffer, size);
 }
 
 // An abstract class to share code among the states which decode VarInts. This
