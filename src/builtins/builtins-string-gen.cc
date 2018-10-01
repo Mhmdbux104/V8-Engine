@@ -2554,7 +2554,6 @@ TNode<JSArray> StringBuiltinsAssembler::StringToList(TNode<Context> context,
         LoadSurrogatePairAt(string, length, var_position.value(), encoding);
     TNode<String> value = StringFromSingleCodePoint(ch, encoding);
 
-    // TODO(dhai): this can be optimized to avoid the write barrier.
     Store(elements, var_offset.value(), value);
 
     // Increment the position.

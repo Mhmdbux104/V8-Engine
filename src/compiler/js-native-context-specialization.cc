@@ -82,6 +82,8 @@ Reduction JSNativeContextSpecialization::Reduce(Node* node) {
   switch (node->opcode()) {
     case IrOpcode::kJSAdd:
       return ReduceJSAdd(node);
+    case IrOpcode::kJSCreateArrayFromIterable:
+      return ReduceJSCreateArrayFromIterable(node);
     case IrOpcode::kJSGetSuperConstructor:
       return ReduceJSGetSuperConstructor(node);
     case IrOpcode::kJSInstanceOf:
@@ -236,6 +238,114 @@ Reduction JSNativeContextSpecialization::ReduceJSAdd(Node* node) {
   }
 
   return NoChange();
+}
+
+Reduction JSNativeContextSpecialization::ReduceJSCreateArrayFromIterable(
+    Node* node) {
+  DCHECK_EQ(IrOpcode::kJSCreateArrayFromIterable, node->opcode());
+
+  // Only reduce fast packed arrays with no custom iterator. These conditions
+  // sync with IterableToListWithSymbolLookup.
+
+  FeedbackParameter const& p = FeedbackParameterOf(node->op());
+
+  // Extract |iterable|'s maps using the FeedbackNexus.
+  if (!p.feedback().IsValid()) return NoChange();
+  FeedbackNexus nexus(p.feedback().vector(), p.feedback().slot());
+
+  Node* iterable = NodeProperties::GetValueInput(node, 0);
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+
+  MapHandles iterable_maps;
+  if (!ExtractReceiverMaps(iterable, effect, nexus, &iterable_maps)) {
+    return NoChange();
+  } else if (iterable_maps.empty()) {
+    if (flags() & kBailoutOnUninitialized) {
+      return ReduceSoftDeoptimize(
+          node,
+          DeoptimizeReason::kInsufficientTypeFeedbackForGenericKeyedAccess);
+    }
+    return NoChange();
+  }
+  DCHECK(!nexus.IsUninitialized());
+
+  // TODO(dhai) support multiple maps.
+  if (nexus.IsMegamorphic()) return NoChange();
+  // Monomorphic case: we only deal with singleton iterable_maps.
+  if (iterable_maps.size() > 1) return NoChange();
+  Handle<Map> iterable_map = iterable_maps[0];
+  Builtins::Name builtin;
+
+  if (iterable_map->prototype()->IsJSArray() &&
+      iterable_map->instance_type() == JS_ARRAY_TYPE &&
+      IsFastElementsKind(iterable_map->elements_kind())) {
+    // Support for fast JSArray.
+    // The array's prototype must be original.
+    Handle<JSArray> iterable_prototype(JSArray::cast(iterable_map->prototype()),
+                                       isolate());
+    if (!isolate()->IsAnyInitialArrayPrototype(iterable_prototype))
+      return NoChange();
+
+    // Check that Array's iterator is untouched.
+    if (!isolate()->IsArrayIteratorLookupChainIntact()) return NoChange();
+
+    // If the array is holey, we need no_elements protector.
+    if (IsHoleyElementsKind(iterable_map->elements_kind())) {
+      if (!isolate()->IsNoElementsProtectorIntact()) return NoChange();
+
+      dependencies()->DependOnProtector(PropertyCellRef(
+          js_heap_broker(), factory()->no_elements_protector()));
+
+      builtin = Builtins::kCloneFastJSArrayFillingHoles;
+    } else {
+      builtin = Builtins::kCloneFastJSArray;
+    }
+
+    // Install a protector for Array's iterator.
+    dependencies()->DependOnProtector(PropertyCellRef(
+        js_heap_broker(), factory()->array_iterator_protector()));
+  } else if (iterable_map->IsStringMap()) {
+    // Support for primitive strings.
+    if (IsStringWrapperElementsKind(iterable_map->elements_kind())) {
+      // Wrapped String is not supported.
+      return NoChange();
+    }
+
+    // Check that String's iterator is untouched.
+    if (!isolate()->IsStringIteratorLookupChainIntact()) return NoChange();
+    // Install a protector for String's iterator.
+    dependencies()->DependOnProtector(PropertyCellRef(
+        js_heap_broker(), factory()->string_iterator_protector()));
+
+    builtin = Builtins::kStringToList;
+  } else {
+    return NoChange();
+  }
+
+  PropertyAccessBuilder access_builder(jsgraph(), js_heap_broker(),
+                                       dependencies());
+  // Try to build string check if possible. Otherwise build CheckMaps.
+  if (!access_builder.TryBuildStringCheck(iterable_maps, &iterable, &effect,
+                                          control)) {
+    // TODO(dhai): Is CheckHeapObject neccessary?
+    iterable = access_builder.BuildCheckHeapObject(iterable, &effect, control);
+    access_builder.BuildCheckMaps(iterable, &effect, control, iterable_maps);
+  }
+
+  // Reduce to a direct call of a builtin.
+  Node* context = NodeProperties::GetContextInput(node);
+  Callable callable = Builtins::CallableFor(isolate(), builtin);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(), 0, CallDescriptor::kNoFlags,
+      Operator::kNoThrow | Operator::kNoDeopt);
+
+  Node* clone = effect = graph()->NewNode(
+      common()->Call(call_descriptor), jsgraph()->HeapConstant(callable.code()),
+      iterable, context, effect, control);
+
+  ReplaceWithValue(node, clone, effect, control);
+  return Replace(clone);
 }
 
 Reduction JSNativeContextSpecialization::ReduceJSGetSuperConstructor(
