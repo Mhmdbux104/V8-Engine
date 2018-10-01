@@ -1398,7 +1398,7 @@ TEST(CompilationCacheCachingBehavior) {
     // Ensure code aging cleared the entry from the cache.
     MaybeHandle<SharedFunctionInfo> cached_script =
         compilation_cache->LookupScript(source, Handle<Object>(), 0, 0,
-                                        v8::ScriptOriginOptions(true, false),
+                                        v8::ScriptOriginOptions(false),
                                         native_context, language_mode);
     CHECK(cached_script.is_null());
   }

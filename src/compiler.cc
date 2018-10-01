@@ -128,8 +128,7 @@ ScriptOriginOptions OriginOptionsForEval(Object* script) {
   if (!script->IsScript()) return ScriptOriginOptions();
 
   const auto outer_origin_options = Script::cast(script)->origin_options();
-  return ScriptOriginOptions(outer_origin_options.IsSharedCrossOrigin(),
-                             outer_origin_options.IsOpaque());
+  return ScriptOriginOptions(outer_origin_options.IsOpaque());
 }
 
 }  // namespace
