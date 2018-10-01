@@ -33,9 +33,7 @@ class ConcurrentMarkingState final
   explicit ConcurrentMarkingState(LiveBytesMap* live_bytes)
       : live_bytes_(live_bytes) {}
 
-  Bitmap* bitmap(const MemoryChunk* chunk) {
-    return Bitmap::FromAddress(chunk->address() + MemoryChunk::kHeaderSize);
-  }
+  Bitmap* bitmap(const MemoryChunk* chunk) { return chunk->marking_bitmap_; }
 
   void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
     (*live_bytes_)[chunk] += by;
