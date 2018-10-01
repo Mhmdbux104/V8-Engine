@@ -1654,6 +1654,9 @@ void TurboAssembler::Pinsrd(XMMRegister dst, Operand src, int8_t imm8) {
 void TurboAssembler::Lzcntl(Register dst, Register src) {
   if (CpuFeatures::IsSupported(LZCNT)) {
     CpuFeatureScope scope(this, LZCNT);
+    if (dst != src) {
+      xorl(dst, src);
+    }
     lzcntl(dst, src);
     return;
   }
@@ -1668,6 +1671,7 @@ void TurboAssembler::Lzcntl(Register dst, Register src) {
 void TurboAssembler::Lzcntl(Register dst, Operand src) {
   if (CpuFeatures::IsSupported(LZCNT)) {
     CpuFeatureScope scope(this, LZCNT);
+    xorl(dst, src);
     lzcntl(dst, src);
     return;
   }
@@ -1682,6 +1686,9 @@ void TurboAssembler::Lzcntl(Register dst, Operand src) {
 void TurboAssembler::Lzcntq(Register dst, Register src) {
   if (CpuFeatures::IsSupported(LZCNT)) {
     CpuFeatureScope scope(this, LZCNT);
+    if (dst != src) {
+      xorl(dst, src);
+    }
     lzcntq(dst, src);
     return;
   }
@@ -1696,6 +1703,7 @@ void TurboAssembler::Lzcntq(Register dst, Register src) {
 void TurboAssembler::Lzcntq(Register dst, Operand src) {
   if (CpuFeatures::IsSupported(LZCNT)) {
     CpuFeatureScope scope(this, LZCNT);
+    xorl(dst, src);
     lzcntq(dst, src);
     return;
   }
@@ -1710,6 +1718,9 @@ void TurboAssembler::Lzcntq(Register dst, Operand src) {
 void TurboAssembler::Tzcntq(Register dst, Register src) {
   if (CpuFeatures::IsSupported(BMI1)) {
     CpuFeatureScope scope(this, BMI1);
+    if (dst != src) {
+      xorl(dst, src);
+    }
     tzcntq(dst, src);
     return;
   }
@@ -1724,6 +1735,7 @@ void TurboAssembler::Tzcntq(Register dst, Register src) {
 void TurboAssembler::Tzcntq(Register dst, Operand src) {
   if (CpuFeatures::IsSupported(BMI1)) {
     CpuFeatureScope scope(this, BMI1);
+    xorl(dst, src);
     tzcntq(dst, src);
     return;
   }
@@ -1738,6 +1750,9 @@ void TurboAssembler::Tzcntq(Register dst, Operand src) {
 void TurboAssembler::Tzcntl(Register dst, Register src) {
   if (CpuFeatures::IsSupported(BMI1)) {
     CpuFeatureScope scope(this, BMI1);
+    if (dst != src) {
+      xorl(dst, src);
+    }
     tzcntl(dst, src);
     return;
   }
@@ -1751,6 +1766,7 @@ void TurboAssembler::Tzcntl(Register dst, Register src) {
 void TurboAssembler::Tzcntl(Register dst, Operand src) {
   if (CpuFeatures::IsSupported(BMI1)) {
     CpuFeatureScope scope(this, BMI1);
+    xorl(dst, src);
     tzcntl(dst, src);
     return;
   }
@@ -1764,6 +1780,9 @@ void TurboAssembler::Tzcntl(Register dst, Operand src) {
 void TurboAssembler::Popcntl(Register dst, Register src) {
   if (CpuFeatures::IsSupported(POPCNT)) {
     CpuFeatureScope scope(this, POPCNT);
+    if (dst != src) {
+      xorl(dst, src);
+    }
     popcntl(dst, src);
     return;
   }
@@ -1773,6 +1792,7 @@ void TurboAssembler::Popcntl(Register dst, Register src) {
 void TurboAssembler::Popcntl(Register dst, Operand src) {
   if (CpuFeatures::IsSupported(POPCNT)) {
     CpuFeatureScope scope(this, POPCNT);
+    xorl(dst, src);
     popcntl(dst, src);
     return;
   }
@@ -1782,6 +1802,9 @@ void TurboAssembler::Popcntl(Register dst, Operand src) {
 void TurboAssembler::Popcntq(Register dst, Register src) {
   if (CpuFeatures::IsSupported(POPCNT)) {
     CpuFeatureScope scope(this, POPCNT);
+    if (dst != src) {
+      xorl(dst, src);
+    }
     popcntq(dst, src);
     return;
   }
@@ -1791,6 +1814,7 @@ void TurboAssembler::Popcntq(Register dst, Register src) {
 void TurboAssembler::Popcntq(Register dst, Operand src) {
   if (CpuFeatures::IsSupported(POPCNT)) {
     CpuFeatureScope scope(this, POPCNT);
+    xorl(dst, src);
     popcntq(dst, src);
     return;
   }
