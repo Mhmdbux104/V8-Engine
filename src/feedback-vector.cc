@@ -162,7 +162,7 @@ const char* FeedbackMetadata::Kind2String(FeedbackSlotKind kind) {
     case FeedbackSlotKind::kStoreDataPropertyInLiteral:
       return "StoreDataPropertyInLiteral";
     case FeedbackSlotKind::kCreateClosure:
-      return "kCreateClosure";
+      return "CreateClosure";
     case FeedbackSlotKind::kLiteral:
       return "Literal";
     case FeedbackSlotKind::kTypeProfile:
@@ -173,6 +173,8 @@ const char* FeedbackMetadata::Kind2String(FeedbackSlotKind kind) {
       return "InstanceOf";
     case FeedbackSlotKind::kCloneObject:
       return "CloneObject";
+    case FeedbackSlotKind::kCreateArrayFromIterable:
+      return "CreateArrayFromIterable";
     case FeedbackSlotKind::kKindsNumber:
       break;
   }
@@ -258,6 +260,7 @@ Handle<FeedbackVector> FeedbackVector::New(Isolate* isolate,
         extra_value = Smi::kZero;
         break;
       case FeedbackSlotKind::kCloneObject:
+      case FeedbackSlotKind::kCreateArrayFromIterable:
       case FeedbackSlotKind::kLoadProperty:
       case FeedbackSlotKind::kLoadKeyed:
       case FeedbackSlotKind::kStoreNamedSloppy:
@@ -426,6 +429,7 @@ void FeedbackNexus::ConfigureUninitialized() {
       SetFeedbackExtra(Smi::kZero, SKIP_WRITE_BARRIER);
       break;
     }
+    case FeedbackSlotKind::kCreateArrayFromIterable:
     case FeedbackSlotKind::kInstanceOf: {
       SetFeedback(*FeedbackVector::UninitializedSentinel(isolate),
                   SKIP_WRITE_BARRIER);
@@ -487,6 +491,7 @@ bool FeedbackNexus::Clear() {
     case FeedbackSlotKind::kInstanceOf:
     case FeedbackSlotKind::kStoreDataPropertyInLiteral:
     case FeedbackSlotKind::kCloneObject:
+    case FeedbackSlotKind::kCreateArrayFromIterable:
       if (!IsCleared()) {
         ConfigureUninitialized();
         feedback_updated = true;
@@ -663,6 +668,7 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
       }
       return MONOMORPHIC;
     }
+    case FeedbackSlotKind::kCreateArrayFromIterable:
     case FeedbackSlotKind::kStoreDataPropertyInLiteral: {
       if (feedback == MaybeObject::FromObject(
                           *FeedbackVector::UninitializedSentinel(isolate))) {
@@ -904,7 +910,8 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
   DCHECK(IsLoadICKind(kind()) || IsStoreICKind(kind()) ||
          IsKeyedLoadICKind(kind()) || IsKeyedStoreICKind(kind()) ||
          IsStoreOwnICKind(kind()) || IsStoreDataPropertyInLiteralKind(kind()) ||
-         IsStoreInArrayLiteralICKind(kind()));
+         IsStoreInArrayLiteralICKind(kind()) ||
+         IsCreateArrayFromIterableKind(kind()));
 
   Isolate* isolate = GetIsolate();
   MaybeObject* feedback = GetFeedback();
