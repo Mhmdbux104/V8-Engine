@@ -69,6 +69,30 @@
       "revId": "d4af42df23e23416b9d8f29b1c83a4d21ee62b56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d86d301_b13d2756",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13349,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-10-01T15:54:29Z",
+      "side": 1,
+      "message": "When I do that, some debugger tests fail:\n\n- debugger/debug/debug-breakpoints\n- debugger/debug/debug-break-class-fields\n- debugger/debug/regress/regress-debug-deopt-while-recompile\n\nThe errors are especially interesting, since the actual output seems broken (!):\n\n    debugger/debug/debug-breakpoints\n    Failure: expected \u003c\"() {[B0]a\u003d1;b\u003d2}\"\u003e found \u003c\"func[B0]tion f() {a\u003d1;b\u003d2}\"\u003e\n\nIt seems %FunctionGetSourceCode was never updated to use GetSourceCodeHarmony if the flag was enabled:  https://cs.chromium.org/chromium/src/v8/src/runtime/runtime-function.cc?l\u003d44-54\u0026rcl\u003dd46dfc574b2090b0ffa7cd0d3cea901deddb3bd7\n\nIMHO fixing %FunctionGetSourceCode to work with the new GetSourceCode is out of scope for this CL. I would hope someone with experience working on the debugger could take a look, but I don\u0027t think that work should block this CL. For now, I propose leaving in the old %FunctionGetSourceCode to avoid breaking %FunctionGetSourceCode.",
+      "parentUuid": "76ce052a_bc0409c4",
+      "range": {
+        "startLine": 13349,
+        "startChar": 26,
+        "endLine": 13349,
+        "endChar": 46
+      },
+      "revId": "d4af42df23e23416b9d8f29b1c83a4d21ee62b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
