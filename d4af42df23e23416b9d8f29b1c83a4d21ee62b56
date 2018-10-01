@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5fe5d61f_f0559ec9",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-10-01T14:08:58Z",
+      "side": 1,
+      "message": "It became dead code when we enabled the flag.",
+      "parentUuid": "f7bd66fe_8539a89d",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 11
+      },
+      "revId": "d4af42df23e23416b9d8f29b1c83a4d21ee62b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76ce052a_bc0409c4",
         "filename": "src/objects.cc",
         "patchSetId": 2
