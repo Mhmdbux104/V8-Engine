@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d7799f3_782ddb6f",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T16:55:22Z",
+      "side": 1,
+      "message": "This isn\u0027t a property key right? I see a lot of property values being internalized in this CL. I\u0027m not sure if we want property values to be internalized too -- I don\u0027t see the immediate benefits of this. \n\nI\u0027m curious to hear Toon\u0027s thoughts on this",
+      "revId": "fdb9d9b603336fdbfd216bb75c945bfb104fa12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
