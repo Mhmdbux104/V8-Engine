@@ -1630,7 +1630,9 @@ void BytecodeGraphBuilder::VisitCreateEmptyArrayLiteral() {
 }
 
 void BytecodeGraphBuilder::VisitCreateArrayFromIterable() {
-  Node* iterable = NewNode(javascript()->CreateArrayFromIterable(),
+  int const slot_id = bytecode_iterator().GetIndexOperand(0);
+  VectorSlotPair pair = CreateVectorSlotPair(slot_id);
+  Node* iterable = NewNode(javascript()->CreateArrayFromIterable(pair),
                            environment()->LookupAccumulator());
   environment()->BindAccumulator(iterable, Environment::kAttachFrameState);
 }

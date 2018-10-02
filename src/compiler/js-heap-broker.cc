@@ -1540,6 +1540,9 @@ void JSHeapBroker::SerializeStandardObjects() {
   GetOrCreateData(f->promise_then_protector())
       ->AsPropertyCell()
       ->Serialize(this);
+  GetOrCreateData(f->string_iterator_protector())
+      ->AsPropertyCell()
+      ->Serialize(this);
 
   // CEntry stub
   GetOrCreateData(

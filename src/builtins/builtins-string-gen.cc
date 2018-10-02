@@ -2543,7 +2543,6 @@ TNode<JSArray> StringBuiltinsAssembler::StringToList(TNode<Context> context,
   TVARIABLE(IntPtrT, var_position, IntPtrConstant(0));
   Label done(this), next_codepoint(this, {&var_position, &var_offset});
 
-  // TODO(dhai): refactor the loop construction for string to reuse.
   Goto(&next_codepoint);
 
   BIND(&next_codepoint);
