@@ -958,6 +958,9 @@ MaybeHandle<Object> Intl::StringLocaleCompare(Isolate* isolate,
                          locales, options, factory->undefined_value()),
       Object);
   CHECK(collator->IsJSCollator());
+
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kStringLocaleCompare);
+
   return Intl::CompareStrings(isolate, Handle<JSCollator>::cast(collator),
                               string1, string2);
 }
@@ -1019,6 +1022,8 @@ MaybeHandle<String> Intl::NumberToLocaleString(Isolate* isolate,
 
   // Spec treats -0 and +0 as 0.
   double number = number_obj->Number() + 0;
+
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kNumberToLocaleString);
 
   // Return FormatNumber(numberFormat, x).
   return JSNumberFormat::FormatNumber(isolate, number_format, number);

@@ -305,6 +305,8 @@ MaybeHandle<JSLocale> JSLocale::InitializeLocale(Isolate* isolate,
       factory->NewStringFromAsciiChecked(bcp47_result);
   locale_holder->set_locale(*locale_handle);
 
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocale);
+
   return locale_holder;
 }
 

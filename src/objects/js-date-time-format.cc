@@ -846,6 +846,9 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
       Managed<icu::SimpleDateFormat>::FromUniquePtr(isolate, 0,
                                                     std::move(date_format));
   date_time_format->set_icu_simple_date_format(*managed_format);
+
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kDateTimeFormat);
+
   return date_time_format;
 }
 

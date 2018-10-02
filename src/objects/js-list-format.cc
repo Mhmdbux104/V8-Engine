@@ -200,6 +200,9 @@ MaybeHandle<JSListFormat> JSListFormat::InitializeListFormat(
       Managed<icu::ListFormatter>::FromRawPtr(isolate, 0, formatter);
 
   list_format_holder->set_icu_formatter(*managed_formatter);
+
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kListFormat);
+
   return list_format_holder;
 }
 

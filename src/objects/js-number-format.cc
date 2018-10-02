@@ -454,6 +454,8 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
   number_format->set_icu_number_format(*managed_number_format);
   number_format->set_bound_format(*factory->undefined_value());
 
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kNumberFormat);
+
   // 31. Return numberFormat.
   return number_format;
 }

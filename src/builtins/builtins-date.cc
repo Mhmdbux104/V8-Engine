@@ -844,6 +844,9 @@ BUILTIN(DatePrototypeToTimeString) {
 BUILTIN(DatePrototypeToLocaleDateString) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSDate, date, "Date.prototype.toLocaleDateString");
+
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kDateToLocaleDateString);
+
   RETURN_RESULT_OR_FAILURE(
       isolate, JSDateTimeFormat::ToLocaleDateTime(
                    isolate,
@@ -859,6 +862,9 @@ BUILTIN(DatePrototypeToLocaleDateString) {
 BUILTIN(DatePrototypeToLocaleString) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSDate, date, "Date.prototype.toLocaleString");
+
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kDateToLocaleString);
+
   RETURN_RESULT_OR_FAILURE(
       isolate, JSDateTimeFormat::ToLocaleDateTime(
                    isolate,
@@ -874,6 +880,9 @@ BUILTIN(DatePrototypeToLocaleString) {
 BUILTIN(DatePrototypeToLocaleTimeString) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSDate, date, "Date.prototype.toLocaleTimeString");
+
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kDateToLocaleTimeString);
+
   RETURN_RESULT_OR_FAILURE(
       isolate, JSDateTimeFormat::ToLocaleDateTime(
                    isolate,
