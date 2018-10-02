@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "99f42bd1_d3651462",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-02T11:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0625120_37bacfa5",
+      "range": {
+        "startLine": 49,
+        "startChar": 60,
+        "endLine": 49,
+        "endChar": 69
+      },
+      "revId": "1542f914b9a147ae0d0dce6c2b4d276bf2f885d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9077391b_239fcab7",
         "filename": "src/disassembler.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1542f914b9a147ae0d0dce6c2b4d276bf2f885d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "035bb9e3_dc3b1474",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-02T11:02:34Z",
+      "side": 1,
+      "message": "Not fully. This code covers the case where we load an address of the external value while the else code covers cases when we access external values directly without even looking into the external reference table.\nWe could have also put offsets for external reference table entries into the offsets hash table to make it work but I think that the direct external value access is a rare case in our assembly (there are not so many builtins accessing Isolate internals) and we can avoid initialization of the offsets hash table for most of the disassemblying sessions.",
+      "parentUuid": "9077391b_239fcab7",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 30
+      },
+      "revId": "1542f914b9a147ae0d0dce6c2b4d276bf2f885d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
