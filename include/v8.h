@@ -4364,7 +4364,7 @@ class V8_EXPORT WasmStreaming final {
   ~WasmStreaming();
 
   /**
-   * Pass a new chunck of bytes to WebAssembly streaming compilation.
+   * Pass a new chunk of bytes to WebAssembly streaming compilation.
    * The buffer passed into {OnBytesReceived} is owned by the caller.
    */
   void OnBytesReceived(const uint8_t* bytes, size_t size);
@@ -4382,6 +4382,48 @@ class V8_EXPORT WasmStreaming final {
    * {exception} does not have value, the promise does not get rejected.
    */
   void Abort(MaybeLocal<Value> exception);
+
+  /**
+   * Callback for module compiled notifications. |module_id| is the identifier
+   * passed to {SetModuleCompiledCallback}.
+   */
+  typedef void (*ModuleCompiledCallback)(intptr_t module_id);
+
+  /**
+   * Sets a callback for when compilation of the Wasm module has been completed
+   * to the highest tier. |module_id| can be used by the embedder to identify
+   * the compiled module. The same |module_id| should be used if embedder calls
+   * {SetFetchCachedModuleCallback}.
+   */
+  void SetModuleCompiledCallback(ModuleCompiledCallback callback,
+                                 intptr_t module_id);
+
+  /**
+   * Gets the compiled module size. Only valid after receiving the callback
+   * passed in {SetModuleCompiledCallback}.
+   */
+  size_t GetCompiledModuleSize();
+
+  /**
+   * Gets the compiled module bytes. The buffer is owned by the caller. Only
+   * valid after receiving the callback passed in {SetModuleCompiledCallback}.
+   */
+  void GetCompiledModuleBytes(uint8_t* bytes, size_t size);
+
+  /**
+   * Callback for fetching cached module bytes. |module_id| is the identifier
+   * passed to {SetFetchCachecCodeCallback}. The same |module_id| should be used
+   * if embedder calls {SetModuleCompiledCallback}.
+   */
+  typedef void (*FetchCachedModuleCallback)(intptr_t module_id,
+                                            uint8_t** buffer, size_t* size);
+
+  /**
+   * Sets a callback for passing cached module bytes back to v8. |module_id| can
+   * be used by the embedder to identify the compiled module.
+   */
+  void SetFetchCachedModuleCallback(FetchCachedModuleCallback callback,
+                                    intptr_t module_id);
 
   /**
    * Unpacks a {WasmStreaming} object wrapped in a  {Managed} for the embedder.
