@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a711f16_f7e3c8b2",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-02T16:03:46Z",
+      "side": 1,
+      "message": "No, that doesn\u0027t work with templates.",
+      "parentUuid": "53a52364_cb3a170d",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 26
+      },
+      "revId": "2e52c108981e68b0730d79eb0e1d1acd0a3c6f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e9d377f_cdd4d300",
         "filename": "src/cancelable-task.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "2e52c108981e68b0730d79eb0e1d1acd0a3c6f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d623539e_37827992",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-02T16:03:46Z",
+      "side": 1,
+      "message": "I like the \"Lambda\" in the name, since this is how you typically use this function. But I agree on the return type. It cannot be unique_ptr\u003cTask\u003e, but we can make it unique_ptr\u003cCancelableTask\u003e. Done here and below.",
+      "parentUuid": "8e9d377f_cdd4d300",
+      "range": {
+        "startLine": 171,
+        "startChar": 44,
+        "endLine": 171,
+        "endChar": 68
+      },
+      "revId": "2e52c108981e68b0730d79eb0e1d1acd0a3c6f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
