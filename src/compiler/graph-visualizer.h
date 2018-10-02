@@ -34,6 +34,12 @@ struct TurboJsonFile : public std::ofstream {
   ~TurboJsonFile() override;
 };
 
+struct TurboCfgFile : public std::ofstream {
+  TurboCfgFile() : TurboCfgFile(nullptr) {}
+  explicit TurboCfgFile(Isolate* isolate);
+  ~TurboCfgFile() override;
+};
+
 struct SourcePositionAsJSON {
   explicit SourcePositionAsJSON(const SourcePosition& sp) : sp(sp) {}
   const SourcePosition& sp;
