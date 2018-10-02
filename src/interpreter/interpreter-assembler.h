@@ -216,6 +216,11 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
                                const RegListNodePair& args,
                                int return_size = 1);
 
+  // Create an array from |iterable|.
+  void CreateArrayFromIterable(compiler::Node* iterable,
+                               compiler::Node* context, compiler::Node* slot_id,
+                               compiler::Node* feedback_vector);
+
   // Jump forward relative to the current bytecode by the |jump_offset|.
   compiler::Node* Jump(compiler::Node* jump_offset);
 
