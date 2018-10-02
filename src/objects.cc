@@ -80,6 +80,7 @@
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-relative-time-format.h"
 #endif  // V8_INTL_SUPPORT
+#include "src/objects/js-weak-refs-inl.h"
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/map.h"
 #include "src/objects/microtask-inl.h"
@@ -1436,6 +1437,10 @@ int JSObject::GetHeaderSize(InstanceType type,
     case JS_MAP_KEY_VALUE_ITERATOR_TYPE:
     case JS_MAP_VALUE_ITERATOR_TYPE:
       return JSMapIterator::kSize;
+    case JS_WEAK_CELL_TYPE:
+      return JSWeakCell::kSize;
+    case JS_WEAK_FACTORY_TYPE:
+      return JSWeakFactory::kSize;
     case JS_WEAK_MAP_TYPE:
       return JSWeakMap::kSize;
     case JS_WEAK_SET_TYPE:
@@ -3214,6 +3219,7 @@ VisitorId Map::GetVisitorId(Map* map) {
     case JS_PROMISE_TYPE:
     case JS_REGEXP_TYPE:
     case JS_REGEXP_STRING_ITERATOR_TYPE:
+    case JS_WEAK_FACTORY_TYPE:
 #ifdef V8_INTL_SUPPORT
     case JS_INTL_V8_BREAK_ITERATOR_TYPE:
     case JS_INTL_COLLATOR_TYPE:
@@ -3234,6 +3240,9 @@ VisitorId Map::GetVisitorId(Map* map) {
     case JS_API_OBJECT_TYPE:
     case JS_SPECIAL_API_OBJECT_TYPE:
       return kVisitJSApiObject;
+
+    case JS_WEAK_CELL_TYPE:
+      return kVisitJSWeakCell;
 
     case FILLER_TYPE:
     case FOREIGN_TYPE:
@@ -18848,6 +18857,64 @@ BaseNameDictionary<NameDictionary, NameDictionaryShape>::IterationIndices(
 template void
 BaseNameDictionary<NameDictionary, NameDictionaryShape>::CollectKeysTo(
     Handle<NameDictionary> dictionary, KeyAccumulator* keys);
+
+// FIXME: Don't use JSFunction, use JSObject so that it can be other callable
+// stuff too. CallableProxy? Wat?
+void JSWeakFactory::CleanupTask::Run() {
+  DCHECK(FLAG_harmony_weak_refs);
+  HandleScope handle_scope(isolate_);
+  Handle<JSWeakFactory> factory =
+      Handle<JSWeakFactory>::cast(Utils::OpenPersistent(factory_));
+  Handle<Context> native_context =
+      Handle<Context>::cast(Utils::OpenPersistent(native_context_));
+  Handle<JSFunction> cleanup(JSFunction::cast(factory->cleanup()), isolate_);
+  // TODO(marja): After WeakCell.cleanup() is added, it's possible that it's
+  // called for something already in cleared_cells list. In that case, we
+  // shouldn't call the user's cleanup function.
+
+  // FIXME: do we need ENTER_V8?
+
+  // Construct the iterator.
+  Handle<JSObject> iterator;
+  {
+    // FIXME: v8::Context::Scope needed just that we can call object_function()
+    // below but we anyway overwrite the prototype - is there a better way?
+    v8::Local<v8::Context> context_local = Utils::ToLocal(native_context);
+    v8::Context::Scope context_scope(context_local);
+    Handle<JSObject> prototype =
+        handle(native_context->initial_iterator_prototype(), isolate_);
+    iterator = isolate_->factory()->NewJSObject(isolate_->object_function(),
+                                                NOT_TENURED);
+    JSObject::ForceSetPrototype(iterator, prototype);
+    Handle<String> next_name =
+        Name::ToFunctionName(isolate_, isolate_->factory()->next_string())
+            .ToHandleChecked();
+    Handle<JSFunction> next_function = handle(
+        native_context->js_weak_factory_cleanup_iterator_next(), isolate_);
+    JSObject::AddProperty(isolate_, iterator, next_name, next_function,
+                          DONT_ENUM);
+    JSObject::AddProperty(
+        isolate_, iterator,
+        isolate_->factory()->js_weak_factory_cleanup_iterator_factory_symbol(),
+        factory, DONT_ENUM);
+  }
+
+  v8::TryCatch try_catch(reinterpret_cast<v8::Isolate*>(isolate_));
+  v8::Local<v8::Value> result;
+  MaybeHandle<Object> exception;
+  Handle<Object> args[] = {iterator};
+  bool has_pending_exception = !ToLocal<Value>(
+      Execution::TryCall(
+          isolate_, cleanup,
+          handle(ReadOnlyRoots(isolate_).undefined_value(), isolate_), 1, args,
+          Execution::MessageHandling::kReport, &exception,
+          Execution::Target::kCallable),
+      &result);
+  USE(has_pending_exception);
+  // TODO(marja): (spec): What if there's an exception?
+  // TODO(marja): (spec): Should the iterator be invalidated after the function
+  // returns?
+}
 
 }  // namespace internal
 }  // namespace v8
