@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53a52364_cb3a170d",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-02T14:46:18Z",
+      "side": 1,
+      "message": "Could we move this class into cancelable-task.cc? I think it\u0027s an implementation detail which does not have to be visible for the user.",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 26
+      },
+      "revId": "2e52c108981e68b0730d79eb0e1d1acd0a3c6f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e9d377f_cdd4d300",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-02T14:46:18Z",
+      "side": 1,
+      "message": "I think we can just call this function `MakeCancelableTask`. Is there a value in telling the caller of this function that the returned task is a CancelableLambdaTask? I think it would even be sufficient to just return a std::unique_ptr\u003cv8::Task\u003e here.",
+      "range": {
+        "startLine": 171,
+        "startChar": 44,
+        "endLine": 171,
+        "endChar": 68
+      },
+      "revId": "2e52c108981e68b0730d79eb0e1d1acd0a3c6f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
