@@ -4364,7 +4364,7 @@ class V8_EXPORT WasmStreaming final {
   ~WasmStreaming();
 
   /**
-   * Pass a new chunck of bytes to WebAssembly streaming compilation.
+   * Pass a new chunk of bytes to WebAssembly streaming compilation.
    * The buffer passed into {OnBytesReceived} is owned by the caller.
    */
   void OnBytesReceived(const uint8_t* bytes, size_t size);
@@ -4382,6 +4382,45 @@ class V8_EXPORT WasmStreaming final {
    * {exception} does not have value, the promise does not get rejected.
    */
   void Abort(MaybeLocal<Value> exception);
+
+  /**
+   * Callback for module compiled notifications. |data| is the identifier
+   * passed to {SetModuleCompiledCallback}.
+   */
+  typedef void (*ModuleCompiledCallback)(intptr_t data);
+
+  /**
+   * Sets a callback for when compilation of the Wasm module has been completed
+   * to the highest tier. |data| will be passed as the first callback parameter.
+   */
+  void SetModuleCompiledCallback(ModuleCompiledCallback callback,
+                                 intptr_t data);
+
+  /**
+   * Gets the compiled module size. Only valid after receiving the callback
+   * passed in {SetModuleCompiledCallback}.
+   */
+  size_t GetCompiledModuleSize();
+
+  /**
+   * Gets the compiled module bytes. The buffer is owned by the caller. Only
+   * valid after receiving the callback passed in {SetModuleCompiledCallback}.
+   */
+  void GetCompiledModuleBytes(uint8_t* bytes, size_t size);
+
+  /**
+   * Callback for fetching cached module bytes. |data| is the identifier
+   * passed to {SetFetchCachecCodeCallback}.
+   */
+  typedef void (*FetchCachedModuleCallback)(intptr_t data, uint8_t** buffer,
+                                            size_t* size);
+
+  /**
+   * Sets a callback for passing cached module bytes back to v8.  |data| will be
+   * passed as the first callback parameter.
+   */
+  void SetFetchCachedModuleCallback(FetchCachedModuleCallback callback,
+                                    intptr_t data);
 
   /**
    * Unpacks a {WasmStreaming} object wrapped in a  {Managed} for the embedder.
