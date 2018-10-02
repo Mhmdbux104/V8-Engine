@@ -25,7 +25,7 @@ class DefaultAllocationPolicy {
 };
 
 template <typename Key, typename Value, class MatchFun, class AllocationPolicy>
-class TemplateHashMapImpl {
+class TemplateHashMapImpl : public MatchFun {
  public:
   typedef TemplateHashMapEntry<Key, Value> Entry;
 
@@ -116,7 +116,7 @@ class TemplateHashMapImpl {
   uint32_t occupancy_;
   // TODO(leszeks): This takes up space even if it has no state, maybe replace
   // with something that does the empty base optimisation e.g. std::tuple
-  MatchFun match_;
+  //MatchFun match_;
 
   Entry* map_end() const { return map_ + capacity_; }
   Entry* Probe(const Key& key, uint32_t hash) const;
@@ -132,7 +132,7 @@ template <typename Key, typename Value, typename MatchFun,
 TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::
     TemplateHashMapImpl(uint32_t initial_capacity, MatchFun match,
                         AllocationPolicy allocator)
-    : match_(match) {
+    : MatchFun(match) {
   Initialize(initial_capacity, allocator);
 }
 
@@ -142,9 +142,10 @@ TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::
     TemplateHashMapImpl(const TemplateHashMapImpl<Key, Value, MatchFun,
                                                   AllocationPolicy>* original,
                         AllocationPolicy allocator)
-    : capacity_(original->capacity_),
-      occupancy_(original->occupancy_),
-      match_(original->match_) {
+    : MatchFun(*original), capacity_(original->capacity_),
+      occupancy_(original->occupancy_)
+      //match_(original->match_) 
+      {
   map_ = reinterpret_cast<Entry*>(allocator.New(capacity_ * sizeof(Entry)));
   memcpy(map_, original->map_, capacity_ * sizeof(Entry));
 }
@@ -302,7 +303,8 @@ TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Probe(
   DCHECK(i < capacity_);
 
   DCHECK(occupancy_ < capacity_);  // Guarantees loop termination.
-  while (map_[i].exists() && !match_(hash, map_[i].hash, key, map_[i].key)) {
+  while (map_[i].exists() &&
+         !this->operator()(hash, map_[i].hash, key, map_[i].key)) {
     i = (i + 1) & (capacity_ - 1);
   }
 
