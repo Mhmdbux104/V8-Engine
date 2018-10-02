@@ -5,7 +5,10 @@
 #ifndef V8_INSPECTOR_STRING_UTIL_H_
 #define V8_INSPECTOR_STRING_UTIL_H_
 
+#include <stdint.h>
 #include <memory>
+#include <utility>
+#include <vector>
 
 #include "src/base/logging.h"
 #include "src/base/macros.h"
@@ -58,6 +61,9 @@ class StringUtil {
   }
   static std::unique_ptr<protocol::Value> parseJSON(const String16& json);
   static std::unique_ptr<protocol::Value> parseJSON(const StringView& json);
+
+  static String base64Encode(const std::vector<uint8_t>& in);
+  static bool base64Decode(const String& base64, std::vector<uint8_t>* out);
 };
 
 }  // namespace protocol
