@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e57579b_88bb39f4",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-02T12:26:34Z",
+      "side": 1,
+      "message": "in*i*tialization?",
+      "range": {
+        "startLine": 372,
+        "startChar": 21,
+        "endLine": 372,
+        "endChar": 34
+      },
+      "revId": "0750203ad84bb150ce6700cfd4bb2dbd4c8e5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
