@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "28c04e62_96bcde25",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-02T13:32:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b867ea61_6d1d2313",
+      "range": {
+        "startLine": 316,
+        "startChar": 45,
+        "endLine": 316,
+        "endChar": 47
+      },
+      "revId": "db73dc6aeaa9d753bc4777502e88f0e953c1ec97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddc417a3_0e720112",
         "filename": "tools/testrunner/testproc/progress.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "db73dc6aeaa9d753bc4777502e88f0e953c1ec97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b69490_37c60500",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-02T13:32:08Z",
+      "side": 1,
+      "message": "Yes. I can integrate this. At first I thought stopping the pipeline would require overriding _next_test and reimplementing functionality from the TestProcObserver, but now I that I\u0027ve discovered stop method, it is not required anymore.",
+      "parentUuid": "ddc417a3_0e720112",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 19
+      },
+      "revId": "db73dc6aeaa9d753bc4777502e88f0e953c1ec97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
