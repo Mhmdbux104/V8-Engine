@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "579f38d4_2ab426b1",
+        "filename": "src/torque-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-02T08:18:31Z",
+      "side": 1,
+      "message": "OK, is there any way that we can put this class in code-assembler.h? It seems that the Variable-based CodeAssembler::Label is just a special case of this. I wonder if you could re-jigger the class hierarchy a bit to make the CodeAssembler::Label a CodeAssemblerVariableLabel which derives from CodeAssemblerParameterizedLabel, or something like that.",
+      "range": {
+        "startLine": 19,
+        "startChar": 25,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "666ce92c80d3c78bd04302c94a270c40424b63da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d066ca_06ffc18b",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-02T08:18:31Z",
+      "side": 1,
+      "message": "I realize that there is a slight functional change here, but would it be possible to land the cleanup of Declarables separately from the rest of the CL? I know that might be a bit of duplicate/redundant work because you will have to retrofit the old declaration visitor a bit, but it would make the overall CL much more self-contained.\n\nI guess this might be hard because of the whole string manipulation thing and your flattening of structs. Still, is there some part that can be factored off?",
+      "range": {
+        "startLine": 95,
+        "startChar": 14,
+        "endLine": 95,
+        "endChar": 19
+      },
+      "revId": "666ce92c80d3c78bd04302c94a270c40424b63da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4f0e42_a644725e",
+        "filename": "src/utils.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-02T08:18:31Z",
+      "side": 1,
+      "message": "stray change?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 0
+      },
+      "revId": "666ce92c80d3c78bd04302c94a270c40424b63da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
