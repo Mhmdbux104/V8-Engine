@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7158ba12_f3128367",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-02T20:48:36Z",
+      "side": 1,
+      "message": "Rather than splitting up this anonymous namespace, can you move the remaining helper methods, below, up here?",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28657997_e416b70b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-02T20:48:36Z",
+      "side": 1,
+      "message": "Please move this comment to the header file now that this is being exposed as public API.",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28dc321b_5ba3a918",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-02T20:48:36Z",
+      "side": 1,
+      "message": "I think this function should operate on std::strings entirely; that is, it should take a `const std::string\u0026\" as input and return a Maybe\u003cstd::string\u003e.\n\nAlso please add a comment referencing the spec, and noting that this is a spec operation.",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7067dc1b_d12bc2ed",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-02T20:48:36Z",
+      "side": 1,
+      "message": "static const char* const kMethod \u003d ...",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbced15f_11f52116",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-02T20:48:36Z",
+      "side": 1,
+      "message": "As noted below, MaybeHandle\u003cString\u003e() is more idiomatic.",
+      "range": {
+        "startLine": 448,
+        "startChar": 37,
+        "endLine": 448,
+        "endChar": 43
+      },
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9347d24c_8888469a",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-02T20:48:36Z",
+      "side": 1,
+      "message": "This is always true given the MAYBE_RETURN above.\n\nReading up on GetStringOption, I think you want\n\nif (maybe_found_language.FromJust()) {\n   // per the contract of GetStringOption, language_str is non-null\n   DCHECK_NOT_NULL(language_str.get());\n   ...  \n}",
+      "range": {
+        "startLine": 450,
+        "startChar": 6,
+        "endLine": 450,
+        "endChar": 35
+      },
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33ea7063_6485aa06",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-02T20:48:36Z",
+      "side": 1,
+      "message": "Same thing here with IsJust -\u003e FromJust and the second part being a DCHECK.",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9928220_a0db2eff",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-02T20:48:36Z",
+      "side": 1,
+      "message": "And here. There are more below, too (not going to point them all out).",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80f6bc85_7dab49d7",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-02T20:48:36Z",
+      "side": 1,
+      "message": "What does this correspond to in the spec? It seems strange to me to do this after running ApplyOptionsToTag.",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600f7711_d64f7a4c",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-02T20:48:36Z",
+      "side": 1,
+      "message": "While you\u0027re doing cleanup in this function, this DCHECK looks useless to me (it\u0027s just checking that the above if-statement executes).",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
