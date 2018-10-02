@@ -274,6 +274,18 @@ void GCTracer::ResetIncrementalMarkingCounters() {
   }
 }
 
+void GCTracer::RecordGCSumCounters(double atomic_pause_duration) {
+  const double overall_duration =
+      atomic_pause_duration + incremental_marking_duration_;
+  heap_->isolate()->counters()->gc_sum()->AddSample(
+      static_cast<int>(overall_duration));
+  // V8 can directly report its numbers to the unified GC counter as V8 events
+  // are never nested in other Blink GC events but are always the top-most GC
+  // event.
+  heap_->isolate()->counters()->unified_gc_sum()->AddSample(
+      static_cast<int>(overall_duration));
+}
+
 void GCTracer::Stop(GarbageCollector collector) {
   start_counter_--;
   if (start_counter_ != 0) {
@@ -326,6 +338,7 @@ void GCTracer::Stop(GarbageCollector collector) {
                                     current_.incremental_marking_duration);
       recorded_incremental_mark_compacts_.Push(
           MakeBytesAndDuration(current_.start_object_size, duration));
+      RecordGCSumCounters(duration);
       ResetIncrementalMarkingCounters();
       combined_mark_compact_speed_cache_ = 0.0;
       FetchBackgroundMarkCompactCounters();
@@ -337,6 +350,7 @@ void GCTracer::Stop(GarbageCollector collector) {
           current_.end_time, duration + current_.incremental_marking_duration);
       recorded_mark_compacts_.Push(
           MakeBytesAndDuration(current_.start_object_size, duration));
+      RecordGCSumCounters(duration);
       ResetIncrementalMarkingCounters();
       combined_mark_compact_speed_cache_ = 0.0;
       FetchBackgroundMarkCompactCounters();
