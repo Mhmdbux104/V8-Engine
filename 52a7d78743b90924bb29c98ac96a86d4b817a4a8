@@ -22,6 +22,30 @@
       "revId": "52a7d78743b90924bb29c98ac96a86d4b817a4a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5c22c93_6cf1effb",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-02T22:03:25Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "4003224b_f0bea9ed",
+      "range": {
+        "startLine": 202,
+        "startChar": 22,
+        "endLine": 202,
+        "endChar": 33
+      },
+      "revId": "52a7d78743b90924bb29c98ac96a86d4b817a4a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "92c0df88_c16c498f",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-02T22:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7158ba12_f3128367",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28657997_e416b70b",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 22
@@ -33,6 +51,24 @@
       "revId": "ded2a366115865203bd82cfa002481f1b880d321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a060ec0_4c01b0e7",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-02T22:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28657997_e416b70b",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2d9b0928_07be055b",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-02T22:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28dc321b_5ba3a918",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7067dc1b_d12bc2ed",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 22
@@ -67,6 +121,24 @@
       "revId": "ded2a366115865203bd82cfa002481f1b880d321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43698080_eefffff9",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-02T22:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7067dc1b_d12bc2ed",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "ea8e3383_414f0133",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-02T22:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbced15f_11f52116",
+      "range": {
+        "startLine": 448,
+        "startChar": 37,
+        "endLine": 448,
+        "endChar": 43
+      },
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9347d24c_8888469a",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 22
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "1d005594_0224be62",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-02T22:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9347d24c_8888469a",
+      "range": {
+        "startLine": 450,
+        "startChar": 6,
+        "endLine": 450,
+        "endChar": 35
+      },
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33ea7063_6485aa06",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 22
@@ -130,6 +250,24 @@
       "revId": "ded2a366115865203bd82cfa002481f1b880d321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72e641ba_fe2341a7",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-02T22:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33ea7063_6485aa06",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -150,6 +288,24 @@
     },
     {
       "key": {
+        "uuid": "4a02ffa0_866e79ee",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-02T22:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9928220_a0db2eff",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80f6bc85_7dab49d7",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 22
@@ -161,6 +317,24 @@
       "writtenOn": "2018-10-02T20:48:36Z",
       "side": 1,
       "message": "What does this correspond to in the spec? It seems strange to me to do this after running ApplyOptionsToTag.",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1474c1a_a379fa67",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-02T22:03:25Z",
+      "side": 1,
+      "message": "yea, this seems unneeded after my changes.",
+      "parentUuid": "80f6bc85_7dab49d7",
       "revId": "ded2a366115865203bd82cfa002481f1b880d321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -181,6 +355,24 @@
       "revId": "ded2a366115865203bd82cfa002481f1b880d321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9bbfec8_fda1e648",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-02T22:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "600f7711_d64f7a4c",
+      "revId": "ded2a366115865203bd82cfa002481f1b880d321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
