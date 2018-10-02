@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cfbc149_f469ecbb",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-02T12:41:05Z",
+      "side": 1,
+      "message": "1) We need to use VisitJSObjectSubclass similar to VisitEmbedderTracingSubclass\n2) Please move this method above to other JSObject subclasses.",
+      "range": {
+        "startLine": 332,
+        "startChar": 3,
+        "endLine": 333,
+        "endChar": 72
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
