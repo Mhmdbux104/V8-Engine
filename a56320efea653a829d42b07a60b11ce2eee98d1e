@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e7daec9a_5111416f",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-10-02T18:38:36Z",
+      "side": 1,
+      "message": "I think this assumption makes sense. You would mostly use them for caches which would imply long living objects.",
+      "range": {
+        "startLine": 60,
+        "startChar": 54,
+        "endLine": 60,
+        "endChar": 59
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0cfbc149_f469ecbb",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 25
@@ -18,6 +41,52 @@
         "startChar": 3,
         "endLine": 333,
         "endChar": 72
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f1395e3_3df7c367",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-10-02T18:38:36Z",
+      "side": 1,
+      "message": "Since you are here already, let\u0027s add a clearing Tracing scope.",
+      "range": {
+        "startLine": 1863,
+        "startChar": 2,
+        "endLine": 1863,
+        "endChar": 21
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b56d5dc_e4bafd2e",
+        "filename": "test/mjsunit/harmony/weakrefs/weak-cell-basics.js",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-10-02T18:38:36Z",
+      "side": 1,
+      "message": "Cool.",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 27
       },
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
