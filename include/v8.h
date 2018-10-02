@@ -7366,6 +7366,7 @@ class V8_EXPORT Isolate {
     kWasmThreadOpcodes = 51,
     kAtomicsNotify = 52,
     kAtomicsWake = 53,
+    kOptimizedFunctionWithOneShotBytecode = 54,
 
     // If you add new values here, you'll also need to update Chromium's:
     // web_feature.mojom, UseCounterCallback.cpp, and enums.xml. V8 changes to
