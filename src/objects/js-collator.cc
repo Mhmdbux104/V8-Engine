@@ -518,6 +518,7 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
                                             std::move(icu_collator));
   collator->set_icu_collator(*managed_collator);
 
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kCollator);
   // 29. Return collator.
   return collator;
 }

@@ -784,6 +784,7 @@ BUILTIN(RelativeTimeFormatPrototypeResolvedOptions) {
 BUILTIN(StringPrototypeToLocaleLowerCase) {
   HandleScope scope(isolate);
   TO_THIS_STRING(string, "String.prototype.toLocaleLowerCase");
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kStringToLocaleLowerCase);
   RETURN_RESULT_OR_FAILURE(
       isolate, Intl::StringLocaleConvertCase(isolate, string, false,
                                              args.atOrUndefined(isolate, 1)));
@@ -792,6 +793,7 @@ BUILTIN(StringPrototypeToLocaleLowerCase) {
 BUILTIN(StringPrototypeToLocaleUpperCase) {
   HandleScope scope(isolate);
   TO_THIS_STRING(string, "String.prototype.toLocaleUpperCase");
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kStringToLocaleUpperCase);
   RETURN_RESULT_OR_FAILURE(
       isolate, Intl::StringLocaleConvertCase(isolate, string, true,
                                              args.atOrUndefined(isolate, 1)));
