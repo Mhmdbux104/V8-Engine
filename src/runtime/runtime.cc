@@ -54,9 +54,6 @@ static const Runtime::Function kIntrinsicFunctions[] = {
 
 namespace {
 
-V8_DECLARE_ONCE(initialize_function_name_map_once);
-static const base::CustomMatcherHashMap* kRuntimeFunctionNameMap;
-
 struct IntrinsicFunctionIdentifier {
   IntrinsicFunctionIdentifier(const unsigned char* data, const int length)
       : data_(data), length_(length) {}
@@ -81,9 +78,19 @@ struct IntrinsicFunctionIdentifier {
   const int length_;
 };
 
+struct FuncIdMatcher {
+  static bool comp(void* key1, void* key2) {
+    return IntrinsicFunctionIdentifier::Match(key1, key2);
+  }
+};
+
+V8_DECLARE_ONCE(initialize_function_name_map_once);
+static const base::CustomMatcherHashMap2<FuncIdMatcher>* kRuntimeFunctionNameMap;
+
+
 void InitializeIntrinsicFunctionNames() {
-  base::CustomMatcherHashMap* function_name_map =
-      new base::CustomMatcherHashMap(IntrinsicFunctionIdentifier::Match);
+  base::CustomMatcherHashMap2<FuncIdMatcher>* function_name_map =
+      new base::CustomMatcherHashMap2<FuncIdMatcher>();//IntrinsicFunctionIdentifier::Match);
   for (size_t i = 0; i < arraysize(kIntrinsicFunctions); ++i) {
     const Runtime::Function* function = &kIntrinsicFunctions[i];
     IntrinsicFunctionIdentifier* identifier = new IntrinsicFunctionIdentifier(

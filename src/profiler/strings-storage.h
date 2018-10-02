@@ -45,7 +45,13 @@ class V8_EXPORT_PRIVATE StringsStorage {
   PRINTF_FORMAT(2, 0)
   const char* GetVFormatted(const char* format, va_list args);
 
-  base::CustomMatcherHashMap names_;
+  struct StringMatcher {
+    static bool comp(void* key1, void* key2) {
+      return StringsStorage::StringsMatch(key1, key2);
+    }
+  };
+
+  base::CustomMatcherHashMap2<StringMatcher> names_;
 
   DISALLOW_COPY_AND_ASSIGN(StringsStorage);
 };

@@ -795,7 +795,17 @@ class NameComparator {
  private:
   Isolate* isolate_;
 };
+class Last {
+ public:
+  static bool comp(uint32_t hash1, uint32_t hash2, const Handle<Name>& key1,
+                  const Handle<Name>& key2) {
+    return Name::Equals(isolate, key1, key2);
+  }
 
+  static Isolate *isolate;
+};
+
+Isolate* Last::isolate = nullptr;
 }  // namespace
 
 // ES6 9.5.12
@@ -889,10 +899,12 @@ Maybe<bool> KeyAccumulator::CollectOwnJSProxyKeys(Handle<JSReceiver> receiver,
   ZoneAllocationPolicy alloc(&set_zone);
   const int kPresent = 1;
   const int kGone = 0;
-  base::TemplateHashMapImpl<Handle<Name>, int, NameComparator,
+  Last::isolate = isolate_;
+  base::TemplateHashMapImpl<Handle<Name>, int, Last, //NameComparator,
                             ZoneAllocationPolicy>
       unchecked_result_keys(ZoneHashMap::kDefaultHashMapCapacity,
-                            NameComparator(isolate_), alloc);
+                            //NameComparator(isolate_),
+                            alloc);
   int unchecked_result_keys_size = 0;
   for (int i = 0; i < trap_result->length(); ++i) {
     Handle<Name> key(Name::cast(trap_result->get(i)), isolate_);

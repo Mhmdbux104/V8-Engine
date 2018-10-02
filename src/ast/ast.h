@@ -1441,16 +1441,26 @@ class ObjectLiteral final : public AggregateLiteral {
 };
 
 
+struct Bar {
+  static bool comp(void* key1, void* key2) {
+    return Literal::Match(key1, key2);
+  }
+};
+
 // A map from property names to getter/setter pairs allocated in the zone.
 class AccessorTable
     : public base::TemplateHashMap<Literal, ObjectLiteral::Accessors,
-                                   bool (*)(void*, void*),
+                                   //bool (*)(void*, void*),
+                                   Bar,
                                    ZoneAllocationPolicy> {
  public:
   explicit AccessorTable(Zone* zone)
       : base::TemplateHashMap<Literal, ObjectLiteral::Accessors,
-                              bool (*)(void*, void*), ZoneAllocationPolicy>(
-            Literal::Match, ZoneAllocationPolicy(zone)),
+                              //bool (*)(void*, void*),
+                              Bar,
+                              ZoneAllocationPolicy>(
+            //Literal::Match,
+            ZoneAllocationPolicy(zone)),
         zone_(zone) {}
 
   Iterator lookup(Literal* literal) {

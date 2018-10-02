@@ -128,7 +128,7 @@ STATIC_CONST_MEMBER_DEFINITION const size_t
     ConstantArrayBuilder::k32BitCapacity;
 
 ConstantArrayBuilder::ConstantArrayBuilder(Zone* zone)
-    : constants_map_(16, base::KeyEqualityMatcher<intptr_t>(),
+    : constants_map_(16, //base::KeyEqualityMatcher<intptr_t>(),
                      ZoneAllocationPolicy(zone)),
       smi_map_(zone),
       smi_pairs_(zone),

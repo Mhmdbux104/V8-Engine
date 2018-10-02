@@ -17,8 +17,8 @@ class ObjectData;
 
 class AddressMatcher : public base::KeyEqualityMatcher<Address> {
  public:
-  bool operator()(uint32_t hash1, uint32_t hash2, const Address& key1,
-                  const Address& key2) const {
+  static bool comp(uint32_t hash1, uint32_t hash2, const Address& key1,
+                  const Address& key2) {
     return key1 == key2;
   }
 };

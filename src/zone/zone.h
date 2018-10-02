@@ -332,6 +332,10 @@ typedef base::PointerTemplateHashMapImpl<ZoneAllocationPolicy> ZoneHashMap;
 typedef base::CustomMatcherTemplateHashMapImpl<ZoneAllocationPolicy>
     CustomMatcherZoneHashMap;
 
+template <typename ComparFuncTrait>
+using CustomMatcherZoneHashMap2 =
+    base::CustomMatcherTemplateHashMapImpl2<ZoneAllocationPolicy, ComparFuncTrait>;
+
 }  // namespace internal
 }  // namespace v8
 

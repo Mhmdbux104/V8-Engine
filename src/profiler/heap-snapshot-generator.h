@@ -562,7 +562,7 @@ class HeapSnapshotJSONSerializer {
  public:
   explicit HeapSnapshotJSONSerializer(HeapSnapshot* snapshot)
       : snapshot_(snapshot),
-        strings_(StringsMatch),
+        strings_(),
         next_node_id_(1),
         next_string_id_(1),
         writer_(nullptr) {}
@@ -598,7 +598,12 @@ class HeapSnapshotJSONSerializer {
   static const int kNodeFieldsCount;
 
   HeapSnapshot* snapshot_;
-  base::CustomMatcherHashMap strings_;
+  struct StringEq {
+    V8_INLINE static bool comp(void* key1, void* key2) {
+      return HeapSnapshotJSONSerializer::StringsMatch(key1, key2);
+    }
+  };
+  base::CustomMatcherHashMap2<StringEq> strings_;
   int next_node_id_;
   int next_string_id_;
   OutputStreamWriter* writer_;

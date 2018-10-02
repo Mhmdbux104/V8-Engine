@@ -37,7 +37,7 @@ class TemplateHashMapImpl {
   // initial_capacity is the size of the initial hash map;
   // it must be a power of 2 (and thus must not be 0).
   TemplateHashMapImpl(uint32_t capacity = kDefaultHashMapCapacity,
-                      MatchFun match = MatchFun(),
+                      // MatchFun match = MatchFun(),
                       AllocationPolicy allocator = AllocationPolicy());
 
   // Clones the given hashmap and creates a copy with the same entries.
@@ -116,7 +116,7 @@ class TemplateHashMapImpl {
   uint32_t occupancy_;
   // TODO(leszeks): This takes up space even if it has no state, maybe replace
   // with something that does the empty base optimisation e.g. std::tuple
-  MatchFun match_;
+  using match_ty = MatchFun;// match_;
 
   Entry* map_end() const { return map_ + capacity_; }
   Entry* Probe(const Key& key, uint32_t hash) const;
@@ -130,9 +130,9 @@ class TemplateHashMapImpl {
 template <typename Key, typename Value, typename MatchFun,
           class AllocationPolicy>
 TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::
-    TemplateHashMapImpl(uint32_t initial_capacity, MatchFun match,
+    TemplateHashMapImpl(uint32_t initial_capacity, //MatchFun match,
                         AllocationPolicy allocator)
-    : match_(match) {
+     { // : match_(match) {
   Initialize(initial_capacity, allocator);
 }
 
@@ -143,8 +143,9 @@ TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::
                                                   AllocationPolicy>* original,
                         AllocationPolicy allocator)
     : capacity_(original->capacity_),
-      occupancy_(original->occupancy_),
-      match_(original->match_) {
+      occupancy_(original->occupancy_)//,
+      //match_(original->match_) 
+{
   map_ = reinterpret_cast<Entry*>(allocator.New(capacity_ * sizeof(Entry)));
   memcpy(map_, original->map_, capacity_ * sizeof(Entry));
 }
@@ -302,7 +303,8 @@ TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Probe(
   DCHECK(i < capacity_);
 
   DCHECK(occupancy_ < capacity_);  // Guarantees loop termination.
-  while (map_[i].exists() && !match_(hash, map_[i].hash, key, map_[i].key)) {
+  while (map_[i].exists() &&
+         !match_ty::comp(hash, map_[i].hash, key, map_[i].key)) {
     i = (i + 1) & (capacity_ - 1);
   }
 
@@ -371,11 +373,11 @@ void TemplateHashMapImpl<Key, Value, MatchFun, AllocationPolicy>::Resize(
 // expensive) key comparison.
 template <typename Key, typename MatchFun>
 struct HashEqualityThenKeyMatcher {
-  explicit HashEqualityThenKeyMatcher(MatchFun match) : match_(match) {}
+  //explicit HashEqualityThenKeyMatcher(MatchFun match) : match_(match) {}
 
-  bool operator()(uint32_t hash1, uint32_t hash2, const Key& key1,
-                  const Key& key2) const {
-    return hash1 == hash2 && match_(key1, key2);
+  static bool comp(uint32_t hash1, uint32_t hash2, const Key& key1,
+                  const Key& key2) {
+    return hash1 == hash2 && MatchFun::comp(key1, key2);
   }
 
  private:
@@ -398,9 +400,10 @@ class CustomMatcherTemplateHashMapImpl
   typedef bool (*MatchFun)(void*, void*);
 
   CustomMatcherTemplateHashMapImpl(
-      MatchFun match, uint32_t capacity = Base::kDefaultHashMapCapacity,
+      //MatchFun match, 
+      uint32_t capacity = Base::kDefaultHashMapCapacity,
       AllocationPolicy allocator = AllocationPolicy())
-      : Base(capacity, HashEqualityThenKeyMatcher<void*, MatchFun>(match),
+      : Base(capacity,// HashEqualityThenKeyMatcher<void*, MatchFun>(match),
              allocator) {}
 
   CustomMatcherTemplateHashMapImpl(
@@ -412,14 +415,49 @@ class CustomMatcherTemplateHashMapImpl
   DISALLOW_COPY_AND_ASSIGN(CustomMatcherTemplateHashMapImpl);
 };
 
+// Hashmap<void*, void*> which takes a custom key comparison function pointer.
+template <typename AllocationPolicy, typename ComparFuncTrait>
+class CustomMatcherTemplateHashMapImpl2
+    : public TemplateHashMapImpl<
+          void*, void*,
+          HashEqualityThenKeyMatcher<void*, ComparFuncTrait>,
+          AllocationPolicy> {
+  typedef TemplateHashMapImpl<
+      void*, void*, HashEqualityThenKeyMatcher<void*, ComparFuncTrait>,
+      AllocationPolicy>
+      Base;
+
+ public:
+  //typedef bool (*MatchFun)(void*, void*);
+
+  CustomMatcherTemplateHashMapImpl2(
+      //MatchFun match, 
+      uint32_t capacity = Base::kDefaultHashMapCapacity,
+      AllocationPolicy allocator = AllocationPolicy())
+      : Base(capacity,// HashEqualityThenKeyMatcher<void*, MatchFun>(match),
+             allocator) {}
+
+  CustomMatcherTemplateHashMapImpl2(
+      const CustomMatcherTemplateHashMapImpl2<AllocationPolicy,
+                                              ComparFuncTrait>* original,
+      AllocationPolicy allocator = AllocationPolicy())
+      : Base(original, allocator) {}
+
+ private:
+  DISALLOW_COPY_AND_ASSIGN(CustomMatcherTemplateHashMapImpl2);
+};
+template <typename ComparFuncTrait>
+using CustomMatcherHashMap2 =
+    CustomMatcherTemplateHashMapImpl2<DefaultAllocationPolicy, ComparFuncTrait>;
+
 typedef CustomMatcherTemplateHashMapImpl<DefaultAllocationPolicy>
     CustomMatcherHashMap;
 
 // Match function which compares keys directly by equality.
 template <typename Key>
 struct KeyEqualityMatcher {
-  bool operator()(uint32_t hash1, uint32_t hash2, const Key& key1,
-                  const Key& key2) const {
+  static bool comp(uint32_t hash1, uint32_t hash2, const Key& key1,
+                  const Key& key2) {
     return key1 == key2;
   }
 };
@@ -436,7 +474,8 @@ class PointerTemplateHashMapImpl
  public:
   PointerTemplateHashMapImpl(uint32_t capacity = Base::kDefaultHashMapCapacity,
                              AllocationPolicy allocator = AllocationPolicy())
-      : Base(capacity, KeyEqualityMatcher<void*>(), allocator) {}
+      : Base(capacity, //KeyEqualityMatcher<void*>(), 
+             allocator) {}
 };
 
 typedef PointerTemplateHashMapImpl<DefaultAllocationPolicy> HashMap;
@@ -480,10 +519,11 @@ class TemplateHashMap
     friend class TemplateHashMap;
   };
 
-  TemplateHashMap(MatchFun match,
+  TemplateHashMap(//MatchFun match,
                   AllocationPolicy allocator = AllocationPolicy())
       : Base(Base::kDefaultHashMapCapacity,
-             HashEqualityThenKeyMatcher<void*, MatchFun>(match), allocator) {}
+             //HashEqualityThenKeyMatcher<void*, MatchFun>(match),
+             allocator) {}
 
   Iterator begin() const { return Iterator(this, this->Start()); }
   Iterator end() const { return Iterator(this, nullptr); }

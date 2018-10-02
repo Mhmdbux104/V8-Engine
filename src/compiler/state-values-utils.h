@@ -76,7 +76,12 @@ class V8_EXPORT_PRIVATE StateValuesCache {
   Zone* zone() { return graph()->zone(); }
 
   JSGraph* js_graph_;
-  CustomMatcherZoneHashMap hash_map_;
+  struct KeyEqualsMatcher {
+    static bool comp(void* key1, void* key2) {
+      return StateValuesCache::AreKeysEqual(key1, key2);
+    }
+  };
+  CustomMatcherZoneHashMap2<KeyEqualsMatcher> hash_map_;
   ZoneVector<WorkingBuffer> working_space_;  // One working space per level.
   Node* empty_state_values_;
 };

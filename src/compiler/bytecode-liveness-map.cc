@@ -14,7 +14,7 @@ BytecodeLiveness::BytecodeLiveness(int register_count, Zone* zone)
 
 BytecodeLivenessMap::BytecodeLivenessMap(int bytecode_size, Zone* zone)
     : liveness_map_(base::bits::RoundUpToPowerOfTwo32(bytecode_size / 4 + 1),
-                    base::KeyEqualityMatcher<int>(),
+                    //base::KeyEqualityMatcher<int>(),
                     ZoneAllocationPolicy(zone)) {}
 
 uint32_t OffsetHash(int offset) { return offset; }

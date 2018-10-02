@@ -45,6 +45,8 @@
 namespace v8 {
 namespace internal {
 
+  struct Foo;
+
 class AstRawString final : public ZoneObject {
  public:
   bool IsEmpty() const { return literal_bytes_.length() == 0; }
@@ -123,7 +125,15 @@ class AstRawString final : public ZoneObject {
   // been set); some only before.
   bool has_string_ = false;
 #endif
+
+  friend Foo;
 };
+
+  struct Foo {
+    static bool comp(void* key1, void* key2) {
+      return AstRawString::Compare(key1, key2);
+    }
+  };
 
 class AstConsString final : public ZoneObject {
  public:
@@ -247,15 +257,15 @@ class AstStringConstants final {
   const AstRawString* name##_string() const { return name##_string_; }
   AST_STRING_CONSTANTS(F)
 #undef F
-
+  using NewMap = base::CustomMatcherHashMap2<Foo>;
   uint64_t hash_seed() const { return hash_seed_; }
-  const base::CustomMatcherHashMap* string_table() const {
+  const NewMap* string_table() const {
     return &string_table_;
   }
 
  private:
   Zone zone_;
-  base::CustomMatcherHashMap string_table_;
+  base::CustomMatcherHashMap2<Foo> string_table_;
   uint64_t hash_seed_;
 
 #define F(name, str) AstRawString* name##_string_;
@@ -342,7 +352,7 @@ class AstValueFactory {
                           Vector<const byte> literal_bytes);
 
   // All strings are copied here, one after another (no zeroes inbetween).
-  base::CustomMatcherHashMap string_table_;
+  base::CustomMatcherHashMap2<Foo> string_table_;
 
   // We need to keep track of strings_ in order since cons strings require their
   // members to be internalized first.

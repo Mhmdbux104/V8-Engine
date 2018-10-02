@@ -12,7 +12,8 @@ namespace compiler {
 
 StateValuesCache::StateValuesCache(JSGraph* js_graph)
     : js_graph_(js_graph),
-      hash_map_(AreKeysEqual, ZoneHashMap::kDefaultHashMapCapacity,
+      hash_map_(//AreKeysEqual,
+                ZoneHashMap::kDefaultHashMapCapacity,
                 ZoneAllocationPolicy(zone())),
       working_space_(zone()),
       empty_state_values_(nullptr) {}
