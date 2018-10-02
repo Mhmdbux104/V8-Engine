@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6589ff09_909767ba",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T16:08:42Z",
+      "side": 1,
+      "message": "Right, so shouldn\u0027t this be deleted?",
+      "parentUuid": "5fe5d61f_f0559ec9",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 11
+      },
+      "revId": "d4af42df23e23416b9d8f29b1c83a4d21ee62b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76ce052a_bc0409c4",
         "filename": "src/objects.cc",
         "patchSetId": 2
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "I can do this followup. It should not break DevTools or other protocol clients since we use per function source code only for popover on pause, for everything else we get source from script and mentioned tests should do the same.",
       "parentUuid": "527d3b82_3f617cef",
+      "range": {
+        "startLine": 13349,
+        "startChar": 26,
+        "endLine": 13349,
+        "endChar": 46
+      },
+      "revId": "d4af42df23e23416b9d8f29b1c83a4d21ee62b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbbb5dbc_9e0bc1b8",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13349,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T16:08:42Z",
+      "side": 1,
+      "message": "Thanks! Mathias can you file a bug and assign it to Aleksey?",
+      "parentUuid": "5daacaac_60244ee3",
       "range": {
         "startLine": 13349,
         "startChar": 26,
