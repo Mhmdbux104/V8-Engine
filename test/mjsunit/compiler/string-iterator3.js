@@ -1,0 +1,22 @@
+// Copyright 2018 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --allow-natives-syntax
+
+var str = 'ott';
+
+function spread() {
+  return [...str];
+}
+
+assertEquals(['o', 't', 't'], spread());
+assertEquals(['o', 't', 't'], spread());
+%OptimizeFunctionOnNextCall(spread);
+assertEquals(['o', 't', 't'], spread());
+
+var iterator = str[Symbol.iterator]();
+iterator.next = () => ({ value : undefined, done : true });
+
+// No need to deopt!
+assertEquals(['o', 't', 't'], spread());
