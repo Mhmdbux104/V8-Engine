@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b867ea61_6d1d2313",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-02T08:32:35Z",
+      "side": 1,
+      "message": "nit: Mention to use 0 to turn it off.",
+      "range": {
+        "startLine": 316,
+        "startChar": 45,
+        "endLine": 316,
+        "endChar": 47
+      },
+      "revId": "db73dc6aeaa9d753bc4777502e88f0e953c1ec97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddc417a3_0e720112",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-02T08:32:35Z",
+      "side": 1,
+      "message": "I remember we talked about it but forgot the conclusion. Looking at the code now, it seems easy to just add this behavior to the results tracker above. Any argument against this? Too many mixed concerns in one class?",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 19
+      },
+      "revId": "db73dc6aeaa9d753bc4777502e88f0e953c1ec97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
