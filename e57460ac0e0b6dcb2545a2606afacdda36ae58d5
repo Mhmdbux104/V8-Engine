@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecae5432_83b0a0e7",
+        "filename": "src/builtins/builtins-date.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T23:04:41Z",
+      "side": 1,
+      "message": "Sometimes you count usages that throw and sometimes you don\u0027t. For example in this case, we don\u0027t count the usage if the above CHECK_RECEIVER throws, but we do count usage if the below call to JSDateTimeFormat::ToLocaleDateTime throws.\n\nIt\u0027d be good to be consistent. I\u0027d just count all uses to keep it simple.\n\nI\u0027d move this all the way to the top of the function. Same for all the ones below.",
+      "revId": "e57460ac0e0b6dcb2545a2606afacdda36ae58d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
