@@ -22,6 +22,30 @@
       "revId": "408896a8b41751fea92e482c5eb4b858e7ffe68d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2fc21ce_36b28292",
+        "filename": "src/heap/array-buffer-collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-02T14:02:08Z",
+      "side": 0,
+      "message": "Ha, true! Good catch. Added back.",
+      "parentUuid": "1e706fc8_5ef55ad2",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 65
+      },
+      "revId": "408896a8b41751fea92e482c5eb4b858e7ffe68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
