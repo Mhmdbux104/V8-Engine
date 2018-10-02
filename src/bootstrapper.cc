@@ -43,6 +43,7 @@
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-relative-time-format.h"
 #endif  // V8_INTL_SUPPORT
+#include "src/objects/js-weak-refs.h"
 #include "src/objects/templates.h"
 #include "src/snapshot/natives.h"
 #include "src/snapshot/snapshot.h"
@@ -4590,6 +4591,68 @@ void Genesis::InitializeGlobal_harmony_await_optimization() {
                     async_from_sync_iterator_prototype);
   native_context()->set_async_from_sync_iterator_map(
       *async_from_sync_iterator_map);
+}
+
+void Genesis::InitializeGlobal_harmony_weak_refs() {
+  if (!FLAG_harmony_weak_refs) return;
+
+  Factory* factory = isolate()->factory();
+  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
+
+  {
+    // Create %WeakFactoryPrototype%
+    Handle<String> weak_factory_name = factory->WeakFactory_string();
+    Handle<JSObject> weak_factory_prototype =
+        factory->NewJSObject(isolate()->object_function(), TENURED);
+    JSObject::AddProperty(
+        isolate(), weak_factory_prototype, factory->to_string_tag_symbol(),
+        weak_factory_name,
+        static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
+
+    // Create %WeakFactory%
+    Handle<JSFunction> weak_factory_fun =
+        CreateFunction(isolate(), weak_factory_name, JS_WEAK_FACTORY_TYPE,
+                       JSWeakFactory::kSize, 0, weak_factory_prototype,
+                       Builtins::kWeakFactoryConstructor);
+
+    weak_factory_fun->shared()->DontAdaptArguments();
+    weak_factory_fun->shared()->set_length(1);
+
+    // Install the "constructor" property on the prototype.
+    JSObject::AddProperty(isolate(), weak_factory_prototype,
+                          factory->constructor_string(), weak_factory_fun,
+                          DONT_ENUM);
+
+    JSObject::AddProperty(isolate(), global, weak_factory_name,
+                          weak_factory_fun, DONT_ENUM);
+
+    Handle<String> make_cell_name = factory->makeCell_string();
+    SimpleInstallFunction(isolate(), weak_factory_prototype, make_cell_name,
+                          Builtins::kWeakFactoryMakeCell, 2, false);
+  }
+  {
+    // Create %WeakCellPrototype%
+    Handle<JSObject> weak_cell_prototype =
+        factory->NewJSObject(isolate()->object_function(), TENURED);
+    // TODO(marja): install functions here.
+
+    JSObject::AddProperty(
+        isolate(), weak_cell_prototype, factory->to_string_tag_symbol(),
+        factory->WeakCell_string(),
+        static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
+
+    Handle<Map> weak_cell_map =
+        factory->NewMap(JS_WEAK_CELL_TYPE, JSWeakCell::kSize);
+    Map::SetPrototype(isolate(), weak_cell_map, weak_cell_prototype);
+    native_context()->set_js_weak_cell_map(*weak_cell_map);
+  }
+
+  {
+    Handle<JSFunction> next_function = SimpleCreateFunction(
+        isolate(), isolate()->factory()->next_string(),
+        Builtins::kWeakFactoryCleanupIteratorNext, 0, false);
+    native_context()->set_js_weak_factory_cleanup_iterator_next(*next_function);
+  }
 }
 
 #ifdef V8_INTL_SUPPORT
