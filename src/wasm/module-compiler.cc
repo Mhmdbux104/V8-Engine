@@ -24,6 +24,7 @@
 #include "src/wasm/wasm-memory.h"
 #include "src/wasm/wasm-objects-inl.h"
 #include "src/wasm/wasm-result.h"
+#include "src/wasm/wasm-serialization.h"
 
 #define TRACE(...)                                      \
   do {                                                  \
@@ -2484,6 +2485,27 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
           v8::Isolate::UseCounterFeature::kWasmSharedMemory);
     }
 
+    if (job_->stream_) {
+      // Check if cached module bytes are available.
+      uint8_t* buffer = nullptr;
+      size_t size = 0;
+      job_->stream_->OnFetchCachedModule(&buffer, &size);
+      if (buffer && size) {
+        MaybeHandle<WasmModuleObject> cached_result = DeserializeNativeModule(
+            job_->isolate_, {buffer, size},
+            {job_->wire_bytes_.start(), job_->wire_bytes_.length()});
+        // TODO(bbudge) It would be nice to give a signal to the embedder if the
+        // cached bytes can't be used so it can clear its cache. As it is, we
+        // will callback the embedder after we complete the compile below, at
+        // which time it can refresh its cache. However, it's possible the
+        // compile won't complete, e.g. the user navigates away from the page.
+        if (!cached_result.is_null()) {
+          job_->module_object_ = cached_result.ToHandleChecked();
+          return;
+        }
+      }
+    }
+
     // Create heap objects for script and module bytes to be stored in the
     // module object. Asm.js is not compiled asynchronously.
     const WasmModule* module = module_.get();
@@ -2550,6 +2572,12 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
                     job->outstanding_finishers_.load() > 0) {
                   job->tiering_completed_ = true;
                   return;
+                }
+                if (job->stream_) {
+                  // Pass the native module on to the streaming decoder to
+                  // support embedder caching via the WasmStreaming API.
+                  job->stream_->OnModuleCompiled(
+                      job->module_object_->managed_native_module()->get());
                 }
                 job->isolate_->wasm_engine()->RemoveCompileJob(job);
                 return;
