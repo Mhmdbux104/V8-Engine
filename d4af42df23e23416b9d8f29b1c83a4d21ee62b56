@@ -141,6 +141,30 @@
       "revId": "d4af42df23e23416b9d8f29b1c83a4d21ee62b56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5daacaac_60244ee3",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13349,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-02T15:59:46Z",
+      "side": 1,
+      "message": "I can do this followup. It should not break DevTools or other protocol clients since we use per function source code only for popover on pause, for everything else we get source from script and mentioned tests should do the same.",
+      "parentUuid": "527d3b82_3f617cef",
+      "range": {
+        "startLine": 13349,
+        "startChar": 26,
+        "endLine": 13349,
+        "endChar": 46
+      },
+      "revId": "d4af42df23e23416b9d8f29b1c83a4d21ee62b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
