@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4a3e038f_fc3e6676",
+        "filename": "src/torque-assembler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-02T09:14:12Z",
+      "side": 1,
+      "message": "Yes, ParameterizedLabel as used so far doesn\u0027t need the ability to introduce variable phis. Since it inherits from CodeAssemblerLabel, it kind of got this ability accidentially. Making CodeAssembler(Variable)Label inherit from ParameterizedLabel\u003c\u003e would make sense, adding the automatic variable merging. I don\u0027t think we ever want both parameters and automatic variable phis.\nThe reason that I didn\u0027t do this was that back when I tried to land the ParameterizedLabel\u0027s separately, I got the feedback that I should avoid to add additional complexity to CSA. So I tried to contain it in Torque-world without touching code-assembler.h more than necessary.\nAnother alternative would be to split CodeAssemblerLabel into two classes: one with and one without the ability to merge variables. Then ParameterizedLabel could use the basic CodeAssemblerLabel without variables.",
+      "parentUuid": "579f38d4_2ab426b1",
+      "range": {
+        "startLine": 19,
+        "startChar": 25,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "666ce92c80d3c78bd04302c94a270c40424b63da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7d066ca_06ffc18b",
         "filename": "src/torque/declarable.h",
         "patchSetId": 15
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-02T08:18:31Z",
       "side": 1,
       "message": "I realize that there is a slight functional change here, but would it be possible to land the cleanup of Declarables separately from the rest of the CL? I know that might be a bit of duplicate/redundant work because you will have to retrofit the old declaration visitor a bit, but it would make the overall CL much more self-contained.\n\nI guess this might be hard because of the whole string manipulation thing and your flattening of structs. Still, is there some part that can be factored off?",
+      "range": {
+        "startLine": 95,
+        "startChar": 14,
+        "endLine": 95,
+        "endChar": 19
+      },
+      "revId": "666ce92c80d3c78bd04302c94a270c40424b63da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "439f05ff_a0a57d01",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-02T09:14:12Z",
+      "side": 1,
+      "message": "This cleanup depends on core changes with the IR CL:\n- We no longer need to to use different strings to refer to a variable as l- or as r-value, since they got replaced with stack slots.\n- Variables, local constants and parameters are all stack slots, so they can be accessed uniformly, while we had to add a \".value()\" for variables.\n- Structs are flattened to StackRange\u0027es.\n\nSo I don\u0027t think it makes sense to back-port this separately without the IR.",
+      "parentUuid": "c7d066ca_06ffc18b",
       "range": {
         "startLine": 95,
         "startChar": 14,
@@ -68,6 +116,30 @@
       "revId": "666ce92c80d3c78bd04302c94a270c40424b63da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "090420c0_488c15a6",
+        "filename": "src/utils.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-02T09:14:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c4f0e42_a644725e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 0
+      },
+      "revId": "666ce92c80d3c78bd04302c94a270c40424b63da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
