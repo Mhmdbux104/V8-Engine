@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79a3b153_b93b48d5",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-02T13:33:11Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer to keep with just one constructor function for JS-linkage and expliciyly pass the kCanUseRoots flag at the remaining call-sites that need it. Otherwise the semantics of \"plain\" JS-call are somewhat unclear I think. WDYT?",
+      "range": {
+        "startLine": 380,
+        "startChar": 25,
+        "endLine": 380,
+        "endChar": 49
+      },
+      "revId": "c1e10c504224bca2e3deacb5965ec3ed4865a85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
