@@ -49,6 +49,75 @@
     },
     {
       "key": {
+        "uuid": "ecb0cf83_8a53f694",
+        "filename": "src/torque/cfg.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-02T12:14:47Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 8
+      },
+      "revId": "666ce92c80d3c78bd04302c94a270c40424b63da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea46e2b4_bb33a0be",
+        "filename": "src/torque/cfg.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-02T12:14:47Z",
+      "side": 1,
+      "message": "Describe in a comment what the return value is.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 12
+      },
+      "revId": "666ce92c80d3c78bd04302c94a270c40424b63da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227077b3_392852a0",
+        "filename": "src/torque/cfg.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-02T12:14:47Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 10
+      },
+      "revId": "666ce92c80d3c78bd04302c94a270c40424b63da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7d066ca_06ffc18b",
         "filename": "src/torque/declarable.h",
         "patchSetId": 15
