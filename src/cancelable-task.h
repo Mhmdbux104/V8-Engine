@@ -134,7 +134,6 @@ class V8_EXPORT_PRIVATE Cancelable {
   DISALLOW_COPY_AND_ASSIGN(Cancelable);
 };
 
-
 // Multiple inheritance can be used because Task is a pure interface.
 class V8_EXPORT_PRIVATE CancelableTask : public Cancelable,
                                          NON_EXPORTED_BASE(public Task) {
@@ -155,6 +154,31 @@ class V8_EXPORT_PRIVATE CancelableTask : public Cancelable,
   DISALLOW_COPY_AND_ASSIGN(CancelableTask);
 };
 
+template <typename Func>
+class CancelableLambdaTask final : public CancelableTask {
+ public:
+  CancelableLambdaTask(Isolate* isolate, Func func)
+      : CancelableTask(isolate), func_(std::move(func)) {}
+  CancelableLambdaTask(CancelableTaskManager* manager, Func func)
+      : CancelableTask(manager), func_(std::move(func)) {}
+  void RunInternal() final { func_(); }
+
+ private:
+  Func func_;
+};
+
+template <typename Func>
+std::unique_ptr<CancelableLambdaTask<Func>> MakeCancelableLambdaTask(
+    Isolate* isolate, Func func) {
+  return std::unique_ptr<CancelableLambdaTask<Func>>(
+      new CancelableLambdaTask<Func>(isolate, std::move(func)));
+}
+template <typename Func>
+std::unique_ptr<CancelableLambdaTask<Func>> MakeCancelableLambdaTask(
+    CancelableTaskManager* manager, Func func) {
+  return std::unique_ptr<CancelableLambdaTask<Func>>(
+      new CancelableLambdaTask<Func>(manager, std::move(func)));
+}
 
 // Multiple inheritance can be used because IdleTask is a pure interface.
 class CancelableIdleTask : public Cancelable, public IdleTask {
@@ -175,6 +199,33 @@ class CancelableIdleTask : public Cancelable, public IdleTask {
   DISALLOW_COPY_AND_ASSIGN(CancelableIdleTask);
 };
 
+template <typename Func>
+class CancelableIdleLambdaTask final : public CancelableIdleTask {
+ public:
+  CancelableIdleLambdaTask(Isolate* isolate, Func func)
+      : CancelableIdleTask(isolate), func_(std::move(func)) {}
+  CancelableIdleLambdaTask(CancelableTaskManager* manager, Func func)
+      : CancelableIdleTask(manager), func_(std::move(func)) {}
+  void RunInternal(double deadline_in_seconds) final {
+    func_(deadline_in_seconds);
+  }
+
+ private:
+  Func func_;
+};
+
+template <typename Func>
+std::unique_ptr<CancelableIdleLambdaTask<Func>> MakeCancelableIdleLambdaTask(
+    Isolate* isolate, Func func) {
+  return std::unique_ptr<CancelableIdleLambdaTask<Func>>(
+      new CancelableIdleLambdaTask<Func>(isolate, std::move(func)));
+}
+template <typename Func>
+std::unique_ptr<CancelableIdleLambdaTask<Func>> MakeCancelableIdleLambdaTask(
+    CancelableTaskManager* manager, Func func) {
+  return std::unique_ptr<CancelableIdleLambdaTask<Func>>(
+      new CancelableIdleLambdaTask<Func>(manager, std::move(func)));
+}
 
 }  // namespace internal
 }  // namespace v8
