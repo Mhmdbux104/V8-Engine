@@ -4,6 +4,7 @@
 
 #include "src/inspector/string-util.h"
 
+#include "src/base/logging.h"
 #include "src/base/platform/platform.h"
 #include "src/conversions.h"
 #include "src/inspector/protocol/Protocol.h"
@@ -122,6 +123,16 @@ std::unique_ptr<protocol::Value> StringUtil::parseJSON(const String16& string) {
   if (!string.length()) return nullptr;
   return parseJSONCharacters(string.characters16(),
                              static_cast<int>(string.length()));
+}
+
+// static
+String StringUtil::base64Encode(const std::vector<uint8_t>& in) {
+  UNIMPLEMENTED();
+}
+
+// static
+bool StringUtil::base64Decode(const String& base64, std::vector<uint8_t>* out) {
+  UNIMPLEMENTED();
 }
 
 // static
