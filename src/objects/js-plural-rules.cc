@@ -185,6 +185,8 @@ MaybeHandle<JSPluralRules> JSPluralRules::InitializePluralRules(
                                                  std::move(icu_decimal_format));
   plural_rules->set_icu_decimal_format(*managed_decimal_format);
 
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kPluralRules);
+
   // 13. Return pluralRules.
   return plural_rules;
 }
