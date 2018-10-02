@@ -4885,7 +4885,7 @@ MaybeHandle<Code> CompileJSToWasmWrapper(Isolate* isolate,
 
   // Schedule and compile to machine code.
   int params = static_cast<int>(sig->parameter_count());
-  CallDescriptor* incoming = Linkage::GetJSCallDescriptor(
+  CallDescriptor* incoming = Linkage::GetPlainJSCallDescriptor(
       &zone, false, params + 1, CallDescriptor::kNoFlags);
 
   MaybeHandle<Code> maybe_code = Pipeline::GenerateCodeForWasmStub(
@@ -5097,7 +5097,7 @@ MaybeHandle<Code> CompileCWasmEntry(Isolate* isolate, wasm::FunctionSig* sig) {
   builder.BuildCWasmEntry();
 
   // Schedule and compile to machine code.
-  CallDescriptor* incoming = Linkage::GetJSCallDescriptor(
+  CallDescriptor* incoming = Linkage::GetPlainJSCallDescriptor(
       &zone, false, CWasmEntryParameters::kNumParameters + 1,
       CallDescriptor::kNoFlags);
 

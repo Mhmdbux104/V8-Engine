@@ -285,6 +285,13 @@ CallDescriptor* Linkage::GetCEntryStubCallDescriptor(
 CallDescriptor* Linkage::GetJSCallDescriptor(Zone* zone, bool is_osr,
                                              int js_parameter_count,
                                              CallDescriptor::Flags flags) {
+  return GetPlainJSCallDescriptor(zone, is_osr, js_parameter_count,
+                                  CallDescriptor::kCanUseRoots | flags);
+}
+
+CallDescriptor* Linkage::GetPlainJSCallDescriptor(Zone* zone, bool is_osr,
+                                                  int js_parameter_count,
+                                                  CallDescriptor::Flags flags) {
   const size_t return_count = 1;
   const size_t context_count = 1;
   const size_t new_target_count = 1;
@@ -331,8 +338,7 @@ CallDescriptor* Linkage::GetJSCallDescriptor(Zone* zone, bool is_osr,
       Operator::kNoProperties,          // properties
       kNoCalleeSaved,                   // callee-saved
       kNoCalleeSaved,                   // callee-saved fp
-      CallDescriptor::kCanUseRoots |    // flags
-          flags,                        // flags
+      flags,                            // flags
       "js-call");
 }
 

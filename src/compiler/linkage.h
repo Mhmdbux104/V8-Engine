@@ -377,6 +377,9 @@ class V8_EXPORT_PRIVATE Linkage : public NON_EXPORTED_BASE(ZoneObject) {
   static CallDescriptor* GetJSCallDescriptor(Zone* zone, bool is_osr,
                                              int parameter_count,
                                              CallDescriptor::Flags flags);
+  static CallDescriptor* GetPlainJSCallDescriptor(Zone* zone, bool is_osr,
+                                                  int parameter_count,
+                                                  CallDescriptor::Flags flags);
 
   static CallDescriptor* GetRuntimeCallDescriptor(
       Zone* zone, Runtime::FunctionId function, int js_parameter_count,
