@@ -162,6 +162,9 @@ JSRelativeTimeFormat::InitializeRelativeTimeFormat(
 
   // 30. Set relativeTimeFormat.[[InitializedRelativeTimeFormat]] to true.
   relative_time_format_holder->set_icu_formatter(*managed_formatter);
+
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kRelativeTimeFormat);
+
   // 31. Return relativeTimeFormat.
   return relative_time_format_holder;
 }
