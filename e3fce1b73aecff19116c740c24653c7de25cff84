@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9502bbde_0c978677",
+        "filename": "src/builtins/builtins-date.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1115880
+      },
+      "writtenOn": "2018-10-02T03:07:02Z",
+      "side": 1,
+      "message": "Maybe put new line before each RETURN_RESULT_OR_FAILURE?",
+      "revId": "e3fce1b73aecff19116c740c24653c7de25cff84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81b05a44_e0f49f73",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1115880
+      },
+      "writtenOn": "2018-10-02T03:07:02Z",
+      "side": 1,
+      "message": "\\n before return",
+      "revId": "e3fce1b73aecff19116c740c24653c7de25cff84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
