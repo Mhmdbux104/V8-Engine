@@ -2,6 +2,137 @@
   "comments": [
     {
       "key": {
+        "uuid": "c3fb3e55_7e2d548b",
+        "filename": "src/api-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "Why did this get added here?",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32c297ca_3a15647a",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4651,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "All the existing iterators have %IteratorPrototype% as their prototype, I don\u0027t see why this shouldn\u0027t do the same. I guess this is another issue to bring up with the champions",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce8559ad_22dbbe7d",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "Isn\u0027t this already correctly set up with undefineds\u0027 by default?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bd237e4_b3397a29",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "This isn\u0027t needed?",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e87f2830_b95af8b0",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "I think you want to do CHECK_RECEIVER(JSWeakFactory, ...) here. We need receiver to be a JSWeakFactory to get access to all the internal slots",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d978217_e7cac544",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "nit: let\u0027s call this target",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf0808b1_406d0dbe",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "Nope, it does not. Only WeakFactory.makeRef does KeepDuringJob",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e7daec9a_5111416f",
         "filename": "src/builtins/builtins-weak-refs.cc",
         "patchSetId": 25
@@ -19,6 +150,97 @@
         "endLine": 60,
         "endChar": 59
       },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6eadbe9_e270119f",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "I think we need a new instance type for this and then do CHECK_RECEIVER(JSWeakFactoryCleanupIterator, ...)",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f26d293_949875d5",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "This should just be an internal slot in the JSWeakFactoryCleanupIterator class",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1b349d6_f66963fa",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "For a future CL, this can be refactored into a WeakFactory::Next method that returns undefined or a WeakCell",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3bdebf0_90bb4f5d",
+        "filename": "src/contexts-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "Does this need a DCHECK for IsUndefined || IsJSWeakFactory?",
+      "range": {
+        "startLine": 222,
+        "startChar": 25,
+        "endLine": 222,
+        "endChar": 48
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f61a71f_a4ebb59c",
+        "filename": "src/contexts.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "1) Can you add a comment here describing this?\n2) Why is this not add_dirty_js_weak_factory? It doesn\u0027t look expensive to me.. if it is, we seem to be calling this in a loop below in the compactor, maybe this is something to fix?",
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +287,160 @@
         "endLine": 1863,
         "endChar": 21
       },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b950f7db_9ad29a45",
+        "filename": "src/objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 18915,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "We\u0027ll probably want to move all this to bootstrapper and set up the next method on the JSWeakFactoryCleanupIteratorPrototype (similar to MapIteratorPrototype)",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aef40a10_1115e9a0",
+        "filename": "src/objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 18929,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "Generally we call IteratorClose which gives the iterator a chance to do some cleanup. We can\u0027t swallow the exception, we should bubble it up .. this needs some spec discussion",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc75de2_3b0c3e29",
+        "filename": "src/objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 18933,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "What does it mean to be invalidated?",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5e8100c_40ce226f",
+        "filename": "src/objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 18935,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "Your current implementation looks fine :)",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88800900_2a065a8e",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "Should this be IsJSReceiver?",
+      "range": {
+        "startLine": 36,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1e404d8_9093e641",
+        "filename": "src/objects/js-weak-refs.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "Should these be called active_cells?",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91d1844d_e8c73257",
+        "filename": "src/objects/js-weak-refs.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "nit: target",
+      "range": {
+        "startLine": 52,
+        "startChar": 17,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb1abab_d264be96",
+        "filename": "test/mjsunit/harmony/weakrefs/weak-cell-basics.js",
+        "patchSetId": 25
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-02T20:55:07Z",
+      "side": 1,
+      "message": "Can you add a test that does a for-of over the iterator?",
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
