@@ -614,29 +614,40 @@ char AsciiToLower(char c) {
   return c | (1 << 5);
 }
 
-/**
- * Check the structural Validity of the language tag per ECMA 402 6.2.2:
- *   - Well-formed per RFC 5646 2.1
- *   - There are no duplicate variant subtags
- *   - There are no duplicate singleton (extension) subtags
- *
- * One extra-check is done (from RFC 5646 2.2.9): the tag is compared
- * against the list of grandfathered tags. However, subtags for
- * primary/extended language, script, region, variant are not checked
- * against the IANA language subtag registry.
- *
- * ICU is too permissible and lets invalid tags, like
- * hant-cmn-cn, through.
- *
- * Returns false if the language tag is invalid.
- */
-bool IsStructurallyValidLanguageTag(Isolate* isolate,
-                                    const std::string& locale_in) {
+bool IsLowerAscii(char c) { return c >= 'a' && c < 'z'; }
+
+bool IsTwoLetterLanguage(const std::string& locale) {
+  // Two letters, both in range 'a'-'z'...
+  return locale.length() == 2 && IsLowerAscii(locale[0]) &&
+         IsLowerAscii(locale[1]);
+}
+
+bool IsDeprecatedLanguage(const std::string& locale) {
+  //  Check if locale is one of the deprecated language tags:
+  return locale == "in" || locale == "iw" || locale == "ji" || locale == "jw";
+}
+
+// Reference:
+// https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry
+bool IsGrandfatheredTagWithoutPreferredVaule(const std::string& locale) {
+  if (V8_UNLIKELY(locale == "zh-min" || locale == "cel-gaulish")) return true;
+  if (locale.length() > 6 /* i-mingo is 7 chars long */ &&
+      V8_UNLIKELY(locale[0] == 'i' && locale[1] == '-')) {
+    return locale.substr(2) == "default" || locale.substr(2) == "enochian" ||
+           locale.substr(2) == "mingo";
+  }
+  return false;
+}
+}  // namespace
+
+bool Intl::IsStructurallyValidLanguageTag(Isolate* isolate,
+                                          const std::string& locale_in) {
   if (!String::IsAscii(locale_in.c_str(),
                        static_cast<int>(locale_in.length()))) {
     return false;
   }
   std::string locale(locale_in);
+  std::transform(locale.begin(), locale.end(), locale.begin(), AsciiToLower);
   icu::RegexMatcher* language_tag_regexp_matcher =
       GetLanguageTagRegexMatcher(isolate);
 
@@ -717,32 +728,6 @@ bool IsStructurallyValidLanguageTag(Isolate* isolate,
   return true;
 }
 
-bool IsLowerAscii(char c) { return c >= 'a' && c < 'z'; }
-
-bool IsTwoLetterLanguage(const std::string& locale) {
-  // Two letters, both in range 'a'-'z'...
-  return locale.length() == 2 && IsLowerAscii(locale[0]) &&
-         IsLowerAscii(locale[1]);
-}
-
-bool IsDeprecatedLanguage(const std::string& locale) {
-  //  Check if locale is one of the deprecated language tags:
-  return locale == "in" || locale == "iw" || locale == "ji" || locale == "jw";
-}
-
-// Reference:
-// https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry
-bool IsGrandfatheredTagWithoutPreferredVaule(const std::string& locale) {
-  if (V8_UNLIKELY(locale == "zh-min" || locale == "cel-gaulish")) return true;
-  if (locale.length() > 6 /* i-mingo is 7 chars long */ &&
-      V8_UNLIKELY(locale[0] == 'i' && locale[1] == '-')) {
-    return locale.substr(2) == "default" || locale.substr(2) == "enochian" ||
-           locale.substr(2) == "mingo";
-  }
-  return false;
-}
-
-}  // anonymous namespace
 
 Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
                                                  Handle<Object> locale_in) {
@@ -766,7 +751,13 @@ Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
                                  Nothing<std::string>());
   }
   std::string locale(locale_str->ToCString().get());
+  std::transform(locale.begin(), locale.end(), locale.begin(), AsciiToLower);
+  return Intl::CanonicalizeLanguageTag(isolate, locale);
+}
 
+Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
+                                                 const std::string& locale) {
+  Factory* factory = isolate->factory();
   // Optimize for the most common case: a 2-letter language code in the
   // canonical form/lowercase that is not one of the deprecated codes
   // (in, iw, ji, jw). Don't check for ~70 of 3-letter deprecated language
@@ -779,11 +770,11 @@ Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
 
   // Because per BCP 47 2.1.1 language tags are case-insensitive, lowercase
   // the input before any more check.
-  std::transform(locale.begin(), locale.end(), locale.begin(), AsciiToLower);
   if (!IsStructurallyValidLanguageTag(isolate, locale)) {
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate,
-        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        NewRangeError(MessageTemplate::kInvalidLanguageTag,
+                      factory->NewStringFromAsciiChecked(locale.c_str())),
         Nothing<std::string>());
   }
 
@@ -810,7 +801,8 @@ Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
     // is already checked. If that's the case, remove this.
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate,
-        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        NewRangeError(MessageTemplate::kInvalidLanguageTag,
+                      factory->NewStringFromAsciiChecked(locale.c_str())),
         Nothing<std::string>());
   }
 
@@ -822,7 +814,8 @@ Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
   if (U_FAILURE(error)) {
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate,
-        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        NewRangeError(MessageTemplate::kInvalidLanguageTag,
+                      factory->NewStringFromAsciiChecked(locale.c_str())),
         Nothing<std::string>());
   }
 

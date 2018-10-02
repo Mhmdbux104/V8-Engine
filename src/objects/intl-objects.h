@@ -159,6 +159,8 @@ class Intl {
   // including type check and structural validity check.
   static Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
                                                     Handle<Object> locale_in);
+  static Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
+                                                    const std::string& locale);
 
   // https://tc39.github.io/ecma402/#sec-canonicalizelocalelist
   // {only_return_one_result} is an optimization for callers that only
@@ -244,6 +246,23 @@ class Intl {
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> CachedOrNewService(
       Isolate* isolate, Handle<String> service, Handle<Object> locales,
       Handle<Object> options, Handle<Object> internal_options);
+
+  // Check the structural Validity of the language tag per ECMA 402 6.2.2:
+  //   - Well-formed per RFC 5646 2.1
+  //   - There are no duplicate variant subtags
+  //   - There are no duplicate singleton (extension) subtags
+  //
+  // One extra-check is done (from RFC 5646 2.2.9): the tag is compared
+  // against the list of grandfathered tags. However, subtags for
+  // primary/extended language, script, region, variant are not checked
+  // against the IANA language subtag registry.
+  //
+  // ICU is too permissible and lets invalid tags, like
+  // hant-cmn-cn, through.
+  //
+  // Returns false if the language tag is invalid.
+  static bool IsStructurallyValidLanguageTag(Isolate* isolate,
+                                             const std::string& locale_in);
 };
 
 }  // namespace internal
