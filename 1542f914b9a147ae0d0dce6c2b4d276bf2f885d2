@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0625120_37bacfa5",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-02T10:40:53Z",
+      "side": 1,
+      "message": "nit: s/referenct/referenced/",
+      "range": {
+        "startLine": 49,
+        "startChar": 60,
+        "endLine": 49,
+        "endChar": 69
+      },
+      "revId": "1542f914b9a147ae0d0dce6c2b4d276bf2f885d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9077391b_239fcab7",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-02T10:40:53Z",
+      "side": 1,
+      "message": "question: Shouldn\u0027t this case now be fully covered by the else-case at the bottom. Could we unify those two (i.e. rely full on the else-case)?",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 30
+      },
+      "revId": "1542f914b9a147ae0d0dce6c2b4d276bf2f885d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
