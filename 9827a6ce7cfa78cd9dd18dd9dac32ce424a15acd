@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a18aa4cf_a8ec7230",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-10-02T13:49:49Z",
+      "side": 1,
+      "message": "Don\u0027t put the bytecodes in the comment, they will change. Please have a description of what oneshot means in this context (i.e., they don\u0027t collect feedback because they are intended for code that is only run once and shouldn\u0027t be optimized).",
+      "range": {
+        "startLine": 822,
+        "startChar": 44,
+        "endLine": 823,
+        "endChar": 61
+      },
+      "revId": "9827a6ce7cfa78cd9dd18dd9dac32ce424a15acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61040329_9fd7d0d3",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-10-02T13:49:49Z",
+      "side": 1,
+      "message": "Can you make this static constexpr (inlined into the header) and move up to be below IsCallRuntime",
+      "range": {
+        "startLine": 824,
+        "startChar": 2,
+        "endLine": 824,
+        "endChar": 31
+      },
+      "revId": "9827a6ce7cfa78cd9dd18dd9dac32ce424a15acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
