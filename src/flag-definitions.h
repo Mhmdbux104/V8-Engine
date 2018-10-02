@@ -214,7 +214,8 @@ DEFINE_IMPLICATION(harmony_class_fields, harmony_private_fields)
   V(harmony_class_fields, "harmony fields in class literals")      \
   V(harmony_await_optimization, "harmony await taking 1 tick")     \
   V(harmony_regexp_sequence, "RegExp Unicode sequence properties") \
-  V(harmony_json_stringify, "Well-formed JSON.stringify")
+  V(harmony_json_stringify, "Well-formed JSON.stringify")          \
+  V(harmony_weak_refs, "harmony weak references")
 
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_INPROGRESS(V)      \
