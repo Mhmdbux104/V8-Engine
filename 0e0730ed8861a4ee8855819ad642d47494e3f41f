@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01e14d00_bf72dd61",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T01:58:41Z",
+      "side": 1,
+      "message": "what\u0027s need for this build variable?\n\nThis is just \n\n  return CreateCommonData(PatternData(...)); \n\nright?",
+      "revId": "0e0730ed8861a4ee8855819ad642d47494e3f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "138b36bd_055536d7",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T01:58:41Z",
+      "side": 1,
+      "message": "Add TODO(ftang) to fix this once ResolveLocale is ported to C++",
+      "revId": "0e0730ed8861a4ee8855819ad642d47494e3f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e012cf65_4cc66195",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T01:58:41Z",
+      "side": 1,
+      "message": "nit: service_str or just inline it and remove the variable\n\nlots of places above and below just use \"Intl.DateTimeFormat\", please make it consistent",
+      "revId": "0e0730ed8861a4ee8855819ad642d47494e3f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b52e18f_697f14ca",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T01:58:41Z",
+      "side": 1,
+      "message": "Where is this used?",
+      "range": {
+        "startLine": 771,
+        "startChar": 4,
+        "endLine": 771,
+        "endChar": 14
+      },
+      "revId": "0e0730ed8861a4ee8855819ad642d47494e3f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
