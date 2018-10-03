@@ -783,6 +783,10 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
       Intl::CreateICULocale(isolate, locale_with_extension);
   DCHECK(!icu_locale.isBogus());
 
+  std::set<std::string> relevant_extension_keys{"ca", "nu", "hc"};
+  icu_locale =
+      Intl::ValidateUnicodeExtensions(icu_locale, relevant_extension_keys);
+
   // We implement only best fit algorithm, but still need to check
   // if the formatMatcher values are in range.
   // 25. Let matcher be ? GetOption(options, "formatMatcher", "string",

@@ -337,6 +337,9 @@ MaybeHandle<JSCollator> JSCollator::InitializeCollator(
       Intl::CreateICULocale(isolate, locale_with_extension);
   DCHECK(!icu_locale.isBogus());
 
+  icu_locale =
+      Intl::ValidateUnicodeExtensions(icu_locale, relevant_extension_keys);
+
   std::map<std::string, std::string> extensions =
       Intl::LookupUnicodeExtensions(icu_locale, relevant_extension_keys);
 
