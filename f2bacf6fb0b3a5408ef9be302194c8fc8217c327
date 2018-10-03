@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eb5748bf_5976995a",
+        "filename": "src/objects/js-segmenter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-03T21:22:55Z",
+      "side": 1,
+      "message": "I am not sure about your point here. Could you file the bug against the spec yourself. I do not want to file bug without accurately articulate what you are thinking about.",
+      "parentUuid": "18dca944_5d5bd2ff",
+      "revId": "f2bacf6fb0b3a5408ef9be302194c8fc8217c327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c73f99cf_f76be7a0",
         "filename": "src/objects/js-segmenter.cc",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "f2bacf6fb0b3a5408ef9be302194c8fc8217c327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e38616c6_c022cdc3",
+        "filename": "src/objects/js-segmenter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-03T21:22:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c73f99cf_f76be7a0",
+      "revId": "f2bacf6fb0b3a5408ef9be302194c8fc8217c327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "a1fb2def_ae9a9f58",
+        "filename": "src/objects/js-segmenter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-03T21:22:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cafa8be_3b0e8745",
+      "range": {
+        "startLine": 46,
+        "startChar": 33,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "f2bacf6fb0b3a5408ef9be302194c8fc8217c327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "503480c2_cc4cb486",
         "filename": "src/objects/js-segmenter.h",
         "patchSetId": 9
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "5b52cdf5_4a9a5077",
+        "filename": "src/objects/js-segmenter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-03T21:22:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "503480c2_cc4cb486",
+      "revId": "f2bacf6fb0b3a5408ef9be302194c8fc8217c327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c028b936_e372999c",
         "filename": "src/objects/js-segmenter.h",
         "patchSetId": 9
@@ -90,6 +168,24 @@
       "revId": "f2bacf6fb0b3a5408ef9be302194c8fc8217c327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1012d6b6_aac6dc86",
+        "filename": "src/objects/js-segmenter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-03T21:22:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c028b936_e372999c",
+      "revId": "f2bacf6fb0b3a5408ef9be302194c8fc8217c327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
