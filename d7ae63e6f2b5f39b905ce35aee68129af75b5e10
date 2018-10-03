@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58eb2ff4_dac4f2c6",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2018-10-03T16:57:32Z",
+      "side": 1,
+      "message": "Having static variables with a dtor means the dtor needs to run at program exit. In many (all?) cases in this CL, you don\u0027t need the static at all -- this function here could return by value (and due to return value optimization it won\u0027t be any slower). Could try look through the v8 entries in https://bugs.chromium.org/p/chromium/issues/detail?id\u003d101600#c69 and try to remove those static dtors again?",
+      "revId": "d7ae63e6f2b5f39b905ce35aee68129af75b5e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
