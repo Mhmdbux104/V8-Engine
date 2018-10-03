@@ -630,10 +630,24 @@ class InternalBuiltinsAssembler : public CodeStubAssembler {
       : CodeStubAssembler(state) {}
 
   TNode<MicrotaskQueue> GetDefaultMicrotaskQueue();
+
+  TNode<FixedArray> GetIncomingMicrotasks();
+  void SetIncomingMicrotasks(TNode<FixedArray> new_incoming_microtasks);
+
+  TNode<IntPtrT> GetTotalIncomingMicrotaskCount();
+  void SetTotalIncomingMicrotaskCount(
+      TNode<IntPtrT> new_incoming_microtask_count);
+
+  TNode<IntPtrT> GetIncomingMicrotaskCount(
+      TNode<MicrotaskQueue> microtask_queue);
+  void SetIncomingMicrotaskCount(TNode<MicrotaskQueue> microtask_queue,
+                                 TNode<IntPtrT> new_incoming_microtask_count);
+
   TNode<IntPtrT> GetPendingMicrotaskCount(
       TNode<MicrotaskQueue> microtask_queue);
   void SetPendingMicrotaskCount(TNode<MicrotaskQueue> microtask_queue,
                                 TNode<IntPtrT> new_num_tasks);
+
   TNode<FixedArray> GetQueuedMicrotasks(TNode<MicrotaskQueue> microtask_queue);
   void SetQueuedMicrotasks(TNode<MicrotaskQueue> microtask_queue,
                            TNode<FixedArray> new_queue);
@@ -728,18 +742,65 @@ TNode<MicrotaskQueue> InternalBuiltinsAssembler::GetDefaultMicrotaskQueue() {
       LoadRoot(RootIndex::kDefaultMicrotaskQueue));
 }
 
+TNode<FixedArray> InternalBuiltinsAssembler::GetIncomingMicrotasks() {
+  return TNode<FixedArray>::UncheckedCast(
+      LoadRoot(RootIndex::kIncomingMicrotasks));
+}
+
+void InternalBuiltinsAssembler::SetIncomingMicrotasks(
+    TNode<FixedArray> new_value) {
+  StoreRoot(RootIndex::kIncomingMicrotasks, new_value);
+}
+
+TNode<IntPtrT> InternalBuiltinsAssembler::GetIncomingMicrotaskCount(
+    TNode<MicrotaskQueue> microtask_queue) {
+  return LoadAndUntagObjectField(microtask_queue,
+                                 MicrotaskQueue::kIncomingMicrotaskCountOffset);
+}
+
+void InternalBuiltinsAssembler::SetIncomingMicrotaskCount(
+    TNode<MicrotaskQueue> microtask_queue, TNode<IntPtrT> new_value) {
+  StoreObjectFieldNoWriteBarrier(microtask_queue,
+                                 MicrotaskQueue::kIncomingMicrotaskCountOffset,
+                                 SmiFromIntPtr(new_value));
+}
+
 TNode<IntPtrT> InternalBuiltinsAssembler::GetPendingMicrotaskCount(
     TNode<MicrotaskQueue> microtask_queue) {
-  TNode<IntPtrT> result = LoadAndUntagObjectField(
-      microtask_queue, MicrotaskQueue::kPendingMicrotaskCountOffset);
-  return result;
+  return LoadAndUntagObjectField(microtask_queue,
+                                 MicrotaskQueue::kPendingMicrotaskCountOffset);
 }
 
 void InternalBuiltinsAssembler::SetPendingMicrotaskCount(
-    TNode<MicrotaskQueue> microtask_queue, TNode<IntPtrT> new_num_tasks) {
-  StoreObjectField(microtask_queue,
-                   MicrotaskQueue::kPendingMicrotaskCountOffset,
-                   SmiFromIntPtr(new_num_tasks));
+    TNode<MicrotaskQueue> microtask_queue, TNode<IntPtrT> new_value) {
+  StoreObjectFieldNoWriteBarrier(microtask_queue,
+                                 MicrotaskQueue::kPendingMicrotaskCountOffset,
+                                 SmiFromIntPtr(new_value));
+}
+
+TNode<IntPtrT> InternalBuiltinsAssembler::GetTotalIncomingMicrotaskCount() {
+  auto ref = ExternalReference::incoming_microtask_count_address(isolate());
+  if (kIntSize == 8) {
+    return TNode<IntPtrT>::UncheckedCast(
+        Load(MachineType::Int64(), ExternalConstant(ref)));
+  } else {
+    Node* const value = Load(MachineType::Int32(), ExternalConstant(ref));
+    return ChangeInt32ToIntPtr(value);
+  }
+}
+
+void InternalBuiltinsAssembler::SetTotalIncomingMicrotaskCount(
+    TNode<IntPtrT> count) {
+  auto ref = ExternalReference::incoming_microtask_count_address(isolate());
+  auto rep = kIntSize == 8 ? MachineRepresentation::kWord64
+                           : MachineRepresentation::kWord32;
+  if (kIntSize == 4 && kPointerSize == 8) {
+    Node* const truncated_count =
+        TruncateInt64ToInt32(TNode<Int64T>::UncheckedCast(count));
+    StoreNoWriteBarrier(rep, ExternalConstant(ref), truncated_count);
+  } else {
+    StoreNoWriteBarrier(rep, ExternalConstant(ref), count);
+  }
 }
 
 TNode<FixedArray> InternalBuiltinsAssembler::GetQueuedMicrotasks(
@@ -839,10 +900,9 @@ void InternalBuiltinsAssembler::RunPromiseHook(
 TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
   Node* microtask = Parameter(Descriptor::kMicrotask);
 
-  TNode<MicrotaskQueue> microtask_queue = GetDefaultMicrotaskQueue();
-  TNode<IntPtrT> num_tasks = GetPendingMicrotaskCount(microtask_queue);
+  TNode<IntPtrT> num_tasks = GetTotalIncomingMicrotaskCount();
   TNode<IntPtrT> new_num_tasks = IntPtrAdd(num_tasks, IntPtrConstant(1));
-  TNode<FixedArray> queue = GetQueuedMicrotasks(microtask_queue);
+  TNode<FixedArray> queue = GetIncomingMicrotasks();
   TNode<IntPtrT> queue_length = LoadAndUntagFixedArrayBaseLength(queue);
 
   Label if_append(this), if_grow(this), done(this);
@@ -873,7 +933,7 @@ TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
                              SKIP_WRITE_BARRIER);
       FillFixedArrayWithValue(PACKED_ELEMENTS, new_queue, new_num_tasks,
                               new_queue_length, RootIndex::kUndefinedValue);
-      SetQueuedMicrotasks(microtask_queue, new_queue);
+      SetIncomingMicrotasks(new_queue);
       Goto(&done);
     }
 
@@ -887,7 +947,7 @@ TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
       StoreFixedArrayElement(new_queue, num_tasks, microtask);
       FillFixedArrayWithValue(PACKED_ELEMENTS, new_queue, new_num_tasks,
                               new_queue_length, RootIndex::kUndefinedValue);
-      SetQueuedMicrotasks(microtask_queue, new_queue);
+      SetIncomingMicrotasks(new_queue);
       Goto(&done);
     }
   }
@@ -899,13 +959,22 @@ TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
   }
 
   BIND(&done);
-  SetPendingMicrotaskCount(microtask_queue, new_num_tasks);
-  Return(UndefinedConstant());
+  {
+    TNode<MicrotaskQueue> microtask_queue = UncheckedCast<MicrotaskQueue>(
+        LoadObjectField(microtask, Microtask::kMicrotaskQueueOffset));
+    SetIncomingMicrotaskCount(
+        microtask_queue, IntPtrAdd(GetIncomingMicrotaskCount(microtask_queue),
+                                   IntPtrConstant(1)));
+    SetTotalIncomingMicrotaskCount(new_num_tasks);
+    Return(UndefinedConstant());
+  }
 }
 
 TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
   // Load the current context from the isolate.
   TNode<Context> current_context = GetCurrentContext();
+
+  // TODO(tzik): Add a MicrotaskQueue parameter to support non-default one.
   TNode<MicrotaskQueue> microtask_queue = GetDefaultMicrotaskQueue();
 
   Label init_queue_loop(this);
@@ -913,16 +982,17 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
   BIND(&init_queue_loop);
   {
     TVARIABLE(IntPtrT, index, IntPtrConstant(0));
-    Label loop(this, &index), loop_next(this);
+    TVARIABLE(IntPtrT, num_tasks, GetPendingMicrotaskCount(microtask_queue));
+    TVARIABLE(FixedArray, queue, GetQueuedMicrotasks(microtask_queue));
 
-    TNode<IntPtrT> num_tasks = GetPendingMicrotaskCount(microtask_queue);
-    ReturnIf(IntPtrEqual(num_tasks, IntPtrConstant(0)), UndefinedConstant());
-
-    TNode<FixedArray> queue = GetQueuedMicrotasks(microtask_queue);
+    Label loop(this, {&index, &num_tasks, &queue}), loop_next(this),
+        flush(this);
+    GotoIf(IntPtrEqual(num_tasks.value(), IntPtrConstant(0)), &flush);
 
     CSA_ASSERT(this, IntPtrGreaterThanOrEqual(
-                         LoadAndUntagFixedArrayBaseLength(queue), num_tasks));
-    CSA_ASSERT(this, IntPtrGreaterThan(num_tasks, IntPtrConstant(0)));
+                         LoadAndUntagFixedArrayBaseLength(queue.value()),
+                         num_tasks.value()));
+    CSA_ASSERT(this, IntPtrGreaterThan(num_tasks.value(), IntPtrConstant(0)));
 
     SetQueuedMicrotasks(microtask_queue, EmptyFixedArrayConstant());
     SetPendingMicrotaskCount(microtask_queue, IntPtrConstant(0));
@@ -931,7 +1001,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
     BIND(&loop);
     {
       TNode<HeapObject> microtask =
-          CAST(LoadFixedArrayElement(queue, index.value()));
+          CAST(LoadFixedArrayElement(queue.value(), index.value()));
       index = IntPtrAdd(index.value(), IntPtrConstant(1));
 
       CSA_ASSERT(this, TaggedIsNotSmi(microtask));
@@ -1115,7 +1185,44 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
       }
 
       BIND(&loop_next);
-      Branch(IntPtrLessThan(index.value(), num_tasks), &loop, &init_queue_loop);
+      Branch(IntPtrLessThan(index.value(), num_tasks.value()), &loop, &flush);
+
+      BIND(&flush);
+      {
+        TNode<IntPtrT> num_incoming_tasks =
+            GetIncomingMicrotaskCount(microtask_queue);
+        ReturnIf(IntPtrEqual(num_incoming_tasks, IntPtrConstant(0)),
+                 UndefinedConstant());
+
+        Label multiple_queue_case(this);
+
+        TNode<IntPtrT> num_total_incoming_tasks =
+            GetTotalIncomingMicrotaskCount();
+        // `num_incoming_tasks == num_total_incoming_tasks` implies that
+        // all microtasks in |incoming_microtasks| belong to |microtask_queue|.
+        // We can use the tasks
+        GotoIfNot(IntPtrEqual(num_incoming_tasks, num_total_incoming_tasks),
+                  &multiple_queue_case);
+        index = IntPtrConstant(0);
+        num_tasks = num_incoming_tasks;
+        queue = GetIncomingMicrotasks();
+        SetIncomingMicrotaskCount(microtask_queue, IntPtrConstant(0));
+        SetTotalIncomingMicrotaskCount(IntPtrConstant(0));
+        SetIncomingMicrotasks(EmptyFixedArrayConstant());
+        Goto(&loop);
+
+        BIND(&multiple_queue_case);
+        // This is multiple MicrotaskQueue case, which is currently not
+        // implemented. This is needed to support non-default MicrotaskQueue.
+        // TODO(tzik): Implement this.
+        //   - Bucket sort |incoming_microtasks| for a stable ordering below:
+        //     For microtasks X and Y, X < Y iff the microtask queue for X
+        //     appears earlier than Y's one in |incoming_microtasks|.
+        //   - Distribute the grouped microtasks to each |microtask_queue|'s
+        //     |queue| as the pending microtasks.
+        //   - Goto |init_queue_loop| to start over.
+        Unreachable();
+      }
     }
   }
 }

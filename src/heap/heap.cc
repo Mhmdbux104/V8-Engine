@@ -5252,6 +5252,10 @@ void Heap::SetBuiltinsConstantsTable(FixedArray* cache) {
   set_builtins_constants_table(cache);
 }
 
+void Heap::SetIncomingMicrotasks(FixedArray* microtasks) {
+  set_incoming_microtasks(microtasks);
+}
+
 size_t Heap::NumberOfTrackedHeapObjectTypes() {
   return ObjectStats::OBJECT_STATS_COUNT;
 }

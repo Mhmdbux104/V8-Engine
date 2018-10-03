@@ -29,9 +29,17 @@ class V8_EXPORT_PRIVATE MicrotaskQueue : public Struct {
   // the length of |queue|.
   DECL_INT_ACCESSORS(pending_microtask_count)
 
+  // The number of microtasks stored in |incoming_queue| for this MicrotaskQueue
+  // instance.
+  DECL_INT_ACCESSORS(incoming_microtask_count)
+
+  // These are used temporaliry in RunMicrotasks builtin. The values are -1
+  // outside of RunMicrotasks.
+  DECL_INT_ACCESSORS(bucket_begin)
+  DECL_INT_ACCESSORS(bucket_current)
+
   // Enqueues |microtask| to |microtask_queue|.
   static void EnqueueMicrotask(Isolate* isolate,
-                               Handle<MicrotaskQueue> microtask_queue,
                                Handle<Microtask> microtask);
 
   // Runs all enqueued microtasks.
@@ -39,9 +47,14 @@ class V8_EXPORT_PRIVATE MicrotaskQueue : public Struct {
 
   static constexpr int kMinimumQueueCapacity = 8;
 
-  static const int kQueueOffset = HeapObject::kHeaderSize;
+  static const int kQueueOffset = Struct::kHeaderSize;
   static const int kPendingMicrotaskCountOffset = kQueueOffset + kPointerSize;
-  static const int kSize = kPendingMicrotaskCountOffset + kPointerSize;
+  static const int kIncomingMicrotaskCountOffset =
+      kPendingMicrotaskCountOffset + kPointerSize;
+  static const int kBucketBeginOffset =
+      kIncomingMicrotaskCountOffset + kPointerSize;
+  static const int kBucketCurrentOffset = kBucketBeginOffset + kPointerSize;
+  static const int kSize = kBucketCurrentOffset + kPointerSize;
 
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(MicrotaskQueue);

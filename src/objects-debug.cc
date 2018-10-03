@@ -1256,7 +1256,10 @@ void JSWeakSet::JSWeakSetVerify(Isolate* isolate) {
   CHECK(table()->IsEphemeronHashTable() || table()->IsUndefined(isolate));
 }
 
-void Microtask::MicrotaskVerify(Isolate* isolate) { CHECK(IsMicrotask()); }
+void Microtask::MicrotaskVerify(Isolate* isolate) {
+  CHECK(IsMicrotask());
+  VerifyHeapPointer(isolate, microtask_queue());
+}
 
 void CallableTask::CallableTaskVerify(Isolate* isolate) {
   CHECK(IsCallableTask());

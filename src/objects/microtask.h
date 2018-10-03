@@ -22,6 +22,11 @@ class Microtask : public Struct {
   DECL_CAST(Microtask)
   DECL_VERIFIER(Microtask)
 
+  DECL_ACCESSORS(microtask_queue, MicrotaskQueue);
+
+  static const int kMicrotaskQueueOffset = Struct::kHeaderSize;
+  static const int kHeaderSize = kMicrotaskQueueOffset + kPointerSize;
+
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(Microtask);
 };

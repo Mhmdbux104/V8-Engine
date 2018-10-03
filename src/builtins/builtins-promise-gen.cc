@@ -427,6 +427,12 @@ Node* PromiseBuiltinsAssembler::AllocatePromiseReactionJobTask(
   StoreObjectFieldNoWriteBarrier(
       microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset,
       promise_or_capability);
+
+  // TODO(tzik): Take |microtask_queue| from |context|.
+  Node* microtask_queue = LoadRoot(RootIndex::kDefaultMicrotaskQueue);
+  StoreObjectFieldNoWriteBarrier(microtask, Microtask::kMicrotaskQueueOffset,
+                                 microtask_queue);
+
   return microtask;
 }
 
@@ -454,6 +460,12 @@ Node* PromiseBuiltinsAssembler::AllocatePromiseResolveThenableJobTask(
       microtask, PromiseResolveThenableJobTask::kThenOffset, then);
   StoreObjectFieldNoWriteBarrier(
       microtask, PromiseResolveThenableJobTask::kThenableOffset, thenable);
+
+  // TODO(tzik): Take |microtask_queue| from |context|.
+  Node* microtask_queue = LoadRoot(RootIndex::kDefaultMicrotaskQueue);
+  StoreObjectFieldNoWriteBarrier(microtask, Microtask::kMicrotaskQueueOffset,
+                                 microtask_queue);
+
   return microtask;
 }
 
@@ -501,6 +513,12 @@ Node* PromiseBuiltinsAssembler::TriggerPromiseReactions(
       // and schedule that on the microtask queue. We try to minimize the number
       // of stores here to avoid screwing up the store buffer.
       STATIC_ASSERT(PromiseReaction::kSize == PromiseReactionJobTask::kSize);
+
+      // TODO(tzik): Take |microtask_queue| from |context|.
+      Node* microtask_queue = LoadRoot(RootIndex::kDefaultMicrotaskQueue);
+      StoreObjectField(current, Microtask::kMicrotaskQueueOffset,
+                       microtask_queue);
+
       if (type == PromiseReaction::kFulfill) {
         StoreMapNoWriteBarrier(current,
                                RootIndex::kPromiseFulfillReactionJobTaskMap);
