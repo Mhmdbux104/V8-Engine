@@ -24,6 +24,7 @@
 #include "src/wasm/wasm-memory.h"
 #include "src/wasm/wasm-objects-inl.h"
 #include "src/wasm/wasm-result.h"
+#include "src/wasm/wasm-serialization.h"
 
 #define TRACE(...)                                      \
   do {                                                  \
@@ -2548,6 +2549,12 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
                 }
                 return;
               case CompilationEvent::kFinishedTopTierCompilation:
+                if (job->stream_) {
+                  // Pass the native module on to the streaming decoder to
+                  // support embedder caching via the WasmStreaming API.
+                  job->stream_->OnModuleCompiled(
+                      job->module_object_->managed_native_module()->get());
+                }
                 // If a foreground task or a finisher is pending, we rely on
                 // FinishModule to remove the job.
                 if (job->pending_foreground_task_ ||
@@ -2794,6 +2801,29 @@ void AsyncStreamingProcessor::OnFinishedStream(OwnedVector<uint8_t> bytes) {
   if (job_->native_module_) {
     job_->wire_bytes_ = ModuleWireBytes(bytes.as_vector());
     job_->native_module_->set_wire_bytes(std::move(bytes));
+
+    // Check if the embedder has cached module bytes from a previous compile.
+    uint8_t* buffer = nullptr;
+    size_t size = 0;
+    job_->stream_->OnFetchCachedModule(&buffer, &size);
+    if (buffer && size) {
+      MaybeHandle<WasmModuleObject> cached_result = DeserializeNativeModule(
+          job_->isolate_, {buffer, size}, {bytes.start(), bytes.size()});
+      // TODO(bbudge) It would be nice to give a signal to the embedder if the
+      // cached bytes can't be used so it can clear its cache. As it is, we
+      // will callback the embedder after we complete the compile below, at
+      // which time it can refresh its cache. However, it's possible the
+      // compile won't complete, e.g. the user navigates away from the page.
+      if (!cached_result.is_null()) {
+        job_->wire_bytes_ = ModuleWireBytes(bytes.as_vector());
+        job_->native_module_->set_wire_bytes(std::move(bytes));
+        job_->module_object_ = cached_result.ToHandleChecked();
+        job_->FinishCompile();
+        job_->AsyncCompileSucceeded(job_->module_object_);
+        job_->isolate_->wasm_engine()->RemoveCompileJob(job_);
+        return;
+      }
+    }
   }
   ModuleResult result = decoder_.FinishDecoding(false);
   DCHECK(result.ok());
