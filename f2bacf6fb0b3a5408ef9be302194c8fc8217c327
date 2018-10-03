@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18dca944_5d5bd2ff",
+        "filename": "src/objects/js-segmenter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T16:15:48Z",
+      "side": 1,
+      "message": "It\u0027s so weird that the spec defines this in step 11 and not step 3. Can you please file a bug for this?",
+      "revId": "f2bacf6fb0b3a5408ef9be302194c8fc8217c327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c73f99cf_f76be7a0",
+        "filename": "src/objects/js-segmenter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T16:15:48Z",
+      "side": 1,
+      "message": "As mentioned earlier, it might be cleaner to have a NOTSET or UNKNOWN enum for LineBreak that we can check for here, instead of checking granularity.",
+      "revId": "f2bacf6fb0b3a5408ef9be302194c8fc8217c327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cafa8be_3b0e8745",
+        "filename": "src/objects/js-segmenter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T16:15:48Z",
+      "side": 1,
+      "message": "Can this be Managed\u003cicu::BreakIterator\u003e ?",
+      "range": {
+        "startLine": 46,
+        "startChar": 33,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "f2bacf6fb0b3a5408ef9be302194c8fc8217c327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503480c2_cc4cb486",
+        "filename": "src/objects/js-segmenter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T16:15:48Z",
+      "side": 1,
+      "message": "Should we have a `NOTSET` enum for the case where Granularity !\u003d LINE? Otherwise currently we have set_flags(0) which sets the LineBreakStyle to 0 which can be coerced to LineBreakStyle::STRICT.",
+      "revId": "f2bacf6fb0b3a5408ef9be302194c8fc8217c327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c028b936_e372999c",
+        "filename": "src/objects/js-segmenter.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T16:15:48Z",
+      "side": 1,
+      "message": "nit: why are these in JS style convention? C++ style says GetLineBreakStyle()",
+      "revId": "f2bacf6fb0b3a5408ef9be302194c8fc8217c327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
