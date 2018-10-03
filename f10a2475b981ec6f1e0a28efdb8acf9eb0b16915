@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f44091f5_83355203",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-10-03T15:30:45Z",
+      "side": 1,
+      "message": "Yang, could you take another look at this. V8_DEPRECATED doesn\u0027t work for enum values with msvc or with gcc we run on the bots. This one is the c++ 14 syntax for deprecating enum values which works with msvc. This still requires gcc \u003e 6 and fails on the bots. I tested it on my machine with g++ 7. If it\u0027s safer I can just remove these values for all gcc compilers and deprecate them for non gcc compilers. i.e. just use #if !defined(V8_CC_GNU) without version.",
+      "revId": "f10a2475b981ec6f1e0a28efdb8acf9eb0b16915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
