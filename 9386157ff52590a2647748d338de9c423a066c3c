@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "621d1d0d_a73a0c10",
+        "filename": "src/objects/js-segmenter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T23:50:21Z",
+      "side": 1,
+      "message": "nit: kICUBreakIteratorOffset to be consistent",
+      "revId": "9386157ff52590a2647748d338de9c423a066c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c0e0f57_3dda191b",
+        "filename": "test/intl/segmenter/constructor.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T23:50:21Z",
+      "side": 1,
+      "message": "why is this commented out?",
+      "revId": "9386157ff52590a2647748d338de9c423a066c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21a22bd9_03c8d974",
+        "filename": "test/intl/segmenter/constructor.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T23:50:21Z",
+      "side": 1,
+      "message": "Can you add tests for which the options object throws?\n\nassertThrows(() \u003d\u003e new Intl.Segmenter(undefined, { get granularity() { throw new TypeError(\u0027\u0027) }, TypeError)\n\nsimilarly for lineBreakStyle",
+      "revId": "9386157ff52590a2647748d338de9c423a066c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b579ebf3_533afaff",
+        "filename": "test/intl/segmenter/resolved-options.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-03T23:50:21Z",
+      "side": 1,
+      "message": "Please format this file to be 80 chars. git cl format doesn\u0027t format js.\n\nI use this tool to format js: https://prettier.io/ \nIt doesn\u0027t quite format the file if it includes function starting with a `%` but otherwise it\u0027s great.",
+      "revId": "9386157ff52590a2647748d338de9c423a066c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
