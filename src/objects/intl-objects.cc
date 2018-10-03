@@ -60,6 +60,16 @@ std::string Intl::GetNumberingSystem(const icu::Locale& icu_locale) {
   return value;
 }
 
+std::string Intl::GetLocaleString(const icu::Locale& icu_locale) {
+  UErrorCode status = U_ZERO_ERROR;
+  char lang[ULOC_FULLNAME_CAPACITY];
+  uloc_toLanguageTag(icu_locale.getName(), lang, ULOC_FULLNAME_CAPACITY, true,
+                     &status);
+  CHECK(U_SUCCESS(status));
+  std::string result(lang);
+  return result;
+}
+
 MaybeHandle<JSObject> Intl::CachedOrNewService(
     Isolate* isolate, Handle<String> service, Handle<Object> locales,
     Handle<Object> options, Handle<Object> internal_options) {
@@ -1411,6 +1421,68 @@ MaybeHandle<JSObject> Intl::SupportedLocalesOf(Isolate* isolate,
   std::string service_str(service->ToCString().get());
   return SupportedLocales(isolate, service_str, available_locales,
                           requested_locales, options_in);
+}
+
+icu::Locale Intl::ValidateUnicodeExtensions(
+    const icu::Locale& in_locale, const std::set<std::string>& relevant_keys) {
+  icu::Locale icu_locale(in_locale);
+  UErrorCode status = U_ZERO_ERROR;
+  std::unique_ptr<icu::StringEnumeration> keywords(
+      icu_locale.createKeywords(status));
+  if (U_FAILURE(status)) return icu_locale;
+  if (keywords.get() == nullptr) return icu_locale;
+
+  char value[ULOC_FULLNAME_CAPACITY];
+
+  int32_t length;
+  status = U_ZERO_ERROR;
+  for (const char *keyword = keywords->next(&length, status);
+       keyword != nullptr;
+       status = U_ZERO_ERROR, keyword = keywords->next(&length, status)) {
+    // Ignore failures in ICU and skip to the next keyword.
+    if (U_FAILURE(status)) continue;
+
+    icu_locale.getKeywordValue(keyword, value, ULOC_FULLNAME_CAPACITY, status);
+
+    // Ignore failures in ICU and skip to the next keyword.
+    if (U_FAILURE(status)) continue;
+
+    const char* bcp47_key = uloc_toUnicodeLocaleKey(keyword);
+    if (bcp47_key) {
+      // For extension,key not in the relevant_keys, set the value to nullptr
+      if (relevant_keys.find(bcp47_key) == relevant_keys.end()) {
+        icu_locale.setKeywordValue(keyword, nullptr, status);
+      } else if ((strncmp(bcp47_key, "nu", 2) == 0) &&
+                 ((strncmp(value, "native", 6) == 0) ||
+                  (strncmp(value, "traditio", 8) == 0) ||
+                  (strncmp(value, "finance", 7) == 0) ||
+                  (strncmp(value, "invalid", 7) == 0))) {
+        // ecma-402 #sec-intl.numberformat-internal-slots
+        // The list that is the value of the "nu" field of any locale field of
+        // [[LocaleData]] must not include the values "native", "traditio", or
+        // "finance".
+        icu_locale.setKeywordValue(keyword, nullptr, status);
+      } else if ((strncmp(bcp47_key, "co", 2) == 0) &&
+                 ((strncmp(value, "standard", 8) == 0) ||
+                  (strncmp(value, "search", 6) == 0))) {
+        // ecma-402 #sec-intl-collator-internal-slots
+        // The values "standard" and "search" must not be used as elements in
+        // any [[SortLocaleData]][locale].co and [[SearchLocaleData]][locale].co
+        // list.
+        icu_locale.setKeywordValue(keyword, nullptr, status);
+      } else if ((strncmp(bcp47_key, "hc", 2) == 0) &&
+                 !((strncmp(value, "h11", 3) == 0) ||
+                   (strncmp(value, "h12", 3) == 0) ||
+                   (strncmp(value, "h23", 3) == 0) ||
+                   (strncmp(value, "h24", 3) == 0))) {
+        // ecma-402 #sec-intl.datetimeformat-internal-slots
+        // [[LocaleData]][locale].hc must be « null, "h11", "h12", "h23", "h24"
+        // » for all locale values.
+        icu_locale.setKeywordValue(keyword, nullptr, status);
+      }
+    }
+  }
+  return icu_locale;
 }
 
 std::map<std::string, std::string> Intl::LookupUnicodeExtensions(

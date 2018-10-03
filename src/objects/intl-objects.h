@@ -75,6 +75,8 @@ class Intl {
   // NumberFormat/Calendar would.
   static std::string GetNumberingSystem(const icu::Locale& icu_locale);
 
+  static std::string GetLocaleString(const icu::Locale& icu_locale);
+
   static V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> AvailableLocalesOf(
       Isolate* isolate, Handle<String> service);
 
@@ -225,6 +227,11 @@ class Intl {
   // A helper function to help handle Unicode Extensions in locale.
   static std::map<std::string, std::string> LookupUnicodeExtensions(
     const icu::Locale& icu_locale, const std::set<std::string>& relevant_keys);
+
+  // A helper function create a locale by ignoring unknown Unicode extensions.
+  static icu::Locale ValidateUnicodeExtensions(
+      const icu::Locale& icu_locale,
+      const std::set<std::string>& relevant_keys);
 
   // In ECMA 402 v1, Intl constructors supported a mode of operation
   // where calling them with an existing object as a receiver would
