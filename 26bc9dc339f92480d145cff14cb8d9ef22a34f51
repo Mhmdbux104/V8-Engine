@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b18d27e_355dce8c",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-04T20:58:32Z",
+      "side": 1,
+      "message": "All these can be removed too (.. that\u0027s what I meant last time when I mentioned that these could to grouped together)",
+      "range": {
+        "startLine": 713,
+        "startChar": 0,
+        "endLine": 744,
+        "endChar": 92
+      },
+      "revId": "26bc9dc339f92480d145cff14cb8d9ef22a34f51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
