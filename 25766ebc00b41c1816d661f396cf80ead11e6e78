@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6eb53e7_5e4da1c2",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3529,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-04T06:20:55Z",
+      "side": 1,
+      "message": "I think it would make sense to merge the spill-ranges even if op_range is not spilled at the merge point. WDYT?",
+      "range": {
+        "startLine": 3526,
+        "startChar": 0,
+        "endLine": 3529,
+        "endChar": 55
+      },
+      "revId": "25766ebc00b41c1816d661f396cf80ead11e6e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
