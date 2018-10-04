@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "219bf71a_9bb168ce",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-04T17:48:43Z",
+      "side": 1,
+      "message": "For consistency with the other naming in CSA, how about CodeAssemblerParameterizedLabel?",
+      "revId": "4378e64d51e56971faf700180a4ea874f49ab05c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff1a1d8d_ae0398b9",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-04T17:48:43Z",
+      "side": 1,
+      "message": "CodeAssemblerParameterizedLabel?",
+      "range": {
+        "startLine": 1449,
+        "startChar": 6,
+        "endLine": 1449,
+        "endChar": 24
+      },
+      "revId": "4378e64d51e56971faf700180a4ea874f49ab05c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
