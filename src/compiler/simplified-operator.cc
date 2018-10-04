@@ -509,8 +509,6 @@ Handle<Map> FastMapParameterOf(const Operator* op) {
 
 std::ostream& operator<<(std::ostream& os, NumberOperationHint hint) {
   switch (hint) {
-    case NumberOperationHint::kSignedSmall:
-      return os << "SignedSmall";
     case NumberOperationHint::kSignedSmallInputs:
       return os << "SignedSmallInputs";
     case NumberOperationHint::kSigned32:
@@ -1084,8 +1082,6 @@ struct SimplifiedOperatorGlobalCache final {
               IrOpcode::k##Name, Operator::kFoldable | Operator::kNoThrow,  \
               #Name, 2, 1, 1, 1, 1, 0, kHint) {}                            \
   };                                                                        \
-  Name##Operator<NumberOperationHint::kSignedSmall>                         \
-      k##Name##SignedSmallOperator;                                         \
   Name##Operator<NumberOperationHint::kSignedSmallInputs>                   \
       k##Name##SignedSmallInputsOperator;                                   \
   Name##Operator<NumberOperationHint::kSigned32> k##Name##Signed32Operator; \
@@ -1105,8 +1101,6 @@ struct SimplifiedOperatorGlobalCache final {
               1, 1, 1, 1, 1, 0,
               NumberOperationParameters(kHint, VectorSlotPair())) {}
   };
-  SpeculativeToNumberOperator<NumberOperationHint::kSignedSmall>
-      kSpeculativeToNumberSignedSmallOperator;
   SpeculativeToNumberOperator<NumberOperationHint::kSigned32>
       kSpeculativeToNumberSigned32Operator;
   SpeculativeToNumberOperator<NumberOperationHint::kNumber>
@@ -1333,8 +1327,6 @@ const Operator* SimplifiedOperatorBuilder::SpeculativeToNumber(
     NumberOperationHint hint, const VectorSlotPair& feedback) {
   if (!feedback.IsValid()) {
     switch (hint) {
-      case NumberOperationHint::kSignedSmall:
-        return &cache_.kSpeculativeToNumberSignedSmallOperator;
       case NumberOperationHint::kSignedSmallInputs:
         break;
       case NumberOperationHint::kSigned32:
@@ -1538,8 +1530,6 @@ const Operator* SimplifiedOperatorBuilder::StringFromSingleCodePoint(
 #define SPECULATIVE_NUMBER_BINOP(Name)                                        \
   const Operator* SimplifiedOperatorBuilder::Name(NumberOperationHint hint) { \
     switch (hint) {                                                           \
-      case NumberOperationHint::kSignedSmall:                                 \
-        return &cache_.k##Name##SignedSmallOperator;                          \
       case NumberOperationHint::kSignedSmallInputs:                           \
         return &cache_.k##Name##SignedSmallInputsOperator;                    \
       case NumberOperationHint::kSigned32:                                    \
