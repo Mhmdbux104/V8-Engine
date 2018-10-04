@@ -860,27 +860,24 @@ Label* CodeGenerator::AddJumpTable(Label** targets, size_t target_count) {
   return jump_tables_->label();
 }
 
-
 void CodeGenerator::RecordCallPosition(Instruction* instr) {
-  CallDescriptor::Flags flags(MiscField::decode(instr->opcode()));
+  CallInformation call_info = code()->GetCallInformation(instr);
 
-  bool needs_frame_state = (flags & CallDescriptor::kNeedsFrameState);
+  RecordSafepoint(instr->reference_map(), Safepoint::kSimple, 0,
+                  call_info.NeedsFrameState() ? Safepoint::kLazyDeopt
+                                              : Safepoint::kNoLazyDeopt);
 
-  RecordSafepoint(
-      instr->reference_map(), Safepoint::kSimple, 0,
-      needs_frame_state ? Safepoint::kLazyDeopt : Safepoint::kNoLazyDeopt);
-
-  if (flags & CallDescriptor::kHasExceptionHandler) {
+  if (call_info.HasExceptionHandler()) {
     InstructionOperandConverter i(this, instr);
     RpoNumber handler_rpo = i.InputRpo(instr->InputCount() - 1);
     handlers_.push_back({GetLabel(handler_rpo), tasm()->pc_offset()});
   }
 
-  if (needs_frame_state) {
+  if (call_info.NeedsFrameState()) {
     MarkLazyDeoptSite();
-    // If the frame state is present, it starts at argument 2 - after
-    // the code address and the poison-alias index.
-    size_t frame_state_offset = 2;
+    // If the frame state is present, it starts at argument 3 - after
+    // the code address, the poison-alias index and the call ID.
+    size_t frame_state_offset = 3;
     FrameStateDescriptor* descriptor =
         GetDeoptimizationEntry(instr, frame_state_offset).descriptor();
     int pc_offset = tasm()->pc_offset();

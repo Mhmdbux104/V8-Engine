@@ -817,6 +817,7 @@ struct CallBuffer {
 // InstructionSelector::VisitCall platform independent instead.
 void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
                                                CallBufferFlags flags,
+                                               const int call_id,
                                                bool is_tail_call,
                                                int stack_param_delta) {
   OperandGenerator g(this);
@@ -934,10 +935,13 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
   const size_t poison_alias_index = 1;
   DCHECK_EQ(buffer->instruction_args.size() - 1, poison_alias_index);
 
+  // Argument 2
+  buffer->instruction_args.push_back(g.TempImmediate(call_id));
+
   // If the call needs a frame state, we insert the state information as
   // follows (n is the number of value inputs to the frame state):
-  // arg 2               : deoptimization id.
-  // arg 3 - arg (n + 2) : value inputs to the frame state.
+  // arg 3               : deoptimization id.
+  // arg 4 - arg (n + 3) : value inputs to the frame state.
   size_t frame_state_entries = 0;
   USE(frame_state_entries);  // frame_state_entries is only used for debug.
   if (buffer->frame_state_descriptor != nullptr) {
@@ -973,7 +977,7 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
                 &buffer->instruction_args, FrameStateInputKind::kStackSlot,
                 instruction_zone());
 
-    DCHECK_EQ(2 + frame_state_entries, buffer->instruction_args.size());
+    DCHECK_EQ(3 + frame_state_entries, buffer->instruction_args.size());
   }
 
   size_t input_count = static_cast<size_t>(buffer->input_count());
@@ -1022,7 +1026,7 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
     }
   }
   DCHECK_EQ(input_count, buffer->instruction_args.size() + pushed_count -
-                             frame_state_entries - 1);
+                             frame_state_entries - 2);
   if (V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK && call_tail &&
       stack_param_delta != 0) {
     // For tail calls that change the size of their parameter list and keep
@@ -2581,34 +2585,37 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
   // Improve constant pool and the heuristics in the register allocator
   // for where to emit constants.
   CallBufferFlags call_buffer_flags(kCallCodeImmediate | kCallAddressImmediate);
-  InitializeCallBuffer(node, &buffer, call_buffer_flags, false);
-
-  EmitPrepareArguments(&(buffer.pushed_nodes), call_descriptor, node);
-
-  // Pass label of exception handler block.
-  CallDescriptor::Flags flags = call_descriptor->flags();
-  if (handler) {
-    DCHECK_EQ(IrOpcode::kIfException, handler->front()->opcode());
-    flags |= CallDescriptor::kHasExceptionHandler;
-    buffer.instruction_args.push_back(g.Label(handler));
-  }
+  CallInformation call_info(
+      call_descriptor->kind(), call_descriptor->flags(),
+      call_descriptor->CalleeSavedRegisters(),
+      call_descriptor->CalleeSavedFPRegisters(), handler != nullptr,
+      static_cast<int>(call_descriptor->ParameterCount()));
+  int const call_id = sequence()->AddCallInformation(call_info);
+  InitializeCallBuffer(node, &buffer, call_buffer_flags, call_id, false);
 
   // Select the appropriate opcode based on the call type.
   InstructionCode opcode = kArchNop;
   switch (call_descriptor->kind()) {
     case CallDescriptor::kCallAddress:
-      opcode = kArchCallCFunction | MiscField::encode(static_cast<int>(
-                                        call_descriptor->ParameterCount()));
+      opcode = kArchCallCFunction;
       break;
     case CallDescriptor::kCallCodeObject:
-      opcode = kArchCallCodeObject | MiscField::encode(flags);
+      opcode = kArchCallCodeObject;
       break;
     case CallDescriptor::kCallJSFunction:
-      opcode = kArchCallJSFunction | MiscField::encode(flags);
+      opcode = kArchCallJSFunction;
       break;
     case CallDescriptor::kCallWasmFunction:
-      opcode = kArchCallWasmFunction | MiscField::encode(flags);
+      opcode = kArchCallWasmFunction;
       break;
+  }
+
+  EmitPrepareArguments(&(buffer.pushed_nodes), opcode, call_id, node);
+
+  // Pass label of exception handler block.
+  if (handler) {
+    DCHECK_EQ(IrOpcode::kIfException, handler->front()->opcode());
+    buffer.instruction_args.push_back(g.Label(handler));
   }
 
   // Emit the call instruction.
@@ -2620,7 +2627,7 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
   if (instruction_selection_failed()) return;
   call_instr->MarkAsCall();
 
-  EmitPrepareResults(&(buffer.output_nodes), call_descriptor, node);
+  EmitPrepareResults(&(buffer.output_nodes), opcode, node);
 }
 
 void InstructionSelector::VisitCallWithCallerSavedRegisters(
@@ -2653,7 +2660,13 @@ void InstructionSelector::VisitTailCall(Node* node) {
   if (callee->flags() & CallDescriptor::kFixedTargetRegister) {
     flags |= kCallFixedTargetRegister;
   }
-  InitializeCallBuffer(node, &buffer, flags, true, stack_param_delta);
+  CallInformation call_info(
+      call_descriptor->kind(), call_descriptor->flags(),
+      call_descriptor->CalleeSavedRegisters(),
+      call_descriptor->CalleeSavedFPRegisters(), false,
+      static_cast<int>(call_descriptor->ParameterCount()));
+  int const call_id = sequence()->AddCallInformation(call_info);
+  InitializeCallBuffer(node, &buffer, flags, call_id, true, stack_param_delta);
 
   // Select the appropriate opcode based on the call type.
   InstructionCode opcode;
@@ -2687,7 +2700,6 @@ void InstructionSelector::VisitTailCall(Node* node) {
         return;
     }
   }
-  opcode |= MiscField::encode(call_descriptor->flags());
 
   Emit(kArchPrepareTailCall, g.NoOutput());
 

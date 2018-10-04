@@ -790,7 +790,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kArchPrepareCallCFunction: {
       // Frame alignment requires using FP-relative frame addressing.
       frame_access_state()->SetFrameAccessToFP();
-      int const num_parameters = MiscField::decode(instr->opcode());
+      CallInformation call_info = code()->GetCallInformation(instr);
+      int const num_parameters = call_info.ParameterCount();
       __ PrepareCallCFunction(num_parameters, i.TempRegister(0));
       break;
     }
@@ -824,7 +825,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     case kArchCallCFunction: {
       MoveOperandIfAliasedWithPoisonRegister(instr, this);
-      int const num_parameters = MiscField::decode(instr->opcode());
+      CallInformation call_info = code()->GetCallInformation(instr);
+      int const num_parameters = call_info.ParameterCount();
       if (HasImmediateInput(instr, 0)) {
         ExternalReference ref = i.InputExternalReference(0);
         __ CallCFunction(ref, num_parameters);

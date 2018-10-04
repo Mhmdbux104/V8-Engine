@@ -178,19 +178,18 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   enum Flag {
     kNoFlags = 0u,
     kNeedsFrameState = 1u << 0,
-    kHasExceptionHandler = 1u << 1,
-    kCanUseRoots = 1u << 2,
+    kCanUseRoots = 1u << 1,
     // Causes the code generator to initialize the root register.
-    kInitializeRootRegister = 1u << 3,
+    kInitializeRootRegister = 1u << 2,
     // Does not ever try to allocate space on our heap.
-    kNoAllocate = 1u << 4,
+    kNoAllocate = 1u << 3,
     // Push argument count as part of function prologue.
-    kPushArgumentCount = 1u << 5,
+    kPushArgumentCount = 1u << 4,
     // Use retpoline for this call if indirect.
-    kRetpoline = 1u << 6,
+    kRetpoline = 1u << 5,
     // Use the kJavaScriptCallCodeStartRegister (fixed) register for the
     // indirect target address when calling.
-    kFixedTargetRegister = 1u << 7
+    kFixedTargetRegister = 1u << 6
   };
   typedef base::Flags<Flag> Flags;
 

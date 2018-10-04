@@ -852,6 +852,7 @@ InstructionSequence::InstructionSequence(Isolate* isolate,
       representations_(zone()),
       representation_mask_(0),
       deoptimization_entries_(zone()),
+      calls_(zone()),
       current_block_(nullptr) {}
 
 int InstructionSequence::NextVirtualRegister() {
@@ -969,6 +970,27 @@ DeoptimizationEntry const& InstructionSequence::GetDeoptimizationEntry(
   return deoptimization_entries_[state_id];
 }
 
+int InstructionSequence::AddCallInformation(CallInformation info) {
+  int call_id = static_cast<int>(calls_.size());
+  calls_.push_back(info);
+  return call_id;
+}
+
+CallInformation InstructionSequence::GetCallInformation(
+    const Instruction* instr) const {
+  size_t call_id_offset;
+  if (instr->opcode() == kArchPrepareCallCFunction) {
+    call_id_offset = 0;
+  } else {
+    DCHECK(instr->IsCall() || instr->IsTailCall());
+    call_id_offset = 2;
+  }
+  Constant constant =
+      GetImmediate(ImmediateOperand::cast(instr->InputAt(call_id_offset)));
+  const int call_id = constant.ToInt32();
+  DCHECK_LT(call_id, static_cast<int>(calls_.size()));
+  return calls_[call_id];
+}
 
 RpoNumber InstructionSequence::InputRpo(Instruction* instr, size_t index) {
   InstructionOperand* operand = instr->InputAt(index);

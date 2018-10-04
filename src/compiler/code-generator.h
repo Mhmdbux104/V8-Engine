@@ -149,6 +149,10 @@ class CodeGenerator final : public GapResolver::Assembler {
   OptimizedCompilationInfo* info() const { return info_; }
   OsrHelper* osr_helper() { return &(*osr_helper_); }
 
+  bool HasCallDescriptorFlag(Instruction* instr, CallDescriptor::Flag flag) {
+    return code()->GetCallInformation(instr).flags() & flag;
+  }
+
   // Create the FrameAccessState object. The Frame is immutable from here on.
   void CreateFrameAccessState(Frame* frame);
 

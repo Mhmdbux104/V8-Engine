@@ -14,6 +14,7 @@
 #include "src/compiler/common-operator.h"
 #include "src/compiler/frame.h"
 #include "src/compiler/instruction-codes.h"
+#include "src/compiler/linkage.h"
 #include "src/compiler/opcodes.h"
 #include "src/double.h"
 #include "src/globals.h"
@@ -1347,6 +1348,47 @@ class DeoptimizationEntry final {
 
 typedef ZoneVector<DeoptimizationEntry> DeoptimizationVector;
 
+class CallInformation {
+ public:
+  CallInformation(CallDescriptor::Kind kind, CallDescriptor::Flags flags,
+                  RegList callee_saved_registers,
+                  RegList callee_saved_fp_registers, bool has_exception_handler,
+                  int parameter_count)
+      : kind_(kind),
+        flags_(flags),
+        callee_saved_registers_(callee_saved_registers),
+        callee_saved_fp_registers_(callee_saved_fp_registers),
+        has_exception_handler_(has_exception_handler),
+        parameter_count_(parameter_count) {}
+
+  CallDescriptor::Kind kind() const { return kind_; }
+  CallDescriptor::Flags flags() const { return flags_; }
+
+  bool NeedsFrameState() const {
+    return flags() & CallDescriptor::kNeedsFrameState;
+  }
+  bool HasExceptionHandler() const { return has_exception_handler_; }
+
+  bool ClobbersRegister(int code) const {
+    return (callee_saved_registers_ & (1 << code)) == 0;
+  }
+  bool ClobbersDoubleRegister(int code) const {
+    return (callee_saved_fp_registers_ & (1 << code)) == 0;
+  }
+
+  int ParameterCount() const { return parameter_count_; }
+
+ private:
+  CallDescriptor::Kind kind_;
+  CallDescriptor::Flags flags_;
+  RegList callee_saved_registers_;
+  RegList callee_saved_fp_registers_;
+  bool has_exception_handler_;
+  int parameter_count_;
+};
+
+typedef ZoneVector<CallInformation> CallInformationVector;
+
 class V8_EXPORT_PRIVATE PhiInstruction final
     : public NON_EXPORTED_BASE(ZoneObject) {
  public:
@@ -1621,6 +1663,9 @@ class V8_EXPORT_PRIVATE InstructionSequence final
                          SourcePosition* result) const;
   void SetSourcePosition(const Instruction* instr, SourcePosition value);
 
+  int AddCallInformation(CallInformation info);
+  CallInformation GetCallInformation(const Instruction* instr) const;
+
   bool ContainsCall() const {
     for (Instruction* instr : instructions_) {
       if (instr->IsCall()) return true;
@@ -1665,6 +1710,7 @@ class V8_EXPORT_PRIVATE InstructionSequence final
   ZoneVector<MachineRepresentation> representations_;
   int representation_mask_;
   DeoptimizationVector deoptimization_entries_;
+  CallInformationVector calls_;
 
   // Used at construction time
   InstructionBlock* current_block_;
