@@ -976,7 +976,9 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
     frame_state_entries =
         1 + AddInputsToFrameStateDescriptor(
                 buffer->frame_state_descriptor, frame_state, &g, &deduplicator,
-                &buffer->instruction_args, FrameStateInputKind::kStackSlot,
+                &buffer->instruction_args,
+                callee_saved_registers_ ? FrameStateInputKind::kAny
+                                        : FrameStateInputKind::kStackSlot,
                 instruction_zone());
 
     DCHECK_EQ(3 + frame_state_entries, buffer->instruction_args.size());
