@@ -215,19 +215,26 @@ CallDescriptor* Linkage::GetRuntimeCallDescriptor(
   const int return_count = function->result_size;
   const char* debug_name = function->name;
 
+  RegList callee_saved_registers = kNoCalleeSaved;
+  RegList callee_saved_fp_registers = kNoCalleeSaved;
+
   if (!Linkage::NeedsFrameStateInput(function_id)) {
     flags = static_cast<CallDescriptor::Flags>(
         flags & ~CallDescriptor::kNeedsFrameState);
+    callee_saved_registers = CallDescriptor::CalleeSavedRegistersAcrossC();
+    callee_saved_fp_registers = CallDescriptor::CalleeSavedFPRegistersAcrossC();
   }
 
-  return GetCEntryStubCallDescriptor(zone, return_count, js_parameter_count,
-                                     debug_name, properties, flags);
+  return GetCEntryStubCallDescriptor(
+      zone, return_count, js_parameter_count, debug_name, properties, flags,
+      callee_saved_registers, callee_saved_fp_registers);
 }
 
 CallDescriptor* Linkage::GetCEntryStubCallDescriptor(
     Zone* zone, int return_count, int js_parameter_count,
     const char* debug_name, Operator::Properties properties,
-    CallDescriptor::Flags flags) {
+    CallDescriptor::Flags flags, RegList callee_saved_registers,
+    RegList callee_saved_fp_registers) {
   const size_t function_count = 1;
   const size_t num_args_count = 1;
   const size_t context_count = 1;
@@ -276,8 +283,8 @@ CallDescriptor* Linkage::GetCEntryStubCallDescriptor(
       locations.Build(),                // location_sig
       js_parameter_count,               // stack_parameter_count
       properties,                       // properties
-      kNoCalleeSaved,                   // callee-saved
-      kNoCalleeSaved,                   // callee-saved fp
+      callee_saved_registers,           // callee-saved
+      callee_saved_fp_registers,        // callee-saved fp
       flags,                            // flags
       debug_name);                      // debug name
 }
@@ -322,17 +329,17 @@ CallDescriptor* Linkage::GetJSCallDescriptor(Zone* zone, bool is_osr,
   LinkageLocation target_loc =
       is_osr ? LinkageLocation::ForSavedCallerFunction()
              : regloc(kJSFunctionRegister, MachineType::AnyTagged());
-  return new (zone) CallDescriptor(     // --
-      CallDescriptor::kCallJSFunction,  // kind
-      target_type,                      // target MachineType
-      target_loc,                       // target location
-      locations.Build(),                // location_sig
-      js_parameter_count,               // stack_parameter_count
-      Operator::kNoProperties,          // properties
-      kNoCalleeSaved,                   // callee-saved
-      kNoCalleeSaved,                   // callee-saved fp
-      CallDescriptor::kCanUseRoots |    // flags
-          flags,                        // flags
+  return new (zone) CallDescriptor(                     // --
+      CallDescriptor::kCallJSFunction,                  // kind
+      target_type,                                      // target MachineType
+      target_loc,                                       // target location
+      locations.Build(),                                // location_sig
+      js_parameter_count,                               // stack_parameter_count
+      Operator::kNoProperties,                          // properties
+      CallDescriptor::CalleeSavedRegistersAcrossC(),    // callee-saved
+      CallDescriptor::CalleeSavedFPRegistersAcrossC(),  // callee-saved fp
+      CallDescriptor::kCanUseRoots |                    // flags
+          flags,                                        // flags
       "js-call");
 }
 
@@ -396,17 +403,17 @@ CallDescriptor* Linkage::GetStubCallDescriptor(
                                 ? MachineType::Pointer()
                                 : MachineType::AnyTagged();
   LinkageLocation target_loc = LinkageLocation::ForAnyRegister(target_type);
-  return new (zone) CallDescriptor(          // --
-      kind,                                  // kind
-      target_type,                           // target MachineType
-      target_loc,                            // target location
-      locations.Build(),                     // location_sig
-      stack_parameter_count,                 // stack_parameter_count
-      properties,                            // properties
-      kNoCalleeSaved,                        // callee-saved registers
-      kNoCalleeSaved,                        // callee-saved fp
-      CallDescriptor::kCanUseRoots | flags,  // flags
-      descriptor.DebugName(),                // debug name
+  return new (zone) CallDescriptor(                     // --
+      kind,                                             // kind
+      target_type,                                      // target MachineType
+      target_loc,                                       // target location
+      locations.Build(),                                // location_sig
+      stack_parameter_count,                            // stack_parameter_count
+      properties,                                       // properties
+      CallDescriptor::CalleeSavedRegistersAcrossC(),    // callee-saved
+      CallDescriptor::CalleeSavedFPRegistersAcrossC(),  // callee-saved fp
+      CallDescriptor::kCanUseRoots | flags,             // flags
+      descriptor.DebugName(),                           // debug name
       descriptor.allocatable_registers());
 }
 

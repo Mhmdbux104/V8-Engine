@@ -2911,9 +2911,7 @@ void CodeGenerator::AssembleArchTableSwitch(Instruction* instr) {
 }
 
 void CodeGenerator::FinishFrame(Frame* frame) {
-  auto call_descriptor = linkage()->GetIncomingDescriptor();
-
-  const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
+  const RegList saves_fp = kNoCalleeSaved;
   if (saves_fp != 0) {
     frame->AlignSavedCalleeRegisterSlots();
   }
@@ -2927,7 +2925,7 @@ void CodeGenerator::FinishFrame(Frame* frame) {
     frame->AllocateSavedCalleeRegisterSlots((last - first + 1) *
                                             (kDoubleSize / kPointerSize));
   }
-  const RegList saves = call_descriptor->CalleeSavedRegisters();
+  const RegList saves = kNoCalleeSaved;
   if (saves != 0) {
     // Save callee-saved registers.
     frame->AllocateSavedCalleeRegisterSlots(base::bits::CountPopulation(saves));
@@ -2972,8 +2970,8 @@ void CodeGenerator::AssembleConstructFrame() {
     ResetSpeculationPoison();
   }
 
-  const RegList saves = call_descriptor->CalleeSavedRegisters();
-  const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
+  const RegList saves = kNoCalleeSaved;
+  const RegList saves_fp = kNoCalleeSaved;
 
   if (shrink_slots > 0) {
     DCHECK(frame_access_state()->has_frame());
@@ -3056,13 +3054,13 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
   }
 
   // Restore registers.
-  const RegList saves = call_descriptor->CalleeSavedRegisters();
+  const RegList saves = kNoCalleeSaved;
   if (saves != 0) {
     __ ldm(ia_w, sp, saves);
   }
 
   // Restore FP registers.
-  const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
+  const RegList saves_fp = kNoCalleeSaved;
   if (saves_fp != 0) {
     STATIC_ASSERT(DwVfpRegister::kNumRegisters == 32);
     uint32_t last = base::bits::CountLeadingZeros32(saves_fp) - 1;

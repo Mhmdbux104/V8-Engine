@@ -2078,28 +2078,33 @@ void LiveRangeBuilder::ProcessInstructions(const InstructionBlock* block,
       }
     }
 
-    if (instr->ClobbersRegisters()) {
+    if (instr->IsCall()) {
       for (int i = 0; i < config()->num_allocatable_general_registers(); ++i) {
         // Create a UseInterval at this instruction for all fixed registers,
         // (including the instruction outputs). Adding another UseInterval here
         // is OK because AddUseInterval will just merge it with the existing
         // one at the end of the range.
+        CallInformation call_info = code()->GetCallInformation(instr);
         int code = config()->GetAllocatableGeneralCode(i);
-        TopLevelLiveRange* range = FixedLiveRangeFor(code);
-        range->AddUseInterval(curr_position, curr_position.End(),
-                              allocation_zone());
+        if (call_info.ClobbersRegister(code)) {
+          TopLevelLiveRange* range = FixedLiveRangeFor(code);
+          range->AddUseInterval(curr_position, curr_position.End(),
+                                allocation_zone());
+        }
       }
-    }
 
-    if (instr->ClobbersDoubleRegisters()) {
       for (int i = 0; i < config()->num_allocatable_double_registers(); ++i) {
         // Add a UseInterval for all DoubleRegisters. See comment above for
         // general registers.
+        CallInformation call_info = code()->GetCallInformation(instr);
         int code = config()->GetAllocatableDoubleCode(i);
-        TopLevelLiveRange* range =
-            FixedFPLiveRangeFor(code, MachineRepresentation::kFloat64);
-        range->AddUseInterval(curr_position, curr_position.End(),
-                              allocation_zone());
+        // TODO(arm): Fix fp aliasing.
+        if (!kSimpleFPAliasing || call_info.ClobbersDoubleRegister(code)) {
+          TopLevelLiveRange* range =
+              FixedFPLiveRangeFor(code, MachineRepresentation::kFloat64);
+          range->AddUseInterval(curr_position, curr_position.End(),
+                                allocation_zone());
+        }
       }
       // Clobber fixed float registers on archs with non-simple aliasing.
       if (!kSimpleFPAliasing) {

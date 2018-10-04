@@ -28,7 +28,8 @@ InstructionSelector::InstructionSelector(
     SourcePositionMode source_position_mode, Features features,
     EnableScheduling enable_scheduling,
     EnableRootsRelativeAddressing enable_roots_relative_addressing,
-    PoisoningMitigationLevel poisoning_level, EnableTraceTurboJson trace_turbo)
+    PoisoningMitigationLevel poisoning_level, EnableTraceTurboJson trace_turbo,
+    EnableCalleeSavedRegisters callee_saved_registers)
     : zone_(zone),
       linkage_(linkage),
       sequence_(sequence),
@@ -54,7 +55,8 @@ InstructionSelector::InstructionSelector(
       frame_(frame),
       instruction_selection_failed_(false),
       instr_origins_(sequence->zone()),
-      trace_turbo_(trace_turbo) {
+      trace_turbo_(trace_turbo),
+      callee_saved_registers_(callee_saved_registers) {
   instructions_.reserve(node_count);
   continuation_inputs_.reserve(5);
   continuation_outputs_.reserve(2);
@@ -2587,8 +2589,13 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
   CallBufferFlags call_buffer_flags(kCallCodeImmediate | kCallAddressImmediate);
   CallInformation call_info(
       call_descriptor->kind(), call_descriptor->flags(),
-      call_descriptor->CalleeSavedRegisters(),
-      call_descriptor->CalleeSavedFPRegisters(), handler != nullptr,
+      callee_saved_registers_ == kEnableCalleeSavedRegisters
+          ? call_descriptor->CalleeSavedRegisters()
+          : kNoCalleeSaved,
+      callee_saved_registers_ == kEnableCalleeSavedRegisters
+          ? call_descriptor->CalleeSavedFPRegisters()
+          : kNoCalleeSaved,
+      handler != nullptr,
       static_cast<int>(call_descriptor->StackParameterSlots()));
   int const call_id = sequence()->AddCallInformation(call_info);
   InitializeCallBuffer(node, &buffer, call_buffer_flags, call_id, false);
@@ -2660,9 +2667,13 @@ void InstructionSelector::VisitTailCall(Node* node) {
   }
   CallInformation call_info(
       call_descriptor->kind(), call_descriptor->flags(),
-      call_descriptor->CalleeSavedRegisters(),
-      call_descriptor->CalleeSavedFPRegisters(), false,
-      static_cast<int>(call_descriptor->StackParameterSlots()));
+      callee_saved_registers_ == kEnableCalleeSavedRegisters
+          ? call_descriptor->CalleeSavedRegisters()
+          : kNoCalleeSaved,
+      callee_saved_registers_ == kEnableCalleeSavedRegisters
+          ? call_descriptor->CalleeSavedFPRegisters()
+          : kNoCalleeSaved,
+      false, static_cast<int>(call_descriptor->StackParameterSlots()));
   int const call_id = sequence()->AddCallInformation(call_info);
   InitializeCallBuffer(node, &buffer, flags, call_id, true, stack_param_delta);
 
@@ -2820,10 +2831,15 @@ void InstructionSelector::EmitCall(Constant callee, InstructionCode opcode,
                                    CallDescriptor* descriptor, Node* node,
                                    size_t input_count, Node** inputs) {
   OperandGenerator g(this);
-  CallInformation call_info(descriptor->kind(), descriptor->flags(),
-                            descriptor->CalleeSavedRegisters(),
-                            descriptor->CalleeSavedFPRegisters(), false,
-                            static_cast<int>(descriptor->ParameterCount()));
+  CallInformation call_info(
+      descriptor->kind(), descriptor->flags(),
+      callee_saved_registers_ == kEnableCalleeSavedRegisters
+          ? descriptor->CalleeSavedRegisters()
+          : kNoCalleeSaved,
+      callee_saved_registers_ == kEnableCalleeSavedRegisters
+          ? descriptor->CalleeSavedFPRegisters()
+          : kNoCalleeSaved,
+      false, static_cast<int>(descriptor->StackParameterSlots()));
   const int call_id = sequence()->AddCallInformation(call_info);
 
   InstructionOperandVector instruction_args(zone());
@@ -2893,10 +2909,15 @@ void InstructionSelector::EmitCall(Constant callee, InstructionCode opcode,
                                    size_t input_count,
                                    InstructionOperand* inputs) {
   OperandGenerator g(this);
-  CallInformation call_info(descriptor->kind(), descriptor->flags(),
-                            descriptor->CalleeSavedRegisters(),
-                            descriptor->CalleeSavedFPRegisters(), false,
-                            static_cast<int>(descriptor->ParameterCount()));
+  CallInformation call_info(
+      descriptor->kind(), descriptor->flags(),
+      callee_saved_registers_ == kEnableCalleeSavedRegisters
+          ? descriptor->CalleeSavedRegisters()
+          : kNoCalleeSaved,
+      callee_saved_registers_ == kEnableCalleeSavedRegisters
+          ? descriptor->CalleeSavedFPRegisters()
+          : kNoCalleeSaved,
+      false, static_cast<int>(descriptor->StackParameterSlots()));
   const int call_id = sequence()->AddCallInformation(call_info);
 
   InstructionOperandVector instruction_args(zone());

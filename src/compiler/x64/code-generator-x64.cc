@@ -3154,9 +3154,7 @@ static const int kQuadWordSize = 16;
 }  // namespace
 
 void CodeGenerator::FinishFrame(Frame* frame) {
-  auto call_descriptor = linkage()->GetIncomingDescriptor();
-
-  const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
+  const RegList saves_fp = kNoCalleeSaved;
   if (saves_fp != 0) {
     frame->AlignSavedCalleeRegisterSlots();
     if (saves_fp != 0) {  // Save callee-saved XMM registers.
@@ -3165,7 +3163,7 @@ void CodeGenerator::FinishFrame(Frame* frame) {
                                               (kQuadWordSize / kPointerSize));
     }
   }
-  const RegList saves = call_descriptor->CalleeSavedRegisters();
+  const RegList saves = kNoCalleeSaved;
   if (saves != 0) {  // Save callee-saved registers.
     int count = 0;
     for (int i = Register::kNumRegisters - 1; i >= 0; i--) {
@@ -3216,8 +3214,8 @@ void CodeGenerator::AssembleConstructFrame() {
     ResetSpeculationPoison();
   }
 
-  const RegList saves = call_descriptor->CalleeSavedRegisters();
-  const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
+  const RegList saves = kNoCalleeSaved;
+  const RegList saves_fp = kNoCalleeSaved;
 
   if (shrink_slots > 0) {
     DCHECK(frame_access_state()->has_frame());
@@ -3293,7 +3291,7 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
   auto call_descriptor = linkage()->GetIncomingDescriptor();
 
   // Restore registers.
-  const RegList saves = call_descriptor->CalleeSavedRegisters();
+  const RegList saves = kNoCalleeSaved;
   if (saves != 0) {
     const int returns = frame()->GetReturnSlotCount();
     if (returns != 0) {
@@ -3304,7 +3302,7 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
       __ popq(Register::from_code(i));
     }
   }
-  const RegList saves_fp = call_descriptor->CalleeSavedFPRegisters();
+  const RegList saves_fp = kNoCalleeSaved;
   if (saves_fp != 0) {
     const uint32_t saves_fp_count = base::bits::CountPopulation(saves_fp);
     const int stack_size = saves_fp_count * kQuadWordSize;
@@ -3324,8 +3322,8 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
 
   // Might need rcx for scratch if pop_size is too big or if there is a variable
   // pop count.
-  DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & rcx.bit());
-  DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & rdx.bit());
+  DCHECK_EQ(0u, kNoCalleeSaved & rcx.bit());
+  DCHECK_EQ(0u, kNoCalleeSaved & rdx.bit());
   size_t pop_size = call_descriptor->StackParameterSlots() * kPointerSize;
   X64OperandConverter g(this, nullptr);
   if (call_descriptor->IsCFunctionCall()) {

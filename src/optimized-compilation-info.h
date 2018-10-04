@@ -57,7 +57,8 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
     kTraceTurboJson = 1 << 14,
     kTraceTurboGraph = 1 << 15,
     kTraceTurboScheduled = 1 << 16,
-    kWasmRuntimeExceptionSupport = 1 << 17
+    kWasmRuntimeExceptionSupport = 1 << 17,
+    kHasCalleeSavedRegisters = 1 << 18
   };
 
   // Construct a compilation info for optimized compilation.
@@ -89,6 +90,11 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   JavaScriptFrame* osr_frame() const { return osr_frame_; }
 
   // Flags used by optimized compilation.
+
+  void MarkAsHasCalleeSavedRegisters() { SetFlag(kHasCalleeSavedRegisters); }
+  bool has_callee_saved_registers() const {
+    return GetFlag(kHasCalleeSavedRegisters);
+  }
 
   void MarkAsFunctionContextSpecializing() {
     SetFlag(kFunctionContextSpecializing);

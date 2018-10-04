@@ -157,6 +157,21 @@ namespace {
 #endif
 }  // namespace
 
+RegList CallDescriptor::CalleeSavedRegistersAcrossC() {
+#ifdef CALLEE_SAVE_REGISTERS
+  return CALLEE_SAVE_REGISTERS;
+#else
+  return 0;
+#endif
+}
+
+RegList CallDescriptor::CalleeSavedFPRegistersAcrossC() {
+#ifdef CALLEE_SAVE_FP_REGISTERS
+  return CALLEE_SAVE_FP_REGISTERS;
+#else
+  return 0;
+#endif
+}
 
 // General code uses the above configuration data.
 CallDescriptor* Linkage::GetSimplifiedCDescriptor(
@@ -298,18 +313,6 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(
     }
   }
 
-#ifdef CALLEE_SAVE_REGISTERS
-  const RegList kCalleeSaveRegisters = CALLEE_SAVE_REGISTERS;
-#else
-  const RegList kCalleeSaveRegisters = 0;
-#endif
-
-#ifdef CALLEE_SAVE_FP_REGISTERS
-  const RegList kCalleeSaveFPRegisters = CALLEE_SAVE_FP_REGISTERS;
-#else
-  const RegList kCalleeSaveFPRegisters = 0;
-#endif
-
   // The target for C calls is always an address (i.e. machine pointer).
   MachineType target_type = MachineType::Pointer();
   LinkageLocation target_loc = LinkageLocation::ForAnyRegister(target_type);
@@ -318,15 +321,15 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(
     flags |= CallDescriptor::kInitializeRootRegister;
   }
 
-  return new (zone) CallDescriptor(  // --
-      CallDescriptor::kCallAddress,  // kind
-      target_type,                   // target MachineType
-      target_loc,                    // target location
-      locations.Build(),             // location_sig
-      stack_offset,                  // stack_parameter_slots
-      Operator::kNoThrow,            // properties
-      kCalleeSaveRegisters,          // callee-saved registers
-      kCalleeSaveFPRegisters,        // callee-saved fp regs
+  return new (zone) CallDescriptor(                   // --
+      CallDescriptor::kCallAddress,                   // kind
+      target_type,                                    // target MachineType
+      target_loc,                                     // target location
+      locations.Build(),                              // location_sig
+      stack_offset,                                   // stack_parameter_slots
+      Operator::kNoThrow,                             // properties
+      CallDescriptor::CalleeSavedRegistersAcrossC(),  // callee-saved registers
+      CallDescriptor::CalleeSavedFPRegistersAcrossC(),  // callee-saved fp regs
       flags, "c-call");
 }
 

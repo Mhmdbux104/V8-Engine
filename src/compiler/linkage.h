@@ -296,6 +296,12 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   // Get the callee-saved FP registers, if any, across this call.
   RegList CalleeSavedFPRegisters() const { return callee_saved_fp_registers_; }
 
+  // Get the callee-saved registers across a call to C.
+  static RegList CalleeSavedRegistersAcrossC();
+
+  // Get the callee-saved registers across a call to C.
+  static RegList CalleeSavedFPRegistersAcrossC();
+
   const char* debug_name() const { return debug_name_; }
 
   bool UsesOnlyRegisters() const;
@@ -384,7 +390,9 @@ class V8_EXPORT_PRIVATE Linkage : public NON_EXPORTED_BASE(ZoneObject) {
   static CallDescriptor* GetCEntryStubCallDescriptor(
       Zone* zone, int return_count, int js_parameter_count,
       const char* debug_name, Operator::Properties properties,
-      CallDescriptor::Flags flags);
+      CallDescriptor::Flags flags,
+      RegList callee_saved_registers = kNoCalleeSaved,
+      RegList callee_saved_fp_registers = kNoCalleeSaved);
 
   static CallDescriptor* GetStubCallDescriptor(
       Zone* zone, const CallInterfaceDescriptor& descriptor,

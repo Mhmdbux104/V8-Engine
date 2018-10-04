@@ -4109,8 +4109,7 @@ void CodeGenerator::AssembleArchTableSwitch(Instruction* instr) {
 //                                            ^ esp                        ^ ebp
 
 void CodeGenerator::FinishFrame(Frame* frame) {
-  auto call_descriptor = linkage()->GetIncomingDescriptor();
-  const RegList saves = call_descriptor->CalleeSavedRegisters();
+  const RegList saves = kNoCalleeSaved;
   if (saves != 0) {  // Save callee-saved registers.
     DCHECK(!info()->is_osr());
     int pushed = 0;
@@ -4158,7 +4157,7 @@ void CodeGenerator::AssembleConstructFrame() {
     ResetSpeculationPoison();
   }
 
-  const RegList saves = call_descriptor->CalleeSavedRegisters();
+  const RegList saves = kNoCalleeSaved;
   if (shrink_slots > 0) {
     DCHECK(frame_access_state()->has_frame());
     if (info()->IsWasm() && shrink_slots > 128) {
@@ -4218,7 +4217,7 @@ void CodeGenerator::AssembleConstructFrame() {
 void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
   auto call_descriptor = linkage()->GetIncomingDescriptor();
 
-  const RegList saves = call_descriptor->CalleeSavedRegisters();
+  const RegList saves = kNoCalleeSaved;
   // Restore registers.
   if (saves != 0) {
     const int returns = frame()->GetReturnSlotCount();
@@ -4233,7 +4232,7 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
 
   // Might need ecx for scratch if pop_size is too big or if there is a variable
   // pop count.
-  DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & ecx.bit());
+  DCHECK_EQ(0u, kNoCalleeSaved & ecx.bit());
   size_t pop_size = call_descriptor->StackParameterSlots() * kPointerSize;
   IA32OperandConverter g(this, nullptr);
   if (call_descriptor->IsCFunctionCall()) {
@@ -4253,8 +4252,8 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
       AssembleDeconstructFrame();
     }
   }
-  DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & edx.bit());
-  DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & ecx.bit());
+  DCHECK_EQ(0u, kNoCalleeSaved & edx.bit());
+  DCHECK_EQ(0u, kNoCalleeSaved & ecx.bit());
   if (pop->IsImmediate()) {
     DCHECK_EQ(Constant::kInt32, g.ToConstant(pop).type());
     pop_size += g.ToConstant(pop).ToInt32() * kPointerSize;

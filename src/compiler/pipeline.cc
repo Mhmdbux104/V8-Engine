@@ -377,9 +377,6 @@ class PipelineData {
         InstructionSequence(isolate(), instruction_zone(), instruction_blocks);
     if (call_descriptor && call_descriptor->RequiresFrameAsIncoming()) {
       sequence_->instruction_blocks()[0]->mark_needs_frame();
-    } else {
-      DCHECK_EQ(0u, call_descriptor->CalleeSavedFPRegisters());
-      DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters());
     }
   }
 
@@ -1716,7 +1713,10 @@ struct InstructionSelectionPhase {
         data->info()->GetPoisoningMitigationLevel(),
         data->info()->trace_turbo_json_enabled()
             ? InstructionSelector::kEnableTraceTurboJson
-            : InstructionSelector::kDisableTraceTurboJson);
+            : InstructionSelector::kDisableTraceTurboJson,
+        data->info()->has_callee_saved_registers()
+            ? InstructionSelector::kEnableCalleeSavedRegisters
+            : InstructionSelector::kDisableCalleeSavedRegisters);
     if (!selector.SelectInstructions()) {
       data->set_compilation_failed();
     }

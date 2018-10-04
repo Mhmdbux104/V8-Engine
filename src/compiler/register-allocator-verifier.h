@@ -136,7 +136,7 @@ class BlockAssessments : public ZoneObject {
   explicit BlockAssessments(Zone* zone)
       : map_(zone), map_for_moves_(zone), zone_(zone) {}
   void Drop(InstructionOperand operand) { map_.erase(operand); }
-  void DropRegisters();
+  void DropRegisters(CallInformation call_info);
   void AddDefinition(InstructionOperand operand, int virtual_register) {
     auto existent = map_.find(operand);
     if (existent != map_.end()) {

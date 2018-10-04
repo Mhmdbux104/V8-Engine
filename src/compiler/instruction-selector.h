@@ -260,6 +260,10 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
     kEnableSwitchJumpTable
   };
   enum EnableTraceTurboJson { kDisableTraceTurboJson, kEnableTraceTurboJson };
+  enum EnableCalleeSavedRegisters {
+    kDisableCalleeSavedRegisters,
+    kEnableCalleeSavedRegisters
+  };
 
   InstructionSelector(
       Zone* zone, size_t node_count, Linkage* linkage,
@@ -275,7 +279,9 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
           kDisableRootsRelativeAddressing,
       PoisoningMitigationLevel poisoning_level =
           PoisoningMitigationLevel::kDontPoison,
-      EnableTraceTurboJson trace_turbo = kDisableTraceTurboJson);
+      EnableTraceTurboJson trace_turbo = kDisableTraceTurboJson,
+      EnableCalleeSavedRegisters callee_saved_registers =
+          kDisableCalleeSavedRegisters);
 
   // Visit code for the entire graph with the included schedule.
   bool SelectInstructions();
@@ -791,6 +797,7 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
   bool instruction_selection_failed_;
   ZoneVector<std::pair<int, int>> instr_origins_;
   EnableTraceTurboJson trace_turbo_;
+  EnableCalleeSavedRegisters callee_saved_registers_;
 };
 
 }  // namespace compiler

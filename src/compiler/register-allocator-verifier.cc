@@ -302,12 +302,18 @@ void BlockAssessments::PerformParallelMoves(const ParallelMove* moves) {
   map_for_moves_.clear();
 }
 
-void BlockAssessments::DropRegisters() {
+void BlockAssessments::DropRegisters(CallInformation call_info) {
   for (auto iterator = map().begin(), end = map().end(); iterator != end;) {
     auto current = iterator;
     ++iterator;
     InstructionOperand op = current->first;
-    if (op.IsAnyRegister()) map().erase(current);
+    if (op.IsAnyRegister()) {
+      int code = LocationOperand::cast(op).register_code();
+      if ((op.IsRegister() && call_info.ClobbersRegister(code)) ||
+          (op.IsFPRegister() && call_info.ClobbersDoubleRegister(code))) {
+        map().erase(current);
+      }
+    }
   }
 }
 
@@ -519,7 +525,8 @@ void RegisterAllocatorVerifier::VerifyGapMoves() {
         block_assessments->Drop(*instr->TempAt(i));
       }
       if (instr->IsCall()) {
-        block_assessments->DropRegisters();
+        CallInformation call_info = sequence()->GetCallInformation(instr);
+        block_assessments->DropRegisters(call_info);
       }
       for (size_t i = 0; i < instr->OutputCount(); ++i, ++count) {
         int virtual_register = op_constraints[count].virtual_register_;
