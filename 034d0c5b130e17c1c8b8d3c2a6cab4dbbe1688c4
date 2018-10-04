@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "36dc6e61_330938a4",
+        "filename": "src/compiler/graph-visualizer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-10-04T09:17:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f75ec4_b19f590a",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "034d0c5b130e17c1c8b8d3c2a6cab4dbbe1688c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf064986_df6a3148",
         "filename": "src/v8.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-02T12:57:18Z",
       "side": 1,
       "message": "suggestion: Would it make sense to move this into {WasmEngine::InitializeOncePerProcess} instead? WDYT?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "034d0c5b130e17c1c8b8d3c2a6cab4dbbe1688c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "543ff78e_895522ed",
+        "filename": "src/v8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-10-04T09:17:27Z",
+      "side": 1,
+      "message": "While the wasm engine is currently the place where this will get used, the file is conceptually the process wide one, which will be used by all process-wide compiles. So I prefer this place, because this is where I would probably look first.",
+      "parentUuid": "cf064986_df6a3148",
       "range": {
         "startLine": 77,
         "startChar": 0,
