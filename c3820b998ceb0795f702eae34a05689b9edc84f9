@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "850c19ea_ee1f28a3",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-04T09:36:36Z",
+      "side": 1,
+      "message": "This is a duplicate. Do you want to simply replace the old one?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 40
+      },
+      "revId": "c3820b998ceb0795f702eae34a05689b9edc84f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
