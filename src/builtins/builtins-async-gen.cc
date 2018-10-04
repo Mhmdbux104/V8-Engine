@@ -28,6 +28,10 @@ Node* AsyncBuiltinsAssembler::Await(
     Node* on_resolve_context_index, Node* on_reject_context_index,
     Node* is_predicted_as_caught) {
   Node* const native_context = LoadNativeContext(context);
+  Node* const promise_fun =
+      LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX);
+  CSA_ASSERT(this, IsFunctionWithPrototypeSlotMap(LoadMap(promise_fun)));
+  CSA_ASSERT(this, IsConstructor(promise_fun));
 
   static const int kWrappedPromiseOffset =
       FixedArray::SizeFor(Context::MIN_CONTEXT_SLOTS);
@@ -39,6 +43,12 @@ Node* AsyncBuiltinsAssembler::Await(
       kResolveClosureOffset + JSFunction::kSizeWithoutPrototype;
   static const int kTotalSize =
       kRejectClosureOffset + JSFunction::kSizeWithoutPrototype;
+
+  TNode<Word32T> flag_value = UncheckedCast<Word32T>(Load(
+      MachineType::Int32(),
+      ExternalConstant(
+          ExternalReference::address_of_harmony_await_optimization_flag())));
+  VARIABLE(main_promise, MachineRepresentation::kTagged);
 
   Node* const base = AllocateInNewSpace(kTotalSize);
   Node* const closure_context = base;
@@ -60,9 +70,6 @@ Node* AsyncBuiltinsAssembler::Await(
   }
 
   // Let promiseCapability be ! NewPromiseCapability(%Promise%).
-  Node* const promise_fun =
-      LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX);
-  CSA_ASSERT(this, IsFunctionWithPrototypeSlotMap(LoadMap(promise_fun)));
   Node* const promise_map =
       LoadObjectField(promise_fun, JSFunction::kPrototypeOrInitialMapOffset);
   // Assert that the JSPromise map has an instance size is
@@ -70,16 +77,32 @@ Node* AsyncBuiltinsAssembler::Await(
   CSA_ASSERT(this, WordEqual(LoadMapInstanceSizeInWords(promise_map),
                              IntPtrConstant(JSPromise::kSizeWithEmbedderFields /
                                             kPointerSize)));
-  Node* const wrapped_value = InnerAllocate(base, kWrappedPromiseOffset);
+
+  Label if_old(this), if_optimized(this), continuation(this);
+  Branch(Word32Equal(flag_value, Int32Constant(0)), &if_old, &if_optimized);
+
+  BIND(&if_old);
   {
-    // Initialize Promise
-    StoreMapNoWriteBarrier(wrapped_value, promise_map);
-    InitializeJSObjectFromMap(
-        wrapped_value, promise_map,
-        IntPtrConstant(JSPromise::kSizeWithEmbedderFields));
-    PromiseInit(wrapped_value);
+    main_promise.Bind(InnerAllocate(base, kWrappedPromiseOffset));
+    {
+      // Initialize Promise
+      StoreMapNoWriteBarrier(main_promise.value(), promise_map);
+      InitializeJSObjectFromMap(
+          main_promise.value(), promise_map,
+          IntPtrConstant(JSPromise::kSizeWithEmbedderFields));
+      PromiseInit(main_promise.value());
+    }
+    Goto(&continuation);
+  }
+  BIND(&if_optimized);
+  {
+    // 2. Let promise be ? PromiseResolve(« promise »).
+    main_promise.Bind(
+        CallBuiltin(Builtins::kPromiseResolve, context, promise_fun, value));
+    Goto(&continuation);
   }
 
+  BIND(&continuation);
   Node* const throwaway = InnerAllocate(base, kThrowawayPromiseOffset);
   {
     // Initialize throwawayPromise
@@ -108,15 +131,26 @@ Node* AsyncBuiltinsAssembler::Await(
     // Add PromiseHooks if needed
     Label next(this);
     GotoIfNot(IsPromiseHookEnabledOrHasAsyncEventDelegate(), &next);
-    CallRuntime(Runtime::kAwaitPromisesInit, context, wrapped_value,
+
+    CallRuntime(Runtime::kAwaitPromisesInit, context, main_promise.value(),
                 outer_promise, throwaway);
     Goto(&next);
     BIND(&next);
   }
 
-  // Perform ! Call(promiseCapability.[[Resolve]], undefined, « promise »).
-  CallBuiltin(Builtins::kResolvePromise, context, wrapped_value, value);
+  Label after_resolve_wrapper(this), if_resolve_wrapper(this);
+  Branch(Word32Equal(flag_value, Int32Constant(0)), &if_resolve_wrapper,
+         &after_resolve_wrapper);
 
+  BIND(&if_resolve_wrapper);
+  {
+    // Perform ! Call(promiseCapability.[[Resolve]], undefined, « promise »).
+    CallBuiltin(Builtins::kResolvePromise, context, main_promise.value(),
+                value);
+    Goto(&after_resolve_wrapper);
+  }
+
+  BIND(&after_resolve_wrapper);
   // The Promise will be thrown away and not handled, but it shouldn't trigger
   // unhandled reject events as its work is done
   PromiseSetHasHandler(throwaway);
@@ -152,130 +186,9 @@ Node* AsyncBuiltinsAssembler::Await(
 
   Goto(&do_perform_promise_then);
   BIND(&do_perform_promise_then);
-  return CallBuiltin(Builtins::kPerformPromiseThen, context, wrapped_value,
-                     on_resolve, on_reject, throwaway);
-}
 
-Node* AsyncBuiltinsAssembler::AwaitOptimized(
-    Node* context, Node* generator, Node* value, Node* outer_promise,
-    Node* on_resolve_context_index, Node* on_reject_context_index,
-    Node* is_predicted_as_caught) {
-  Node* const native_context = LoadNativeContext(context);
-  Node* const promise_fun =
-      LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX);
-  CSA_ASSERT(this, IsFunctionWithPrototypeSlotMap(LoadMap(promise_fun)));
-  CSA_ASSERT(this, IsConstructor(promise_fun));
-
-  static const int kThrowawayPromiseOffset =
-      FixedArray::SizeFor(Context::MIN_CONTEXT_SLOTS);
-  static const int kResolveClosureOffset =
-      kThrowawayPromiseOffset + JSPromise::kSizeWithEmbedderFields;
-  static const int kRejectClosureOffset =
-      kResolveClosureOffset + JSFunction::kSizeWithoutPrototype;
-  static const int kTotalSize =
-      kRejectClosureOffset + JSFunction::kSizeWithoutPrototype;
-
-  // 2. Let promise be ? PromiseResolve(« promise »).
-  Node* const promise =
-      CallBuiltin(Builtins::kPromiseResolve, context, promise_fun, value);
-
-  Node* const base = AllocateInNewSpace(kTotalSize);
-  Node* const closure_context = base;
-  {
-    // Initialize the await context, storing the {generator} as extension.
-    StoreMapNoWriteBarrier(closure_context, RootIndex::kAwaitContextMap);
-    StoreObjectFieldNoWriteBarrier(closure_context, Context::kLengthOffset,
-                                   SmiConstant(Context::MIN_CONTEXT_SLOTS));
-    Node* const empty_scope_info =
-        LoadContextElement(native_context, Context::SCOPE_INFO_INDEX);
-    StoreContextElementNoWriteBarrier(
-        closure_context, Context::SCOPE_INFO_INDEX, empty_scope_info);
-    StoreContextElementNoWriteBarrier(closure_context, Context::PREVIOUS_INDEX,
-                                      native_context);
-    StoreContextElementNoWriteBarrier(closure_context, Context::EXTENSION_INDEX,
-                                      generator);
-    StoreContextElementNoWriteBarrier(
-        closure_context, Context::NATIVE_CONTEXT_INDEX, native_context);
-  }
-
-  Node* const promise_map =
-      LoadObjectField(promise_fun, JSFunction::kPrototypeOrInitialMapOffset);
-  // Assert that the JSPromise map has an instance size is
-  // JSPromise::kSizeWithEmbedderFields.
-  CSA_ASSERT(this, WordEqual(LoadMapInstanceSizeInWords(promise_map),
-                             IntPtrConstant(JSPromise::kSizeWithEmbedderFields /
-                                            kPointerSize)));
-  Node* const throwaway = InnerAllocate(base, kThrowawayPromiseOffset);
-  {
-    // Initialize throwawayPromise
-    StoreMapNoWriteBarrier(throwaway, promise_map);
-    InitializeJSObjectFromMap(
-        throwaway, promise_map,
-        IntPtrConstant(JSPromise::kSizeWithEmbedderFields));
-    PromiseInit(throwaway);
-  }
-
-  Node* const on_resolve = InnerAllocate(base, kResolveClosureOffset);
-  {
-    // Initialize resolve handler
-    InitializeNativeClosure(closure_context, native_context, on_resolve,
-                            on_resolve_context_index);
-  }
-
-  Node* const on_reject = InnerAllocate(base, kRejectClosureOffset);
-  {
-    // Initialize reject handler
-    InitializeNativeClosure(closure_context, native_context, on_reject,
-                            on_reject_context_index);
-  }
-
-  {
-    // Add PromiseHooks if needed
-    Label next(this);
-    GotoIfNot(IsPromiseHookEnabledOrHasAsyncEventDelegate(), &next);
-    CallRuntime(Runtime::kAwaitPromisesInit, context, promise, outer_promise,
-                throwaway);
-    Goto(&next);
-    BIND(&next);
-  }
-
-  // The Promise will be thrown away and not handled, but it shouldn't trigger
-  // unhandled reject events as its work is done
-  PromiseSetHasHandler(throwaway);
-
-  Label do_perform_promise_then(this);
-  GotoIfNot(IsDebugActive(), &do_perform_promise_then);
-  {
-    Label common(this);
-    GotoIf(TaggedIsSmi(value), &common);
-    GotoIfNot(HasInstanceType(value, JS_PROMISE_TYPE), &common);
-    {
-      // Mark the reject handler callback to be a forwarding edge, rather
-      // than a meaningful catch handler
-      Node* const key =
-          HeapConstant(factory()->promise_forwarding_handler_symbol());
-      SetPropertyStrict(CAST(context), CAST(on_reject), CAST(key),
-                        TrueConstant());
-
-      GotoIf(IsFalse(is_predicted_as_caught), &common);
-      PromiseSetHandledHint(value);
-    }
-
-    Goto(&common);
-    BIND(&common);
-    // Mark the dependency to outer Promise in case the throwaway Promise is
-    // found on the Promise stack
-    CSA_SLOW_ASSERT(this, HasInstanceType(outer_promise, JS_PROMISE_TYPE));
-
-    Node* const key = HeapConstant(factory()->promise_handled_by_symbol());
-    SetPropertyStrict(CAST(context), CAST(throwaway), CAST(key),
-                      CAST(outer_promise));
-  }
-
-  Goto(&do_perform_promise_then);
-  BIND(&do_perform_promise_then);
-  return CallBuiltin(Builtins::kPerformPromiseThen, native_context, promise,
-                     on_resolve, on_reject, throwaway);
+  return CallBuiltin(Builtins::kPerformPromiseThen, context,
+                     main_promise.value(), on_resolve, on_reject, throwaway);
 }
 
 void AsyncBuiltinsAssembler::InitializeNativeClosure(Node* context,
