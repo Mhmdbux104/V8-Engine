@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-"use strict"
+"use strict";
 
 function $(id) {
   return document.getElementById(id);
@@ -1394,10 +1394,15 @@ class SourceData {
   }
 
   getScript(name) {
-    let nameAndSource = name.split(" ")
+    let nameAndSource = name.split(" ");
     console.assert(nameAndSource.length >= 2);
-    let sourceAndLine = nameAndSource[1].split(":");
-    return this.scripts.get(sourceAndLine[0]);
+    // URLs can have colons in them, for example after protocol and before port
+    // Get script path by splitting url from the second last colon ( line number separator )
+    let sourcePath = nameAndSource[1];
+    let columnIndex = sourcePath.lastIndexOf(':');
+    let lineNumberIndex = sourcePath.lastIndexOf(':', columnIndex - 1);
+
+    return this.scripts.get(sourcePath.substr(0, lineNumberIndex));
   }
 
   getLineForScriptOffset(name, scriptOffset) {
