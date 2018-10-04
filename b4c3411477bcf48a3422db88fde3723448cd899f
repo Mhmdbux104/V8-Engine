@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dda2fae3_0b417d44",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-04T09:42:24Z",
+      "side": 1,
+      "message": "*is_simple \u003d true;",
+      "revId": "b4c3411477bcf48a3422db88fde3723448cd899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b049980_965ec26b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-04T09:42:24Z",
+      "side": 1,
+      "message": "I\u0027d rather expect the callee function to always set some value.",
+      "revId": "b4c3411477bcf48a3422db88fde3723448cd899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a71994c_32e28e22",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3785,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-04T09:42:24Z",
+      "side": 1,
+      "message": "... otherwise it\u0027s not clear if the is_simple would be properly set here. Or is it supposed to accumulate is_simple over all of the parameters?",
+      "revId": "b4c3411477bcf48a3422db88fde3723448cd899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
