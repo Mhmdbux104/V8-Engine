@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a257da16_836f61b2",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-04T09:57:42Z",
+      "side": 1,
+      "message": "I think this destructor can just be removed entirely",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 42
+      },
+      "revId": "8f45e9f5e1cb658d1b9ca6a54e47600f9ecf567e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4019e980_a849cadd",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-04T09:57:42Z",
+      "side": 1,
+      "message": "nit: rename to job_it (or similar), and get job \u003d job_it-\u003esecond after the DCHECK",
+      "range": {
+        "startLine": 132,
+        "startChar": 7,
+        "endLine": 132,
+        "endChar": 10
+      },
+      "revId": "8f45e9f5e1cb658d1b9ca6a54e47600f9ecf567e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e31291c_e18de0c7",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-04T09:57:42Z",
+      "side": 1,
+      "message": "maybe unify \u0027job-\u003ehas_run \u0026\u0026 !job-\u003efunction-\u003eis_null()\u0027 into \u0027job-\u003eIsReadyToFinalize()\u0027 and use it both here and below.\n\nIsReadyToFinalize could even take a lockguard parameter to make sure it\u0027s called safely.",
+      "range": {
+        "startLine": 141,
+        "startChar": 27,
+        "endLine": 141,
+        "endChar": 47
+      },
+      "revId": "8f45e9f5e1cb658d1b9ca6a54e47600f9ecf567e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a9ddc71_d7d27b40",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-04T09:57:42Z",
+      "side": 1,
+      "message": "maybe this deserves another ready_to_finalize_jobs_ queue, to avoid iterating over running/pending jobs each time? We could make them intrusive queues to make moving between queues cheaper.",
+      "range": {
+        "startLine": 431,
+        "startChar": 6,
+        "endLine": 431,
+        "endChar": 9
+      },
+      "revId": "8f45e9f5e1cb658d1b9ca6a54e47600f9ecf567e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7de3da8_f54a28f5",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-04T09:57:42Z",
+      "side": 1,
+      "message": "IsReadyToFinalize",
+      "range": {
+        "startLine": 432,
+        "startChar": 12,
+        "endLine": 432,
+        "endChar": 66
+      },
+      "revId": "8f45e9f5e1cb658d1b9ca6a54e47600f9ecf567e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef7ffa16_9839f743",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-04T09:57:42Z",
+      "side": 1,
+      "message": "the idea here is that no job can change \u0027readytofinalize\u0027 state while this loop is running, so we can\u0027t miss any? That probably deserves a comment.",
+      "range": {
+        "startLine": 434,
+        "startChar": 6,
+        "endLine": 434,
+        "endChar": 37
+      },
+      "revId": "8f45e9f5e1cb658d1b9ca6a54e47600f9ecf567e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9648170_64559f98",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-04T09:57:42Z",
+      "side": 1,
+      "message": "since this is normally accessed behind a mutex, maybe worth DCHECKing that the job isn\u0027t active",
+      "range": {
+        "startLine": 467,
+        "startChar": 7,
+        "endLine": 467,
+        "endChar": 20
+      },
+      "revId": "8f45e9f5e1cb658d1b9ca6a54e47600f9ecf567e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f92446e_dab97291",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-04T09:57:42Z",
+      "side": 1,
+      "message": "would a MaybeHandle be better here?",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 10
+      },
+      "revId": "8f45e9f5e1cb658d1b9ca6a54e47600f9ecf567e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
