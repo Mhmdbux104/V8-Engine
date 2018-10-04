@@ -13,6 +13,8 @@
 #include "src/code-events.h"
 #include "src/contexts.h"
 #include "src/isolate.h"
+#include "src/parsing/parse-info.h"
+#include "src/parsing/parser.h"
 #include "src/unicode-cache.h"
 #include "src/zone/zone.h"
 
@@ -25,8 +27,6 @@ class BackgroundCompileTask;
 class JavaScriptFrame;
 class OptimizedCompilationInfo;
 class OptimizedCompilationJob;
-class ParseInfo;
-class Parser;
 class ScriptData;
 struct ScriptStreamingData;
 class TimedHistogram;
@@ -316,7 +316,7 @@ class OptimizedCompilationJob : public CompilationJob {
   const char* compiler_name_;
 };
 
-class BackgroundCompileTask {
+class V8_EXPORT_PRIVATE BackgroundCompileTask {
  public:
   // Creates a new task that when run will parse and compile the streamed
   // script associated with |data| and can be finalized with
