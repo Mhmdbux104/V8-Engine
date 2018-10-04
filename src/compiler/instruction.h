@@ -870,11 +870,12 @@ class V8_EXPORT_PRIVATE Instruction final {
         opcode, output_count, outputs, input_count, inputs, temp_count, temps);
   }
 
-  Instruction* MarkAsCall() {
-    bit_field_ = IsCallField::update(bit_field_, true);
-    return this;
+  bool IsCall() const {
+    return arch_opcode() == ArchOpcode::kArchCallCodeObject ||
+           arch_opcode() == ArchOpcode::kArchCallJSFunction ||
+           arch_opcode() == ArchOpcode::kArchCallCFunction ||
+           arch_opcode() == ArchOpcode::kArchCallWasmFunction;
   }
-  bool IsCall() const { return IsCallField::decode(bit_field_); }
   bool NeedsReferenceMap() const { return IsCall(); }
   bool HasReferenceMap() const { return reference_map_ != nullptr; }
 
@@ -974,8 +975,6 @@ class V8_EXPORT_PRIVATE Instruction final {
               InstructionOperand* outputs, size_t input_count,
               InstructionOperand* inputs, size_t temp_count,
               InstructionOperand* temps);
-
-  typedef BitField<bool, 30, 1> IsCallField;
 
   InstructionCode opcode_;
   uint32_t bit_field_;

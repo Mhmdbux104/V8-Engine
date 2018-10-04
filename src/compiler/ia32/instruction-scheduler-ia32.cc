@@ -359,6 +359,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
 
     case kIA32StackCheck:
     case kIA32Peek:
+    case kIA32PeekReturn:
       return kIsLoadOperation;
 
     case kIA32Push:

@@ -1496,24 +1496,127 @@ void InstructionSelector::VisitFloat64Sub(Node* node) {
 }
 
 void InstructionSelector::VisitFloat64Mod(Node* node) {
-  ArmOperandGenerator g(this);
-  Emit(kArmVmodF64, g.DefineAsFixed(node, d0), g.UseFixed(node->InputAt(0), d0),
-       g.UseFixed(node->InputAt(1), d1))->MarkAsCall();
+  if (TurboAssembler::use_eabi_hardfloat()) {
+    EmitFloat64CallCFunction(ExternalReference::mod_two_doubles_operation(),
+                             node, node->InputAt(0), node->InputAt(1));
+  } else {
+    ArmOperandGenerator g(this);
+    MachineSignature::Builder builder(zone(), 2, 4);
+    builder.AddParam(MachineType::Uint32());
+    builder.AddParam(MachineType::Uint32());
+    builder.AddParam(MachineType::Uint32());
+    builder.AddParam(MachineType::Uint32());
+    builder.AddReturn(MachineType::Uint32());
+    builder.AddReturn(MachineType::Uint32());
+    auto call_descriptor =
+        Linkage::GetSimplifiedCDescriptor(zone(), builder.Build());
+
+    InstructionOperand parameters[] = {
+        g.TempLocation(call_descriptor->GetInputLocation(1)),
+        g.TempLocation(call_descriptor->GetInputLocation(2)),
+        g.TempLocation(call_descriptor->GetInputLocation(3)),
+        g.TempLocation(call_descriptor->GetInputLocation(4))};
+
+    InstructionOperand lhs = g.UseRegister(node->InputAt(0));
+    InstructionOperand rhs = g.UseRegister(node->InputAt(1));
+
+    Emit(kArmVmovU32U32F64, 2, &parameters[0], 1, &lhs);
+    Emit(kArmVmovU32U32F64, 2, &parameters[2], 1, &rhs);
+
+    InstructionOperand returns[] = {
+        g.TempLocation(call_descriptor->GetReturnLocation(0)),
+        g.TempLocation(call_descriptor->GetReturnLocation(1))};
+
+    EmitCall(Constant(ExternalReference::mod_two_doubles_operation()),
+             kArchCallCFunction, call_descriptor, node, arraysize(returns),
+             returns, arraysize(parameters), parameters);
+
+    Emit(kArmVmovF64U32U32, g.DefineAsRegister(node), returns[0], returns[1]);
+  }
 }
 
 void InstructionSelector::VisitFloat64Ieee754Binop(Node* node,
                                                    InstructionCode opcode) {
   ArmOperandGenerator g(this);
-  Emit(opcode, g.DefineAsFixed(node, d0), g.UseFixed(node->InputAt(0), d0),
-       g.UseFixed(node->InputAt(1), d1))
-      ->MarkAsCall();
+  if (opcode == kIeee754Float64Pow) {
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), VoidDescriptor(), 0, CallDescriptor::kNoFlags);
+    Handle<HeapObject> builtin(BUILTIN_CODE(isolate(), MathPowInternal));
+    EmitCall(Constant(builtin), kArchCallCodeObject, call_descriptor, node,
+             g.DefineAsFixed(node, d2), g.UseFixed(node->InputAt(0), d0),
+             g.UseFixed(node->InputAt(1), d1));
+  } else {
+    if (TurboAssembler::use_eabi_hardfloat()) {
+      EmitFloat64CallCFunction(InstructionCodeToIeee754Function(opcode), node,
+                               node->InputAt(0), node->InputAt(1));
+    } else {
+      MachineSignature::Builder builder(zone(), 2, 4);
+      builder.AddParam(MachineType::Uint32());
+      builder.AddParam(MachineType::Uint32());
+      builder.AddParam(MachineType::Uint32());
+      builder.AddParam(MachineType::Uint32());
+      builder.AddReturn(MachineType::Uint32());
+      builder.AddReturn(MachineType::Uint32());
+      auto call_descriptor =
+          Linkage::GetSimplifiedCDescriptor(zone(), builder.Build());
+
+      InstructionOperand parameters[] = {
+          g.TempLocation(call_descriptor->GetInputLocation(1)),
+          g.TempLocation(call_descriptor->GetInputLocation(2)),
+          g.TempLocation(call_descriptor->GetInputLocation(3)),
+          g.TempLocation(call_descriptor->GetInputLocation(4))};
+
+      InstructionOperand lhs = g.UseRegister(node->InputAt(0));
+      InstructionOperand rhs = g.UseRegister(node->InputAt(1));
+
+      Emit(kArmVmovU32U32F64, 2, &parameters[0], 1, &lhs);
+      Emit(kArmVmovU32U32F64, 2, &parameters[2], 1, &rhs);
+
+      InstructionOperand returns[] = {
+          g.TempLocation(call_descriptor->GetReturnLocation(0)),
+          g.TempLocation(call_descriptor->GetReturnLocation(1))};
+
+      EmitCall(Constant(InstructionCodeToIeee754Function(opcode)),
+               kArchCallCFunction, call_descriptor, node, arraysize(returns),
+               returns, arraysize(parameters), parameters);
+
+      Emit(kArmVmovF64U32U32, g.DefineAsRegister(node), returns[0], returns[1]);
+    }
+  }
 }
 
 void InstructionSelector::VisitFloat64Ieee754Unop(Node* node,
                                                   InstructionCode opcode) {
-  ArmOperandGenerator g(this);
-  Emit(opcode, g.DefineAsFixed(node, d0), g.UseFixed(node->InputAt(0), d0))
-      ->MarkAsCall();
+  if (TurboAssembler::use_eabi_hardfloat()) {
+    EmitFloat64CallCFunction(InstructionCodeToIeee754Function(opcode), node,
+                             node->InputAt(0));
+  } else {
+    ArmOperandGenerator g(this);
+    MachineSignature::Builder builder(zone(), 2, 2);
+    builder.AddParam(MachineType::Uint32());
+    builder.AddParam(MachineType::Uint32());
+    builder.AddReturn(MachineType::Uint32());
+    builder.AddReturn(MachineType::Uint32());
+    auto call_descriptor =
+        Linkage::GetSimplifiedCDescriptor(zone(), builder.Build());
+    InstructionOperand parameters[] = {
+        g.TempLocation(call_descriptor->GetInputLocation(1)),
+        g.TempLocation(call_descriptor->GetInputLocation(2))};
+
+    InstructionOperand input = g.UseRegister(node->InputAt(0));
+
+    Emit(kArmVmovU32U32F64, 2, &parameters[0], 1, &input);
+
+    InstructionOperand returns[] = {
+        g.TempLocation(call_descriptor->GetReturnLocation(0)),
+        g.TempLocation(call_descriptor->GetReturnLocation(1))};
+
+    EmitCall(Constant(InstructionCodeToIeee754Function(opcode)),
+             kArchCallCFunction, call_descriptor, node, arraysize(returns),
+             returns, arraysize(parameters), parameters);
+
+    Emit(kArmVmovF64U32U32, g.DefineAsRegister(node), returns[0], returns[1]);
+  }
 }
 
 void InstructionSelector::EmitPrepareArguments(

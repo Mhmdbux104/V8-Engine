@@ -514,7 +514,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
                          DwVfpRegister double_input, StubCallMode stub_mode);
 
   // EABI variant for double arguments in use.
-  bool use_eabi_hardfloat() {
+  static bool use_eabi_hardfloat() {
 #ifdef __arm__
     return base::OS::ArmUsingHardFloat();
 #elif USE_EABI_HARDFLOAT

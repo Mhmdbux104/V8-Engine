@@ -20,6 +20,7 @@ namespace {
 // ===========================================================================
 // == ia32 ===================================================================
 // ===========================================================================
+#define RETURN_REGISTERS eax, edx, edi
 #define CALLEE_SAVE_REGISTERS esi.bit() | edi.bit() | ebx.bit()
 
 #elif V8_TARGET_ARCH_X64
@@ -42,6 +43,11 @@ namespace {
 #else
 // == x64 other ==============================================================
 #define PARAM_REGISTERS rdi, rsi, rdx, rcx, r8, r9
+#define PARAM_DOUBLE_REGISTERS xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6
+
+#define RETURN_REGISTERS rax, rdx
+#define RETURN_DOUBLE_REGISTERS xmm0, xmm1
+
 #define CALLEE_SAVE_REGISTERS \
   rbx.bit() | r12.bit() | r13.bit() | r14.bit() | r15.bit()
 #endif
@@ -51,6 +57,11 @@ namespace {
 // == arm ====================================================================
 // ===========================================================================
 #define PARAM_REGISTERS r0, r1, r2, r3
+#define PARAM_DOUBLE_REGISTERS d0, d1, d2, d3, d4, d5, d6, d7
+
+#define RETURN_REGISTERS PARAM_REGISTERS
+#define RETURN_DOUBLE_REGISTERS PARAM_DOUBLE_REGISTERS
+
 #define CALLEE_SAVE_REGISTERS \
   r4.bit() | r5.bit() | r6.bit() | r7.bit() | r8.bit() | r9.bit() | r10.bit()
 #define CALLEE_SAVE_FP_REGISTERS                                  \
@@ -64,6 +75,11 @@ namespace {
 // == arm64 ====================================================================
 // ===========================================================================
 #define PARAM_REGISTERS x0, x1, x2, x3, x4, x5, x6, x7
+#define PARAM_DOUBLE_REGISTERS d0, d1, d2, d3, d4, d5, d6, d7
+
+#define RETURN_REGISTERS PARAM_REGISTERS
+#define RETURN_DOUBLE_REGISTERS PARAM_DOUBLE_REGISTERS
+
 #define CALLEE_SAVE_REGISTERS                                     \
   (1 << x19.code()) | (1 << x20.code()) | (1 << x21.code()) |     \
       (1 << x22.code()) | (1 << x23.code()) | (1 << x24.code()) | \
@@ -155,12 +171,10 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(
   for (size_t i = 0; i < msig->return_count(); i++) {
     MachineRepresentation rep = msig->GetReturn(i).representation();
     CHECK_NE(MachineRepresentation::kFloat32, rep);
-    CHECK_NE(MachineRepresentation::kFloat64, rep);
   }
   for (size_t i = 0; i < msig->parameter_count(); i++) {
     MachineRepresentation rep = msig->GetParam(i).representation();
     CHECK_NE(MachineRepresentation::kFloat32, rep);
-    CHECK_NE(MachineRepresentation::kFloat64, rep);
   }
 
 #ifdef UNSUPPORTED_C_LINKAGE
@@ -172,13 +186,63 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(
   // Add return location(s).
   CHECK_GE(2, locations.return_count_);
 
-  if (locations.return_count_ > 0) {
-    locations.AddReturn(LinkageLocation::ForRegister(kReturnRegister0.code(),
-                                                     msig->GetReturn(0)));
-  }
-  if (locations.return_count_ > 1) {
-    locations.AddReturn(LinkageLocation::ForRegister(kReturnRegister1.code(),
-                                                     msig->GetReturn(1)));
+#ifdef RETURN_REGISTERS
+  const v8::internal::Register kReturnRegisters[] = {RETURN_REGISTERS};
+  const int kReturnRegisterCount =
+      static_cast<int>(arraysize(kReturnRegisters));
+#else
+  const v8::internal::Register* kReturnRegisters = nullptr;
+  const int kReturnRegisterCount = 0;
+#endif
+
+#ifdef RETURN_DOUBLE_REGISTERS
+  const v8::internal::DoubleRegister kReturnDoubleRegisters[] = {
+      RETURN_DOUBLE_REGISTERS};
+  const int kReturnDoubleRegisterCount =
+      static_cast<int>(arraysize(kReturnDoubleRegisters));
+#else
+  const v8::internal::DoubleRegister* kReturnDoubleRegisters = nullptr;
+  const int kReturnDoubleRegisterCount = 0;
+#endif
+
+  const int return_count = static_cast<int>(msig->return_count());
+
+#ifdef STACK_SHADOW_WORDS
+  int stack_offset = STACK_SHADOW_WORDS;
+#else
+  int stack_offset = 0;
+#endif
+
+  int gp_count = 0;
+  int double_count = 0;
+  for (int i = 0; i < return_count; i++) {
+    MachineType type = msig->GetReturn(i);
+    if (type.representation() == MachineRepresentation::kFloat64) {
+      if (double_count < kReturnDoubleRegisterCount) {
+        locations.AddReturn(LinkageLocation::ForRegister(
+            kReturnDoubleRegisters[double_count].code(), type));
+        double_count++;
+      } else {
+        locations.AddReturn(
+            LinkageLocation::ForCallerFrameSlot(-1 - stack_offset, type));
+#if V8_TARGET_ARCH_32_BIT
+        stack_offset += 2;
+#else
+        stack_offset++;
+#endif
+      }
+    } else {
+      if (gp_count < kReturnRegisterCount) {
+        DCHECK_NE(type.representation(), MachineRepresentation::kFloat32);
+        locations.AddReturn(LinkageLocation::ForRegister(
+            kReturnRegisters[gp_count].code(), type));
+        gp_count++;
+      } else {
+        locations.AddReturn(
+            LinkageLocation::ForCallerFrameSlot(-1 - stack_offset, type));
+        stack_offset++;
+      }
+    }
   }
 
   const int parameter_count = static_cast<int>(msig->parameter_count());
@@ -191,20 +255,46 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(
   const int kParamRegisterCount = 0;
 #endif
 
-#ifdef STACK_SHADOW_WORDS
-  int stack_offset = STACK_SHADOW_WORDS;
+#ifdef PARAM_DOUBLE_REGISTERS
+  const v8::internal::DoubleRegister kParamDoubleRegisters[] = {
+      PARAM_DOUBLE_REGISTERS};
+  const int kParamDoubleRegisterCount =
+      static_cast<int>(arraysize(kParamDoubleRegisters));
 #else
-  int stack_offset = 0;
+  const v8::internal::DoubleRegister* kParamDoubleRegisters = nullptr;
+  const int kParamDoubleRegisterCount = 0;
 #endif
+
+  gp_count = 0;
+  double_count = 0;
   // Add register and/or stack parameter(s).
   for (int i = 0; i < parameter_count; i++) {
-    if (i < kParamRegisterCount) {
-      locations.AddParam(LinkageLocation::ForRegister(kParamRegisters[i].code(),
-                                                      msig->GetParam(i)));
+    MachineType type = msig->GetParam(i);
+    if (type.representation() == MachineRepresentation::kFloat64) {
+      if (double_count < kParamDoubleRegisterCount) {
+        locations.AddParam(LinkageLocation::ForRegister(
+            kParamDoubleRegisters[double_count].code(), type));
+        double_count++;
+      } else {
+        locations.AddParam(LinkageLocation::ForCallerFrameSlot(
+            -1 - stack_offset, msig->GetParam(i)));
+#if V8_TARGET_ARCH_32_BIT
+        stack_offset += 2;
+#else
+        stack_offset++;
+#endif
+      }
     } else {
-      locations.AddParam(LinkageLocation::ForCallerFrameSlot(
-          -1 - stack_offset, msig->GetParam(i)));
-      stack_offset++;
+      if (gp_count < kParamRegisterCount) {
+        DCHECK_NE(type.representation(), MachineRepresentation::kFloat32);
+        locations.AddParam(LinkageLocation::ForRegister(
+            kParamRegisters[gp_count].code(), msig->GetParam(i)));
+        gp_count++;
+      } else {
+        locations.AddParam(LinkageLocation::ForCallerFrameSlot(
+            -1 - stack_offset, msig->GetParam(i)));
+        stack_offset++;
+      }
     }
   }
 

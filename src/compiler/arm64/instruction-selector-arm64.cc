@@ -1670,25 +1670,31 @@ void InstructionSelector::VisitTruncateInt64ToInt32(Node* node) {
 }
 
 void InstructionSelector::VisitFloat64Mod(Node* node) {
-  Arm64OperandGenerator g(this);
-  Emit(kArm64Float64Mod, g.DefineAsFixed(node, d0),
-       g.UseFixed(node->InputAt(0), d0),
-       g.UseFixed(node->InputAt(1), d1))->MarkAsCall();
+  EmitFloat64CallCFunction(ExternalReference::mod_two_doubles_operation(), node,
+                           node->InputAt(0), node->InputAt(1));
 }
 
 void InstructionSelector::VisitFloat64Ieee754Binop(Node* node,
                                                    InstructionCode opcode) {
-  Arm64OperandGenerator g(this);
-  Emit(opcode, g.DefineAsFixed(node, d0), g.UseFixed(node->InputAt(0), d0),
-       g.UseFixed(node->InputAt(1), d1))
-      ->MarkAsCall();
+  if (opcode == kIeee754Float64Pow) {
+    Arm64OperandGenerator g(this);
+    // TODO(arm): Use C-linkage.
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), VoidDescriptor(), 0, CallDescriptor::kNoFlags);
+    Handle<HeapObject> builtin(BUILTIN_CODE(isolate(), MathPowInternal));
+    EmitCall(Constant(builtin), kArchCallCodeObject, call_descriptor, node,
+             g.DefineAsFixed(node, d0), g.UseFixed(node->InputAt(0), d0),
+             g.UseFixed(node->InputAt(1), d1));
+  } else {
+    EmitFloat64CallCFunction(InstructionCodeToIeee754Function(opcode), node,
+                             node->InputAt(0), node->InputAt(1));
+  }
 }
 
 void InstructionSelector::VisitFloat64Ieee754Unop(Node* node,
                                                   InstructionCode opcode) {
-  Arm64OperandGenerator g(this);
-  Emit(opcode, g.DefineAsFixed(node, d0), g.UseFixed(node->InputAt(0), d0))
-      ->MarkAsCall();
+  EmitFloat64CallCFunction(InstructionCodeToIeee754Function(opcode), node,
+                           node->InputAt(0));
 }
 
 void InstructionSelector::EmitPrepareArguments(

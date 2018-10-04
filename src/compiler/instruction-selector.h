@@ -633,6 +633,33 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
                           InstructionCode opcode, Node* node);
 
   void EmitIdentity(Node* node);
+
+  void EmitCall(Constant callee, InstructionCode opcode,
+                CallDescriptor* descriptor, Node* node, Node* input);
+  void EmitCall(Constant callee, InstructionCode opcode,
+                CallDescriptor* descriptor, Node* node, Node* input0,
+                Node* input1);
+  void EmitCall(Constant callee, InstructionCode opcode,
+                CallDescriptor* descriptor, Node* node, size_t input_count,
+                Node** inputs);
+
+  void EmitCall(Constant callee, InstructionCode opcode,
+                CallDescriptor* descriptor, Node* node,
+                InstructionOperand output, InstructionOperand input);
+  void EmitCall(Constant callee, InstructionCode opcode,
+                CallDescriptor* descriptor, Node* node,
+                InstructionOperand output, InstructionOperand input0,
+                InstructionOperand input1);
+  void EmitCall(Constant callee, InstructionCode opcode,
+                CallDescriptor* descriptor, Node* node, size_t output_count,
+                InstructionOperand* outputs, size_t input_count,
+                InstructionOperand* inputs);
+
+  void EmitFloat64CallCFunction(ExternalReference function, Node* node,
+                                Node* input);
+  void EmitFloat64CallCFunction(ExternalReference function, Node* node,
+                                Node* input0, Node* input);
+
   bool CanProduceSignalingNaN(Node* node);
 
   // ===========================================================================

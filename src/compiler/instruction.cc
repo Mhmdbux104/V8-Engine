@@ -322,7 +322,7 @@ ExplicitOperand::ExplicitOperand(LocationKind kind, MachineRepresentation rep,
 Instruction::Instruction(InstructionCode opcode)
     : opcode_(opcode),
       bit_field_(OutputCountField::encode(0) | InputCountField::encode(0) |
-                 TempCountField::encode(0) | IsCallField::encode(false)),
+                 TempCountField::encode(0)),
       reference_map_(nullptr),
       block_(nullptr) {
   parallel_moves_[0] = nullptr;
@@ -336,8 +336,7 @@ Instruction::Instruction(InstructionCode opcode, size_t output_count,
     : opcode_(opcode),
       bit_field_(OutputCountField::encode(output_count) |
                  InputCountField::encode(input_count) |
-                 TempCountField::encode(temp_count) |
-                 IsCallField::encode(false)),
+                 TempCountField::encode(temp_count)),
       reference_map_(nullptr),
       block_(nullptr) {
   parallel_moves_[0] = nullptr;

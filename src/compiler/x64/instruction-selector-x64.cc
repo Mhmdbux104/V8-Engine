@@ -1449,17 +1449,24 @@ void InstructionSelector::VisitFloat64Neg(Node* node) {
 
 void InstructionSelector::VisitFloat64Ieee754Binop(Node* node,
                                                    InstructionCode opcode) {
-  X64OperandGenerator g(this);
-  Emit(opcode, g.DefineAsFixed(node, xmm0), g.UseFixed(node->InputAt(0), xmm0),
-       g.UseFixed(node->InputAt(1), xmm1))
-      ->MarkAsCall();
+  if (opcode == kIeee754Float64Pow) {
+    X64OperandGenerator g(this);
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), VoidDescriptor(), 0, CallDescriptor::kNoFlags);
+    Handle<HeapObject> builtin(BUILTIN_CODE(isolate(), MathPowInternal));
+    EmitCall(Constant(builtin), kArchCallCodeObject, call_descriptor, node,
+             g.DefineAsFixed(node, xmm3), g.UseFixed(node->InputAt(0), xmm2),
+             g.UseFixed(node->InputAt(1), xmm1));
+  } else {
+    EmitFloat64CallCFunction(InstructionCodeToIeee754Function(opcode), node,
+                             node->InputAt(0), node->InputAt(1));
+  }
 }
 
 void InstructionSelector::VisitFloat64Ieee754Unop(Node* node,
                                                   InstructionCode opcode) {
-  X64OperandGenerator g(this);
-  Emit(opcode, g.DefineAsFixed(node, xmm0), g.UseFixed(node->InputAt(0), xmm0))
-      ->MarkAsCall();
+  EmitFloat64CallCFunction(InstructionCodeToIeee754Function(opcode), node,
+                           node->InputAt(0));
 }
 
 void InstructionSelector::EmitPrepareArguments(

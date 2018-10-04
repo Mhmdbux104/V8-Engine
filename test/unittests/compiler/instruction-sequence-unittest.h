@@ -260,7 +260,7 @@ class InstructionSequenceTest : public TestWithIsolateAndZone {
                     InstructionOperand* outputs = nullptr,
                     size_t inputs_size = 0,
                     InstructionOperand* inputs = nullptr, size_t temps_size = 0,
-                    InstructionOperand* temps = nullptr, bool is_call = false);
+                    InstructionOperand* temps = nullptr);
 
   Instruction* AddInstruction(Instruction* instruction);
 

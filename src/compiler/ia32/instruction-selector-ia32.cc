@@ -979,17 +979,24 @@ void InstructionSelector::VisitFloat64RoundTiesAway(Node* node) {
 
 void InstructionSelector::VisitFloat64Ieee754Binop(Node* node,
                                                    InstructionCode opcode) {
-  IA32OperandGenerator g(this);
-  Emit(opcode, g.DefineSameAsFirst(node), g.UseRegister(node->InputAt(0)),
-       g.UseRegister(node->InputAt(1)))
-      ->MarkAsCall();
+  if (opcode == kIeee754Float64Pow) {
+    IA32OperandGenerator g(this);
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        zone(), VoidDescriptor(), 0, CallDescriptor::kNoFlags);
+    Handle<HeapObject> builtin(BUILTIN_CODE(isolate(), MathPowInternal));
+    EmitCall(Constant(builtin), kArchCallCodeObject, call_descriptor, node,
+             g.DefineAsFixed(node, xmm3), g.UseFixed(node->InputAt(0), xmm2),
+             g.UseFixed(node->InputAt(1), xmm1));
+  } else {
+    EmitFloat64CallCFunction(InstructionCodeToIeee754Function(opcode), node,
+                             node->InputAt(0), node->InputAt(1));
+  }
 }
 
 void InstructionSelector::VisitFloat64Ieee754Unop(Node* node,
                                                   InstructionCode opcode) {
-  IA32OperandGenerator g(this);
-  Emit(opcode, g.DefineSameAsFirst(node), g.UseRegister(node->InputAt(0)))
-      ->MarkAsCall();
+  EmitFloat64CallCFunction(InstructionCodeToIeee754Function(opcode), node,
+                           node->InputAt(0));
 }
 
 void InstructionSelector::EmitPrepareArguments(
@@ -1004,14 +1011,18 @@ void InstructionSelector::EmitPrepareArguments(
          &temp);
 
     // Poke any stack arguments.
+    int slot = 0;
     for (size_t n = 0; n < arguments->size(); ++n) {
       PushParameter input = (*arguments)[n];
       if (input.node) {
-        int const slot = static_cast<int>(n);
         InstructionOperand value = g.CanBeImmediate(node)
                                        ? g.UseImmediate(input.node)
                                        : g.UseRegister(input.node);
+        if (input.location.GetType() == MachineType::Float64()) {
+          MarkAsFloat64(input.node);
+        }
         Emit(kIA32Poke | MiscField::encode(slot), g.NoOutput(), value);
+        slot += input.location.GetSizeInPointers();
       }
     }
   } else {
@@ -1056,21 +1067,30 @@ void InstructionSelector::EmitPrepareResults(ZoneVector<PushParameter>* results,
                                              Node* node) {
   IA32OperandGenerator g(this);
 
-  int reverse_slot = 0;
-  for (PushParameter output : *results) {
-    if (!output.location.IsCallerFrameSlot()) continue;
-    // Skip any alignment holes in nodes.
-    if (output.node != nullptr) {
-      DCHECK_NE(opcode, kArchCallCFunction);
-      if (output.location.GetType() == MachineType::Float32()) {
-        MarkAsFloat32(output.node);
-      } else if (output.location.GetType() == MachineType::Float64()) {
-        MarkAsFloat64(output.node);
-      }
-      Emit(kIA32Peek, g.DefineAsRegister(output.node),
-           g.UseImmediate(reverse_slot));
+  if (opcode == kArchCallCFunction) {
+    for (PushParameter output : *results) {
+      if (!output.location.IsCallerFrameSlot()) continue;
+      DCHECK_EQ(output.location.GetType(), MachineType::Float64());
+      MarkAsFloat64(output.node);
+      Emit(kIA32PeekReturn, g.DefineAsRegister(output.node));
+      break;
     }
-    reverse_slot += output.location.GetSizeInPointers();
+  } else {
+    int reverse_slot = 0;
+    for (PushParameter output : *results) {
+      if (!output.location.IsCallerFrameSlot()) continue;
+      // Skip any alignment holes in nodes.
+      if (output.node != nullptr) {
+        if (output.location.GetType() == MachineType::Float32()) {
+          MarkAsFloat32(output.node);
+        } else if (output.location.GetType() == MachineType::Float64()) {
+          MarkAsFloat64(output.node);
+        }
+        Emit(kIA32Peek, g.DefineAsRegister(output.node),
+             g.UseImmediate(reverse_slot));
+      }
+      reverse_slot += output.location.GetSizeInPointers();
+    }
   }
 }
 

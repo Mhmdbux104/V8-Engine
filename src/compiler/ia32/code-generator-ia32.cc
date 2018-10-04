@@ -374,35 +374,6 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
     }                                                                 \
   } while (0)
 
-#define ASSEMBLE_IEEE754_BINOP(name)                                     \
-  do {                                                                   \
-    /* Pass two doubles as arguments on the stack. */                    \
-    __ PrepareCallCFunction(4, eax);                                     \
-    __ movsd(Operand(esp, 0 * kDoubleSize), i.InputDoubleRegister(0));   \
-    __ movsd(Operand(esp, 1 * kDoubleSize), i.InputDoubleRegister(1));   \
-    __ CallCFunction(ExternalReference::ieee754_##name##_function(), 4); \
-    /* Return value is in st(0) on ia32. */                              \
-    /* Store it into the result register. */                             \
-    __ sub(esp, Immediate(kDoubleSize));                                 \
-    __ fstp_d(Operand(esp, 0));                                          \
-    __ movsd(i.OutputDoubleRegister(), Operand(esp, 0));                 \
-    __ add(esp, Immediate(kDoubleSize));                                 \
-  } while (false)
-
-#define ASSEMBLE_IEEE754_UNOP(name)                                      \
-  do {                                                                   \
-    /* Pass one double as argument on the stack. */                      \
-    __ PrepareCallCFunction(2, eax);                                     \
-    __ movsd(Operand(esp, 0 * kDoubleSize), i.InputDoubleRegister(0));   \
-    __ CallCFunction(ExternalReference::ieee754_##name##_function(), 2); \
-    /* Return value is in st(0) on ia32. */                              \
-    /* Store it into the result register. */                             \
-    __ sub(esp, Immediate(kDoubleSize));                                 \
-    __ fstp_d(Operand(esp, 0));                                          \
-    __ movsd(i.OutputDoubleRegister(), Operand(esp, 0));                 \
-    __ add(esp, Immediate(kDoubleSize));                                 \
-  } while (false)
-
 #define ASSEMBLE_BINOP(asm_instr)                                     \
   do {                                                                \
     if (AddressingModeField::decode(instr->opcode()) != kMode_None) { \
@@ -950,78 +921,27 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kIeee754Float64Acos:
-      ASSEMBLE_IEEE754_UNOP(acos);
-      break;
     case kIeee754Float64Acosh:
-      ASSEMBLE_IEEE754_UNOP(acosh);
-      break;
     case kIeee754Float64Asin:
-      ASSEMBLE_IEEE754_UNOP(asin);
-      break;
     case kIeee754Float64Asinh:
-      ASSEMBLE_IEEE754_UNOP(asinh);
-      break;
     case kIeee754Float64Atan:
-      ASSEMBLE_IEEE754_UNOP(atan);
-      break;
     case kIeee754Float64Atanh:
-      ASSEMBLE_IEEE754_UNOP(atanh);
-      break;
     case kIeee754Float64Atan2:
-      ASSEMBLE_IEEE754_BINOP(atan2);
-      break;
     case kIeee754Float64Cbrt:
-      ASSEMBLE_IEEE754_UNOP(cbrt);
-      break;
     case kIeee754Float64Cos:
-      ASSEMBLE_IEEE754_UNOP(cos);
-      break;
     case kIeee754Float64Cosh:
-      ASSEMBLE_IEEE754_UNOP(cosh);
-      break;
     case kIeee754Float64Expm1:
-      ASSEMBLE_IEEE754_UNOP(expm1);
-      break;
     case kIeee754Float64Exp:
-      ASSEMBLE_IEEE754_UNOP(exp);
-      break;
     case kIeee754Float64Log:
-      ASSEMBLE_IEEE754_UNOP(log);
-      break;
     case kIeee754Float64Log1p:
-      ASSEMBLE_IEEE754_UNOP(log1p);
-      break;
     case kIeee754Float64Log2:
-      ASSEMBLE_IEEE754_UNOP(log2);
-      break;
     case kIeee754Float64Log10:
-      ASSEMBLE_IEEE754_UNOP(log10);
-      break;
-    case kIeee754Float64Pow: {
-      // TODO(bmeurer): Improve integration of the stub.
-      if (i.InputDoubleRegister(1) != xmm2) {
-        __ movaps(xmm2, i.InputDoubleRegister(0));
-        __ movaps(xmm1, i.InputDoubleRegister(1));
-      } else {
-        __ movaps(xmm0, i.InputDoubleRegister(0));
-        __ movaps(xmm1, xmm2);
-        __ movaps(xmm2, xmm0);
-      }
-      __ Call(BUILTIN_CODE(isolate(), MathPowInternal), RelocInfo::CODE_TARGET);
-      __ movaps(i.OutputDoubleRegister(), xmm3);
-      break;
-    }
+    case kIeee754Float64Pow:
     case kIeee754Float64Sin:
-      ASSEMBLE_IEEE754_UNOP(sin);
-      break;
     case kIeee754Float64Sinh:
-      ASSEMBLE_IEEE754_UNOP(sinh);
-      break;
     case kIeee754Float64Tan:
-      ASSEMBLE_IEEE754_UNOP(tan);
-      break;
     case kIeee754Float64Tanh:
-      ASSEMBLE_IEEE754_UNOP(tanh);
+      UNREACHABLE();
       break;
     case kIA32Add:
       ASSEMBLE_BINOP(add);
@@ -1779,10 +1699,16 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     case kIA32Poke: {
       int slot = MiscField::decode(instr->opcode());
-      if (HasImmediateInput(instr, 0)) {
-        __ mov(Operand(esp, slot * kPointerSize), i.InputImmediate(0));
+      if (instr->InputAt(0)->IsFPRegister()) {
+        DCHECK_EQ(LocationOperand::cast(instr->InputAt(0))->representation(),
+                  MachineRepresentation::kFloat64);
+        __ movsd(Operand(esp, slot * kPointerSize), i.InputDoubleRegister(0));
       } else {
-        __ mov(Operand(esp, slot * kPointerSize), i.InputRegister(0));
+        if (HasImmediateInput(instr, 0)) {
+          __ mov(Operand(esp, slot * kPointerSize), i.InputImmediate(0));
+        } else {
+          __ mov(Operand(esp, slot * kPointerSize), i.InputRegister(0));
+        }
       }
       break;
     }
@@ -1800,6 +1726,22 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         }
       } else {
         __ mov(i.OutputRegister(), Operand(ebp, offset));
+      }
+      break;
+    }
+    case kIA32PeekReturn: {
+      if (instr->OutputAt(0)->IsFPRegister()) {
+        LocationOperand* op = LocationOperand::cast(instr->OutputAt(0));
+        if (op->representation() == MachineRepresentation::kFloat64) {
+          __ sub(esp, Immediate(kDoubleSize));
+          __ fstp_d(Operand(esp, 0));
+          __ movsd(i.OutputDoubleRegister(), Operand(esp, 0));
+          __ add(esp, Immediate(kDoubleSize));
+        } else {
+          UNREACHABLE();
+        }
+      } else {
+        UNREACHABLE();
       }
       break;
     }

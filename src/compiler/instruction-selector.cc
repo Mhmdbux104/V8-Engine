@@ -2621,11 +2621,9 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
   // Emit the call instruction.
   size_t const output_count = buffer.outputs.size();
   auto* outputs = output_count ? &buffer.outputs.front() : nullptr;
-  Instruction* call_instr =
-      Emit(opcode, output_count, outputs, buffer.instruction_args.size(),
-           &buffer.instruction_args.front());
+  Emit(opcode, output_count, outputs, buffer.instruction_args.size(),
+       &buffer.instruction_args.front());
   if (instruction_selection_failed()) return;
-  call_instr->MarkAsCall();
 
   EmitPrepareResults(&(buffer.output_nodes), opcode, node);
 }
@@ -2803,6 +2801,147 @@ void InstructionSelector::EmitIdentity(Node* node) {
   OperandGenerator g(this);
   MarkAsUsed(node->InputAt(0));
   SetRename(node, node->InputAt(0));
+}
+
+void InstructionSelector::EmitCall(Constant callee, InstructionCode opcode,
+                                   CallDescriptor* descriptor, Node* node,
+                                   Node* input) {
+  EmitCall(callee, opcode, descriptor, node, 1, &input);
+}
+
+void InstructionSelector::EmitCall(Constant callee, InstructionCode opcode,
+                                   CallDescriptor* descriptor, Node* node,
+                                   Node* input0, Node* input1) {
+  Node* inputs[] = {input0, input1};
+  EmitCall(callee, opcode, descriptor, node, 2, inputs);
+}
+
+void InstructionSelector::EmitCall(Constant callee, InstructionCode opcode,
+                                   CallDescriptor* descriptor, Node* node,
+                                   size_t input_count, Node** inputs) {
+  OperandGenerator g(this);
+  CallInformation call_info(descriptor->kind(), descriptor->flags(),
+                            descriptor->CalleeSavedRegisters(),
+                            descriptor->CalleeSavedFPRegisters(), false,
+                            static_cast<int>(descriptor->ParameterCount()));
+  const int call_id = sequence()->AddCallInformation(call_info);
+
+  InstructionOperandVector instruction_args(zone());
+
+  instruction_args.push_back(sequence()->AddImmediate(callee));
+  instruction_args.push_back(g.TempImmediate(-1));
+  instruction_args.push_back(g.TempImmediate(call_id));
+
+  ZoneVector<PushParameter> stack_parameters(zone());
+
+  for (size_t i = 0; i < input_count; i++) {
+    LinkageLocation location = descriptor->GetInputLocation(i + 1);
+    UnallocatedOperand unallocated =
+        UnallocatedOperand::cast(g.UseLocation(inputs[i], location));
+    if (unallocated.HasFixedSlotPolicy()) {
+      int stack_index = -unallocated.fixed_slot_index() - 1;
+      if (static_cast<size_t>(stack_index) >= stack_parameters.size()) {
+        stack_parameters.resize(stack_index + 1);
+      }
+      PushParameter param = {inputs[i], location};
+      stack_parameters[stack_index] = param;
+    } else {
+      instruction_args.push_back(unallocated);
+    }
+  }
+
+  InstructionOperandVector instruction_outputs(zone());
+  ZoneVector<PushParameter> stack_results(zone());
+
+  LinkageLocation return_location = descriptor->GetReturnLocation(0);
+  UnallocatedOperand ret_op =
+      UnallocatedOperand::cast(g.DefineAsLocation(node, return_location));
+  if (ret_op.HasFixedSlotPolicy()) {
+    stack_results.push_back(PushParameter(node, return_location));
+  } else {
+    instruction_outputs.push_back(ret_op);
+  }
+
+  EmitPrepareArguments(&stack_parameters, opcode, call_id, node);
+
+  Emit(opcode, instruction_outputs.size(), &instruction_outputs.front(),
+       instruction_args.size(), &instruction_args.front());
+
+  EmitPrepareResults(&stack_results, opcode, node);
+}
+
+void InstructionSelector::EmitCall(Constant callee, InstructionCode opcode,
+                                   CallDescriptor* descriptor, Node* node,
+                                   InstructionOperand output,
+                                   InstructionOperand input) {
+  EmitCall(callee, opcode, descriptor, node, 1, &output, 1, &input);
+}
+
+void InstructionSelector::EmitCall(Constant callee, InstructionCode opcode,
+                                   CallDescriptor* descriptor, Node* node,
+                                   InstructionOperand output,
+                                   InstructionOperand input0,
+                                   InstructionOperand input1) {
+  InstructionOperand inputs[] = {input0, input1};
+  EmitCall(callee, opcode, descriptor, node, 1, &output, 2, inputs);
+}
+
+void InstructionSelector::EmitCall(Constant callee, InstructionCode opcode,
+                                   CallDescriptor* descriptor, Node* node,
+                                   size_t output_count,
+                                   InstructionOperand* outputs,
+                                   size_t input_count,
+                                   InstructionOperand* inputs) {
+  OperandGenerator g(this);
+  CallInformation call_info(descriptor->kind(), descriptor->flags(),
+                            descriptor->CalleeSavedRegisters(),
+                            descriptor->CalleeSavedFPRegisters(), false,
+                            static_cast<int>(descriptor->ParameterCount()));
+  const int call_id = sequence()->AddCallInformation(call_info);
+
+  InstructionOperandVector instruction_args(zone());
+
+  instruction_args.push_back(sequence()->AddImmediate(callee));
+  instruction_args.push_back(g.TempImmediate(-1));
+  instruction_args.push_back(g.TempImmediate(call_id));
+
+  for (size_t i = 0; i < input_count; i++) {
+    DCHECK(!UnallocatedOperand::cast(inputs[i]).HasFixedSlotPolicy());
+    instruction_args.push_back(inputs[i]);
+  }
+
+  ZoneVector<PushParameter> stack_parameters(zone());
+  EmitPrepareArguments(&stack_parameters, opcode, call_id, node);
+
+  Emit(opcode, output_count, outputs, instruction_args.size(),
+       &instruction_args.front());
+
+  ZoneVector<PushParameter> stack_results(zone());
+  EmitPrepareResults(&stack_results, opcode, node);
+}
+
+void InstructionSelector::EmitFloat64CallCFunction(ExternalReference function,
+                                                   Node* node, Node* input) {
+  MachineSignature::Builder builder(zone(), 1, 1);
+  builder.AddParam(MachineType::Float64());
+  builder.AddReturn(MachineType::Float64());
+  auto call_descriptor =
+      Linkage::GetSimplifiedCDescriptor(zone(), builder.Build());
+  EmitCall(Constant(function), kArchCallCFunction, call_descriptor, node,
+           node->InputAt(0));
+}
+
+void InstructionSelector::EmitFloat64CallCFunction(ExternalReference function,
+                                                   Node* node, Node* input0,
+                                                   Node* input1) {
+  MachineSignature::Builder builder(zone(), 1, 2);
+  builder.AddParam(MachineType::Float64());
+  builder.AddParam(MachineType::Float64());
+  builder.AddReturn(MachineType::Float64());
+  auto call_descriptor =
+      Linkage::GetSimplifiedCDescriptor(zone(), builder.Build());
+  EmitCall(Constant(function), kArchCallCFunction, call_descriptor, node,
+           node->InputAt(0), node->InputAt(1));
 }
 
 void InstructionSelector::VisitDeoptimize(DeoptimizeKind kind,

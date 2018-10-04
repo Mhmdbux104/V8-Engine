@@ -26,6 +26,54 @@ inline bool operator<(const CaseInfo& l, const CaseInfo& r) {
   return l.order < r.order;
 }
 
+inline ExternalReference InstructionCodeToIeee754Function(
+    InstructionCode opcode) {
+  switch (opcode) {
+    case kIeee754Float64Acos:
+      return ExternalReference::ieee754_acos_function();
+    case kIeee754Float64Acosh:
+      return ExternalReference::ieee754_acosh_function();
+    case kIeee754Float64Asin:
+      return ExternalReference::ieee754_asin_function();
+    case kIeee754Float64Asinh:
+      return ExternalReference::ieee754_asinh_function();
+    case kIeee754Float64Atan:
+      return ExternalReference::ieee754_atan_function();
+    case kIeee754Float64Atanh:
+      return ExternalReference::ieee754_atanh_function();
+    case kIeee754Float64Atan2:
+      return ExternalReference::ieee754_atan2_function();
+    case kIeee754Float64Cos:
+      return ExternalReference::ieee754_cos_function();
+    case kIeee754Float64Cosh:
+      return ExternalReference::ieee754_cosh_function();
+    case kIeee754Float64Cbrt:
+      return ExternalReference::ieee754_cbrt_function();
+    case kIeee754Float64Exp:
+      return ExternalReference::ieee754_exp_function();
+    case kIeee754Float64Expm1:
+      return ExternalReference::ieee754_expm1_function();
+    case kIeee754Float64Log:
+      return ExternalReference::ieee754_log_function();
+    case kIeee754Float64Log1p:
+      return ExternalReference::ieee754_log1p_function();
+    case kIeee754Float64Log2:
+      return ExternalReference::ieee754_log2_function();
+    case kIeee754Float64Log10:
+      return ExternalReference::ieee754_log10_function();
+    case kIeee754Float64Sin:
+      return ExternalReference::ieee754_sin_function();
+    case kIeee754Float64Sinh:
+      return ExternalReference::ieee754_sinh_function();
+    case kIeee754Float64Tan:
+      return ExternalReference::ieee754_tan_function();
+    case kIeee754Float64Tanh:
+      return ExternalReference::ieee754_tanh_function();
+    default:
+      UNREACHABLE();
+  }
+}
+
 // Helper struct containing data about a table or lookup switch.
 class SwitchInfo {
  public:

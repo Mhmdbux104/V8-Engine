@@ -311,8 +311,7 @@ InstructionSequenceTest::VReg InstructionSequenceTest::EmitCall(
   InstructionOperand outputs[1]{ConvertOutputOp(output_vreg, output_op)};
   CHECK(UnallocatedOperand::cast(outputs[0]).HasFixedPolicy());
   InstructionOperand* mapped_inputs = ConvertInputs(input_size, inputs);
-  Emit(kArchCallCodeObject, 1, outputs, input_size, mapped_inputs, 0, nullptr,
-       true);
+  Emit(kArchCallCodeObject, 1, outputs, input_size, mapped_inputs, 0, nullptr);
   return output_vreg;
 }
 
@@ -547,14 +546,12 @@ void InstructionSequenceTest::WireBlock(size_t block_offset, int jump_offset) {
   target->predecessors().push_back(block->rpo_number());
 }
 
-
 Instruction* InstructionSequenceTest::Emit(
     InstructionCode code, size_t outputs_size, InstructionOperand* outputs,
     size_t inputs_size, InstructionOperand* inputs, size_t temps_size,
-    InstructionOperand* temps, bool is_call) {
+    InstructionOperand* temps) {
   auto instruction = NewInstruction(code, outputs_size, outputs, inputs_size,
                                     inputs, temps_size, temps);
-  if (is_call) instruction->MarkAsCall();
   return AddInstruction(instruction);
 }
 
