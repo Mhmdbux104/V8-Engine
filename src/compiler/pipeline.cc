@@ -1897,6 +1897,49 @@ struct JumpThreadingPhase {
   }
 };
 
+struct CollectSpillStatsPhase {
+  static const char* phase_name() { return "collect spill stats"; }
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    for (auto const block : data->sequence()->instruction_blocks()) {
+      for (int i = block->code_start(); i < block->code_end(); ++i) {
+        Instruction* instr = data->sequence()->InstructionAt(i);
+        for (int i = Instruction::FIRST_GAP_POSITION;
+             i <= Instruction::LAST_GAP_POSITION; i++) {
+          ParallelMove* pm = instr->parallel_moves()[i];
+          if (pm != nullptr) {
+            for (MoveOperands* move : *pm) {
+              if (move->IsRedundant()) continue;
+              switch (CodeGenerator::MoveType::InferMove(
+                  &move->source(), &move->destination())) {
+                case CodeGenerator::MoveType::kRegisterToStack:
+                case CodeGenerator::MoveType::kStackToRegister:
+                  if (block->IsDeferred()) {
+                    data->info()->increment_spill_count_in_deferred_blocks();
+                  } else {
+                    data->info()->increment_spill_count_in_fast_paths();
+                  }
+                  break;
+                case CodeGenerator::MoveType::kConstantToRegister:
+                  if (block->IsDeferred()) {
+                    data->info()
+                        ->increment_constant_assignments_in_deferred_blocks();
+                  } else {
+                    data->info()
+                        ->increment_constant_assignments_in_fast_paths();
+                  }
+                  break;
+                default:
+                  break;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+};
+
 struct AssembleCodePhase {
   static const char* phase_name() { return "assemble code"; }
 
@@ -2491,6 +2534,10 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
   // Optimimize jumps.
   if (FLAG_turbo_jt) {
     Run<JumpThreadingPhase>(generate_frame_at_start);
+  }
+
+  if (FLAG_turbo_callee_saved_register_stats) {
+    Run<CollectSpillStatsPhase>();
   }
 
   data->EndPhaseKind();

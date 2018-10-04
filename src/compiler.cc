@@ -765,8 +765,38 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
       return BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
     }
   } else {
-    if (GetOptimizedCodeNow(job.get(), isolate))
-      return compilation_info->code();
+    if (GetOptimizedCodeNow(job.get(), isolate)) {
+      Handle<Code> code = compilation_info->code();
+      if (FLAG_turbo_callee_saved_register_stats) {
+        std::unique_ptr<OptimizedCompilationJob> new_job(
+            compiler::Pipeline::NewCompilationJob(isolate, function,
+                                                  has_script));
+        new_job->compilation_info()->MarkAsHasCalleeSavedRegisters();
+        new_job->compilation_info()->set_optimization_id(
+            job->compilation_info()->optimization_id());
+        if (new_job->PrepareJob(isolate) == CompilationJob::SUCCEEDED &&
+            new_job->ExecuteJob() == CompilationJob::SUCCEEDED &&
+            new_job->FinalizeJob(isolate) == CompilationJob::SUCCEEDED) {
+          PrintF(
+              "code-stat,%s #%i,%d,%d,,%d,%d,,%d,%d,,%d,%d,,%d,%d,\n",
+              job->compilation_info()->GetDebugName().get(),
+              job->compilation_info()->optimization_id(),
+              code->InstructionSize(),
+              new_job->compilation_info()->code()->InstructionSize(),
+              job->compilation_info()->spill_count_in_fast_paths(),
+              new_job->compilation_info()->spill_count_in_fast_paths(),
+              job->compilation_info()->spill_count_in_deferred_blocks(),
+              new_job->compilation_info()->spill_count_in_deferred_blocks(),
+              job->compilation_info()->constant_assignments_in_fast_paths(),
+              new_job->compilation_info()->constant_assignments_in_fast_paths(),
+              job->compilation_info()
+                  ->constant_assignments_in_deferred_blocks(),
+              new_job->compilation_info()
+                  ->constant_assignments_in_deferred_blocks());
+        }
+      }
+      return code;
+    }
   }
 
   if (isolate->has_pending_exception()) isolate->clear_pending_exception();

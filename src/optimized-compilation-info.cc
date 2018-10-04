@@ -36,14 +36,18 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
     Vector<const char> debug_name, Zone* zone, Code::Kind code_kind)
     : OptimizedCompilationInfo(code_kind, zone) {
   debug_name_ = debug_name;
-
   SetTracingFlags(
       PassesFilter(debug_name, CStrVector(FLAG_trace_turbo_filter)));
 }
 
 OptimizedCompilationInfo::OptimizedCompilationInfo(Code::Kind code_kind,
                                                    Zone* zone)
-    : code_kind_(code_kind), zone_(zone) {
+    : code_kind_(code_kind),
+      zone_(zone),
+      spill_count_in_fast_paths_(0),
+      spill_count_in_deferred_blocks_(0),
+      constant_assignments_in_fast_paths_(0),
+      constant_assignments_in_deferred_blocks_(0) {
   ConfigureFlags();
 }
 

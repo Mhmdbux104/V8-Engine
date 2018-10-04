@@ -401,6 +401,7 @@ class CodeGenerator final : public GapResolver::Assembler {
 
   friend class OutOfLineCode;
   friend class CodeGeneratorTester;
+  friend struct CollectSpillStatsPhase;
 
   Zone* zone_;
   Isolate* isolate_;

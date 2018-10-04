@@ -516,6 +516,12 @@ DEFINE_BOOL(turbo_rewrite_far_jumps, true,
 DEFINE_BOOL(experimental_inline_promise_constructor, true,
             "inline the Promise constructor in TurboFan")
 
+DEFINE_BOOL(turbo_callee_saved_register_stats, false,
+            "Print statistics about what would theoretically happen with "
+            "callee-saved registers enabled.")
+DEFINE_NEG_IMPLICATION(turbo_callee_saved_register_stats,
+                       concurrent_recompilation)
+
 #ifdef DISABLE_UNTRUSTED_CODE_MITIGATIONS
 #define V8_DEFAULT_UNTRUSTED_CODE_MITIGATIONS false
 #else

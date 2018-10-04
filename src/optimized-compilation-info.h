@@ -242,6 +242,11 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
     return optimization_id_;
   }
 
+  void set_optimization_id(int id) {
+    DCHECK(IsOptimizing());
+    optimization_id_ = id;
+  }
+
   struct InlinedFunctionHolder {
     Handle<SharedFunctionInfo> shared_info;
 
@@ -277,6 +282,30 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   void set_trace_turbo_filename(std::unique_ptr<char[]> filename) {
     trace_turbo_filename_ = std::move(filename);
+  }
+
+  int spill_count_in_fast_paths() const { return spill_count_in_fast_paths_; }
+  void increment_spill_count_in_fast_paths() { spill_count_in_fast_paths_++; }
+
+  int spill_count_in_deferred_blocks() const {
+    return spill_count_in_deferred_blocks_;
+  }
+  void increment_spill_count_in_deferred_blocks() {
+    spill_count_in_deferred_blocks_++;
+  }
+
+  int constant_assignments_in_fast_paths() const {
+    return constant_assignments_in_fast_paths_;
+  }
+  void increment_constant_assignments_in_fast_paths() {
+    constant_assignments_in_fast_paths_++;
+  }
+
+  int constant_assignments_in_deferred_blocks() const {
+    return constant_assignments_in_deferred_blocks_;
+  }
+  void increment_constant_assignments_in_deferred_blocks() {
+    constant_assignments_in_deferred_blocks_++;
   }
 
  private:
@@ -324,6 +353,11 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
 
   Vector<const char> debug_name_;
   std::unique_ptr<char[]> trace_turbo_filename_;
+
+  int spill_count_in_fast_paths_;
+  int spill_count_in_deferred_blocks_;
+  int constant_assignments_in_fast_paths_;
+  int constant_assignments_in_deferred_blocks_;
 
   DISALLOW_COPY_AND_ASSIGN(OptimizedCompilationInfo);
 };
