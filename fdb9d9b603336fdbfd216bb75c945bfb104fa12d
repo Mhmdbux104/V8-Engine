@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "d9c1fcff_da459f83",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-10-04T07:22:50Z",
+      "side": 1,
+      "message": "Unlike in the function below this comment here doesn\u0027t make sense: propertyname !\u003d functionname. Just drop the comment...",
+      "revId": "fdb9d9b603336fdbfd216bb75c945bfb104fa12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96ebb82b_044184e7",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-10-04T07:22:50Z",
+      "side": 1,
+      "message": "Perhaps we should make InternalizeOneByteString support const char* as well... That would be slightly faster. Not that it will matter that much though.",
+      "revId": "fdb9d9b603336fdbfd216bb75c945bfb104fa12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d7799f3_782ddb6f",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 3
@@ -13,6 +47,24 @@
       "writtenOn": "2018-10-02T16:55:22Z",
       "side": 1,
       "message": "This isn\u0027t a property key right? I see a lot of property values being internalized in this CL. I\u0027m not sure if we want property values to be internalized too -- I don\u0027t see the immediate benefits of this. \n\nI\u0027m curious to hear Toon\u0027s thoughts on this",
+      "revId": "fdb9d9b603336fdbfd216bb75c945bfb104fa12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "644497a1_157948c5",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-10-04T07:22:50Z",
+      "side": 1,
+      "message": "For many of the calls below it doesn\u0027t matter since it will be internalized anyway. But we\u0027re in the bootstrapper, so at best it\u0027s slightly faster and more uniform at compile-time.\n\nFor the cases where it doesn\u0027t necessarily need to be internalized like this case, the overhead likely isn\u0027t very high single it maximally adds an entry to the symbol table; but it avoids a possible internalization later. We also internalize almost all string literals that we generate during parsing for a similar reason; so I don\u0027t think this is too bad. At the same time I think the benefit is limited to uniformity. If you\u0027re worried we could measure I suppose :-)",
+      "parentUuid": "7d7799f3_782ddb6f",
       "revId": "fdb9d9b603336fdbfd216bb75c945bfb104fa12d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
