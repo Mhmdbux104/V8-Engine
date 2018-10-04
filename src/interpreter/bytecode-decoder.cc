@@ -75,10 +75,13 @@ const char* NameForRuntimeId(uint32_t idx) {
   switch (idx) {
 #define CASE(name, nargs, ressize) \
   case Runtime::k##name:           \
-    return #name;                  \
+    return #name;
+    FOR_EACH_INTRINSIC(CASE)
+#undef CASE
+#define CASE(name, nargs, ressize) \
   case Runtime::kInline##name:     \
     return "_" #name;
-    FOR_EACH_INTRINSIC(CASE)
+    FOR_EACH_INLINE_INTRINSIC(CASE)
 #undef CASE
     default:
       UNREACHABLE();

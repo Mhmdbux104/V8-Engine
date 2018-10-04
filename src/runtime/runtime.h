@@ -600,6 +600,33 @@ namespace internal {
   FOR_EACH_INTRINSIC_RETURN_PAIR(F)   \
   FOR_EACH_INTRINSIC_RETURN_OBJECT(F)
 
+#define FOR_EACH_INLINE_INTRINSIC(I)   \
+  I(AsyncGeneratorReject, 2, 1)        \
+  I(AsyncGeneratorResolve, 3, 1)       \
+  I(AsyncGeneratorYield, 3, 1)         \
+  I(Call, -1, 1)                       \
+  I(CreateAsyncFromSyncIterator, 1, 1) \
+  I(CreateDataProperty, 3, 1)          \
+  I(CreateIterResultObject, 2, 1)      \
+  I(CreateJSGeneratorObject, 2, 1)     \
+  I(DeoptimizeNow, 0, 1)               \
+  I(GeneratorClose, 1, 1)              \
+  I(GeneratorGetResumeMode, 1, 1)      \
+  I(GetImportMetaObject, 0, 1)         \
+  I(HasProperty, 2, 1)                 \
+  I(IsArray, 1, 1)                     \
+  I(IsJSReceiver, 1, 1)                \
+  I(IsRegExp, 1, 1)                    \
+  I(IsSmi, 1, 1)                       \
+  I(IsTypedArray, 1, 1)                \
+  I(MaxSmi, 0, 1)                      \
+  I(RejectPromise, 3, 1)               \
+  I(ResolvePromise, 2, 1)              \
+  I(StringAdd, 2, 1)                   \
+  I(ToLength, 1, 1)                    \
+  I(ToNumber, 1, 1)                    \
+  I(ToObject, 1, 1)                    \
+  I(ToString, 1, 1)
 
 #define F(name, nargs, ressize)                                 \
   Object* Runtime_##name(int args_length, Object** args_object, \
@@ -615,7 +642,7 @@ class Runtime : public AllStatic {
   enum FunctionId : int32_t {
 #define F(name, nargs, ressize) k##name,
 #define I(name, nargs, ressize) kInline##name,
-    FOR_EACH_INTRINSIC(F) FOR_EACH_INTRINSIC(I)
+    FOR_EACH_INTRINSIC(F) FOR_EACH_INLINE_INTRINSIC(I)
 #undef I
 #undef F
         kNumFunctions,
