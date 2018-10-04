@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c07a17e7_ab5f7405",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-04T09:44:08Z",
+      "side": 1,
+      "message": "is_single_identifier could be a better name for is_simple (first I thought it\u0027s \"simple\" as in \"simple parameter list\" but it\u0027s not..)",
+      "revId": "b4c3411477bcf48a3422db88fde3723448cd899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dda2fae3_0b417d44",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 1
