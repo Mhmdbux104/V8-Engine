@@ -233,7 +233,7 @@ CallDescriptor* Linkage::GetSimplifiedCDescriptor(
       target_type,                   // target MachineType
       target_loc,                    // target location
       locations.Build(),             // location_sig
-      0,                             // stack_parameter_count
+      stack_offset,                  // stack_parameter_slots
       Operator::kNoThrow,            // properties
       kCalleeSaveRegisters,          // callee-saved registers
       kCalleeSaveFPRegisters,        // callee-saved fp regs

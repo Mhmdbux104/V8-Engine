@@ -414,7 +414,7 @@ class LiftoffCompiler {
       __ CallTrapCallbackForTesting();
       __ LeaveFrame(StackFrame::WASM_COMPILED);
       __ DropStackSlotsAndRet(
-          static_cast<uint32_t>(descriptor_->StackParameterCount()));
+          static_cast<uint32_t>(descriptor_->StackParameterSlots()));
       return;
     }
 
@@ -1094,7 +1094,7 @@ class LiftoffCompiler {
     }
     __ LeaveFrame(StackFrame::WASM_COMPILED);
     __ DropStackSlotsAndRet(
-        static_cast<uint32_t>(descriptor_->StackParameterCount()));
+        static_cast<uint32_t>(descriptor_->StackParameterSlots()));
   }
 
   void GetLocal(FullDecoder* decoder, Value* result,

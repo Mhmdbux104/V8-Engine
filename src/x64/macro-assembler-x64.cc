@@ -2531,18 +2531,24 @@ int TurboAssembler::ArgumentStackSlotsForCFunctionCall(int num_arguments) {
 }
 
 void TurboAssembler::PrepareCallCFunction(int num_arguments) {
+  DCHECK_GE(num_arguments, 0);
+  EnterCFrame(ArgumentStackSlotsForCFunctionCall(num_arguments));
+}
+
+void TurboAssembler::EnterCFrame(int extra_slots) {
   int frame_alignment = base::OS::ActivationFrameAlignment();
   DCHECK_NE(frame_alignment, 0);
-  DCHECK_GE(num_arguments, 0);
 
   // Make stack end at alignment and allocate space for arguments and old rsp.
   movp(kScratchRegister, rsp);
   DCHECK(base::bits::IsPowerOfTwo(frame_alignment));
-  int argument_slots_on_stack =
-      ArgumentStackSlotsForCFunctionCall(num_arguments);
-  subp(rsp, Immediate((argument_slots_on_stack + 1) * kRegisterSize));
+  subp(rsp, Immediate((extra_slots + 1) * kRegisterSize));
   andp(rsp, Immediate(-frame_alignment));
-  movp(Operand(rsp, argument_slots_on_stack * kRegisterSize), kScratchRegister);
+  movp(Operand(rsp, extra_slots * kRegisterSize), kScratchRegister);
+}
+
+void TurboAssembler::LeaveCFrame(int extra_slots) {
+  movp(rsp, Operand(rsp, extra_slots * kRegisterSize));
 }
 
 void TurboAssembler::CallCFunction(ExternalReference function,
@@ -2564,7 +2570,7 @@ void TurboAssembler::CallCFunction(Register function, int num_arguments) {
   DCHECK_GE(num_arguments, 0);
   int argument_slots_on_stack =
       ArgumentStackSlotsForCFunctionCall(num_arguments);
-  movp(rsp, Operand(rsp, argument_slots_on_stack * kRegisterSize));
+  LeaveCFrame(argument_slots_on_stack);
 }
 
 void TurboAssembler::CheckPageFlag(Register object, Register scratch, int mask,

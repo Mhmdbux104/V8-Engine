@@ -194,19 +194,19 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   typedef base::Flags<Flag> Flags;
 
   CallDescriptor(Kind kind, MachineType target_type, LinkageLocation target_loc,
-                 LocationSignature* location_sig, size_t stack_param_count,
+                 LocationSignature* location_sig, size_t stack_param_slots,
                  Operator::Properties properties,
                  RegList callee_saved_registers,
                  RegList callee_saved_fp_registers, Flags flags,
                  const char* debug_name = "",
                  const RegList allocatable_registers = 0,
-                 size_t stack_return_count = 0)
+                 size_t stack_return_slots = 0)
       : kind_(kind),
         target_type_(target_type),
         target_loc_(target_loc),
         location_sig_(location_sig),
-        stack_param_count_(stack_param_count),
-        stack_return_count_(stack_return_count),
+        stack_param_slots_(stack_param_slots),
+        stack_return_slots_(stack_return_slots),
         properties_(properties),
         callee_saved_registers_(callee_saved_registers),
         callee_saved_fp_registers_(callee_saved_fp_registers),
@@ -236,16 +236,16 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   // The number of C parameters to this call.
   size_t ParameterCount() const { return location_sig_->parameter_count(); }
 
-  // The number of stack parameters to the call.
-  size_t StackParameterCount() const { return stack_param_count_; }
+  // The number of stack slots containing parameters to the call.
+  size_t StackParameterSlots() const { return stack_param_slots_; }
 
-  // The number of stack return values from the call.
-  size_t StackReturnCount() const { return stack_return_count_; }
+  // The number of stack slots containing return values from the call.
+  size_t StackReturnSlots() const { return stack_return_slots_; }
 
   // The number of parameters to the JS function call.
   size_t JSParameterCount() const {
     DCHECK(IsJSFunctionCall());
-    return stack_param_count_;
+    return stack_param_slots_;
   }
 
   // The total number of inputs to this call, which includes the target,
@@ -329,8 +329,8 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   const MachineType target_type_;
   const LinkageLocation target_loc_;
   const LocationSignature* const location_sig_;
-  const size_t stack_param_count_;
-  const size_t stack_return_count_;
+  const size_t stack_param_slots_;
+  const size_t stack_return_slots_;
   const Operator::Properties properties_;
   const RegList callee_saved_registers_;
   const RegList callee_saved_fp_registers_;

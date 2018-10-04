@@ -2246,21 +2246,33 @@ int TurboAssembler::CalculateStackPassedWords(int num_reg_arguments,
 void TurboAssembler::PrepareCallCFunction(int num_reg_arguments,
                                           int num_double_arguments,
                                           Register scratch) {
+  EnterCFrame(
+      CalculateStackPassedWords(num_reg_arguments, num_double_arguments),
+      scratch);
+}
+
+void TurboAssembler::EnterCFrame(int extra_slots, Register scratch) {
   int frame_alignment = ActivationFrameAlignment();
-  int stack_passed_arguments = CalculateStackPassedWords(
-      num_reg_arguments, num_double_arguments);
   if (frame_alignment > kPointerSize) {
     UseScratchRegisterScope temps(this);
     if (!scratch.is_valid()) scratch = temps.Acquire();
     // Make stack end at alignment and make room for num_arguments - 4 words
     // and the original value of sp.
     mov(scratch, sp);
-    sub(sp, sp, Operand((stack_passed_arguments + 1) * kPointerSize));
+    sub(sp, sp, Operand((extra_slots + 1) * kPointerSize));
     DCHECK(base::bits::IsPowerOfTwo(frame_alignment));
     and_(sp, sp, Operand(-frame_alignment));
-    str(scratch, MemOperand(sp, stack_passed_arguments * kPointerSize));
-  } else if (stack_passed_arguments > 0) {
-    sub(sp, sp, Operand(stack_passed_arguments * kPointerSize));
+    str(scratch, MemOperand(sp, extra_slots * kPointerSize));
+  } else if (extra_slots > 0) {
+    sub(sp, sp, Operand(extra_slots * kPointerSize));
+  }
+}
+
+void TurboAssembler::LeaveCFrame(int extra_slots) {
+  if (ActivationFrameAlignment() > kPointerSize) {
+    ldr(sp, MemOperand(sp, extra_slots * kPointerSize));
+  } else {
+    add(sp, sp, Operand(extra_slots * kPointerSize));
   }
 }
 
@@ -2339,13 +2351,8 @@ void TurboAssembler::CallCFunctionHelper(Register function,
   // allow preemption, so the return address in the link register
   // stays correct.
   Call(function);
-  int stack_passed_arguments = CalculateStackPassedWords(
-      num_reg_arguments, num_double_arguments);
-  if (ActivationFrameAlignment() > kPointerSize) {
-    ldr(sp, MemOperand(sp, stack_passed_arguments * kPointerSize));
-  } else {
-    add(sp, sp, Operand(stack_passed_arguments * kPointerSize));
-  }
+  LeaveCFrame(
+      CalculateStackPassedWords(num_reg_arguments, num_double_arguments));
 }
 
 void TurboAssembler::CheckPageFlag(Register object, Register scratch, int mask,

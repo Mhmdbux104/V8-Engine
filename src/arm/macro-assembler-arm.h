@@ -244,6 +244,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void PrepareCallCFunction(int num_reg_arguments, int num_double_registers = 0,
                             Register scratch = no_reg);
 
+  void EnterCFrame(int extra_slots = 0, Register scratch = no_reg);
+  void LeaveCFrame(int extra_slots = 0);
+
   // Removes current frame and its arguments from the stack preserving
   // the arguments and a return address pushed to the stack for the next call.
   // Both |callee_args_count| and |caller_args_count_reg| do not include

@@ -2589,7 +2589,7 @@ void InstructionSelector::VisitCall(Node* node, BasicBlock* handler) {
       call_descriptor->kind(), call_descriptor->flags(),
       call_descriptor->CalleeSavedRegisters(),
       call_descriptor->CalleeSavedFPRegisters(), handler != nullptr,
-      static_cast<int>(call_descriptor->ParameterCount()));
+      static_cast<int>(call_descriptor->StackParameterSlots()));
   int const call_id = sequence()->AddCallInformation(call_info);
   InitializeCallBuffer(node, &buffer, call_buffer_flags, call_id, false);
 
@@ -2664,7 +2664,7 @@ void InstructionSelector::VisitTailCall(Node* node) {
       call_descriptor->kind(), call_descriptor->flags(),
       call_descriptor->CalleeSavedRegisters(),
       call_descriptor->CalleeSavedFPRegisters(), false,
-      static_cast<int>(call_descriptor->ParameterCount()));
+      static_cast<int>(call_descriptor->StackParameterSlots()));
   int const call_id = sequence()->AddCallInformation(call_info);
   InitializeCallBuffer(node, &buffer, flags, call_id, true, stack_param_delta);
 

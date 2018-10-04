@@ -791,8 +791,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       // Frame alignment requires using FP-relative frame addressing.
       frame_access_state()->SetFrameAccessToFP();
       CallInformation call_info = code()->GetCallInformation(instr);
-      int const num_parameters = call_info.ParameterCount();
-      __ PrepareCallCFunction(num_parameters, i.TempRegister(0));
+      __ PrepareCallCFunction(call_info.StackParameterSlots(),
+                              i.TempRegister(0));
       break;
     }
     case kArchSaveCallerRegisters: {
@@ -826,7 +826,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kArchCallCFunction: {
       MoveOperandIfAliasedWithPoisonRegister(instr, this);
       CallInformation call_info = code()->GetCallInformation(instr);
-      int const num_parameters = call_info.ParameterCount();
+      int const num_parameters = call_info.StackParameterSlots();
       if (HasImmediateInput(instr, 0)) {
         ExternalReference ref = i.InputExternalReference(0);
         __ CallCFunction(ref, num_parameters);
@@ -3933,7 +3933,7 @@ void CodeGenerator::AssembleArchTrap(Instruction* instr,
             ExternalReference::wasm_call_trap_callback_for_testing(), 0);
         __ LeaveFrame(StackFrame::WASM_COMPILED);
         auto call_descriptor = gen_->linkage()->GetIncomingDescriptor();
-        size_t pop_size = call_descriptor->StackParameterCount() * kPointerSize;
+        size_t pop_size = call_descriptor->StackParameterSlots() * kPointerSize;
         // Use ecx as a scratch register, we return anyways immediately.
         __ Ret(static_cast<int>(pop_size), ecx);
       } else {
@@ -4292,7 +4292,7 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
   // Might need ecx for scratch if pop_size is too big or if there is a variable
   // pop count.
   DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & ecx.bit());
-  size_t pop_size = call_descriptor->StackParameterCount() * kPointerSize;
+  size_t pop_size = call_descriptor->StackParameterSlots() * kPointerSize;
   IA32OperandConverter g(this, nullptr);
   if (call_descriptor->IsCFunctionCall()) {
     AssembleDeconstructFrame();

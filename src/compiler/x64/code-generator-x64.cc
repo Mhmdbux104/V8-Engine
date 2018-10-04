@@ -297,7 +297,7 @@ class WasmOutOfLineTrap : public OutOfLineCode {
                        0);
       __ LeaveFrame(StackFrame::WASM_COMPILED);
       auto call_descriptor = gen_->linkage()->GetIncomingDescriptor();
-      size_t pop_size = call_descriptor->StackParameterCount() * kPointerSize;
+      size_t pop_size = call_descriptor->StackParameterSlots() * kPointerSize;
       // Use rcx as a scratch register, we return anyways immediately.
       __ Ret(static_cast<int>(pop_size), rcx);
     } else {
@@ -804,8 +804,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       // Frame alignment requires using FP-relative frame addressing.
       frame_access_state()->SetFrameAccessToFP();
       CallInformation call_info = code()->GetCallInformation(instr);
-      int const num_parameters = call_info.ParameterCount();
-      __ PrepareCallCFunction(num_parameters);
+      __ EnterCFrame(call_info.StackParameterSlots());
       break;
     }
     case kArchSaveCallerRegisters: {
@@ -837,15 +836,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       AssemblePrepareTailCall();
       break;
     case kArchCallCFunction: {
-      CallInformation call_info = code()->GetCallInformation(instr);
-      int const num_parameters = call_info.ParameterCount();
       if (HasImmediateInput(instr, 0)) {
-        ExternalReference ref = i.InputExternalReference(0);
-        __ CallCFunction(ref, num_parameters);
+        __ LoadAddress(rax, i.InputExternalReference(0));
+        __ call(rax);
       } else {
-        Register func = i.InputRegister(0);
-        __ CallCFunction(func, num_parameters);
+        __ call(i.InputRegister(0));
       }
+      CallInformation call_info = code()->GetCallInformation(instr);
+      __ LeaveCFrame(call_info.StackParameterSlots());
       frame_access_state()->SetFrameAccessToDefault();
       // Ideally, we should decrement SP delta to match the change of stack
       // pointer in CallCFunction. However, for certain architectures (e.g.
@@ -3384,7 +3382,7 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
   // pop count.
   DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & rcx.bit());
   DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & rdx.bit());
-  size_t pop_size = call_descriptor->StackParameterCount() * kPointerSize;
+  size_t pop_size = call_descriptor->StackParameterSlots() * kPointerSize;
   X64OperandConverter g(this, nullptr);
   if (call_descriptor->IsCFunctionCall()) {
     AssembleDeconstructFrame();

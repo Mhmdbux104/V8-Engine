@@ -732,15 +732,17 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       AssemblePrepareTailCall();
       break;
     case kArchCallCFunction: {
-      CallInformation call_info = code()->GetCallInformation(instr);
-      int const num_parameters = call_info.ParameterCount();
       if (instr->InputAt(0)->IsImmediate()) {
         ExternalReference ref = i.InputExternalReference(0);
-        __ CallCFunction(ref, num_parameters, 0);
+        UseScratchRegisterScope temps(tasm());
+        Register temp = temps.AcquireX();
+        __ Mov(temp, ref);
+        __ Call(temp);
       } else {
-        Register func = i.InputRegister(0);
-        __ CallCFunction(func, num_parameters, 0);
+        __ Call(i.InputRegister(0));
       }
+      CallInformation call_info = code()->GetCallInformation(instr);
+      __ Drop(RoundUp(call_info.StackParameterSlots(), 2));
       frame_access_state()->SetFrameAccessToDefault();
       // Ideally, we should decrement SP delta to match the change of stack
       // pointer in CallCFunction. However, for certain architectures (e.g.
@@ -2262,9 +2264,8 @@ void CodeGenerator::AssembleArchTrap(Instruction* instr,
             ExternalReference::wasm_call_trap_callback_for_testing(), 0);
         __ LeaveFrame(StackFrame::WASM_COMPILED);
         auto call_descriptor = gen_->linkage()->GetIncomingDescriptor();
-        int pop_count =
-            static_cast<int>(call_descriptor->StackParameterCount());
-        pop_count += (pop_count & 1);  // align
+        int pop_count = RoundUp(
+            static_cast<int>(call_descriptor->StackParameterSlots()), 2);
         __ Drop(pop_count);
         __ Ret();
       } else {
@@ -2541,7 +2542,7 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
   unwinding_info_writer_.MarkBlockWillExit();
 
   Arm64OperandConverter g(this, nullptr);
-  int pop_count = static_cast<int>(call_descriptor->StackParameterCount());
+  int pop_count = static_cast<int>(call_descriptor->StackParameterSlots());
   if (call_descriptor->IsCFunctionCall()) {
     AssembleDeconstructFrame();
   } else if (frame_access_state()->has_frame()) {

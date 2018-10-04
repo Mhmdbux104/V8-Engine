@@ -817,7 +817,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kArchPrepareCallCFunction: {
       CallInformation call_info = code()->GetCallInformation(instr);
-      __ PrepareCallCFunction(call_info.ParameterCount());
+      __ EnterCFrame(call_info.StackParameterSlots());
       // Frame alignment requires using FP-relative frame addressing.
       frame_access_state()->SetFrameAccessToFP();
       break;
@@ -851,15 +851,17 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       AssemblePrepareTailCall();
       break;
     case kArchCallCFunction: {
-      CallInformation call_info = code()->GetCallInformation(instr);
-      int const num_parameters = call_info.ParameterCount();
       if (instr->InputAt(0)->IsImmediate()) {
-        ExternalReference ref = i.InputExternalReference(0);
-        __ CallCFunction(ref, num_parameters);
+        UseScratchRegisterScope temps(tasm());
+        Register scratch = temps.Acquire();
+        __ Move(scratch, i.InputExternalReference(0));
+        __ Call(scratch);
       } else {
         Register func = i.InputRegister(0);
-        __ CallCFunction(func, num_parameters);
+        __ Call(func);
       }
+      CallInformation call_info = code()->GetCallInformation(instr);
+      __ LeaveCFrame(call_info.StackParameterSlots());
       frame_access_state()->SetFrameAccessToDefault();
       // Ideally, we should decrement SP delta to match the change of stack
       // pointer in CallCFunction. However, for certain architectures (e.g.
@@ -2908,7 +2910,7 @@ void CodeGenerator::AssembleArchTrap(Instruction* instr,
         __ LeaveFrame(StackFrame::WASM_COMPILED);
         auto call_descriptor = gen_->linkage()->GetIncomingDescriptor();
         int pop_count =
-            static_cast<int>(call_descriptor->StackParameterCount());
+            static_cast<int>(call_descriptor->StackParameterSlots());
         __ Drop(pop_count);
         __ Ret();
       } else {
@@ -3123,7 +3125,7 @@ void CodeGenerator::AssembleConstructFrame() {
 
 void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
   auto call_descriptor = linkage()->GetIncomingDescriptor();
-  int pop_count = static_cast<int>(call_descriptor->StackParameterCount());
+  int pop_count = static_cast<int>(call_descriptor->StackParameterSlots());
 
   const int returns = frame()->GetReturnSlotCount();
   if (returns != 0) {

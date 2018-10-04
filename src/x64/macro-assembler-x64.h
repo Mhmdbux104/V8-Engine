@@ -241,6 +241,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // on the stack.
   void PrepareCallCFunction(int num_arguments);
 
+  void EnterCFrame(int extra_slots = 0);
+  void LeaveCFrame(int extra_slots = 0);
+
   // Calls a C function and cleans up the space for arguments allocated
   // by PrepareCallCFunction. The called function is not allowed to trigger a
   // garbage collection, since that might move the code and invalidate the

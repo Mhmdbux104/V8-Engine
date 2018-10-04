@@ -23,7 +23,7 @@ namespace {
 Handle<Code> BuildCallee(Isolate* isolate, CallDescriptor* call_descriptor) {
   CodeAssemblerTester tester(isolate, call_descriptor, "callee");
   CodeStubAssembler assembler(tester.state());
-  int param_count = static_cast<int>(call_descriptor->StackParameterCount());
+  int param_count = static_cast<int>(call_descriptor->StackParameterSlots());
   Node* sum = __ IntPtrConstant(0);
   for (int i = 0; i < param_count; ++i) {
     Node* product = __ IntPtrMul(__ Parameter(i), __ IntPtrConstant(i + 1));
@@ -57,7 +57,7 @@ Handle<Code> BuildCaller(Isolate* isolate, CallDescriptor* call_descriptor,
   __ BIND(&end);
   params.push_back(target_var.value());
 
-  int param_count = static_cast<int>(callee_descriptor->StackParameterCount());
+  int param_count = static_cast<int>(callee_descriptor->StackParameterSlots());
   for (int i = 0; i < param_count; ++i) {
     params.push_back(__ IntPtrConstant(i));
   }
@@ -84,7 +84,7 @@ Handle<Code> BuildSetupFunction(Isolate* isolate,
   params.push_back(__ HeapConstant(
       BuildCaller(isolate, caller_descriptor, callee_descriptor, tail)));
   // Set up arguments for "Caller".
-  int param_count = static_cast<int>(caller_descriptor->StackParameterCount());
+  int param_count = static_cast<int>(caller_descriptor->StackParameterSlots());
   for (int i = 0; i < param_count; ++i) {
     // Use values that are different from the ones we will pass to this
     // function's callee later.

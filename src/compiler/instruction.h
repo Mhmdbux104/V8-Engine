@@ -1353,13 +1353,13 @@ class CallInformation {
   CallInformation(CallDescriptor::Kind kind, CallDescriptor::Flags flags,
                   RegList callee_saved_registers,
                   RegList callee_saved_fp_registers, bool has_exception_handler,
-                  int parameter_count)
+                  int stack_parameter_slots)
       : kind_(kind),
         flags_(flags),
         callee_saved_registers_(callee_saved_registers),
         callee_saved_fp_registers_(callee_saved_fp_registers),
         has_exception_handler_(has_exception_handler),
-        parameter_count_(parameter_count) {}
+        stack_parameter_slots_(stack_parameter_slots) {}
 
   CallDescriptor::Kind kind() const { return kind_; }
   CallDescriptor::Flags flags() const { return flags_; }
@@ -1376,7 +1376,7 @@ class CallInformation {
     return (callee_saved_fp_registers_ & (1 << code)) == 0;
   }
 
-  int ParameterCount() const { return parameter_count_; }
+  int StackParameterSlots() const { return stack_parameter_slots_; }
 
  private:
   CallDescriptor::Kind kind_;
@@ -1384,7 +1384,7 @@ class CallInformation {
   RegList callee_saved_registers_;
   RegList callee_saved_fp_registers_;
   bool has_exception_handler_;
-  int parameter_count_;
+  int stack_parameter_slots_;
 };
 
 typedef ZoneVector<CallInformation> CallInformationVector;
