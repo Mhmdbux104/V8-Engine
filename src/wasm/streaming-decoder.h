@@ -14,6 +14,8 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
+class NativeModule;
+
 // This class is an interface for the StreamingDecoder to start the processing
 // of the incoming module bytes.
 class V8_EXPORT_PRIVATE StreamingProcessor {
@@ -49,6 +51,10 @@ class V8_EXPORT_PRIVATE StreamingProcessor {
   virtual void OnError(DecodeResult result) = 0;
   // Report the abortion of the stream.
   virtual void OnAbort() = 0;
+
+  // Attempt to deserialize the module. Supports embedder caching.
+  virtual bool Deserialize(Vector<const uint8_t>& module_bytes,
+                           Vector<const uint8_t>& wire_bytes) = 0;
 };
 
 // The StreamingDecoder takes a sequence of byte arrays, each received by a call
@@ -72,6 +78,19 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
     // into no-ops.
     ok_ = false;
   }
+
+  // Caching support.
+  void SetModuleCompiledCallback(WasmStreaming::ModuleCompiledCallback callback,
+                                 intptr_t data);
+
+  bool OnModuleBytesReceived(const uint8_t* bytes, size_t size);
+
+  // The callback and data are stored on the StreamingDecoder so they can be
+  // set by the API and called from the AsyncCompileJob.
+  WasmStreaming::ModuleCompiledCallback module_compiled_callback() const {
+    return module_compiled_callback_;
+  }
+  intptr_t module_compiled_data() const { return module_compiled_data_; }
 
  private:
   // TODO(ahaas): Put the whole private state of the StreamingDecoder into the
@@ -253,6 +272,8 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
 
   uint32_t module_offset() const { return module_offset_; }
 
+  bool deserializing() const { return !module_bytes_.is_empty(); }
+
   std::unique_ptr<StreamingProcessor> processor_;
   bool ok_ = true;
   std::unique_ptr<DecodingState> state_;
@@ -260,6 +281,13 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
   uint32_t module_offset_ = 0;
   size_t total_size_ = 0;
   uint8_t next_section_id_ = kFirstSectionInModule;
+
+  // Caching support.
+  WasmStreaming::ModuleCompiledCallback module_compiled_callback_ = nullptr;
+  intptr_t module_compiled_data_ = 0;
+  // We need the wire bytes in a single array for deserialization.
+  std::vector<uint8_t> wire_bytes_;
+  Vector<const uint8_t> module_bytes_;
 
   DISALLOW_COPY_AND_ASSIGN(StreamingDecoder);
 };
