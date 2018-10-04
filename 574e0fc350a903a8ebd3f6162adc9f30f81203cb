@@ -16,6 +16,24 @@
       "revId": "574e0fc350a903a8ebd3f6162adc9f30f81203cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a029d62f_5f481b5c",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T08:28:21Z",
+      "side": 1,
+      "message": "Added a TODO to\n1) use std::function instead of the template\n2) move it to the cc file.",
+      "parentUuid": "dcd7be6b_7b8661c0",
+      "revId": "574e0fc350a903a8ebd3f6162adc9f30f81203cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
