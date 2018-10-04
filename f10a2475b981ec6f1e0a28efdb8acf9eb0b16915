@@ -16,6 +16,24 @@
       "revId": "f10a2475b981ec6f1e0a28efdb8acf9eb0b16915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c476ede_9d3235b7",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-04T08:49:41Z",
+      "side": 1,
+      "message": "The only user group I would be worried about is Node addons, with predominantly use older GCC. Let\u0027s just remove this without the deprecation step.",
+      "parentUuid": "f44091f5_83355203",
+      "revId": "f10a2475b981ec6f1e0a28efdb8acf9eb0b16915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
