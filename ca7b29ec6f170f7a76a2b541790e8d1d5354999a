@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f27b04cb_1f8a4a3a",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2256,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-04T06:31:59Z",
+      "side": 1,
+      "message": "in case it\u0027s needed",
+      "range": {
+        "startLine": 2256,
+        "startChar": 34,
+        "endLine": 2256,
+        "endChar": 56
+      },
+      "revId": "ca7b29ec6f170f7a76a2b541790e8d1d5354999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174a752d_fb5a4182",
+        "filename": "src/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-04T06:31:59Z",
+      "side": 1,
+      "message": "Can we have a test for this? You can also add one later when you get to prepareStackTrace support.",
+      "range": {
+        "startLine": 418,
+        "startChar": 31,
+        "endLine": 418,
+        "endChar": 63
+      },
+      "revId": "ca7b29ec6f170f7a76a2b541790e8d1d5354999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
