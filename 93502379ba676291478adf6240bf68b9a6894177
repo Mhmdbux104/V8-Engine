@@ -1,0 +1,267 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5b1aef2_bc64f6ab",
+        "filename": "include/v8.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 4390,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "I wonder if the API would be nicer if we pass something like a (new) \"WasmCompiledModule\" here, which holds a {shared_ptr\u003cNativeModule\u003e}. It would have the methods {GetCompiledModuleSize} and {GetCompiledModuleBytes}.",
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb77e7d_148dba8f",
+        "filename": "include/v8.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 4413,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 4413,
+        "startChar": 29,
+        "endLine": 4413,
+        "endChar": 30
+      },
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b953b6cb_588f3f5b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "better:\njob-\u003emodule_object_-\u003enative_module()\nor just:\njob-native_module_",
+      "range": {
+        "startLine": 2556,
+        "startChar": 22,
+        "endLine": 2556,
+        "endChar": 73
+      },
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "525e763b_6e46d020",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "Doesn\u0027t this WasmModuleObject contain it\u0027s own NativeModule? We would need to get rid of the previous one (stored in {job_-\u003enative_module_}) and set that pointer to the deserialized {NativeModule}.",
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d08df40_2ca2f565",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2823,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "We have to be very careful here to cancel compilation correctly, and to synchronize correctly on the concurrently running background compilation tasks.",
+      "range": {
+        "startLine": 2821,
+        "startChar": 8,
+        "endLine": 2823,
+        "endChar": 62
+      },
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aedd5f15_0bacb4cf",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "Why do we check the data, but not the callback? Shouldn\u0027t it also be nullptr initially?",
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e1a54d3_adde5500",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff4f572_c0083aca",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "Please add braces.",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 53
+      },
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0132d1dc_33c2d2e4",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "Please add braces.",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 75
+      },
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831284b4_65a36a07",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "Can you please add a bit more documentation, similar to the v8.h stuff?",
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79dca647_e1d908d4",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "Is this really an \"On\" method? It\u0027s not a notification of an event, but rather a request for data, right? Can we call it \"FetchCachedModuleBytes\"?\n\nAlso, we could just return a Vector\u003cuint8_t\u003e by value, instead of the two output parameters.",
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e59e1f7d_10eaff89",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "\"else after return\" is discouraged in the style guide.\n\"UNREACHABLE in else after return\" is even weirder ;)\nWhy not just a {DCHECK_NOT_NULL(native_module)} instead of the whole if?",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bada627c_45689b79",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-04T09:03:31Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "93502379ba676291478adf6240bf68b9a6894177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
