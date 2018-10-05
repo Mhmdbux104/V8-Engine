@@ -182,6 +182,12 @@ class Serializer : public SerializerDeserializer {
   int PutAlignmentPrefix(HeapObject* object);
   void PutNextChunk(int space);
 
+  // Returns true if the object was successfully serialized as a root.
+  bool SerializeRoot(HeapObject* obj, HowToCode how_to_code,
+                     WhereToPoint where_to_point, int skip);
+
+  virtual bool RootCanBeSerialized(RootIndex index) const { return true; }
+
   // Returns true if the object was successfully serialized as hot object.
   bool SerializeHotObject(HeapObject* obj, HowToCode how_to_code,
                           WhereToPoint where_to_point, int skip);
