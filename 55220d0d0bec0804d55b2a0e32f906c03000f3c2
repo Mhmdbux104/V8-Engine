@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "870dbb3f_cd86326f",
+        "filename": "test/intl/segmenter/segment.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2018-10-05T13:53:39Z",
+      "side": 1,
+      "message": "Heh, looks like a fun find/replace artifact here",
+      "revId": "55220d0d0bec0804d55b2a0e32f906c03000f3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
