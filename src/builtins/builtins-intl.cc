@@ -26,6 +26,7 @@
 #include "src/objects/js-number-format-inl.h"
 #include "src/objects/js-plural-rules-inl.h"
 #include "src/objects/js-relative-time-format-inl.h"
+#include "src/objects/js-segment-iterator-inl.h"
 #include "src/objects/js-segmenter-inl.h"
 #include "src/property-descriptor.h"
 
@@ -996,6 +997,47 @@ BUILTIN(CollatorInternalCompare) {
   return *Intl::CompareStrings(isolate, collator_holder, string_x, string_y);
 }
 
+// ecma402 #sec-segment-iterator-prototype-breakType
+BUILTIN(SegmentIteratorPrototypeBreakType) {
+  const char* const method = "get %SegmentIteratorPrototype%.breakType";
+  HandleScope scope(isolate);
+
+  CHECK_RECEIVER(JSSegmentIterator, segment_iterator_holder, method);
+  if (segment_iterator_holder->granularity() ==
+      JSSegmenter::Granularity::GRAPHEME) {
+    return *(isolate->factory()->undefined_value());
+  } else {
+    return *segment_iterator_holder->BreakTypeAsString();
+  }
+}
+
+// ecma402 #sec-segment-iterator-prototype-following
+BUILTIN(SegmentIteratorPrototypeFollowing) {
+  // TODO(ftang): add real code
+  return nullptr;
+}
+
+// ecma402 #sec-segment-iterator-prototype-next
+BUILTIN(SegmentIteratorPrototypeNext) {
+  // TODO(ftang): add real code
+  return nullptr;
+}
+
+// ecma402 #sec-segment-iterator-prototype-preceding
+BUILTIN(SegmentIteratorPrototypePreceding) {
+  // TODO(ftang): add real code
+  return nullptr;
+}
+
+// ecma402 #sec-segment-iterator-prototype-position
+BUILTIN(SegmentIteratorPrototypePosition) {
+  const char* const method = "get %SegmentIteratorPrototype%.position";
+  HandleScope scope(isolate);
+
+  CHECK_RECEIVER(JSSegmentIterator, segment_iterator_holder, method);
+  return *JSSegmentIterator::Position(isolate, segment_iterator_holder);
+}
+
 BUILTIN(SegmenterConstructor) {
   HandleScope scope(isolate);
 
@@ -1039,6 +1081,12 @@ BUILTIN(SegmenterPrototypeResolvedOptions) {
   CHECK_RECEIVER(JSSegmenter, segmenter_holder,
                  "Intl.Segmenter.prototype.resolvedOptions");
   return *JSSegmenter::ResolvedOptions(isolate, segmenter_holder);
+}
+
+// ecma402 #sec-Intl.Segmenter.prototype.segment
+BUILTIN(SegmenterPrototypeSegment) {
+  // TODO(ftang): add real code
+  return nullptr;
 }
 
 BUILTIN(V8BreakIteratorConstructor) {

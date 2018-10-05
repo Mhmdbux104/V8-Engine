@@ -4768,6 +4768,30 @@ void Genesis::InitializeGlobal_harmony_intl_segmenter() {
 
   SimpleInstallFunction(isolate(), prototype, "resolvedOptions",
                         Builtins::kSegmenterPrototypeResolvedOptions, 0, false);
+
+  SimpleInstallFunction(isolate(), prototype, "segment",
+                        Builtins::kSegmenterPrototypeSegment, 0, false);
+
+  // Setup %SegmentIteratorPrototype%.
+  Handle<JSObject> iterator_prototype(
+      JSObject::cast(segmenter_fun->instance_prototype()), isolate());
+
+  SimpleInstallFunction(isolate(), iterator_prototype, "next",
+                        Builtins::kSegmentIteratorPrototypeNext, 0, false);
+
+  SimpleInstallFunction(isolate(), iterator_prototype, "following",
+                        Builtins::kSegmentIteratorPrototypeFollowing, 0, false);
+
+  SimpleInstallFunction(isolate(), iterator_prototype, "preceding",
+                        Builtins::kSegmentIteratorPrototypePreceding, 0, false);
+
+  SimpleInstallGetter(isolate(), iterator_prototype,
+                      factory()->InternalizeUtf8String("position"),
+                      Builtins::kSegmentIteratorPrototypePosition, false);
+
+  SimpleInstallGetter(isolate(), iterator_prototype,
+                      factory()->InternalizeUtf8String("breakType"),
+                      Builtins::kSegmentIteratorPrototypeBreakType, false);
 }
 
 #endif  // V8_INTL_SUPPORT
