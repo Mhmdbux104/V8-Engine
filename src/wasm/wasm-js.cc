@@ -22,6 +22,7 @@
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-memory.h"
 #include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-serialization.h"
 
 using v8::internal::wasm::ErrorThrower;
 
@@ -58,6 +59,45 @@ class WasmStreaming::WasmStreamingImpl {
         Utils::OpenHandle(*exception.ToLocalChecked()));
   }
 
+  void SetModuleCompiledCallback(ModuleCompiledCallback callback,
+                                 intptr_t data) {
+    streaming_decoder_->SetModuleCompiledCallback(callback, data);
+  }
+
+  bool OnModuleBytesReceived(const uint8_t* bytes, size_t size) {
+    // TODO(bbudge) Check version here?
+    return streaming_decoder_->OnModuleBytesReceived(bytes, size);
+  }
+
+  // size_t GetCompiledModuleSize() {
+  //   i::wasm::NativeModule* native_module =
+  //   streaming_decoder_->native_module(); if (native_module) {
+  //     i::wasm::WasmSerializer serializer(
+  //         reinterpret_cast<i::Isolate*>(isolate_), native_module);
+  //     return serializer.GetSerializedNativeModuleSize();
+  //   } else {
+  //     UNREACHABLE();
+  //   }
+  //   return 0;
+  // }
+
+  // void GetCompiledModuleBytes(uint8_t* bytes, size_t size) {
+  //   i::wasm::NativeModule* native_module =
+  //   streaming_decoder_->native_module(); if (native_module) {
+  //     i::wasm::WasmSerializer serializer(
+  //         reinterpret_cast<i::Isolate*>(isolate_), native_module);
+  //     CHECK_GE(size, serializer.GetSerializedNativeModuleSize());
+  //     CHECK(serializer.SerializeNativeModule({bytes, size}));
+  //   } else {
+  //     UNREACHABLE();
+  //   }
+  // }
+
+  // void SetFetchCachedModuleCallback(FetchCachedModuleCallback callback,
+  //                                   intptr_t data) {
+  //   streaming_decoder_->SetFetchCachedModuleCallback(callback, data);
+  // }
+
  private:
   Isolate* isolate_ = nullptr;
   std::shared_ptr<internal::wasm::StreamingDecoder> streaming_decoder_;
@@ -79,6 +119,15 @@ void WasmStreaming::Finish() { impl_->Finish(); }
 
 void WasmStreaming::Abort(MaybeLocal<Value> exception) {
   impl_->Abort(exception);
+}
+
+void WasmStreaming::SetModuleCompiledCallback(ModuleCompiledCallback callback,
+                                              intptr_t data) {
+  impl_->SetModuleCompiledCallback(callback, data);
+}
+
+bool WasmStreaming::OnModuleBytesReceived(const uint8_t* bytes, size_t size) {
+  return impl_->OnModuleBytesReceived(bytes, size);
 }
 
 // static

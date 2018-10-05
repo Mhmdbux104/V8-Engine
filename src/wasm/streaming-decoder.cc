@@ -12,6 +12,7 @@
 #include "src/wasm/decoder.h"
 #include "src/wasm/leb-helper.h"
 #include "src/wasm/module-decoder.h"
+#include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-objects.h"
 #include "src/wasm/wasm-result.h"
@@ -26,7 +27,13 @@ namespace internal {
 namespace wasm {
 
 void StreamingDecoder::OnBytesReceived(Vector<const uint8_t> bytes) {
+  if (deserializing()) {
+    wire_bytes_.insert(wire_bytes_.end(), bytes.begin(), bytes.end());
+    return;
+  }
+
   TRACE_STREAMING("OnBytesReceived(%zu bytes)\n", bytes.size());
+
   size_t current = 0;
   while (ok() && current < bytes.size()) {
     size_t num_bytes =
@@ -53,6 +60,18 @@ size_t StreamingDecoder::DecodingState::ReadBytes(StreamingDecoder* streaming,
 }
 
 void StreamingDecoder::Finish() {
+  if (deserializing()) {
+    Vector<const uint8_t> wire_bytes(wire_bytes_.data(), wire_bytes_.size());
+    // We have the wire bytes and module bytes.
+    if (!processor_->Deserialize(module_bytes_, wire_bytes)) {
+      // Deserialization failed. Restart streaming decoding using |wire_bytes_|.
+      module_bytes_ = {nullptr, 0UL};
+      DCHECK(!deserializing());
+      OnBytesReceived(wire_bytes);
+    }
+    return;
+  }
+
   TRACE_STREAMING("Finish\n");
   if (!ok()) {
     return;
@@ -87,6 +106,20 @@ void StreamingDecoder::Abort() {
     ok_ = false;
     processor_->OnAbort();
   }
+}
+
+void StreamingDecoder::SetModuleCompiledCallback(
+    WasmStreaming::ModuleCompiledCallback callback, intptr_t data) {
+  module_compiled_callback_ = callback;
+  DCHECK_EQ(module_compiled_data_, 0);
+  module_compiled_data_ = data;
+}
+
+bool StreamingDecoder::OnModuleBytesReceived(const uint8_t* bytes,
+                                             size_t size) {
+  // TODO(bbudge) check version.
+  module_bytes_ = {bytes, size};
+  return true;
 }
 
 // An abstract class to share code among the states which decode VarInts. This
