@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dbc8f3c_f4469d0d",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-05T12:36:44Z",
+      "side": 1,
+      "message": "Should this be todo to support weakcells in scavenger?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d4239c6_61e1f8d0",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-05T12:36:44Z",
+      "side": 1,
+      "message": "What happens if the caller of this triggers GC?\nThe GC will add new weak cells to the cleared list which will be processed immediately by the caller instead of the next turn?",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70751f95_55ccfaf4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-05T12:36:44Z",
+      "side": 1,
+      "message": "How do we ensure that WeakCells created in this turn are not nullified?\nOr is nullifying ok for them because it is not observable? In that case I wonder what would happend to WeakRefs.",
+      "range": {
+        "startLine": 2110,
+        "startChar": 6,
+        "endLine": 2110,
+        "endChar": 36
+      },
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df426785_1f4ba561",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-05T12:36:44Z",
+      "side": 1,
+      "message": "To double check: it should  be a V8 task, not a microtask?",
+      "range": {
+        "startLine": 2120,
+        "startChar": 4,
+        "endLine": 2124,
+        "endChar": 80
+      },
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "262eaa3f_c4780556",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-05T12:36:44Z",
+      "side": 1,
+      "message": "This linear search will make verify mode unusable for cases that create more than 50K WeakCells.",
+      "range": {
+        "startLine": 1244,
+        "startChar": 0,
+        "endLine": 1259,
+        "endChar": 3
+      },
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5295cfb_bee1514b",
+        "filename": "src/objects.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 18870,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-05T12:36:44Z",
+      "side": 1,
+      "message": "If this call causes GC, then it can discover new dirty factories and add them to the native context. We would call cleanup for them in the current task (not in the next scheduled task).\nDoes this match the spec?",
+      "range": {
+        "startLine": 18864,
+        "startChar": 4,
+        "endLine": 18870,
+        "endChar": 17
+      },
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
