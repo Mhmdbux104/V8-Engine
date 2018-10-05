@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82e7e04d_9b2f2a53",
+        "filename": "test/inspector/debugger/wasm-set-breakpoint.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-05T14:44:52Z",
+      "side": 1,
+      "message": "Please take a look on wasm-stepping-with-source-map [1].\nWe prefer to use async/await instead of long promise chains, I believe you can simplify this test more, at least make this waitForTwoWasmScripts function simplier.\n\n[1] https://cs.chromium.org/chromium/src/v8/test/inspector/debugger/wasm-stepping-with-source-map.js?type\u003dcs\u0026q\u003df:wasm+f:source\u0026sq\u003dpackage:chromium\u0026g\u003d0",
+      "revId": "a7d645b42bfb80f55f8e79358204df28923aa589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
