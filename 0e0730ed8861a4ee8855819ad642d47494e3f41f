@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ee22d51d_a40780ec",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-05T00:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01e14d00_bf72dd61",
+      "revId": "0e0730ed8861a4ee8855819ad642d47494e3f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "138b36bd_055536d7",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "0e0730ed8861a4ee8855819ad642d47494e3f41f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef54091d_636a2a16",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-05T00:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "138b36bd_055536d7",
+      "revId": "0e0730ed8861a4ee8855819ad642d47494e3f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ef6993cf_3d0cc27e",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-05T00:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e012cf65_4cc66195",
+      "revId": "0e0730ed8861a4ee8855819ad642d47494e3f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b52e18f_697f14ca",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 3
@@ -64,6 +118,30 @@
       "writtenOn": "2018-10-03T01:58:41Z",
       "side": 1,
       "message": "Where is this used?",
+      "range": {
+        "startLine": 771,
+        "startChar": 4,
+        "endLine": 771,
+        "endChar": 14
+      },
+      "revId": "0e0730ed8861a4ee8855819ad642d47494e3f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f635c90d_2ecb61a7",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-05T00:39:26Z",
+      "side": 1,
+      "message": "I am still not very clear how will the hourCycle work out. I attempt to address that in https://chromium-review.googlesource.com/c/v8/v8/+/1253101 but not reach conclusion yet.",
+      "parentUuid": "7b52e18f_697f14ca",
       "range": {
         "startLine": 771,
         "startChar": 4,
