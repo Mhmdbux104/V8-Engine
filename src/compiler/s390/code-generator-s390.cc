@@ -1136,7 +1136,7 @@ static inline int AssembleUnaryOp(Instruction* instr, _R _r, _M _m, _I _i) {
   }
 #endif  // V8_TARGET_BIG_ENDIAN
 
-#define ASSEMBLE_ATOMIC_BINOP_HALFWORD(bin_inst, extract_result)          \
+#define ASSEMBLE_ATOMIC_BINOP_HALFWORD(base, bin_inst, extract_result)    \
   do {                                                                    \
     Register value = i.InputRegister(2);                                  \
     Register result = i.OutputRegister(0);                                \
@@ -1151,15 +1151,15 @@ static inline int AssembleUnaryOp(Instruction* instr, _R _r, _M _m, _I _i) {
     __ tmll(addr, Operand(3));                                            \
     __ b(Condition(2), &two);                                             \
     /* word boundary */                                                   \
-    ATOMIC_BIN_OP_HALFWORD(bin_inst, 0, extract_result);                  \
+    ATOMIC_BIN_OP_HALFWORD(bin_inst, base+0, extract_result);             \
     __ b(&done);                                                          \
     __ bind(&two);                                                        \
     /* halfword boundary */                                               \
-    ATOMIC_BIN_OP_HALFWORD(bin_inst, 1, extract_result);                  \
+    ATOMIC_BIN_OP_HALFWORD(bin_inst, base+1, extract_result);             \
     __ bind(&done);                                                       \
   } while (false)
 
-#define ASSEMBLE_ATOMIC_BINOP_BYTE(bin_inst, extract_result)              \
+#define ASSEMBLE_ATOMIC_BINOP_BYTE(base, bin_inst, extract_result)        \
   do {                                                                    \
     Register value = i.InputRegister(2);                                  \
     Register result = i.OutputRegister(0);                                \
@@ -1176,107 +1176,59 @@ static inline int AssembleUnaryOp(Instruction* instr, _R _r, _M _m, _I _i) {
     __ b(Condition(2), &two);                                             \
     __ b(Condition(4), &one);                                             \
     /* ending with 0b00 (word boundary) */                                \
-    ATOMIC_BIN_OP_BYTE(bin_inst, 0, extract_result);                      \
+    ATOMIC_BIN_OP_BYTE(bin_inst, base+0, extract_result);                 \
     __ b(&done);                                                          \
     /* ending with 0b01 */                                                \
     __ bind(&one);                                                        \
-    ATOMIC_BIN_OP_BYTE(bin_inst, 1, extract_result);                      \
+    ATOMIC_BIN_OP_BYTE(bin_inst, base+1, extract_result);                 \
     __ b(&done);                                                          \
     /* ending with 0b10 (hw boundary) */                                  \
     __ bind(&two);                                                        \
-    ATOMIC_BIN_OP_BYTE(bin_inst, 2, extract_result);                      \
+    ATOMIC_BIN_OP_BYTE(bin_inst, base+2, extract_result);                 \
     __ b(&done);                                                          \
     /* ending with 0b11 */                                                \
     __ bind(&three);                                                      \
-    ATOMIC_BIN_OP_BYTE(bin_inst, 3, extract_result);                      \
+    ATOMIC_BIN_OP_BYTE(bin_inst, base+3, extract_result);                 \
     __ bind(&done);                                                       \
   } while (false)
 
 #define ASSEMBLE_ATOMIC64_BINOP_BYTE(bin_inst, extract_result)       \
   do {                                                               \
-    Register value = i.InputRegister(2);                             \
-    Register result = i.OutputRegister(0);                           \
     Register addr = i.TempRegister(0);                               \
-    Register prev = r0;                                              \
-    Register new_val = r1;                                           \
-    Register temp = kScratchReg;                                     \
     AddressingMode mode = kMode_None;                                \
     MemOperand op = i.MemoryOperand(&mode);                          \
-    Label done, leftmost0, leftmost1, two, three, four, five, seven; \
+    Label done, leftmost0, leftmost1;                                \
     __ lay(addr, op);                                                \
-    __ tmll(addr, Operand(7));                                       \
-    __ b(Condition(1), &seven);                                      \
+    __ tmll(addr, Operand(4));                                       \
     __ b(Condition(2), &leftmost1);                                  \
     __ b(Condition(4), &leftmost0);                                  \
-    /* ending with 0b000 */                                          \
-    ATOMIC_BIN_OP_BYTE(bin_inst, 0, extract_result);                 \
-    __ b(&done);                                                     \
-    /* ending in 0b001 to 0b011 */                                   \
+    /* ending in 0b000 to 0b011 */                                   \
     __ bind(&leftmost0);                                             \
-    __ tmll(addr, Operand(3));                                       \
-    __ b(Condition(1), &three);                                      \
-    __ b(Condition(2), &two);                                        \
-    ATOMIC_BIN_OP_BYTE(bin_inst, 1, extract_result);                 \
+    ASSEMBLE_ATOMIC_BINOP_BYTE(0, bin_inst, extract_result);         \
     __ b(&done);                                                     \
-    /* ending in 0b010 */                                            \
-    __ bind(&two);                                                   \
-    ATOMIC_BIN_OP_BYTE(bin_inst, 2, extract_result);                 \
-    __ b(&done);                                                     \
-    /* ending in 0b011 */                                            \
-    __ bind(&three);                                                 \
-    ATOMIC_BIN_OP_BYTE(bin_inst, 3, extract_result);                 \
-    __ b(&done);                                                     \
-    /* ending in 0b100 to 0b110 */                                   \
+    /* ending in 0b100 to 0b111 */                                   \
     __ bind(&leftmost1);                                             \
-    __ tmll(addr, Operand(3));                                       \
-    __ b(Condition(8), &four);                                       \
-    __ b(Condition(4), &five);                                       \
-    ATOMIC_BIN_OP_BYTE(bin_inst, 6, extract_result);                 \
-    __ b(&done);                                                     \
-    /* ending in 0b100 */                                            \
-    __ bind(&four);                                                  \
-    ATOMIC_BIN_OP_BYTE(bin_inst, 4, extract_result);                 \
-    __ b(&done);                                                     \
-    /* ending in 0b101 */                                            \
-    __ bind(&five);                                                  \
-    ATOMIC_BIN_OP_BYTE(bin_inst, 5, extract_result);                 \
-    __ b(&done);                                                     \
-    /* ending in 0b111 */                                            \
-    __ bind(&seven);                                                 \
-    ATOMIC_BIN_OP_BYTE(bin_inst, 7, extract_result);                 \
+    ASSEMBLE_ATOMIC_BINOP_BYTE(4, bin_inst, extract_result);         \
     __ bind(&done);                                                  \
   } while (false)
 
 #define ASSEMBLE_ATOMIC64_BINOP_HALFWORD(bin_inst, extract_result)      \
   do {                                                                  \
-    Register value = i.InputRegister(2);                                \
-    Register result = i.OutputRegister(0);                              \
-    Register prev = i.TempRegister(0);                                  \
-    Register new_val = r0;                                              \
     Register addr = r1;                                                 \
-    Register temp = kScratchReg;                                        \
     AddressingMode mode = kMode_None;                                   \
     MemOperand op = i.MemoryOperand(&mode);                             \
-    Label done, one, two, three;                                        \
+    Label done, one, two;                                               \
     __ lay(addr, op);                                                   \
-    __ tmll(addr, Operand(6));                                          \
-    __ b(Condition(1), &three);                                         \
+    __ tmll(addr, Operand(4));                                          \
     __ b(Condition(2), &two);                                           \
     __ b(Condition(4), &one);                                           \
-    /* ending in 0b00 */                                                \
-    ATOMIC_BIN_OP_HALFWORD(bin_inst, 0, extract_result);                \
-    __ b(&done);                                                        \
-    /* ending in 0b01 */                                                \
+    /* ending in 0b00 to 0b01 */                                        \
     __ bind(&one);                                                      \
-    ATOMIC_BIN_OP_HALFWORD(bin_inst, 1, extract_result);                \
+    ASSEMBLE_ATOMIC_BINOP_HALFWORD(0, bin_inst, extract_result);        \
     __ b(&done);                                                        \
-    /* ending in 0b10 */                                                \
+    /* ending in 0b10 to 0b11 */                                        \
     __ bind(&two);                                                      \
-    ATOMIC_BIN_OP_HALFWORD(bin_inst, 2, extract_result);                \
-    __ b(&done);                                                        \
-    /* ending in 0b11 */                                                \
-    __ bind(&three);                                                    \
-    ATOMIC_BIN_OP_HALFWORD(bin_inst, 3, extract_result);                \
+    ASSEMBLE_ATOMIC_BINOP_HALFWORD(2, bin_inst, extract_result);        \
     __ bind(&done);                                                     \
   } while (false)
 
@@ -2875,21 +2827,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kS390_Lay:
       __ lay(i.OutputRegister(), i.MemoryOperand());
       break;
-    case kWord32AtomicLoadInt8:
-      __ LoadB(i.OutputRegister(), i.MemoryOperand());
-      break;
-    case kWord32AtomicLoadUint8:
-      __ LoadlB(i.OutputRegister(), i.MemoryOperand());
-      break;
-    case kWord32AtomicLoadInt16:
-      __ LoadHalfWordP(i.OutputRegister(), i.MemoryOperand());
-      break;
-    case kWord32AtomicLoadUint16:
-      __ LoadLogicalHalfWordP(i.OutputRegister(), i.MemoryOperand());
-      break;
-    case kWord32AtomicLoadWord32:
-      __ LoadlW(i.OutputRegister(), i.MemoryOperand());
-      break;
     case kWord32AtomicStoreWord8:
       __ StoreByte(i.InputRegister(0), i.MemoryOperand(nullptr, 1));
       break;
@@ -3048,14 +2985,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
 #define ATOMIC_BINOP_CASE(op, inst)                                     \
   case kWord32Atomic##op##Int8:                                         \
-    ASSEMBLE_ATOMIC_BINOP_BYTE(inst, [&]() {                            \
+    ASSEMBLE_ATOMIC_BINOP_BYTE(0, inst, [&]() {                         \
           intptr_t shift_right = static_cast<intptr_t>(shift_amount);   \
           __ srlk(result, prev, Operand(shift_right));                  \
           __ LoadB(result, result);                                     \
         });                                                             \
     break;                                                              \
   case kWord32Atomic##op##Uint8:                                        \
-    ASSEMBLE_ATOMIC_BINOP_BYTE(inst, [&]() {                            \
+    ASSEMBLE_ATOMIC_BINOP_BYTE(0, inst, [&]() {                         \
           int rotate_left = shift_amount == 0 ? 0 : 64 - shift_amount;  \
           __ RotateInsertSelectBits(result, prev, Operand(56),          \
               Operand(63), Operand(static_cast<intptr_t>(rotate_left)), \
@@ -3063,14 +3000,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         });                                                             \
     break;                                                              \
   case kWord32Atomic##op##Int16:                                        \
-    ASSEMBLE_ATOMIC_BINOP_HALFWORD(inst, [&]() {                        \
+    ASSEMBLE_ATOMIC_BINOP_HALFWORD(0, inst, [&]() {                     \
           intptr_t shift_right = static_cast<intptr_t>(shift_amount);   \
           __ srlk(result, prev, Operand(shift_right));                  \
           __ LoadHalfWordP(result, result);                             \
         });                                                             \
     break;                                                              \
   case kWord32Atomic##op##Uint16:                                       \
-    ASSEMBLE_ATOMIC_BINOP_HALFWORD(inst, [&]() {                        \
+    ASSEMBLE_ATOMIC_BINOP_HALFWORD(0, inst, [&]() {                     \
           int rotate_left = shift_amount == 0 ? 0 : 64 - shift_amount;  \
           __ RotateInsertSelectBits(result, prev, Operand(48),          \
               Operand(63), Operand(static_cast<intptr_t>(rotate_left)), \
@@ -3097,18 +3034,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     case kWord32AtomicXorWord32:
       ASSEMBLE_ATOMIC_BINOP_WORD(lax);
-      break;
-    case kS390_Word64AtomicLoadUint8:
-      __ LoadlB(i.OutputRegister(), i.MemoryOperand());
-      break;
-    case kS390_Word64AtomicLoadUint16:
-      __ LoadLogicalHalfWordP(i.OutputRegister(), i.MemoryOperand());
-      break;
-    case kS390_Word64AtomicLoadUint32:
-      __ LoadlW(i.OutputRegister(), i.MemoryOperand());
-      break;
-    case kS390_Word64AtomicLoadUint64:
-      __ lg(i.OutputRegister(), i.MemoryOperand());
       break;
     case kS390_Word64AtomicStoreUint8:
       __ StoreByte(i.InputRegister(0), i.MemoryOperand(nullptr, 1));
