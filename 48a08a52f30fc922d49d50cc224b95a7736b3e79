@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d9fd006_7d99f88c",
+        "filename": "src/heap/marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-05T08:34:31Z",
+      "side": 1,
+      "message": "Please add a comment to these functions that end_index is excluded.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "48a08a52f30fc922d49d50cc224b95a7736b3e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "894e2243_9954dfa7",
+        "filename": "src/heap/marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-05T08:34:31Z",
+      "side": 1,
+      "message": "This can be removed now",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "48a08a52f30fc922d49d50cc224b95a7736b3e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f7fc5e9_34c2d471",
+        "filename": "src/heap/marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-05T08:34:31Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 31
+      },
+      "revId": "48a08a52f30fc922d49d50cc224b95a7736b3e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07368a4a_8ce15f14",
+        "filename": "src/heap/marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-05T08:34:31Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 145,
+        "startChar": 11,
+        "endLine": 145,
+        "endChar": 31
+      },
+      "revId": "48a08a52f30fc922d49d50cc224b95a7736b3e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd5c7cfc_2fa66abf",
+        "filename": "src/heap/marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-05T08:34:31Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 150,
+        "startChar": 11,
+        "endLine": 150,
+        "endChar": 31
+      },
+      "revId": "48a08a52f30fc922d49d50cc224b95a7736b3e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
