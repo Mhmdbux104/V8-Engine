@@ -20,13 +20,13 @@ namespace internal {
 #define F(name, number_of_args, result_size)                    \
   Object* Runtime_##name(int args_length, Object** args_object, \
                          Isolate* isolate);
-FOR_EACH_INTRINSIC_RETURN_OBJECT(F)
+FOR_EACH_INTRINSIC_RETURN_OBJECT(F, F)
 #undef F
 
 #define P(name, number_of_args, result_size)                       \
   ObjectPair Runtime_##name(int args_length, Object** args_object, \
                             Isolate* isolate);
-FOR_EACH_INTRINSIC_RETURN_PAIR(P)
+FOR_EACH_INTRINSIC_RETURN_PAIR(P, P)
 #undef P
 
 #define F(name, number_of_args, result_size)                                  \
@@ -45,9 +45,7 @@ FOR_EACH_INTRINSIC_RETURN_PAIR(P)
   ,
 
 static const Runtime::Function kIntrinsicFunctions[] = {
-  FOR_EACH_INTRINSIC(F)
-  FOR_EACH_INTRINSIC(I)
-};
+    FOR_EACH_INTRINSIC(F) FOR_EACH_INLINE_INTRINSIC(I)};
 
 #undef I
 #undef F
