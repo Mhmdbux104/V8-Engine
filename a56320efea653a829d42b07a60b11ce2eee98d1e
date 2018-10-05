@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "79ba2a1f_c06d9e03",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T16:18:30Z",
+      "side": 1,
+      "message": "Ahh, I can get the native context from the isolate :) Will be fixed in the next patch set.",
+      "parentUuid": "55cc26b8_811fd3f6",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e87f2830_b95af8b0",
         "filename": "src/builtins/builtins-weak-refs.cc",
         "patchSetId": 25
