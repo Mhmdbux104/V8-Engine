@@ -2,7 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-let {session, contextGroup, Protocol} = InspectorTest.start('Tests stepping through wasm scripts');
+let {session, contextGroup, Protocol} =
+    InspectorTest.start('Tests stepping through wasm scripts.');
 
 utils.load('test/mjsunit/wasm/wasm-constants.js');
 utils.load('test/mjsunit/wasm/wasm-module-builder.js');
@@ -41,118 +42,84 @@ function instantiate(bytes) {
   }
 
   var module = new WebAssembly.Module(buffer);
-  // Set global variable.
-  instance = new WebAssembly.Instance(module);
+  return new WebAssembly.Instance(module);
 }
 
-var evalWithUrl = (code, url) => Protocol.Runtime.evaluate(
-    {'expression': code + '\n//# sourceURL=v8://test/' + url});
+const getResult = msg => msg.result || InspectorTest.logMessage(msg);
 
-var wasm_B_scriptId;
-var sources = {};
-var urls = {};
-var afterTwoSourcesCallback;
+const evalWithUrl = (code, url) =>
+    Protocol.Runtime
+        .evaluate({'expression': code + '\n//# sourceURL=v8://test/' + url})
+        .then(getResult);
+
+const spawnAsync = func => (func(), Promise.resolve());
+
+function set_b_breakpoint(line) {
+  InspectorTest.log(
+      'Setting breakpoint on line ' + line + ' on script ' +
+      wasm_script_ids[1]);
+  return Protocol.Debugger
+      .setBreakpoint(
+          {'location': {'scriptId': wasm_script_ids[1], 'lineNumber': line}})
+      .then(getResult);
+}
+
+const urls = [];
+const wasm_script_ids = [];
 
 Protocol.Debugger.onPaused((msg) => {
   var loc = msg.params.callFrames[0].location;
-  InspectorTest.log(loc.lineNumber);
+  InspectorTest.log('Breaking on line ' + loc.lineNumber);
   Protocol.Debugger.resume();
 });
 Protocol.Debugger.enable()
-    .then(() => InspectorTest.log('Installing code an global variable.'))
+    .then(() => InspectorTest.log('Instantiating.'))
     .then(
-        () => evalWithUrl('var instance;\n' + instantiate.toString(), 'setup'))
-    .then(() => InspectorTest.log('Calling instantiate function.'))
-    .then(
-        () =>
-            (evalWithUrl(
-                 'instantiate(' + JSON.stringify(module_bytes) + ')',
-                 'callInstantiate'),
-             0))
+        () => spawnAsync(
+            () => evalWithUrl(
+                'var instance = (' + instantiate + ')(' +
+                    JSON.stringify(module_bytes) + ');',
+                'instantiate')))
     .then(waitForTwoWasmScripts)
-    .then(
-        () => InspectorTest.log(
-            'Setting breakpoint on line 8 (on the setlocal before the call), url ' +
-            urls[wasm_B_scriptId]))
-    .then(
-        () => Protocol.Debugger.setBreakpoint(
-            {'location': {'scriptId': wasm_B_scriptId, 'lineNumber': 8}}))
-    .then(
-        () => InspectorTest.log(
-            'Setting breakpoint on line 7 (on the setlocal before the call), url ' +
-            urls[wasm_B_scriptId]))
-    .then(
-        () => Protocol.Debugger.setBreakpoint(
-            {'location': {'scriptId': wasm_B_scriptId, 'lineNumber': 7}}))
-    .then(
-        () => InspectorTest.log(
-            'Setting breakpoint on line 6 (on the setlocal before the call), url ' +
-            urls[wasm_B_scriptId]))
-    .then(
-        () => Protocol.Debugger.setBreakpoint(
-            {'location': {'scriptId': wasm_B_scriptId, 'lineNumber': 6}}))
-    .then(
-        () => InspectorTest.log(
-            'Setting breakpoint on line 5 (on the setlocal before the call), url ' +
-            urls[wasm_B_scriptId]))
-    .then(
-        () => Protocol.Debugger.setBreakpoint(
-            {'location': {'scriptId': wasm_B_scriptId, 'lineNumber': 5}}))
-    .then(
-        () => InspectorTest.log(
-            'Setting breakpoint on line 3 (on the setlocal before the call), url ' +
-            urls[wasm_B_scriptId]))
-    .then(
-        () => Protocol.Debugger.setBreakpoint(
-            {'location': {'scriptId': wasm_B_scriptId, 'lineNumber': 3}}))
-    .then(
-        () => InspectorTest.log(
-            'Setting breakpoint on line 4  (on the setlocal before the call), url ' +
-            urls[wasm_B_scriptId]))
-    .then(
-        () => Protocol.Debugger.setBreakpoint(
-            {'location': {'scriptId': wasm_B_scriptId, 'lineNumber': 4}}))
-    .then(printFailure)
+    .then(() => set_b_breakpoint(8))
+    .then(() => set_b_breakpoint(7))
+    .then(() => set_b_breakpoint(6))
+    .then(() => set_b_breakpoint(5))
+    .then(() => set_b_breakpoint(3))
+    .then(() => set_b_breakpoint(4))
+    .then(() => InspectorTest.log('Calling main(4)'))
     .then(() => evalWithUrl('instance.exports.main(4)', 'runWasm'))
     .then(() => InspectorTest.log('exports.main returned!'))
     .then(() => InspectorTest.log('Finished!'))
     .then(InspectorTest.completeTest);
 
-function printFailure(message) {
-  if (!message.result) {
-    InspectorTest.logMessage(message);
-  }
-  return message;
-}
-
-function waitForTwoWasmScripts() {
+async function waitForTwoWasmScripts() {
   var num = 0;
   InspectorTest.log('Waiting for two wasm scripts to be parsed.');
-  var promise = new Promise(fulfill => gotBothSources = fulfill);
-  function waitForMore() {
-    if (num == 2) return promise;
-    Protocol.Debugger.onceScriptParsed()
-        .then(handleNewScript)
-        .then(waitForMore);
-  }
-  function handleNewScript(msg) {
-    var url = msg.params.url;
+  var src_promises = [];
+  while (num < 2) {
+    var parsed_msg = await Protocol.Debugger.onceScriptParsed();
+    var url = parsed_msg.params.url;
     if (!url.startsWith('wasm://')) {
       InspectorTest.log('Ignoring script with url ' + url);
-      return;
+      continue;
     }
     num += 1;
-    var scriptId = msg.params.scriptId;
-    urls[scriptId] = url;
-    InspectorTest.log('Got wasm script: ' + url);
-    if (url.substr(-2) == '-1') wasm_B_scriptId = scriptId;
-    InspectorTest.log('Requesting source for ' + url + '...');
-    Protocol.Debugger.getScriptSource({scriptId: scriptId})
-        .then(printFailure)
-        .then(msg => sources[scriptId] = msg.result.scriptSource)
-        .then(InspectorTest.log)
-        .then(() => Object.keys(sources).length == 2 ? gotBothSources() : 0);
+    var wasm_id = parseInt(url.substr(-1));
+    var script_id = parsed_msg.params.scriptId;
+    wasm_script_ids[wasm_id] = script_id;
+    urls[wasm_id] = url;
+    InspectorTest.log('Got wasm script ' + script_id + ' with url ' + url);
+    InspectorTest.log('Requesting source for script ' + script_id + '...');
+    // Asynchronously request the source.
+    src_promises.push(
+        [script_id, Protocol.Debugger.getScriptSource({scriptId: script_id})]);
   }
-  waitForMore();
-  return promise;
+  for (src_promise of src_promises) {
+    InspectorTest.log('Source of script ' + src_promise[0] + ':');
+    var src_msg = await src_promise[1];
+    var lines = getResult(src_msg).scriptSource.replace(/\s+$/, '').split('\n');
+    InspectorTest.log(
+        lines.map((line, nr) => (nr + 1) + ': ' + line).join('\n') + '\n');
+  }
 }
