@@ -16,6 +16,24 @@
       "revId": "d9ece54146897b44b6508fce9697d44e90acfea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b9499f4_94868ee2",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-10-05T12:34:14Z",
+      "side": 1,
+      "message": "Reverted the runtime values back to constants.",
+      "parentUuid": "b02c4225_b3ffa7d6",
+      "revId": "d9ece54146897b44b6508fce9697d44e90acfea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
