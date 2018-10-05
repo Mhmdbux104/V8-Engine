@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "592f041e_f02a5ae0",
+        "filename": "include/v8.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 4405,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-05T18:09:59Z",
+      "side": 1,
+      "message": "We just shallow copy the Vector, and we don\u0027t use it until wire_bytes are completely streamed in. We can loosen this restriction later, when DeserializeNativeModule doesn\u0027t require wire_bytes.",
+      "parentUuid": "a2f325eb_7397af66",
+      "range": {
+        "startLine": 4404,
+        "startChar": 13,
+        "endLine": 4405,
+        "endChar": 46
+      },
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e93f1a0a_0e2e41ed",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "62c6cd04_3dc7be03",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2237,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-05T18:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e93f1a0a_0e2e41ed",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c7d267e_fcdbf497",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -53,6 +95,24 @@
       "writtenOn": "2018-10-05T13:51:03Z",
       "side": 1,
       "message": "I am not too happy about fiddling with Locals here, since this is a very internal file. Can we move this conversion to wasm-js.cc, which implements the API? Not sure about how exactly this can be done though. It might require another indirection.",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a448518_cbca19c9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2561,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-05T18:09:59Z",
+      "side": 1,
+      "message": "This part is tricky. AsyncCompileJob and StreamingDecoder don\u0027t have a reference to or know about WasmStreaming. We would have to add a static method to the wasm-js.h API. That seems bad.\n\nAlternately we could do Chrome-style callback binding with the arguments. Does V8 have anything like that?",
+      "parentUuid": "7c7d267e_fcdbf497",
       "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "24ec6a05_c5ad2635",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2845,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-05T18:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e838fecb_bea5dd6e",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b37c6d6_247a1eb9",
         "filename": "src/wasm/streaming-decoder.cc",
         "patchSetId": 13
@@ -87,6 +165,24 @@
       "writtenOn": "2018-10-05T13:51:03Z",
       "side": 1,
       "message": "I am wondering whether we really need to download the wire bytes if the module is received from the cache. Maybe I am missing previous discussions around this, but I would expect the cache to deliver both the wire bytes and the compiled result, similar to caches for images or JS files.",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0546d2f8_cc57aedc",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-05T18:09:59Z",
+      "side": 1,
+      "message": "JS byte code used to be cached as resource metadata. This is changing. WASM caching will use the new isolated code cache. This is physically separate from the HTTP resource cache, and we fetch from both simultaneously. We actually defer the resource load until we receive the code cache response, so it comes first. In general it\u0027s easier for the V8 implementation to get the cached code first.",
+      "parentUuid": "6b37c6d6_247a1eb9",
       "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "827c07ee_8aeff494",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-05T18:09:59Z",
+      "side": 1,
+      "message": "I think it would be great if we didn\u0027t need the wire bytes at all. I assumed that it was a non-trivial refactoring to eliminate this. If it\u0027s trivial to do, I\u0027d be happy to do that refactoring. To me it looks tricky:\n\nhttps://cs.chromium.org/chromium/src/v8/src/wasm/wasm-serialization.cc?rcl\u003d949f77f4a144d0167cf046d76f8da0ca7d318f49\u0026l\u003d550\n\nEliminating the need for wire bytes won\u0027t affect the API, except that we can tighten the lifetime of the embedder provided cached module bytes.",
+      "parentUuid": "2505cd41_dc131370",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5feaed9d_13391980",
         "filename": "src/wasm/streaming-decoder.h",
         "patchSetId": 13
@@ -121,6 +235,24 @@
       "writtenOn": "2018-10-05T13:51:03Z",
       "side": 1,
       "message": "I don\u0027t see uses of this.",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec6b5b10_0ed1193d",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-05T18:09:59Z",
+      "side": 1,
+      "message": "Left over from before. Removed.",
+      "parentUuid": "5feaed9d_13391980",
       "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "49e5e34d_1619bca1",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-05T18:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "625ba2ab_59b0e2eb",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15b939af_7a90da80",
         "filename": "src/wasm/streaming-decoder.h",
         "patchSetId": 13
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "e1f9e631_b1c00b31",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-05T18:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15b939af_7a90da80",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e73b3228_97a6037d",
         "filename": "src/wasm/streaming-decoder.h",
         "patchSetId": 13
@@ -172,6 +340,24 @@
       "writtenOn": "2018-10-05T13:51:03Z",
       "side": 1,
       "message": "We don\u0027t happen to know the size beforehand, right? Otherwise, an {OwnedVector\u003cuint8_t\u003e} would fit better here.",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60bd4bc8_e13d19d0",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-05T18:09:59Z",
+      "side": 1,
+      "message": "Correct. The wire bytes are still streaming. It\u0027s possible the embedder could examine the response for a size, and pass it in. I don\u0027t know how reliable that would be though and seems like it makes the API difficult to use.\n\nHopefully the need for the complete wire bytes in Deserialization will go away, so I think it\u0027s better to leave the API simpler and easier to implement.",
+      "parentUuid": "e73b3228_97a6037d",
       "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
