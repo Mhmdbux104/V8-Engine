@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2505cd41_dc131370",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-05T13:04:09Z",
+      "side": 1,
+      "message": "Do you think it could be possible to do this Deserialize call without the wire_bytes? Afaict, the wire_bytes are used to set the decoded WasmModule in the NativeModule, and to compare in the Deserializer if the number of functions in the module_bytes match the number of functions in the wire_bytes (https://cs.chromium.org/chromium/src/v8/src/wasm/wasm-serialization.cc?sq\u003dpackage:chromium\u0026dr\u0026g\u003d0\u0026l\u003d448). I think that we could just delay both uses of the wire_bytes and call Deserialize without the wire_bytes. \n\nClemens and I also wonder why we don\u0027t just put the wire_bytes into the serialized module as well? That way we would not even have to download the wire_bytes. Wdyt?",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
