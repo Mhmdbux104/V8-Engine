@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "297e87af_75754bb8",
+        "filename": "src/api-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Drive-by IWYU fix, since the new header includes api-inl.h but doesn\u0027t indirectly pull in handles-inl.h and there were compile errors.",
+      "parentUuid": "c3fb3e55_7e2d548b",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32c297ca_3a15647a",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 25
@@ -33,6 +51,24 @@
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9840ee20_6407e524",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4651,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "I rewrote the iterator setup, ptal",
+      "parentUuid": "32c297ca_3a15647a",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "03ba82de_9e5ea782",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce8559ad_22dbbe7d",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bd237e4_b3397a29",
         "filename": "src/builtins/builtins-weak-refs.cc",
         "patchSetId": 25
@@ -70,6 +130,24 @@
       "writtenOn": "2018-10-02T20:55:07Z",
       "side": 1,
       "message": "This isn\u0027t needed?",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55cc26b8_811fd3f6",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Where should I get the native context from? (Below: target-\u003enative_context())",
+      "parentUuid": "0bd237e4_b3397a29",
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -90,6 +168,24 @@
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1acbff7_87fc92a9",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e87f2830_b95af8b0",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "5dbeb119_8b57ea57",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d978217_e7cac544",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf0808b1_406d0dbe",
         "filename": "src/builtins/builtins-weak-refs.cc",
         "patchSetId": 25
@@ -130,6 +250,24 @@
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aab7a8a8_d8ce7a2f",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf0808b1_406d0dbe",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "5828c2dd_f09b0cb7",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e7daec9a_5111416f",
+      "range": {
+        "startLine": 60,
+        "startChar": 54,
+        "endLine": 60,
+        "endChar": 59
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6eadbe9_e270119f",
         "filename": "src/builtins/builtins-weak-refs.cc",
         "patchSetId": 25
@@ -170,6 +332,24 @@
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3294d276_ac4c7151",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6eadbe9_e270119f",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -190,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "f16202b9_f077f4f7",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f26d293_949875d5",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1b349d6_f66963fa",
         "filename": "src/builtins/builtins-weak-refs.cc",
         "patchSetId": 25
@@ -204,6 +402,24 @@
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8905077a_e89c3333",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done (now), it was not a big refactoring :)",
+      "parentUuid": "b1b349d6_f66963fa",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -230,6 +446,30 @@
     },
     {
       "key": {
+        "uuid": "43dc0bf2_41c7771d",
+        "filename": "src/contexts-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3bdebf0_90bb4f5d",
+      "range": {
+        "startLine": 222,
+        "startChar": 25,
+        "endLine": 222,
+        "endChar": 48
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f61a71f_a4ebb59c",
         "filename": "src/contexts.h",
         "patchSetId": 25
@@ -241,6 +481,24 @@
       "writtenOn": "2018-10-02T20:55:07Z",
       "side": 1,
       "message": "1) Can you add a comment here describing this?\n2) Why is this not add_dirty_js_weak_factory? It doesn\u0027t look expensive to me.. if it is, we seem to be calling this in a loop below in the compactor, maybe this is something to fix?",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "290ce097_dab92f26",
+        "filename": "src/contexts.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "1) Done.\n2) Hmm... I thought we used the underscore style names only for trivial setters / getters? Like set_foo(). This is constructing the list so it\u0027s not a trivial setter. See e.g., AddOptimizedCode, SetOptimizedCodelistHead etc. in this file.",
+      "parentUuid": "1f61a71f_a4ebb59c",
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -270,6 +528,30 @@
     },
     {
       "key": {
+        "uuid": "e69afcb3_95cad8b1",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cfbc149_f469ecbb",
+      "range": {
+        "startLine": 332,
+        "startChar": 3,
+        "endLine": 333,
+        "endChar": 72
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f1395e3_3df7c367",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 25
@@ -293,6 +575,30 @@
     },
     {
       "key": {
+        "uuid": "9a98735b_d67693b9",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f1395e3_3df7c367",
+      "range": {
+        "startLine": 1863,
+        "startChar": 2,
+        "endLine": 1863,
+        "endChar": 21
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b950f7db_9ad29a45",
         "filename": "src/objects.cc",
         "patchSetId": 25
@@ -307,6 +613,24 @@
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f17bce_e93b609f",
+        "filename": "src/objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 18915,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Rewrote the iterator construction / prototypes / maps / instance types thing, ptal",
+      "parentUuid": "b950f7db_9ad29a45",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -344,6 +668,24 @@
     },
     {
       "key": {
+        "uuid": "a8135ebe_5bc65785",
+        "filename": "src/objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 18933,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "At the moment, the user can store the iterator inside the cleanup function, and outside of the cleanup function, continue iterating the cleared_cells via the iterator. Not sure if that\u0027s intended...",
+      "parentUuid": "8cc75de2_3b0c3e29",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5e8100c_40ce226f",
         "filename": "src/objects.cc",
         "patchSetId": 25
@@ -358,6 +700,24 @@
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5b7bc82_deccb401",
+        "filename": "src/objects.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 18935,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a5e8100c_40ce226f",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -384,6 +744,30 @@
     },
     {
       "key": {
+        "uuid": "bdebd51d_c9e877bc",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88800900_2a065a8e",
+      "range": {
+        "startLine": 36,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1e404d8_9093e641",
         "filename": "src/objects/js-weak-refs.h",
         "patchSetId": 25
@@ -404,6 +788,30 @@
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab40fb7_a77b39bb",
+        "filename": "src/objects/js-weak-refs.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1e404d8_9093e641",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -430,6 +838,30 @@
     },
     {
       "key": {
+        "uuid": "01880695_87381b54",
+        "filename": "src/objects/js-weak-refs.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91d1844d_e8c73257",
+      "range": {
+        "startLine": 52,
+        "startChar": 17,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "feb1abab_d264be96",
         "filename": "test/mjsunit/harmony/weakrefs/weak-cell-basics.js",
         "patchSetId": 25
@@ -444,6 +876,24 @@
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55bb1a4d_59bcc3ee",
+        "filename": "test/mjsunit/harmony/weakrefs/weak-cell-basics.js",
+        "patchSetId": 25
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Added as a separate test.",
+      "parentUuid": "feb1abab_d264be96",
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -467,6 +917,30 @@
       "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3f7d40_21e453cd",
+        "filename": "test/mjsunit/harmony/weakrefs/weak-cell-basics.js",
+        "patchSetId": 25
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-05T09:27:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b56d5dc_e4bafd2e",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "a56320efea653a829d42b07a60b11ce2eee98d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
