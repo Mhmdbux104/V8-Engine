@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4adc4600_4a2f3080",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-05T23:40:06Z",
+      "side": 1,
+      "message": "Note - the spec says we should return a boolean here, not a string:\n\nSee step 36 here https://tc39.github.io/proposal-intl-locale/#sec-Intl.Locale:\n\n  36. If relevantExtensionKeys contains \"kn\", then\n     a. Set locale.[[Numeric]] to ! SameValue(r.[[kn]], \"true\").",
+      "revId": "01a1388eaf164cffb78bacc60631cc6ea05e7f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
