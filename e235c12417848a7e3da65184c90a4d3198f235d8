@@ -16,6 +16,24 @@
       "revId": "e235c12417848a7e3da65184c90a4d3198f235d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471bd57a_04519729",
+        "filename": "src/wasm/wasm-serialization.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-05T21:25:40Z",
+      "side": 1,
+      "message": "Missed this. It is meant to introduce both methods. Obviously not clear though.",
+      "parentUuid": "18e682d9_a6d20a44",
+      "revId": "e235c12417848a7e3da65184c90a4d3198f235d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
