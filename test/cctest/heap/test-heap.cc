@@ -6203,6 +6203,14 @@ UNINITIALIZED_TEST(OutOfMemoryLargeObjects) {
   CHECK_LE(state.old_generation_capacity_at_oom, kOldGenerationLimit);
   CHECK_LE(kOldGenerationLimit, state.old_generation_capacity_at_oom +
                                     FixedArray::SizeFor(kFixedArrayLength));
+  printf("state.memory_allocator_size_at_oom %lu\n",
+         state.memory_allocator_size_at_oom);
+  printf("state.old_generation_capacity_at_oom %lu\n",
+         state.old_generation_capacity_at_oom);
+  printf(
+      "MemoryAllocatorSizeFromHeapCapacity %lu\n",
+      MemoryAllocatorSizeFromHeapCapacity(state.old_generation_capacity_at_oom +
+                                          2 * state.new_space_capacity_at_oom));
   CHECK_LE(
       state.memory_allocator_size_at_oom,
       MemoryAllocatorSizeFromHeapCapacity(state.old_generation_capacity_at_oom +
