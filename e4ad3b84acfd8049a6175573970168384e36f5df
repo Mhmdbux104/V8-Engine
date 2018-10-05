@@ -22,6 +22,30 @@
       "revId": "e4ad3b84acfd8049a6175573970168384e36f5df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54bb6800_c4d61526",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-05T13:40:39Z",
+      "side": 1,
+      "message": "No, because for async functions we have both .promise and .generator_object",
+      "parentUuid": "2c34efb6_77b01cb0",
+      "range": {
+        "startLine": 782,
+        "startChar": 2,
+        "endLine": 782,
+        "endChar": 31
+      },
+      "revId": "e4ad3b84acfd8049a6175573970168384e36f5df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
