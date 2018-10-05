@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b02c4225_b3ffa7d6",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-05T07:45:57Z",
+      "side": 1,
+      "message": "Please don\u0027t use kSomething for something that\u0027s not a constant.",
+      "revId": "d9ece54146897b44b6508fce9697d44e90acfea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
