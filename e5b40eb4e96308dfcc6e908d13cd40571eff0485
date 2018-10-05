@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65c32b0c_60fc2788",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4608,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-10-05T11:11:16Z",
+      "side": 1,
+      "message": "If you install it as a prototype before adding the property it\u0027s a bit faster.",
+      "revId": "e5b40eb4e96308dfcc6e908d13cd40571eff0485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5e0c7ec_649c72f9",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4638,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-10-05T11:11:16Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "e5b40eb4e96308dfcc6e908d13cd40571eff0485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
