@@ -134,6 +134,7 @@
   V(_, locale_string, "locale")                                       \
   V(_, long_string, "long")                                           \
   V(_, loose_string, "loose")                                         \
+  V(_, makeCell_string, "makeCell")                                   \
   V(_, Map_string, "Map")                                             \
   V(_, MapIterator_string, "Map Iterator")                            \
   V(_, maximumFractionDigits_string, "maximumFractionDigits")         \
@@ -254,6 +255,8 @@
   V(_, value_string, "value")                                         \
   V(_, valueOf_string, "valueOf")                                     \
   V(_, values_string, "values")                                       \
+  V(_, WeakCell_string, "WeakCell")                                   \
+  V(_, WeakFactory_string, "WeakFactory")                             \
   V(_, WeakMap_string, "WeakMap")                                     \
   V(_, WeakSet_string, "WeakSet")                                     \
   V(_, week_string, "week")                                           \
@@ -352,6 +355,7 @@
   F(HEAP_PROLOGUE)                                   \
   TOP_MC_SCOPES(F)                                   \
   F(MC_CLEAR_DEPENDENT_CODE)                         \
+  F(MC_CLEAR_JS_WEAK_REFERENCES)                     \
   F(MC_CLEAR_MAPS)                                   \
   F(MC_CLEAR_SLOTS_BUFFER)                           \
   F(MC_CLEAR_STORE_BUFFER)                           \
