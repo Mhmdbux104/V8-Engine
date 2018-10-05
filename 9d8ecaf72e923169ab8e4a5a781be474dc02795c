@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc59cabf_9d8a6796",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-05T12:15:02Z",
+      "side": 1,
+      "message": "nit: add impl versions of this and the pair version",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 38
+      },
+      "revId": "9d8ecaf72e923169ab8e4a5a781be474dc02795c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfc4ba70_b3f48b59",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-05T12:15:02Z",
+      "side": 1,
+      "message": "maybe inline this description into the paragraph below, which talks about entry form?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "9d8ecaf72e923169ab8e4a5a781be474dc02795c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69acfd0c_2dbc40bf",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-05T12:15:02Z",
+      "side": 1,
+      "message": "might be worth moving this into base/macros.h as \"NOTHING(...)\"",
+      "revId": "9d8ecaf72e923169ab8e4a5a781be474dc02795c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
