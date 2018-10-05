@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c34efb6_77b01cb0",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-05T11:29:44Z",
+      "side": 1,
+      "message": "can we DCHECK that has_promise_ is false and when has_promise_ is set to true, has_generator_object_ is false?",
+      "range": {
+        "startLine": 782,
+        "startChar": 2,
+        "endLine": 782,
+        "endChar": 31
+      },
+      "revId": "e4ad3b84acfd8049a6175573970168384e36f5df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
