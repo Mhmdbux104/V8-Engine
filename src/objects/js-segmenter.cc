@@ -40,14 +40,15 @@ JSSegmenter::Granularity JSSegmenter::GetGranularity(const char* str) {
 
 MaybeHandle<JSSegmenter> JSSegmenter::Initialize(
     Isolate* isolate, Handle<JSSegmenter> segmenter_holder,
-    Handle<Object> input_locales, Handle<Object> input_options) {
+    Handle<Object> locales, Handle<Object> input_options) {
   Factory* factory = isolate->factory();
   segmenter_holder->set_flags(0);
   // 3. Let requestedLocales be ? CanonicalizeLocaleList(locales).
-  Handle<JSObject> requested_locales;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, requested_locales,
-      Intl::CanonicalizeLocaleListJS(isolate, input_locales), JSSegmenter);
+  Maybe<std::vector<std::string>> maybe_canonicalize_locale_list =
+      Intl::CanonicalizeLocaleList(isolate, locales);
+  MAYBE_RETURN(maybe_canonicalize_locale_list, Handle<JSSegmenter>());
+  std::vector<std::string> requested_locales =
+      maybe_canonicalize_locale_list.FromJust();
 
   // 11. If options is undefined, then
   Handle<JSReceiver> options;
