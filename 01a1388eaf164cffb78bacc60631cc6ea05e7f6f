@@ -34,6 +34,24 @@
       "revId": "01a1388eaf164cffb78bacc60631cc6ea05e7f6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0406af44_60da99f1",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-06T05:38:24Z",
+      "side": 1,
+      "message": "ah.... now I know why . It is because the spec changed mid Aug. https://github.com/tc39/proposal-intl-locale/issues/55",
+      "parentUuid": "96122985_6d9084c5",
+      "revId": "01a1388eaf164cffb78bacc60631cc6ea05e7f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
