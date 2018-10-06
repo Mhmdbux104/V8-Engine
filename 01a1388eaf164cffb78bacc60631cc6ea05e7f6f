@@ -16,6 +16,24 @@
       "revId": "01a1388eaf164cffb78bacc60631cc6ea05e7f6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96122985_6d9084c5",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-06T01:55:14Z",
+      "side": 1,
+      "message": "that is what I thought and I once return true_value and false_value\nbut then it break test\ntest262/intl402/Locale/constructor-options-numeric-valid\nI think that test is incorrect.\nsee https://github.com/tc39/test262/pull/1835",
+      "parentUuid": "4adc4600_4a2f3080",
+      "revId": "01a1388eaf164cffb78bacc60631cc6ea05e7f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
