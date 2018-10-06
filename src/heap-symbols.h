@@ -44,6 +44,7 @@
   V(_, boolean_string, "boolean")                                     \
   V(_, boolean_to_string, "[object Boolean]")                         \
   V(_, bound__string, "bound ")                                       \
+  V(_, breakType_string, "breakType")                                 \
   V(_, buffer_string, "buffer")                                       \
   V(_, byte_length_string, "byteLength")                              \
   V(_, byte_offset_string, "byteOffset")                              \
@@ -119,6 +120,7 @@
   V(_, group_string, "group")                                         \
   V(_, groups_string, "groups")                                       \
   V(_, has_string, "has")                                             \
+  V(_, hard_string, "hard")                                           \
   V(_, hour_string, "hour")                                           \
   V(_, ignoreCase_string, "ignoreCase")                               \
   V(_, ignorePunctuation_string, "ignorePunctuation")                 \
@@ -173,6 +175,7 @@
   V(_, NFD_string, "NFD")                                             \
   V(_, NFKC_string, "NFKC")                                           \
   V(_, NFKD_string, "NFKD")                                           \
+  V(_, none_string, "none")                                           \
   V(_, not_equal, "not-equal")                                        \
   V(_, normal_string, "normal")                                       \
   V(_, null_string, "null")                                           \
@@ -217,6 +220,9 @@
   V(_, script_string, "script")                                       \
   V(_, short_string, "short")                                         \
   V(_, second_string, "second")                                       \
+  V(_, segment_string, "segment")                                     \
+  V(_, SegmentIterator_string, "Segment Iterator")                    \
+  V(_, sep_string, "sep")                                             \
   V(_, Set_string, "Set")                                             \
   V(_, sensitivity_string, "sensitivity")                             \
   V(_, sentence_string, "sentence")                                   \
@@ -225,6 +231,7 @@
   V(_, SetIterator_string, "Set Iterator")                            \
   V(_, setPrototypeOf_string, "setPrototypeOf")                       \
   V(_, SharedArrayBuffer_string, "SharedArrayBuffer")                 \
+  V(_, soft_string, "soft")                                           \
   V(_, source_string, "source")                                       \
   V(_, sourceText_string, "sourceText")                               \
   V(_, stack_string, "stack")                                         \
@@ -240,6 +247,7 @@
   V(_, Symbol_string, "Symbol")                                       \
   V(_, symbol_string, "symbol")                                       \
   V(_, SyntaxError_string, "SyntaxError")                             \
+  V(_, term_string, "term")                                           \
   V(_, then_string, "then")                                           \
   V(_, this_function_string, ".this_function")                        \
   V(_, this_string, "this")                                           \
