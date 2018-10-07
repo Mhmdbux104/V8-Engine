@@ -185,3 +185,44 @@
   %OptimizeFunctionOnNextCall(f);
   f(); f();
 })();
+
+// Test variable index access to strict arguments
+// with 2 elements.
+(function testTwoArgumentsVariableIndexStrict() {
+  function g() {
+    "use strict";
+    var s = 0;
+    for (var i = 0; i < arguments.length; ++i) s += arguments[i];
+    return s;
+  }
+
+  function f(x, y) {
+    return g(x, y);
+  }
+
+  assertEquals(3, f(1, 2));
+  assertEquals(3, f(2, 1));
+  %OptimizeFunctionOnNextCall(f);
+  assertEquals(3, f(1, 2));
+  assertEquals(3, f(2, 1));
+})();
+
+// Test variable index access to sloppy arguments
+// with 2 elements.
+(function testTwoArgumentsVariableIndexSloppy() {
+  function g() {
+    var s = 0;
+    for (var i = 0; i < arguments.length; ++i) s += arguments[i];
+    return s;
+  }
+
+  function f(x, y) {
+    return g(x, y);
+  }
+
+  assertEquals(3, f(1, 2));
+  assertEquals(3, f(2, 1));
+  %OptimizeFunctionOnNextCall(f);
+  assertEquals(3, f(1, 2));
+  assertEquals(3, f(2, 1));
+})();
