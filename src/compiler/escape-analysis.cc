@@ -618,6 +618,49 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
           OffsetOfElementsAccess(op, index).To(&offset) &&
           vobject->FieldAt(offset).To(&var) && current->Get(var).To(&value)) {
         current->SetReplacement(value);
+      } else if (vobject && !vobject->HasEscaped()) {
+        ElementAccess const& access = ElementAccessOf(op);
+        int const length =
+            (vobject->size() - access.header_size) >>
+            ElementSizeLog2Of(access.machine_type.representation());
+        Variable var0, var1;
+        Node* value0;
+        Node* value1;
+        if (length == 0) {
+          current->MarkForDeletion();
+        } else if (length == 1 &&
+                   vobject->FieldAt(access.header_size).To(&var) &&
+                   current->Get(var).To(&value)) {
+          current->SetReplacement(value);
+        } else if (length == 2 &&
+                   vobject
+                       ->FieldAt(access.header_size +
+                                 (0 << ElementSizeLog2Of(
+                                      access.machine_type.representation())))
+                       .To(&var0) &&
+                   current->Get(var0).To(&value0) &&
+                   vobject
+                       ->FieldAt(access.header_size +
+                                 (1 << ElementSizeLog2Of(
+                                      access.machine_type.representation())))
+                       .To(&var1) &&
+                   current->Get(var1).To(&value1)) {
+          if (!value0 || !value1)
+            break;  // We have not reached the fix-point yet.
+          current->SetEscaped(value0);
+          current->SetEscaped(value1);
+          Node* check =
+              jsgraph->graph()->NewNode(jsgraph->simplified()->NumberEqual(),
+                                        index, jsgraph->ZeroConstant());
+          NodeProperties::SetType(check, Type::Boolean());
+          Node* select = jsgraph->graph()->NewNode(
+              jsgraph->common()->Select(access.machine_type.representation()),
+              check, value0, value1);
+          NodeProperties::SetType(select, access.type);
+          current->SetReplacement(select);
+        } else {
+          current->SetEscaped(object);
+        }
       } else {
         current->SetEscaped(object);
       }
