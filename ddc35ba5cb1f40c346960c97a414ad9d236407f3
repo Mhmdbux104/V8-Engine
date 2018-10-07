@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ad54a40_92e43602",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-07T11:59:15Z",
+      "side": 1,
+      "message": "These should be UNREACHABLE, then.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "ddc35ba5cb1f40c346960c97a414ad9d236407f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e23e640d_a162cede",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-07T11:59:15Z",
+      "side": 1,
+      "message": "I do not know enough about these operators to tell whether they do not use context in any interesting way. Have you added test coverage for all of these? (I.e., tests that will pass native context rather than real context?)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 34
+      },
+      "revId": "ddc35ba5cb1f40c346960c97a414ad9d236407f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
