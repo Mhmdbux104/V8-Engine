@@ -6470,7 +6470,7 @@ typedef void (*HostInitializeImportMetaObjectCallback)(Local<Context> context,
  */
 typedef MaybeLocal<Value> (*PrepareStackTraceCallback)(Local<Context> context,
                                                        Local<Value> error,
-                                                       Local<StackTrace> trace);
+                                                       Local<Array> sites);
 
 /**
  * PromiseHook with type kInit is called when a new promise is
