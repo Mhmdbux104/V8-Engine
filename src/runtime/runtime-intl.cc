@@ -78,18 +78,20 @@ RUNTIME_FUNCTION(Runtime_FormatListToParts) {
       isolate, JSListFormat::FormatListToParts(isolate, list_format, list));
 }
 
-// ECMA 402 6.2.3
-RUNTIME_FUNCTION(Runtime_CanonicalizeLanguageTag) {
+// ecma-402 #sec-canonicalizelocalelist
+RUNTIME_FUNCTION(Runtime_CanonicalizeLocaleList) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, locale, 0);
 
-  std::string canonicalized;
-  if (!Intl::CanonicalizeLanguageTag(isolate, locale).To(&canonicalized)) {
-    return ReadOnlyRoots(isolate).exception();
-  }
-  return *isolate->factory()->NewStringFromAsciiChecked(canonicalized.c_str());
+  Maybe<std::vector<std::string>> maybe_canonicalize_locale_list =
+      Intl::CanonicalizeLocaleList(isolate, locale);
+  MAYBE_RETURN(maybe_canonicalize_locale_list,
+               ReadOnlyRoots(isolate).exception());
+
+  std::vector<std::string> list = maybe_canonicalize_locale_list.FromJust();
+  return *Intl::AsciiVectorToJSArray(isolate, list);
 }
 
 RUNTIME_FUNCTION(Runtime_AvailableLocalesOf) {
