@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "aa2f3999_0b896fb4",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-08T10:43:39Z",
+      "side": 1,
+      "message": "I meant full weakness.",
+      "parentUuid": "8eb047cb_95e1f8a2",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d4239c6_61e1f8d0",
         "filename": "src/builtins/builtins-weak-refs.cc",
         "patchSetId": 28
