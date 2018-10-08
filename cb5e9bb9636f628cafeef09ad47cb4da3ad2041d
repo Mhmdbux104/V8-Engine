@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e83463ec_232d953d",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-08T14:32:08Z",
+      "side": 1,
+      "message": "This is unused.",
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c22260d7_4cd1c9be",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-08T14:32:08Z",
+      "side": 1,
+      "message": "should be edi.",
+      "range": {
+        "startLine": 18,
+        "startChar": 46,
+        "endLine": 18,
+        "endChar": 49
+      },
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e771ff6_504156d8",
+        "filename": "src/wasm/object-access.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-08T14:32:08Z",
+      "side": 1,
+      "message": "This is currently unused.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d50ec7c0_8b27d20a",
+        "filename": "src/wasm/wasm-linkage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-08T14:32:08Z",
+      "side": 1,
+      "message": "It seems a bit arbitrary to only add r9 here. Maybe leave a TODO to try adding more of the r8-r15 range? Or just remove r9?",
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b43cbdb9_0342fa57",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-08T14:32:08Z",
+      "side": 1,
+      "message": "new_object_refs?",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 19
+      },
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "955f42a7_61c89302",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-08T14:32:08Z",
+      "side": 1,
+      "message": "nit: using {object_ref} here would avoid some duplication.",
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b3f7ce_57a05147",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-08T14:32:08Z",
+      "side": 1,
+      "message": "Same here: use {object_ref}.",
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b44248_2d352db6",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-08T14:32:08Z",
+      "side": 1,
+      "message": "aw, this is ugly :/\ncan we shorten \"object ref\" to \"obj. ref\" or just \"object\"?",
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c12692c_dc26b1c8",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-08T14:32:08Z",
+      "side": 1,
+      "message": "nit: This method should be CamelCase, now that it\u0027s not sufficiently trivial any more.",
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
