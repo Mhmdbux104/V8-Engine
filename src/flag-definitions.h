@@ -394,7 +394,7 @@ DEFINE_INT(concurrent_recompilation_delay, 0,
            "artificial compilation delay in ms")
 DEFINE_BOOL(block_concurrent_recompilation, false,
             "block queued jobs until released")
-DEFINE_BOOL(concurrent_compiler_frontend, false,
+DEFINE_BOOL(concurrent_compiler_frontend, true,
             "run optimizing compiler's frontend phases on a separate thread")
 DEFINE_IMPLICATION(future, concurrent_compiler_frontend)
 DEFINE_BOOL(strict_heap_broker, false, "fail on incomplete serialization")
