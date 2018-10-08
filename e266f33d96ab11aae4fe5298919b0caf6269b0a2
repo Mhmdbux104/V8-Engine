@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ec32e70b_117a4185",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4674,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-08T08:38:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2a2aedd_dc7f41ad",
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dbc8f3c_f4469d0d",
         "filename": "src/builtins/builtins-weak-refs.cc",
         "patchSetId": 28
@@ -39,6 +57,30 @@
       "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb047cb_95e1f8a2",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-08T08:38:59Z",
+      "side": 1,
+      "message": "Added a TODO; do you mean full weakness support in new space or just supporting them in Scanvenger w/ treating as strong?",
+      "parentUuid": "9dbc8f3c_f4469d0d",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -231,6 +273,30 @@
     },
     {
       "key": {
+        "uuid": "dba8dc65_92ab633c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-08T08:38:59Z",
+      "side": 1,
+      "message": "Added a TODO, will do a follow-up.",
+      "parentUuid": "fda34b82_0c0de11c",
+      "range": {
+        "startLine": 2120,
+        "startChar": 4,
+        "endLine": 2124,
+        "endChar": 80
+      },
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff90c0b8_55872cd0",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 28
@@ -245,6 +311,24 @@
       "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "619e0d14_c6e5327f",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-08T08:38:59Z",
+      "side": 1,
+      "message": "It\u0027s the default size for the other lists too (above).",
+      "parentUuid": "ff90c0b8_55872cd0",
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -268,6 +352,30 @@
       "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93603f94_f17fe54f",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-08T08:38:59Z",
+      "side": 1,
+      "message": "Removed this part.",
+      "parentUuid": "262eaa3f_c4780556",
+      "range": {
+        "startLine": 1244,
+        "startChar": 0,
+        "endLine": 1259,
+        "endChar": 3
+      },
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -318,6 +426,30 @@
     },
     {
       "key": {
+        "uuid": "7a250003_60a8c0fc",
+        "filename": "src/objects.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 18870,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-08T08:38:59Z",
+      "side": 1,
+      "message": "Added a spec question about this",
+      "parentUuid": "83ece0ad_567321b6",
+      "range": {
+        "startLine": 18864,
+        "startChar": 4,
+        "endLine": 18870,
+        "endChar": 17
+      },
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43ab0ea9_3ca13f78",
         "filename": "src/objects/js-weak-refs-inl.h",
         "patchSetId": 28
@@ -335,6 +467,24 @@
     },
     {
       "key": {
+        "uuid": "c0295c9a_555021c7",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-08T08:38:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43ab0ea9_3ca13f78",
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73e88352_7cc81342",
         "filename": "test/mjsunit/harmony/weakrefs/basics.js",
         "patchSetId": 28
@@ -349,6 +499,24 @@
       "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f678d0d_f1d29214",
+        "filename": "test/mjsunit/harmony/weakrefs/basics.js",
+        "patchSetId": 28
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-08T08:38:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73e88352_7cc81342",
+      "revId": "e266f33d96ab11aae4fe5298919b0caf6269b0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

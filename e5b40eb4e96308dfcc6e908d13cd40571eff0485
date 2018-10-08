@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b8b3bcc3_80908c89",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4608,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-08T08:38:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c32b0c_60fc2788",
+      "revId": "e5b40eb4e96308dfcc6e908d13cd40571eff0485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5e0c7ec_649c72f9",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 27
@@ -33,6 +51,24 @@
       "revId": "e5b40eb4e96308dfcc6e908d13cd40571eff0485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a7a793a_e5617849",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4638,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-08T08:38:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5e0c7ec_649c72f9",
+      "revId": "e5b40eb4e96308dfcc6e908d13cd40571eff0485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
