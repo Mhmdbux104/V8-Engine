@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b5a7f2d_00afe765",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-08T11:17:52Z",
+      "side": 1,
+      "message": "Removed the 0 case for now, after offline discussion.",
+      "parentUuid": "ed67324f_f8a23aaa",
+      "range": {
+        "startLine": 638,
+        "startChar": 19,
+        "endLine": 638,
+        "endChar": 34
+      },
+      "revId": "580d12782eb472b01824c32fcee56bd799ace893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "866e9f13_4d31c17a",
         "filename": "src/compiler/escape-analysis.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "580d12782eb472b01824c32fcee56bd799ace893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aae5a0e8_b34d7ca1",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-08T11:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "866e9f13_4d31c17a",
+      "range": {
+        "startLine": 673,
+        "startChar": 32,
+        "endLine": 673,
+        "endChar": 37
+      },
+      "revId": "580d12782eb472b01824c32fcee56bd799ace893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
