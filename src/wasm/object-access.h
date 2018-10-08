@@ -39,6 +39,16 @@ class ObjectAccess : public AllStatic {
   static constexpr int FormalParameterCountOffsetInSharedFunctionInfo() {
     return ToTagged(SharedFunctionInfo::kFormalParameterCountOffset);
   }
+
+  // Get the offset of the first field in a tuple.
+  static constexpr int FirstFieldOffsetInTaggedTuple() {
+    return ToTagged(Tuple2::kValue1Offset);
+  }
+
+  // Get the offset of the first field in a tuple.
+  static constexpr int SecondFieldOffsetInTaggedTuple() {
+    return ToTagged(Tuple2::kValue2Offset);
+  }
 };
 
 }  // namespace wasm
