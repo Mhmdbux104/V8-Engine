@@ -175,6 +175,30 @@
       "revId": "0e0730ed8861a4ee8855819ad642d47494e3f41f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2936f248_0abaedcb",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-08T22:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7371f370_289826a9",
+      "range": {
+        "startLine": 771,
+        "startChar": 4,
+        "endLine": 771,
+        "endChar": 14
+      },
+      "revId": "0e0730ed8861a4ee8855819ad642d47494e3f41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
