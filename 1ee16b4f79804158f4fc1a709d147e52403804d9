@@ -16,6 +16,24 @@
       "revId": "1ee16b4f79804158f4fc1a709d147e52403804d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4358232_6d83eebb",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-08T12:22:03Z",
+      "side": 1,
+      "message": "Done. Sure thing, added one.",
+      "parentUuid": "119fce5c_b6f25b1c",
+      "revId": "1ee16b4f79804158f4fc1a709d147e52403804d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
