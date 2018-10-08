@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d373474_cfb20f48",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3056,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-08T12:38:29Z",
+      "side": 1,
+      "message": "Maybe enum IsSingleExpressionArrowFunctionBody with IS_SINGLE_EXPRESSION and IS_NOT_SINGLE_EXPRESSION?",
+      "range": {
+        "startLine": 3056,
+        "startChar": 20,
+        "endLine": 3056,
+        "endChar": 25
+      },
+      "revId": "d5ba04ec29246c96e65eff51f9e67a686113a102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
