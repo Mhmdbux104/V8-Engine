@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fbed0c9_beae0c4f",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-08T10:03:05Z",
+      "side": 1,
+      "message": "The tests you added don\u0027t cover many of the individual ones above I think (e.g. generators, for-in, modules). Could you add some for them as well?",
+      "revId": "aafc27483a85f510c09c8542f80fb6e8820721db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce71667f_484e9c5c",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-08T10:03:05Z",
+      "side": 1,
+      "message": "Could you make this more precise (even when the native context is enough, we access context slots). Maybe \"access slots of context-allocated variables\" (that\u0027s my understanding)?",
+      "revId": "aafc27483a85f510c09c8542f80fb6e8820721db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df1c7ff2_bb9f5361",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-08T10:03:05Z",
+      "side": 1,
+      "message": "I\u0027m surprised that Store/LoadGlobal are here. Passing the native context is not enough for them?\n\nRegarding the name NeedsExactContext: I suspect that some in that list don\u0027t always need the current context so perhaps a more accurate name would be NeedsOnlyNativeContext (with negated result). But I\u0027d be okay with keeping it as is too.",
+      "revId": "aafc27483a85f510c09c8542f80fb6e8820721db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53637f8b_507c7ba0",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-08T10:03:05Z",
+      "side": 1,
+      "message": "Nit: Please replace the breaks by UNREACHABLE and remove the UNREACHABLE at the outside.",
+      "revId": "aafc27483a85f510c09c8542f80fb6e8820721db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a1d5252_04792a22",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-08T10:03:05Z",
+      "side": 1,
+      "message": "e.g.",
+      "range": {
+        "startLine": 665,
+        "startChar": 24,
+        "endLine": 665,
+        "endChar": 28
+      },
+      "revId": "aafc27483a85f510c09c8542f80fb6e8820721db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
