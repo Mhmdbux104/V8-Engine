@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed67324f_f8a23aaa",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-08T11:10:24Z",
+      "side": 1,
+      "message": "MarkForDeletion() is not safe to use for something with a value output. It will add Dead nodes in value positions. If we don\u0027t detect this code to be dead by some other means, we have a problem.\nThe index node must be a CheckBounds that never succeeds, so it\u0027s true type is None. Hence it should be safe to add a DeadValue node with index as input.",
+      "range": {
+        "startLine": 638,
+        "startChar": 19,
+        "endLine": 638,
+        "endChar": 34
+      },
+      "revId": "580d12782eb472b01824c32fcee56bd799ace893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "866e9f13_4d31c17a",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-08T11:10:24Z",
+      "side": 1,
+      "message": "have",
+      "range": {
+        "startLine": 673,
+        "startChar": 32,
+        "endLine": 673,
+        "endChar": 37
+      },
+      "revId": "580d12782eb472b01824c32fcee56bd799ace893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
