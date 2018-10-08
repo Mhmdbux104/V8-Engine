@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "57c929d7_1ffcb1b5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2561,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-08T20:31:13Z",
+      "side": 1,
+      "message": "I\u0027ve moved this invocation to a new static method in wasm-js.",
+      "parentUuid": "3a448518_cbca19c9",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e838fecb_bea5dd6e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
