@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccc13a3d_4c0cb37f",
+        "filename": "src/roots-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-08T20:10:27Z",
+      "side": 1,
+      "message": "This could just be a comparison, since the Read-only roots are from [0,kLastReadOnlyRoot) as defined in the function below.\n\nYou could go further and change STRONG_MUTABLE_ROOT_LIST so it was built from MUTABLE_IMMORTAL_IMMOVABLE_ROOT_LIST and the remainder. This function just becomes \"root_index \u003c\u003d kLastImmortalImmovableRoot\"",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 11
+      },
+      "revId": "31fbf649faa1d326336058db331c52b2dd255dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
