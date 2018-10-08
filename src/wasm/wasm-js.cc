@@ -22,6 +22,7 @@
 #include "src/wasm/wasm-limits.h"
 #include "src/wasm/wasm-memory.h"
 #include "src/wasm/wasm-objects-inl.h"
+#include "src/wasm/wasm-serialization.h"
 
 using v8::internal::wasm::ErrorThrower;
 
@@ -58,6 +59,18 @@ class WasmStreaming::WasmStreamingImpl {
         Utils::OpenHandle(*exception.ToLocalChecked()));
   }
 
+  void SetModuleCompiledCallback(ModuleCompiledCallback callback,
+                                 intptr_t data) {
+    streaming_decoder_->SetModuleCompiledCallback(callback, data);
+  }
+
+  bool OnModuleBytesReceived(const uint8_t* bytes, size_t size) {
+    if (!i::wasm::IsSupportedVersion(reinterpret_cast<i::Isolate*>(isolate_),
+                                     {bytes, size}))
+      return false;
+    return streaming_decoder_->OnModuleBytesReceived({bytes, size});
+  }
+
  private:
   Isolate* isolate_ = nullptr;
   std::shared_ptr<internal::wasm::StreamingDecoder> streaming_decoder_;
@@ -79,6 +92,15 @@ void WasmStreaming::Finish() { impl_->Finish(); }
 
 void WasmStreaming::Abort(MaybeLocal<Value> exception) {
   impl_->Abort(exception);
+}
+
+void WasmStreaming::SetModuleCompiledCallback(ModuleCompiledCallback callback,
+                                              intptr_t data) {
+  impl_->SetModuleCompiledCallback(callback, data);
+}
+
+bool WasmStreaming::OnModuleBytesReceived(const uint8_t* bytes, size_t size) {
+  return impl_->OnModuleBytesReceived(bytes, size);
 }
 
 // static
@@ -1476,6 +1498,7 @@ void SetDummyInstanceTemplate(Isolate* isolate, Handle<JSFunction> fun) {
   fun->shared()->get_api_func_data()->set_instance_template(*instance_template);
 }
 
+// static
 void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   Handle<JSGlobalObject> global = isolate->global_object();
   Handle<Context> context(global->native_context(), isolate);
@@ -1644,6 +1667,19 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
   JSObject::AddProperty(isolate, webassembly,
                         isolate->factory()->RuntimeError_string(),
                         runtime_error, attributes);
+}
+
+// static
+void WasmJs::OnModuleCompiled(std::shared_ptr<i::wasm::StreamingDecoder> stream,
+                              Handle<WasmModuleObject> compiled_module) {
+  if (stream && stream->module_compiled_callback()) {
+    // Pass the fully compiled module to the embedder to support
+    // caching.
+    stream->module_compiled_callback()(
+        stream->module_compiled_data(),
+        Local<WasmCompiledModule>::Cast(
+            Utils::ToLocal(Handle<JSObject>::cast(compiled_module))));
+  }
 }
 
 #undef ASSIGN
