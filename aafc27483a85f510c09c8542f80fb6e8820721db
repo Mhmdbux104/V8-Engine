@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78957d5d_44d62d86",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-08T10:54:01Z",
+      "side": 1,
+      "message": "Done. I moved the LoadModule/StoreModule to the list below for now, since they are lowered during typed lowering anyways, and so will never block the escape analysis (at this point).",
+      "parentUuid": "7fbed0c9_beae0c4f",
+      "revId": "aafc27483a85f510c09c8542f80fb6e8820721db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce71667f_484e9c5c",
         "filename": "src/compiler/operator-properties.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "aafc27483a85f510c09c8542f80fb6e8820721db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c05bec63_9ab17709",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-08T10:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce71667f_484e9c5c",
+      "revId": "aafc27483a85f510c09c8542f80fb6e8820721db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "db4ed17c_74f1c52f",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-08T10:54:01Z",
+      "side": 1,
+      "message": "Store/LoadGlobal would work without, indeed.\n\nI\u0027d like to stick to the NeedsExactContext name as that will allow us to use any surrounding context in the future (which I suspect might be cheaper in some cases than materializing the native context).",
+      "parentUuid": "df1c7ff2_bb9f5361",
+      "revId": "aafc27483a85f510c09c8542f80fb6e8820721db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53637f8b_507c7ba0",
         "filename": "src/compiler/operator-properties.cc",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2018-10-08T10:03:05Z",
       "side": 1,
       "message": "Nit: Please replace the breaks by UNREACHABLE and remove the UNREACHABLE at the outside.",
+      "revId": "aafc27483a85f510c09c8542f80fb6e8820721db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e7320c3_62804e9c",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-08T10:54:01Z",
+      "side": 1,
+      "message": "I still need the UNREACHABLE() outside because there\u0027s no default in the switch.",
+      "parentUuid": "53637f8b_507c7ba0",
       "revId": "aafc27483a85f510c09c8542f80fb6e8820721db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
