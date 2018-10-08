@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fbb2e71c_3c4cab00",
+        "filename": "src/ia32/deoptimizer-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-08T13:50:06Z",
+      "side": 1,
+      "message": "I\u0027m okay with reverting to explicit register references. The renames were mostly to make this refactoring easier.",
+      "parentUuid": "9483dc9d_2c65a8fb",
+      "range": {
+        "startLine": 98,
+        "startChar": 27,
+        "endLine": 98,
+        "endChar": 35
+      },
+      "revId": "f5af82882fe29f5b6d687aeb91d1ef0f36432822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16a83e8d_09bdeef8",
         "filename": "src/ia32/deoptimizer-ia32.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d0a894fc_5a84016a",
+        "filename": "src/ia32/deoptimizer-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-08T13:50:06Z",
+      "side": 1,
+      "message": "I assume due to a sed-gone-wrong, same below. I\u0027ll fix this in another CL.",
+      "parentUuid": "16a83e8d_09bdeef8",
+      "range": {
+        "startLine": 168,
+        "startChar": 27,
+        "endLine": 168,
+        "endChar": 30
+      },
+      "revId": "f5af82882fe29f5b6d687aeb91d1ef0f36432822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e634293_6442b799",
         "filename": "src/ia32/deoptimizer-ia32.cc",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2018-09-24T11:19:05Z",
       "side": 1,
       "message": "Why is this not scratch2?",
+      "range": {
+        "startLine": 169,
+        "startChar": 37,
+        "endLine": 169,
+        "endChar": 40
+      },
+      "revId": "f5af82882fe29f5b6d687aeb91d1ef0f36432822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e903df0_ece9d24b",
+        "filename": "src/ia32/deoptimizer-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-08T13:50:06Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "5e634293_6442b799",
       "range": {
         "startLine": 169,
         "startChar": 37,
