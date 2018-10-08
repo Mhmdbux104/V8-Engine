@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55ae5c4d_282869c9",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-08T12:05:56Z",
+      "side": 1,
+      "message": "nit: label",
+      "range": {
+        "startLine": 411,
+        "startChar": 15,
+        "endLine": 411,
+        "endChar": 21
+      },
+      "revId": "f4d44383f7d041fc5f044ff0a8d3081417786dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3690627_86f660a6",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-08T12:05:56Z",
+      "side": 1,
+      "message": "the label block.",
+      "range": {
+        "startLine": 1121,
+        "startChar": 37,
+        "endLine": 1121,
+        "endChar": 66
+      },
+      "revId": "f4d44383f7d041fc5f044ff0a8d3081417786dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5607ba9_7aeefbb0",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-08T12:05:56Z",
+      "side": 1,
+      "message": "The idiomatic move-semantics way would be to turn these into non-const value arguments and to pass them on with std::move. This would also suggest using std::move at the call-site of MakeCall.\nAlternatively, they should be const-reference arguments.",
+      "range": {
+        "startLine": 205,
+        "startChar": 21,
+        "endLine": 207,
+        "endChar": 60
+      },
+      "revId": "f4d44383f7d041fc5f044ff0a8d3081417786dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e157f222_e9fb8d66",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-08T12:05:56Z",
+      "side": 1,
+      "message": "nit: Here and below, I think it\u0027s better to write auto* to make clear these are pointers.",
+      "range": {
+        "startLine": 215,
+        "startChar": 7,
+        "endLine": 215,
+        "endChar": 12
+      },
+      "revId": "f4d44383f7d041fc5f044ff0a8d3081417786dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d4bdcb1_4ee17599",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-08T12:05:56Z",
+      "side": 1,
+      "message": "stray whitespace",
+      "revId": "f4d44383f7d041fc5f044ff0a8d3081417786dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a9640f6_d42273a3",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-08T12:05:56Z",
+      "side": 1,
+      "message": "The comment is out-of-sync.",
+      "range": {
+        "startLine": 1255,
+        "startChar": 2,
+        "endLine": 1256,
+        "endChar": 38
+      },
+      "revId": "f4d44383f7d041fc5f044ff0a8d3081417786dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
