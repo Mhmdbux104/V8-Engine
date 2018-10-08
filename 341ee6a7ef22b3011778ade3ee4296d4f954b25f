@@ -22,6 +22,30 @@
       "revId": "341ee6a7ef22b3011778ade3ee4296d4f954b25f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "066a21d5_bbb428b6",
+        "filename": "test/inspector/debugger/wasm-set-breakpoint.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-08T11:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "942517ab_91abfa4e",
+      "range": {
+        "startLine": 74,
+        "startChar": 26,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "341ee6a7ef22b3011778ade3ee4296d4f954b25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
