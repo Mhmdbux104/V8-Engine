@@ -16,6 +16,24 @@
       "revId": "a7d645b42bfb80f55f8e79358204df28923aa589",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "119345a0_2767de16",
+        "filename": "test/inspector/debugger/wasm-set-breakpoint.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-08T08:05:05Z",
+      "side": 1,
+      "message": "Awesome, I didn\u0027t know that you can actually pass a number to the event handlers.\nSimplified a lot more now.",
+      "parentUuid": "82e7e04d_9b2f2a53",
+      "revId": "a7d645b42bfb80f55f8e79358204df28923aa589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
