@@ -2,6 +2,188 @@
   "comments": [
     {
       "key": {
+        "uuid": "85c75785_1f1c40ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-09T19:56:26Z",
+      "side": 1,
+      "message": "Can you add some more to the CL description explaining the new code layout? I found it somewhat surprising to see where changes ended up (e.g., the new calls to CanonicalizeLocaleList at the beginning of a bunch of builtins).",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e033729b_c35ef8ad",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-09T19:56:26Z",
+      "side": 1,
+      "message": "const std::string\u0026",
+      "range": {
+        "startLine": 74,
+        "startChar": 34,
+        "endLine": 74,
+        "endChar": 45
+      },
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52dfb44f_c1755a92",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-09T19:56:26Z",
+      "side": 1,
+      "message": "This seems to be asserting things about V8 internals, should it just be a DCHECK?",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c861d607_b1ae6550",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-09T19:56:26Z",
+      "side": 1,
+      "message": "There\u0027s an extra copy here, but I\u0027m assuming all these strings are super-short, right? If not I might look at this through a different lens.",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15bcf50b_281ad608",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-09T19:56:26Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem like a particularly useful variable, see below.",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c2b7c33_6a365b76",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-09T19:56:26Z",
+      "side": 1,
+      "message": "Given that we return below, this line doesn\u0027t have any effect. Not sure what that means for the above comment (maybe it belongs in the block below?)",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c96f779_0eb272ed",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-09T19:56:26Z",
+      "side": 1,
+      "message": "Couldn\u0027t 3-5 be just\n\nreturn Intl::DefaultLocale(isolate)\n\n?",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a081bdfb_c107b972",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-09T19:56:26Z",
+      "side": 1,
+      "message": "Can these all be const refs?",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d5eb02_b9eb2063",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-09T19:56:26Z",
+      "side": 1,
+      "message": "Please swap the order of \"static\" and the return type here (and on the line above). This style looks exceedingly strange to my eyes :)",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50912d95_ee09494f",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-09T19:56:26Z",
+      "side": 1,
+      "message": "Nit: MaybeHandle (just to be consistent about empty handles being MaybeHandles)",
+      "range": {
+        "startLine": 35,
+        "startChar": 40,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d56428d1_d333abe1",
         "filename": "src/objects/js-break-iterator.cc",
         "patchSetId": 3
@@ -36,6 +218,30 @@
       "writtenOn": "2018-10-09T03:30:42Z",
       "side": 1,
       "message": "if (strcmp(matcher_str.get(), \"lookup\") \u003d\u003d 0) {",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "565c76ba_dcc173b2",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-09T19:56:26Z",
+      "side": 1,
+      "message": "Seems like we\u0027re missing some test coverage if this strcmp, and the others pointed out by Frank, weren\u0027t caught. Any thoughts on what\u0027s missing from testing here?",
+      "parentUuid": "8d433e3b_7d78bf32",
       "range": {
         "startLine": 59,
         "startChar": 8,
