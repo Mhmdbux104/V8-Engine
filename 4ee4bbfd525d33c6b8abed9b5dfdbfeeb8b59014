@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "86563a51_1d65baf6",
+        "filename": "include/v8.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 4407,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-09T14:43:13Z",
+      "side": 1,
+      "message": "Can we remove the return value now? I don\u0027t think it\u0027s needed anymore.",
+      "range": {
+        "startLine": 4407,
+        "startChar": 2,
+        "endLine": 4407,
+        "endChar": 6
+      },
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16de55c6_27a3a5b4",
+        "filename": "include/v8.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 4407,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-09T14:43:13Z",
+      "side": 1,
+      "message": "OnCachedModuleLoaded maybe? To make it obvious that this function is used by the caching implementation.",
+      "parentUuid": "49283a4f_ded89ec0",
+      "range": {
+        "startLine": 4407,
+        "startChar": 7,
+        "endLine": 4407,
+        "endChar": 28
+      },
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32580343_8ce339cb",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 17
@@ -36,6 +83,29 @@
       "writtenOn": "2018-10-09T10:02:47Z",
       "side": 1,
       "message": "This line is redundant.",
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36d03166_45bd7964",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2849,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-09T14:43:13Z",
+      "side": 1,
+      "message": "Why are these lines different than the matching lines in OnFinishedStream? \nWhy do we not save the context here?\n  `SaveContext saved_context(job_-\u003eisolate_);\n   job_-\u003eisolate_-\u003eset_context(*job_-\u003enative_context_);`\nIf they should actually be the same, can you extract a shared function? If not, can you add a comment why they are different?",
+      "range": {
+        "startLine": 2846,
+        "startChar": 2,
+        "endLine": 2849,
+        "endChar": 56
+      },
       "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -116,6 +186,24 @@
       "writtenOn": "2018-10-09T10:02:47Z",
       "side": 1,
       "message": "I wonder if this would be a good place to do the translation between Local and Handle. What if the module callback on the StreamingDecoder is an {std::function\u003cvoid(Handle\u003cWasmCompiledModule\u003e)\u003e}, and we pass a lambda here which takes the Handle, converts it to a Local and calls the callback together with the provided data? We would not even have to store the data on the StreamingDecoder then.\n\nSomething like this:\n\nstreaming_decoder_-\u003eSetModuleCompiledCallback(\n  [callback, data](Handle\u003cWasmCompiledModule\u003e compiled_module) {\n    callback(data, Local\u003cWasmCompiledModule\u003e::Cast(\n        Utils::ToLocal(Handle\u003cJSObject\u003e::cast(compiled_module))));\n  });",
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1f97e1b_f2dc4e99",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-09T14:43:13Z",
+      "side": 1,
+      "message": "Personally I would prefer if we pass a callback from WasmStreamingImpl to the AsyncCompileJob. This looks like a weird side-channel to me. However, I admit that also such a callback would not be the most beautiful solution. I guess we are more or less starting a bikeshedding discussion here. So from my point, just do whatever you think is the best approach.",
+      "parentUuid": "58c9e452_febade55",
       "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
