@@ -1267,10 +1267,15 @@ bool Heap::CollectGarbage(AllocationSpace space,
 
   if (collector == MARK_COMPACTOR) {
     committed_memory_before = CommittedOldGenerationMemory();
+    // Instead of waiting we could also abort the sweeper threads here.
+    mark_compact_collector()->EnsureSweepingCompleted();
+    if (incremental_marking()->IsSweeping()) {
+      incremental_marking()->Stop();
+    }
   }
 
   {
-    tracer()->Start(collector, gc_reason, collector_reason);
+    tracer()->NotifyAtomicPauseStart(collector, gc_reason, collector_reason);
     DCHECK(AllowHeapAllocation::IsAllowed());
     DisallowHeapAllocation no_allocation_during_gc;
     GarbageCollectionPrologue();
@@ -1320,7 +1325,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
       }
     }
 
-    tracer()->Stop(collector);
+    tracer()->NotifyAtomicPauseEnd(collector);
   }
 
   if (collector == MARK_COMPACTOR &&

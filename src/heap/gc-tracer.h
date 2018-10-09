@@ -205,12 +205,15 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   explicit GCTracer(Heap* heap);
 
-  // Start collecting data.
-  void Start(GarbageCollector collector, GarbageCollectionReason gc_reason,
-             const char* collector_reason);
+  void NotifyIncrementalMarkingStart();
 
-  // Stop collecting data and print results.
-  void Stop(GarbageCollector collector);
+  void NotifyAtomicPauseStart(GarbageCollector collector,
+                              GarbageCollectionReason gc_reason,
+                              const char* collector_reason);
+
+  void NotifyAtomicPauseEnd(GarbageCollector collector);
+
+  void NotifySweepingCompleted();
 
   void NotifyYoungGenerationHandling(
       YoungGenerationHandling young_generation_handling);
@@ -300,14 +303,13 @@ class V8_EXPORT_PRIVATE GCTracer {
   // Discard all recorded survival events.
   void ResetSurvivalEvents();
 
-  void NotifyIncrementalMarkingStart();
-
   // Returns average mutator utilization with respect to mark-compact
   // garbage collections. This ignores scavenger.
   double AverageMarkCompactMutatorUtilization() const;
   double CurrentMarkCompactMutatorUtilization() const;
 
   V8_INLINE void AddScopeSample(Scope::ScopeId scope, double duration) {
+    DCHECK(started_);
     DCHECK(scope < Scope::NUMBER_OF_SCOPES);
     if (scope >= Scope::FIRST_INCREMENTAL_SCOPE &&
         scope <= Scope::LAST_INCREMENTAL_SCOPE) {
@@ -447,6 +449,8 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   base::Mutex background_counter_mutex_;
   BackgroundCounter background_counter_[BackgroundScope::NUMBER_OF_SCOPES];
+
+  bool started_ = false;
 
   DISALLOW_COPY_AND_ASSIGN(GCTracer);
 };

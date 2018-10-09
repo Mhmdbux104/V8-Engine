@@ -321,6 +321,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   IncrementalMarkingJob incremental_marking_job_;
 
   GCRequestType request_type_;
+  GarbageCollectionReason gc_reason_;
 
   Observer new_generation_observer_;
   Observer old_generation_observer_;

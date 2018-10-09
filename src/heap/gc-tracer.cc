@@ -201,6 +201,7 @@ void GCTracer::ResetForTesting() {
     background_counter_[i].total_duration_ms = 0;
     background_counter_[i].runtime_call_counter.Reset();
   }
+  started_ = false;
 }
 
 void GCTracer::NotifyYoungGenerationHandling(
@@ -210,9 +211,9 @@ void GCTracer::NotifyYoungGenerationHandling(
       static_cast<int>(young_generation_handling));
 }
 
-void GCTracer::Start(GarbageCollector collector,
-                     GarbageCollectionReason gc_reason,
-                     const char* collector_reason) {
+void GCTracer::NotifyAtomicPauseStart(GarbageCollector collector,
+                                      GarbageCollectionReason gc_reason,
+                                      const char* collector_reason) {
   start_counter_++;
   if (start_counter_ != 1) return;
 
@@ -230,6 +231,7 @@ void GCTracer::Start(GarbageCollector collector,
           Event(Event::MINOR_MARK_COMPACTOR, gc_reason, collector_reason);
       break;
     case MARK_COMPACTOR:
+      started_ = true;
       if (heap_->incremental_marking()->WasActivated()) {
         current_ = Event(Event::INCREMENTAL_MARK_COMPACTOR, gc_reason,
                          collector_reason);
@@ -274,7 +276,7 @@ void GCTracer::ResetIncrementalMarkingCounters() {
   }
 }
 
-void GCTracer::Stop(GarbageCollector collector) {
+void GCTracer::NotifyAtomicPauseEnd(GarbageCollector collector) {
   start_counter_--;
   if (start_counter_ != 0) {
     if (FLAG_trace_gc_verbose) {
@@ -364,6 +366,7 @@ void GCTracer::Stop(GarbageCollector collector) {
   }
 }
 
+void GCTracer::NotifySweepingCompleted() { started_ = false; }
 
 void GCTracer::SampleAllocation(double current_ms,
                                 size_t new_space_counter_bytes,
@@ -1023,6 +1026,7 @@ bool GCTracer::SurvivalEventsRecorded() const {
 void GCTracer::ResetSurvivalEvents() { recorded_survival_ratios_.Reset(); }
 
 void GCTracer::NotifyIncrementalMarkingStart() {
+  started_ = true;
   incremental_marking_start_time_ = heap_->MonotonicallyIncreasingTimeInMs();
 }
 

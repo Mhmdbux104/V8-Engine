@@ -326,16 +326,6 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
   DCHECK(heap_->gc_state() == Heap::NOT_IN_GC);
   DCHECK(!heap_->isolate()->serializer_enabled());
 
-  Counters* counters = heap_->isolate()->counters();
-
-  counters->incremental_marking_reason()->AddSample(
-      static_cast<int>(gc_reason));
-  HistogramTimerScope incremental_marking_scope(
-      counters->gc_incremental_marking_start());
-  TRACE_EVENT0("v8", "V8.GCIncrementalMarkingStart");
-  TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_INCREMENTAL_START);
-  heap_->tracer()->NotifyIncrementalMarkingStart();
-
   start_time_ms_ = heap()->MonotonicallyIncreasingTimeInMs();
   initial_old_generation_size_ = heap_->OldGenerationSizeOfObjects();
   old_generation_allocation_counter_ = heap_->OldGenerationAllocationCounter();
@@ -344,6 +334,7 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
   bytes_marked_concurrently_ = 0;
   should_hurry_ = false;
   was_activated_ = true;
+  gc_reason_ = gc_reason;
 
   if (!heap_->mark_compact_collector()->sweeping_in_progress()) {
     StartMarking();
@@ -362,6 +353,15 @@ void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
 
 
 void IncrementalMarking::StartMarking() {
+  Counters* counters = heap_->isolate()->counters();
+  counters->incremental_marking_reason()->AddSample(
+      static_cast<int>(gc_reason_));
+  HistogramTimerScope incremental_marking_scope(
+      counters->gc_incremental_marking_start());
+  TRACE_EVENT0("v8", "V8.GCIncrementalMarkingStart");
+  TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_INCREMENTAL_START);
+  heap_->tracer()->NotifyIncrementalMarkingStart();
+
   if (heap_->isolate()->serializer_enabled()) {
     // Black allocation currently starts when we start incremental marking,
     // but we cannot enable black allocation while deserializing. Hence, we
