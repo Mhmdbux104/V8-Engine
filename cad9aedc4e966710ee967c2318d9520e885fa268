@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "504c7be0_5153256b",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-10-09T17:10:27Z",
+      "side": 1,
+      "message": "I think this branch is unnecessary because either way it\u0027s falling through.",
+      "range": {
+        "startLine": 1204,
+        "startChar": 4,
+        "endLine": 1204,
+        "endChar": 35
+      },
+      "revId": "cad9aedc4e966710ee967c2318d9520e885fa268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85e1a1ac_03323ed8",
+        "filename": "src/compiler/s390/code-generator-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-10-09T17:10:27Z",
+      "side": 1,
+      "message": "branch is unnecessary too",
+      "range": {
+        "startLine": 1224,
+        "startChar": 7,
+        "endLine": 1224,
+        "endChar": 29
+      },
+      "revId": "cad9aedc4e966710ee967c2318d9520e885fa268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
