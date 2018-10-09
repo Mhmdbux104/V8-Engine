@@ -6710,7 +6710,7 @@ Object* SetHashAndUpdateProperties(Isolate* isolate, HeapObject* properties,
   ReadOnlyRoots roots(heap);
   if (properties == roots.empty_fixed_array() ||
       properties == roots.empty_property_array() ||
-      properties == heap->empty_property_dictionary()) {
+      properties == roots.empty_property_dictionary()) {
     return Smi::FromInt(hash);
   }
 
@@ -6749,13 +6749,8 @@ int GetIdentityHashHelper(Isolate* isolate, JSReceiver* object) {
     return GlobalDictionary::cast(properties)->Hash();
   }
 
-#ifdef DEBUG
-  FixedArray* empty_fixed_array = ReadOnlyRoots(isolate).empty_fixed_array();
-  FixedArray* empty_property_dictionary =
-      isolate->heap()->empty_property_dictionary();
-  DCHECK(properties == empty_fixed_array ||
-         properties == empty_property_dictionary);
-#endif
+  DCHECK(properties == ReadOnlyRoots(isolate).empty_fixed_array() ||
+         properties == ReadOnlyRoots(isolate).empty_property_dictionary());
 
   return PropertyArray::kNoHashSentinel;
 }
@@ -17670,9 +17665,12 @@ Handle<Derived> BaseNameDictionary<Derived, Shape>::Add(
   // SetNextEnumerationIndex.
   int index = dictionary->NextEnumerationIndex();
   details = details.set_index(index);
+  dictionary = AddNoUpdateNextEnumerationIndex(isolate, dictionary, key, value,
+                                               details, entry_out);
+  // Update enumeration index here in order to avoid modification of canonical
+  // empty dictionary which is in read only space.
   dictionary->SetNextEnumerationIndex(index + 1);
-  return AddNoUpdateNextEnumerationIndex(isolate, dictionary, key, value,
-                                         details, entry_out);
+  return dictionary;
 }
 
 template <typename Derived, typename Shape>
