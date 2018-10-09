@@ -3793,8 +3793,7 @@ void Heap::IterateStrongRoots(RootVisitor* v, VisitMode mode) {
                          mode == VISIT_ALL_IN_MINOR_MC_MARK ||
                          mode == VISIT_ALL_IN_MINOR_MC_UPDATE;
   // Garbage collection can skip over the read-only roots.
-  const bool isGC = mode != VISIT_ALL && mode != VISIT_FOR_SERIALIZATION &&
-                    mode != VISIT_ONLY_STRONG_FOR_SERIALIZATION;
+  const bool isGC = mode != VISIT_ALL;
   Object** start =
       isGC ? roots_.read_only_roots_end() : roots_.strong_roots_begin();
   v->VisitRootPointers(Root::kStrongRootList, nullptr, start,

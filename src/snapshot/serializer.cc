@@ -139,6 +139,23 @@ void Serializer<AllocatorT>::PrintStack() {
 #endif  // DEBUG
 
 template <class AllocatorT>
+bool Serializer<AllocatorT>::SerializeRoot(HeapObject* obj,
+                                           HowToCode how_to_code,
+                                           WhereToPoint where_to_point,
+                                           int skip) {
+  RootIndex root_index;
+  // Derived serializers can override the policy of always allowing root
+  // references to be serialized using RootArray bytecodes. (For instance if the
+  // root has not been serialized itself yet).
+  if (root_index_map()->Lookup(obj, &root_index) &&
+      RootCanBeSerialized(root_index)) {
+    PutRoot(root_index, obj, how_to_code, where_to_point, skip);
+    return true;
+  }
+  return false;
+}
+
+template <class AllocatorT>
 bool Serializer<AllocatorT>::SerializeHotObject(HeapObject* obj,
                                                 HowToCode how_to_code,
                                                 WhereToPoint where_to_point,
@@ -233,6 +250,12 @@ template <class AllocatorT>
 bool Serializer<AllocatorT>::ObjectIsBytecodeHandler(HeapObject* obj) const {
   if (!obj->IsCode()) return false;
   return (Code::cast(obj)->kind() == Code::BYTECODE_HANDLER);
+}
+
+template <class AllocatorT>
+bool Serializer<AllocatorT>::ShouldBeInReadOnlyObjectCache(
+    HeapObject* obj) const {
+  return isolate()->heap()->read_only_space()->Contains(obj);
 }
 
 template <class AllocatorT>

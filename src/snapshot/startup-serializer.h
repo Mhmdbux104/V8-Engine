@@ -12,9 +12,11 @@
 namespace v8 {
 namespace internal {
 
+class ReadOnlySerializer;
+
 class StartupSerializer : public Serializer<> {
  public:
-  explicit StartupSerializer(Isolate* isolate);
+  StartupSerializer(Isolate* isolate, ReadOnlySerializer* read_only_serializer);
   ~StartupSerializer() override;
 
   // Serialize the current state of the heap.  The order is:
@@ -33,44 +35,20 @@ class StartupSerializer : public Serializer<> {
   }
 
  private:
-  class PartialCacheIndexMap {
-   public:
-    PartialCacheIndexMap() : map_(), next_index_(0) {}
-
-    // Lookup object in the map. Return its index if found, or create
-    // a new entry with new_index as value, and return kInvalidIndex.
-    bool LookupOrInsert(HeapObject* obj, int* index_out) {
-      Maybe<uint32_t> maybe_index = map_.Get(obj);
-      if (maybe_index.IsJust()) {
-        *index_out = maybe_index.FromJust();
-        return true;
-      }
-      *index_out = next_index_;
-      map_.Set(obj, next_index_++);
-      return false;
-    }
-
-   private:
-    DisallowHeapAllocation no_allocation_;
-    HeapObjectToIndexHashMap map_;
-    int next_index_;
-
-    DISALLOW_COPY_AND_ASSIGN(PartialCacheIndexMap);
-  };
-
   // The StartupSerializer has to serialize the root array, which is slightly
   // different.
   void VisitRootPointers(Root root, const char* description, Object** start,
                          Object** end) override;
   void SerializeObject(HeapObject* o, HowToCode how_to_code,
                        WhereToPoint where_to_point, int skip) override;
+  bool RootCanBeSerialized(RootIndex index) const override;
   void Synchronize(VisitorSynchronization::SyncTag tag) override;
-  bool MustBeDeferred(HeapObject* object) override;
 
   void CheckRehashability(HeapObject* obj);
 
+  ReadOnlySerializer* read_only_serializer_;
   std::bitset<RootsTable::kEntriesCount> root_has_been_serialized_;
-  PartialCacheIndexMap partial_cache_index_map_;
+  ObjectCacheIndexMap partial_cache_index_map_;
   std::vector<AccessorInfo*> accessor_infos_;
   std::vector<CallHandlerInfo*> call_handler_infos_;
   // Indicates whether we only serialized hash tables that we can rehash.
