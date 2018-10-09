@@ -3024,6 +3024,17 @@ void CodeGenerator::AssembleConstructFrame() {
       __ StubPrologue(info()->GetOutputStackFrameType());
       if (call_descriptor->IsWasmFunctionCall()) {
         __ Push(kWasmInstanceRegister);
+      } else if (call_descriptor->IsWasmImportWrapper()) {
+        // WASM import wrappers are passed a tuple in the place of the instance.
+        // Unpack the tuple into the instance and the target callable.
+        // This must be done here in the codegen because it cannot be expressed
+        // properly in the graph.
+        __ mov(kJSFunctionRegister, kWasmInstanceRegister);
+        __ ldr(kWasmInstanceRegister,
+               FieldMemOperand(kJSFunctionRegister, Tuple2::kValue1Offset));
+        __ ldr(kJSFunctionRegister,
+               FieldMemOperand(kJSFunctionRegister, Tuple2::kValue2Offset));
+        __ Push(kWasmInstanceRegister);
       }
     }
 

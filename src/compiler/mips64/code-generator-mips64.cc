@@ -1,3 +1,4 @@
+
 // Copyright 2014 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
@@ -3542,6 +3543,17 @@ void CodeGenerator::AssembleConstructFrame() {
     } else {
       __ StubPrologue(info()->GetOutputStackFrameType());
       if (call_descriptor->IsWasmFunctionCall()) {
+        __ Push(kWasmInstanceRegister);
+      } else if (call_descriptor->IsWasmImportWrapper()) {
+        // WASM import wrappers are passed a tuple in the place of the instance.
+        // Unpack the tuple into the instance and the target callable.
+        // This must be done here in the codegen because it cannot be expressed
+        // properly in the graph.
+        __ mov(kJSFunctionRegister, kWasmInstanceRegister);
+        __ ld(kWasmInstanceRegister,
+              FieldMemOperand(kJSFunctionRegister, Tuple2::kValue1Offset));
+        __ ld(kJSFunctionRegister,
+              FieldMemOperand(kJSFunctionRegister, Tuple2::kValue2Offset));
         __ Push(kWasmInstanceRegister);
       }
     }
