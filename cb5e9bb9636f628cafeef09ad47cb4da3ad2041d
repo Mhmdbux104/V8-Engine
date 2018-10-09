@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "760761a4_3c831838",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-09T11:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e83463ec_232d953d",
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c22260d7_4cd1c9be",
         "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "446c983a_938169e2",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-09T11:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c22260d7_4cd1c9be",
+      "range": {
+        "startLine": 18,
+        "startChar": 46,
+        "endLine": 18,
+        "endChar": 49
+      },
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "45ccd87c_282f8d9e",
+        "filename": "src/wasm/object-access.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-09T11:33:25Z",
+      "side": 1,
+      "message": "Good catch. Leftover from trying to make this work in the graph.",
+      "parentUuid": "7e771ff6_504156d8",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d50ec7c0_8b27d20a",
         "filename": "src/wasm/wasm-linkage.h",
         "patchSetId": 1
@@ -76,6 +142,24 @@
       "writtenOn": "2018-10-08T14:32:08Z",
       "side": 1,
       "message": "It seems a bit arbitrary to only add r9 here. Maybe leave a TODO to try adding more of the r8-r15 range? Or just remove r9?",
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f69e24_39695cc2",
+        "filename": "src/wasm/wasm-linkage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-09T11:33:25Z",
+      "side": 1,
+      "message": "It is arbitrary, yeah. I simply wanted to add another register so this CL would be perf-neutral.\n\nI left a big TODO at the top because we probably want to optimize all the calling conventions a bit more.",
+      "parentUuid": "d50ec7c0_8b27d20a",
       "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -122,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "ec6a4551_0268aaa7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-09T11:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "955f42a7_61c89302",
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57b3f7ce_57a05147",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 1
@@ -133,6 +235,24 @@
       "writtenOn": "2018-10-08T14:32:08Z",
       "side": 1,
       "message": "Same here: use {object_ref}.",
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaefd29e_862f7dd3",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-09T11:33:25Z",
+      "side": 1,
+      "message": "Deleted this method, as it was unused.",
+      "parentUuid": "57b3f7ce_57a05147",
       "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -156,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "8427c13e_ed494301",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-09T11:33:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b44248_2d352db6",
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c12692c_dc26b1c8",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 1
@@ -167,6 +305,24 @@
       "writtenOn": "2018-10-08T14:32:08Z",
       "side": 1,
       "message": "nit: This method should be CamelCase, now that it\u0027s not sufficiently trivial any more.",
+      "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa38078c_e1b008ea",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-09T11:33:25Z",
+      "side": 1,
+      "message": "Done, for this and also for IndirectFunctionTableEntry::Set().\n(fwiw it might even be better to just inline these into the WasmInstanceObject in a future refactoring).",
+      "parentUuid": "1c12692c_dc26b1c8",
       "revId": "cb5e9bb9636f628cafeef09ad47cb4da3ad2041d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
