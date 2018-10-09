@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "78674566_ca14c0f1",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4885,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-09T08:45:08Z",
+      "side": 1,
+      "message": "I\u0027m still confused, when can this happen? \nTryUpdateSlow() may return a dictionary map but still it must be equal to the cached target. Could you please take a look again.",
+      "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ee1be40_d034be05",
         "filename": "src/transitions.cc",
         "patchSetId": 2
@@ -19,6 +36,47 @@
         "endLine": 478,
         "endChar": 36
       },
+      "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf3c9dd6_f1cfdc13",
+        "filename": "src/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-09T08:45:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ee1be40_d034be05",
+      "range": {
+        "startLine": 478,
+        "startChar": 4,
+        "endLine": 478,
+        "endChar": 36
+      },
+      "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd38cc9c_71d7f2b7",
+        "filename": "src/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-09T08:45:08Z",
+      "side": 1,
+      "message": "Please copy the comment too.",
       "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
