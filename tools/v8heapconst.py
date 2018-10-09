@@ -382,8 +382,9 @@ KNOWN_OBJECTS = {
   ("RO_SPACE", 0x04bb9): "MinusZeroValue",
   ("RO_SPACE", 0x04bc9): "MinusInfinityValue",
   ("RO_SPACE", 0x04bd9): "SelfReferenceMarker",
-  ("OLD_SPACE", 0x02211): "EmptyScript",
-  ("OLD_SPACE", 0x02291): "ManyClosuresCell",
+  ("OLD_SPACE", 0x02281): "ManyClosuresCell",
+  ("OLD_SPACE", 0x02291): "InvalidPrototypeValidityCell",
+  ("OLD_SPACE", 0x022a1): "ArrayConstructorProtector",
   ("OLD_SPACE", 0x022b1): "NoElementsProtector",
   ("OLD_SPACE", 0x022d9): "IsConcatSpreadableProtector",
   ("OLD_SPACE", 0x022e9): "ArraySpeciesProtector",
@@ -392,7 +393,11 @@ KNOWN_OBJECTS = {
   ("OLD_SPACE", 0x02361): "StringLengthProtector",
   ("OLD_SPACE", 0x02371): "ArrayIteratorProtector",
   ("OLD_SPACE", 0x02399): "ArrayBufferNeuteringProtector",
+  ("OLD_SPACE", 0x023c1): "PromiseHookProtector",
+  ("OLD_SPACE", 0x023e9): "PromiseResolveProtector",
+  ("OLD_SPACE", 0x023f9): "PromiseThenProtector",
   ("OLD_SPACE", 0x02421): "StringIteratorProtector",
+  ("OLD_SPACE", 0x02449): "HashSeed",
 }
 
 # List of known V8 Frame Markers.
