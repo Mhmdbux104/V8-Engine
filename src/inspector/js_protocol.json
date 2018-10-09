@@ -1957,21 +1957,7 @@
                             "name": "subtype",
                             "description": "Object subtype hint. Specified for `object` type values only.",
                             "optional": true,
-                            "type": "string",
-                            "enum": [
-                                "array",
-                                "null",
-                                "node",
-                                "regexp",
-                                "date",
-                                "map",
-                                "set",
-                                "weakmap",
-                                "weakset",
-                                "iterator",
-                                "generator",
-                                "error"
-                            ]
+                            "type": "string"
                         },
                         {
                             "name": "description",
