@@ -7,6 +7,7 @@
 
 #include <cmath>
 #include <map>
+#include <memory>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -1419,6 +1420,7 @@ class Heap {
   static const int kInitialFeedbackCapacity = 256;
 
   Heap();
+  ~Heap();
 
   // Selects the proper allocation space based on the pretenuring decision.
   static AllocationSpace SelectSpace(PretenureFlag pretenure) {
@@ -1990,10 +1992,10 @@ class Heap {
   MemoryReducer* memory_reducer_ = nullptr;
   ObjectStats* live_object_stats_ = nullptr;
   ObjectStats* dead_object_stats_ = nullptr;
-  ScavengeJob* scavenge_job_ = nullptr;
-  AllocationObserver* idle_scavenge_observer_ = nullptr;
   LocalEmbedderHeapTracer* local_embedder_heap_tracer_ = nullptr;
   StrongRootsList* strong_roots_list_ = nullptr;
+  std::unique_ptr<AllocationObserver> idle_scavenge_observer_{nullptr};
+  std::unique_ptr<ScavengeJob> scavenge_job_{nullptr};
 
   // This counter is increased before each GC and never reset.
   // To account for the bytes allocated since the last GC, use the
