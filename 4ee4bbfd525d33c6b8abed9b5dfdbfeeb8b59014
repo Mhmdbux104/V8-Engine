@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49283a4f_ded89ec0",
+        "filename": "include/v8.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 4407,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-09T10:02:47Z",
+      "side": 1,
+      "message": "I am not too happy about this name. It\u0027s not really an event handler, so \"On\" is not really fitting. Also, I am missing the \"compiled\" part. What about \"SetCompiledModuleBytes\"?",
+      "range": {
+        "startLine": 4407,
+        "startChar": 7,
+        "endLine": 4407,
+        "endChar": 28
+      },
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32580343_8ce339cb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2845,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-09T10:02:47Z",
+      "side": 1,
+      "message": "This line is redundant.",
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1548e4f_31ae0e1a",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-09T10:02:47Z",
+      "side": 1,
+      "message": "nit: Just use \"module_bytes_ \u003d {};\".",
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c459108_c2d008a4",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-09T10:02:47Z",
+      "side": 1,
+      "message": "This is *only* used for deserializing, right? Can we reflect this in the name please?",
+      "range": {
+        "startLine": 287,
+        "startChar": 23,
+        "endLine": 287,
+        "endChar": 34
+      },
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09eb5c77_54794c64",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-09T10:02:47Z",
+      "side": 1,
+      "message": "Can we add \"compiled\" or \"serialized\" to this name, to make clear what bytes this is?",
+      "range": {
+        "startLine": 288,
+        "startChar": 24,
+        "endLine": 288,
+        "endChar": 37
+      },
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58c9e452_febade55",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-09T10:02:47Z",
+      "side": 1,
+      "message": "I wonder if this would be a good place to do the translation between Local and Handle. What if the module callback on the StreamingDecoder is an {std::function\u003cvoid(Handle\u003cWasmCompiledModule\u003e)\u003e}, and we pass a lambda here which takes the Handle, converts it to a Local and calls the callback together with the provided data? We would not even have to store the data on the StreamingDecoder then.\n\nSomething like this:\n\nstreaming_decoder_-\u003eSetModuleCompiledCallback(\n  [callback, data](Handle\u003cWasmCompiledModule\u003e compiled_module) {\n    callback(data, Local\u003cWasmCompiledModule\u003e::Cast(\n        Utils::ToLocal(Handle\u003cJSObject\u003e::cast(compiled_module))));\n  });",
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb85bf61_a35919fa",
+        "filename": "src/wasm/wasm-js.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-09T10:02:47Z",
+      "side": 1,
+      "message": "This method does not take (shared) ownership of the stream, so you can just pass it by raw pointer.",
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

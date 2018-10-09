@@ -137,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "7819c073_67ed603d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2561,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-09T10:02:47Z",
+      "side": 1,
+      "message": "Thanks, that looks better. WasmJs is also not a perfect fit, since this method is not related to the JS API, but I don\u0027t see a better place.",
+      "parentUuid": "57c929d7_1ffcb1b5",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e838fecb_bea5dd6e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 13
@@ -204,6 +222,24 @@
       "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "370623d8_bf8bfb6d",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-09T10:02:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0546d2f8_cc57aedc",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -379,6 +415,24 @@
       "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13e54a35_6da240bf",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-09T10:02:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60bd4bc8_e13d19d0",
+      "revId": "6424436cf9d2d26108b042bb2f0b72a34ed6f4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
