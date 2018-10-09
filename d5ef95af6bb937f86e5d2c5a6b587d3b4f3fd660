@@ -16,6 +16,24 @@
       "revId": "d5ef95af6bb937f86e5d2c5a6b587d3b4f3fd660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda5e979_4749a9e6",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-09T14:13:18Z",
+      "side": 1,
+      "message": "I was trying to avoid looking up obj in the table twice. Anyway how\u0027s this?",
+      "parentUuid": "df43b080_b41aa8bf",
+      "revId": "d5ef95af6bb937f86e5d2c5a6b587d3b4f3fd660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
