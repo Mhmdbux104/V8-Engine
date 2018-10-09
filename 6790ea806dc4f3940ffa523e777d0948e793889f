@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "529a68e4_9dd2ef66",
+        "filename": "src/builtins/builtins-async-function-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-09T11:53:50Z",
+      "side": 1,
+      "message": "Typo.",
+      "range": {
+        "startLine": 146,
+        "startChar": 15,
+        "endLine": 146,
+        "endChar": 20
+      },
+      "revId": "6790ea806dc4f3940ffa523e777d0948e793889f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d80584d0_8f709291",
+        "filename": "src/builtins/builtins-async-function-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-09T11:53:50Z",
+      "side": 1,
+      "message": "Comment does not make sense, likely a word missing?",
+      "range": {
+        "startLine": 146,
+        "startChar": 39,
+        "endLine": 146,
+        "endChar": 46
+      },
+      "revId": "6790ea806dc4f3940ffa523e777d0948e793889f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdb32a96_bd977435",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-09T11:53:50Z",
+      "side": 1,
+      "message": "Why is this not in create lowering?",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 3
+      },
+      "revId": "6790ea806dc4f3940ffa523e777d0948e793889f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
