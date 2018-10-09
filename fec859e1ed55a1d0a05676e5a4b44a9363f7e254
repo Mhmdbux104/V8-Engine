@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8ddcfb8_3e60d0ae",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-09T14:16:51Z",
+      "side": 1,
+      "message": "Add a comment explaining why there is a special case for kIA32I8x16ExtractLane, please.",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 59
+      },
+      "revId": "fec859e1ed55a1d0a05676e5a4b44a9363f7e254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
