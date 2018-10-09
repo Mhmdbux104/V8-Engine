@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb7dfc94_722882fa",
+        "filename": "src/builtins/builtins-test-gen.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-09T18:12:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe909238_230768d1",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f088aea9a4c1234a6ecda76ba3bdf3858bc9b412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8af41ff_508819d7",
         "filename": "src/torque/declarable.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-05-11T18:58:54Z",
       "side": 1,
       "message": "I don\u0027t think we should allow variables of constexpr type. Or at least they should not be assignable. I actually think we should introduce const bindings before allowing this.",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 32
+      },
+      "revId": "f088aea9a4c1234a6ecda76ba3bdf3858bc9b412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e1e9b3_c2c3c0e4",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-09T18:12:54Z",
+      "side": 1,
+      "message": "OK, good idea. I\u0027ve made it impossible to declare constexpr variables in the declaration-visitor, so it\u0027s not possible to declare them at all. However, internally, we need constexpr variables (e.g. for the returns value of macros that have a constexpr return type).",
+      "parentUuid": "a8af41ff_508819d7",
       "range": {
         "startLine": 141,
         "startChar": 4,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "610c5eaa_3844dde6",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-09T18:12:54Z",
+      "side": 1,
+      "message": "Added to backlog.",
+      "parentUuid": "17280667_963697c1",
+      "revId": "f088aea9a4c1234a6ecda76ba3bdf3858bc9b412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "639b00bf_0795a344",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 4
@@ -76,6 +142,30 @@
       "writtenOn": "2018-05-11T18:58:54Z",
       "side": 1,
       "message": "nit: std::endl has no portability advantage and worse performance than \"\\n\", unless one needs its buffer-flush semantics.",
+      "range": {
+        "startLine": 156,
+        "startChar": 63,
+        "endLine": 156,
+        "endChar": 77
+      },
+      "revId": "f088aea9a4c1234a6ecda76ba3bdf3858bc9b412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d23085_f08f1204",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-09T18:12:54Z",
+      "side": 1,
+      "message": "OK, let me add that to the backlog, I think that should be a separate cleanup, I\u0027m leaving as-is for now for consistency.",
+      "parentUuid": "639b00bf_0795a344",
       "range": {
         "startLine": 156,
         "startChar": 63,
@@ -102,6 +192,24 @@
       "revId": "f088aea9a4c1234a6ecda76ba3bdf3858bc9b412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597ed8b4_c6bd40a7",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-09T18:12:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4310e19_19e592a2",
+      "revId": "f088aea9a4c1234a6ecda76ba3bdf3858bc9b412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
