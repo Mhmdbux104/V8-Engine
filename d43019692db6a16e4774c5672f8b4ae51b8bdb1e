@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c6ce792_a71d2f19",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6812,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-09T12:28:02Z",
+      "side": 1,
+      "message": "I inlined the GetIdentityHash() here in order to avoid doing IsUndefined().",
+      "revId": "d43019692db6a16e4774c5672f8b4ae51b8bdb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
