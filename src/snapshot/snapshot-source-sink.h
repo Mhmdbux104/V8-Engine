@@ -31,6 +31,15 @@ class SnapshotByteSource final {
 
   bool HasMore() { return position_ < length_; }
 
+  bool HasMoreAfterSkipping(byte skip_code) {
+    for (; position_ < length_; position_++) {
+      if (data_[position_] != skip_code) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   byte Get() {
     DCHECK(position_ < length_);
     return data_[position_++];

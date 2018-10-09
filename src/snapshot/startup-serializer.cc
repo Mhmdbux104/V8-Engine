@@ -8,14 +8,24 @@
 #include "src/code-tracer.h"
 #include "src/global-handles.h"
 #include "src/objects-inl.h"
+#include "src/snapshot/read-only-serializer.h"
 #include "src/v8threads.h"
 
 namespace v8 {
 namespace internal {
 
-StartupSerializer::StartupSerializer(Isolate* isolate)
-    : Serializer(isolate), can_be_rehashed_(true) {
+StartupSerializer::StartupSerializer(Isolate* isolate,
+                                     ReadOnlySerializer* read_only_serializer)
+    : Serializer(isolate),
+      read_only_serializer_(read_only_serializer),
+      can_be_rehashed_(true) {
   InitializeCodeAddressMap();
+  RootsTable& roots = isolate->heap()->roots_table();
+  size_t number_of_read_only_roots =
+      roots.read_only_roots_end() - roots.read_only_roots_begin();
+  for (size_t i = 0; i < number_of_read_only_roots; ++i) {
+    root_has_been_serialized_[i] = true;
+  }
 }
 
 StartupSerializer::~StartupSerializer() {
@@ -34,6 +44,23 @@ void StartupSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
   }
   if (SerializeHotObject(obj, how_to_code, where_to_point, skip)) return;
   if (SerializeRoot(obj, how_to_code, where_to_point, skip)) return;
+
+  if (ShouldBeInReadOnlyObjectCache(obj)) {
+    FlushSkip(skip);
+
+    int cache_index = read_only_serializer_->ReadOnlyObjectCacheIndex(obj);
+    if (FLAG_trace_serializer) {
+      PrintF(" Encoding read-only object cache object (%d) :", cache_index);
+      obj->ShortPrint();
+      PrintF("\n");
+    }
+
+    sink_.Put(kReadOnlyObjectCache + how_to_code + where_to_point,
+              "ReadOnlyObjectCache");
+    sink_.PutInt(cache_index, "read_only_object_cache_index");
+    return;
+  }
+
   if (SerializeBackReference(obj, how_to_code, where_to_point, skip)) return;
 
   FlushSkip(skip);
@@ -69,6 +96,7 @@ void StartupSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
   CheckRehashability(obj);
 
   // Object has not yet been serialized.  Serialize it here.
+  DCHECK(!isolate()->heap()->read_only_space()->Contains(obj));
   ObjectSerializer object_serializer(this, obj, &sink_, how_to_code,
                                      where_to_point);
   object_serializer.Serialize();
@@ -124,7 +152,7 @@ void StartupSerializer::SerializeStrongReferences() {
 
 void StartupSerializer::VisitRootPointers(Root root, const char* description,
                                           Object** start, Object** end) {
-  if (start == isolate()->heap()->roots_array_start()) {
+  if (start == isolate()->heap()->roots_table().read_only_roots_end()) {
     // Serializing the root list needs special handling:
     // - Only root list elements that have been fully serialized can be
     //   referenced using kRootArray bytecodes.
@@ -143,22 +171,6 @@ void StartupSerializer::CheckRehashability(HeapObject* obj) {
   if (!obj->NeedsRehashing()) return;
   if (obj->CanBeRehashed()) return;
   can_be_rehashed_ = false;
-}
-
-bool StartupSerializer::MustBeDeferred(HeapObject* object) {
-  if (root_has_been_serialized(RootIndex::kFreeSpaceMap) &&
-      root_has_been_serialized(RootIndex::kOnePointerFillerMap) &&
-      root_has_been_serialized(RootIndex::kTwoPointerFillerMap)) {
-    // All required root objects are serialized, so any aligned objects can
-    // be saved without problems.
-    return false;
-  }
-  // Just defer everything except of Map objects until all required roots are
-  // serialized. Some objects may have special alignment requirements, that may
-  // not be fulfilled during deserialization until few first root objects are
-  // serialized. But we must serialize Map objects since deserializer checks
-  // that these root objects are indeed Maps.
-  return !object->IsMap();
 }
 
 SerializedHandleChecker::SerializedHandleChecker(
