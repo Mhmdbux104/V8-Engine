@@ -412,13 +412,18 @@ struct ParameterTypes {
 
 std::ostream& operator<<(std::ostream& os, const ParameterTypes& parameters);
 
+enum class ParameterMode { kProcessImplicit, kIgnoreImplicit };
+
 struct Signature {
   const TypeVector& types() const { return parameter_types.types; }
   NameVector parameter_names;
   ParameterTypes parameter_types;
+  size_t implicit_count = 0;
   const Type* return_type;
   LabelDeclarationVector labels;
-  bool HasSameTypesAs(const Signature& other) const;
+  bool HasSameTypesAs(
+      const Signature& other,
+      ParameterMode mode = ParameterMode::kProcessImplicit) const;
 };
 
 struct Arguments {
