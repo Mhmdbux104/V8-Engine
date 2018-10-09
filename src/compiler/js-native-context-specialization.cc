@@ -246,6 +246,7 @@ Reduction JSNativeContextSpecialization::ReduceJSGetSuperConstructor(
   if (!m.HasValue()) return NoChange();
   JSFunctionRef function = m.Ref(js_heap_broker()).AsJSFunction();
   MapRef function_map = function.map();
+  function_map.SerializePrototype();  // TODO(neis): Remove later.
   ObjectRef function_prototype = function_map.prototype();
 
   // We can constant-fold the super constructor access if the
