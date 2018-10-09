@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba720a6a_38c87625",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-09T11:29:50Z",
+      "side": 1,
+      "message": "Can this check be folded into the lambda?",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "046e62d62d3de97bd325413df173b68cbf99866a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26e566bd_d2065ce1",
+        "filename": "src/objects/js-weak-refs.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-09T11:29:50Z",
+      "side": 1,
+      "message": "Maybe we can call it gc_notify_updated_slot() or something like that?\n\nLet\u0027s move the comment here to explain why we need this parameter.\nAlso please document the parameters of the lambda function.",
+      "range": {
+        "startLine": 74,
+        "startChar": 62,
+        "endLine": 74,
+        "endChar": 73
+      },
+      "revId": "046e62d62d3de97bd325413df173b68cbf99866a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
