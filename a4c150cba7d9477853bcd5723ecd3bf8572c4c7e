@@ -22,6 +22,30 @@
       "revId": "a4c150cba7d9477853bcd5723ecd3bf8572c4c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67c732e3_37400d58",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-10-09T08:55:28Z",
+      "side": 1,
+      "message": "I just moved the comment from below, but I suppose it\u0027s for:\n\n({})\u003d\u003e1\n\nThere\u0027s 1 param but there won\u0027t be variables_.",
+      "parentUuid": "a3587e42_adbf6e4f",
+      "range": {
+        "startLine": 1725,
+        "startChar": 62,
+        "endLine": 1726,
+        "endChar": 29
+      },
+      "revId": "a4c150cba7d9477853bcd5723ecd3bf8572c4c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
