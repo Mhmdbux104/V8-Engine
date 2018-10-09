@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5d333540_44ab1608",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-09T13:32:33Z",
+      "side": 1,
+      "message": "I generally prefer to have the \"parameters\" declared first, then do the conditions close to the dependencies (the DependOnProtector in the next line).",
+      "parentUuid": "38b99a19_f61c8ddb",
+      "revId": "5debcafcde5d44ddd157a9c6949f19123a4cf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a816b89c_af6846fa",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 16
@@ -30,6 +48,24 @@
       "writtenOn": "2018-10-09T13:22:02Z",
       "side": 1,
       "message": "Isn\u0027t that supposed to be \"value\"?",
+      "revId": "5debcafcde5d44ddd157a9c6949f19123a4cf41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67c81bae_b77c97d7",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-09T13:32:33Z",
+      "side": 1,
+      "message": "That\u0027s right :-)",
+      "parentUuid": "a816b89c_af6846fa",
       "revId": "5debcafcde5d44ddd157a9c6949f19123a4cf41b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
