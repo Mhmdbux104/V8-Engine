@@ -63,16 +63,16 @@ struct JSNativeContextSpecialization::ScriptContextTableLookupResult {
 
 JSNativeContextSpecialization::JSNativeContextSpecialization(
     Editor* editor, JSGraph* jsgraph, JSHeapBroker* js_heap_broker, Flags flags,
-    Handle<Context> native_context, CompilationDependencies* dependencies,
-    Zone* zone, Zone* shared_zone)
+    CompilationDependencies* dependencies, Zone* zone, Zone* shared_zone)
     : AdvancedReducer(editor),
       jsgraph_(jsgraph),
       js_heap_broker_(js_heap_broker),
       flags_(flags),
-      global_object_(native_context->global_object(), jsgraph->isolate()),
-      global_proxy_(JSGlobalProxy::cast(native_context->global_proxy()),
+      global_object_(native_context().object<Context>()->global_object(),
+                     jsgraph->isolate()),
+      global_proxy_(JSGlobalProxy::cast(
+                        native_context().object<Context>()->global_proxy()),
                     jsgraph->isolate()),
-      native_context_(js_heap_broker, native_context),
       dependencies_(dependencies),
       zone_(zone),
       shared_zone_(shared_zone),
