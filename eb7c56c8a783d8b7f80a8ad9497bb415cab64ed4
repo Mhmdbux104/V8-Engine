@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4645e6eb_591758da",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-09T14:03:33Z",
+      "side": 0,
+      "message": "nit: Please preserve the second sentence in the comment. I think it is valuable. Also, it is referenced three lines down by the comment for {AddInterpreterEntry} as well.",
+      "range": {
+        "startLine": 233,
+        "startChar": 55,
+        "endLine": 234,
+        "endChar": 79
+      },
+      "revId": "eb7c56c8a783d8b7f80a8ad9497bb415cab64ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

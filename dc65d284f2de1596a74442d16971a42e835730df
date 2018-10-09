@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2c6ef78_d9ab6ecf",
+        "filename": "src/compiler/arm/code-generator-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3032,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-09T14:03:33Z",
+      "side": 1,
+      "message": "suggestion: It should be possible to just reorder the two loads bellow and get by without the move. I don\u0027t think it matters much and would be fine with leaving it as is as well.",
+      "range": {
+        "startLine": 3032,
+        "startChar": 8,
+        "endLine": 3032,
+        "endChar": 59
+      },
+      "revId": "dc65d284f2de1596a74442d16971a42e835730df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e184edb6_2a979cfd",
+        "filename": "src/compiler/mips64/code-generator-mips64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-09T14:03:33Z",
+      "side": 1,
+      "message": "nit: Whitespace change.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 12
+      },
+      "revId": "dc65d284f2de1596a74442d16971a42e835730df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "512c7572_35faeed3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5352,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-09T14:03:33Z",
+      "side": 1,
+      "message": "nit: Comment needs to be updated as well.",
+      "range": {
+        "startLine": 5352,
+        "startChar": 2,
+        "endLine": 5352,
+        "endChar": 76
+      },
+      "revId": "dc65d284f2de1596a74442d16971a42e835730df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d585362b_2d37a425",
+        "filename": "src/wasm/wasm-linkage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-09T14:03:33Z",
+      "side": 1,
+      "message": "I think changing the number of parameters here will require adaptation of {WasmCompileLazyFrameConstants::kNumberOfSavedGpParamRegs} for the corresponding architectures.",
+      "range": {
+        "startLine": 55,
+        "startChar": 42,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "dc65d284f2de1596a74442d16971a42e835730df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
