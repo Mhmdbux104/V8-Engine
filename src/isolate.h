@@ -998,6 +998,7 @@ class Isolate : private HiddenFactory {
   }
   StackGuard* stack_guard() { return &stack_guard_; }
   Heap* heap() { return &heap_; }
+  RootsTable& roots_table() { return heap_.roots_table(); }
 
   // kRootRegister may be used to address any location that falls into this
   // region. Fields outside this region are not guaranteed to live at a static
