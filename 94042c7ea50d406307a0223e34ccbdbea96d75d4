@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7ef9e773_dbab5afb",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4885,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-10-09T09:34:04Z",
+      "side": 1,
+      "message": "When running Octane-gbemu case in debug-version d8, TryUpdateSlow may return nullptr here while it returns normal migration target map (which is cached as shortcut) in the first time we TryUpdate the same old_map. I tried to print map info here, it looks like:\n\nOld map, CachedTarget map, TrySlow map: 0x13acea329301, 0x13acea33b3c1, 0x13acea33b3c1\nOld map, CachedTarget map, TrySlow map: 0x13acea329301, 0x13acea33b3c1, 0x13acea33b3c1\n...\nOld map, CachedTarget map, TrySlow map: 0x13acea329301, 0x13acea33b3c1, (nil)\n\nThis only occurrs for debug-version d8 and we can get expected print map info for release-version d8. Do you have any clue how this could happen?",
+      "parentUuid": "78674566_ca14c0f1",
+      "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ee1be40_d034be05",
         "filename": "src/transitions.cc",
         "patchSetId": 2
