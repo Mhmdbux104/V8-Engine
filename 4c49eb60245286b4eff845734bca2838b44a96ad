@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ced776e_d6586911",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6710,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-09T10:58:18Z",
+      "side": 1,
+      "message": "This function doesn\u0027t need isolate/heap any more. It can just do:\n\nReadOnlyRoots roots \u003d properties-\u003eGetReadOnlyRoots();",
+      "range": {
+        "startLine": 6709,
+        "startChar": 2,
+        "endLine": 6710,
+        "endChar": 28
+      },
+      "revId": "4c49eb60245286b4eff845734bca2838b44a96ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce5527d_ca7db6b4",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6733,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-09T10:58:18Z",
+      "side": 1,
+      "message": "As above, this function doesn\u0027t need an Isolate any more.",
+      "range": {
+        "startLine": 6733,
+        "startChar": 26,
+        "endLine": 6733,
+        "endChar": 42
+      },
+      "revId": "4c49eb60245286b4eff845734bca2838b44a96ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb56b8d3_985ee4fb",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-09T10:58:18Z",
+      "side": 1,
+      "message": "Replace with ReadOnlyRoots roots \u003d GetReadOnlyRoots();",
+      "range": {
+        "startLine": 767,
+        "startChar": 2,
+        "endLine": 768,
+        "endChar": 28
+      },
+      "revId": "4c49eb60245286b4eff845734bca2838b44a96ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35530842_2ab82c46",
+        "filename": "test/cctest/test-roots.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-09T10:58:18Z",
+      "side": 1,
+      "message": "while you\u0027re here can you fix my typo. It should be \"that are in\"",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "4c49eb60245286b4eff845734bca2838b44a96ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
