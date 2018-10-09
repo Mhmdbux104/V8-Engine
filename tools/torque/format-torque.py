@@ -19,6 +19,8 @@ def preprocess(input):
   input = re.sub(r'(\s+)typeswitch\s*\(', r'\1/*_TYPE*/switch (', input)
   input = re.sub(r'(\s+)case\s*\(([^\s]+)\s+\:\s*([^\:]+)\)(\s*)\:',
       r'\1case \3: /*_TSV\2:*/', input)
+  input = re.sub(r'(\s+)case\s*\(([^\:]+)\)(\s*)\:\s*deferred',
+      r'\1case \2: /*_TSXDEFERRED_*/', input)
   input = re.sub(r'(\s+)case\s*\(([^\:]+)\)(\s*)\:',
       r'\1case \2: /*_TSX*/', input)
   input = re.sub(r'\sgenerates\s+\'([^\']+)\'\s*',
@@ -39,6 +41,8 @@ def postprocess(output):
   output = re.sub(r'\/\*_TYPE\*\/(\s*)switch', r'typeswitch', output)
   output = re.sub(r'case ([^\:]+)\:\s*\/\*_TSX\*\/',
       r'case (\1):', output)
+  output = re.sub(r'case ([^\:]+)\:\s*\/\*_TSXDEFERRED_\*\/',
+      r'case (\1): deferred', output)
   output = re.sub(r'case ([^\:]+)\:\s*\/\*_TSV([^\:]+)\:\*\/',
       r'case (\2: \1):', output)
   output = re.sub(r'\n_GeNeRaTeS00_\s*\/\*([^@]+)@\*\/',
