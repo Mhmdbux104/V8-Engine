@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df43b080_b41aa8bf",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-09T13:04:39Z",
+      "side": 1,
+      "message": "The naming is a bit misleading imo since we\u0027re asking if the given root can be serialized as a root bytecode.\n\nA suggestion: wdyt about changing root_has_been_serialized() to take an Object* (internally it would look up through the root_index_map()). The callsite above could then become \n\n if (root_has_been_serialized(obj) \u0026\u0026 SerializeRoot(obj, ...)) return;\n\nAnd the virtual method could be removed.",
+      "revId": "d5ef95af6bb937f86e5d2c5a6b587d3b4f3fd660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
