@@ -137,7 +137,11 @@ Macro* Declarations::TryLookupMacro(const std::string& name,
   if (declarable != nullptr) {
     if (declarable->IsMacroList()) {
       for (auto& m : MacroList::cast(declarable)->list()) {
-        if (m->signature().parameter_types.types == types &&
+        auto signature_types = m->signature().parameter_types.types;
+        signature_types =
+            TypeVector(signature_types.begin() + m->signature().implicit_count,
+                       signature_types.end());
+        if (signature_types == types &&
             !m->signature().parameter_types.var_args) {
           return m;
         }
