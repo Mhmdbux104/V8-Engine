@@ -22,6 +22,30 @@
       "revId": "416bdab711f361b75d4debb42302125f1aa55a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8ef71e_a18bb686",
+        "filename": "test/debugger/debug/es8/async-debug-step-continue-at-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-09T09:04:35Z",
+      "side": 1,
+      "message": "Clever 🤨",
+      "parentUuid": "458c522d_8c835a94",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "416bdab711f361b75d4debb42302125f1aa55a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
