@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4f23e1d2_baf7b338",
+        "filename": "src/d8-platforms.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-09T13:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "510554fe_e78df6d7",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "928a2aecf0d826637b0b6b6161a04263ab1c2d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ed664d5_35e50d0e",
         "filename": "src/d8.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-09T12:57:17Z",
       "side": 1,
       "message": "Maybe prefer fuzzer random seed if specified.",
+      "range": {
+        "startLine": 3352,
+        "startChar": 56,
+        "endLine": 3352,
+        "endChar": 75
+      },
+      "revId": "928a2aecf0d826637b0b6b6161a04263ab1c2d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f5b82d6_ff090475",
+        "filename": "src/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3352,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-09T13:05:47Z",
+      "side": 1,
+      "message": "Done in PS2. Can you check if that looks correct?\nNote that we cannot use {Isolate::random_number_generator} or {Isolate::fuzzer_rng}, since the Isolate is only created after the platform.",
+      "parentUuid": "1ed664d5_35e50d0e",
       "range": {
         "startLine": 3352,
         "startChar": 56,
