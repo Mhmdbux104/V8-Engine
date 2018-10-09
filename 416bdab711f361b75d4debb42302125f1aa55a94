@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "458c522d_8c835a94",
+        "filename": "test/debugger/debug/es8/async-debug-step-continue-at-break.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-09T09:02:09Z",
+      "side": 1,
+      "message": "Can we pull a trick like\n\n  return a +         // B3 StepNext\n         0;          // B4 Continue\n\nto preserve the behavior?",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "416bdab711f361b75d4debb42302125f1aa55a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
