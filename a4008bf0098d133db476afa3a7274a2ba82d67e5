@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0871579_5493541a",
+        "filename": "test/inspector/protocol-test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-09T04:15:09Z",
+      "side": 0,
+      "message": "it looks like we do not use this anymore.",
+      "revId": "a4008bf0098d133db476afa3a7274a2ba82d67e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
