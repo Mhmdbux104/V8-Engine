@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e933cb9_9232033a",
+        "filename": "test/cctest/test-js-weak-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-09T02:27:49Z",
+      "side": 1,
+      "message": "It\u0027s be nice to JSWeakFactoryVerify the newly created factory. Same with WeakCellVerify below and after the Nullify",
+      "revId": "aef7c876b6530243b0eb2a46bbf4339e0e45c005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecd5537e_fc708e16",
+        "filename": "test/cctest/test-js-weak-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-09T02:27:49Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "aef7c876b6530243b0eb2a46bbf4339e0e45c005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
