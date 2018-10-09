@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b54d0717_323d6f0b",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-09T12:09:24Z",
+      "side": 1,
+      "message": "It ends up doing a couple of more checks (in cases we know it\u0027s a heapobject), but OK.",
+      "parentUuid": "ba720a6a_38c87625",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "046e62d62d3de97bd325413df173b68cbf99866a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26e566bd_d2065ce1",
         "filename": "src/objects/js-weak-refs.h",
         "patchSetId": 35
@@ -45,6 +69,30 @@
       "revId": "046e62d62d3de97bd325413df173b68cbf99866a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b687929f_50360a24",
+        "filename": "src/objects/js-weak-refs.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-09T12:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26e566bd_d2065ce1",
+      "range": {
+        "startLine": 74,
+        "startChar": 62,
+        "endLine": 74,
+        "endChar": 73
+      },
+      "revId": "046e62d62d3de97bd325413df173b68cbf99866a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
