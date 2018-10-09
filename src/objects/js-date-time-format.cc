@@ -784,6 +784,10 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
       Intl::CreateICULocale(isolate, locale_with_extension);
   DCHECK(!icu_locale.isBogus());
 
+  std::set<std::string> relevant_extension_keys{"ca", "nu", "hc"};
+  icu_locale =
+      Intl::ValidateUnicodeExtensions(icu_locale, relevant_extension_keys);
+
   // 17. Let timeZone be ? Get(options, "timeZone").
   static std::vector<const char*> empty_values = {};
   std::unique_ptr<char[]> timezone = nullptr;

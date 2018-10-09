@@ -244,27 +244,16 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
 
   icu::Locale icu_locale =
       Intl::CreateICULocale(isolate, locale_with_extension);
-  number_format->set_locale(*locale_with_extension);
   DCHECK(!icu_locale.isBogus());
 
   std::set<std::string> relevant_extension_keys{"nu"};
-  std::map<std::string, std::string> extensions =
-      Intl::LookupUnicodeExtensions(icu_locale, relevant_extension_keys);
 
-  // The list that is the value of the "nu" field of any locale field of
-  // [[LocaleData]] must not include the values "native",  "traditio", or
-  // "finance".
-  //
-  // See https://tc39.github.io/ecma402/#sec-intl.numberformat-internal-slots
-  if (extensions.find("nu") != extensions.end()) {
-    const std::string value = extensions.at("nu");
-    if (value == "native" || value == "traditio" || value == "finance") {
-      // 10. Set numberFormat.[[NumberingSystem]] to r.[[nu]].
-      UErrorCode status = U_ZERO_ERROR;
-      icu_locale.setKeywordValue("nu", nullptr, status);
-      CHECK(U_SUCCESS(status));
-    }
-  }
+  icu_locale =
+      Intl::ValidateUnicodeExtensions(icu_locale, relevant_extension_keys);
+  std::string locale_str = Intl::GetLocaleString(icu_locale);
+  Handle<String> locale =
+      factory->NewStringFromAsciiChecked(locale_str.c_str());
+  number_format->set_locale(*locale);
 
   // 11. Let dataLocale be r.[[dataLocale]].
   //
