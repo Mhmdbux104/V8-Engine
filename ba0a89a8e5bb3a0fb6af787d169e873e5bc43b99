@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeb8cb62_2a34235c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-09T14:30:04Z",
+      "side": 1,
+      "message": "alles?",
+      "revId": "ba0a89a8e5bb3a0fb6af787d169e873e5bc43b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7df68faa_79ed70d9",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-09T14:30:04Z",
+      "side": 1,
+      "message": "Would it make sense to extract a helper for this pattern?",
+      "revId": "ba0a89a8e5bb3a0fb6af787d169e873e5bc43b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
