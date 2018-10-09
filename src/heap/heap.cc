@@ -2386,6 +2386,7 @@ bool Heap::RootCanBeWrittenAfterInitialization(RootIndex root_index) {
     case RootIndex::kNumberStringCache:
     case RootIndex::kCodeStubs:
     case RootIndex::kScriptList:
+    case RootIndex::kIncomingMicrotasks:
     case RootIndex::kMaterializedObjects:
     case RootIndex::kDetachedContexts:
     case RootIndex::kRetainedMaps:
@@ -5261,6 +5262,10 @@ void Heap::UnregisterStrongRoots(Object** start) {
 
 void Heap::SetBuiltinsConstantsTable(FixedArray* cache) {
   set_builtins_constants_table(cache);
+}
+
+void Heap::SetIncomingMicrotasks(FixedArray* microtasks) {
+  set_incoming_microtasks(microtasks);
 }
 
 size_t Heap::NumberOfTrackedHeapObjectTypes() {
