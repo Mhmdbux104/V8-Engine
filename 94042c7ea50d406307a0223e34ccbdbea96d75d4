@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ee1be40_d034be05",
+        "filename": "src/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-10-09T04:39:24Z",
+      "side": 1,
+      "message": "The previous patch failed this check in webgl-conformance-tests. As there is no need to check consistent for setting migration target, I remove this check in SetMigrationTarget().",
+      "range": {
+        "startLine": 478,
+        "startChar": 4,
+        "endLine": 478,
+        "endChar": 36
+      },
+      "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
