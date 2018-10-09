@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c690127_dbc24b69",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-09T14:36:04Z",
+      "side": 1,
+      "message": "You could also use FLAG_embedded_builtins.",
+      "revId": "55588c74391e6284f1ff60085dd591f61278b6f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c2ca228_acb0d47a",
+        "filename": "src/compiler/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-09T14:36:04Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "55588c74391e6284f1ff60085dd591f61278b6f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e13e6f_9b941371",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-09T14:36:04Z",
+      "side": 1,
+      "message": "Please add DCHECK(!FLAG_embedded_builtins) here just to make sure.",
+      "revId": "55588c74391e6284f1ff60085dd591f61278b6f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
