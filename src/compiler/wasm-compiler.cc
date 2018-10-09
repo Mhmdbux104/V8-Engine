@@ -4951,9 +4951,9 @@ WasmImportCallKind GetWasmImportCallKind(Handle<JSReceiver> target,
   return WasmImportCallKind::kUseCallBuiltin;
 }
 
-MaybeHandle<Code> CompileWasmImportCallWrapper(
-    Isolate* isolate, WasmImportCallKind kind, wasm::FunctionSig* sig,
-    wasm::ModuleOrigin origin, wasm::UseTrapHandler use_trap_handler) {
+MaybeHandle<Code> CompileWasmImportCallWrapper(Isolate* isolate,
+                                               WasmImportCallKind kind,
+                                               wasm::FunctionSig* sig) {
   DCHECK_NE(WasmImportCallKind::kLinkError, kind);
   DCHECK_NE(WasmImportCallKind::kWasmToWasm, kind);
 
@@ -4975,10 +4975,9 @@ MaybeHandle<Code> CompileWasmImportCallWrapper(
   Node* effect = nullptr;
 
   SourcePositionTable* source_position_table =
-      origin == wasm::kAsmJsOrigin ? new (&zone) SourcePositionTable(&graph)
-                                   : nullptr;
+      new (&zone) SourcePositionTable(&graph);
 
-  wasm::ModuleEnv env(nullptr, use_trap_handler,
+  wasm::ModuleEnv env(nullptr, wasm::kNoTrapHandler,
                       wasm::kRuntimeExceptionSupport);
 
   WasmWrapperGraphBuilder builder(&zone, &env, &jsgraph, sig,
