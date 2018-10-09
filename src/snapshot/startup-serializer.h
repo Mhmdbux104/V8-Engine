@@ -64,6 +64,7 @@ class StartupSerializer : public Serializer<> {
                          Object** end) override;
   void SerializeObject(HeapObject* o, HowToCode how_to_code,
                        WhereToPoint where_to_point, int skip) override;
+  bool RootCanBeSerialized(RootIndex index) const override;
   void Synchronize(VisitorSynchronization::SyncTag tag) override;
   bool MustBeDeferred(HeapObject* object) override;
 
