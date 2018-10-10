@@ -59,7 +59,8 @@ class SigUnmaskStack {
   void operator=(const SigUnmaskStack&) = delete;
 };
 
-bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
+bool TryHandleWebAssemblyTrapLinux(int signum, siginfo_t* info, void* context) {
+  ucontext_t* uc = reinterpret_cast<ucontext_t*>(context);
   // Bail out early in case we got called for the wrong kind of signal.
   if (signum != SIGSEGV) {
     return false;
@@ -91,11 +92,11 @@ bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
     sigaddset(&sigs, SIGSEGV);
     SigUnmaskStack unmask(sigs);
 
-    uintptr_t fault_addr = context->uc_mcontext.gregs[REG_RIP];
+    uintptr_t fault_addr = uc->uc_mcontext.gregs[REG_RIP];
     uintptr_t landing_pad = 0;
     if (TryFindLandingPad(fault_addr, &landing_pad)) {
       // Tell the caller to return to the landing pad.
-      context->uc_mcontext.gregs[REG_RIP] = landing_pad;
+      uc->uc_mcontext.gregs[REG_RIP] = landing_pad;
       // We will return to wasm code, so restore the g_thread_in_wasm_code flag.
       g_thread_in_wasm_code = true;
       return true;
@@ -109,9 +110,7 @@ bool TryHandleSignal(int signum, siginfo_t* info, ucontext_t* context) {
 }
 
 void HandleSignal(int signum, siginfo_t* info, void* context) {
-  ucontext_t* uc = reinterpret_cast<ucontext_t*>(context);
-
-  if (!TryHandleSignal(signum, info, uc)) {
+  if (!TryHandleWebAssemblyTrapLinux(signum, info, context)) {
     // Since V8 didn't handle this signal, we want to re-raise the same signal.
     // For kernel-generated SEGV signals, we do this by restoring the original
     // SEGV handler and then returning. The fault will happen again and the
@@ -130,4 +129,9 @@ void HandleSignal(int signum, siginfo_t* info, void* context) {
 
 }  // namespace trap_handler
 }  // namespace internal
+
+bool TryHandleWebAssemblyTrapLinux(int signum, siginfo_t* info, void* context) {
+  return internal::trap_handler::TryHandleWebAssemblyTrapLinux(signum, info,
+                                                               context);
+}
 }  // namespace v8
