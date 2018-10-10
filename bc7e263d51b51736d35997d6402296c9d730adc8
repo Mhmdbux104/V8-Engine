@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7c3ebe47_a7da15f5",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-10-10T17:00:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "759a69a1_d6285934",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 61
+      },
+      "revId": "bc7e263d51b51736d35997d6402296c9d730adc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be231c0b_7c4e12db",
         "filename": "src/heap/incremental-marking-job.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "bc7e263d51b51736d35997d6402296c9d730adc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8588bb1_6609779c",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-10-10T17:00:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be231c0b_7c4e12db",
+      "range": {
+        "startLine": 102,
+        "startChar": 14,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "bc7e263d51b51736d35997d6402296c9d730adc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
