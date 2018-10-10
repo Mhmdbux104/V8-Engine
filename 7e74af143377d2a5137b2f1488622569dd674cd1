@@ -16,6 +16,24 @@
       "revId": "7e74af143377d2a5137b2f1488622569dd674cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d98d0b71_83dce32a",
+        "filename": "src/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-10T05:36:06Z",
+      "side": 1,
+      "message": "On second thoughts, it doesn\u0027t seem easy to write tests for this as you could not be in a state of reaching here with undefined with the debugger open and we already have tests (hopefully) for both the jspromise and promise capability cases.",
+      "parentUuid": "c84b5a60_e75b39f2",
+      "revId": "7e74af143377d2a5137b2f1488622569dd674cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
