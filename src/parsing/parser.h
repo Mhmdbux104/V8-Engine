@@ -112,6 +112,20 @@ struct ParserFormalParameters : FormalParametersBase {
   base::ThreadedList<Parameter> params;
 };
 
+// Parser dummy
+class ParserVariableScope {
+ public:
+  ParserVariableScope(Parser*) {}
+  void push_to_outer() {}
+  ZoneThreadedList<VariableProxy, VariableProxy::PreParserNext_new>
+  extract_variables() {
+    return ZoneThreadedList<VariableProxy, VariableProxy::PreParserNext_new>();
+  }
+  std::vector<std::string> variables() const { return {}; }
+  void unset() {}
+  void dump() {}
+};
+
 template <>
 struct ParserTypes<Parser> {
   typedef ParserBase<Parser> Base;
@@ -138,6 +152,8 @@ struct ParserTypes<Parser> {
   typedef v8::internal::FuncNameInferrer FuncNameInferrer;
   typedef v8::internal::SourceRange SourceRange;
   typedef v8::internal::SourceRangeScope SourceRangeScope;
+  using VariableScope = ParserVariableScope;
+  using NoVariableScope = ParserVariableScope;
 
   // For constructing objects returned by the traversing functions.
   typedef AstNodeFactory Factory;
@@ -178,6 +194,12 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   // Move statistics to Isolate
   void UpdateStatistics(Isolate* isolate, Handle<Script> script);
   void HandleSourceURLComments(Isolate* isolate, Handle<Script> script);
+
+  // Empty dummy functions
+  void addVariableToVariableScope(VariableProxy* proxy) {}
+  void setVariableScope(PreParserVariableScope*) {}
+  ParserVariableScope* getCurrentVariableScope() const { return nullptr; }
+  void check_same_varss(Expression* e) {}
 
  private:
   friend class ParserBase<Parser>;
@@ -872,11 +894,21 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     return NewUnresolved(name, start_position);
   }
 
+  V8_INLINE VariableProxy* ExpressionFromIdentifierPrivate(
+      const AstRawString* name, int start_position,
+      InferName infer = InferName::kYes) {
+    auto variable_proxy = ExpressionFromIdentifier(name, start_position);
+    if (variable_proxy != nullptr) variable_proxy->set_is_private_field();
+    return variable_proxy;
+  }
+
   V8_INLINE Expression* ExpressionFromString(int pos) {
     const AstRawString* symbol = GetSymbol();
     fni_.PushLiteralName(symbol);
     return factory()->NewStringLiteral(symbol, pos);
   }
+
+  void updateFactory(AstNodeFactory* factory) {}
 
   V8_INLINE ZonePtrList<Expression>* NewExpressionList(int size) const {
     return new (zone()) ZonePtrList<Expression>(size, zone());

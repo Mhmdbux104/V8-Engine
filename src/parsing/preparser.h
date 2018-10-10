@@ -11,6 +11,9 @@
 #include "src/parsing/preparser-logger.h"
 #include "src/pending-compilation-error-handler.h"
 
+#include "src/base/debug/stack_trace.h"
+#include <iostream>
+
 namespace v8 {
 namespace internal {
 
@@ -22,7 +25,142 @@ namespace internal {
 // interface as AstNodeFactory, so ParserBase doesn't need to care which one is
 // used.
 
+using VarPTLTy =
+    ZoneThreadedList<VariableProxy, VariableProxy::PreParserNext_new>;
+
 class PreParsedScopeDataBuilder;
+class PreParser;
+
+// TODO (sattlerf): impl
+struct NoPreParserVariableScope {
+};
+
+struct PreParserVariableScope {
+public:
+ PreParserVariableScope(PreParser* parser);
+ ~PreParserVariableScope();
+
+ VarPTLTy& gvariables() { return variables_; }
+
+ VarPTLTy extract_variables() {
+   //std::cout << "extracted\n";
+   //dump();
+   VarPTLTy tmp = std::move(variables_);
+   variables_ = VarPTLTy();
+   return tmp;
+ }
+
+ void push_to_outer() {
+   if (!variables_.is_empty()) {
+     //DCHECK_NOT_NULL(previous);
+   }
+   if (previous) {
+     //std::cout << "pushing to \n";
+     //dump();
+     previous->variables_.Append(std::move(variables_));
+     variables_ = VarPTLTy();
+   }
+ }
+
+ void setVars(VarPTLTy &&variables) {
+   variables_ = std::move(variables);
+ }
+ void add(VariableProxy *vp);
+ void unset();
+
+ PreParser *impl;
+
+ PreParserVariableScope *previous;
+
+ void dump() {
+    std::cout << "\nVarScope :(";
+    std::cout << this;
+    std::cout << " : ";
+    std::cout << &variables_;
+    std::cout << ")\n";
+   if (!variables_.is_empty()) {
+     std::string sep;
+     for (auto variable : variables_) {
+       std::cout << sep << variable;
+       if (variable && variable->raw_name()->raw_data()) {
+        std::cout << "(" << variable->raw_name()->raw_data() << ")";
+       }
+       sep = ", ";
+     }
+   } else {
+     std::cout << "^- was empty\n\n";
+   }
+ }
+
+private:
+  VarPTLTy variables_;
+  bool wasunset = false;
+};
+
+inline void dump_bar(
+    ZoneThreadedList<VariableProxy, VariableProxy::PreParserNext>* variables_,
+    const ZoneThreadedList<VariableProxy, VariableProxy::PreParserNext_new>*
+        variables_new) {
+  std::cout << "Old Var list:\n";
+  std::string sep;
+  for (auto variable : *(variables_)) {
+    std::cout << sep << variable;
+    sep = ", ";
+  }
+  std::cout << "\nNew Var list:(";
+  std::cout << variables_new;
+  std::cout << ")\n";
+  sep = "";
+  if (variables_new != nullptr) {
+    if (!variables_new->is_empty()) {
+      for (auto variable : *variables_new) {
+        std::cout << sep << variable;
+        if (variable && variable->raw_name()->raw_data()) {
+          std::cout << "(" << variable->raw_name()->raw_data() << ")";
+        }
+        sep = ", ";
+      }
+    } else {
+      std::cout << "^- was empty\n\n";
+    }
+  } else {
+    std::cout << "null";
+  }
+  std::cout << "\n\n";
+}
+
+inline void check_same_vars(
+    ZoneThreadedList<VariableProxy, VariableProxy::PreParserNext>* variables_,
+    const ZoneThreadedList<VariableProxy, VariableProxy::PreParserNext_new>*
+        variables_new) {
+  auto VarIter = variables_->begin();
+  auto NewVarIter = variables_new->begin();
+
+  while (VarIter != variables_->end() && NewVarIter != variables_new->end()) {
+    if (*VarIter != *NewVarIter) {
+      dump_bar(variables_, variables_new);
+    }
+    DCHECK(*VarIter == *NewVarIter);
+    ++VarIter;
+    ++NewVarIter;
+  }
+  if (VarIter != variables_->end() || NewVarIter != variables_new->end()) {
+    dump_bar(variables_, variables_new);
+  }
+  DCHECK(VarIter == variables_->end());
+  DCHECK(NewVarIter == variables_new->end());
+}
+
+inline void dump_foo(
+    ZoneThreadedList<VariableProxy, VariableProxy::PreParserNext>* variables_,
+    PreParserVariableScope* var_scope) {
+  if (var_scope != nullptr) {
+    std::cout << "PRVS " << var_scope << "\n";
+    dump_bar(variables_, &var_scope->gvariables());
+  } else {
+    dump_bar(variables_, nullptr);
+  }
+}
 
 class PreParserIdentifier {
  public:
@@ -333,10 +471,12 @@ class PreParserExpression {
 
   void set_is_private_field() {
     if (variables_ != nullptr) {
+    //if (!scope.variables().is_empty()) {
       DCHECK(IsIdentifier());
       DCHECK(AsIdentifier().IsPrivateName());
-      DCHECK_EQ(1, variables_->LengthForTest());
+      //DCHECK_EQ(1, variables_->LengthForTest());
       variables_->first()->set_is_private_field();
+     // scope.variables().first()->set_is_private_field();
     }
   }
 
@@ -562,21 +702,12 @@ class PreParserFactory {
   explicit PreParserFactory(AstValueFactory* ast_value_factory, Zone* zone)
       : ast_node_factory_(ast_value_factory, zone), zone_(zone) {}
 
+  PreParser *preparser;
+
   AstNodeFactory* ast_node_factory() { return &ast_node_factory_; }
 
   PreParserExpression NewStringLiteral(const PreParserIdentifier& identifier,
-                                       int pos) {
-    // This is needed for object literal property names. Property names are
-    // normalized to string literals during object literal parsing.
-    PreParserExpression expression = PreParserExpression::Default();
-    if (identifier.string_ != nullptr) {
-      DCHECK(FLAG_lazy_inner_functions);
-      VariableProxy* variable = ast_node_factory_.NewVariableProxy(
-          identifier.string_, NORMAL_VARIABLE);
-      expression.AddVariable(variable, zone_);
-    }
-    return expression;
-  }
+                                       int pos);
   PreParserExpression NewNumberLiteral(double number,
                                        int pos) {
     return PreParserExpression::Default();
@@ -606,11 +737,13 @@ class PreParserFactory {
                                                const PreParserExpression& value,
                                                ObjectLiteralProperty::Kind kind,
                                                bool is_computed_name) {
+    //return PreParserExpression::Default();
     return PreParserExpression::Default(value.variables_);
   }
   PreParserExpression NewObjectLiteralProperty(const PreParserExpression& key,
                                                const PreParserExpression& value,
                                                bool is_computed_name) {
+    //return PreParserExpression::Default();
     return PreParserExpression::Default(value.variables_);
   }
   PreParserExpression NewObjectLiteral(
@@ -662,7 +795,9 @@ class PreParserFactory {
                                     const PreParserExpression& right, int pos) {
     // Identifiers need to be tracked since this might be a parameter with a
     // default value inside an arrow function parameter list.
+
     return PreParserExpression::Assignment(left.variables_);
+    //return PreParserExpression::Assignment();
   }
   PreParserExpression NewYield(const PreParserExpression& expression, int pos,
                                Suspend::OnAbruptResume on_abrupt_resume) {
@@ -848,13 +983,19 @@ struct PreParserFormalParameters : FormalParametersBase {
   struct Parameter : public ZoneObject {
     using VariableZoneThreadedListType =
         ZoneThreadedList<VariableProxy, VariableProxy::PreParserNext>;
+    using VariableZoneThreadedListType_New =
+        ZoneThreadedList<VariableProxy, VariableProxy::PreParserNext_new>;
 
-    Parameter(VariableZoneThreadedListType* variables, bool is_rest)
-        : variables_(variables), is_rest(is_rest) {}
+    Parameter(VariableZoneThreadedListType* variables,
+              VariableZoneThreadedListType_New variables_new, bool is_rest)
+        : variables_(variables),
+          variables_new(std::move(variables_new)),
+          is_rest(is_rest) {}
     Parameter** next() { return &next_parameter; }
     Parameter* const* next() const { return &next_parameter; }
 
     VariableZoneThreadedListType* variables_;
+    VariableZoneThreadedListType_New variables_new;
     Parameter* next_parameter = nullptr;
     bool is_rest : 1;
   };
@@ -864,8 +1005,6 @@ struct PreParserFormalParameters : FormalParametersBase {
   base::ThreadedList<Parameter> params;
 };
 
-
-class PreParser;
 
 class PreParserTarget {
  public:
@@ -952,6 +1091,8 @@ struct ParserTypes<PreParser> {
   typedef PreParserFuncNameInferrer FuncNameInferrer;
   typedef PreParserSourceRange SourceRange;
   typedef PreParserSourceRangeScope SourceRangeScope;
+  using VariableScope = PreParserVariableScope;
+  using NoVariableScope = NoPreParserVariableScope;
   static constexpr bool ExpressionClassifierReportErrors = false;
 };
 
@@ -1008,6 +1149,11 @@ class PreParser : public ParserBase<PreParser> {
   // during parsing.
   PreParseResult PreParseProgram();
 
+  bool should_add() {
+    return classifier()->is_valid_arrow_formal_parameters() ||
+           classifier()->is_valid_binding_pattern();
+  }
+
   // Parses a single function literal, from the opening parentheses before
   // parameters to the closing brace after the body.
   // Returns a FunctionEntry describing the body of the function in enough
@@ -1035,6 +1181,29 @@ class PreParser : public ParserBase<PreParser> {
   void set_preparsed_scope_data_builder(
       PreParsedScopeDataBuilder* preparsed_scope_data_builder) {
     preparsed_scope_data_builder_ = preparsed_scope_data_builder;
+  }
+
+  void addVariableToVariableScope(VariableProxy* proxy) {
+    // DCHECK_NOT_NULL(current_var_scope_);
+    if (current_var_scope_) current_var_scope_->add(proxy);
+  }
+
+  void setVariableScope(PreParserVariableScope *new_scope) {
+    current_var_scope_ = new_scope;
+  }
+
+  PreParserVariableScope *getCurrentVariableScope() const {
+    return current_var_scope_;
+  }
+
+  inline void check_same_varss(PreParserExpression& expr) {
+    if (expr.variables_ != nullptr) {
+      check_same_vars(expr.variables_, &getCurrentVariableScope()->gvariables());
+    } else {
+      if (getCurrentVariableScope()) {
+        DCHECK(getCurrentVariableScope()->gvariables().is_empty());
+      }
+    }
   }
 
  private:
@@ -1158,7 +1327,12 @@ class PreParser : public ParserBase<PreParser> {
       catch_info->scope->DeclareCatchVariableName(catch_name);
 
       if (catch_info->pattern.variables_ != nullptr) {
+        // DCHECK_NOT_NULL(var_scopevars);
+        check_same_vars(catch_info->pattern.variables_,
+                        &getCurrentVariableScope()->gvariables());
+        // if (!var_scope.variables().is_empty()) {
         for (auto variable : *catch_info->pattern.variables_) {
+          //  for (auto variable : var_scope.variables()) {
           scope()->DeclareVariableName(variable->raw_name(),
                                        VariableMode::kLet);
         }
@@ -1414,7 +1588,13 @@ class PreParser : public ParserBase<PreParser> {
     if (expression.variables_ != nullptr) {
       DCHECK(FLAG_lazy_inner_functions);
       DCHECK(track_unresolved_variables_);
+
+      // TODO (sattlerf): find a way to also track expression vars that need to
+      // be marked as assigned
+      // check_same_varss(const_cast<PreParserExpression&>(expression));
+
       for (auto variable : *expression.variables_) {
+      //for (auto variable : current_var_scope_->variables()) {
         variable->set_is_assigned();
       }
     }
@@ -1441,10 +1621,20 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE PreParserStatement
   BuildInitializationBlock(DeclarationParsingResult* parsing_result,
                            ZonePtrList<const AstRawString>* names, bool* ok) {
+    auto Iter = parsing_result->vars.begin();
     for (auto declaration : parsing_result->declarations) {
+      // We need to set a scope with the correct list we saved to the decl
+      PreParserVariableScope var_scope(impl());
+      var_scope.setVars(std::move(*Iter));
+
       DeclareAndInitializeVariables(PreParserStatement::Default(),
                                     &(parsing_result->descriptor), &declaration,
                                     names, ok);
+
+      // TODO (sattlerf): needed?
+      // Restore
+      *Iter = var_scope.extract_variables();
+      ++Iter;
     }
     return PreParserStatement::Default();
   }
@@ -1481,10 +1671,16 @@ class PreParser : public ParserBase<PreParser> {
           IsLexicalVariableMode(for_info->parsing_result.descriptor.mode) ||
           is_for_var_of;
 
+      VariableScope var_scope(impl());
+      var_scope.setVars(std::move(for_info->parsing_result.vars[0]));
+
       DeclareAndInitializeVariables(
           PreParserStatement::Default(), &for_info->parsing_result.descriptor,
           &for_info->parsing_result.declarations[0],
           collect_names ? &for_info->bound_names : nullptr, ok);
+
+      // TODO (sattlerf): needed?
+      for_info->parsing_result.vars[0] = var_scope.extract_variables();
     }
   }
 
@@ -1663,6 +1859,12 @@ class PreParser : public ParserBase<PreParser> {
       const PreParserIdentifier& name, int start_position,
       InferName infer = InferName::kYes);
 
+  PreParserExpression ExpressionFromIdentifierPrivate(
+      const PreParserIdentifier& name, int start_position,
+      InferName infer = InferName::kYes);
+
+  void updateFactory(PreParserFactory* factory) { factory->preparser = this; }
+
   V8_INLINE PreParserExpression ExpressionFromString(int pos) {
     if (scanner()->IsUseStrict()) {
       return PreParserExpression::UseStrictStringLiteral();
@@ -1712,8 +1914,11 @@ class PreParser : public ParserBase<PreParser> {
                                     bool is_rest) {
     if (track_unresolved_variables_) {
       DCHECK(FLAG_lazy_inner_functions);
+      DCHECK(current_var_scope_ != nullptr);
       parameters->params.Add(new (zone()) PreParserFormalParameters::Parameter(
-          pattern.variables_, is_rest));
+          pattern.variables_, std::move(current_var_scope_->gvariables()),
+          is_rest));
+      //&current_var_scope_->variables(), is_rest));
     }
     parameters->UpdateArityAndFunctionLength(!initializer.IsNull(), is_rest);
   }
@@ -1723,6 +1928,7 @@ class PreParser : public ParserBase<PreParser> {
       const base::ThreadedList<PreParserFormalParameters::Parameter>&
           parameters,
       bool is_simple) {
+
     if (!is_simple) scope->SetHasNonSimpleParameters();
     if (track_unresolved_variables_) {
       DCHECK(FLAG_lazy_inner_functions);
@@ -1733,7 +1939,9 @@ class PreParser : public ParserBase<PreParser> {
         // destructuring parameter which contains multiple names.
         bool add_parameter = true;
         if (parameter->variables_ != nullptr) {
+          check_same_vars(parameter->variables_, &parameter->variables_new);
           for (auto variable : (*parameter->variables_)) {
+            // for (auto variable : parameter->variables_new) {
             // We declare the parameter name for all names, but only create a
             // parameter entry for the first one.
             scope->DeclareParameterName(variable->raw_name(),
@@ -1763,7 +1971,12 @@ class PreParser : public ParserBase<PreParser> {
     if (track_unresolved_variables_) {
       DCHECK(FLAG_lazy_inner_functions);
       if (params.variables_ != nullptr) {
+        // if (current_var_scope_ != nullptr) {
+        check_same_vars(params.variables_,
+                        &getCurrentVariableScope()->gvariables());
+
         for (auto variable : *params.variables_) {
+          // for (auto variable : current_var_scope_->gvariables()) {
           parameters->scope->DeclareVariableName(variable->raw_name(),
                                                  VariableMode::kVar);
         }
@@ -1809,6 +2022,7 @@ class PreParser : public ParserBase<PreParser> {
   PreParserLogger log_;
 
   PreParsedScopeDataBuilder* preparsed_scope_data_builder_;
+  PreParserVariableScope *current_var_scope_ = nullptr;
 };
 
 PreParserExpression PreParser::SpreadCall(const PreParserExpression& function,

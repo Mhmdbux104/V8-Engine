@@ -16,6 +16,8 @@
 #include "src/unicode.h"
 #include "src/utils.h"
 
+#include "src/base/debug/stack_trace.h"
+
 namespace v8 {
 namespace internal {
 
@@ -113,6 +115,60 @@ PreParser::PreParseResult PreParser::PreParseProgram() {
     CheckStrictOctalLiteral(start_position, scanner()->location().end_pos, &ok);
   }
   return kPreParseSuccess;
+}
+
+PreParserExpression PreParserFactory::NewStringLiteral(
+    const PreParserIdentifier& identifier, int pos) {
+  // This is needed for object literal property names. Property names are
+  // normalized to string literals during object literal parsing.
+  PreParserExpression expression = PreParserExpression::Default();
+  if (identifier.string_ != nullptr) {
+    DCHECK(FLAG_lazy_inner_functions);
+    VariableProxy* variable =
+        ast_node_factory_.NewVariableProxy(identifier.string_, NORMAL_VARIABLE);
+    expression.AddVariable(variable, zone_);
+    // DCHECK_NOT_NULL(preparser->getCurrentVariableScope());
+    if (preparser->getCurrentVariableScope()) {
+      preparser->getCurrentVariableScope()->add(variable);
+    }
+    // preparser->getCurrentVariableScope()->variables().Add(variable);
+  }
+  return expression;
+}
+
+PreParserVariableScope::PreParserVariableScope(PreParser* parser)
+    : impl(parser) {
+  std::cout << "\n\n\nCreate scope " << this << "\n";
+  base::debug::StackTrace t;
+  t.Print();
+  previous = impl->getCurrentVariableScope();
+  impl->setVariableScope(this);
+}
+
+void PreParserVariableScope::unset() {
+  impl->setVariableScope(previous);
+  wasunset = true;
+}
+
+PreParserVariableScope::~PreParserVariableScope() {
+  std::cout << "\n\n\nDestroy scope " << this << " with size "
+            << variables_.LengthForTest();
+  dump();
+  std::cout << std::endl;
+  base::debug::StackTrace t;
+  t.Print();
+  if (!wasunset) unset();
+}
+void PreParserVariableScope::add(VariableProxy* vp) {
+  if (impl->should_add()) {
+    std::cout << "\n\n\nAdding " << vp << " to " << this << '\n';
+    variables_.Add(vp);
+  } else {
+    // variables_.Clear();
+    std::cout << "\n\n\nShould not add " << vp << '\n';
+  }
+  base::debug::StackTrace t;
+  t.Print();
 }
 
 PreParser::PreParseResult PreParser::PreParseFunction(
@@ -440,22 +496,56 @@ PreParserExpression PreParser::ExpressionFromIdentifier(
     DCHECK_NOT_NULL(name.string_);
     proxy = scope()->NewUnresolved(factory()->ast_node_factory(), name.string_,
                                    start_position, NORMAL_VARIABLE);
+    DCHECK_NOT_NULL(getCurrentVariableScope());
+    getCurrentVariableScope()->add(proxy);
   }
   return PreParserExpression::FromIdentifier(name, proxy, zone());
 }
+
+PreParserExpression PreParser::ExpressionFromIdentifierPrivate(
+    const PreParserIdentifier& name, int start_position, InferName infer) {
+  auto Expr = ExpressionFromIdentifier(name, start_position, infer);
+  auto &variables = getCurrentVariableScope()->gvariables();
+  //if (!variables.is_empty()) {
+  //  variables.first()->set_is_private_field();
+  //}
+  USE(variables);
+  if (Expr.variables_ != nullptr)
+    Expr.variables_->first()->set_is_private_field();
+
+  if (Expr.variables_ != nullptr) {
+    check_same_vars(Expr.variables_,
+                    &getCurrentVariableScope()->gvariables());
+  }
+  return Expr;
+}
+
 
 void PreParser::DeclareAndInitializeVariables(
     PreParserStatement block,
     const DeclarationDescriptor* declaration_descriptor,
     const DeclarationParsingResult::Declaration* declaration,
     ZonePtrList<const AstRawString>* names, bool* ok) {
+  //if (declaration->pattern.variables_ != nullptr) {
+  DCHECK_NOT_NULL(getCurrentVariableScope());
+
+
   if (declaration->pattern.variables_ != nullptr) {
-    DCHECK(FLAG_lazy_inner_functions);
-    DCHECK(track_unresolved_variables_);
+    check_same_vars(declaration->pattern.variables_,
+                    &getCurrentVariableScope()->gvariables());
+  }
+
+  //if (!getCurrentVariableScope()->gvariables().is_empty()) {
+  if (declaration->pattern.variables_ != nullptr) {
+    DCHECK_NOT_NULL(declaration->pattern.variables_);
+
+    //  DCHECK(FLAG_lazy_inner_functions);
+    //  DCHECK(track_unresolved_variables_);
     for (auto variable : *(declaration->pattern.variables_)) {
+    //for (auto variable : getCurrentVariableScope()->gvariables()) {
       declaration_descriptor->scope->RemoveUnresolved(variable);
-      Variable* var = scope()->DeclareVariableName(
-          variable->raw_name(), declaration_descriptor->mode);
+      Variable* var = scope()->DeclareVariableName(variable->raw_name(),
+                                                   declaration_descriptor->mode);
       if (FLAG_preparser_scope_analysis) {
         MarkLoopVariableAsAssigned(declaration_descriptor->scope, var,
                                    declaration_descriptor->declaration_kind);

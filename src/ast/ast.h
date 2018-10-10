@@ -1587,6 +1587,12 @@ class VariableProxy final : public Expression {
     }
   };
 
+  struct PreParserNext_new {
+    static VariableProxy** next(VariableProxy* t) {
+      return t->pre_parser_expr_next_new();
+    }
+  };
+
  private:
   friend class AstNodeFactory;
 
@@ -1626,6 +1632,11 @@ class VariableProxy final : public Expression {
 
   VariableProxy** pre_parser_expr_next() { return &pre_parser_expr_next_; }
   VariableProxy* pre_parser_expr_next_;
+
+  VariableProxy** pre_parser_expr_next_new() {
+    return &pre_parser_expr_next_new_;
+  }
+  VariableProxy* pre_parser_expr_next_new_ = nullptr;
 
   friend base::ThreadedListTraits<VariableProxy>;
 };
