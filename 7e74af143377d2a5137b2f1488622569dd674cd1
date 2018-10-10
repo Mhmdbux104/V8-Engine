@@ -34,6 +34,24 @@
       "revId": "7e74af143377d2a5137b2f1488622569dd674cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e615468_6aecf6bc",
+        "filename": "src/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-10T06:01:07Z",
+      "side": 1,
+      "message": "The async stack trace tests already cover this (it\u0027s not related to the debugger BTW).",
+      "parentUuid": "d98d0b71_83dce32a",
+      "revId": "7e74af143377d2a5137b2f1488622569dd674cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
