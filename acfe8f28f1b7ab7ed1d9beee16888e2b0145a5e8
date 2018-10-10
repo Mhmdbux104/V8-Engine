@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb1d881e_8b30363f",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-10T12:26:58Z",
+      "side": 1,
+      "message": "stray printf?",
+      "revId": "acfe8f28f1b7ab7ed1d9beee16888e2b0145a5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
