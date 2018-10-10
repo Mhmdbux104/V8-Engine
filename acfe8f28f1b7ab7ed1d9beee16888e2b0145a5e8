@@ -16,6 +16,24 @@
       "revId": "acfe8f28f1b7ab7ed1d9beee16888e2b0145a5e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec06e77_1e8d4e23",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-10T12:43:14Z",
+      "side": 1,
+      "message": "Ah, stray block. I thought I\u0027d removed this, will do.",
+      "parentUuid": "fb1d881e_8b30363f",
+      "revId": "acfe8f28f1b7ab7ed1d9beee16888e2b0145a5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
