@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61d476fc_0a4ae7e3",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-10T11:01:37Z",
+      "side": 1,
+      "message": "suggestion: I assume that this handle scope was added because of the new call-site in the test case. Could we instead move the scope out into the test? I think this method should only be called by caller who opened a scope themselves.",
+      "range": {
+        "startLine": 460,
+        "startChar": 2,
+        "endLine": 460,
+        "endChar": 29
+      },
+      "revId": "c767cf7ad2fdbee691c66b8f8d87a3b8c237b100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d50c5f0_d723801b",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-10T11:01:37Z",
+      "side": 1,
+      "message": "nit: Can we make this const?",
+      "range": {
+        "startLine": 335,
+        "startChar": 46,
+        "endLine": 335,
+        "endChar": 50
+      },
+      "revId": "c767cf7ad2fdbee691c66b8f8d87a3b8c237b100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcd460a1_74d03ad9",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-10T11:01:37Z",
+      "side": 1,
+      "message": "nit: Lets move it up one field so that the mutex remains right before the block of fields that it is protecting. Just for readability.",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 64
+      },
+      "revId": "c767cf7ad2fdbee691c66b8f8d87a3b8c237b100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d297e5_a06aacec",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-10T11:01:37Z",
+      "side": 1,
+      "message": "nit: Whitespace change, please undo.",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 80
+      },
+      "revId": "c767cf7ad2fdbee691c66b8f8d87a3b8c237b100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159a9462_13d72bd1",
+        "filename": "src/wasm/wasm-import-wrapper-cache-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-10T11:01:37Z",
+      "side": 1,
+      "message": "suggestion: Would it make sense to move this into {CompileWasmImportCallWrapper} instead? No strong opinion, just an idea.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 80
+      },
+      "revId": "c767cf7ad2fdbee691c66b8f8d87a3b8c237b100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
