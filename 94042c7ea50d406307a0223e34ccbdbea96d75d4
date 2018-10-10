@@ -138,6 +138,30 @@
     },
     {
       "key": {
+        "uuid": "ee9f1c16_3d336106",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4981,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-10T11:31:04Z",
+      "side": 1,
+      "message": "I think we need a sanity check in SearchTransition() that the migration target does not have fast properties with cleared field types and if it does then we must do full updating. With such a check you will be able to remove the controversial piece from the SLOW_DCHECK.\n\nThe idea is that either the old map and the target map have the same field type (in which case it will be cleared in both maps and we will bailout) or the target map already has a more general type (in which case we may proceed using the target map).",
+      "parentUuid": "e94398ee_a778957a",
+      "range": {
+        "startLine": 4981,
+        "startChar": 14,
+        "endLine": 4981,
+        "endChar": 72
+      },
+      "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ee1be40_d034be05",
         "filename": "src/transitions.cc",
         "patchSetId": 2
