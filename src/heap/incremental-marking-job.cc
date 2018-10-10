@@ -15,6 +15,27 @@
 namespace v8 {
 namespace internal {
 
+class IncrementalMarkingJob::Task : public CancelableTask {
+ public:
+  static void Step(Heap* heap, bool is_top_level);
+
+  Task(Isolate* isolate, IncrementalMarkingJob* job, bool is_top_level)
+      : CancelableTask(isolate),
+        isolate_(isolate),
+        job_(job),
+        is_top_level_(is_top_level) {}
+
+  // CancelableTask overrides.
+  void RunInternal() override;
+
+  Isolate* isolate() const { return isolate_; }
+
+ private:
+  Isolate* const isolate_;
+  IncrementalMarkingJob* const job_;
+  const bool is_top_level_;
+};
+
 void IncrementalMarkingJob::Start(Heap* heap) {
   DCHECK(!heap->incremental_marking()->IsStopped());
   ScheduleTask(heap);
@@ -26,19 +47,30 @@ void IncrementalMarkingJob::ScheduleTask(Heap* heap) {
     task_pending_ = true;
     auto taskrunner =
         V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
-    taskrunner->PostTask(base::make_unique<Task>(heap->isolate(), this));
+    if (taskrunner->NonNestableTasksEnabled()) {
+      taskrunner->PostNonNestableTask(
+          base::make_unique<Task>(heap->isolate(), this, true));
+    } else {
+      taskrunner->PostTask(
+          base::make_unique<Task>(heap->isolate(), this, false));
+    }
   }
 }
 
-void IncrementalMarkingJob::Task::Step(Heap* heap) {
+void IncrementalMarkingJob::Task::Step(Heap* heap, bool is_top_level) {
   const int kIncrementalMarkingDelayMs = 1;
   double deadline =
       heap->MonotonicallyIncreasingTimeInMs() + kIncrementalMarkingDelayMs;
   heap->incremental_marking()->AdvanceIncrementalMarking(
       deadline, i::IncrementalMarking::NO_GC_VIA_STACK_GUARD,
       i::StepOrigin::kTask);
+  heap->SetEmbedderStackStateForNextFinalizaton(
+      is_top_level ? EmbedderHeapTracer::EmbedderStackState::kEmpty
+                   : EmbedderHeapTracer::EmbedderStackState::kUnknown);
   heap->FinalizeIncrementalMarkingIfComplete(
       GarbageCollectionReason::kFinalizeMarkingViaTask);
+  heap->SetEmbedderStackStateForNextFinalizaton(
+      EmbedderHeapTracer::EmbedderStackState::kUnknown);
 }
 
 void IncrementalMarkingJob::Task::RunInternal() {
@@ -61,7 +93,7 @@ void IncrementalMarkingJob::Task::RunInternal() {
   job_->task_pending_ = false;
 
   if (!incremental_marking->IsStopped()) {
-    Step(heap);
+    Step(heap, is_top_level_);
     if (!incremental_marking->IsStopped()) {
       job_->ScheduleTask(heap);
     }

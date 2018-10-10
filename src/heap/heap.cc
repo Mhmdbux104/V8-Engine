@@ -1604,6 +1604,7 @@ bool Heap::PerformGarbageCollection(
   GCType gc_type =
       collector == MARK_COMPACTOR ? kGCTypeMarkSweepCompact : kGCTypeScavenge;
 
+  bool recursive_gc_in_prologue = false;
   {
     GCCallbacksScope scope(this);
     if (scope.CheckReenter()) {
@@ -1612,6 +1613,8 @@ bool Heap::PerformGarbageCollection(
       VMState<EXTERNAL> state(isolate_);
       HandleScope handle_scope(isolate_);
       CallGCPrologueCallbacks(gc_type, kNoGCCallbackFlags);
+    } else {
+      recursive_gc_in_prologue = true;
     }
   }
 
@@ -1624,6 +1627,10 @@ bool Heap::PerformGarbageCollection(
 
     switch (collector) {
       case MARK_COMPACTOR:
+        if (recursive_gc_in_prologue) {
+          SetEmbedderStackStateForNextFinalizaton(
+              EmbedderHeapTracer::EmbedderStackState::kUnknown);
+        }
         UpdateOldGenerationAllocationCounter();
         // Perform mark-sweep with optional compaction.
         MarkCompact();
