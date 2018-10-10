@@ -23,11 +23,12 @@ class MicrotaskQueueTest : public TestWithIsolate {
 };
 
 TEST_F(MicrotaskQueueTest, EnqueueMicrotask) {
-  Handle<MicrotaskQueue> microtask_queue = factory()->NewMicrotaskQueue();
+  Handle<MicrotaskQueue> microtask_queue(
+      isolate()->heap()->default_microtask_queue(), isolate());
   Handle<Microtask> microtask = NewMicrotask();
 
   EXPECT_EQ(0, microtask_queue->pending_microtask_count());
-  MicrotaskQueue::EnqueueMicrotask(isolate(), microtask_queue, microtask);
+  MicrotaskQueue::EnqueueMicrotask(isolate(), microtask);
   EXPECT_EQ(1, microtask_queue->pending_microtask_count());
   ASSERT_LE(1, microtask_queue->queue()->length());
   EXPECT_EQ(*microtask, microtask_queue->queue()->get(0));
@@ -39,7 +40,7 @@ TEST_F(MicrotaskQueueTest, EnqueueMicrotask) {
   int queue_capacity = microtask_queue->queue()->length();
   for (int i = 0; i < queue_capacity; ++i) {
     microtask = NewMicrotask();
-    MicrotaskQueue::EnqueueMicrotask(isolate(), microtask_queue, microtask);
+    MicrotaskQueue::EnqueueMicrotask(isolate(), microtask);
     microtasks.push_back(microtask);
   }
 

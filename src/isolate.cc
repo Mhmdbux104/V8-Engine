@@ -3937,7 +3937,8 @@ void Isolate::FireCallCompletedCallback() {
   if (!handle_scope_implementer()->CallDepthIsZero()) return;
 
   bool run_microtasks =
-      heap()->default_microtask_queue()->pending_microtask_count() &&
+      (heap()->default_microtask_queue()->pending_microtask_count() ||
+       incoming_microtask_count()) &&
       !handle_scope_implementer()->HasMicrotasksSuppressions() &&
       handle_scope_implementer()->microtasks_policy() ==
           v8::MicrotasksPolicy::kAuto;
@@ -4180,9 +4181,7 @@ void Isolate::ReportPromiseReject(Handle<JSPromise> promise,
 }
 
 void Isolate::EnqueueMicrotask(Handle<Microtask> microtask) {
-  Handle<MicrotaskQueue> microtask_queue(heap()->default_microtask_queue(),
-                                         this);
-  MicrotaskQueue::EnqueueMicrotask(this, microtask_queue, microtask);
+  MicrotaskQueue::EnqueueMicrotask(this, microtask);
 }
 
 
@@ -4193,7 +4192,8 @@ void Isolate::RunMicrotasks() {
   HandleScope scope(this);
   Handle<MicrotaskQueue> microtask_queue(heap()->default_microtask_queue(),
                                          this);
-  if (microtask_queue->pending_microtask_count()) {
+  if (microtask_queue->pending_microtask_count() ||
+      incoming_microtask_count()) {
     is_running_microtasks_ = true;
     TRACE_EVENT0("v8.execute", "RunMicrotasks");
     TRACE_EVENT_CALL_STATS_SCOPED(this, "v8", "V8.RunMicrotasks");
@@ -4211,6 +4211,8 @@ void Isolate::RunMicrotasks() {
     }
     CHECK_EQ(0, microtask_queue->pending_microtask_count());
     CHECK_EQ(0, microtask_queue->queue()->length());
+    CHECK_EQ(0, heap()->incoming_microtasks()->length());
+    CHECK_EQ(0, incoming_microtask_count());
     is_running_microtasks_ = false;
   }
   FireMicrotasksCompletedCallback();
