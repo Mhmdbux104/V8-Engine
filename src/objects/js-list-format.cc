@@ -220,11 +220,11 @@ Handle<JSObject> JSListFormat::ResolvedOptions(
 Handle<String> JSListFormat::StyleAsString() const {
   switch (style()) {
     case Style::LONG:
-      return GetReadOnlyRoots().long_string_handle();
+      return GetReadOnlyRoots(this).long_string_handle();
     case Style::SHORT:
-      return GetReadOnlyRoots().short_string_handle();
+      return GetReadOnlyRoots(this).short_string_handle();
     case Style::NARROW:
-      return GetReadOnlyRoots().narrow_string_handle();
+      return GetReadOnlyRoots(this).narrow_string_handle();
     case Style::COUNT:
       UNREACHABLE();
   }
@@ -233,11 +233,11 @@ Handle<String> JSListFormat::StyleAsString() const {
 Handle<String> JSListFormat::TypeAsString() const {
   switch (type()) {
     case Type::CONJUNCTION:
-      return GetReadOnlyRoots().conjunction_string_handle();
+      return GetReadOnlyRoots(this).conjunction_string_handle();
     case Type::DISJUNCTION:
-      return GetReadOnlyRoots().disjunction_string_handle();
+      return GetReadOnlyRoots(this).disjunction_string_handle();
     case Type::UNIT:
-      return GetReadOnlyRoots().unit_string_handle();
+      return GetReadOnlyRoots(this).unit_string_handle();
     case Type::COUNT:
       UNREACHABLE();
   }

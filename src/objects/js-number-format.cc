@@ -461,11 +461,11 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
 Handle<String> JSNumberFormat::StyleAsString() const {
   switch (style()) {
     case Style::DECIMAL:
-      return GetReadOnlyRoots().decimal_string_handle();
+      return GetReadOnlyRoots(this).decimal_string_handle();
     case Style::PERCENT:
-      return GetReadOnlyRoots().percent_string_handle();
+      return GetReadOnlyRoots(this).percent_string_handle();
     case Style::CURRENCY:
-      return GetReadOnlyRoots().currency_string_handle();
+      return GetReadOnlyRoots(this).currency_string_handle();
     case Style::COUNT:
       UNREACHABLE();
   }
@@ -474,11 +474,11 @@ Handle<String> JSNumberFormat::StyleAsString() const {
 Handle<String> JSNumberFormat::CurrencyDisplayAsString() const {
   switch (currency_display()) {
     case CurrencyDisplay::CODE:
-      return GetReadOnlyRoots().code_string_handle();
+      return GetReadOnlyRoots(this).code_string_handle();
     case CurrencyDisplay::SYMBOL:
-      return GetReadOnlyRoots().symbol_string_handle();
+      return GetReadOnlyRoots(this).symbol_string_handle();
     case CurrencyDisplay::NAME:
-      return GetReadOnlyRoots().name_string_handle();
+      return GetReadOnlyRoots(this).name_string_handle();
     case CurrencyDisplay::COUNT:
       UNREACHABLE();
   }

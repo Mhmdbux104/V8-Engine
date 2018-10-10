@@ -171,7 +171,7 @@ HEAP_OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DEF)
   bool Object::Is##Type(Isolate* isolate) const {                \
     return Is##Type(ReadOnlyRoots(isolate->heap()));             \
   }                                                              \
-  bool Object::Is##Type(ReadOnlyRoots roots) const {             \
+  bool Object::Is##Type(const ReadOnlyRoots& roots) const {      \
     return this == roots.Value();                                \
   }                                                              \
   bool Object::Is##Type() const {                                \
@@ -180,10 +180,10 @@ HEAP_OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DEF)
   bool HeapObject::Is##Type(Isolate* isolate) const {            \
     return Object::Is##Type(isolate);                            \
   }                                                              \
-  bool HeapObject::Is##Type(ReadOnlyRoots roots) const {         \
+  bool HeapObject::Is##Type(const ReadOnlyRoots& roots) const {  \
     return Object::Is##Type(roots);                              \
   }                                                              \
-  bool HeapObject::Is##Type() const { return Is##Type(GetReadOnlyRoots()); }
+  bool HeapObject::Is##Type() const { return Is##Type(GetReadOnlyRoots(this)); }
 ODDBALL_LIST(IS_TYPE_FUNCTION_DEF)
 #undef IS_TYPE_FUNCTION_DEF
 
@@ -191,7 +191,7 @@ bool Object::IsNullOrUndefined(Isolate* isolate) const {
   return IsNullOrUndefined(ReadOnlyRoots(isolate));
 }
 
-bool Object::IsNullOrUndefined(ReadOnlyRoots roots) const {
+bool Object::IsNullOrUndefined(const ReadOnlyRoots& roots) const {
   return IsNull(roots) || IsUndefined(roots);
 }
 
@@ -203,12 +203,12 @@ bool HeapObject::IsNullOrUndefined(Isolate* isolate) const {
   return Object::IsNullOrUndefined(isolate);
 }
 
-bool HeapObject::IsNullOrUndefined(ReadOnlyRoots roots) const {
+bool HeapObject::IsNullOrUndefined(const ReadOnlyRoots& roots) const {
   return Object::IsNullOrUndefined(roots);
 }
 
 bool HeapObject::IsNullOrUndefined() const {
-  return IsNullOrUndefined(GetReadOnlyRoots());
+  return IsNullOrUndefined(GetReadOnlyRoots(this));
 }
 
 bool HeapObject::IsUniqueName() const {
@@ -225,7 +225,7 @@ bool HeapObject::IsCallable() const { return map()->is_callable(); }
 bool HeapObject::IsConstructor() const { return map()->is_constructor(); }
 
 bool HeapObject::IsModuleInfo() const {
-  return map() == GetReadOnlyRoots().module_info_map();
+  return map() == GetReadOnlyRoots(this).module_info_map();
 }
 
 bool HeapObject::IsTemplateInfo() const {
@@ -305,8 +305,8 @@ bool HeapObject::IsEnumCache() const { return IsTuple2(); }
 bool HeapObject::IsFrameArray() const { return IsFixedArrayExact(); }
 
 bool HeapObject::IsArrayList() const {
-  return map() == GetReadOnlyRoots().array_list_map() ||
-         this == GetReadOnlyRoots().empty_fixed_array();
+  return map() == GetReadOnlyRoots(this).array_list_map() ||
+         this == GetReadOnlyRoots(this).empty_fixed_array();
 }
 
 bool HeapObject::IsRegExpMatchInfo() const { return IsFixedArrayExact(); }
@@ -770,12 +770,6 @@ void HeapObject::VerifySmiField(int offset) {
 }
 #endif
 
-ReadOnlyRoots HeapObject::GetReadOnlyRoots() const {
-  // TODO(v8:7464): When RO_SPACE is embedded, this will access a global
-  // variable instead.
-  return ReadOnlyRoots(MemoryChunk::FromHeapObject(this)->heap());
-}
-
 Heap* NeverReadOnlySpaceObject::GetHeap() const {
   MemoryChunk* chunk =
       MemoryChunk::FromAddress(reinterpret_cast<Address>(this));
@@ -972,7 +966,7 @@ bool Map::IsCustomElementsReceiverMap() const {
 }
 
 void Struct::InitializeBody(int object_size) {
-  Object* value = GetReadOnlyRoots().undefined_value();
+  Object* value = GetReadOnlyRoots(this).undefined_value();
   for (int offset = kHeaderSize; offset < object_size; offset += kPointerSize) {
     WRITE_FIELD(this, offset, value);
   }
@@ -1749,7 +1743,7 @@ bool AccessorPair::IsJSAccessor(Object* obj) {
 
 template <typename Derived, typename Shape>
 void Dictionary<Derived, Shape>::ClearEntry(Isolate* isolate, int entry) {
-  Object* the_hole = this->GetReadOnlyRoots().the_hole_value();
+  Object* the_hole = GetReadOnlyRoots(this).the_hole_value();
   PropertyDetails details = PropertyDetails::Empty();
   Derived::cast(this)->SetEntry(isolate, entry, the_hole, the_hole, details);
 }

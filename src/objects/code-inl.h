@@ -172,7 +172,7 @@ MaybeObject* DependentCode::object_at(int i) {
 
 void DependentCode::clear_at(int i) {
   Set(kCodesStartIndex + i,
-      HeapObjectReference::Strong(GetReadOnlyRoots().undefined_value()));
+      HeapObjectReference::Strong(GetReadOnlyRoots(this).undefined_value()));
 }
 
 void DependentCode::copy(int from, int to) {

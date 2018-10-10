@@ -184,11 +184,11 @@ Handle<JSObject> JSSegmenter::ResolvedOptions(
 Handle<String> JSSegmenter::LineBreakStyleAsString() const {
   switch (line_break_style()) {
     case LineBreakStyle::STRICT:
-      return GetReadOnlyRoots().strict_string_handle();
+      return GetReadOnlyRoots(this).strict_string_handle();
     case LineBreakStyle::NORMAL:
-      return GetReadOnlyRoots().normal_string_handle();
+      return GetReadOnlyRoots(this).normal_string_handle();
     case LineBreakStyle::LOOSE:
-      return GetReadOnlyRoots().loose_string_handle();
+      return GetReadOnlyRoots(this).loose_string_handle();
     case LineBreakStyle::COUNT:
     case LineBreakStyle::NOTSET:
       UNREACHABLE();
@@ -198,13 +198,13 @@ Handle<String> JSSegmenter::LineBreakStyleAsString() const {
 Handle<String> JSSegmenter::GranularityAsString() const {
   switch (granularity()) {
     case Granularity::GRAPHEME:
-      return GetReadOnlyRoots().grapheme_string_handle();
+      return GetReadOnlyRoots(this).grapheme_string_handle();
     case Granularity::WORD:
-      return GetReadOnlyRoots().word_string_handle();
+      return GetReadOnlyRoots(this).word_string_handle();
     case Granularity::SENTENCE:
-      return GetReadOnlyRoots().sentence_string_handle();
+      return GetReadOnlyRoots(this).sentence_string_handle();
     case Granularity::LINE:
-      return GetReadOnlyRoots().line_string_handle();
+      return GetReadOnlyRoots(this).line_string_handle();
     case Granularity::COUNT:
       UNREACHABLE();
   }

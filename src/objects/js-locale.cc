@@ -364,11 +364,11 @@ Handle<String> JSLocale::Minimize(Isolate* isolate, String* locale) {
 Handle<String> JSLocale::CaseFirstAsString() const {
   switch (case_first()) {
     case CaseFirst::UPPER:
-      return GetReadOnlyRoots().upper_string_handle();
+      return GetReadOnlyRoots(this).upper_string_handle();
     case CaseFirst::LOWER:
-      return GetReadOnlyRoots().lower_string_handle();
+      return GetReadOnlyRoots(this).lower_string_handle();
     case CaseFirst::FALSE_VALUE:
-      return GetReadOnlyRoots().false_string_handle();
+      return GetReadOnlyRoots(this).false_string_handle();
     case CaseFirst::COUNT:
       UNREACHABLE();
   }
@@ -377,13 +377,13 @@ Handle<String> JSLocale::CaseFirstAsString() const {
 Handle<String> JSLocale::HourCycleAsString() const {
   switch (hour_cycle()) {
     case HourCycle::H11:
-      return GetReadOnlyRoots().h11_string_handle();
+      return GetReadOnlyRoots(this).h11_string_handle();
     case HourCycle::H12:
-      return GetReadOnlyRoots().h12_string_handle();
+      return GetReadOnlyRoots(this).h12_string_handle();
     case HourCycle::H23:
-      return GetReadOnlyRoots().h23_string_handle();
+      return GetReadOnlyRoots(this).h23_string_handle();
     case HourCycle::H24:
-      return GetReadOnlyRoots().h24_string_handle();
+      return GetReadOnlyRoots(this).h24_string_handle();
     case HourCycle::COUNT:
       UNREACHABLE();
   }
@@ -392,11 +392,11 @@ Handle<String> JSLocale::HourCycleAsString() const {
 Handle<String> JSLocale::NumericAsString() const {
   switch (numeric()) {
     case Numeric::NOTSET:
-      return GetReadOnlyRoots().undefined_string_handle();
+      return GetReadOnlyRoots(this).undefined_string_handle();
     case Numeric::TRUE_VALUE:
-      return GetReadOnlyRoots().true_string_handle();
+      return GetReadOnlyRoots(this).true_string_handle();
     case Numeric::FALSE_VALUE:
-      return GetReadOnlyRoots().false_string_handle();
+      return GetReadOnlyRoots(this).false_string_handle();
     case Numeric::COUNT:
       UNREACHABLE();
   }

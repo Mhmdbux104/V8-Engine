@@ -154,13 +154,13 @@ void JSV8BreakIterator::AdoptText(
 Handle<String> JSV8BreakIterator::TypeAsString() const {
   switch (type()) {
     case Type::CHARACTER:
-      return GetReadOnlyRoots().character_string_handle();
+      return GetReadOnlyRoots(this).character_string_handle();
     case Type::WORD:
-      return GetReadOnlyRoots().word_string_handle();
+      return GetReadOnlyRoots(this).word_string_handle();
     case Type::SENTENCE:
-      return GetReadOnlyRoots().sentence_string_handle();
+      return GetReadOnlyRoots(this).sentence_string_handle();
     case Type::LINE:
-      return GetReadOnlyRoots().line_string_handle();
+      return GetReadOnlyRoots(this).line_string_handle();
     case Type::COUNT:
       UNREACHABLE();
   }
