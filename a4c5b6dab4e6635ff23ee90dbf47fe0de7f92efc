@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f2c2f4d_c901d1c5",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-10T13:12:52Z",
+      "side": 1,
+      "message": "Same reason as the other spurious Serialize calls that we had elsewhere, namely otherwise some data will not missing. Will be removed once we brokerization is complete (refined the comment.)",
+      "parentUuid": "3beafd05_a38f46c5",
+      "range": {
+        "startLine": 249,
+        "startChar": 53,
+        "endLine": 249,
+        "endChar": 66
+      },
+      "revId": "a4c5b6dab4e6635ff23ee90dbf47fe0de7f92efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d3a32d6_ccb636d9",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-10T12:48:17Z",
       "side": 1,
       "message": "Why do we duplicate these 2 lines? Won\u0027t they be executed on the previous if (FLAG_concurrent_inlining)?",
+      "range": {
+        "startLine": 2041,
+        "startChar": 0,
+        "endLine": 2042,
+        "endChar": 51
+      },
+      "revId": "a4c5b6dab4e6635ff23ee90dbf47fe0de7f92efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "428e0328_df479b8d",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-10T13:12:52Z",
+      "side": 1,
+      "message": "SerializeStandardObjectsPhase is unnecessary here, I removed it. The other is necessary because the graph changes a lot through inlining and we would otherwise miss a lot of constants. I\u0027ve added a TODO saying that this will be removed once we\u0027re done with inlining.",
+      "parentUuid": "4d3a32d6_ccb636d9",
       "range": {
         "startLine": 2041,
         "startChar": 0,
