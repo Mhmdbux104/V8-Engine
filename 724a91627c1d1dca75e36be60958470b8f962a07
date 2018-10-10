@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d64f1bc_c211aa8a",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-10T14:43:07Z",
+      "side": 1,
+      "message": "nit: auto\u0026 avoids unnecessary copies.\nI\u0027d actually prefer \nNameAndTypeExpression\u0026\nfor readability.",
+      "range": {
+        "startLine": 277,
+        "startChar": 7,
+        "endLine": 277,
+        "endChar": 12
+      },
+      "revId": "724a91627c1d1dca75e36be60958470b8f962a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6111fe26_b78f9d27",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-10T14:43:07Z",
+      "side": 1,
+      "message": "This code would be more readable if Signature had accessors to compute the vector of explicit parameters.",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 44
+      },
+      "revId": "724a91627c1d1dca75e36be60958470b8f962a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
