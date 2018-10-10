@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ca346990_51f790c4",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-10T11:15:00Z",
+      "side": 1,
+      "message": "It was and I thought about that too. IMO it\u0027s better to have a scope here because it prevents some temporary handles escaping into the caller\u0027s scope, but it\u0027s not a big deal. I considered doing this for some other methods but left them out for now. wdyt?",
+      "parentUuid": "61d476fc_0a4ae7e3",
+      "range": {
+        "startLine": 460,
+        "startChar": 2,
+        "endLine": 460,
+        "endChar": 29
+      },
+      "revId": "c767cf7ad2fdbee691c66b8f8d87a3b8c237b100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d50c5f0_d723801b",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-10T11:01:37Z",
       "side": 1,
       "message": "nit: Can we make this const?",
+      "range": {
+        "startLine": 335,
+        "startChar": 46,
+        "endLine": 335,
+        "endChar": 50
+      },
+      "revId": "c767cf7ad2fdbee691c66b8f8d87a3b8c237b100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa44436_c157980d",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-10T11:15:00Z",
+      "side": 1,
+      "message": "Yep. Done.",
+      "parentUuid": "0d50c5f0_d723801b",
       "range": {
         "startLine": 335,
         "startChar": 46,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "13081335_5522d174",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-10T11:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcd460a1_74d03ad9",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 64
+      },
+      "revId": "c767cf7ad2fdbee691c66b8f8d87a3b8c237b100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2d297e5_a06aacec",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "19ed4716_dde9d581",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-10T11:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d297e5_a06aacec",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 80
+      },
+      "revId": "c767cf7ad2fdbee691c66b8f8d87a3b8c237b100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "159a9462_13d72bd1",
         "filename": "src/wasm/wasm-import-wrapper-cache-inl.h",
         "patchSetId": 6
@@ -105,6 +201,30 @@
       "writtenOn": "2018-10-10T11:01:37Z",
       "side": 1,
       "message": "suggestion: Would it make sense to move this into {CompileWasmImportCallWrapper} instead? No strong opinion, just an idea.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 80
+      },
+      "revId": "c767cf7ad2fdbee691c66b8f8d87a3b8c237b100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b4a1390_25b81190",
+        "filename": "src/wasm/wasm-import-wrapper-cache-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-10T11:15:00Z",
+      "side": 1,
+      "message": "Ah, in that case the caller doesn\u0027t know if it was a cache hit or not, so the stats would be inaccurate.",
+      "parentUuid": "159a9462_13d72bd1",
       "range": {
         "startLine": 37,
         "startChar": 0,
