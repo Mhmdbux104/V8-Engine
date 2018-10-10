@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c62cbbf6_d038aa98",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-10T15:37:43Z",
+      "side": 1,
+      "message": "I think this return is wrong in the case where Deserialize returns false. In that case we have to execute the original code of Finish.",
+      "revId": "ed313ad407106048cf4d2221ba91791509fed3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
