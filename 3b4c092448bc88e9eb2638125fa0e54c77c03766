@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9e45cc7_39d36cef",
+        "filename": "src/allocation-site-scopes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-10T10:56:16Z",
+      "side": 1,
+      "message": "Are these changes strictly necessary for this change? There\u0027s a lot of non-roots include changes that make this CL larger than perhaps it needs to be.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "3b4c092448bc88e9eb2638125fa0e54c77c03766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e6261d_39894556",
+        "filename": "src/objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-10T10:56:16Z",
+      "side": 1,
+      "message": "This isn\u0027t entirely neutral.\n\nReadOnlyRoots just wraps Heap*, so passing it by value is equivalent to passing Heap*. This is equivalent to passing Heap**, which requires an extra dereference.\n\nI think it\u0027s worth checking the performance impact since these methods are used a lot.",
+      "range": {
+        "startLine": 1072,
+        "startChar": 2,
+        "endLine": 1072,
+        "endChar": 60
+      },
+      "revId": "3b4c092448bc88e9eb2638125fa0e54c77c03766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f495f94_afcb321f",
+        "filename": "src/roots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-10T10:56:16Z",
+      "side": 1,
+      "message": "Something to consider: This could just become another constructor overload since that\u0027s all this method does anyway.\n\nThis allows this code:\nReadOnlyRoots roots \u003d GetReadOnlyRoots(holder);\nto become:\nReadOnlyRoots roots(holder);",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 57
+      },
+      "revId": "3b4c092448bc88e9eb2638125fa0e54c77c03766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
