@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "63968514_4c243dd3",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-10T13:16:48Z",
+      "side": 1,
+      "message": "The way it\u0027s currently implemented also handles empty infos correctly - the first iter.Next() would just return false, likewise the second iter.Next() below and the while loop below would never execute.",
+      "parentUuid": "ada63919_03c8d7cc",
+      "revId": "5585f8799701750baab458f3cf9fbed56a343b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a405f5_82ad7539",
         "filename": "src/debug/debug-coverage.cc",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2018-10-10T13:03:58Z",
       "side": 1,
       "message": "I don\u0027t know the details of the iteration mechanism, but couldn\u0027t avoid introducing the GetPreviousBlock method by calling GetBlock before entering the loop?",
+      "range": {
+        "startLine": 340,
+        "startChar": 41,
+        "endLine": 340,
+        "endChar": 57
+      },
+      "revId": "5585f8799701750baab458f3cf9fbed56a343b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc60435d_c7584330",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-10T13:16:48Z",
+      "side": 1,
+      "message": "That\u0027s what I tried at first but this seems like the cleaner solution; otherwise we\u0027d have to specifically handle the case where infos are empty above the loop and have additional bookkeeping to maintain the previous block.",
+      "parentUuid": "b9a405f5_82ad7539",
       "range": {
         "startLine": 340,
         "startChar": 41,
