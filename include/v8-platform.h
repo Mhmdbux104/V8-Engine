@@ -25,6 +25,7 @@ class Task {
   virtual ~Task() = default;
 
   virtual void Run() = 0;
+  virtual bool IsTopLevel() const { return true; }
 };
 
 /**
