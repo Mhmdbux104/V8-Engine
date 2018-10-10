@@ -25,6 +25,12 @@ class Task {
   virtual ~Task() = default;
 
   virtual void Run() = 0;
+
+  /*
+   * A Task is at top level when the embedder stack does contain any transitive
+   * references into the V8 heap that matter e.g. for garbage collection.
+   */
+  virtual bool IsTopLevel() const { return true; }
 };
 
 /**
