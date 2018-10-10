@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a5947179_bc24b546",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-10T11:44:05Z",
+      "side": 1,
+      "message": "Ack. In general I prefer to have the scopes as far out as possible unless there is a reason to limit handle lifetime. Otherwise returning handles becomes a major hassle (i.e. CloseAndEscape). But not strong opinion in this case (as it is not returning a handle).",
+      "parentUuid": "ca346990_51f790c4",
+      "range": {
+        "startLine": 460,
+        "startChar": 2,
+        "endLine": 460,
+        "endChar": 29
+      },
+      "revId": "c767cf7ad2fdbee691c66b8f8d87a3b8c237b100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d50c5f0_d723801b",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 6
