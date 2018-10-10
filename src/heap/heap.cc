@@ -5213,6 +5213,10 @@ void Heap::SetBuiltinsConstantsTable(FixedArray* cache) {
   set_builtins_constants_table(cache);
 }
 
+void Heap::SetIncomingMicrotasks(FixedArray* microtasks) {
+  set_incoming_microtasks(microtasks);
+}
+
 size_t Heap::NumberOfTrackedHeapObjectTypes() {
   return ObjectStats::OBJECT_STATS_COUNT;
 }
@@ -5318,6 +5322,9 @@ void VerifyPointersVisitor::VerifyPointers(HeapObject* host,
   for (MaybeObject** current = start; current < end; current++) {
     HeapObject* object;
     if ((*current)->GetHeapObject(&object)) {
+      if (!heap_->Contains(object)) {
+        v8::base::OS::PrintError("here: %ld, %p\n", (current - start), object);
+      }
       CHECK(heap_->Contains(object));
       CHECK(object->map()->IsMap());
     } else {
