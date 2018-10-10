@@ -594,7 +594,7 @@ void TransitionArray::Sort() {
   DisallowHeapAllocation no_gc;
   // In-place insertion sort.
   int length = number_of_transitions();
-  ReadOnlyRoots roots = GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   for (int i = 1; i < length; i++) {
     Name* key = GetKey(i);
     MaybeObject* target = GetRawTarget(i);

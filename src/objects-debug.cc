@@ -487,7 +487,7 @@ bool JSObject::ElementsAreSafeToExamine() const {
   // If a GC was caused while constructing this object, the elements
   // pointer may point to a one pointer filler map.
   return reinterpret_cast<Map*>(elements()) !=
-         GetReadOnlyRoots().one_pointer_filler_map();
+         GetReadOnlyRoots(this).one_pointer_filler_map();
 }
 
 namespace {
@@ -593,11 +593,12 @@ void JSObject::JSObjectVerify(Isolate* isolate) {
   // If a GC was caused while constructing this object, the elements
   // pointer may point to a one pointer filler map.
   if (ElementsAreSafeToExamine()) {
-    CHECK_EQ((map()->has_fast_smi_or_object_elements() ||
-              (elements() == GetReadOnlyRoots().empty_fixed_array()) ||
-              HasFastStringWrapperElements()),
-             (elements()->map() == GetReadOnlyRoots().fixed_array_map() ||
-              elements()->map() == GetReadOnlyRoots().fixed_cow_array_map()));
+    CHECK_EQ(
+        (map()->has_fast_smi_or_object_elements() ||
+         (elements() == GetReadOnlyRoots(this).empty_fixed_array()) ||
+         HasFastStringWrapperElements()),
+        (elements()->map() == GetReadOnlyRoots(this).fixed_array_map() ||
+         elements()->map() == GetReadOnlyRoots(this).fixed_cow_array_map()));
     CHECK_EQ(map()->has_fast_object_elements(), HasObjectElements());
     VerifyJSObjectElements(isolate, this);
   }
@@ -2159,8 +2160,7 @@ bool TransitionArray::IsSortedNoDuplicates(int valid_entries) {
     uint32_t hash = key->Hash();
     PropertyKind kind = kData;
     PropertyAttributes attributes = NONE;
-    if (!TransitionsAccessor::IsSpecialTransition(key->GetReadOnlyRoots(),
-                                                  key)) {
+    if (!TransitionsAccessor::IsSpecialTransition(GetReadOnlyRoots(key), key)) {
       Map* target = GetTarget(i);
       PropertyDetails details =
           TransitionsAccessor::GetTargetDetails(key, target);

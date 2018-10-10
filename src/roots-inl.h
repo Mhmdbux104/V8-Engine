@@ -29,10 +29,10 @@ ReadOnlyRoots::ReadOnlyRoots(Isolate* isolate)
     : roots_table_(isolate->heap()->roots_table()) {}
 
 #define ROOT_ACCESSOR(type, name, CamelName)                       \
-  type* ReadOnlyRoots::name() {                                    \
+  type* ReadOnlyRoots::name() const {                              \
     return type::cast(roots_table_[RootIndex::k##CamelName]);      \
   }                                                                \
-  Handle<type> ReadOnlyRoots::name##_handle() {                    \
+  Handle<type> ReadOnlyRoots::name##_handle() const {              \
     return Handle<type>(                                           \
         bit_cast<type**>(&roots_table_[RootIndex::k##CamelName])); \
   }
@@ -54,6 +54,10 @@ FixedTypedArrayBase* ReadOnlyRoots::EmptyFixedTypedArrayForMap(const Map* map) {
   RootIndex root_index =
       RootsTable::RootIndexForEmptyFixedTypedArray(map->elements_kind());
   return FixedTypedArrayBase::cast(roots_table_[root_index]);
+}
+
+inline ReadOnlyRoots GetReadOnlyRoots(const HeapObject* object) {
+  return ReadOnlyRoots(MemoryChunk::FromHeapObject(object)->heap());
 }
 
 }  // namespace internal

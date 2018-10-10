@@ -46,7 +46,7 @@ static bool IsPropertyNameFeedback(MaybeObject* feedback) {
   if (heap_object->IsString()) return true;
   if (!heap_object->IsSymbol()) return false;
   Symbol* symbol = Symbol::cast(heap_object);
-  ReadOnlyRoots roots = symbol->GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(symbol);
   return symbol != roots.uninitialized_symbol() &&
          symbol != roots.premonomorphic_symbol() &&
          symbol != roots.megamorphic_symbol();
@@ -938,7 +938,7 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
     return 1;
   } else if (feedback->GetHeapObjectIfStrong(&heap_object) &&
              heap_object ==
-                 heap_object->GetReadOnlyRoots().premonomorphic_symbol()) {
+                 GetReadOnlyRoots(heap_object).premonomorphic_symbol()) {
     if (GetFeedbackExtra()->GetHeapObjectIfWeak(&heap_object)) {
       Map* map = Map::cast(heap_object);
       maps->push_back(handle(map, isolate));

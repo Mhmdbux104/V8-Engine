@@ -716,7 +716,7 @@ void OrderedHashTableIterator<Derived, TableType>::Transition() {
 template <class Derived, class TableType>
 bool OrderedHashTableIterator<Derived, TableType>::HasMore() {
   DisallowHeapAllocation no_allocation;
-  ReadOnlyRoots ro_roots = GetReadOnlyRoots();
+  ReadOnlyRoots ro_roots = GetReadOnlyRoots(this);
 
   Transition();
 

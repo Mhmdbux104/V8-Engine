@@ -740,7 +740,7 @@ void JSGeneratorObject::JSGeneratorObjectPrint(std::ostream& os) {  // NOLINT
       int col = script->GetColumnNumber(source_position()) + 1;
       String* script_name = script->name()->IsString()
                                 ? String::cast(script->name())
-                                : GetReadOnlyRoots().empty_string();
+                                : GetReadOnlyRoots(this).empty_string();
       os << "\n - source position: " << source_position();
       os << " (";
       script_name->PrintUC16(os);
@@ -1010,7 +1010,7 @@ void TransitionArray::TransitionArrayPrint(std::ostream& os) {  // NOLINT
 
 void FeedbackCell::FeedbackCellPrint(std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "FeedbackCell");
-  ReadOnlyRoots roots = GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   if (map() == roots.no_closures_cell_map()) {
     os << "\n - no closures";
   } else if (map() == roots.one_closure_cell_map()) {
@@ -2396,7 +2396,7 @@ void TransitionsAccessor::PrintOneTransition(std::ostream& os, Name* key,
   key->ShortPrint(os);
 #endif
   os << ": ";
-  ReadOnlyRoots roots = key->GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(key);
   if (key == roots.nonextensible_symbol()) {
     os << "(transition to non-extensible)";
   } else if (key == roots.sealed_symbol()) {

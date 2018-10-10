@@ -3512,7 +3512,7 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {  // NOLINT
       break;
     case FEEDBACK_CELL_TYPE: {
       {
-        ReadOnlyRoots roots = GetReadOnlyRoots();
+        ReadOnlyRoots roots = GetReadOnlyRoots(this);
         os << "<FeedbackCell[";
         if (map() == roots.no_closures_cell_map()) {
           os << "no closures";
@@ -3743,7 +3743,7 @@ bool HeapObject::IsValidSlot(Map* map, int offset) {
 }
 
 String* JSReceiver::class_name() {
-  ReadOnlyRoots roots = GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   if (IsFunction()) return roots.Function_string();
   if (IsJSArgumentsObject()) return roots.Arguments_string();
   if (IsJSArray()) return roots.Array_string();
@@ -6715,7 +6715,7 @@ Object* SetHashAndUpdateProperties(HeapObject* properties, int hash) {
   DCHECK_NE(PropertyArray::kNoHashSentinel, hash);
   DCHECK(PropertyArray::HashField::is_valid(hash));
 
-  ReadOnlyRoots roots = properties->GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(properties);
   if (properties == roots.empty_fixed_array() ||
       properties == roots.empty_property_array() ||
       properties == roots.empty_property_dictionary()) {
@@ -6758,7 +6758,7 @@ int GetIdentityHashHelper(JSReceiver* object) {
   }
 
 #ifdef DEBUG
-  ReadOnlyRoots roots = object->GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(object);
   DCHECK(properties == roots.empty_fixed_array() ||
          properties == roots.empty_property_dictionary());
 #endif
@@ -6781,7 +6781,7 @@ void JSReceiver::SetIdentityHash(int hash) {
 void JSReceiver::SetProperties(HeapObject* properties) {
   DCHECK_IMPLIES(properties->IsPropertyArray() &&
                      PropertyArray::cast(properties)->length() == 0,
-                 properties == GetReadOnlyRoots().empty_property_array());
+                 properties == GetReadOnlyRoots(this).empty_property_array());
   DisallowHeapAllocation no_gc;
   int hash = GetIdentityHashHelper(this);
   Object* new_properties = properties;
@@ -6800,7 +6800,7 @@ Object* JSReceiver::GetIdentityHash() {
 
   int hash = GetIdentityHashHelper(this);
   if (hash == PropertyArray::kNoHashSentinel) {
-    return GetReadOnlyRoots().undefined_value();
+    return GetReadOnlyRoots(this).undefined_value();
   }
 
   return Smi::FromInt(hash);
@@ -8246,7 +8246,7 @@ bool TestPropertiesIntegrityLevel(JSObject* object, PropertyAttributes level) {
   }
 
   return TestDictionaryPropertiesIntegrityLevel(
-      object->property_dictionary(), object->GetReadOnlyRoots(), level);
+      object->property_dictionary(), GetReadOnlyRoots(object), level);
 }
 
 bool TestElementsIntegrityLevel(JSObject* object, PropertyAttributes level) {
@@ -8256,7 +8256,7 @@ bool TestElementsIntegrityLevel(JSObject* object, PropertyAttributes level) {
 
   if (IsDictionaryElementsKind(kind)) {
     return TestDictionaryPropertiesIntegrityLevel(
-        NumberDictionary::cast(object->elements()), object->GetReadOnlyRoots(),
+        NumberDictionary::cast(object->elements()), GetReadOnlyRoots(object),
         level);
   }
 
@@ -9170,7 +9170,7 @@ Object* JSObject::SlowReverseLookup(Object* value) {
         }
       }
     }
-    return GetReadOnlyRoots().undefined_value();
+    return GetReadOnlyRoots(this).undefined_value();
   } else if (IsJSGlobalObject()) {
     return JSGlobalObject::cast(this)->global_dictionary()->SlowReverseLookup(
         value);
@@ -10258,7 +10258,7 @@ Handle<FixedArray> FixedArray::ShrinkOrEmpty(Isolate* isolate,
                                              Handle<FixedArray> array,
                                              int new_length) {
   if (new_length == 0) {
-    return array->GetReadOnlyRoots().empty_fixed_array_handle();
+    return GetReadOnlyRoots(*array).empty_fixed_array_handle();
   } else {
     array->Shrink(isolate, new_length);
     return array;
@@ -10373,7 +10373,7 @@ Handle<ArrayList> ArrayList::EnsureSpace(Isolate* isolate,
   const bool empty = (array->length() == 0);
   auto ret = EnsureSpaceInFixedArray(isolate, array, kFirstIndex + length);
   if (empty) {
-    ret->set_map_no_write_barrier(array->GetReadOnlyRoots().array_list_map());
+    ret->set_map_no_write_barrier(GetReadOnlyRoots(*array).array_list_map());
 
     Handle<ArrayList>::cast(ret)->SetLength(0);
   }
@@ -10601,7 +10601,7 @@ Handle<DescriptorArray> DescriptorArray::Allocate(Isolate* isolate,
 
 void DescriptorArray::ClearEnumCache() {
   set(kEnumCacheIndex,
-      MaybeObject::FromObject(GetReadOnlyRoots().empty_enum_cache()));
+      MaybeObject::FromObject(GetReadOnlyRoots(this).empty_enum_cache()));
 }
 
 void DescriptorArray::Replace(int index, Descriptor* descriptor) {
@@ -12160,7 +12160,7 @@ bool String::SlowAsArrayIndex(uint32_t* index) {
 
 
 Handle<String> SeqString::Truncate(Handle<SeqString> string, int new_length) {
-  if (new_length == 0) return string->GetReadOnlyRoots().empty_string_handle();
+  if (new_length == 0) return GetReadOnlyRoots(*string).empty_string_handle();
 
   int new_size, old_size;
   int old_length = string->length();
@@ -15247,7 +15247,7 @@ void DependentCode::DeoptimizeDependentCodeGroup(
 void Code::SetMarkedForDeoptimization(const char* reason) {
   set_marked_for_deoptimization(true);
   if (FLAG_trace_deopt &&
-      (deoptimization_data() != GetReadOnlyRoots().empty_fixed_array())) {
+      (deoptimization_data() != GetReadOnlyRoots(this).empty_fixed_array())) {
     DeoptimizationData* deopt_data =
         DeoptimizationData::cast(deoptimization_data());
     CodeTracer::Scope scope(GetHeap()->isolate()->GetCodeTracer());
@@ -15814,7 +15814,7 @@ void JSObject::TransitionElementsKind(Handle<JSObject> object,
   DCHECK_NE(TERMINAL_FAST_ELEMENTS_KIND, from_kind);
 
   UpdateAllocationSite(object, to_kind);
-  if (object->elements() == object->GetReadOnlyRoots().empty_fixed_array() ||
+  if (object->elements() == GetReadOnlyRoots(*object).empty_fixed_array() ||
       IsDoubleElementsKind(from_kind) == IsDoubleElementsKind(to_kind)) {
     // No change is needed to the elements() buffer, the transition
     // only requires a map change.
@@ -15839,7 +15839,7 @@ bool JSArray::HasReadOnlyLength(Handle<JSArray> array) {
   // configurable, it's guaranteed to be the first in the descriptor array.
   if (!map->is_dictionary_map()) {
     DCHECK(map->instance_descriptors()->GetKey(0) ==
-           array->GetReadOnlyRoots().length_string());
+           GetReadOnlyRoots(*array).length_string());
     return map->instance_descriptors()->GetDetails(0).IsReadOnly();
   }
 
@@ -15913,7 +15913,7 @@ int JSObject::GetFastElementsUsage() {
 template <typename Derived, typename Shape>
 void Dictionary<Derived, Shape>::Print(std::ostream& os) {
   DisallowHeapAllocation no_gc;
-  ReadOnlyRoots roots = this->GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   Derived* dictionary = Derived::cast(this);
   int capacity = dictionary->Capacity();
   for (int i = 0; i < capacity; i++) {
@@ -15976,7 +15976,7 @@ int FixedArrayBase::GetMaxLengthForNewSpaceAllocation(ElementsKind kind) {
 }
 
 bool FixedArrayBase::IsCowArray() const {
-  return map() == GetReadOnlyRoots().fixed_cow_array_map();
+  return map() == GetReadOnlyRoots(this).fixed_cow_array_map();
 }
 
 bool JSObject::IsApiWrapper() {
@@ -15998,7 +15998,7 @@ bool JSObject::IsDroppableApiWrapper() {
 }
 
 const char* Symbol::PrivateSymbolToName() const {
-  ReadOnlyRoots roots = GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
 #define SYMBOL_CHECK_AND_PRINT(_, name) \
   if (this == roots.name()) return #name;
   PRIVATE_SYMBOL_LIST_GENERATOR(SYMBOL_CHECK_AND_PRINT, /* not used */)
@@ -16799,7 +16799,7 @@ uint32_t HashTable<Derived, Shape>::FindInsertionEntry(uint32_t hash) {
   uint32_t entry = FirstProbe(hash, capacity);
   uint32_t count = 1;
   // EnsureCapacity will guarantee the hash table is never full.
-  ReadOnlyRoots roots = GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   while (true) {
     if (!Shape::IsLive(roots, KeyAt(entry))) break;
     entry = NextProbe(entry, count++, capacity);
@@ -17531,7 +17531,7 @@ Handle<CompilationCacheTable> CompilationCacheTable::PutRegExp(
 
 void CompilationCacheTable::Age() {
   DisallowHeapAllocation no_allocation;
-  Object* the_hole_value = GetReadOnlyRoots().the_hole_value();
+  Object* the_hole_value = GetReadOnlyRoots(this).the_hole_value();
   for (int entry = 0, size = Capacity(); entry < size; entry++) {
     int entry_index = EntryToIndex(entry);
     int value_index = entry_index + 1;
@@ -17561,7 +17561,7 @@ void CompilationCacheTable::Age() {
 
 void CompilationCacheTable::Remove(Object* value) {
   DisallowHeapAllocation no_allocation;
-  Object* the_hole_value = GetReadOnlyRoots().the_hole_value();
+  Object* the_hole_value = GetReadOnlyRoots(this).the_hole_value();
   for (int entry = 0, size = Capacity(); entry < size; entry++) {
     int entry_index = EntryToIndex(entry);
     int value_index = entry_index + 1;
@@ -17602,7 +17602,7 @@ Handle<Derived> BaseNameDictionary<Derived, Shape>::EnsureCapacity(
     // the dictionary with new enumeration indices.
     for (int i = 0; i < length; i++) {
       int index = Smi::ToInt(iteration_order->get(i));
-      DCHECK(dictionary->IsKey(dictionary->GetReadOnlyRoots(),
+      DCHECK(dictionary->IsKey(GetReadOnlyRoots(*dictionary),
                                dictionary->KeyAt(index)));
 
       int enum_index = PropertyDetails::kInitialIndex + i;
@@ -17716,7 +17716,7 @@ Handle<SimpleNumberDictionary> SimpleNumberDictionary::Set(
 
 bool NumberDictionary::HasComplexElements() {
   if (!requires_slow_elements()) return false;
-  ReadOnlyRoots roots = GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   int capacity = this->Capacity();
   for (int i = 0; i < capacity; i++) {
     Object* k;
@@ -17761,7 +17761,7 @@ Handle<NumberDictionary> NumberDictionary::Set(
 }
 
 void NumberDictionary::CopyValuesTo(FixedArray* elements) {
-  ReadOnlyRoots roots = GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   int pos = 0;
   int capacity = this->Capacity();
   DisallowHeapAllocation no_gc;
@@ -17777,7 +17777,7 @@ void NumberDictionary::CopyValuesTo(FixedArray* elements) {
 
 template <typename Derived, typename Shape>
 int Dictionary<Derived, Shape>::NumberOfEnumerableProperties() {
-  ReadOnlyRoots roots = this->GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   int capacity = this->Capacity();
   int result = 0;
   for (int i = 0; i < capacity; i++) {
@@ -17947,7 +17947,7 @@ void BaseNameDictionary<Derived, Shape>::CollectKeysTo(
 template <typename Derived, typename Shape>
 Object* Dictionary<Derived, Shape>::SlowReverseLookup(Object* value) {
   Derived* dictionary = Derived::cast(this);
-  ReadOnlyRoots roots = dictionary->GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(dictionary);
   int capacity = dictionary->Capacity();
   for (int i = 0; i < capacity; i++) {
     Object* k;
@@ -17983,7 +17983,7 @@ template <typename Derived, typename Shape>
 Object* ObjectHashTableBase<Derived, Shape>::Lookup(Handle<Object> key) {
   DisallowHeapAllocation no_gc;
 
-  ReadOnlyRoots roots = this->GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   DCHECK(this->IsKey(roots, *key));
 
   // If the object does not have an identity hash, it was never used as a key.
@@ -17997,7 +17997,7 @@ Object* ObjectHashTableBase<Derived, Shape>::Lookup(Handle<Object> key) {
 template <typename Derived, typename Shape>
 Object* ObjectHashTableBase<Derived, Shape>::Lookup(Handle<Object> key,
                                                     int32_t hash) {
-  return Lookup(this->GetReadOnlyRoots(), key, hash);
+  return Lookup(GetReadOnlyRoots(this), key, hash);
 }
 
 template <typename Derived, typename Shape>
@@ -18067,7 +18067,7 @@ template <typename Derived, typename Shape>
 Handle<Derived> ObjectHashTableBase<Derived, Shape>::Remove(
     Isolate* isolate, Handle<Derived> table, Handle<Object> key,
     bool* was_present) {
-  DCHECK(table->IsKey(table->GetReadOnlyRoots(), *key));
+  DCHECK(table->IsKey(GetReadOnlyRoots(*table), *key));
 
   Object* hash = key->GetHash();
   if (hash->IsUndefined()) {
@@ -18082,7 +18082,7 @@ template <typename Derived, typename Shape>
 Handle<Derived> ObjectHashTableBase<Derived, Shape>::Remove(
     Isolate* isolate, Handle<Derived> table, Handle<Object> key,
     bool* was_present, int32_t hash) {
-  ReadOnlyRoots roots = table->GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(*table);
   DCHECK(table->IsKey(roots, *key));
 
   int entry = table->FindEntry(roots, key, hash);
@@ -18150,7 +18150,7 @@ void JSWeakCollection::Set(Handle<JSWeakCollection> weak_collection,
   Handle<EphemeronHashTable> table(
       EphemeronHashTable::cast(weak_collection->table()),
       weak_collection->GetIsolate());
-  DCHECK(table->IsKey(weak_collection->GetReadOnlyRoots(), *key));
+  DCHECK(table->IsKey(GetReadOnlyRoots(*weak_collection), *key));
   Handle<EphemeronHashTable> new_table = EphemeronHashTable::Put(
       weak_collection->GetIsolate(), table, key, value, hash);
   weak_collection->set_table(*new_table);
@@ -18167,7 +18167,7 @@ bool JSWeakCollection::Delete(Handle<JSWeakCollection> weak_collection,
   Handle<EphemeronHashTable> table(
       EphemeronHashTable::cast(weak_collection->table()),
       weak_collection->GetIsolate());
-  DCHECK(table->IsKey(weak_collection->GetReadOnlyRoots(), *key));
+  DCHECK(table->IsKey(GetReadOnlyRoots(*weak_collection), *key));
   bool was_present = false;
   Handle<EphemeronHashTable> new_table = EphemeronHashTable::Remove(
       weak_collection->GetIsolate(), table, key, &was_present, hash);
@@ -18284,7 +18284,7 @@ Object* JSDate::DoGetField(FieldIndex index) {
   }
 
   double time = value()->Number();
-  if (std::isnan(time)) return GetReadOnlyRoots().nan_value();
+  if (std::isnan(time)) return GetReadOnlyRoots(this).nan_value();
 
   int64_t local_time_ms = date_cache->ToLocal(static_cast<int64_t>(time));
   int days = DateCache::DaysFromTime(local_time_ms);
@@ -18303,7 +18303,7 @@ Object* JSDate::GetUTCField(FieldIndex index,
                             DateCache* date_cache) {
   DCHECK_GE(index, kFirstUTCField);
 
-  if (std::isnan(value)) return GetReadOnlyRoots().nan_value();
+  if (std::isnan(value)) return GetReadOnlyRoots(this).nan_value();
 
   int64_t time_ms = static_cast<int64_t>(value);
 
@@ -18352,7 +18352,7 @@ Handle<Object> JSDate::SetValue(Handle<JSDate> date, double v) {
 void JSDate::SetValue(Object* value, bool is_value_nan) {
   set_value(value);
   if (is_value_nan) {
-    HeapNumber* nan = GetReadOnlyRoots().nan_value();
+    HeapNumber* nan = GetReadOnlyRoots(this).nan_value();
     set_cache_stamp(nan, SKIP_WRITE_BARRIER);
     set_year(nan, SKIP_WRITE_BARRIER);
     set_month(nan, SKIP_WRITE_BARRIER);
