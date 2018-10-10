@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da41cd6f_04c54147",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2842,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-10T04:57:17Z",
+      "side": 1,
+      "message": "nit: %_AsyncFunctionReject(.promise, .catch, can_suspend)",
+      "revId": "1da05c67703f82c325f09f612202a1e09b590c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16cd88cb_b0be79b2",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-10T04:57:17Z",
+      "side": 1,
+      "message": "nit: %_AsyncFunctionReject(.promise, .catch, can_suspend)",
+      "range": {
+        "startLine": 2860,
+        "startChar": 22,
+        "endLine": 2860,
+        "endChar": 68
+      },
+      "revId": "1da05c67703f82c325f09f612202a1e09b590c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
