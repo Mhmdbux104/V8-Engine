@@ -90,7 +90,7 @@ void BuiltinSerializer::SerializeObject(HeapObject* o, HowToCode how_to_code,
 
   FlushSkip(skip);
 
-  int cache_index = startup_serializer_->PartialSnapshotCacheIndex(o);
+  int cache_index = startup_serializer_->ObjectCacheIndex(o);
   sink_.Put(kPartialSnapshotCache + how_to_code + where_to_point,
             "PartialSnapshotCache");
   sink_.PutInt(cache_index, "partial_snapshot_cache_index");

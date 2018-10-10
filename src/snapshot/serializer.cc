@@ -251,6 +251,12 @@ bool Serializer<AllocatorT>::ObjectIsBytecodeHandler(HeapObject* obj) const {
 }
 
 template <class AllocatorT>
+bool Serializer<AllocatorT>::ShouldBeInReadOnlyObjectCache(
+    HeapObject* obj) const {
+  return isolate()->heap()->read_only_space()->Contains(obj);
+}
+
+template <class AllocatorT>
 void Serializer<AllocatorT>::PutRoot(
     RootIndex root, HeapObject* object,
     SerializerDeserializer::HowToCode how_to_code,

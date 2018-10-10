@@ -66,7 +66,7 @@ void PartialSerializer::SerializeObject(HeapObject* obj, HowToCode how_to_code,
   if (ShouldBeInThePartialSnapshotCache(obj)) {
     FlushSkip(skip);
 
-    int cache_index = startup_serializer_->PartialSnapshotCacheIndex(obj);
+    int cache_index = startup_serializer_->ObjectCacheIndex(obj);
     sink_.Put(kPartialSnapshotCache + how_to_code + where_to_point,
               "PartialSnapshotCache");
     sink_.PutInt(cache_index, "partial_snapshot_cache_index");
