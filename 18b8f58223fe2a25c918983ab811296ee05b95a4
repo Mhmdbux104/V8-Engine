@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b89f619a_eefc37f8",
+        "filename": "src/builtins/builtins-error.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-10T17:59:28Z",
+      "side": 1,
+      "message": "Maybe add DCHECKs to that the index is in range?",
+      "revId": "18b8f58223fe2a25c918983ab811296ee05b95a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b507073_7b1f8b48",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-10T17:59:28Z",
+      "side": 1,
+      "message": "Maybe add some DCHECKS to ensure the value is in range?",
+      "revId": "18b8f58223fe2a25c918983ab811296ee05b95a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a860f3a4_57b3f732",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-10T17:59:28Z",
+      "side": 1,
+      "message": "Same thought about DCHECKs here, and in a few other places in runtime.\n\nI don\u0027t feel strongly, just seemed like it might be nice while doing the enum -\u003e enum class type safety improvement. Maybe message-template.h could expose a little helper function for this?",
+      "revId": "18b8f58223fe2a25c918983ab811296ee05b95a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
