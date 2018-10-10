@@ -55,6 +55,47 @@
     },
     {
       "key": {
+        "uuid": "2c01d928_123f1002",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4885,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-10-10T09:10:34Z",
+      "side": 1,
+      "message": "The migration target in the old_map is set when we update the old_map for the first time (via TryUpdateSlow) and after then it\u0027s never changed. However, if we TryUpdateSlow for the same old_map later, it may return nullptr that is not equal to the migration target we cached before.\n\nThe old_map is still fast, not dictionary_map:\n\n0x16a3c9ba9301: [Map]\n - type: JS_OBJECT_TYPE\n - instance size: 1824\n - inobject properties: 225\n - elements kind: HOLEY_ELEMENTS\n - unused property fields: 0\n - enum length: invalid\n - deprecated_map\n - back pointer: 0x16a3c9ba92b1 \u003cMap(HOLEY_ELEMENTS)\u003e\n - prototype_validity cell: 0x173cc20d87a1 \u003cCell value\u003d 0\u003e\n - instance descriptors (own) #283: 0x192aa0384339 \u003cDescriptorArray[890]\u003e\n - layout descriptor: 0x173cc20daf11 \u003cByteArray[24]\u003e\n - prototype: 0x021567e79719 \u003cObject map \u003d 0x16a3c9b9dfa1\u003e\n - constructor: 0x173cc20ca599 \u003cJSFunction GameBoyCore (sfi \u003d 0x173cc20aef81)\u003e\n - dependent code: 0x040cef2024e1 \u003cOther heap object (WEAK_FIXED_ARRAY_TYPE)\u003e\n - construction counter: 6",
+      "parentUuid": "975f13ea_69eaeab1",
+      "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "244195ad_46df0179",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4981,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-10-10T09:10:34Z",
+      "side": 1,
+      "message": "According to my debugging, in the octane2-gbemu case, TryUpdateSlow for the old_map could return nullptr as this FieldTypeIsCleared check is true.",
+      "range": {
+        "startLine": 4981,
+        "startChar": 14,
+        "endLine": 4981,
+        "endChar": 72
+      },
+      "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ee1be40_d034be05",
         "filename": "src/transitions.cc",
         "patchSetId": 2
