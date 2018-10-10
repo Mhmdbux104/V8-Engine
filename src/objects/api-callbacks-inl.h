@@ -116,7 +116,7 @@ ACCESSORS(CallHandlerInfo, js_callback, Object, kJsCallbackOffset)
 ACCESSORS(CallHandlerInfo, data, Object, kDataOffset)
 
 bool CallHandlerInfo::IsSideEffectFreeCallHandlerInfo() const {
-  ReadOnlyRoots roots = GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   DCHECK(map() == roots.side_effect_call_handler_info_map() ||
          map() == roots.side_effect_free_call_handler_info_map() ||
          map() == roots.next_call_side_effect_free_call_handler_info_map());
@@ -124,7 +124,7 @@ bool CallHandlerInfo::IsSideEffectFreeCallHandlerInfo() const {
 }
 
 bool CallHandlerInfo::IsSideEffectCallHandlerInfo() const {
-  ReadOnlyRoots roots = GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   DCHECK(map() == roots.side_effect_call_handler_info_map() ||
          map() == roots.side_effect_free_call_handler_info_map() ||
          map() == roots.next_call_side_effect_free_call_handler_info_map());
@@ -132,12 +132,12 @@ bool CallHandlerInfo::IsSideEffectCallHandlerInfo() const {
 }
 
 void CallHandlerInfo::SetNextCallHasNoSideEffect() {
-  set_map(
-      GetReadOnlyRoots().next_call_side_effect_free_call_handler_info_map());
+  set_map(GetReadOnlyRoots(this)
+              .next_call_side_effect_free_call_handler_info_map());
 }
 
 bool CallHandlerInfo::NextCallHasNoSideEffect() {
-  ReadOnlyRoots roots = GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   if (map() == roots.next_call_side_effect_free_call_handler_info_map()) {
     set_map(roots.side_effect_call_handler_info_map());
     return true;

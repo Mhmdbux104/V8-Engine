@@ -109,13 +109,13 @@ bool SharedFunctionInfo::HasSharedName() const {
 }
 
 String* SharedFunctionInfo::Name() const {
-  if (!HasSharedName()) return GetReadOnlyRoots().empty_string();
+  if (!HasSharedName()) return GetReadOnlyRoots(this).empty_string();
   Object* value = name_or_scope_info();
   if (value->IsScopeInfo()) {
     if (ScopeInfo::cast(value)->HasFunctionName()) {
       return String::cast(ScopeInfo::cast(value)->FunctionName());
     }
-    return GetReadOnlyRoots().empty_string();
+    return GetReadOnlyRoots(this).empty_string();
   }
   return String::cast(value);
 }
@@ -542,7 +542,7 @@ void SharedFunctionInfo::ClearPreParsedScopeData() {
   STATIC_ASSERT(UncompiledDataWithoutPreParsedScope::kSize ==
                 UncompiledData::kSize);
   data->synchronized_set_map(
-      GetReadOnlyRoots().uncompiled_data_without_pre_parsed_scope_map());
+      GetReadOnlyRoots(this).uncompiled_data_without_pre_parsed_scope_map());
 
   // Fill the remaining space with filler.
   heap->CreateFillerObjectAt(
@@ -622,7 +622,7 @@ String* SharedFunctionInfo::inferred_name() {
   } else if (HasUncompiledData()) {
     return uncompiled_data()->inferred_name();
   }
-  return GetReadOnlyRoots().empty_string();
+  return GetReadOnlyRoots(this).empty_string();
 }
 
 bool SharedFunctionInfo::IsUserJavaScript() {

@@ -9089,7 +9089,7 @@ bool debug::Script::WasCompiled() const {
 bool debug::Script::IsEmbedded() const {
   i::Handle<i::Script> script = Utils::OpenHandle(this);
   return script->context_data() ==
-         script->GetReadOnlyRoots().uninitialized_symbol();
+         GetReadOnlyRoots(*script).uninitialized_symbol();
 }
 
 int debug::Script::Id() const { return Utils::OpenHandle(this)->id(); }

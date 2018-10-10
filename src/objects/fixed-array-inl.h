@@ -47,7 +47,7 @@ Object** FixedArray::GetFirstElementAddress() {
 }
 
 bool FixedArray::ContainsOnlySmisOrHoles() {
-  Object* the_hole = GetReadOnlyRoots().the_hole_value();
+  Object* the_hole = GetReadOnlyRoots(this).the_hole_value();
   Object** current = GetFirstElementAddress();
   for (int i = 0; i < length(); ++i) {
     Object* candidate = *current++;
@@ -84,7 +84,7 @@ bool FixedArray::is_the_hole(Isolate* isolate, int index) {
 }
 
 void FixedArray::set(int index, Smi* value) {
-  DCHECK_NE(map(), GetReadOnlyRoots().fixed_cow_array_map());
+  DCHECK_NE(map(), GetReadOnlyRoots(this).fixed_cow_array_map());
   DCHECK_LT(index, this->length());
   DCHECK(reinterpret_cast<Object*>(value)->IsSmi());
   int offset = kHeaderSize + index * kPointerSize;
@@ -92,7 +92,7 @@ void FixedArray::set(int index, Smi* value) {
 }
 
 void FixedArray::set(int index, Object* value) {
-  DCHECK_NE(GetReadOnlyRoots().fixed_cow_array_map(), map());
+  DCHECK_NE(GetReadOnlyRoots(this).fixed_cow_array_map(), map());
   DCHECK(IsFixedArray());
   DCHECK_GE(index, 0);
   DCHECK_LT(index, this->length());
@@ -102,7 +102,7 @@ void FixedArray::set(int index, Object* value) {
 }
 
 void FixedArray::set(int index, Object* value, WriteBarrierMode mode) {
-  DCHECK_NE(map(), GetReadOnlyRoots().fixed_cow_array_map());
+  DCHECK_NE(map(), GetReadOnlyRoots(this).fixed_cow_array_map());
   DCHECK_GE(index, 0);
   DCHECK_LT(index, this->length());
   int offset = kHeaderSize + index * kPointerSize;
@@ -112,7 +112,7 @@ void FixedArray::set(int index, Object* value, WriteBarrierMode mode) {
 
 void FixedArray::NoWriteBarrierSet(FixedArray* array, int index,
                                    Object* value) {
-  DCHECK_NE(array->map(), array->GetReadOnlyRoots().fixed_cow_array_map());
+  DCHECK_NE(array->map(), GetReadOnlyRoots(array).fixed_cow_array_map());
   DCHECK_GE(index, 0);
   DCHECK_LT(index, array->length());
   DCHECK(!Heap::InNewSpace(value));
@@ -120,7 +120,7 @@ void FixedArray::NoWriteBarrierSet(FixedArray* array, int index,
 }
 
 void FixedArray::set_undefined(int index) {
-  set_undefined(GetReadOnlyRoots(), index);
+  set_undefined(GetReadOnlyRoots(this), index);
 }
 
 void FixedArray::set_undefined(Isolate* isolate, int index) {
@@ -131,7 +131,9 @@ void FixedArray::set_undefined(ReadOnlyRoots ro_roots, int index) {
   FixedArray::NoWriteBarrierSet(this, index, ro_roots.undefined_value());
 }
 
-void FixedArray::set_null(int index) { set_null(GetReadOnlyRoots(), index); }
+void FixedArray::set_null(int index) {
+  set_null(GetReadOnlyRoots(this), index);
+}
 
 void FixedArray::set_null(Isolate* isolate, int index) {
   set_null(ReadOnlyRoots(isolate), index);
@@ -142,7 +144,7 @@ void FixedArray::set_null(ReadOnlyRoots ro_roots, int index) {
 }
 
 void FixedArray::set_the_hole(int index) {
-  set_the_hole(GetReadOnlyRoots(), index);
+  set_the_hole(GetReadOnlyRoots(this), index);
 }
 
 void FixedArray::set_the_hole(Isolate* isolate, int index) {
@@ -168,16 +170,16 @@ Object** FixedArray::RawFieldOfElementAt(int index) {
 }
 
 double FixedDoubleArray::get_scalar(int index) {
-  DCHECK(map() != GetReadOnlyRoots().fixed_cow_array_map() &&
-         map() != GetReadOnlyRoots().fixed_array_map());
+  DCHECK(map() != GetReadOnlyRoots(this).fixed_cow_array_map() &&
+         map() != GetReadOnlyRoots(this).fixed_array_map());
   DCHECK(index >= 0 && index < this->length());
   DCHECK(!is_the_hole(index));
   return READ_DOUBLE_FIELD(this, kHeaderSize + index * kDoubleSize);
 }
 
 uint64_t FixedDoubleArray::get_representation(int index) {
-  DCHECK(map() != GetReadOnlyRoots().fixed_cow_array_map() &&
-         map() != GetReadOnlyRoots().fixed_array_map());
+  DCHECK(map() != GetReadOnlyRoots(this).fixed_cow_array_map() &&
+         map() != GetReadOnlyRoots(this).fixed_array_map());
   DCHECK(index >= 0 && index < this->length());
   int offset = kHeaderSize + index * kDoubleSize;
   return READ_UINT64_FIELD(this, offset);
@@ -193,8 +195,8 @@ Handle<Object> FixedDoubleArray::get(FixedDoubleArray* array, int index,
 }
 
 void FixedDoubleArray::set(int index, double value) {
-  DCHECK(map() != GetReadOnlyRoots().fixed_cow_array_map() &&
-         map() != GetReadOnlyRoots().fixed_array_map());
+  DCHECK(map() != GetReadOnlyRoots(this).fixed_cow_array_map() &&
+         map() != GetReadOnlyRoots(this).fixed_array_map());
   int offset = kHeaderSize + index * kDoubleSize;
   if (std::isnan(value)) {
     WRITE_DOUBLE_FIELD(this, offset, std::numeric_limits<double>::quiet_NaN());
@@ -209,8 +211,8 @@ void FixedDoubleArray::set_the_hole(Isolate* isolate, int index) {
 }
 
 void FixedDoubleArray::set_the_hole(int index) {
-  DCHECK(map() != GetReadOnlyRoots().fixed_cow_array_map() &&
-         map() != GetReadOnlyRoots().fixed_array_map());
+  DCHECK(map() != GetReadOnlyRoots(this).fixed_cow_array_map() &&
+         map() != GetReadOnlyRoots(this).fixed_array_map());
   int offset = kHeaderSize + index * kDoubleSize;
   WRITE_UINT64_FIELD(this, offset, kHoleNanInt64);
 }

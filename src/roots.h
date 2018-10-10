@@ -458,8 +458,8 @@ class ReadOnlyRoots {
   V8_INLINE explicit ReadOnlyRoots(Isolate* isolate);
 
 #define ROOT_ACCESSOR(type, name, CamelName) \
-  V8_INLINE class type* name();              \
-  V8_INLINE Handle<type> name##_handle();
+  V8_INLINE class type* name() const;        \
+  V8_INLINE Handle<type> name##_handle() const;
 
   READ_ONLY_ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
@@ -471,6 +471,13 @@ class ReadOnlyRoots {
  private:
   const RootsTable& roots_table_;
 };
+
+// TODO(v8:7464): Once RO_SPACE is shared between isolates, this method can be
+// removed as ReadOnlyRoots will be accessible from a global variable. For now
+// this method exists to help remove GetIsolate/GetHeap from HeapObject, in a
+// way that doesn't require passing Isolate/Heap down huge call chains or to
+// places where it might not be safe to access it.
+ReadOnlyRoots GetReadOnlyRoots(const HeapObject* object);
 
 }  // namespace internal
 }  // namespace v8

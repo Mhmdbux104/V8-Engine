@@ -180,13 +180,13 @@ void Map::SetEnumLength(int length) {
 FixedArrayBase* Map::GetInitialElements() const {
   FixedArrayBase* result = nullptr;
   if (has_fast_elements() || has_fast_string_wrapper_elements()) {
-    result = GetReadOnlyRoots().empty_fixed_array();
+    result = GetReadOnlyRoots(this).empty_fixed_array();
   } else if (has_fast_sloppy_arguments_elements()) {
-    result = GetReadOnlyRoots().empty_sloppy_arguments_elements();
+    result = GetReadOnlyRoots(this).empty_sloppy_arguments_elements();
   } else if (has_fixed_typed_array_elements()) {
-    result = GetReadOnlyRoots().EmptyFixedTypedArrayForMap(this);
+    result = GetReadOnlyRoots(this).EmptyFixedTypedArrayForMap(this);
   } else if (has_dictionary_elements()) {
-    result = GetReadOnlyRoots().empty_slow_element_dictionary();
+    result = GetReadOnlyRoots(this).empty_slow_element_dictionary();
   } else {
     UNREACHABLE();
   }
@@ -524,12 +524,12 @@ INSTANCE_TYPE_CHECKERS(DEF_TESTER)
 #undef DEF_TESTER
 
 bool Map::IsBooleanMap() const {
-  return this == GetReadOnlyRoots().boolean_map();
+  return this == GetReadOnlyRoots(this).boolean_map();
 }
 
 bool Map::IsNullOrUndefinedMap() const {
-  return this == GetReadOnlyRoots().null_map() ||
-         this == GetReadOnlyRoots().undefined_map();
+  return this == GetReadOnlyRoots(this).null_map() ||
+         this == GetReadOnlyRoots(this).undefined_map();
 }
 
 bool Map::IsPrimitiveMap() const {
@@ -641,7 +641,7 @@ Object* Map::GetBackPointer() const {
   if (object->IsMap()) {
     return object;
   }
-  return GetReadOnlyRoots().undefined_value();
+  return GetReadOnlyRoots(this).undefined_value();
 }
 
 Map* Map::ElementsTransitionMap() {
@@ -650,7 +650,7 @@ Map* Map::ElementsTransitionMap() {
   // SearchSpecial doesn't need it, this is really ugly. Perhaps factor out a
   // base class for methods not requiring an Isolate?
   return TransitionsAccessor(nullptr, this, &no_gc)
-      .SearchSpecial(GetReadOnlyRoots().elements_transition_symbol());
+      .SearchSpecial(GetReadOnlyRoots(this).elements_transition_symbol());
 }
 
 Object* Map::prototype_info() const {

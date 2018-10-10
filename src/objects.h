@@ -23,7 +23,6 @@
 #include "src/messages.h"
 #include "src/objects-definitions.h"
 #include "src/property-details.h"
-#include "src/roots.h"
 #include "src/utils.h"
 
 #if V8_TARGET_ARCH_ARM
@@ -659,6 +658,7 @@ class ObjectVisitor;
 class PreParsedScopeData;
 class PropertyCell;
 class PropertyDescriptor;
+class ReadOnlyRoots;
 class RootVisitor;
 class SafepointEntry;
 class SharedFunctionInfo;
@@ -1067,15 +1067,15 @@ class Object {
 
 // Oddball checks are faster when they are raw pointer comparisons, so the
 // isolate/read-only roots overloads should be preferred where possible.
-#define IS_TYPE_FUNCTION_DECL(Type, Value)            \
-  V8_INLINE bool Is##Type(Isolate* isolate) const;    \
-  V8_INLINE bool Is##Type(ReadOnlyRoots roots) const; \
+#define IS_TYPE_FUNCTION_DECL(Type, Value)                   \
+  V8_INLINE bool Is##Type(Isolate* isolate) const;           \
+  V8_INLINE bool Is##Type(const ReadOnlyRoots& roots) const; \
   V8_INLINE bool Is##Type() const;
   ODDBALL_LIST(IS_TYPE_FUNCTION_DECL)
 #undef IS_TYPE_FUNCTION_DECL
 
   V8_INLINE bool IsNullOrUndefined(Isolate* isolate) const;
-  V8_INLINE bool IsNullOrUndefined(ReadOnlyRoots roots) const;
+  V8_INLINE bool IsNullOrUndefined(const ReadOnlyRoots& roots) const;
   V8_INLINE bool IsNullOrUndefined() const;
 
   enum class Conversion { kToNumber, kToNumeric };
@@ -1622,13 +1622,6 @@ class HeapObject: public Object {
   inline MapWord map_word() const;
   inline void set_map_word(MapWord map_word);
 
-  // TODO(v8:7464): Once RO_SPACE is shared between isolates, this method can be
-  // removed as ReadOnlyRoots will be accessible from a global variable. For now
-  // this method exists to help remove GetIsolate/GetHeap from HeapObject, in a
-  // way that doesn't require passing Isolate/Heap down huge call chains or to
-  // places where it might not be safe to access it.
-  inline ReadOnlyRoots GetReadOnlyRoots() const;
-
 #define IS_TYPE_FUNCTION_DECL(Type) V8_INLINE bool Is##Type() const;
   HEAP_OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DECL)
 #undef IS_TYPE_FUNCTION_DECL
@@ -1637,15 +1630,15 @@ class HeapObject: public Object {
 
 // Oddball checks are faster when they are raw pointer comparisons, so the
 // isolate/read-only roots overloads should be preferred where possible.
-#define IS_TYPE_FUNCTION_DECL(Type, Value)            \
-  V8_INLINE bool Is##Type(Isolate* isolate) const;    \
-  V8_INLINE bool Is##Type(ReadOnlyRoots roots) const; \
+#define IS_TYPE_FUNCTION_DECL(Type, Value)                   \
+  V8_INLINE bool Is##Type(Isolate* isolate) const;           \
+  V8_INLINE bool Is##Type(const ReadOnlyRoots& roots) const; \
   V8_INLINE bool Is##Type() const;
   ODDBALL_LIST(IS_TYPE_FUNCTION_DECL)
 #undef IS_TYPE_FUNCTION_DECL
 
   V8_INLINE bool IsNullOrUndefined(Isolate* isolate) const;
-  V8_INLINE bool IsNullOrUndefined(ReadOnlyRoots roots) const;
+  V8_INLINE bool IsNullOrUndefined(const ReadOnlyRoots& roots) const;
   V8_INLINE bool IsNullOrUndefined() const;
 
 #define DECL_STRUCT_PREDICATE(NAME, Name, name) V8_INLINE bool Is##Name() const;

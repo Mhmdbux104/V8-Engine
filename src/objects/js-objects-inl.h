@@ -135,7 +135,7 @@ void JSObject::EnsureCanContainElements(Handle<JSObject> object,
     DCHECK(mode != ALLOW_COPIED_DOUBLE_ELEMENTS);
     bool is_holey = IsHoleyElementsKind(current_kind);
     if (current_kind == HOLEY_ELEMENTS) return;
-    Object* the_hole = object->GetReadOnlyRoots().the_hole_value();
+    Object* the_hole = GetReadOnlyRoots(*object).the_hole_value();
     for (uint32_t i = 0; i < count; ++i) {
       Object* current = *objects++;
       if (current == the_hole) {
@@ -168,7 +168,7 @@ void JSObject::EnsureCanContainElements(Handle<JSObject> object,
                                         Handle<FixedArrayBase> elements,
                                         uint32_t length,
                                         EnsureElementsMode mode) {
-  ReadOnlyRoots roots = object->GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(*object);
   if (elements->map() != roots.fixed_double_array_map()) {
     DCHECK(elements->map() == roots.fixed_array_map() ||
            elements->map() == roots.fixed_cow_array_map());
@@ -201,11 +201,11 @@ void JSObject::SetMapAndElements(Handle<JSObject> object, Handle<Map> new_map,
                                  Handle<FixedArrayBase> value) {
   JSObject::MigrateToMap(object, new_map);
   DCHECK((object->map()->has_fast_smi_or_object_elements() ||
-          (*value == object->GetReadOnlyRoots().empty_fixed_array()) ||
+          (*value == GetReadOnlyRoots(*object).empty_fixed_array()) ||
           object->map()->has_fast_string_wrapper_elements()) ==
-         (value->map() == object->GetReadOnlyRoots().fixed_array_map() ||
-          value->map() == object->GetReadOnlyRoots().fixed_cow_array_map()));
-  DCHECK((*value == object->GetReadOnlyRoots().empty_fixed_array()) ||
+         (value->map() == GetReadOnlyRoots(*object).fixed_array_map() ||
+          value->map() == GetReadOnlyRoots(*object).fixed_cow_array_map()));
+  DCHECK((*value == GetReadOnlyRoots(*object).empty_fixed_array()) ||
          (object->map()->has_fast_double_elements() ==
           value->IsFixedDoubleArray()));
   object->set_elements(*value);
@@ -652,11 +652,11 @@ ElementsKind JSObject::GetElementsKind() const {
   if (ElementsAreSafeToExamine()) {
     Map* map = fixed_array->map();
     if (IsSmiOrObjectElementsKind(kind)) {
-      DCHECK(map == GetReadOnlyRoots().fixed_array_map() ||
-             map == GetReadOnlyRoots().fixed_cow_array_map());
+      DCHECK(map == GetReadOnlyRoots(this).fixed_array_map() ||
+             map == GetReadOnlyRoots(this).fixed_cow_array_map());
     } else if (IsDoubleElementsKind(kind)) {
       DCHECK(fixed_array->IsFixedDoubleArray() ||
-             fixed_array == GetReadOnlyRoots().empty_fixed_array());
+             fixed_array == GetReadOnlyRoots(this).empty_fixed_array());
     } else if (kind == DICTIONARY_ELEMENTS) {
       DCHECK(fixed_array->IsFixedArray());
       DCHECK(fixed_array->IsDictionary());
@@ -764,7 +764,7 @@ NumberDictionary* JSObject::element_dictionary() {
 }
 
 void JSReceiver::initialize_properties() {
-  ReadOnlyRoots roots = GetReadOnlyRoots();
+  ReadOnlyRoots roots = GetReadOnlyRoots(this);
   DCHECK(!Heap::InNewSpace(roots.empty_fixed_array()));
   DCHECK(!Heap::InNewSpace(roots.empty_property_dictionary()));
   if (map()->is_dictionary_map()) {
@@ -788,7 +788,7 @@ NameDictionary* JSReceiver::property_dictionary() const {
 
   Object* prop = raw_properties_or_hash();
   if (prop->IsSmi()) {
-    return GetReadOnlyRoots().empty_property_dictionary();
+    return GetReadOnlyRoots(this).empty_property_dictionary();
   }
 
   return NameDictionary::cast(prop);
@@ -800,8 +800,8 @@ PropertyArray* JSReceiver::property_array() const {
   DCHECK(HasFastProperties());
 
   Object* prop = raw_properties_or_hash();
-  if (prop->IsSmi() || prop == GetReadOnlyRoots().empty_fixed_array()) {
-    return GetReadOnlyRoots().empty_property_array();
+  if (prop->IsSmi() || prop == GetReadOnlyRoots(this).empty_fixed_array()) {
+    return GetReadOnlyRoots(this).empty_property_array();
   }
 
   return PropertyArray::cast(prop);
