@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b640c3a_06f2ed1e",
+        "filename": "src/arm64/macro-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-10T09:24:15Z",
+      "side": 1,
+      "message": "Can\u0027t we just use {kWasmCompileLazyFuncIndexRegister.W()} instead?",
+      "revId": "22b71f771bb223a546fcaa1111c313b6b9ce755a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
