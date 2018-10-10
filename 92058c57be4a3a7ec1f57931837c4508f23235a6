@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50df9453_023b5b95",
+        "filename": "src/isolate-data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-10T12:21:39Z",
+      "side": 1,
+      "message": "Q: can some of these includes now be removed from heap.h?",
+      "revId": "92058c57be4a3a7ec1f57931837c4508f23235a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "140205bd_b76fd3ad",
+        "filename": "src/isolate-data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-10T12:21:39Z",
+      "side": 1,
+      "message": "Might be helpful to mention explicitly here that everything within IsolateData has a guaranteed constant offset from the beginning of the Isolate object between mksnapshot- and runtime.",
+      "revId": "92058c57be4a3a7ec1f57931837c4508f23235a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dba3495_b50abb50",
+        "filename": "src/isolate-data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-10T12:21:39Z",
+      "side": 1,
+      "message": "Neat :) As discussed offline I don\u0027t think this condition is sufficient though, we still need to assert that offsets of roots/extrefs/builtins relative to \u0026Isolate remain unchanged between mksnapshot- and runtime. We currently have these assertions in Isolate::Init, perhaps we could make them more systematic and move them into this class?",
+      "revId": "92058c57be4a3a7ec1f57931837c4508f23235a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d70dbc2_c020cf2f",
+        "filename": "src/isolate-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-10T12:21:39Z",
+      "side": 1,
+      "message": "Not sure we should do that - it\u0027s quite helpful that the Isolate pointer itself is within the root-addressible region. Would that still be the case?",
+      "revId": "92058c57be4a3a7ec1f57931837c4508f23235a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29ddbdc_b6ec51e6",
+        "filename": "src/turbo-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-10T12:21:39Z",
+      "side": 1,
+      "message": "Do we still need the heap-inl.h include with this change?",
+      "revId": "92058c57be4a3a7ec1f57931837c4508f23235a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
