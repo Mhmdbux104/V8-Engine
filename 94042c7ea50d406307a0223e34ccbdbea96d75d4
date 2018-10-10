@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "fc56d523_fb66c82e",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4885,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-10T10:05:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2c01d928_123f1002",
+      "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "244195ad_46df0179",
         "filename": "src/objects.cc",
         "patchSetId": 2
@@ -84,6 +102,30 @@
       "writtenOn": "2018-10-10T09:10:34Z",
       "side": 1,
       "message": "According to my debugging, in the octane2-gbemu case, TryUpdateSlow for the old_map could return nullptr as this FieldTypeIsCleared check is true.",
+      "range": {
+        "startLine": 4981,
+        "startChar": 14,
+        "endLine": 4981,
+        "endChar": 72
+      },
+      "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94398ee_a778957a",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4981,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-10T10:05:25Z",
+      "side": 1,
+      "message": "Interesting! Probably you have found the case where we are not allowed to use the cached migration target. Let me think.",
+      "parentUuid": "244195ad_46df0179",
       "range": {
         "startLine": 4981,
         "startChar": 14,
