@@ -13,14 +13,8 @@
 // We use -- as an additional separator for test preamble files and test files.
 // The preamble files (before --) will be loaded in each realm before each
 // test.
-var separator = arguments.indexOf("--")
-var preamble = arguments.slice(0, separator)
-var tests = arguments.slice(separator + 1)
+var tests = arguments
 
-var preambleString = ""
-for (let jstest of preamble) {
-  preambleString += "load(\"" + jstest + "\");"
-}
 
 for (let jstest of tests) {
   print("Loading " + jstest);
