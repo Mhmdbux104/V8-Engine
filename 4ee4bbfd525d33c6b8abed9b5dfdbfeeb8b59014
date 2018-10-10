@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "285f9962_b344f800",
+        "filename": "include/v8.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 4407,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-10T08:43:44Z",
+      "side": 1,
+      "message": "Yes, I think \"Set\" is better than \"On\" since this is not an event handler (like OnBytesReceived), but a method which is called exactly once after creating this object.",
+      "parentUuid": "4e7d4029_ffb9c1ee",
+      "range": {
+        "startLine": 4407,
+        "startChar": 7,
+        "endLine": 4407,
+        "endChar": 28
+      },
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32580343_8ce339cb",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 17
@@ -381,6 +405,24 @@
       "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06382750_0358afcd",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-10T08:43:44Z",
+      "side": 1,
+      "message": "Beautiful :)\nThanks!",
+      "parentUuid": "480188e6_c0bcd644",
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
