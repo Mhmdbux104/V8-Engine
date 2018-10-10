@@ -19,6 +19,10 @@ CAST_ACCESSOR(MicrotaskQueue)
 ACCESSORS(MicrotaskQueue, queue, FixedArray, kQueueOffset)
 SMI_ACCESSORS(MicrotaskQueue, pending_microtask_count,
               kPendingMicrotaskCountOffset)
+SMI_ACCESSORS(MicrotaskQueue, incoming_microtask_count,
+              kIncomingMicrotaskCountOffset)
+SMI_ACCESSORS(MicrotaskQueue, bucket_begin, kBucketBeginOffset)
+SMI_ACCESSORS(MicrotaskQueue, bucket_current, kBucketCurrentOffset);
 
 }  // namespace internal
 }  // namespace v8
