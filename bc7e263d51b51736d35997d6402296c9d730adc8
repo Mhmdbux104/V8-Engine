@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "759a69a1_d6285934",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-10T15:02:45Z",
+      "side": 1,
+      "message": "This is not needed anymore?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 61
+      },
+      "revId": "bc7e263d51b51736d35997d6402296c9d730adc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be231c0b_7c4e12db",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-10T15:02:45Z",
+      "side": 1,
+      "message": "Should be state?",
+      "range": {
+        "startLine": 102,
+        "startChar": 14,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "bc7e263d51b51736d35997d6402296c9d730adc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
