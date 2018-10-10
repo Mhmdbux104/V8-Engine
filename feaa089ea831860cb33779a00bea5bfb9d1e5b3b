@@ -16,6 +16,24 @@
       "revId": "feaa089ea831860cb33779a00bea5bfb9d1e5b3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12c2e31b_8ef78260",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 41
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-10T08:29:45Z",
+      "side": 1,
+      "message": "I\u0027m actually not too surprised this doesn\u0027t work anymore. GotoIfException is very hacky, it relies on it\u0027s argument being a Call node and attaches an exception continuation there. Probably, the IR broke this by introducing additional phi nodes in-between. The solution should be not to expose GotoIfException to Torque. Torque should have a proper way to attach exception handlers to builtin calls. Until then, It should be possible to just write a CSA macro that does the builtin call and the GotoIfException.",
+      "parentUuid": "2c4d49d5_6d99542a",
+      "revId": "feaa089ea831860cb33779a00bea5bfb9d1e5b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
