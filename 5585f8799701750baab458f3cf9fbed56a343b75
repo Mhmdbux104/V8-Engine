@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ada63919_03c8d7cc",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-10T13:03:58Z",
+      "side": 1,
+      "message": "Is this guaranteed to succeed? Maybe make it CHECK(iter.Next()).",
+      "revId": "5585f8799701750baab458f3cf9fbed56a343b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9a405f5_82ad7539",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-10T13:03:58Z",
+      "side": 1,
+      "message": "I don\u0027t know the details of the iteration mechanism, but couldn\u0027t avoid introducing the GetPreviousBlock method by calling GetBlock before entering the loop?",
+      "range": {
+        "startLine": 340,
+        "startChar": 41,
+        "endLine": 340,
+        "endChar": 57
+      },
+      "revId": "5585f8799701750baab458f3cf9fbed56a343b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
