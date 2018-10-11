@@ -16,6 +16,24 @@
       "revId": "c05818f1ad4d99b1d9be488d47ed800fb6e2a6a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "970e6f4c_8a112f1b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-10-11T13:18:55Z",
+      "side": 1,
+      "message": "As discussed offline, the native context ref will get overwritten when the map is cleared, but that\u0027s not an issue.",
+      "parentUuid": "c0316deb_7ed4ee9b",
+      "revId": "c05818f1ad4d99b1d9be488d47ed800fb6e2a6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
