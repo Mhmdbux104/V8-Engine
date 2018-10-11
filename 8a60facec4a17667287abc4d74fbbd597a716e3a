@@ -1,0 +1,541 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b70ecc46_6ce9646a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "nit: Please always start the summary with a capital letter",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef885409_4bbf697a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "let\u0027s remove go links from here because this is an open source project.",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dfd647a_769bad2b",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4791,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "InstallWithIntrinsicDefaultProto does exactly this.\n\nAlso why do we need to store this on the context?",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e3ce63b_818099f7",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4812,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "segment takes 1 argument, not 0\n\nPlease add a test for assertEqual(Intl.Segmenter.prototype.segment.length, 2)",
+      "range": {
+        "startLine": 4812,
+        "startChar": 64,
+        "endLine": 4812,
+        "endChar": 65
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a388204_428b5aed",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4857,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "Use InstallInstrinsicWithDefaultProto here",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d249b4_b735c6f3",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "Just use segment_iterator to be consistent with the other builtins. The `holder` term is a legacy coding style when all the objects were just JSObjects (ie. the didn\u0027t have specialized instance types).",
+      "range": {
+        "startLine": 1023,
+        "startChar": 36,
+        "endLine": 1023,
+        "endChar": 59
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6312f5a6_817bef1b",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "return *isolate-\u003efactory()-\u003eToBoolean(success.FromJust());",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b64a6230_2ede50d8",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "Please use ToBoolean() here as well.",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d9408e_b9e4b2e5",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "Use args.at(..) not arOrUndefined(..) because this argument is required",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225af64f_3fcbaaa3",
+        "filename": "src/contexts.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure why this required?",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 33
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "211080a7_e6af1cde",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "I think this can be removed",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b1d557_a74ff07a",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "Can this be shared with JSV8BreakIterator::TypeAsString?",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5b20a9e_11c82305",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "I think this can just be FromRawPtr, no need to create a unique_ptr here.",
+      "range": {
+        "startLine": 69,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 48
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71cd49db_238e3f7d",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "You can move the set_flags(0) call here.",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b74527_a94ef434",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "Can you reuse JSV8BreakIterator::AdoptText here? Like maybe move them out to Intl class and then call it here?",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def5f2a3_02440cfc",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "I don\u0027t see why we need this here? You can just rename BreakTypeAsString to BreakType and return undefined_value or the string.",
+      "range": {
+        "startLine": 160,
+        "startChar": 34,
+        "endLine": 160,
+        "endChar": 43
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5705d84_577444b2",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "Remove this and use Factory::NewJSIteratorResult",
+      "range": {
+        "startLine": 181,
+        "startChar": 19,
+        "endLine": 181,
+        "endChar": 41
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7659d63_bcb23ee0",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "nit: CreateResultForNext seems more appropriate",
+      "range": {
+        "startLine": 201,
+        "startChar": 19,
+        "endLine": 201,
+        "endChar": 38
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "010cdd8e_9fd5c911",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "JSObject::CreateDataProperty because we pass in a JSObject, no need to use JSReceiver (.. which is a super class of JSObject)",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 18
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d1ed69_e02ad1b6",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "JSObject::CreateDataProperty",
+      "range": {
+        "startLine": 215,
+        "startChar": 8,
+        "endLine": 215,
+        "endChar": 18
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2da29a1f_a24131b4",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "It looks like the icu::BreakIterator::next methods returns DONE as per http://icu-project.org/apiref/icu4c/classicu_1_1BreakIterator.html#a971257b3ed9676ec02890187025caf1b. Maybe that\u0027s a cleaner solution here?",
+      "range": {
+        "startLine": 234,
+        "startChar": 47,
+        "endLine": 234,
+        "endChar": 57
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2df3958_45d35098",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "No need for the else here as you early return from the if",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 8
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2b98fb1_c94d975e",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "If you store the value in a variable, you don\u0027t need to recompute current with a call to icu::BreakIterator::current() below, right?",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bccf67e6_6e466852",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "Please use Object::ToArrayIndex",
+      "range": {
+        "startLine": 264,
+        "startChar": 19,
+        "endLine": 264,
+        "endChar": 32
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2409a4d8_05dd3320",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "icu::BreakIterator::following() returns done if this overruns the text. Maybe simpler to use that instead of checking the text manually?\n\nhttp://icu-project.org/apiref/icu4c/classicu_1_1BreakIterator.html#ae4178f880af4875ae5e30a716331fbaf",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33103a25_a44197e0",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "same here, just check the return value of next() if it\u0027s DONE",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ddf40a_b076cbb4",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T01:00:26Z",
+      "side": 1,
+      "message": "Please make the same changes as requested in ::Following",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
