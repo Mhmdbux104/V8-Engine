@@ -57,6 +57,7 @@ Object* ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
 
 // ES #sec-arraybuffer-constructor
 BUILTIN(ArrayBufferConstructor) {
+  fprintf(stderr, "%s\n", __PRETTY_FUNCTION__);
   HandleScope scope(isolate);
   Handle<JSFunction> target = args.target();
   DCHECK(*target == target->native_context()->array_buffer_fun() ||

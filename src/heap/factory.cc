@@ -3060,6 +3060,7 @@ Handle<Module> Factory::NewModule(Handle<SharedFunctionInfo> code) {
 
 Handle<JSArrayBuffer> Factory::NewJSArrayBuffer(SharedFlag shared,
                                                 PretenureFlag pretenure) {
+  fprintf(stderr, "%s\n", __PRETTY_FUNCTION__);
   Handle<JSFunction> array_buffer_fun(
       shared == SharedFlag::kShared
           ? isolate()->native_context()->shared_array_buffer_fun()
