@@ -22,6 +22,7 @@ class Isolate;
 class Map;
 class String;
 class Symbol;
+class RootVisitor;
 
 // Defines all the read-only roots in Heap.
 #define STRONG_READ_ONLY_ROOT_LIST(V)                                          \
@@ -460,6 +461,7 @@ class RootsTable {
   friend class Heap;
   friend class Factory;
   friend class ReadOnlyRoots;
+  friend class RootsSerializer;
 };
 
 class ReadOnlyRoots {
@@ -478,8 +480,10 @@ class ReadOnlyRoots {
   V8_INLINE Map* MapForFixedTypedArray(ElementsKind elements_kind);
   V8_INLINE FixedTypedArrayBase* EmptyFixedTypedArrayForMap(const Map* map);
 
+  void Iterate(RootVisitor* visitor);
+
  private:
-  const RootsTable& roots_table_;
+  RootsTable& roots_table_;
 };
 
 }  // namespace internal
