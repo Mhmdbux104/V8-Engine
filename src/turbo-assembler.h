@@ -79,6 +79,8 @@ class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
                      CodeObjectRequired create_code_object);
 
   void RecordCommentForOffHeapTrampoline(int builtin_index);
+  intptr_t RootRegisterDelta(ExternalReference other);
+  static constexpr intptr_t kInvalidRootRegisterDelta = -1;
 
   Isolate* const isolate_ = nullptr;
 
