@@ -22,6 +22,30 @@
       "revId": "92099b4efbdcdcd1d11a2f4dce6aca5cae1266f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3f83be_f3581fb9",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-10-11T23:27:22Z",
+      "side": 1,
+      "message": "Right, looks like it needs to pass a fake TNode\u003cBoolT\u003e to SetProperty() to be meaningfully different now. sgtm to get rid of it",
+      "parentUuid": "68e263fc_26a6440b",
+      "range": {
+        "startLine": 165,
+        "startChar": 33,
+        "endLine": 165,
+        "endChar": 53
+      },
+      "revId": "92099b4efbdcdcd1d11a2f4dce6aca5cae1266f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
