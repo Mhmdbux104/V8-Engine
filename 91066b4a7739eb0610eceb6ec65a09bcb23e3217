@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cb92dfa_94e5fcb8",
+        "filename": "src/objects/managed.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-10-11T18:10:58Z",
+      "side": 0,
+      "message": "This is cool, as it\u0027s not allowed to do actual work in the first pass afaik: https://cs.chromium.org/chromium/src/v8/include/v8.h?q\u003dSetSecondPassCallback\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d420",
+      "revId": "91066b4a7739eb0610eceb6ec65a09bcb23e3217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
