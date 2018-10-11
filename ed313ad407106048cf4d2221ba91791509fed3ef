@@ -16,6 +16,24 @@
       "revId": "ed313ad407106048cf4d2221ba91791509fed3ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e555e47_c5fb5a02",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-11T23:26:56Z",
+      "side": 1,
+      "message": "Agreed. Good catch. I\u0027ve changed the sense of the \u0027if\u0027 and added some comments about what this means.",
+      "parentUuid": "c62cbbf6_d038aa98",
+      "revId": "ed313ad407106048cf4d2221ba91791509fed3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

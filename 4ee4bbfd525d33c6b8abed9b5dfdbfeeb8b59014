@@ -144,6 +144,23 @@
     },
     {
       "key": {
+        "uuid": "caff4f9c_d15d1488",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2840,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-11T23:26:56Z",
+      "side": 1,
+      "message": "The new tests revealed that we need a DeferredHandleScope here to detach this.",
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32580343_8ce339cb",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 17
@@ -238,6 +255,30 @@
       "side": 1,
       "message": "It seems like in the deserialization code in https://cs.chromium.org/chromium/src/v8/src/wasm/wasm-serialization.cc?type\u003dcs\u0026q\u003dDeserializeNativeModule\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d585 we also compile the wrappers. \n\nI don\u0027t like these two lines here, and it seems like pure coincidence that they work at the moment. As far as I understand, FinishCompile first triggers a new task for wrapper compilation, just so that this task gets canceled again immediately with RemoveCompileJob. Would it be possible to remove wrapper compilation from the deserialization code and just let the AsyncCompileJob compile the wrappers? Alternatively, can we pass a flag to FinishCompile so that it does not compile wrappers but instead schedules FinishModule?",
       "parentUuid": "e164d4a5_a386b33d",
+      "range": {
+        "startLine": 2846,
+        "startChar": 2,
+        "endLine": 2849,
+        "endChar": 56
+      },
+      "revId": "4ee4bbfd525d33c6b8abed9b5dfdbfeeb8b59014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aa4e054_825e90b5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2849,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-10-11T23:26:56Z",
+      "side": 1,
+      "message": "I followed your last suggestion Andreas, passing a flag to FinishCompile.",
+      "parentUuid": "0956c4a7_d7f6d850",
       "range": {
         "startLine": 2846,
         "startChar": 2,
