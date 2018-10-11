@@ -153,7 +153,7 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
 }
 
 // ecma402/#sec-unwrapnumberformat
-MaybeHandle<JSNumberFormat> JSNumberFormat::UnwrapNumberFormat(
+MaybeHandle<JSNumberFormat> JSNumberFormat::Unwrap(
     Isolate* isolate, Handle<JSReceiver> format_holder) {
   // old code copy from NumberFormat::Unwrap that has no spec comment and
   // compiled but fail unit tests.

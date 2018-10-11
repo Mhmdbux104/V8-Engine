@@ -289,7 +289,7 @@ std::string JSDateTimeFormat::CanonicalizeTimeZoneID(Isolate* isolate,
   return ToTitleCaseTimezoneLocation(isolate, input);
 }
 
-MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
+Handle<JSObject> JSDateTimeFormat::ResolvedOptions(
     Isolate* isolate, Handle<JSDateTimeFormat> date_time_format) {
   Factory* factory = isolate->factory();
   // 4. Let options be ! ObjectCreate(%ObjectPrototype%).
@@ -368,9 +368,10 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
         canonical_time_zone == UNICODE_STRING_SIMPLE("Etc/GMT")) {
       timezone_value = factory->NewStringFromStaticChars("UTC");
     } else {
-      ASSIGN_RETURN_ON_EXCEPTION(isolate, timezone_value,
-                                 Intl::ToString(isolate, canonical_time_zone),
-                                 JSObject);
+      std::string canonical_time_zone_str;
+      canonical_time_zone.toUTF8String(canonical_time_zone_str);
+      timezone_value =
+          factory->NewStringFromAsciiChecked(canonical_time_zone_str.c_str());
     }
     CHECK(JSReceiver::CreateDataProperty(
               isolate, options, factory->NewStringFromStaticChars("timeZone"),
@@ -592,7 +593,7 @@ MaybeHandle<JSObject> JSDateTimeFormat::ToDateTimeOptions(
   return options;
 }
 
-MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::UnwrapDateTimeFormat(
+MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Unwrap(
     Isolate* isolate, Handle<JSReceiver> format_holder) {
   Handle<Context> native_context =
       Handle<Context>(isolate->context()->native_context(), isolate);
