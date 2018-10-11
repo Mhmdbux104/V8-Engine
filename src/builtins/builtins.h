@@ -186,6 +186,7 @@ class Builtins {
   // The result should not be used directly, but only from the related Factory
   // function.
   static Handle<Code> GenerateOffHeapTrampolineFor(Isolate* isolate,
+                                                   int builtin_index,
                                                    Address off_heap_entry);
 
  private:

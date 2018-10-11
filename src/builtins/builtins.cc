@@ -385,6 +385,7 @@ bool Builtins::IsWasmRuntimeStub(int index) {
 
 // static
 Handle<Code> Builtins::GenerateOffHeapTrampolineFor(Isolate* isolate,
+                                                    int builtin_index,
                                                     Address off_heap_entry) {
   DCHECK(isolate->serializer_enabled());
   DCHECK_NOT_NULL(isolate->embedded_blob());
@@ -404,7 +405,8 @@ Handle<Code> Builtins::GenerateOffHeapTrampolineFor(Isolate* isolate,
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
 
-  return isolate->factory()->NewCode(desc, Code::BUILTIN, masm.CodeObject());
+  return isolate->factory()->NewCode(desc, Code::BUILTIN, masm.CodeObject(),
+                                     builtin_index);
 }
 
 // static
