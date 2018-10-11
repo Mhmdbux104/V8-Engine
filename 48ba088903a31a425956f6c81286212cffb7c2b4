@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "3d6806ba_2bb0d3ac",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4881,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-10-11T09:50:20Z",
+      "side": 1,
+      "message": "I agree that the cached migration target could already be the correct result to use, but it\u0027s the fact that the old_map contains cleared field types that caused failure in our SLOW_DCHECK. So I think check for the migration target may not help resolve the SLOW_DCHECK failure, right?",
+      "parentUuid": "6b6ddb41_bfbb7aeb",
+      "range": {
+        "startLine": 4881,
+        "startChar": 16,
+        "endLine": 4881,
+        "endChar": 23
+      },
+      "revId": "48ba088903a31a425956f6c81286212cffb7c2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c979685_8fb1e84a",
         "filename": "src/objects.cc",
         "patchSetId": 3
