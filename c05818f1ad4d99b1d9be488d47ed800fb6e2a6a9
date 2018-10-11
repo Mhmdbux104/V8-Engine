@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0316deb_7ed4ee9b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-10-11T12:26:05Z",
+      "side": 1,
+      "message": "Do we want to make this explicit call if only the FLAG_concurrent_typed_lowering is turned on? In that case we\u0027d call Run\u003cSerializeStandardObjectsPhase\u003e(); on line 2049 and SerializeShareableObjects will find a non-empty map. Please elaborate if my reasoning is incorrect.",
+      "revId": "c05818f1ad4d99b1d9be488d47ed800fb6e2a6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
