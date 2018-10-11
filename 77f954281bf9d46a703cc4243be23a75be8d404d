@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3be85e3c_6d410e5e",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6469,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-11T08:07:20Z",
+      "side": 1,
+      "message": "Please document the error and sites arguments.",
+      "revId": "77f954281bf9d46a703cc4243be23a75be8d404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d97465d_71db8d79",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6473,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-11T08:07:20Z",
+      "side": 1,
+      "message": "I see both the convenience for your usecase and I like the consistency with the JS prepareStackTrace function signature.\n\nIt feels a bit strange though that we now expose CallSite objects, for several reasons:\n\n1. they\u0027re completely opaque and undocumented as far as the API is concerned.\n2. they are similar but different to the existing v8::StackFrame objects.\n3. they\u0027re unspecced and their interface is subject to change at any time.\n4. I\u0027m not sure this form of API would be understandable/useful for other embedders.\n\nPersonally, I\u0027d still be okay with exposing your suggested interface for Node, especially since it matches the existing prepareStackTrace signature. I\u0027ll defer to API owners, Yang any opinions?",
+      "revId": "77f954281bf9d46a703cc4243be23a75be8d404d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
