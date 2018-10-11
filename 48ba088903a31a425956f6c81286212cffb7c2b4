@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "158e9fb7_a9d2341c",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4881,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-11T10:19:38Z",
+      "side": 1,
+      "message": "Ah, true. My understanding was that it\u0027s already allowed for the new type to be Any even if the old type is already cleared. Let\u0027s move the check after the target fetching loop to fail quicker. \nPlease add this here:\nTODO(ishell): revisit handling of cleared field types in TryReplayPropertyTransitions() and consider checking the target map\u0027s field types instead of old_map\u0027s types.",
+      "parentUuid": "3d6806ba_2bb0d3ac",
+      "range": {
+        "startLine": 4881,
+        "startChar": 16,
+        "endLine": 4881,
+        "endChar": 23
+      },
+      "revId": "48ba088903a31a425956f6c81286212cffb7c2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c979685_8fb1e84a",
         "filename": "src/objects.cc",
         "patchSetId": 3
