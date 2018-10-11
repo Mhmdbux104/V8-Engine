@@ -782,9 +782,12 @@ base::Optional<ParseResult> MakeForLoopStatement(
   auto var_decl = child_results->NextAs<base::Optional<Statement*>>();
   auto test = child_results->NextAs<base::Optional<Expression*>>();
   auto action = child_results->NextAs<base::Optional<Expression*>>();
+  base::Optional<Statement*> action_stmt;
+  if (action) action_stmt = MakeNode<ExpressionStatement>(*action);
   auto body = child_results->NextAs<Statement*>();
   CheckNotDeferredStatement(body);
-  Statement* result = MakeNode<ForLoopStatement>(var_decl, test, action, body);
+  Statement* result =
+      MakeNode<ForLoopStatement>(var_decl, test, action_stmt, body);
   return ParseResult{result};
 }
 
