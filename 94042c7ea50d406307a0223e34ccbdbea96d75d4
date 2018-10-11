@@ -162,6 +162,30 @@
     },
     {
       "key": {
+        "uuid": "ea605269_2ffc9bd3",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4981,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-10-11T08:24:39Z",
+      "side": 1,
+      "message": "Thanks for the explanation! I add the check in SearchTransition() for the old_map to resolve this issue in patchset 3. However, this solution may slightly draw back the performance optimization. WDYT?",
+      "parentUuid": "ee9f1c16_3d336106",
+      "range": {
+        "startLine": 4981,
+        "startChar": 14,
+        "endLine": 4981,
+        "endChar": 72
+      },
+      "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ee1be40_d034be05",
         "filename": "src/transitions.cc",
         "patchSetId": 2
@@ -223,6 +247,24 @@
       "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7bdedee_d004f58a",
+        "filename": "src/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-10-11T08:24:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd38cc9c_71d7f2b7",
+      "revId": "94042c7ea50d406307a0223e34ccbdbea96d75d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
