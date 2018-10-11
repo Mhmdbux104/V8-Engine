@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c1493df_a6f1be33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-11T04:59:48Z",
+      "side": 1,
+      "message": "Please capitalize first letter and write a full sentence like \"Remove unnecessary calls to InstallWithIntrinsicDefaultProto\"",
+      "revId": "46d7656942cf9af605a8a11f90db474509d1aa84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
