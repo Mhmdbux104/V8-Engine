@@ -3937,7 +3937,8 @@ void Isolate::FireCallCompletedCallback() {
   if (!handle_scope_implementer()->CallDepthIsZero()) return;
 
   bool run_microtasks =
-      heap()->default_microtask_queue()->pending_microtask_count() &&
+      (heap()->default_microtask_queue()->pending_microtask_count() ||
+       heap()->default_microtask_queue()->incoming_microtask_count()) &&
       !handle_scope_implementer()->HasMicrotasksSuppressions() &&
       handle_scope_implementer()->microtasks_policy() ==
           v8::MicrotasksPolicy::kAuto;
@@ -4180,11 +4181,8 @@ void Isolate::ReportPromiseReject(Handle<JSPromise> promise,
 }
 
 void Isolate::EnqueueMicrotask(Handle<Microtask> microtask) {
-  Handle<MicrotaskQueue> microtask_queue(heap()->default_microtask_queue(),
-                                         this);
-  MicrotaskQueue::EnqueueMicrotask(this, microtask_queue, microtask);
+  MicrotaskQueue::EnqueueMicrotask(this, microtask);
 }
-
 
 void Isolate::RunMicrotasks() {
   // Increase call depth to prevent recursive callbacks.
@@ -4193,7 +4191,8 @@ void Isolate::RunMicrotasks() {
   HandleScope scope(this);
   Handle<MicrotaskQueue> microtask_queue(heap()->default_microtask_queue(),
                                          this);
-  if (microtask_queue->pending_microtask_count()) {
+  if (microtask_queue->pending_microtask_count() ||
+      microtask_queue->incoming_microtask_count()) {
     is_running_microtasks_ = true;
     TRACE_EVENT0("v8.execute", "RunMicrotasks");
     TRACE_EVENT_CALL_STATS_SCOPED(this, "v8", "V8.RunMicrotasks");
@@ -4205,12 +4204,19 @@ void Isolate::RunMicrotasks() {
     // TryCatch scope.
     if (maybe_result.is_null() && maybe_exception.is_null()) {
       microtask_queue->set_queue(ReadOnlyRoots(heap()).empty_fixed_array());
+      microtask_queue->set_incoming_microtask_count(0);
       microtask_queue->set_pending_microtask_count(0);
+      heap()->set_incoming_microtasks(
+          ReadOnlyRoots(heap()).empty_fixed_array());
+      set_total_incoming_microtask_count(0);
       handle_scope_implementer()->LeaveMicrotaskContext();
       SetTerminationOnExternalTryCatch();
     }
-    CHECK_EQ(0, microtask_queue->pending_microtask_count());
-    CHECK_EQ(0, microtask_queue->queue()->length());
+    DCHECK_EQ(0, microtask_queue->queue()->length());
+    DCHECK_EQ(0, microtask_queue->pending_microtask_count());
+    DCHECK_EQ(0, microtask_queue->incoming_microtask_count());
+    DCHECK_EQ(0, heap()->incoming_microtasks()->length());
+    DCHECK_EQ(0, total_incoming_microtask_count());
     is_running_microtasks_ = false;
   }
   FireMicrotasksCompletedCallback();

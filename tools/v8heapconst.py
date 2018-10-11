@@ -413,8 +413,8 @@ KNOWN_OBJECTS = {
   ("OLD_SPACE", 0x03129): "StringSplitCache",
   ("OLD_SPACE", 0x03939): "RegExpMultipleCache",
   ("OLD_SPACE", 0x04149): "DefaultMicrotaskQueue",
-  ("OLD_SPACE", 0x04161): "BuiltinsConstantsTable",
-  ("OLD_SPACE", 0x04a71): "HashSeed",
+  ("OLD_SPACE", 0x04179): "BuiltinsConstantsTable",
+  ("OLD_SPACE", 0x04a89): "HashSeed",
 }
 
 # List of known V8 Frame Markers.

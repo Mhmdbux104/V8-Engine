@@ -630,13 +630,31 @@ class InternalBuiltinsAssembler : public CodeStubAssembler {
       : CodeStubAssembler(state) {}
 
   TNode<MicrotaskQueue> GetDefaultMicrotaskQueue();
+
+  TNode<FixedArray> GetIncomingMicrotasks();
+  void SetIncomingMicrotasks(TNode<FixedArray> new_incoming_microtasks);
+
+  TNode<IntPtrT> GetTotalIncomingMicrotaskCount();
+  void SetTotalIncomingMicrotaskCount(
+      TNode<IntPtrT> new_incoming_microtask_count);
+
+  TNode<IntPtrT> GetIncomingMicrotaskCount(
+      TNode<MicrotaskQueue> microtask_queue);
+  void SetIncomingMicrotaskCount(TNode<MicrotaskQueue> microtask_queue,
+                                 TNode<IntPtrT> new_incoming_microtask_count);
+
   TNode<IntPtrT> GetPendingMicrotaskCount(
       TNode<MicrotaskQueue> microtask_queue);
   void SetPendingMicrotaskCount(TNode<MicrotaskQueue> microtask_queue,
                                 TNode<IntPtrT> new_num_tasks);
+
   TNode<FixedArray> GetQueuedMicrotasks(TNode<MicrotaskQueue> microtask_queue);
   void SetQueuedMicrotasks(TNode<MicrotaskQueue> microtask_queue,
                            TNode<FixedArray> new_queue);
+  void ClearQueuedMicrotasks(TNode<MicrotaskQueue> microtask_queue);
+
+  void ProcessQueue(TNode<Context> current_context, TNode<IntPtrT> num_tasks,
+                    TNode<FixedArray> queue, Label* done);
 
   TNode<Context> GetCurrentContext();
   void SetCurrentContext(TNode<Context> context);
@@ -728,18 +746,67 @@ TNode<MicrotaskQueue> InternalBuiltinsAssembler::GetDefaultMicrotaskQueue() {
       LoadRoot(RootIndex::kDefaultMicrotaskQueue));
 }
 
+TNode<FixedArray> InternalBuiltinsAssembler::GetIncomingMicrotasks() {
+  return TNode<FixedArray>::UncheckedCast(
+      LoadRoot(RootIndex::kIncomingMicrotasks));
+}
+
+void InternalBuiltinsAssembler::SetIncomingMicrotasks(
+    TNode<FixedArray> new_value) {
+  StoreRoot(RootIndex::kIncomingMicrotasks, new_value);
+}
+
+TNode<IntPtrT> InternalBuiltinsAssembler::GetIncomingMicrotaskCount(
+    TNode<MicrotaskQueue> microtask_queue) {
+  return LoadAndUntagObjectField(microtask_queue,
+                                 MicrotaskQueue::kIncomingMicrotaskCountOffset);
+}
+
+void InternalBuiltinsAssembler::SetIncomingMicrotaskCount(
+    TNode<MicrotaskQueue> microtask_queue, TNode<IntPtrT> new_value) {
+  StoreObjectFieldNoWriteBarrier(microtask_queue,
+                                 MicrotaskQueue::kIncomingMicrotaskCountOffset,
+                                 SmiFromIntPtr(new_value));
+}
+
 TNode<IntPtrT> InternalBuiltinsAssembler::GetPendingMicrotaskCount(
     TNode<MicrotaskQueue> microtask_queue) {
-  TNode<IntPtrT> result = LoadAndUntagObjectField(
-      microtask_queue, MicrotaskQueue::kPendingMicrotaskCountOffset);
-  return result;
+  return LoadAndUntagObjectField(microtask_queue,
+                                 MicrotaskQueue::kPendingMicrotaskCountOffset);
 }
 
 void InternalBuiltinsAssembler::SetPendingMicrotaskCount(
-    TNode<MicrotaskQueue> microtask_queue, TNode<IntPtrT> new_num_tasks) {
-  StoreObjectField(microtask_queue,
-                   MicrotaskQueue::kPendingMicrotaskCountOffset,
-                   SmiFromIntPtr(new_num_tasks));
+    TNode<MicrotaskQueue> microtask_queue, TNode<IntPtrT> new_value) {
+  StoreObjectFieldNoWriteBarrier(microtask_queue,
+                                 MicrotaskQueue::kPendingMicrotaskCountOffset,
+                                 SmiFromIntPtr(new_value));
+}
+
+TNode<IntPtrT> InternalBuiltinsAssembler::GetTotalIncomingMicrotaskCount() {
+  auto ref =
+      ExternalReference::total_incoming_microtask_count_address(isolate());
+  if (kIntSize == 8) {
+    return TNode<IntPtrT>::UncheckedCast(
+        Load(MachineType::Int64(), ExternalConstant(ref)));
+  } else {
+    Node* const value = Load(MachineType::Int32(), ExternalConstant(ref));
+    return ChangeInt32ToIntPtr(value);
+  }
+}
+
+void InternalBuiltinsAssembler::SetTotalIncomingMicrotaskCount(
+    TNode<IntPtrT> count) {
+  auto ref =
+      ExternalReference::total_incoming_microtask_count_address(isolate());
+  auto rep = kIntSize == 8 ? MachineRepresentation::kWord64
+                           : MachineRepresentation::kWord32;
+  if (kIntSize == 4 && kPointerSize == 8) {
+    Node* const truncated_count =
+        TruncateInt64ToInt32(TNode<Int64T>::UncheckedCast(count));
+    StoreNoWriteBarrier(rep, ExternalConstant(ref), truncated_count);
+  } else {
+    StoreNoWriteBarrier(rep, ExternalConstant(ref), count);
+  }
 }
 
 TNode<FixedArray> InternalBuiltinsAssembler::GetQueuedMicrotasks(
@@ -751,6 +818,217 @@ TNode<FixedArray> InternalBuiltinsAssembler::GetQueuedMicrotasks(
 void InternalBuiltinsAssembler::SetQueuedMicrotasks(
     TNode<MicrotaskQueue> microtask_queue, TNode<FixedArray> new_queue) {
   StoreObjectField(microtask_queue, MicrotaskQueue::kQueueOffset, new_queue);
+}
+
+void InternalBuiltinsAssembler::ClearQueuedMicrotasks(
+    TNode<MicrotaskQueue> microtask_queue) {
+  StoreObjectFieldNoWriteBarrier(microtask_queue, MicrotaskQueue::kQueueOffset,
+                                 EmptyFixedArrayConstant());
+}
+
+void InternalBuiltinsAssembler::ProcessQueue(TNode<Context> current_context,
+                                             TNode<IntPtrT> num_tasks,
+                                             TNode<FixedArray> queue,
+                                             Label* done) {
+  TVARIABLE(IntPtrT, index, IntPtrConstant(0));
+  Label loop(this, &index), loop_next(this), end(this);
+  GotoIf(IntPtrEqual(num_tasks, IntPtrConstant(0)), &end);
+
+  CSA_ASSERT(this, IntPtrGreaterThanOrEqual(
+                       LoadAndUntagFixedArrayBaseLength(queue), num_tasks));
+  CSA_ASSERT(this, IntPtrGreaterThan(num_tasks, IntPtrConstant(0)));
+
+  Goto(&loop);
+  BIND(&loop);
+  {
+    TNode<HeapObject> microtask =
+        CAST(LoadFixedArrayElement(queue, index.value()));
+    index = IntPtrAdd(index.value(), IntPtrConstant(1));
+
+    CSA_ASSERT(this, TaggedIsNotSmi(microtask));
+
+    TNode<Map> microtask_map = LoadMap(microtask);
+    TNode<Int32T> microtask_type = LoadMapInstanceType(microtask_map);
+
+    VARIABLE(var_exception, MachineRepresentation::kTagged, TheHoleConstant());
+    Label if_exception(this, Label::kDeferred);
+    Label is_callable(this), is_callback(this),
+        is_promise_fulfill_reaction_job(this),
+        is_promise_reject_reaction_job(this),
+        is_promise_resolve_thenable_job(this),
+        is_unreachable(this, Label::kDeferred);
+
+    int32_t case_values[] = {CALLABLE_TASK_TYPE, CALLBACK_TASK_TYPE,
+                             PROMISE_FULFILL_REACTION_JOB_TASK_TYPE,
+                             PROMISE_REJECT_REACTION_JOB_TASK_TYPE,
+                             PROMISE_RESOLVE_THENABLE_JOB_TASK_TYPE};
+    Label* case_labels[] = {
+        &is_callable, &is_callback, &is_promise_fulfill_reaction_job,
+        &is_promise_reject_reaction_job, &is_promise_resolve_thenable_job};
+    static_assert(arraysize(case_values) == arraysize(case_labels), "");
+    Switch(microtask_type, &is_unreachable, case_values, case_labels,
+           arraysize(case_labels));
+
+    BIND(&is_callable);
+    {
+      // Enter the context of the {microtask}.
+      TNode<Context> microtask_context =
+          LoadObjectField<Context>(microtask, CallableTask::kContextOffset);
+      TNode<Context> native_context = LoadNativeContext(microtask_context);
+
+      CSA_ASSERT(this, IsNativeContext(native_context));
+      EnterMicrotaskContext(microtask_context);
+      SetCurrentContext(native_context);
+
+      TNode<JSReceiver> callable =
+          LoadObjectField<JSReceiver>(microtask, CallableTask::kCallableOffset);
+      Node* const result = CallJS(
+          CodeFactory::Call(isolate(), ConvertReceiverMode::kNullOrUndefined),
+          microtask_context, callable, UndefinedConstant());
+      GotoIfException(result, &if_exception, &var_exception);
+      LeaveMicrotaskContext();
+      SetCurrentContext(current_context);
+      Goto(&loop_next);
+    }
+
+    BIND(&is_callback);
+    {
+      Node* const microtask_callback =
+          LoadObjectField(microtask, CallbackTask::kCallbackOffset);
+      Node* const microtask_data =
+          LoadObjectField(microtask, CallbackTask::kDataOffset);
+
+      // If this turns out to become a bottleneck because of the calls to C++
+      // via CEntry, we can choose to speed them up using a similar mechanism
+      // that we use for the CallApiFunction stub, except that calling the
+      // MicrotaskCallback is even easier, since it doesn't accept any tagged
+      // parameters, doesn't return a value and ignores exceptions.
+      //
+      // But from our current measurements it doesn't seem to be a serious
+      // performance problem, even if the microtask is full of CallHandlerTasks
+      // (which is not a realistic use case anyways).
+      Node* const result =
+          CallRuntime(Runtime::kRunMicrotaskCallback, current_context,
+                      microtask_callback, microtask_data);
+      GotoIfException(result, &if_exception, &var_exception);
+      Goto(&loop_next);
+    }
+
+    BIND(&is_promise_resolve_thenable_job);
+    {
+      // Enter the context of the {microtask}.
+      TNode<Context> microtask_context = LoadObjectField<Context>(
+          microtask, PromiseResolveThenableJobTask::kContextOffset);
+      TNode<Context> native_context = LoadNativeContext(microtask_context);
+      CSA_ASSERT(this, IsNativeContext(native_context));
+      EnterMicrotaskContext(microtask_context);
+      SetCurrentContext(native_context);
+
+      Node* const promise_to_resolve = LoadObjectField(
+          microtask, PromiseResolveThenableJobTask::kPromiseToResolveOffset);
+      Node* const then = LoadObjectField(
+          microtask, PromiseResolveThenableJobTask::kThenOffset);
+      Node* const thenable = LoadObjectField(
+          microtask, PromiseResolveThenableJobTask::kThenableOffset);
+
+      Node* const result =
+          CallBuiltin(Builtins::kPromiseResolveThenableJob, native_context,
+                      promise_to_resolve, thenable, then);
+      GotoIfException(result, &if_exception, &var_exception);
+      LeaveMicrotaskContext();
+      SetCurrentContext(current_context);
+      Goto(&loop_next);
+    }
+
+    BIND(&is_promise_fulfill_reaction_job);
+    {
+      // Enter the context of the {microtask}.
+      TNode<Context> microtask_context = LoadObjectField<Context>(
+          microtask, PromiseReactionJobTask::kContextOffset);
+      TNode<Context> native_context = LoadNativeContext(microtask_context);
+      CSA_ASSERT(this, IsNativeContext(native_context));
+      EnterMicrotaskContext(microtask_context);
+      SetCurrentContext(native_context);
+
+      Node* const argument =
+          LoadObjectField(microtask, PromiseReactionJobTask::kArgumentOffset);
+      Node* const handler =
+          LoadObjectField(microtask, PromiseReactionJobTask::kHandlerOffset);
+      Node* const promise_or_capability = LoadObjectField(
+          microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset);
+
+      // Run the promise before/debug hook if enabled.
+      RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
+                     promise_or_capability);
+
+      Node* const result =
+          CallBuiltin(Builtins::kPromiseFulfillReactionJob, microtask_context,
+                      argument, handler, promise_or_capability);
+      GotoIfException(result, &if_exception, &var_exception);
+
+      // Run the promise after/debug hook if enabled.
+      RunPromiseHook(Runtime::kPromiseHookAfter, microtask_context,
+                     promise_or_capability);
+
+      LeaveMicrotaskContext();
+      SetCurrentContext(current_context);
+      Goto(&loop_next);
+    }
+
+    BIND(&is_promise_reject_reaction_job);
+    {
+      // Enter the context of the {microtask}.
+      TNode<Context> microtask_context = LoadObjectField<Context>(
+          microtask, PromiseReactionJobTask::kContextOffset);
+      TNode<Context> native_context = LoadNativeContext(microtask_context);
+      CSA_ASSERT(this, IsNativeContext(native_context));
+      EnterMicrotaskContext(microtask_context);
+      SetCurrentContext(native_context);
+
+      Node* const argument =
+          LoadObjectField(microtask, PromiseReactionJobTask::kArgumentOffset);
+      Node* const handler =
+          LoadObjectField(microtask, PromiseReactionJobTask::kHandlerOffset);
+      Node* const promise_or_capability = LoadObjectField(
+          microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset);
+
+      // Run the promise before/debug hook if enabled.
+      RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
+                     promise_or_capability);
+
+      Node* const result =
+          CallBuiltin(Builtins::kPromiseRejectReactionJob, microtask_context,
+                      argument, handler, promise_or_capability);
+      GotoIfException(result, &if_exception, &var_exception);
+
+      // Run the promise after/debug hook if enabled.
+      RunPromiseHook(Runtime::kPromiseHookAfter, microtask_context,
+                     promise_or_capability);
+
+      LeaveMicrotaskContext();
+      SetCurrentContext(current_context);
+      Goto(&loop_next);
+    }
+
+    BIND(&is_unreachable);
+    Unreachable();
+
+    BIND(&if_exception);
+    {
+      // Report unhandled exceptions from microtasks.
+      CallRuntime(Runtime::kReportMessage, current_context,
+                  var_exception.value());
+      LeaveMicrotaskContext();
+      SetCurrentContext(current_context);
+      Goto(&loop_next);
+    }
+
+    BIND(&loop_next);
+    Branch(IntPtrLessThan(index.value(), num_tasks), &loop, &end);
+  }
+
+  BIND(&end);
+  Goto(done);
 }
 
 TNode<Context> InternalBuiltinsAssembler::GetCurrentContext() {
@@ -836,13 +1114,13 @@ void InternalBuiltinsAssembler::RunPromiseHook(
   BIND(&done_hook);
 }
 
+// See comments around MicrotaskQueue class.
 TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
   Node* microtask = Parameter(Descriptor::kMicrotask);
 
-  TNode<MicrotaskQueue> microtask_queue = GetDefaultMicrotaskQueue();
-  TNode<IntPtrT> num_tasks = GetPendingMicrotaskCount(microtask_queue);
+  TNode<IntPtrT> num_tasks = GetTotalIncomingMicrotaskCount();
   TNode<IntPtrT> new_num_tasks = IntPtrAdd(num_tasks, IntPtrConstant(1));
-  TNode<FixedArray> queue = GetQueuedMicrotasks(microtask_queue);
+  TNode<FixedArray> queue = GetIncomingMicrotasks();
   TNode<IntPtrT> queue_length = LoadAndUntagFixedArrayBaseLength(queue);
 
   Label if_append(this), if_grow(this), done(this);
@@ -873,7 +1151,7 @@ TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
                              SKIP_WRITE_BARRIER);
       FillFixedArrayWithValue(PACKED_ELEMENTS, new_queue, new_num_tasks,
                               new_queue_length, RootIndex::kUndefinedValue);
-      SetQueuedMicrotasks(microtask_queue, new_queue);
+      SetIncomingMicrotasks(new_queue);
       Goto(&done);
     }
 
@@ -887,7 +1165,7 @@ TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
       StoreFixedArrayElement(new_queue, num_tasks, microtask);
       FillFixedArrayWithValue(PACKED_ELEMENTS, new_queue, new_num_tasks,
                               new_queue_length, RootIndex::kUndefinedValue);
-      SetQueuedMicrotasks(microtask_queue, new_queue);
+      SetIncomingMicrotasks(new_queue);
       Goto(&done);
     }
   }
@@ -899,224 +1177,101 @@ TF_BUILTIN(EnqueueMicrotask, InternalBuiltinsAssembler) {
   }
 
   BIND(&done);
-  SetPendingMicrotaskCount(microtask_queue, new_num_tasks);
-  Return(UndefinedConstant());
+  {
+    TNode<MicrotaskQueue> microtask_queue = UncheckedCast<MicrotaskQueue>(
+        LoadObjectField(microtask, Microtask::kMicrotaskQueueOffset));
+    SetIncomingMicrotaskCount(
+        microtask_queue, IntPtrAdd(GetIncomingMicrotaskCount(microtask_queue),
+                                   IntPtrConstant(1)));
+    SetTotalIncomingMicrotaskCount(new_num_tasks);
+    Return(UndefinedConstant());
+  }
 }
 
 TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
   // Load the current context from the isolate.
   TNode<Context> current_context = GetCurrentContext();
+
+  // TODO(tzik): Add a MicrotaskQueue parameter to support the non-default
+  // MicrotaskQueue.
   TNode<MicrotaskQueue> microtask_queue = GetDefaultMicrotaskQueue();
 
-  Label init_queue_loop(this);
-  Goto(&init_queue_loop);
-  BIND(&init_queue_loop);
+  Label start_over(this), reload_queue(this);
+
+  Goto(&start_over);
+  BIND(&start_over);
   {
-    TVARIABLE(IntPtrT, index, IntPtrConstant(0));
-    Label loop(this, &index), loop_next(this);
-
+    // Process Microtasks that are delivered the target MicrotaskQueue first.
+    // If there's no microtask delivered, refill the queue from
+    // |incoming_microtasks|.
+    Label run_queue(this);
     TNode<IntPtrT> num_tasks = GetPendingMicrotaskCount(microtask_queue);
-    ReturnIf(IntPtrEqual(num_tasks, IntPtrConstant(0)), UndefinedConstant());
+    GotoIf(IntPtrEqual(num_tasks, IntPtrConstant(0)), &reload_queue);
 
-    TNode<FixedArray> queue = GetQueuedMicrotasks(microtask_queue);
-
-    CSA_ASSERT(this, IntPtrGreaterThanOrEqual(
-                         LoadAndUntagFixedArrayBaseLength(queue), num_tasks));
-    CSA_ASSERT(this, IntPtrGreaterThan(num_tasks, IntPtrConstant(0)));
-
-    SetQueuedMicrotasks(microtask_queue, EmptyFixedArrayConstant());
+    // Clear the pending microtasks in MicrotaskQueue before processing the
+    // queued tasks, as the queued tasks may call RunMicrotasks for another
+    // MicrotaskQueue and may refill the queue.
     SetPendingMicrotaskCount(microtask_queue, IntPtrConstant(0));
+    TNode<FixedArray> queue = GetQueuedMicrotasks(microtask_queue);
+    ClearQueuedMicrotasks(microtask_queue);
 
-    Goto(&loop);
-    BIND(&loop);
+    ProcessQueue(current_context, num_tasks, queue, &start_over);
+  }
+
+  BIND(&reload_queue);
+  {
+    Label single_queue_case(this), multiple_queue_case(this);
+
+    TNode<IntPtrT> num_incoming_tasks =
+        GetIncomingMicrotaskCount(microtask_queue);
+
+    CSA_ASSERT(this, IntPtrEqual(GetPendingMicrotaskCount(microtask_queue),
+                                 IntPtrConstant(0)));
+
+    ReturnIf(IntPtrEqual(num_incoming_tasks, IntPtrConstant(0)),
+             UndefinedConstant());
+
+    TNode<IntPtrT> num_total_incoming_tasks = GetTotalIncomingMicrotaskCount();
+
+    CSA_ASSERT(this, IntPtrLessThanOrEqual(num_incoming_tasks,
+                                           num_total_incoming_tasks));
+
+    // |num_incoming_tasks| is the number of microtasks in |incoming_microtasks|
+    // that will be delivered to |microtask_queue|, and
+    // |num_total_incoming_tasks| is the sum of |num_incoming_tasks| for all
+    // MicrotaskQueue instances.
+    // If |num_incoming_tasks| and |num_total_incoming_tasks| are same, all
+    // microtasks in |incoming_microtasks| belong to |microtask_queue|.
+    Branch(IntPtrEqual(num_incoming_tasks, num_total_incoming_tasks),
+           &single_queue_case, &multiple_queue_case);
+
+    // The fast path for the single MicrotaskQueue case.
+    BIND(&single_queue_case);
     {
-      TNode<HeapObject> microtask =
-          CAST(LoadFixedArrayElement(queue, index.value()));
-      index = IntPtrAdd(index.value(), IntPtrConstant(1));
+      SetIncomingMicrotaskCount(microtask_queue, IntPtrConstant(0));
+      SetTotalIncomingMicrotaskCount(IntPtrConstant(0));
 
-      CSA_ASSERT(this, TaggedIsNotSmi(microtask));
+      TNode<FixedArray> queue = GetIncomingMicrotasks();
+      SetIncomingMicrotasks(EmptyFixedArrayConstant());
 
-      TNode<Map> microtask_map = LoadMap(microtask);
-      TNode<Int32T> microtask_type = LoadMapInstanceType(microtask_map);
-
-      VARIABLE(var_exception, MachineRepresentation::kTagged,
-               TheHoleConstant());
-      Label if_exception(this, Label::kDeferred);
-      Label is_callable(this), is_callback(this),
-          is_promise_fulfill_reaction_job(this),
-          is_promise_reject_reaction_job(this),
-          is_promise_resolve_thenable_job(this),
-          is_unreachable(this, Label::kDeferred);
-
-      int32_t case_values[] = {CALLABLE_TASK_TYPE, CALLBACK_TASK_TYPE,
-                               PROMISE_FULFILL_REACTION_JOB_TASK_TYPE,
-                               PROMISE_REJECT_REACTION_JOB_TASK_TYPE,
-                               PROMISE_RESOLVE_THENABLE_JOB_TASK_TYPE};
-      Label* case_labels[] = {
-          &is_callable, &is_callback, &is_promise_fulfill_reaction_job,
-          &is_promise_reject_reaction_job, &is_promise_resolve_thenable_job};
-      static_assert(arraysize(case_values) == arraysize(case_labels), "");
-      Switch(microtask_type, &is_unreachable, case_values, case_labels,
-             arraysize(case_labels));
-
-      BIND(&is_callable);
-      {
-        // Enter the context of the {microtask}.
-        TNode<Context> microtask_context =
-            LoadObjectField<Context>(microtask, CallableTask::kContextOffset);
-        TNode<Context> native_context = LoadNativeContext(microtask_context);
-
-        CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(microtask_context);
-        SetCurrentContext(native_context);
-
-        TNode<JSReceiver> callable = LoadObjectField<JSReceiver>(
-            microtask, CallableTask::kCallableOffset);
-        Node* const result = CallJS(
-            CodeFactory::Call(isolate(), ConvertReceiverMode::kNullOrUndefined),
-            microtask_context, callable, UndefinedConstant());
-        GotoIfException(result, &if_exception, &var_exception);
-        LeaveMicrotaskContext();
-        SetCurrentContext(current_context);
-        Goto(&loop_next);
-      }
-
-      BIND(&is_callback);
-      {
-        Node* const microtask_callback =
-            LoadObjectField(microtask, CallbackTask::kCallbackOffset);
-        Node* const microtask_data =
-            LoadObjectField(microtask, CallbackTask::kDataOffset);
-
-        // If this turns out to become a bottleneck because of the calls
-        // to C++ via CEntry, we can choose to speed them up using a
-        // similar mechanism that we use for the CallApiFunction stub,
-        // except that calling the MicrotaskCallback is even easier, since
-        // it doesn't accept any tagged parameters, doesn't return a value
-        // and ignores exceptions.
-        //
-        // But from our current measurements it doesn't seem to be a
-        // serious performance problem, even if the microtask is full
-        // of CallHandlerTasks (which is not a realistic use case anyways).
-        Node* const result =
-            CallRuntime(Runtime::kRunMicrotaskCallback, current_context,
-                        microtask_callback, microtask_data);
-        GotoIfException(result, &if_exception, &var_exception);
-        Goto(&loop_next);
-      }
-
-      BIND(&is_promise_resolve_thenable_job);
-      {
-        // Enter the context of the {microtask}.
-        TNode<Context> microtask_context = LoadObjectField<Context>(
-            microtask, PromiseResolveThenableJobTask::kContextOffset);
-        TNode<Context> native_context = LoadNativeContext(microtask_context);
-        CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(microtask_context);
-        SetCurrentContext(native_context);
-
-        Node* const promise_to_resolve = LoadObjectField(
-            microtask, PromiseResolveThenableJobTask::kPromiseToResolveOffset);
-        Node* const then = LoadObjectField(
-            microtask, PromiseResolveThenableJobTask::kThenOffset);
-        Node* const thenable = LoadObjectField(
-            microtask, PromiseResolveThenableJobTask::kThenableOffset);
-
-        Node* const result =
-            CallBuiltin(Builtins::kPromiseResolveThenableJob, native_context,
-                        promise_to_resolve, thenable, then);
-        GotoIfException(result, &if_exception, &var_exception);
-        LeaveMicrotaskContext();
-        SetCurrentContext(current_context);
-        Goto(&loop_next);
-      }
-
-      BIND(&is_promise_fulfill_reaction_job);
-      {
-        // Enter the context of the {microtask}.
-        TNode<Context> microtask_context = LoadObjectField<Context>(
-            microtask, PromiseReactionJobTask::kContextOffset);
-        TNode<Context> native_context = LoadNativeContext(microtask_context);
-        CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(microtask_context);
-        SetCurrentContext(native_context);
-
-        Node* const argument =
-            LoadObjectField(microtask, PromiseReactionJobTask::kArgumentOffset);
-        Node* const handler =
-            LoadObjectField(microtask, PromiseReactionJobTask::kHandlerOffset);
-        Node* const promise_or_capability = LoadObjectField(
-            microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset);
-
-        // Run the promise before/debug hook if enabled.
-        RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
-                       promise_or_capability);
-
-        Node* const result =
-            CallBuiltin(Builtins::kPromiseFulfillReactionJob, microtask_context,
-                        argument, handler, promise_or_capability);
-        GotoIfException(result, &if_exception, &var_exception);
-
-        // Run the promise after/debug hook if enabled.
-        RunPromiseHook(Runtime::kPromiseHookAfter, microtask_context,
-                       promise_or_capability);
-
-        LeaveMicrotaskContext();
-        SetCurrentContext(current_context);
-        Goto(&loop_next);
-      }
-
-      BIND(&is_promise_reject_reaction_job);
-      {
-        // Enter the context of the {microtask}.
-        TNode<Context> microtask_context = LoadObjectField<Context>(
-            microtask, PromiseReactionJobTask::kContextOffset);
-        TNode<Context> native_context = LoadNativeContext(microtask_context);
-        CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(microtask_context);
-        SetCurrentContext(native_context);
-
-        Node* const argument =
-            LoadObjectField(microtask, PromiseReactionJobTask::kArgumentOffset);
-        Node* const handler =
-            LoadObjectField(microtask, PromiseReactionJobTask::kHandlerOffset);
-        Node* const promise_or_capability = LoadObjectField(
-            microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset);
-
-        // Run the promise before/debug hook if enabled.
-        RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
-                       promise_or_capability);
-
-        Node* const result =
-            CallBuiltin(Builtins::kPromiseRejectReactionJob, microtask_context,
-                        argument, handler, promise_or_capability);
-        GotoIfException(result, &if_exception, &var_exception);
-
-        // Run the promise after/debug hook if enabled.
-        RunPromiseHook(Runtime::kPromiseHookAfter, microtask_context,
-                       promise_or_capability);
-
-        LeaveMicrotaskContext();
-        SetCurrentContext(current_context);
-        Goto(&loop_next);
-      }
-
-      BIND(&is_unreachable);
-      Unreachable();
-
-      BIND(&if_exception);
-      {
-        // Report unhandled exceptions from microtasks.
-        CallRuntime(Runtime::kReportMessage, current_context,
-                    var_exception.value());
-        LeaveMicrotaskContext();
-        SetCurrentContext(current_context);
-        Goto(&loop_next);
-      }
-
-      BIND(&loop_next);
-      Branch(IntPtrLessThan(index.value(), num_tasks), &loop, &init_queue_loop);
+      ProcessQueue(current_context, num_total_incoming_tasks, queue,
+                   &start_over);
     }
+
+    // General, but rare case for multiple MicrotaskQueues, where
+    // |incoming_microtasks| contains microtasks for multiple different
+    // MicrotaskQueues. This is not yet implemented for now, but is needed to
+    // support non-default MicrotaskQueue.
+    BIND(&multiple_queue_case);
+    // TODO(tzik):
+    //  Implement.
+    //  - Sort |incoming_microtasks| with the out-of-place bucket sort.
+    //    For Microtask x and y in |incoming_microtasks|,
+    //    x < y iff x.microtask_queue() appears earlier than y.microtask_queue()
+    //    in |incoming_microtasks|.
+    //  - Deliver each group of microtasks to the corresponding MicrotaskQueue.
+    //  - Goto |start_over|.
+    Unreachable();
   }
 }
 
