@@ -16274,6 +16274,8 @@ Handle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
     reactions = handle(reaction->next(), isolate);
 
     STATIC_ASSERT(PromiseReaction::kSize == PromiseReactionJobTask::kSize);
+    Handle<Microtask>::cast(task)->set_microtask_queue(
+        isolate->heap()->default_microtask_queue());
     if (type == PromiseReaction::kFulfill) {
       task->synchronized_set_map(
           ReadOnlyRoots(isolate).promise_fulfill_reaction_job_task_map());
