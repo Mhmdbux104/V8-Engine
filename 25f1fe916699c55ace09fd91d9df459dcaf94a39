@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "550b876f_9c2a3798",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-10-11T12:20:28Z",
+      "side": 0,
+      "message": "I had to remove this as strings which are in the AstConstantStrings would match even if cloning from a different factory.",
+      "range": {
+        "startLine": 252,
+        "startChar": 19,
+        "endLine": 252,
+        "endChar": 20
+      },
+      "revId": "25f1fe916699c55ace09fd91d9df459dcaf94a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
