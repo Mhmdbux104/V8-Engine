@@ -5,6 +5,7 @@
 #include "src/builtins/builtins-iterator-gen.h"
 #include "src/builtins/growable-fixed-array-gen.h"
 
+#include "src/builtins/builtins-collections-gen.h"
 #include "src/builtins/builtins-string-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
@@ -272,7 +273,7 @@ TF_BUILTIN(IterableToListWithSymbolLookup, IteratorBuiltinsAssembler) {
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
   TNode<Object> iterable = CAST(Parameter(Descriptor::kIterable));
 
-  Label slow_path(this), check_string(this);
+  Label slow_path(this), check_string(this), check_map(this), check_set(this);
 
   GotoIfForceSlowPath(&slow_path);
 
@@ -287,10 +288,32 @@ TF_BUILTIN(IterableToListWithSymbolLookup, IteratorBuiltinsAssembler) {
     StringBuiltinsAssembler string_assembler(state());
     GotoIfNot(string_assembler.IsStringPrimitiveWithNoCustomIteration(iterable,
                                                                       context),
-              &slow_path);
+              &check_map);
 
     // Fast path for strings.
     TailCallBuiltin(Builtins::kStringToList, context, iterable);
+  }
+
+  BIND(&check_map);
+  {
+    CollectionsBuiltinsAssembler collection_assembler(state());
+    GotoIfNot(collection_assembler.IsIterableWithOriginalKeyOrValueMapIterator(
+                  iterable, context),
+              &check_set);
+
+    // Fast path for original Key/Value MapIterator.
+    TailCallBuiltin(Builtins::kMapIteratorToList, context, iterable);
+  }
+
+  BIND(&check_set);
+  {
+    CollectionsBuiltinsAssembler collection_assembler(state());
+    GotoIfNot(collection_assembler.IsIterableWithOriginalValueSetIterator(
+                  iterable, context),
+              &slow_path);
+
+    // Fast path for original Set or Key/Value SetIterator.
+    TailCallBuiltin(Builtins::kSetOrSetIteratorToList, context, iterable);
   }
 
   BIND(&slow_path);
