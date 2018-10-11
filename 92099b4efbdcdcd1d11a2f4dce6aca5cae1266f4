@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68e263fc_26a6440b",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-11T23:02:30Z",
+      "side": 1,
+      "message": "Looks like this now does exactly the same as the new version below. Why keep both? The TNode\u003cObject\u003e version can handle everything, no?",
+      "range": {
+        "startLine": 165,
+        "startChar": 33,
+        "endLine": 165,
+        "endChar": 53
+      },
+      "revId": "92099b4efbdcdcd1d11a2f4dce6aca5cae1266f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
