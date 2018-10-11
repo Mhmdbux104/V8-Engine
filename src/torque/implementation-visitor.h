@@ -104,6 +104,94 @@ class LocationReference {
   LocationReference() = default;
 };
 
+template <class T>
+class BindingsManager : public ContextualClass<BindingsManager<T>> {
+ public:
+  class Binding : public T {
+   public:
+    template <class... Args>
+    Binding(const std::string& name, Args&&... args)
+        : T(std::forward<Args>(args)...), name_(name), previous_binding_(this) {
+      std::swap(previous_binding_,
+                BindingsManager::Get().current_bindings_[name]);
+    }
+    ~Binding() {
+      BindingsManager::Get().current_bindings_[name_] = previous_binding_;
+    }
+
+    const std::string& name() const { return name_; }
+    SourcePosition declaration_position() const {
+      return declaration_position_;
+    }
+
+   private:
+    const std::string name_;
+    Binding* previous_binding_;
+    SourcePosition declaration_position_ = CurrentSourcePosition::Get();
+    DISALLOW_COPY_AND_MOVE_AND_ASSIGN(Binding);
+  };
+
+  class BlockBindings {
+   public:
+    void Add(std::string name, T value) {
+      for (const auto& binding : bindings_) {
+        if (binding->name() == name) {
+          ReportError(
+              "redeclaration of name \"", name,
+              "\" in the same block is illegal, previous declaration at: ",
+              binding->declaration_position());
+        }
+      }
+      bindings_.push_back(
+          base::make_unique<Binding>(std::move(name), std::move(value)));
+    }
+
+    std::vector<Binding*> bindings() const {
+      std::vector<Binding*> result;
+      result.reserve(bindings_.size());
+      for (auto& b : bindings_) {
+        result.push_back(b.get());
+      }
+      return result;
+    }
+
+   private:
+    std::vector<std::unique_ptr<Binding>> bindings_;
+  };
+
+  Binding* Lookup(const std::string& name) { return current_bindings_[name]; }
+
+ private:
+  std::unordered_map<std::string, Binding*> current_bindings_;
+};
+
+struct LocalValue {
+  bool is_const;
+  VisitResult value;
+};
+
+struct LocalLabel {
+  Block* block;
+  std::vector<const Type*> parameter_types;
+
+  explicit LocalLabel(Block* block,
+                      std::vector<const Type*> parameter_types = {})
+      : block(block), parameter_types(std::move(parameter_types)) {}
+};
+
+using ValueBindingsManager = BindingsManager<LocalValue>;
+using ValueBinding = ValueBindingsManager::Binding;
+using LabelBindingsManager = BindingsManager<LocalLabel>;
+using LabelBinding = LabelBindingsManager::Binding;
+
+struct Arguments {
+  VisitResultVector parameters;
+  std::vector<LabelBinding*> labels;
+};
+
+bool IsCompatibleSignature(const Signature& sig, const TypeVector& types,
+                           const std::vector<LabelBinding*>& labels);
+
 class ImplementationVisitor : public FileVisitor {
  public:
   explicit ImplementationVisitor(GlobalContext& global_context)
@@ -188,6 +276,8 @@ class ImplementationVisitor : public FileVisitor {
   const Type* Visit(ContinueStatement* stmt);
   const Type* Visit(ForLoopStatement* stmt);
   const Type* Visit(VarDeclarationStatement* stmt);
+  const Type* Visit(VarDeclarationStatement* stmt,
+                    ValueBindingsManager::BlockBindings* block_bindings);
   const Type* Visit(ForOfLoopStatement* stmt);
   const Type* Visit(BlockStatement* block);
   const Type* Visit(ExpressionStatement* stmt);
@@ -224,8 +314,8 @@ class ImplementationVisitor : public FileVisitor {
       base_ = visitor_->assembler().CurrentStack().AboveTop();
     }
     VisitResult Yield(VisitResult result) {
-      DCHECK(!yield_called_);
-      yield_called_ = true;
+      DCHECK(!closed_);
+      closed_ = true;
       if (!result.IsOnStack()) {
         if (!visitor_->assembler().CurrentBlockIsComplete()) {
           visitor_->assembler().DropTo(base_);
@@ -243,22 +333,45 @@ class ImplementationVisitor : public FileVisitor {
                                             result.stack_range().Size()));
     }
 
+    void Close() {
+      DCHECK(!closed_);
+      closed_ = true;
+      if (!visitor_->assembler().CurrentBlockIsComplete()) {
+        visitor_->assembler().DropTo(base_);
+      }
+    }
+
     ~StackScope() {
-      if (yield_called_) {
+      if (closed_) {
         DCHECK_IMPLIES(
             !visitor_->assembler().CurrentBlockIsComplete(),
             base_ == visitor_->assembler().CurrentStack().AboveTop());
-      } else if (!visitor_->assembler().CurrentBlockIsComplete()) {
-        visitor_->assembler().DropTo(base_);
+      } else {
+        Close();
       }
     }
 
    private:
     ImplementationVisitor* visitor_;
     BottomOffset base_;
-    bool yield_called_ = false;
+    bool closed_ = false;
   };
 
+  class BreakContinueActivator {
+   public:
+    BreakContinueActivator(Block* break_block, Block* continue_block)
+        : break_binding_{"_break", LocalLabel{break_block}},
+          continue_binding_{"_continue", LocalLabel{continue_block}} {}
+
+   private:
+    LabelBindingsManager::Binding break_binding_;
+    LabelBindingsManager::Binding continue_binding_;
+  };
+
+  base::Optional<ValueBinding*> TryLookupLocalValue(const std::string& name);
+  base::Optional<LabelBinding*> TryLookupLabel(const std::string& name);
+  LabelBinding* LookupLabel(const std::string& name);
+  Block* LookupSimpleLabel(const std::string& name);
   Callable* LookupCall(const std::string& name, const Arguments& arguments,
                        const TypeVector& specialization_types);
 
@@ -276,17 +389,11 @@ class ImplementationVisitor : public FileVisitor {
   VisitResult GeneratePointerCall(Expression* callee,
                                   const Arguments& parameters, bool tail_call);
 
-  bool GenerateLabeledStatementBlocks(
-      const std::vector<Statement*>& blocks,
-      const std::vector<Label*>& statement_labels, Block* merge_block);
+  void GenerateBranch(const VisitResult& condition, Block* true_block,
+                      Block* false_block);
 
-  void GenerateBranch(const VisitResult& condition, Label* true_label,
-                      Label* false_label);
-
-  bool GenerateExpressionBranch(Expression* expression,
-                                const std::vector<Label*>& statement_labels,
-                                const std::vector<Statement*>& statement_blocks,
-                                Block* merge_block);
+  void GenerateExpressionBranch(Expression* expression, Block* true_block,
+                                Block* false_block);
 
   void GenerateMacroFunctionDeclaration(std::ostream& o,
                                         const std::string& macro_prefix,
@@ -307,20 +414,19 @@ class ImplementationVisitor : public FileVisitor {
     Visit(callable, MakeSignature(signature), body);
   }
 
-  void CreateBlockForLabel(Label* label, Stack<const Type*> stack);
-
-  void GenerateLabelBind(Label* label);
-
-  StackRange GenerateLabelGoto(Label* label,
+  StackRange GenerateLabelGoto(LocalLabel* label,
                                base::Optional<StackRange> arguments = {});
 
-  std::vector<Label*> LabelsFromIdentifiers(
+  std::vector<LabelBinding*> LabelsFromIdentifiers(
       const std::vector<std::string>& names);
 
   StackRange LowerParameter(const Type* type, const std::string& parameter_name,
                             Stack<std::string>* lowered_parameters);
 
-  std::string ExternalLabelParameterName(Label* label, size_t i);
+  std::string ExternalLabelName(const std::string& label_name);
+  std::string ExternalLabelParameterName(const std::string& label_name,
+                                         size_t i);
+  std::string ExternalParameterName(const std::string& name);
 
   std::ostream& source_out() { return module_->source_stream(); }
 

@@ -48,6 +48,10 @@ inline std::string PositionAsString(SourcePosition pos) {
          std::to_string(pos.line + 1) + ":" + std::to_string(pos.column + 1);
 }
 
+std::ostream& operator<<(std::ostream& out, SourcePosition pos) {
+  return out << PositionAsString(pos);
+}
+
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8
