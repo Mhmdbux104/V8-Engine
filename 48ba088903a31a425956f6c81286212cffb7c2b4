@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05e08ac3_5a59bc33",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4881,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-11T08:37:46Z",
+      "side": 1,
+      "message": "TODO(ishell): if this validation ever become a bottleneck consider adding a bit to the Map telling whether it contains fields whose field types may be cleared.",
+      "parentUuid": "a57bdd2d_9210432d",
+      "range": {
+        "startLine": 4881,
+        "startChar": 16,
+        "endLine": 4881,
+        "endChar": 23
+      },
+      "revId": "48ba088903a31a425956f6c81286212cffb7c2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c979685_8fb1e84a",
         "filename": "src/objects.cc",
         "patchSetId": 3
