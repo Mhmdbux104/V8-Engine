@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7125eb2_39bc49a2",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-10-11T13:11:23Z",
+      "side": 1,
+      "message": "What about typedefing this to something less wordy? :)",
+      "revId": "c877e42523fd48c0d5eb613806acdb37da546f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c6dc1ec_7ed2b7b9",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2558,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-10-11T13:11:23Z",
+      "side": 1,
+      "message": "Would be nicer to have a single check on the stream; can_be_cloned_for_parallel_access() or so?",
+      "revId": "c877e42523fd48c0d5eb613806acdb37da546f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
