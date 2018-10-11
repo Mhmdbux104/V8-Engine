@@ -16,10 +16,12 @@
 #include "src/contexts.h"
 #include "src/intl.h"
 #include "src/objects.h"
+#include "src/objects/managed.h"
 #include "unicode/locid.h"
 #include "unicode/uversion.h"
 
 namespace U_ICU_NAMESPACE {
+class BreakIterator;
 class DecimalFormat;
 class SimpleDateFormat;
 class UnicodeString;
@@ -236,6 +238,11 @@ class Intl {
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> CachedOrNewService(
       Isolate* isolate, Handle<String> service, Handle<Object> locales,
       Handle<Object> options, Handle<Object> internal_options);
+
+  // Utility function to set text to BreakIterator.
+  static Managed<icu::UnicodeString>* SetTextToBreakIterator(
+      Isolate* isolate, Handle<String> text,
+      icu::BreakIterator* break_iterator);
 };
 
 }  // namespace internal
