@@ -402,6 +402,11 @@ class Platform {
    */
   virtual TracingController* GetTracingController() = 0;
 
+  /**
+   *
+   */
+  virtual void DumpWithoutCrash() {}
+
  protected:
   /**
    * Default implementation of current wall-clock time in milliseconds
