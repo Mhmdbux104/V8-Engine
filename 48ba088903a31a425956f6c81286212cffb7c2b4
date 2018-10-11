@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a57bdd2d_9210432d",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4881,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-11T08:33:06Z",
+      "side": 1,
+      "message": "We need to do this for the candidate migration target map instead. Doing this check for the old map is too restrictive. The cached migration target could already be the correct result of updating which we can use as long as it does not contain cleared field types.",
+      "range": {
+        "startLine": 4881,
+        "startChar": 16,
+        "endLine": 4881,
+        "endChar": 23
+      },
+      "revId": "48ba088903a31a425956f6c81286212cffb7c2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c979685_8fb1e84a",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4885,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-11T08:33:06Z",
+      "side": 1,
+      "message": "\u0026\u0026",
+      "range": {
+        "startLine": 4885,
+        "startChar": 40,
+        "endLine": 4885,
+        "endChar": 43
+      },
+      "revId": "48ba088903a31a425956f6c81286212cffb7c2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
