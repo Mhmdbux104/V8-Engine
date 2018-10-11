@@ -19,6 +19,8 @@ CAST_ACCESSOR(Microtask)
 CAST_ACCESSOR(CallbackTask)
 CAST_ACCESSOR(CallableTask)
 
+ACCESSORS(Microtask, microtask_queue, MicrotaskQueue, kMicrotaskQueueOffset)
+
 ACCESSORS(CallableTask, callable, JSReceiver, kCallableOffset)
 ACCESSORS(CallableTask, context, Context, kContextOffset)
 

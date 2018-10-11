@@ -1597,6 +1597,10 @@ Handle<CallableTask> Factory::NewCallableTask(Handle<JSReceiver> callable,
       Handle<CallableTask>::cast(NewStruct(CALLABLE_TASK_TYPE));
   microtask->set_callable(*callable);
   microtask->set_context(*context);
+
+  // TODO(tzik): Take the microtask queue from |context|.
+  microtask->set_microtask_queue(isolate()->heap()->default_microtask_queue());
+
   return microtask;
 }
 
@@ -1606,6 +1610,10 @@ Handle<CallbackTask> Factory::NewCallbackTask(Handle<Foreign> callback,
       Handle<CallbackTask>::cast(NewStruct(CALLBACK_TASK_TYPE));
   microtask->set_callback(*callback);
   microtask->set_data(*data);
+
+  // TODO(tzik): Add a microtask queue parameter.
+  microtask->set_microtask_queue(isolate()->heap()->default_microtask_queue());
+
   return microtask;
 }
 
@@ -1620,6 +1628,10 @@ Handle<PromiseResolveThenableJobTask> Factory::NewPromiseResolveThenableJobTask(
   microtask->set_then(*then);
   microtask->set_thenable(*thenable);
   microtask->set_context(*context);
+
+  // TODO(tzik): Take the microtask queue from |context|.
+  microtask->set_microtask_queue(isolate()->heap()->default_microtask_queue());
+
   return microtask;
 }
 
@@ -1630,6 +1642,9 @@ Handle<MicrotaskQueue> Factory::NewMicrotaskQueue() {
       Handle<MicrotaskQueue>::cast(NewStruct(MICROTASK_QUEUE_TYPE, TENURED));
   microtask_queue->set_queue(*empty_fixed_array());
   microtask_queue->set_pending_microtask_count(0);
+  microtask_queue->set_incoming_microtask_count(0);
+  microtask_queue->set_bucket_begin(-1);
+  microtask_queue->set_bucket_current(-1);
   return microtask_queue;
 }
 
