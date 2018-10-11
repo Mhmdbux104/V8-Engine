@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab6fe0bb_7949865b",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2610,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-11T14:39:03Z",
+      "side": 1,
+      "message": "Should this be ExternalOperand?",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15af3b79_8bc96bcd",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2670,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-11T14:39:03Z",
+      "side": 1,
+      "message": "Hmm isn\u0027t it a bit scary to potentially use esp/ebp as scratch? We could initialize esp/ebp first and use esi as scratch everywhere :)",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad80053_27d0862c",
+        "filename": "src/ia32/macro-assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-11T14:39:03Z",
+      "side": 1,
+      "message": "We *could* add Load(Register,ExternalReference) as on x64. This would cover the most common usecase, and we\u0027d stay a bit more consistent between architectures. As you like.",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "271b33f6_15cbbb3e",
+        "filename": "src/turbo-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-11T14:39:03Z",
+      "side": 1,
+      "message": "Is this dead code? I don\u0027t see this being set anywhere except on arm/ppc/s390. I\u0027d prefer to just replace this with RootRegisterOffsetForExternalReference.",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6e7246_a99c6043",
+        "filename": "src/turbo-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-11T14:39:03Z",
+      "side": 1,
+      "message": "Nit: Please add an empty line above these, and pass \u0027ExternalReference\u0026 reference\u0027 for consistency. (Or actually, see the next file\u0027s comment first :)",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e237c70c_947127ae",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-11T14:39:03Z",
+      "side": 1,
+      "message": "I don\u0027t think this block is needed, the Move(Register,ExternalReference) overload already contains indirect load logic. Perhaps we should add a similar Move overload to ia32.",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
