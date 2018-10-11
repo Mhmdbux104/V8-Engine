@@ -1815,6 +1815,10 @@ void MacroAssembler::AssertGeneratorObject(Register object) {
   push(object);
   LoadP(map, FieldMemOperand(object, HeapObject::kMapOffset));
 
+  // Check if JSAsyncFunctionObject (See MacroAssembler::CompareInstanceType)
+  CmpP(instance_type, Operand(JS_ASYNC_FUNCTION_OBJECT_TYPE));
+  beq(&do_check);
+
   // Check if JSGeneratorObject
   Label do_check;
   Register instance_type = object;
