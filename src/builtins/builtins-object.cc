@@ -426,5 +426,19 @@ BUILTIN(ObjectSeal) {
   return *object;
 }
 
+BUILTIN(MarkAsEmbedderObject) {
+  HandleScope scope(isolate);
+  Handle<Object> object = args.atOrUndefined(isolate, 1);
+  Handle<Name> key = isolate->extras_embedder_object_marker();
+  if (object->IsJSObject()) {
+    const auto o =
+        Object::SetProperty(isolate, object, key, key, LanguageMode::kStrict);
+
+    if (o.is_null()) return nullptr;
+    return *object;
+  }
+  return *object;
+}
+
 }  // namespace internal
 }  // namespace v8
