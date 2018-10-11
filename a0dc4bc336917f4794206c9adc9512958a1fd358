@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ea0586f_8262a48b",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3388,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-11T10:29:24Z",
+      "side": 1,
+      "message": "Is this part still useful for anything, then?",
+      "range": {
+        "startLine": 3375,
+        "startChar": 0,
+        "endLine": 3388,
+        "endChar": 5
+      },
+      "revId": "a0dc4bc336917f4794206c9adc9512958a1fd358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
