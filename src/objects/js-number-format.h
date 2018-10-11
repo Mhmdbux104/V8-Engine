@@ -33,7 +33,7 @@ class JSNumberFormat : public JSObject {
       Handle<Object> locales, Handle<Object> options);
 
   // ecma402/#sec-unwrapnumberformat
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSNumberFormat> UnwrapNumberFormat(
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSNumberFormat> Unwrap(
       Isolate* isolate, Handle<JSReceiver> format_holder);
 
   // ecma402/#sec-intl.numberformat.prototype.resolvedoptions

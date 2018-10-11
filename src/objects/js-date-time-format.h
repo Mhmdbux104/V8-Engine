@@ -29,12 +29,12 @@ class JSDateTimeFormat : public JSObject {
       Isolate* isolate, Handle<JSDateTimeFormat> date_time_format,
       Handle<Object> locales, Handle<Object> options);
 
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> ResolvedOptions(
+  V8_WARN_UNUSED_RESULT static Handle<JSObject> ResolvedOptions(
       Isolate* isolate, Handle<JSDateTimeFormat> date_time_format);
 
   // ecma402/#sec-unwrapdatetimeformat
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSDateTimeFormat>
-  UnwrapDateTimeFormat(Isolate* isolate, Handle<JSReceiver> format_holder);
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSDateTimeFormat> Unwrap(
+      Isolate* isolate, Handle<JSReceiver> format_holder);
 
   // Convert the options to ICU DateTimePatternGenerator skeleton.
   static Maybe<std::string> OptionsToSkeleton(Isolate* isolate,
