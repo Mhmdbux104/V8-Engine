@@ -16,6 +16,24 @@
       "revId": "91066b4a7739eb0610eceb6ec65a09bcb23e3217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a28ef3f1_60bb6e40",
+        "filename": "src/objects/managed.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-12T08:46:10Z",
+      "side": 0,
+      "message": "It was not *that* bad, the code only disallows calling \"v8 apis\". This unregistering was probably fine. But doing it in the second pass is even better of course :)",
+      "parentUuid": "5cb92dfa_94e5fcb8",
+      "revId": "91066b4a7739eb0610eceb6ec65a09bcb23e3217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
