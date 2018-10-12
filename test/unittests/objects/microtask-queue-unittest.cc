@@ -23,14 +23,21 @@ class MicrotaskQueueTest : public TestWithIsolate {
 };
 
 TEST_F(MicrotaskQueueTest, EnqueueMicrotask) {
-  Handle<MicrotaskQueue> microtask_queue = factory()->NewMicrotaskQueue();
+  Handle<MicrotaskQueue> microtask_queue(
+      isolate()->heap()->default_microtask_queue(), isolate());
   Handle<Microtask> microtask = NewMicrotask();
 
   EXPECT_EQ(0, microtask_queue->pending_microtask_count());
-  MicrotaskQueue::EnqueueMicrotask(isolate(), microtask_queue, microtask);
-  EXPECT_EQ(1, microtask_queue->pending_microtask_count());
-  ASSERT_LE(1, microtask_queue->queue()->length());
-  EXPECT_EQ(*microtask, microtask_queue->queue()->get(0));
+  EXPECT_EQ(0, microtask_queue->incoming_microtask_count());
+  EXPECT_EQ(0, isolate()->total_incoming_microtask_count());
+  MicrotaskQueue::EnqueueMicrotask(isolate(), microtask);
+
+  EXPECT_EQ(0, microtask_queue->pending_microtask_count());
+  EXPECT_EQ(0, microtask_queue->queue()->length());
+  EXPECT_EQ(1, microtask_queue->incoming_microtask_count());
+  EXPECT_EQ(1, isolate()->total_incoming_microtask_count());
+  ASSERT_LE(1, isolate()->heap()->incoming_microtasks()->length());
+  EXPECT_EQ(*microtask, isolate()->heap()->incoming_microtasks()->get(0));
 
   std::vector<Handle<Microtask>> microtasks;
   microtasks.push_back(microtask);
@@ -39,15 +46,18 @@ TEST_F(MicrotaskQueueTest, EnqueueMicrotask) {
   int queue_capacity = microtask_queue->queue()->length();
   for (int i = 0; i < queue_capacity; ++i) {
     microtask = NewMicrotask();
-    MicrotaskQueue::EnqueueMicrotask(isolate(), microtask_queue, microtask);
+    MicrotaskQueue::EnqueueMicrotask(isolate(), microtask);
     microtasks.push_back(microtask);
   }
 
   int num_tasks = static_cast<int>(microtasks.size());
-  EXPECT_EQ(num_tasks, microtask_queue->pending_microtask_count());
-  ASSERT_LE(num_tasks, microtask_queue->queue()->length());
+  EXPECT_EQ(0, microtask_queue->pending_microtask_count());
+  EXPECT_EQ(0, microtask_queue->queue()->length());
+  EXPECT_EQ(num_tasks, microtask_queue->incoming_microtask_count());
+  EXPECT_EQ(num_tasks, isolate()->total_incoming_microtask_count());
+  ASSERT_LE(num_tasks, isolate()->heap()->incoming_microtasks()->length());
   for (int i = 0; i < num_tasks; ++i) {
-    EXPECT_EQ(*microtasks[i], microtask_queue->queue()->get(i));
+    EXPECT_EQ(*microtasks[i], isolate()->heap()->incoming_microtasks()->get(i));
   }
 }
 

@@ -16363,6 +16363,10 @@ Handle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
                     PromiseRejectReactionJobTask::kPromiseOrCapabilityOffset);
     }
 
+    // TODO(tzik): Take |microtask_queue| from |context|.
+    Handle<Microtask>::cast(task)->set_microtask_queue(
+        isolate->heap()->default_microtask_queue());
+
     isolate->EnqueueMicrotask(Handle<PromiseReactionJobTask>::cast(task));
   }
 
