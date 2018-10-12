@@ -519,9 +519,8 @@ bool FinalizeUnoptimizedCode(
         Compiler::GetSharedFunctionInfo(
             inner_job->compilation_info()->literal(), parse_info->script(),
             isolate);
-    // The inner function might be compiled already if compiling for debug.
-    // TODO(rmcilroy): Fix this and DCHECK !is_compiled() once Full-Codegen dies
-    if (inner_shared_info->is_compiled()) continue;
+    // The inner function should not be compiled already.
+    DCHECK(!inner_shared_info->is_compiled());
     if (FinalizeUnoptimizedCompilationJob(inner_job.get(), inner_shared_info,
                                           isolate) !=
         CompilationJob::SUCCEEDED) {
