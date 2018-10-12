@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb14644e_00c61f8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-12T09:41:16Z",
+      "side": 1,
+      "message": "Why do you say \"keys/values iterators of JSMap\" but only \"values iterator of JSSet\"?",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8603fbd4_b7fe5906",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-12T09:41:16Z",
+      "side": 1,
+      "message": "Move this last sentence into the next paragraph.",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68123c95_f1a8f66a",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-12T09:41:16Z",
+      "side": 1,
+      "message": "??",
+      "range": {
+        "startLine": 266,
+        "startChar": 3,
+        "endLine": 266,
+        "endChar": 8
+      },
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a46dbd0f_0a1ae2db",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-12T09:41:16Z",
+      "side": 1,
+      "message": "Nit: remove empty line and comment (the conditional already explains the situation).",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e768c6c9_df55b7b6",
+        "filename": "test/mjsunit/es6/map-iterator-11.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-12T09:41:16Z",
+      "side": 1,
+      "message": "Nit: remove empty line.",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e16c5c33_5e3d413a",
+        "filename": "test/mjsunit/es6/map-iterator-11.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-12T09:41:16Z",
+      "side": 1,
+      "message": "Please check [...iterator] here too (should still be empty).",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
