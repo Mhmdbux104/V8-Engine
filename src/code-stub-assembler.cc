@@ -4564,7 +4564,7 @@ void CodeStubAssembler::MoveElements(ElementsKind kind,
                                      TNode<IntPtrT> length) {
   Label finished(this);
   Label needs_barrier(this);
-  const bool needs_barrier_check = IsObjectElementsKind(kind);
+  const bool needs_barrier_check = !IsDoubleElementsKind(kind);
 
   DCHECK(IsFastElementsKind(kind));
   CSA_ASSERT(this, IsFixedArrayWithKind(elements, kind));
@@ -4651,7 +4651,7 @@ void CodeStubAssembler::CopyElements(ElementsKind kind,
                                      TNode<IntPtrT> length) {
   Label finished(this);
   Label needs_barrier(this);
-  const bool needs_barrier_check = IsObjectElementsKind(kind);
+  const bool needs_barrier_check = !IsDoubleElementsKind(kind);
 
   DCHECK(IsFastElementsKind(kind));
   CSA_ASSERT(this, IsFixedArrayWithKind(dst_elements, kind));
