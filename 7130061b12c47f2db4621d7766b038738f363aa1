@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "cd6d40c9_f83c5007",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "Just wanted to point out that Factory::NewNativeContext also has some initialization to default values; and that each field is already initialized to undefined.",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9416914_ce1e05a4",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 45
@@ -13,6 +30,176 @@
       "writtenOn": "2018-10-12T03:52:32Z",
       "side": 1,
       "message": "Tobias, this was another oddity I noticed after rebasing on top of Torque IR.\nFor whatever reason inlining the BufferInit macro seemed to work around the issue.\nAny ideas?\n\nUpdate: I got a similar error when trying make all BufferXXX macros take the Buffer as an implicit parameter. Not sure how the two are connected.",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "653fab8d_c318cb30",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "Why is this \u0027\u003e\u003e\u0027 instead of \u0027\u003e\u003e\u003e\u0027? The expectation is that \u0027\u003e\u003e\u0027 has a sticky MSB while \u0027\u003e\u003e\u003e\u0027 shifts in zeroes.",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b03d26_25bec771",
+        "filename": "src/builtins/builtins-array-gen.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "Wow oO Please add a comment that while we fetch the callable for a specialization, it\u0027s only used for the descriptor and we can actually call another specialization (with the same interface).",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19636657_006ff657",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 5898,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "Feel free to remove the const, and have a look at the IsSetWord32 helper.",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c520da_5934d388",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 2857,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "Can you explain? The ToSmiConstant calls above are just to determine if either left or right is a smi, and if so you simplify to WordEqual? Could we ever attempt to compare a smi and heap number of identical values? Do we have a shortcut for the case where both left and right are constants somewhere?",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48fe8eb5_b0ba7228",
+        "filename": "src/external-reference.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s move this up to the S\u0027s (feel free to sort the few inconsistencies up there).",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b11b4cf_6b42116d",
+        "filename": "src/objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 11481,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "Nit: // static",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e1547ff_abf5f057",
+        "filename": "src/objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 11487,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "We could also DCHECK the types of fixed_array, separator and dest (we could be passing in anything).",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8966fd_0cf9cc04",
+        "filename": "src/objects/string.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "Is there any benefit to having this in String? Otherwise it probably makes more sense in JSArray.\n\nAlso, the name implies some kind of general mechanism while this is only usable by Array.p.join. Maybe something like \u0027ArrayJoinConcatToSequentialString\u0027 or similar would be better?",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3df5a286_825718ad",
+        "filename": "test/debugger/debug/side-effect/debug-evaluate-no-side-effect-builtins.js",
+        "patchSetId": 45
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "Out of curiosity why does toLocaleString still fail?",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f507ecf4_e51271c2",
+        "filename": "test/mjsunit/array-join.js",
+        "patchSetId": 45
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "Looks like this can go as well",
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

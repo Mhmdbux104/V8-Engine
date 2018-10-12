@@ -475,6 +475,24 @@
     },
     {
       "key": {
+        "uuid": "85593030_97996725",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "Even with function pointers, we still improve over the JS version though, don\u0027t we? My gut feeling is to prefer fn ptrs not just due to code size, but also since they\u0027ve worked out well for us architecturally in Array.p.sort.",
+      "parentUuid": "351e3cdb_1f695c1a",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d15a8342_5cedd287",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -714,6 +732,24 @@
       "side": 1,
       "message": "Are you thinking something like this?\n\n\n  builtin ConvertToString\u003cElementsAccessor: type\u003e(\n      context: Context, element: Object, locales: Object,\n      options: Object, useToLocaleString: constexpr bool): String {\n    ...\n  }\n\n\nIf so, it displeases the compiler...\n\n\n# Fatal error in ../../src/torque/types.cc, line 78\n# Debug check failed: result.substr(0, 6) \u003d\u003d \"TNode\u003c\" (bool vs. 0x10f0aef0e).",
       "parentUuid": "2575eb4b_dae2a3b3",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5e45271_73104237",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:12:48Z",
+      "side": 1,
+      "message": "I think I meant (it\u0027s been a while :): \n\n builtin ConvertToString\u003cElementsAccessor: type, ToStringStrategy: type\u003e()",
+      "parentUuid": "e4e18df2_4c5ac26d",
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
