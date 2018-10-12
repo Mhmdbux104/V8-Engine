@@ -1136,13 +1136,27 @@ void Shell::RealmEval(const v8::FunctionCallbackInfo<v8::Value>& args) {
     Throw(args.GetIsolate(), "Invalid argument");
     return;
   }
-  ScriptCompiler::Source script_source(
+
+  Local<String> script_string(
       args[1]->ToString(isolate->GetCurrentContext()).ToLocalChecked());
   Local<UnboundScript> script;
-  if (!ScriptCompiler::CompileUnboundScript(isolate, &script_source)
-           .ToLocal(&script)) {
-    return;
+  if (args.Length() >= 2 && args[2]->IsString()) {
+    // Provide a script origin.
+    ScriptOrigin origin(
+        args[2]->ToString(isolate->GetCurrentContext()).ToLocalChecked());
+    ScriptCompiler::Source script_source(script_string, origin);
+    if (!ScriptCompiler::CompileUnboundScript(isolate, &script_source)
+             .ToLocal(&script)) {
+      return;
+    }
+  } else {
+    ScriptCompiler::Source script_source(script_string);
+    if (!ScriptCompiler::CompileUnboundScript(isolate, &script_source)
+             .ToLocal(&script)) {
+      return;
+    }
   }
+
   Local<Context> realm = Local<Context>::New(isolate, data->realms_[index]);
   realm->Enter();
   int previous_index = data->realm_current_;
