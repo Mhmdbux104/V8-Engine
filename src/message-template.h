@@ -291,6 +291,8 @@ namespace internal {
   T(SuperAlreadyCalled, "Super constructor may only be called once")           \
   T(UnsupportedSuper, "Unsupported reference to 'super'")                      \
   /* RangeError */                                                             \
+  T(IllegalTypeWhileStyleNarrow,                                               \
+    "While style is 'narrow', use 'unit' for type only. '%' is disallowed")    \
   T(BigIntDivZero, "Division by zero")                                         \
   T(BigIntNegativeExponent, "Exponent must be positive")                       \
   T(BigIntTooBig, "Maximum BigInt size exceeded")                              \
