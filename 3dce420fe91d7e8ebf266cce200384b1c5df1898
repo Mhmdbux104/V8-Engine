@@ -1106,6 +1106,24 @@
     },
     {
       "key": {
+        "uuid": "56d22d97_7f4d4ea1",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:25:17Z",
+      "side": 1,
+      "message": "Yeah I don\u0027t feel strongly either.",
+      "parentUuid": "1e1d4896_d95cd2f4",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5923a857_1f48afa5",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -1243,6 +1261,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "514aae0d_0082f2e0",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:25:17Z",
+      "side": 1,
+      "message": "Commented there - I\u0027m not sure the optimization is sound. Let\u0027s continue this discussion at new comment though :)",
+      "parentUuid": "d57af91a_725b1e5a",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

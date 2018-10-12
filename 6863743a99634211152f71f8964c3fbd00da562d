@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d4b1566c_108ea8f5",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:25:17Z",
+      "side": 1,
+      "message": "Hmm possible but doubtful. If you were affected by that CL, I think you should\u0027ve seen build failures at least in debug mode.\n\nOOM\u0027s shouldn\u0027t happen though, please leave a TODO if we don\u0027t fix this before landing.",
+      "parentUuid": "5339014b_ee4c1db0",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28f0d1d5_f65f45c6",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 19
@@ -908,6 +926,24 @@
       "side": 1,
       "message": "Were you thinking of something like ArrayLengthDecreased() in array-join-element-tostring-side-effects.js\n\n(function ArrayLengthDecreased() {\n  let callCount \u003d 0;\n  const a \u003d [\n    {\n      toString() {\n        callCount++;\n        a.pop();\n        return \u00271\u0027;\n      }\n    },\n    \u00272\u0027\n  ];\n  assertSame(\u00271,\u0027, a.join());\n  assertSame(1, callCount);\n  assertSame(\u00271\u0027, a.join());\n})();\n\n\n... or like deleting from the Array.prototype?",
       "parentUuid": "ae789009_12078284",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "325ac2ac_f1f89d41",
+        "filename": "test/mjsunit/array-join-element-tostring-prototype-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T10:25:17Z",
+      "side": 1,
+      "message": "Something like ArrayLengthDecreased, yeah, but with deletion of an element in the middle of the array (should also trigger a holey transition).",
+      "parentUuid": "a9120a5b_9309c930",
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
