@@ -143,7 +143,11 @@ class PromiseReaction : public Struct {
   // a PromiseCapability (general case), or undefined (in case of await).
   DECL_ACCESSORS(promise_or_capability, HeapObject)
 
-  static const int kNextOffset = Struct::kHeaderSize;
+  // A reserved space for microtask_queue after morphing this to
+  // PromiseReactionJobTask.
+  static const int kReserved = Struct::kHeaderSize;
+
+  static const int kNextOffset = kReserved + kPointerSize;
   static const int kRejectHandlerOffset = kNextOffset + kPointerSize;
   static const int kFulfillHandlerOffset = kRejectHandlerOffset + kPointerSize;
   static const int kPromiseOrCapabilityOffset =
