@@ -22,6 +22,30 @@
       "revId": "a0dc4bc336917f4794206c9adc9512958a1fd358",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ca22a3_1e94d56c",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3388,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-10-12T08:42:05Z",
+      "side": 1,
+      "message": "As discussed, this handles deferred successor blocks. Probably not worthwhile, really.",
+      "parentUuid": "7ea0586f_8262a48b",
+      "range": {
+        "startLine": 3375,
+        "startChar": 0,
+        "endLine": 3388,
+        "endChar": 5
+      },
+      "revId": "a0dc4bc336917f4794206c9adc9512958a1fd358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
