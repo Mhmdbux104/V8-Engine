@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "335ef8b8_6f574715",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2295,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-12T13:45:47Z",
+      "side": 1,
+      "message": "Maybe here you could do an\n`else {\n  DoSync\u003cFinishModule\u003e();\n}`\nhere instead of in AsyncStreamingProcessor::Deserialize. I think this would keep the code more local.",
+      "revId": "8a7490e692c2cd3f8df2607e9727874c5a4ee43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7f3677c_5d8c6d35",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2863,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-12T13:45:47Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "8a7490e692c2cd3f8df2607e9727874c5a4ee43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53b655e7_2b49e640",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-12T13:45:47Z",
+      "side": 1,
+      "message": "I think there is no need for a default parameter here, because this function is not called very often. You could introduce an enum if you want if you think a boolean flag is not really understandable.",
+      "range": {
+        "startLine": 114,
+        "startChar": 39,
+        "endLine": 114,
+        "endChar": 47
+      },
+      "revId": "8a7490e692c2cd3f8df2607e9727874c5a4ee43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
