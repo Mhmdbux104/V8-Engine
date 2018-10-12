@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "3a53b448_1902ca01",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T14:17:39Z",
+      "side": 1,
+      "message": "This and below will also need\n Assembler::AllowExplicitEbxAccessScope read_only_access(this);",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bad80053_27d0862c",
         "filename": "src/ia32/macro-assembler-ia32.h",
         "patchSetId": 4
