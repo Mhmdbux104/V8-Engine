@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4be1ea3_5139ddd5",
+        "filename": "test/mjsunit/harmony/weakrefs/basics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-12T11:46:43Z",
+      "side": 1,
+      "message": "Please add more tests:\n* test that verifies the descriptor of holdings using Object.getOwnPropertyDescriptor\n* test that calls this getter with a non weak cell receiver",
+      "revId": "69f099d2c37bd969ec020c4105c6a0f686194306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
