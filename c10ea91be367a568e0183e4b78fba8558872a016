@@ -36,6 +36,97 @@
     },
     {
       "key": {
+        "uuid": "664bd5d1_5088ba44",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-12T11:22:46Z",
+      "side": 1,
+      "message": "You don\u0027t need to Untag here. I think it makes more sense to do a WordEqual comparison with SmiConstant(0).",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41cf8eb9_c25b1e12",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-12T11:22:46Z",
+      "side": 1,
+      "message": "Remove this comment.",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7a7f89c_c2be692f",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-12T11:22:46Z",
+      "side": 1,
+      "message": "%MapIteratorPrototype%",
+      "range": {
+        "startLine": 649,
+        "startChar": 42,
+        "endLine": 649,
+        "endChar": 72
+      },
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e667e63_3e162d2e",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-12T11:22:46Z",
+      "side": 1,
+      "message": "Nit: remove empty line.",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52ab9849_26f18674",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-12T11:22:46Z",
+      "side": 1,
+      "message": "You never set the result to true? Replace exit with if_true and add the assignment.",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68123c95_f1a8f66a",
         "filename": "src/builtins/builtins-iterator-gen.cc",
         "patchSetId": 5
