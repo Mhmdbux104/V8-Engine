@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2d1969f_e43f5225",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-12T09:47:22Z",
+      "side": 1,
+      "message": "Not a typo, the Harmony proposal for {Object.is} used to refer to this as \"egal\"[1]. We could reference \"Object.is\" here instead. WDYT?\n\n[1] http://wiki.ecmascript.org/doku.php?id\u003dharmony:egal",
+      "range": {
+        "startLine": 1356,
+        "startChar": 31,
+        "endLine": 1356,
+        "endChar": 36
+      },
+      "revId": "1ed97611f544813c187280e2728a02ef349674eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
