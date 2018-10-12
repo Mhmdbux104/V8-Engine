@@ -763,6 +763,7 @@ void Heap::CreateInitialObjects() {
       factory->NewManyClosuresCell(factory->undefined_value());
   set_many_closures_cell(*many_closures_cell);
 
+  set_incoming_microtasks(*factory->empty_fixed_array());
   set_default_microtask_queue(*factory->NewMicrotaskQueue());
 
   {
