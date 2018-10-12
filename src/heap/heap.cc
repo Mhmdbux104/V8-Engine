@@ -3641,12 +3641,12 @@ Code* Heap::builtin(int index) {
   DCHECK(Builtins::IsBuiltinId(index));
   // Code::cast cannot be used here since we access builtins
   // during the marking phase of mark sweep. See IC::Clear.
-  return reinterpret_cast<Code*>(builtins_table()[index]);
+  return reinterpret_cast<Code*>(isolate()->builtins_table()[index]);
 }
 
 Address Heap::builtin_address(int index) {
   DCHECK(Builtins::IsBuiltinId(index) || index == Builtins::builtin_count);
-  return reinterpret_cast<Address>(&builtins_table()[index]);
+  return reinterpret_cast<Address>(&isolate()->builtins_table()[index]);
 }
 
 void Heap::set_builtin(int index, HeapObject* builtin) {
@@ -3654,7 +3654,7 @@ void Heap::set_builtin(int index, HeapObject* builtin) {
   DCHECK(Internals::HasHeapObjectTag(builtin));
   // The given builtin may be completely uninitialized thus we cannot check its
   // type here.
-  builtins_table()[index] = builtin;
+  isolate()->builtins_table()[index] = builtin;
 }
 
 void Heap::IterateRoots(RootVisitor* v, VisitMode mode) {
@@ -3842,7 +3842,7 @@ void Heap::IterateWeakGlobalHandles(RootVisitor* v) {
 void Heap::IterateBuiltins(RootVisitor* v) {
   for (int i = 0; i < Builtins::builtin_count; i++) {
     v->VisitRootPointer(Root::kBuiltins, Builtins::name(i),
-                        &builtins_table()[i]);
+                        &isolate()->builtins_table()[i]);
   }
 }
 
@@ -4390,8 +4390,6 @@ void Heap::SetUp() {
   }
 
   write_protect_code_memory_ = FLAG_write_protect_code_memory;
-
-  isolate_data_.external_reference_table()->Init(isolate_);
 }
 
 void Heap::InitializeHashSeed() {
