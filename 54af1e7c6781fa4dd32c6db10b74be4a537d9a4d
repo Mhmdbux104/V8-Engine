@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6531417_abb02544",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-12T16:18:25Z",
+      "side": 1,
+      "message": "scary, but I see this is an existing pattern. It\u0027d be nice to clean this up at some point (make a new mock compile job that blocks, or at least wrap these test helpers in methods, e.g. SetWillBlockForTesting, WaitUntilBlockedForTesting, ContinueBlockedForTesting or similar).\n\nBut, unrelated to this CL :)",
+      "range": {
+        "startLine": 701,
+        "startChar": 0,
+        "endLine": 702,
+        "endChar": 3
+      },
+      "revId": "54af1e7c6781fa4dd32c6db10b74be4a537d9a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
