@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ccb10cc_f0dc75af",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-12T11:38:02Z",
+      "side": 1,
+      "message": "nit: target",
+      "range": {
+        "startLine": 41,
+        "startChar": 17,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "3f25a9b35236bf5887873297bceaf8b13ac47fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad687bae_2a9157bf",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-12T11:38:02Z",
+      "side": 1,
+      "message": "Should this be IsJSReceiver? Why shouldn\u0027t proxies be targets? In either case, please add tests",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "3f25a9b35236bf5887873297bceaf8b13ac47fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9675a9e_dd5062e5",
+        "filename": "src/message-template.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-12T11:38:02Z",
+      "side": 1,
+      "message": "Please add messages/ test for these",
+      "revId": "3f25a9b35236bf5887873297bceaf8b13ac47fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c2ae15a_b69873b7",
+        "filename": "test/mjsunit/harmony/weakrefs/basics.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-12T11:38:02Z",
+      "side": 1,
+      "message": "Please add tests for all the primitives (boolean, string, symbol, null) and proxy",
+      "revId": "3f25a9b35236bf5887873297bceaf8b13ac47fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
