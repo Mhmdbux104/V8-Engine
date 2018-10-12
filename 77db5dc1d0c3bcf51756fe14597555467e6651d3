@@ -1,0 +1,599 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05f85723_b94c6b50",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "From the comment it isn\u0027t clear whether ro-roots are included.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c94e5120_4c5baf36",
+        "filename": "src/roots.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Why not read_only_roots_begin()? That seems a bit unexpected.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c1ff2b4_5e37b523",
+        "filename": "src/roots.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "ReadOnlyRootList?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e620a740_4aac83c6",
+        "filename": "src/snapshot/builtin-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Could you move this after the comment just below and update it to reference both partial \u0026 ro cache? Or add a separate comment if you prefer. I guess the comment about Strings and maybe others are outdated?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "772fa50f_dca57bc9",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "This is constant false since the new object is in ro space right?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1161b95_efec5244",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Should we check the same for the ro cache?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e076db3a_9c161a4e",
+        "filename": "src/snapshot/read-only-deserializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Please add a brief comment.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d420c3_55e8e3d6",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "To me it\u0027d be cleared to pass kFirstReadOnlyRoot and perhaps STATIC_ASSERT(FirstRoR \u003d\u003d FirstR)",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5780609b_d3f11cfc",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Is this needed here? RO space doesn\u0027t contain Code objects, does it?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc0a8182_f84c3c40",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "I\u0027d replace these two DCHECKs with CHECK(isolate()-\u003eheap()-\u003eread_only_space()-\u003eContains(obj))",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d4faf45_2bf1c2e1",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Braces please.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a396fd04_254e18e0",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Nit: Just inline isolate() below",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a213e627_22e6b0d2",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "If I\u0027m reading this right we\u0027re writing into two separate serializer buffers here. That seems worth pointing out in a comment.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e707e05_422955f1",
+        "filename": "src/snapshot/read-only-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "What about \u0027SerializeReadOnlyObjectCache\u0027?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b682155_02785e23",
+        "filename": "src/snapshot/roots-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Friggin size_t... \u003e:|",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b48ce079_fe8b5a87",
+        "filename": "src/snapshot/roots-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Isn\u0027t this also used for the ro cache?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f556d9b_3ae7b49b",
+        "filename": "src/snapshot/roots-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "This seems to assume either\n\n start \u003d\u003d 0 \u0026\u0026 end \u003d\u003d first_root_to_be_serialized\n\nor\n\n start \u003d\u003d first_root_to_be_serialized \u0026\u0026 end \u003d\u003d last_root\n\nIf so could we CHECK that?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8885633a_1e4b736f",
+        "filename": "src/snapshot/roots-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Suggestion: Add begin() to roots_table(), or at least static-assert that strong_roots are at the beginning.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83984b9f_70961233",
+        "filename": "src/snapshot/roots-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Nit: newline between \u003c\u003e and \"\" includes here and elsewhere.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "304cbba6_ad53b6c1",
+        "filename": "src/snapshot/roots-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Could we replace some of these by forward decls?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e84d4d08_1a76e5a7",
+        "filename": "src/snapshot/roots-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Please add a short comment.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e18b34d_d0cf2288",
+        "filename": "src/snapshot/roots-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Since we\u0027re moving this around anyway, let\u0027s rename this to reflect its semantics (I always have to do a double-take at callsites until I realize this can add-or-lookup).",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "540f6d14_cef3dfc2",
+        "filename": "src/snapshot/roots-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Nit: const",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "912650ed_5a222ece",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Nit: references",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8558cf88_1a66e2e9",
+        "filename": "src/snapshot/serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Comment seems outdated.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b567d81e_232e5270",
+        "filename": "src/snapshot/serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Does this need to be public? From a cursory look I didn\u0027t see another use within startup/ro serializers.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f718f346_a17ff3a4",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Here too and below",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb774cbb_5eb9d991",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Nit: the order in the header is startup-builtins-ro, we could preserve that here :)",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8655e957_065d1b9f",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "ro_data.\n\nShould we create a helper method to extract startup/builtin/ro data?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5345affc_6a190c99",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Nit: Please keep the order somewhat consistent. I\u0027d suggest startup-builtin-ro as in the snapshot layout.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b11ec67_cfdd8072",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this DCHECK ;) What about we keep this as it was and add read_only_deserializer.Rehash() to RehashHeap()? Do we need RODeserializer::RehashHeap()?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c669d3e1_d2b69145",
+        "filename": "src/snapshot/startup-deserializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Suggestion: startup-builtin-ro",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b22b865_361b58c6",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Should this be LastReadOnlyRoot + 1? Or we could add something like FirstMutableRoot.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94332b2_4c12e769",
+        "filename": "src/snapshot/startup-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "Could these be protected / private?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dda0393_868661db",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T08:50:21Z",
+      "side": 1,
+      "message": "s/two blobs/blobs/",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
