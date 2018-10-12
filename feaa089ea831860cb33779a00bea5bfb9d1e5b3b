@@ -34,6 +34,24 @@
       "revId": "feaa089ea831860cb33779a00bea5bfb9d1e5b3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d8ae08f_fcdeae17",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 41
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-12T03:52:32Z",
+      "side": 1,
+      "message": "Creating the CSA helpers (CallLoadJoinElement, CallConvertToLocaleString, and CallToString) cleared up the issue. Thanks!\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1196693/41..42",
+      "parentUuid": "12c2e31b_8ef78260",
+      "revId": "feaa089ea831860cb33779a00bea5bfb9d1e5b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

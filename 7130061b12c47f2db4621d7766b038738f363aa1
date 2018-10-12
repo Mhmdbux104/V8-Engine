@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9416914_ce1e05a4",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-12T03:52:32Z",
+      "side": 1,
+      "message": "Tobias, this was another oddity I noticed after rebasing on top of Torque IR.\nFor whatever reason inlining the BufferInit macro seemed to work around the issue.\nAny ideas?\n\nUpdate: I got a similar error when trying make all BufferXXX macros take the Buffer as an implicit parameter. Not sure how the two are connected.",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
