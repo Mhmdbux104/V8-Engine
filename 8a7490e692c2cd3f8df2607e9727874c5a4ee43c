@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b0e6f4c1_ef8ec892",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-12T13:48:18Z",
+      "side": 1,
+      "message": "Could you add a TODO to the Deserializer that we remove wrapper compilation there and just use the wrapper compilation here? Are there any other users of the Deserializer by now which need the wrapper compilation there?",
+      "revId": "8a7490e692c2cd3f8df2607e9727874c5a4ee43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "335ef8b8_6f574715",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 19
