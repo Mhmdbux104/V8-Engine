@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa598be5_ffdcaf80",
+        "filename": "src/objects/microtask.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-12T15:20:47Z",
+      "side": 1,
+      "message": "I\u0027m not too happy about increasing the size of Microtask. A lot of work went into reducing its size to a bare minimum, since for example for Node.js servers it\u0027s usually the scavenges that eat the performance. So smaller short-living objects trigger fewer GCs. Also given that Node.js always uses a single microtask queue, it seems to be just an overall loss unfortunately.\n\nI\u0027m wondering if the previous trade-off is better.",
+      "range": {
+        "startLine": 27,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "0363f3c419eb393b524965da4af733ebd8e39e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
