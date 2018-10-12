@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b5786fd_a78cec18",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T09:21:52Z",
+      "side": 1,
+      "message": "Could we reuse is_target_simulator (defined below)?",
+      "revId": "f6f8e62bd80760595d73ad4818adbcb6f35d5dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
