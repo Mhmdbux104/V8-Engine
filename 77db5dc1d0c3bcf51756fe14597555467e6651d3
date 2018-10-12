@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f56ed5ec_e59bb200",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2572,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "I think it\u0027s only necessary for snapshots. The GC doesn\u0027t need to walk the read-only roots as there\u0027s no work for it to do there. (The GC may still end up at a RO object while iterating non-RO objects but should stop immediately since they\u0027re forever marked black).\n\nI left this one in because I really wasn\u0027t sure. It\u0027s a verifier so it doesn\u0027t mutate the objects and doesn\u0027t run in release builds. I thought it could be possible that an RO_SPACE FixedArrayBase was trimmed during setup. This might not even happen now, but if Context serialization was modified to try and share more objects between Isolates.\n\nI\u0027ve add a comment to the header file that hopefully expresses the intent.",
+      "parentUuid": "488bb9e2_d7e67aea",
+      "range": {
+        "startLine": 2571,
+        "startChar": 4,
+        "endLine": 2572,
+        "endChar": 43
+      },
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05f85723_b94c6b50",
         "filename": "src/heap/heap.h",
         "patchSetId": 18
@@ -60,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "f7d6e004_fbdca775",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "In response to Ulan\u0027s other comment, I\u0027ve added an explanation comment above (and in roots.h) that says none of these methods iterate over read-only roots, explains how to do that and when to do it.",
+      "parentUuid": "05f85723_b94c6b50",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c94e5120_4c5baf36",
         "filename": "src/roots.cc",
         "patchSetId": 18
@@ -74,6 +116,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f216336_2cdfdbbe",
+        "filename": "src/roots.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c94e5120_4c5baf36",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "799c8aaf_70f72fd2",
+        "filename": "src/roots.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c1ff2b4_5e37b523",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e620a740_4aac83c6",
         "filename": "src/snapshot/builtin-serializer.cc",
         "patchSetId": 18
@@ -108,6 +186,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9d2d45b_1f2a8fd1",
+        "filename": "src/snapshot/builtin-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e620a740_4aac83c6",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "2406077d_92b33299",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "772fa50f_dca57bc9",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1161b95_efec5244",
         "filename": "src/snapshot/read-only-deserializer.cc",
         "patchSetId": 18
@@ -142,6 +256,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1eb537_e89c0466",
+        "filename": "src/snapshot/read-only-deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1161b95_efec5244",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "5d97c7e4_1d793c90",
+        "filename": "src/snapshot/read-only-deserializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e076db3a_9c161a4e",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4d420c3_55e8e3d6",
         "filename": "src/snapshot/read-only-serializer.cc",
         "patchSetId": 18
@@ -176,6 +326,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30f456f1_fe23aa2c",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4d420c3_55e8e3d6",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -196,6 +364,24 @@
     },
     {
       "key": {
+        "uuid": "54003aae_2b8d6a98",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5780609b_d3f11cfc",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc0a8182_f84c3c40",
         "filename": "src/snapshot/read-only-serializer.cc",
         "patchSetId": 18
@@ -210,6 +396,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af17fb24_4c4e207d",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc0a8182_f84c3c40",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -230,6 +434,24 @@
     },
     {
       "key": {
+        "uuid": "c04bc4d8_5c53f2f4",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d4faf45_2bf1c2e1",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a396fd04_254e18e0",
         "filename": "src/snapshot/read-only-serializer.cc",
         "patchSetId": 18
@@ -244,6 +466,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec5b1aad_50879735",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a396fd04_254e18e0",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -264,6 +504,24 @@
     },
     {
       "key": {
+        "uuid": "313fc04e_04567969",
+        "filename": "src/snapshot/read-only-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "I called it out in the header file, but I can add more clarification here.",
+      "parentUuid": "a213e627_22e6b0d2",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e707e05_422955f1",
         "filename": "src/snapshot/read-only-serializer.h",
         "patchSetId": 18
@@ -278,6 +536,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a418fb30_3b0ddb41",
+        "filename": "src/snapshot/read-only-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "It\u0027s more than that and I feel this name makes it clear that this is the final step. \n\nThe comment is slightly wrong so I\u0027ve updated that.",
+      "parentUuid": "0e707e05_422955f1",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -315,6 +591,24 @@
     },
     {
       "key": {
+        "uuid": "e854bf2e_736ca43e",
+        "filename": "src/snapshot/roots-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Good catch. This is convoluted code that calls\nVisitRootPointer -\u003e VisitRootPointers -\u003e SerializeRootObject -\u003e SerializeObject.\n\n I think I\u0027ll just inline the SerializeObject. Then I don\u0027t need to figure out which Root::kXXX to pass in:)",
+      "parentUuid": "b48ce079_fe8b5a87",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f556d9b_3ae7b49b",
         "filename": "src/snapshot/roots-serializer.cc",
         "patchSetId": 18
@@ -326,6 +620,24 @@
       "writtenOn": "2018-10-12T08:50:21Z",
       "side": 1,
       "message": "This seems to assume either\n\n start \u003d\u003d 0 \u0026\u0026 end \u003d\u003d first_root_to_be_serialized\n\nor\n\n start \u003d\u003d first_root_to_be_serialized \u0026\u0026 end \u003d\u003d last_root\n\nIf so could we CHECK that?",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d617137a_f67a1ab6",
+        "filename": "src/snapshot/roots-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "(That certainly wasn\u0027t true before I made the change above to the cache function, since start could point to any non-root).\n\nI don\u0027t think start \u003d\u003d 0 \u0026\u0026 end \u003d\u003d first_root_to_be_serialized is ever true. The second one is true when it\u0027s invoked from ReadOnlySerializer and StartupSerializer (via the first VisitRootPoints of Heap::IterateStrongRoots), but any of the other iterations in that function.",
+      "parentUuid": "5f556d9b_3ae7b49b",
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -349,6 +661,24 @@
     },
     {
       "key": {
+        "uuid": "e8389a53_bf4b38ff",
+        "filename": "src/snapshot/roots-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "I\u0027ve done that and reworked the RootsTable accessors to be more meaningful. I think I\u0027ll pull that all out into a separate CL along with the earlier iteration change.",
+      "parentUuid": "8885633a_1e4b736f",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83984b9f_70961233",
         "filename": "src/snapshot/roots-serializer.h",
         "patchSetId": 18
@@ -363,6 +693,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdc9dc81_4f20a179",
+        "filename": "src/snapshot/roots-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "I\u0027m surprised clang-format didn\u0027t already do this. (Copy-pasted from startup-serializer.h which has the same problem!)",
+      "parentUuid": "83984b9f_70961233",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -383,6 +731,24 @@
     },
     {
       "key": {
+        "uuid": "d38bde06_3d807884",
+        "filename": "src/snapshot/roots-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "304cbba6_ad53b6c1",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e84d4d08_1a76e5a7",
         "filename": "src/snapshot/roots-serializer.h",
         "patchSetId": 18
@@ -397,6 +763,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42a8a876_b9acc232",
+        "filename": "src/snapshot/roots-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e84d4d08_1a76e5a7",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -417,6 +801,24 @@
     },
     {
       "key": {
+        "uuid": "b1f4aed8_82b1fd85",
+        "filename": "src/snapshot/roots-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "I\u0027ve called SerializeInObjectCache and made it protected since it\u0027s now only called by sub-classes. The comment reflects that it only serializes if needed which I think is also implicit from the fact it\u0027s a cache.",
+      "parentUuid": "6e18b34d_d0cf2288",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "540f6d14_cef3dfc2",
         "filename": "src/snapshot/roots-serializer.h",
         "patchSetId": 18
@@ -431,6 +833,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "197a6716_b17c6090",
+        "filename": "src/snapshot/roots-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "540f6d14_cef3dfc2",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -451,6 +871,24 @@
     },
     {
       "key": {
+        "uuid": "65d4b168_9e919a2d",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "912650ed_5a222ece",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8558cf88_1a66e2e9",
         "filename": "src/snapshot/serializer.h",
         "patchSetId": 18
@@ -465,6 +903,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "484efc0e_64fdc8d8",
+        "filename": "src/snapshot/serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "The comment was also outdated when copy-pasted it:)",
+      "parentUuid": "8558cf88_1a66e2e9",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -485,6 +941,24 @@
     },
     {
       "key": {
+        "uuid": "31b7bf6d_059ecc41",
+        "filename": "src/snapshot/serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b567d81e_232e5270",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f718f346_a17ff3a4",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 18
@@ -499,6 +973,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a1fca7_958a97d9",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f718f346_a17ff3a4",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -519,6 +1011,24 @@
     },
     {
       "key": {
+        "uuid": "63d99ff0_eb3ad09b",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb774cbb_5eb9d991",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8655e957_065d1b9f",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 18
@@ -533,6 +1043,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fe63772_75cb3a29",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8655e957_065d1b9f",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -553,6 +1081,24 @@
     },
     {
       "key": {
+        "uuid": "8aefd849_9d02d0db",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5345affc_6a190c99",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b11ec67_cfdd8072",
         "filename": "src/snapshot/startup-deserializer.cc",
         "patchSetId": 18
@@ -567,6 +1113,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d468d76_928bc429",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "That DCHECK could totally fail... Not sure where that came from.\n\nApart from this I want to keep it as when I decouple these deserialization passes, the ReadOnlyDeserializer will initialize the hash seed and rehash. Startup deserializer will then reuse that hash seed to rehash, so the functions need to stay.",
+      "parentUuid": "6b11ec67_cfdd8072",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -587,6 +1151,24 @@
     },
     {
       "key": {
+        "uuid": "7fedc1b2_923409db",
+        "filename": "src/snapshot/startup-deserializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c669d3e1_d2b69145",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b22b865_361b58c6",
         "filename": "src/snapshot/startup-serializer.cc",
         "patchSetId": 18
@@ -601,6 +1183,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ef9eb8_8cf9f04b",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Should be kFirstStrongMutableRoot.",
+      "parentUuid": "7b22b865_361b58c6",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -621,6 +1221,24 @@
     },
     {
       "key": {
+        "uuid": "7b69ed1b_b598ad30",
+        "filename": "src/snapshot/startup-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "No they\u0027re called from other PartialSerializer and BuiltinSerializer.",
+      "parentUuid": "e94332b2_4c12e769",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dda0393_868661db",
         "filename": "test/cctest/test-serialize.cc",
         "patchSetId": 18
@@ -635,6 +1253,24 @@
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38b98685_a8fb69a8",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-12T16:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dda0393_868661db",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
