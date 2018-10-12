@@ -41,31 +41,29 @@ const char* GetIcuStyleString(JSListFormat::Style style,
           return kStandard;
         case JSListFormat::Style::SHORT:
           return kStandardShort;
+        // NARROW is now not allowed if type is not unit
+        // "If style is "narrow" and type is not "unit", throw a RangeError
+        // exception."
         case JSListFormat::Style::NARROW:
-          // Currently, ListFormat::createInstance on "standard-narrow" will
-          // fail so we use "standard-short" here.
-          // See https://unicode.org/cldr/trac/ticket/11254
-          // TODO(ftang): change to return kStandardNarrow; after the above
-          // issue fixed in CLDR/ICU.
-          // CLDR bug: https://unicode.org/cldr/trac/ticket/11254
-          // ICU bug: https://unicode-org.atlassian.net/browse/ICU-20014
-          return kStandardShort;
         case JSListFormat::Style::COUNT:
           UNREACHABLE();
       }
     case JSListFormat::Type::DISJUNCTION:
       switch (style) {
-        // Currently, ListFormat::createInstance on "or-short" and "or-narrow"
+        // Currently, ListFormat::createInstance on "or-short"
         // will fail so we use "or" here.
         // See https://unicode.org/cldr/trac/ticket/11254
-        // TODO(ftang): change to return kOr, kOrShort or kOrNarrow depend on
+        // TODO(ftang): change to return kOr or kOrShort depend on
         // style after the above issue fixed in CLDR/ICU.
         // CLDR bug: https://unicode.org/cldr/trac/ticket/11254
         // ICU bug: https://unicode-org.atlassian.net/browse/ICU-20014
         case JSListFormat::Style::LONG:
         case JSListFormat::Style::SHORT:
-        case JSListFormat::Style::NARROW:
           return kOr;
+        // NARROW is now not allowed if type is not unit
+        // "If style is "narrow" and type is not "unit", throw a RangeError
+        // exception."
+        case JSListFormat::Style::NARROW:
         case JSListFormat::Style::COUNT:
           UNREACHABLE();
       }
@@ -165,10 +163,19 @@ MaybeHandle<JSListFormat> JSListFormat::Initialize(
     DCHECK_NOT_NULL(style_str.get());
     style_enum = get_style(style_str.get());
   }
-  // 15. Set listFormat.[[Style]] to s.
+  // 10. Set listFormat.[[Style]] to s.
   list_format_holder->set_style(style_enum);
 
-  // 10. Let r be ResolveLocale(%ListFormat%.[[AvailableLocales]],
+  // 14. If style is "narrow" and type is not "unit", throw a RangeError
+  // exception.
+  if (style_enum == Style::NARROW && type_enum != Type::UNIT) {
+    THROW_NEW_ERROR(isolate,
+                    NewRangeError(MessageTemplate::kIllegalTypeWhileStyleNarrow,
+                                  list_format_holder->TypeAsString()),
+                    JSListFormat);
+  }
+
+  // 15. Let r be ResolveLocale(%ListFormat%.[[AvailableLocales]],
   // requestedLocales, opt, undefined, localeData).
   Handle<JSObject> r;
   ASSIGN_RETURN_ON_EXCEPTION(
