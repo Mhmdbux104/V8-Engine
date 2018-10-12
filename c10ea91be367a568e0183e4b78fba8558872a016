@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "632307a8_a2e18232",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-12T11:41:39Z",
+      "side": 1,
+      "message": "Because Set.prototype.keys() and Set.prototype[Symbol.iterator]() both point to the values iterator",
+      "parentUuid": "bb14644e_00c61f8c",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8603fbd4_b7fe5906",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d3abcc9_4d8e9443",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-12T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8603fbd4_b7fe5906",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e839887d_6584ed56",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-12T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "664bd5d1_5088ba44",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41cf8eb9_c25b1e12",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289d7dfd_a961fe56",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-12T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41cf8eb9_c25b1e12",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "90edbf27_3fe8f4fc",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-12T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7a7f89c_c2be692f",
+      "range": {
+        "startLine": 649,
+        "startChar": 42,
+        "endLine": 649,
+        "endChar": 72
+      },
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e667e63_3e162d2e",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 5
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "ad7fdd44_75b2a77f",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-12T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e667e63_3e162d2e",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52ab9849_26f18674",
         "filename": "src/builtins/builtins-collections-gen.cc",
         "patchSetId": 5
@@ -121,6 +235,24 @@
       "writtenOn": "2018-10-12T11:22:46Z",
       "side": 1,
       "message": "You never set the result to true? Replace exit with if_true and add the assignment.",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e31c15e_8b1e8ba1",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-12T11:41:39Z",
+      "side": 1,
+      "message": "No, exit is when var_result is either set to False by if_false, or by the last set of var_result \u003d WordEqual(iter_proto, initial_iter_proto); in the main flow. exit is not always setting var_result to true.",
+      "parentUuid": "52ab9849_26f18674",
       "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -150,6 +282,30 @@
     },
     {
       "key": {
+        "uuid": "b2143874_9721a8e4",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-12T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68123c95_f1a8f66a",
+      "range": {
+        "startLine": 266,
+        "startChar": 3,
+        "endLine": 266,
+        "endChar": 8
+      },
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a46dbd0f_0a1ae2db",
         "filename": "src/builtins/builtins-iterator-gen.cc",
         "patchSetId": 5
@@ -164,6 +320,24 @@
       "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "895d1a78_271d85f8",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-12T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a46dbd0f_0a1ae2db",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -184,6 +358,42 @@
     },
     {
       "key": {
+        "uuid": "ec70901c_f15541a3",
+        "filename": "test/mjsunit/es6/map-iterator-11.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-12T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e768c6c9_df55b7b6",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02520b71_c46741d8",
+        "filename": "test/mjsunit/es6/map-iterator-11.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-12T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e768c6c9_df55b7b6",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e16c5c33_5e3d413a",
         "filename": "test/mjsunit/es6/map-iterator-11.js",
         "patchSetId": 5
@@ -198,6 +408,24 @@
       "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "477810c9_d08a309a",
+        "filename": "test/mjsunit/es6/map-iterator-11.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-12T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e16c5c33_5e3d413a",
+      "revId": "c10ea91be367a568e0183e4b78fba8558872a016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
