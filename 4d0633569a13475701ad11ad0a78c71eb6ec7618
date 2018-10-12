@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa27be70_ec1314a0",
+        "filename": "src/wasm/function-body-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-12T09:38:48Z",
+      "side": 1,
+      "message": "Yep, clang-format even does this automatically nowadays (but does not add the blank line :/).\nDone.",
+      "parentUuid": "99c94c65_4e31316b",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "4d0633569a13475701ad11ad0a78c71eb6ec7618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b469f749_6379c46c",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "4d0633569a13475701ad11ad0a78c71eb6ec7618",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8039ba2_aaff0a60",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-12T09:38:48Z",
+      "side": 1,
+      "message": "Done.\nMe thinks we should fix clang-format or our presubmit checks to do that...",
+      "parentUuid": "b469f749_6379c46c",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 39
+      },
+      "revId": "4d0633569a13475701ad11ad0a78c71eb6ec7618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
