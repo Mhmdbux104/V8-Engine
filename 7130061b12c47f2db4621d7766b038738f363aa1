@@ -19,6 +19,74 @@
     },
     {
       "key": {
+        "uuid": "82fcfdcd_2ad3d13b",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T11:27:10Z",
+      "side": 1,
+      "message": "Tobias, do we have mechanisms to avoid these naming collisions (ideally both these and Array.p.sort helpers would be called just \u0027Load\u0027, but as they\u0027re both in the same module we can\u0027t do that).\n\nE.g. declaration in a separate or nested module and a \u0027using module\u0027 decl?",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e178cb10_c877075e",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T11:27:10Z",
+      "side": 1,
+      "message": "Nitting: IMO it\u0027s more readable to continue with the if/else chain than to combine if with ?.",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ec7d21_c54f85d1",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T11:27:10Z",
+      "side": 1,
+      "message": "Should this be ToString_Inline?",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9075f7ea_5501f79d",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T11:27:10Z",
+      "side": 1,
+      "message": "Hmm indentation for deferred then blocks is pretty funky. Tobias, do we have any plans to fix that?",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9416914_ce1e05a4",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 45
@@ -30,6 +98,108 @@
       "writtenOn": "2018-10-12T03:52:32Z",
       "side": 1,
       "message": "Tobias, this was another oddity I noticed after rebasing on top of Torque IR.\nFor whatever reason inlining the BufferInit macro seemed to work around the issue.\nAny ideas?\n\nUpdate: I got a similar error when trying make all BufferXXX macros take the Buffer as an implicit parameter. Not sure how the two are connected.",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dca3b7c_fb28bc3a",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T11:27:10Z",
+      "side": 1,
+      "message": "If nofElements is 0, can we ever return something other than the empty string? Is nofElements an estimate for the # of non-holes? Please document the semantics of nofElements vs. len.",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb31d187_ddc94d2d",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T11:27:10Z",
+      "side": 1,
+      "message": "Please comment this block or extract into a helper function - this is essentially an inline bailout-to-generic, right?",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e96c307_a0e72a2e",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T11:27:10Z",
+      "side": 1,
+      "message": "I\u0027d prefer if we could use the BranchIfFastJSArray here to avoid scattering the necessary fast-path conditions. \n\nI guess the reason you didn\u0027t use it was due to dictionary elements? Could we unify the required checks in another helper and use that here and in other relevant spots?",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574f032b_24de394b",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T11:27:10Z",
+      "side": 1,
+      "message": "Where did HasComplexElements come from? I don\u0027t see it in any of the other dict elements checks, only in UseSparseVariant in array.js.",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3427a66c_c3de41cd",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T11:27:10Z",
+      "side": 1,
+      "message": "Why did we need the ReThrowError variant defined in base.tq?",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1629da7_3b77d3c3",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-12T11:27:10Z",
+      "side": 1,
+      "message": "Nit: A dedicated separator variable would make this more readable.",
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
