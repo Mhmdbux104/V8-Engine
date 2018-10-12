@@ -19,7 +19,7 @@ namespace v8 {
 namespace internal {
 
 CompilerDispatcher::Job::Job(BackgroundCompileTask* task_arg)
-    : task(task_arg), has_run(false) {}
+    : task(task_arg), has_run(false), aborted(false) {}
 
 CompilerDispatcher::Job::~Job() = default;
 
@@ -176,6 +176,21 @@ bool CompilerDispatcher::FinishNow(Handle<SharedFunctionInfo> function) {
   return success;
 }
 
+void CompilerDispatcher::AbortJob(JobId job_id) {
+  JobMap::const_iterator job_it = jobs_.find(job_id);
+  Job* job = job_it->second.get();
+
+  base::LockGuard<base::Mutex> lock(&mutex_);
+  pending_background_jobs_.erase(job);
+  if (running_background_jobs_.find(job) == running_background_jobs_.end()) {
+    RemoveJob(job_it);
+  } else {
+    // Job is currently running on the background thread, wait until it's done
+    // and remove job then.
+    job->aborted = true;
+  }
+}
+
 void CompilerDispatcher::AbortAll() {
   task_manager_->TryAbortAll();
 
@@ -247,7 +262,6 @@ void CompilerDispatcher::DoBackgroundWork() {
       }
     }
     if (job == nullptr) break;
-
     if (V8_UNLIKELY(block_for_testing_.Value())) {
       block_for_testing_.SetValue(false);
       semaphore_for_testing_.Wait();
@@ -318,9 +332,11 @@ void CompilerDispatcher::DoIdleWork(double deadline_in_seconds) {
     }
 
     Job* job = it->second.get();
-    Compiler::FinalizeBackgroundCompileTask(
-        job->task.get(), job->function.ToHandleChecked(), isolate_,
-        Compiler::CLEAR_EXCEPTION);
+    if (!job->aborted) {
+      Compiler::FinalizeBackgroundCompileTask(
+          job->task.get(), job->function.ToHandleChecked(), isolate_,
+          Compiler::CLEAR_EXCEPTION);
+    }
     RemoveJob(it);
   }
 
