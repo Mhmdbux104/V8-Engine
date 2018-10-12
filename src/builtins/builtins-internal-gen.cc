@@ -657,6 +657,17 @@ class InternalBuiltinsAssembler : public CodeStubAssembler {
   void ProcessQueue(TNode<Context> current_context, TNode<IntPtrT> num_tasks,
                     TNode<FixedArray> queue, Label* done);
 
+  void CopyFixedArraySlice(TNode<FixedArray> from_array,
+                           TNode<IntPtrT> from_offset,
+                           TNode<FixedArray> to_array, TNode<IntPtrT> to_offset,
+                           TNode<IntPtrT> num_items,
+                           WriteBarrierMode barrier_mode);
+  TNode<FixedArray> BucketSort(TNode<IntPtrT> num_total_incoming_tasks,
+                               TNode<FixedArray> incoming_microtasks);
+  void DeliverMicrotasksToMicrotaskQueue(
+      TNode<IntPtrT> num_total_incoming_tasks,
+      TNode<FixedArray> sorted_microtasks);
+
   TNode<Context> GetCurrentContext();
   void SetCurrentContext(TNode<Context> context);
 
@@ -1033,6 +1044,186 @@ void InternalBuiltinsAssembler::ProcessQueue(TNode<Context> current_context,
   Goto(done);
 }
 
+void InternalBuiltinsAssembler::CopyFixedArraySlice(
+    TNode<FixedArray> from_array, TNode<IntPtrT> from_offset,
+    TNode<FixedArray> to_array, TNode<IntPtrT> to_offset,
+    TNode<IntPtrT> num_items, WriteBarrierMode barrier_mode) {
+  TVARIABLE(IntPtrT, index, IntPtrConstant(0));
+  Label loop(this, &index), end(this);
+  Goto(&loop);
+  BIND(&loop);
+  {
+    GotoIf(WordEqual(index.value(), num_items), &end);
+    StoreFixedArrayElement(
+        to_array, IntPtrAdd(to_offset, index.value()),
+        LoadFixedArrayElement(from_array,
+                              IntPtrAdd(from_offset, index.value())),
+        barrier_mode);
+    index = IntPtrAdd(index.value(), IntPtrConstant(1));
+    Goto(&loop);
+  }
+
+  BIND(&end);
+}
+
+TNode<FixedArray> InternalBuiltinsAssembler::BucketSort(
+    TNode<IntPtrT> num_total_incoming_tasks,
+    TNode<FixedArray> incoming_microtasks) {
+  TNode<FixedArray> sorted_microtasks =
+      CAST(AllocateFixedArray(PACKED_ELEMENTS, num_total_incoming_tasks));
+
+  TVARIABLE(IntPtrT, index, IntPtrConstant(0));
+  TVARIABLE(IntPtrT, next_bucket, IntPtrConstant(0));
+  Label loop(this, {&index, &next_bucket}), loop_end(this);
+  Goto(&loop);
+  BIND(&loop);
+  {
+    TNode<HeapObject> microtask =
+        CAST(LoadFixedArrayElement(incoming_microtasks, index.value()));
+    TNode<MicrotaskQueue> microtask_queue =
+        CAST(LoadObjectField(microtask, Microtask::kMicrotaskQueueOffset));
+
+    TVARIABLE(IntPtrT, dest_index,
+              LoadAndUntagObjectField(microtask_queue,
+                                      MicrotaskQueue::kBucketCurrentOffset));
+    Label initialized(this, &dest_index);
+    GotoIf(WordNotEqual(dest_index.value(), IntPtrConstant(-1)), &initialized);
+    {
+      StoreObjectFieldNoWriteBarrier(microtask_queue,
+                                     MicrotaskQueue::kBucketBeginOffset,
+                                     SmiFromIntPtr(next_bucket.value()));
+      dest_index = next_bucket.value();
+      next_bucket = IntPtrAdd(
+          next_bucket.value(),
+          LoadAndUntagObjectField(
+              microtask_queue, MicrotaskQueue::kIncomingMicrotaskCountOffset));
+      Goto(&initialized);
+    }
+
+    BIND(&initialized);
+    StoreFixedArrayElement(sorted_microtasks, dest_index.value(), microtask,
+                           SKIP_WRITE_BARRIER);
+    StoreObjectFieldNoWriteBarrier(
+        microtask_queue, MicrotaskQueue::kBucketCurrentOffset,
+        SmiFromIntPtr(IntPtrAdd(dest_index.value(), IntPtrConstant(1))));
+
+    index = IntPtrAdd(index.value(), IntPtrConstant(1));
+    Branch(WordEqual(index.value(), num_total_incoming_tasks), &loop_end,
+           &loop);
+  }
+
+  BIND(&loop_end);
+  return sorted_microtasks;
+}
+
+void InternalBuiltinsAssembler::DeliverMicrotasksToMicrotaskQueue(
+    TNode<IntPtrT> num_total_incoming_tasks,
+    TNode<FixedArray> sorted_microtasks) {
+  TVARIABLE(IntPtrT, index, IntPtrConstant(0));
+  Label loop(this, &index), loop_end(this);
+  Goto(&loop);
+  BIND(&loop);
+  {
+    TNode<Microtask> microtask =
+        CAST(LoadFixedArrayElement(sorted_microtasks, index.value()));
+    TNode<MicrotaskQueue> microtask_queue =
+        CAST(LoadObjectField(microtask, Microtask::kMicrotaskQueueOffset));
+
+    TNode<IntPtrT> pending_microtask_count = LoadAndUntagObjectField(
+        microtask_queue, MicrotaskQueue::kPendingMicrotaskCountOffset);
+    TNode<IntPtrT> incoming_microtask_count = LoadAndUntagObjectField(
+        microtask_queue, MicrotaskQueue::kIncomingMicrotaskCountOffset);
+    TNode<FixedArray> queue =
+        CAST(LoadObjectField(microtask_queue, MicrotaskQueue::kQueueOffset));
+    TNode<IntPtrT> queue_length = LoadAndUntagFixedArrayBaseLength(queue);
+    TNode<IntPtrT> range_begin = LoadAndUntagObjectField(
+        microtask_queue, MicrotaskQueue::kBucketBeginOffset);
+    TNode<IntPtrT> range_end = LoadAndUntagObjectField(
+        microtask_queue, MicrotaskQueue::kBucketCurrentOffset);
+
+    TNode<IntPtrT> new_pending_microtask_count =
+        IntPtrAdd(pending_microtask_count, incoming_microtask_count);
+
+    StoreObjectFieldNoWriteBarrier(microtask_queue,
+                                   MicrotaskQueue::kPendingMicrotaskCountOffset,
+                                   SmiFromIntPtr(new_pending_microtask_count));
+    StoreObjectFieldNoWriteBarrier(
+        microtask_queue, MicrotaskQueue::kIncomingMicrotaskCountOffset,
+        SmiConstant(0));
+    StoreObjectFieldNoWriteBarrier(
+        microtask_queue, MicrotaskQueue::kBucketBeginOffset, SmiConstant(-1));
+    StoreObjectFieldNoWriteBarrier(
+        microtask_queue, MicrotaskQueue::kBucketCurrentOffset, SmiConstant(-1));
+    index = range_end;
+
+    Label if_append(this), if_grow(this), done(this);
+    Branch(IntPtrLessThanOrEqual(new_pending_microtask_count, queue_length),
+           &if_append, &if_grow);
+
+    BIND(&if_append);
+    {
+      CopyFixedArraySlice(sorted_microtasks, range_begin, queue,
+                          pending_microtask_count, incoming_microtask_count,
+                          UPDATE_WRITE_BARRIER);
+      Goto(&done);
+    }
+
+    BIND(&if_grow);
+    {
+      Label if_newspace(this), if_lospace(this, Label::kDeferred);
+      TNode<IntPtrT> new_queue_length = IntPtrMax(
+          IntPtrConstant(8),
+          IntPtrAdd(new_pending_microtask_count, new_pending_microtask_count));
+      Branch(
+          IntPtrLessThanOrEqual(new_queue_length,
+                                IntPtrConstant(FixedArray::kMaxRegularLength)),
+          &if_newspace, &if_lospace);
+      BIND(&if_newspace);
+      {
+        TNode<FixedArray> new_queue =
+            CAST(AllocateFixedArray(PACKED_ELEMENTS, new_queue_length));
+        CopyFixedArraySlice(queue, IntPtrConstant(0), new_queue,
+                            IntPtrConstant(0), pending_microtask_count,
+                            SKIP_WRITE_BARRIER);
+        CopyFixedArraySlice(sorted_microtasks, range_begin, new_queue,
+                            pending_microtask_count, incoming_microtask_count,
+                            SKIP_WRITE_BARRIER);
+        FillFixedArrayWithValue(PACKED_ELEMENTS, new_queue,
+                                new_pending_microtask_count, new_queue_length,
+                                RootIndex::kUndefinedValue);
+        StoreObjectField(microtask_queue, MicrotaskQueue::kQueueOffset,
+                         new_queue);
+        Goto(&done);
+      }
+
+      BIND(&if_lospace);
+      {
+        TNode<FixedArray> new_queue = CAST(AllocateFixedArray(
+            PACKED_ELEMENTS, new_queue_length, INTPTR_PARAMETERS,
+            AllocationFlag::kAllowLargeObjectAllocation));
+        CopyFixedArraySlice(queue, IntPtrConstant(0), new_queue,
+                            IntPtrConstant(0), pending_microtask_count,
+                            UPDATE_WRITE_BARRIER);
+        CopyFixedArraySlice(sorted_microtasks, range_begin, new_queue,
+                            pending_microtask_count, incoming_microtask_count,
+                            UPDATE_WRITE_BARRIER);
+        FillFixedArrayWithValue(PACKED_ELEMENTS, new_queue,
+                                new_pending_microtask_count, new_queue_length,
+                                RootIndex::kUndefinedValue);
+        StoreObjectField(microtask_queue, MicrotaskQueue::kQueueOffset,
+                         new_queue);
+        Goto(&done);
+      }
+    }
+
+    BIND(&done);
+    Branch(WordEqual(index.value(), num_total_incoming_tasks), &loop_end,
+           &loop);
+  }
+
+  BIND(&loop_end);
+}
+
 TNode<Context> InternalBuiltinsAssembler::GetCurrentContext() {
   auto ref = ExternalReference::Create(kContextAddress, isolate());
   return TNode<Context>::UncheckedCast(
@@ -1266,15 +1457,14 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
     // MicrotaskQueues. This is not yet implemented for now, but is needed to
     // support non-default MicrotaskQueue.
     BIND(&multiple_queue_case);
-    // TODO(tzik):
-    //  Implement.
-    //  - Sort |incoming_microtasks| with the out-of-place bucket sort.
-    //    For Microtask x and y in |incoming_microtasks|,
-    //    x < y iff x.microtask_queue() appears earlier than y.microtask_queue()
-    //    in |incoming_microtasks|.
-    //  - Deliver each group of microtasks to the corresponding MicrotaskQueue.
-    //  - Goto |start_over|.
-    Unreachable();
+    {
+      TNode<FixedArray> incoming_microtasks = GetIncomingMicrotasks();
+      TNode<FixedArray> sorted_microtasks =
+          BucketSort(num_total_incoming_tasks, incoming_microtasks);
+      DeliverMicrotasksToMicrotaskQueue(num_total_incoming_tasks,
+                                        sorted_microtasks);
+      Goto(&start_over);
+    }
   }
 
   BIND(&done);
