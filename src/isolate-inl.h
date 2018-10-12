@@ -15,8 +15,7 @@ base::AddressRegion Isolate::root_register_addressable_region() {
   // TODO(ishell): limit this region to the IsolateData object once all the
   // data is moved there.
   Address start = reinterpret_cast<Address>(this);
-  Address end =
-      reinterpret_cast<Address>(heap_.isolate_data()) + sizeof(IsolateData);
+  Address end = reinterpret_cast<Address>(&isolate_data_) + sizeof(IsolateData);
   return base::AddressRegion(start, end - start);
 }
 

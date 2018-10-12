@@ -27,6 +27,7 @@
 #include "src/handles.h"
 #include "src/heap/factory.h"
 #include "src/heap/heap.h"
+#include "src/isolate-data.h"
 #include "src/messages.h"
 #include "src/objects/code.h"
 #include "src/objects/debug-objects.h"
@@ -999,8 +1000,8 @@ class Isolate : private HiddenFactory {
   StackGuard* stack_guard() { return &stack_guard_; }
   Heap* heap() { return &heap_; }
 
-  const IsolateData* isolate_data() const { return heap_.isolate_data(); }
-  IsolateData* isolate_data() { return heap_.isolate_data(); }
+  const IsolateData* isolate_data() const { return &isolate_data_; }
+  IsolateData* isolate_data() { return &isolate_data_; }
 
   RootsTable& roots_table() { return isolate_data()->roots(); }
 
@@ -1022,6 +1023,8 @@ class Isolate : private HiddenFactory {
     DCHECK(isolate_data()->external_reference_table()->is_initialized());
     return isolate_data()->external_reference_table();
   }
+
+  V8_INLINE Object** builtins_table() { return isolate_data_.builtins(); }
 
   StubCache* load_stub_cache() { return load_stub_cache_; }
   StubCache* store_stub_cache() { return store_stub_cache_; }
@@ -1614,6 +1617,7 @@ class Isolate : private HiddenFactory {
   // with v8::internal::Internals (in include/v8.h) constants. This is also
   // verified in Isolate::Init() using runtime checks.
   void* embedder_data_[Internals::kNumIsolateDataSlots];
+  IsolateData isolate_data_;
   Heap heap_;
 
   class ThreadDataTable {
