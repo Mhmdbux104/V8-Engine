@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "488bb9e2_d7e67aea",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2572,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-12T09:58:16Z",
+      "side": 1,
+      "message": "When \"ReadOnlyRoots(heap).Iterate()\" is expected to be called?\n\nNow that VISIT_ALL does not include the read-only roots, there could be bugs caused by forgetting to call ReadOnlyRoots(heap).Iterate().\n\nIs it possible to state precise rules of when/where ReadOnlyRoots(heap).Iterate() should be called?\n\nFor example: only serializer and heap snapshot generator are allowed to call it. Which would imply that GC should never call it.",
+      "range": {
+        "startLine": 2571,
+        "startChar": 4,
+        "endLine": 2572,
+        "endChar": 43
+      },
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05f85723_b94c6b50",
         "filename": "src/heap/heap.h",
         "patchSetId": 18
@@ -13,6 +36,24 @@
       "writtenOn": "2018-10-12T08:50:21Z",
       "side": 1,
       "message": "From the comment it isn\u0027t clear whether ro-roots are included.",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83816964_c66ac329",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-12T09:58:16Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "05f85723_b94c6b50",
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
