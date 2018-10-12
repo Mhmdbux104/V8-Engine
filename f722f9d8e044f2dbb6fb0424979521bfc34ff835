@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c763e81a_84b2f7da",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-12T12:22:10Z",
+      "side": 1,
+      "message": "not in this CL (maybe not at all), but at this point I think this could be made an atomic test-and-set rather than mutex guarded?",
+      "range": {
+        "startLine": 212,
+        "startChar": 6,
+        "endLine": 212,
+        "endChar": 26
+      },
+      "revId": "f722f9d8e044f2dbb6fb0424979521bfc34ff835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
