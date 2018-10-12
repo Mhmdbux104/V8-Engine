@@ -1949,6 +1949,9 @@ void InstructionSelector::VisitWord32AtomicLoad(Node* node) {
     case MachineRepresentation::kWord32:
       opcode = kWord32AtomicLoadWord32;
       break;
+    case MachineRepresentation::kWord64:
+      opcode = kPPC_Word64AtomicLoadUint64;
+      break;
     default:
       UNREACHABLE();
       return;
@@ -1958,30 +1961,7 @@ void InstructionSelector::VisitWord32AtomicLoad(Node* node) {
 }
 
 void InstructionSelector::VisitWord64AtomicLoad(Node* node) {
-  LoadRepresentation load_rep = LoadRepresentationOf(node->op());
-  PPCOperandGenerator g(this);
-  Node* base = node->InputAt(0);
-  Node* index = node->InputAt(1);
-  ArchOpcode opcode = kArchNop;
-  switch (load_rep.representation()) {
-    case MachineRepresentation::kWord8:
-      opcode = kPPC_Word64AtomicLoadUint8;
-      break;
-    case MachineRepresentation::kWord16:
-      opcode = kPPC_Word64AtomicLoadUint16;
-      break;
-    case MachineRepresentation::kWord32:
-      opcode = kPPC_Word64AtomicLoadUint32;
-      break;
-    case MachineRepresentation::kWord64:
-      opcode = kPPC_Word64AtomicLoadUint64;
-      break;
-    default:
-      UNREACHABLE();
-      return;
-  }
-  Emit(opcode | AddressingModeField::encode(kMode_MRR),
-       g.DefineAsRegister(node), g.UseRegister(base), g.UseRegister(index));
+  VisitWord32AtomicLoad(node);
 }
 
 void InstructionSelector::VisitWord32AtomicStore(Node* node) {
@@ -2001,6 +1981,9 @@ void InstructionSelector::VisitWord32AtomicStore(Node* node) {
     case MachineRepresentation::kWord32:
       opcode = kWord32AtomicStoreWord32;
       break;
+    case MachineRepresentation::kWord64:
+      opcode = kPPC_Word64AtomicStoreUint64;
+      break;
     default:
       UNREACHABLE();
       return;
@@ -2016,37 +1999,7 @@ void InstructionSelector::VisitWord32AtomicStore(Node* node) {
 }
 
 void InstructionSelector::VisitWord64AtomicStore(Node* node) {
-  MachineRepresentation rep = AtomicStoreRepresentationOf(node->op());
-  PPCOperandGenerator g(this);
-  Node* base = node->InputAt(0);
-  Node* index = node->InputAt(1);
-  Node* value = node->InputAt(2);
-  ArchOpcode opcode = kArchNop;
-  switch (rep) {
-    case MachineRepresentation::kWord8:
-      opcode = kPPC_Word64AtomicStoreUint8;
-      break;
-    case MachineRepresentation::kWord16:
-      opcode = kPPC_Word64AtomicStoreUint16;
-      break;
-    case MachineRepresentation::kWord32:
-      opcode = kPPC_Word64AtomicStoreUint32;
-      break;
-    case MachineRepresentation::kWord64:
-      opcode = kPPC_Word64AtomicStoreUint64;
-      break;
-    default:
-      UNREACHABLE();
-      return;
-  }
-
-  InstructionOperand inputs[4];
-  size_t input_count = 0;
-  inputs[input_count++] = g.UseUniqueRegister(base);
-  inputs[input_count++] = g.UseUniqueRegister(index);
-  inputs[input_count++] = g.UseUniqueRegister(value);
-  Emit(opcode | AddressingModeField::encode(kMode_MRR), 0, nullptr, input_count,
-       inputs);
+  VisitWord32AtomicStore(node);
 }
 
 void VisitAtomicExchange(InstructionSelector* selector, Node* node,
@@ -2081,6 +2034,8 @@ void InstructionSelector::VisitWord32AtomicExchange(Node* node) {
     opcode = kWord32AtomicExchangeUint16;
   } else if (type == MachineType::Int32() || type == MachineType::Uint32()) {
     opcode = kWord32AtomicExchangeWord32;
+  } else if (type == MachineType::Uint64()) {
+    opcode = kPPC_Word64AtomicExchangeUint64;
   } else {
     UNREACHABLE();
     return;
@@ -2089,21 +2044,7 @@ void InstructionSelector::VisitWord32AtomicExchange(Node* node) {
 }
 
 void InstructionSelector::VisitWord64AtomicExchange(Node* node) {
-  ArchOpcode opcode = kArchNop;
-  MachineType type = AtomicOpType(node->op());
-  if (type == MachineType::Uint8()) {
-    opcode = kPPC_Word64AtomicExchangeUint8;
-  } else if (type == MachineType::Uint16()) {
-    opcode = kPPC_Word64AtomicExchangeUint16;
-  } else if (type == MachineType::Uint32()) {
-    opcode = kPPC_Word64AtomicExchangeUint32;
-  } else if (type == MachineType::Uint64()) {
-    opcode = kPPC_Word64AtomicExchangeUint64;
-  } else {
-    UNREACHABLE();
-    return;
-  }
-  VisitAtomicExchange(this, node, opcode);
+  VisitWord32AtomicExchange(node);
 }
 
 void VisitAtomicCompareExchange(InstructionSelector* selector, Node* node,
@@ -2144,6 +2085,8 @@ void InstructionSelector::VisitWord32AtomicCompareExchange(Node* node) {
     opcode = kWord32AtomicCompareExchangeUint16;
   } else if (type == MachineType::Int32() || type == MachineType::Uint32()) {
     opcode = kWord32AtomicCompareExchangeWord32;
+  } else if (type == MachineType::Uint64()) {
+    opcode = kPPC_Word64AtomicCompareExchangeUint64;
   } else {
     UNREACHABLE();
     return;
@@ -2152,21 +2095,7 @@ void InstructionSelector::VisitWord32AtomicCompareExchange(Node* node) {
 }
 
 void InstructionSelector::VisitWord64AtomicCompareExchange(Node* node) {
-  MachineType type = AtomicOpType(node->op());
-  ArchOpcode opcode = kArchNop;
-  if (type == MachineType::Uint8()) {
-    opcode = kPPC_Word64AtomicCompareExchangeUint8;
-  } else if (type == MachineType::Uint16()) {
-    opcode = kPPC_Word64AtomicCompareExchangeUint16;
-  } else if (type == MachineType::Uint32()) {
-    opcode = kPPC_Word64AtomicCompareExchangeUint32;
-  } else if (type == MachineType::Uint64()) {
-    opcode = kPPC_Word64AtomicCompareExchangeUint64;
-  } else {
-    UNREACHABLE();
-    return;
-  }
-  VisitAtomicCompareExchange(this, node, opcode);
+  VisitWord32AtomicCompareExchange(node);
 }
 
 void VisitAtomicBinaryOperation(InstructionSelector* selector, Node* node,
@@ -2215,12 +2144,12 @@ void InstructionSelector::VisitWord32AtomicBinaryOperation(
   VisitAtomicBinaryOperation(this, node, opcode);
 }
 
-#define VISIT_ATOMIC_BINOP(op)                                   \
-  void InstructionSelector::VisitWord32Atomic##op(Node* node) {  \
-    VisitWord32AtomicBinaryOperation(                            \
-        node, kWord32Atomic##op##Int8, kWord32Atomic##op##Uint8, \
-        kWord32Atomic##op##Int16, kWord32Atomic##op##Uint16,     \
-        kWord32Atomic##op##Word32);                              \
+#define VISIT_ATOMIC_BINOP(op)                                      \
+  void InstructionSelector::VisitWord32Atomic##op(Node* node) {     \
+    VisitWord32AtomicBinaryOperation(                               \
+        node, kWord32Atomic##op##Int8, kWord32Atomic##op##Uint8,    \
+        kWord32Atomic##op##Int16, kWord32Atomic##op##Uint16,        \
+        kWord32Atomic##op##Word32);                                 \
   }
 VISIT_ATOMIC_BINOP(Add)
 VISIT_ATOMIC_BINOP(Sub)
@@ -2232,29 +2161,19 @@ VISIT_ATOMIC_BINOP(Xor)
 void InstructionSelector::VisitWord64AtomicBinaryOperation(
     Node* node, ArchOpcode uint8_op, ArchOpcode uint16_op, ArchOpcode uint32_op,
     ArchOpcode uint64_op) {
-  MachineType type = AtomicOpType(node->op());
-  ArchOpcode opcode = kArchNop;
-
-  if (type == MachineType::Uint8()) {
-    opcode = uint8_op;
-  } else if (type == MachineType::Uint16()) {
-    opcode = uint16_op;
-  } else if (type == MachineType::Uint32()) {
-    opcode = uint32_op;
-  } else if (type == MachineType::Uint64()) {
-    opcode = uint64_op;
+  if (AtomicOpType(node->op()) == MachineType::Uint64())  {
+    VisitAtomicBinaryOperation(this, node, uint64_op);
   } else {
-    UNREACHABLE();
-    return;
+    VisitWord32AtomicBinaryOperation(node, uint8_op, uint8_op, uint16_op,
+                                     uint16_op, uint32_op);
   }
-  VisitAtomicBinaryOperation(this, node, opcode);
 }
 
-#define VISIT_ATOMIC64_BINOP(op)                                           \
-  void InstructionSelector::VisitWord64Atomic##op(Node* node) {            \
-    VisitWord64AtomicBinaryOperation(                                      \
-        node, kPPC_Word64Atomic##op##Uint8, kPPC_Word64Atomic##op##Uint16, \
-        kPPC_Word64Atomic##op##Uint32, kPPC_Word64Atomic##op##Uint64);     \
+#define VISIT_ATOMIC64_BINOP(op)                                       \
+  void InstructionSelector::VisitWord64Atomic##op(Node* node) {        \
+    VisitWord64AtomicBinaryOperation(                                  \
+        node, kWord32Atomic##op##Uint8, kWord32Atomic##op##Uint16,     \
+        kWord32Atomic##op##Word32, kPPC_Word64Atomic##op##Uint64);     \
   }
 VISIT_ATOMIC64_BINOP(Add)
 VISIT_ATOMIC64_BINOP(Sub)

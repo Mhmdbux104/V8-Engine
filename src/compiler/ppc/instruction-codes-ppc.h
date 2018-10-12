@@ -127,41 +127,14 @@ namespace compiler {
   V(PPC_StoreDouble)                       \
   V(PPC_ByteRev32)                         \
   V(PPC_ByteRev64)                         \
-  V(PPC_Word64AtomicStoreUint8)            \
-  V(PPC_Word64AtomicStoreUint16)           \
-  V(PPC_Word64AtomicStoreUint32)           \
   V(PPC_Word64AtomicStoreUint64)           \
-  V(PPC_Word64AtomicLoadUint8)             \
-  V(PPC_Word64AtomicLoadUint16)            \
-  V(PPC_Word64AtomicLoadUint32)            \
   V(PPC_Word64AtomicLoadUint64)            \
-  V(PPC_Word64AtomicExchangeUint8)         \
-  V(PPC_Word64AtomicExchangeUint16)        \
-  V(PPC_Word64AtomicExchangeUint32)        \
   V(PPC_Word64AtomicExchangeUint64)        \
-  V(PPC_Word64AtomicCompareExchangeUint8)  \
-  V(PPC_Word64AtomicCompareExchangeUint16) \
-  V(PPC_Word64AtomicCompareExchangeUint32) \
   V(PPC_Word64AtomicCompareExchangeUint64) \
-  V(PPC_Word64AtomicAddUint8)              \
-  V(PPC_Word64AtomicAddUint16)             \
-  V(PPC_Word64AtomicAddUint32)             \
   V(PPC_Word64AtomicAddUint64)             \
-  V(PPC_Word64AtomicSubUint8)              \
-  V(PPC_Word64AtomicSubUint16)             \
-  V(PPC_Word64AtomicSubUint32)             \
   V(PPC_Word64AtomicSubUint64)             \
-  V(PPC_Word64AtomicAndUint8)              \
-  V(PPC_Word64AtomicAndUint16)             \
-  V(PPC_Word64AtomicAndUint32)             \
   V(PPC_Word64AtomicAndUint64)             \
-  V(PPC_Word64AtomicOrUint8)               \
-  V(PPC_Word64AtomicOrUint16)              \
-  V(PPC_Word64AtomicOrUint32)              \
   V(PPC_Word64AtomicOrUint64)              \
-  V(PPC_Word64AtomicXorUint8)              \
-  V(PPC_Word64AtomicXorUint16)             \
-  V(PPC_Word64AtomicXorUint32)             \
   V(PPC_Word64AtomicXorUint64)
 
 // Addressing modes represent the "shape" of inputs to an instruction.
