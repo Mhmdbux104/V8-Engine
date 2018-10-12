@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52a2ad51_21e6fd9d",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-12T18:46:49Z",
+      "side": 1,
+      "message": "style nit: prefer parentheses over escaping the line break, i.e.:\n\n    arch_specific \u003d (self.GetTargetCpu() + self.GetV8TargetCpu() +\n                     self.GetTargetOS())",
+      "range": {
+        "startLine": 240,
+        "startChar": 66,
+        "endLine": 240,
+        "endChar": 67
+      },
+      "revId": "47fb11ca79d358d049e90827b81e7a38c296171d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df19a4e3_a642059a",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-12T18:46:49Z",
+      "side": 1,
+      "message": "This can also handle non-Android builds, right? So drop lines 281,284,285 and unconditionally use this version.",
+      "range": {
+        "startLine": 282,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 58
+      },
+      "revId": "47fb11ca79d358d049e90827b81e7a38c296171d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
