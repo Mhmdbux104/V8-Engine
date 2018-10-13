@@ -493,6 +493,24 @@
     },
     {
       "key": {
+        "uuid": "f295f2c6_42d277c8",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Ack. Also FYI since PS 33 (initial function pointers PS), the performance has been improved by limiting the number of function pointers to just LoadJoinElement.",
+      "parentUuid": "85593030_97996725",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d15a8342_5cedd287",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 20
@@ -753,6 +771,24 @@
       "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d907a015_267b9a68",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 20
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a5e45271_73104237",
+      "revId": "3dce420fe91d7e8ebf266cce200384b1c5df1898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

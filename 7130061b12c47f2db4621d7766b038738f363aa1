@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "effe0076_a5b27d62",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Got it, I have removed this line initializing it to undefined.",
+      "parentUuid": "cd6d40c9_f83c5007",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82fcfdcd_2ad3d13b",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 45
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "0da7cdea_c133945d",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e178cb10_c877075e",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0ec7d21_c54f85d1",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 45
@@ -67,6 +103,24 @@
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f932252f_58c28baa",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0ec7d21_c54f85d1",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +175,24 @@
     },
     {
       "key": {
+        "uuid": "014070c9_76ff799d",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done, added documentation...\n\n```\n// Estimated number of elements that are not holes. This is conservatively\n// defaulted to `len`. When the receiver has dictionary elements, a better\n// estimate can be determined through GetNumberDictionaryNumberOfElements.\n```\n\n... for clarity, I renamed the variable to `estimatedNonHoleyElements`.",
+      "parentUuid": "1dca3b7c_fb28bc3a",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb31d187_ddc94d2d",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 45
@@ -138,6 +210,24 @@
     },
     {
       "key": {
+        "uuid": "a1af7192_a6ae328c",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done, added comment:\n\n```\n// Verify the current LoadJoinElement specialization can safely be\n// used. Otherwise, fall back to generic element access (see\n// LoadJoinElement\u003cGenericElementsAccessor\u003e).\n```",
+      "parentUuid": "cb31d187_ddc94d2d",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e96c307_a0e72a2e",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 45
@@ -149,6 +239,24 @@
       "writtenOn": "2018-10-12T11:27:10Z",
       "side": 1,
       "message": "I\u0027d prefer if we could use the BranchIfFastJSArray here to avoid scattering the necessary fast-path conditions. \n\nI guess the reason you didn\u0027t use it was due to dictionary elements? Could we unify the required checks in another helper and use that here and in other relevant spots?",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e591d19_bd5fd0de",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Yes, partly due to dictionary elements, but mostly to minimize loading and checking various things a second time in BranchIfFastJSArray...\n\n1) TaggedIsSmi - We already know `receiver` is not a Smi (it\u0027s already a JSReceiver)\n2) LoadMap - Already loaded to choose the right LoadJoinElement specialization later on\n3) IsJSArrayMap - Already performed by Cast\u003cJSArray\u003e\n4) LoadMapElementsKind / IsFastElementsKind - Already doing to this to choose the right LoadJoinElement specialization later on\n\n... and match array-foreach and array-splice.",
+      "parentUuid": "8e96c307_a0e72a2e",
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -172,6 +280,24 @@
     },
     {
       "key": {
+        "uuid": "fbd65b1a_bc68c66d",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "This is to catch an array that had an index property redefined...\n\nconst a \u003d [1,2];\nObject.defineProperty(a, \u00270\u0027, {...})\n\n... One of my tests caught this:\n\n(function Throws() {\n  function TestError() {}\n\n  let callCount \u003d 0;\n  const a \u003d [0, 1];\n  Object.defineProperty(a, \u00270\u0027, {\n    configurable: true,\n    get() {\n      callCount++;\n      throw new TestError();\n    }\n  });\n  assertThrows(() \u003d\u003e a.join(), TestError);\n  assertSame(1, callCount);\n\n  // Verifies cycle detection still works properly after thrown error.\n  Object.defineProperty(a, \u00270\u0027, {\n    configurable: true,\n    get() {\n      callCount++;\n      return 777;\n    }\n  });\n  assertSame(\u0027777,1\u0027, a.join());\n  assertSame(2, callCount);\n})();",
+      "parentUuid": "574f032b_24de394b",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3427a66c_c3de41cd",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 45
@@ -186,6 +312,24 @@
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf662f4_13730dae",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done, removed.  All it did was add the `unreachable` to satisfy torque.",
+      "parentUuid": "3427a66c_c3de41cd",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -206,6 +350,24 @@
     },
     {
       "key": {
+        "uuid": "c017bf47_a07afeb2",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1629da7_3b77d3c3",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "653fab8d_c318cb30",
         "filename": "src/builtins/base.tq",
         "patchSetId": 45
@@ -220,6 +382,24 @@
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f0ea252_e0c220a5",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done, good catch I\u0027ve made this WordSar.\nI no longer use this operator directly, I think I **use** to rely on this before CalculateNewElementsCapacity was introduced.  I\u0027m leaving this in for future use, but if you\u0027d I remove it let me know.",
+      "parentUuid": "653fab8d_c318cb30",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -240,6 +420,24 @@
     },
     {
       "key": {
+        "uuid": "396daca1_dc570565",
+        "filename": "src/builtins/builtins-array-gen.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done, yeah... I started at the torque generated CSA code for a while trying to figure this one out. \"How. does. this. work?!\"",
+      "parentUuid": "c2b03d26_25bec771",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19636657_006ff657",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 45
@@ -254,6 +452,24 @@
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b1e7657_12a20a53",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 5898,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19636657_006ff657",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +490,24 @@
     },
     {
       "key": {
+        "uuid": "7fd5560e_d2d40dff",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 2857,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Ah ffff, reverting. Not sound and no longer used (after significant changes with function pointers and sparse removal).\n\nI got away with this in earlier PSs in my specific Array.p.join\u0027s check if an array\u0027s length is 0. I\u0027m assuming that array\u0027s length could never be a HeapNumber of value 0. This is not true in the general of all Number comparisons. Apologies.  (I\u0027m now a bit disturbed not a single test failed O_o)",
+      "parentUuid": "01c520da_5934d388",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48fe8eb5_b0ba7228",
         "filename": "src/external-reference.h",
         "patchSetId": 45
@@ -288,6 +522,24 @@
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ee37147_d772277c",
+        "filename": "src/external-reference.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48fe8eb5_b0ba7228",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -308,6 +560,24 @@
     },
     {
       "key": {
+        "uuid": "443c14ac_5653e450",
+        "filename": "src/objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 11481,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b11b4cf_6b42116d",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e1547ff_abf5f057",
         "filename": "src/objects.cc",
         "patchSetId": 45
@@ -319,6 +589,24 @@
       "writtenOn": "2018-10-12T10:12:48Z",
       "side": 1,
       "message": "We could also DCHECK the types of fixed_array, separator and dest (we could be passing in anything).",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a649c8f6_da0102ef",
+        "filename": "src/objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 11487,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "For fixed_array, I\u0027ve added a DCHECK(fixed_array-\u003eIsFixedArray()).\n\nFor separator, I\u0027m not sure what DCHECK to add, what did you have in mind?  I don\u0027t require separator to be specific type of String.  I rely  String::WriteToFlat to handle (or check for) all the supported String types.\n\nFor dest, I\u0027ve changed it specifically check that dest is either Seq One Byte or Seq Two Byte. DCHECK(StringShape(dest).IsSequentialOneByte() || StringShape(dest).IsSequentialTwoByte());",
+      "parentUuid": "5e1547ff_abf5f057",
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -342,6 +630,24 @@
     },
     {
       "key": {
+        "uuid": "fe8ce370_04c7d2bc",
+        "filename": "src/objects/string.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done, moved into JSArray and named ArrayJoinConcatToSequentialString (external reference and CSA fast c-call helper updated).",
+      "parentUuid": "4c8966fd_0cf9cc04",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3df5a286_825718ad",
         "filename": "test/debugger/debug/side-effect/debug-evaluate-no-side-effect-builtins.js",
         "patchSetId": 45
@@ -353,6 +659,24 @@
       "writtenOn": "2018-10-12T10:12:48Z",
       "side": 1,
       "message": "Out of curiosity why does toLocaleString still fail?",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb50b33e_72257e0c",
+        "filename": "test/debugger/debug/side-effect/debug-evaluate-no-side-effect-builtins.js",
+        "patchSetId": 45
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "It seems to be because my current implementation of ConvertToLocaleString is not optimized and always does GetProperty(arrayElement, \u0027toLocaleString\u0027).",
+      "parentUuid": "3df5a286_825718ad",
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -373,6 +697,24 @@
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d61cf200_6b62ea08",
+        "filename": "test/mjsunit/array-join.js",
+        "patchSetId": 45
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f507ecf4_e51271c2",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "d020af6c_dab5cedb",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 19
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Ack, when moving to function pointers, ArrayJoinImpl is no longer the builtin being specialized but LoadJoinElements called by ArrayJoinImpl.",
+      "parentUuid": "d4b1566c_108ea8f5",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28f0d1d5_f65f45c6",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 19
@@ -947,6 +965,24 @@
       "revId": "6863743a99634211152f71f8964c3fbd00da562d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f9946d6_8306813f",
+        "filename": "test/mjsunit/array-join-element-tostring-prototype-side-effects.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-13T05:06:26Z",
+      "side": 1,
+      "message": "Done, added the following test...\n\n  (function ElementsKindChangedToHoleyThroughDeletion() {\n    let callCount \u003d 0;\n    const a \u003d [\n      {\n        toString() {\n          callCount++;\n          delete a[1];\n          a[2] \u003d 7.7;\n          return \u00271\u0027;\n        }\n      },\n      2,\n      3\n    ];\n    assertSame(\u00271,,7.7\u0027, a.join());\n    assertSame(1, callCount);\n    assertSame(\u00271,,7.7\u0027, a.join());\n  })();\n\nWDYT?",
+      "parentUuid": "325ac2ac_f1f89d41",
+      "revId": "6863743a99634211152f71f8964c3fbd00da562d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
