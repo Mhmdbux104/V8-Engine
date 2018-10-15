@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8668e667_dc73b951",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-15T14:01:40Z",
+      "side": 1,
+      "message": "Don\u0027t we need to make sure this is rounded up instead of rounded down here?",
+      "range": {
+        "startLine": 397,
+        "startChar": 22,
+        "endLine": 397,
+        "endChar": 68
+      },
+      "revId": "2673cb4bbddca3fe2bb6e137a580e88b06c4bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c2af1ce_adc9b7f9",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-15T14:01:40Z",
+      "side": 1,
+      "message": "suggestion: \"[...] marking those functions that have been redirected.\"",
+      "range": {
+        "startLine": 441,
+        "startChar": 5,
+        "endLine": 441,
+        "endChar": 12
+      },
+      "revId": "2673cb4bbddca3fe2bb6e137a580e88b06c4bdf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
