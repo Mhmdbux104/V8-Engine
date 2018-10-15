@@ -337,7 +337,7 @@ MaybeHandle<JSCollator> JSCollator::Initialize(Isolate* isolate,
   DCHECK(!icu_locale.isBogus());
 
   std::map<std::string, std::string> extensions =
-      Intl::LookupUnicodeExtensions(icu_locale, relevant_extension_keys);
+      Intl::LookupUnicodeExtensions(&icu_locale, relevant_extension_keys);
 
   // 19. Let collation be r.[[co]].
   //
@@ -351,10 +351,10 @@ MaybeHandle<JSCollator> JSCollator::Initialize(Isolate* isolate,
   // in any [[SortLocaleData]][locale].co and
   // [[SearchLocaleData]][locale].co list.
   auto co_extension_it = extensions.find("co");
+  UErrorCode status = U_ZERO_ERROR;
   if (co_extension_it != extensions.end()) {
     const std::string& value = co_extension_it->second;
     if ((value == "search") || (value == "standard")) {
-      UErrorCode status = U_ZERO_ERROR;
       const char* key = uloc_toLegacyKey("co");
       icu_locale.setKeywordValue(key, nullptr, status);
       CHECK(U_SUCCESS(status));
@@ -394,7 +394,6 @@ MaybeHandle<JSCollator> JSCollator::Initialize(Isolate* isolate,
   // here. The collation value can be looked up from icu::Collator on
   // demand, as part of Intl.Collator.prototype.resolvedOptions.
 
-  UErrorCode status = U_ZERO_ERROR;
   std::unique_ptr<icu::Collator> icu_collator(
       icu::Collator::createInstance(icu_locale, status));
   if (U_FAILURE(status) || icu_collator.get() == nullptr) {

@@ -56,6 +56,16 @@ std::string Intl::GetNumberingSystem(const icu::Locale& icu_locale) {
   return value;
 }
 
+std::string Intl::GetLocaleString(const icu::Locale& icu_locale) {
+  UErrorCode status = U_ZERO_ERROR;
+  char lang[ULOC_FULLNAME_CAPACITY];
+  uloc_toLanguageTag(icu_locale.getName(), lang, ULOC_FULLNAME_CAPACITY, true,
+                     &status);
+  CHECK(U_SUCCESS(status));
+  std::string result(lang);
+  return result;
+}
+
 MaybeHandle<JSObject> Intl::CachedOrNewService(
     Isolate* isolate, Handle<String> service, Handle<Object> locales,
     Handle<Object> options, Handle<Object> internal_options) {
@@ -1443,12 +1453,12 @@ MaybeHandle<JSObject> Intl::SupportedLocalesOf(Isolate* isolate,
 }
 
 std::map<std::string, std::string> Intl::LookupUnicodeExtensions(
-    const icu::Locale& icu_locale, const std::set<std::string>& relevant_keys) {
+    icu::Locale* icu_locale, const std::set<std::string>& relevant_keys) {
   std::map<std::string, std::string> extensions;
 
   UErrorCode status = U_ZERO_ERROR;
   std::unique_ptr<icu::StringEnumeration> keywords(
-      icu_locale.createKeywords(status));
+      icu_locale->createKeywords(status));
   if (U_FAILURE(status)) return extensions;
 
   if (!keywords) return extensions;
@@ -1466,7 +1476,7 @@ std::map<std::string, std::string> Intl::LookupUnicodeExtensions(
       continue;
     }
 
-    icu_locale.getKeywordValue(keyword, value, ULOC_FULLNAME_CAPACITY, status);
+    icu_locale->getKeywordValue(keyword, value, ULOC_FULLNAME_CAPACITY, status);
 
     // Ignore failures in ICU and skip to the next keyword.
     //
@@ -1478,11 +1488,15 @@ std::map<std::string, std::string> Intl::LookupUnicodeExtensions(
 
     const char* bcp47_key = uloc_toUnicodeLocaleKey(keyword);
 
-    // Ignore keywords that we don't recognize - spec allows that.
-    if (bcp47_key && (relevant_keys.find(bcp47_key) != relevant_keys.end())) {
-      const char* bcp47_value = uloc_toUnicodeLocaleType(bcp47_key, value);
-      extensions.insert(
-          std::pair<std::string, std::string>(bcp47_key, bcp47_value));
+    if (bcp47_key) {
+      if (relevant_keys.find(bcp47_key) != relevant_keys.end()) {
+        const char* bcp47_value = uloc_toUnicodeLocaleType(bcp47_key, value);
+        extensions.insert(
+            std::pair<std::string, std::string>(bcp47_key, bcp47_value));
+      } else {
+        icu_locale->setKeywordValue(keyword, nullptr, status);
+        CHECK(U_SUCCESS(status));
+      }
     }
   }
 
