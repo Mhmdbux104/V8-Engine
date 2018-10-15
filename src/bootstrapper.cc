@@ -4901,6 +4901,9 @@ Handle<JSFunction> Genesis::InstallInternalArray(Handle<JSObject> target,
 bool Genesis::InstallNatives(GlobalContextType context_type) {
   HandleScope scope(isolate());
 
+  Handle<Symbol> key = factory()->NewPrivateFieldSymbol();
+  native_context()->set_extras_embedder_object_marker(*key);
+
   // Set up the utils object as shared container between native scripts.
   Handle<JSObject> utils = factory()->NewJSObject(isolate()->object_function());
   JSObject::NormalizeProperties(utils, CLEAR_INOBJECT_PROPERTIES, 16,
