@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e1d8fd6_b4016a9a",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1115880
+      },
+      "writtenOn": "2018-10-15T20:47:20Z",
+      "side": 1,
+      "message": "you can make this one static so you don\u0027t have to create it every time.\n\nI would go with constexpr but gcc may barf.",
+      "range": {
+        "startLine": 784,
+        "startChar": 2,
+        "endLine": 784,
+        "endChar": 66
+      },
+      "revId": "f617e46fdb2696c0366dd0bf332ee50a2c5d6335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
