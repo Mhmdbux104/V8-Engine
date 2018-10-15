@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2e3f5c88_c71bfc88",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T12:31:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56c7bf4e_801ef14b",
+      "range": {
+        "startLine": 172,
+        "startChar": 24,
+        "endLine": 172,
+        "endChar": 29
+      },
+      "revId": "2cd6274ec6c03ef346f3d52ceeb344038184f149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6a2641b_cfac08b5",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-15T12:17:44Z",
       "side": 1,
       "message": "Yikes, I am not a big fan of this lambda hack, what about a private method that does this? I see what you\u0027re trying to do here, but this is not something we see commonly in the V8 code base.",
+      "range": {
+        "startLine": 380,
+        "startChar": 35,
+        "endLine": 380,
+        "endChar": 36
+      },
+      "revId": "2cd6274ec6c03ef346f3d52ceeb344038184f149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23569141_2fe2d930",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T12:31:06Z",
+      "side": 1,
+      "message": "Sure, I can do that. I just wanted to avoid cluttering the code with passing all the local variables as parameters.",
+      "parentUuid": "a6a2641b_cfac08b5",
       "range": {
         "startLine": 380,
         "startChar": 35,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a06f9379_d4d40597",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T12:31:06Z",
+      "side": 1,
+      "message": "I like the ternary version better too, actually. I think this happened because it was a base::Optional in-between, where the ternary version does not work.",
+      "parentUuid": "12e55b4e_03083d09",
+      "range": {
+        "startLine": 937,
+        "startChar": 24,
+        "endLine": 937,
+        "endChar": 31
+      },
+      "revId": "2cd6274ec6c03ef346f3d52ceeb344038184f149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9613c7b0_0161873e",
         "filename": "src/torque/implementation-visitor.h",
         "patchSetId": 9
@@ -82,6 +154,30 @@
       "writtenOn": "2018-10-15T12:17:44Z",
       "side": 1,
       "message": "Is this really nullptr as discussed?",
+      "range": {
+        "startLine": 133,
+        "startChar": 43,
+        "endLine": 133,
+        "endChar": 60
+      },
+      "revId": "2cd6274ec6c03ef346f3d52ceeb344038184f149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5682ac_ab080ad8",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T12:31:06Z",
+      "side": 1,
+      "message": "I can make base::Optional\u003cT*\u003e the value type of the map. Then it\u0027s more obvious it will be initialized since it\u0027s a class type, and TryLookup() becomes simpler.",
+      "parentUuid": "9613c7b0_0161873e",
       "range": {
         "startLine": 133,
         "startChar": 43,
