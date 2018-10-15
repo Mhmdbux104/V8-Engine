@@ -112,6 +112,10 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(
     }
     return MaybeHandle<Object>();
   }
+  if (!DumpOnJavascriptExecution::IsAllowed(isolate)) {
+    V8::GetCurrentPlatform()->DumpWithoutCrash();
+    return MaybeHandle<Object>();
+  }
 
   // Placeholder for return value.
   Object* value = nullptr;
