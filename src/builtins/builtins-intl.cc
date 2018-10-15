@@ -45,6 +45,78 @@
 namespace v8 {
 namespace internal {
 
+// Implement all the SupportedLocalesOf
+namespace {
+Object* SupportedLocalesOf(BuiltinArguments args, Isolate* isolate,
+                           ICUService service) {
+  Handle<Object> locales = args.atOrUndefined(isolate, 1);
+  Handle<Object> options = args.atOrUndefined(isolate, 2);
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate, Intl::SupportedLocalesOf(isolate, service, locales, options));
+}
+}  // namespace
+
+#define INTL_OBJECT_LIST(V)                         \
+  V(Collator, kCollator)                            \
+  V(DateTimeFormat, kDateFormat)                    \
+  V(NumberFormat, kNumberFormat)                    \
+  V(ListFormat, kListFormatter)                     \
+  V(PluralRules, kPluralRules)                      \
+  V(RelativeTimeFormat, kRelativeDateTimeFormatter) \
+  V(Segmenter, kSegmenter)                          \
+  V(V8BreakIterator, kBreakIterator)
+
+#define IMPL_SUPPORTED_LOCALES_OF(name, service)                   \
+  BUILTIN(name##SupportedLocalesOf) {                              \
+    HandleScope scope(isolate);                                    \
+    return SupportedLocalesOf(args, isolate, ICUService::service); \
+  }
+
+INTL_OBJECT_LIST(IMPL_SUPPORTED_LOCALES_OF)
+#undef IMPL_SUPPORTED_LOCALES_OF
+#undef INTL_OBJECT_LIST
+
+// Implement all PrototypeResolvedOptions
+#define INTL_OBJECT_LIST(V) \
+  V(DateTimeFormat)         \
+  V(NumberFormat)
+
+#define IMPL_UNWRAP_RESOLVED_OPTIONS(name)                                 \
+  BUILTIN(name##PrototypeResolvedOptions) {                                \
+    HandleScope scope(isolate);                                            \
+    /* 2. If Type(nf) is not Object, throw a TypeError exception. */       \
+    CHECK_RECEIVER(JSReceiver, holder,                                     \
+                   "Intl.##name.prototype.resolvedOptions");               \
+    /* 3. Let nf be ? UnwrapNumberFormat(nf) */                            \
+    Handle<JS##name> unwrapped;                                            \
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, unwrapped,                 \
+                                       JS##name::Unwrap(isolate, holder)); \
+    return *JS##name::ResolvedOptions(isolate, unwrapped);                 \
+  }
+INTL_OBJECT_LIST(IMPL_UNWRAP_RESOLVED_OPTIONS)
+#undef IMPL_UNWRAP_RESOLVED_OPTIONS
+#undef INTL_OBJECT_LIST
+
+#define INTL_OBJECT_LIST(V)                 \
+  V(Collator, Collator)                     \
+  V(ListFormat, ListFormat)                 \
+  V(PluralRules, PluralRules)               \
+  V(RelativeTimeFormat, RelativeTimeFormat) \
+  V(Segmenter, Segmenter)                   \
+  V(V8BreakIterator, v8BreakIterator)
+
+#define IMPL_RESOLVED_OPTIONS(name, obj_name)                      \
+  BUILTIN(name##PrototypeResolvedOptions) {                        \
+    HandleScope scope(isolate);                                    \
+    CHECK_RECEIVER(JS##name, holder,                               \
+                   "Intl.##obj_name##.prototype.resolvedOptions"); \
+    return *JS##name::ResolvedOptions(isolate, holder);            \
+  }
+INTL_OBJECT_LIST(IMPL_RESOLVED_OPTIONS)
+#undef IMPL_RESOLVED_OPTIONS
+#undef INTL_OBJECT_LIST
+
 BUILTIN(StringPrototypeToUpperCaseIntl) {
   HandleScope scope(isolate);
   TO_THIS_STRING(string, "String.prototype.toUpperCase");
@@ -130,25 +202,6 @@ BUILTIN(StringPrototypeNormalizeIntl) {
                    result.length())));
 }
 
-BUILTIN(V8BreakIteratorSupportedLocalesOf) {
-  HandleScope scope(isolate);
-  Handle<Object> locales = args.atOrUndefined(isolate, 1);
-  Handle<Object> options = args.atOrUndefined(isolate, 2);
-
-  RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(isolate, ICUService::kBreakIterator,
-                                        locales, options));
-}
-
-BUILTIN(NumberFormatSupportedLocalesOf) {
-  HandleScope scope(isolate);
-  Handle<Object> locales = args.atOrUndefined(isolate, 1);
-  Handle<Object> options = args.atOrUndefined(isolate, 2);
-
-  RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(isolate, ICUService::kNumberFormat,
-                                        locales, options));
-}
 
 BUILTIN(NumberFormatPrototypeFormatToParts) {
   const char* const method = "Intl.NumberFormat.prototype.formatToParts";
@@ -165,31 +218,6 @@ BUILTIN(NumberFormatPrototypeFormatToParts) {
 
   RETURN_RESULT_OR_FAILURE(isolate, JSNumberFormat::FormatToParts(
                                         isolate, number_format, x->Number()));
-}
-
-BUILTIN(DateTimeFormatPrototypeResolvedOptions) {
-  const char* const method = "Intl.DateTimeFormat.prototype.resolvedOptions";
-  HandleScope scope(isolate);
-  CHECK_RECEIVER(JSReceiver, format_holder, method);
-
-  // 3. Let dtf be ? UnwrapDateTimeFormat(dtf).
-  Handle<JSDateTimeFormat> date_time_format;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, date_time_format,
-      JSDateTimeFormat::UnwrapDateTimeFormat(isolate, format_holder));
-
-  RETURN_RESULT_OR_FAILURE(
-      isolate, JSDateTimeFormat::ResolvedOptions(isolate, date_time_format));
-}
-
-BUILTIN(DateTimeFormatSupportedLocalesOf) {
-  HandleScope scope(isolate);
-  Handle<Object> locales = args.atOrUndefined(isolate, 1);
-  Handle<Object> options = args.atOrUndefined(isolate, 2);
-
-  RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(isolate, ICUService::kDateFormat,
-                                        locales, options));
 }
 
 BUILTIN(DateTimeFormatPrototypeFormatToParts) {
@@ -342,23 +370,6 @@ BUILTIN(NumberFormatConstructor) {
       "Intl.NumberFormat");
 }
 
-BUILTIN(NumberFormatPrototypeResolvedOptions) {
-  HandleScope scope(isolate);
-  const char* const method = "Intl.NumberFormat.prototype.resolvedOptions";
-
-  // 1. Let nf be the this value.
-  // 2. If Type(nf) is not Object, throw a TypeError exception.
-  CHECK_RECEIVER(JSReceiver, number_format_holder, method);
-
-  // 3. Let nf be ? UnwrapNumberFormat(nf)
-  Handle<JSNumberFormat> number_format;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, number_format,
-      JSNumberFormat::UnwrapNumberFormat(isolate, number_format_holder));
-
-  return *JSNumberFormat::ResolvedOptions(isolate, number_format);
-}
-
 BUILTIN(NumberFormatPrototypeFormatNumber) {
   const char* const method = "get Intl.NumberFormat.prototype.format";
   HandleScope scope(isolate);
@@ -369,9 +380,8 @@ BUILTIN(NumberFormatPrototypeFormatNumber) {
 
   // 3. Let nf be ? UnwrapNumberFormat(nf).
   Handle<JSNumberFormat> number_format;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, number_format,
-      JSNumberFormat::UnwrapNumberFormat(isolate, receiver));
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, number_format,
+                                     JSNumberFormat::Unwrap(isolate, receiver));
 
   Handle<Object> bound_format(number_format->bound_format(), isolate);
 
@@ -445,8 +455,7 @@ BUILTIN(DateTimeFormatPrototypeFormat) {
   // 3. Let dtf be ? UnwrapDateTimeFormat(dtf).
   Handle<JSDateTimeFormat> format;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, format,
-      JSDateTimeFormat::UnwrapDateTimeFormat(isolate, receiver));
+      isolate, format, JSDateTimeFormat::Unwrap(isolate, receiver));
 
   Handle<Object> bound_format = Handle<Object>(format->bound_format(), isolate);
 
@@ -516,23 +525,6 @@ BUILTIN(ListFormatConstructor) {
   // 3. Return InitializeListFormat(listFormat, locales, options).
   RETURN_RESULT_OR_FAILURE(
       isolate, JSListFormat::Initialize(isolate, format, locales, options));
-}
-
-BUILTIN(ListFormatPrototypeResolvedOptions) {
-  HandleScope scope(isolate);
-  CHECK_RECEIVER(JSListFormat, format_holder,
-                 "Intl.ListFormat.prototype.resolvedOptions");
-  return *JSListFormat::ResolvedOptions(isolate, format_holder);
-}
-
-BUILTIN(ListFormatSupportedLocalesOf) {
-  HandleScope scope(isolate);
-  Handle<Object> locales = args.atOrUndefined(isolate, 1);
-  Handle<Object> options = args.atOrUndefined(isolate, 2);
-
-  RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(isolate, ICUService::kListFormatter,
-                                        locales, options));
 }
 
 namespace {
@@ -630,17 +622,6 @@ BUILTIN(LocalePrototypeMinimize) {
       CreateLocale(isolate, constructor, constructor,
                    JSLocale::Minimize(isolate, locale_holder->locale()),
                    isolate->factory()->NewJSObjectWithNullProto()));
-}
-
-BUILTIN(RelativeTimeFormatSupportedLocalesOf) {
-  HandleScope scope(isolate);
-  Handle<Object> locales = args.atOrUndefined(isolate, 1);
-  Handle<Object> options = args.atOrUndefined(isolate, 2);
-
-  RETURN_RESULT_OR_FAILURE(
-      isolate,
-      Intl::SupportedLocalesOf(isolate, ICUService::kRelativeDateTimeFormatter,
-                               locales, options));
 }
 
 BUILTIN(RelativeTimeFormatPrototypeFormat) {
@@ -799,13 +780,6 @@ BUILTIN(RelativeTimeFormatConstructor) {
                                         isolate, format, locales, options));
 }
 
-BUILTIN(RelativeTimeFormatPrototypeResolvedOptions) {
-  HandleScope scope(isolate);
-  CHECK_RECEIVER(JSRelativeTimeFormat, format_holder,
-                 "Intl.RelativeTimeFormat.prototype.resolvedOptions");
-  return *JSRelativeTimeFormat::ResolvedOptions(isolate, format_holder);
-}
-
 BUILTIN(StringPrototypeToLocaleLowerCase) {
   HandleScope scope(isolate);
 
@@ -868,13 +842,6 @@ BUILTIN(PluralRulesConstructor) {
       JSPluralRules::Initialize(isolate, plural_rules, locales, options));
 }
 
-BUILTIN(PluralRulesPrototypeResolvedOptions) {
-  HandleScope scope(isolate);
-  CHECK_RECEIVER(JSPluralRules, plural_rules_holder,
-                 "Intl.PluralRules.prototype.resolvedOptions");
-  return *JSPluralRules::ResolvedOptions(isolate, plural_rules_holder);
-}
-
 BUILTIN(PluralRulesPrototypeSelect) {
   HandleScope scope(isolate);
 
@@ -894,16 +861,6 @@ BUILTIN(PluralRulesPrototypeSelect) {
   // 5. Return ? ResolvePlural(pr, n).
   RETURN_RESULT_OR_FAILURE(isolate, JSPluralRules::ResolvePlural(
                                         isolate, plural_rules, number_double));
-}
-
-BUILTIN(PluralRulesSupportedLocalesOf) {
-  HandleScope scope(isolate);
-  Handle<Object> locales = args.atOrUndefined(isolate, 1);
-  Handle<Object> options = args.atOrUndefined(isolate, 2);
-
-  RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(isolate, ICUService::kPluralRules,
-                                        locales, options));
 }
 
 BUILTIN(CollatorConstructor) {
@@ -937,23 +894,6 @@ BUILTIN(CollatorConstructor) {
   // 6. Return ? InitializeCollator(collator, locales, options).
   RETURN_RESULT_OR_FAILURE(
       isolate, JSCollator::Initialize(isolate, collator, locales, options));
-}
-
-BUILTIN(CollatorPrototypeResolvedOptions) {
-  HandleScope scope(isolate);
-  CHECK_RECEIVER(JSCollator, collator_holder,
-                 "Intl.Collator.prototype.resolvedOptions");
-  return *JSCollator::ResolvedOptions(isolate, collator_holder);
-}
-
-BUILTIN(CollatorSupportedLocalesOf) {
-  HandleScope scope(isolate);
-  Handle<Object> locales = args.atOrUndefined(isolate, 1);
-  Handle<Object> options = args.atOrUndefined(isolate, 2);
-
-  RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(isolate, ICUService::kCollator, locales,
-                                        options));
 }
 
 BUILTIN(CollatorPrototypeCompare) {
@@ -1046,23 +986,6 @@ BUILTIN(SegmenterConstructor) {
       isolate, JSSegmenter::Initialize(isolate, segmenter, locales, options));
 }
 
-BUILTIN(SegmenterSupportedLocalesOf) {
-  HandleScope scope(isolate);
-  Handle<Object> locales = args.atOrUndefined(isolate, 1);
-  Handle<Object> options = args.atOrUndefined(isolate, 2);
-
-  RETURN_RESULT_OR_FAILURE(
-      isolate, Intl::SupportedLocalesOf(isolate, ICUService::kSegmenter,
-                                        locales, options));
-}
-
-BUILTIN(SegmenterPrototypeResolvedOptions) {
-  HandleScope scope(isolate);
-  CHECK_RECEIVER(JSSegmenter, segmenter_holder,
-                 "Intl.Segmenter.prototype.resolvedOptions");
-  return *JSSegmenter::ResolvedOptions(isolate, segmenter_holder);
-}
-
 BUILTIN(V8BreakIteratorConstructor) {
   HandleScope scope(isolate);
   Handle<JSReceiver> new_target;
@@ -1089,13 +1012,6 @@ BUILTIN(V8BreakIteratorConstructor) {
   RETURN_RESULT_OR_FAILURE(
       isolate,
       JSV8BreakIterator::Initialize(isolate, break_iterator, locales, options));
-}
-
-BUILTIN(V8BreakIteratorPrototypeResolvedOptions) {
-  HandleScope scope(isolate);
-  CHECK_RECEIVER(JSV8BreakIterator, break_iterator,
-                 "Intl.v8BreakIterator.prototype.resolvedOptions");
-  return *JSV8BreakIterator::ResolvedOptions(isolate, break_iterator);
 }
 
 BUILTIN(V8BreakIteratorPrototypeAdoptText) {
