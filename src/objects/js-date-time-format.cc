@@ -781,6 +781,25 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
       Intl::CreateICULocale(isolate, locale_with_extension);
   DCHECK(!icu_locale.isBogus());
 
+  std::set<std::string> relevant_extension_keys{"ca", "nu", "hc"};
+  std::map<std::string, std::string> extensions =
+      Intl::LookupUnicodeExtensions(&icu_locale, relevant_extension_keys);
+
+  // The list that is the value of the "nu" field of any locale field of
+  // [[LocaleData]] must not include the values "native",  "traditio", or
+  // "finance".
+  //
+  // See https://tc39.github.io/ecma402/#sec-intl.datetimeformat-internal-slots
+  UErrorCode status = U_ZERO_ERROR;
+  if (extensions.find("nu") != extensions.end()) {
+    const std::string value = extensions.at("nu");
+    if (value == "native" || value == "traditio" || value == "finance") {
+      // 10. Set numberFormat.[[NumberingSystem]] to r.[[nu]].
+      icu_locale.setKeywordValue(uloc_toLegacyKey("nu"), nullptr, status);
+      CHECK(U_SUCCESS(status));
+    }
+  }
+
   // 17. Let timeZone be ? Get(options, "timeZone").
   const std::vector<const char*> empty_values;
   std::unique_ptr<char[]> timezone = nullptr;
