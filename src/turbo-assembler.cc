@@ -130,5 +130,14 @@ void TurboAssemblerBase::RecordCommentForOffHeapTrampoline(int builtin_index) {
   RecordComment(buffer_start);
 }
 
+intptr_t TurboAssemblerBase::RootRegisterDelta(ExternalReference other) {
+  if (predictable_code_size() &&
+      (other.address() < reinterpret_cast<Address>(isolate()) ||
+       other.address() >= reinterpret_cast<Address>(isolate() + 1))) {
+    return kInvalidRootRegisterDelta;
+  }
+  return RootRegisterOffsetForExternalReference(isolate(), other);
+}
+
 }  // namespace internal
 }  // namespace v8
