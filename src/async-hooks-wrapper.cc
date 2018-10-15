@@ -144,6 +144,13 @@ void AsyncHooks::ShellPromiseHook(PromiseHookType type, Local<Promise> promise,
 
     promise->SetPrivate(currentContext,
                         hooks->async_id_smb.Get(hooks->isolate_), async_id);
+
+    Persistent<Promise> persistent(hooks->isolate_, promise);
+    internal::Address promiseAddr = Utils::OpenPersistent(persistent).address();
+    CHECK(hooks->inited_promises.find(promiseAddr) ==
+          hooks->inited_promises.end());
+    hooks->inited_promises.insert(promiseAddr);
+
     if (parent->IsPromise()) {
       Local<Promise> parent_promise = parent.As<Promise>();
       Local<Value> parent_async_id =
@@ -218,6 +225,7 @@ void AsyncHooks::Deinitialize() {
   for (AsyncHooksWrap* wrap : async_wraps_) {
     delete wrap;
   }
+  inited_promises.clear();
 }
 
 void AsyncHooks::PromiseHookDispatch(PromiseHookType type,
