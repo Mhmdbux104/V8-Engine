@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "79898b0a_f20c8ac2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-15T20:20:37Z",
+      "side": 1,
+      "message": "Fixing in this CL is fine given that there were already callers. Thanks for updating the CL description.",
+      "parentUuid": "cb2ee651_269f6869",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e033729b_c35ef8ad",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 3
@@ -307,6 +325,24 @@
       "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd11ddc5_6911f888",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-15T20:20:37Z",
+      "side": 1,
+      "message": "5-7 chars is what I was thinking, this lgtm. we can re-examine if we start smelling something weird in the performance here.",
+      "parentUuid": "2da5b899_ab2f0023",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -722,6 +758,30 @@
       "side": 1,
       "message": "I did think about using a helper but I think it\u0027s clearer to just follow the spec strictly in a straight line form because I expect non V8 folks to look at this and copy for their uses by following the spec and the implementation line by line. I don\u0027t want them to get confused by adding more abstractions than necessary.",
       "parentUuid": "7fc06ff7_498d9fc0",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7b63f59_2eafb3f7",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-15T20:20:37Z",
+      "side": 1,
+      "message": "I dunno, the \"non-V8 folks\" part seems worse to me given that running this code doesn\u0027t make a difference. I hate to see if statements that aren\u0027t cover-able by any test.\n\nHappy to leave this discussion for future work, though, as this does match what the existing code was doing.",
+      "parentUuid": "1fa1e934_e6a39abf",
       "range": {
         "startLine": 59,
         "startChar": 8,
