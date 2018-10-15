@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "affa7ba8_ce684281",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-15T13:46:38Z",
+      "side": 1,
+      "message": "Doesn\u0027t this just change the default? Do we want to allow it to be explicitly turned on?",
+      "range": {
+        "startLine": 1167,
+        "startChar": 20,
+        "endLine": 1167,
+        "endChar": 33
+      },
+      "revId": "3b2bdb68d27a902fd71719f6129cf908b59f3039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
