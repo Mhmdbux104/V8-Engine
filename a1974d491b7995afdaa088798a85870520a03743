@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1afb54d_a1d00a87",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3681,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T14:39:33Z",
+      "side": 0,
+      "message": "Should we keep verification for now?",
+      "revId": "a1974d491b7995afdaa088798a85870520a03743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
