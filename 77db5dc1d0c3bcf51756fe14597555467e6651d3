@@ -557,6 +557,24 @@
     },
     {
       "key": {
+        "uuid": "028ca0fe_18909ea3",
+        "filename": "src/snapshot/read-only-serializer.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T07:44:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a418fb30_3b0ddb41",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b682155_02785e23",
         "filename": "src/snapshot/roots-serializer.cc",
         "patchSetId": 18
@@ -638,6 +656,24 @@
       "side": 1,
       "message": "(That certainly wasn\u0027t true before I made the change above to the cache function, since start could point to any non-root).\n\nI don\u0027t think start \u003d\u003d 0 \u0026\u0026 end \u003d\u003d first_root_to_be_serialized is ever true. The second one is true when it\u0027s invoked from ReadOnlySerializer and StartupSerializer (via the first VisitRootPoints of Heap::IterateStrongRoots), but any of the other iterations in that function.",
       "parentUuid": "5f556d9b_3ae7b49b",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80cff39b_016a0711",
+        "filename": "src/snapshot/roots-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T07:44:04Z",
+      "side": 1,
+      "message": "I\u0027m probably confused about how the function is used. When will the then-branch\n\n (start \u003d\u003d isolate()-\u003eheap()-\u003eroots_table().begin() +\n                   static_cast\u003csize_t\u003e(first_root_to_be_serialized_))\n\nbe taken? I thought RO roots are serialized individually on-demand by the startup serializer?",
+      "parentUuid": "d617137a_f67a1ab6",
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -1058,6 +1094,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "8655e957_065d1b9f",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e312063_d9406b19",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T07:44:04Z",
+      "side": 1,
+      "message": "Nice, thanks.",
+      "parentUuid": "9fe63772_75cb3a29",
       "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
