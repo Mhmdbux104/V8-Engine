@@ -79,6 +79,74 @@
       "revId": "eb1ea2bdbc91d3ff8de7c7fe522ee6b8028a4bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a841313_934d9b63",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-15T08:29:23Z",
+      "side": 1,
+      "message": "Let\u0027s remove this here, it\u0027s redundant due to the previous assertion. (same for Set)",
+      "revId": "eb1ea2bdbc91d3ff8de7c7fe522ee6b8028a4bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1199bef_be04ea8d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-15T08:29:23Z",
+      "side": 1,
+      "message": "If you like you can add the InstanceTypeEqual(instance_type, JS_MAP_VALUE_ITERATOR_TYPE) here",
+      "revId": "eb1ea2bdbc91d3ff8de7c7fe522ee6b8028a4bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c3178b9_2121a8ad",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-15T08:29:23Z",
+      "side": 1,
+      "message": "I think you can drop this.",
+      "revId": "eb1ea2bdbc91d3ff8de7c7fe522ee6b8028a4bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff3d8aad_403d4c54",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-15T08:29:23Z",
+      "side": 1,
+      "message": "How about \"Terminate the iterator\" or something like that.",
+      "revId": "eb1ea2bdbc91d3ff8de7c7fe522ee6b8028a4bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
