@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "cccab9b7_b39f2bfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-15T14:30:56Z",
+      "side": 1,
+      "message": "So this additional code changes the behavior? That\u0027s somewhat surprising for a change called \"Port ResolveLocale\". Was it necessary to make this change as part of the porting CL?\n\nAs a reviewer, I find mixing together refactoring and behavior changes in the same CL to make my job a bit harder, and would generally prefer to have them in separate CLs (not sure if it\u0027s worth splitting at this point, though).",
+      "parentUuid": "5d0db7d2_7264d1cf",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e033729b_c35ef8ad",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 3
@@ -84,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "8225defd_d8e68d70",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-15T14:30:56Z",
+      "side": 1,
+      "message": "const please",
+      "parentUuid": "ae07121c_65df8323",
+      "range": {
+        "startLine": 74,
+        "startChar": 34,
+        "endLine": 74,
+        "endChar": 45
+      },
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52dfb44f_c1755a92",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 3
@@ -119,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "9aaafbfc_2d78bdc5",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-15T14:30:56Z",
+      "side": 1,
+      "message": "I guess as long as this is going through the V8 API the CHECK is ok.\n\nMy reasoning in general is just that assertions of internal behavior ought to be DCHECKs, not CHECKs, since they should be validated in other places too.\n\nAnother reason for DCHECKs over CHECKs, but which isn\u0027t relevant here, are places where the check is for something non-essential to the proper execution of the code.",
+      "parentUuid": "68ef44cf_0c5e9293",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c861d607_b1ae6550",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 3
@@ -148,6 +208,24 @@
       "side": 1,
       "message": "Can you explain more? I could be way offbase here but doesn\u0027t the compiler compile away the copy if it inlines the ParseBCP47Locale?",
       "parentUuid": "c861d607_b1ae6550",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ab1c13_a9fb91dc",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-15T14:30:56Z",
+      "side": 1,
+      "message": "I don\u0027t know how smart the compiler is for this case, where the return value isn\u0027t itself a string, but a struct containing a string, followed by an access of that struct. But even if this isn\u0027t a copy I suspect there are other places where there are forced copies, I just stopped looking at them closely. So my question about shortness is still the thing I\u0027m most curious about.",
+      "parentUuid": "26fc1f3a_2475bca3",
       "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -253,6 +331,24 @@
       "side": 1,
       "message": "Yes, I\u0027m just following along the spec text. Happy to rewrite it if you prefer. (but I like following the spec text because you caught me doing something different right above ;))",
       "parentUuid": "3c96f779_0eb272ed",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca8a590_7a16ebc3",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-15T14:30:56Z",
+      "side": 1,
+      "message": "I don\u0027t think the spec text here makes things clearer, since now you have this result variable defined at the top of the function and only used in one place to set the return value. The only reason the spec uses the result variable is that it\u0027s a record, whereas this has a single-value return type, so structurally this doesn\u0027t follow the spec anyway.",
+      "parentUuid": "a73e3072_92c86827",
       "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -482,6 +578,30 @@
       "side": 1,
       "message": "It doesn\u0027t matter what the option is, we do the same thing anyway. The spec defines the \"best fit\" option to be implementation defined .. and our implementation defines it as the same thing as the \"lookup\" option. See the TODO in Intl::ResolveLocale",
       "parentUuid": "565c76ba_dcc173b2",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc06ff7_498d9fc0",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-15T14:30:56Z",
+      "side": 1,
+      "message": "Hmm, interesting. How would you feel about factoring out this logic (which appears to be duplicated in all of the intl/js-* objects) into a helper which always returns kLookup, and put the TODO in there instead? That way we wouldn\u0027t have code that appears to do something, but actually does nothing (I guess to follow the spec we do want to do the Get on the options object, though?).",
+      "parentUuid": "cfea8a4d_7f03492f",
       "range": {
         "startLine": 59,
         "startChar": 8,
