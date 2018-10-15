@@ -2002,11 +2002,15 @@ void BytecodeGenerator::VisitInitializeClassFieldsStatement(
     VisitForRegisterValue(property->value(), value);
     VisitSetHomeObject(value, constructor, property);
 
-    Runtime::FunctionId function_id =
-        property->kind() == ClassLiteral::Property::PUBLIC_FIELD
-            ? Runtime::kCreateDataProperty
-            : Runtime::kAddPrivateField;
-    builder()->CallRuntime(function_id, args);
+    if (property->kind() == ClassLiteral::Property::PUBLIC_FIELD) {
+      FeedbackSlot slot =
+          feedback_spec()->AddStoreDataPropertyInLiteralICSlot();
+      builder()->LoadAccumulatorWithRegister(value).StoreDataPropertyInLiteral(
+          constructor, key, DataPropertyInLiteralFlag::kNoFlags,
+          feedback_index(slot));
+    } else {
+      builder()->CallRuntime(Runtime::kAddPrivateField, args);
+    }
   }
 }
 
