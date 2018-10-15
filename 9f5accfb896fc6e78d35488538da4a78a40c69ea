@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75b3daff_0d890d10",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3311,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-15T13:44:15Z",
+      "side": 1,
+      "message": "nit: to avoid this horrible clang-format, you could put this comment on the previously line on its own",
+      "range": {
+        "startLine": 3311,
+        "startChar": 24,
+        "endLine": 3311,
+        "endChar": 46
+      },
+      "revId": "9f5accfb896fc6e78d35488538da4a78a40c69ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
