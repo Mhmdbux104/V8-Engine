@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6018d2b6_f3757d7b",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-15T13:56:44Z",
+      "side": 1,
+      "message": "This needs a nullptr check, because WASM sets isolate to nullptr.",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "e41d0a4af8f41bd3898c872d30ba43ea3475a7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
