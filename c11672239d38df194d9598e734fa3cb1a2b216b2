@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "896b90cd_4e12d265",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T16:17:17Z",
+      "side": 1,
+      "message": "Capitalize",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "c11672239d38df194d9598e734fa3cb1a2b216b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "821a1c91_534f6573",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T16:17:17Z",
+      "side": 1,
+      "message": "These don\u0027t describe the changes, please remove. In the future -- you can Reply to a CL with such comments to provide contexts. There\u0027s no need to add these as part of the commit message.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 37
+      },
+      "revId": "c11672239d38df194d9598e734fa3cb1a2b216b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "198b83bf_a6ac99ee",
+        "filename": "test/intl/segmenter/segment-grapheme-following.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T16:17:17Z",
+      "side": 1,
+      "message": "Is there a test that calls iter.following with a non undefined value? And another test that calls with a value that\u0027s greater than ToIndex and checks that it throws?\n\nSimilarly for .preceding()",
+      "revId": "c11672239d38df194d9598e734fa3cb1a2b216b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90fa53e9_4f6e0a9b",
+        "filename": "test/intl/segmenter/segment-grapheme-following.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T16:17:17Z",
+      "side": 1,
+      "message": "Should the tests for following capture each segment manually and then join it and compare to the original text?",
+      "revId": "c11672239d38df194d9598e734fa3cb1a2b216b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a0b9d2f_8398ebdd",
+        "filename": "test/intl/segmenter/segment-grapheme-iterable.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T16:17:17Z",
+      "side": 1,
+      "message": "Can you add a test that creates a two SegmentIterators for the same text and then use for-of over one iterator and then manually iterator over the other and then check that the segments created for each loop are equivalent?",
+      "revId": "c11672239d38df194d9598e734fa3cb1a2b216b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a6aaf6f_840c7465",
+        "filename": "test/intl/segmenter/segment-grapheme-iterable.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T16:17:17Z",
+      "side": 1,
+      "message": "💯",
+      "revId": "c11672239d38df194d9598e734fa3cb1a2b216b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "227f855e_6cd3883e",
+        "filename": "test/intl/segmenter/segment-grapheme-preceding.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T16:17:17Z",
+      "side": 1,
+      "message": "Should the tests for preceding capture each segment manually and then reverse it and compare to the original text?",
+      "revId": "c11672239d38df194d9598e734fa3cb1a2b216b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38f52e6f_d4451089",
+        "filename": "test/intl/segmenter/segment-grapheme.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T16:17:17Z",
+      "side": 1,
+      "message": "Dumb question: shouldn\u0027t iter.position be exactly 0 here?",
+      "revId": "c11672239d38df194d9598e734fa3cb1a2b216b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "612877fb_d631e3e2",
+        "filename": "test/intl/segmenter/segment-iterator.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T16:17:17Z",
+      "side": 1,
+      "message": "Should the breakType value also be asserted and not just the type?",
+      "revId": "c11672239d38df194d9598e734fa3cb1a2b216b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ace77d3_33129c64",
+        "filename": "test/intl/segmenter/segment-line-following-modes.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T16:17:17Z",
+      "side": 1,
+      "message": "Please format this file",
+      "revId": "c11672239d38df194d9598e734fa3cb1a2b216b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
