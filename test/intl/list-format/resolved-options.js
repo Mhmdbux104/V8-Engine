@@ -21,15 +21,8 @@ assertEquals(
     (new Intl.ListFormat(['sr'], {style: 'short'}))
         .resolvedOptions().type);
 
-assertEquals(
-    'narrow',
-    (new Intl.ListFormat(['sr'], {style: 'narrow'}))
-        .resolvedOptions().style);
-
-assertEquals(
-    'conjunction',
-    (new Intl.ListFormat(['sr'], {style: 'narrow'}))
-        .resolvedOptions().type);
+assertThrows(() => (new Intl.ListFormat(['sr'], {style: 'narrow'})),
+    RangeError);
 
 assertEquals(
     'long',
@@ -72,6 +65,29 @@ assertEquals(
         .resolvedOptions().style);
 
 assertEquals(
+    'conjunction',
+    (new Intl.ListFormat(['sr'], {style: 'long', type: 'conjunction'}))
+        .resolvedOptions().type);
+
+assertEquals(
+    'long',
+    (new Intl.ListFormat(['sr'], {style: 'long', type: 'conjunction'}))
+        .resolvedOptions().style);
+
+assertEquals(
+    'conjunction',
+    (new Intl.ListFormat(['sr'], {style: 'short', type: 'conjunction'}))
+        .resolvedOptions().type);
+
+assertEquals(
+    'short',
+    (new Intl.ListFormat(['sr'], {style: 'short', type: 'conjunction'}))
+        .resolvedOptions().style);
+
+assertThrows(() => (new Intl.ListFormat(['sr'], {style: 'narrow', type: 'conjunction'})),
+    RangeError);
+
+assertEquals(
     'disjunction',
     (new Intl.ListFormat(['sr'], {style: 'long', type: 'disjunction'}))
         .resolvedOptions().type);
@@ -91,15 +107,8 @@ assertEquals(
     (new Intl.ListFormat(['sr'], {style: 'short', type: 'disjunction'}))
         .resolvedOptions().style);
 
-assertEquals(
-    'disjunction',
-    (new Intl.ListFormat(['sr'], {style: 'narrow', type: 'disjunction'}))
-        .resolvedOptions().type);
-
-assertEquals(
-    'narrow',
-    (new Intl.ListFormat(['sr'], {style: 'narrow', type: 'disjunction'}))
-        .resolvedOptions().style);
+assertThrows(() => (new Intl.ListFormat(['sr'], {style: 'narrow', type: 'disjunction'})),
+    RangeError);
 
 assertEquals(
     'unit',
