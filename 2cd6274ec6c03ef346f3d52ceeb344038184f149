@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56c7bf4e_801ef14b",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-15T12:17:44Z",
+      "side": 1,
+      "message": "As discussed, perhaps a combined utility class since these two always seem to be used together?",
+      "range": {
+        "startLine": 172,
+        "startChar": 24,
+        "endLine": 172,
+        "endChar": 29
+      },
+      "revId": "2cd6274ec6c03ef346f3d52ceeb344038184f149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6a2641b_cfac08b5",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-15T12:17:44Z",
+      "side": 1,
+      "message": "Yikes, I am not a big fan of this lambda hack, what about a private method that does this? I see what you\u0027re trying to do here, but this is not something we see commonly in the V8 code base.",
+      "range": {
+        "startLine": 380,
+        "startChar": 35,
+        "endLine": 380,
+        "endChar": 36
+      },
+      "revId": "2cd6274ec6c03ef346f3d52ceeb344038184f149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e55b4e_03083d09",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-15T12:17:44Z",
+      "side": 1,
+      "message": "Not sure if I like this better than the ternary version...",
+      "range": {
+        "startLine": 937,
+        "startChar": 24,
+        "endLine": 937,
+        "endChar": 31
+      },
+      "revId": "2cd6274ec6c03ef346f3d52ceeb344038184f149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9613c7b0_0161873e",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-15T12:17:44Z",
+      "side": 1,
+      "message": "Is this really nullptr as discussed?",
+      "range": {
+        "startLine": 133,
+        "startChar": 43,
+        "endLine": 133,
+        "endChar": 60
+      },
+      "revId": "2cd6274ec6c03ef346f3d52ceeb344038184f149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
