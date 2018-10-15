@@ -5,6 +5,7 @@
 #ifndef V8_ASYNC_HOOKS_WRAPPER_H_
 #define V8_ASYNC_HOOKS_WRAPPER_H_
 
+#include <set>
 #include <stack>
 
 #include "include/v8.h"
@@ -77,6 +78,7 @@ class AsyncHooks {
   Persistent<ObjectTemplate> async_hooks_templ;
   Persistent<Private> async_id_smb;
   Persistent<Private> trigger_id_smb;
+  std::set<internal::Address> inited_promises;
 
   void Initialize();
   void Deinitialize();
