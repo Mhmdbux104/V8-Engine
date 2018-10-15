@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f45e815_a9a5e201",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-15T14:31:36Z",
+      "side": 1,
+      "message": "Done. Went with \"exception signature %u has non-void return\" now.",
+      "parentUuid": "361839bf_cee542ba",
+      "revId": "fed751fddbe5f432a0f8d4823f911f591f07c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a61ce4c6_01ddfd03",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "fed751fddbe5f432a0f8d4823f911f591f07c155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f9b5a7b_c647ffb2",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-15T14:31:36Z",
+      "side": 1,
+      "message": "Ack. Good idea, will put it on my TODO list.",
+      "parentUuid": "a61ce4c6_01ddfd03",
+      "revId": "fed751fddbe5f432a0f8d4823f911f591f07c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
