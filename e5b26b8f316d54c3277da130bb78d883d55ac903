@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "cb2ee651_269f6869",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T15:58:29Z",
+      "side": 1,
+      "message": "Yes, previously we had calls to CanonicalizeLocaleListJS which worked on Handle\u003cString\u003e because ResolveLocale was in JS. Now, with this CL, we can use CanonicalizeLocaleList which works on std::strings .. which the new ResolveLocale needs. There\u0027s a couple of TODOs that I\u0027ve removed that explains this.\n\nFor a couple of cases, it was a bug that CanonicalizeLocaleListJS wasn\u0027t even called. I added the CanonicalizeLocaleList for these as a \"drive by fix\". I can do this as a separate CL if you prefer.",
+      "parentUuid": "cccab9b7_b39f2bfe",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e033729b_c35ef8ad",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 3
@@ -126,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "533d21f8_029558f3",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T15:58:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8225defd_d8e68d70",
+      "range": {
+        "startLine": 74,
+        "startChar": 34,
+        "endLine": 74,
+        "endChar": 45
+      },
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52dfb44f_c1755a92",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 3
@@ -179,6 +221,24 @@
     },
     {
       "key": {
+        "uuid": "edb5f85c_e66b3de2",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T15:58:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9aaafbfc_2d78bdc5",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c861d607_b1ae6550",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 3
@@ -226,6 +286,24 @@
       "side": 1,
       "message": "I don\u0027t know how smart the compiler is for this case, where the return value isn\u0027t itself a string, but a struct containing a string, followed by an access of that struct. But even if this isn\u0027t a copy I suspect there are other places where there are forced copies, I just stopped looking at them closely. So my question about shortness is still the thing I\u0027m most curious about.",
       "parentUuid": "26fc1f3a_2475bca3",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2da5b899_ab2f0023",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T15:58:29Z",
+      "side": 1,
+      "message": "I would guess that 5-7 chars is 99% of the use case here. I don\u0027t think I\u0027m looking at perf at all so I think this fine for now.",
+      "parentUuid": "c8ab1c13_a9fb91dc",
       "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -352,6 +430,24 @@
       "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15c1a789_11d3e170",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T15:58:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ca8a590_7a16ebc3",
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -602,6 +698,30 @@
       "side": 1,
       "message": "Hmm, interesting. How would you feel about factoring out this logic (which appears to be duplicated in all of the intl/js-* objects) into a helper which always returns kLookup, and put the TODO in there instead? That way we wouldn\u0027t have code that appears to do something, but actually does nothing (I guess to follow the spec we do want to do the Get on the options object, though?).",
       "parentUuid": "cfea8a4d_7f03492f",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "e5b26b8f316d54c3277da130bb78d883d55ac903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fa1e934_e6a39abf",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T15:58:29Z",
+      "side": 1,
+      "message": "I did think about using a helper but I think it\u0027s clearer to just follow the spec strictly in a straight line form because I expect non V8 folks to look at this and copy for their uses by following the spec and the implementation line by line. I don\u0027t want them to get confused by adding more abstractions than necessary.",
+      "parentUuid": "7fc06ff7_498d9fc0",
       "range": {
         "startLine": 59,
         "startChar": 8,
