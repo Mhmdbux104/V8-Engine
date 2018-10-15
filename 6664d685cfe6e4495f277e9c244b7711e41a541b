@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "356c8dca_b7fab371",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-15T09:23:56Z",
+      "side": 1,
+      "message": "Now you can drop this comment :)",
+      "revId": "6664d685cfe6e4495f277e9c244b7711e41a541b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1cd5b1_b673ee32",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-15T09:23:56Z",
+      "side": 1,
+      "message": "dito",
+      "revId": "6664d685cfe6e4495f277e9c244b7711e41a541b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1ba1f75_aecac85d",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-15T09:23:56Z",
+      "side": 1,
+      "message": "\"Finalizing an iterator\" already is semi-fixed terminology for something else. If you don\u0027t like \"terminate\", maybe use \"exhaust\" or \"close\".",
+      "revId": "6664d685cfe6e4495f277e9c244b7711e41a541b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
