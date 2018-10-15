@@ -680,6 +680,24 @@
     },
     {
       "key": {
+        "uuid": "e41b7c93_c59a37c9",
+        "filename": "src/snapshot/roots-serializer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-15T13:43:16Z",
+      "side": 1,
+      "message": "This branch is taken when called from ReadOnlyRoots(isolate()).Iterate(this) in ReadOnlySerializer or isolate-\u003eheap()-\u003eIterateStrongRoots(this, VISIT_FOR_SERIALIZATION) from StartupSerializer.\n\nThe RO roots are all serialized directly by the ReadOnlySerializer (and not individually). What\u0027s serialized on-demand are things like the strings that aren\u0027t actual roots.",
+      "parentUuid": "80cff39b_016a0711",
+      "revId": "77db5dc1d0c3bcf51756fe14597555467e6651d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8885633a_1e4b736f",
         "filename": "src/snapshot/roots-serializer.cc",
         "patchSetId": 18
