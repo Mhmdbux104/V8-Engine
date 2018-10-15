@@ -106,7 +106,7 @@ void TurboAssembler::LoadRoot(Register destination, RootIndex index) {
 #endif  // V8_EMBEDDED_BUILTINS
 }
 
-void MacroAssembler::CompareRoot(Register with, Register scratch,
+void TurboAssembler::CompareRoot(Register with, Register scratch,
                                  RootIndex index) {
 #ifdef V8_EMBEDDED_BUILTINS
   // TODO(v8:6666): Remove this once poisoning support is removed.
@@ -120,7 +120,7 @@ void MacroAssembler::CompareRoot(Register with, Register scratch,
 #endif  // V8_EMBEDDED_BUILTINS
 }
 
-void MacroAssembler::CompareRoot(Register with, RootIndex index) {
+void TurboAssembler::CompareRoot(Register with, RootIndex index) {
 #ifdef V8_EMBEDDED_BUILTINS
   // TODO(v8:6666): Make this the default once poisoning support is removed.
   DCHECK(root_array_available());
@@ -135,6 +135,31 @@ void MacroAssembler::CompareRoot(Register with, RootIndex index) {
     cmp(with, Immediate(Smi::cast(*object)));
   }
 #endif  // V8_EMBEDDED_BUILTINS
+}
+
+void TurboAssembler::CompareStackLimit(Register with) {
+#ifdef V8_EMBEDDED_BUILTINS
+  if (root_array_available()) {
+    CompareRoot(with, RootIndex::kStackLimit);
+    return;
+  }
+#endif
+  DCHECK(!options().isolate_independent_code);
+  ExternalReference ref = ExternalReference::address_of_stack_limit(isolate());
+  cmp(with, Operand(ref.address(), RelocInfo::EXTERNAL_REFERENCE));
+}
+
+void TurboAssembler::CompareRealStackLimit(Register with) {
+#ifdef V8_EMBEDDED_BUILTINS
+  if (root_array_available()) {
+    CompareRoot(with, RootIndex::kRealStackLimit);
+    return;
+  }
+#endif
+  DCHECK(!options().isolate_independent_code);
+  ExternalReference ref =
+      ExternalReference::address_of_real_stack_limit(isolate());
+  cmp(with, Operand(ref.address(), RelocInfo::EXTERNAL_REFERENCE));
 }
 
 void MacroAssembler::PushRoot(RootIndex index) {
