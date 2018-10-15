@@ -16,6 +16,24 @@
       "revId": "d0b2895374dcb4f9d97d1d6db7ac6220faf66448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb3b1768_e6ce72d0",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-15T18:50:09Z",
+      "side": 1,
+      "message": "There are other more Intl.* proposals currently in ecma402 and I like to make it easier to add more in the future. I am also going to do similar thing for the Initialize, if possible.",
+      "parentUuid": "7a07d2db_2e698bce",
+      "revId": "d0b2895374dcb4f9d97d1d6db7ac6220faf66448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
