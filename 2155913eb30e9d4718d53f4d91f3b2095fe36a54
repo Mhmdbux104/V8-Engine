@@ -16,6 +16,24 @@
       "revId": "2155913eb30e9d4718d53f4d91f3b2095fe36a54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2efc39f1_5085343c",
+        "filename": "src/async-hooks-wrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-10-15T13:27:06Z",
+      "side": 1,
+      "message": "Awesome, thanks!",
+      "parentUuid": "ad4e43ac_21ae9de6",
+      "revId": "2155913eb30e9d4718d53f4d91f3b2095fe36a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
