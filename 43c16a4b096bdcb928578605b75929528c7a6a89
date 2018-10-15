@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "99bd6a0c_364990c7",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T12:16:15Z",
+      "side": 1,
+      "message": "This can be removed, we\u0027re in an -ia32 file. Please also remove the \u0027Fake it\u0027 comment below and let\u0027s only leave a TODO to make this unconditional once root is always supported.",
+      "revId": "43c16a4b096bdcb928578605b75929528c7a6a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b22c33c7_ec1a181a",
         "filename": "src/ia32/macro-assembler-ia32.cc",
         "patchSetId": 7
@@ -19,6 +36,47 @@
         "endLine": 49,
         "endChar": 51
       },
+      "revId": "43c16a4b096bdcb928578605b75929528c7a6a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee319a5_af584ee6",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T12:16:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b22c33c7_ec1a181a",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "43c16a4b096bdcb928578605b75929528c7a6a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82a17f6a_ee9df1bd",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T12:16:15Z",
+      "side": 1,
+      "message": "Should I rename to ExternalReferenceAsOperand in my follow-up?",
       "revId": "43c16a4b096bdcb928578605b75929528c7a6a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
