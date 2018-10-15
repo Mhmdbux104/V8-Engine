@@ -94,7 +94,7 @@ void TurboAssembler::LoadRoot(Register destination, RootIndex index) {
               RelocInfo::EXTERNAL_REFERENCE));
 }
 
-void MacroAssembler::CompareRoot(Register with, Register scratch,
+void TurboAssembler::CompareRoot(Register with, Register scratch,
                                  RootIndex index) {
   ExternalReference roots_array_start =
       ExternalReference::roots_array_start(isolate());
@@ -103,7 +103,7 @@ void MacroAssembler::CompareRoot(Register with, Register scratch,
                     RelocInfo::EXTERNAL_REFERENCE));
 }
 
-void MacroAssembler::CompareRoot(Register with, RootIndex index) {
+void TurboAssembler::CompareRoot(Register with, RootIndex index) {
   DCHECK(RootsTable::IsImmortalImmovable(index));
   Handle<Object> object = isolate()->root_handle(index);
   if (object->IsHeapObject()) {
@@ -113,14 +113,35 @@ void MacroAssembler::CompareRoot(Register with, RootIndex index) {
   }
 }
 
-void MacroAssembler::CompareRoot(Operand with, RootIndex index) {
-  DCHECK(RootsTable::IsImmortalImmovable(index));
-  Handle<Object> object = isolate()->root_handle(index);
-  if (object->IsHeapObject()) {
-    cmp(with, Handle<HeapObject>::cast(object));
-  } else {
-    cmp(with, Immediate(Smi::cast(*object)));
+void TurboAssembler::CompareStackLimit(Register with) {
+#ifdef V8_EMBEDDED_BUILTINS
+  // TODO(v8:6666): Make this the default once poisoning support is removed.
+  if (root_array_available()) {
+    Assembler::AllowExplicitEbxAccessScope read_only_access(this);
+    intptr_t offset = RootRegisterOffset(RootIndex::kStackLimit);
+    cmp(with, Operand(kRootRegister, offset));
+    return;
   }
+#endif
+  DCHECK(!options().isolate_independent_code);
+  ExternalReference ref = ExternalReference::address_of_stack_limit(isolate());
+  cmp(with, Operand(ref.address(), RelocInfo::EXTERNAL_REFERENCE));
+}
+
+void TurboAssembler::CompareRealStackLimit(Register with) {
+#ifdef V8_EMBEDDED_BUILTINS
+  // TODO(v8:6666): Make this the default once poisoning support is removed.
+  if (root_array_available()) {
+    Assembler::AllowExplicitEbxAccessScope read_only_access(this);
+    intptr_t offset = RootRegisterOffset(RootIndex::kRealStackLimit);
+    cmp(with, Operand(kRootRegister, offset));
+    return;
+  }
+#endif
+  DCHECK(!options().isolate_independent_code);
+  ExternalReference ref =
+      ExternalReference::address_of_real_stack_limit(isolate());
+  cmp(with, Operand(ref.address(), RelocInfo::EXTERNAL_REFERENCE));
 }
 
 void MacroAssembler::PushRoot(RootIndex index) {
