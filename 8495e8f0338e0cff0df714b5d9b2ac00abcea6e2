@@ -2,6 +2,230 @@
   "comments": [
     {
       "key": {
+        "uuid": "a4126230_4d7f7cf9",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T14:22:31Z",
+      "side": 1,
+      "message": "This can be LoadJoinElementFn, it will map to TNode\u003cCode\u003e on the CSA side anyway.",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56579b73_46933174",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T14:22:31Z",
+      "side": 1,
+      "message": "flattened",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 12
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2843a3_fb37ef1d",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T14:22:31Z",
+      "side": 1,
+      "message": "Just a suggestion: To simplify the encoding, I think it would be possible to only have the no-hole format and model holes by adding the empty string to the fixedArray. The above holey example would then be:\n[\u0027\u0027, \u0027hello\u0027, \u0027\u0027, \u0027world\u0027, \u0027\u0027]\nThat uses more storage in the case of several subsequent holes, but makes the code easier to understand and less branchy in the case of no holes.\nI feel like the case of many subsequent holes is kind of a cornercase, and it\u0027s just a constant factor on the peak memory usage for the number of subsequent holes.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6137278_17d3c36a",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T14:22:31Z",
+      "side": 1,
+      "message": "Is it possible to detect the overflow here inside of the multiplication operation? Like you did with TryIntPtrAdd. Checking if the result is negative might not trigger on an overflow so big it gets positive again. (I\u0027m not sure if this can happen in practice though.)",
+      "range": {
+        "startLine": 185,
+        "startChar": 33,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b50a3b30_1ed43f91",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T14:22:31Z",
+      "side": 1,
+      "message": "Instead of this, I think we should add an overload to StoreFixedArrayElement that takes a Smi as stored value and always skips the write barrier. Then we could just write\nbuffer.fixedArray[index++] \u003d Convert\u003cSmi\u003e(nofSeparatorsInt);\nhere and get the same code.",
+      "range": {
+        "startLine": 194,
+        "startChar": 8,
+        "endLine": 196,
+        "endChar": 32
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038ce430_3e5bba89",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T14:22:31Z",
+      "side": 1,
+      "message": "I think instead of threading through this bool flag, it\u0027s also possible to check loadJoinElements !\u003d LoadJoinElement\u003cGenericElementsAccessor\u003e here.",
+      "range": {
+        "startLine": 264,
+        "startChar": 14,
+        "endLine": 264,
+        "endChar": 34
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43abac3b_4c7aebdf",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T14:22:31Z",
+      "side": 1,
+      "message": "It is possible to write\notherwise unreachable\nnow (https://crrev.com/c/1266997).",
+      "range": {
+        "startLine": 485,
+        "startChar": 9,
+        "endLine": 485,
+        "endChar": 36
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0b7b39b_0cf51a0b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T14:22:31Z",
+      "side": 1,
+      "message": "Can this have return type never?",
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad667484_33e36270",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T14:22:31Z",
+      "side": 1,
+      "message": "This seems not to be used or defined.",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 21
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "936d1aac_66957800",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-15T14:22:31Z",
+      "side": 1,
+      "message": "I would prefer the unsafe AllocateFixedArray not to be exported to Torque. Instead, I think we should define AllocateFixedArrayWithHoles in CSA and only export that one.",
+      "range": {
+        "startLine": 914,
+        "startChar": 13,
+        "endLine": 914,
+        "endChar": 31
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "416a6057_36caf4f7",
         "filename": "src/builtins/builtins-array-gen.h",
         "patchSetId": 47
