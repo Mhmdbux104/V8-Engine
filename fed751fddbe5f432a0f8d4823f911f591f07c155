@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "361839bf_cee542ba",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-15T14:27:18Z",
+      "side": 1,
+      "message": "nit: I feel a slight discomfort because a signature never returns anything. What about \"exception signature %u has return(s)\" or \"specifies return(s)\" or \"[has/specified] non-void return\"?",
+      "revId": "fed751fddbe5f432a0f8d4823f911f591f07c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a61ce4c6_01ddfd03",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-15T14:27:18Z",
+      "side": 1,
+      "message": "Doesn\u0027t need to be part of this CL, but we should start checking the error messages for such tests. We probably have several that fail for the wrong reasons.",
+      "revId": "fed751fddbe5f432a0f8d4823f911f591f07c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
