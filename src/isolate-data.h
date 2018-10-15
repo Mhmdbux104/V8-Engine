@@ -40,6 +40,10 @@ class IsolateData final {
   /* magic_number_ */                                                     \
   V(kMagicNumberOffset, kIntptrSize)                                      \
   V(kMagicNumberEndOffset, 0)                                             \
+  /* Unaligned size. */                                                   \
+  V(kUnalignedSize, 0)                                                    \
+  V(kPaddingOffset,                                                       \
+    8 + RoundUp<8>(static_cast<int>(kUnalignedSize)) - kUnalignedSize)    \
   /* Total size. */                                                       \
   V(kSize, 0)
 
@@ -78,6 +82,15 @@ class IsolateData final {
   // For root register verification.
   // TODO(v8:6666): Remove once the root register is fully supported on ia32.
   const intptr_t magic_number_ = kRootRegisterSentinel;
+
+  // Ensure the size is 8-byte aligned in order to make alignment of the field
+  // following the IsolateData field predictable. This solves the issue with
+  // C++ compilers for 32-bit platforms which are not consistent at aligning
+  // int64_t fields.
+  // In order to avoid dealing with zero-size arrays the padding size is always
+  // in the range [8, 15).
+  STATIC_ASSERT(kSize - kUnalignedSize >= 8);
+  char padding_[kSize - kUnalignedSize];
 
   V8_INLINE static void AssertPredictableLayout();
 

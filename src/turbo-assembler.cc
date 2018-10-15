@@ -108,7 +108,7 @@ intptr_t TurboAssemblerBase::RootRegisterOffsetForExternalReference(
 bool TurboAssemblerBase::IsAddressableThroughRootRegister(
     Isolate* isolate, const ExternalReference& reference) {
   Address address = reference.address();
-  return isolate->root_register_addressable_region().contains(address);
+  return isolate->predictable_layout_region().contains(address);
 }
 
 // static
