@@ -22,6 +22,30 @@
       "revId": "54af1e7c6781fa4dd32c6db10b74be4a537d9a4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5f4806a_041d2534",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-10-15T12:42:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a6531417_abb02544",
+      "range": {
+        "startLine": 701,
+        "startChar": 0,
+        "endLine": 702,
+        "endChar": 3
+      },
+      "revId": "54af1e7c6781fa4dd32c6db10b74be4a537d9a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
