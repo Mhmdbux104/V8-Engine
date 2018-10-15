@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad4e43ac_21ae9de6",
+        "filename": "src/async-hooks-wrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-15T13:16:35Z",
+      "side": 1,
+      "message": "I just realized that we can just check that there\u0027s no async_id set on this promise in the line above. Then you don\u0027t need this set.",
+      "revId": "2155913eb30e9d4718d53f4d91f3b2095fe36a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
