@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9c21a26_99e51cb9",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-15T08:11:09Z",
+      "side": 1,
+      "message": "Can\u0027t you remove this part now that it\u0027s in the header?",
+      "revId": "eb1ea2bdbc91d3ff8de7c7fe522ee6b8028a4bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05cceb82_37a93940",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-15T08:11:09Z",
+      "side": 1,
+      "message": "Please find a better name for this.",
+      "range": {
+        "startLine": 888,
+        "startChar": 10,
+        "endLine": 888,
+        "endChar": 27
+      },
+      "revId": "eb1ea2bdbc91d3ff8de7c7fe522ee6b8028a4bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e115e5a_c8162955",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-15T08:11:09Z",
+      "side": 1,
+      "message": "Please define a predicate CodeStubAssembler::IsMapIteratorProtectorInvalid for this. (same for Set)",
+      "revId": "eb1ea2bdbc91d3ff8de7c7fe522ee6b8028a4bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bccb7d4_b9bb2303",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-15T08:11:09Z",
+      "side": 1,
+      "message": "Please name this if_set_value_iterator.",
+      "range": {
+        "startLine": 950,
+        "startChar": 10,
+        "endLine": 950,
+        "endChar": 27
+      },
+      "revId": "eb1ea2bdbc91d3ff8de7c7fe522ee6b8028a4bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
