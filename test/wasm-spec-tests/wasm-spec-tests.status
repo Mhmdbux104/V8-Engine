@@ -43,4 +43,8 @@
   'tests/f64': [SKIP],
 }],  # 'arch == s390 or arch == s390x'
 
+['arch == ia32 and embedded_builtins == True', {
+  'tests/*': [SKIP],
+}],  # arch == ia32 and embedded_builtins == True
+
 ]

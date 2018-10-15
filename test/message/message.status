@@ -49,4 +49,10 @@
   '*': [SKIP],
 }],  # variant == code_serializer
 
+['arch == ia32 and embedded_builtins == True', {
+  'wasm-trace-memory': [SKIP],
+  'wasm-trace-memory-interpreted': [SKIP],
+  'wasm-trace-memory-liftoff': [SKIP],
+}],  # arch == ia32 and embedded_builtins == True
+
 ]
