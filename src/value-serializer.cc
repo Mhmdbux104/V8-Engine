@@ -461,6 +461,17 @@ void ValueSerializer::WriteString(Handle<String> string) {
   }
 }
 
+Maybe<bool> ValueSerializer::IsEmbedderObject(Handle<JSObject> object) {
+  if (JSObject::GetEmbedderFieldCount(object->map())) return Just<bool>(true);
+
+  Handle<Name> key = isolate_->extras_embedder_object_marker();
+  Handle<Object> property;
+  if (!Object::GetProperty(isolate_, object, key).ToHandle(&property))
+    return Nothing<bool>();
+
+  return Just<bool>(!property->IsNullOrUndefined(isolate_));
+}
+
 Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
   // If the object has already been serialized, just write its ID.
   uint32_t* id_map_entry = id_map_.Get(receiver);
@@ -492,11 +503,10 @@ Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
     case JS_OBJECT_TYPE:
     case JS_API_OBJECT_TYPE: {
       Handle<JSObject> js_object = Handle<JSObject>::cast(receiver);
-      if (JSObject::GetEmbedderFieldCount(js_object->map())) {
-        return WriteHostObject(js_object);
-      } else {
-        return WriteJSObject(js_object);
-      }
+      const auto is_embedder_object = IsEmbedderObject(js_object);
+      if (is_embedder_object.IsNothing()) return Nothing<bool>();
+      if (is_embedder_object.FromJust()) return WriteHostObject(js_object);
+      return WriteJSObject(js_object);
     }
     case JS_SPECIAL_API_OBJECT_TYPE:
       return WriteHostObject(Handle<JSObject>::cast(receiver));
