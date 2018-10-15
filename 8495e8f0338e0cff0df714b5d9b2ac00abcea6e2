@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "416a6057_36caf4f7",
+        "filename": "src/builtins/builtins-array-gen.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T08:06:17Z",
+      "side": 1,
+      "message": "Nit: arbitrarily",
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

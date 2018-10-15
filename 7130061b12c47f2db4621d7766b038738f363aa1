@@ -263,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "58df7ba4_8c4a1874",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T08:06:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e591d19_bd5fd0de",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "574f032b_24de394b",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 45
@@ -295,6 +313,24 @@
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa2da013_96f0b8f0",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T08:06:17Z",
+      "side": 1,
+      "message": "Just checked that sort handles this correctly (it does, phew). There, we bail out from BasicLoadNumberDictionaryElement in the not_data case. Let\u0027s do the same here to stay consistent?",
+      "parentUuid": "fbd65b1a_bc68c66d",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -403,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "742d8f4c_024c6d2f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T08:06:17Z",
+      "side": 1,
+      "message": "Let\u0027s remove it if it\u0027s unused :)",
+      "parentUuid": "4f0ea252_e0c220a5",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2b03d26_25bec771",
         "filename": "src/builtins/builtins-array-gen.h",
         "patchSetId": 45
@@ -432,6 +486,24 @@
       "side": 1,
       "message": "Done, yeah... I started at the torque generated CSA code for a while trying to figure this one out. \"How. does. this. work?!\"",
       "parentUuid": "c2b03d26_25bec771",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5203aae1_e9ea68df",
+        "filename": "src/builtins/builtins-array-gen.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T08:06:17Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "396daca1_dc570565",
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -610,6 +682,24 @@
       "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30e7830a_85a42cc9",
+        "filename": "src/objects.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 11487,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-15T08:06:17Z",
+      "side": 1,
+      "message": "Thanks. For separator/dest, I was thinking of just DCHECK(IsString), but I guess the implicit StringShape checks below are also fine.",
+      "parentUuid": "a649c8f6_da0102ef",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
