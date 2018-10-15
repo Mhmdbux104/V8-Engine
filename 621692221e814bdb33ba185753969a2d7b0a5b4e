@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "38e61a82_eff26988",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2610,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-15T11:26:22Z",
+      "side": 1,
+      "message": "No, this is about storing the address of the isolate. Hence the immediate.",
+      "parentUuid": "ab6fe0bb_7949865b",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15af3b79_8bc96bcd",
         "filename": "src/builtins/ia32/builtins-ia32.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfce5184_42f08e14",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2670,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-15T11:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15af3b79_8bc96bcd",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f60d43c0_40b368c6",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-15T11:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a53b448_1902ca01",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bad80053_27d0862c",
         "filename": "src/ia32/macro-assembler-ia32.h",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2018-10-11T14:39:03Z",
       "side": 1,
       "message": "We *could* add Load(Register,ExternalReference) as on x64. This would cover the most common usecase, and we\u0027d stay a bit more consistent between architectures. As you like.",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd6c5cb_84751f83",
+        "filename": "src/ia32/macro-assembler-ia32.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-15T11:26:22Z",
+      "side": 1,
+      "message": "I\u0027m in favor of ExternalOperand at the moment, but I am open to do Load as you suggested if you think it makes the code easier to read.",
+      "parentUuid": "bad80053_27d0862c",
       "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4feecd11_79c79b84",
+        "filename": "src/turbo-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-15T11:26:22Z",
+      "side": 1,
+      "message": "I\u0027ve replaced it.",
+      "parentUuid": "271b33f6_15cbbb3e",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd6e7246_a99c6043",
         "filename": "src/turbo-assembler.h",
         "patchSetId": 4
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "7c1d21e2_f6444a58",
+        "filename": "src/turbo-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-15T11:26:22Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "cd6e7246_a99c6043",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e237c70c_947127ae",
         "filename": "src/x64/macro-assembler-x64.cc",
         "patchSetId": 4
@@ -118,6 +226,24 @@
       "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5583cf23_49dd70cf",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-15T11:26:22Z",
+      "side": 1,
+      "message": "This operand could also be used in a cmp, which is the main reason why I chose to go with the operand. In this case, Move will not generate quite as short code: cmp can be implemented without using the scratch register (i.e. shorter code) if the root register is available and IsAddressableThroughRootRegister holds of the reference.",
+      "parentUuid": "e237c70c_947127ae",
+      "revId": "621692221e814bdb33ba185753969a2d7b0a5b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

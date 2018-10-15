@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b22c33c7_ec1a181a",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-15T11:26:22Z",
+      "side": 1,
+      "message": "Please look at this; without it the nosnap build tried to use the root register, which we can only do after we change the register config also for the nosnap build.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "43c16a4b096bdcb928578605b75929528c7a6a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
