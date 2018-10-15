@@ -2312,6 +2312,23 @@ TEST_F(ValueSerializerTestWithHostArrayBufferView, RoundTripUint8ArrayInput) {
   ExpectScriptTrue("result.a === result.b");
 }
 
+TEST_F(ValueSerializerTestWithHostObject, MarkAsHostObject) {
+  EXPECT_CALL(serializer_delegate_, WriteHostObject(isolate(), _))
+      .WillRepeatedly(Return(Just(true)));
+
+  Context::Scope cscope(serialization_context());
+  HandleScope scope(isolate());
+  Local<Value> value = EvaluateScriptForInput("({a: null})");
+  i::Handle<i::Object> object = Utils::OpenHandle(*value.As<Object>());
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate());
+  i::Handle<internal::Name> key = i_isolate->extras_embedder_object_marker();
+  EXPECT_FALSE(::Object::SetProperty(i_isolate, object, key, key,
+                                     i::LanguageMode::kStrict)
+                   .is_null());
+
+  EncodeTest(value);
+}
+
 // It's expected that WebAssembly has more exhaustive tests elsewhere; this
 // mostly checks that the logic to embed it in structured clone serialization
 // works correctly.
