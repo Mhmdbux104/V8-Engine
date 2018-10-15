@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e3c0342_a102069e",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3266,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-15T19:54:09Z",
+      "side": 1,
+      "message": "Out of curiosity, how it is different from pred_blocks \u003d next_block-\u003ePredecessorCount() - 1?",
+      "range": {
+        "startLine": 3259,
+        "startChar": 0,
+        "endLine": 3266,
+        "endChar": 5
+      },
+      "revId": "2e1ba8ab5915b803b3e8f7e111ac51bca6574681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
