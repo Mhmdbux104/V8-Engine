@@ -99,6 +99,24 @@
     },
     {
       "key": {
+        "uuid": "e4f6b0c8_9884d8a8",
+        "filename": "test/intl/segmenter/segment-grapheme-iterable.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T16:22:52Z",
+      "side": 1,
+      "message": "When I say manually iterate over, I mean using following()",
+      "parentUuid": "8a0b9d2f_8398ebdd",
+      "revId": "c11672239d38df194d9598e734fa3cb1a2b216b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a6aaf6f_840c7465",
         "filename": "test/intl/segmenter/segment-grapheme-iterable.js",
         "patchSetId": 19
