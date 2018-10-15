@@ -28,6 +28,7 @@ class Object;
 const int kApiPointerSize = sizeof(void*);  // NOLINT
 const int kApiDoubleSize = sizeof(double);  // NOLINT
 const int kApiIntSize = sizeof(int);        // NOLINT
+const int kApiInt32Size = sizeof(int32_t);  // NOLINT
 const int kApiInt64Size = sizeof(int64_t);  // NOLINT
 
 // Tag information for HeapObject.
@@ -143,15 +144,73 @@ class Internals {
   static const int kExternalTwoByteRepresentationTag = 0x02;
   static const int kExternalOneByteRepresentationTag = 0x0a;
 
-  static const int kIsolateEmbedderDataOffset = 0 * kApiPointerSize;
-  static const int kExternalMemoryOffset = 4 * kApiPointerSize;
+#ifdef V8_INTL_SUPPORT
+#define V8_HAS_INTL_SUPPORT 1
+#else
+#define V8_HAS_INTL_SUPPORT 0
+#endif
+
+#ifndef V8_INTERPRETED_REGEXP
+#define V8_HAS_INTERPRETED_REGEXP 1
+#else
+#define V8_HAS_INTERPRETED_REGEXP 0
+#endif
+
+#ifdef V8_TRACE_IGNITION
+#define V8_HAS_TRACE_IGNITION 1
+#else
+#define V8_HAS_TRACE_IGNITION 0
+#endif
+
+#ifdef V8_TRACE_FEEDBACK_UPDATES
+#define V8_HAS_TRACE_FEEDBACK_UPDATES 1
+#else
+#define V8_HAS_TRACE_FEEDBACK_UPDATES 0
+#endif
+
+  // IsolateData layout calculation.
+
+  static const int kRootsCount = 526 + (V8_HAS_INTL_SUPPORT ? 52 : 0);
+  static const int kRootsTableSize = kRootsCount * kApiPointerSize;
+
+  static const int kCppBuiltinsCount = 197 + (V8_HAS_INTL_SUPPORT ? 66 : 5);
+  static const int kNonCppBuiltinsCount = 1164 + (V8_HAS_INTL_SUPPORT ? 4 : 0);
+  static const int kBuiltinsCount = kCppBuiltinsCount + kNonCppBuiltinsCount;
+  static const int kBuiltinsTableSize = kBuiltinsCount * kApiPointerSize;
+
+  static const int kExternalReferencesCount =
+      140 + (V8_HAS_INTERPRETED_REGEXP ? 0 : 8) + (V8_HAS_INTL_SUPPORT ? 2 : 0);
+  static const int kIntrinsicsCount = 445 + (V8_HAS_TRACE_IGNITION ? 2 : 0) +
+                                      (V8_HAS_TRACE_FEEDBACK_UPDATES ? 1 : 0) +
+                                      (V8_HAS_INTL_SUPPORT ? 8 : 0);
+  static const int kExternalRefsCount =
+      41 + kExternalReferencesCount + kCppBuiltinsCount + kIntrinsicsCount;
+  static const int kExternalReferenceTableSize =
+      2 * kApiInt32Size + kExternalRefsCount * 2 * kApiPointerSize;
+
+  // Ensure this size is 8-byte aligned.
+  static const int kIsolateDataSize =
+      (kRootsTableSize + kExternalReferenceTableSize + kBuiltinsTableSize + 7) &
+      -8;
+
+#undef V8_HAS_TRACE_IGNITION
+#undef V8_HAS_TRACE_FEEDBACK_UPDATES
+#undef V8_HAS_INTERPRETED_REGEXP
+#undef V8_HAS_INTL_SUPPORT
+
+  static const int kIsolateEmbedderDataOffset = 0;
+
+  static const int kIsolateDataOffset =
+      kIsolateEmbedderDataOffset + 4 * kApiPointerSize;
+
+  static const int kIsolateRootsOffset = kIsolateDataOffset;
+  static const int kExternalMemoryOffset =
+      kIsolateDataOffset + kIsolateDataSize;
   static const int kExternalMemoryLimitOffset =
       kExternalMemoryOffset + kApiInt64Size;
   static const int kExternalMemoryAtLastMarkCompactOffset =
       kExternalMemoryLimitOffset + kApiInt64Size;
-  static const int kIsolateRootsOffset = kExternalMemoryLimitOffset +
-                                         kApiInt64Size + kApiInt64Size +
-                                         kApiPointerSize + kApiPointerSize;
+
   static const int kUndefinedValueRootIndex = 4;
   static const int kTheHoleValueRootIndex = 5;
   static const int kNullValueRootIndex = 6;

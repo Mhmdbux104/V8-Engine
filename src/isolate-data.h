@@ -37,6 +37,9 @@ class IsolateData final {
   /* builtins_ */                                                         \
   V(kBuiltinsTableOffset, Builtins::builtin_count* kPointerSize)          \
   V(kBuiltinsTableEndOffset, 0)                                           \
+  V(kUnalignedSize, 0)                                                    \
+  V(kPaddingOffset,                                                       \
+    RoundUp<8>(static_cast<int>(kUnalignedSize)) - kUnalignedSize)        \
   /* Total size. */                                                       \
   V(kSize, 0)
 
@@ -68,6 +71,16 @@ class IsolateData final {
 
   Object* builtins_[Builtins::builtin_count];
 
+#ifdef V8_TARGET_ARCH_64_BIT
+  // No padding is needed.
+  STATIC_ASSERT(kUnalignedSize == kSize);
+#else
+  // Ensure the size is 8-byte aligned in order to make alignment of the field
+  // following the IsolateData field predictable. This solves the issue with
+  // C++ compilers for 32-bit platforms which are not consistent at aligning
+  // int64_t fields.
+  char padding_[kPaddingOffsetEnd + 1 - kPaddingOffset];
+#endif
   V8_INLINE static void AssertPredictableLayout();
 
   friend class Isolate;
