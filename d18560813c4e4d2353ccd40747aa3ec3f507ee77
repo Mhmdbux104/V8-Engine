@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b8b2af5_1787d5dc",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1150969
+      },
+      "writtenOn": "2018-10-15T11:15:19Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment: Tells the embedder to generate and upload a crashdump during an unexpected but non-critical scenario.",
+      "range": {
+        "startLine": 406,
+        "startChar": 3,
+        "endLine": 406,
+        "endChar": 4
+      },
+      "revId": "d18560813c4e4d2353ccd40747aa3ec3f507ee77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43da8918_39e20dd4",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1150969
+      },
+      "writtenOn": "2018-10-15T11:15:19Z",
+      "side": 1,
+      "message": "nit: DumpWithoutCrashing to match base::debug::DumpWithoutCrashing?",
+      "range": {
+        "startLine": 408,
+        "startChar": 15,
+        "endLine": 408,
+        "endChar": 31
+      },
+      "revId": "d18560813c4e4d2353ccd40747aa3ec3f507ee77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
