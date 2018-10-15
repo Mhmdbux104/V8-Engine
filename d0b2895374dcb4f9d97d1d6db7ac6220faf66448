@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a07d2db_2e698bce",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-10-15T12:32:45Z",
+      "side": 1,
+      "message": "Are there many more similar functions planned or do you intend to use the macro lists somehwere else?\n\nIf not, I don\u0027t really see much of an advantage over the simple, partially duplicate versions of the runtime functions we have right now?",
+      "revId": "d0b2895374dcb4f9d97d1d6db7ac6220faf66448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
