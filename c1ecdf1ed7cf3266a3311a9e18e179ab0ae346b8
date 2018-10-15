@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5155654_11e7cdd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-10-15T07:33:24Z",
+      "side": 1,
+      "message": "This should say:\n\nNote: This doesn\u0027t work on Windows because linenoise doesn\u0027t support\nWindows.",
+      "revId": "c1ecdf1ed7cf3266a3311a9e18e179ab0ae346b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
