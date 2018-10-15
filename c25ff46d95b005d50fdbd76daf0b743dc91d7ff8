@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41d87b90_39b03db7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T11:51:02Z",
+      "side": 1,
+      "message": "Please describe the change here",
+      "revId": "c25ff46d95b005d50fdbd76daf0b743dc91d7ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8bd4e37_8108ea62",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T11:51:02Z",
+      "side": 1,
+      "message": "This should just be done as part of LookupUnicodeExtensions, there\u0027s no need to do two loops of the keywords.",
+      "revId": "c25ff46d95b005d50fdbd76daf0b743dc91d7ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fdc7c51_a6dea3da",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T11:51:02Z",
+      "side": 1,
+      "message": "Please pass in a map of invalid extension key values instead of hardcoding this here.",
+      "revId": "c25ff46d95b005d50fdbd76daf0b743dc91d7ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa4cd99_a032f764",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-15T11:51:02Z",
+      "side": 1,
+      "message": "There\u0027s validation done here that\u0027s duplicated.",
+      "revId": "c25ff46d95b005d50fdbd76daf0b743dc91d7ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
