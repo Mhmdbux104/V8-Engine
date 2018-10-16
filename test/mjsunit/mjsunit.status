@@ -205,7 +205,7 @@
 
   # TODO(vogelheim): big-object-literal exceeds the stack in debug builds,
   #                  which makes the test useless.
-  'big-object-literal': [PASS, ['mode == debug', SKIP]],
+  'big-object-literal': [PASS, ['mode == debug or verify_csa == True', SKIP]],
 
   # Runs out of stack space in debug builds.
   'big-array-literal': [PASS, ['mode == debug', SKIP]],
