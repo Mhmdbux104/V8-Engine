@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "369641e1_62233822",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T20:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b70ecc46_6ce9646a",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef885409_4bbf697a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 26
@@ -1074,6 +1098,24 @@
       "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e10ef390_a13dd511",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T20:27:22Z",
+      "side": 1,
+      "message": "ah.. I misunderstood what you said. sure.\nDone",
+      "parentUuid": "53d27de0_7be63e5a",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
