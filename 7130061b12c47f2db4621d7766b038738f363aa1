@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "1bbb159d_6ca21783",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-16T09:41:33Z",
+      "side": 1,
+      "message": "This should be fixed now (https://crrev.com/c/1282103).",
+      "parentUuid": "5b3ad6ca_1a9dddf3",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dca3b7c_fb28bc3a",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 45

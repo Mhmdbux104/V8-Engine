@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "2c2ea70f_495110be",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-16T09:41:33Z",
+      "side": 1,
+      "message": "I think a follow-up CL makes sense too.",
+      "parentUuid": "f1b4fc3a_0e79ee21",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6137278_17d3c36a",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 47
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "I need a hint how to implement this efficiently.  I didn\u0027t see an Int64MulWithOverflow or IntPtrMulWithOverflow, so all I could come up with is (probably not sound because of the trunction):\n\nTNode\u003cIntPtrT\u003e CodeStubAssembler::TryIntPtrMul(TNode\u003cIntPtrT\u003e a,\n                                               TNode\u003cIntPtrT\u003e b,\n                                               Label* if_overflow) {\n  TNode\u003cPairT\u003cInt32T, BoolT\u003e\u003e pair \u003d\n        Int32MulWithOverflow(TruncateIntPtrToInt32(a),\n                             TruncateIntPtrToInt32(b));\n  TNode\u003cBoolT\u003e overflow \u003d Projection\u003c1\u003e(pair);\n  GotoIf(overflow, if_overflow);\n  TNode\u003cInt32T\u003e result \u003d Projection\u003c0\u003e(pair);\n  return ChangeInt32ToIntPtr(result);\n}\n\nUnfortunately, the opcodes and arch specific instructions are bit out of comfort zone to know if adding a IntPtrMulWithOverflow would be easy or not.\n\n\nOr were you thinking like a for-loop that did TryIntPtrAdd?\n\nlet sepsLen: intptr \u003d 0;\nfor(let i: intptr \u003d 0; i \u003c nofSeparatorsInt; i++) {\n  sepsLen \u003d AddStringLength(separatorLength, sepsLen) otherwise IfOverflow;\n}",
       "parentUuid": "a6137278_17d3c36a",
+      "range": {
+        "startLine": 185,
+        "startChar": 33,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f76c45cd_2abd39f5",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-16T09:41:33Z",
+      "side": 1,
+      "message": "String::kMaxLength is in Smi range, so doing the math with int32 or Smi should be safe. I would prefer an int32 version, because for Smi multiplication, it is unclear if Javascript semantics with -0 should be used. Adding an Int64MulWithOverflow operation might also make sense, that\u0027s more work though. I\u0027m happy to help with Int64MulWithOverflow, but I don\u0027t think this CL should be blocked on it.",
+      "parentUuid": "d5ebdd91_4b9f0379",
       "range": {
         "startLine": 185,
         "startChar": 33,
@@ -360,6 +408,24 @@
       "side": 1,
       "message": "I tried, but got this torque compilation error:\n\n#\n# Fatal error in ../../src/torque/types.cc, line 325\n# Debug check failed: type !\u003d TypeOracle::GetNeverType() (0x7f9ca0c6ab20 vs. 0x7f9ca0c6ab20).\n#\n#\n#\n#FailureMessage Object: 0x7ffeeb737750",
       "parentUuid": "c0b7b39b_0cf51a0b",
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0ad2b9_c5d4c2c8",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-16T09:41:33Z",
+      "side": 1,
+      "message": "I\u0027ll look into it. Could you add a TODO with my name until this is fixed? Thank you!",
+      "parentUuid": "c718f3cc_a3f3b53b",
       "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
