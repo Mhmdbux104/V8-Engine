@@ -1510,23 +1510,18 @@ void Shell::Version(const v8::FunctionCallbackInfo<v8::Value>& args) {
                           NewStringType::kNormal).ToLocalChecked());
 }
 
-
-void Shell::ReportException(Isolate* isolate, v8::TryCatch* try_catch) {
-  HandleScope handle_scope(isolate);
+void ReportMessage(Local<Message> message, Local<Value> error) {
+  Isolate* isolate = Isolate::GetCurrent();
   Local<Context> context = isolate->GetCurrentContext();
-  bool enter_context = context.IsEmpty();
-  if (enter_context) {
-    context = Local<Context>::New(isolate, evaluation_context_);
-    context->Enter();
-  }
+
   // Converts a V8 value to a C string.
   auto ToCString = [](const v8::String::Utf8Value& value) {
     return *value ? *value : "<string conversion failed>";
   };
 
-  v8::String::Utf8Value exception(isolate, try_catch->Exception());
+  v8::String::Utf8Value exception(isolate, error);
   const char* exception_string = ToCString(exception);
-  Local<Message> message = try_catch->Message();
+
   if (message.IsEmpty()) {
     // V8 didn't provide any extra information about this error; just
     // print the exception.
@@ -1562,6 +1557,25 @@ void Shell::ReportException(Isolate* isolate, v8::TryCatch* try_catch) {
       printf("\n");
     }
   }
+}
+
+void Shell::ReportException(Isolate* isolate, v8::TryCatch* try_catch) {
+  HandleScope handle_scope(isolate);
+  Local<Context> context = isolate->GetCurrentContext();
+  bool enter_context = context.IsEmpty();
+  if (enter_context) {
+    context = Local<Context>::New(isolate, evaluation_context_);
+    context->Enter();
+  }
+  // Converts a V8 value to a C string.
+  auto ToCString = [](const v8::String::Utf8Value& value) {
+    return *value ? *value : "<string conversion failed>";
+  };
+
+  Local<Message> message = try_catch->Message();
+
+  ReportMessage(message, try_catch->Exception());
+
   Local<Value> stack_trace_string;
   if (try_catch->StackTrace(context).ToLocal(&stack_trace_string) &&
       stack_trace_string->IsString()) {
@@ -1878,6 +1892,12 @@ Local<ObjectTemplate> Shell::CreateGlobalTemplate(Isolate* isolate) {
 
 static void PrintNonErrorsMessageCallback(Local<Message> message,
                                           Local<Value> error) {
+  Isolate* isolate = Isolate::GetCurrent();
+
+  // Converts a V8 value to a C string.
+  auto ToCString = [](const v8::String::Utf8Value& value) {
+    return *value ? *value : "<string conversion failed>";
+  };
   // Nothing to do here for errors, exceptions thrown up to the shell will be
   // reported
   // separately by {Shell::ReportException} after they are caught.
@@ -1891,6 +1911,24 @@ static void PrintNonErrorsMessageCallback(Local<Message> message,
     }
 
     case v8::Isolate::kMessageError: {
+      if (i::FLAG_abort_on_uncaught_exception) {
+        ReportMessage(message, error);
+
+        Local<Context> context = isolate->GetCurrentContext();
+        Local<Object> err_obj = error->ToObject(context).ToLocalChecked();
+
+        MaybeLocal<Value> maybe_stack_trace = err_obj->Get(
+            context, v8::String::NewFromUtf8(isolate, "stack",
+                                             v8::NewStringType::kNormal)
+                         .ToLocalChecked());
+        Local<Value> stack_trace;
+        if (maybe_stack_trace.ToLocal(&stack_trace) &&
+            stack_trace->IsString()) {
+          v8::String::Utf8Value string_stack_trace(
+              isolate, Local<String>::Cast(stack_trace));
+          printf("%s\n", ToCString(string_stack_trace));
+        }
+      }
       // Ignore errors, printed elsewhere.
       return;
     }
@@ -1900,11 +1938,6 @@ static void PrintNonErrorsMessageCallback(Local<Message> message,
       break;
     }
   }
-  // Converts a V8 value to a C string.
-  auto ToCString = [](const v8::String::Utf8Value& value) {
-    return *value ? *value : "<string conversion failed>";
-  };
-  Isolate* isolate = Isolate::GetCurrent();
   v8::String::Utf8Value msg(isolate, message->Get());
   const char* msg_string = ToCString(msg);
   // Print (filename):(line number): (message).

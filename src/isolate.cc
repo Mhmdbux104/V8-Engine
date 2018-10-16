@@ -1368,18 +1368,21 @@ Object* Isolate::Throw(Object* raw_exception, MessageLocation* location) {
       // or if the custom callback determined that V8 should abort, then
       // abort.
       if (FLAG_abort_on_uncaught_exception) {
+        static bool already_aborting = false;
         CatchType prediction = PredictExceptionCatcher();
-        if ((prediction == NOT_CAUGHT || prediction == CAUGHT_BY_EXTERNAL) &&
+        if (!already_aborting &&
+            (prediction == NOT_CAUGHT || prediction == CAUGHT_BY_EXTERNAL) &&
             (!abort_on_uncaught_exception_callback_ ||
              abort_on_uncaught_exception_callback_(
                  reinterpret_cast<v8::Isolate*>(this)))) {
           // Prevent endless recursion.
-          FLAG_abort_on_uncaught_exception = false;
+          already_aborting = true;
           // This flag is intended for use by JavaScript developers, so
           // print a user-friendly stack trace (not an internal one).
-          PrintF(stderr, "%s\n\nFROM\n",
-                 MessageHandler::GetLocalizedMessage(this, message_obj).get());
-          PrintCurrentStackTrace(stderr);
+          set_pending_exception(*exception);
+          Handle<JSMessageObject> message(JSMessageObject::cast(*message_obj),
+                                          this);
+          MessageHandler::ReportMessage(this, location, message);
           base::OS::Abort();
         }
       }
