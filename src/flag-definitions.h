@@ -228,8 +228,6 @@ DEFINE_IMPLICATION(harmony_class_fields, harmony_private_fields)
 
 // Features that are complete (but still behind --harmony/es-staging flag).
 #define HARMONY_STAGED(V)                                                  \
-  V(harmony_namespace_exports,                                             \
-    "harmony namespace exports (export * as foo from 'bar')")              \
   V(harmony_public_fields, "harmony public fields in class literals")      \
   V(harmony_private_fields, "harmony private fields in class literals")    \
   V(harmony_numeric_separator, "harmony numeric separator between digits") \
@@ -238,13 +236,15 @@ DEFINE_IMPLICATION(harmony_class_fields, harmony_private_fields)
   V(harmony_json_stringify, "Well-formed JSON.stringify")
 
 // Features that are shipping (turned on by default, but internal flag remains).
-#define HARMONY_SHIPPING_BASE(V)                                         \
-  V(harmony_sharedarraybuffer, "harmony sharedarraybuffer")              \
-  V(harmony_import_meta, "harmony import.meta property")                 \
-  V(harmony_dynamic_import, "harmony dynamic import")                    \
-  V(harmony_array_prototype_values, "harmony Array.prototype.values")    \
-  V(harmony_array_flat, "harmony Array.prototype.{flat,flatMap}")        \
-  V(harmony_symbol_description, "harmony Symbol.prototype.description")  \
+#define HARMONY_SHIPPING_BASE(V)                                        \
+  V(harmony_namespace_exports,                                          \
+    "harmony namespace exports (export * as foo from 'bar')")           \
+  V(harmony_sharedarraybuffer, "harmony sharedarraybuffer")             \
+  V(harmony_import_meta, "harmony import.meta property")                \
+  V(harmony_dynamic_import, "harmony dynamic import")                   \
+  V(harmony_array_prototype_values, "harmony Array.prototype.values")   \
+  V(harmony_array_flat, "harmony Array.prototype.{flat,flatMap}")       \
+  V(harmony_symbol_description, "harmony Symbol.prototype.description") \
   V(harmony_global, "harmony global")
 
 #ifdef V8_INTL_SUPPORT
