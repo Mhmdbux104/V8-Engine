@@ -22,6 +22,30 @@
       "revId": "f617e46fdb2696c0366dd0bf332ee50a2c5d6335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f78fd4ab_e7b8fb40",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T20:27:56Z",
+      "side": 1,
+      "message": "we cannot. see https://chromium-review.googlesource.com/c/v8/v8/+/1259863 and https://bugs.chromium.org/p/v8/issues/detail?id\u003d8257 \nWe just spend some time to remove them all.",
+      "parentUuid": "7e1d8fd6_b4016a9a",
+      "range": {
+        "startLine": 784,
+        "startChar": 2,
+        "endLine": 784,
+        "endChar": 66
+      },
+      "revId": "f617e46fdb2696c0366dd0bf332ee50a2c5d6335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
