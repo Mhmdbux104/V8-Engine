@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17043dad_be1f156e",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-16T14:49:58Z",
+      "side": 1,
+      "message": "Ugh - I get why we need this (\u003d no untagged pointers in slots) but it\u0027s very ugly. Could we plaster the TODOs to remove this here and also next to the new call-through-slot mode enum?\n\nIf we want to be extra clever, we could probably get away without the virtual call target register since the target address should always be code-aligned (\u003d look like a smi).",
+      "revId": "b86026c2ccb709365893aae610f15bb3def257b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
