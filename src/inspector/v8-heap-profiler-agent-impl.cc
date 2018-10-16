@@ -357,6 +357,7 @@ buildSampingHeapProfileNode(v8::Isolate* isolate,
           .setCallFrame(std::move(callFrame))
           .setSelfSize(selfSize)
           .setChildren(std::move(children))
+          .setId(node->node_id)
           .build();
   return result;
 }
@@ -383,8 +384,19 @@ Response V8HeapProfilerAgentImpl::getSamplingProfile(
   if (!v8Profile)
     return Response::Error("V8 sampling heap profiler was not started.");
   v8::AllocationProfile::Node* root = v8Profile->GetRootNode();
+  auto samples = protocol::Array<
+      protocol::HeapProfiler::SamplingHeapProfileSample>::create();
+  for (const auto& sample : v8Profile->GetSamples()) {
+    samples->addItem(protocol::HeapProfiler::SamplingHeapProfileSample::create()
+                         .setSize(sample.size)
+                         .setCount(sample.count)
+                         .setNodeId(sample.node_id)
+                         .setOrdinalId(sample.ordinal_id)
+                         .build());
+  }
   *profile = protocol::HeapProfiler::SamplingHeapProfile::create()
                  .setHead(buildSampingHeapProfileNode(m_isolate, root))
+                 .setSamples(std::move(samples))
                  .build();
   return Response::OK();
 }
