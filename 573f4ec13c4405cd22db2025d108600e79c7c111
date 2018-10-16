@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8800f32d_057adc43",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-16T08:22:32Z",
+      "side": 1,
+      "message": "There\u0027s a CHECK as part of AsJSObject().",
+      "parentUuid": "50a30dfd_8ddbb6d1",
+      "revId": "573f4ec13c4405cd22db2025d108600e79c7c111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1df8f5b_c12904e0",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-10-16T06:23:53Z",
       "side": 1,
       "message": "Is it possible that we also have PROXY_FUNCTION_INDEX, OBJECT_FUNCTION_INDEX or ARRAY_FUNCTION_INDEX?",
+      "revId": "573f4ec13c4405cd22db2025d108600e79c7c111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6058d2ed_91d053ae",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-16T08:22:32Z",
+      "side": 1,
+      "message": "No, there are no corresponding primitive values for these constructors.",
+      "parentUuid": "e1df8f5b_c12904e0",
       "revId": "573f4ec13c4405cd22db2025d108600e79c7c111",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
