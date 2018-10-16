@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0bc5c75_f952e0be",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-16T11:03:14Z",
+      "side": 1,
+      "message": "As per offline discussion, please use the common BranchIfCondition() pattern here to avoid materializing the bit.",
+      "revId": "4afcb9403ca0e5730539aaffaf098fbc20eae89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
