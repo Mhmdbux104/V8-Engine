@@ -11,6 +11,7 @@
 #include "src/objects/dictionary.h"
 #include "src/objects/js-weak-refs-inl.h"
 #include "src/objects/map-inl.h"
+#include "src/objects/microtask-queue-inl.h"
 #include "src/objects/regexp-match-info.h"
 #include "src/objects/scope-info.h"
 #include "src/objects/shared-function-info-inl.h"

@@ -423,14 +423,15 @@ Node* PromiseBuiltinsAssembler::AllocatePromiseReactionJobTask(
   Node* const microtask = Allocate(PromiseReactionJobTask::kSize);
   StoreMapNoWriteBarrier(microtask, map);
   StoreObjectFieldNoWriteBarrier(
-      microtask, PromiseReactionJobTask::kArgumentOffset, argument);
-  StoreObjectFieldNoWriteBarrier(
       microtask, PromiseReactionJobTask::kContextOffset, context);
+  StoreObjectFieldNoWriteBarrier(
+      microtask, PromiseReactionJobTask::kArgumentOffset, argument);
   StoreObjectFieldNoWriteBarrier(
       microtask, PromiseReactionJobTask::kHandlerOffset, handler);
   StoreObjectFieldNoWriteBarrier(
       microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset,
       promise_or_capability);
+
   return microtask;
 }
 
@@ -458,6 +459,7 @@ Node* PromiseBuiltinsAssembler::AllocatePromiseResolveThenableJobTask(
       microtask, PromiseResolveThenableJobTask::kThenOffset, then);
   StoreObjectFieldNoWriteBarrier(
       microtask, PromiseResolveThenableJobTask::kThenableOffset, thenable);
+
   return microtask;
 }
 
@@ -505,6 +507,7 @@ Node* PromiseBuiltinsAssembler::TriggerPromiseReactions(
       // and schedule that on the microtask queue. We try to minimize the number
       // of stores here to avoid screwing up the store buffer.
       STATIC_ASSERT(PromiseReaction::kSize == PromiseReactionJobTask::kSize);
+
       if (type == PromiseReaction::kFulfill) {
         StoreMapNoWriteBarrier(current,
                                RootIndex::kPromiseFulfillReactionJobTaskMap);

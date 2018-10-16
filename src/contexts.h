@@ -13,6 +13,7 @@ namespace internal {
 class JSGlobalObject;
 class JSGlobalProxy;
 class JSWeakFactory;
+class MicrotaskQueue;
 class NativeContext;
 class RegExpMatchInfo;
 
@@ -343,6 +344,7 @@ enum ContextLookupFlags {
   V(UINT32_ARRAY_FUN_INDEX, JSFunction, uint32_array_fun)                      \
   V(UINT8_ARRAY_FUN_INDEX, JSFunction, uint8_array_fun)                        \
   V(UINT8_CLAMPED_ARRAY_FUN_INDEX, JSFunction, uint8_clamped_array_fun)        \
+  V(MICROTASK_QUEUE_INDEX, MicrotaskQueue, microtask_queue)                    \
   NATIVE_CONTEXT_INTRINSIC_FUNCTIONS(V)                                        \
   NATIVE_CONTEXT_IMPORTED_FIELDS(V)
 
