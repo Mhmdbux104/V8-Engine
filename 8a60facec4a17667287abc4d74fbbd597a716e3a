@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "6c50004a_e7c3d085",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "Aha. Thanks!",
+      "parentUuid": "8611d2ce_0e6e1fe1",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dfd647a_769bad2b",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 26
@@ -142,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "cb1ac3a6_4ca6f289",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4812,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "Oops right",
+      "parentUuid": "eca05cc5_4e9ea0b3",
+      "range": {
+        "startLine": 4812,
+        "startChar": 64,
+        "endLine": 4812,
+        "endChar": 65
+      },
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a388204_428b5aed",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 26
@@ -174,6 +216,24 @@
       "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6e1acd_4e73b1ab",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4857,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7844a653_76d700ba",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -329,6 +389,24 @@
     },
     {
       "key": {
+        "uuid": "5b604ee0_8bad9f98",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "Handle\u003cString\u003e input_text \u003d args.at(1) does a c++ type cast from Handle\u003cObject\u003e to Handle\u003cString\u003e. This is a V8 specific implementation detail.\n\nIn this case, the spec says that we should call ToString() .. which is observable to JavaScript. Your implementation is correct.",
+      "parentUuid": "79b36846_7b28ec5b",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "225af64f_3fcbaaa3",
         "filename": "src/contexts.h",
         "patchSetId": 26
@@ -464,6 +542,24 @@
     },
     {
       "key": {
+        "uuid": "2dfc37b7_ef428761",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "54a28f62_535f0555",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5b20a9e_11c82305",
         "filename": "src/objects/js-segment-iterator.cc",
         "patchSetId": 26
@@ -543,6 +639,24 @@
       "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cedb815_445811ad",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "da2482f1_cb6f3b05",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -945,6 +1059,24 @@
     },
     {
       "key": {
+        "uuid": "53d27de0_7be63e5a",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "http://icu-project.org/apiref/icu4c/classicu_1_1BreakIterator.html#a971257b3ed9676ec02890187025caf1b says that \"The character index of the next text boundary\" is returned is that different from what current() returns?",
+      "parentUuid": "06f87c6f_fdace9a8",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bccf67e6_6e466852",
         "filename": "src/objects/js-segment-iterator.cc",
         "patchSetId": 26
@@ -1129,6 +1261,24 @@
       "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f2e9b77_d41adca8",
+        "filename": "src/objects/js-segmenter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "💯",
+      "parentUuid": "74c94858_b706e0a6",
+      "revId": "8a60facec4a17667287abc4d74fbbd597a716e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

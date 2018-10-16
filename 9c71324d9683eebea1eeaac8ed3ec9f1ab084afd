@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a36cba4_1f20fb32",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "nit: let\u0027s just use segment_iterator, no need for holder.",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 51
+      },
+      "revId": "9c71324d9683eebea1eeaac8ed3ec9f1ab084afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d46284e_3aef28ce",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "nit: Please add a comment saying these steps are done as part of the set_flags(0)",
+      "revId": "9c71324d9683eebea1eeaac8ed3ec9f1ab084afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1859a4b_ab521dac",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "nit: this isn\u0027t required, since we do an early return for the other cases. Same for the below cases too\n\nalso we don\u0027t need else if, just \u0027if\u0027 because we do early returns",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 12
+      },
+      "revId": "9c71324d9683eebea1eeaac8ed3ec9f1ab084afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b38670bd_035d0339",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "Looks like the JSObject::CreateDataProperty wants an LookupIterator :( Let\u0027s just use JSReceiver::CreateDataProperty as it\u0027s simpler here.\n\nAddProperty doesn\u0027t quite work as per the spec because it does a prototype lookup which CreateDataProperty does not",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 23
+      },
+      "revId": "9c71324d9683eebea1eeaac8ed3ec9f1ab084afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c5c517_eafb2722",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "💯",
+      "revId": "9c71324d9683eebea1eeaac8ed3ec9f1ab084afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09c79024_a46bdc10",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "This can fail, you\u0027ll have to check the return value here and throw if it fails",
+      "revId": "9c71324d9683eebea1eeaac8ed3ec9f1ab084afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca41abcb_655b3e2c",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "same, please check the return value for failure",
+      "revId": "9c71324d9683eebea1eeaac8ed3ec9f1ab084afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c56db534_fb8fcc69",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "ughh why is ICU returning a int32 for length :(",
+      "range": {
+        "startLine": 245,
+        "startChar": 20,
+        "endLine": 245,
+        "endChar": 28
+      },
+      "revId": "9c71324d9683eebea1eeaac8ed3ec9f1ab084afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0df455e7_7f5c8dac",
+        "filename": "src/objects/js-segmenter.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "Why do we need these constants?",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 38
+      },
+      "revId": "9c71324d9683eebea1eeaac8ed3ec9f1ab084afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e03e57b0_f2d597d9",
+        "filename": "test/intl/segmenter/segment.js",
+        "patchSetId": 33
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T07:56:15Z",
+      "side": 1,
+      "message": "Can you add tests that calling Intl.Segmenter.prototype.segment with 0, 1 and greater than 1 args works?",
+      "revId": "9c71324d9683eebea1eeaac8ed3ec9f1ab084afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
