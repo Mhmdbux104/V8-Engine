@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02318b47_a3e1e04d",
+        "filename": "src/ia32/code-stubs-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-16T06:27:52Z",
+      "side": 1,
+      "message": "If the point of this CL is to get rid of remaining StaticVariable uses, wdyt about a simple inlining (of the EXTERNAL_REFERENCE operand) instead? \n\nAs long as JSEntryStub still initializes the root register here, it can\u0027t be isolate-independent. I\u0027d prefer to keep it somewhat consistent across architectures to make later porting easier.\n\nFyi, for JIT-less V8 the rough plan so far is to pass in \u0026roots_ as an argument to JSEntryStub.",
+      "revId": "0a0bcf887ee399d8afb0fea5dd64d2a8f7bb82c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
