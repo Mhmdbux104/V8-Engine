@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b4fb0a68_7121f1c0",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-16T07:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4126230_4d7f7cf9",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56579b73_46933174",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 47
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "72e9573c_5f23e874",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-16T07:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56579b73_46933174",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 12
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c2843a3_fb37ef1d",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 47
@@ -59,6 +107,30 @@
       "writtenOn": "2018-10-15T14:22:31Z",
       "side": 1,
       "message": "Just a suggestion: To simplify the encoding, I think it would be possible to only have the no-hole format and model holes by adding the empty string to the fixedArray. The above holey example would then be:\n[\u0027\u0027, \u0027hello\u0027, \u0027\u0027, \u0027world\u0027, \u0027\u0027]\nThat uses more storage in the case of several subsequent holes, but makes the code easier to understand and less branchy in the case of no holes.\nI feel like the case of many subsequent holes is kind of a cornercase, and it\u0027s just a constant factor on the peak memory usage for the number of subsequent holes.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b4fc3a_0e79ee21",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-16T07:18:05Z",
+      "side": 1,
+      "message": "I think this worth a shot. This current encoding was meant to be general solution runs of holes, which includes a case that pops up in a number of our tests (new Array(large_number).join(\u0027!\u0027)) and avoided some timeouts.  Do you have strong feelings whether I do this in a follow up CL or do it in this CL?",
+      "parentUuid": "8c2843a3_fb37ef1d",
       "range": {
         "startLine": 132,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d5ebdd91_4b9f0379",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-16T07:18:05Z",
+      "side": 1,
+      "message": "I need a hint how to implement this efficiently.  I didn\u0027t see an Int64MulWithOverflow or IntPtrMulWithOverflow, so all I could come up with is (probably not sound because of the trunction):\n\nTNode\u003cIntPtrT\u003e CodeStubAssembler::TryIntPtrMul(TNode\u003cIntPtrT\u003e a,\n                                               TNode\u003cIntPtrT\u003e b,\n                                               Label* if_overflow) {\n  TNode\u003cPairT\u003cInt32T, BoolT\u003e\u003e pair \u003d\n        Int32MulWithOverflow(TruncateIntPtrToInt32(a),\n                             TruncateIntPtrToInt32(b));\n  TNode\u003cBoolT\u003e overflow \u003d Projection\u003c1\u003e(pair);\n  GotoIf(overflow, if_overflow);\n  TNode\u003cInt32T\u003e result \u003d Projection\u003c0\u003e(pair);\n  return ChangeInt32ToIntPtr(result);\n}\n\nUnfortunately, the opcodes and arch specific instructions are bit out of comfort zone to know if adding a IntPtrMulWithOverflow would be easy or not.\n\n\nOr were you thinking like a for-loop that did TryIntPtrAdd?\n\nlet sepsLen: intptr \u003d 0;\nfor(let i: intptr \u003d 0; i \u003c nofSeparatorsInt; i++) {\n  sepsLen \u003d AddStringLength(separatorLength, sepsLen) otherwise IfOverflow;\n}",
+      "parentUuid": "a6137278_17d3c36a",
+      "range": {
+        "startLine": 185,
+        "startChar": 33,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b50a3b30_1ed43f91",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 47
@@ -114,6 +210,30 @@
       "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6492815_3d8c2927",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-16T07:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b50a3b30_1ed43f91",
+      "range": {
+        "startLine": 194,
+        "startChar": 8,
+        "endLine": 196,
+        "endChar": 32
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "f25a68e9_26901ec6",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-16T07:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038ce430_3e5bba89",
+      "range": {
+        "startLine": 264,
+        "startChar": 14,
+        "endLine": 264,
+        "endChar": 34
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43abac3b_4c7aebdf",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 47
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "3e35d630_18da738e",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-16T07:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43abac3b_4c7aebdf",
+      "range": {
+        "startLine": 485,
+        "startChar": 9,
+        "endLine": 485,
+        "endChar": 36
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0b7b39b_0cf51a0b",
         "filename": "src/builtins/base.tq",
         "patchSetId": 47
@@ -174,6 +342,24 @@
       "writtenOn": "2018-10-15T14:22:31Z",
       "side": 1,
       "message": "Can this have return type never?",
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c718f3cc_a3f3b53b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-16T07:18:05Z",
+      "side": 1,
+      "message": "I tried, but got this torque compilation error:\n\n#\n# Fatal error in ../../src/torque/types.cc, line 325\n# Debug check failed: type !\u003d TypeOracle::GetNeverType() (0x7f9ca0c6ab20 vs. 0x7f9ca0c6ab20).\n#\n#\n#\n#FailureMessage Object: 0x7ffeeb737750",
+      "parentUuid": "c0b7b39b_0cf51a0b",
       "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "52bfb983_4864c783",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-16T07:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad667484_33e36270",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 21
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "936d1aac_66957800",
         "filename": "src/builtins/base.tq",
         "patchSetId": 47
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "e65d2966_84e4cde2",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 47
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-16T07:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "936d1aac_66957800",
+      "range": {
+        "startLine": 914,
+        "startChar": 13,
+        "endLine": 914,
+        "endChar": 31
+      },
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "416a6057_36caf4f7",
         "filename": "src/builtins/builtins-array-gen.h",
         "patchSetId": 47
@@ -240,6 +474,24 @@
       "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "588ecc08_4b25d1e4",
+        "filename": "src/builtins/builtins-array-gen.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-16T07:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "416a6057_36caf4f7",
+      "revId": "8495e8f0338e0cff0df714b5d9b2ac00abcea6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
