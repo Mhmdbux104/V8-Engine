@@ -22,6 +22,30 @@
       "revId": "97fcedeb7cdf338434c75acc5c2d74db5cb30925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e03c0c4_a0ff0e7c",
+        "filename": "src/compiler/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-16T12:30:03Z",
+      "side": 1,
+      "message": "\u0027Replace with a pc-relative call once builtins are embedded in every build configuration\u0027 or similar",
+      "parentUuid": "fe59e463_568a81ed",
+      "range": {
+        "startLine": 2591,
+        "startChar": 3,
+        "endLine": 2592,
+        "endChar": 26
+      },
+      "revId": "97fcedeb7cdf338434c75acc5c2d74db5cb30925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
