@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a688aae_eff80579",
+        "filename": "src/transitions.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1236458
+      },
+      "writtenOn": "2018-10-16T06:31:57Z",
+      "side": 0,
+      "message": "Skip setting migration target if the transition of the map is not empty.\n\nif (encoding() !\u003d kUninitialized) return;",
+      "range": {
+        "startLine": 451,
+        "startChar": 2,
+        "endLine": 451,
+        "endChar": 32
+      },
+      "revId": "a1974d491b7995afdaa088798a85870520a03743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
