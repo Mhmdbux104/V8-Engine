@@ -84,7 +84,7 @@ deps = {
     Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '2e889f5072ced6d228080b381b0e80e84e59ac62',
   'v8/tools/luci-go':
     Var('chromium_url') + '/chromium/src/tools/luci-go.git' + '@' + '445d7c4b6a4f10e188edb395b132e3996b127691',
-  'v8/test/wasm-js':
+  'v8/test/wasm-js/data':
     Var('chromium_url') + '/external/github.com/WebAssembly/spec.git' + '@' + 'db9cd40808a90ecc5f4a23e88fb375c8f60b8d52',
 }
 
