@@ -22,6 +22,30 @@
       "revId": "0363f3c419eb393b524965da4af733ebd8e39e83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "934b7d02_20e57109",
+        "filename": "src/objects/microtask.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-10-16T07:12:14Z",
+      "side": 1,
+      "message": "Updated the CL to pull MicrotaskQueue instance from Context, so that Microtask classes don\u0027t gain its size now (except for CallbackTask).\nThough the new code does something unneeded for Node.js, the local benchmark shows no measurable performance difference.",
+      "parentUuid": "aa598be5_ffdcaf80",
+      "range": {
+        "startLine": 27,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "0363f3c419eb393b524965da4af733ebd8e39e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
