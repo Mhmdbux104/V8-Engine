@@ -102,8 +102,9 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
   __ VerifyRootRegister();
 
   // Check if the current stack frame is marked as the outermost JS frame.
-  __ pop(edi);
-  __ cmp(edi, Immediate(StackFrame::OUTERMOST_JSENTRY_FRAME));
+  Assembler::AllowExplicitEbxAccessScope exiting_js(masm);
+  __ pop(ebx);
+  __ cmp(ebx, Immediate(StackFrame::OUTERMOST_JSENTRY_FRAME));
   __ j(not_equal, &not_outermost_js_2);
   __ mov(__ ExternalReferenceAsOperand(js_entry_sp, edi), Immediate(0));
   __ bind(&not_outermost_js_2);
@@ -111,7 +112,6 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
   // Restore the top frame descriptor from the stack.
   __ pop(__ ExternalReferenceAsOperand(c_entry_fp, edi));
 
-  Assembler::AllowExplicitEbxAccessScope exiting_js(masm);
   // Restore callee-saved registers (C calling conventions).
   __ pop(ebx);
   __ pop(esi);
@@ -220,8 +220,8 @@ static void CallApiFunctionAndReturn(MacroAssembler* masm,
     FrameScope frame(masm, StackFrame::MANUAL);
     __ PushSafepointRegisters();
     __ PrepareCallCFunction(1, eax);
-    __ Move(Operand(esp, 0),
-            Immediate(ExternalReference::isolate_address(isolate)));
+    __ mov(eax, Immediate(ExternalReference::isolate_address(isolate)));
+    __ mov(Operand(esp, 0), eax);
     __ CallCFunction(ExternalReference::log_enter_external_function(), 1);
     __ PopSafepointRegisters();
   }

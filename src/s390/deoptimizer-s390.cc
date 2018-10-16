@@ -224,6 +224,8 @@ void Deoptimizer::TableEntryGenerator::Generate() {
     }
   }
 
+  __ InitializeRootRegister();
+
   __ pop(ip);  // get continuation, leave pc on stack
   __ pop(r14);
   __ Jump(ip);
