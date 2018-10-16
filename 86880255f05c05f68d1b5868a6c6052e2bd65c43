@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "15b0755f_cce46dfd",
+        "filename": "src/ia32/code-stubs-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-16T12:50:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d3b882_d8e31f86",
+      "revId": "86880255f05c05f68d1b5868a6c6052e2bd65c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "944e4dc4_bf4a385d",
         "filename": "src/ia32/macro-assembler-ia32.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d175812e_d77badcc",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-16T12:50:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "944e4dc4_bf4a385d",
+      "revId": "86880255f05c05f68d1b5868a6c6052e2bd65c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9737c86e_09fe3f2d",
         "filename": "src/ia32/macro-assembler-ia32.cc",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2018-10-16T11:49:22Z",
       "side": 1,
       "message": "Hmm this is on the critical path for CallFunction.. I don\u0027t suppose there\u0027s an easy solution without spill/restore, is there?",
+      "revId": "86880255f05c05f68d1b5868a6c6052e2bd65c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5500405b_0182adc2",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-16T12:50:02Z",
+      "side": 1,
+      "message": "Unfortunately, I don\u0027t have a better idea.",
+      "parentUuid": "9737c86e_09fe3f2d",
       "revId": "86880255f05c05f68d1b5868a6c6052e2bd65c43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
