@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd12eee2_f0050d28",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-16T14:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ccb10cc_f0dc75af",
+      "range": {
+        "startLine": 41,
+        "startChar": 17,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "3f25a9b35236bf5887873297bceaf8b13ac47fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad687bae_2a9157bf",
         "filename": "src/builtins/builtins-weak-refs.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "64da21d2_612fbd70",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-16T14:25:35Z",
+      "side": 1,
+      "message": "Right, this should be JSReceiver. Added tests too.",
+      "parentUuid": "ad687bae_2a9157bf",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "3f25a9b35236bf5887873297bceaf8b13ac47fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9675a9e_dd5062e5",
         "filename": "src/message-template.h",
         "patchSetId": 1
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "494201b1_3ccbc520",
+        "filename": "src/message-template.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-16T14:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9675a9e_dd5062e5",
+      "revId": "3f25a9b35236bf5887873297bceaf8b13ac47fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c2ae15a_b69873b7",
         "filename": "test/mjsunit/harmony/weakrefs/basics.js",
         "patchSetId": 1
@@ -79,6 +145,24 @@
       "revId": "3f25a9b35236bf5887873297bceaf8b13ac47fe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ce1773_5207b9f9",
+        "filename": "test/mjsunit/harmony/weakrefs/basics.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-16T14:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c2ae15a_b69873b7",
+      "revId": "3f25a9b35236bf5887873297bceaf8b13ac47fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
