@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abfc4e70_c9adc3e9",
+        "filename": "src/message-template.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T02:36:56Z",
+      "side": 1,
+      "message": "I forgot to ask earlier, but can you please add a test in test/messages/fail for this?",
+      "revId": "c068d812a72cd70ebf445c3e8618faa9954ffe96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de1924ea_8fc07705",
+        "filename": "test/intl/list-format/format-to-parts.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T02:36:56Z",
+      "side": 1,
+      "message": "Please format this file",
+      "revId": "c068d812a72cd70ebf445c3e8618faa9954ffe96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

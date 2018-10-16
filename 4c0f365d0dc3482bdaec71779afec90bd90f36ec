@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "406d3137_a3c4fc96",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-16T02:36:56Z",
+      "side": 1,
+      "message": "I think we should update the spec instead.. looks like littledan@ agrees with me on this spec change",
+      "parentUuid": "fd0f9f14_03eec716",
+      "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "509246ad_253383ab",
         "filename": "test/intl/list-format/format-en.js",
         "patchSetId": 2
