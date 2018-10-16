@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "845e87ff_e5afdb0c",
+        "filename": "src/message-template.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T00:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fb5327a_9b7aa2b2",
+      "range": {
+        "startLine": 295,
+        "startChar": 5,
+        "endLine": 295,
+        "endChar": 55
+      },
+      "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d1dba8_30e67357",
         "filename": "src/objects/js-list-format.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24de3b57_e199d8cb",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T00:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4d1dba8_30e67357",
+      "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "06f5e37b_e60e9e61",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T00:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4eda188_141f4df1",
+      "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4d1019e_7c2870cc",
         "filename": "src/objects/js-list-format.cc",
         "patchSetId": 2
@@ -70,6 +130,24 @@
       "writtenOn": "2018-10-15T10:46:48Z",
       "side": 1,
       "message": "Currently this implementation is not spec compatible because the spec defines that we lookup the \"localeMatcher\" option and then do this check. The localeMatcher lookup happens below in ResolveLocale.\n\nI find this ordering in the spec weird, we should throw as soon as we know the value (as you\u0027ve implemented here). I wrote a comment here:\nhttps://github.com/tc39/proposal-intl-list-format/pull/27#issuecomment-429795737",
+      "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd0f9f14_03eec716",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T00:18:09Z",
+      "side": 1,
+      "message": "Once you land 1270255 I will be able to make it work.",
+      "parentUuid": "b4d1019e_7c2870cc",
       "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "0b7ef4b0_2b06c206",
+        "filename": "test/intl/list-format/format-en.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T00:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "509246ad_253383ab",
+      "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce748c56_ab8450b3",
         "filename": "test/intl/list-format/format-en.js",
         "patchSetId": 2
@@ -107,6 +203,24 @@
       "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c3313d0_bc6e3385",
+        "filename": "test/intl/list-format/format-en.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T00:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce748c56_ab8450b3",
+      "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -144,6 +258,24 @@
     },
     {
       "key": {
+        "uuid": "d5b4b612_02566952",
+        "filename": "test/intl/list-format/format.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T00:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762f7d59_3f3f3b85",
+      "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac2e1dab_ba426627",
         "filename": "test/intl/list-format/resolved-options.js",
         "patchSetId": 2
@@ -158,6 +290,24 @@
       "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1595cb5e_5ad704d2",
+        "filename": "test/intl/list-format/resolved-options.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T00:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac2e1dab_ba426627",
+      "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -184,6 +334,30 @@
     },
     {
       "key": {
+        "uuid": "9bb38b7b_30737eb9",
+        "filename": "test/intl/list-format/resolved-options.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T00:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9e50498_9ddee3c5",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3da56728_5f4789e3",
         "filename": "test/intl/list-format/resolved-options.js",
         "patchSetId": 2
@@ -198,6 +372,24 @@
       "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "138d91ad_787cc733",
+        "filename": "test/intl/list-format/resolved-options.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T00:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3da56728_5f4789e3",
+      "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
