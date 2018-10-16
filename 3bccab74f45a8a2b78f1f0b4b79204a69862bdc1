@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8fd18ff_e68f4450",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-16T10:24:23Z",
+      "side": 1,
+      "message": "Could you add the new skip only in this block? Only the stress variant seems to hang that long.",
+      "range": {
+        "startLine": 785,
+        "startChar": 1,
+        "endLine": 785,
+        "endChar": 22
+      },
+      "revId": "3bccab74f45a8a2b78f1f0b4b79204a69862bdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
