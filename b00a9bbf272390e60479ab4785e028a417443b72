@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab655d40_e450ce60",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-16T14:56:55Z",
+      "side": 0,
+      "message": "Note: the entry count was missing here.",
+      "revId": "b00a9bbf272390e60479ab4785e028a417443b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dc2ec85_1145a7c0",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-16T14:56:55Z",
+      "side": 0,
+      "message": "Note: This 11 was a bug. The f64 init expr alone has 8 bytes.",
+      "revId": "b00a9bbf272390e60479ab4785e028a417443b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "faf788cb_cf0bb28d",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1765,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-16T14:56:55Z",
+      "side": 0,
+      "message": "Note: length 6 was wrong here, should have been 7.",
+      "revId": "b00a9bbf272390e60479ab4785e028a417443b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18fc57d9_fa271be6",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-16T14:56:55Z",
+      "side": 0,
+      "message": "Note: length 6 was wrong here, should have been 7.",
+      "revId": "b00a9bbf272390e60479ab4785e028a417443b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
