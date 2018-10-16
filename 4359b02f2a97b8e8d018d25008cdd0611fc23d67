@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "960d5314_6828a047",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1184960
+      },
+      "writtenOn": "2018-10-16T14:43:15Z",
+      "side": 1,
+      "message": "git commit -a -m \"Notify team-address@example.com of changes\"\n  git push ssh://localhost:29418/project HEAD:refs/meta/config",
+      "revId": "4359b02f2a97b8e8d018d25008cdd0611fc23d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
