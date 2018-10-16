@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "694a4ac3_4f7cb3ea",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 50
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-16T14:22:55Z",
+      "side": 1,
+      "message": "I actually believe this is dangerous, couldn\u0027t this even lead to buffer overflow if we don\u0027t detect an overflow here? With separatorLength and nofSeparatorsInt around 2^16, this should be quite feasible.\nUntil we have a better solution, I really think we should do a safe check here. How about:\nsepsLen / separatorLength !\u003d nofSeparatorsInt\nRawMachineAssembler already has an IntPtrDiv operation, which would need to be exposed in CodeAssembler, similar to how this is done for IntPtrMul.\nOr we do the int32 solution with checked overflow.",
+      "range": {
+        "startLine": 188,
+        "startChar": 33,
+        "endLine": 188,
+        "endChar": 45
+      },
+      "revId": "952c097679c5e16ae214595ad3b01381483eab7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
