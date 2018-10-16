@@ -1594,8 +1594,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   void CopyElements(ElementsKind kind, TNode<FixedArrayBase> dst_elements,
                     TNode<IntPtrT> dst_index,
                     TNode<FixedArrayBase> src_elements,
-                    TNode<IntPtrT> src_index, TNode<IntPtrT> length);
+                    TNode<IntPtrT> src_index, TNode<IntPtrT> length,
+                    bool needs_barrier_check);
 
+  void CopyElements(ElementsKind kind, TNode<FixedArrayBase> dst_elements,
+                    TNode<IntPtrT> dst_index,
+                    TNode<FixedArrayBase> src_elements,
+                    TNode<IntPtrT> src_index, TNode<IntPtrT> length) {
+    CopyElements(kind, dst_elements, dst_index, src_elements, src_index, length,
+                 !IsDoubleElementsKind(kind));
+  }
   TNode<FixedArray> HeapObjectToFixedArray(TNode<HeapObject> base,
                                            Label* cast_fail);
 
