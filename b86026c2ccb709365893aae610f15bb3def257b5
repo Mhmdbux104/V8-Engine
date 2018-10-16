@@ -16,6 +16,24 @@
       "revId": "b86026c2ccb709365893aae610f15bb3def257b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d67fd3_a00d950f",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-16T15:37:45Z",
+      "side": 1,
+      "message": "After talking to Jaro, it is even worse. Someone might read the spill slot afterwards, so we cannot possibly alter the value in the spill slot.",
+      "parentUuid": "17043dad_be1f156e",
+      "revId": "b86026c2ccb709365893aae610f15bb3def257b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
