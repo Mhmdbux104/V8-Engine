@@ -146,7 +146,8 @@ Handle<Object> JSSegmentIterator::Position(
 namespace {
 
 Handle<JSReceiver> CreateResultForNext(Isolate* isolate, Handle<String> segment,
-                                       Handle<Object> break_type) {
+                                       Handle<Object> break_type,
+                                       Handle<Object> new_position) {
   Factory* factory = isolate->factory();
   // Step 10-13 of %SegmentIteratorPrototype%.next( )
   // ecma402 #sec-segment-iterator-prototype-next
@@ -160,6 +161,10 @@ Handle<JSReceiver> CreateResultForNext(Isolate* isolate, Handle<String> segment,
   // 12. Perform ! CreateDataProperty(result, "breakType", breakType).
   JSObject::AddProperty(isolate, result, factory->breakType_string(),
                         break_type, NONE);
+
+  // 14. Perform ! CreateDataProperty(result, "position", newPosition).
+  JSObject::AddProperty(isolate, result, factory->position_string(),
+                        new_position, NONE);
 
   // 13. Return CreateIterResultObject(result, false).
   return factory->NewJSIteratorResult(result, false);
@@ -181,6 +186,8 @@ MaybeHandle<JSReceiver> JSSegmentIterator::Next(
     return factory->NewJSIteratorResult(isolate->factory()->undefined_value(),
                                         true);
   }
+  // 6. Let newPosition be iterator.[[SegmentIteratorPosition]].
+  Handle<Object> new_position = Position(isolate, segment_iterator_holder);
 
   // 8. Let segment be the substring of string from previousPosition to
   // newPosition, inclusive of previousPosition and exclusive of newPosition.
@@ -189,8 +196,11 @@ MaybeHandle<JSReceiver> JSSegmentIterator::Next(
                              segment_iterator_holder->GetSegment(
                                  isolate, prev, icu_break_iterator->current()),
                              JSReceiver);
+  // 9. Let breakType be iterator.[[SegmentIteratorBreakType]].
   Handle<Object> break_type = segment_iterator_holder->BreakType();
-  return CreateResultForNext(isolate, segment, break_type);
+
+  // 10-13.
+  return CreateResultForNext(isolate, segment, break_type, new_position);
 }
 
 // ecma402 #sec-segment-iterator-prototype-following
