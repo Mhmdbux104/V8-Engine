@@ -4177,13 +4177,26 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
     // We use PACKED_ELEMENTS to tell AllocateFixedArray and
     // CopyFixedArrayElements that we want a FixedArray.
     ElementsKind to_kind = PACKED_ELEMENTS;
-    Node* to_elements =
+    TNode<FixedArrayBase> to_elements =
         AllocateFixedArray(to_kind, capacity, parameter_mode,
                            AllocationFlag::kNone, var_target_map.value());
     var_result.Bind(to_elements);
-    CopyFixedArrayElements(from_kind, source, to_kind, to_elements, first,
-                           count, capacity, SKIP_WRITE_BARRIER, parameter_mode,
-                           convert_holes, var_holes_converted);
+
+    if (convert_holes == HoleConversionMode::kDontConvert &&
+        !IsDoubleElementsKind(from_kind)) {
+      // If we are not converting doubles to objects, can skip barrier, and does
+      // not care about holes, then use CopyElements for memcpy.
+      FillFixedArrayWithValue(to_kind, to_elements, count, capacity,
+                              RootIndex::kTheHoleValue, parameter_mode);
+      CopyElements(to_kind, to_elements, IntPtrConstant(0), CAST(source),
+                   ParameterToIntPtr(first, parameter_mode),
+                   ParameterToIntPtr(count, parameter_mode), false);
+    } else {
+      CopyFixedArrayElements(from_kind, source, to_kind, to_elements, first,
+                             count, capacity, SKIP_WRITE_BARRIER,
+                             parameter_mode, convert_holes,
+                             var_holes_converted);
+    }
     Goto(&done);
 
     if (handle_old_space) {
@@ -4220,7 +4233,7 @@ TNode<FixedArrayBase> CodeStubAssembler::ExtractFixedDoubleArrayFillingHoles(
   CSA_ASSERT(this, IsFixedDoubleArrayMap(fixed_array_map));
 
   VARIABLE(var_result, MachineRepresentation::kTagged);
-  ElementsKind kind = PACKED_DOUBLE_ELEMENTS;
+  const ElementsKind kind = PACKED_DOUBLE_ELEMENTS;
   Node* to_elements = AllocateFixedArray(kind, capacity, mode, allocation_flags,
                                          fixed_array_map);
   var_result.Bind(to_elements);
@@ -4643,15 +4656,12 @@ void CodeStubAssembler::MoveElements(ElementsKind kind,
   }
 }
 
-void CodeStubAssembler::CopyElements(ElementsKind kind,
-                                     TNode<FixedArrayBase> dst_elements,
-                                     TNode<IntPtrT> dst_index,
-                                     TNode<FixedArrayBase> src_elements,
-                                     TNode<IntPtrT> src_index,
-                                     TNode<IntPtrT> length) {
+void CodeStubAssembler::CopyElements(
+    ElementsKind kind, TNode<FixedArrayBase> dst_elements,
+    TNode<IntPtrT> dst_index, TNode<FixedArrayBase> src_elements,
+    TNode<IntPtrT> src_index, TNode<IntPtrT> length, bool needs_barrier_check) {
   Label finished(this);
   Label needs_barrier(this);
-  const bool needs_barrier_check = !IsDoubleElementsKind(kind);
 
   DCHECK(IsFastElementsKind(kind));
   CSA_ASSERT(this, IsFixedArrayWithKind(dst_elements, kind));
