@@ -172,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "d6310e0c_16e35743",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-16T18:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "406d3137_a3c4fc96",
+      "revId": "4c0f365d0dc3482bdaec71779afec90bd90f36ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "509246ad_253383ab",
         "filename": "test/intl/list-format/format-en.js",
         "patchSetId": 2
