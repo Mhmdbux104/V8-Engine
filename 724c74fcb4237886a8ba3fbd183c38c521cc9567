@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c68400b_34207238",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-16T10:05:49Z",
+      "side": 1,
+      "message": "Double check: This includes ChromeOS, right?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "724c74fcb4237886a8ba3fbd183c38c521cc9567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63cf0197_ebfd3351",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-16T10:05:49Z",
+      "side": 1,
+      "message": "This will work for all the non-correctness fuzzer configurations we have. On the correctness fuzzer this is False and hence mitigations are off for all the subbuilds here:\nhttps://cs.chromium.org/chromium/src/v8/BUILD.gn?type\u003dcs\u0026q\u003dmulti_arch+file:%5Esrc/v8/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d3441\n\nHowever, we can\u0027t just replace this with current_cpu !\u003d v8_current_cpu since this would turn on mitigations when creating a snapshot when cross-compiling for ChromeOS on e.g. arm.\n\nBut we could incorporate the correctness fuzzer build as a special case here to fix it. Just makes the condition very ugly, like:\n\nv8_untrusted_code_mitigations \u003d\n    v8_current_cpu !\u003d \"x86\" \u0026\u0026 (\n        is_android ||\n        (target_cpu !\u003d v8_target_cpu \u0026\u0026 !v8_multi_arch_build) ||\n        (current_cpu !\u003d v8_current_cpu \u0026\u0026 v8_multi_arch_build))\n\nMaybe this could be shortened a bit, not sure. It should be possible to depend on v8_multi_arch_build since it\u0027s defined in v8.gni.",
+      "range": {
+        "startLine": 160,
+        "startChar": 48,
+        "endLine": 160,
+        "endChar": 75
+      },
+      "revId": "724c74fcb4237886a8ba3fbd183c38c521cc9567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
