@@ -230,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "9ea582fd_f8a37ce0",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 45
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-16T13:49:56Z",
+      "side": 1,
+      "message": "Thanks! I removed the inlining workaround.",
+      "parentUuid": "1bbb159d_6ca21783",
+      "revId": "7130061b12c47f2db4621d7766b038738f363aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1dca3b7c_fb28bc3a",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 45
