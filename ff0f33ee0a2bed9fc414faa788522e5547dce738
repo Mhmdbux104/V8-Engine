@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3b3550c_1396e6c4",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1002854
+      },
+      "writtenOn": "2018-10-16T22:00:01Z",
+      "side": 1,
+      "message": "Drive-by: might be worth checking the performance impact of this, e.g. on the json-like tests in blink PerformanceTests. As I recall this code is quite hot, so doing an additional GetProperty for each object seems likely to be very measurable.",
+      "revId": "ff0f33ee0a2bed9fc414faa788522e5547dce738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
