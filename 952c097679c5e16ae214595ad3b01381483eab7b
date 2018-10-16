@@ -46,6 +46,30 @@
       "revId": "952c097679c5e16ae214595ad3b01381483eab7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "896f5d76_f4f6650a",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 50
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-16T14:58:23Z",
+      "side": 1,
+      "message": "Cool, thank you!",
+      "parentUuid": "08c1f649_754b5bf8",
+      "range": {
+        "startLine": 188,
+        "startChar": 33,
+        "endLine": 188,
+        "endChar": 45
+      },
+      "revId": "952c097679c5e16ae214595ad3b01381483eab7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
