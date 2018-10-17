@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e0dbb8_7ad005ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-17T16:09:16Z",
+      "side": 1,
+      "message": "provide?",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "a91b75b4aa4b0c95beccc2fa0ebd86e3e439b262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dca9a11_593eb134",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-17T16:09:16Z",
+      "side": 1,
+      "message": "I can\u0027t find where this field is used/set in the CL.\nShouldn\u0027t this be uint32_t?",
+      "range": {
+        "startLine": 611,
+        "startChar": 8,
+        "endLine": 611,
+        "endChar": 15
+      },
+      "revId": "a91b75b4aa4b0c95beccc2fa0ebd86e3e439b262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "508e064a_d88afa4a",
+        "filename": "src/profiler/sampling-heap-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-17T16:09:16Z",
+      "side": 1,
+      "message": "How about abstracting this operation into GetNextNodeId() ?",
+      "range": {
+        "startLine": 66,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "a91b75b4aa4b0c95beccc2fa0ebd86e3e439b262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15f325f5_617a2973",
+        "filename": "src/profiler/sampling-heap-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-17T16:09:16Z",
+      "side": 1,
+      "message": "GetNextOrdinalId() ?",
+      "range": {
+        "startLine": 97,
+        "startChar": 55,
+        "endLine": 97,
+        "endChar": 72
+      },
+      "revId": "a91b75b4aa4b0c95beccc2fa0ebd86e3e439b262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "575c24a2_1c13d7cd",
+        "filename": "src/profiler/sampling-heap-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-17T16:09:16Z",
+      "side": 1,
+      "message": "Passing last_node_id by pointer seems like exposing implementation detail.\n\nCan we instead move FindOrAddChildNode to SamplingHeapProfiler?\n\nSomething like:\nSamplingHeapProfiler::FindOrAddChildNode(AllocationNode* node, ...) {\n  child \u003d node-\u003eFindChildNode(..);\n  if (child) return child;\n  return node-\u003eAddChildNode(..., NextNodeId());\n}",
+      "range": {
+        "startLine": 135,
+        "startChar": 38,
+        "endLine": 135,
+        "endChar": 56
+      },
+      "revId": "a91b75b4aa4b0c95beccc2fa0ebd86e3e439b262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23a4cf7c_234336ff",
+        "filename": "src/profiler/sampling-heap-profiler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-17T16:09:16Z",
+      "side": 1,
+      "message": "Should this be called last_ordinal_id to be consistent?\nOr rename Sample::ordinal_id to Sample::sample_id.",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "a91b75b4aa4b0c95beccc2fa0ebd86e3e439b262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "662bec3a_67e5c609",
+        "filename": "test/cctest/test-heap-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3679,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-17T16:09:16Z",
+      "side": 1,
+      "message": "Could you make the checks more precise?\nIdeally it should test properties of node_id and ordinal_id that you are going to rely on (e.g. uniqueness)",
+      "range": {
+        "startLine": 3678,
+        "startChar": 1,
+        "endLine": 3679,
+        "endChar": 35
+      },
+      "revId": "a91b75b4aa4b0c95beccc2fa0ebd86e3e439b262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
