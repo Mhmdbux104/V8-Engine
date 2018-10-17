@@ -22,6 +22,30 @@
       "revId": "3b2bdb68d27a902fd71719f6129cf908b59f3039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "734e22c7_d3e7f79e",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-10-17T14:36:14Z",
+      "side": 1,
+      "message": "The \"#define FLAG FLAG_READONLY\" for lite mode above means that these flags will be readonly on lite, but can be changed at runtime for non-lite mode.",
+      "parentUuid": "affa7ba8_ce684281",
+      "range": {
+        "startLine": 1167,
+        "startChar": 20,
+        "endLine": 1167,
+        "endChar": 33
+      },
+      "revId": "3b2bdb68d27a902fd71719f6129cf908b59f3039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
