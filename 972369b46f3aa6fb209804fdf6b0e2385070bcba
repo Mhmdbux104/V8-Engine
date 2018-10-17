@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76a23b4d_1d3dabca",
+        "filename": "DEPS",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-17T07:34:43Z",
+      "side": 1,
+      "message": "I think this change here breaks tools/wasm/update-wasm-spec-tests.sh. Could you please adjust the path used there?",
+      "range": {
+        "startLine": 87,
+        "startChar": 19,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a5f545_d9dd3924",
+        "filename": "test/wasm-js/OWNERS",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-17T07:34:43Z",
+      "side": 1,
+      "message": "Is it necessary to have owners here?",
+      "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e30d3fec_0be52852",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-17T07:34:43Z",
+      "side": 1,
+      "message": "nit: could you use len(\".any.js\") instead?",
+      "range": {
+        "startLine": 30,
+        "startChar": 55,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
