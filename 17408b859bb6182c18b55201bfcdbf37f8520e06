@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccf41192_3778ee89",
+        "filename": "snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2018-10-17T00:24:52Z",
+      "side": 1,
+      "message": "Probably add the same unreachable branch comment that is on line 94?",
+      "revId": "17408b859bb6182c18b55201bfcdbf37f8520e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c842eedd_36f0ce8d",
+        "filename": "src/arm64/disasm-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3747,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2018-10-17T00:24:52Z",
+      "side": 1,
+      "message": "Note that this code was correct before. If a VC++ warning is firing then we should consider disabling that warning because it is giving a false positive. I would like that warning a lot more if it was smarter.",
+      "revId": "17408b859bb6182c18b55201bfcdbf37f8520e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eae61ee2_20f8c4e7",
+        "filename": "test/cctest/test-fuzz-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2018-10-17T00:24:52Z",
+      "side": 1,
+      "message": "Presumably we actually want 32-bits of randomness here, and I believe rand() only gives 16 on Windows?",
+      "revId": "17408b859bb6182c18b55201bfcdbf37f8520e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
