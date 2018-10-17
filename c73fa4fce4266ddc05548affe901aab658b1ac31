@@ -22,6 +22,30 @@
       "revId": "c73fa4fce4266ddc05548affe901aab658b1ac31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b83474ae_ff2bb98d",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-10-17T14:28:51Z",
+      "side": 1,
+      "message": "Yes they do, we enable --optimize-for-size at runtime on low-end devices even without Lite mode, so it\u0027s still good for us to test this mode as a variant.",
+      "parentUuid": "24f57259_6fbc4cd1",
+      "range": {
+        "startLine": 1165,
+        "startChar": 12,
+        "endLine": 1165,
+        "endChar": 29
+      },
+      "revId": "c73fa4fce4266ddc05548affe901aab658b1ac31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
