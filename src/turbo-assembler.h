@@ -60,7 +60,9 @@ class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
 
   static int32_t RootRegisterOffsetForBuiltinIndex(int builtin_index);
 
-  static intptr_t RootRegisterOffsetForExternalReference(
+  // TODO(jgruber): Confusingly, this returns a different offset than
+  // RootRegisterOffsetForExternalReferenceIndex. Fix it.
+  intptr_t RootRegisterOffsetForExternalReference(
       Isolate* isolate, const ExternalReference& reference);
 
   // An address is addressable through kRootRegister if it is located within

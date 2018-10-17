@@ -97,9 +97,10 @@ int32_t TurboAssemblerBase::RootRegisterOffsetForExternalReferenceIndex(
          ExternalReferenceTable::OffsetOfEntry(reference_index);
 }
 
-// static
 intptr_t TurboAssemblerBase::RootRegisterOffsetForExternalReference(
     Isolate* isolate, const ExternalReference& reference) {
+  DCHECK(options().enable_root_array_delta_access ||
+         IsAddressableThroughRootRegister(isolate, reference));
   return static_cast<intptr_t>(reference.address()) - kRootRegisterBias -
          reinterpret_cast<intptr_t>(isolate->roots_array_start());
 }
