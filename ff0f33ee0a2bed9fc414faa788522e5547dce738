@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "ef748aae_3e02a793",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-17T06:32:26Z",
+      "side": 1,
+      "message": "I thought the idea is to only mark the extras object as an embedder object, and treat the rest of the streams object like normal objects for serialization?",
+      "range": {
+        "startLine": 10,
+        "startChar": 59,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "ff0f33ee0a2bed9fc414faa788522e5547dce738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43f325bc_f006dd52",
+        "filename": "src/builtins/builtins-object.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-17T06:32:26Z",
+      "side": 1,
+      "message": "This seems to be not used anywhere and also untested.",
+      "range": {
+        "startLine": 429,
+        "startChar": 8,
+        "endLine": 429,
+        "endChar": 28
+      },
+      "revId": "ff0f33ee0a2bed9fc414faa788522e5547dce738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e8980d8_b6ebbcde",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-17T06:32:26Z",
+      "side": 1,
+      "message": "Like Jeremy already mentioned, this may be fairly expensive. Can we just define the extras object and the streams object as objects that have embedder fields?",
+      "range": {
+        "startLine": 468,
+        "startChar": 7,
+        "endLine": 468,
+        "endChar": 26
+      },
+      "revId": "ff0f33ee0a2bed9fc414faa788522e5547dce738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3b3550c_1396e6c4",
         "filename": "src/value-serializer.cc",
         "patchSetId": 9
@@ -13,6 +82,24 @@
       "writtenOn": "2018-10-16T22:00:01Z",
       "side": 1,
       "message": "Drive-by: might be worth checking the performance impact of this, e.g. on the json-like tests in blink PerformanceTests. As I recall this code is quite hot, so doing an additional GetProperty for each object seems likely to be very measurable.",
+      "revId": "ff0f33ee0a2bed9fc414faa788522e5547dce738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa73276c_ed4a801c",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-17T06:32:26Z",
+      "side": 1,
+      "message": "I agree. I don\u0027t think using a private symbol is a good approach.",
+      "parentUuid": "c3b3550c_1396e6c4",
       "revId": "ff0f33ee0a2bed9fc414faa788522e5547dce738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
