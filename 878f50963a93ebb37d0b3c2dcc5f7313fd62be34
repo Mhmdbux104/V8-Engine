@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43170fcc_e5ce482e",
+        "filename": "src/inspector/js_protocol.pdl",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-17T00:11:52Z",
+      "side": 1,
+      "message": "Let\u0027s remove in a follow up.",
+      "revId": "878f50963a93ebb37d0b3c2dcc5f7313fd62be34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2125c5ed_ca90ac7e",
+        "filename": "src/inspector/js_protocol.pdl",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-17T00:11:52Z",
+      "side": 1,
+      "message": "Unique across a single profile.",
+      "revId": "878f50963a93ebb37d0b3c2dcc5f7313fd62be34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e0d350_f253b48e",
+        "filename": "src/inspector/js_protocol.pdl",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-17T00:11:52Z",
+      "side": 1,
+      "message": "Make it a total size, and remove count?",
+      "revId": "878f50963a93ebb37d0b3c2dcc5f7313fd62be34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0704a5bb_f289c9c0",
+        "filename": "src/inspector/js_protocol.pdl",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-17T00:11:52Z",
+      "side": 1,
+      "message": "- Globally unique id of the sample across multiple profiles.\n- Time-ordered...",
+      "revId": "878f50963a93ebb37d0b3c2dcc5f7313fd62be34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
