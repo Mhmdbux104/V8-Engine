@@ -60,7 +60,7 @@ void V8NameConverter::InitExternalRefsCache() const {
   if (!external_reference_table->is_initialized()) return;
 
   base::AddressRegion addressable_region =
-      isolate_->root_register_addressable_region();
+      isolate_->predictable_layout_region();
   Address roots_start =
       reinterpret_cast<Address>(isolate_->roots_array_start());
 
