@@ -99,7 +99,15 @@ HeapObject* RelocInfo::target_object() {
 
 Handle<HeapObject> RelocInfo::target_object_handle(Assembler* origin) {
   DCHECK(IsCodeTarget(rmode_) || rmode_ == EMBEDDED_OBJECT);
-  return Handle<HeapObject>::cast(Memory<Handle<Object>>(pc_));
+  if (rmode_ == EMBEDDED_OBJECT) {
+    return Handle<HeapObject>::cast(Memory<Handle<Object>>(pc_));
+  } else {
+    return origin->code_target_object_handle_at(pc_);
+  }
+}
+
+Handle<Code> Assembler::code_target_object_handle_at(Address pc) {
+  return GetCodeTarget(Memory<int32_t>(pc));
 }
 
 void RelocInfo::set_target_object(Heap* heap, HeapObject* target,
@@ -216,7 +224,8 @@ void Assembler::emit(uint32_t x, RelocInfo::Mode rmode) {
 }
 
 void Assembler::emit(Handle<Code> code, RelocInfo::Mode rmode) {
-  emit(code.address(), rmode);
+  int code_target_index = AddCodeTarget(code);
+  emit(code_target_index, rmode);
 }
 
 

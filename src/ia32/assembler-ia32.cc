@@ -349,6 +349,7 @@ Assembler::Assembler(const AssemblerOptions& options, void* buffer,
   if (own_buffer_) ZapCode(reinterpret_cast<Address>(buffer_), buffer_size_);
 #endif
 
+  ReserveCodeTargetSpace(100);
   reloc_info_writer.Reposition(buffer_ + buffer_size_, pc_);
 }
 
