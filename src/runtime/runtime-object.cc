@@ -313,28 +313,31 @@ RUNTIME_FUNCTION(Runtime_AddDictionaryProperty) {
 // ES6 section 19.1.2.2 Object.create ( O [ , Properties ] )
 // TODO(verwaest): Support the common cases with precached map directly in
 // an Object.create stub.
+// <specdef href="https://tc39.github.io/ecma262/#sec-object.create">
 RUNTIME_FUNCTION(Runtime_ObjectCreate) {
   HandleScope scope(isolate);
   Handle<Object> prototype = args.at(0);
   Handle<Object> properties = args.at(1);
   Handle<JSObject> obj;
-  // 1. If Type(O) is neither Object nor Null, throw a TypeError exception.
+  // <spec step="1">If Type(O) is neither Object nor Null, throw a TypeError
+  // exception.</spec>
   if (!prototype->IsNull(isolate) && !prototype->IsJSReceiver()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kProtoObjectOrNull, prototype));
   }
-  // 2. Let obj be ObjectCreate(O).
+  // <spec step="2">Let obj be ObjectCreate(O).</spec>
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, obj, JSObject::ObjectCreate(isolate, prototype));
 
-  // 3. If Properties is not undefined, then
+  // <spec step="3">If Properties is not undefined, then</spec>
   if (!properties->IsUndefined(isolate)) {
-    // a. Return ? ObjectDefineProperties(obj, Properties).
+    // <spec step="3.1">Return ? ObjectDefineProperties(obj, Properties).</spec>
+    //
     // Define the properties if properties was specified and is not undefined.
     RETURN_RESULT_OR_FAILURE(
         isolate, JSReceiver::DefineProperties(isolate, obj, properties));
   }
-  // 4. Return obj.
+  // <spec step="3.1">Return ? ObjectDefineProperties(obj, ...</spec>
   return *obj;
 }
 

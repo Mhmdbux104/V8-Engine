@@ -1117,31 +1117,38 @@ MaybeHandle<String> MessageFormatter::FormatMessage(Isolate* isolate,
   return builder.Finish();
 }
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-error-message">
 MaybeHandle<Object> ErrorUtils::Construct(
     Isolate* isolate, Handle<JSFunction> target, Handle<Object> new_target,
     Handle<Object> message, FrameSkipMode mode, Handle<Object> caller,
     bool suppress_detailed_trace) {
-  // 1. If NewTarget is undefined, let newTarget be the active function object,
-  // else let newTarget be NewTarget.
+  // <spec step="1">If NewTarget is undefined, let newTarget be the active
+  // function object, else let newTarget be NewTarget.</spec>
 
   Handle<JSReceiver> new_target_recv =
       new_target->IsJSReceiver() ? Handle<JSReceiver>::cast(new_target)
                                  : Handle<JSReceiver>::cast(target);
 
-  // 2. Let O be ? OrdinaryCreateFromConstructor(newTarget, "%ErrorPrototype%",
-  //    « [[ErrorData]] »).
+  // <spec step="2">Let O be ? OrdinaryCreateFromConstructor(newTarget,
+  // "%ErrorPrototype%", « [[ErrorData]] »).</spec>
   Handle<JSObject> err;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, err,
       JSObject::New(target, new_target_recv, Handle<AllocationSite>::null()),
       Object);
 
-  // 3. If message is not undefined, then
-  //  a. Let msg be ? ToString(message).
-  //  b. Let msgDesc be the PropertyDescriptor{[[Value]]: msg, [[Writable]]:
-  //     true, [[Enumerable]]: false, [[Configurable]]: true}.
-  //  c. Perform ! DefinePropertyOrThrow(O, "message", msgDesc).
-  // 4. Return O.
+  // <spec step="3">If message is not undefined, then</spec>
+  //
+  // <spec step="3.1">Let msg be ? ToString(message).</spec>
+  //
+  // <spec step="3.2">Let msgDesc be the PropertyDescriptor { [[Value]]: msg,
+  // [[Writable]]: true, [[Enumerable]]: false, [[Configurable]]: true }.</spec>
+  //
+  // <spec step="3.3">Perform ! DefinePropertyOrThrow(O, "message",
+  // msgDesc).</spec>
+  //
+  //
+  // <spec step="4">Return O.</spec>
 
   if (!message->IsUndefined(isolate)) {
     Handle<String> msg_string;
@@ -1191,10 +1198,14 @@ MaybeHandle<String> GetStringPropertyOrDefault(Isolate* isolate,
 }  // namespace
 
 // ES6 section 19.5.3.4 Error.prototype.toString ( )
+// <specdef href="https://tc39.github.io/ecma262/#sec-error.prototype.tostring">
 MaybeHandle<String> ErrorUtils::ToString(Isolate* isolate,
                                          Handle<Object> receiver) {
-  // 1. Let O be the this value.
-  // 2. If Type(O) is not Object, throw a TypeError exception.
+  // <spec step="1">Let O be the this value.</spec>
+  //
+  //
+  // <spec step="2">If Type(O) is not Object, throw a TypeError
+  // exception.</spec>
   if (!receiver->IsJSReceiver()) {
     return isolate->Throw<String>(isolate->factory()->NewTypeError(
         MessageTemplate::kIncompatibleMethodReceiver,
@@ -1204,9 +1215,10 @@ MaybeHandle<String> ErrorUtils::ToString(Isolate* isolate,
   }
   Handle<JSReceiver> recv = Handle<JSReceiver>::cast(receiver);
 
-  // 3. Let name be ? Get(O, "name").
-  // 4. If name is undefined, let name be "Error"; otherwise let name be
-  // ? ToString(name).
+  // <spec step="3">Let name be ? Get(O, "name").</spec>
+  //
+  // <spec step="4">If name is undefined, set name to "Error"; otherwise set
+  // name to ? ToString(name).</spec>
   Handle<String> name_key = isolate->factory()->name_string();
   Handle<String> name_default = isolate->factory()->Error_string();
   Handle<String> name;
@@ -1215,9 +1227,10 @@ MaybeHandle<String> ErrorUtils::ToString(Isolate* isolate,
       GetStringPropertyOrDefault(isolate, recv, name_key, name_default),
       String);
 
-  // 5. Let msg be ? Get(O, "message").
-  // 6. If msg is undefined, let msg be the empty String; otherwise let msg be
-  // ? ToString(msg).
+  // <spec step="5">Let msg be ? Get(O, "message").</spec>
+  //
+  // <spec step="6">If msg is undefined, set msg to the empty String; otherwise
+  // set msg to ? ToString(msg).</spec>
   Handle<String> msg_key = isolate->factory()->message_string();
   Handle<String> msg_default = isolate->factory()->empty_string();
   Handle<String> msg;
@@ -1225,13 +1238,15 @@ MaybeHandle<String> ErrorUtils::ToString(Isolate* isolate,
       isolate, msg,
       GetStringPropertyOrDefault(isolate, recv, msg_key, msg_default), String);
 
-  // 7. If name is the empty String, return msg.
-  // 8. If msg is the empty String, return name.
+  // <spec step="7">If name is the empty String, return msg.</spec>
+  //
+  //
+  // <spec step="8">If msg is the empty String, return name.</spec>
   if (name->length() == 0) return msg;
   if (msg->length() == 0) return name;
 
-  // 9. Return the result of concatenating name, the code unit 0x003A (COLON),
-  // the code unit 0x0020 (SPACE), and msg.
+  // <spec step="9">Return the string-concatenation of name, the code unit
+  // 0x003A (COLON), the code unit 0x0020 (SPACE), and msg.</spec>
   IncrementalStringBuilder builder(isolate);
   builder.AppendString(name);
   builder.AppendCString(": ");

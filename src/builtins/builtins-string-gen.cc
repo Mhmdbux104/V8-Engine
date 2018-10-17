@@ -1531,10 +1531,13 @@ TF_BUILTIN(StringPrototypeMatchAll, StringBuiltinsAssembler) {
   TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
   TNode<Context> native_context = LoadNativeContext(context);
 
-  // 1. Let O be ? RequireObjectCoercible(this value).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-string.prototype.codepointat"
+  // step="1">Let O be ? RequireObjectCoercible(this value).</spec>
   RequireObjectCoercible(context, receiver, method_name);
 
-  // 2. If regexp is neither undefined nor null, then
+  // <spec href="https://tc39.github.io/ecma262/#sec-string.prototype.search"
+  // step="2">If regexp is neither undefined nor null, then</spec>
   Label return_match_all_iterator(this),
       tostring_and_return_match_all_iterator(this, Label::kDeferred);
   TVARIABLE(BoolT, var_is_fast_regexp);
@@ -1737,20 +1740,25 @@ TF_BUILTIN(StringPrototypeSlice, StringBuiltinsAssembler) {
   TNode<Object> end = args.GetOptionalArgumentValue(kEnd);
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
-  // 1. Let O be ? RequireObjectCoercible(this value).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-string.prototype.codepointat"
+  // step="1">Let O be ? RequireObjectCoercible(this value).</spec>
   RequireObjectCoercible(context, receiver, "String.prototype.slice");
 
   // 2. Let S be ? ToString(O).
   TNode<String> const subject_string =
       CAST(CallBuiltin(Builtins::kToString, context, receiver));
 
-  // 3. Let len be the number of elements in S.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-createmappedargumentsobject"
+  // step="2">Let len be the number of elements in argumentsList.</spec>
   TNode<IntPtrT> const length = LoadStringLengthAsWord(subject_string);
 
   // Convert {start} to a relative index.
   var_start = ConvertToRelativeIndex(context, start, length);
 
-  // 5. If end is undefined, let intEnd be len;
+  // <spec href="https://tc39.github.io/ecma262/#sec-string.prototype.slice"
+  // step="5">If end is undefined, let intEnd be len; ...</spec>
   var_end = length;
   GotoIf(IsUndefined(end), &out);
 

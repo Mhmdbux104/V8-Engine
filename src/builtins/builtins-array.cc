@@ -241,6 +241,7 @@ V8_WARN_UNUSED_RESULT bool TryFastArrayFill(
 }
 }  // namespace
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-array.prototype.splice">
 BUILTIN(ArrayPrototypeFill) {
   HandleScope scope(isolate);
 
@@ -250,29 +251,37 @@ BUILTIN(ArrayPrototypeFill) {
     }
   }
 
-  // 1. Let O be ? ToObject(this value).
+  // <spec step="1">Let O be ? ToObject(this value).</spec>
   Handle<JSReceiver> receiver;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, receiver, Object::ToObject(isolate, args.receiver()));
 
-  // 2. Let len be ? ToLength(? Get(O, "length")).
+  // <spec step="2">Let len be ? ToLength(? Get(O, "length")).</spec>
   double length;
   MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, length, GetLengthProperty(isolate, receiver));
 
-  // 3. Let relativeStart be ? ToInteger(start).
-  // 4. If relativeStart < 0, let k be max((len + relativeStart), 0);
-  //    else let k be min(relativeStart, len).
+  // <spec step="3">Let relativeStart be ? ToInteger(start).</spec>
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+  // step="4">If relativeStart &lt; 0, let k be max((len + relativeStart), 0);
+  // else let k be min(relativeStart, len).</spec>
   Handle<Object> start = args.atOrUndefined(isolate, 2);
 
   double start_index;
   MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, start_index, GetRelativeIndex(isolate, length, start, 0));
 
-  // 5. If end is undefined, let relativeEnd be len;
-  //    else let relativeEnd be ? ToInteger(end).
-  // 6. If relativeEnd < 0, let final be max((len + relativeEnd), 0);
-  //    else let final be min(relativeEnd, len).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.copywithin"
+  // step="8">If end is undefined, let relativeEnd be len; else let relativeEnd
+  // be ? ToInteger(end).</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.copywithin"
+  // step="9">If relativeEnd &lt; 0, let final be max((len + relativeEnd), 0);
+  // else let final be min(relativeEnd, len).</spec>
   Handle<Object> end = args.atOrUndefined(isolate, 3);
 
   double end_index;
@@ -296,22 +305,27 @@ BUILTIN(ArrayPrototypeFill) {
 }
 
 namespace {
+// <specdef href="https://tc39.github.io/ecma262/#sec-array.prototype.splice">
 V8_WARN_UNUSED_RESULT Object* GenericArrayPush(Isolate* isolate,
                                                BuiltinArguments* args) {
-  // 1. Let O be ? ToObject(this value).
+  // <spec step="1">Let O be ? ToObject(this value).</spec>
   Handle<JSReceiver> receiver;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, receiver, Object::ToObject(isolate, args->receiver()));
 
-  // 2. Let len be ? ToLength(? Get(O, "length")).
+  // <spec step="2">Let len be ? ToLength(? Get(O, "length")).</spec>
   Handle<Object> raw_length_number;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, raw_length_number,
       Object::GetLengthFromArrayLike(isolate, receiver));
 
-  // 3. Let args be a List whose elements are, in left to right order,
-  //    the arguments that were passed to this function invocation.
-  // 4. Let arg_count be the number of elements in args.
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.push"
+  // step="3">Let items be a List whose elements are, in left to right order,
+  // the arguments that were passed to this function invocation.</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-createdynamicfunction"
+  // step="11">Let argCount be the number of elements in args.</spec>
   int arg_count = args->length() - 1;
 
   // 5. If len + arg_count > 2^53-1, throw a TypeError exception.
@@ -323,13 +337,14 @@ V8_WARN_UNUSED_RESULT Object* GenericArrayPush(Isolate* isolate,
                               raw_length_number));
   }
 
-  // 6. Repeat, while args is not empty.
+  // <spec href="https://tc39.github.io/ecma262/#sec-string.prototype.concat"
+  // step="5">Repeat, while args is not empty</spec>
   for (int i = 0; i < arg_count; ++i) {
-    // a. Remove the first element from args and let E be the value of the
-    //    element.
+    // <spec step="18.1">Remove the first element from items and let E be the
+    // value of that element.</spec>
     Handle<Object> element = args->at(i + 1);
 
-    // b. Perform ? Set(O, ! ToString(len), E, true).
+    // <spec step="18.2">Perform ? Set(O, ! ToString(k), E, true).</spec>
     if (length <= static_cast<double>(JSArray::kMaxArrayIndex)) {
       RETURN_FAILURE_ON_EXCEPTION(
           isolate, Object::SetElement(isolate, receiver, length, element,
@@ -349,7 +364,8 @@ V8_WARN_UNUSED_RESULT Object* GenericArrayPush(Isolate* isolate,
     ++length;
   }
 
-  // 7. Perform ? Set(O, "length", len, true).
+  // <spec step="19">Perform ? Set(O, "length", len - actualDeleteCount +
+  // itemCount, true).</spec>
   Handle<Object> final_length = isolate->factory()->NewNumber(length);
   RETURN_FAILURE_ON_EXCEPTION(
       isolate, Object::SetProperty(isolate, receiver,
@@ -389,23 +405,25 @@ BUILTIN(ArrayPush) {
 
 namespace {
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-array.prototype.splice">
 V8_WARN_UNUSED_RESULT Object* GenericArrayPop(Isolate* isolate,
                                               BuiltinArguments* args) {
-  // 1. Let O be ? ToObject(this value).
+  // <spec step="1">Let O be ? ToObject(this value).</spec>
   Handle<JSReceiver> receiver;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, receiver, Object::ToObject(isolate, args->receiver()));
 
-  // 2. Let len be ? ToLength(? Get(O, "length")).
+  // <spec step="2">Let len be ? ToLength(? Get(O, "length")).</spec>
   Handle<Object> raw_length_number;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, raw_length_number,
       Object::GetLengthFromArrayLike(isolate, receiver));
   double length = raw_length_number->Number();
 
-  // 3. If len is zero, then.
+  // <spec step="16.2.4">If fromPresent is true, then</spec>
   if (length == 0) {
-    // a. Perform ? Set(O, "length", 0, true).
+    // <spec step="19">Perform ? Set(O, "length", len - actualDeleteCount +
+    // itemCount, true).</spec>
     RETURN_FAILURE_ON_EXCEPTION(
         isolate, Object::SetProperty(
                      isolate, receiver, isolate->factory()->length_string(),
@@ -415,7 +433,8 @@ V8_WARN_UNUSED_RESULT Object* GenericArrayPop(Isolate* isolate,
     return ReadOnlyRoots(isolate).undefined_value();
   }
 
-  // 4. Else len > 0.
+  // <spec step="4">... len + relativeStart), 0); ...</spec>
+  //
   // a. Let new_len be len-1.
   Handle<Object> new_length = isolate->factory()->NewNumber(length - 1);
 
@@ -428,12 +447,13 @@ V8_WARN_UNUSED_RESULT Object* GenericArrayPop(Isolate* isolate,
       isolate, element,
       JSReceiver::GetPropertyOrElement(isolate, receiver, index));
 
-  // d. Perform ? DeletePropertyOrThrow(O, index).
+  // <spec step="16.2.5.1">Perform ? DeletePropertyOrThrow(O, to).</spec>
   MAYBE_RETURN(JSReceiver::DeletePropertyOrElement(receiver, index,
                                                    LanguageMode::kStrict),
                ReadOnlyRoots(isolate).exception());
 
-  // e. Perform ? Set(O, "length", newLen, true).
+  // <spec step="19">Perform ? Set(O, "length", len - actualDeleteCount +
+  // itemCount, true).</spec>
   RETURN_FAILURE_ON_EXCEPTION(
       isolate, Object::SetProperty(isolate, receiver,
                                    isolate->factory()->length_string(),
@@ -494,60 +514,63 @@ V8_WARN_UNUSED_RESULT bool CanUseFastArrayShift(Isolate* isolate,
 V8_WARN_UNUSED_RESULT Object* GenericArrayShift(Isolate* isolate,
                                                 Handle<JSReceiver> receiver,
                                                 double length) {
-  // 4. Let first be ? Get(O, "0").
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.shift"
+  // step="4">Let first be ? Get(O, "0").</spec>
   Handle<Object> first;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, first,
                                      Object::GetElement(isolate, receiver, 0));
 
-  // 5. Let k be 1.
+  // <spec step="10">Let k be 0.</spec>
   double k = 1;
 
-  // 6. Repeat, while k < len.
+  // <spec step="15.4">Repeat, while k &gt; (len - ...</spec>
   while (k < length) {
-    // a. Let from be ! ToString(k).
+    // <spec step="15.2.1">Let from be ! ToString(k + actualDeleteCount).</spec>
     Handle<String> from =
         isolate->factory()->NumberToString(isolate->factory()->NewNumber(k));
 
-    // b. Let to be ! ToString(k-1).
+    // <spec step="15.2.2">Let to be ! ToString(k + itemCount).</spec>
     Handle<String> to = isolate->factory()->NumberToString(
         isolate->factory()->NewNumber(k - 1));
 
-    // c. Let fromPresent be ? HasProperty(O, from).
+    // <spec step="16.2.3">Let fromPresent be ? HasProperty(O, from).</spec>
     bool from_present;
     MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
         isolate, from_present, JSReceiver::HasProperty(receiver, from));
 
-    // d. If fromPresent is true, then.
+    // <spec step="16.2.4">If fromPresent is true, then</spec>
     if (from_present) {
-      // i. Let fromVal be ? Get(O, from).
+      // <spec step="16.2.4.1">Let fromValue be ? Get(O, from).</spec>
       Handle<Object> from_val;
       ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
           isolate, from_val,
           Object::GetPropertyOrElement(isolate, receiver, from));
 
-      // ii. Perform ? Set(O, to, fromVal, true).
+      // <spec step="16.2.4.2">Perform ? Set(O, to, fromValue, true).</spec>
       RETURN_FAILURE_ON_EXCEPTION(
           isolate, Object::SetPropertyOrElement(isolate, receiver, to, from_val,
                                                 LanguageMode::kStrict));
     } else {  // e. Else fromPresent is false,
-      // i. Perform ? DeletePropertyOrThrow(O, to).
+      // <spec step="16.2.5.1">Perform ? DeletePropertyOrThrow(O, to).</spec>
       MAYBE_RETURN(JSReceiver::DeletePropertyOrElement(receiver, to,
                                                        LanguageMode::kStrict),
                    ReadOnlyRoots(isolate).exception());
     }
 
-    // f. Increase k by 1.
+    // <spec step="18.3">Increase k by 1.</spec>
     ++k;
   }
 
-  // 7. Perform ? DeletePropertyOrThrow(O, ! ToString(len-1)).
+  // <spec step="15.4.1">Perform ? DeletePropertyOrThrow(O, ! ToString(k -
+  // 1)).</spec>
   Handle<String> new_length = isolate->factory()->NumberToString(
       isolate->factory()->NewNumber(length - 1));
   MAYBE_RETURN(JSReceiver::DeletePropertyOrElement(receiver, new_length,
                                                    LanguageMode::kStrict),
                ReadOnlyRoots(isolate).exception());
 
-  // 8. Perform ? Set(O, "length", len-1, true).
+  // <spec step="19">Perform ? Set(O, "length", len - actualDeleteCount +
+  // itemCount, true).</spec>
   RETURN_FAILURE_ON_EXCEPTION(isolate,
                               SetLengthProperty(isolate, receiver, length - 1));
 
@@ -556,22 +579,24 @@ V8_WARN_UNUSED_RESULT Object* GenericArrayShift(Isolate* isolate,
 }
 }  // namespace
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-array.prototype.splice">
 BUILTIN(ArrayShift) {
   HandleScope scope(isolate);
 
-  // 1. Let O be ? ToObject(this value).
+  // <spec step="1">Let O be ? ToObject(this value).</spec>
   Handle<JSReceiver> receiver;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, receiver, Object::ToObject(isolate, args.receiver()));
 
-  // 2. Let len be ? ToLength(? Get(O, "length")).
+  // <spec step="2">Let len be ? ToLength(? Get(O, "length")).</spec>
   double length;
   MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, length, GetLengthProperty(isolate, receiver));
 
-  // 3. If len is zero, then.
+  // <spec step="16.2.4">If fromPresent is true, then</spec>
   if (length == 0) {
-    // a. Perform ? Set(O, "length", 0, true).
+    // <spec step="19">Perform ? Set(O, "length", len - actualDeleteCount +
+    // itemCount, true).</spec>
     RETURN_FAILURE_ON_EXCEPTION(isolate,
                                 SetLengthProperty(isolate, receiver, length));
 

@@ -721,18 +721,19 @@ RUNTIME_FUNCTION(Runtime_ArraySpeciesConstructor) {
 }
 
 // ES7 22.1.3.11 Array.prototype.includes
+// <specdef href="https://tc39.github.io/ecma262/#sec-array.prototype.splice">
 RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
   HandleScope shs(isolate);
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, search_element, 1);
   CONVERT_ARG_HANDLE_CHECKED(Object, from_index, 2);
 
-  // Let O be ? ToObject(this value).
+  // <spec step="1">Let O be ? ToObject(this value).</spec>
   Handle<JSReceiver> object;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, object, Object::ToObject(isolate, handle(args[0], isolate)));
 
-  // Let len be ? ToLength(? Get(O, "length")).
+  // <spec step="2">Let len be ? ToLength(? Get(O, "length")).</spec>
   int64_t len;
   {
     if (object->map()->instance_type() == JS_ARRAY_TYPE) {
@@ -802,7 +803,8 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
 
   // Otherwise, perform slow lookups for special receiver types
   for (; index < len; ++index) {
-    // Let elementK be the result of ? Get(O, ! ToString(k)).
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.includes"
+    // step="8.1">Let elementK be the result of ? Get(O, ! ToString(k)).</spec>
     Handle<Object> element_k;
     {
       Handle<Object> index_obj = isolate->factory()->NewNumberFromInt64(index);
@@ -814,7 +816,9 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
                                          Object::GetProperty(&it));
     }
 
-    // If SameValueZero(searchElement, elementK) is true, return true.
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.includes"
+    // step="8.2">If SameValueZero(searchElement, elementK) is true, return
+    // true.</spec>
     if (search_element->SameValueZero(*element_k)) {
       return ReadOnlyRoots(isolate).true_value();
     }
@@ -822,19 +826,20 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
   return ReadOnlyRoots(isolate).false_value();
 }
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-array.prototype.splice">
 RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
   HandleScope shs(isolate);
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, search_element, 1);
   CONVERT_ARG_HANDLE_CHECKED(Object, from_index, 2);
 
-  // Let O be ? ToObject(this value).
+  // <spec step="1">Let O be ? ToObject(this value).</spec>
   Handle<JSReceiver> object;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, object,
       Object::ToObject(isolate, args.at(0), "Array.prototype.indexOf"));
 
-  // Let len be ? ToLength(? Get(O, "length")).
+  // <spec step="2">Let len be ? ToLength(? Get(O, "length")).</spec>
   int64_t len;
   {
     if (object->IsJSArray()) {
@@ -901,7 +906,8 @@ RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
 
   // Otherwise, perform slow lookups for special receiver types
   for (; index < len; ++index) {
-    // Let elementK be the result of ? Get(O, ! ToString(k)).
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.includes"
+    // step="8.1">Let elementK be the result of ? Get(O, ! ToString(k)).</spec>
     Handle<Object> element_k;
     {
       Handle<Object> index_obj = isolate->factory()->NewNumberFromInt64(index);

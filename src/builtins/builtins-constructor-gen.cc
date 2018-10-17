@@ -691,18 +691,22 @@ TF_BUILTIN(ObjectConstructor, ConstructorBuiltinsAssembler) {
 }
 
 // ES #sec-number-constructor
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-number-constructor-number-value">
 TF_BUILTIN(NumberConstructor, ConstructorBuiltinsAssembler) {
   Node* context = Parameter(Descriptor::kContext);
   Node* argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
   CodeStubArguments args(this, argc);
 
-  // 1. If no arguments were passed to this function invocation, let n be +0.
+  // <spec step="1">If no arguments were passed to this function invocation, let
+  // n be +0.</spec>
   VARIABLE(var_n, MachineRepresentation::kTagged, SmiConstant(0));
   Label if_nloaded(this, &var_n);
   GotoIf(WordEqual(argc, IntPtrConstant(0)), &if_nloaded);
 
-  // 2. Else,
+  // <spec step="2">Else, ...</spec>
+  //
   //    a. Let prim be ? ToNumeric(value).
   //    b. If Type(prim) is BigInt, let n be the Number value for prim.
   //    c. Otherwise, let n be prim.
@@ -712,7 +716,7 @@ TF_BUILTIN(NumberConstructor, ConstructorBuiltinsAssembler) {
 
   BIND(&if_nloaded);
   {
-    // 3. If NewTarget is undefined, return n.
+    // <spec step="3">If NewTarget is undefined, return n.</spec>
     Node* n_value = var_n.value();
     Node* new_target = Parameter(Descriptor::kJSNewTarget);
     Label return_n(this), constructnumber(this, Label::kDeferred);
@@ -723,10 +727,10 @@ TF_BUILTIN(NumberConstructor, ConstructorBuiltinsAssembler) {
 
     BIND(&constructnumber);
     {
-      // 4. Let O be ? OrdinaryCreateFromConstructor(NewTarget,
-      //    "%NumberPrototype%", « [[NumberData]] »).
-      // 5. Set O.[[NumberData]] to n.
-      // 6. Return O.
+      // <spec step="4">Let O be ? OrdinaryCreateFromConstructor(NewTarget,
+      // "%NumberPrototype%", « [[NumberData]] »).</spec>
+      //
+      // <spec step="5">Set O.[[NumberData]] to n.</spec>
 
       // We are not using Parameter(Descriptor::kJSTarget) and loading the value
       // from the current frame here in order to reduce register pressure on the
@@ -747,6 +751,8 @@ TF_BUILTIN(GenericConstructorLazyDeoptContinuation,
 }
 
 // https://tc39.github.io/ecma262/#sec-string-constructor
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-string-constructor-string-value">
 TF_BUILTIN(StringConstructor, ConstructorBuiltinsAssembler) {
   Node* context = Parameter(Descriptor::kContext);
   Node* argc =
@@ -755,18 +761,19 @@ TF_BUILTIN(StringConstructor, ConstructorBuiltinsAssembler) {
 
   TNode<Object> new_target = CAST(Parameter(Descriptor::kJSNewTarget));
 
-  // 1. If no arguments were passed to this function invocation, let s be "".
+  // <spec step="1">If no arguments were passed to this function invocation, let
+  // s be "".</spec>
   VARIABLE(var_s, MachineRepresentation::kTagged, EmptyStringConstant());
   Label if_sloaded(this, &var_s);
   GotoIf(WordEqual(argc, IntPtrConstant(0)), &if_sloaded);
 
-  // 2. Else,
-  //    a. If NewTarget is undefined [...]
+  // <spec step="3">If NewTarget is undefined, return s.</spec>
   Node* value = args.AtIndex(0);
   Label if_tostring(this, &var_s);
   GotoIfNot(IsUndefined(new_target), &if_tostring);
 
-  // 2a. [...] and Type(value) is Symbol, return SymbolDescriptiveString(value).
+  // <spec step="2.1">... and Type(value) is Symbol, return
+  // SymbolDescriptiveString(value).</spec>
   GotoIf(TaggedIsSmi(value), &if_tostring);
   GotoIfNot(IsSymbol(value), &if_tostring);
   {
@@ -775,14 +782,14 @@ TF_BUILTIN(StringConstructor, ConstructorBuiltinsAssembler) {
     args.PopAndReturn(result);
   }
 
-  // 2b. Let s be ? ToString(value).
+  // <spec step="2.2">Let s be ? ToString(value).</spec>
   BIND(&if_tostring);
   {
     var_s.Bind(CallBuiltin(Builtins::kToString, context, value));
     Goto(&if_sloaded);
   }
 
-  // 3. If NewTarget is undefined, return s.
+  // <spec step="3">If NewTarget is undefined, return s.</spec>
   BIND(&if_sloaded);
   {
     Node* s_value = var_s.value();

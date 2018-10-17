@@ -76,7 +76,10 @@ MaybeHandle<BigInt> ThisBigIntValue(Isolate* isolate, Handle<Object> value,
                                     const char* caller) {
   // 1. If Type(value) is BigInt, return value.
   if (value->IsBigInt()) return Handle<BigInt>::cast(value);
-  // 2. If Type(value) is Object and value has a [[BigIntData]] internal slot:
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-properties-of-the-date-prototype-object"
+  // step="1">If Type(value) is Object and value has a [[DateValue]] internal
+  // slot, then</spec>
   if (value->IsJSValue()) {
     // 2a. Assert: value.[[BigIntData]] is a BigInt value.
     // 2b. Return value.[[BigIntData]].
@@ -92,30 +95,35 @@ MaybeHandle<BigInt> ThisBigIntValue(Isolate* isolate, Handle<Object> value,
       BigInt);
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-number.prototype.tostring">
 Object* BigIntToStringImpl(Handle<Object> receiver, Handle<Object> radix,
                            Isolate* isolate, const char* builtin_name) {
-  // 1. Let x be ? thisBigIntValue(this value).
+  // <spec step="1">Let x be ? thisNumberValue(this value).</spec>
   Handle<BigInt> x;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, x, ThisBigIntValue(isolate, receiver, builtin_name));
-  // 2. If radix is not present, let radixNumber be 10.
-  // 3. Else if radix is undefined, let radixNumber be 10.
+  // <spec step="2">If radix is not present, let radixNumber be 10.</spec>
+  //
+  //
+  // <spec step="3">Else if radix is undefined, let radixNumber be 10.</spec>
   int radix_number;
   if (radix->IsUndefined(isolate)) {
     radix_number = 10;
   } else {
-    // 4. Else, let radixNumber be ? ToInteger(radix).
+    // <spec step="4">Else, let radixNumber be ? ToInteger(radix).</spec>
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, radix,
                                        Object::ToInteger(isolate, radix));
     radix_number = static_cast<int>(radix->Number());
   }
-  // 5. If radixNumber < 2 or radixNumber > 36, throw a RangeError exception.
+  // <spec step="5">If radixNumber &lt; 2 or radixNumber &gt; 36, throw a
+  // RangeError exception.</spec>
   if (radix_number < 2 || radix_number > 36) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewRangeError(MessageTemplate::kToRadixFormatRange));
   }
-  // Return the String representation of this Number value using the radix
-  // specified by radixNumber.
+  // <spec step="7">Return the String representation of this Number value using
+  // the radix specified by radixNumber. ...</spec>
   RETURN_RESULT_OR_FAILURE(isolate, BigInt::ToString(isolate, x, radix_number));
 }
 

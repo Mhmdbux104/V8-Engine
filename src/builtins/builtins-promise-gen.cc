@@ -736,26 +736,28 @@ void PromiseBuiltinsAssembler::SetPromiseHandledByIfTrue(
 }
 
 // ES #sec-promise-reject-functions
+// <specdef href="https://tc39.github.io/ecma262/#sec-promise-reject-functions">
 TF_BUILTIN(PromiseCapabilityDefaultReject, PromiseBuiltinsAssembler) {
   Node* const reason = Parameter(Descriptor::kReason);
   Node* const context = Parameter(Descriptor::kContext);
 
-  // 2. Let promise be F.[[Promise]].
+  // <spec step="3">Let promise be F.[[Promise]].</spec>
   Node* const promise = LoadContextElement(context, kPromiseSlot);
 
-  // 3. Let alreadyResolved be F.[[AlreadyResolved]].
+  // <spec step="4">Let alreadyResolved be F.[[AlreadyResolved]].</spec>
   Label if_already_resolved(this, Label::kDeferred);
   Node* const already_resolved =
       LoadContextElement(context, kAlreadyResolvedSlot);
 
-  // 4. If alreadyResolved.[[Value]] is true, return undefined.
+  // <spec step="5">If alreadyResolved.[[Value]] is true, return
+  // undefined.</spec>
   GotoIf(IsTrue(already_resolved), &if_already_resolved);
 
-  // 5. Set alreadyResolved.[[Value]] to true.
+  // <spec step="6">Set alreadyResolved.[[Value]] to true.</spec>
   StoreContextElementNoWriteBarrier(context, kAlreadyResolvedSlot,
                                     TrueConstant());
 
-  // 6. Return RejectPromise(promise, reason).
+  // <spec step="7">Return RejectPromise(promise, reason).</spec>
   Node* const debug_event = LoadContextElement(context, kDebugEventSlot);
   Return(CallBuiltin(Builtins::kRejectPromise, context, promise, reason,
                      debug_event));
@@ -768,22 +770,25 @@ TF_BUILTIN(PromiseCapabilityDefaultReject, PromiseBuiltinsAssembler) {
 }
 
 // ES #sec-promise-resolve-functions
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-promise-resolve-functions">
 TF_BUILTIN(PromiseCapabilityDefaultResolve, PromiseBuiltinsAssembler) {
   Node* const resolution = Parameter(Descriptor::kResolution);
   Node* const context = Parameter(Descriptor::kContext);
 
-  // 2. Let promise be F.[[Promise]].
+  // <spec step="3">Let promise be F.[[Promise]].</spec>
   Node* const promise = LoadContextElement(context, kPromiseSlot);
 
-  // 3. Let alreadyResolved be F.[[AlreadyResolved]].
+  // <spec step="4">Let alreadyResolved be F.[[AlreadyResolved]].</spec>
   Label if_already_resolved(this, Label::kDeferred);
   Node* const already_resolved =
       LoadContextElement(context, kAlreadyResolvedSlot);
 
-  // 4. If alreadyResolved.[[Value]] is true, return undefined.
+  // <spec step="5">If alreadyResolved.[[Value]] is true, return
+  // undefined.</spec>
   GotoIf(IsTrue(already_resolved), &if_already_resolved);
 
-  // 5. Set alreadyResolved.[[Value]] to true.
+  // <spec step="6">Set alreadyResolved.[[Value]] to true.</spec>
   StoreContextElementNoWriteBarrier(context, kAlreadyResolvedSlot,
                                     TrueConstant());
 
@@ -910,11 +915,14 @@ TF_BUILTIN(PromiseConstructor, PromiseBuiltinsAssembler) {
     Return(var_result.value());
   }
 
-  // 1. If NewTarget is undefined, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-arraybuffer-length"
+  // step="1">If NewTarget is undefined, throw a TypeError exception.</spec>
   BIND(&if_targetisundefined);
   ThrowTypeError(context, MessageTemplate::kNotAPromise, new_target);
 
-  // 2. If IsCallable(executor) is false, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-promise-executor"
+  // step="2">If IsCallable(executor) is false, throw a TypeError
+  // exception.</spec>
   BIND(&if_notcallable);
   ThrowTypeError(context, MessageTemplate::kResolverNotAFunction, executor);
 
@@ -955,18 +963,24 @@ TF_BUILTIN(PromiseInternalResolve, PromiseBuiltinsAssembler) {
 
 // ES#sec-promise.prototype.then
 // Promise.prototype.then ( onFulfilled, onRejected )
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-promise-resolve-functions">
 TF_BUILTIN(PromisePrototypeThen, PromiseBuiltinsAssembler) {
-  // 1. Let promise be the this value.
+  // <spec href="https://tc39.github.io/ecma262/#sec-promise.prototype.finally"
+  // step="1">Let promise be the this value.</spec>
   Node* const promise = Parameter(Descriptor::kReceiver);
   Node* const on_fulfilled = Parameter(Descriptor::kOnFulfilled);
   Node* const on_rejected = Parameter(Descriptor::kOnRejected);
   Node* const context = Parameter(Descriptor::kContext);
 
-  // 2. If IsPromise(promise) is false, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-promise.prototype.then"
+  // step="2">If IsPromise(promise) is false, throw a TypeError
+  // exception.</spec>
   ThrowIfNotInstanceType(context, promise, JS_PROMISE_TYPE,
                          "Promise.prototype.then");
 
-  // 3. Let C be ? SpeciesConstructor(promise, %Promise%).
+  // <spec href="https://tc39.github.io/ecma262/#sec-promise.prototype.finally"
+  // step="3">Let C be ? SpeciesConstructor(promise, %Promise%).</spec>
   Label fast_promise_capability(this), slow_constructor(this, Label::kDeferred),
       slow_promise_capability(this, Label::kDeferred);
   Node* const native_context = LoadNativeContext(context);
@@ -1006,8 +1020,9 @@ TF_BUILTIN(PromisePrototypeThen, PromiseBuiltinsAssembler) {
     Goto(&perform_promise_then);
   }
 
-  // 5. Return PerformPromiseThen(promise, onFulfilled, onRejected,
-  //    resultCapability).
+  // <spec href="https://tc39.github.io/ecma262/#sec-promise.prototype.then"
+  // step="5">Return PerformPromiseThen(promise, onFulfilled, onRejected,
+  // resultCapability).</spec>
   BIND(&perform_promise_then);
   {
     // We do some work of the PerformPromiseThen operation here, in that
@@ -1015,7 +1030,8 @@ TF_BUILTIN(PromisePrototypeThen, PromiseBuiltinsAssembler) {
     // This is because this is the one and only callsite of PerformPromiseThen
     // that has to do this.
 
-    // 3. If IsCallable(onFulfilled) is false, then
+    // <spec step="12">If IsCallable(thenAction) is false, then</spec>
+    //
     //    a. Set onFulfilled to undefined.
     VARIABLE(var_on_fulfilled, MachineRepresentation::kTagged, on_fulfilled);
     Label if_fulfilled_done(this), if_fulfilled_notcallable(this);
@@ -1027,7 +1043,8 @@ TF_BUILTIN(PromisePrototypeThen, PromiseBuiltinsAssembler) {
     Goto(&if_fulfilled_done);
     BIND(&if_fulfilled_done);
 
-    // 4. If IsCallable(onRejected) is false, then
+    // <spec step="12">If IsCallable(thenAction) is false, then</spec>
+    //
     //    a. Set onRejected to undefined.
     VARIABLE(var_on_rejected, MachineRepresentation::kTagged, on_rejected);
     Label if_rejected_done(this), if_rejected_notcallable(this);
@@ -1049,13 +1066,16 @@ TF_BUILTIN(PromisePrototypeThen, PromiseBuiltinsAssembler) {
 // ES#sec-promise.prototype.catch
 // Promise.prototype.catch ( onRejected )
 TF_BUILTIN(PromisePrototypeCatch, PromiseBuiltinsAssembler) {
-  // 1. Let promise be the this value.
+  // <spec href="https://tc39.github.io/ecma262/#sec-promise.prototype.finally"
+  // step="1">Let promise be the this value.</spec>
   Node* const receiver = Parameter(Descriptor::kReceiver);
   Node* const on_fulfilled = UndefinedConstant();
   Node* const on_rejected = Parameter(Descriptor::kOnRejected);
   Node* const context = Parameter(Descriptor::kContext);
 
-  // 2. Return ? Invoke(promise, "then", « undefined, onRejected »).
+  // <spec href="https://tc39.github.io/ecma262/#sec-promise.prototype.catch"
+  // step="2">Return ? Invoke(promise, "then", « undefined, onRejected
+  // »).</spec>
   Node* const native_context = LoadNativeContext(context);
   Return(InvokeThen(native_context, receiver, on_fulfilled, on_rejected));
 }
@@ -1151,6 +1171,7 @@ TF_BUILTIN(PromiseResolveThenableJob, PromiseBuiltinsAssembler) {
 }
 
 // ES #sec-promisereactionjob
+// <specdef href="https://tc39.github.io/ecma262/#sec-promisereactionjob">
 void PromiseBuiltinsAssembler::PromiseReactionJob(Node* context, Node* argument,
                                                   Node* handler,
                                                   Node* promise_or_capability,
@@ -1208,7 +1229,8 @@ void PromiseBuiltinsAssembler::PromiseReactionJob(Node* context, Node* argument,
     BIND(&if_promise_capability);
     {
       // In the general case we need to call the (user provided)
-      // promiseCapability.[[Resolve]] function.
+      //
+      // <spec step="9.1">... promiseCapability.[[Resolve]], ...</spec>
       Node* const resolve = LoadObjectField(promise_or_capability,
                                             PromiseCapability::kResolveOffset);
       Node* const result = CallJS(
@@ -1238,7 +1260,8 @@ void PromiseBuiltinsAssembler::PromiseReactionJob(Node* context, Node* argument,
     BIND(&if_promise_capability);
     {
       // In the general case we need to call the (user provided)
-      // promiseCapability.[[Reject]] function.
+      //
+      // <spec step="8.1">... promiseCapability.[[Reject]], ...</spec>
       Label if_exception(this, Label::kDeferred);
       VARIABLE(var_exception, MachineRepresentation::kTagged,
                TheHoleConstant());
@@ -1290,12 +1313,14 @@ TF_BUILTIN(PromiseRejectReactionJob, PromiseBuiltinsAssembler) {
 }
 
 TF_BUILTIN(PromiseResolveTrampoline, PromiseBuiltinsAssembler) {
-  //  1. Let C be the this value.
+  // <spec href="https://tc39.github.io/ecma262/#sec-promise.resolve"
+  // step="1">Let C be the this value.</spec>
   Node* receiver = Parameter(Descriptor::kReceiver);
   Node* value = Parameter(Descriptor::kValue);
   Node* context = Parameter(Descriptor::kContext);
 
-  // 2. If Type(C) is not Object, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-speciesconstructor"
+  // step="4">If Type(C) is not Object, throw a TypeError exception.</spec>
   ThrowIfNotJSReceiver(context, receiver, MessageTemplate::kCalledOnNonObject,
                        "PromiseResolve");
 
@@ -1406,13 +1431,16 @@ TF_BUILTIN(PromiseGetCapabilitiesExecutor, PromiseBuiltinsAssembler) {
   ThrowTypeError(context, MessageTemplate::kPromiseExecutorAlreadyInvoked);
 }
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-promisereactionjob">
 TF_BUILTIN(PromiseReject, PromiseBuiltinsAssembler) {
-  // 1. Let C be the this value.
+  // <spec href="https://tc39.github.io/ecma262/#sec-promise.resolve"
+  // step="1">Let C be the this value.</spec>
   Node* const receiver = Parameter(Descriptor::kReceiver);
   Node* const reason = Parameter(Descriptor::kReason);
   Node* const context = Parameter(Descriptor::kContext);
 
-  // 2. If Type(C) is not Object, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-speciesconstructor"
+  // step="4">If Type(C) is not Object, throw a TypeError exception.</spec>
   ThrowIfNotJSReceiver(context, receiver, MessageTemplate::kCalledOnNonObject,
                        "PromiseReject");
 
@@ -1435,12 +1463,13 @@ TF_BUILTIN(PromiseReject, PromiseBuiltinsAssembler) {
 
   BIND(&if_custompromise);
   {
-    // 3. Let promiseCapability be ? NewPromiseCapability(C).
+    // <spec step="2">Let promiseCapability be reaction.[[Capability]].</spec>
     Node* const debug_event = TrueConstant();
     Node* const capability = CallBuiltin(Builtins::kNewPromiseCapability,
                                          context, receiver, debug_event);
 
-    // 4. Perform ? Call(promiseCapability.[[Reject]], undefined, « r »).
+    // <spec step="8.1">... Call(promiseCapability.[[Reject]], undefined, «
+    // handlerResult.[[Value]] »).</spec>
     Node* const reject =
         LoadObjectField(capability, PromiseCapability::kRejectOffset);
     CallJS(CodeFactory::Call(isolate(), ConvertReceiverMode::kNullOrUndefined),
@@ -1507,7 +1536,7 @@ TF_BUILTIN(PromiseThenFinally, PromiseBuiltinsAssembler) {
   // 2.  Assert: IsCallable(onFinally) is true.
   CSA_ASSERT(this, IsCallable(on_finally));
 
-  // 3. Let result be ?  Call(onFinally).
+  // <spec step="9.1">Let status be Call( ...</spec>
   Node* const result = CallJS(
       CodeFactory::Call(isolate(), ConvertReceiverMode::kNullOrUndefined),
       context, on_finally, UndefinedConstant());
@@ -1518,11 +1547,14 @@ TF_BUILTIN(PromiseThenFinally, PromiseBuiltinsAssembler) {
   // 5. Assert: IsConstructor(C) is true.
   CSA_ASSERT(this, IsConstructor(constructor));
 
-  // 6. Let promise be ? PromiseResolve(C, result).
+  // <spec href="https://tc39.github.io/ecma262/#sec-catchfinallyfunctions"
+  // step="7">Let promise be ? PromiseResolve(C, result).</spec>
   Node* const promise =
     CallBuiltin(Builtins::kPromiseResolve, context, constructor, result);
 
-  // 7. Let valueThunk be equivalent to a function that returns value.
+  // <spec href="https://tc39.github.io/ecma262/#sec-thenfinallyfunctions"
+  // step="8">Let valueThunk be equivalent to a function that returns
+  // value.</spec>
   Node* const native_context = LoadNativeContext(context);
   Node* const value_thunk = CreateValueThunkFunction(value, native_context);
 
@@ -1552,54 +1584,60 @@ Node* PromiseBuiltinsAssembler::CreateThrowerFunction(Node* reason,
   return thrower;
 }
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-catchfinallyfunctions">
 TF_BUILTIN(PromiseCatchFinally, PromiseBuiltinsAssembler) {
   CSA_ASSERT_JS_ARGC_EQ(this, 1);
 
   Node* const reason = Parameter(Descriptor::kReason);
   Node* const context = Parameter(Descriptor::kContext);
 
-  // 1. Let onFinally be F.[[OnFinally]].
+  // <spec step="2">Let onFinally be F.[[OnFinally]].</spec>
   Node* const on_finally = LoadContextElement(context, kOnFinallySlot);
 
-  // 2. Assert: IsCallable(onFinally) is true.
+  // <spec step="3">Assert: IsCallable(onFinally) is true.</spec>
   CSA_ASSERT(this, IsCallable(on_finally));
 
-  // 3. Let result be ? Call(onFinally).
+  // <spec href="https://tc39.github.io/ecma262/#sec-promisereactionjob"
+  // step="9.1">Let status be Call( ...</spec>
   Node* result = CallJS(
       CodeFactory::Call(isolate(), ConvertReceiverMode::kNullOrUndefined),
       context, on_finally, UndefinedConstant());
 
-  // 4. Let C be F.[[Constructor]].
+  // <spec step="5">Let C be F.[[Constructor]].</spec>
   Node* const constructor = LoadContextElement(context, kConstructorSlot);
 
-  // 5. Assert: IsConstructor(C) is true.
+  // <spec step="6">Assert: IsConstructor(C) is true.</spec>
   CSA_ASSERT(this, IsConstructor(constructor));
 
-  // 6. Let promise be ? PromiseResolve(C, result).
+  // <spec step="7">Let promise be ? PromiseResolve(C, result).</spec>
   Node* const promise =
     CallBuiltin(Builtins::kPromiseResolve, context, constructor, result);
 
-  // 7. Let thrower be equivalent to a function that throws reason.
+  // <spec step="8">Let thrower be equivalent to a function that throws
+  // reason.</spec>
   Node* const native_context = LoadNativeContext(context);
   Node* const thrower = CreateThrowerFunction(reason, native_context);
 
-  // 8. Return ? Invoke(promise, "then", « thrower »).
+  // <spec step="9">Return ? Invoke(promise, "then", « thrower »).</spec>
   Return(InvokeThen(native_context, promise, thrower));
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-promise.prototype.finally">
 TF_BUILTIN(PromisePrototypeFinally, PromiseBuiltinsAssembler) {
   CSA_ASSERT_JS_ARGC_EQ(this, 1);
 
-  // 1.  Let promise be the this value.
+  // <spec step="1">Let promise be the this value.</spec>
   Node* const receiver = Parameter(Descriptor::kReceiver);
   Node* const on_finally = Parameter(Descriptor::kOnFinally);
   Node* const context = Parameter(Descriptor::kContext);
 
-  // 2. If Type(promise) is not Object, throw a TypeError exception.
+  // <spec step="2">If Type(promise) is not Object, throw a TypeError
+  // exception.</spec>
   ThrowIfNotJSReceiver(context, receiver, MessageTemplate::kCalledOnNonObject,
                        "Promise.prototype.finally");
 
-  // 3. Let C be ? SpeciesConstructor(promise, %Promise%).
+  // <spec step="3">Let C be ? SpeciesConstructor(promise, %Promise%).</spec>
   Node* const native_context = LoadNativeContext(context);
   Node* const promise_fun =
       LoadContextElement(native_context, Context::PROMISE_FUNCTION_INDEX);
@@ -1619,7 +1657,7 @@ TF_BUILTIN(PromisePrototypeFinally, PromiseBuiltinsAssembler) {
   BIND(&done_constructor);
   Node* const constructor = var_constructor.value();
 
-  // 4. Assert: IsConstructor(C) is true.
+  // <spec step="4">Assert: IsConstructor(C) is true.</spec>
   CSA_ASSERT(this, IsConstructor(constructor));
 
   VARIABLE(var_then_finally, MachineRepresentation::kTagged);
@@ -1630,15 +1668,20 @@ TF_BUILTIN(PromisePrototypeFinally, PromiseBuiltinsAssembler) {
   GotoIf(TaggedIsSmi(on_finally), &if_notcallable);
   GotoIfNot(IsCallable(on_finally), &if_notcallable);
 
-  // 6. Else,
+  // <spec href="https://tc39.github.io/ecma262/#sec-promisereactionjob"
+  // step="6">Else, ...</spec>
+  //
   //   a. Let thenFinally be a new built-in function object as defined
   //   in ThenFinally Function.
   //   b. Let catchFinally be a new built-in function object as
   //   defined in CatchFinally Function.
   //   c. Set thenFinally and catchFinally's [[Constructor]] internal
-  //   slots to C.
+  //
+  // <spec step="6.7">... to C.</spec>
+  //
   //   d. Set thenFinally and catchFinally's [[OnFinally]] internal
-  //   slots to onFinally.
+  //
+  // <spec step="6.8">... to onFinally.</spec>
   Node* then_finally = nullptr;
   Node* catch_finally = nullptr;
   std::tie(then_finally, catch_finally) =
@@ -1647,9 +1690,13 @@ TF_BUILTIN(PromisePrototypeFinally, PromiseBuiltinsAssembler) {
   var_catch_finally.Bind(catch_finally);
   Goto(&perform_finally);
 
-  // 5. If IsCallable(onFinally) is not true,
-  //    a. Let thenFinally be onFinally.
-  //    b. Let catchFinally be onFinally.
+  // <spec step="5">If IsCallable(onFinally) is false, then</spec>
+  //
+  //
+  // <spec step="5.1">Let thenFinally be onFinally.</spec>
+  //
+  //
+  // <spec step="5.2">Let catchFinally be onFinally.</spec>
   BIND(&if_notcallable);
   {
     var_then_finally.Bind(on_finally);
@@ -1657,13 +1704,15 @@ TF_BUILTIN(PromisePrototypeFinally, PromiseBuiltinsAssembler) {
     Goto(&perform_finally);
   }
 
-  // 7. Return ? Invoke(promise, "then", « thenFinally, catchFinally »).
+  // <spec step="7">Return ? Invoke(promise, "then", « thenFinally, catchFinally
+  // »).</spec>
   BIND(&perform_finally);
   Return(InvokeThen(native_context, receiver, var_then_finally.value(),
                     var_catch_finally.value()));
 }
 
 // ES #sec-fulfillpromise
+// <specdef href="https://tc39.github.io/ecma262/#sec-fulfillpromise">
 TF_BUILTIN(FulfillPromise, PromiseBuiltinsAssembler) {
   Node* const promise = Parameter(Descriptor::kPromise);
   Node* const value = Parameter(Descriptor::kValue);
@@ -1672,24 +1721,29 @@ TF_BUILTIN(FulfillPromise, PromiseBuiltinsAssembler) {
   CSA_ASSERT(this, TaggedIsNotSmi(promise));
   CSA_ASSERT(this, IsJSPromise(promise));
 
-  // 2. Let reactions be promise.[[PromiseFulfillReactions]].
+  // <spec step="2">Let reactions be promise.[[PromiseFulfillReactions]].</spec>
   Node* const reactions =
       LoadObjectField(promise, JSPromise::kReactionsOrResultOffset);
 
-  // 3. Set promise.[[PromiseResult]] to value.
-  // 4. Set promise.[[PromiseFulfillReactions]] to undefined.
-  // 5. Set promise.[[PromiseRejectReactions]] to undefined.
+  // <spec step="3">Set promise.[[PromiseResult]] to value.</spec>
+  //
+  //
+  // <spec step="4">Set promise.[[PromiseFulfillReactions]] to undefined.</spec>
+  //
+  //
+  // <spec step="5">Set promise.[[PromiseRejectReactions]] to undefined.</spec>
   StoreObjectField(promise, JSPromise::kReactionsOrResultOffset, value);
 
-  // 6. Set promise.[[PromiseState]] to "fulfilled".
+  // <spec step="6">Set promise.[[PromiseState]] to "fulfilled".</spec>
   PromiseSetStatus(promise, Promise::kFulfilled);
 
-  // 7. Return TriggerPromiseReactions(reactions, value).
+  // <spec step="7">Return TriggerPromiseReactions(reactions, value).</spec>
   Return(TriggerPromiseReactions(context, reactions, value,
                                  PromiseReaction::kFulfill));
 }
 
 // ES #sec-rejectpromise
+// <specdef href="https://tc39.github.io/ecma262/#sec-rejectpromise">
 TF_BUILTIN(RejectPromise, PromiseBuiltinsAssembler) {
   Node* const promise = Parameter(Descriptor::kPromise);
   Node* const reason = Parameter(Descriptor::kReason);
@@ -1708,25 +1762,30 @@ TF_BUILTIN(RejectPromise, PromiseBuiltinsAssembler) {
   GotoIf(IsPromiseHookEnabled(), &if_runtime);
   GotoIf(IsDebugActive(), &if_runtime);
 
-  // 7. If promise.[[PromiseIsHandled]] is false, perform
-  //    HostPromiseRejectionTracker(promise, "reject").
+  // <spec step="7">If promise.[[PromiseIsHandled]] is false, perform
+  // HostPromiseRejectionTracker(promise, "reject").</spec>
+  //
   // We don't try to handle rejecting {promise} without handler
   // here, but we let the C++ code take care of this completely.
   GotoIfNot(PromiseHasHandler(promise), &if_runtime);
 
-  // 2. Let reactions be promise.[[PromiseRejectReactions]].
+  // <spec step="2">Let reactions be promise.[[PromiseRejectReactions]].</spec>
   Node* reactions =
       LoadObjectField(promise, JSPromise::kReactionsOrResultOffset);
 
-  // 3. Set promise.[[PromiseResult]] to reason.
-  // 4. Set promise.[[PromiseFulfillReactions]] to undefined.
-  // 5. Set promise.[[PromiseRejectReactions]] to undefined.
+  // <spec step="3">Set promise.[[PromiseResult]] to reason.</spec>
+  //
+  //
+  // <spec step="4">Set promise.[[PromiseFulfillReactions]] to undefined.</spec>
+  //
+  //
+  // <spec step="5">Set promise.[[PromiseRejectReactions]] to undefined.</spec>
   StoreObjectField(promise, JSPromise::kReactionsOrResultOffset, reason);
 
-  // 6. Set promise.[[PromiseState]] to "rejected".
+  // <spec step="6">Set promise.[[PromiseState]] to "rejected".</spec>
   PromiseSetStatus(promise, Promise::kRejected);
 
-  // 7. Return TriggerPromiseReactions(reactions, reason).
+  // <spec step="8">Return TriggerPromiseReactions(reactions, reason).</spec>
   Return(TriggerPromiseReactions(context, reactions, reason,
                                  PromiseReaction::kReject));
 
@@ -1736,6 +1795,8 @@ TF_BUILTIN(RejectPromise, PromiseBuiltinsAssembler) {
 }
 
 // ES #sec-promise-resolve-functions
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-promise-resolve-functions">
 TF_BUILTIN(ResolvePromise, PromiseBuiltinsAssembler) {
   Node* const promise = Parameter(Descriptor::kPromise);
   Node* const resolution = Parameter(Descriptor::kResolution);
@@ -1756,12 +1817,13 @@ TF_BUILTIN(ResolvePromise, PromiseBuiltinsAssembler) {
   GotoIf(IsPromiseHookEnabled(), &if_runtime);
   GotoIf(IsDebugActive(), &if_runtime);
 
-  // 6. If SameValue(resolution, promise) is true, then
+  // <spec step="7">If SameValue(resolution, promise) is true, then</spec>
+  //
   // We can use pointer comparison here, since the {promise} is guaranteed
   // to be a JSPromise inside this function and thus is reference comparable.
   GotoIf(WordEqual(promise, resolution), &if_runtime);
 
-  // 7. If Type(resolution) is not Object, then
+  // <spec step="8">If Type(resolution) is not Object, then</spec>
   GotoIf(TaggedIsSmi(resolution), &if_fulfill);
   Node* const resolution_map = LoadMap(resolution);
   GotoIfNot(IsJSReceiverMap(resolution_map), &if_fulfill);
@@ -1806,14 +1868,14 @@ TF_BUILTIN(ResolvePromise, PromiseBuiltinsAssembler) {
 
   BIND(&if_slow);
   {
-    // 8. Let then be Get(resolution, "then").
+    // <spec step="9">Let then be Get(resolution, "then").</spec>
     Node* const then =
         GetProperty(context, resolution, isolate()->factory()->then_string());
 
-    // 9. If then is an abrupt completion, then
+    // <spec step="10">If then is an abrupt completion, then</spec>
     GotoIfException(then, &if_reject, &var_reason);
 
-    // 11. If IsCallable(thenAction) is false, then
+    // <spec step="12">If IsCallable(thenAction) is false, then</spec>
     GotoIf(TaggedIsSmi(then), &if_fulfill);
     Node* const then_map = LoadMap(then);
     GotoIfNot(IsCallableMap(then_map), &if_fulfill);
@@ -1823,8 +1885,8 @@ TF_BUILTIN(ResolvePromise, PromiseBuiltinsAssembler) {
 
   BIND(&do_enqueue);
   {
-    // 12. Perform EnqueueJob("PromiseJobs", PromiseResolveThenableJob,
-    //                        «promise, resolution, thenAction»).
+    // <spec step="13">Perform EnqueueJob("PromiseJobs",
+    // PromiseResolveThenableJob, « promise, resolution, thenAction »).</spec>
     Node* const task = AllocatePromiseResolveThenableJobTask(
         promise, var_then.value(), resolution, native_context);
     TailCallBuiltin(Builtins::kEnqueueMicrotask, native_context, task);
@@ -1832,7 +1894,7 @@ TF_BUILTIN(ResolvePromise, PromiseBuiltinsAssembler) {
 
   BIND(&if_fulfill);
   {
-    // 7.b Return FulfillPromise(promise, resolution).
+    // <spec step="12.1">Return FulfillPromise(promise, resolution).</spec>
     TailCallBuiltin(Builtins::kFulfillPromise, context, promise, resolution);
   }
 
@@ -1841,12 +1903,14 @@ TF_BUILTIN(ResolvePromise, PromiseBuiltinsAssembler) {
 
   BIND(&if_reject);
   {
-    // 9.a Return RejectPromise(promise, then.[[Value]]).
+    // <spec step="10.1">Return RejectPromise(promise, then.[[Value]]).</spec>
     TailCallBuiltin(Builtins::kRejectPromise, context, promise,
                     var_reason.value(), FalseConstant());
   }
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-promise-resolve-functions">
 Node* PromiseBuiltinsAssembler::PerformPromiseAll(
     Node* context, Node* constructor, Node* capability,
     const IteratorRecord& iterator, Label* if_exception,
@@ -1873,7 +1937,12 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
   BIND(&loop);
   {
     // Let next be IteratorStep(iteratorRecord.[[Iterator]]).
-    // If next is an abrupt completion, set iteratorRecord.[[Done]] to true.
+    //
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-destructuring-binding-patterns-runtime-semantics-iteratorbindinginitialization"
+    // step="3.4">If nextValue is an abrupt completion, set
+    // iteratorRecord.[[Done]] to true.</spec>
+    //
     // ReturnIfAbrupt(next).
     Node* const fast_iterator_result_map =
         LoadContextElement(native_context, Context::ITERATOR_RESULT_MAP_INDEX);
@@ -1882,14 +1951,20 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
         if_exception, var_exception);
 
     // Let nextValue be IteratorValue(next).
-    // If nextValue is an abrupt completion, set iteratorRecord.[[Done]] to
-    //     true.
+    //
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-destructuring-binding-patterns-runtime-semantics-iteratorbindinginitialization"
+    // step="3.1.2">If next is an abrupt completion, set iteratorRecord.[[Done]]
+    // to true.</spec>
+    //
     // ReturnIfAbrupt(nextValue).
     Node* const next_value = iter_assembler.IteratorValue(
         native_context, next, fast_iterator_result_map, if_exception,
         var_exception);
 
-    // Let nextPromise be ? Invoke(constructor, "resolve", « nextValue »).
+    // <spec href="https://tc39.github.io/ecma262/#sec-performpromiserace"
+    // step="3.8">Let nextPromise be ? Invoke(constructor, "resolve", «
+    // nextValue »).</spec>
     Node* const next_promise =
         InvokeResolve(native_context, constructor, next_value, &close_iterator,
                       var_exception);
@@ -1899,7 +1974,8 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
     GotoIf(SmiEqual(index, SmiConstant(PropertyArray::HashField::kMax)),
            &too_many_elements);
 
-    // Set remainingElementsCount.[[Value]] to
+    // <spec step="6">Set alreadyResolved.[[Value]] to true.</spec>
+    //
     //     remainingElementsCount.[[Value]] + 1.
     TNode<Smi> const remaining_elements_count = CAST(LoadContextElement(
         resolve_element_context, kPromiseAllResolveElementRemainingSlot));
@@ -1907,12 +1983,11 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
         resolve_element_context, kPromiseAllResolveElementRemainingSlot,
         SmiAdd(remaining_elements_count, SmiConstant(1)));
 
-    // Let resolveElement be CreateBuiltinFunction(steps,
-    //                                             « [[AlreadyCalled]],
-    //                                               [[Index]],
-    //                                               [[Values]],
-    //                                               [[Capability]],
-    //                                               [[RemainingElements]] »).
+    // <spec href="https://tc39.github.io/ecma262/#sec-performpromiseall"
+    // step="6.11">Let resolveElement be CreateBuiltinFunction(steps, «
+    // [[AlreadyCalled]], [[Index]], [[Values]], [[Capability]],
+    // [[RemainingElements]] »).</spec>
+    //
     // Set resolveElement.[[AlreadyCalled]] to a Record { [[Value]]: false }.
     // Set resolveElement.[[Index]] to index.
     // Set resolveElement.[[Values]] to values.
@@ -1921,8 +1996,9 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
     Node* const resolve_element_fun = CreatePromiseAllResolveElementFunction(
         resolve_element_context, index, native_context);
 
-    // Perform ? Invoke(nextPromise, "then", « resolveElement,
-    //                  resultCapability.[[Reject]] »).
+    // <spec href="https://tc39.github.io/ecma262/#sec-performpromiseall"
+    // step="6.18">Perform ? Invoke(nextPromise, "then", « resolveElement,
+    // resultCapability.[[Reject]] »).</spec>
     Node* const then =
         GetProperty(native_context, next_promise, factory()->then_string());
     GotoIfException(then, &close_iterator, var_exception);
@@ -1972,8 +2048,11 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
   BIND(&done_loop);
   {
     Label resolve_promise(this, Label::kDeferred), return_promise(this);
-    // Set iteratorRecord.[[Done]] to true.
-    // Set remainingElementsCount.[[Value]] to
+    // <spec step="6">Set alreadyResolved.[[Value]] to true.</spec>
+    //
+    //
+    // <spec step="6">Set alreadyResolved.[[Value]] to true.</spec>
+    //
     //    remainingElementsCount.[[Value]] - 1.
     TNode<Smi> remaining_elements_count = CAST(LoadContextElement(
         resolve_element_context, kPromiseAllResolveElementRemainingSlot));
@@ -2003,10 +2082,15 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
     StoreObjectField(values_array, JSArray::kElementsOffset, new_elements);
     Goto(&return_promise);
 
-    // If remainingElementsCount.[[Value]] is 0, then
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-promise.all-resolve-element-functions"
+    // step="11">If remainingElementsCount.[[Value]] is 0, then</spec>
+    //
     //     Let valuesArray be CreateArrayFromList(values).
-    //     Perform ? Call(resultCapability.[[Resolve]], undefined,
-    //                    « valuesArray »).
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-performpromiseall"
+    // step="6.4.3.2">Perform ? Call(resultCapability.[[Resolve]], undefined, «
+    // valuesArray »).</spec>
     BIND(&resolve_promise);
     {
       Node* const resolve =
@@ -2034,8 +2118,12 @@ Node* PromiseBuiltinsAssembler::PerformPromiseAll(
 TF_BUILTIN(PromiseAll, PromiseBuiltinsAssembler) {
   IteratorBuiltinsAssembler iter_assembler(state());
 
-  // Let C be the this value.
-  // If Type(C) is not Object, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-promise.resolve"
+  // step="1">Let C be the this value.</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-speciesconstructor"
+  // step="4">If Type(C) is not Object, throw a TypeError exception.</spec>
   Node* const receiver = Parameter(Descriptor::kReceiver);
   Node* const context = Parameter(Descriptor::kContext);
   ThrowIfNotJSReceiver(context, receiver, MessageTemplate::kCalledOnNonObject,
@@ -2057,8 +2145,12 @@ TF_BUILTIN(PromiseAll, PromiseBuiltinsAssembler) {
   IteratorRecord iterator = iter_assembler.GetIterator(
       context, iterable, &reject_promise, &var_exception);
 
-  // Let result be PerformPromiseAll(iteratorRecord, C, promiseCapability).
-  // If result is an abrupt completion, then
+  // <spec href="https://tc39.github.io/ecma262/#sec-promise.all" step="6">Let
+  // result be PerformPromiseAll(iteratorRecord, C, promiseCapability).</spec>
+  //
+  //
+  // <spec step="10">If then is an abrupt completion, then</spec>
+  //
   //   If iteratorRecord.[[Done]] is false, let result be
   //       IteratorClose(iterator, result).
   //    IfAbruptRejectPromise(result, promiseCapability).
@@ -2195,6 +2287,8 @@ TF_BUILTIN(PromiseAllResolveElementClosure, PromiseBuiltinsAssembler) {
 
 // ES#sec-promise.race
 // Promise.race ( iterable )
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-destructuring-binding-patterns-runtime-semantics-iteratorbindinginitialization">
 TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
   IteratorBuiltinsAssembler iter_assembler(state());
   VARIABLE(var_exception, MachineRepresentation::kTagged, TheHoleConstant());
@@ -2231,7 +2325,8 @@ TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
   IteratorRecord iterator = iter_assembler.GetIterator(
       context, iterable, &reject_promise, &var_exception);
 
-  // Let result be PerformPromiseRace(iteratorRecord, C, promiseCapability).
+  // <spec href="https://tc39.github.io/ecma262/#sec-promise.race" step="6">Let
+  // result be PerformPromiseRace(iteratorRecord, C, promiseCapability).</spec>
   {
     Label loop(this), break_loop(this);
     Goto(&loop);
@@ -2241,28 +2336,36 @@ TF_BUILTIN(PromiseRace, PromiseBuiltinsAssembler) {
       Node* const fast_iterator_result_map = LoadContextElement(
           native_context, Context::ITERATOR_RESULT_MAP_INDEX);
 
-      // Let next be IteratorStep(iteratorRecord.[[Iterator]]).
-      // If next is an abrupt completion, set iteratorRecord.[[Done]] to true.
-      // ReturnIfAbrupt(next).
+      // <spec step="3.1.1">Let next be IteratorStep(iteratorRecord).</spec>
+      //
+      // <spec step="3.4">If nextValue is an abrupt completion, set
+      // iteratorRecord.[[Done]] to true.</spec>
+      //
+      // <spec step="3.1.3">ReturnIfAbrupt(next).</spec>
       Node* const next = iter_assembler.IteratorStep(
           context, iterator, &break_loop, fast_iterator_result_map,
           &reject_promise, &var_exception);
 
-      // Let nextValue be IteratorValue(next).
-      // If nextValue is an abrupt completion, set iteratorRecord.[[Done]] to
-      //     true.
-      // ReturnIfAbrupt(nextValue).
+      // <spec step="3.3">Let nextValue be IteratorValue(next).</spec>
+      //
+      // <spec step="3.1.2">If next is an abrupt completion, set
+      // iteratorRecord.[[Done]] to true.</spec>
+      //
+      // <spec step="3.5">ReturnIfAbrupt(nextValue).</spec>
       Node* const next_value =
           iter_assembler.IteratorValue(context, next, fast_iterator_result_map,
                                        &reject_promise, &var_exception);
 
-      // Let nextPromise be ? Invoke(constructor, "resolve", « nextValue »).
+      // <spec href="https://tc39.github.io/ecma262/#sec-performpromiserace"
+      // step="3.8">Let nextPromise be ? Invoke(constructor, "resolve", «
+      // nextValue »).</spec>
       Node* const next_promise =
           InvokeResolve(native_context, receiver, next_value, &close_iterator,
                         &var_exception);
 
-      // Perform ? Invoke(nextPromise, "then", « resolveElement,
-      //                  resultCapability.[[Reject]] »).
+      // <spec href="https://tc39.github.io/ecma262/#sec-performpromiseall"
+      // step="6.18">Perform ? Invoke(nextPromise, "then", « resolveElement,
+      // resultCapability.[[Reject]] »).</spec>
       Node* const then =
           GetProperty(context, next_promise, factory()->then_string());
       GotoIfException(then, &close_iterator, &var_exception);

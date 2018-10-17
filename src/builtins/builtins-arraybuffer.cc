@@ -121,21 +121,35 @@ BUILTIN(ArrayBufferIsView) {
   return isolate->heap()->ToBoolean(arg->IsJSArrayBufferView());
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-arraybuffer.prototype.slice">
 static Object* SliceHelper(BuiltinArguments args, Isolate* isolate,
                            const char* kMethodName, bool is_shared) {
   HandleScope scope(isolate);
   Handle<Object> start = args.at(1);
   Handle<Object> end = args.atOrUndefined(isolate, 2);
 
-  // * If Type(O) is not Object, throw a TypeError exception.
-  // * If O does not have an [[ArrayBufferData]] internal slot, throw a
-  //   TypeError exception.
+  // <spec step="2">If Type(O) is not Object, throw a TypeError
+  // exception.</spec>
+  //
+  //
+  // <spec step="3">If O does not have an [[ArrayBufferData]] internal slot,
+  // throw a TypeError exception.</spec>
   CHECK_RECEIVER(JSArrayBuffer, array_buffer, kMethodName);
-  // * [AB] If IsSharedArrayBuffer(O) is true, throw a TypeError exception.
-  // * [SAB] If IsSharedArrayBuffer(O) is false, throw a TypeError exception.
+  // <spec step="4">If IsSharedArrayBuffer(O) is true, throw a TypeError
+  // exception.</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-get-sharedarraybuffer.prototype.bytelength"
+  // step="4">If IsSharedArrayBuffer(O) is false, throw a TypeError
+  // exception.</spec>
   CHECK_SHARED(is_shared, array_buffer, kMethodName);
 
-  // * [AB] If IsDetachedBuffer(buffer) is true, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.copywithin"
+  // step="11.3">If IsDetachedBuffer(buffer) is true, throw a TypeError
+  // exception.</spec>
   if (!is_shared && array_buffer->was_neutered()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kDetachedOperation,
@@ -143,24 +157,26 @@ static Object* SliceHelper(BuiltinArguments args, Isolate* isolate,
                                   kMethodName)));
   }
 
-  // * [AB] Let len be O.[[ArrayBufferByteLength]].
-  // * [SAB] Let len be O.[[ArrayBufferByteLength]].
+  // <spec step="12">Let ctor be ? SpeciesConstructor(O, ...</spec>
+  //
+  //
+  // <spec step="12">Let ctor be ? SpeciesConstructor(O, ...</spec>
   double const len = array_buffer->byte_length();
 
-  // * Let relativeStart be ? ToInteger(start).
+  // <spec step="7">Let relativeStart be ? ToInteger(start).</spec>
   Handle<Object> relative_start;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, relative_start,
                                      Object::ToInteger(isolate, start));
 
-  // * If relativeStart < 0, let first be max((len + relativeStart), 0); else
-  //   let first be min(relativeStart, len).
+  // <spec step="8">If relativeStart &lt; 0, let first be max((len +
+  // relativeStart), 0); else let first be min(relativeStart, len).</spec>
   double const first = (relative_start->Number() < 0)
                            ? Max(len + relative_start->Number(), 0.0)
                            : Min(relative_start->Number(), len);
   Handle<Object> first_obj = isolate->factory()->NewNumber(first);
 
-  // * If end is undefined, let relativeEnd be len; else let relativeEnd be ?
-  //   ToInteger(end).
+  // <spec step="9">If end is undefined, let relativeEnd be len; else let
+  // relativeEnd be ? ToInteger(end).</spec>
   double relative_end;
   if (end->IsUndefined(isolate)) {
     relative_end = len;
@@ -171,17 +187,19 @@ static Object* SliceHelper(BuiltinArguments args, Isolate* isolate,
     relative_end = relative_end_obj->Number();
   }
 
-  // * If relativeEnd < 0, let final be max((len + relativeEnd), 0); else let
-  //   final be min(relativeEnd, len).
+  // <spec step="10">If relativeEnd &lt; 0, let final be max((len +
+  // relativeEnd), 0); else let final be min(relativeEnd, len).</spec>
   double const final_ = (relative_end < 0) ? Max(len + relative_end, 0.0)
                                            : Min(relative_end, len);
 
-  // * Let newLen be max(final-first, 0).
+  // <spec step="11">Let newLen be max(final - first, 0).</spec>
   double const new_len = Max(final_ - first, 0.0);
   Handle<Object> new_len_obj = isolate->factory()->NewNumber(new_len);
 
-  // * [AB] Let ctor be ? SpeciesConstructor(O, %ArrayBuffer%).
-  // * [SAB] Let ctor be ? SpeciesConstructor(O, %SharedArrayBuffer%).
+  // <spec step="12">Let ctor be ? SpeciesConstructor(O, %ArrayBuffer%).</spec>
+  //
+  //
+  // <spec step="12">Let ctor be ? SpeciesConstructor(O, %ArrayBuffer%).</spec>
   Handle<JSFunction> constructor_fun = is_shared
                                            ? isolate->shared_array_buffer_fun()
                                            : isolate->array_buffer_fun();
@@ -191,7 +209,7 @@ static Object* SliceHelper(BuiltinArguments args, Isolate* isolate,
       Object::SpeciesConstructor(
           isolate, Handle<JSReceiver>::cast(args.receiver()), constructor_fun));
 
-  // * Let new be ? Construct(ctor, newLen).
+  // <spec step="13">Let new be ? Construct(ctor, « newLen »).</spec>
   Handle<JSReceiver> new_;
   {
     const int argc = 1;
@@ -206,8 +224,8 @@ static Object* SliceHelper(BuiltinArguments args, Isolate* isolate,
     new_ = Handle<JSReceiver>::cast(new_obj);
   }
 
-  // * If new does not have an [[ArrayBufferData]] internal slot, throw a
-  //   TypeError exception.
+  // <spec step="14">If new does not have an [[ArrayBufferData]] internal slot,
+  // throw a TypeError exception.</spec>
   if (!new_->IsJSArrayBuffer()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate,
@@ -216,12 +234,19 @@ static Object* SliceHelper(BuiltinArguments args, Isolate* isolate,
                      new_));
   }
 
-  // * [AB] If IsSharedArrayBuffer(new) is true, throw a TypeError exception.
-  // * [SAB] If IsSharedArrayBuffer(new) is false, throw a TypeError exception.
+  // <spec step="15">If IsSharedArrayBuffer(new) is true, throw a TypeError
+  // exception.</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-sharedarraybuffer.prototype.slice"
+  // step="14">If IsSharedArrayBuffer(new) is false, throw a TypeError
+  // exception.</spec>
   Handle<JSArrayBuffer> new_array_buffer = Handle<JSArrayBuffer>::cast(new_);
   CHECK_SHARED(is_shared, new_array_buffer, kMethodName);
 
-  // * [AB] If IsDetachedBuffer(new) is true, throw a TypeError exception.
+  // <spec step="16">If IsDetachedBuffer(new) is true, throw a TypeError
+  // exception.</spec>
   if (!is_shared && new_array_buffer->was_neutered()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kDetachedOperation,
@@ -229,21 +254,25 @@ static Object* SliceHelper(BuiltinArguments args, Isolate* isolate,
                                   kMethodName)));
   }
 
-  // * [AB] If SameValue(new, O) is true, throw a TypeError exception.
+  // <spec step="17">If SameValue(new, O) is true, throw a TypeError
+  // exception.</spec>
   if (!is_shared && new_->SameValue(*args.receiver())) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kArrayBufferSpeciesThis));
   }
 
-  // * [SAB] If new.[[ArrayBufferData]] and O.[[ArrayBufferData]] are the same
-  //         Shared Data Block values, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-sharedarraybuffer.prototype.slice"
+  // step="15">If new.[[ArrayBufferData]] and O.[[ArrayBufferData]] are the same
+  // Shared Data Block values, throw a TypeError exception.</spec>
   if (is_shared &&
       new_array_buffer->backing_store() == array_buffer->backing_store()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kSharedArrayBufferSpeciesThis));
   }
 
-  // * If new.[[ArrayBufferByteLength]] < newLen, throw a TypeError exception.
+  // <spec step="18">If new.[[ArrayBufferByteLength]] &lt; newLen, throw a
+  // TypeError exception.</spec>
   if (new_array_buffer->byte_length() < new_len) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate,
@@ -251,8 +280,12 @@ static Object* SliceHelper(BuiltinArguments args, Isolate* isolate,
                                : MessageTemplate::kArrayBufferTooShort));
   }
 
-  // * [AB] NOTE: Side-effects of the above steps may have detached O.
-  // * [AB] If IsDetachedBuffer(O) is true, throw a TypeError exception.
+  // <spec step="19">NOTE: Side-effects of the above steps may have detached
+  // O.</spec>
+  //
+  //
+  // <spec step="20">If IsDetachedBuffer(O) is true, throw a TypeError
+  // exception.</spec>
   if (!is_shared && array_buffer->was_neutered()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kDetachedOperation,
@@ -260,9 +293,13 @@ static Object* SliceHelper(BuiltinArguments args, Isolate* isolate,
                                   kMethodName)));
   }
 
-  // * Let fromBuf be O.[[ArrayBufferData]].
-  // * Let toBuf be new.[[ArrayBufferData]].
-  // * Perform CopyDataBlockBytes(toBuf, 0, fromBuf, first, newLen).
+  // <spec step="12">Let ctor be ? SpeciesConstructor(O, ...</spec>
+  //
+  //
+  // <spec step="22">Let toBuf be new.[[ArrayBufferData]].</spec>
+  //
+  // <spec step="23">Perform CopyDataBlockBytes(toBuf, 0, fromBuf, first,
+  // newLen).</spec>
   size_t first_size = 0, new_len_size = 0;
   CHECK(TryNumberToSize(*first_obj, &first_size));
   CHECK(TryNumberToSize(*new_len_obj, &new_len_size));

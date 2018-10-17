@@ -152,11 +152,15 @@ void IntlBuiltinsAssembler::ListFormatCommon(TNode<Context> context,
 
   // Label has_list(this);
   // 1. Let lf be this value.
-  // 2. If Type(lf) is not Object, throw a TypeError exception.
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-weakmap.prototype.has"
+  // step="2">If Type(M) is not Object, throw a TypeError exception.</spec>
   TNode<Object> receiver = args.GetReceiver();
 
-  // 3. If lf does not have an [[InitializedListFormat]] internal slot, throw a
-  // TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-arraybuffer.prototype.slice"
+  // step="14">If new does not have an [[ArrayBufferData]] internal slot, throw
+  // a TypeError exception.</spec>
   ThrowIfNotInstanceType(context, receiver, JS_INTL_LIST_FORMAT_TYPE,
                          method_name);
   TNode<JSListFormat> list_format = CAST(receiver);

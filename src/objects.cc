@@ -279,7 +279,8 @@ MaybeHandle<Name> Object::ConvertToName(Isolate* isolate,
 // static
 MaybeHandle<Object> Object::ConvertToPropertyKey(Isolate* isolate,
                                                  Handle<Object> value) {
-  // 1. Let key be ToPrimitive(argument, hint String).
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertykey" step="1">Let
+  // key be ? ToPrimitive(argument, hint String).</spec>
   MaybeHandle<Object> maybe_key =
       Object::ToPrimitive(value, ToPrimitiveHint::kString);
   // 2. ReturnIfAbrupt(key).
@@ -906,6 +907,7 @@ MaybeHandle<FixedArray> CreateListFromArrayLikeFastPath(
 }  // namespace
 
 // static
+// <specdef href="https://tc39.github.io/ecma262/#sec-createlistfromarraylike">
 MaybeHandle<FixedArray> Object::CreateListFromArrayLike(
     Isolate* isolate, Handle<Object> object, ElementTypes element_types) {
   // Fast-path for JSArray and JSTypedArray.
@@ -914,7 +916,9 @@ MaybeHandle<FixedArray> Object::CreateListFromArrayLike(
   if (!fast_result.is_null()) return fast_result;
   // 1. ReturnIfAbrupt(object).
   // 2. (default elementTypes -- not applicable.)
-  // 3. If Type(obj) is not Object, throw a TypeError exception.
+  //
+  // <spec step="2">If Type(obj) is not Object, throw a TypeError
+  // exception.</spec>
   if (!object->IsJSReceiver()) {
     THROW_NEW_ERROR(isolate,
                     NewTypeError(MessageTemplate::kCalledOnNonObject,
@@ -923,7 +927,7 @@ MaybeHandle<FixedArray> Object::CreateListFromArrayLike(
                     FixedArray);
   }
 
-  // 4. Let len be ? ToLength(? Get(obj, "length")).
+  // <spec step="3">Let len be ? ToLength(? Get(obj, "length")).</spec>
   Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(object);
   Handle<Object> raw_length_number;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, raw_length_number,
@@ -936,13 +940,17 @@ MaybeHandle<FixedArray> Object::CreateListFromArrayLike(
                     NewRangeError(MessageTemplate::kInvalidArrayLength),
                     FixedArray);
   }
-  // 5. Let list be an empty List.
+  // <spec step="4">Let list be a new empty List.</spec>
   Handle<FixedArray> list = isolate->factory()->NewFixedArray(len);
-  // 6. Let index be 0.
-  // 7. Repeat while index < len:
+  // <spec step="5">Let index be 0.</spec>
+  //
+  //
+  // <spec step="6">Repeat, while index &lt; len</spec>
   for (uint32_t index = 0; index < len; ++index) {
-    // 7a. Let indexName be ToString(index).
-    // 7b. Let next be ? Get(obj, indexName).
+    // <spec step="6.1">Let indexName be ! ToString(index).</spec>
+    //
+    //
+    // <spec step="6.2">Let next be ? Get(obj, indexName).</spec>
     Handle<Object> next;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, next,
                                JSReceiver::GetElement(isolate, receiver, index),
@@ -952,14 +960,15 @@ MaybeHandle<FixedArray> Object::CreateListFromArrayLike(
         // Nothing to do.
         break;
       case ElementTypes::kStringAndSymbol: {
-        // 7c. If Type(next) is not an element of elementTypes, throw a
-        //     TypeError exception.
+        // <spec step="6.3">If Type(next) is not an element of elementTypes,
+        // throw a TypeError exception.</spec>
         if (!next->IsName()) {
           THROW_NEW_ERROR(isolate,
                           NewTypeError(MessageTemplate::kNotPropertyName, next),
                           FixedArray);
         }
-        // 7d. Append next as the last element of list.
+        // <spec step="6.4">Append next as the last element of list.</spec>
+        //
         // Internalize on the fly so we can use pointer identity later.
         next = isolate->factory()->InternalizeName(Handle<Name>::cast(next));
         break;
@@ -968,7 +977,7 @@ MaybeHandle<FixedArray> Object::CreateListFromArrayLike(
     list->set(index, *next);
     // 7e. Set index to index + 1. (See loop header.)
   }
-  // 8. Return list.
+  // <spec step="7">Return list.</spec>
   return list;
 }
 
@@ -1084,8 +1093,9 @@ MaybeHandle<Object> Object::GetProperty(LookupIterator* it,
   return it->isolate()->factory()->undefined_value();
 }
 
-
 // static
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver">
 MaybeHandle<Object> JSProxy::GetProperty(Isolate* isolate,
                                          Handle<JSProxy> proxy,
                                          Handle<Name> name,
@@ -1096,11 +1106,13 @@ MaybeHandle<Object> JSProxy::GetProperty(Isolate* isolate,
   DCHECK(!name->IsPrivate());
   STACK_CHECK(isolate, MaybeHandle<Object>());
   Handle<Name> trap_name = isolate->factory()->get_string();
-  // 1. Assert: IsPropertyKey(P) is true.
+  // <spec step="1">Assert: IsPropertyKey(P) is true.</spec>
+  //
   // 2. Let handler be the value of the [[ProxyHandler]] internal slot of O.
   Handle<Object> handler(proxy->handler(), isolate);
-  // 3. If handler is null, throw a TypeError exception.
-  // 4. Assert: Type(handler) is Object.
+  // <spec step="3">If handler is null, throw a TypeError exception.</spec>
+  //
+  // <spec step="4">Assert: Type(handler) is Object.</spec>
   if (proxy->IsRevoked()) {
     THROW_NEW_ERROR(isolate,
                     NewTypeError(MessageTemplate::kProxyRevoked, trap_name),
@@ -1108,21 +1120,22 @@ MaybeHandle<Object> JSProxy::GetProperty(Isolate* isolate,
   }
   // 5. Let target be the value of the [[ProxyTarget]] internal slot of O.
   Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
-  // 6. Let trap be ? GetMethod(handler, "get").
+  // <spec step="6">Let trap be ? GetMethod(handler, "get").</spec>
   Handle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, trap,
       Object::GetMethod(Handle<JSReceiver>::cast(handler), trap_name), Object);
-  // 7. If trap is undefined, then
+  // <spec step="7">If trap is undefined, then</spec>
   if (trap->IsUndefined(isolate)) {
-    // 7.a Return target.[[Get]](P, Receiver).
+    // <spec step="7.1">Return ? target.[[Get]](P, Receiver).</spec>
     LookupIterator it =
         LookupIterator::PropertyOrElement(isolate, receiver, name, target);
     MaybeHandle<Object> result = Object::GetProperty(&it);
     *was_found = it.IsFound();
     return result;
   }
-  // 8. Let trapResult be ? Call(trap, handler, «target, P, Receiver»).
+  // <spec step="8">Let trapResult be ? Call(trap, handler, « target, P,
+  // Receiver »).</spec>
   Handle<Object> trap_result;
   Handle<Object> args[] = {target, name, receiver};
   ASSIGN_RETURN_ON_EXCEPTION(
@@ -1145,17 +1158,21 @@ MaybeHandle<Object> JSProxy::CheckGetSetTrapResult(Isolate* isolate,
                                                    Handle<JSReceiver> target,
                                                    Handle<Object> trap_result,
                                                    AccessKind access_kind) {
-  // 9. Let targetDesc be ? target.[[GetOwnProperty]](P).
+  // <spec step="9">Let targetDesc be ? target.[[GetOwnProperty]](P).</spec>
   PropertyDescriptor target_desc;
   Maybe<bool> target_found =
       JSReceiver::GetOwnPropertyDescriptor(isolate, target, name, &target_desc);
   MAYBE_RETURN_NULL(target_found);
-  // 10. If targetDesc is not undefined, then
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p"
+  // step="9.2">If targetDesc is not undefined, then</spec>
   if (target_found.FromJust()) {
-    // 10.a. If IsDataDescriptor(targetDesc) and targetDesc.[[Configurable]] is
-    //       false and targetDesc.[[Writable]] is false, then
-    // 10.a.i. If SameValue(trapResult, targetDesc.[[Value]]) is false,
-    //        throw a TypeError exception.
+    // <spec step="10.1">If IsDataDescriptor(targetDesc) is true and
+    // targetDesc.[[Writable]] is false, then</spec>
+    //
+    //
+    // <spec step="10.1.1">If SameValue(trapResult, targetDesc.[[Value]]) is
+    // false, throw a TypeError exception.</spec>
     bool inconsistent = PropertyDescriptor::IsDataDescriptor(&target_desc) &&
                         !target_desc.configurable() &&
                         !target_desc.writable() &&
@@ -1173,9 +1190,12 @@ MaybeHandle<Object> JSProxy::CheckGetSetTrapResult(Isolate* isolate,
         return MaybeHandle<Object>();
       }
     }
-    // 10.b. If IsAccessorDescriptor(targetDesc) and targetDesc.[[Configurable]]
-    //       is false and targetDesc.[[Get]] is undefined, then
-    // 10.b.i. If trapResult is not undefined, throw a TypeError exception.
+    // <spec step="10.2">If IsAccessorDescriptor(targetDesc) is true and
+    // targetDesc.[[Get]] is undefined, then</spec>
+    //
+    //
+    // <spec step="10.2.1">If trapResult is not undefined, throw a TypeError
+    // exception.</spec>
     if (access_kind == kGet) {
       inconsistent = PropertyDescriptor::IsAccessorDescriptor(&target_desc) &&
                      !target_desc.configurable() &&
@@ -1504,6 +1524,8 @@ int JSObject::GetHeaderSize(InstanceType type,
 
 // ES6 9.5.1
 // static
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-getprototypeof">
 MaybeHandle<Object> JSProxy::GetPrototype(Handle<JSProxy> proxy) {
   Isolate* isolate = proxy->GetIsolate();
   Handle<String> trap_name = isolate->factory()->getPrototypeOf_string();
@@ -1511,8 +1533,11 @@ MaybeHandle<Object> JSProxy::GetPrototype(Handle<JSProxy> proxy) {
   STACK_CHECK(isolate, MaybeHandle<Object>());
 
   // 1. Let handler be the value of the [[ProxyHandler]] internal slot.
-  // 2. If handler is null, throw a TypeError exception.
-  // 3. Assert: Type(handler) is Object.
+  //
+  // <spec step="2">If handler is null, throw a TypeError exception.</spec>
+  //
+  // <spec step="3">Assert: Type(handler) is Object.</spec>
+  //
   // 4. Let target be the value of the [[ProxyTarget]] internal slot.
   if (proxy->IsRevoked()) {
     THROW_NEW_ERROR(isolate,
@@ -1522,43 +1547,46 @@ MaybeHandle<Object> JSProxy::GetPrototype(Handle<JSProxy> proxy) {
   Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
   Handle<JSReceiver> handler(JSReceiver::cast(proxy->handler()), isolate);
 
-  // 5. Let trap be ? GetMethod(handler, "getPrototypeOf").
+  // <spec step="5">Let trap be ? GetMethod(handler, "getPrototypeOf").</spec>
   Handle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, trap, GetMethod(handler, trap_name),
                              Object);
-  // 6. If trap is undefined, then return target.[[GetPrototypeOf]]().
+  // <spec step="6">If trap is undefined, then</spec>
   if (trap->IsUndefined(isolate)) {
     return JSReceiver::GetPrototype(isolate, target);
   }
-  // 7. Let handlerProto be ? Call(trap, handler, «target»).
+  // <spec step="7">Let handlerProto be ? Call(trap, handler, « target
+  // »).</spec>
   Handle<Object> argv[] = {target};
   Handle<Object> handler_proto;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, handler_proto,
       Execution::Call(isolate, trap, handler, arraysize(argv), argv), Object);
-  // 8. If Type(handlerProto) is neither Object nor Null, throw a TypeError.
+  // <spec step="8">If Type(handlerProto) is neither Object nor Null, throw a
+  // TypeError exception.</spec>
   if (!(handler_proto->IsJSReceiver() || handler_proto->IsNull(isolate))) {
     THROW_NEW_ERROR(isolate,
                     NewTypeError(MessageTemplate::kProxyGetPrototypeOfInvalid),
                     Object);
   }
-  // 9. Let extensibleTarget be ? IsExtensible(target).
+  // <spec step="9">Let extensibleTarget be ? IsExtensible(target).</spec>
   Maybe<bool> is_extensible = JSReceiver::IsExtensible(target);
   MAYBE_RETURN_NULL(is_extensible);
-  // 10. If extensibleTarget is true, return handlerProto.
+  // <spec step="10">If extensibleTarget is true, return handlerProto.</spec>
   if (is_extensible.FromJust()) return handler_proto;
-  // 11. Let targetProto be ? target.[[GetPrototypeOf]]().
+  // <spec step="11">Let targetProto be ? target.[[GetPrototypeOf]]().</spec>
   Handle<Object> target_proto;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, target_proto,
                              JSReceiver::GetPrototype(isolate, target), Object);
-  // 12. If SameValue(handlerProto, targetProto) is false, throw a TypeError.
+  // <spec step="12">If SameValue(handlerProto, targetProto) is false, throw a
+  // TypeError exception.</spec>
   if (!handler_proto->SameValue(*target_proto)) {
     THROW_NEW_ERROR(
         isolate,
         NewTypeError(MessageTemplate::kProxyGetPrototypeOfNonExtensible),
         Object);
   }
-  // 13. Return handlerProto.
+  // <spec step="13">Return handlerProto.</spec>
   return handler_proto;
 }
 
@@ -2006,7 +2034,8 @@ MaybeHandle<Object> JSObject::GetPropertyWithFailedAccessCheck(
   }
 
   // Cross-Origin [[Get]] of Well-Known Symbols does not throw, and returns
-  // undefined.
+  //
+  // <spec step="6">... undefined, ...</spec>
   Handle<Name> name = it->GetName();
   if (name->IsSymbol() && Symbol::cast(*name)->is_well_known_symbol()) {
     return it->factory()->undefined_value();
@@ -2276,7 +2305,8 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
                               GetKeysConversion::kKeepNumbers),
       Nothing<bool>());
 
-  // 4. Repeat for each element nextKey of keys in List order,
+  // <spec href="https://tc39.github.io/ecma262/#sec-getownpropertykeys"
+  // step="4">For each element nextKey of keys in List order, do</spec>
   for (int j = 0; j < keys->length(); ++j) {
     Handle<Object> next_key(keys->get(j), isolate);
     // 4a i. Let desc be ? from.[[GetOwnProperty]](nextKey).
@@ -2284,7 +2314,9 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
     Maybe<bool> found =
         JSReceiver::GetOwnPropertyDescriptor(isolate, from, next_key, &desc);
     if (found.IsNothing()) return Nothing<bool>();
-    // 4a ii. If desc is not undefined and desc.[[Enumerable]] is true, then
+    // <spec href="https://tc39.github.io/ecma262/#sec-object.assign"
+    // step="4.1.3.2">If desc is not undefined and desc.[[Enumerable]] is true,
+    // then</spec>
     if (found.FromJust() && desc.enumerable()) {
       // 4a ii 1. Let propValue be ? Get(from, nextKey).
       Handle<Object> prop_value;
@@ -5809,15 +5841,19 @@ Maybe<bool> JSProxy::IsArray(Handle<JSProxy> proxy) {
   return Nothing<bool>();
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p">
 Maybe<bool> JSProxy::HasProperty(Isolate* isolate, Handle<JSProxy> proxy,
                                  Handle<Name> name) {
   DCHECK(!name->IsPrivate());
   STACK_CHECK(isolate, Nothing<bool>());
-  // 1. (Assert)
+  // <spec step="1">Assert: ...</spec>
+  //
   // 2. Let handler be the value of the [[ProxyHandler]] internal slot of O.
   Handle<Object> handler(proxy->handler(), isolate);
-  // 3. If handler is null, throw a TypeError exception.
-  // 4. Assert: Type(handler) is Object.
+  // <spec step="3">If handler is null, throw a TypeError exception.</spec>
+  //
+  // <spec step="4">Assert: Type(handler) is Object.</spec>
   if (proxy->IsRevoked()) {
     isolate->Throw(*isolate->factory()->NewTypeError(
         MessageTemplate::kProxyRevoked, isolate->factory()->has_string()));
@@ -5825,18 +5861,19 @@ Maybe<bool> JSProxy::HasProperty(Isolate* isolate, Handle<JSProxy> proxy,
   }
   // 5. Let target be the value of the [[ProxyTarget]] internal slot of O.
   Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
-  // 6. Let trap be ? GetMethod(handler, "has").
+  // <spec step="6">Let trap be ? GetMethod(handler, "has").</spec>
   Handle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap, Object::GetMethod(Handle<JSReceiver>::cast(handler),
                                        isolate->factory()->has_string()),
       Nothing<bool>());
-  // 7. If trap is undefined, then
+  // <spec step="7">If trap is undefined, then</spec>
   if (trap->IsUndefined(isolate)) {
-    // 7a. Return target.[[HasProperty]](P).
+    // <spec step="7.1">Return ? target.[[HasProperty]](P).</spec>
     return JSReceiver::HasProperty(target, name);
   }
-  // 8. Let booleanTrapResult be ToBoolean(? Call(trap, handler, «target, P»)).
+  // <spec step="8">Let booleanTrapResult be ToBoolean(? Call(trap, handler, «
+  // target, P »)).</spec>
   Handle<Object> trap_result_obj;
   Handle<Object> args[] = {target, name};
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -5844,34 +5881,37 @@ Maybe<bool> JSProxy::HasProperty(Isolate* isolate, Handle<JSProxy> proxy,
       Execution::Call(isolate, trap, handler, arraysize(args), args),
       Nothing<bool>());
   bool boolean_trap_result = trap_result_obj->BooleanValue(isolate);
-  // 9. If booleanTrapResult is false, then:
+  // <spec step="9">If booleanTrapResult is false, then</spec>
   if (!boolean_trap_result) {
     MAYBE_RETURN(JSProxy::CheckHasTrap(isolate, name, target), Nothing<bool>());
   }
-  // 10. Return booleanTrapResult.
+  // <spec step="10">Return booleanTrapResult.</spec>
   return Just(boolean_trap_result);
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p">
 Maybe<bool> JSProxy::CheckHasTrap(Isolate* isolate, Handle<Name> name,
                                   Handle<JSReceiver> target) {
-  // 9a. Let targetDesc be ? target.[[GetOwnProperty]](P).
+  // <spec step="9.1">Let targetDesc be ? target.[[GetOwnProperty]](P).</spec>
   PropertyDescriptor target_desc;
   Maybe<bool> target_found =
       JSReceiver::GetOwnPropertyDescriptor(isolate, target, name, &target_desc);
   MAYBE_RETURN(target_found, Nothing<bool>());
-  // 9b. If targetDesc is not undefined, then:
+  // <spec step="9.2">If targetDesc is not undefined, then</spec>
   if (target_found.FromJust()) {
-    // 9b i. If targetDesc.[[Configurable]] is false, throw a TypeError
-    //       exception.
+    // <spec step="9.2.1">If targetDesc.[[Configurable]] is false, throw a
+    // TypeError exception.</spec>
     if (!target_desc.configurable()) {
       isolate->Throw(*isolate->factory()->NewTypeError(
           MessageTemplate::kProxyHasNonConfigurable, name));
       return Nothing<bool>();
     }
-    // 9b ii. Let extensibleTarget be ? IsExtensible(target).
+    // <spec step="9.2.2">Let extensibleTarget be ? IsExtensible(target).</spec>
     Maybe<bool> extensible_target = JSReceiver::IsExtensible(target);
     MAYBE_RETURN(extensible_target, Nothing<bool>());
-    // 9b iii. If extensibleTarget is false, throw a TypeError exception.
+    // <spec step="9.2.3">If extensibleTarget is false, throw a TypeError
+    // exception.</spec>
     if (!extensible_target.FromJust()) {
       isolate->Throw(*isolate->factory()->NewTypeError(
           MessageTemplate::kProxyHasNonExtensible, name));
@@ -7009,7 +7049,9 @@ Maybe<bool> JSReceiver::DeletePropertyOrElement(Handle<JSReceiver> object,
 Object* JSReceiver::DefineProperty(Isolate* isolate, Handle<Object> object,
                                    Handle<Object> key,
                                    Handle<Object> attributes) {
-  // 1. If Type(O) is not Object, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%stringiteratorprototype%.next"
+  // step="2">If Type(O) is not Object, throw a TypeError exception.</spec>
   if (!object->IsJSReceiver()) {
     Handle<String> fun_name =
         isolate->factory()->InternalizeUtf8String("Object.defineProperty");
@@ -7035,13 +7077,14 @@ Object* JSReceiver::DefineProperty(Isolate* isolate, Handle<Object> object,
   return *object;
 }
 
-
 // ES6 19.1.2.3.1
 // static
+// <specdef href="https://tc39.github.io/ecma262/#sec-objectdefineproperties">
 MaybeHandle<Object> JSReceiver::DefineProperties(Isolate* isolate,
                                                  Handle<Object> object,
                                                  Handle<Object> properties) {
-  // 1. If Type(O) is not Object, throw a TypeError exception.
+  // <spec step="1">If Type(O) is not Object, throw a TypeError
+  // exception.</spec>
   if (!object->IsJSReceiver()) {
     Handle<String> fun_name =
         isolate->factory()->InternalizeUtf8String("Object.defineProperties");
@@ -7049,28 +7092,26 @@ MaybeHandle<Object> JSReceiver::DefineProperties(Isolate* isolate,
                     NewTypeError(MessageTemplate::kCalledOnNonObject, fun_name),
                     Object);
   }
-  // 2. Let props be ToObject(Properties).
-  // 3. ReturnIfAbrupt(props).
+  // <spec step="2">Let props be ? ToObject(Properties).</spec>
   Handle<JSReceiver> props;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, props,
                              Object::ToObject(isolate, properties), Object);
 
-  // 4. Let keys be props.[[OwnPropertyKeys]]().
-  // 5. ReturnIfAbrupt(keys).
+  // <spec step="3">Let keys be ? props.[[OwnPropertyKeys]]().</spec>
   Handle<FixedArray> keys;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, keys, KeyAccumulator::GetKeys(props, KeyCollectionMode::kOwnOnly,
                                              ALL_PROPERTIES),
       Object);
-  // 6. Let descriptors be an empty List.
+  // <spec step="4">Let descriptors be a new empty List.</spec>
   int capacity = keys->length();
   std::vector<PropertyDescriptor> descriptors(capacity);
   size_t descriptors_index = 0;
-  // 7. Repeat for each element nextKey of keys in List order,
+  // <spec step="5">For each element nextKey of keys in List order, do</spec>
   for (int i = 0; i < keys->length(); ++i) {
     Handle<Object> next_key(keys->get(i), isolate);
-    // 7a. Let propDesc be props.[[GetOwnProperty]](nextKey).
-    // 7b. ReturnIfAbrupt(propDesc).
+    // <spec step="5.1">Let propDesc be ?
+    // props.[[GetOwnProperty]](nextKey).</spec>
     bool success = false;
     LookupIterator it = LookupIterator::PropertyOrElement(
         isolate, props, next_key, &success, LookupIterator::OWN);
@@ -7078,29 +7119,34 @@ MaybeHandle<Object> JSReceiver::DefineProperties(Isolate* isolate,
     Maybe<PropertyAttributes> maybe = JSReceiver::GetPropertyAttributes(&it);
     if (maybe.IsNothing()) return MaybeHandle<Object>();
     PropertyAttributes attrs = maybe.FromJust();
-    // 7c. If propDesc is not undefined and propDesc.[[Enumerable]] is true:
+    // <spec step="5.2">If propDesc is not undefined and propDesc.[[Enumerable]]
+    // is true, then</spec>
     if (attrs == ABSENT) continue;
     if (attrs & DONT_ENUM) continue;
-    // 7c i. Let descObj be Get(props, nextKey).
+    // <spec step="5.2.1">Let descObj be ? Get(props, nextKey).</spec>
+    //
     // 7c ii. ReturnIfAbrupt(descObj).
     Handle<Object> desc_obj;
     ASSIGN_RETURN_ON_EXCEPTION(isolate, desc_obj, Object::GetProperty(&it),
                                Object);
-    // 7c iii. Let desc be ToPropertyDescriptor(descObj).
+    // <spec step="5.2.2">Let desc be ? ToPropertyDescriptor(descObj).</spec>
     success = PropertyDescriptor::ToPropertyDescriptor(
         isolate, desc_obj, &descriptors[descriptors_index]);
     // 7c iv. ReturnIfAbrupt(desc).
     if (!success) return MaybeHandle<Object>();
-    // 7c v. Append the pair (a two element List) consisting of nextKey and
-    //       desc to the end of descriptors.
+    // <spec step="5.2.3">Append the pair (a two element List) consisting of
+    // nextKey and desc to the end of descriptors.</spec>
     descriptors[descriptors_index].set_name(next_key);
     descriptors_index++;
   }
-  // 8. For each pair from descriptors in list order,
+  // <spec step="6">For each pair from descriptors in list order, ...</spec>
   for (size_t i = 0; i < descriptors_index; ++i) {
     PropertyDescriptor* desc = &descriptors[i];
-    // 8a. Let P be the first element of pair.
-    // 8b. Let desc be the second element of pair.
+    // <spec step="6.1">Let P be the first element of pair.</spec>
+    //
+    //
+    // <spec step="6.2">Let desc be the second element of pair.</spec>
+    //
     // 8c. Let status be DefinePropertyOrThrow(O, P, desc).
     Maybe<bool> status =
         DefineOwnProperty(isolate, Handle<JSReceiver>::cast(object),
@@ -7172,7 +7218,9 @@ Maybe<bool> JSReceiver::OrdinaryDefineOwnProperty(LookupIterator* it,
                                                   PropertyDescriptor* desc,
                                                   ShouldThrow should_throw) {
   Isolate* isolate = it->isolate();
-  // 1. Let current be O.[[GetOwnProperty]](P).
+  // <spec href="https://tc39.github.io/ecma262/#sec-ordinarydefineownproperty"
+  // step="1">Let current be ? O.[[GetOwnProperty]](P).</spec>
+  //
   // 2. ReturnIfAbrupt(current).
   PropertyDescriptor current;
   MAYBE_RETURN(GetOwnPropertyDescriptor(it, &current), Nothing<bool>());
@@ -7211,15 +7259,18 @@ Maybe<bool> JSReceiver::IsCompatiblePropertyDescriptor(
     Isolate* isolate, bool extensible, PropertyDescriptor* desc,
     PropertyDescriptor* current, Handle<Name> property_name,
     ShouldThrow should_throw) {
-  // 1. Return ValidateAndApplyPropertyDescriptor(undefined, undefined,
-  //    Extensible, Desc, Current).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-iscompatiblepropertydescriptor"
+  // step="1">Return ValidateAndApplyPropertyDescriptor(undefined, undefined,
+  // Extensible, Desc, Current).</spec>
   return ValidateAndApplyPropertyDescriptor(
       isolate, nullptr, extensible, desc, current, should_throw, property_name);
 }
 
-
 // ES6 9.1.6.3
 // static
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-validateandapplypropertydescriptor">
 Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
     Isolate* isolate, LookupIterator* it, bool extensible,
     PropertyDescriptor* desc, PropertyDescriptor* current,
@@ -7233,26 +7284,27 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
       PropertyDescriptor::IsAccessorDescriptor(desc);
   bool desc_is_generic_descriptor =
       PropertyDescriptor::IsGenericDescriptor(desc);
-  // 1. (Assert)
-  // 2. If current is undefined, then
+  // <spec step="1">Assert: If O is not undefined, then ...</spec>
   if (current->is_empty()) {
-    // 2a. If extensible is false, return false.
+    // <spec step="2.1">If extensible is false, return false.</spec>
     if (!extensible) {
       RETURN_FAILURE(
           isolate, should_throw,
           NewTypeError(MessageTemplate::kDefineDisallowed,
                        it != nullptr ? it->GetName() : property_name));
     }
-    // 2c. If IsGenericDescriptor(Desc) or IsDataDescriptor(Desc) is true, then:
+    // <spec step="2.3">If IsGenericDescriptor(Desc) is true or
+    // IsDataDescriptor(Desc) is true, then</spec>
+    //
     // (This is equivalent to !IsAccessorDescriptor(desc).)
     DCHECK((desc_is_generic_descriptor || desc_is_data_descriptor) ==
            !desc_is_accessor_descriptor);
     if (!desc_is_accessor_descriptor) {
-      // 2c i. If O is not undefined, create an own data property named P of
-      // object O whose [[Value]], [[Writable]], [[Enumerable]] and
+      // <spec step="2.3.1">If O is not undefined, create an own data property
+      // named P of object O whose [[Value]], [[Writable]], [[Enumerable]] and
       // [[Configurable]] attribute values are described by Desc. If the value
       // of an attribute field of Desc is absent, the attribute of the newly
-      // created property is set to its default value.
+      // created property is set to its default value.</spec>
       if (it != nullptr) {
         if (!desc->has_writable()) desc->set_writable(false);
         if (!desc->has_enumerable()) desc->set_enumerable(false);
@@ -7267,13 +7319,14 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
         if (result.is_null()) return Nothing<bool>();
       }
     } else {
-      // 2d. Else Desc must be an accessor Property Descriptor,
+      // <spec step="2.4">Else Desc must be an accessor Property
+      // Descriptor,</spec>
       DCHECK(desc_is_accessor_descriptor);
-      // 2d i. If O is not undefined, create an own accessor property named P
-      // of object O whose [[Get]], [[Set]], [[Enumerable]] and
+      // <spec step="2.4.1">If O is not undefined, create an own accessor
+      // property named P of object O whose [[Get]], [[Set]], [[Enumerable]] and
       // [[Configurable]] attribute values are described by Desc. If the value
       // of an attribute field of Desc is absent, the attribute of the newly
-      // created property is set to its default value.
+      // created property is set to its default value.</spec>
       if (it != nullptr) {
         if (!desc->has_enumerable()) desc->set_enumerable(false);
         if (!desc->has_configurable()) desc->set_configurable(false);
@@ -7290,10 +7343,11 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
         if (result.is_null()) return Nothing<bool>();
       }
     }
-    // 2e. Return true.
+    // <spec step="10">Return true.</spec>
     return Just(true);
   }
-  // 3. Return true, if every field in Desc is absent.
+  // <spec step="3">If every field in Desc is absent, return true.</spec>
+  //
   // 4. Return true, if every field in Desc also occurs in current and the
   // value of every field in Desc is the same value as the corresponding field
   // in current when compared using the SameValue algorithm.
@@ -7321,8 +7375,9 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
                        it != nullptr ? it->GetName() : property_name));
     }
     // 5b. Return false, if the [[Enumerable]] field of Desc is present and the
-    // [[Enumerable]] fields of current and Desc are the Boolean negation of
-    // each other.
+    //
+    // <spec step="4.2">... fields of current and Desc are the Boolean negation
+    // of each other, ...</spec>
     if (desc->has_enumerable() && desc->enumerable() != current->enumerable()) {
       RETURN_FAILURE(
           isolate, should_throw,
@@ -7333,12 +7388,13 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
 
   bool current_is_data_descriptor =
       PropertyDescriptor::IsDataDescriptor(current);
-  // 6. If IsGenericDescriptor(Desc) is true, no further validation is required.
+  // <spec step="5">If IsGenericDescriptor(Desc) is true, no further validation
+  // is required.</spec>
   if (desc_is_generic_descriptor) {
     // Nothing to see here.
 
-    // 7. Else if IsDataDescriptor(current) and IsDataDescriptor(Desc) have
-    // different results, then:
+    // <spec step="6">Else if IsDataDescriptor(current) and
+    // IsDataDescriptor(Desc) have different results, then</spec>
   } else if (current_is_data_descriptor != desc_is_data_descriptor) {
     // 7a. Return false, if the [[Configurable]] field of current is false.
     if (!current->configurable()) {
@@ -7347,25 +7403,27 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
           NewTypeError(MessageTemplate::kRedefineDisallowed,
                        it != nullptr ? it->GetName() : property_name));
     }
-    // 7b. If IsDataDescriptor(current) is true, then:
+    // <spec step="6.2">If IsDataDescriptor(current) is true, then</spec>
     if (current_is_data_descriptor) {
-      // 7b i. If O is not undefined, convert the property named P of object O
-      // from a data property to an accessor property. Preserve the existing
-      // values of the converted property's [[Configurable]] and [[Enumerable]]
-      // attributes and set the rest of the property's attributes to their
-      // default values.
+      // <spec step="6.3.1">If O is not undefined, convert the property named P
+      // of object O from an accessor property to a data property. Preserve the
+      // existing values of the converted property's [[Configurable]] and
+      // [[Enumerable]] attributes and set the rest of the property's attributes
+      // to their default values.</spec>
+      //
       // --> Folded into step 10.
     } else {
-      // 7c i. If O is not undefined, convert the property named P of object O
-      // from an accessor property to a data property. Preserve the existing
-      // values of the converted property’s [[Configurable]] and [[Enumerable]]
-      // attributes and set the rest of the property’s attributes to their
-      // default values.
+      // <spec step="6.2.1">If O is not undefined, convert the property named P
+      // of object O from a data property to an accessor property. Preserve the
+      // existing values of the converted property's [[Configurable]] and
+      // [[Enumerable]] attributes and set the rest of the property's attributes
+      // to their default values.</spec>
+      //
       // --> Folded into step 10.
     }
 
-    // 8. Else if IsDataDescriptor(current) and IsDataDescriptor(Desc) are both
-    // true, then:
+    // <spec step="7">Else if IsDataDescriptor(current) and
+    // IsDataDescriptor(Desc) are both true, then</spec>
   } else if (current_is_data_descriptor && desc_is_data_descriptor) {
     // 8a. If the [[Configurable]] field of current is false, then:
     if (!current->configurable()) {
@@ -7380,7 +7438,9 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
       // 8a ii. If the [[Writable]] field of current is false, then:
       if (!current->writable()) {
         // 8a ii 1. Return false, if the [[Value]] field of Desc is present and
-        // SameValue(Desc.[[Value]], current.[[Value]]) is false.
+        //
+        // <spec step="7.1.2">... SameValue(Desc.[[Value]], current.[[Value]])
+        // is false, ...</spec>
         if (desc->has_value() && !desc->value()->SameValue(*current->value())) {
           RETURN_FAILURE(
               isolate, should_throw,
@@ -7390,14 +7450,16 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
       }
     }
   } else {
-    // 9. Else IsAccessorDescriptor(current) and IsAccessorDescriptor(Desc)
-    // are both true,
+    // <spec step="8">Else IsAccessorDescriptor(current) and
+    // IsAccessorDescriptor(Desc) are both true,</spec>
     DCHECK(PropertyDescriptor::IsAccessorDescriptor(current) &&
            desc_is_accessor_descriptor);
     // 9a. If the [[Configurable]] field of current is false, then:
     if (!current->configurable()) {
       // 9a i. Return false, if the [[Set]] field of Desc is present and
-      // SameValue(Desc.[[Set]], current.[[Set]]) is false.
+      //
+      // <spec step="8.1.1">... SameValue(Desc.[[Set]], current.[[Set]]) is
+      // false, ...</spec>
       if (desc->has_set() && !desc->set()->SameValue(*current->set())) {
         RETURN_FAILURE(
             isolate, should_throw,
@@ -7405,7 +7467,9 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
                          it != nullptr ? it->GetName() : property_name));
       }
       // 9a ii. Return false, if the [[Get]] field of Desc is present and
-      // SameValue(Desc.[[Get]], current.[[Get]]) is false.
+      //
+      // <spec step="8.1.2">... SameValue(Desc.[[Get]], current.[[Get]]) is
+      // false, ...</spec>
       if (desc->has_get() && !desc->get()->SameValue(*current->get())) {
         RETURN_FAILURE(
             isolate, should_throw,
@@ -7415,10 +7479,11 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
     }
   }
 
-  // 10. If O is not undefined, then:
+  // <spec step="9">If O is not undefined, then</spec>
   if (it != nullptr) {
-    // 10a. For each field of Desc that is present, set the corresponding
-    // attribute of the property named P of object O to the value of the field.
+    // <spec step="9.1">For each field of Desc that is present, set the
+    // corresponding attribute of the property named P of object O to the value
+    // of the field.</spec>
     PropertyAttributes attrs = NONE;
 
     if (desc->has_enumerable()) {
@@ -7474,7 +7539,7 @@ Maybe<bool> JSReceiver::ValidateAndApplyPropertyDescriptor(
     }
   }
 
-  // 11. Return true.
+  // <spec step="10">Return true.</spec>
   return Just(true);
 }
 
@@ -7555,74 +7620,83 @@ bool PropertyKeyToArrayIndex(Handle<Object> index_obj, uint32_t* output) {
   return PropertyKeyToArrayLength(index_obj, output) && *output != kMaxUInt32;
 }
 
-
 // ES6 9.4.2.1
 // static
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-array-exotic-objects-defineownproperty-p-desc">
 Maybe<bool> JSArray::DefineOwnProperty(Isolate* isolate, Handle<JSArray> o,
                                        Handle<Object> name,
                                        PropertyDescriptor* desc,
                                        ShouldThrow should_throw) {
-  // 1. Assert: IsPropertyKey(P) is true. ("P" is |name|.)
-  // 2. If P is "length", then:
+  // <spec step="1">Assert: IsPropertyKey(P) is true.</spec>
+  //
+  //
+  // <spec step="2">If P is "length", then</spec>
+  //
   // TODO(jkummerow): Check if we need slow string comparison.
   if (*name == ReadOnlyRoots(isolate).length_string()) {
-    // 2a. Return ArraySetLength(A, Desc).
+    // <spec step="2.1">Return ? ArraySetLength(A, Desc).</spec>
     return ArraySetLength(isolate, o, desc, should_throw);
   }
-  // 3. Else if P is an array index, then:
+  // <spec step="3">Else if P is an array index, then</spec>
   uint32_t index = 0;
   if (PropertyKeyToArrayIndex(name, &index)) {
-    // 3a. Let oldLenDesc be OrdinaryGetOwnProperty(A, "length").
+    // <spec step="3.1">Let oldLenDesc be OrdinaryGetOwnProperty(A,
+    // "length").</spec>
     PropertyDescriptor old_len_desc;
     Maybe<bool> success = GetOwnPropertyDescriptor(
         isolate, o, isolate->factory()->length_string(), &old_len_desc);
     // 3b. (Assert)
     DCHECK(success.FromJust());
     USE(success);
-    // 3c. Let oldLen be oldLenDesc.[[Value]].
+    // <spec step="3.3">Let oldLen be oldLenDesc.[[Value]].</spec>
     uint32_t old_len = 0;
     CHECK(old_len_desc.value()->ToArrayLength(&old_len));
-    // 3d. Let index be ToUint32(P).
+    // <spec step="3.4">Let index be ! ToUint32(P).</spec>
+    //
     // (Already done above.)
     // 3e. (Assert)
-    // 3f. If index >= oldLen and oldLenDesc.[[Writable]] is false,
-    //     return false.
+    //
+    // <spec step="3.5">If index ≥ oldLen and oldLenDesc.[[Writable]] is false,
+    // return false.</spec>
     if (index >= old_len && old_len_desc.has_writable() &&
         !old_len_desc.writable()) {
       RETURN_FAILURE(isolate, should_throw,
                      NewTypeError(MessageTemplate::kDefineDisallowed, name));
     }
-    // 3g. Let succeeded be OrdinaryDefineOwnProperty(A, P, Desc).
+    // <spec step="3.6">Let succeeded be ! OrdinaryDefineOwnProperty(A, P,
+    // Desc).</spec>
     Maybe<bool> succeeded =
         OrdinaryDefineOwnProperty(isolate, o, name, desc, should_throw);
     // 3h. Assert: succeeded is not an abrupt completion.
     //     In our case, if should_throw == kThrowOnError, it can be!
-    // 3i. If succeeded is false, return false.
+    //
+    // <spec step="3.7">If succeeded is false, return false.</spec>
     if (succeeded.IsNothing() || !succeeded.FromJust()) return succeeded;
-    // 3j. If index >= oldLen, then:
+    // <spec step="3.8">If index ≥ oldLen, then</spec>
     if (index >= old_len) {
-      // 3j i. Set oldLenDesc.[[Value]] to index + 1.
+      // <spec step="3.8.1">Set oldLenDesc.[[Value]] to index + 1.</spec>
       old_len_desc.set_value(isolate->factory()->NewNumberFromUint(index + 1));
-      // 3j ii. Let succeeded be
-      //        OrdinaryDefineOwnProperty(A, "length", oldLenDesc).
+      // <spec step="3.8.2">Let succeeded be OrdinaryDefineOwnProperty(A,
+      // "length", oldLenDesc).</spec>
       succeeded = OrdinaryDefineOwnProperty(isolate, o,
                                             isolate->factory()->length_string(),
                                             &old_len_desc, should_throw);
-      // 3j iii. Assert: succeeded is true.
+      // <spec step="3.8.3">Assert: succeeded is true.</spec>
       DCHECK(succeeded.FromJust());
       USE(succeeded);
     }
-    // 3k. Return true.
+    // <spec step="3.9">Return true.</spec>
     return Just(true);
   }
 
-  // 4. Return OrdinaryDefineOwnProperty(A, P, Desc).
+  // <spec step="4">Return OrdinaryDefineOwnProperty(A, P, Desc).</spec>
   return OrdinaryDefineOwnProperty(isolate, o, name, desc, should_throw);
 }
 
-
 // Part of ES6 9.4.2.4 ArraySetLength.
 // static
+// <specdef href="https://tc39.github.io/ecma262/#sec-arraysetlength">
 bool JSArray::AnythingToArrayLength(Isolate* isolate,
                                     Handle<Object> length_object,
                                     uint32_t* output) {
@@ -7634,19 +7708,20 @@ bool JSArray::AnythingToArrayLength(Isolate* isolate,
     return true;
   }
   // Slow path: follow steps in ES6 9.4.2.4 "ArraySetLength".
-  // 3. Let newLen be ToUint32(Desc.[[Value]]).
+  //
+  // <spec step="3">Let newLen be ? ToUint32(Desc.[[Value]]).</spec>
   Handle<Object> uint32_v;
   if (!Object::ToUint32(isolate, length_object).ToHandle(&uint32_v)) {
     // 4. ReturnIfAbrupt(newLen).
     return false;
   }
-  // 5. Let numberLen be ToNumber(Desc.[[Value]]).
+  // <spec step="4">Let numberLen be ? ToNumber(Desc.[[Value]]).</spec>
   Handle<Object> number_v;
   if (!Object::ToNumber(isolate, length_object).ToHandle(&number_v)) {
     // 6. ReturnIfAbrupt(newLen).
     return false;
   }
-  // 7. If newLen != numberLen, throw a RangeError exception.
+  // <spec step="5">If newLen ≠ numberLen, throw a RangeError exception.</spec>
   if (uint32_v->Number() != number_v->Number()) {
     Handle<Object> exception =
         isolate->factory()->NewRangeError(MessageTemplate::kInvalidArrayLength);
@@ -7657,19 +7732,21 @@ bool JSArray::AnythingToArrayLength(Isolate* isolate,
   return true;
 }
 
-
 // ES6 9.4.2.4
 // static
+// <specdef href="https://tc39.github.io/ecma262/#sec-arraysetlength">
 Maybe<bool> JSArray::ArraySetLength(Isolate* isolate, Handle<JSArray> a,
                                     PropertyDescriptor* desc,
                                     ShouldThrow should_throw) {
   // 1. If the [[Value]] field of Desc is absent, then
   if (!desc->has_value()) {
-    // 1a. Return OrdinaryDefineOwnProperty(A, "length", Desc).
+    // <spec step="1.1">Return OrdinaryDefineOwnProperty(A, "length",
+    // Desc).</spec>
     return OrdinaryDefineOwnProperty(
         isolate, a, isolate->factory()->length_string(), desc, should_throw);
   }
-  // 2. Let newLenDesc be a copy of Desc.
+  // <spec step="2">Let newLenDesc be a copy of Desc.</spec>
+  //
   // (Actual copying is not necessary.)
   PropertyDescriptor* new_len_desc = desc;
   // 3. - 7. Convert Desc.[[Value]] to newLen.
@@ -7678,45 +7755,51 @@ Maybe<bool> JSArray::ArraySetLength(Isolate* isolate, Handle<JSArray> a,
     DCHECK(isolate->has_pending_exception());
     return Nothing<bool>();
   }
-  // 8. Set newLenDesc.[[Value]] to newLen.
+  // <spec step="6">Set newLenDesc.[[Value]] to newLen.</spec>
+  //
   // (Done below, if needed.)
-  // 9. Let oldLenDesc be OrdinaryGetOwnProperty(A, "length").
+  //
+  // <spec step="7">Let oldLenDesc be OrdinaryGetOwnProperty(A,
+  // "length").</spec>
   PropertyDescriptor old_len_desc;
   Maybe<bool> success = GetOwnPropertyDescriptor(
       isolate, a, isolate->factory()->length_string(), &old_len_desc);
-  // 10. (Assert)
+  // <spec step="8">Assert: ...</spec>
   DCHECK(success.FromJust());
   USE(success);
-  // 11. Let oldLen be oldLenDesc.[[Value]].
+  // <spec step="9">Let oldLen be oldLenDesc.[[Value]].</spec>
   uint32_t old_len = 0;
   CHECK(old_len_desc.value()->ToArrayLength(&old_len));
-  // 12. If newLen >= oldLen, then
+  // <spec step="10">If newLen ≥ oldLen, then</spec>
   if (new_len >= old_len) {
-    // 8. Set newLenDesc.[[Value]] to newLen.
-    // 12a. Return OrdinaryDefineOwnProperty(A, "length", newLenDesc).
+    // <spec step="6">Set newLenDesc.[[Value]] to newLen.</spec>
+    //
+    //
+    // <spec step="10.1">Return OrdinaryDefineOwnProperty(A, "length",
+    // newLenDesc).</spec>
     new_len_desc->set_value(isolate->factory()->NewNumberFromUint(new_len));
     return OrdinaryDefineOwnProperty(isolate, a,
                                      isolate->factory()->length_string(),
                                      new_len_desc, should_throw);
   }
-  // 13. If oldLenDesc.[[Writable]] is false, return false.
+  // <spec step="11">If oldLenDesc.[[Writable]] is false, return false.</spec>
   if (!old_len_desc.writable()) {
     RETURN_FAILURE(isolate, should_throw,
                    NewTypeError(MessageTemplate::kRedefineDisallowed,
                                 isolate->factory()->length_string()));
   }
-  // 14. If newLenDesc.[[Writable]] is absent or has the value true,
-  // let newWritable be true.
+  // <spec step="12">If newLenDesc.[[Writable]] is absent or has the value true,
+  // let newWritable be true.</spec>
   bool new_writable = false;
   if (!new_len_desc->has_writable() || new_len_desc->writable()) {
     new_writable = true;
   } else {
-    // 15. Else,
-    // 15a. Need to defer setting the [[Writable]] attribute to false in case
-    //      any elements cannot be deleted.
+    // <spec step="13.1">Need to defer setting the [[Writable]] attribute to
+    // false in case any elements cannot be deleted.</spec>
+    //
     // 15b. Let newWritable be false. (It's initialized as "false" anyway.)
-    // 15c. Set newLenDesc.[[Writable]] to true.
-    // (Not needed.)
+    //
+    // <spec step="13.3">Set newLenDesc.[[Writable]] to true.</spec>
   }
   // Most of steps 16 through 19 is implemented by JSArray::SetLength.
   JSArray::SetLength(a, new_len);
@@ -7744,9 +7827,10 @@ Maybe<bool> JSArray::ArraySetLength(Isolate* isolate, Handle<JSArray> a,
   return Just(result);
 }
 
-
 // ES6 9.5.6
 // static
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-defineownproperty-p-desc">
 Maybe<bool> JSProxy::DefineOwnProperty(Isolate* isolate, Handle<JSProxy> proxy,
                                        Handle<Object> key,
                                        PropertyDescriptor* desc,
@@ -7758,12 +7842,13 @@ Maybe<bool> JSProxy::DefineOwnProperty(Isolate* isolate, Handle<JSProxy> proxy,
                                      desc, should_throw);
   }
   Handle<String> trap_name = isolate->factory()->defineProperty_string();
-  // 1. Assert: IsPropertyKey(P) is true.
+  // <spec step="1">Assert: IsPropertyKey(P) is true.</spec>
   DCHECK(key->IsName() || key->IsNumber());
   // 2. Let handler be the value of the [[ProxyHandler]] internal slot of O.
   Handle<Object> handler(proxy->handler(), isolate);
-  // 3. If handler is null, throw a TypeError exception.
-  // 4. Assert: Type(handler) is Object.
+  // <spec step="3">If handler is null, throw a TypeError exception.</spec>
+  //
+  // <spec step="4">Assert: Type(handler) is Object.</spec>
   if (proxy->IsRevoked()) {
     isolate->Throw(*isolate->factory()->NewTypeError(
         MessageTemplate::kProxyRevoked, trap_name));
@@ -7771,22 +7856,22 @@ Maybe<bool> JSProxy::DefineOwnProperty(Isolate* isolate, Handle<JSProxy> proxy,
   }
   // 5. Let target be the value of the [[ProxyTarget]] internal slot of O.
   Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
-  // 6. Let trap be ? GetMethod(handler, "defineProperty").
+  // <spec step="6">Let trap be ? GetMethod(handler, "defineProperty").</spec>
   Handle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap,
       Object::GetMethod(Handle<JSReceiver>::cast(handler), trap_name),
       Nothing<bool>());
-  // 7. If trap is undefined, then:
+  // <spec step="7">If trap is undefined, then</spec>
   if (trap->IsUndefined(isolate)) {
-    // 7a. Return target.[[DefineOwnProperty]](P, Desc).
+    // <spec step="7.1">Return ? target.[[DefineOwnProperty]](P, Desc).</spec>
     return JSReceiver::DefineOwnProperty(isolate, target, key, desc,
                                          should_throw);
   }
-  // 8. Let descObj be FromPropertyDescriptor(Desc).
+  // <spec step="8">Let descObj be FromPropertyDescriptor(Desc).</spec>
   Handle<Object> desc_obj = desc->ToObject(isolate);
-  // 9. Let booleanTrapResult be
-  //    ToBoolean(? Call(trap, handler, «target, P, descObj»)).
+  // <spec step="9">Let booleanTrapResult be ToBoolean(? Call(trap, handler, «
+  // target, P, descObj »)).</spec>
   Handle<Name> property_name =
       key->IsName()
           ? Handle<Name>::cast(key)
@@ -7799,44 +7884,50 @@ Maybe<bool> JSProxy::DefineOwnProperty(Isolate* isolate, Handle<JSProxy> proxy,
       isolate, trap_result_obj,
       Execution::Call(isolate, trap, handler, arraysize(args), args),
       Nothing<bool>());
-  // 10. If booleanTrapResult is false, return false.
+  // <spec step="10">If booleanTrapResult is false, return false.</spec>
   if (!trap_result_obj->BooleanValue(isolate)) {
     RETURN_FAILURE(isolate, should_throw,
                    NewTypeError(MessageTemplate::kProxyTrapReturnedFalsishFor,
                                 trap_name, property_name));
   }
-  // 11. Let targetDesc be ? target.[[GetOwnProperty]](P).
+  // <spec step="11">Let targetDesc be ? target.[[GetOwnProperty]](P).</spec>
   PropertyDescriptor target_desc;
   Maybe<bool> target_found =
       JSReceiver::GetOwnPropertyDescriptor(isolate, target, key, &target_desc);
   MAYBE_RETURN(target_found, Nothing<bool>());
-  // 12. Let extensibleTarget be ? IsExtensible(target).
+  // <spec step="12">Let extensibleTarget be ? IsExtensible(target).</spec>
   Maybe<bool> maybe_extensible = JSReceiver::IsExtensible(target);
   MAYBE_RETURN(maybe_extensible, Nothing<bool>());
   bool extensible_target = maybe_extensible.FromJust();
-  // 13. If Desc has a [[Configurable]] field and if Desc.[[Configurable]]
-  //     is false, then:
-  // 13a. Let settingConfigFalse be true.
-  // 14. Else let settingConfigFalse be false.
+  // <spec step="13">If Desc has a [[Configurable]] field and if
+  // Desc.[[Configurable]] is false, then</spec>
+  //
+  // <spec step="13.1">Let settingConfigFalse be true.</spec>
+  //
+  //
+  // <spec step="14">Else, let settingConfigFalse be false.</spec>
   bool setting_config_false = desc->has_configurable() && !desc->configurable();
-  // 15. If targetDesc is undefined, then
+  // <spec step="15">If targetDesc is undefined, then</spec>
   if (!target_found.FromJust()) {
-    // 15a. If extensibleTarget is false, throw a TypeError exception.
+    // <spec step="16.1">If IsCompatiblePropertyDescriptor(extensibleTarget,
+    // Desc, targetDesc) is false, throw a TypeError exception.</spec>
     if (!extensible_target) {
       isolate->Throw(*isolate->factory()->NewTypeError(
           MessageTemplate::kProxyDefinePropertyNonExtensible, property_name));
       return Nothing<bool>();
     }
-    // 15b. If settingConfigFalse is true, throw a TypeError exception.
+    // <spec step="16.2">If settingConfigFalse is true and
+    // targetDesc.[[Configurable]] is true, throw a TypeError exception.</spec>
     if (setting_config_false) {
       isolate->Throw(*isolate->factory()->NewTypeError(
           MessageTemplate::kProxyDefinePropertyNonConfigurable, property_name));
       return Nothing<bool>();
     }
   } else {
-    // 16. Else targetDesc is not undefined,
-    // 16a. If IsCompatiblePropertyDescriptor(extensibleTarget, Desc,
-    //      targetDesc) is false, throw a TypeError exception.
+    // <spec step="16">Else targetDesc is not undefined,</spec>
+    //
+    // <spec step="16.1">If IsCompatiblePropertyDescriptor(extensibleTarget,
+    // Desc, targetDesc) is false, throw a TypeError exception.</spec>
     Maybe<bool> valid =
         IsCompatiblePropertyDescriptor(isolate, extensible_target, desc,
                                        &target_desc, property_name, kDontThrow);
@@ -7846,15 +7937,15 @@ Maybe<bool> JSProxy::DefineOwnProperty(Isolate* isolate, Handle<JSProxy> proxy,
           MessageTemplate::kProxyDefinePropertyIncompatible, property_name));
       return Nothing<bool>();
     }
-    // 16b. If settingConfigFalse is true and targetDesc.[[Configurable]] is
-    //      true, throw a TypeError exception.
+    // <spec step="16.2">If settingConfigFalse is true and
+    // targetDesc.[[Configurable]] is true, throw a TypeError exception.</spec>
     if (setting_config_false && target_desc.configurable()) {
       isolate->Throw(*isolate->factory()->NewTypeError(
           MessageTemplate::kProxyDefinePropertyNonConfigurable, property_name));
       return Nothing<bool>();
     }
   }
-  // 17. Return true.
+  // <spec step="17">Return true.</spec>
   return Just(true);
 }
 
@@ -7964,6 +8055,7 @@ Maybe<bool> GetPropertyDescriptorWithInterceptor(LookupIterator* it,
 // Returns true on success, false if the property didn't exist, nothing if
 // an exception was thrown.
 // static
+// <specdef href="https://tc39.github.io/ecma262/#sec-ordinarygetownproperty">
 Maybe<bool> JSReceiver::GetOwnPropertyDescriptor(LookupIterator* it,
                                                  PropertyDescriptor* desc) {
   Isolate* isolate = it->isolate();
@@ -7980,55 +8072,66 @@ Maybe<bool> JSReceiver::GetOwnPropertyDescriptor(LookupIterator* it,
   }
 
   // Request was not intercepted, continue as normal.
-  // 1. (Assert)
-  // 2. If O does not have an own property with key P, return undefined.
+  //
+  // <spec step="2">If O does not have an own property with key P, return
+  // undefined.</spec>
   Maybe<PropertyAttributes> maybe = JSObject::GetPropertyAttributes(it);
   MAYBE_RETURN(maybe, Nothing<bool>());
   PropertyAttributes attrs = maybe.FromJust();
   if (attrs == ABSENT) return Just(false);
   DCHECK(!isolate->has_pending_exception());
 
-  // 3. Let D be a newly created Property Descriptor with no fields.
+  // <spec step="3">Let D be a newly created Property Descriptor with no
+  // fields.</spec>
   DCHECK(desc->is_empty());
-  // 4. Let X be O's own property whose key is P.
-  // 5. If X is a data property, then
+  // <spec step="4">Let X be O's own property whose key is P.</spec>
+  //
+  //
+  // <spec step="5">If X is a data property, then</spec>
   bool is_accessor_pair = it->state() == LookupIterator::ACCESSOR &&
                           it->GetAccessors()->IsAccessorPair();
   if (!is_accessor_pair) {
-    // 5a. Set D.[[Value]] to the value of X's [[Value]] attribute.
+    // <spec step="5.1">Set D.[[Value]] to the value of X's [[Value]]
+    // attribute.</spec>
     Handle<Object> value;
     if (!Object::GetProperty(it).ToHandle(&value)) {
       DCHECK(isolate->has_pending_exception());
       return Nothing<bool>();
     }
     desc->set_value(value);
-    // 5b. Set D.[[Writable]] to the value of X's [[Writable]] attribute
+    // <spec step="5.2">Set D.[[Writable]] to the value of X's [[Writable]]
+    // attribute.</spec>
     desc->set_writable((attrs & READ_ONLY) == 0);
   } else {
-    // 6. Else X is an accessor property, so
+    // <spec step="6">Else X is an accessor property,</spec>
     Handle<AccessorPair> accessors =
         Handle<AccessorPair>::cast(it->GetAccessors());
-    // 6a. Set D.[[Get]] to the value of X's [[Get]] attribute.
+    // <spec step="6.1">Set D.[[Get]] to the value of X's [[Get]]
+    // attribute.</spec>
     desc->set_get(
         AccessorPair::GetComponent(isolate, accessors, ACCESSOR_GETTER));
-    // 6b. Set D.[[Set]] to the value of X's [[Set]] attribute.
+    // <spec step="6.2">Set D.[[Set]] to the value of X's [[Set]]
+    // attribute.</spec>
     desc->set_set(
         AccessorPair::GetComponent(isolate, accessors, ACCESSOR_SETTER));
   }
 
-  // 7. Set D.[[Enumerable]] to the value of X's [[Enumerable]] attribute.
+  // <spec step="7">Set D.[[Enumerable]] to the value of X's [[Enumerable]]
+  // attribute.</spec>
   desc->set_enumerable((attrs & DONT_ENUM) == 0);
-  // 8. Set D.[[Configurable]] to the value of X's [[Configurable]] attribute.
+  // <spec step="8">Set D.[[Configurable]] to the value of X's [[Configurable]]
+  // attribute.</spec>
   desc->set_configurable((attrs & DONT_DELETE) == 0);
-  // 9. Return D.
+  // <spec step="9">Return D.</spec>
   DCHECK(PropertyDescriptor::IsAccessorDescriptor(desc) !=
          PropertyDescriptor::IsDataDescriptor(desc));
   return Just(true);
 }
 
-
 // ES6 9.5.5
 // static
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-getownproperty-p">
 Maybe<bool> JSProxy::GetOwnPropertyDescriptor(Isolate* isolate,
                                               Handle<JSProxy> proxy,
                                               Handle<Name> name,
@@ -8038,11 +8141,13 @@ Maybe<bool> JSProxy::GetOwnPropertyDescriptor(Isolate* isolate,
 
   Handle<String> trap_name =
       isolate->factory()->getOwnPropertyDescriptor_string();
-  // 1. (Assert)
+  // <spec step="1">Assert: ...</spec>
+  //
   // 2. Let handler be the value of the [[ProxyHandler]] internal slot of O.
   Handle<Object> handler(proxy->handler(), isolate);
-  // 3. If handler is null, throw a TypeError exception.
-  // 4. Assert: Type(handler) is Object.
+  // <spec step="3">If handler is null, throw a TypeError exception.</spec>
+  //
+  // <spec step="4">Assert: Type(handler) is Object.</spec>
   if (proxy->IsRevoked()) {
     isolate->Throw(*isolate->factory()->NewTypeError(
         MessageTemplate::kProxyRevoked, trap_name));
@@ -8050,96 +8155,103 @@ Maybe<bool> JSProxy::GetOwnPropertyDescriptor(Isolate* isolate,
   }
   // 5. Let target be the value of the [[ProxyTarget]] internal slot of O.
   Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
-  // 6. Let trap be ? GetMethod(handler, "getOwnPropertyDescriptor").
+  // <spec step="6">Let trap be ? GetMethod(handler,
+  // "getOwnPropertyDescriptor").</spec>
   Handle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap,
       Object::GetMethod(Handle<JSReceiver>::cast(handler), trap_name),
       Nothing<bool>());
-  // 7. If trap is undefined, then
+  // <spec step="7">If trap is undefined, then</spec>
   if (trap->IsUndefined(isolate)) {
-    // 7a. Return target.[[GetOwnProperty]](P).
+    // <spec step="7.1">Return ? target.[[GetOwnProperty]](P).</spec>
     return JSReceiver::GetOwnPropertyDescriptor(isolate, target, name, desc);
   }
-  // 8. Let trapResultObj be ? Call(trap, handler, «target, P»).
+  // <spec step="8">Let trapResultObj be ? Call(trap, handler, « target, P
+  // »).</spec>
   Handle<Object> trap_result_obj;
   Handle<Object> args[] = {target, name};
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap_result_obj,
       Execution::Call(isolate, trap, handler, arraysize(args), args),
       Nothing<bool>());
-  // 9. If Type(trapResultObj) is neither Object nor Undefined, throw a
-  //    TypeError exception.
+  // <spec step="9">If Type(trapResultObj) is neither Object nor Undefined,
+  // throw a TypeError exception.</spec>
   if (!trap_result_obj->IsJSReceiver() &&
       !trap_result_obj->IsUndefined(isolate)) {
     isolate->Throw(*isolate->factory()->NewTypeError(
         MessageTemplate::kProxyGetOwnPropertyDescriptorInvalid, name));
     return Nothing<bool>();
   }
-  // 10. Let targetDesc be ? target.[[GetOwnProperty]](P).
+  // <spec step="10">Let targetDesc be ? target.[[GetOwnProperty]](P).</spec>
   PropertyDescriptor target_desc;
   Maybe<bool> found =
       JSReceiver::GetOwnPropertyDescriptor(isolate, target, name, &target_desc);
   MAYBE_RETURN(found, Nothing<bool>());
-  // 11. If trapResultObj is undefined, then
+  // <spec step="11">If trapResultObj is undefined, then</spec>
   if (trap_result_obj->IsUndefined(isolate)) {
-    // 11a. If targetDesc is undefined, return undefined.
+    // <spec step="11.1">If targetDesc is undefined, return undefined.</spec>
     if (!found.FromJust()) return Just(false);
-    // 11b. If targetDesc.[[Configurable]] is false, throw a TypeError
-    //      exception.
+    // <spec step="11.2">If targetDesc.[[Configurable]] is false, throw a
+    // TypeError exception.</spec>
     if (!target_desc.configurable()) {
       isolate->Throw(*isolate->factory()->NewTypeError(
           MessageTemplate::kProxyGetOwnPropertyDescriptorUndefined, name));
       return Nothing<bool>();
     }
-    // 11c. Let extensibleTarget be ? IsExtensible(target).
+    // <spec step="12">Let extensibleTarget be ? IsExtensible(target).</spec>
     Maybe<bool> extensible_target = JSReceiver::IsExtensible(target);
     MAYBE_RETURN(extensible_target, Nothing<bool>());
     // 11d. (Assert)
-    // 11e. If extensibleTarget is false, throw a TypeError exception.
+    //
+    // <spec step="11.5">If extensibleTarget is false, throw a TypeError
+    // exception.</spec>
     if (!extensible_target.FromJust()) {
       isolate->Throw(*isolate->factory()->NewTypeError(
           MessageTemplate::kProxyGetOwnPropertyDescriptorNonExtensible, name));
       return Nothing<bool>();
     }
-    // 11f. Return undefined.
+    // <spec step="11.6">Return undefined.</spec>
     return Just(false);
   }
-  // 12. Let extensibleTarget be ? IsExtensible(target).
+  // <spec step="12">Let extensibleTarget be ? IsExtensible(target).</spec>
   Maybe<bool> extensible_target = JSReceiver::IsExtensible(target);
   MAYBE_RETURN(extensible_target, Nothing<bool>());
-  // 13. Let resultDesc be ? ToPropertyDescriptor(trapResultObj).
+  // <spec step="13">Let resultDesc be ?
+  // ToPropertyDescriptor(trapResultObj).</spec>
   if (!PropertyDescriptor::ToPropertyDescriptor(isolate, trap_result_obj,
                                                 desc)) {
     DCHECK(isolate->has_pending_exception());
     return Nothing<bool>();
   }
-  // 14. Call CompletePropertyDescriptor(resultDesc).
+  // <spec step="14">Call CompletePropertyDescriptor(resultDesc).</spec>
   PropertyDescriptor::CompletePropertyDescriptor(isolate, desc);
-  // 15. Let valid be IsCompatiblePropertyDescriptor (extensibleTarget,
-  //     resultDesc, targetDesc).
+  // <spec step="15">Let valid be
+  // IsCompatiblePropertyDescriptor(extensibleTarget, resultDesc,
+  // targetDesc).</spec>
   Maybe<bool> valid =
       IsCompatiblePropertyDescriptor(isolate, extensible_target.FromJust(),
                                      desc, &target_desc, name, kDontThrow);
   MAYBE_RETURN(valid, Nothing<bool>());
-  // 16. If valid is false, throw a TypeError exception.
+  // <spec step="16">If valid is false, throw a TypeError exception.</spec>
   if (!valid.FromJust()) {
     isolate->Throw(*isolate->factory()->NewTypeError(
         MessageTemplate::kProxyGetOwnPropertyDescriptorIncompatible, name));
     return Nothing<bool>();
   }
-  // 17. If resultDesc.[[Configurable]] is false, then
+  // <spec step="17">If resultDesc.[[Configurable]] is false, then</spec>
   if (!desc->configurable()) {
-    // 17a. If targetDesc is undefined or targetDesc.[[Configurable]] is true:
+    // <spec step="17.1">If targetDesc is undefined or
+    // targetDesc.[[Configurable]] is true, then</spec>
     if (target_desc.is_empty() || target_desc.configurable()) {
-      // 17a i. Throw a TypeError exception.
+      // <spec step="17.1.1">Throw a TypeError exception.</spec>
       isolate->Throw(*isolate->factory()->NewTypeError(
           MessageTemplate::kProxyGetOwnPropertyDescriptorNonConfigurable,
           name));
       return Nothing<bool>();
     }
   }
-  // 18. Return resultDesc.
+  // <spec step="18">Return resultDesc.</spec>
   return Just(true);
 }
 
@@ -15426,21 +15538,23 @@ Maybe<bool> JSReceiver::SetPrototype(Handle<JSReceiver> object,
                                 from_javascript, should_throw);
 }
 
-
 // ES6: 9.5.2 [[SetPrototypeOf]] (V)
 // static
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-setprototypeof-v">
 Maybe<bool> JSProxy::SetPrototype(Handle<JSProxy> proxy, Handle<Object> value,
                                   bool from_javascript,
                                   ShouldThrow should_throw) {
   Isolate* isolate = proxy->GetIsolate();
   STACK_CHECK(isolate, Nothing<bool>());
   Handle<Name> trap_name = isolate->factory()->setPrototypeOf_string();
-  // 1. Assert: Either Type(V) is Object or Type(V) is Null.
+  // <spec step="1">Assert: Either Type(V) is Object or Type(V) is Null.</spec>
   DCHECK(value->IsJSReceiver() || value->IsNull(isolate));
   // 2. Let handler be the value of the [[ProxyHandler]] internal slot of O.
   Handle<Object> handler(proxy->handler(), isolate);
-  // 3. If handler is null, throw a TypeError exception.
-  // 4. Assert: Type(handler) is Object.
+  // <spec step="3">If handler is null, throw a TypeError exception.</spec>
+  //
+  // <spec step="4">Assert: Type(handler) is Object.</spec>
   if (proxy->IsRevoked()) {
     isolate->Throw(*isolate->factory()->NewTypeError(
         MessageTemplate::kProxyRevoked, trap_name));
@@ -15448,18 +15562,21 @@ Maybe<bool> JSProxy::SetPrototype(Handle<JSProxy> proxy, Handle<Object> value,
   }
   // 5. Let target be the value of the [[ProxyTarget]] internal slot.
   Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate);
-  // 6. Let trap be ? GetMethod(handler, "getPrototypeOf").
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-getprototypeof"
+  // step="5">Let trap be ? GetMethod(handler, "getPrototypeOf").</spec>
   Handle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, trap,
       Object::GetMethod(Handle<JSReceiver>::cast(handler), trap_name),
       Nothing<bool>());
-  // 7. If trap is undefined, then return target.[[SetPrototypeOf]]().
+  // <spec step="7">If trap is undefined, then</spec>
   if (trap->IsUndefined(isolate)) {
     return JSReceiver::SetPrototype(target, value, from_javascript,
                                     should_throw);
   }
-  // 8. Let booleanTrapResult be ToBoolean(? Call(trap, handler, «target, V»)).
+  // <spec step="8">Let booleanTrapResult be ToBoolean(? Call(trap, handler, «
+  // target, V »)).</spec>
   Handle<Object> argv[] = {target, value};
   Handle<Object> trap_result;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -15467,34 +15584,35 @@ Maybe<bool> JSProxy::SetPrototype(Handle<JSProxy> proxy, Handle<Object> value,
       Execution::Call(isolate, trap, handler, arraysize(argv), argv),
       Nothing<bool>());
   bool bool_trap_result = trap_result->BooleanValue(isolate);
-  // 9. If booleanTrapResult is false, return false.
+  // <spec step="9">If booleanTrapResult is false, return false.</spec>
   if (!bool_trap_result) {
     RETURN_FAILURE(
         isolate, should_throw,
         NewTypeError(MessageTemplate::kProxyTrapReturnedFalsish, trap_name));
   }
-  // 10. Let extensibleTarget be ? IsExtensible(target).
+  // <spec step="10">Let extensibleTarget be ? IsExtensible(target).</spec>
   Maybe<bool> is_extensible = JSReceiver::IsExtensible(target);
   if (is_extensible.IsNothing()) return Nothing<bool>();
-  // 11. If extensibleTarget is true, return true.
+  // <spec step="11">If extensibleTarget is true, return true.</spec>
   if (is_extensible.FromJust()) {
     if (bool_trap_result) return Just(true);
     RETURN_FAILURE(
         isolate, should_throw,
         NewTypeError(MessageTemplate::kProxyTrapReturnedFalsish, trap_name));
   }
-  // 12. Let targetProto be ? target.[[GetPrototypeOf]]().
+  // <spec step="12">Let targetProto be ? target.[[GetPrototypeOf]]().</spec>
   Handle<Object> target_proto;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, target_proto,
                                    JSReceiver::GetPrototype(isolate, target),
                                    Nothing<bool>());
-  // 13. If SameValue(V, targetProto) is false, throw a TypeError exception.
+  // <spec step="13">If SameValue(V, targetProto) is false, throw a TypeError
+  // exception.</spec>
   if (bool_trap_result && !value->SameValue(*target_proto)) {
     isolate->Throw(*isolate->factory()->NewTypeError(
         MessageTemplate::kProxySetPrototypeOfNonExtensible));
     return Nothing<bool>();
   }
-  // 14. Return true.
+  // <spec step="14">Return true.</spec>
   return Just(true);
 }
 
@@ -16239,7 +16357,8 @@ Handle<Object> JSPromise::Fulfill(Handle<JSPromise> promise,
                                   Handle<Object> value) {
   Isolate* const isolate = promise->GetIsolate();
 
-  // 1. Assert: The value of promise.[[PromiseState]] is "pending".
+  // <spec href="https://tc39.github.io/ecma262/#sec-fulfillpromise"
+  // step="1">Assert: The value of promise.[[PromiseState]] is "pending".</spec>
   DCHECK_EQ(Promise::kPending, promise->status());
 
   // 2. Let reactions be promise.[[PromiseFulfillReactions]].
@@ -16267,7 +16386,8 @@ Handle<Object> JSPromise::Reject(Handle<JSPromise> promise,
   isolate->RunPromiseHook(PromiseHookType::kResolve, promise,
                           isolate->factory()->undefined_value());
 
-  // 1. Assert: The value of promise.[[PromiseState]] is "pending".
+  // <spec href="https://tc39.github.io/ecma262/#sec-fulfillpromise"
+  // step="1">Assert: The value of promise.[[PromiseState]] is "pending".</spec>
   DCHECK_EQ(Promise::kPending, promise->status());
 
   // 2. Let reactions be promise.[[PromiseRejectReactions]].
@@ -16281,8 +16401,9 @@ Handle<Object> JSPromise::Reject(Handle<JSPromise> promise,
   // 6. Set promise.[[PromiseState]] to "rejected".
   promise->set_status(Promise::kRejected);
 
-  // 7. If promise.[[PromiseIsHandled]] is false, perform
-  //    HostPromiseRejectionTracker(promise, "reject").
+  // <spec href="https://tc39.github.io/ecma262/#sec-rejectpromise" step="7">If
+  // promise.[[PromiseIsHandled]] is false, perform
+  // HostPromiseRejectionTracker(promise, "reject").</spec>
   if (!promise->has_handler()) {
     isolate->ReportPromiseReject(promise, reason, kPromiseRejectWithNoHandler);
   }
@@ -16293,6 +16414,8 @@ Handle<Object> JSPromise::Reject(Handle<JSPromise> promise,
 }
 
 // static
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-promise-resolve-functions">
 MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
                                        Handle<Object> resolution) {
   Isolate* const isolate = promise->GetIsolate();
@@ -16300,22 +16423,24 @@ MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
   isolate->RunPromiseHook(PromiseHookType::kResolve, promise,
                           isolate->factory()->undefined_value());
 
-  // 6. If SameValue(resolution, promise) is true, then
+  // <spec step="7">If SameValue(resolution, promise) is true, then</spec>
   if (promise.is_identical_to(resolution)) {
-    // a. Let selfResolutionError be a newly created TypeError object.
+    // <spec step="7.1">Let selfResolutionError be a newly created TypeError
+    // object.</spec>
     Handle<Object> self_resolution_error = isolate->factory()->NewTypeError(
         MessageTemplate::kPromiseCyclic, resolution);
-    // b. Return RejectPromise(promise, selfResolutionError).
+    // <spec step="7.2">Return RejectPromise(promise,
+    // selfResolutionError).</spec>
     return Reject(promise, self_resolution_error);
   }
 
-  // 7. If Type(resolution) is not Object, then
+  // <spec step="8">If Type(resolution) is not Object, then</spec>
   if (!resolution->IsJSReceiver()) {
-    // a. Return FulfillPromise(promise, resolution).
+    // <spec step="12.1">Return FulfillPromise(promise, resolution).</spec>
     return Fulfill(promise, resolution);
   }
 
-  // 8. Let then be Get(resolution, "then").
+  // <spec step="9">Let then be Get(resolution, "then").</spec>
   MaybeHandle<Object> then;
   if (isolate->IsPromiseThenLookupChainIntact(
           Handle<JSReceiver>::cast(resolution))) {
@@ -16330,24 +16455,25 @@ MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
                                 isolate->factory()->then_string());
   }
 
-  // 9. If then is an abrupt completion, then
+  // <spec step="10">If then is an abrupt completion, then</spec>
   Handle<Object> then_action;
   if (!then.ToHandle(&then_action)) {
-    // a. Return RejectPromise(promise, then.[[Value]]).
+    // <spec step="10.1">Return RejectPromise(promise, then.[[Value]]).</spec>
     Handle<Object> reason(isolate->pending_exception(), isolate);
     isolate->clear_pending_exception();
     return Reject(promise, reason, false);
   }
 
-  // 10. Let thenAction be then.[[Value]].
-  // 11. If IsCallable(thenAction) is false, then
+  // <spec step="11">Let thenAction be then.[[Value]].</spec>
+  //
+  // <spec step="12">If IsCallable(thenAction) is false, then</spec>
   if (!then_action->IsCallable()) {
-    // a. Return FulfillPromise(promise, resolution).
+    // <spec step="12.1">Return FulfillPromise(promise, resolution).</spec>
     return Fulfill(promise, resolution);
   }
 
-  // 12. Perform EnqueueJob("PromiseJobs", PromiseResolveThenableJob,
-  //                        «promise, resolution, thenAction»).
+  // <spec step="13">Perform EnqueueJob("PromiseJobs",
+  // PromiseResolveThenableJob, « promise, resolution, thenAction »).</spec>
   Handle<PromiseResolveThenableJobTask> task =
       isolate->factory()->NewPromiseResolveThenableJobTask(
           promise, Handle<JSReceiver>::cast(then_action),
@@ -16361,7 +16487,7 @@ MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
   }
   isolate->EnqueueMicrotask(task);
 
-  // 13. Return undefined.
+  // <spec step="14">Return undefined.</spec>
   return isolate->factory()->undefined_value();
 }
 

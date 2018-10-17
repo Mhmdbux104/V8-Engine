@@ -4294,6 +4294,7 @@ void BytecodeGenerator::VisitImportCallExpression(ImportCallExpression* expr) {
       .CallRuntime(Runtime::kDynamicImportCall, args);
 }
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-getiterator">
 void BytecodeGenerator::BuildGetIterator(Expression* iterable,
                                          IteratorType hint) {
   RegisterList args = register_allocator()->NewRegisterList(1);
@@ -4303,7 +4304,8 @@ void BytecodeGenerator::BuildGetIterator(Expression* iterable,
   VisitForAccumulatorValue(iterable);
 
   if (hint == IteratorType::kAsync) {
-    // Set method to GetMethod(obj, @@asyncIterator)
+    // <spec step="3.1.1">Set method to ? GetMethod(obj,
+    // @@asyncIterator).</spec>
     builder()->StoreAccumulatorInRegister(obj).LoadAsyncIteratorProperty(
         obj, feedback_index(feedback_spec()->AddLoadICSlot()));
 
@@ -4312,28 +4314,33 @@ void BytecodeGenerator::BuildGetIterator(Expression* iterable,
     builder()->JumpIfUndefined(&async_iterator_undefined);
     builder()->JumpIfNull(&async_iterator_null);
 
-    // Let iterator be Call(method, obj)
+    // <spec step="4">Let iterator be ? Call(method, obj).</spec>
     builder()->StoreAccumulatorInRegister(method).CallProperty(
         method, args, feedback_index(feedback_spec()->AddCallICSlot()));
 
-    // If Type(iterator) is not Object, throw a TypeError exception.
+    // <spec step="5">If Type(iterator) is not Object, throw a TypeError
+    // exception.</spec>
     builder()->JumpIfJSReceiver(&done);
     builder()->CallRuntime(Runtime::kThrowSymbolAsyncIteratorInvalid);
 
     builder()->Bind(&async_iterator_undefined);
     builder()->Bind(&async_iterator_null);
-    // If method is undefined,
-    //     Let syncMethod be GetMethod(obj, @@iterator)
+    // <spec step="3.1.2">If method is undefined, then</spec>
+    //
+    // <spec step="3.1.2.1">Let syncMethod be ? GetMethod(obj,
+    // @@iterator).</spec>
     builder()
         ->LoadIteratorProperty(obj,
                                feedback_index(feedback_spec()->AddLoadICSlot()))
         .StoreAccumulatorInRegister(method);
 
-    //     Let syncIterator be Call(syncMethod, obj)
+    // <spec step="4">Let iterator be ? Call(method, obj).</spec>
     builder()->CallProperty(method, args,
                             feedback_index(feedback_spec()->AddCallICSlot()));
 
-    // Return CreateAsyncFromSyncIterator(syncIterator)
+    // <spec step="3.1.2.3">Return ?
+    // CreateAsyncFromSyncIterator(syncIteratorRecord).</spec>
+    //
     // alias `method` register as it's no longer used
     Register sync_iter = method;
     builder()->StoreAccumulatorInRegister(sync_iter).CallRuntime(
@@ -4341,18 +4348,20 @@ void BytecodeGenerator::BuildGetIterator(Expression* iterable,
 
     builder()->Bind(&done);
   } else {
-    // Let method be GetMethod(obj, @@iterator).
+    // <spec step="3.1.2.1">Let syncMethod be ? GetMethod(obj,
+    // @@iterator).</spec>
     builder()
         ->StoreAccumulatorInRegister(obj)
         .LoadIteratorProperty(obj,
                               feedback_index(feedback_spec()->AddLoadICSlot()))
         .StoreAccumulatorInRegister(method);
 
-    // Let iterator be Call(method, obj).
+    // <spec step="4">Let iterator be ? Call(method, obj).</spec>
     builder()->CallProperty(method, args,
                             feedback_index(feedback_spec()->AddCallICSlot()));
 
-    // If Type(iterator) is not Object, throw a TypeError exception.
+    // <spec step="5">If Type(iterator) is not Object, throw a TypeError
+    // exception.</spec>
     BytecodeLabel no_type_error;
     builder()->JumpIfJSReceiver(&no_type_error);
     builder()->CallRuntime(Runtime::kThrowSymbolIteratorInvalid);

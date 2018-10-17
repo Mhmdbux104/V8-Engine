@@ -18,6 +18,8 @@ namespace internal {
 // ES #sec-dataview-objects
 
 // ES #sec-dataview-constructor
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-dataview-buffer-byteoffset-bytelength">
 BUILTIN(DataViewConstructor) {
   HandleScope scope(isolate);
   if (args.new_target()->IsUndefined(isolate)) {  // [[Call]]
@@ -33,29 +35,36 @@ BUILTIN(DataViewConstructor) {
   Handle<Object> byte_offset = args.atOrUndefined(isolate, 2);
   Handle<Object> byte_length = args.atOrUndefined(isolate, 3);
 
-  // 2. If Type(buffer) is not Object, throw a TypeError exception.
-  // 3. If buffer does not have an [[ArrayBufferData]] internal slot, throw a
-  //    TypeError exception.
+  // <spec step="2">If Type(buffer) is not Object, throw a TypeError
+  // exception.</spec>
+  //
+  //
+  // <spec step="3">If buffer does not have an [[ArrayBufferData]] internal
+  // slot, throw a TypeError exception.</spec>
   if (!buffer->IsJSArrayBuffer()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kDataViewNotArrayBuffer));
   }
   Handle<JSArrayBuffer> array_buffer = Handle<JSArrayBuffer>::cast(buffer);
 
-  // 4. Let offset be ? ToIndex(byteOffset).
+  // <spec step="4">Let offset be ? ToIndex(byteOffset).</spec>
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, byte_offset,
       Object::ToIndex(isolate, byte_offset, MessageTemplate::kInvalidOffset));
   size_t view_byte_offset = byte_offset->Number();
 
-  // 5. If IsDetachedBuffer(buffer) is true, throw a TypeError exception.
+  // <spec step="11">If IsDetachedBuffer(buffer) is true, throw a TypeError
+  // exception.</spec>
+  //
   //    We currently violate the specification at this point. TODO: Fix that.
 
   // 6. Let bufferByteLength be the value of buffer's
-  // [[ArrayBufferByteLength]] internal slot.
+  //
+  // <spec step="3">... internal slot, ...</spec>
   size_t const buffer_byte_length = array_buffer->byte_length();
 
-  // 7. If offset > bufferByteLength, throw a RangeError exception.
+  // <spec step="7">If offset &gt; bufferByteLength, throw a RangeError
+  // exception.</spec>
   if (view_byte_offset > buffer_byte_length) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewRangeError(MessageTemplate::kInvalidOffset, byte_offset));
@@ -63,14 +72,16 @@ BUILTIN(DataViewConstructor) {
 
   size_t view_byte_length;
   if (byte_length->IsUndefined(isolate)) {
-    // 8. If byteLength is either not present or undefined, then
-    //       a. Let viewByteLength be bufferByteLength - offset.
+    // <spec step="8">If byteLength is either not present or undefined,
+    // then</spec>
+    //
+    // <spec step="8.1">Let viewByteLength be bufferByteLength - offset.</spec>
     view_byte_length = buffer_byte_length - view_byte_offset;
   } else {
-    // 9. Else,
-    //       a. Let viewByteLength be ? ToIndex(byteLength).
-    //       b. If offset+viewByteLength > bufferByteLength, throw a
-    //          RangeError exception.
+    // <spec step="9.1">Let viewByteLength be ? ToIndex(byteLength).</spec>
+    //
+    // <spec step="9.2">If offset + viewByteLength &gt; bufferByteLength, throw
+    // a RangeError exception.</spec>
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
         isolate, byte_length,
         Object::ToIndex(isolate, byte_length,
@@ -82,9 +93,9 @@ BUILTIN(DataViewConstructor) {
     view_byte_length = byte_length->Number();
   }
 
-  // 10. Let O be ? OrdinaryCreateFromConstructor(NewTarget,
-  //     "%DataViewPrototype%", «[[DataView]], [[ViewedArrayBuffer]],
-  //     [[ByteLength]], [[ByteOffset]]»).
+  // <spec step="10">Let O be ? OrdinaryCreateFromConstructor(NewTarget,
+  // "%DataViewPrototype%", « [[DataView]], [[ViewedArrayBuffer]],
+  // [[ByteLength]], [[ByteOffset]] »).</spec>
   Handle<JSObject> result;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, result,
@@ -93,16 +104,16 @@ BUILTIN(DataViewConstructor) {
     Handle<JSDataView>::cast(result)->SetEmbedderField(i, Smi::kZero);
   }
 
-  // 11. Set O's [[ViewedArrayBuffer]] internal slot to buffer.
+  // <spec step="12">Set O.[[ViewedArrayBuffer]] to buffer.</spec>
   Handle<JSDataView>::cast(result)->set_buffer(*array_buffer);
 
-  // 12. Set O's [[ByteLength]] internal slot to viewByteLength.
+  // <spec step="13">Set O.[[ByteLength]] to viewByteLength.</spec>
   Handle<JSDataView>::cast(result)->set_byte_length(view_byte_length);
 
-  // 13. Set O's [[ByteOffset]] internal slot to offset.
+  // <spec step="14">Set O.[[ByteOffset]] to offset.</spec>
   Handle<JSDataView>::cast(result)->set_byte_offset(view_byte_offset);
 
-  // 14. Return O.
+  // <spec step="15">Return O.</spec>
   return *result;
 }
 
