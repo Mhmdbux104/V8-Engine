@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "ed578e70_b9226c49",
+        "filename": "src/value-serializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1114080
+      },
+      "writtenOn": "2018-10-17T13:48:56Z",
+      "side": 1,
+      "message": "Is there a way to create an object with embedder fields with a JS constructor function?",
+      "parentUuid": "9e8980d8_b6ebbcde",
+      "range": {
+        "startLine": 468,
+        "startChar": 7,
+        "endLine": 468,
+        "endChar": 26
+      },
+      "revId": "ff0f33ee0a2bed9fc414faa788522e5547dce738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3b3550c_1396e6c4",
         "filename": "src/value-serializer.cc",
         "patchSetId": 9
