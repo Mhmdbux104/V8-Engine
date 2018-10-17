@@ -22,6 +22,30 @@
       "revId": "2e1ba8ab5915b803b3e8f7e111ac51bca6574681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de361bb5_9b795e86",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3266,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-10-17T12:08:15Z",
+      "side": 1,
+      "message": "The next block in sequential order might not actually be a successor in the cfg. Also, this thing at some point ignored deferred predecessors. \nThe basic idea is that this only drops to zero if there is a single non-deferred predecessor which is the previous block. I agree, without filtering deferred blocks this can be expressed way easier...",
+      "parentUuid": "0e3c0342_a102069e",
+      "range": {
+        "startLine": 3259,
+        "startChar": 0,
+        "endLine": 3266,
+        "endChar": 5
+      },
+      "revId": "2e1ba8ab5915b803b3e8f7e111ac51bca6574681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
