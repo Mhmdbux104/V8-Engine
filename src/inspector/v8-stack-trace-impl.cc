@@ -273,6 +273,14 @@ V8StackTraceImpl::buildInspectorObjectImpl(V8Debugger* debugger) const {
                                     m_maxAsyncDepth);
 }
 
+std::unique_ptr<protocol::Runtime::StackTrace>
+V8StackTraceImpl::buildInspectorObjectImpl(V8Debugger* debugger,
+                                           int maxDepth) const {
+  return buildInspectorObjectCommon(debugger, m_frames, String16(),
+                                    m_asyncParent.lock(), m_externalParent,
+                                    maxDepth);
+}
+
 std::unique_ptr<protocol::Runtime::API::StackTrace>
 V8StackTraceImpl::buildInspectorObject() const {
   return buildInspectorObjectImpl(nullptr);
