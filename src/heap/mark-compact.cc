@@ -2093,26 +2093,15 @@ void MarkCompactCollector::ClearJSWeakCells() {
     return;
   }
   JSWeakCell* weak_cell;
-  bool schedule_cleanup_task = false;
   HandleScope handle_scope(isolate());
+  std::set<JSWeakFactory*> factories_to_cleanup;
   while (weak_objects_.js_weak_cells.Pop(kMainThread, &weak_cell)) {
     // We do not insert cleared weak cells into the list, so the value
     // cannot be a Smi here.
     HeapObject* target = HeapObject::cast(weak_cell->target());
     JSWeakFactory* weak_factory = weak_cell->factory();
     if (!non_atomic_marking_state()->IsBlackOrGrey(target)) {
-      if (!weak_factory->NeedsCleanup()) {
-        // This is the first dirty JSWeakCell of that JSWeakFactory. Record
-        // the dirty JSWeakFactory in the native context.
-        isolate()->native_context()->AddDirtyJSWeakFactory(
-            weak_factory, isolate(),
-            [](HeapObject* object, Object** slot, Object* target) {
-              if (target->IsHeapObject()) {
-                RecordSlot(object, slot, HeapObject::cast(target));
-              }
-            });
-        schedule_cleanup_task = true;
-      }
+      factories_to_cleanup.insert(weak_factory);
       // We're modifying the pointers in JSWeakCell and JSWeakFactory during GC;
       // thus we need to record the slots it writes. The normal write barrier is
       // not enough, since it's disabled before GC.
@@ -2130,7 +2119,17 @@ void MarkCompactCollector::ClearJSWeakCells() {
       RecordSlot(weak_cell, slot, HeapObject::cast(*slot));
     }
   }
-  if (schedule_cleanup_task) {
+  if (factories_to_cleanup.size() > 0) {
+    for (auto* weak_factory : factories_to_cleanup) {
+      isolate()->native_context()->AddDirtyJSWeakFactory(
+          weak_factory, isolate(),
+          [](HeapObject* object, Object** slot, Object* target) {
+            if (target->IsHeapObject()) {
+              RecordSlot(object, slot, HeapObject::cast(target));
+            }
+          });
+    }
+
     // TODO(marja): Make this a microtask.
     v8::Platform* platform = V8::GetCurrentPlatform();
     v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate());
