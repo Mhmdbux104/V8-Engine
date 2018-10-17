@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa66ed09_ca20e64a",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-17T11:06:53Z",
+      "side": 1,
+      "message": "Can you please add a test for this?",
+      "revId": "5fa229ecc87d38903bf36d31e1f25b9034fab8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c63be169_ee605335",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-17T11:06:53Z",
+      "side": 1,
+      "message": "Can you please add a test for this?",
+      "revId": "5fa229ecc87d38903bf36d31e1f25b9034fab8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c7030cf_8a0b9fa2",
+        "filename": "test/intl/segmenter/segment-iterator-ownPropertyDescriptor.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-17T11:06:53Z",
+      "side": 1,
+      "message": "Please format this file",
+      "revId": "5fa229ecc87d38903bf36d31e1f25b9034fab8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90e28bc4_c93dd706",
+        "filename": "test/intl/segmenter/segment.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-17T11:06:53Z",
+      "side": 1,
+      "message": "assertDoesNotThrow takes a function. This should be assertDoesNotThrow(() \u003d\u003e seg.segment());\n\nSame for below",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "5fa229ecc87d38903bf36d31e1f25b9034fab8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3cf143e_0eb53c1e",
+        "filename": "test/intl/segmenter/segment.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-17T11:06:53Z",
+      "side": 1,
+      "message": "I love JavaScript :\u0027)",
+      "revId": "5fa229ecc87d38903bf36d31e1f25b9034fab8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7cde5b6_87c28515",
+        "filename": "test/intl/segmenter/segment.js",
+        "patchSetId": 38
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-17T11:06:53Z",
+      "side": 1,
+      "message": "Please add a test for assertThrows(() \u003d\u003e seg.segment(Symbol()))",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "5fa229ecc87d38903bf36d31e1f25b9034fab8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
