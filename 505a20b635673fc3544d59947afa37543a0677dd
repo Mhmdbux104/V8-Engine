@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "030fe50f_fb588edc",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4190,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-17T06:30:19Z",
+      "side": 1,
+      "message": "Make this const too.",
+      "revId": "505a20b635673fc3544d59947afa37543a0677dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8fdc449_297c4fbe",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4200,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-17T06:30:19Z",
+      "side": 1,
+      "message": "We can use CopyElements (memcpy) because (1) we don\u0027t need to replace any values and (2) {to_elements} is in new-space, hence no write barrier is needed.",
+      "revId": "505a20b635673fc3544d59947afa37543a0677dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
