@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "41e175e2_3de3d7fa",
+        "filename": "DEPS",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-10-17T16:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76a23b4d_1d3dabca",
+      "range": {
+        "startLine": 87,
+        "startChar": 19,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "572ee307_d5f42f79",
         "filename": "test/BUILD.gn",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ce6400cb_06009aa5",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-10-17T16:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "572ee307_d5f42f79",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2652d5a5_2e05bcc8",
         "filename": "test/wasm-js/BUILD.gn",
         "patchSetId": 6
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "60e8aed6_908cfbd5",
+        "filename": "test/wasm-js/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-10-17T16:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2652d5a5_2e05bcc8",
+      "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0a5f545_d9dd3924",
         "filename": "test/wasm-js/OWNERS",
         "patchSetId": 6
@@ -76,6 +142,24 @@
       "writtenOn": "2018-10-17T07:34:43Z",
       "side": 1,
       "message": "Is it necessary to have owners here?",
+      "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac335540_eab21c4a",
+        "filename": "test/wasm-js/OWNERS",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-10-17T16:20:18Z",
+      "side": 1,
+      "message": "Suppose not, removing.",
+      "parentUuid": "a0a5f545_d9dd3924",
       "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "9ae01e00_f0157ac0",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-10-17T16:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a061c2b6_06f02281",
+      "range": {
+        "startLine": 17,
+        "startChar": 44,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e30d3fec_0be52852",
         "filename": "test/wasm-js/testcfg.py",
         "patchSetId": 6
@@ -125,6 +233,30 @@
       "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66339270_1f41c1d9",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-10-17T16:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e30d3fec_0be52852",
+      "range": {
+        "startLine": 30,
+        "startChar": 55,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "cf4b5267_20c7fd52",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-10-17T16:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ed87533_c9d90151",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 64
+      },
+      "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "553ef36e_09839763",
         "filename": "test/wasm-js/testcfg.py",
         "patchSetId": 6
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "05bcbde5_b851ee8c",
+        "filename": "test/wasm-js/testcfg.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-10-17T16:20:18Z",
+      "side": 1,
+      "message": "Oops, fixed. There are relative paths here, but they were working properly because everything else matches the first case.",
+      "parentUuid": "553ef36e_09839763",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 24
+      },
+      "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f4c931b_e3fd2d26",
         "filename": "tools/testrunner/base_runner.py",
         "patchSetId": 6
@@ -185,6 +365,30 @@
       "writtenOn": "2018-10-17T07:58:50Z",
       "side": 1,
       "message": "How slow are the test cases? If there are a few slow outliers, this entry could be moved one or two higher up. However, if all tests are lighting-fast, the entry could be moved down. If none of the two, just keep it where it is :)",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "972369b46f3aa6fb209804fdf6b0e2385070bcba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a31725_3f6b3c64",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-10-17T16:20:18Z",
+      "side": 1,
+      "message": "It runs pretty fast, though I\u0027m not sure relative to other tests here. I\u0027ve moved it down a few :)",
+      "parentUuid": "2f4c931b_e3fd2d26",
       "range": {
         "startLine": 51,
         "startChar": 4,
