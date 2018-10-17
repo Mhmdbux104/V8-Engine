@@ -5791,6 +5791,7 @@ Genesis::Genesis(
         CreateNewGlobals(global_proxy_template, global_proxy);
     InitializeGlobal(global_object, empty_function, context_type);
     InitializeNormalizedMapCaches();
+    native_context()->set_microtask_queue(heap()->default_microtask_queue());
 
     if (!InstallNatives(context_type)) return;
     if (!InstallExtraNatives()) return;

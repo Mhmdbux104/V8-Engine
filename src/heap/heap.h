@@ -677,6 +677,8 @@ class Heap {
 
   void SetBuiltinsConstantsTable(FixedArray* cache);
 
+  void SetIncomingMicrotasks(FixedArray* new_incoming_microtasks);
+
   // ===========================================================================
   // Inline allocation. ========================================================
   // ===========================================================================

@@ -22,6 +22,11 @@ class Microtask : public Struct {
   DECL_CAST(Microtask)
   DECL_VERIFIER(Microtask)
 
+  DECL_ACCESSORS(context, HeapObject)
+
+  static const int kContextOffset = Struct::kHeaderSize;
+  static const int kHeaderSize = kContextOffset + kPointerSize;
+
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(Microtask);
 };
@@ -53,11 +58,9 @@ class CallbackTask : public Microtask {
 class CallableTask : public Microtask {
  public:
   DECL_ACCESSORS(callable, JSReceiver)
-  DECL_ACCESSORS(context, Context)
 
   static const int kCallableOffset = Microtask::kHeaderSize;
-  static const int kContextOffset = kCallableOffset + kPointerSize;
-  static const int kSize = kContextOffset + kPointerSize;
+  static const int kSize = kCallableOffset + kPointerSize;
 
   // Dispatched behavior.
   DECL_CAST(CallableTask)

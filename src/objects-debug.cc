@@ -1355,7 +1355,13 @@ void MicrotaskQueue::MicrotaskQueueVerify(Isolate* isolate) {
   CHECK(IsMicrotaskQueue());
   VerifyHeapPointer(isolate, queue());
   VerifySmiField(kPendingMicrotaskCountOffset);
+  VerifySmiField(kIncomingMicrotaskCountOffset);
+  VerifySmiField(kBucketBeginOffset);
+  VerifySmiField(kBucketCurrentOffset);
+
   CHECK_LE(pending_microtask_count(), queue()->length());
+  CHECK_LE(incoming_microtask_count(),
+           isolate->total_incoming_microtask_count());
 }
 
 void PromiseFulfillReactionJobTask::PromiseFulfillReactionJobTaskVerify(
