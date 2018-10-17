@@ -204,7 +204,7 @@ class GitRecipesMixin(object):
       args.append("--reverse")
     args.append(Quoted(patch_file))
     self.Git(MakeArgs(args), **kwargs)
-
+  
   def GitUpload(self, reviewer="", force=False, cq=False,
                 cq_dry_run=False, bypass_hooks=False, cc="", tbr_reviewer="",
                 no_autocc=False, **kwargs):

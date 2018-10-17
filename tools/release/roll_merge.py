@@ -143,7 +143,7 @@ class ApplyPatches(Step):
       self.ApplyPatch(self.Config("TEMPORARY_PATCH_FILE"))
     if self._options.patch:
       self.ApplyPatch(self._options.patch)
-
+  
 
 class PrepareVersion(Step):
   MESSAGE = "Prepare version file."

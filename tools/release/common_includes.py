@@ -360,7 +360,7 @@ class GitInterface(VCInterface):
 
   def RemoteMasterBranch(self):
     return "origin/master"
-
+  
   def RemoteCandidateBranch(self):
     return "origin/candidates"
 
