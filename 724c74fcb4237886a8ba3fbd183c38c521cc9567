@@ -45,6 +45,30 @@
       "revId": "724c74fcb4237886a8ba3fbd183c38c521cc9567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5078c5ab_0e969807",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-17T09:52:40Z",
+      "side": 1,
+      "message": "A suggestion:\n\n +is_target_simulator \u003d (target_cpu !\u003d v8_target_cpu \u0026\u0026 !v8_multi_arch_build) ||\n +                      (current_cpu !\u003d v8_current_cpu \u0026\u0026 v8_multi_arch_build)\n [...]\n +  v8_untrusted_code_mitigations \u003d\n +      v8_current_cpu !\u003d \"x86\" \u0026\u0026 (is_android || is_target_simulator)\n\nI checked that it works locally, declare_args() picks up is_target_simulator correctly if it is defined before the function. Wdyt?",
+      "parentUuid": "63cf0197_ebfd3351",
+      "range": {
+        "startLine": 160,
+        "startChar": 48,
+        "endLine": 160,
+        "endChar": 75
+      },
+      "revId": "724c74fcb4237886a8ba3fbd183c38c521cc9567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
