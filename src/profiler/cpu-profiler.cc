@@ -230,6 +230,34 @@ void* SamplingEventsProcessor::operator new(size_t size) {
 
 void SamplingEventsProcessor::operator delete(void* ptr) { AlignedFree(ptr); }
 
+ManualEventsProcessor::ManualEventsProcessor(Isolate* isolate,
+                                             ProfileGenerator* generator)
+    : ProfilerEventsProcessor(isolate, generator) {}
+
+ManualEventsProcessor::~ManualEventsProcessor() = default;
+
+void ManualEventsProcessor::Run() {
+  while (!!base::Relaxed_Load(&running_)) {
+    base::TimeDelta delta = base::TimeDelta::FromMilliseconds(1);
+    base::OS::Sleep(delta);
+  }
+}
+
+ProfilerEventsProcessor::SampleProcessingResult
+ManualEventsProcessor::ProcessOneSample() {
+  TickSampleEventRecord record1;
+  if (ticks_from_vm_buffer_.Peek(&record1) &&
+      (record1.order == last_processed_code_event_id_)) {
+    TickSampleEventRecord record;
+    ticks_from_vm_buffer_.Dequeue(&record);
+    generator_->RecordTickSample(record.sample);
+    return OneSampleProcessed;
+  }
+
+  if (ticks_from_vm_buffer_.IsEmpty()) return NoSamplesInQueue;
+  return FoundSampleForNextCodeEvent;
+}
+
 int CpuProfiler::GetProfilesCount() {
   // The count of profiles doesn't depend on a security token.
   return static_cast<int>(profiles_->profiles()->size());

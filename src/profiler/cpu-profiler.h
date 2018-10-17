@@ -205,6 +205,18 @@ class SamplingEventsProcessor : public ProfilerEventsProcessor {
   const base::TimeDelta period_;  // Samples & code events processing period.
 };
 
+class ManualEventsProcessor : public ProfilerEventsProcessor {
+ public:
+  ManualEventsProcessor(Isolate* isolate, ProfileGenerator* generator);
+
+  ~ManualEventsProcessor() override;
+
+  void Run() override;
+
+ private:
+  SampleProcessingResult ProcessOneSample() override;
+};
+
 class CpuProfiler {
  public:
   explicit CpuProfiler(Isolate* isolate);
