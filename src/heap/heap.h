@@ -672,8 +672,8 @@ class Heap {
   // snapshot blob, we need to reset it before serializing.
   void ClearStackLimits();
 
-  void RegisterStrongRoots(Object** start, Object** end);
-  void UnregisterStrongRoots(Object** start);
+  void RegisterStrongRoots(Address* start, Address* end);
+  void UnregisterStrongRoots(Address* start);
 
   void SetBuiltinsConstantsTable(FixedArray* cache);
 

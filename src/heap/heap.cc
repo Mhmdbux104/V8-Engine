@@ -5178,21 +5178,20 @@ void Heap::RememberUnmappedPage(Address page, bool compacted) {
   remembered_unmapped_pages_index_ %= kRememberedUnmappedPages;
 }
 
-void Heap::RegisterStrongRoots(Object** start, Object** end) {
+void Heap::RegisterStrongRoots(Address* start, Address* end) {
   StrongRootsList* list = new StrongRootsList();
   list->next = strong_roots_list_;
-  list->start = start;
-  list->end = end;
+  list->start = reinterpret_cast<Object**>(start);
+  list->end = reinterpret_cast<Object**>(end);
   strong_roots_list_ = list;
 }
 
-
-void Heap::UnregisterStrongRoots(Object** start) {
+void Heap::UnregisterStrongRoots(Address* start) {
   StrongRootsList* prev = nullptr;
   StrongRootsList* list = strong_roots_list_;
   while (list != nullptr) {
     StrongRootsList* next = list->next;
-    if (list->start == start) {
+    if (list->start == reinterpret_cast<Object**>(start)) {
       if (prev) {
         prev->next = next;
       } else {
