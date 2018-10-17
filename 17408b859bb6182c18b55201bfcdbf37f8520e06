@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "48447016_a948e735",
+        "filename": "snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2018-10-17T01:18:22Z",
+      "side": 1,
+      "message": "This is not unreachable branch. I\u0027ll add a comment about the reason to set it to \"\".",
+      "parentUuid": "ccf41192_3778ee89",
+      "revId": "17408b859bb6182c18b55201bfcdbf37f8520e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c842eedd_36f0ce8d",
         "filename": "src/arm64/disasm-arm64.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e2744259_1741c402",
+        "filename": "src/arm64/disasm-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3747,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2018-10-17T01:18:22Z",
+      "side": 1,
+      "message": "Yes, for this specific case, extending 32-bit shift result to 64-bit is quite safe, but the warning might still be helpful since V8 ARM64 started as LP64, and also not so many places need this fix. Let me know if you prefer disable this warning.",
+      "parentUuid": "c842eedd_36f0ce8d",
+      "revId": "17408b859bb6182c18b55201bfcdbf37f8520e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eae61ee2_20f8c4e7",
         "filename": "test/cctest/test-fuzz-arm64.cc",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "17408b859bb6182c18b55201bfcdbf37f8520e06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b60fce_dfe83d09",
+        "filename": "test/cctest/test-fuzz-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2018-10-17T01:18:22Z",
+      "side": 1,
+      "message": "This is great point. I missed this for the test. Fixed it by combine 2 rand() call to get 32-bit randomness.",
+      "parentUuid": "eae61ee2_20f8c4e7",
+      "revId": "17408b859bb6182c18b55201bfcdbf37f8520e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
