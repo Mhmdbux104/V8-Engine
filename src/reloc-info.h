@@ -186,6 +186,10 @@ class RelocInfo {
 #endif
   }
 
+  static bool NeedsRelocation(Mode mode) {
+    return (ModeMask(mode) && kApplyMask) != 0;
+  }
+
   static constexpr int ModeMask(Mode mode) { return 1 << mode; }
 
   // Accessors
