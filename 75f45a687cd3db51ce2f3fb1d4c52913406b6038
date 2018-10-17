@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f40f6ca_ee2642d0",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-17T14:51:26Z",
+      "side": 1,
+      "message": "+machenbach, is this part related to something outside the V8 repo? What\u0027s the proper way to treat this?",
+      "revId": "75f45a687cd3db51ce2f3fb1d4c52913406b6038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
