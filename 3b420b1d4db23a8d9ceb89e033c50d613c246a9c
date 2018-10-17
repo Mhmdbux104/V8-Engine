@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73e9c731_f66a0250",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-17T12:58:22Z",
+      "side": 1,
+      "message": "Can you move this inline into the Next method? There\u0027s just one caller for this AFAICT",
+      "range": {
+        "startLine": 148,
+        "startChar": 19,
+        "endLine": 148,
+        "endChar": 38
+      },
+      "revId": "3b420b1d4db23a8d9ceb89e033c50d613c246a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ae49f9_e0704f44",
+        "filename": "src/objects/js-segment-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-17T12:58:22Z",
+      "side": 1,
+      "message": "This is just isolate-\u003efactory()-\u003eNewNumberFromInt(position); \nNo need to call Position() which does a lot more work",
+      "revId": "3b420b1d4db23a8d9ceb89e033c50d613c246a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
