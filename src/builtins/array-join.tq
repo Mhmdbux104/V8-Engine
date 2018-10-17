@@ -247,8 +247,11 @@ module array {
             deferred {
               loadJoinElements = LoadJoinElement<GenericElementsAccessor>;
 
+              // Create a new buffer for the fall back with a conservative size
+              // allowing entries for the remaining elements, the joined string
+              // of the old buffer, and a separator entry.
               const temp: String = BufferJoin(buffer, sep);
-              buffer = BufferInit((len - k), sep);
+              buffer = BufferInit((len - k + 2), sep);
               buffer = BufferAdd(buffer, temp, 0, separatorLength);
             }
         }
