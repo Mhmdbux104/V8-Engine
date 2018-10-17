@@ -73,6 +73,7 @@ IteratorRecord IteratorBuiltinsAssembler::GetIterator(Node* context,
   }
 }
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-iteratornext">
 Node* IteratorBuiltinsAssembler::IteratorStep(
     Node* context, const IteratorRecord& iterator, Label* if_done,
     Node* fast_iterator_result_map, Label* if_exception, Variable* exception) {
@@ -82,7 +83,8 @@ Node* IteratorBuiltinsAssembler::IteratorStep(
   Node* result = CallJS(callable, context, iterator.next, iterator.object);
   GotoIfException(result, if_exception, exception);
 
-  // 3. If Type(result) is not Object, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-iteratornext" step="3">If
+  // Type(result) is not Object, throw a TypeError exception.</spec>
   Label if_notobject(this, Label::kDeferred), return_result(this);
   GotoIf(TaggedIsSmi(result), &if_notobject);
   Node* result_map = LoadMap(result);
@@ -91,7 +93,8 @@ Node* IteratorBuiltinsAssembler::IteratorStep(
     // Fast iterator result case:
     Label if_generic(this);
 
-    // 4. Return result.
+    // <spec href="https://tc39.github.io/ecma262/#sec-iteratornext"
+    // step="4">Return result.</spec>
     GotoIfNot(WordEqual(result_map, fast_iterator_result_map), &if_generic);
 
     // IteratorComplete
@@ -104,7 +107,8 @@ Node* IteratorBuiltinsAssembler::IteratorStep(
 
   // Generic iterator result case:
   {
-    // 3. If Type(result) is not Object, throw a TypeError exception.
+    // <spec href="https://tc39.github.io/ecma262/#sec-iteratornext" step="3">If
+    // Type(result) is not Object, throw a TypeError exception.</spec>
     GotoIfNot(IsJSReceiverMap(result_map), &if_notobject);
 
     // IteratorComplete
@@ -157,6 +161,7 @@ Node* IteratorBuiltinsAssembler::IteratorValue(Node* context, Node* result,
   return var_value.value();
 }
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-asynciteratorclose">
 void IteratorBuiltinsAssembler::IteratorCloseOnException(
     Node* context, const IteratorRecord& iterator, Label* if_exception,
     Variable* exception) {
@@ -168,22 +173,28 @@ void IteratorBuiltinsAssembler::IteratorCloseOnException(
   CSA_ASSERT(this, IsNotTheHole(exception->value()));
   CSA_ASSERT(this, IsJSReceiver(iterator.object));
 
-  // Let return be ? GetMethod(iterator, "return").
+  // <spec href="https://tc39.github.io/ecma262/#sec-asynciteratorclose"
+  // step="4">Let return be ? GetMethod(iterator, "return").</spec>
   Node* method =
       GetProperty(context, iterator.object, factory()->return_string());
   GotoIfException(method, if_exception, exception);
 
-  // If return is undefined, return Completion(completion).
+  // <spec href="https://tc39.github.io/ecma262/#sec-asynciteratorclose"
+  // step="5">If return is undefined, return Completion(completion).</spec>
   GotoIf(Word32Or(IsUndefined(method), IsNull(method)), if_exception);
 
   {
-    // Let innerResult be Call(return, iterator, « »).
+    // <spec href="https://tc39.github.io/ecma262/#sec-asynciteratorclose"
+    // step="6">Let innerResult be Call(return, iterator, « »).</spec>
+    //
     // If an exception occurs, the original exception remains bound
     Node* inner_result =
         CallJS(CodeFactory::Call(isolate()), context, method, iterator.object);
     GotoIfException(inner_result, if_exception, nullptr);
 
-    // (If completion.[[Type]] is throw) return Completion(completion).
+    // <spec href="https://tc39.github.io/ecma262/#sec-asynciteratorclose"
+    // step="8">If completion.[[Type]] is throw, return
+    // Completion(completion).</spec>
     Goto(if_exception);
   }
 }
@@ -198,28 +209,40 @@ void IteratorBuiltinsAssembler::IteratorCloseOnException(
   Unreachable();
 }
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-iterabletolist">
 TNode<JSArray> IteratorBuiltinsAssembler::IterableToList(
     TNode<Context> context, TNode<Object> iterable, TNode<Object> iterator_fn) {
-  // 1. Let iteratorRecord be ? GetIterator(items, method).
+  // <spec href="https://tc39.github.io/ecma262/#sec-iterabletolist"
+  // step="1">Let iteratorRecord be ? GetIterator(items, sync, method).</spec>
   IteratorRecord iterator_record = GetIterator(context, iterable, iterator_fn);
 
-  // 2. Let values be a new empty List.
+  // <spec href="https://tc39.github.io/ecma262/#sec-iterabletolist"
+  // step="2">Let values be a new empty List.</spec>
   GrowableFixedArray values(state());
 
   Variable* vars[] = {values.var_array(), values.var_length(),
                       values.var_capacity()};
   Label loop_start(this, 3, vars), done(this);
   Goto(&loop_start);
-  // 3. Let next be true.
-  // 4. Repeat, while next is not false
+  // <spec href="https://tc39.github.io/ecma262/#sec-iterabletolist"
+  // step="3">Let next be true.</spec>
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-iterabletolist"
+  // step="4">Repeat, while next is not false</spec>
   BIND(&loop_start);
   {
-    //  a. Set next to ? IteratorStep(iteratorRecord).
+    // <spec href="https://tc39.github.io/ecma262/#sec-iterabletolist"
+    // step="4.1">Set next to ? IteratorStep(iteratorRecord).</spec>
     TNode<Object> next = CAST(IteratorStep(context, iterator_record, &done));
-    //  b. If next is not false, then
-    //   i. Let nextValue be ? IteratorValue(next).
+    // <spec href="https://tc39.github.io/ecma262/#sec-iterabletolist"
+    // step="4.2">If next is not false, then</spec>
+    //
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-iterabletolist"
+    // step="4.2.1">Let nextValue be ? IteratorValue(next).</spec>
     TNode<Object> next_value = CAST(IteratorValue(context, next));
-    //   ii. Append nextValue to the end of the List values.
+    // <spec href="https://tc39.github.io/ecma262/#sec-iterabletolist"
+    // step="4.2.2">Append nextValue to the end of the List values.</spec>
     values.Push(next_value);
     Goto(&loop_start);
   }

@@ -167,7 +167,10 @@ void AsyncGeneratorBuiltinsAssembler::AsyncGeneratorEnqueue(
     AddAsyncGeneratorRequestToQueue(generator, req);
 
     // Let state be generator.[[AsyncGeneratorState]]
-    // If state is not "executing", then
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-asyncgeneratorenqueue"
+    // step="8">If state is not "executing", then</spec>
+    //
     //     Perform AsyncGeneratorResumeNext(Generator)
     // Check if the {receiver} is running or already closed.
     TNode<Smi> continuation = CAST(LoadGeneratorState(generator));
@@ -481,6 +484,7 @@ TF_BUILTIN(AsyncGeneratorResumeNext, AsyncGeneratorBuiltinsAssembler) {
   }
 }
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-asyncgeneratorresolve">
 TF_BUILTIN(AsyncGeneratorResolve, AsyncGeneratorBuiltinsAssembler) {
   Node* const generator = Parameter(Descriptor::kGenerator);
   Node* const value = Parameter(Descriptor::kValue);
@@ -497,7 +501,9 @@ TF_BUILTIN(AsyncGeneratorResolve, AsyncGeneratorBuiltinsAssembler) {
   Node* const next = TakeFirstAsyncGeneratorRequestFromQueue(generator);
   Node* const promise = LoadPromiseFromAsyncGeneratorRequest(next);
 
-  // Let iteratorResult be CreateIterResultObject(value, done).
+  // <spec href="https://tc39.github.io/ecma262/#sec-asyncgeneratorresolve"
+  // step="6">Let iteratorResult be ! CreateIterResultObject(value,
+  // done).</spec>
   Node* const iter_result = Allocate(JSIteratorResult::kSize);
   {
     Node* map = LoadContextElement(LoadNativeContext(context),
@@ -537,7 +543,9 @@ TF_BUILTIN(AsyncGeneratorResolve, AsyncGeneratorBuiltinsAssembler) {
 
   BIND(&if_slow);
   {
-    // Perform Call(promiseCapability.[[Resolve]], undefined, «iteratorResult»).
+    // <spec href="https://tc39.github.io/ecma262/#sec-asyncgeneratorresolve"
+    // step="7">Perform ! Call(promiseCapability.[[Resolve]], undefined, «
+    // iteratorResult »).</spec>
     CallBuiltin(Builtins::kResolvePromise, context, promise, iter_result);
     Goto(&return_promise);
   }
@@ -657,7 +665,9 @@ TF_BUILTIN(AsyncGeneratorReturnResolveClosure,
 
 // On-resolve closure for Await in AsyncGeneratorReturn
 // Perform AsyncGeneratorResolve({awaited_value}, true) and finally perform
-// AsyncGeneratorResumeNext.
+//
+// <spec href="https://tc39.github.io/ecma262/#sec-asyncgeneratorresolve"
+// step="8">... AsyncGeneratorResumeNext( ...</spec>
 TF_BUILTIN(AsyncGeneratorReturnClosedResolveClosure,
            AsyncGeneratorBuiltinsAssembler) {
   Node* const context = Parameter(Descriptor::kContext);

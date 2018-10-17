@@ -107,7 +107,8 @@ Node* AsyncBuiltinsAssembler::AwaitOld(Node* context, Node* generator,
   Goto(&do_resolve_promise);
   BIND(&do_resolve_promise);
 
-  // Perform ! Call(promiseCapability.[[Resolve]], undefined, « promise »).
+  // <spec href="https://tc39.github.io/ecma262/#await" step="3">Perform !
+  // Call(promiseCapability.[[Resolve]], undefined, « promise »).</spec>
   CallBuiltin(Builtins::kResolvePromise, context, wrapped_value, value);
 
   return CallBuiltin(Builtins::kPerformPromiseThen, context, wrapped_value,

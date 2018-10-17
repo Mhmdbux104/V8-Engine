@@ -710,6 +710,8 @@ void CodeGenerator::AssembleRegisterArgumentPoisoning() {
 }
 
 // Assembles an instruction after register allocation, producing machine code.
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-runtime-semantics-wordcharacters-abstract-operation">
 CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     Instruction* instr) {
   ArmOperandConverter i(this, instr);
@@ -2334,7 +2336,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       Simd128Register dst = i.OutputSimd128Register(),
                       src1 = i.InputSimd128Register(1);
       DCHECK(dst == i.InputSimd128Register(0));
-      // src0 = [0, 1, 2, 3], src1 = [4, 5, 6, 7]
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-runtime-semantics-wordcharacters-abstract-operation"
+      // step="1">... 0 1 2 3 4 5 6 7 ...</spec>
       __ vmov(dst.high(), src1.low());         // dst = [0, 1, 4, 5]
       __ vtrn(Neon32, dst.low(), dst.high());  // dst = [0, 4, 1, 5]
       break;
@@ -2354,7 +2358,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       DCHECK(dst == i.InputSimd128Register(0));
       UseScratchRegisterScope temps(tasm());
       Simd128Register scratch = temps.AcquireQ();
-      // src0 = [0, 1, 2, 3], src1 = [4, 5, 6, 7]
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-runtime-semantics-wordcharacters-abstract-operation"
+      // step="1">... 0 1 2 3 4 5 6 7 ...</spec>
       __ vmov(scratch, src1);
       __ vuzp(Neon32, dst, scratch);  // dst = [0, 2, 4, 6]
       break;
@@ -2376,7 +2382,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       DCHECK(dst == i.InputSimd128Register(0));
       UseScratchRegisterScope temps(tasm());
       Simd128Register scratch = temps.AcquireQ();
-      // src0 = [0, 1, 2, 3], src1 = [4, 5, 6, 7]
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-runtime-semantics-wordcharacters-abstract-operation"
+      // step="1">... 0 1 2 3 4 5 6 7 ...</spec>
       __ vmov(scratch, src1);
       __ vtrn(Neon32, dst, scratch);  // dst = [0, 4, 2, 6]
       break;

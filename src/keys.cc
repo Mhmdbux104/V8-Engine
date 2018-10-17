@@ -800,13 +800,20 @@ class NameComparator {
 
 // ES6 9.5.12
 // Returns |true| on success, |nothing| in case of exception.
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys">
 Maybe<bool> KeyAccumulator::CollectOwnJSProxyKeys(Handle<JSReceiver> receiver,
                                                   Handle<JSProxy> proxy) {
   STACK_CHECK(isolate_, Nothing<bool>());
   // 1. Let handler be the value of the [[ProxyHandler]] internal slot of O.
   Handle<Object> handler(proxy->handler(), isolate_);
-  // 2. If handler is null, throw a TypeError exception.
-  // 3. Assert: Type(handler) is Object.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="2">If handler is null, throw a TypeError exception.</spec>
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="3">Assert: Type(handler) is Object.</spec>
   if (proxy->IsRevoked()) {
     isolate_->Throw(*isolate_->factory()->NewTypeError(
         MessageTemplate::kProxyRevoked, isolate_->factory()->ownKeys_string()));
@@ -814,77 +821,115 @@ Maybe<bool> KeyAccumulator::CollectOwnJSProxyKeys(Handle<JSReceiver> receiver,
   }
   // 4. Let target be the value of the [[ProxyTarget]] internal slot of O.
   Handle<JSReceiver> target(JSReceiver::cast(proxy->target()), isolate_);
-  // 5. Let trap be ? GetMethod(handler, "ownKeys").
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="5">Let trap be ? GetMethod(handler, "ownKeys").</spec>
   Handle<Object> trap;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate_, trap, Object::GetMethod(Handle<JSReceiver>::cast(handler),
                                         isolate_->factory()->ownKeys_string()),
       Nothing<bool>());
-  // 6. If trap is undefined, then
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="6">If trap is undefined, then</spec>
   if (trap->IsUndefined(isolate_)) {
-    // 6a. Return target.[[OwnPropertyKeys]]().
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+    // step="6.1">Return ? target.[[OwnPropertyKeys]]().</spec>
     return CollectOwnJSProxyTargetKeys(proxy, target);
   }
-  // 7. Let trapResultArray be Call(trap, handler, «target»).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="7">Let trapResultArray be ? Call(trap, handler, « target »).</spec>
   Handle<Object> trap_result_array;
   Handle<Object> args[] = {target};
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate_, trap_result_array,
       Execution::Call(isolate_, trap, handler, arraysize(args), args),
       Nothing<bool>());
-  // 8. Let trapResult be ? CreateListFromArrayLike(trapResultArray,
-  //    «String, Symbol»).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="8">Let trapResult be ? CreateListFromArrayLike(trapResultArray, «
+  // String, Symbol »).</spec>
   Handle<FixedArray> trap_result;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate_, trap_result,
       Object::CreateListFromArrayLike(isolate_, trap_result_array,
                                       ElementTypes::kStringAndSymbol),
       Nothing<bool>());
-  // 9. Let extensibleTarget be ? IsExtensible(target).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="10">Let extensibleTarget be ? IsExtensible(target).</spec>
   Maybe<bool> maybe_extensible = JSReceiver::IsExtensible(target);
   MAYBE_RETURN(maybe_extensible, Nothing<bool>());
   bool extensible_target = maybe_extensible.FromJust();
-  // 10. Let targetKeys be ? target.[[OwnPropertyKeys]]().
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="11">Let targetKeys be ? target.[[OwnPropertyKeys]]().</spec>
   Handle<FixedArray> target_keys;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate_, target_keys,
                                    JSReceiver::OwnPropertyKeys(target),
                                    Nothing<bool>());
-  // 11. (Assert)
-  // 12. Let targetConfigurableKeys be an empty List.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="14">Let targetConfigurableKeys be a new empty List.</spec>
+  //
   // To save memory, we're re-using target_keys and will modify it in-place.
   Handle<FixedArray> target_configurable_keys = target_keys;
-  // 13. Let targetNonconfigurableKeys be an empty List.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="15">Let targetNonconfigurableKeys be a new empty List.</spec>
   Handle<FixedArray> target_nonconfigurable_keys =
       isolate_->factory()->NewFixedArray(target_keys->length());
   int nonconfigurable_keys_length = 0;
-  // 14. Repeat, for each element key of targetKeys:
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="16">For each element key of targetKeys, do</spec>
   for (int i = 0; i < target_keys->length(); ++i) {
-    // 14a. Let desc be ? target.[[GetOwnProperty]](key).
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+    // step="16.1">Let desc be ? target.[[GetOwnProperty]](key).</spec>
     PropertyDescriptor desc;
     Maybe<bool> found = JSReceiver::GetOwnPropertyDescriptor(
         isolate_, target, handle(target_keys->get(i), isolate_), &desc);
     MAYBE_RETURN(found, Nothing<bool>());
-    // 14b. If desc is not undefined and desc.[[Configurable]] is false, then
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+    // step="16.2">If desc is not undefined and desc.[[Configurable]] is false,
+    // then</spec>
     if (found.FromJust() && !desc.configurable()) {
-      // 14b i. Append key as an element of targetNonconfigurableKeys.
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+      // step="16.2.1">Append key as an element of
+      // targetNonconfigurableKeys.</spec>
       target_nonconfigurable_keys->set(nonconfigurable_keys_length,
                                        target_keys->get(i));
       nonconfigurable_keys_length++;
       // The key was moved, null it out in the original list.
       target_keys->set(i, Smi::kZero);
     } else {
-      // 14c. Else,
-      // 14c i. Append key as an element of targetConfigurableKeys.
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+      // step="16.3.1">Append key as an element of
+      // targetConfigurableKeys.</spec>
+      //
       // (No-op, just keep it in |target_keys|.)
     }
   }
-  // 15. If extensibleTarget is true and targetNonconfigurableKeys is empty,
-  //     then:
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="17">If extensibleTarget is true and targetNonconfigurableKeys is
+  // empty, then</spec>
   if (extensible_target && nonconfigurable_keys_length == 0) {
-    // 15a. Return trapResult.
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+    // step="23">Return trapResult.</spec>
     return AddKeysFromJSProxy(proxy, trap_result);
   }
-  // 16. Let uncheckedResultKeys be a new List which is a copy of trapResult.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="18">Let uncheckedResultKeys be a new List which is a copy of
+  // trapResult.</spec>
   Zone set_zone(isolate_->allocator(), ZONE_NAME);
   ZoneAllocationPolicy alloc(&set_zone);
   const int kPresent = 1;
@@ -902,51 +947,72 @@ Maybe<bool> KeyAccumulator::CollectOwnJSProxyKeys(Handle<JSReceiver> receiver,
       unchecked_result_keys_size++;
     }
   }
-  // 17. Repeat, for each key that is an element of targetNonconfigurableKeys:
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="19">For each key that is an element of targetNonconfigurableKeys,
+  // do</spec>
   for (int i = 0; i < nonconfigurable_keys_length; ++i) {
     Object* raw_key = target_nonconfigurable_keys->get(i);
     Handle<Name> key(Name::cast(raw_key), isolate_);
-    // 17a. If key is not an element of uncheckedResultKeys, throw a
-    //      TypeError exception.
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+    // step="21.1">If key is not an element of uncheckedResultKeys, throw a
+    // TypeError exception.</spec>
     auto found = unchecked_result_keys.Lookup(key, key->Hash());
     if (found == nullptr || found->value == kGone) {
       isolate_->Throw(*isolate_->factory()->NewTypeError(
           MessageTemplate::kProxyOwnKeysMissing, key));
       return Nothing<bool>();
     }
-    // 17b. Remove key from uncheckedResultKeys.
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+    // step="21.2">Remove key from uncheckedResultKeys.</spec>
     found->value = kGone;
     unchecked_result_keys_size--;
   }
-  // 18. If extensibleTarget is true, return trapResult.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="20">If extensibleTarget is true, return trapResult.</spec>
   if (extensible_target) {
     return AddKeysFromJSProxy(proxy, trap_result);
   }
-  // 19. Repeat, for each key that is an element of targetConfigurableKeys:
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="21">For each key that is an element of targetConfigurableKeys,
+  // do</spec>
   for (int i = 0; i < target_configurable_keys->length(); ++i) {
     Object* raw_key = target_configurable_keys->get(i);
     if (raw_key->IsSmi()) continue;  // Zapped entry, was nonconfigurable.
     Handle<Name> key(Name::cast(raw_key), isolate_);
-    // 19a. If key is not an element of uncheckedResultKeys, throw a
-    //      TypeError exception.
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+    // step="21.1">If key is not an element of uncheckedResultKeys, throw a
+    // TypeError exception.</spec>
     auto found = unchecked_result_keys.Lookup(key, key->Hash());
     if (found == nullptr || found->value == kGone) {
       isolate_->Throw(*isolate_->factory()->NewTypeError(
           MessageTemplate::kProxyOwnKeysMissing, key));
       return Nothing<bool>();
     }
-    // 19b. Remove key from uncheckedResultKeys.
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+    // step="21.2">Remove key from uncheckedResultKeys.</spec>
     found->value = kGone;
     unchecked_result_keys_size--;
   }
-  // 20. If uncheckedResultKeys is not empty, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="22">If uncheckedResultKeys is not empty, throw a TypeError
+  // exception.</spec>
   if (unchecked_result_keys_size != 0) {
     DCHECK_GT(unchecked_result_keys_size, 0);
     isolate_->Throw(*isolate_->factory()->NewTypeError(
         MessageTemplate::kProxyOwnKeysNonExtensible));
     return Nothing<bool>();
   }
-  // 21. Return trapResult.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+  // step="23">Return trapResult.</spec>
   return AddKeysFromJSProxy(proxy, trap_result);
 }
 

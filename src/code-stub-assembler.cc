@@ -7567,9 +7567,14 @@ TNode<Number> CodeStubAssembler::ToUint32(SloppyTNode<Context> context,
       BIND(&next);
     }
 
-    // * Let int be the mathematical value that is the same sign as number and
-    //   whose magnitude is floor(abs(number)).
-    // * Let int32bit be int modulo 2^32.
+    // <spec href="https://tc39.github.io/ecma262/#sec-touint16" step="3">Let
+    // int be the mathematical value that is the same sign as number and whose
+    // magnitude is floor(abs(number)).</spec>
+    //
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-touint32" step="4">Let
+    // int32bit be int modulo 232.</spec>
+    //
     // * Return int32bit.
     {
       Node* x = Float64Trunc(value);
@@ -11939,6 +11944,7 @@ Node* CodeStubAssembler::StrictEqual(Node* lhs, Node* rhs,
 // ECMA#sec-samevalue
 // This algorithm differs from the Strict Equality Comparison Algorithm in its
 // treatment of signed zeroes and NaNs.
+// <specdef href="https://tc39.github.io/ecma262/#sec-samevalue">
 void CodeStubAssembler::BranchIfSameValue(Node* lhs, Node* rhs, Label* if_true,
                                           Label* if_false) {
   VARIABLE(var_lhs_value, MachineRepresentation::kFloat64);
@@ -11981,7 +11987,9 @@ void CodeStubAssembler::BranchIfSameValue(Node* lhs, Node* rhs, Label* if_true,
              // Now this can only yield true if either both {lhs} and {rhs} are
              // HeapNumbers with the same value, or both are Strings with the
              // same character sequence, or both are BigInts with the same
-             // value.
+             //
+             // <spec href="https://tc39.github.io/ecma262/#sec-samevalue"
+             // step="2.4">... value ...</spec>
              Label if_lhsisheapnumber(this), if_lhsisstring(this),
                  if_lhsisbigint(this);
              Node* const lhs_map = LoadMap(lhs);
@@ -12035,8 +12043,12 @@ void CodeStubAssembler::BranchIfSameValue(Node* lhs, Node* rhs, Label* if_true,
       Node* const lhs_hi_word = Float64ExtractHighWord32(lhs_value);
       Node* const rhs_hi_word = Float64ExtractHighWord32(rhs_value);
 
-      // If x is +0 and y is -0, return false.
-      // If x is -0 and y is +0, return false.
+      // <spec href="https://tc39.github.io/ecma262/#sec-samevalue"
+      // step="2.3">If x is -0 and y is +0, return false.</spec>
+      //
+      //
+      // <spec href="https://tc39.github.io/ecma262/#sec-samevalue"
+      // step="2.3">If x is -0 and y is +0, return false.</spec>
       Branch(Word32Equal(lhs_hi_word, rhs_hi_word), if_true, if_false);
     }
 
@@ -12239,39 +12251,48 @@ TNode<Object> CodeStubAssembler::GetSuperConstructor(
   return result.value();
 }
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-speciesconstructor">
 TNode<Object> CodeStubAssembler::SpeciesConstructor(
     SloppyTNode<Context> context, SloppyTNode<Object> object,
     SloppyTNode<Object> default_constructor) {
   Isolate* isolate = this->isolate();
   TVARIABLE(Object, var_result, default_constructor);
 
-  // 2. Let C be ? Get(O, "constructor").
+  // <spec href="https://tc39.github.io/ecma262/#sec-speciesconstructor"
+  // step="2">Let C be ? Get(O, "constructor").</spec>
   TNode<Object> constructor =
       GetProperty(context, object, isolate->factory()->constructor_string());
 
-  // 3. If C is undefined, return defaultConstructor.
+  // <spec href="https://tc39.github.io/ecma262/#sec-speciesconstructor"
+  // step="3">If C is undefined, return defaultConstructor.</spec>
   Label out(this);
   GotoIf(IsUndefined(constructor), &out);
 
-  // 4. If Type(C) is not Object, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-speciesconstructor"
+  // step="4">If Type(C) is not Object, throw a TypeError exception.</spec>
   ThrowIfNotJSReceiver(context, constructor,
                        MessageTemplate::kConstructorNotReceiver);
 
-  // 5. Let S be ? Get(C, @@species).
+  // <spec href="https://tc39.github.io/ecma262/#sec-speciesconstructor"
+  // step="5">Let S be ? Get(C, @@species).</spec>
   TNode<Object> species =
       GetProperty(context, constructor, isolate->factory()->species_symbol());
 
-  // 6. If S is either undefined or null, return defaultConstructor.
+  // <spec href="https://tc39.github.io/ecma262/#sec-speciesconstructor"
+  // step="6">If S is either undefined or null, return
+  // defaultConstructor.</spec>
   GotoIf(IsNullOrUndefined(species), &out);
 
-  // 7. If IsConstructor(S) is true, return S.
+  // <spec href="https://tc39.github.io/ecma262/#sec-speciesconstructor"
+  // step="7">If IsConstructor(S) is true, return S.</spec>
   Label throw_error(this);
   GotoIf(TaggedIsSmi(species), &throw_error);
   GotoIfNot(IsConstructorMap(LoadMap(CAST(species))), &throw_error);
   var_result = species;
   Goto(&out);
 
-  // 8. Throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-speciesconstructor"
+  // step="8">Throw a TypeError exception.</spec>
   BIND(&throw_error);
   ThrowTypeError(context, MessageTemplate::kSpeciesNotConstructor);
 

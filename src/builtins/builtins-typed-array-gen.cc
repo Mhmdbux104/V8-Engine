@@ -774,7 +774,9 @@ TF_BUILTIN(TypedArrayConstructor, TypedArrayBuiltinsAssembler) {
   Node* arg2 = args.GetOptionalArgumentValue(1);
   Node* arg3 = args.GetOptionalArgumentValue(2);
 
-  // If NewTarget is undefined, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-arraybuffer-length"
+  // step="1">If NewTarget is undefined, throw a TypeError exception.</spec>
+  //
   // All the TypedArray constructors have this as the first step:
   // https://tc39.github.io/ecma262/#sec-typedarray-constructors
   Label throwtypeerror(this, Label::kDeferred);
@@ -890,8 +892,9 @@ TNode<Object> TypedArrayBuiltinsAssembler::TypedArraySpeciesConstructor(
   TVARIABLE(Object, var_constructor);
   Label slow(this), done(this);
 
-  // Let defaultConstructor be the intrinsic object listed in column one of
-  // Table 52 for exemplar.[[TypedArrayName]].
+  // <spec href="https://tc39.github.io/ecma262/#typedarray-species-create"
+  // step="2">Let defaultConstructor be the intrinsic object listed in column
+  // one of Table 56 for exemplar.[[TypedArrayName]].</spec>
   TNode<Object> default_constructor = GetDefaultConstructor(context, exemplar);
 
   var_constructor = default_constructor;
@@ -911,10 +914,13 @@ TNode<JSTypedArray> TypedArrayBuiltinsAssembler::SpeciesCreateByArrayBuffer(
     TNode<Context> context, TNode<JSTypedArray> exemplar,
     TNode<JSArrayBuffer> buffer, TNode<Number> byte_offset, TNode<Smi> len,
     const char* method_name) {
-  // Let constructor be ? SpeciesConstructor(exemplar, defaultConstructor).
+  // <spec href="https://tc39.github.io/ecma262/#typedarray-species-create"
+  // step="3">Let constructor be ? SpeciesConstructor(exemplar,
+  // defaultConstructor).</spec>
   TNode<Object> constructor = TypedArraySpeciesConstructor(context, exemplar);
 
-  // Let newTypedArray be ? Construct(constructor, argumentList).
+  // <spec href="https://tc39.github.io/ecma262/#typedarray-create" step="1">Let
+  // newTypedArray be ? Construct(constructor, argumentList).</spec>
   TNode<Object> new_object =
       CAST(ConstructJS(CodeFactory::Construct(isolate()), context, constructor,
                        buffer, byte_offset, len));
@@ -928,25 +934,31 @@ TNode<JSTypedArray> TypedArrayBuiltinsAssembler::SpeciesCreateByLength(
     const char* method_name) {
   CSA_ASSERT(this, TaggedIsPositiveSmi(len));
 
-  // Let constructor be ? SpeciesConstructor(exemplar, defaultConstructor).
+  // <spec href="https://tc39.github.io/ecma262/#typedarray-species-create"
+  // step="3">Let constructor be ? SpeciesConstructor(exemplar,
+  // defaultConstructor).</spec>
   TNode<HeapObject> constructor =
       CAST(TypedArraySpeciesConstructor(context, exemplar));
   return CreateByLength(context, constructor, len, method_name);
 }
 
+// <specdef href="https://tc39.github.io/ecma262/#typedarray-create">
 TNode<JSTypedArray> TypedArrayBuiltinsAssembler::CreateByLength(
     TNode<Context> context, TNode<Object> constructor, TNode<Smi> len,
     const char* method_name) {
-  // Let newTypedArray be ? Construct(constructor, argumentList).
+  // <spec href="https://tc39.github.io/ecma262/#typedarray-create" step="1">Let
+  // newTypedArray be ? Construct(constructor, argumentList).</spec>
   TNode<Object> new_object = CAST(ConstructJS(CodeFactory::Construct(isolate()),
                                               context, constructor, len));
 
-  // Perform ? ValidateTypedArray(newTypedArray).
+  // <spec href="https://tc39.github.io/ecma262/#typedarray-create"
+  // step="2">Perform ? ValidateTypedArray(newTypedArray).</spec>
   TNode<JSTypedArray> new_typed_array =
       ValidateTypedArray(context, new_object, method_name);
 
-  // If newTypedArray.[[ArrayLength]] < argumentList[0], throw a TypeError
-  // exception.
+  // <spec href="https://tc39.github.io/ecma262/#typedarray-create"
+  // step="3.1">If newTypedArray.[[ArrayLength]] &lt; argumentList[0], throw a
+  // TypeError exception.</spec>
   Label if_length_is_not_short(this);
   TNode<Smi> new_length = LoadJSTypedArrayLength(new_typed_array);
   GotoIfNot(SmiLessThan(new_length, len), &if_length_is_not_short);
@@ -1389,6 +1401,8 @@ TF_BUILTIN(TypedArrayPrototypeSlice, TypedArrayBuiltinsAssembler) {
 }
 
 // ES %TypedArray%.prototype.subarray
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray">
 TF_BUILTIN(TypedArrayPrototypeSubArray, TypedArrayBuiltinsAssembler) {
   const char* method_name = "%TypedArray%.prototype.subarray";
   Label offset_done(this);
@@ -1401,60 +1415,104 @@ TF_BUILTIN(TypedArrayPrototypeSubArray, TypedArrayBuiltinsAssembler) {
       this,
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount)));
 
-  // 1. Let O be the this value.
-  // 3. If O does not have a [[TypedArrayName]] internal slot, throw a TypeError
-  // exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="1">Let O be the this value.</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="3">If O does not have a [[TypedArrayName]] internal slot, throw a
+  // TypeError exception.</spec>
   TNode<Object> receiver = args.GetReceiver();
   ThrowIfNotInstanceType(context, receiver, JS_TYPED_ARRAY_TYPE, method_name);
 
   TNode<JSTypedArray> source = CAST(receiver);
 
-  // 5. Let buffer be O.[[ViewedArrayBuffer]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="5">Let buffer be O.[[ViewedArrayBuffer]].</spec>
   TNode<JSArrayBuffer> buffer = GetBuffer(context, source);
-  // 6. Let srcLength be O.[[ArrayLength]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="6">Let srcLength be O.[[ArrayLength]].</spec>
   TNode<Smi> source_length = LoadJSTypedArrayLength(source);
 
-  // 7. Let relativeBegin be ? ToInteger(begin).
-  // 8. If relativeBegin < 0, let beginIndex be max((srcLength + relativeBegin),
-  // 0); else let beginIndex be min(relativeBegin, srcLength).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="7">Let relativeBegin be ? ToInteger(begin).</spec>
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="8">If relativeBegin &lt; 0, let beginIndex be max((srcLength +
+  // relativeBegin), 0); else let beginIndex be min(relativeBegin,
+  // srcLength).</spec>
   TNode<Object> begin = args.GetOptionalArgumentValue(0, SmiConstant(0));
   var_begin =
       SmiTag(ConvertToRelativeIndex(context, begin, SmiUntag(source_length)));
 
   TNode<Object> end = args.GetOptionalArgumentValue(1, UndefinedConstant());
-  // 9. If end is undefined, let relativeEnd be srcLength;
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="9">If end is undefined, let relativeEnd be srcLength; ...</spec>
   var_end = source_length;
   GotoIf(IsUndefined(end), &offset_done);
 
-  // else, let relativeEnd be ? ToInteger(end).
-  // 10. If relativeEnd < 0, let endIndex be max((srcLength + relativeEnd), 0);
-  // else let endIndex be min(relativeEnd, srcLength).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="9">... else, let relativeEnd be ? ToInteger(end).</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="10">If relativeEnd &lt; 0, let endIndex be max((srcLength +
+  // relativeEnd), 0); else let endIndex be min(relativeEnd, srcLength).</spec>
   var_end =
       SmiTag(ConvertToRelativeIndex(context, end, SmiUntag(source_length)));
   Goto(&offset_done);
 
   BIND(&offset_done);
 
-  // 11. Let newLength be max(endIndex - beginIndex, 0).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="11">Let newLength be max(endIndex - beginIndex, 0).</spec>
   TNode<Smi> new_length =
       SmiMax(SmiSub(var_end.value(), var_begin.value()), SmiConstant(0));
 
-  // 12. Let constructorName be the String value of O.[[TypedArrayName]].
-  // 13. Let elementSize be the Number value of the Element Size value specified
-  // in Table 52 for constructorName.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="12">Let constructorName be the String value of
+  // O.[[TypedArrayName]].</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="13">Let elementSize be the Number value of the Element Size value
+  // specified in Table 56 for constructorName.</spec>
   TNode<Word32T> element_kind = LoadElementsKind(source);
   TNode<IntPtrT> element_size = GetTypedArrayElementSize(element_kind);
 
-  // 14. Let srcByteOffset be O.[[ByteOffset]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="14">Let srcByteOffset be O.[[ByteOffset]].</spec>
   TNode<Number> source_byte_offset =
       ChangeUintPtrToTagged(LoadJSArrayBufferViewByteOffset(source));
 
-  // 15. Let beginByteOffset be srcByteOffset + beginIndex × elementSize.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="15">Let beginByteOffset be srcByteOffset + beginIndex ×
+  // elementSize.</spec>
   TNode<Number> offset = SmiMul(var_begin.value(), SmiFromIntPtr(element_size));
   TNode<Number> begin_byte_offset = NumberAdd(source_byte_offset, offset);
 
-  // 16. Let argumentsList be « buffer, beginByteOffset, newLength ».
-  // 17. Return ? TypedArraySpeciesCreate(O, argumentsList).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="16">Let argumentsList be « buffer, beginByteOffset, newLength
+  // ».</spec>
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.subarray"
+  // step="17">Return ? TypedArraySpeciesCreate(O, argumentsList).</spec>
   args.PopAndReturn(SpeciesCreateByArrayBuffer(
       context, source, buffer, begin_byte_offset, new_length, method_name));
 }
@@ -1546,37 +1604,59 @@ TF_BUILTIN(TypedArrayPrototypeKeys, TypedArrayBuiltinsAssembler) {
 }
 
 // ES6 #sec-%typedarray%.of
+// <specdef href="https://tc39.github.io/ecma262/#sec-array.of">
 TF_BUILTIN(TypedArrayOf, TypedArrayBuiltinsAssembler) {
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
-  // 1. Let len be the actual number of arguments passed to this function.
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.of" step="1">Let len
+  // be the actual number of arguments passed to this function.</spec>
   TNode<IntPtrT> length = ChangeInt32ToIntPtr(
       UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount)));
-  // 2. Let items be the List of arguments passed to this function.
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.of" step="2">Let
+  // items be the List of arguments passed to this function.</spec>
   CodeStubArguments args(this, length, nullptr, INTPTR_PARAMETERS,
                          CodeStubArguments::ReceiverMode::kHasReceiver);
 
   Label if_not_constructor(this, Label::kDeferred),
       if_neutered(this, Label::kDeferred);
 
-  // 3. Let C be the this value.
-  // 4. If IsConstructor(C) is false, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.keys"
+  // step="1">Let O be the this value.</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-newpromisecapability"
+  // step="1">If IsConstructor(C) is false, throw a TypeError exception.</spec>
   TNode<Object> receiver = args.GetReceiver();
   GotoIf(TaggedIsSmi(receiver), &if_not_constructor);
   GotoIfNot(IsConstructor(CAST(receiver)), &if_not_constructor);
 
-  // 5. Let newObj be ? TypedArrayCreate(C, len).
+  // <spec href="https://tc39.github.io/ecma262/#sec-%typedarray%.of"
+  // step="5">Let newObj be ? TypedArrayCreate(C, « len »).</spec>
   TNode<JSTypedArray> new_typed_array =
       CreateByLength(context, receiver, SmiTag(length), "%TypedArray%.of");
 
   TNode<Word32T> elements_kind = LoadElementsKind(new_typed_array);
 
-  // 6. Let k be 0.
-  // 7. Repeat, while k < len
-  //  a. Let kValue be items[k].
-  //  b. Let Pk be ! ToString(k).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.of" step="6">Let k be
+  // 0.</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.of" step="7">Repeat,
+  // while k &lt; len</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.of" step="7.1">Let
+  // kValue be items[k].</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.of" step="7.2">Let Pk
+  // be ! ToString(k).</spec>
+  //
   //  c. Perform ? Set(newObj, Pk, kValue, true).
-  //  d. Increase k by 1.
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.of"
+  // step="7.4">Increase k by 1.</spec>
   DispatchTypedArrayByElementsKind(
       elements_kind,
       [&](ElementsKind kind, int size, int typed_array_fun_index) {
@@ -1624,6 +1704,7 @@ TF_BUILTIN(TypedArrayOf, TypedArrayBuiltinsAssembler) {
 }
 
 // ES6 #sec-%typedarray%.from
+// <specdef href="https://tc39.github.io/ecma262/#sec-typedarray-object">
 TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
 
@@ -1639,21 +1720,32 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount)));
   TNode<Object> source = args.GetOptionalArgumentValue(0);
 
-  // 5. If thisArg is present, let T be thisArg; else let T be undefined.
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+  // step="4">If thisArg is present, let T be thisArg; else let T be
+  // undefined.</spec>
   TNode<Object> this_arg = args.GetOptionalArgumentValue(2);
 
-  // 1. Let C be the this value.
-  // 2. If IsConstructor(C) is false, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.keys"
+  // step="1">Let O be the this value.</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-newpromisecapability"
+  // step="1">If IsConstructor(C) is false, throw a TypeError exception.</spec>
   TNode<Object> receiver = args.GetReceiver();
   GotoIf(TaggedIsSmi(receiver), &if_not_constructor);
   GotoIfNot(IsConstructor(CAST(receiver)), &if_not_constructor);
 
-  // 3. If mapfn is present and mapfn is not undefined, then
+  // <spec href="https://tc39.github.io/ecma262/#sec-%typedarray%.from"
+  // step="3">If mapfn is present and mapfn is not undefined, then</spec>
   TNode<Object> map_fn = args.GetOptionalArgumentValue(1);
   TVARIABLE(BoolT, mapping, Int32FalseConstant());
   GotoIf(IsUndefined(map_fn), &check_iterator);
 
-  //  a. If IsCallable(mapfn) is false, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-%typedarray%.from"
+  // step="3.1">If IsCallable(mapfn) is false, throw a TypeError
+  // exception.</spec>
+  //
   //  b. Let mapping be true.
   // 4. Else, let mapping be false.
   GotoIf(TaggedIsSmi(map_fn), &if_map_fn_not_callable);
@@ -1675,7 +1767,8 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
 
   BIND(&check_iterator);
   {
-    // 6. Let usingIterator be ? GetMethod(source, @@iterator).
+    // <spec href="https://tc39.github.io/ecma262/#sec-%typedarray%.from"
+    // step="6">Let usingIterator be ? GetMethod(source, @@iterator).</spec>
     TNode<Object> iterator_fn =
         CAST(GetMethod(context, source, isolate()->factory()->iterator_symbol(),
                        &from_array_like));
@@ -1684,9 +1777,14 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
 
     // We are using the iterator.
     Label if_length_not_smi(this, Label::kDeferred);
-    // 7. If usingIterator is not undefined, then
-    //  a. Let values be ? IterableToList(source, usingIterator).
-    //  b. Let len be the number of elements in values.
+    // <spec href="https://tc39.github.io/ecma262/#sec-typedarray-object"
+    // step="6">If usingIterator is not undefined, then</spec>
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-typedarray-object"
+    // step="6.1">Let values be ? IterableToList(object, usingIterator).</spec>
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-typedarray-object"
+    // step="6.2">Let len be the number of elements in values.</spec>
     TNode<JSArray> values = CAST(
         CallBuiltin(Builtins::kIterableToList, context, source, iterator_fn));
 
@@ -1710,7 +1808,8 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
     Label if_length_not_smi(this, Label::kDeferred);
     final_source = source;
 
-    // 10. Let len be ? ToLength(? Get(arrayLike, "length")).
+    // <spec href="https://tc39.github.io/ecma262/#sec-typedarray-object"
+    // step="9">Let len be ? ToLength(? Get(arrayLike, "length")).</spec>
     TNode<Object> raw_length =
         GetProperty(context, final_source.value(), LengthStringConstant());
     final_length = ToSmiLength(raw_length, context, &if_length_not_smi);
@@ -1806,6 +1905,8 @@ TF_BUILTIN(TypedArrayFrom, TypedArrayBuiltinsAssembler) {
 }
 
 // ES %TypedArray%.prototype.filter
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter">
 TF_BUILTIN(TypedArrayPrototypeFilter, TypedArrayBuiltinsAssembler) {
   const char* method_name = "%TypedArray%.prototype.filter";
 
@@ -1817,21 +1918,30 @@ TF_BUILTIN(TypedArrayPrototypeFilter, TypedArrayBuiltinsAssembler) {
   Label if_callback_not_callable(this, Label::kDeferred),
       detached(this, Label::kDeferred);
 
-  // 1. Let O be the this value.
-  // 2. Perform ? ValidateTypedArray(O).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="1">Let O be the this value.</spec>
   TNode<Object> receiver = args.GetReceiver();
   TNode<JSTypedArray> source =
       ValidateTypedArray(context, receiver, method_name);
 
-  // 3. Let len be O.[[ArrayLength]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="9.2">Let kValue be ? Get(O, ...</spec>
   TNode<Smi> length = LoadJSTypedArrayLength(source);
 
-  // 4. If IsCallable(callbackfn) is false, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="4">If IsCallable(callbackfn) is false, throw a TypeError
+  // exception.</spec>
   TNode<Object> callbackfn = args.GetOptionalArgumentValue(0);
   GotoIf(TaggedIsSmi(callbackfn), &if_callback_not_callable);
   GotoIfNot(IsCallable(CAST(callbackfn)), &if_callback_not_callable);
 
-  // 5. If thisArg is present, let T be thisArg; else let T be undefined.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="5">If thisArg is present, let T be thisArg; else let T be
+  // undefined.</spec>
   TNode<Object> this_arg = args.GetOptionalArgumentValue(1);
 
   TNode<JSArrayBuffer> source_buffer =
@@ -1841,18 +1951,37 @@ TF_BUILTIN(TypedArrayPrototypeFilter, TypedArrayBuiltinsAssembler) {
   VariableList vars(
       {values.var_array(), values.var_length(), values.var_capacity()}, zone());
 
-  // 6. Let kept be a new empty List.
-  // 7. Let k be 0.
-  // 8. Let captured be 0.
-  // 9. Repeat, while k < len
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="6">Let kept be a new empty List.</spec>
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="7">Let k be 0.</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="8">Let captured be 0.</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="9">Repeat, while k &lt; len</spec>
   BuildFastLoop(
       vars, SmiConstant(0), length,
       [&](Node* index) {
         GotoIf(IsDetachedBuffer(source_buffer), &detached);
 
         TVARIABLE(Numeric, value);
-        // a. Let Pk be ! ToString(k).
-        // b. Let kValue be ? Get(O, Pk).
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+        // step="9.1">Let Pk be ! ToString(k).</spec>
+        //
+        //
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+        // step="9.2">Let kValue be ? Get(O, Pk).</spec>
         DispatchTypedArrayByElementsKind(
             elements_kind,
             [&](ElementsKind kind, int size, int typed_array_fun_index) {
@@ -1862,7 +1991,10 @@ TF_BUILTIN(TypedArrayPrototypeFilter, TypedArrayBuiltinsAssembler) {
                   backing_store, index, kind, ParameterMode::SMI_PARAMETERS));
             });
 
-        // c. Let selected be ToBoolean(Call(callbackfn, T, kValue, k, O))
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+        // step="9.3">Let selected be ToBoolean(? Call(callbackfn, T, « kValue,
+        // k, O »)).</spec>
         Node* selected =
             CallJS(CodeFactory::Call(isolate()), context, callbackfn, this_arg,
                    value.value(), index, source);
@@ -1871,9 +2003,19 @@ TF_BUILTIN(TypedArrayPrototypeFilter, TypedArrayBuiltinsAssembler) {
         BranchIfToBooleanIsTrue(selected, &true_continue, &false_continue);
 
         BIND(&true_continue);
-        // d. If selected is true, then
-        //   i. Append kValue to the end of kept.
-        //   ii. Increase captured by 1.
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+        // step="9.4">If selected is true, then</spec>
+        //
+        //
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+        // step="9.4.1">Append kValue to the end of kept.</spec>
+        //
+        //
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+        // step="9.4.2">Increase captured by 1.</spec>
         values.Push(value.value());
         Goto(&false_continue);
 
@@ -1884,18 +2026,34 @@ TF_BUILTIN(TypedArrayPrototypeFilter, TypedArrayBuiltinsAssembler) {
   TNode<JSArray> values_array = values.ToJSArray(context);
   TNode<Smi> captured = LoadFastJSArrayLength(values_array);
 
-  // 10. Let A be ? TypedArraySpeciesCreate(O, captured).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="10">Let A be ? TypedArraySpeciesCreate(O, « captured »).</spec>
   TNode<JSTypedArray> result_array =
       SpeciesCreateByLength(context, source, captured, method_name);
 
-  // 11. Let n be 0.
-  // 12. For each element e of kept, do
-  //   a. Perform ! Set(A, ! ToString(n), e, true).
-  //   b. Increment n by 1.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="11">Let n be 0.</spec>
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="12">For each element e of kept, do</spec>
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="12.1">Perform ! Set(A, ! ToString(n), e, true).</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="12.2">Increment n by 1.</spec>
   CallRuntime(Runtime::kTypedArrayCopyElements, context, result_array,
               values_array, captured);
 
-  // 13. Return A.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter"
+  // step="13">Return A.</spec>
   args.PopAndReturn(result_array);
 
   BIND(&if_callback_not_callable);

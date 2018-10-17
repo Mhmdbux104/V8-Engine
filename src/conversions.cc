@@ -377,7 +377,11 @@ void StringToIntHelper::ParseInternal(Char start) {
 
   // The following code causes accumulating rounding error for numbers greater
   // than ~2^56. It's explicitly allowed in the spec: "if R is not 2, 4, 8, 10,
-  // 16, or 32, then mathInt may be an implementation-dependent approximation to
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-parseint-string-radix"
+  // step="13">... 16, or 32, then mathInt may be an implementation-dependent
+  // approximation to ...</spec>
+  //
   // the mathematical integer value" (15.1.2.2).
 
   int lim_0 = '0' + (radix_ < 10 ? radix_ : 10);

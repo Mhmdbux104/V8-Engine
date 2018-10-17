@@ -40,8 +40,9 @@ Object* ThrowRedeclarationError(Isolate* isolate, Handle<String> name,
   }
 }
 
-
 // May throw a RedeclarationError.
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-globaldeclarationinstantiation">
 Object* DeclareGlobal(
     Isolate* isolate, Handle<JSGlobalObject> global, Handle<String> name,
     Handle<Object> value, PropertyAttributes attr, bool is_var,
@@ -54,8 +55,11 @@ Object* DeclareGlobal(
   if (ScriptContextTable::Lookup(isolate, script_contexts, name, &lookup) &&
       IsLexicalVariableMode(lookup.mode)) {
     // ES#sec-globaldeclarationinstantiation 6.a:
-    // If envRec.HasLexicalDeclaration(name) is true, throw a SyntaxError
-    // exception.
+    //
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-globaldeclarationinstantiation"
+    // step="6.1">If envRec.HasLexicalDeclaration(name) is true, throw a
+    // SyntaxError exception.</spec>
     return ThrowRedeclarationError(isolate, name,
                                    RedeclarationType::kSyntaxError);
   }
@@ -86,13 +90,25 @@ Object* DeclareGlobal(
       DCHECK_EQ(attr & READ_ONLY, 0);
 
       // Check whether we can reconfigure the existing property into a
-      // function.
+      //
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-globaldeclarationinstantiation"
+      // step="10.1.2">... function ...</spec>
       if (old_attributes & READ_ONLY || old_attributes & DONT_ENUM ||
           (it.state() == LookupIterator::ACCESSOR)) {
         // ECMA-262 section 15.1.11 GlobalDeclarationInstantiation 5.d:
-        // If hasRestrictedGlobal is true, throw a SyntaxError exception.
+        //
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-globaldeclarationinstantiation"
+        // step="5.4">If hasRestrictedGlobal is true, throw a SyntaxError
+        // exception.</spec>
+        //
         // ECMA-262 section 18.2.1.3 EvalDeclarationInstantiation 8.a.iv.1.b:
-        // If fnDefinable is false, throw a TypeError exception.
+        //
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-globaldeclarationinstantiation"
+        // step="10.1.4.2">If fnDefinable is false, throw a TypeError
+        // exception.</spec>
         return ThrowRedeclarationError(isolate, name, redeclaration_type);
       }
       // If the existing property is not configurable, keep its attributes. Do
@@ -178,7 +194,11 @@ Object* DeclareGlobals(Isolate* isolate, Handle<FixedArray> declarations,
     if (!is_eval) attr |= DONT_DELETE;
 
     // ES#sec-globaldeclarationinstantiation 5.d:
-    // If hasRestrictedGlobal is true, throw a SyntaxError exception.
+    //
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-globaldeclarationinstantiation"
+    // step="5.4">If hasRestrictedGlobal is true, throw a SyntaxError
+    // exception.</spec>
     Object* result = DeclareGlobal(
         isolate, global, name, value, static_cast<PropertyAttributes>(attr),
         is_var, is_function, RedeclarationType::kSyntaxError, feedback_vector,
@@ -205,6 +225,8 @@ RUNTIME_FUNCTION(Runtime_DeclareGlobals) {
 
 namespace {
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-evaldeclarationinstantiation">
 Object* DeclareEvalHelper(Isolate* isolate, Handle<String> name,
                           Handle<Object> value) {
   // Declarations are always made in a function, native, eval, or script
@@ -235,10 +257,17 @@ Object* DeclareEvalHelper(Isolate* isolate, Handle<String> name,
                       &mode);
   if (attributes != ABSENT && IsLexicalVariableMode(mode)) {
     // ES#sec-evaldeclarationinstantiation 5.a.i.1:
-    // If varEnvRec.HasLexicalDeclaration(name) is true, throw a SyntaxError
-    // exception.
+    //
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-evaldeclarationinstantiation"
+    // step="5.1.1.1">If varEnvRec.HasLexicalDeclaration(name) is true, throw a
+    // SyntaxError exception.</spec>
+    //
     // ES#sec-evaldeclarationinstantiation 5.d.ii.2.a.i:
-    // Throw a SyntaxError exception.
+    //
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-evaldeclarationinstantiation"
+    // step="5.4.2.2.1.1">Throw a SyntaxError exception.</spec>
     return ThrowRedeclarationError(isolate, name,
                                    RedeclarationType::kSyntaxError);
   }
@@ -252,7 +281,11 @@ Object* DeclareEvalHelper(Isolate* isolate, Handle<String> name,
 
   if (attributes != ABSENT && holder->IsJSGlobalObject()) {
     // ES#sec-evaldeclarationinstantiation 8.a.iv.1.b:
-    // If fnDefinable is false, throw a TypeError exception.
+    //
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-evaldeclarationinstantiation"
+    // step="8.1.4.1.2">If fnDefinable is false, throw a TypeError
+    // exception.</spec>
     return DeclareGlobal(isolate, Handle<JSGlobalObject>::cast(holder), name,
                          value, NONE, is_var, is_function,
                          RedeclarationType::kTypeError);
@@ -624,6 +657,8 @@ RUNTIME_FUNCTION(Runtime_NewClosure_Tenured) {
   return *function;
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-globaldeclarationinstantiation">
 static Object* FindNameClash(Isolate* isolate, Handle<ScopeInfo> scope_info,
                              Handle<JSGlobalObject> global_object,
                              Handle<ScriptContextTable> script_context) {
@@ -634,8 +669,11 @@ static Object* FindNameClash(Isolate* isolate, Handle<ScopeInfo> scope_info,
     if (ScriptContextTable::Lookup(isolate, script_context, name, &lookup)) {
       if (IsLexicalVariableMode(mode) || IsLexicalVariableMode(lookup.mode)) {
         // ES#sec-globaldeclarationinstantiation 5.b:
-        // If envRec.HasLexicalDeclaration(name) is true, throw a SyntaxError
-        // exception.
+        //
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-globaldeclarationinstantiation"
+        // step="6.1">If envRec.HasLexicalDeclaration(name) is true, throw a
+        // SyntaxError exception.</spec>
         return ThrowRedeclarationError(isolate, name,
                                        RedeclarationType::kSyntaxError);
       }
@@ -648,10 +686,18 @@ static Object* FindNameClash(Isolate* isolate, Handle<ScopeInfo> scope_info,
       if (maybe.IsNothing()) return ReadOnlyRoots(isolate).exception();
       if ((maybe.FromJust() & DONT_DELETE) != 0) {
         // ES#sec-globaldeclarationinstantiation 5.a:
-        // If envRec.HasVarDeclaration(name) is true, throw a SyntaxError
-        // exception.
+        //
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-globaldeclarationinstantiation"
+        // step="5.1">If envRec.HasVarDeclaration(name) is true, throw a
+        // SyntaxError exception.</spec>
+        //
         // ES#sec-globaldeclarationinstantiation 5.d:
-        // If hasRestrictedGlobal is true, throw a SyntaxError exception.
+        //
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-globaldeclarationinstantiation"
+        // step="5.4">If hasRestrictedGlobal is true, throw a SyntaxError
+        // exception.</spec>
         return ThrowRedeclarationError(isolate, name,
                                        RedeclarationType::kSyntaxError);
       }
@@ -932,7 +978,10 @@ MaybeHandle<Object> StoreLookupSlot(
 
   // Slow case: The property is not in a context slot.  It is either in a
   // context extension object, a property of the subject of a with, or a
-  // property of the global object.
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-globaldeclarationinstantiation"
+  // step="13">... the global object ...</spec>
   Handle<JSReceiver> object;
   if (attributes != ABSENT) {
     // The property exists on the holder.
