@@ -259,8 +259,9 @@ template <class T>
 Object* FormatConstructor(BuiltinArguments args, Isolate* isolate,
                           Handle<Object> constructor, const char* method) {
   Handle<JSReceiver> new_target;
-  // 1. If NewTarget is undefined, let newTarget be the active
-  // function object, else let newTarget be NewTarget.
+  // <spec href="https://tc39.github.io/ecma262/#sec-array-len" step="3">If
+  // NewTarget is undefined, let newTarget be the active function object, else
+  // let newTarget be NewTarget.</spec>
   if (args.new_target()->IsUndefined(isolate)) {
     new_target = args.target();
   } else {
@@ -347,7 +348,9 @@ BUILTIN(NumberFormatPrototypeResolvedOptions) {
   const char* const method = "Intl.NumberFormat.prototype.resolvedOptions";
 
   // 1. Let nf be the this value.
-  // 2. If Type(nf) is not Object, throw a TypeError exception.
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-weakmap.prototype.has"
+  // step="2">If Type(M) is not Object, throw a TypeError exception.</spec>
   CHECK_RECEIVER(JSReceiver, number_format_holder, method);
 
   // 3. Let nf be ? UnwrapNumberFormat(nf)
@@ -364,7 +367,9 @@ BUILTIN(NumberFormatPrototypeFormatNumber) {
   HandleScope scope(isolate);
 
   // 1. Let nf be the this value.
-  // 2. If Type(nf) is not Object, throw a TypeError exception.
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-weakmap.prototype.has"
+  // step="2">If Type(M) is not Object, throw a TypeError exception.</spec>
   CHECK_RECEIVER(JSReceiver, receiver, method);
 
   // 3. Let nf be ? UnwrapNumberFormat(nf).
@@ -439,7 +444,9 @@ BUILTIN(DateTimeFormatPrototypeFormat) {
   HandleScope scope(isolate);
 
   // 1. Let dtf be this value.
-  // 2. If Type(dtf) is not Object, throw a TypeError exception.
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-weakmap.prototype.has"
+  // step="2">If Type(M) is not Object, throw a TypeError exception.</spec>
   CHECK_RECEIVER(JSReceiver, receiver, method);
 
   // 3. Let dtf be ? UnwrapDateTimeFormat(dtf).
@@ -490,7 +497,8 @@ BUILTIN(ListFormatConstructor) {
 
   isolate->CountUsage(v8::Isolate::UseCounterFeature::kListFormat);
 
-  // 1. If NewTarget is undefined, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-arraybuffer-length"
+  // step="1">If NewTarget is undefined, throw a TypeError exception.</spec>
   if (args.new_target()->IsUndefined(isolate)) {  // [[Call]]
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kConstructorNotFunction,
@@ -768,7 +776,8 @@ BUILTIN(RelativeTimeFormatConstructor) {
 
   isolate->CountUsage(v8::Isolate::UseCounterFeature::kRelativeTimeFormat);
 
-  // 1. If NewTarget is undefined, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-arraybuffer-length"
+  // step="1">If NewTarget is undefined, throw a TypeError exception.</spec>
   if (args.new_target()->IsUndefined(isolate)) {  // [[Call]]
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kConstructorNotFunction,
@@ -835,7 +844,8 @@ BUILTIN(PluralRulesConstructor) {
 
   isolate->CountUsage(v8::Isolate::UseCounterFeature::kPluralRules);
 
-  // 1. If NewTarget is undefined, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-arraybuffer-length"
+  // step="1">If NewTarget is undefined, throw a TypeError exception.</spec>
   if (args.new_target()->IsUndefined(isolate)) {  // [[Call]]
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kConstructorNotFunction,
@@ -879,9 +889,15 @@ BUILTIN(PluralRulesPrototypeSelect) {
   HandleScope scope(isolate);
 
   // 1. Let pr be the this value.
-  // 2. If Type(pr) is not Object, throw a TypeError exception.
-  // 3. If pr does not have an [[InitializedPluralRules]] internal slot, throw a
-  // TypeError exception.
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-weakmap.prototype.has"
+  // step="2">If Type(M) is not Object, throw a TypeError exception.</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-arraybuffer.prototype.slice"
+  // step="14">If new does not have an [[ArrayBufferData]] internal slot, throw
+  // a TypeError exception.</spec>
   CHECK_RECEIVER(JSPluralRules, plural_rules,
                  "Intl.PluralRules.prototype.select");
 
@@ -912,8 +928,9 @@ BUILTIN(CollatorConstructor) {
   isolate->CountUsage(v8::Isolate::UseCounterFeature::kCollator);
 
   Handle<JSReceiver> new_target;
-  // 1. If NewTarget is undefined, let newTarget be the active
-  // function object, else let newTarget be NewTarget.
+  // <spec href="https://tc39.github.io/ecma262/#sec-array-len" step="3">If
+  // NewTarget is undefined, let newTarget be the active function object, else
+  // let newTarget be NewTarget.</spec>
   if (args.new_target()->IsUndefined(isolate)) {
     new_target = args.target();
   } else {
@@ -961,9 +978,15 @@ BUILTIN(CollatorPrototypeCompare) {
   HandleScope scope(isolate);
 
   // 1. Let collator be this value.
-  // 2. If Type(collator) is not Object, throw a TypeError exception.
-  // 3. If collator does not have an [[InitializedCollator]] internal slot,
-  // throw a TypeError exception.
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-weakmap.prototype.has"
+  // step="2">If Type(M) is not Object, throw a TypeError exception.</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-arraybuffer.prototype.slice"
+  // step="14">If new does not have an [[ArrayBufferData]] internal slot, throw
+  // a TypeError exception.</spec>
   CHECK_RECEIVER(JSCollator, collator, method);
 
   // 4. If collator.[[BoundCompare]] is undefined, then
@@ -1019,7 +1042,8 @@ BUILTIN(SegmenterConstructor) {
 
   isolate->CountUsage(v8::Isolate::UseCounterFeature::kSegmenter);
 
-  // 1. If NewTarget is undefined, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-arraybuffer-length"
+  // step="1">If NewTarget is undefined, throw a TypeError exception.</spec>
   if (args.new_target()->IsUndefined(isolate)) {  // [[Call]]
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kConstructorNotFunction,

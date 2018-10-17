@@ -1995,6 +1995,8 @@ TF_BUILTIN(RegExpPrototypeMatch, RegExpBuiltinsAssembler) {
   RegExpPrototypeMatchBody(context, receiver, string, false);
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-get-regexp.prototype.unicode">
 TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
     TNode<Context> context, TNode<Context> native_context,
     TNode<Object> maybe_regexp, TNode<String> string,
@@ -2010,7 +2012,9 @@ TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
   TVARIABLE(Int32T, var_global);
   TVARIABLE(Int32T, var_unicode);
 
-  // 2. If ? IsRegExp(R) is true, then
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-get-regexp.prototype.unicode"
+  // step="3.1">If SameValue(R, %RegExpPrototype%) is true, ...</spec>
   GotoIf(is_fast_regexp, &if_fast_regexp);
   Branch(IsRegExp(context, maybe_regexp), &if_slow_regexp, &if_not_regexp);
   BIND(&if_fast_regexp);
@@ -2076,7 +2080,10 @@ TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
   // 3. Else,
   BIND(&if_not_regexp);
   {
-    // a. Let flags be "g".
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-get-regexp.prototype.unicode"
+    // step="4">Let flags be R.[[OriginalFlags]].</spec>
+    //
     // b. Let matcher be ? RegExpCreate(R, flags).
     var_matcher = RegExpCreate(context, native_context, maybe_regexp,
                                StringConstant("g"));
@@ -2151,14 +2158,22 @@ TNode<Object> RegExpBuiltinsAssembler::MatchAllIterator(
 
 // https://tc39.github.io/proposal-string-matchall/
 // RegExp.prototype [ @@matchAll ] ( string )
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-get-regexp.prototype.unicode">
 TF_BUILTIN(RegExpPrototypeMatchAll, RegExpBuiltinsAssembler) {
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
   TNode<Context> native_context = LoadNativeContext(context);
   TNode<Object> receiver = CAST(Parameter(Descriptor::kReceiver));
   TNode<Object> string = CAST(Parameter(Descriptor::kString));
 
-  // 1. Let R be the this value.
-  // 2. If Type(R) is not Object, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-get-regexp.prototype.unicode"
+  // step="1">Let R be the this value.</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-get-regexp.prototype.unicode"
+  // step="2">If Type(R) is not Object, throw a TypeError exception.</spec>
   ThrowIfNotJSReceiver(context, receiver,
                        MessageTemplate::kIncompatibleMethodReceiver,
                        "RegExp.prototype.@@matchAll");
@@ -3125,6 +3140,8 @@ class RegExpStringIteratorAssembler : public RegExpBuiltinsAssembler {
 
 // https://tc39.github.io/proposal-string-matchall/
 // %RegExpStringIteratorPrototype%.next ( )
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-get-regexp.prototype.unicode">
 TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
   const char* method_name = "%RegExpStringIterator%.prototype.next";
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
@@ -3133,10 +3150,20 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
   Label if_match(this), if_no_match(this, Label::kDeferred),
       return_empty_done_result(this, Label::kDeferred);
 
-  // 1. Let O be the this value.
-  // 2. If Type(O) is not Object, throw a TypeError exception.
-  // 3. If O does not have all of the internal slots of a RegExp String Iterator
-  // Object Instance (see 5.3), throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-get-regexp.prototype.unicode"
+  // step="1">Let R be the this value.</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-get-regexp.prototype.unicode"
+  // step="2">If Type(R) is not Object, throw a TypeError exception.</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%stringiteratorprototype%.next"
+  // step="3">If O does not have all of the internal slots of a String Iterator
+  // Instance (21.1.5.3), throw a TypeError exception.</spec>
   ThrowIfNotInstanceType(context, maybe_receiver,
                          JS_REGEXP_STRING_ITERATOR_TYPE, method_name);
   TNode<HeapObject> receiver = CAST(maybe_receiver);
@@ -3146,7 +3173,9 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
   TNode<Smi> flags = LoadFlags(receiver);
   GotoIf(HasDoneFlag(flags), &return_empty_done_result);
 
-  // 5. Let R be O.[[IteratingRegExp]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-get-regexp.prototype.unicode"
+  // step="1">Let R be ...</spec>
   TNode<Object> iterating_regexp =
       LoadObjectField(receiver, JSRegExpStringIterator::kIteratingRegExpOffset);
 
@@ -3237,7 +3266,10 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
         TNode<Smi> this_index = CAST(FastLoadLastIndex(CAST(iterating_regexp)));
         CSA_ASSERT(this, TaggedIsSmi(this_index));
 
-        // 2. Let nextIndex be ! AdvanceStringIndex(S, thisIndex, fullUnicode).
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-regexp.prototype-@@replace"
+        // step="11.3.3.2.2">Let nextIndex be AdvanceStringIndex(S, thisIndex,
+        // fullUnicode).</spec>
         TNode<Smi> next_index = CAST(AdvanceStringIndex(
             iterating_string, this_index, HasUnicodeFlag(flags), true));
         CSA_ASSERT(this, TaggedIsSmi(next_index));
@@ -3260,7 +3292,10 @@ TF_BUILTIN(RegExpStringIteratorPrototypeNext, RegExpStringIteratorAssembler) {
         TNode<Object> last_index = SlowLoadLastIndex(context, iterating_regexp);
         TNode<Number> this_index = ToLength_Inline(context, last_index);
 
-        // 2. Let nextIndex be ! AdvanceStringIndex(S, thisIndex, fullUnicode).
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-regexp.prototype-@@replace"
+        // step="11.3.3.2.2">Let nextIndex be AdvanceStringIndex(S, thisIndex,
+        // fullUnicode).</spec>
         TNode<Object> next_index = CAST(AdvanceStringIndex(
             iterating_string, this_index, HasUnicodeFlag(flags), false));
 

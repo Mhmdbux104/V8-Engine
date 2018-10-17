@@ -146,10 +146,12 @@ Node* ProxiesCodeStubAssembler::AllocateProxyRevokeFunction(Node* proxy,
 }
 
 // ES #sec-proxy-constructor
+// <specdef href="https://tc39.github.io/ecma262/#sec-proxycreate">
 TF_BUILTIN(ProxyConstructor, ProxiesCodeStubAssembler) {
   Node* context = Parameter(Descriptor::kContext);
 
-  // 1. If NewTarget is undefined, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-arraybuffer-length"
+  // step="1">If NewTarget is undefined, throw a TypeError exception.</spec>
   Node* new_target = Parameter(Descriptor::kJSNewTarget);
   Label throwtypeerror(this, Label::kDeferred), createproxy(this);
   Branch(IsUndefined(new_target), &throwtypeerror, &createproxy);
@@ -166,12 +168,22 @@ TF_BUILTIN(ProxyConstructor, ProxiesCodeStubAssembler) {
     Node* target = Parameter(Descriptor::kTarget);
     Node* handler = Parameter(Descriptor::kHandler);
 
-    // 1. If Type(target) is not Object, throw a TypeError exception.
-    // 2. If target is a Proxy exotic object and target.[[ProxyHandler]] is
-    //    null, throw a TypeError exception.
-    // 3. If Type(handler) is not Object, throw a TypeError exception.
-    // 4. If handler is a Proxy exotic object and handler.[[ProxyHandler]]
-    //    is null, throw a TypeError exception.
+    // <spec href="https://tc39.github.io/ecma262/#sec-proxycreate" step="1">If
+    // Type(target) is not Object, throw a TypeError exception.</spec>
+    //
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-proxycreate" step="2">If
+    // target is a Proxy exotic object and target.[[ProxyHandler]] is null,
+    // throw a TypeError exception.</spec>
+    //
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-proxycreate" step="3">If
+    // Type(handler) is not Object, throw a TypeError exception.</spec>
+    //
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-proxycreate" step="4">If
+    // handler is a Proxy exotic object and handler.[[ProxyHandler]] is null,
+    // throw a TypeError exception.</spec>
     Label throw_proxy_non_object(this, Label::kDeferred),
         throw_proxy_handler_or_target_revoked(this, Label::kDeferred),
         return_create_proxy(this);
@@ -184,16 +196,34 @@ TF_BUILTIN(ProxyConstructor, ProxiesCodeStubAssembler) {
     GotoIfNot(IsJSReceiver(handler), &throw_proxy_non_object);
     GotoIfRevokedProxy(handler, &throw_proxy_handler_or_target_revoked);
 
-    // 5. Let P be a newly created object.
-    // 6. Set P's essential internal methods (except for [[Call]] and
-    //    [[Construct]]) to the definitions specified in 9.5.
-    // 7. If IsCallable(target) is true, then
-    //    a. Set P.[[Call]] as specified in 9.5.12.
-    //    b. If IsConstructor(target) is true, then
-    //       1. Set P.[[Construct]] as specified in 9.5.13.
-    // 8. Set P.[[ProxyTarget]] to target.
-    // 9. Set P.[[ProxyHandler]] to handler.
-    // 10. Return P.
+    // <spec href="https://tc39.github.io/ecma262/#sec-proxycreate" step="5">Let
+    // P be a newly created object.</spec>
+    //
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-proxycreate" step="6">Set
+    // P's essential internal methods (except for [[Call]] and [[Construct]]) to
+    // the definitions specified in 9.5.</spec>
+    //
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-proxycreate" step="7">If
+    // IsCallable(target) is true, then</spec>
+    //
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-proxycreate"
+    // step="7.1">Set P.[[Call]] as specified in 9.5.12.</spec>
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-proxycreate"
+    // step="7.2">If IsConstructor(target) is true, then</spec>
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-proxycreate"
+    // step="7.2.1">Set P.[[Construct]] as specified in 9.5.13.</spec>
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-proxycreate" step="8">Set
+    // P.[[ProxyTarget]] to target.</spec>
+    //
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-proxycreate" step="9">Set
+    // P.[[ProxyHandler]] to handler.</spec>
     Return(AllocateProxy(target, handler, context));
 
     BIND(&throw_proxy_non_object);
@@ -248,38 +278,50 @@ TF_BUILTIN(ProxyRevocable, ProxiesCodeStubAssembler) {
 
 // Proxy Revocation Functions
 // https://tc39.github.io/ecma262/#sec-proxy-revocation-functions
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-revocation-functions">
 TF_BUILTIN(ProxyRevoke, ProxiesCodeStubAssembler) {
   Node* const context = Parameter(Descriptor::kContext);
 
-  // 1. Let p be F.[[RevocableProxy]].
+  // <spec href="https://tc39.github.io/ecma262/#sec-proxy-revocation-functions"
+  // step="2">Let p be F.[[RevocableProxy]].</spec>
   Node* const proxy_slot = IntPtrConstant(kProxySlot);
   Node* const proxy = LoadContextElement(context, proxy_slot);
 
   Label revoke_called(this);
 
-  // 2. If p is null, ...
+  // <spec href="https://tc39.github.io/ecma262/#sec-proxy-revocation-functions"
+  // step="3">If p is null, ...</spec>
   GotoIf(IsNull(proxy), &revoke_called);
 
-  // 3. Set F.[[RevocableProxy]] to null.
+  // <spec href="https://tc39.github.io/ecma262/#sec-proxy-revocation-functions"
+  // step="4">Set F.[[RevocableProxy]] to null.</spec>
   StoreContextElement(context, proxy_slot, NullConstant());
 
-  // 4. Assert: p is a Proxy object.
+  // <spec href="https://tc39.github.io/ecma262/#sec-proxy-revocation-functions"
+  // step="5">Assert: p is a Proxy object.</spec>
   CSA_ASSERT(this, IsJSProxy(proxy));
 
-  // 5. Set p.[[ProxyTarget]] to null.
+  // <spec href="https://tc39.github.io/ecma262/#sec-proxy-revocation-functions"
+  // step="6">Set p.[[ProxyTarget]] to null.</spec>
   StoreObjectField(proxy, JSProxy::kTargetOffset, NullConstant());
 
-  // 6. Set p.[[ProxyHandler]] to null.
+  // <spec href="https://tc39.github.io/ecma262/#sec-proxy-revocation-functions"
+  // step="7">Set p.[[ProxyHandler]] to null.</spec>
   StoreObjectField(proxy, JSProxy::kHandlerOffset, NullConstant());
 
-  // 7. Return undefined.
+  // <spec href="https://tc39.github.io/ecma262/#sec-proxy-revocation-functions"
+  // step="8">Return undefined.</spec>
   Return(UndefinedConstant());
 
   BIND(&revoke_called);
-  // 2. ... return undefined.
+  // <spec href="https://tc39.github.io/ecma262/#sec-proxy-revocation-functions"
+  // step="3">... return undefined.</spec>
   Return(UndefinedConstant());
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-call-thisargument-argumentslist">
 TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
   Node* argc = Parameter(Descriptor::kActualArgumentsCount);
   Node* argc_ptr = ChangeInt32ToIntPtr(argc);
@@ -297,36 +339,52 @@ TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
   // 1. Let handler be the value of the [[ProxyHandler]] internal slot of O.
   Node* handler = LoadObjectField(proxy, JSProxy::kHandlerOffset);
 
-  // 2. If handler is null, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-call-thisargument-argumentslist"
+  // step="2">If handler is null, throw a TypeError exception.</spec>
   CSA_ASSERT(this, IsNullOrJSReceiver(handler));
   GotoIfNot(IsJSReceiver(handler), &throw_proxy_handler_revoked);
 
-  // 3. Assert: Type(handler) is Object.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-call-thisargument-argumentslist"
+  // step="3">Assert: Type(handler) is Object.</spec>
   CSA_ASSERT(this, IsJSReceiver(handler));
 
   // 4. Let target be the value of the [[ProxyTarget]] internal slot of O.
   Node* target = LoadObjectField(proxy, JSProxy::kTargetOffset);
 
-  // 5. Let trap be ? GetMethod(handler, "apply").
-  // 6. If trap is undefined, then
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-call-thisargument-argumentslist"
+  // step="5">Let trap be ? GetMethod(handler, "apply").</spec>
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-call-thisargument-argumentslist"
+  // step="6">If trap is undefined, then</spec>
   Handle<Name> trap_name = factory()->apply_string();
   Node* trap = GetMethod(context, handler, trap_name, &trap_undefined);
 
   CodeStubArguments args(this, argc_ptr);
   Node* receiver = args.GetReceiver();
 
-  // 7. Let argArray be CreateArrayFromList(argumentsList).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-call-thisargument-argumentslist"
+  // step="7">Let argArray be CreateArrayFromList(argumentsList).</spec>
   Node* array = AllocateJSArrayForCodeStubArguments(context, args, argc_ptr,
                                                     INTPTR_PARAMETERS);
 
-  // 8. Return Call(trap, handler, «target, thisArgument, argArray»).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-call-thisargument-argumentslist"
+  // step="8">Return ? Call(trap, handler, « target, thisArgument, argArray
+  // »).</spec>
   Node* result = CallJS(CodeFactory::Call(isolate()), context, trap, handler,
                         target, receiver, array);
   args.PopAndReturn(result);
 
   BIND(&trap_undefined);
   {
-    // 6.a. Return Call(target, thisArgument, argumentsList).
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-call-thisargument-argumentslist"
+    // step="6.1">Return ? Call(target, thisArgument, argumentsList).</spec>
     TailCallStub(CodeFactory::Call(isolate()), context, target, argc);
   }
 
@@ -334,6 +392,8 @@ TF_BUILTIN(CallProxy, ProxiesCodeStubAssembler) {
   { ThrowTypeError(context, MessageTemplate::kProxyRevoked, "apply"); }
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-construct-argumentslist-newtarget">
 TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
   Node* argc = Parameter(Descriptor::kActualArgumentsCount);
   Node* argc_ptr = ChangeInt32ToIntPtr(argc);
@@ -350,36 +410,54 @@ TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
   // 1. Let handler be the value of the [[ProxyHandler]] internal slot of O.
   Node* handler = LoadObjectField(proxy, JSProxy::kHandlerOffset);
 
-  // 2. If handler is null, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-construct-argumentslist-newtarget"
+  // step="2">If handler is null, throw a TypeError exception.</spec>
   CSA_ASSERT(this, IsNullOrJSReceiver(handler));
   GotoIfNot(IsJSReceiver(handler), &throw_proxy_handler_revoked);
 
-  // 3. Assert: Type(handler) is Object.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-construct-argumentslist-newtarget"
+  // step="3">Assert: Type(handler) is Object.</spec>
   CSA_ASSERT(this, IsJSReceiver(handler));
 
   // 4. Let target be the value of the [[ProxyTarget]] internal slot of O.
   Node* target = LoadObjectField(proxy, JSProxy::kTargetOffset);
 
-  // 5. Let trap be ? GetMethod(handler, "construct").
-  // 6. If trap is undefined, then
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-construct-argumentslist-newtarget"
+  // step="5">Let trap be ? GetMethod(handler, "construct").</spec>
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-construct-argumentslist-newtarget"
+  // step="6">If trap is undefined, then</spec>
   Handle<Name> trap_name = factory()->construct_string();
   Node* trap = GetMethod(context, handler, trap_name, &trap_undefined);
 
   CodeStubArguments args(this, argc_ptr);
 
-  // 7. Let argArray be CreateArrayFromList(argumentsList).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-construct-argumentslist-newtarget"
+  // step="7">Let argArray be CreateArrayFromList(argumentsList).</spec>
   Node* array = AllocateJSArrayForCodeStubArguments(context, args, argc_ptr,
                                                     INTPTR_PARAMETERS);
 
-  // 8. Let newObj be ? Call(trap, handler, « target, argArray, newTarget »).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-construct-argumentslist-newtarget"
+  // step="8">Let newObj be ? Call(trap, handler, « target, argArray, newTarget
+  // »).</spec>
   Node* new_obj = CallJS(CodeFactory::Call(isolate()), context, trap, handler,
                          target, array, new_target);
 
-  // 9. If Type(newObj) is not Object, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-construct-argumentslist-newtarget"
+  // step="9">If Type(newObj) is not Object, throw a TypeError exception.</spec>
   GotoIf(TaggedIsSmi(new_obj), &not_an_object);
   GotoIfNot(IsJSReceiver(new_obj), &not_an_object);
 
-  // 10. Return newObj.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-construct-argumentslist-newtarget"
+  // step="10">Return newObj.</spec>
   args.PopAndReturn(new_obj);
 
   BIND(&not_an_object);
@@ -392,7 +470,9 @@ TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
     // 6.a. Assert: target has a [[Construct]] internal method.
     CSA_ASSERT(this, IsConstructor(target));
 
-    // 6.b. Return ? Construct(target, argumentsList, newTarget).
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-construct-argumentslist-newtarget"
+    // step="6.2">Return ? Construct(target, argumentsList, newTarget).</spec>
     TailCallStub(CodeFactory::Construct(isolate()), context, target, new_target,
                  argc);
   }
@@ -401,6 +481,8 @@ TF_BUILTIN(ConstructProxy, ProxiesCodeStubAssembler) {
   { ThrowTypeError(context, MessageTemplate::kProxyRevoked, "construct"); }
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p">
 TF_BUILTIN(ProxyHasProperty, ProxiesCodeStubAssembler) {
   Node* context = Parameter(Descriptor::kContext);
   Node* proxy = Parameter(Descriptor::kProxy);
@@ -410,7 +492,9 @@ TF_BUILTIN(ProxyHasProperty, ProxiesCodeStubAssembler) {
 
   PerformStackCheck(CAST(context));
 
-  // 1. Assert: IsPropertyKey(P) is true.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p"
+  // step="1">Assert: IsPropertyKey(P) is true.</spec>
   CSA_ASSERT(this, IsName(name));
   CSA_ASSERT(this, Word32Equal(IsPrivateSymbol(name), Int32Constant(0)));
 
@@ -420,17 +504,29 @@ TF_BUILTIN(ProxyHasProperty, ProxiesCodeStubAssembler) {
       trap_not_callable(this, Label::kDeferred), return_true(this),
       return_false(this), check_target_desc(this);
 
-  // 2. Let handler be O.[[ProxyHandler]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p"
+  // step="2">Let handler be O.[[ProxyHandler]].</spec>
   Node* handler = LoadObjectField(proxy, JSProxy::kHandlerOffset);
 
-  // 3. If handler is null, throw a TypeError exception.
-  // 4. Assert: Type(handler) is Object.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p"
+  // step="3">If handler is null, throw a TypeError exception.</spec>
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p"
+  // step="4">Assert: Type(handler) is Object.</spec>
   GotoIfNot(IsJSReceiver(handler), &throw_proxy_handler_revoked);
 
-  // 5. Let target be O.[[ProxyTarget]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p"
+  // step="5">Let target be O.[[ProxyTarget]].</spec>
   Node* target = LoadObjectField(proxy, JSProxy::kTargetOffset);
 
-  // 6. Let trap be ? GetMethod(handler, "has").
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p"
+  // step="6">Let trap be ? GetMethod(handler, "has").</spec>
+  //
   // 7. If trap is undefined, then (see 7.a below).
   Handle<Name> trap_name = factory()->has_string();
   Node* trap = GetMethod(context, handler, trap_name, &trap_undefined);
@@ -438,8 +534,10 @@ TF_BUILTIN(ProxyHasProperty, ProxiesCodeStubAssembler) {
   GotoIf(TaggedIsSmi(trap), &trap_not_callable);
   GotoIfNot(IsCallable(trap), &trap_not_callable);
 
-  // 8. Let booleanTrapResult be ToBoolean(? Call(trap, handler, « target, P
-  // »)).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p"
+  // step="8">Let booleanTrapResult be ToBoolean(? Call(trap, handler, « target,
+  // P »)).</spec>
   BranchIfToBooleanIsTrue(CallJS(CodeFactory::Call(isolate()), context, trap,
                                  handler, target, name),
                           &return_true, &check_target_desc);
@@ -459,7 +557,9 @@ TF_BUILTIN(ProxyHasProperty, ProxiesCodeStubAssembler) {
 
   BIND(&trap_undefined);
   {
-    // 7.a. Return ? target.[[HasProperty]](P).
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p"
+    // step="7.1">Return ? target.[[HasProperty]](P).</spec>
     TailCallBuiltin(Builtins::kHasProperty, context, target, name);
   }
 
@@ -477,6 +577,8 @@ TF_BUILTIN(ProxyHasProperty, ProxiesCodeStubAssembler) {
                  StringConstant("has"), proxy);
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver">
 TF_BUILTIN(ProxyGetProperty, ProxiesCodeStubAssembler) {
   Node* context = Parameter(Descriptor::kContext);
   Node* proxy = Parameter(Descriptor::kProxy);
@@ -486,7 +588,9 @@ TF_BUILTIN(ProxyGetProperty, ProxiesCodeStubAssembler) {
 
   CSA_ASSERT(this, IsJSProxy(proxy));
 
-  // 1. Assert: IsPropertyKey(P) is true.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+  // step="1">Assert: IsPropertyKey(P) is true.</spec>
   CSA_ASSERT(this, TaggedIsNotSmi(name));
   CSA_ASSERT(this, IsName(name));
   CSA_ASSERT(this, Word32Equal(IsPrivateSymbol(name), Int32Constant(0)));
@@ -494,42 +598,63 @@ TF_BUILTIN(ProxyGetProperty, ProxiesCodeStubAssembler) {
   Label throw_proxy_handler_revoked(this, Label::kDeferred),
       trap_undefined(this);
 
-  // 2. Let handler be O.[[ProxyHandler]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+  // step="2">Let handler be O.[[ProxyHandler]].</spec>
   Node* handler = LoadObjectField(proxy, JSProxy::kHandlerOffset);
 
-  // 3. If handler is null, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+  // step="3">If handler is null, throw a TypeError exception.</spec>
   GotoIf(IsNull(handler), &throw_proxy_handler_revoked);
 
-  // 4. Assert: Type(handler) is Object.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+  // step="4">Assert: Type(handler) is Object.</spec>
   CSA_ASSERT(this, IsJSReceiver(handler));
 
-  // 5. Let target be O.[[ProxyTarget]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+  // step="5">Let target be O.[[ProxyTarget]].</spec>
   Node* target = LoadObjectField(proxy, JSProxy::kTargetOffset);
 
-  // 6. Let trap be ? GetMethod(handler, "get").
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+  // step="6">Let trap be ? GetMethod(handler, "get").</spec>
+  //
   // 7. If trap is undefined, then (see 7.a below).
   Handle<Name> trap_name = factory()->get_string();
   Node* trap = GetMethod(context, handler, trap_name, &trap_undefined);
 
-  // 8. Let trapResult be ? Call(trap, handler, « target, P, Receiver »).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+  // step="8">Let trapResult be ? Call(trap, handler, « target, P, Receiver
+  // »).</spec>
   Node* trap_result = CallJS(
       CodeFactory::Call(isolate(), ConvertReceiverMode::kNotNullOrUndefined),
       context, trap, handler, target, name, receiver);
 
-  // 9. Let targetDesc be ? target.[[GetOwnProperty]](P).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+  // step="9">Let targetDesc be ? target.[[GetOwnProperty]](P).</spec>
   Label return_result(this);
   CheckGetSetTrapResult(context, target, proxy, name, trap_result,
                         &return_result, JSProxy::kGet);
 
   BIND(&return_result);
   {
-    // 11. Return trapResult.
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+    // step="11">Return trapResult.</spec>
     Return(trap_result);
   }
 
   BIND(&trap_undefined);
   {
-    // 7.a. Return ? target.[[Get]](P, Receiver).
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+    // step="7.1">Return ? target.[[Get]](P, Receiver).</spec>
+    //
     // TODO(mslekova): Introduce GetPropertyWithReceiver stub
     Return(CallRuntime(Runtime::kGetPropertyWithReceiver, context, target, name,
                        receiver, on_non_existent));
@@ -539,6 +664,8 @@ TF_BUILTIN(ProxyGetProperty, ProxiesCodeStubAssembler) {
   ThrowTypeError(context, MessageTemplate::kProxyRevoked, "get");
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver">
 TF_BUILTIN(ProxySetProperty, ProxiesCodeStubAssembler) {
   Node* context = Parameter(Descriptor::kContext);
   Node* proxy = Parameter(Descriptor::kProxy);
@@ -549,7 +676,9 @@ TF_BUILTIN(ProxySetProperty, ProxiesCodeStubAssembler) {
 
   CSA_ASSERT(this, IsJSProxy(proxy));
 
-  // 1. Assert: IsPropertyKey(P) is true.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver"
+  // step="1">Assert: IsPropertyKey(P) is true.</spec>
   CSA_ASSERT(this, TaggedIsNotSmi(name));
   CSA_ASSERT(this, IsName(name));
 
@@ -560,26 +689,43 @@ TF_BUILTIN(ProxySetProperty, ProxiesCodeStubAssembler) {
 
   GotoIf(IsPrivateSymbol(name), &private_symbol);
 
-  // 2. Let handler be O.[[ProxyHandler]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver"
+  // step="2">Let handler be O.[[ProxyHandler]].</spec>
   Node* handler = LoadObjectField(proxy, JSProxy::kHandlerOffset);
 
-  // 3. If handler is null, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver"
+  // step="3">If handler is null, throw a TypeError exception.</spec>
   GotoIfNot(IsJSReceiver(handler), &throw_proxy_handler_revoked);
 
-  // 4. Assert: Type(handler) is Object.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver"
+  // step="4">Assert: Type(handler) is Object.</spec>
   CSA_ASSERT(this, IsJSReceiver(handler));
 
-  // 5. Let target be O.[[ProxyTarget]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver"
+  // step="5">Let target be O.[[ProxyTarget]].</spec>
   Node* target = LoadObjectField(proxy, JSProxy::kTargetOffset);
 
-  // 6. Let trap be ? GetMethod(handler, "set").
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver"
+  // step="6">Let trap be ? GetMethod(handler, "set").</spec>
+  //
   // 7. If trap is undefined, then (see 7.a below).
   Handle<Name> set_string = factory()->set_string();
   Node* trap = GetMethod(context, handler, set_string, &trap_undefined);
 
-  // 8. Let booleanTrapResult be ToBoolean(? Call(trap, handler,
-  // « target, P, V, Receiver »)).
-  // 9. If booleanTrapResult is false, return false.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver"
+  // step="8">Let booleanTrapResult be ToBoolean(? Call(trap, handler, « target,
+  // P, V, Receiver »)).</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver"
+  // step="9">If booleanTrapResult is false, return false.</spec>
   BranchIfToBooleanIsTrue(
       CallJS(CodeFactory::Call(isolate(),
                                ConvertReceiverMode::kNotNullOrUndefined),
@@ -588,7 +734,9 @@ TF_BUILTIN(ProxySetProperty, ProxiesCodeStubAssembler) {
 
   BIND(&continue_checks);
   {
-    // 9. Let targetDesc be ? target.[[GetOwnProperty]](P).
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver"
+    // step="10">Let targetDesc be ? target.[[GetOwnProperty]](P).</spec>
     Label return_result(this);
     CheckGetSetTrapResult(context, target, proxy, name, value, &success,
                           JSProxy::kSet);
@@ -605,7 +753,9 @@ TF_BUILTIN(ProxySetProperty, ProxiesCodeStubAssembler) {
                    HeapConstant(set_string), name);
   }
 
-  // 12. Return true.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver"
+  // step="12">Return true.</spec>
   BIND(&success);
   Return(value);
 
@@ -625,7 +775,9 @@ TF_BUILTIN(ProxySetProperty, ProxiesCodeStubAssembler) {
 
   BIND(&trap_undefined);
   {
-    // 7.a. Return ? target.[[Set]](P, V, Receiver).
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver"
+    // step="7.1">Return ? target.[[Set]](P, V, Receiver).</spec>
     CallRuntime(Runtime::kSetPropertyWithReceiver, context, target, name, value,
                 receiver, language_mode);
     Return(value);
@@ -635,6 +787,8 @@ TF_BUILTIN(ProxySetProperty, ProxiesCodeStubAssembler) {
   ThrowTypeError(context, MessageTemplate::kProxyRevoked, "set");
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver">
 void ProxiesCodeStubAssembler::CheckGetSetTrapResult(
     Node* context, Node* target, Node* proxy, Node* name, Node* trap_result,
     Label* check_passed, JSProxy::AccessKind access_kind) {
@@ -656,14 +810,18 @@ void ProxiesCodeStubAssembler::CheckGetSetTrapResult(
         throw_non_configurable_accessor(this, Label::kDeferred),
         check_accessor(this), check_data(this);
 
-    // If targetDesc is not undefined and targetDesc.[[Configurable]] is
-    // false, then:
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+    // step="10">If targetDesc is not undefined and targetDesc.[[Configurable]]
+    // is false, then</spec>
     GotoIfNot(IsSetWord32(var_details.value(),
                           PropertyDetails::kAttributesDontDeleteMask),
               check_passed);
 
-    // If IsDataDescriptor(targetDesc) is true and
-    // targetDesc.[[Writable]] is false, then:
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+    // step="10.1">If IsDataDescriptor(targetDesc) is true and
+    // targetDesc.[[Writable]] is false, then</spec>
     BranchIfAccessorPair(var_raw_value.value(), &check_accessor, &check_data);
 
     BIND(&check_data);
@@ -672,8 +830,10 @@ void ProxiesCodeStubAssembler::CheckGetSetTrapResult(
                                     PropertyDetails::kAttributesReadOnlyMask);
       GotoIfNot(read_only, check_passed);
 
-      // If SameValue(trapResult, targetDesc.[[Value]]) is false,
-      // throw a TypeError exception.
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+      // step="10.1.1">If SameValue(trapResult, targetDesc.[[Value]]) is false,
+      // throw a TypeError exception.</spec>
       BranchIfSameValue(trap_result, var_value.value(), check_passed,
                         &throw_non_configurable_data);
     }
@@ -684,8 +844,10 @@ void ProxiesCodeStubAssembler::CheckGetSetTrapResult(
 
       if (access_kind == JSProxy::kGet) {
         Label continue_check(this, Label::kDeferred);
-        // 10.b. If IsAccessorDescriptor(targetDesc) is true and
-        // targetDesc.[[Get]] is undefined, then:
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+        // step="10.2">If IsAccessorDescriptor(targetDesc) is true and
+        // targetDesc.[[Get]] is undefined, then</spec>
         Node* getter =
             LoadObjectField(accessor_pair, AccessorPair::kGetterOffset);
         // Here we check for null as well because if the getter was never
@@ -694,12 +856,18 @@ void ProxiesCodeStubAssembler::CheckGetSetTrapResult(
         GotoIf(IsNull(getter), &continue_check);
         Goto(check_passed);
 
-        // 10.b.i. If trapResult is not undefined, throw a TypeError exception.
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+        // step="10.2.1">If trapResult is not undefined, throw a TypeError
+        // exception.</spec>
         BIND(&continue_check);
         GotoIfNot(IsUndefined(trap_result), &throw_non_configurable_accessor);
       } else {
         // 11.b.i. If targetDesc.[[Set]] is undefined, throw a TypeError
-        // exception.
+        //
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+        // step="10.2.1">... exception.</spec>
         Node* setter =
             LoadObjectField(accessor_pair, AccessorPair::kSetterOffset);
         GotoIf(IsUndefined(setter), &throw_non_configurable_accessor);
@@ -751,7 +919,9 @@ void ProxiesCodeStubAssembler::CheckHasTrapResult(Node* context, Node* target,
       throw_non_configurable(this, Label::kDeferred),
       throw_non_extensible(this, Label::kDeferred);
 
-  // 9.a. Let targetDesc be ? target.[[GetOwnProperty]](P).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+  // step="9">Let targetDesc be ? target.[[GetOwnProperty]](P).</spec>
   Node* instance_type = LoadInstanceType(target);
   TryGetOwnProperty(context, target, target, target_map, instance_type, name,
                     &if_found_value, &var_value, &var_details, &var_raw_value,
@@ -760,8 +930,10 @@ void ProxiesCodeStubAssembler::CheckHasTrapResult(Node* context, Node* target,
   // 9.b. If targetDesc is not undefined, then (see 9.b.i. below).
   BIND(&if_found_value);
   {
-    // 9.b.i. If targetDesc.[[Configurable]] is false, throw a TypeError
-    // exception.
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+    // step="10.1.1">If SameValue(trapResult, targetDesc.[[Value]]) is false,
+    // throw a TypeError exception.</spec>
     Node* non_configurable = IsSetWord32(
         var_details.value(), PropertyDetails::kAttributesDontDeleteMask);
     GotoIf(non_configurable, &throw_non_configurable);
@@ -769,7 +941,10 @@ void ProxiesCodeStubAssembler::CheckHasTrapResult(Node* context, Node* target,
     // 9.b.ii. Let extensibleTarget be ? IsExtensible(target).
     Node* target_extensible = IsExtensibleMap(target_map);
 
-    // 9.b.iii. If extensibleTarget is false, throw a TypeError exception.
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+    // step="10.1.1">If SameValue(trapResult, targetDesc.[[Value]]) is false,
+    // throw a TypeError exception.</spec>
     GotoIfNot(target_extensible, &throw_non_extensible);
     Goto(check_passed);
   }

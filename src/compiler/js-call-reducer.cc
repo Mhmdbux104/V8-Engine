@@ -1780,7 +1780,10 @@ Reduction JSCallReducer::ReduceArrayFilter(Node* node,
     // case. We don't have all the values available to completely fill out
     // checkpoint_params yet, but that's okay because it'll never be called.
     // Therefore, "to" is mentioned twice, once standing in for the k_value
-    // value.
+    //
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-object.prototype.isprototypeof"
+    // step="2">... value).</spec>
     std::vector<Node*> checkpoint_params(
         {receiver, fncallback, this_arg, a, k, original_length, to, to});
     const int stack_parameters = static_cast<int>(checkpoint_params.size());

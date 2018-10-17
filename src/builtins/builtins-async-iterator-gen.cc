@@ -96,8 +96,10 @@ void AsyncFromSyncBuiltinsAssembler::ThrowIfNotAsyncFromSyncIterator(
 
   BIND(&if_receiverisincompatible);
   {
-    // If Type(O) is not Object, or if O does not have a [[SyncIterator]]
-    // internal slot, then
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-%asyncfromsynciteratorprototype%.next"
+    // step="3">If Type(O) is not Object, or if O does not have a
+    // [[SyncIteratorRecord]] internal slot, then</spec>
 
     // Let badIteratorError be a new TypeError exception.
     Node* const error =
@@ -163,8 +165,10 @@ void AsyncFromSyncBuiltinsAssembler::Generate_AsyncFromSyncIteratorMethod(
   // Set onFulfilled.[[Done]] to throwDone.
   Node* const on_fulfilled = CreateUnwrapClosure(native_context, done);
 
-  // Perform ! PerformPromiseThen(valueWrapperCapability.[[Promise]],
-  //     onFulfilled, undefined, promiseCapability).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-async-from-sync-iterator-continuation"
+  // step="10">Perform ! PerformPromiseThen(valueWrapperCapability.[[Promise]],
+  // onFulfilled, undefined, promiseCapability).</spec>
   Return(CallBuiltin(Builtins::kPerformPromiseThen, context, wrapper,
                      on_fulfilled, UndefinedConstant(), promise));
 
@@ -335,6 +339,8 @@ TF_BUILTIN(AsyncFromSyncIteratorPrototypeNext, AsyncFromSyncBuiltinsAssembler) {
 
 // https://tc39.github.io/proposal-async-iteration/
 // Section #sec-%asyncfromsynciteratorprototype%.return
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-%asyncfromsynciteratorprototype%.return">
 TF_BUILTIN(AsyncFromSyncIteratorPrototypeReturn,
            AsyncFromSyncBuiltinsAssembler) {
   Node* const iterator = Parameter(Descriptor::kReceiver);
@@ -343,14 +349,30 @@ TF_BUILTIN(AsyncFromSyncIteratorPrototypeReturn,
 
   auto if_return_undefined = [=](Node* const native_context,
                                  Node* const promise, Label* if_exception) {
-    // If return is undefined, then
-    // Let iterResult be ! CreateIterResultObject(value, true)
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-%asyncfromsynciteratorprototype%.return"
+    // step="7">If return is undefined, then</spec>
+    //
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-%asyncfromsynciteratorprototype%.return"
+    // step="7.1">Let iterResult be ! CreateIterResultObject(value,
+    // true).</spec>
     Node* const iter_result = CallBuiltin(Builtins::kCreateIterResultObject,
                                           context, value, TrueConstant());
 
-    // Perform ! Call(promiseCapability.[[Resolve]], undefined, « iterResult »).
-    // IfAbruptRejectPromise(nextDone, promiseCapability).
-    // Return promiseCapability.[[Promise]].
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-%asyncfromsynciteratorprototype%.return"
+    // step="7.2">Perform ! Call(promiseCapability.[[Resolve]], undefined, «
+    // iterResult »).</spec>
+    //
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-%asyncfromsynciteratorprototype%.return"
+    // step="9">IfAbruptRejectPromise(result, promiseCapability).</spec>
+    //
+    //
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-%asyncfromsynciteratorprototype%.return"
+    // step="10.2">Return promiseCapability.[[Promise]].</spec>
     CallBuiltin(Builtins::kResolvePromise, context, promise, iter_result);
     Return(promise);
   };

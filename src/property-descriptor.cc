@@ -22,7 +22,8 @@ namespace {
 bool GetPropertyIfPresent(Handle<JSReceiver> receiver, Handle<String> name,
                           Handle<Object>* value) {
   LookupIterator it(receiver, name, receiver);
-  // 4. Let hasEnumerable be HasProperty(Obj, "enumerable").
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+  // step="3">Let hasEnumerable be ? HasProperty(Obj, "enumerable").</spec>
   Maybe<bool> has_property = JSReceiver::HasProperty(&it);
   // 5. ReturnIfAbrupt(hasEnumerable).
   if (has_property.IsNothing()) return false;
@@ -180,21 +181,25 @@ Handle<Object> PropertyDescriptor::ToObject(Isolate* isolate) {
   return result;
 }
 
-
 // ES6 6.2.4.5
 // Returns false in case of exception.
 // static
+// <specdef href="https://tc39.github.io/ecma262/#sec-topropertydescriptor">
 bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
                                               Handle<Object> obj,
                                               PropertyDescriptor* desc) {
   // 1. ReturnIfAbrupt(Obj).
-  // 2. If Type(Obj) is not Object, throw a TypeError exception.
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+  // step="1">If Type(Obj) is not Object, throw a TypeError exception.</spec>
   if (!obj->IsJSReceiver()) {
     isolate->Throw(*isolate->factory()->NewTypeError(
         MessageTemplate::kPropertyDescObject, obj));
     return false;
   }
-  // 3. Let desc be a new Property Descriptor that initially has no fields.
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+  // step="2">Let desc be a new Property Descriptor that initially has no
+  // fields.</spec>
   DCHECK(desc->is_empty());
 
   Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(obj);
@@ -202,7 +207,8 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
     return true;
   }
 
-  // enumerable?
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+  // step="4.2">... enumerable.</spec>
   Handle<Object> enumerable;
   // 4 through 6b.
   if (!GetPropertyIfPresent(receiver, isolate->factory()->enumerable_string(),
@@ -214,7 +220,8 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
     desc->set_enumerable(enumerable->BooleanValue(isolate));
   }
 
-  // configurable?
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+  // step="6.2">... configurable.</spec>
   Handle<Object> configurable;
   // 7 through 9b.
   if (!GetPropertyIfPresent(receiver, isolate->factory()->configurable_string(),
@@ -226,7 +233,8 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
     desc->set_configurable(configurable->BooleanValue(isolate));
   }
 
-  // value?
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+  // step="8.2">... value.</spec>
   Handle<Object> value;
   // 10 through 12b.
   if (!GetPropertyIfPresent(receiver, isolate->factory()->value_string(),
@@ -236,7 +244,8 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
   // 12c. Set the [[Value]] field of desc to value.
   if (!value.is_null()) desc->set_value(value);
 
-  // writable?
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+  // step="10.2">... writable.</spec>
   Handle<Object> writable;
   // 13 through 15b.
   if (!GetPropertyIfPresent(receiver, isolate->factory()->writable_string(),
@@ -246,7 +255,8 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
   // 15c. Set the [[Writable]] field of desc to writable.
   if (!writable.is_null()) desc->set_writable(writable->BooleanValue(isolate));
 
-  // getter?
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+  // step="12.3">... getter.</spec>
   Handle<Object> getter;
   // 16 through 18b.
   if (!GetPropertyIfPresent(receiver, isolate->factory()->get_string(),
@@ -254,8 +264,9 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
     return false;
   }
   if (!getter.is_null()) {
-    // 18c. If IsCallable(getter) is false and getter is not undefined,
-    // throw a TypeError exception.
+    // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+    // step="12.2">If IsCallable(getter) is false and getter is not undefined,
+    // throw a TypeError exception.</spec>
     if (!getter->IsCallable() && !getter->IsUndefined(isolate)) {
       isolate->Throw(*isolate->factory()->NewTypeError(
           MessageTemplate::kObjectGetterCallable, getter));
@@ -264,7 +275,8 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
     // 18d. Set the [[Get]] field of desc to getter.
     desc->set_get(getter);
   }
-  // setter?
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+  // step="14.3">... setter.</spec>
   Handle<Object> setter;
   // 19 through 21b.
   if (!GetPropertyIfPresent(receiver, isolate->factory()->set_string(),
@@ -272,8 +284,9 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
     return false;
   }
   if (!setter.is_null()) {
-    // 21c. If IsCallable(setter) is false and setter is not undefined,
-    // throw a TypeError exception.
+    // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+    // step="14.2">If IsCallable(setter) is false and setter is not undefined,
+    // throw a TypeError exception.</spec>
     if (!setter->IsCallable() && !setter->IsUndefined(isolate)) {
       isolate->Throw(*isolate->factory()->NewTypeError(
           MessageTemplate::kObjectSetterCallable, setter));
@@ -283,9 +296,14 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
     desc->set_set(setter);
   }
 
-  // 22. If either desc.[[Get]] or desc.[[Set]] is present, then
-  // 22a. If either desc.[[Value]] or desc.[[Writable]] is present,
-  // throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+  // step="15">If desc.[[Get]] is present or desc.[[Set]] is present,
+  // then</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+  // step="15.1">If desc.[[Value]] is present or desc.[[Writable]] is present,
+  // throw a TypeError exception.</spec>
   if ((desc->has_get() || desc->has_set()) &&
       (desc->has_value() || desc->has_writable())) {
     isolate->Throw(*isolate->factory()->NewTypeError(
@@ -293,52 +311,71 @@ bool PropertyDescriptor::ToPropertyDescriptor(Isolate* isolate,
     return false;
   }
 
-  // 23. Return desc.
+  // <spec href="https://tc39.github.io/ecma262/#sec-topropertydescriptor"
+  // step="16">Return desc.</spec>
   return true;
 }
 
-
 // ES6 6.2.4.6
 // static
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-completepropertydescriptor">
 void PropertyDescriptor::CompletePropertyDescriptor(Isolate* isolate,
                                                     PropertyDescriptor* desc) {
   // 1. ReturnIfAbrupt(Desc).
-  // 2. Assert: Desc is a Property Descriptor.
-  // 3. Let like be Record{
-  //        [[Value]]: undefined, [[Writable]]: false,
-  //        [[Get]]: undefined, [[Set]]: undefined,
-  //        [[Enumerable]]: false, [[Configurable]]: false}.
-  // 4. If either IsGenericDescriptor(Desc) or IsDataDescriptor(Desc) is true,
-  // then:
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-completepropertydescriptor"
+  // step="1">Assert: Desc is a Property Descriptor.</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-completepropertydescriptor"
+  // step="2">Let like be Record { [[Value]]: undefined, [[Writable]]: false,
+  // [[Get]]: undefined, [[Set]]: undefined, [[Enumerable]]: false,
+  // [[Configurable]]: false }.</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-completepropertydescriptor"
+  // step="3">If IsGenericDescriptor(Desc) is true or IsDataDescriptor(Desc) is
+  // true, then</spec>
   if (!IsAccessorDescriptor(desc)) {
-    // 4a. If Desc does not have a [[Value]] field, set Desc.[[Value]] to
-    //     like.[[Value]].
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-completepropertydescriptor"
+    // step="3.1">If Desc does not have a [[Value]] field, set Desc.[[Value]] to
+    // like.[[Value]].</spec>
     if (!desc->has_value()) {
       desc->set_value(isolate->factory()->undefined_value());
     }
-    // 4b. If Desc does not have a [[Writable]] field, set Desc.[[Writable]]
-    //     to like.[[Writable]].
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-completepropertydescriptor"
+    // step="3.2">If Desc does not have a [[Writable]] field, set
+    // Desc.[[Writable]] to like.[[Writable]].</spec>
     if (!desc->has_writable()) desc->set_writable(false);
   } else {
-    // 5. Else,
-    // 5a. If Desc does not have a [[Get]] field, set Desc.[[Get]] to
-    //     like.[[Get]].
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-completepropertydescriptor"
+    // step="4.1">If Desc does not have a [[Get]] field, set Desc.[[Get]] to
+    // like.[[Get]].</spec>
     if (!desc->has_get()) {
       desc->set_get(isolate->factory()->undefined_value());
     }
-    // 5b. If Desc does not have a [[Set]] field, set Desc.[[Set]] to
-    //     like.[[Set]].
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-completepropertydescriptor"
+    // step="4.2">If Desc does not have a [[Set]] field, set Desc.[[Set]] to
+    // like.[[Set]].</spec>
     if (!desc->has_set()) {
       desc->set_set(isolate->factory()->undefined_value());
     }
   }
-  // 6. If Desc does not have an [[Enumerable]] field, set
-  //    Desc.[[Enumerable]] to like.[[Enumerable]].
+  // <spec href="https://tc39.github.io/ecma262/#sec-completepropertydescriptor"
+  // step="5">If Desc does not have an [[Enumerable]] field, set
+  // Desc.[[Enumerable]] to like.[[Enumerable]].</spec>
   if (!desc->has_enumerable()) desc->set_enumerable(false);
-  // 7. If Desc does not have a [[Configurable]] field, set
-  //    Desc.[[Configurable]] to like.[[Configurable]].
+  // <spec href="https://tc39.github.io/ecma262/#sec-completepropertydescriptor"
+  // step="6">If Desc does not have a [[Configurable]] field, set
+  // Desc.[[Configurable]] to like.[[Configurable]].</spec>
   if (!desc->has_configurable()) desc->set_configurable(false);
-  // 8. Return Desc.
+  // <spec href="https://tc39.github.io/ecma262/#sec-completepropertydescriptor"
+  // step="7">Return Desc.</spec>
 }
 
 Handle<PropertyDescriptorObject> PropertyDescriptor::ToPropertyDescriptorObject(

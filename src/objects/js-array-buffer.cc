@@ -197,56 +197,108 @@ Handle<JSArrayBuffer> JSTypedArray::GetBuffer() {
 
 // ES#sec-integer-indexed-exotic-objects-defineownproperty-p-desc
 // static
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc">
 Maybe<bool> JSTypedArray::DefineOwnProperty(Isolate* isolate,
                                             Handle<JSTypedArray> o,
                                             Handle<Object> key,
                                             PropertyDescriptor* desc,
                                             ShouldThrow should_throw) {
-  // 1. Assert: IsPropertyKey(P) is true.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+  // step="1">Assert: IsPropertyKey(P) is true.</spec>
   DCHECK(key->IsName() || key->IsNumber());
-  // 2. Assert: O is an Object that has a [[ViewedArrayBuffer]] internal slot.
-  // 3. If Type(P) is String, then
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+  // step="2">Assert: O is an Object that has a [[ViewedArrayBuffer]] internal
+  // slot.</spec>
+  //
+  //
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+  // step="3">If Type(P) is String, then</spec>
   if (key->IsString() || key->IsSmi()) {
-    // 3a. Let numericIndex be ! CanonicalNumericIndexString(P)
-    // 3b. If numericIndex is not undefined, then
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+    // step="3.1">Let numericIndex be ! CanonicalNumericIndexString(P).</spec>
+    //
+    //
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+    // step="3.2">If numericIndex is not undefined, then</spec>
     Handle<Object> numeric_index;
     if (CanonicalNumericIndexString(isolate, key, &numeric_index)) {
-      // 3b i. If IsInteger(numericIndex) is false, return false.
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+      // step="3.2.1">If IsInteger(numericIndex) is false, return false.</spec>
+      //
       // 3b ii. If numericIndex = -0, return false.
-      // 3b iii. If numericIndex < 0, return false.
+      //
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+      // step="3.2.3">If numericIndex &lt; 0, return false.</spec>
+      //
       // FIXME: the standard allows up to 2^53 elements.
       uint32_t index;
       if (numeric_index->IsMinusZero() || !numeric_index->ToUint32(&index)) {
         RETURN_FAILURE(isolate, should_throw,
                        NewTypeError(MessageTemplate::kInvalidTypedArrayIndex));
       }
-      // 3b iv. Let length be O.[[ArrayLength]].
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+      // step="3.2.4">Let length be O.[[ArrayLength]].</spec>
       size_t length = o->length_value();
-      // 3b v. If numericIndex ≥ length, return false.
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+      // step="3.2.5">If numericIndex ≥ length, return false.</spec>
       if (o->WasNeutered() || index >= length) {
         RETURN_FAILURE(isolate, should_throw,
                        NewTypeError(MessageTemplate::kInvalidTypedArrayIndex));
       }
-      // 3b vi. If IsAccessorDescriptor(Desc) is true, return false.
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+      // step="3.2.6">If IsAccessorDescriptor(Desc) is true, return
+      // false.</spec>
       if (PropertyDescriptor::IsAccessorDescriptor(desc)) {
         RETURN_FAILURE(isolate, should_throw,
                        NewTypeError(MessageTemplate::kRedefineDisallowed, key));
       }
-      // 3b vii. If Desc has a [[Configurable]] field and if
-      //         Desc.[[Configurable]] is true, return false.
-      // 3b viii. If Desc has an [[Enumerable]] field and if Desc.[[Enumerable]]
-      //          is false, return false.
-      // 3b ix. If Desc has a [[Writable]] field and if Desc.[[Writable]] is
-      //        false, return false.
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+      // step="3.2.7">If Desc has a [[Configurable]] field and if
+      // Desc.[[Configurable]] is true, return false.</spec>
+      //
+      //
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+      // step="3.2.8">If Desc has an [[Enumerable]] field and if
+      // Desc.[[Enumerable]] is false, return false.</spec>
+      //
+      //
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+      // step="3.2.9">If Desc has a [[Writable]] field and if Desc.[[Writable]]
+      // is false, return false.</spec>
       if ((desc->has_configurable() && desc->configurable()) ||
           (desc->has_enumerable() && !desc->enumerable()) ||
           (desc->has_writable() && !desc->writable())) {
         RETURN_FAILURE(isolate, should_throw,
                        NewTypeError(MessageTemplate::kRedefineDisallowed, key));
       }
-      // 3b x. If Desc has a [[Value]] field, then
-      //   3b x 1. Let value be Desc.[[Value]].
-      //   3b x 2. Return ? IntegerIndexedElementSet(O, numericIndex, value).
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+      // step="3.2.10">If Desc has a [[Value]] field, then</spec>
+      //
+      //
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+      // step="3.2.10.1">Let value be Desc.[[Value]].</spec>
+      //
+      //
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+      // step="3.2.10.2">Return ? IntegerIndexedElementSet(O, numericIndex,
+      // value).</spec>
       if (desc->has_value()) {
         if (!desc->has_configurable()) desc->set_configurable(false);
         if (!desc->has_enumerable()) desc->set_enumerable(true);
@@ -261,7 +313,9 @@ Maybe<bool> JSTypedArray::DefineOwnProperty(Isolate* isolate,
       return Just(true);
     }
   }
-  // 4. Return ! OrdinaryDefineOwnProperty(O, P, Desc).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-integer-indexed-exotic-objects-defineownproperty-p-desc"
+  // step="4">Return ! OrdinaryDefineOwnProperty(O, P, Desc).</spec>
   return OrdinaryDefineOwnProperty(isolate, o, key, desc, should_throw);
 }
 

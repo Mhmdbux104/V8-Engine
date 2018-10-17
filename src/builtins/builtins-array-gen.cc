@@ -31,6 +31,7 @@ void ArrayBuiltinsAssembler::FindResultGenerator() {
   a_.Bind(UndefinedConstant());
 }
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-array.prototype.map">
 Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
   Node* value = CallJS(CodeFactory::Call(isolate()), context(), callbackfn(),
                        this_arg(), k_value, k, o());
@@ -125,20 +126,25 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
   }
 
   void ArrayBuiltinsAssembler::FilterResultGenerator() {
-    // 7. Let A be ArraySpeciesCreate(O, 0).
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.concat"
+    // step="2">Let A be ? ArraySpeciesCreate(O, 0).</spec>
+    //
     // This version of ArraySpeciesCreate will create with the correct
     // ElementsKind in the fast case.
     GenerateArraySpeciesCreate();
   }
 
   Node* ArrayBuiltinsAssembler::FilterProcessor(Node* k_value, Node* k) {
-    // ii. Let selected be ToBoolean(? Call(callbackfn, T, kValue, k, O)).
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.filter"
+    // step="8.3.2">Let selected be ToBoolean(? Call(callbackfn, T, « kValue, k,
+    // O »)).</spec>
     Node* selected = CallJS(CodeFactory::Call(isolate()), context(),
                             callbackfn(), this_arg(), k_value, k, o());
     Label true_continue(this, &to_), false_continue(this);
     BranchIfToBooleanIsTrue(selected, &true_continue, &false_continue);
     BIND(&true_continue);
-    // iii. If selected is true, then...
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+    // step="7.3">If kPresent is true, then</spec>
     {
       Label after_work(this, &to_);
       Node* kind = nullptr;
@@ -180,7 +186,10 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
 
       BIND(&runtime);
       {
-        // 1. Perform ? CreateDataPropertyOrThrow(A, ToString(to), kValue).
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-array.prototype.filter"
+        // step="8.3.3.1">Perform ? CreateDataPropertyOrThrow(A, ! ToString(to),
+        // kValue).</spec>
         CallRuntime(Runtime::kCreateDataProperty, context(), a(), to_.value(),
                     k_value);
         Goto(&after_work);
@@ -188,7 +197,8 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
 
       BIND(&after_work);
       {
-        // 2. Increase to by 1.
+        // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+        // step="7.4">Increase k by 1.</spec>
         to_.Bind(NumberInc(to_.value()));
         Goto(&false_continue);
       }
@@ -202,7 +212,9 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
   }
 
   void ArrayBuiltinsAssembler::TypedArrayMapResultGenerator() {
-    // 6. Let A be ? TypedArraySpeciesCreate(O, len).
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.map"
+    // step="6">Let A be ? TypedArraySpeciesCreate(O, « len »).</spec>
     TNode<JSTypedArray> original_array = CAST(o());
     TNode<Smi> length = CAST(len_);
     const char* method_name = "%TypedArray%.prototype.map";
@@ -223,11 +235,16 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
                                                           Node* k) {
     //  i. Let kValue be ? Get(O, Pk). Performed by the caller of
     //  SpecCompliantMapProcessor.
-    // ii. Let mapped_value be ? Call(callbackfn, T, kValue, k, O).
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+    // step="7.3.2">Let mappedValue be ? Call(callbackfn, T, « kValue, k, O
+    // »).</spec>
     Node* mapped_value = CallJS(CodeFactory::Call(isolate()), context(),
                                 callbackfn(), this_arg(), k_value, k, o());
 
-    // iii. Perform ? CreateDataPropertyOrThrow(A, Pk, mapped_value).
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+    // step="7.3.3">Perform ? CreateDataPropertyOrThrow(A, Pk,
+    // mappedValue).</spec>
     CallRuntime(Runtime::kCreateDataProperty, context(), a(), k, mapped_value);
     return a();
   }
@@ -235,7 +252,10 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
   Node* ArrayBuiltinsAssembler::FastMapProcessor(Node* k_value, Node* k) {
     //  i. Let kValue be ? Get(O, Pk). Performed by the caller of
     //  FastMapProcessor.
-    // ii. Let mapped_value be ? Call(callbackfn, T, kValue, k, O).
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+    // step="7.3.2">Let mappedValue be ? Call(callbackfn, T, « kValue, k, O
+    // »).</spec>
     Node* mapped_value = CallJS(CodeFactory::Call(isolate()), context(),
                                 callbackfn(), this_arg(), k_value, k, o());
 
@@ -269,7 +289,9 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
 
     BIND(&transition_smi_fast);
     {
-      // iii. Perform ? CreateDataPropertyOrThrow(A, Pk, mapped_value).
+      // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+      // step="7.3.3">Perform ? CreateDataPropertyOrThrow(A, Pk,
+      // mappedValue).</spec>
       Node* const native_context = LoadNativeContext(context());
       Node* const fast_map = LoadContextElement(
           native_context, Context::JS_ARRAY_HOLEY_ELEMENTS_MAP_INDEX);
@@ -290,7 +312,9 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
 
     BIND(&transition_smi_double);
     {
-      // iii. Perform ? CreateDataPropertyOrThrow(A, Pk, mapped_value).
+      // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+      // step="7.3.3">Perform ? CreateDataPropertyOrThrow(A, Pk,
+      // mappedValue).</spec>
       Node* const native_context = LoadNativeContext(context());
       Node* const double_map = LoadContextElement(
           native_context, Context::JS_ARRAY_HOLEY_DOUBLE_ELEMENTS_MAP_INDEX);
@@ -324,7 +348,9 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
 
     BIND(&runtime);
     {
-      // iii. Perform ? CreateDataPropertyOrThrow(A, Pk, mapped_value).
+      // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+      // step="7.3.3">Perform ? CreateDataPropertyOrThrow(A, Pk,
+      // mappedValue).</spec>
       CallRuntime(Runtime::kCreateDataProperty, context(), a(), k,
                   mapped_value);
       Goto(&finished);
@@ -336,7 +362,9 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
 
   // See tc39.github.io/ecma262/#sec-%typedarray%.prototype.map.
   Node* ArrayBuiltinsAssembler::TypedArrayMapProcessor(Node* k_value, Node* k) {
-    // 8. c. Let mapped_value be ? Call(callbackfn, T, « kValue, k, O »).
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+    // step="7.3.2">Let mappedValue be ? Call(callbackfn, T, « kValue, k, O
+    // »).</spec>
     Node* mapped_value = CallJS(CodeFactory::Call(isolate()), context(),
                                 callbackfn(), this_arg(), k_value, k, o());
     Label fast(this), slow(this), done(this), detached(this, Label::kDeferred);
@@ -371,7 +399,10 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
 
     BIND(&detached);
     // tc39.github.io/ecma262/#sec-integerindexedelementset
-    // 8. If IsDetachedBuffer(buffer) is true, throw a TypeError exception.
+    //
+    // <spec href="https://tc39.github.io/ecma262/#sec-integerindexedelementset"
+    // step="5">If IsDetachedBuffer(buffer) is true, throw a TypeError
+    // exception.</spec>
     ThrowTypeError(context_, MessageTemplate::kDetachedOperation, name_);
 
     BIND(&done);
@@ -436,11 +467,15 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
 
     // By the book: taken directly from the ECMAScript 2015 specification
 
-    // 1. Let O be ToObject(this value).
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+    // step="1">Let O be ? ToObject(this value).</spec>
+    //
     // 2. ReturnIfAbrupt(O)
     o_ = ToObject_Inline(context(), receiver());
 
-    // 3. Let len be ToLength(Get(O, "length")).
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+    // step="2">Let len be ? ToLength(? Get(O, "length")).</spec>
+    //
     // 4. ReturnIfAbrupt(len).
     TVARIABLE(Number, merged_length);
     Label has_length(this, &merged_length), not_js_array(this);
@@ -459,7 +494,9 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
     {
       len_ = merged_length.value();
 
-      // 5. If IsCallable(callbackfn) is false, throw a TypeError exception.
+      // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+      // step="3">If IsCallable(callbackfn) is false, throw a TypeError
+      // exception.</spec>
       Label type_exception(this, Label::kDeferred);
       Label done(this);
       GotoIf(TaggedIsSmi(callbackfn()), &type_exception);
@@ -476,11 +513,15 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
       BIND(&done);
     }
 
-    // 6. If thisArg was supplied, let T be thisArg; else let T be undefined.
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+    // step="4">If thisArg is present, let T be thisArg; else let T be
+    // undefined.</spec>
+    //
     // [Already done by the arguments adapter]
 
     if (direction == ForEachDirection::kForward) {
-      // 7. Let k be 0.
+      // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+      // step="6">Let k be 0.</spec>
       k_.Bind(SmiConstant(0));
     } else {
       k_.Bind(NumberDec(len()));
@@ -607,35 +648,44 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
     BIND(&loop);
     {
       if (direction == ForEachDirection::kForward) {
-        // 8. Repeat, while k < len
+        // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+        // step="7">Repeat, while k &lt; len</spec>
         GotoIfNumberGreaterThanOrEqual(k(), len_, &after_loop);
       } else {
         // OR
-        // 10. Repeat, while k >= 0
+        //
+        // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+        // step="7">Repeat, while k &lt; len</spec>
         GotoIfNumberGreaterThanOrEqual(SmiConstant(-1), k(), &after_loop);
       }
 
       Label done_element(this, &to_);
-      // a. Let Pk be ToString(k).
+      // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+      // step="7.1">Let Pk be ! ToString(k).</spec>
+      //
       // k() is guaranteed to be a positive integer, hence ToString is
       // side-effect free and HasProperty/GetProperty do the conversion inline.
       CSA_ASSERT(this, IsSafeInteger(k()));
 
       if (missing_property_mode == MissingPropertyMode::kSkip) {
-        // b. Let kPresent be HasProperty(O, Pk).
-        // c. ReturnIfAbrupt(kPresent).
+        // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+        // step="7.2">Let kPresent be ? HasProperty(O, Pk).</spec>
         TNode<Oddball> k_present =
             HasProperty(context(), o(), k(), kHasProperty);
 
-        // d. If kPresent is true, then
+        // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+        // step="7.3">If kPresent is true, then</spec>
         GotoIf(IsFalse(k_present), &done_element);
       }
 
-      // i. Let kValue be Get(O, Pk).
-      // ii. ReturnIfAbrupt(kValue).
+      // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+      // step="7.3.1">Let kValue be ? Get(O, Pk).</spec>
       Node* k_value = GetProperty(context(), o(), k());
 
-      // iii. Let funcResult be Call(callbackfn, T, «kValue, k, O»).
+      // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+      // step="7.3.2">Let mappedValue be ? Call(callbackfn, T, « kValue, k, O
+      // »).</spec>
+      //
       // iv. ReturnIfAbrupt(funcResult).
       a_.Bind(processor(this, k_value, k()));
       Goto(&done_element);
@@ -643,10 +693,12 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
       BIND(&done_element);
 
       if (direction == ForEachDirection::kForward) {
-        // e. Increase k by 1.
+        // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+        // step="7.4">Increase k by 1.</spec>
         k_.Bind(NumberInc(k()));
       } else {
-        // e. Decrease k by 1.
+        // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+        // step="7.4">Increase k by 1.</spec>
         k_.Bind(NumberDec(k()));
       }
       Goto(&loop);
@@ -870,7 +922,8 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
 
     BIND(&runtime);
     {
-      // 5. Let A be ? ArraySpeciesCreate(O, len).
+      // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+      // step="5">Let A be ? ArraySpeciesCreate(O, len).</spec>
       Node* constructor =
           CallRuntime(Runtime::kArraySpeciesConstructor, context(), o());
       a_.Bind(ConstructJS(CodeFactory::Construct(isolate()), context(),
@@ -919,7 +972,8 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
 
     BIND(&runtime);
     {
-      // 5. Let A be ? ArraySpeciesCreate(O, len).
+      // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+      // step="5">Let A be ? ArraySpeciesCreate(O, len).</spec>
       Node* constructor =
           CallRuntime(Runtime::kArraySpeciesConstructor, context(), o());
       a_.Bind(ConstructJS(CodeFactory::Construct(isolate()), context(),
@@ -1288,16 +1342,17 @@ class ArrayPrototypeSliceCodeStubAssembler : public CodeStubAssembler {
 
   void CopyOneElement(TNode<Context> context, Node* o, Node* a, Node* p_k,
                       Variable& n) {
-    // b. Let kPresent be HasProperty(O, Pk).
-    // c. ReturnIfAbrupt(kPresent).
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+    // step="7.2">Let kPresent be ? HasProperty(O, Pk).</spec>
     TNode<Oddball> k_present = HasProperty(context, o, p_k, kHasProperty);
 
-    // d. If kPresent is true, then
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+    // step="7.3">If kPresent is true, then</spec>
     Label done_element(this);
     GotoIf(IsFalse(k_present), &done_element);
 
-    // i. Let kValue be Get(O, Pk).
-    // ii. ReturnIfAbrupt(kValue).
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+    // step="7.3.1">Let kValue be ? Get(O, Pk).</spec>
     Node* k_value = GetProperty(context, o, p_k);
 
     // iii. Let status be CreateDataPropertyOrThrow(A, ToString(n), kValue).
@@ -1309,6 +1364,7 @@ class ArrayPrototypeSliceCodeStubAssembler : public CodeStubAssembler {
   }
 };
 
+// <specdef href="https://tc39.github.io/ecma262/#sec-array.prototype.slice">
 TF_BUILTIN(ArrayPrototypeSlice, ArrayPrototypeSliceCodeStubAssembler) {
   Node* const argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
@@ -1370,11 +1426,15 @@ TF_BUILTIN(ArrayPrototypeSlice, ArrayPrototypeSliceCodeStubAssembler) {
   Goto(&length_done);
 
   BIND(&generic_length);
-  // 1. Let O be ToObject(this value).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+  // step="1">Let O be ? ToObject(this value).</spec>
+  //
   // 2. ReturnIfAbrupt(O).
   o = ToObject_Inline(context, receiver);
 
-  // 3. Let len be ToLength(Get(O, "length")).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+  // step="2">Let len be ? ToLength(? Get(O, "length")).</spec>
+  //
   // 4. ReturnIfAbrupt(len).
   len.Bind(ToLength_Inline(
       context,
@@ -1383,13 +1443,14 @@ TF_BUILTIN(ArrayPrototypeSlice, ArrayPrototypeSliceCodeStubAssembler) {
 
   BIND(&length_done);
 
-  // 5. Let relativeStart be ToInteger(start).
-  // 6. ReturnIfAbrupt(relativeStart).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+  // step="3">Let relativeStart be ? ToInteger(start).</spec>
   TNode<Object> arg0 = args.GetOptionalArgumentValue(0, SmiConstant(0));
   Node* relative_start = ToInteger_Inline(context, arg0);
 
-  // 7. If relativeStart < 0, let k be max((len + relativeStart),0);
-  //    else let k be min(relativeStart, len.value()).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+  // step="4">If relativeStart &lt; 0, let k be max((len + relativeStart), 0);
+  // else let k be min(relativeStart, len).</spec>
   VARIABLE(k, MachineRepresentation::kTagged);
   Label relative_start_positive(this), relative_start_done(this);
   GotoIfNumberGreaterThanOrEqual(relative_start, SmiConstant(0),
@@ -1401,8 +1462,10 @@ TF_BUILTIN(ArrayPrototypeSlice, ArrayPrototypeSliceCodeStubAssembler) {
   Goto(&relative_start_done);
   BIND(&relative_start_done);
 
-  // 8. If end is undefined, let relativeEnd be len;
-  //    else let relativeEnd be ToInteger(end).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+  // step="5">If end is undefined, let relativeEnd be len; else let relativeEnd
+  // be ? ToInteger(end).</spec>
+  //
   // 9. ReturnIfAbrupt(relativeEnd).
   TNode<Object> end = args.GetOptionalArgumentValue(1, UndefinedConstant());
   Label end_undefined(this), end_done(this);
@@ -1415,8 +1478,9 @@ TF_BUILTIN(ArrayPrototypeSlice, ArrayPrototypeSliceCodeStubAssembler) {
   Goto(&end_done);
   BIND(&end_done);
 
-  // 10. If relativeEnd < 0, let final be max((len + relativeEnd),0);
-  //     else let final be min(relativeEnd, len).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+  // step="6">If relativeEnd &lt; 0, let final be max((len + relativeEnd), 0);
+  // else let final be min(relativeEnd, len).</spec>
   VARIABLE(final, MachineRepresentation::kTagged);
   Label relative_end_positive(this), relative_end_done(this);
   GotoIfNumberGreaterThanOrEqual(relative_end.value(), NumberConstant(0),
@@ -1429,7 +1493,8 @@ TF_BUILTIN(ArrayPrototypeSlice, ArrayPrototypeSliceCodeStubAssembler) {
   Goto(&relative_end_done);
   BIND(&relative_end_done);
 
-  // 11. Let count be max(final – k, 0).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+  // step="7">Let count be max(final - k, 0).</spec>
   Node* count =
       NumberMax(NumberSub(final.value(), k.value()), NumberConstant(0));
 
@@ -1439,7 +1504,9 @@ TF_BUILTIN(ArrayPrototypeSlice, ArrayPrototypeSliceCodeStubAssembler) {
       HandleFastSlice(context, o.value(), k.value(), count, &non_fast);
   args.PopAndReturn(fast_result);
 
-  // 12. Let A be ArraySpeciesCreate(O, count).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+  // step="8">Let A be ? ArraySpeciesCreate(O, count).</spec>
+  //
   // 13. ReturnIfAbrupt(A).
   BIND(&non_fast);
 
@@ -1448,7 +1515,8 @@ TF_BUILTIN(ArrayPrototypeSlice, ArrayPrototypeSliceCodeStubAssembler) {
   Node* a = ConstructJS(CodeFactory::Construct(isolate()), context, constructor,
                         count);
 
-  // 14. Let n be 0.
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+  // step="9">Let n be 0.</spec>
   VARIABLE(n, MachineRepresentation::kTagged);
   n.Bind(SmiConstant(0));
 
@@ -1457,17 +1525,20 @@ TF_BUILTIN(ArrayPrototypeSlice, ArrayPrototypeSliceCodeStubAssembler) {
   Goto(&loop);
   BIND(&loop);
   {
-    // 15. Repeat, while k < final
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+    // step="10">Repeat, while k &lt; final</spec>
     GotoIfNumberGreaterThanOrEqual(k.value(), final.value(), &after_loop);
 
     Node* p_k = k.value();  //  ToString(context, k.value()) is no-op
 
     CopyOneElement(context, o.value(), a, p_k, n);
 
-    // e. Increase k by 1.
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+    // step="10.4">Increase k by 1.</spec>
     k.Bind(NumberInc(k.value()));
 
-    // f. Increase n by 1.
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+    // step="10.5">Increase n by 1.</spec>
     n.Bind(NumberInc(n.value()));
 
     Goto(&loop);
@@ -1475,7 +1546,9 @@ TF_BUILTIN(ArrayPrototypeSlice, ArrayPrototypeSliceCodeStubAssembler) {
 
   BIND(&after_loop);
 
-  // 16. Let setStatus be Set(A, "length", n, true).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.slice"
+  // step="11">Perform ? Set(A, "length", n, true).</spec>
+  //
   // 17. ReturnIfAbrupt(setStatus).
   SetPropertyStrict(context, CAST(a), CodeStubAssembler::LengthStringConstant(),
                     CAST(n.value()));
@@ -2730,7 +2803,9 @@ TF_BUILTIN(ArrayFilterLoopLazyDeoptContinuation, ArrayBuiltinsAssembler) {
   BranchIfToBooleanIsTrue(result, &true_continue, &false_continue);
   BIND(&true_continue);
   {
-    // 1. Perform ? CreateDataPropertyOrThrow(A, ToString(to), kValue).
+    // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.filter"
+    // step="8.3.3.1">Perform ? CreateDataPropertyOrThrow(A, ! ToString(to),
+    // kValue).</spec>
     CallRuntime(Runtime::kCreateDataProperty, context, array, to.value(),
                 value_k);
     // 2. Increase to by 1.
@@ -3486,6 +3561,8 @@ TF_BUILTIN(ArrayPrototypeKeys, CodeStubAssembler) {
 }
 
 // ES #sec-%arrayiteratorprototype%.next
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next">
 TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
   const char* method_name = "Array Iterator.prototype.next";
 
@@ -3501,16 +3578,22 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
       if_generic(this, Label::kDeferred);
   Label set_done(this, Label::kDeferred);
 
-  // If O does not have all of the internal slots of an Array Iterator Instance
-  // (22.1.5.3), throw a TypeError exception
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next"
+  // step="3">If O does not have all of the internal slots of an Array Iterator
+  // Instance (22.1.5.3), throw a TypeError exception.</spec>
   ThrowIfNotInstanceType(context, iterator, JS_ARRAY_ITERATOR_TYPE,
                          method_name);
 
-  // Let a be O.[[IteratedObject]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next"
+  // step="4">Let a be O.[[IteratedObject]].</spec>
   TNode<JSReceiver> array =
       CAST(LoadObjectField(iterator, JSArrayIterator::kIteratedObjectOffset));
 
-  // Let index be O.[[ArrayIteratorNextIndex]].
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next"
+  // step="6">Let index be O.[[ArrayIteratorNextIndex]].</spec>
   TNode<Number> index =
       CAST(LoadObjectField(iterator, JSArrayIterator::kNextIndexOffset));
   CSA_ASSERT(this, IsNumberNonNegativeSafeInteger(index));
@@ -3675,6 +3758,8 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
   }
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next">
 class ArrayFlattenAssembler : public CodeStubAssembler {
  public:
   explicit ArrayFlattenAssembler(compiler::CodeAssemblerState* state)
@@ -3751,7 +3836,9 @@ class ArrayFlattenAssembler : public CodeStubAssembler {
         {
           CSA_ASSERT(this, IsJSArray(element));
 
-          // 1. Let elementLen be ? ToLength(? Get(element, "length")).
+          // <spec
+          // href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next"
+          // step="9.1">Let len be ? ToLength(? Get(a, "length")).</spec>
           Node* const element_length =
               LoadObjectField(element, JSArray::kLengthOffset);
 
@@ -3768,7 +3855,9 @@ class ArrayFlattenAssembler : public CodeStubAssembler {
         {
           CSA_ASSERT(this, IsJSProxy(element));
 
-          // 1. Let elementLen be ? ToLength(? Get(element, "length")).
+          // <spec
+          // href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next"
+          // step="9.1">Let len be ? ToLength(? Get(a, "length")).</spec>
           Node* const element_length = ToLength_Inline(
               context, GetProperty(context, element, LengthStringConstant()));
 
@@ -3844,6 +3933,8 @@ TF_BUILTIN(FlatMapIntoArray, ArrayFlattenAssembler) {
 }
 
 // https://tc39.github.io/proposal-flatMap/#sec-Array.prototype.flat
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next">
 TF_BUILTIN(ArrayPrototypeFlat, CodeStubAssembler) {
   Node* const argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
@@ -3852,10 +3943,14 @@ TF_BUILTIN(ArrayPrototypeFlat, CodeStubAssembler) {
   Node* const receiver = args.GetReceiver();
   Node* const depth = args.GetOptionalArgumentValue(0);
 
-  // 1. Let O be ? ToObject(this value).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next"
+  // step="1">Let O be the this value.</spec>
   Node* const o = ToObject_Inline(CAST(context), CAST(receiver));
 
-  // 2. Let sourceLen be ? ToLength(? Get(O, "length")).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next"
+  // step="9.1">Let len be ? ToLength(? Get(a, "length")).</spec>
   Node* const source_length =
       ToLength_Inline(context, GetProperty(context, o, LengthStringConstant()));
 
@@ -3872,7 +3967,8 @@ TF_BUILTIN(ArrayPrototypeFlat, CodeStubAssembler) {
   }
   BIND(&done);
 
-  // 5. Let A be ? ArraySpeciesCreate(O, 0).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.concat"
+  // step="2">Let A be ? ArraySpeciesCreate(O, 0).</spec>
   Node* const constructor =
       CallRuntime(Runtime::kArraySpeciesConstructor, context, o);
   Node* const a = ConstructJS(CodeFactory::Construct(isolate()), context,
@@ -3887,6 +3983,8 @@ TF_BUILTIN(ArrayPrototypeFlat, CodeStubAssembler) {
 }
 
 // https://tc39.github.io/proposal-flatMap/#sec-Array.prototype.flatMap
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next">
 TF_BUILTIN(ArrayPrototypeFlatMap, CodeStubAssembler) {
   Node* const argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
@@ -3895,22 +3993,32 @@ TF_BUILTIN(ArrayPrototypeFlatMap, CodeStubAssembler) {
   Node* const receiver = args.GetReceiver();
   Node* const mapper_function = args.GetOptionalArgumentValue(0);
 
-  // 1. Let O be ? ToObject(this value).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next"
+  // step="1">Let O be the this value.</spec>
   Node* const o = ToObject_Inline(CAST(context), CAST(receiver));
 
-  // 2. Let sourceLen be ? ToLength(? Get(O, "length")).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next"
+  // step="9.1">Let len be ? ToLength(? Get(a, "length")).</spec>
   Node* const source_length =
       ToLength_Inline(context, GetProperty(context, o, LengthStringConstant()));
 
-  // 3. If IsCallable(mapperFunction) is false, throw a TypeError exception.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-%arrayiteratorprototype%.next"
+  // step="8.1">If IsDetachedBuffer(a.[[ViewedArrayBuffer]]) is true, throw a
+  // TypeError exception.</spec>
   Label if_not_callable(this, Label::kDeferred);
   GotoIf(TaggedIsSmi(mapper_function), &if_not_callable);
   GotoIfNot(IsCallable(mapper_function), &if_not_callable);
 
-  // 4. If thisArg is present, let T be thisArg; else let T be undefined.
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.map"
+  // step="4">If thisArg is present, let T be thisArg; else let T be
+  // undefined.</spec>
   Node* const t = args.GetOptionalArgumentValue(1);
 
-  // 5. Let A be ? ArraySpeciesCreate(O, 0).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.concat"
+  // step="2">Let A be ? ArraySpeciesCreate(O, 0).</spec>
   Node* const constructor =
       CallRuntime(Runtime::kArraySpeciesConstructor, context, o);
   Node* const a = ConstructJS(CodeFactory::Construct(isolate()), context,

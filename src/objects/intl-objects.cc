@@ -847,7 +847,8 @@ Maybe<std::vector<std::string>> Intl::CanonicalizeLocaleList(
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, o,
                                    Object::ToObject(isolate, locales),
                                    Nothing<std::vector<std::string>>());
-  // 5. Let len be ? ToLength(? Get(O, "length")).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.splice"
+  // step="2">Let len be ? ToLength(? Get(O, "length")).</spec>
   Handle<Object> length_obj;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, length_obj,
                                    Object::GetLengthFromArrayLike(isolate, o),
@@ -1273,7 +1274,8 @@ std::vector<std::string> LookupSupportedLocales(
   // 1. Let subset be a new empty List.
   std::vector<std::string> subset;
 
-  // 2. For each element locale of requestedLocales in List order, do
+  // <spec href="https://tc39.github.io/ecma262/#sec-getownpropertykeys"
+  // step="4">For each element nextKey of keys in List order, do</spec>
   for (const std::string& locale : requested_locales) {
     // 2. a. Let noExtensionsLocale be the String value that is locale
     //       with all Unicode locale extension sequences removed.
@@ -1322,7 +1324,8 @@ MaybeHandle<JSObject> CreateReadOnlyArray(Isolate* isolate,
   // 6. Let keys be subset.[[OwnPropertyKeys]]().
   Handle<JSArray> subset = factory->NewJSArray(0);
 
-  // 7. For each element P of keys in List order, do
+  // <spec href="https://tc39.github.io/ecma262/#sec-getownpropertykeys"
+  // step="4">For each element nextKey of keys in List order, do</spec>
   uint32_t length = static_cast<uint32_t>(elements.size());
   for (uint32_t i = 0; i < length; i++) {
     const std::string& part = elements[i];
@@ -1331,8 +1334,9 @@ MaybeHandle<JSObject> CreateReadOnlyArray(Isolate* isolate,
     JSObject::AddDataElement(subset, i, value, attr);
   }
 
-  // 7.a. Let desc be PropertyDescriptor { [[Configurable]]: false,
-  //          [[Writable]]: false }.
+  // <spec href="https://tc39.github.io/ecma262/#sec-setintegritylevel"
+  // step="7.1.2.2.1">Let desc be the PropertyDescriptor { [[Configurable]]:
+  // false, [[Writable]]: false }.</spec>
   PropertyDescriptor desc;
   desc.set_writable(false);
   desc.set_configurable(false);
@@ -1397,9 +1401,15 @@ MaybeHandle<JSObject> SupportedLocales(
 
   // 5. Let subset be CreateArrayFromList(supportedLocales).
   // 6. Let keys be subset.[[OwnPropertyKeys]]().
-  // 7. For each element P of keys in List order, do
-  //    a. Let desc be PropertyDescriptor { [[Configurable]]: false,
-  //       [[Writable]]: false }.
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-getownpropertykeys"
+  // step="4">For each element nextKey of keys in List order, do</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-setintegritylevel"
+  // step="7.1.2.2.1">Let desc be the PropertyDescriptor { [[Configurable]]:
+  // false, [[Writable]]: false }.</spec>
+  //
   //    b. Perform ! DefinePropertyOrThrow(subset, P, desc).
   MaybeHandle<JSObject> subset =
       CreateReadOnlyArray(isolate, supported_locales);
@@ -1483,7 +1493,8 @@ std::string LookupMatcher(Isolate* isolate,
   // 1. Let result be a new Record.
   std::string result;
 
-  // 2. For each element locale of requestedLocales in List order, do
+  // <spec href="https://tc39.github.io/ecma262/#sec-getownpropertykeys"
+  // step="4">For each element nextKey of keys in List order, do</spec>
   for (const std::string& locale : requested_locales) {
     // 2. a. Let noExtensionsLocale be the String value that is locale
     //       with all Unicode locale extension sequences removed.

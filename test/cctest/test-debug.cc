@@ -1699,7 +1699,9 @@ TEST(DebugStepKeyedLoadLoop) {
       "foo");
 
   v8::Local<v8::Context> context = env.local();
-  // Create array [0,1,2,3,4,5,6,7,8,9]
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-runtime-semantics-wordcharacters-abstract-operation"
+  // step="1">... 0 1 2 3 4 5 6 7 8 9 _</spec>
   v8::Local<v8::Array> a = v8::Array::New(env->GetIsolate(), 10);
   for (int i = 0; i < 10; i++) {
     CHECK(a->Set(context, v8::Number::New(env->GetIsolate(), i),
@@ -1750,7 +1752,9 @@ TEST(DebugStepKeyedStoreLoop) {
       "foo");
 
   v8::Local<v8::Context> context = env.local();
-  // Create array [0,1,2,3,4,5,6,7,8,9]
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-runtime-semantics-wordcharacters-abstract-operation"
+  // step="1">... 0 1 2 3 4 5 6 7 8 9 _</spec>
   v8::Local<v8::Array> a = v8::Array::New(env->GetIsolate(), 10);
   for (int i = 0; i < 10; i++) {
     CHECK(a->Set(context, v8::Number::New(env->GetIsolate(), i),
@@ -2792,7 +2796,9 @@ TEST(DebugBreakInWrappedScript) {
   v8::debug::SetDebugDelegate(isolate, &delegate);
 
   static const char* source =
-      //   0         1         2         3         4         5         6 7
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-runtime-semantics-wordcharacters-abstract-operation"
+      // step="1">... 0 1 2 3 4 5 6 7 ...</spec>
       "try { with({o : []}){ o[0](); } } catch (e) { return e.toString(); }";
   static const char* expect = "TypeError: o[0] is not a function";
 

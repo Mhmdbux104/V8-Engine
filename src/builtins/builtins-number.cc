@@ -120,7 +120,8 @@ BUILTIN(NumberPrototypeToLocaleString) {
   if (value->IsJSValue()) {
     value = handle(Handle<JSValue>::cast(value)->value(), isolate);
   }
-  // 1. Let x be ? thisNumberValue(this value)
+  // <spec href="https://tc39.github.io/ecma262/#sec-number.prototype.tofixed"
+  // step="1">Let x be ? thisNumberValue(this value).</spec>
   if (!value->IsNumber()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kNotGeneric,

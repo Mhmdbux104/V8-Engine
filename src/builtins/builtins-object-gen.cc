@@ -257,6 +257,8 @@ void ObjectEntriesValuesBuiltinsAssembler::GotoIfMapHasSlowProperties(
   GotoIf(IsDictionaryMap(map), if_slow);
 }
 
+// <specdef
+// href="https://tc39.github.io/ecma262/#sec-enumerableownpropertynames">
 TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
     TNode<Context> context, TNode<JSObject> object,
     Label* if_call_runtime_with_fast_path, Label* if_no_properties,
@@ -303,7 +305,9 @@ TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
     TVARIABLE(IntPtrT, var_result_index, IntPtrConstant(0));
     TVARIABLE(IntPtrT, var_descriptor_number, IntPtrConstant(0));
     Variable* vars[] = {&var_descriptor_number, &var_result_index};
-    // Let desc be ? O.[[GetOwnProperty]](key).
+    // <spec
+    // href="https://tc39.github.io/ecma262/#sec-enumerableownpropertynames"
+    // step="4.1.1">Let desc be ? O.[[GetOwnProperty]](key).</spec>
     TNode<DescriptorArray> descriptors = LoadMapDescriptors(map);
     Label loop(this, 2, vars), after_loop(this), next_descriptor(this);
     Branch(IntPtrEqual(var_descriptor_number.value(), object_enum_length),
@@ -332,7 +336,11 @@ TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
       GotoIf(IsPropertyKindAccessor(kind), if_call_runtime_with_fast_path);
       CSA_ASSERT(this, IsPropertyKindData(kind));
 
-      // If desc is not undefined and desc.[[Enumerable]] is true, then skip to
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-enumerableownpropertynames"
+      // step="4.1.2">If desc is not undefined and desc.[[Enumerable]] is true,
+      // then</spec>
+      //
       // the next descriptor.
       GotoIfNot(IsPropertyEnumerable(details), &next_descriptor);
 
@@ -340,16 +348,23 @@ TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
       TNode<IntPtrT> descriptor_name_index = ToKeyIndex<DescriptorArray>(
           Unsigned(TruncateIntPtrToInt32(var_descriptor_number.value())));
 
-      // Let value be ? Get(O, key).
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-enumerableownpropertynames"
+      // step="4.1.2.2.1">Let value be ? Get(O, key).</spec>
       LoadPropertyFromFastObject(object, map, descriptors,
                                  descriptor_name_index, details,
                                  &var_property_value);
 
-      // If kind is "value", append value to properties.
+      // <spec
+      // href="https://tc39.github.io/ecma262/#sec-enumerableownpropertynames"
+      // step="4.1.2.2.2">If kind is "value", append value to properties.</spec>
       TNode<Object> value = var_property_value.value();
 
       if (collect_type == CollectType::kEntries) {
-        // Let entry be CreateArrayFromList(« key, value »).
+        // <spec
+        // href="https://tc39.github.io/ecma262/#sec-enumerableownpropertynames"
+        // step="4.1.2.2.3.2">Let entry be CreateArrayFromList(« key, value
+        // »).</spec>
         Node* array = nullptr;
         Node* elements = nullptr;
         std::tie(array, elements) = AllocateUninitializedJSArrayWithElements(
@@ -417,7 +432,9 @@ TF_BUILTIN(ObjectPrototypeHasOwnProperty, ObjectBuiltinsAssembler) {
       to_primitive(this);
 
   // Smi receivers do not have own properties, just perform ToPrimitive on the
-  // key.
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-enumerableownpropertynames"
+  // step="4.1.2.2.3.2">... key, ...</spec>
   Label if_objectisnotsmi(this);
   Branch(TaggedIsSmi(object), &to_primitive, &if_objectisnotsmi);
   BIND(&if_objectisnotsmi);
@@ -478,6 +495,7 @@ TF_BUILTIN(ObjectPrototypeHasOwnProperty, ObjectBuiltinsAssembler) {
 }
 
 // ES #sec-object.assign
+// <specdef href="https://tc39.github.io/ecma262/#sec-object.assign">
 TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
   TNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
@@ -486,16 +504,22 @@ TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
   TNode<Context> context = CAST(Parameter(Descriptor::kContext));
   TNode<Object> target = args.GetOptionalArgumentValue(0);
 
-  // 1. Let to be ? ToObject(target).
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.assign" step="1">Let
+  // to be ? ToObject(target).</spec>
   TNode<JSReceiver> to = ToObject_Inline(context, target);
 
   Label done(this);
-  // 2. If only one argument was passed, return to.
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.assign" step="2">If
+  // only one argument was passed, return to.</spec>
   GotoIf(UintPtrLessThanOrEqual(argc, IntPtrConstant(1)), &done);
 
-  // 3. Let sources be the List of argument values starting with the
-  //    second argument.
-  // 4. For each element nextSource of sources, in ascending index order,
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.assign" step="3">Let
+  // sources be the List of argument values starting with the second
+  // argument.</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.assign" step="4">For
+  // each element nextSource of sources, in ascending index order, do</spec>
   args.ForEach(
       [=](Node* next_source_) {
         TNode<Object> next_source = CAST(next_source_);
@@ -513,7 +537,8 @@ TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
       IntPtrConstant(1));
   Goto(&done);
 
-  // 5. Return to.
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.assign"
+  // step="5">Return to.</spec>
   BIND(&done);
   args.PopAndReturn(to);
 }
@@ -1398,7 +1423,9 @@ TF_BUILTIN(ObjectGetOwnPropertyDescriptor, ObjectBuiltinsAssembler) {
   // 2. Let key be ? ToPropertyKey(P).
   key = CallBuiltin(Builtins::kToName, context, key);
 
-  // 3. Let desc be ? obj.[[GetOwnProperty]](key).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-object.getownpropertydescriptors"
+  // step="4.1">Let desc be ? obj.[[GetOwnProperty]](key).</spec>
   Label if_keyisindex(this), if_iskeyunique(this),
       call_runtime(this, Label::kDeferred),
       return_undefined(this, Label::kDeferred), if_notunique_name(this);

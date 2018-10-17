@@ -62,11 +62,13 @@ namespace {
 template <AccessorComponent which_accessor>
 Object* ObjectDefineAccessor(Isolate* isolate, Handle<Object> object,
                              Handle<Object> name, Handle<Object> accessor) {
-  // 1. Let O be ? ToObject(this value).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.splice"
+  // step="1">Let O be ? ToObject(this value).</spec>
   Handle<JSReceiver> receiver;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver,
                                      Object::ToObject(isolate, object));
-  // 2. If IsCallable(getter) is false, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-weakset-iterable"
+  // step="7">If IsCallable(adder) is false, throw a TypeError exception.</spec>
   if (!accessor->IsCallable()) {
     MessageTemplate message =
         which_accessor == ACCESSOR_GETTER
@@ -232,10 +234,12 @@ BUILTIN(ObjectGetPrototypeOf) {
 }
 
 // ES6 section 19.1.2.21 Object.setPrototypeOf ( O, proto )
+// <specdef href="https://tc39.github.io/ecma262/#sec-object.setprototypeof">
 BUILTIN(ObjectSetPrototypeOf) {
   HandleScope scope(isolate);
 
-  // 1. Let O be ? RequireObjectCoercible(O).
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.setprototypeof"
+  // step="1">Set O to ? RequireObjectCoercible(O).</spec>
   Handle<Object> object = args.atOrUndefined(isolate, 1);
   if (object->IsNullOrUndefined(isolate)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -244,43 +248,56 @@ BUILTIN(ObjectSetPrototypeOf) {
                                   "Object.setPrototypeOf")));
   }
 
-  // 2. If Type(proto) is neither Object nor Null, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.setprototypeof"
+  // step="2">If Type(proto) is neither Object nor Null, throw a TypeError
+  // exception.</spec>
   Handle<Object> proto = args.atOrUndefined(isolate, 2);
   if (!proto->IsNull(isolate) && !proto->IsJSReceiver()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kProtoObjectOrNull, proto));
   }
 
-  // 3. If Type(O) is not Object, return O.
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.setprototypeof"
+  // step="3">If Type(O) is not Object, return O.</spec>
   if (!object->IsJSReceiver()) return *object;
   Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(object);
 
-  // 4. Let status be ? O.[[SetPrototypeOf]](proto).
-  // 5. If status is false, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.setprototypeof"
+  // step="4">Let status be ? O.[[SetPrototypeOf]](proto).</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.setprototypeof"
+  // step="5">If status is false, throw a TypeError exception.</spec>
   MAYBE_RETURN(JSReceiver::SetPrototype(receiver, proto, true, kThrowOnError),
                ReadOnlyRoots(isolate).exception());
 
-  // 6. Return O.
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.setprototypeof"
+  // step="6">Return O.</spec>
   return *receiver;
 }
 
 // ES6 section B.2.2.1.1 get Object.prototype.__proto__
 BUILTIN(ObjectPrototypeGetProto) {
   HandleScope scope(isolate);
-  // 1. Let O be ? ToObject(this value).
+  // <spec href="https://tc39.github.io/ecma262/#sec-array.prototype.splice"
+  // step="1">Let O be ? ToObject(this value).</spec>
   Handle<JSReceiver> receiver;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, receiver, Object::ToObject(isolate, args.receiver()));
 
-  // 2. Return ? O.[[GetPrototypeOf]]().
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.setprototypeof"
+  // step="6">Return O.</spec>
   RETURN_RESULT_OR_FAILURE(isolate,
                            JSReceiver::GetPrototype(isolate, receiver));
 }
 
 // ES6 section B.2.2.1.2 set Object.prototype.__proto__
+// <specdef href="https://tc39.github.io/ecma262/#sec-object.setprototypeof">
 BUILTIN(ObjectPrototypeSetProto) {
   HandleScope scope(isolate);
-  // 1. Let O be ? RequireObjectCoercible(this value).
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-string.prototype.codepointat"
+  // step="1">Let O be ? RequireObjectCoercible(this value).</spec>
   Handle<Object> object = args.receiver();
   if (object->IsNullOrUndefined(isolate)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -289,18 +306,25 @@ BUILTIN(ObjectPrototypeSetProto) {
                                   "set Object.prototype.__proto__")));
   }
 
-  // 2. If Type(proto) is neither Object nor Null, return undefined.
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.setprototypeof"
+  // step="2">If Type(proto) is neither Object nor Null, ...</spec>
   Handle<Object> proto = args.at(1);
   if (!proto->IsNull(isolate) && !proto->IsJSReceiver()) {
     return ReadOnlyRoots(isolate).undefined_value();
   }
 
-  // 3. If Type(O) is not Object, return undefined.
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-get-%typedarray%.prototype-@@tostringtag"
+  // step="2">If Type(O) is not Object, return undefined.</spec>
   if (!object->IsJSReceiver()) return ReadOnlyRoots(isolate).undefined_value();
   Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(object);
 
-  // 4. Let status be ? O.[[SetPrototypeOf]](proto).
-  // 5. If status is false, throw a TypeError exception.
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.setprototypeof"
+  // step="4">Let status be ? O.[[SetPrototypeOf]](proto).</spec>
+  //
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-object.setprototypeof"
+  // step="5">If status is false, throw a TypeError exception.</spec>
   MAYBE_RETURN(JSReceiver::SetPrototype(receiver, proto, true, kThrowOnError),
                ReadOnlyRoots(isolate).exception());
 

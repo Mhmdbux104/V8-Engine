@@ -493,31 +493,41 @@ RUNTIME_FUNCTION(Runtime_AtomicsCompareExchange) {
 }
 
 // ES #sec-atomics.add
-// Atomics.add( typedArray, index, value )
+//
+// <spec href="https://tc39.github.io/ecma262/#sec-atomics.add" step="1">...
+// typedArray, index, value, add).</spec>
 RUNTIME_FUNCTION(Runtime_AtomicsAdd) {
   return GetModifySetValueInBuffer<Add>(args, isolate);
 }
 
 // ES #sec-atomics.sub
-// Atomics.sub( typedArray, index, value )
+//
+// <spec href="https://tc39.github.io/ecma262/#sec-atomics.sub" step="1">...
+// typedArray, index, value, subtract).</spec>
 RUNTIME_FUNCTION(Runtime_AtomicsSub) {
   return GetModifySetValueInBuffer<Sub>(args, isolate);
 }
 
 // ES #sec-atomics.and
-// Atomics.and( typedArray, index, value )
+//
+// <spec href="https://tc39.github.io/ecma262/#sec-atomics.and" step="1">...
+// typedArray, index, value, and).</spec>
 RUNTIME_FUNCTION(Runtime_AtomicsAnd) {
   return GetModifySetValueInBuffer<And>(args, isolate);
 }
 
 // ES #sec-atomics.or
-// Atomics.or( typedArray, index, value )
+//
+// <spec href="https://tc39.github.io/ecma262/#sec-atomics.or" step="1">...
+// typedArray, index, value, or).</spec>
 RUNTIME_FUNCTION(Runtime_AtomicsOr) {
   return GetModifySetValueInBuffer<Or>(args, isolate);
 }
 
 // ES #sec-atomics.xor
-// Atomics.xor( typedArray, index, value )
+//
+// <spec href="https://tc39.github.io/ecma262/#sec-atomics.xor" step="1">...
+// typedArray, index, value, xor).</spec>
 RUNTIME_FUNCTION(Runtime_AtomicsXor) {
   return GetModifySetValueInBuffer<Xor>(args, isolate);
 }

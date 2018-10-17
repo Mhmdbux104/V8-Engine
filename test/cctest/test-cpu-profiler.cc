@@ -2058,8 +2058,9 @@ TEST(SourceLocation) {
 static const char* inlined_source =
     "function opt_function(left, right) { var k = left*right; return k + 1; "
     "}\n";
-//   0.........1.........2.........3.........4....*....5.........6......*..7
-
+// <spec
+// href="https://tc39.github.io/ecma262/#sec-runtime-semantics-wordcharacters-abstract-operation"
+// step="1">... 0 1 2 3 4 5 6 7 ...</spec>
 
 // deopt at the first level inlined function
 TEST(DeoptAtFirstLevelInlinedSource) {
@@ -2072,7 +2073,9 @@ TEST(DeoptAtFirstLevelInlinedSource) {
   i::CpuProfiler* iprofiler =
       reinterpret_cast<i::CpuProfiler*>(helper.profiler());
 
-  //   0.........1.........2.........3.........4.........5.........6.........7
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-runtime-semantics-wordcharacters-abstract-operation"
+  // step="1">... 0 1 2 3 4 5 6 7 ...</spec>
   const char* source =
       "function test(left, right) { return opt_function(left, right); }\n"
       "\n"
@@ -2142,7 +2145,9 @@ TEST(DeoptAtSecondLevelInlinedSource) {
   i::CpuProfiler* iprofiler =
       reinterpret_cast<i::CpuProfiler*>(helper.profiler());
 
-  //   0.........1.........2.........3.........4.........5.........6.........7
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-runtime-semantics-wordcharacters-abstract-operation"
+  // step="1">... 0 1 2 3 4 5 6 7 ...</spec>
   const char* source =
       "function test2(left, right) { return opt_function(left, right); }\n"
       "function test1(left, right) { return test2(left, right); } \n"
@@ -2217,7 +2222,9 @@ TEST(DeoptUntrackedFunction) {
   i::CpuProfiler* iprofiler =
       reinterpret_cast<i::CpuProfiler*>(helper.profiler());
 
-  //   0.........1.........2.........3.........4.........5.........6.........7
+  // <spec
+  // href="https://tc39.github.io/ecma262/#sec-runtime-semantics-wordcharacters-abstract-operation"
+  // step="1">... 0 1 2 3 4 5 6 7 ...</spec>
   const char* source =
       "function test(left, right) { return opt_function(left, right); }\n"
       "\n"

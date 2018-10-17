@@ -984,7 +984,10 @@ void Genesis::CreateAsyncIteratorMaps(Handle<JSFunction> empty) {
   // The value of AsyncGeneratorFunction.prototype.prototype is the
   //     %AsyncGeneratorPrototype% intrinsic object.
   // This property has the attributes
-  //     { [[Writable]]: false, [[Enumerable]]: false, [[Configurable]]: true }.
+  //
+  // <spec href="https://tc39.github.io/ecma262/#sec-setfunctionname"
+  // step="6">... [[Writable]]: false, [[Enumerable]]: false, [[Configurable]]:
+  // true }).</spec>
   JSObject::AddProperty(isolate(), async_generator_function_prototype,
                         factory()->prototype_string(),
                         async_generator_object_prototype,
