@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaa5e4a2_20310478",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4223,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-17T11:46:00Z",
+      "side": 1,
+      "message": "What about convert_holes here?",
+      "range": {
+        "startLine": 4223,
+        "startChar": 9,
+        "endLine": 4223,
+        "endChar": 63
+      },
+      "revId": "aebf24a2ded38afd1d8e55ce228eaf8060a010a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
