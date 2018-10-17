@@ -301,6 +301,10 @@ bool Operand::is_reg_only() const {
   return (buf_[0] & 0xF8) == 0xC0;  // Addressing mode is register only.
 }
 
+bool Operand::is_esp_based() const {
+  // In esp-based operands, the base register code is encoded in the SIB.
+  return len_ > 1 && (buf_[1] & 0x7) == esp.code();
+}
 
 Register Operand::reg() const {
   DCHECK(is_reg_only());

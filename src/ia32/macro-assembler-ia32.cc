@@ -1424,11 +1424,20 @@ void TurboAssembler::Move(Operand dst, const Immediate& src) {
   // Since there's no scratch register available, take a detour through the
   // stack.
   if (root_array_available_ && ShouldGenerateIsolateIndependentCode()) {
-    if (src.is_embedded_object() || src.is_external_reference() ||
-        src.is_heap_object_request()) {
-      Assembler::AllowExplicitEbxAccessScope read_only_access(this);
+    Assembler::AllowExplicitEbxAccessScope read_only_access(this);
+    if (!dst.is_esp_based() && RelocInfo::NeedsRelocation(src.rmode())) {
       Push(src);
       pop(dst);
+      return;
+    } else if (src.is_embedded_object()) {
+      // Can't go through the heap since dst is esp-based.
+      movd(xmm0, HeapObjectAsOperand(src.embedded_object()));
+      movd(dst, xmm0);
+      return;
+    } else if (src.is_external_reference()) {
+      // Can't go through the heap since dst is esp-based.
+      movd(xmm0, ExternalReferenceAddressAsOperand(src.external_reference()));
+      movd(dst, xmm0);
       return;
     }
   }

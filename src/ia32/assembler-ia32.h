@@ -365,6 +365,9 @@ class V8_EXPORT_PRIVATE Operand {
   // Returns true if this Operand is a wrapper for one register.
   bool is_reg_only() const;
 
+  // Returns true if esp is used as the base register.
+  bool is_esp_based() const;
+
   // Asserts that this Operand is a wrapper for one register and returns the
   // register.
   Register reg() const;
