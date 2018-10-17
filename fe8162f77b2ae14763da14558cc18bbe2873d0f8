@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fad8019_ae19501b",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4566,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-17T15:37:47Z",
+      "side": 0,
+      "message": "This one looks fishy to me...shouldn\u0027t we enforce this sub-expression? Or is the idea that the whole template literal is one single expression? Worried about formal parameter containment errors:\n\nfunction* g() { (x \u003d `${yield}`) \u003d\u003e {} }\n\n(this would always be broken)",
+      "revId": "fe8162f77b2ae14763da14558cc18bbe2873d0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
