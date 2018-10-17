@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e854c2d6_74b1cfbe",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-17T15:38:13Z",
+      "side": 1,
+      "message": "How do we know that we are not adding the same factory multiple time?\ne.g. if there are multiple GC before the task runs.",
+      "range": {
+        "startLine": 2124,
+        "startChar": 6,
+        "endLine": 2130,
+        "endChar": 13
+      },
+      "revId": "5b74d8ad83918164a31fc102dc5df145312d7893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
