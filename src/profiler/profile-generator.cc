@@ -600,6 +600,8 @@ void CodeMap::Print() {
   }
 }
 
+size_t CodeMap::size() { return code_map_.size(); }
+
 CpuProfilesCollection::CpuProfilesCollection(Isolate* isolate)
     : profiler_(nullptr), current_profiles_semaphore_(1) {}
 
