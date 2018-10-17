@@ -5838,6 +5838,8 @@ Genesis::Genesis(
 
   ConfigureUtilsObject(context_type);
 
+  native_context()->set_microtask_queue(heap()->default_microtask_queue());
+
   // We created new functions, which may require debug instrumentation.
   if (isolate->debug()->is_active()) {
     isolate->debug()->InstallDebugBreakTrampoline();
