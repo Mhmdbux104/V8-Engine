@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "7d3ebe38_61461173",
+        "filename": "src/snapshot/builtin-deserializer-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-18T15:27:00Z",
+      "side": 1,
+      "message": "Right, we could have a single reservation containing all builtins, or scrap the whole thing and move these back into the startup snapshot. This is future work though, I wanted to keep this CL simple and red-only as much as possible.",
+      "parentUuid": "5acc2b4b_e73d4309",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "cfdddcf9cd6342d4e3ea613e068ffcbace5e039d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "019cb9ad_793a00db",
         "filename": "src/snapshot/builtin-deserializer.cc",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2018-10-18T14:56:01Z",
       "side": 1,
       "message": "What is the final form of this? Do we still need to have a separate builtin snapshot, or could these code objects be serialized as part of the startup snapshot or read only snapshot first, and later be fully removed? What are these objects anyways?\n\nIn case we don\u0027t need a builtins snapshot anymore, do we still need the matching allocator and templates?",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "cfdddcf9cd6342d4e3ea613e068ffcbace5e039d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70144d8a_6d3cdf76",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-18T15:27:00Z",
+      "side": 1,
+      "message": "I wasn\u0027t planning any immediate steps, but I don\u0027t think there\u0027s anything stopping us from moving the builtins snapshot back into the startup snapshot in theory. Yeah we could also get rid of templates then. It does sound like nice simplification.",
+      "parentUuid": "019cb9ad_793a00db",
       "range": {
         "startLine": 59,
         "startChar": 3,
