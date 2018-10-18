@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b05b0b67_b90a7993",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-18T18:14:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be is_posix?",
+      "range": {
+        "startLine": 1516,
+        "startChar": 2,
+        "endLine": 1516,
+        "endChar": 17
+      },
+      "revId": "2e75baedb3b67ba8ced70e41fbdf8ebca6421eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecf928ad_e6690c40",
         "filename": "src/api.cc",
         "patchSetId": 10
