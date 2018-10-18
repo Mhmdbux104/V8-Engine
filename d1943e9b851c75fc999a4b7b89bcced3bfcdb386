@@ -16,6 +16,24 @@
       "revId": "d1943e9b851c75fc999a4b7b89bcced3bfcdb386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63926eef_7cd167c6",
+        "filename": "src/profiler/cpu-profiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-10-18T07:44:18Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/1288450",
+      "parentUuid": "7366a1e4_32b32d2e",
+      "revId": "d1943e9b851c75fc999a4b7b89bcced3bfcdb386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
