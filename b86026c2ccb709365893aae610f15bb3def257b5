@@ -34,6 +34,24 @@
       "revId": "b86026c2ccb709365893aae610f15bb3def257b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7bdb97b_e50b425b",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-18T07:20:42Z",
+      "side": 1,
+      "message": "I see. Going through the virtual call target register makes sense then. Once wasm uses pc-relative calls to builtins we can remove this again.",
+      "parentUuid": "35d67fd3_a00d950f",
+      "revId": "b86026c2ccb709365893aae610f15bb3def257b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
