@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cd1e1ea_113dfb45",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-10-18T14:20:27Z",
+      "side": 1,
+      "message": "Maybe add a comment:\n\n  // Account for aligment.",
+      "revId": "2f17b9a05aadc83b4beb2a57c6a0701d167afbb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
