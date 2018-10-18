@@ -33,6 +33,8 @@ class IntlBuiltinsAssembler : public CodeStubAssembler {
 };
 
 TF_BUILTIN(StringToLowerCaseIntl, IntlBuiltinsAssembler) {
+  isolate()->CountUsage(v8::Isolate::UseCounterFeature::kStringToLowerCase);
+
   Node* const string = Parameter(Descriptor::kString);
   Node* const context = Parameter(Descriptor::kContext);
 
@@ -195,6 +197,8 @@ TNode<JSArray> IntlBuiltinsAssembler::AllocateEmptyJSArray(
 }
 
 TF_BUILTIN(ListFormatPrototypeFormat, IntlBuiltinsAssembler) {
+  isolate()->CountUsage(
+      v8::Isolate::UseCounterFeature::kListFormatPrototypeFormat);
   ListFormatCommon(
       CAST(Parameter(Descriptor::kContext)),
       UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount)),
@@ -202,6 +206,8 @@ TF_BUILTIN(ListFormatPrototypeFormat, IntlBuiltinsAssembler) {
 }
 
 TF_BUILTIN(ListFormatPrototypeFormatToParts, IntlBuiltinsAssembler) {
+  isolate()->CountUsage(
+      v8::Isolate::UseCounterFeature::kListFormatPrototypeFormatToParts);
   ListFormatCommon(
       CAST(Parameter(Descriptor::kContext)),
       UncheckedCast<Int32T>(Parameter(Descriptor::kJSActualArgumentsCount)),
