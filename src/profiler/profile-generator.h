@@ -372,6 +372,7 @@ class CodeMap {
   void MoveCode(Address from, Address to);
   CodeEntry* FindEntry(Address addr);
   void Print();
+  size_t size();
 
  private:
   struct CodeEntryMapInfo {
