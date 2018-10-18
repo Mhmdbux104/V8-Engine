@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0af52985_40df1950",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12314,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-18T12:57:51Z",
+      "side": 1,
+      "message": "Does this need addressing?",
+      "range": {
+        "startLine": 12307,
+        "startChar": 4,
+        "endLine": 12314,
+        "endChar": 13
+      },
+      "revId": "cfdddcf9cd6342d4e3ea613e068ffcbace5e039d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3dbafcb_0a106d33",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-18T12:57:51Z",
+      "side": 1,
+      "message": "This comment needs updating.\n\n(Worth doing something like \"git grep -ni lazy | grep -i --color\u003dalways serializ\" to try and flush other comments).",
+      "range": {
+        "startLine": 231,
+        "startChar": 25,
+        "endLine": 231,
+        "endChar": 55
+      },
+      "revId": "cfdddcf9cd6342d4e3ea613e068ffcbace5e039d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
