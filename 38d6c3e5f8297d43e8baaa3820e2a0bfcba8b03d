@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d66a9fb_92395ccb",
+        "filename": "test/mjsunit/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-18T18:16:48Z",
+      "side": 1,
+      "message": "Yea, this might explain it. Still strange that the trybots let it through but on CI it failed...",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "38d6c3e5f8297d43e8baaa3820e2a0bfcba8b03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
