@@ -52,6 +52,24 @@
       "revId": "b86026c2ccb709365893aae610f15bb3def257b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535710dc_d299aa3c",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-18T10:27:18Z",
+      "side": 1,
+      "message": "I\u0027ve added a comment to that end.",
+      "parentUuid": "d7bdb97b_e50b425b",
+      "revId": "b86026c2ccb709365893aae610f15bb3def257b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
