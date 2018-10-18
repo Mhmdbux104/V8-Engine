@@ -22,6 +22,30 @@
       "revId": "5e5ac4a1ad86ae907542dda6ffc760492bc9279c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13880e33_39718f2b",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-18T01:59:42Z",
+      "side": 1,
+      "message": "We can use the ObjectSlot type here that I\u0027m introducing at https://chromium-review.googlesource.com/c/v8/v8/+/1287889. Would that address your concern?\n\nGenerally, the plan is to use Address as the C++ type to actually store all heap addresses (tagged or not, pointing to object beginnings or not, weak or strong: *all* addresses). To maintain type information, Address values will be wrapped in other objects (e.g. Handle, the ObjectSlot mentioned above, the ObjectPtr type I\u0027ll introduce in one of my next CLs, possibly others as needed). That means raw Address values will be internal implementation details, and knowledge about their meaning/restrictions will be carried by the containing class.\n\nWorking on the ObjectSlot CL, the question has occurred to me whether HandleBase\u0027s \"Object** location_\" should change to \"Address* location_\" (as done here) or to \"ObjectSlot location_\". The latter could be seen as more consistent, but also as more confusing/complicated. I\u0027m leaning towards deciding that this CL as-is makes more sense, and using ObjectSlot inside HandleBase would be conflating similar-but-different concepts; but I could be convinced otherwise. If you have an opinion on that, I\u0027d be glad to hear it :-)\n\nIn the meantime, I\u0027ve undone the changes to Un/RegisterStrongRoots, in the hope that you\u0027re fine with the rest of the CL. We can update this interface once we have agreed on a design for it.",
+      "parentUuid": "e3ff5faf_10f6f9c7",
+      "range": {
+        "startLine": 139,
+        "startChar": 46,
+        "endLine": 139,
+        "endChar": 54
+      },
+      "revId": "5e5ac4a1ad86ae907542dda6ffc760492bc9279c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
