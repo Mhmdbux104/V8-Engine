@@ -55,6 +55,28 @@ HeapObject* AllocationResult::ToObjectChecked() {
   return HeapObject::cast(object_);
 }
 
+Isolate* Heap::isolate() {
+  return reinterpret_cast<Isolate*>(
+      reinterpret_cast<intptr_t>(this) -
+      reinterpret_cast<size_t>(reinterpret_cast<Isolate*>(16)->heap()) + 16);
+}
+
+int64_t Heap::external_memory() { return isolate()->external_memory_; }
+void Heap::update_external_memory(int64_t delta) {
+  isolate()->external_memory_ += delta;
+}
+
+void Heap::update_external_memory_concurrently_freed(intptr_t freed) {
+  isolate()->external_memory_concurrently_freed_ += freed;
+}
+
+void Heap::account_external_memory_concurrently_freed() {
+  isolate()->external_memory_ -= isolate()->external_memory_concurrently_freed_;
+  isolate()->external_memory_concurrently_freed_ = 0;
+}
+
+RootsTable& Heap::roots_table() { return isolate()->roots_table(); }
+
 #define ROOT_ACCESSOR(type, name, CamelName)                   \
   type* Heap::name() {                                         \
     return type::cast(roots_table()[RootIndex::k##CamelName]); \
@@ -527,12 +549,6 @@ void Heap::UpdateAllocationSite(Map* map, HeapObject* object,
   // till actually merging the data.
   Address key = memento_candidate->GetAllocationSiteUnchecked();
   (*pretenuring_feedback)[reinterpret_cast<AllocationSite*>(key)]++;
-}
-
-Isolate* Heap::isolate() {
-  return reinterpret_cast<Isolate*>(
-      reinterpret_cast<intptr_t>(this) -
-      reinterpret_cast<size_t>(reinterpret_cast<Isolate*>(16)->heap()) + 16);
 }
 
 void Heap::ExternalStringTable::AddString(String* string) {
