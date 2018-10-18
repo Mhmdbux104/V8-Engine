@@ -49,6 +49,10 @@ class RelocInfo {
   // The maximum pc delta that will use the short encoding.
   static const int kMaxSmallPCDelta;
 
+  // Should only be used for generating canonical off-heap trampolines.
+  static const Address kFakeAddressForOffHeapRelocs =
+      static_cast<Address>(0x5678);
+
   enum Mode : int8_t {
     // Please note the order is important (see IsRealRelocMode, IsGCRelocMode,
     // and IsShareableRelocMode predicates below).
