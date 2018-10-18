@@ -46,6 +46,30 @@
       "revId": "5e5ac4a1ad86ae907542dda6ffc760492bc9279c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c233f173_1d7cc343",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-18T08:56:15Z",
+      "side": 1,
+      "message": "Thank you for the explanation. I agree that ObjectSlot does not fit here because that is a slot inside an object pointing to another object.\n\nObjectPtr having a raw address field sounds good. I think we can get more type safety for HandleBase and ObjectSlot.\n\nOriginally the HandleBase::location_ field had type Object**. Since we will have ObjectPtr, shouldn\u0027t the location_ be ObjectPtr*? That type would preserve the information that the location_ field points to an object pointer.\n\nSimilarly, I would think that ObjectSlot::ptr_ should be ObjectPtr*, not just Address.\nThat would more descriptive and give us more type safety by avoiding multiplication and division by kPointerSize.",
+      "parentUuid": "13880e33_39718f2b",
+      "range": {
+        "startLine": 139,
+        "startChar": 46,
+        "endLine": 139,
+        "endChar": 54
+      },
+      "revId": "5e5ac4a1ad86ae907542dda6ffc760492bc9279c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
