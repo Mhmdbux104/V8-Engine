@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae71c39a_37a106a0",
+        "filename": "src/inspector/v8-stack-trace-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-10-18T05:41:52Z",
+      "side": 1,
+      "message": "maxAsyncDepth?",
+      "revId": "20c5e3e4662891f4a06df163afde1057e583ad76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
