@@ -279,11 +279,6 @@ void TurboAssembler::LoadAddress(Register destination,
   mov(destination, Immediate(source));
 }
 
-Operand TurboAssembler::StaticVariable(const ExternalReference& ext) {
-  // TODO(jgruber,v8:6666): Root-relative operand once kRootRegister exists.
-  return Operand(ext.address(), RelocInfo::EXTERNAL_REFERENCE);
-}
-
 static constexpr Register saved_regs[] = {eax, ecx, edx};
 
 static constexpr int kNumberOfSavedRegs = sizeof(saved_regs) / sizeof(Register);
@@ -1890,21 +1885,12 @@ void TurboAssembler::CallCFunction(Register function, int num_arguments) {
 
 void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
   if (FLAG_embedded_builtins) {
-    // TODO(jgruber): Pc-relative builtin-to-builtin calls.
     if (root_array_available_ && options().isolate_independent_code &&
         !Builtins::IsIsolateIndependentBuiltin(*code_object)) {
-      // Since we don't have a scratch register available we call through a
-      // so-called virtual register.
-      // TODO(v8:6666): Remove once pc-relative jumps are supported on ia32.
-      Assembler::AllowExplicitEbxAccessScope read_only_access(this);
-      Operand virtual_call_target_register(
-          kRootRegister,
-          IsolateData::kVirtualCallTargetRegisterOffset - kRootRegisterBias);
-      Move(virtual_call_target_register, Immediate(code_object));
-      add(virtual_call_target_register,
-          Immediate(Code::kHeaderSize - kHeapObjectTag));
-      call(virtual_call_target_register);
-      return;
+      // All call targets are expected to be isolate-independent builtins.
+      // If this assumption is ever violated, we could add back support for
+      // calls through a virtual target register.
+      UNREACHABLE();
     } else if (options().inline_offheap_trampolines) {
       int builtin_index = Builtins::kNoBuiltinId;
       if (isolate()->builtins()->IsBuiltinHandle(code_object, &builtin_index) &&
@@ -1925,21 +1911,12 @@ void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
 
 void TurboAssembler::Jump(Handle<Code> code_object, RelocInfo::Mode rmode) {
   if (FLAG_embedded_builtins) {
-    // TODO(jgruber): Pc-relative builtin-to-builtin calls.
     if (root_array_available_ && options().isolate_independent_code &&
         !Builtins::IsIsolateIndependentBuiltin(*code_object)) {
-      // Since we don't have a scratch register available we call through a
-      // so-called virtual register.
-      // TODO(v8:6666): Remove once pc-relative jumps are supported on ia32.
-      Assembler::AllowExplicitEbxAccessScope read_only_access(this);
-      Operand virtual_call_target_register(
-          kRootRegister,
-          IsolateData::kVirtualCallTargetRegisterOffset - kRootRegisterBias);
-      Move(virtual_call_target_register, Immediate(code_object));
-      add(virtual_call_target_register,
-          Immediate(Code::kHeaderSize - kHeapObjectTag));
-      jmp(virtual_call_target_register);
-      return;
+      // All call targets are expected to be isolate-independent builtins.
+      // If this assumption is ever violated, we could add back support for
+      // calls through a virtual target register.
+      UNREACHABLE();
     } else if (options().inline_offheap_trampolines) {
       int builtin_index = Builtins::kNoBuiltinId;
       if (isolate()->builtins()->IsBuiltinHandle(code_object, &builtin_index) &&

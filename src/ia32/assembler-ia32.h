@@ -1810,10 +1810,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   typedef SetRootRegisterSupportScope<false> SupportsRootRegisterScope;
   typedef SetRootRegisterSupportScope<true> AllowExplicitEbxAccessScope;
 
-  void set_ebx_addressable(bool is_addressable) {
-    is_ebx_addressable_ = is_addressable;
-  }
-
  protected:
   void emit_sse_operand(XMMRegister reg, Operand adr);
   void emit_sse_operand(XMMRegister dst, XMMRegister src);
@@ -1831,7 +1827,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void AssertIsAddressable(const Register&) {}
   void AssertIsAddressable(const Operand&) {}
 #endif  // DEBUG
-  bool is_ebx_addressable_ = true;
+
+  bool is_ebx_addressable_ = !FLAG_embedded_builtins;
 
  private:
   uint32_t long_at(int pos)  {
