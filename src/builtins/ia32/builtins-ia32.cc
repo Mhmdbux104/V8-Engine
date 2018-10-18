@@ -1760,7 +1760,6 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
   __ movd(xmm2, eax);
   __ movd(xmm3, esi);  // Spill the context.
 
-  // TODO(v8:6666): Remove this usage of ebx to enable kRootRegister support.
   const Register kArgumentsList = esi;
   const Register kArgumentsLength = ecx;
 
