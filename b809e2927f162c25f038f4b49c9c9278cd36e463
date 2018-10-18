@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cae5133f_b816579c",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-18T07:05:49Z",
+      "side": 1,
+      "message": "Renaming the bots requires a bit handshaking with the infrastructure. I prepared that by landing two CLs that add also the noembed bots. I\u0027ll remove the old ones once this lands.",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "b809e2927f162c25f038f4b49c9c9278cd36e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29e940f_55e75f0b",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 6
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-18T07:05:49Z",
+      "side": 1,
+      "message": "Please also rename those two.",
+      "revId": "b809e2927f162c25f038f4b49c9c9278cd36e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
