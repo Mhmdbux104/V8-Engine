@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6b69cf1_7bee455e",
+        "filename": "src/compiler/ia32/code-generator-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-18T08:51:19Z",
+      "side": 1,
+      "message": "I would prefer a comment here explaining what this is used for.",
+      "range": {
+        "startLine": 695,
+        "startChar": 0,
+        "endLine": 707,
+        "endChar": 46
+      },
+      "revId": "3f569739fbf3829e344b86b6d13948a02740583a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
