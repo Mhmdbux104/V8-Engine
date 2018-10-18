@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "5acc2b4b_e73d4309",
+        "filename": "src/snapshot/builtin-deserializer-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-18T14:56:01Z",
+      "side": 1,
+      "message": "I think we don\u0027t actually need to track the sizes for every single builtin anymore, right?",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "cfdddcf9cd6342d4e3ea613e068ffcbace5e039d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019cb9ad_793a00db",
+        "filename": "src/snapshot/builtin-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-18T14:56:01Z",
+      "side": 1,
+      "message": "What is the final form of this? Do we still need to have a separate builtin snapshot, or could these code objects be serialized as part of the startup snapshot or read only snapshot first, and later be fully removed? What are these objects anyways?\n\nIn case we don\u0027t need a builtins snapshot anymore, do we still need the matching allocator and templates?",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "cfdddcf9cd6342d4e3ea613e068ffcbace5e039d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3dbafcb_0a106d33",
         "filename": "src/snapshot/snapshot-common.cc",
         "patchSetId": 1
