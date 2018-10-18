@@ -1623,10 +1623,22 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   // needs to be the same. Copy from src_elements at
   // [src_index, src_index + length) to dst_elements at
   // [dst_index, dst_index + length).
+  // |needs_barrier_check| tells the function to generate a check for the need
+  // of write barriers when copying.
   void CopyElements(ElementsKind kind, TNode<FixedArrayBase> dst_elements,
                     TNode<IntPtrT> dst_index,
                     TNode<FixedArrayBase> src_elements,
-                    TNode<IntPtrT> src_index, TNode<IntPtrT> length);
+                    TNode<IntPtrT> src_index, TNode<IntPtrT> length,
+                    bool needs_barrier_check);
+
+  // Enable the check for barrier if the elements kind is not double.
+  void CopyElements(ElementsKind kind, TNode<FixedArrayBase> dst_elements,
+                    TNode<IntPtrT> dst_index,
+                    TNode<FixedArrayBase> src_elements,
+                    TNode<IntPtrT> src_index, TNode<IntPtrT> length) {
+    CopyElements(kind, dst_elements, dst_index, src_elements, src_index, length,
+                 !IsDoubleElementsKind(kind));
+  }
 
   TNode<FixedArray> HeapObjectToFixedArray(TNode<HeapObject> base,
                                            Label* cast_fail);
