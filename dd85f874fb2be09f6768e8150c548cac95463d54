@@ -16,6 +16,24 @@
       "revId": "dd85f874fb2be09f6768e8150c548cac95463d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7795e63f_5ffaa87e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4200,
+      "author": {
+        "id": 1297124
+      },
+      "writtenOn": "2018-10-18T11:59:54Z",
+      "side": 1,
+      "message": "But unfortunately, the generalization I\u0027m making in this CL is to explicitly tell CopyElements to skip the write barrier check altogether, by setting the boolean to false. So it is indeed the case that the caller needs to guard these conditions. Does that make sense?",
+      "parentUuid": "b75ed34c_90e0a698",
+      "revId": "dd85f874fb2be09f6768e8150c548cac95463d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
