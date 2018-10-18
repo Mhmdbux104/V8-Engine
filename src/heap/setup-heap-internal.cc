@@ -32,6 +32,7 @@
 #include "src/objects/stack-frame-info.h"
 #include "src/objects/string.h"
 #include "src/regexp/jsregexp.h"
+#include "src/reloc-info.h"
 #include "src/wasm/wasm-objects.h"
 
 namespace v8 {
@@ -895,6 +896,9 @@ void Heap::CreateInitialObjects() {
   set_serialized_global_proxy_sizes(roots.empty_fixed_array());
 
   set_noscript_shared_function_infos(roots.empty_weak_array_list());
+
+  set_trampoline_relocation_info(
+      *Builtins::GenerateOffHeapTrampolineRelocInfo(isolate_));
 
   // Evaluate the hash values which will then be cached in the strings.
   isolate()->factory()->zero_string()->Hash();

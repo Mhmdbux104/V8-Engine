@@ -3074,6 +3074,8 @@ void Isolate::PrepareEmbeddedBlobForSerialization() {
   DCHECK_NULL(DefaultEmbeddedBlob());
   DCHECK(serializer_enabled());
 
+  ReadOnlySpace::WritableScope scope(heap_.read_only_space());
+
   // The isolate takes ownership of this pointer into an executable mmap'd
   // area. We muck around with const-casts because the standard use-case in
   // shipping builds is for embedded_blob_ to point into a read-only

@@ -272,9 +272,10 @@ void Heap::OnMoveEvent(HeapObject* target, HeapObject* source,
 }
 
 bool Heap::CanAllocateInReadOnlySpace() {
-  return !deserialization_complete_ &&
-         (isolate()->serializer_enabled() ||
-          !isolate()->initialized_from_snapshot());
+  return read_only_space_->writable();
+  // !deserialization_complete_ &&
+  //        (isolate()->serializer_enabled() ||
+  //         !isolate()->initialized_from_snapshot());
 }
 
 void Heap::UpdateAllocationsHash(HeapObject* object) {

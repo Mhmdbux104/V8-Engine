@@ -210,7 +210,9 @@ class RootVisitor;
   V(HeapNumber, minus_zero_value, MinusZeroValue)                              \
   V(HeapNumber, minus_infinity_value, MinusInfinityValue)                      \
   /* Marker for self-references during code-generation */                      \
-  V(HeapObject, self_reference_marker, SelfReferenceMarker)
+  V(HeapObject, self_reference_marker, SelfReferenceMarker)                    \
+  /* Canonical trampoline RelocInfo */                                         \
+  V(ByteArray, trampoline_relocation_info, TrampolineRelocationInfo)
 
 // Mutable roots that are known to be immortal immovable, for which we can
 // safely skip write barriers.
