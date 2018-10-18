@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b54b2716_50093838",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-10-18T13:53:06Z",
+      "side": 1,
+      "message": "nit: maybe move this one line down to stay consistent with the main enum list order.",
+      "revId": "fe8162f77b2ae14763da14558cc18bbe2873d0f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
