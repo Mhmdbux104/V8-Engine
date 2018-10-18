@@ -34,6 +34,24 @@
       "revId": "dd85f874fb2be09f6768e8150c548cac95463d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033cc389_e83f1a59",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4200,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-18T12:15:44Z",
+      "side": 1,
+      "message": "Maybe you can add a comment above the original version highlighting that it determines the need for write barriers based on the elements kind.",
+      "parentUuid": "7795e63f_5ffaa87e",
+      "revId": "dd85f874fb2be09f6768e8150c548cac95463d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
