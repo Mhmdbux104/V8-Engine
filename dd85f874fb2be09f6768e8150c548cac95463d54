@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b75ed34c_90e0a698",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4200,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-10-18T11:53:36Z",
+      "side": 1,
+      "message": "I have a quick note here, CopyElements does it\u0027s own write barrier check, and I don\u0027t want to give the impression that the caller needs to guard everything themselves. Could the comment be worded slightly differently, like \"CopyElements will use efficiently use memcpy if (1)... and (2)\" perhaps?",
+      "revId": "dd85f874fb2be09f6768e8150c548cac95463d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
