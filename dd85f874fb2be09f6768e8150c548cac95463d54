@@ -70,6 +70,23 @@
       "revId": "dd85f874fb2be09f6768e8150c548cac95463d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "006a75bc_d2968381",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4675,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-10-18T12:40:35Z",
+      "side": 1,
+      "message": "Dang, I\u0027m not sure I like that. It took quite a bit of communication and care in conversation with Ulan and others on the GC team to work out the heuristics for using the write barrier, and I don\u0027t want that to just be avoided with a boolean.\n\nWhat I would support is passing a WriteBarrierMode parameter where, if you know you have a SMI array you could indicate a barrier isn\u0027t needed on the elements side. CopyElements (and it\u0027s friend MoveElements, which could be similarly annotated) might still use the barrier if the concurrent marker is running.\n\nThis way you can pass the *advice* you want, but don\u0027t override the important protection.",
+      "revId": "dd85f874fb2be09f6768e8150c548cac95463d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
