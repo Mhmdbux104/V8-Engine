@@ -152,7 +152,12 @@ UseInfo TruncatingUseInfoFromRepresentation(MachineRepresentation rep) {
 }
 
 UseInfo UseInfoForBasePointer(const FieldAccess& access) {
-  return access.tag() != 0 ? UseInfo::AnyTagged() : UseInfo::Word();
+  return access.tag() != 0
+             // TODO(turbofan): This is only correct if we never LoadField
+             // from undefined or hole.
+             ? UseInfo(MachineRepresentation::kTagged,
+                       Truncation::AnyIdentifiesUndefinedAndHole())
+             : UseInfo::Word();
 }
 
 UseInfo UseInfoForBasePointer(const ElementAccess& access) {
@@ -2571,12 +2576,27 @@ class RepresentationSelector {
         return;
       }
       case IrOpcode::kCheckHeapObject: {
-        if (InputCannotBe(node, Type::SignedSmall())) {
-          VisitUnop(node, UseInfo::AnyTagged(),
-                    MachineRepresentation::kTaggedPointer);
+        if (truncation.IdentifiesUndefinedAndHole()) {
+          if (InputCannotBe(node, Type::SignedSmall())) {
+            VisitUnop(node,
+                      UseInfo(MachineRepresentation::kTagged,
+                              Truncation::AnyIdentifiesUndefinedAndHole()),
+                      MachineRepresentation::kTaggedPointer);
+          } else {
+            VisitUnop(node,
+                      UseInfo(MachineRepresentation::kTaggedPointer,
+                              Truncation::AnyIdentifiesUndefinedAndHole(),
+                              TypeCheckKind::kHeapObject),
+                      MachineRepresentation::kTaggedPointer);
+          }
         } else {
-          VisitUnop(node, UseInfo::CheckedHeapObjectAsTaggedPointer(),
-                    MachineRepresentation::kTaggedPointer);
+          if (InputCannotBe(node, Type::SignedSmall())) {
+            VisitUnop(node, UseInfo::AnyTagged(),
+                      MachineRepresentation::kTaggedPointer);
+          } else {
+            VisitUnop(node, UseInfo::CheckedHeapObjectAsTaggedPointer(),
+                      MachineRepresentation::kTaggedPointer);
+          }
         }
         if (lower()) DeferReplacement(node, node->InputAt(0));
         return;
@@ -3142,6 +3162,13 @@ class RepresentationSelector {
           VisitUnop(node, UseInfo::TruncatingFloat64(),
                     MachineRepresentation::kFloat64);
           if (lower()) DeferReplacement(node, node->InputAt(0));
+        } else if (truncation.IdentifiesUndefinedAndHole()) {
+          VisitUnop(node,
+                    UseInfo(MachineRepresentation::kTagged,
+                            Truncation::AnyIdentifiesUndefinedAndHole(
+                                truncation.identify_zeros())),
+                    MachineRepresentation::kTagged);
+          if (lower()) DeferReplacement(node, node->InputAt(0));
         } else if (InputIs(node, Type::NonInternal())) {
           VisitUnop(node, UseInfo::AnyTagged(), MachineRepresentation::kTagged);
           if (lower()) DeferReplacement(node, node->InputAt(0));
@@ -3159,7 +3186,14 @@ class RepresentationSelector {
       case IrOpcode::kMapGuard:
         // Eliminate MapGuard nodes here.
         return VisitUnused(node);
-      case IrOpcode::kCheckMaps:
+      case IrOpcode::kCheckMaps: {
+        VisitUnop(
+            node,
+            UseInfo(MachineRepresentation::kTagged,
+                    Truncation::AnyIdentifiesUndefinedAndHole(kIdentifyZeros)),
+            MachineRepresentation::kNone);
+        return;
+      }
       case IrOpcode::kTransitionElementsKind: {
         VisitInputs(node);
         return SetOutput(node, MachineRepresentation::kNone);

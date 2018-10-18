@@ -32,6 +32,11 @@ class Truncation final {
   static Truncation Float64(IdentifyZeros identify_zeros = kDistinguishZeros) {
     return Truncation(TruncationKind::kFloat64, identify_zeros);
   }
+  static Truncation AnyIdentifiesUndefinedAndHole(
+      IdentifyZeros identify_zeros = kDistinguishZeros) {
+    return Truncation(TruncationKind::kAnyIdentifiesUndefinedAndHole,
+                      identify_zeros);
+  }
   static Truncation Any(IdentifyZeros identify_zeros = kDistinguishZeros) {
     return Truncation(TruncationKind::kAny, identify_zeros);
   }
@@ -52,6 +57,9 @@ class Truncation final {
   }
   bool IsUsedAsFloat64() const {
     return LessGeneral(kind_, TruncationKind::kFloat64);
+  }
+  bool IdentifiesUndefinedAndHole() {
+    return LessGeneral(kind_, TruncationKind::kAnyIdentifiesUndefinedAndHole);
   }
   bool IdentifiesUndefinedAndZero() {
     return LessGeneral(kind_, TruncationKind::kWord32) ||
@@ -82,12 +90,15 @@ class Truncation final {
     kBool,
     kWord32,
     kFloat64,
+    kAnyIdentifiesUndefinedAndHole,
     kAny
   };
 
   explicit Truncation(TruncationKind kind, IdentifyZeros identify_zeros)
       : kind_(kind), identify_zeros_(identify_zeros) {
-    DCHECK(kind == TruncationKind::kAny || kind == TruncationKind::kFloat64 ||
+    DCHECK(kind == TruncationKind::kAny ||
+           kind == TruncationKind::kAnyIdentifiesUndefinedAndHole ||
+           kind == TruncationKind::kFloat64 ||
            identify_zeros == kIdentifyZeros);
   }
   TruncationKind kind() const { return kind_; }

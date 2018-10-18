@@ -32,6 +32,14 @@ const char* Truncation::description() const {
         case kDistinguishZeros:
           return "truncate-to-float64 (distinguish zeros)";
       }
+    case TruncationKind::kAnyIdentifiesUndefinedAndHole:
+      switch (identify_zeros()) {
+        case kIdentifyZeros:
+          return "no-truncation (but identify zeros / undefined and hole)";
+        case kDistinguishZeros:
+          return "no-truncation (but distinguish zeros / identifes undefined "
+                 "and hole)";
+      }
     case TruncationKind::kAny:
       switch (identify_zeros()) {
         case kIdentifyZeros:
@@ -73,6 +81,11 @@ Truncation::TruncationKind Truncation::Generalize(TruncationKind rep1,
     return TruncationKind::kFloat64;
   }
   // Handle the generalization of any-representable values.
+  if (LessGeneral(rep1, TruncationKind::kAnyIdentifiesUndefinedAndHole) &&
+      LessGeneral(rep2, TruncationKind::kAnyIdentifiesUndefinedAndHole)) {
+    return TruncationKind::kAnyIdentifiesUndefinedAndHole;
+  }
+  // Handle the generalization of any-representable values.
   if (LessGeneral(rep1, TruncationKind::kAny) &&
       LessGeneral(rep2, TruncationKind::kAny)) {
     return TruncationKind::kAny;
@@ -98,12 +111,21 @@ bool Truncation::LessGeneral(TruncationKind rep1, TruncationKind rep2) {
     case TruncationKind::kNone:
       return true;
     case TruncationKind::kBool:
-      return rep2 == TruncationKind::kBool || rep2 == TruncationKind::kAny;
+      return rep2 == TruncationKind::kBool ||
+             rep2 == TruncationKind::kAnyIdentifiesUndefinedAndHole ||
+             rep2 == TruncationKind::kAny;
     case TruncationKind::kWord32:
       return rep2 == TruncationKind::kWord32 ||
-             rep2 == TruncationKind::kFloat64 || rep2 == TruncationKind::kAny;
+             rep2 == TruncationKind::kFloat64 ||
+             rep2 == TruncationKind::kAnyIdentifiesUndefinedAndHole ||
+             rep2 == TruncationKind::kAny;
     case TruncationKind::kFloat64:
-      return rep2 == TruncationKind::kFloat64 || rep2 == TruncationKind::kAny;
+      return rep2 == TruncationKind::kFloat64 ||
+             rep2 == TruncationKind::kAnyIdentifiesUndefinedAndHole ||
+             rep2 == TruncationKind::kAny;
+    case TruncationKind::kAnyIdentifiesUndefinedAndHole:
+      return rep2 == TruncationKind::kAnyIdentifiesUndefinedAndHole ||
+             rep2 == TruncationKind::kAny;
     case TruncationKind::kAny:
       return rep2 == TruncationKind::kAny;
   }
