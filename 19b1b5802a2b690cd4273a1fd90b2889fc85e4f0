@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a55afbb8_b24e37aa",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4458,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-10-19T18:51:00Z",
+      "side": 1,
+      "message": "I\u0027m surprised you\u0027d still need this after I moved CheckStackOverflow out of Check/peek etc. Why do we see ILLEGAL here but not in Consume(Token::FUNCTION)?",
+      "revId": "19b1b5802a2b690cd4273a1fd90b2889fc85e4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8498f57a_6267f1cf",
         "filename": "src/parsing/scanner.h",
         "patchSetId": 1
@@ -13,6 +30,24 @@
       "writtenOn": "2018-10-19T15:30:47Z",
       "side": 1,
       "message": "should we give this another name? Ideas?",
+      "revId": "19b1b5802a2b690cd4273a1fd90b2889fc85e4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab7f282f_e4432b3d",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-10-19T18:51:00Z",
+      "side": 1,
+      "message": "Perhaps set_syntax_error() and has_syntax_error()?",
+      "parentUuid": "8498f57a_6267f1cf",
       "revId": "19b1b5802a2b690cd4273a1fd90b2889fc85e4f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
