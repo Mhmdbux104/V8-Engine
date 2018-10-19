@@ -30,6 +30,16 @@ namespace trap_handler {
 
 #if V8_TRAP_HANDLER_SUPPORTED
 namespace {
+
+#if V8_OS_LINUX
+constexpr int oob_signal = SIGSEGV;
+#elif V8_OS_MACOSX
+constexpr int oob_signal = SIGBUS;
+#else
+// This value will never be used.
+constexpr int oob_signal = 0;
+#endif
+
 struct sigaction g_old_handler;
 
 // When using the default signal handler, we save the old one to restore in case
@@ -48,7 +58,7 @@ bool RegisterDefaultTrapHandler() {
   // {sigaction} installs a new custom segfault handler. On success, it returns
   // 0. If we get a nonzero value, we report an error to the caller by returning
   // false.
-  if (sigaction(SIGSEGV, &action, &g_old_handler) != 0) {
+  if (sigaction(oob_signal, &action, &g_old_handler) != 0) {
     return false;
   }
 
@@ -61,7 +71,7 @@ bool RegisterDefaultTrapHandler() {
     defined(THREAD_SANITIZER) || defined(LEAK_SANITIZER) ||    \
     defined(UNDEFINED_SANITIZER)
   struct sigaction installed_handler;
-  CHECK_EQ(sigaction(SIGSEGV, NULL, &installed_handler), 0);
+  CHECK_EQ(sigaction(oob_signal, NULL, &installed_handler), 0);
   // If the installed handler does not point to HandleSignal, then
   // allow_user_segv_handler is 0.
   if (installed_handler.sa_sigaction != HandleSignal) {
@@ -79,7 +89,7 @@ bool RegisterDefaultTrapHandler() {
 
 void RestoreOriginalHandler() {
 #if V8_TRAP_HANDLER_SUPPORTED
-  if (sigaction(SIGSEGV, &g_old_handler, nullptr) == 0) {
+  if (sigaction(oob_signal, &g_old_handler, nullptr) == 0) {
     g_is_default_signal_handler_registered = false;
   }
 #endif
