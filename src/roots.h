@@ -245,8 +245,6 @@ class RootVisitor;
   V(FixedArray*, single_character_string_cache, SingleCharacterStringCache)   \
   V(FixedArray*, string_split_cache, StringSplitCache)                        \
   V(FixedArray*, regexp_multiple_cache, RegExpMultipleCache)                  \
-  /* Lists and dictionaries */                                                \
-  V(MicrotaskQueue*, default_microtask_queue, DefaultMicrotaskQueue)          \
   /* Indirection lists for isolate-independent builtins */                    \
   V(FixedArray*, builtins_constants_table, BuiltinsConstantsTable)            \
   /* Hash seed */                                                             \
@@ -275,6 +273,7 @@ class RootVisitor;
     FeedbackVectorsForProfilingTools)                                       \
   V(WeakArrayList*, noscript_shared_function_infos,                         \
     NoScriptSharedFunctionInfos)                                            \
+  V(FixedArray*, microtask_queue, MicrotaskQueue)                           \
   V(FixedArray*, serialized_objects, SerializedObjects)                     \
   V(FixedArray*, serialized_global_proxy_sizes, SerializedGlobalProxySizes) \
   V(TemplateList*, message_listeners, MessageListeners)                     \
