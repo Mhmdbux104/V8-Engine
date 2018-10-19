@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "9a6ce3b1_1d768edd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-10-19T13:26:18Z",
+      "side": 1,
+      "message": "Or just do:\n  DCHECK_IMPLIES(property-\u003ekind() \u003d\u003d ClassLiteral::Property::FIELD, !property-\u003eis_private());",
+      "parentUuid": "b4e2a56c_830302aa",
+      "range": {
+        "startLine": 1863,
+        "startChar": 0,
+        "endLine": 1865,
+        "endChar": 9
+      },
+      "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce9a4cfc_6d5b8a7a",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
