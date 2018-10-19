@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d04405e9_3468ba22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-19T13:12:05Z",
+      "side": 1,
+      "message": "Let\u0027s track the private methods here:\nhttps://bugs.chromium.org/p/v8/issues/detail?id\u003d8330",
+      "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e2a56c_830302aa",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-19T13:12:05Z",
+      "side": 1,
+      "message": "Please protect this in a #ifdef DEBUG so that we don\u0027t do the if check unnecessarily in release mode\n\nAlternatively you can pull this out into a variable and just DCHECK_IMPLIES here. I think this is better because we can re-use this var below as well instead of recomputing is_private()",
+      "range": {
+        "startLine": 1863,
+        "startChar": 0,
+        "endLine": 1865,
+        "endChar": 9
+      },
+      "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce9a4cfc_6d5b8a7a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-19T13:12:05Z",
+      "side": 1,
+      "message": "Might be simpler to do \n\n  if (property-\u003ekind() \u003d\u003d ClassLiteral::Property::FIELD) {\n    if (property-\u003eis_private()) {\n      ... \n    } else { \n      ... \n    }\n  }\n\nInstead of the double check for FIELD",
+      "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "114a3e09_e67376e0",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-19T13:12:05Z",
+      "side": 1,
+      "message": "Please protect in a #ifdef DEBUG",
+      "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
