@@ -225,6 +225,7 @@ namespace internal {
   /* Microtask helpers */                                                      \
   TFS(EnqueueMicrotask, kMicrotask)                                            \
   TFC(RunMicrotasks, RunMicrotasks, 1)                                         \
+  CPP(EnqueueMicrotaskFallback)                                                \
                                                                                \
   /* Object property helpers */                                                \
   TFS(HasProperty, kObject, kKey)                                              \
