@@ -1942,21 +1942,24 @@ Local<Context> Shell::CreateEvaluationContext(Isolate* isolate) {
 
   i::Factory* factory = reinterpret_cast<i::Isolate*>(isolate)->factory();
   i::JSArguments js_args = i::FLAG_js_arguments;
-  i::Handle<i::FixedArray> arguments_array =
-      factory->NewFixedArray(js_args.argc);
-  for (int j = 0; j < js_args.argc; j++) {
-    i::Handle<i::String> arg =
-        factory->NewStringFromUtf8(i::CStrVector(js_args[j])).ToHandleChecked();
-    arguments_array->set(j, *arg);
+  if (js_args.argc > 0) {
+    i::Handle<i::FixedArray> arguments_array =
+        factory->NewFixedArray(js_args.argc);
+    for (int j = 0; j < js_args.argc; j++) {
+      i::Handle<i::String> arg =
+          factory->NewStringFromUtf8(i::CStrVector(js_args[j]))
+              .ToHandleChecked();
+      arguments_array->set(j, *arg);
+    }
+    i::Handle<i::JSArray> arguments_jsarray =
+        factory->NewJSArrayWithElements(arguments_array);
+    context->Global()
+        ->Set(context,
+              String::NewFromUtf8(isolate, "arguments", NewStringType::kNormal)
+                  .ToLocalChecked(),
+              Utils::ToLocal(arguments_jsarray))
+        .FromJust();
   }
-  i::Handle<i::JSArray> arguments_jsarray =
-      factory->NewJSArrayWithElements(arguments_array);
-  context->Global()
-      ->Set(context,
-            String::NewFromUtf8(isolate, "arguments", NewStringType::kNormal)
-                .ToLocalChecked(),
-            Utils::ToLocal(arguments_jsarray))
-      .FromJust();
   return handle_scope.Escape(context);
 }
 
