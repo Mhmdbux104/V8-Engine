@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4950b58e_dfeb6844",
+        "filename": "test/intl/segmenter/segment-line-following-modes.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-19T18:42:50Z",
+      "side": 1,
+      "message": "these should be \u003e\u003d, which will work in icu62 too.",
+      "range": {
+        "startLine": 51,
+        "startChar": 35,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "43117c780c58ab486aa3e23db8d90424d1e3cbcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
