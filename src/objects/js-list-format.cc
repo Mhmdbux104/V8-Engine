@@ -19,7 +19,10 @@
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-list-format-inl.h"
 #include "src/objects/managed.h"
+#include "unicode/fieldpos.h"
+#include "unicode/fpositer.h"
 #include "unicode/listformatter.h"
+#include "unicode/ulistformatter.h"
 
 namespace v8 {
 namespace internal {
@@ -271,52 +274,47 @@ Handle<String> JSListFormat::TypeAsString() const {
 
 namespace {
 
-// TODO(ftang) remove the following hack after icu::ListFormat support
-// FieldPosition.
-// This is a temporary workaround until icu::ListFormat support FieldPosition
-// It is inefficient and won't work correctly on the edge case that the input
-// contains fraction of the list pattern.
-// For example the following under English will mark the "an" incorrectly
-// since the formatted is "a, b, and an".
-// listFormat.formatToParts(["a", "b", "an"])
-// https://ssl.icu-project.org/trac/ticket/13754
 MaybeHandle<JSArray> GenerateListFormatParts(
     Isolate* isolate, const icu::UnicodeString& formatted,
-    const icu::UnicodeString items[], int length) {
+    std::vector<icu::FieldPosition>& positions) {
   Factory* factory = isolate->factory();
-  int estimate_size = length * 2 + 1;
-  Handle<JSArray> array = factory->NewJSArray(estimate_size);
+  Handle<JSArray> array =
+      factory->NewJSArray(static_cast<int>(positions.size()));
   int index = 0;
-  int last_pos = 0;
-  for (int i = 0; i < length; i++) {
-    int found = formatted.indexOf(items[i], last_pos);
-    DCHECK_GE(found, 0);
-    if (found > last_pos) {
-      Handle<String> substring;
-      ASSIGN_RETURN_ON_EXCEPTION(
-          isolate, substring,
-          Intl::ToString(isolate, formatted, last_pos, found), JSArray);
-      Intl::AddElement(isolate, array, index++, factory->literal_string(),
-                       substring);
-    }
-    last_pos = found + items[i].length();
-    Handle<String> substring;
-    ASSIGN_RETURN_ON_EXCEPTION(
-        isolate, substring, Intl::ToString(isolate, formatted, found, last_pos),
-        JSArray);
-    Intl::AddElement(isolate, array, index++, factory->element_string(),
-                     substring);
-  }
-  if (last_pos < formatted.length()) {
+  for (auto pos : positions) {
     Handle<String> substring;
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, substring,
-        Intl::ToString(isolate, formatted, last_pos, formatted.length()),
+        Intl::ToString(isolate, formatted, pos.getBeginIndex(),
+                       pos.getEndIndex()),
         JSArray);
-    Intl::AddElement(isolate, array, index++, factory->literal_string(),
-                     substring);
+    CHECK(pos.getField() == ULISTFMT_LITERAL_FIELD ||
+          pos.getField() == ULISTFMT_ELEMENT_FIELD);
+    Handle<String> type_str = (pos.getField() == ULISTFMT_LITERAL_FIELD)
+                                  ? factory->literal_string()
+                                  : factory->element_string();
+    Intl::AddElement(isolate, array, index++, type_str, substring);
   }
   return array;
+}
+
+// Get all the FieldPosition into a vector from FieldPositionIterator and return
+// in output order.
+std::vector<icu::FieldPosition> GenerateFieldPosition(
+    icu::FieldPositionIterator iter) {
+  std::vector<icu::FieldPosition> positions;
+  icu::FieldPosition pos;
+  while (iter.next(pos)) positions.push_back(pos);
+  // Becausethe format may reoder the items, ICU FieldPositionIterator
+  // keep the order for FieldPosition based on the order in the input items.
+  // But for the formatToParts API, the output is expected to be in the
+  // formatted order. Therefore we have to sort based on beginIndex of the
+  // FieldPosition.
+  std::sort(positions.begin(), positions.end(),
+            [](icu::FieldPosition a, icu::FieldPosition b) {
+              return a.getBeginIndex() < b.getBeginIndex();
+            });
+  return positions;
 }
 
 // Extract String from JSArray into array of UnicodeString
@@ -366,16 +364,10 @@ Maybe<bool> ToUnicodeStringArray(Isolate* isolate, Handle<JSArray> array,
 
 }  // namespace
 
-Maybe<bool> FormatListCommon(Isolate* isolate,
-                             Handle<JSListFormat> format_holder,
-                             Handle<JSArray> list,
-                             icu::UnicodeString& formatted, uint32_t* length,
+Maybe<bool> FormatListCommon(Isolate* isolate, Handle<JSArray> list,
+                             uint32_t* length,
                              std::unique_ptr<icu::UnicodeString[]>& array) {
   DCHECK(!list->IsUndefined());
-
-  icu::ListFormatter* formatter = format_holder->icu_formatter()->raw();
-  CHECK_NOT_NULL(formatter);
-
   *length = list->GetElementsAccessor()->NumberOfElements(*list);
   array.reset(new icu::UnicodeString[*length]);
 
@@ -385,9 +377,6 @@ Maybe<bool> FormatListCommon(Isolate* isolate,
   MAYBE_RETURN(ToUnicodeStringArray(isolate, list, array.get(), *length),
                Nothing<bool>());
 
-  UErrorCode status = U_ZERO_ERROR;
-  formatter->format(array.get(), *length, formatted, status);
-  DCHECK(U_SUCCESS(status));
   return Just(true);
 }
 
@@ -395,12 +384,18 @@ Maybe<bool> FormatListCommon(Isolate* isolate,
 MaybeHandle<String> JSListFormat::FormatList(Isolate* isolate,
                                              Handle<JSListFormat> format_holder,
                                              Handle<JSArray> list) {
-  icu::UnicodeString formatted;
   uint32_t length;
   std::unique_ptr<icu::UnicodeString[]> array;
-  MAYBE_RETURN(
-      FormatListCommon(isolate, format_holder, list, formatted, &length, array),
-      Handle<String>());
+  MAYBE_RETURN(FormatListCommon(isolate, list, &length, array),
+               Handle<String>());
+
+  icu::ListFormatter* formatter = format_holder->icu_formatter()->raw();
+  CHECK_NOT_NULL(formatter);
+
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString formatted;
+  formatter->format(array.get(), length, formatted, status);
+  DCHECK(U_SUCCESS(status));
   return Intl::ToString(isolate, formatted);
 }
 
@@ -408,14 +403,26 @@ MaybeHandle<String> JSListFormat::FormatList(Isolate* isolate,
 MaybeHandle<JSArray> JSListFormat::FormatListToParts(
     Isolate* isolate, Handle<JSListFormat> format_holder,
     Handle<JSArray> list) {
-  icu::UnicodeString formatted;
+#if USE_CHROMIUM_ICU != 1 && U_ICU_VERSION_MAJOR_NUM < 63
+  // Return an empty array if the ICU fix is no available.
+  Handle<JSArray> array = factory->NewJSArray(0);
+  return array;
+#else
   uint32_t length;
   std::unique_ptr<icu::UnicodeString[]> array;
-  MAYBE_RETURN(
-      FormatListCommon(isolate, format_holder, list, formatted, &length, array),
-      Handle<JSArray>());
-  return GenerateListFormatParts(isolate, formatted, array.get(), length);
-}
+  MAYBE_RETURN(FormatListCommon(isolate, list, &length, array),
+               Handle<JSArray>());
+  icu::ListFormatter* formatter = format_holder->icu_formatter()->raw();
+  CHECK_NOT_NULL(formatter);
 
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString formatted;
+  icu::FieldPositionIterator iter;
+  formatter->format(array.get(), length, formatted, &iter, status);
+  DCHECK(U_SUCCESS(status));
+  std::vector<icu::FieldPosition> field_positions = GenerateFieldPosition(iter);
+  return GenerateListFormatParts(isolate, formatted, field_positions);
+#endif
+}
 }  // namespace internal
 }  // namespace v8
