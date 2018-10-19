@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46df9916_7c852709",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-19T13:57:58Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 1459,
+        "startChar": 39,
+        "endLine": 1459,
+        "endChar": 47
+      },
+      "revId": "011296a9d8496ef11691f2affd8368ec29c99cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c155f8db_b2929c42",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-19T13:57:58Z",
+      "side": 1,
+      "message": "I wonder if we should move the SIG_INDEX to the caller of this macro, so make it obvious what this parameter means. WDYT?",
+      "revId": "011296a9d8496ef11691f2affd8368ec29c99cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
