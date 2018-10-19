@@ -423,6 +423,14 @@ uintptr_t GetCurrentStackPosition() {
 #endif
 }
 
+const void* GetCurrentProgramCounter() {
+#if V8_CC_MSVC
+  return _ReturnAddress();
+#else
+  return __builtin_extract_return_addr(__builtin_return_address(0));
+#endif
+}
+
 // The filter is a pattern that matches function names in this way:
 //   "*"      all; the default
 //   "-"      all but the top-level function

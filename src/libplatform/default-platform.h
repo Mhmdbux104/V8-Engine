@@ -58,8 +58,9 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   int NumberOfWorkerThreads() override;
   std::shared_ptr<TaskRunner> GetForegroundTaskRunner(
       v8::Isolate* isolate) override;
-  void CallOnWorkerThread(std::unique_ptr<Task> task) override;
-  void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
+  void CallOnWorkerThread(ProgramCounter pc,
+                          std::unique_ptr<Task> task) override;
+  void CallDelayedOnWorkerThread(ProgramCounter pc, std::unique_ptr<Task> task,
                                  double delay_in_seconds) override;
   void CallOnForegroundThread(v8::Isolate* isolate, Task* task) override;
   void CallDelayedOnForegroundThread(Isolate* isolate, Task* task,
@@ -71,6 +72,14 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   v8::TracingController* GetTracingController() override;
   StackTracePrinter GetStackTracePrinter() override;
   v8::PageAllocator* GetPageAllocator() override;
+
+  void CallOnWorkerThread(std::unique_ptr<Task> task) override {
+    CallOnWorkerThread(nullptr, std::move(task));
+  }
+  void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
+                                 double delay_in_seconds) override {
+    CallDelayedOnWorkerThread(nullptr, std::move(task), delay_in_seconds);
+  }
 
  private:
   static const int kMaxThreadPoolSize;

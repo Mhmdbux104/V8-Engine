@@ -188,33 +188,36 @@ std::shared_ptr<TaskRunner> DefaultPlatform::GetForegroundTaskRunner(
   return foreground_task_runner_map_[isolate];
 }
 
-void DefaultPlatform::CallOnWorkerThread(std::unique_ptr<Task> task) {
+void DefaultPlatform::CallOnWorkerThread(ProgramCounter pc,
+                                         std::unique_ptr<Task> task) {
   EnsureBackgroundTaskRunnerInitialized();
-  worker_threads_task_runner_->PostTask(std::move(task));
+  worker_threads_task_runner_->PostTask(pc, std::move(task));
 }
 
-void DefaultPlatform::CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
+void DefaultPlatform::CallDelayedOnWorkerThread(ProgramCounter pc,
+                                                std::unique_ptr<Task> task,
                                                 double delay_in_seconds) {
   EnsureBackgroundTaskRunnerInitialized();
-  worker_threads_task_runner_->PostDelayedTask(std::move(task),
+  worker_threads_task_runner_->PostDelayedTask(pc, std::move(task),
                                                delay_in_seconds);
 }
 
 void DefaultPlatform::CallOnForegroundThread(v8::Isolate* isolate, Task* task) {
-  GetForegroundTaskRunner(isolate)->PostTask(std::unique_ptr<Task>(task));
+  GetForegroundTaskRunner(isolate)->PostTask(nullptr,
+                                             std::unique_ptr<Task>(task));
 }
 
 void DefaultPlatform::CallDelayedOnForegroundThread(Isolate* isolate,
                                                     Task* task,
                                                     double delay_in_seconds) {
-  GetForegroundTaskRunner(isolate)->PostDelayedTask(std::unique_ptr<Task>(task),
-                                                    delay_in_seconds);
+  GetForegroundTaskRunner(isolate)->PostDelayedTask(
+      nullptr, std::unique_ptr<Task>(task), delay_in_seconds);
 }
 
 void DefaultPlatform::CallIdleOnForegroundThread(Isolate* isolate,
                                                  IdleTask* task) {
   GetForegroundTaskRunner(isolate)->PostIdleTask(
-      std::unique_ptr<IdleTask>(task));
+      nullptr, std::unique_ptr<IdleTask>(task));
 }
 
 bool DefaultPlatform::IdleTasksEnabled(Isolate* isolate) {

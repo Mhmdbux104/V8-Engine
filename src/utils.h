@@ -1565,6 +1565,9 @@ bool StringToArrayIndex(Stream* stream, uint32_t* index);
 // return an address significantly above the actual current stack position.
 V8_NOINLINE uintptr_t GetCurrentStackPosition();
 
+// Returns the current program counter.
+V8_NOINLINE V8_EXPORT_PRIVATE const void* GetCurrentProgramCounter();
+
 template <typename V>
 static inline V ByteReverse(V value) {
   size_t size_of_v = sizeof(value);

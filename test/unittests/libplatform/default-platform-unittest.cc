@@ -5,6 +5,7 @@
 #include "src/libplatform/default-platform.h"
 #include "src/base/platform/semaphore.h"
 #include "src/base/platform/time.h"
+#include "src/utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
 using testing::InSequence;
@@ -77,7 +78,8 @@ TEST(DefaultPlatformTest, PumpMessageLoopWithTaskRunner) {
   EXPECT_FALSE(platform.PumpMessageLoop(isolate));
 
   StrictMock<MockTask>* task = new StrictMock<MockTask>;
-  taskrunner->PostTask(std::unique_ptr<Task>(task));
+  taskrunner->PostTask(internal::GetCurrentProgramCounter(),
+                       std::unique_ptr<Task>(task));
   EXPECT_CALL(*task, Run());
   EXPECT_CALL(*task, Die());
   EXPECT_TRUE(platform.PumpMessageLoop(isolate));
@@ -126,8 +128,10 @@ TEST(DefaultPlatformTest, PumpMessageLoopDelayedWithTaskRunner) {
 
   StrictMock<MockTask>* task1 = new StrictMock<MockTask>;
   StrictMock<MockTask>* task2 = new StrictMock<MockTask>;
-  taskrunner->PostDelayedTask(std::unique_ptr<Task>(task2), 100);
-  taskrunner->PostDelayedTask(std::unique_ptr<Task>(task1), 10);
+  taskrunner->PostDelayedTask(internal::GetCurrentProgramCounter(),
+                              std::unique_ptr<Task>(task2), 100);
+  taskrunner->PostDelayedTask(internal::GetCurrentProgramCounter(),
+                              std::unique_ptr<Task>(task1), 10);
 
   EXPECT_FALSE(platform.PumpMessageLoop(isolate));
 
@@ -216,7 +220,8 @@ TEST(DefaultPlatformTest, RunIdleTasksWithTaskRunner) {
       platform.GetForegroundTaskRunner(isolate);
 
   StrictMock<MockIdleTask>* task = new StrictMock<MockIdleTask>;
-  taskrunner->PostIdleTask(std::unique_ptr<IdleTask>(task));
+  taskrunner->PostIdleTask(internal::GetCurrentProgramCounter(),
+                           std::unique_ptr<IdleTask>(task));
   EXPECT_CALL(*task, Run(42.0 + 23.0));
   EXPECT_CALL(*task, Die());
   platform.IncreaseTime(23.0);
@@ -268,7 +273,8 @@ TEST(DefaultPlatformTest, RunBackgroundTask) {
   StrictMock<TestBackgroundTask>* task =
       new StrictMock<TestBackgroundTask>(&sem, &task_executed);
   EXPECT_CALL(*task, Die());
-  platform.CallOnWorkerThread(std::unique_ptr<Task>(task));
+  platform.CallOnWorkerThread(internal::GetCurrentProgramCounter(),
+                              std::unique_ptr<Task>(task));
   EXPECT_TRUE(sem.WaitFor(base::TimeDelta::FromSeconds(1)));
   EXPECT_TRUE(task_executed);
 }
@@ -288,15 +294,18 @@ TEST(DefaultPlatformTest, PostForegroundTaskAfterPlatformTermination) {
   // platform does not exist anymore.
   StrictMock<MockTask>* task1 = new StrictMock<MockTask>;
   EXPECT_CALL(*task1, Die());
-  foreground_taskrunner->PostTask(std::unique_ptr<Task>(task1));
+  foreground_taskrunner->PostTask(internal::GetCurrentProgramCounter(),
+                                  std::unique_ptr<Task>(task1));
 
   StrictMock<MockTask>* task2 = new StrictMock<MockTask>;
   EXPECT_CALL(*task2, Die());
-  foreground_taskrunner->PostDelayedTask(std::unique_ptr<Task>(task2), 10);
+  foreground_taskrunner->PostDelayedTask(internal::GetCurrentProgramCounter(),
+                                         std::unique_ptr<Task>(task2), 10);
 
   StrictMock<MockIdleTask>* task3 = new StrictMock<MockIdleTask>;
   EXPECT_CALL(*task3, Die());
-  foreground_taskrunner->PostIdleTask(std::unique_ptr<IdleTask>(task3));
+  foreground_taskrunner->PostIdleTask(internal::GetCurrentProgramCounter(),
+                                      std::unique_ptr<IdleTask>(task3));
 }
 
 }  // namespace default_platform_unittest

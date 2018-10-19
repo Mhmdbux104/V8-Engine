@@ -882,8 +882,10 @@ int GlobalHandles::DispatchPendingPhantomCallbacks(
       second_pass_callbacks_task_posted_ = true;
       auto taskrunner = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
           reinterpret_cast<v8::Isolate*>(isolate()));
-      taskrunner->PostTask(MakeCancelableLambdaTask(
-          isolate(), [this] { InvokeSecondPassPhantomCallbacksFromTask(); }));
+      taskrunner->PostTask(GetCurrentProgramCounter(),
+                           MakeCancelableLambdaTask(isolate(), [this] {
+                             InvokeSecondPassPhantomCallbacksFromTask();
+                           }));
     }
   }
   return freed_nodes;

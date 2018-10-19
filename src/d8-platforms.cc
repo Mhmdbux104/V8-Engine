@@ -43,15 +43,25 @@ class PredictablePlatform : public Platform {
 
   int NumberOfWorkerThreads() override { return 0; }
 
-  void CallOnWorkerThread(std::unique_ptr<Task> task) override {
+  void CallOnWorkerThread(ProgramCounter pc,
+                          std::unique_ptr<Task> task) override {
     // It's not defined when background tasks are being executed, so we can just
     // execute them right away.
     task->Run();
   }
 
-  void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
+  void CallOnWorkerThread(std::unique_ptr<Task> task) override {
+    CallOnWorkerThread(nullptr, std::move(task));
+  }
+
+  void CallDelayedOnWorkerThread(ProgramCounter pc, std::unique_ptr<Task> task,
                                  double delay_in_seconds) override {
     // Never run delayed tasks.
+  }
+
+  void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
+                                 double delay_in_seconds) override {
+    CallDelayedOnWorkerThread(nullptr, std::move(task), delay_in_seconds);
   }
 
   void CallOnForegroundThread(v8::Isolate* isolate, Task* task) override {
@@ -153,14 +163,24 @@ class DelayedTasksPlatform : public Platform {
     return platform_->NumberOfWorkerThreads();
   }
 
+  void CallOnWorkerThread(ProgramCounter pc,
+                          std::unique_ptr<Task> task) override {
+    platform_->CallOnWorkerThread(pc, MakeDelayedTask(std::move(task)));
+  }
+
+  void CallDelayedOnWorkerThread(ProgramCounter pc, std::unique_ptr<Task> task,
+                                 double delay_in_seconds) override {
+    platform_->CallDelayedOnWorkerThread(pc, MakeDelayedTask(std::move(task)),
+                                         delay_in_seconds);
+  }
+
   void CallOnWorkerThread(std::unique_ptr<Task> task) override {
-    platform_->CallOnWorkerThread(MakeDelayedTask(std::move(task)));
+    CallOnWorkerThread(nullptr, std::move(task));
   }
 
   void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
                                  double delay_in_seconds) override {
-    platform_->CallDelayedOnWorkerThread(MakeDelayedTask(std::move(task)),
-                                         delay_in_seconds);
+    CallDelayedOnWorkerThread(nullptr, std::move(task), delay_in_seconds);
   }
 
   void CallOnForegroundThread(v8::Isolate* isolate, Task* task) override {
@@ -203,19 +223,32 @@ class DelayedTasksPlatform : public Platform {
                       DelayedTasksPlatform* platform)
         : task_runner_(task_runner), platform_(platform) {}
 
+    void PostTask(ProgramCounter pc, std::unique_ptr<Task> task) final {
+      task_runner_->PostTask(pc, platform_->MakeDelayedTask(std::move(task)));
+    }
+
+    void PostDelayedTask(ProgramCounter pc, std::unique_ptr<Task> task,
+                         double delay_in_seconds) final {
+      task_runner_->PostDelayedTask(
+          pc, platform_->MakeDelayedTask(std::move(task)), delay_in_seconds);
+    }
+
+    void PostIdleTask(ProgramCounter pc, std::unique_ptr<IdleTask> task) final {
+      task_runner_->PostIdleTask(
+          pc, platform_->MakeDelayedIdleTask(std::move(task)));
+    }
+
     void PostTask(std::unique_ptr<Task> task) final {
-      task_runner_->PostTask(platform_->MakeDelayedTask(std::move(task)));
+      PostTask(nullptr, std::move(task));
     }
 
     void PostDelayedTask(std::unique_ptr<Task> task,
                          double delay_in_seconds) final {
-      task_runner_->PostDelayedTask(platform_->MakeDelayedTask(std::move(task)),
-                                    delay_in_seconds);
+      PostDelayedTask(nullptr, std::move(task), delay_in_seconds);
     }
 
     void PostIdleTask(std::unique_ptr<IdleTask> task) final {
-      task_runner_->PostIdleTask(
-          platform_->MakeDelayedIdleTask(std::move(task)));
+      PostIdleTask(nullptr, std::move(task));
     }
 
     bool IdleTasksEnabled() final { return task_runner_->IdleTasksEnabled(); }

@@ -2136,6 +2136,7 @@ void MarkCompactCollector::ClearJSWeakCells() {
     v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate());
     platform->GetForegroundTaskRunner(v8_isolate)
         ->PostTask(
+            GetCurrentProgramCounter(),
             std::unique_ptr<v8::Task>(new JSWeakFactoryCleanupTask(isolate())));
   }
 }

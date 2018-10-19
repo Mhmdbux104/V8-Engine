@@ -125,14 +125,24 @@ class MockPlatform : public v8::Platform {
     return std::make_shared<MockForegroundTaskRunner>(this);
   }
 
-  void CallOnWorkerThread(std::unique_ptr<Task> task) override {
+  void CallOnWorkerThread(ProgramCounter pc,
+                          std::unique_ptr<Task> task) override {
     base::MutexGuard lock(&mutex_);
     worker_tasks_.push_back(std::move(task));
   }
 
-  void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
+  void CallDelayedOnWorkerThread(ProgramCounter pc, std::unique_ptr<Task> task,
                                  double delay_in_seconds) override {
     UNREACHABLE();
+  }
+
+  void CallOnWorkerThread(std::unique_ptr<Task> task) override {
+    CallOnWorkerThread(nullptr, std::move(task));
+  }
+
+  void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
+                                 double delay_in_seconds) override {
+    CallDelayedOnWorkerThread(nullptr, std::move(task), delay_in_seconds);
   }
 
   void CallOnForegroundThread(v8::Isolate* isolate, Task* task) override {
@@ -202,6 +212,7 @@ class MockPlatform : public v8::Platform {
       tasks.swap(worker_tasks_);
     }
     platform->CallOnWorkerThread(
+        internal::GetCurrentProgramCounter(),
         base::make_unique<TaskWrapper>(this, std::move(tasks), true));
     sem_.Wait();
   }
@@ -213,6 +224,7 @@ class MockPlatform : public v8::Platform {
       tasks.swap(worker_tasks_);
     }
     platform->CallOnWorkerThread(
+        internal::GetCurrentProgramCounter(),
         base::make_unique<TaskWrapper>(this, std::move(tasks), false));
   }
 
@@ -282,21 +294,35 @@ class MockPlatform : public v8::Platform {
     explicit MockForegroundTaskRunner(MockPlatform* platform)
         : platform_(platform) {}
 
-    void PostTask(std::unique_ptr<v8::Task> task) override {
+    void PostTask(ProgramCounter pc, std::unique_ptr<v8::Task> task) override {
       base::MutexGuard lock(&platform_->mutex_);
       platform_->foreground_tasks_.push_back(std::move(task));
     }
 
-    void PostDelayedTask(std::unique_ptr<Task> task,
+    void PostDelayedTask(ProgramCounter pc, std::unique_ptr<Task> task,
                          double delay_in_seconds) override {
       UNREACHABLE();
     };
 
-    void PostIdleTask(std::unique_ptr<IdleTask> task) override {
+    void PostIdleTask(ProgramCounter pc,
+                      std::unique_ptr<IdleTask> task) override {
       DCHECK(IdleTasksEnabled());
       base::MutexGuard lock(&platform_->mutex_);
       ASSERT_TRUE(platform_->idle_task_ == nullptr);
       platform_->idle_task_ = task.release();
+    }
+
+    void PostTask(std::unique_ptr<v8::Task> task) override {
+      PostTask(nullptr, std::move(task));
+    }
+
+    void PostDelayedTask(std::unique_ptr<Task> task,
+                         double delay_in_seconds) override {
+      PostDelayedTask(nullptr, std::move(task), delay_in_seconds);
+    };
+
+    void PostIdleTask(std::unique_ptr<IdleTask> task) override {
+      PostIdleTask(nullptr, std::move(task));
     }
 
     bool IdleTasksEnabled() override { return true; };
