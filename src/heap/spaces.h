@@ -431,6 +431,8 @@ class MemoryChunk {
       ExternalBackingStoreType type, MemoryChunk* from, MemoryChunk* to,
       size_t amount);
 
+  void DiscardUnusedMemory(Address addr, size_t size);
+
   Address address() const {
     return reinterpret_cast<Address>(const_cast<MemoryChunk*>(this));
   }
@@ -1340,6 +1342,9 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
                                 void* hint, VirtualMemory* controller);
 
   void FreeMemory(v8::PageAllocator* page_allocator, Address addr, size_t size);
+
+  bool PerformDiscardSystemPages(v8::PageAllocator* page_allocator,
+                                 Address addr, size_t size);
 
   // Partially release |bytes_to_free| bytes starting at |start_free|. Note that
   // internally memory is freed from |start_free| to the end of the reservation.
