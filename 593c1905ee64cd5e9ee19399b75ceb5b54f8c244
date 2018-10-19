@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "3635fd03_42d6245b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-19T13:20:24Z",
+      "side": 1,
+      "message": "Also, you want R, not TBR. TBR bypasses the code review ;)",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4e2a56c_830302aa",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
