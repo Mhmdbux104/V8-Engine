@@ -446,6 +446,18 @@ Address MemoryAllocator::AllocateAlignedMemory(
   return base;
 }
 
+void MemoryChunk::DiscardUnusedMemory(Address addr, size_t size) {
+  MemoryAllocator::DiscardMemoryArea memory_area =
+      MemoryAllocator::ComputeDiscardMemoryArea(addr, size);
+  if (memory_area.second != 0) {
+    MemoryAllocator* memory_allocator = heap_->memory_allocator();
+    v8::PageAllocator* page_allocator =
+        memory_allocator->page_allocator(executable());
+    CHECK(page_allocator->DiscardSystemPages(
+        reinterpret_cast<void*>(memory_area.first), memory_area.second));
+  }
+}
+
 Heap* MemoryChunk::synchronized_heap() {
   return reinterpret_cast<Heap*>(
       base::Acquire_Load(reinterpret_cast<base::AtomicWord*>(&heap_)));
@@ -1127,6 +1139,29 @@ intptr_t MemoryAllocator::GetCommitPageSize() {
   } else {
     return CommitPageSize();
   }
+}
+
+MemoryAllocator::DiscardMemoryArea MemoryAllocator::ComputeDiscardMemoryArea(
+    Address addr, size_t size) {
+  size_t page_size = MemoryAllocator::GetCommitPageSize();
+  if (size < FreeSpace::kSize || size - FreeSpace::kSize < page_size) {
+    return std::make_pair(0, 0);
+  }
+  Address free_start = addr + FreeSpace::kSize;
+  Address aligned_free_start = free_start;
+  size_t aligned_free_size = size - FreeSpace::kSize;
+  if (free_start % MemoryAllocator::GetCommitPageSize() != 0) {
+    Address aligned_offset = page_size - free_start % page_size;
+    if (size - aligned_offset < page_size) return std::make_pair(0, 0);
+    aligned_free_start = free_start + aligned_offset;
+    aligned_free_size -= aligned_offset;
+  }
+  size_t pages = aligned_free_size / page_size;
+  if (pages) {
+    return std::make_pair(aligned_free_start,
+                          pages * MemoryAllocator::GetCommitPageSize());
+  }
+  return std::make_pair(0, 0);
 }
 
 bool MemoryAllocator::CommitExecutableMemory(VirtualMemory* vm, Address start,

@@ -431,6 +431,8 @@ class MemoryChunk {
       ExternalBackingStoreType type, MemoryChunk* from, MemoryChunk* to,
       size_t amount);
 
+  void DiscardUnusedMemory(Address addr, size_t size);
+
   Address address() const {
     return reinterpret_cast<Address>(const_cast<MemoryChunk*>(this));
   }
@@ -1155,6 +1157,7 @@ class SkipList {
 // pages for large object space.
 class V8_EXPORT_PRIVATE MemoryAllocator {
  public:
+  typedef std::pair<Address, size_t> DiscardMemoryArea;
   // Unmapper takes care of concurrently unmapping and uncommitting memory
   // chunks.
   class Unmapper {
@@ -1286,6 +1289,8 @@ class V8_EXPORT_PRIVATE MemoryAllocator {
   }
 
   static intptr_t GetCommitPageSize();
+
+  static DiscardMemoryArea ComputeDiscardMemoryArea(Address addr, size_t size);
 
   MemoryAllocator(Isolate* isolate, size_t max_capacity,
                   size_t code_range_size);
