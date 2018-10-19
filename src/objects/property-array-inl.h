@@ -8,6 +8,7 @@
 #include "src/objects/property-array.h"
 
 #include "src/heap/heap-write-barrier-inl.h"
+#include "src/objects/heap-object-inl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -15,12 +16,13 @@
 namespace v8 {
 namespace internal {
 
-CAST_ACCESSOR(PropertyArray)
+OBJECT_CONSTRUCTORS_IMPL(PropertyArray, HeapObjectPtr)
+CAST_ACCESSOR2(PropertyArray)
 
 Object* PropertyArray::get(int index) const {
   DCHECK_GE(index, 0);
   DCHECK_LE(index, this->length());
-  return RELAXED_READ_FIELD(this, kHeaderSize + index * kPointerSize);
+  return RELAXED_READ_FIELD(ptr(), kHeaderSize + index * kPointerSize);
 }
 
 void PropertyArray::set(int index, Object* value) {
@@ -28,24 +30,24 @@ void PropertyArray::set(int index, Object* value) {
   DCHECK_GE(index, 0);
   DCHECK_LT(index, this->length());
   int offset = kHeaderSize + index * kPointerSize;
-  RELAXED_WRITE_FIELD(this, offset, value);
-  WRITE_BARRIER(this, offset, value);
+  RELAXED_WRITE_FIELD(ptr(), offset, value);
+  WRITE_BARRIER2(this, offset, value);
 }
 
 void PropertyArray::set(int index, Object* value, WriteBarrierMode mode) {
   DCHECK_GE(index, 0);
   DCHECK_LT(index, this->length());
   int offset = kHeaderSize + index * kPointerSize;
-  RELAXED_WRITE_FIELD(this, offset, value);
-  CONDITIONAL_WRITE_BARRIER(this, offset, value, mode);
+  RELAXED_WRITE_FIELD(ptr(), offset, value);
+  CONDITIONAL_WRITE_BARRIER2(this, offset, value, mode);
 }
 
 Object** PropertyArray::data_start() {
-  return HeapObject::RawField(this, kHeaderSize);
+  return reinterpret_cast<Object**>(RawField(kHeaderSize));
 }
 
 int PropertyArray::length() const {
-  Object* value_obj = READ_FIELD(this, kLengthAndHashOffset);
+  Object* value_obj = READ_FIELD(ptr(), kLengthAndHashOffset);
   int value = Smi::ToInt(value_obj);
   return LengthField::decode(value);
 }
@@ -53,7 +55,7 @@ int PropertyArray::length() const {
 void PropertyArray::initialize_length(int len) {
   SLOW_DCHECK(len >= 0);
   SLOW_DCHECK(len < LengthField::kMax);
-  WRITE_FIELD(this, kLengthAndHashOffset, Smi::FromInt(len));
+  WRITE_FIELD(ptr(), kLengthAndHashOffset, Smi::FromInt(len));
 }
 
 int PropertyArray::synchronized_length() const {
@@ -63,16 +65,16 @@ int PropertyArray::synchronized_length() const {
 }
 
 int PropertyArray::Hash() const {
-  Object* value_obj = READ_FIELD(this, kLengthAndHashOffset);
+  Object* value_obj = READ_FIELD(ptr(), kLengthAndHashOffset);
   int value = Smi::ToInt(value_obj);
   return HashField::decode(value);
 }
 
 void PropertyArray::SetHash(int hash) {
-  Object* value_obj = READ_FIELD(this, kLengthAndHashOffset);
+  Object* value_obj = READ_FIELD(ptr(), kLengthAndHashOffset);
   int value = Smi::ToInt(value_obj);
   value = HashField::update(value, hash);
-  WRITE_FIELD(this, kLengthAndHashOffset, Smi::FromInt(value));
+  WRITE_FIELD(ptr(), kLengthAndHashOffset, Smi::FromInt(value));
 }
 
 }  // namespace internal

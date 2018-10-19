@@ -101,6 +101,16 @@ inline void GenerationalBarrier(HeapObject* object, MaybeObject** slot,
       object, reinterpret_cast<Address>(slot), value_heap_object);
 }
 
+inline void GenerationalBarrier(HeapObjectPtr* object, Address slot,
+                                Object* value) {
+  DCHECK(!HasWeakHeapObjectTag(*reinterpret_cast<Address*>(slot)));
+  DCHECK(!HasWeakHeapObjectTag(value));
+  if (!value->IsHeapObject()) return;
+  heap_internals::GenerationalBarrierInternal(
+      reinterpret_cast<HeapObject*>(object->ptr()), slot,
+      HeapObject::cast(value));
+}
+
 inline void GenerationalBarrierForElements(Heap* heap, FixedArray* array,
                                            int offset, int length) {
   heap_internals::MemoryChunk* array_chunk =
@@ -132,6 +142,16 @@ inline void MarkingBarrier(HeapObject* object, MaybeObject** slot,
   if (!value->GetHeapObject(&value_heap_object)) return;
   heap_internals::MarkingBarrierInternal(
       object, reinterpret_cast<Address>(slot), value_heap_object);
+}
+
+inline void MarkingBarrier(HeapObjectPtr* object, Address slot, Object* value) {
+  DCHECK_IMPLIES(slot != kNullAddress,
+                 !HasWeakHeapObjectTag(*reinterpret_cast<Address*>(slot)));
+  DCHECK(!HasWeakHeapObjectTag(value));
+  if (!value->IsHeapObject()) return;
+  heap_internals::MarkingBarrierInternal(
+      reinterpret_cast<HeapObject*>(object->ptr()), slot,
+      HeapObject::cast(value));
 }
 
 inline void MarkingBarrierForElements(Heap* heap, HeapObject* object) {

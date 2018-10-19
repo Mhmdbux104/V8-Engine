@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_HEAP_WRITE_BARRIER_H_
 #define V8_HEAP_HEAP_WRITE_BARRIER_H_
 
+#include "include/v8-internal.h"
+
 namespace v8 {
 namespace internal {
 
@@ -12,6 +14,7 @@ class Code;
 class FixedArray;
 class Heap;
 class HeapObject;
+class HeapObjectPtr;
 class MaybeObject;
 class Object;
 class RelocInfo;
@@ -34,6 +37,7 @@ void WriteBarrierForCode(Code* host);
 void GenerationalBarrier(HeapObject* object, Object** slot, Object* value);
 void GenerationalBarrier(HeapObject* object, MaybeObject** slot,
                          MaybeObject* value);
+void GenerationalBarrier(HeapObjectPtr* object, Address slot, Object* value);
 void GenerationalBarrierForElements(Heap* heap, FixedArray* array, int offset,
                                     int length);
 void GenerationalBarrierForCode(Code* host, RelocInfo* rinfo,
@@ -42,6 +46,7 @@ void GenerationalBarrierForCode(Code* host, RelocInfo* rinfo,
 // Marking write barrier.
 void MarkingBarrier(HeapObject* object, Object** slot, Object* value);
 void MarkingBarrier(HeapObject* object, MaybeObject** slot, MaybeObject* value);
+void MarkingBarrier(HeapObjectPtr* object, Address slot, Object* value);
 void MarkingBarrierForElements(Heap* heap, HeapObject* object);
 void MarkingBarrierForCode(Code* host, RelocInfo* rinfo, HeapObject* object);
 
