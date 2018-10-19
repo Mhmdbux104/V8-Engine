@@ -29,6 +29,7 @@ static const Address kNullAddress = 0;
 const int kApiPointerSize = sizeof(void*);  // NOLINT
 const int kApiDoubleSize = sizeof(double);  // NOLINT
 const int kApiIntSize = sizeof(int);        // NOLINT
+const int kApiInt32Size = sizeof(int32_t);  // NOLINT
 const int kApiInt64Size = sizeof(int64_t);  // NOLINT
 
 // Tag information for HeapObject.
@@ -144,15 +145,92 @@ class Internals {
   static const int kExternalTwoByteRepresentationTag = 0x02;
   static const int kExternalOneByteRepresentationTag = 0x0a;
 
-  static const int kIsolateEmbedderDataOffset = 0 * kApiPointerSize;
-  static const int kExternalMemoryOffset = 4 * kApiPointerSize;
+#ifdef V8_INTL_SUPPORT
+#define V8_HAS_INTL_SUPPORT 1
+#else
+#define V8_HAS_INTL_SUPPORT 0
+#endif
+
+#ifndef V8_INTERPRETED_REGEXP
+#define V8_HAS_INTERPRETED_REGEXP 1
+#else
+#define V8_HAS_INTERPRETED_REGEXP 0
+#endif
+
+#ifdef V8_TRACE_IGNITION
+#define V8_HAS_TRACE_IGNITION 1
+#else
+#define V8_HAS_TRACE_IGNITION 0
+#endif
+
+#ifdef V8_TRACE_FEEDBACK_UPDATES
+#define V8_HAS_TRACE_FEEDBACK_UPDATES 1
+#else
+#define V8_HAS_TRACE_FEEDBACK_UPDATES 0
+#endif
+
+  // IsolateData layout calculation.
+
+  static const int kRootsCount = 521 + (V8_HAS_INTL_SUPPORT ? 66 : 0);
+  static const int kRootsTableSize = kRootsCount * kApiPointerSize;
+
+  static const int kCppBuiltinsCount = 198 + (V8_HAS_INTL_SUPPORT ? 73 : 5);
+  static const int kNonCppBuiltinsCount = 1177 + (V8_HAS_INTL_SUPPORT ? 4 : 0);
+  static const int kBuiltinsCount = kCppBuiltinsCount + kNonCppBuiltinsCount;
+  static const int kBuiltinsTableSize = kBuiltinsCount * kApiPointerSize;
+
+  static const int kExternalReferenceCount =
+      141 + (V8_HAS_INTERPRETED_REGEXP ? 0 : 8) + (V8_HAS_INTL_SUPPORT ? 2 : 0);
+  static const int kRuntimeFunctionCount =
+      446 + (V8_HAS_TRACE_IGNITION ? 2 : 0) +
+      (V8_HAS_TRACE_FEEDBACK_UPDATES ? 1 : 0) + (V8_HAS_INTL_SUPPORT ? 8 : 0);
+  static constexpr int kSpecialReferenceCount = 1;
+  static constexpr int kIsolateAddressCount = 12;
+  static constexpr int kAccessorReferenceCount = 16;
+  static constexpr int kStubCacheReferenceCount = 12;
+  static const int kExternalReferenceTableEntryCount =
+      kSpecialReferenceCount + kExternalReferenceCount + kCppBuiltinsCount +
+      kRuntimeFunctionCount + kIsolateAddressCount + kAccessorReferenceCount +
+      kStubCacheReferenceCount;
+  static const int kExternalReferenceTableSize =
+      2 * kApiInt32Size +
+      kExternalReferenceTableEntryCount * 2 * kApiPointerSize;
+
+  // Add padding to ensure this size is 8-byte aligned. The padding size is
+  // in the range [8, 15).
+  static const int kIsolateDataSize =
+      (3 * kApiInt64Size + kApiPointerSize +  // external sizes
+       kRootsTableSize + kExternalReferenceTableSize + kBuiltinsTableSize +
+       kApiPointerSize + kApiPointerSize + 15) &
+      -8;
+
+#undef V8_HAS_TRACE_IGNITION
+#undef V8_HAS_TRACE_FEEDBACK_UPDATES
+#undef V8_HAS_INTERPRETED_REGEXP
+#undef V8_HAS_INTL_SUPPORT
+
+  static const int kIsolateEmbedderDataOffset = 0;
+
+  static const int kIsolateDataOffset =
+      kIsolateEmbedderDataOffset + 4 * kApiPointerSize;
+  /*
+    static const int kIsolateRootsOffset = kIsolateDataOffset;
+    static const int kExternalMemoryOffset =
+        kIsolateDataOffset + kIsolateDataSize;
+    static const int kExternalMemoryLimitOffset =
+        kExternalMemoryOffset + kApiInt64Size;
+    static const int kExternalMemoryAtLastMarkCompactOffset =
+        kExternalMemoryLimitOffset + kApiInt64Size;
+  */
+  static const int kExternalMemoryOffset = kIsolateDataOffset;
   static const int kExternalMemoryLimitOffset =
       kExternalMemoryOffset + kApiInt64Size;
   static const int kExternalMemoryAtLastMarkCompactOffset =
       kExternalMemoryLimitOffset + kApiInt64Size;
-  static const int kIsolateRootsOffset = kExternalMemoryLimitOffset +
-                                         kApiInt64Size + kApiInt64Size +
-                                         kApiPointerSize + kApiPointerSize;
+  static const int kIsolateRootsOffset =
+      kExternalMemoryAtLastMarkCompactOffset + kApiInt64Size +
+      kApiPointerSize /*+ kApiPointerSize*/;
+
   static const int kUndefinedValueRootIndex = 4;
   static const int kTheHoleValueRootIndex = 5;
   static const int kNullValueRootIndex = 6;
