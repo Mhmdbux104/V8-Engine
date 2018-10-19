@@ -213,6 +213,7 @@ void MemoryReducer::ScheduleTimer(double delay_ms) {
   // Leave some room for precision error in task scheduler.
   const double kSlackMs = 100;
   taskrunner_->PostDelayedTask(
+      GetCurrentProgramCounter(),
       base::make_unique<MemoryReducer::TimerTask>(this),
       (delay_ms + kSlackMs) / 1000.0);
 }

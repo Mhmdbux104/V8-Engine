@@ -39,11 +39,12 @@ class MockPlatform final : public TestPlatform {
   }
 
   void CallOnForegroundThread(v8::Isolate* isolate, Task* task) override {
-    task_runner_->PostTask(std::unique_ptr<Task>(task));
+    task_runner_->PostTask(nullptr, std::unique_ptr<Task>(task));
   }
 
-  void CallOnWorkerThread(std::unique_ptr<v8::Task> task) override {
-    task_runner_->PostTask(std::move(task));
+  void CallOnWorkerThread(ProgramCounter pc,
+                          std::unique_ptr<v8::Task> task) override {
+    task_runner_->PostTask(pc, std::move(task));
   }
 
   bool IdleTasksEnabled(v8::Isolate* isolate) override { return false; }
@@ -53,17 +54,31 @@ class MockPlatform final : public TestPlatform {
  private:
   class MockTaskRunner final : public TaskRunner {
    public:
-    void PostTask(std::unique_ptr<v8::Task> task) override {
+    void PostTask(ProgramCounter pc, std::unique_ptr<v8::Task> task) override {
       tasks_.push_back(std::move(task));
     }
 
-    void PostDelayedTask(std::unique_ptr<Task> task,
+    void PostDelayedTask(ProgramCounter pc, std::unique_ptr<Task> task,
                          double delay_in_seconds) override {
       UNREACHABLE();
     };
 
-    void PostIdleTask(std::unique_ptr<IdleTask> task) override {
+    void PostIdleTask(ProgramCounter pc,
+                      std::unique_ptr<IdleTask> task) override {
       UNREACHABLE();
+    }
+
+    void PostTask(std::unique_ptr<v8::Task> task) override {
+      PostTask(nullptr, std::move(task));
+    }
+
+    void PostDelayedTask(std::unique_ptr<Task> task,
+                         double delay_in_seconds) override {
+      PostDelayedTask(nullptr, std::move(task), delay_in_seconds);
+    };
+
+    void PostIdleTask(std::unique_ptr<IdleTask> task) override {
+      PostIdleTask(nullptr, std::move(task));
     }
 
     bool IdleTasksEnabled() override { return false; };

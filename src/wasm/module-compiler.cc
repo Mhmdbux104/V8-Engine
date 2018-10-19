@@ -2359,7 +2359,8 @@ void AsyncCompileJob::StartForegroundTask() {
 
   auto new_task = base::make_unique<CompileTask>(this, true);
   pending_foreground_task_ = new_task.get();
-  foreground_task_runner_->PostTask(std::move(new_task));
+  foreground_task_runner_->PostTask(GetCurrentProgramCounter(),
+                                    std::move(new_task));
 }
 
 void AsyncCompileJob::ExecuteForegroundTaskImmediately() {
@@ -2388,9 +2389,11 @@ void AsyncCompileJob::StartBackgroundTask() {
   // If --wasm-num-compilation-tasks=0 is passed, do only spawn foreground
   // tasks. This is used to make timing deterministic.
   if (FLAG_wasm_num_compilation_tasks > 0) {
-    V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
+    V8::GetCurrentPlatform()->CallOnWorkerThread(GetCurrentProgramCounter(),
+                                                 std::move(task));
   } else {
-    foreground_task_runner_->PostTask(std::move(task));
+    foreground_task_runner_->PostTask(GetCurrentProgramCounter(),
+                                      std::move(task));
   }
 }
 
@@ -3048,9 +3051,11 @@ void CompilationState::RestartBackgroundTasks(size_t max) {
     // If --wasm-num-compilation-tasks=0 is passed, do only spawn foreground
     // tasks. This is used to make timing deterministic.
     if (FLAG_wasm_num_compilation_tasks > 0) {
-      V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
+      V8::GetCurrentPlatform()->CallOnWorkerThread(GetCurrentProgramCounter(),
+                                                   std::move(task));
     } else {
-      foreground_task_runner_->PostTask(std::move(task));
+      foreground_task_runner_->PostTask(GetCurrentProgramCounter(),
+                                        std::move(task));
     }
   }
 }
@@ -3064,6 +3069,7 @@ bool CompilationState::SetFinisherIsRunning(bool value) {
 
 void CompilationState::ScheduleFinisherTask() {
   foreground_task_runner_->PostTask(
+      GetCurrentProgramCounter(),
       base::make_unique<FinishCompileTask>(this, &foreground_task_manager_));
 }
 
