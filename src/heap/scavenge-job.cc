@@ -109,7 +109,7 @@ void ScavengeJob::ScheduleIdleTask(Heap* heap) {
       idle_task_pending_ = true;
       auto task = base::make_unique<IdleTask>(heap->isolate(), this);
       V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate)->PostIdleTask(
-          std::move(task));
+          GetCurrentProgramCounter(), std::move(task));
     }
   }
 }

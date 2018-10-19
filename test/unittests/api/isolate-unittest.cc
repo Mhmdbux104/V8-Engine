@@ -62,6 +62,7 @@ TEST_F(IsolateTest, MemoryPressureNotificationBackground) {
   base::Semaphore semaphore(0);
 
   internal::V8::GetCurrentPlatform()->CallOnWorkerThread(
+      internal::GetCurrentProgramCounter(),
       base::make_unique<MemoryPressureTask>(isolate(), &semaphore));
 
   semaphore.Wait();

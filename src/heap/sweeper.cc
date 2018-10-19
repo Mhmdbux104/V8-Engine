@@ -162,7 +162,8 @@ void Sweeper::StartSweeperTasks() {
           &num_sweeping_tasks_, space);
       DCHECK_LT(num_tasks_, kMaxSweeperTasks);
       task_ids_[num_tasks_++] = task->id();
-      V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
+      V8::GetCurrentPlatform()->CallOnWorkerThread(GetCurrentProgramCounter(),
+                                                   std::move(task));
     });
     ScheduleIncrementalSweepingTask();
   }
@@ -450,6 +451,7 @@ void Sweeper::ScheduleIncrementalSweepingTask() {
     auto taskrunner =
         V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
     taskrunner->PostTask(
+        GetCurrentProgramCounter(),
         base::make_unique<IncrementalSweeperTask>(heap_->isolate(), this));
   }
 }
@@ -559,7 +561,8 @@ void Sweeper::StartIterabilityTasks() {
         heap_->isolate(), this, &iterability_task_semaphore_);
     iterability_task_id_ = task->id();
     iterability_task_started_ = true;
-    V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
+    V8::GetCurrentPlatform()->CallOnWorkerThread(GetCurrentProgramCounter(),
+                                                 std::move(task));
   }
 }
 

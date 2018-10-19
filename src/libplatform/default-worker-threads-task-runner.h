@@ -24,14 +24,24 @@ class V8_PLATFORM_EXPORT DefaultWorkerThreadsTaskRunner
   void Terminate();
 
   // v8::TaskRunner implementation.
-  void PostTask(std::unique_ptr<Task> task) override;
+  void PostTask(ProgramCounter pc, std::unique_ptr<Task> task) override;
+  void PostDelayedTask(ProgramCounter pc, std::unique_ptr<Task> task,
+                       double delay_in_seconds) override;
+  void PostIdleTask(ProgramCounter pc, std::unique_ptr<IdleTask> task) override;
+  bool IdleTasksEnabled() override;
+
+  void PostTask(std::unique_ptr<Task> task) override {
+    PostTask(nullptr, std::move(task));
+  }
 
   void PostDelayedTask(std::unique_ptr<Task> task,
-                       double delay_in_seconds) override;
+                       double delay_in_seconds) override {
+    PostDelayedTask(nullptr, std::move(task), delay_in_seconds);
+  }
 
-  void PostIdleTask(std::unique_ptr<IdleTask> task) override;
-
-  bool IdleTasksEnabled() override;
+  void PostIdleTask(std::unique_ptr<IdleTask> task) override {
+    PostIdleTask(nullptr, std::move(task));
+  }
 
  private:
   bool terminated_ = false;

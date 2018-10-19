@@ -31,13 +31,15 @@ void DefaultWorkerThreadsTaskRunner::Terminate() {
   thread_pool_.clear();
 }
 
-void DefaultWorkerThreadsTaskRunner::PostTask(std::unique_ptr<Task> task) {
+void DefaultWorkerThreadsTaskRunner::PostTask(ProgramCounter pc,
+                                              std::unique_ptr<Task> task) {
   base::MutexGuard guard(&lock_);
   if (terminated_) return;
   queue_.Append(std::move(task));
 }
 
-void DefaultWorkerThreadsTaskRunner::PostDelayedTask(std::unique_ptr<Task> task,
+void DefaultWorkerThreadsTaskRunner::PostDelayedTask(ProgramCounter pc,
+                                                     std::unique_ptr<Task> task,
                                                      double delay_in_seconds) {
   base::MutexGuard guard(&lock_);
   if (terminated_) return;
@@ -51,7 +53,7 @@ void DefaultWorkerThreadsTaskRunner::PostDelayedTask(std::unique_ptr<Task> task,
 }
 
 void DefaultWorkerThreadsTaskRunner::PostIdleTask(
-    std::unique_ptr<IdleTask> task) {
+    ProgramCounter pc, std::unique_ptr<IdleTask> task) {
   // There are no idle worker tasks.
   UNREACHABLE();
 }

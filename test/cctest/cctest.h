@@ -674,13 +674,25 @@ class TestPlatform : public v8::Platform {
     return old_platform_->GetForegroundTaskRunner(isolate);
   }
 
+  void CallOnWorkerThread(v8::ProgramCounter pc,
+                          std::unique_ptr<v8::Task> task) override {
+    old_platform_->CallOnWorkerThread(pc, std::move(task));
+  }
+
   void CallOnWorkerThread(std::unique_ptr<v8::Task> task) override {
-    old_platform_->CallOnWorkerThread(std::move(task));
+    CallOnWorkerThread(nullptr, std::move(task));
+  }
+
+  void CallDelayedOnWorkerThread(v8::ProgramCounter pc,
+                                 std::unique_ptr<v8::Task> task,
+                                 double delay_in_seconds) override {
+    old_platform_->CallDelayedOnWorkerThread(pc, std::move(task),
+                                             delay_in_seconds);
   }
 
   void CallDelayedOnWorkerThread(std::unique_ptr<v8::Task> task,
                                  double delay_in_seconds) override {
-    old_platform_->CallDelayedOnWorkerThread(std::move(task), delay_in_seconds);
+    CallDelayedOnWorkerThread(nullptr, std::move(task), delay_in_seconds);
   }
 
   void CallOnForegroundThread(v8::Isolate* isolate, v8::Task* task) override {

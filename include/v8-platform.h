@@ -15,6 +15,7 @@
 
 namespace v8 {
 
+using ProgramCounter = const void*;
 class Isolate;
 
 /**
@@ -50,23 +51,37 @@ class TaskRunner {
   /**
    * Schedules a task to be invoked by this TaskRunner. The TaskRunner
    * implementation takes ownership of |task|.
+   * |pc| is a hint to track the requester.
    */
+  virtual void PostTask(ProgramCounter pc, std::unique_ptr<Task> task) {
+    PostTask(std::move(task));
+  }
   virtual void PostTask(std::unique_ptr<Task> task) = 0;
 
   /**
    * Schedules a task to be invoked by this TaskRunner. The TaskRunner
    * implementation takes ownership of |task|. The |task| cannot be nested
    * within other task executions.
+   * |pc| is a hint to track the requester.
    *
    * Requires that |TaskRunner::NonNestableTasksEnabled()| is true.
    */
+  virtual void PostNonNestableTask(ProgramCounter pc,
+                                   std::unique_ptr<Task> task) {
+    PostNonNestableTask(std::move(task));
+  }
   virtual void PostNonNestableTask(std::unique_ptr<Task> task) {}
 
   /**
    * Schedules a task to be invoked by this TaskRunner. The task is scheduled
    * after the given number of seconds |delay_in_seconds|. The TaskRunner
    * implementation takes ownership of |task|.
+   * |pc| is a hint to track the requester.
    */
+  virtual void PostDelayedTask(ProgramCounter pc, std::unique_ptr<Task> task,
+                               double delay_in_seconds) {
+    PostDelayedTask(std::move(task), delay_in_seconds);
+  }
   virtual void PostDelayedTask(std::unique_ptr<Task> task,
                                double delay_in_seconds) = 0;
 
@@ -77,7 +92,11 @@ class TaskRunner {
    * relative to other task types and may be starved for an arbitrarily long
    * time if no idle time is available. The TaskRunner implementation takes
    * ownership of |task|.
+   * |pc| is a hint to track the requester.
    */
+  virtual void PostIdleTask(ProgramCounter pc, std::unique_ptr<IdleTask> task) {
+    PostIdleTask(std::move(task));
+  }
   virtual void PostIdleTask(std::unique_ptr<IdleTask> task) = 0;
 
   /**
@@ -312,12 +331,20 @@ class Platform {
   /**
    * Schedules a task to be invoked on a worker thread.
    */
+  virtual void CallOnWorkerThread(ProgramCounter pc,
+                                  std::unique_ptr<Task> task) {
+    CallOnWorkerThread(std::move(task));
+  }
   virtual void CallOnWorkerThread(std::unique_ptr<Task> task) = 0;
 
   /**
    * Schedules a task that blocks the main thread to be invoked with
    * high-priority on a worker thread.
    */
+  virtual void CallBlockingTaskOnWorkerThread(ProgramCounter pc,
+                                              std::unique_ptr<Task> task) {
+    CallBlockingTaskOnWorkerThread(std::move(task));
+  }
   virtual void CallBlockingTaskOnWorkerThread(std::unique_ptr<Task> task) {
     // Embedders may optionally override this to process these tasks in a high
     // priority pool.
@@ -328,6 +355,11 @@ class Platform {
    * Schedules a task to be invoked on a worker thread after |delay_in_seconds|
    * expires.
    */
+  virtual void CallDelayedOnWorkerThread(ProgramCounter pc,
+                                         std::unique_ptr<Task> task,
+                                         double delay_in_seconds) {
+    CallDelayedOnWorkerThread(std::move(task), delay_in_seconds);
+  }
   virtual void CallDelayedOnWorkerThread(std::unique_ptr<Task> task,
                                          double delay_in_seconds) = 0;
 
