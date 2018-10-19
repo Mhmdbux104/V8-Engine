@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16d33c26_bb7413b0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-19T11:19:45Z",
+      "side": 1,
+      "message": "Should we check that there is native context?\nThere might be none at startup during deserialization.",
+      "range": {
+        "startLine": 947,
+        "startChar": 9,
+        "endLine": 947,
+        "endChar": 36
+      },
+      "revId": "aa8836d92c59a5870d31927e20848af4b5103a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
