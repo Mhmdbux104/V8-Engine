@@ -22,6 +22,8 @@ for (let jstest of preamble) {
   preambleString += "load(\"" + jstest + "\");"
 }
 
+load("test/mjsunit/mjsunit.js")
+
 for (let jstest of tests) {
   print("Loading " + jstest);
   let start = performance.now();
@@ -30,6 +32,7 @@ for (let jstest of tests) {
   (function () {
     let realm = Realm.create();
     try {
+      //Realm.eval(realm, "load(\"" + jstest + "\");");
       Realm.eval(realm, preambleString + "load(\"" + jstest + "\");");
     } catch (err) {
       // ignore all errors
@@ -40,3 +43,7 @@ for (let jstest of tests) {
   let durationSec = ((performance.now() - start) / 1000.0).toFixed(2);
   print("Duration " + durationSec + "s");
 }
+
+// Call like:
+//  out.gn/x64.optdebug/d8 --test --random-seed=1631972949 --allow-natives-syntax --stress-inline --always-opt tools/testrunner/trycatch_loader.js -- test/mjsunit/mjsunit.js -- test/mjsunit/regress/regress-crbug-882233-1.js test/mjsunit/array-shift3.js
+// out.gn/x64.optdebug/d8 --test --random-seed=1631972949 --allow-natives-syntax --stress-inline --always-opt tools/testrunner/trycatch_loader.js -- test/mjsunit/mjsunit.js -- test/mjsunit/array-shift3.js

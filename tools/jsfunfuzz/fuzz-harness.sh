@@ -78,7 +78,7 @@ else
 fi
 echo "Creating archive $archive"
 tar -cjf $archive err-* w*
-rm -f err-* w*
+#rm -f err-* w*
 
 echo "Total failures: $exit_code"
 exit $exit_code
