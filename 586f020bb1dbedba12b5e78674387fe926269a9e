@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "daa830e1_2d185b27",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-19T13:54:04Z",
+      "side": 1,
+      "message": "Please specify the result and the restrictions on address and size (e.g. alignment).",
+      "range": {
+        "startLine": 258,
+        "startChar": 34,
+        "endLine": 258,
+        "endChar": 60
+      },
+      "revId": "586f020bb1dbedba12b5e78674387fe926269a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7152404_5a5ac447",
+        "filename": "src/base/platform/platform-cygwin.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-19T13:54:04Z",
+      "side": 1,
+      "message": "Is this a potential data race?",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 71
+      },
+      "revId": "586f020bb1dbedba12b5e78674387fe926269a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc69982_2e4a9b7a",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-19T13:54:04Z",
+      "side": 1,
+      "message": "Please CHECK or DCHECK that address and size are aligned.",
+      "range": {
+        "startLine": 346,
+        "startChar": 5,
+        "endLine": 346,
+        "endChar": 55
+      },
+      "revId": "586f020bb1dbedba12b5e78674387fe926269a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f9cd9be_44b30012",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-19T13:54:04Z",
+      "side": 1,
+      "message": "Data race?",
+      "range": {
+        "startLine": 895,
+        "startChar": 3,
+        "endLine": 897,
+        "endChar": 71
+      },
+      "revId": "586f020bb1dbedba12b5e78674387fe926269a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080dd6c5_92ca08f1",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-19T13:54:04Z",
+      "side": 1,
+      "message": "Shorter version:\n\nAddress discardable_start \u003d RoundUp(addr + FreeSpace::kSize, page_size);\nAddress discardable_end \u003d RoundDown(addr + size, page_size);\nif (discardable_start \u003e\u003d discardable_end) return std::make_pair(0, 0);\nreturn std::make_pair(discardable_start, discardable_end - discardable_start;",
+      "range": {
+        "startLine": 1147,
+        "startChar": 2,
+        "endLine": 1164,
+        "endChar": 1
+      },
+      "revId": "586f020bb1dbedba12b5e78674387fe926269a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dea30b46_a53b094d",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-19T13:54:04Z",
+      "side": 1,
+      "message": "Alternatively, use the base::AddressRegion.\n\nhttps://cs.chromium.org/chromium/src/v8/src/base/address-region.h?rcl\u003dd206a4b910f4138c15e04cf77544175ef7ffbe26\u0026l\u003d16",
+      "range": {
+        "startLine": 1160,
+        "startChar": 2,
+        "endLine": 1160,
+        "endChar": 54
+      },
+      "revId": "586f020bb1dbedba12b5e78674387fe926269a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bccb8183_2d6f5dca",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-19T13:54:04Z",
+      "side": 1,
+      "message": "Please comment input and output of the function",
+      "range": {
+        "startLine": 1293,
+        "startChar": 27,
+        "endLine": 1293,
+        "endChar": 51
+      },
+      "revId": "586f020bb1dbedba12b5e78674387fe926269a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
