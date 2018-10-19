@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3706b505_2b8993d7",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-19T12:44:30Z",
+      "side": 1,
+      "message": "Can we call this VoidResult instead? (to me, that communicates there is no value associated with the result, as opposed to null, which means something different).",
+      "revId": "e69edde2baca058ed4033c5aa539d7bc89f7e227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
