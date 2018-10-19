@@ -121,9 +121,11 @@ class WasmTranslation::TranslatorImpl::DisassemblingTranslator
     DCHECK_LE(0, num_functions);
     DCHECK_GE(num_functions, num_imported_functions);
     String16 script_id = String16::fromInteger(script->Id());
+    int contextId = script->ContextId().ToChecked();
     for (int func_idx = num_imported_functions; func_idx < num_functions;
          ++func_idx) {
-      AddFakeScript(isolate, script_id, func_idx, translation, agent);
+      AddFakeScript(isolate, script_id, func_idx, translation, agent,
+                    contextId);
     }
   }
 
@@ -247,7 +249,7 @@ class WasmTranslation::TranslatorImpl::DisassemblingTranslator
 
   void AddFakeScript(v8::Isolate* isolate, const String16& underlyingScriptId,
                      int func_idx, WasmTranslation* translation,
-                     V8DebuggerAgentImpl* agent) {
+                     V8DebuggerAgentImpl* agent, int contextId) {
     String16 fake_script_id = GetFakeScriptId(underlyingScriptId, func_idx);
     String16 fake_script_url = GetFakeScriptUrl(isolate, func_idx);
 
@@ -256,7 +258,7 @@ class WasmTranslation::TranslatorImpl::DisassemblingTranslator
                                      fake_script_id, std::move(fake_script_url),
                                      func_idx);
 
-    translation->AddFakeScript(fake_script->scriptId(), this);
+    translation->AddFakeScript(fake_script->scriptId(), this, contextId);
     agent->didParseSource(std::move(fake_script), true);
   }
 
@@ -307,6 +309,15 @@ void WasmTranslation::AddScript(v8::Local<v8::debug::WasmScript> script,
       wasm_translators_.insert(std::make_pair(script->Id(), std::move(impl)));
   // Check that no mapping for this script id existed before.
   DCHECK(inserted.second);
+  int contextId = script->ContextId().ToChecked();
+  auto it = context_id_to_script_ids_.find(contextId);
+  if (it == context_id_to_script_ids_.end()) {
+    auto r = context_id_to_script_ids_.insert(
+        std::make_pair(contextId, std::vector<int>()));
+    DCHECK(r.second);
+    it = r.first;
+  }
+  it->second.emplace_back(script->Id());
   // impl has been moved, use the returned iterator to call Init.
   inserted.first->second->Init(isolate_, this, agent);
 }
@@ -314,6 +325,23 @@ void WasmTranslation::AddScript(v8::Local<v8::debug::WasmScript> script,
 void WasmTranslation::Clear() {
   wasm_translators_.clear();
   fake_scripts_.clear();
+}
+
+void WasmTranslation::Clear(int contextId) {
+  auto script_id_it = context_id_to_script_ids_.find(contextId);
+  if (script_id_it != context_id_to_script_ids_.end()) {
+    for (int scriptId : script_id_it->second) {
+      wasm_translators_.erase(scriptId);
+    }
+    context_id_to_script_ids_.erase(script_id_it);
+  }
+  auto fake_script_id_it = context_id_to_fake_script_ids_.find(contextId);
+  if (fake_script_id_it != context_id_to_fake_script_ids_.end()) {
+    for (String16& scriptId : fake_script_id_it->second) {
+      fake_scripts_.erase(scriptId);
+    }
+    context_id_to_fake_script_ids_.erase(fake_script_id_it);
+  }
 }
 
 const String16& WasmTranslation::GetSource(const String16& script_id,
@@ -383,8 +411,16 @@ bool WasmTranslation::TranslateProtocolLocationToWasmScriptLocation(
 }
 
 void WasmTranslation::AddFakeScript(const String16& scriptId,
-                                    TranslatorImpl* translator) {
+                                    TranslatorImpl* translator, int contextId) {
   DCHECK_EQ(0, fake_scripts_.count(scriptId));
   fake_scripts_.insert(std::make_pair(scriptId, translator));
+  auto it = context_id_to_fake_script_ids_.find(contextId);
+  if (it == context_id_to_fake_script_ids_.end()) {
+    auto r = context_id_to_fake_script_ids_.insert(
+        std::make_pair(contextId, std::vector<String16>()));
+    DCHECK(r.second);
+    it = r.first;
+  }
+  it->second.emplace_back(scriptId);
 }
 }  // namespace v8_inspector
