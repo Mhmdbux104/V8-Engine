@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdc73edf_a43f227c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-10-19T13:52:47Z",
+      "side": 1,
+      "message": "If it is just for DCHECK, may be DCHECK(property-\u003ekind() !\u003d ClassLiteral::Property::FIELD || property-\u003eis_private())",
+      "revId": "efc44864087ccd1d22b6eccdf8cccdd591234f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef7f6a5_33621327",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-10-19T13:52:47Z",
+      "side": 1,
+      "message": "Here also, may be we could just do DCHECK(!(property-\u003eis_computed_name() \u0026\u0026 property-\u003eis_private()))",
+      "revId": "efc44864087ccd1d22b6eccdf8cccdd591234f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d344b7_66eaaff3",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-10-19T13:52:47Z",
+      "side": 1,
+      "message": "May add a TODO here?",
+      "revId": "efc44864087ccd1d22b6eccdf8cccdd591234f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
