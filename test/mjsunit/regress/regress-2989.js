@@ -21,7 +21,7 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 // SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-// Flags: --allow-natives-syntax
+// Flags: --allow-natives-syntax --opt
 
 (function ArgumentsObjectChange() {
   function f(x) {
@@ -31,5 +31,6 @@
 
   f(0);
   %OptimizeFunctionOnNextCall(f);
+  assertOptimized(f);
   assertEquals(42, f(0));
 })();
