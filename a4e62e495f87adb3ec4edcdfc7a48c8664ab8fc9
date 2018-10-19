@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58b0dd8f_b82972e4",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3071,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-10-19T09:33:49Z",
+      "side": 1,
+      "message": "Can\u0027t you just have the check in ParseUnaryExpression?\nThen you can also avoid it in ParsePrefix- and ParseAwaitExpression.",
+      "revId": "a4e62e495f87adb3ec4edcdfc7a48c8664ab8fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
