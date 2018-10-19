@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "7dc6478f_1c028840",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-10-19T21:01:44Z",
+      "side": 1,
+      "message": "SamplingEventProcessor is responsible for two things:\n1. processing events from the queues\n2. scheduling and recording new samples\n\nInstead of current approach can you just allow disabling #2 within the SamplingEventProcessor for the test purposes? This way you won\u0027t need to have two copies of each test.",
+      "revId": "6858a2f0e214a2ea5d9edce92e892ca74c3dd7f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea68a051_578e9c0b",
         "filename": "src/profiler/cpu-profiler.cc",
         "patchSetId": 10
@@ -42,6 +59,47 @@
         "endLine": 207,
         "endChar": 27
       },
+      "revId": "6858a2f0e214a2ea5d9edce92e892ca74c3dd7f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "865af3b1_0b6a70c1",
+        "filename": "src/profiler/cpu-profiler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-10-19T21:01:44Z",
+      "side": 1,
+      "message": "+1\nthis belongs to cctests",
+      "parentUuid": "4f6d7dd4_737d3b1c",
+      "range": {
+        "startLine": 207,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 27
+      },
+      "revId": "6858a2f0e214a2ea5d9edce92e892ca74c3dd7f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36561117_cf260de1",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-10-19T21:01:44Z",
+      "side": 1,
+      "message": "nit:\n1. const\n2. put it in header",
       "revId": "6858a2f0e214a2ea5d9edce92e892ca74c3dd7f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
