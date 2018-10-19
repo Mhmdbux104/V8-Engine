@@ -27,7 +27,8 @@ class MockPlatformForUnmapper : public TestPlatform {
     delete task_;
     i::V8::SetPlatformForTesting(old_platform_);
     for (auto& task : worker_tasks_) {
-      old_platform_->CallOnWorkerThread(std::move(task));
+      old_platform_->CallOnWorkerThread(GetCurrentProgramCounter(),
+                                        std::move(task));
     }
     worker_tasks_.clear();
   }
@@ -36,7 +37,8 @@ class MockPlatformForUnmapper : public TestPlatform {
     task_ = task;
   }
 
-  void CallOnWorkerThread(std::unique_ptr<Task> task) override {
+  void CallOnWorkerThread(ProgramCounter pc,
+                          std::unique_ptr<Task> task) override {
     worker_tasks_.push_back(std::move(task));
   }
 

@@ -51,13 +51,17 @@ void IncrementalMarkingJob::ScheduleTask(Heap* heap) {
     auto taskrunner =
         V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
     if (taskrunner->NonNestableTasksEnabled()) {
-      taskrunner->PostNonNestableTask(base::make_unique<Task>(
-          heap->isolate(), this,
-          EmbedderHeapTracer::EmbedderStackState::kEmpty));
+      taskrunner->PostNonNestableTask(
+          GetCurrentProgramCounter(),
+          base::make_unique<Task>(
+              heap->isolate(), this,
+              EmbedderHeapTracer::EmbedderStackState::kEmpty));
     } else {
-      taskrunner->PostTask(base::make_unique<Task>(
-          heap->isolate(), this,
-          EmbedderHeapTracer::EmbedderStackState::kUnknown));
+      taskrunner->PostTask(
+          GetCurrentProgramCounter(),
+          base::make_unique<Task>(
+              heap->isolate(), this,
+              EmbedderHeapTracer::EmbedderStackState::kUnknown));
     }
   }
 }

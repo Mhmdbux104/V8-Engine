@@ -196,7 +196,8 @@ TEST_F(BackgroundCompileTaskTest, CompileOnBackgroundThread) {
   base::Semaphore semaphore(0);
   auto background_task = base::make_unique<CompileTask>(task.get(), &semaphore);
 
-  V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(background_task));
+  V8::GetCurrentPlatform()->CallOnWorkerThread(
+      internal::GetCurrentProgramCounter(), std::move(background_task));
   semaphore.Wait();
   ASSERT_TRUE(Compiler::FinalizeBackgroundCompileTask(
       task.get(), shared, isolate(), Compiler::KEEP_EXCEPTION));

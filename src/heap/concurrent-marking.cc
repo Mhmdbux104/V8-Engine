@@ -706,7 +706,8 @@ void ConcurrentMarking::ScheduleTasks() {
       auto task =
           base::make_unique<Task>(heap_->isolate(), this, &task_state_[i], i);
       cancelable_id_[i] = task->id();
-      V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
+      V8::GetCurrentPlatform()->CallOnWorkerThread(GetCurrentProgramCounter(),
+                                                   std::move(task));
     }
   }
   DCHECK_EQ(task_count_, pending_task_count_);

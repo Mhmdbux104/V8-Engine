@@ -106,7 +106,8 @@ void ItemParallelJob::Run(const std::shared_ptr<Counters>& async_counters) {
                               : base::Optional<AsyncTimedHistogram>());
     task_ids[i] = task->id();
     if (i > 0) {
-      V8::GetCurrentPlatform()->CallBlockingTaskOnWorkerThread(std::move(task));
+      V8::GetCurrentPlatform()->CallBlockingTaskOnWorkerThread(
+          GetCurrentProgramCounter(), std::move(task));
     } else {
       main_task = std::move(task);
     }

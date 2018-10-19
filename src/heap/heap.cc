@@ -3215,6 +3215,7 @@ void Heap::MemoryPressureNotification(MemoryPressureLevel level,
       auto taskrunner = V8::GetCurrentPlatform()->GetForegroundTaskRunner(
           reinterpret_cast<v8::Isolate*>(isolate()));
       taskrunner->PostTask(
+          GetCurrentProgramCounter(),
           base::make_unique<MemoryPressureInterruptTask>(this));
     }
   }

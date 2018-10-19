@@ -31,7 +31,8 @@ void DefaultForegroundTaskRunner::PostTaskLocked(std::unique_ptr<Task> task,
   event_loop_control_.NotifyOne();
 }
 
-void DefaultForegroundTaskRunner::PostTask(std::unique_ptr<Task> task) {
+void DefaultForegroundTaskRunner::PostTask(ProgramCounter pc,
+                                           std::unique_ptr<Task> task) {
   base::MutexGuard guard(&lock_);
   PostTaskLocked(std::move(task), guard);
 }
@@ -40,7 +41,8 @@ double DefaultForegroundTaskRunner::MonotonicallyIncreasingTime() {
   return time_function_();
 }
 
-void DefaultForegroundTaskRunner::PostDelayedTask(std::unique_ptr<Task> task,
+void DefaultForegroundTaskRunner::PostDelayedTask(ProgramCounter pc,
+                                                  std::unique_ptr<Task> task,
                                                   double delay_in_seconds) {
   DCHECK_GE(delay_in_seconds, 0.0);
   base::MutexGuard guard(&lock_);
@@ -49,7 +51,8 @@ void DefaultForegroundTaskRunner::PostDelayedTask(std::unique_ptr<Task> task,
   delayed_task_queue_.push(std::make_pair(deadline, std::move(task)));
 }
 
-void DefaultForegroundTaskRunner::PostIdleTask(std::unique_ptr<IdleTask> task) {
+void DefaultForegroundTaskRunner::PostIdleTask(ProgramCounter pc,
+                                               std::unique_ptr<IdleTask> task) {
   CHECK_EQ(IdleTaskSupport::kEnabled, idle_task_support_);
   base::MutexGuard guard(&lock_);
   if (terminated_) return;
