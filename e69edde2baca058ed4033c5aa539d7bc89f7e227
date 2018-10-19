@@ -16,6 +16,24 @@
       "revId": "e69edde2baca058ed4033c5aa539d7bc89f7e227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc74b5ec_58c1dc5c",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-19T12:50:15Z",
+      "side": 1,
+      "message": "Yep, agreed. Done.",
+      "parentUuid": "3706b505_2b8993d7",
+      "revId": "e69edde2baca058ed4033c5aa539d7bc89f7e227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
