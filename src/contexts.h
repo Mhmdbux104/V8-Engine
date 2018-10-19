@@ -104,6 +104,15 @@ enum ContextLookupFlags {
   V(WEAKMAP_GET_INDEX, JSFunction, weakmap_get)                           \
   V(WEAKSET_ADD_INDEX, JSFunction, weakset_add)
 
+#if V8_TARGET_ARCH_32_BIT
+#define MICROTASK_QUEUE_POINTER(V) \
+  V(MICROTASK_QUEUE_POINTER, Smi, microtask_queue_pointer)
+#elif V8_TARGET_ARCH_64_BIT
+#define MICROTASK_QUEUE_POINTER(V)                                 \
+  V(MICROTASK_QUEUE_POINTER_LOW, Smi, microtask_queue_pointer_low) \
+  V(MICROTASK_QUEUE_POINTER_HIGH, Smi, microtask_queue_pointer_high)
+#endif
+
 #define NATIVE_CONTEXT_FIELDS(V)                                               \
   V(GLOBAL_PROXY_INDEX, JSGlobalProxy, global_proxy_object)                    \
   V(EMBEDDER_DATA_INDEX, FixedArray, embedder_data)                            \
@@ -266,6 +275,7 @@ enum ContextLookupFlags {
   V(PROMISE_ALL_RESOLVE_ELEMENT_SHARED_FUN, SharedFunctionInfo,                \
     promise_all_resolve_element_shared_fun)                                    \
   V(PROMISE_PROTOTYPE_INDEX, JSObject, promise_prototype)                      \
+  MICROTASK_QUEUE_POINTER(V)                                                   \
   V(REGEXP_EXEC_FUNCTION_INDEX, JSFunction, regexp_exec_function)              \
   V(REGEXP_FUNCTION_INDEX, JSFunction, regexp_function)                        \
   V(REGEXP_LAST_MATCH_INFO_INDEX, RegExpMatchInfo, regexp_last_match_info)     \

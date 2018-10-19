@@ -83,6 +83,7 @@ class InnerPointerToCodeCache;
 class Logger;
 class MaterializedObjectStore;
 class Microtask;
+class MicrotaskQueue;
 class OptimizingCompileDispatcher;
 class PromiseOnStack;
 class RegExpStack;
@@ -519,6 +520,8 @@ typedef std::vector<HeapObject*> DebugObjectCache;
   V(const intptr_t*, api_external_references, nullptr)                        \
   V(AddressToIndexHashMap*, external_reference_map, nullptr)                  \
   V(HeapObjectToIndexHashMap*, root_index_map, nullptr)                       \
+  V(MicrotaskQueue*, default_microtask_queue, 0)                              \
+  V(int, pending_microtask_count, 0)                                          \
   V(CompilationStatistics*, turbo_statistics, nullptr)                        \
   V(CodeTracer*, code_tracer, nullptr)                                        \
   V(uint32_t, per_isolate_assert_data, 0xFFFFFFFFu)                           \
@@ -1453,6 +1456,10 @@ class Isolate : private HiddenFactory {
     return reinterpret_cast<Address>(&promise_hook_or_async_event_delegate_);
   }
 
+  Address pending_microtask_count_address() {
+    return reinterpret_cast<Address>(&pending_microtask_count_);
+  }
+
   Address handle_scope_implementer_address() {
     return reinterpret_cast<Address>(&handle_scope_implementer_);
   }
@@ -2142,6 +2149,37 @@ class StackTraceFailureMessage {
   void* code_objects_[4];
   char js_stack_trace_[kStacktraceBufferSize];
   uintptr_t end_marker_ = kEndMarker;
+};
+
+class MicrotaskQueue {
+ public:
+  static void SetUpDefaultMicrotaskQueue(Isolate* isolate);
+  static std::unique_ptr<MicrotaskQueue> NewMicrotaskQueue(Isolate* isolate);
+
+  ~MicrotaskQueue();
+
+  void EnqueueMicrotask(Microtask* microtask);
+  void RunMicrotasks();
+
+  void IterateMicrotasks(RootVisitor* visitor);
+
+  static const size_t kMicrotasksOffset;
+  static const size_t kCapacityOffset;
+  static const size_t kSizeOffset;
+  static const size_t kStartOffset;
+
+  MicrotaskQueue* next() const { return next_; }
+
+ private:
+  MicrotaskQueue();
+
+  MicrotaskQueue* next_ = nullptr;
+  MicrotaskQueue* prev_ = nullptr;
+
+  Object** microtasks_ = nullptr;
+  intptr_t capacity_ = 0;
+  intptr_t size_ = 0;
+  intptr_t start_ = 0;
 };
 
 }  // namespace internal

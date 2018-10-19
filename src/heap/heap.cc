@@ -3822,6 +3822,13 @@ void Heap::IterateStrongRoots(RootVisitor* v, VisitMode mode) {
   }
   v->Synchronize(VisitorSynchronization::kStrongRoots);
 
+  MicrotaskQueue* default_microtask_queue = isolate_->default_microtask_queue();
+  MicrotaskQueue* microtask_queue = default_microtask_queue;
+  do {
+    microtask_queue->IterateMicrotasks(v);
+    microtask_queue = microtask_queue->next();
+  } while (microtask_queue != default_microtask_queue);
+
   // Iterate over the partial snapshot cache unless serializing.
   if (mode != VISIT_FOR_SERIALIZATION) {
     SerializerDeserializer::Iterate(isolate_, v);
