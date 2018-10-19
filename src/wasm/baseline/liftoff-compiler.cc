@@ -10,6 +10,7 @@
 #include "src/compiler/linkage.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/counters.h"
+#include "src/interface-descriptors.h"
 #include "src/macro-assembler-inl.h"
 #include "src/tracing/trace-event.h"
 #include "src/wasm/baseline/liftoff-assembler.h"
