@@ -966,7 +966,7 @@ def Main(args):
 
   if options.buildbot:
     logging.basicConfig(
-        level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+        level=logging.INFO, format="%(levelname)-8s %(message)s")
   else:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
