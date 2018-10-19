@@ -30,8 +30,11 @@ std::unique_ptr<debug::ScopeIterator> debug::ScopeIterator::CreateForFunction(
   // Blink has function objects with callable map, JS_SPECIAL_API_OBJECT_TYPE
   // but without context on heap.
   if (!function->has_context()) return nullptr;
-  return std::unique_ptr<debug::ScopeIterator>(new internal::DebugScopeIterator(
+
+  std::unique_ptr<debug::ScopeIterator> result(new internal::DebugScopeIterator(
       reinterpret_cast<internal::Isolate*>(v8_isolate), function));
+  if (result->Done()) return nullptr;
+  return result;
 }
 
 std::unique_ptr<debug::ScopeIterator>
