@@ -2719,6 +2719,8 @@ Isolate::Isolate()
   SetEmbeddedBlob(DefaultEmbeddedBlob(), DefaultEmbeddedBlobSize());
 #endif
   }
+
+  MicrotaskQueue::SetUpDefaultMicrotaskQueue(this);
 }
 
 
@@ -3934,7 +3936,7 @@ void Isolate::FireCallCompletedCallback() {
   if (!handle_scope_implementer()->CallDepthIsZero()) return;
 
   bool run_microtasks =
-      heap()->default_microtask_queue()->pending_microtask_count() &&
+      default_microtask_queue()->size() &&
       !handle_scope_implementer()->HasMicrotasksSuppressions() &&
       handle_scope_implementer()->microtasks_policy() ==
           v8::MicrotasksPolicy::kAuto;
@@ -4177,9 +4179,7 @@ void Isolate::ReportPromiseReject(Handle<JSPromise> promise,
 }
 
 void Isolate::EnqueueMicrotask(Handle<Microtask> microtask) {
-  Handle<MicrotaskQueue> microtask_queue(heap()->default_microtask_queue(),
-                                         this);
-  MicrotaskQueue::EnqueueMicrotask(this, microtask_queue, microtask);
+  default_microtask_queue()->EnqueueMicrotask(*microtask);
 }
 
 
@@ -4187,27 +4187,21 @@ void Isolate::RunMicrotasks() {
   // Increase call depth to prevent recursive callbacks.
   v8::Isolate::SuppressMicrotaskExecutionScope suppress(
       reinterpret_cast<v8::Isolate*>(this));
-  HandleScope scope(this);
-  Handle<MicrotaskQueue> microtask_queue(heap()->default_microtask_queue(),
-                                         this);
-  if (microtask_queue->pending_microtask_count()) {
+  if (default_microtask_queue()->size()) {
     is_running_microtasks_ = true;
     TRACE_EVENT0("v8.execute", "RunMicrotasks");
     TRACE_EVENT_CALL_STATS_SCOPED(this, "v8", "V8.RunMicrotasks");
 
+    HandleScope scope(this);
     MaybeHandle<Object> maybe_exception;
     MaybeHandle<Object> maybe_result = Execution::RunMicrotasks(
         this, Execution::MessageHandling::kReport, &maybe_exception);
     // If execution is terminating, bail out, clean up, and propagate to
     // TryCatch scope.
     if (maybe_result.is_null() && maybe_exception.is_null()) {
-      microtask_queue->set_queue(ReadOnlyRoots(heap()).empty_fixed_array());
-      microtask_queue->set_pending_microtask_count(0);
       handle_scope_implementer()->LeaveMicrotaskContext();
       SetTerminationOnExternalTryCatch();
     }
-    CHECK_EQ(0, microtask_queue->pending_microtask_count());
-    CHECK_EQ(0, microtask_queue->queue()->length());
     is_running_microtasks_ = false;
   }
   FireMicrotasksCompletedCallback();
@@ -4407,6 +4401,77 @@ bool InterruptsScope::Intercept(StackGuard::InterruptFlag flag) {
 }
 
 #undef TRACE_ISOLATE
+
+const size_t MicrotaskQueue::kRingBufferOffset =
+    offsetof(MicrotaskQueue, ring_buffer_);
+const size_t MicrotaskQueue::kCapacityOffset =
+    offsetof(MicrotaskQueue, capacity_);
+const size_t MicrotaskQueue::kSizeOffset = offsetof(MicrotaskQueue, size_);
+const size_t MicrotaskQueue::kStartOffset = offsetof(MicrotaskQueue, start_);
+
+// static
+void MicrotaskQueue::SetUpDefaultMicrotaskQueue(Isolate* isolate) {
+  DCHECK(!isolate->default_microtask_queue());
+
+  MicrotaskQueue* microtask_queue = new MicrotaskQueue;
+  microtask_queue->next_ = microtask_queue;
+  microtask_queue->prev_ = microtask_queue;
+  isolate->set_default_microtask_queue(microtask_queue);
+}
+
+// static
+std::unique_ptr<MicrotaskQueue> MicrotaskQueue::NewMicrotaskQueue(
+    Isolate* isolate) {
+  DCHECK(isolate->default_microtask_queue());
+
+  MicrotaskQueue* last = isolate->default_microtask_queue()->prev_;
+  std::unique_ptr<MicrotaskQueue> microtask_queue(new MicrotaskQueue);
+  microtask_queue->next_ = last->next_;
+  microtask_queue->prev_ = last;
+  last->next_->prev_ = microtask_queue.get();
+  last->next_ = microtask_queue.get();
+  return microtask_queue;
+}
+
+MicrotaskQueue::MicrotaskQueue() = default;
+
+MicrotaskQueue::~MicrotaskQueue() {
+  next_->prev_ = prev_;
+  prev_->next_ = next_;
+}
+
+void MicrotaskQueue::EnqueueMicrotask(Microtask* microtask) {
+  if (size_ < capacity_) {
+    ring_buffer_[(start_ + size_) % capacity_] = microtask;
+    ++size_;
+    return;
+  }
+
+  intptr_t new_capacity = std::max(8l, capacity_ << 1);
+  Object** new_ring_buffer = new Object*[new_capacity];
+
+  for (intptr_t i = 0; i < size_; ++i) {
+    new_ring_buffer[i] = ring_buffer_[(start_ + i) % capacity_];
+  }
+  new_ring_buffer[size_] = microtask;
+
+  delete[] ring_buffer_;
+  ring_buffer_ = new_ring_buffer;
+  capacity_ = new_capacity;
+  ++size_;
+  start_ = 0;
+}
+
+void MicrotaskQueue::RunMicrotasks() { UNIMPLEMENTED(); }
+
+void MicrotaskQueue::IterateMicrotasks(RootVisitor* visitor) {
+  visitor->VisitRootPointers(
+      Root::kStrongRoots, nullptr, ring_buffer_ + start_,
+      ring_buffer_ + std::min(start_ + size_, capacity_));
+  visitor->VisitRootPointers(
+      Root::kStrongRoots, nullptr, ring_buffer_,
+      ring_buffer_ + std::max(start_ + size_ - capacity_, 0l));
+}
 
 }  // namespace internal
 }  // namespace v8
