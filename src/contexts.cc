@@ -89,6 +89,33 @@ Context* Context::closure_context() {
   return current;
 }
 
+MicrotaskQueue* Context::microtask_queue() {
+#if V8_TARGET_ARCH_32_BIT
+  return reinterpret_cast<MicrotaskQueue*>(microtask_queue_pointer()->value()
+                                           << 2);
+#elif V8_TARGET_ARCH_64_BIT
+  uintptr_t lower =
+      static_cast<uintptr_t>(microtask_queue_pointer_low()->value());
+  uintptr_t higher =
+      static_cast<uintptr_t>(microtask_queue_pointer_high()->value());
+  return reinterpret_cast<MicrotaskQueue*>(higher << 32 | lower);
+#endif
+}
+
+void Context::set_microtask_queue(MicrotaskQueue* microtask_queue) {
+#if V8_TARGET_ARCH_32_BIT
+  intptr_t pointer = reinterpret_cast<intptr_t>(microtask_queue);
+  DCHECK_EQ(0, pointer & 0x3);
+  set_microtask_queue_pointer(Smi::FromInt(pointer >> 2));
+#elif V8_TARGET_ARCH_64_BIT
+  uintptr_t pointer = reinterpret_cast<uintptr_t>(microtask_queue);
+  int32_t lower = static_cast<int32_t>(pointer & 0xffffffff);
+  int32_t higher = static_cast<int32_t>(pointer >> 32);
+  set_microtask_queue_pointer_low(Smi::FromInt(lower));
+  set_microtask_queue_pointer_high(Smi::FromInt(higher));
+#endif
+}
+
 JSObject* Context::extension_object() {
   DCHECK(IsNativeContext() || IsFunctionContext() || IsBlockContext() ||
          IsEvalContext() || IsCatchContext());
