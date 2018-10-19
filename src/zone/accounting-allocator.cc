@@ -75,9 +75,7 @@ Segment* AccountingAllocator::GetSegment(size_t bytes) {
   Segment* result = GetSegmentFromPool(bytes);
   if (result == nullptr) {
     result = AllocateSegment(bytes);
-    if (result != nullptr) {
-      result->Initialize(bytes);
-    }
+    result->Initialize(bytes);
   }
 
   return result;
@@ -85,13 +83,12 @@ Segment* AccountingAllocator::GetSegment(size_t bytes) {
 
 Segment* AccountingAllocator::AllocateSegment(size_t bytes) {
   void* memory = AllocWithRetry(bytes);
-  if (memory != nullptr) {
-    base::AtomicWord current =
-        base::Relaxed_AtomicIncrement(&current_memory_usage_, bytes);
-    base::AtomicWord max = base::Relaxed_Load(&max_memory_usage_);
-    while (current > max) {
-      max = base::Relaxed_CompareAndSwap(&max_memory_usage_, max, current);
-    }
+  DCHECK_NE(memory, nullptr);
+  base::AtomicWord current =
+      base::Relaxed_AtomicIncrement(&current_memory_usage_, bytes);
+  base::AtomicWord max = base::Relaxed_Load(&max_memory_usage_);
+  while (current > max) {
+    max = base::Relaxed_CompareAndSwap(&max_memory_usage_, max, current);
   }
   return reinterpret_cast<Segment*>(memory);
 }

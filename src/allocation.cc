@@ -76,9 +76,6 @@ v8::PageAllocator* GetPlatformPageAllocator() {
 
 void* Malloced::New(size_t size) {
   void* result = AllocWithRetry(size);
-  if (result == nullptr) {
-    V8::FatalProcessOutOfMemory(nullptr, "Malloced operator new");
-  }
   return result;
 }
 
@@ -109,6 +106,9 @@ void* AllocWithRetry(size_t size) {
     result = malloc(size);
     if (result != nullptr) break;
     if (!OnCriticalMemoryPressure(size)) break;
+  }
+  if (result == nullptr) {
+    V8::FatalProcessOutOfMemory(nullptr, "AllocWithRetry");
   }
   return result;
 }
