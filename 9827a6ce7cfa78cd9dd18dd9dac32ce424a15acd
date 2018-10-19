@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9781bdc0_00c3ad59",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-10-19T12:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a18aa4cf_a8ec7230",
+      "range": {
+        "startLine": 822,
+        "startChar": 44,
+        "endLine": 823,
+        "endChar": 61
+      },
+      "revId": "9827a6ce7cfa78cd9dd18dd9dac32ce424a15acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61040329_9fd7d0d3",
         "filename": "src/interpreter/bytecodes.h",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5435e611_b804c694",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-10-19T12:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61040329_9fd7d0d3",
+      "range": {
+        "startLine": 824,
+        "startChar": 2,
+        "endLine": 824,
+        "endChar": 31
+      },
+      "revId": "9827a6ce7cfa78cd9dd18dd9dac32ce424a15acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00c9105c_affb2615",
         "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2018-10-02T13:50:22Z",
       "side": 1,
       "message": "This shouldn\u0027t be being added in this CL, is it a rebase issue?",
+      "range": {
+        "startLine": 693,
+        "startChar": 2,
+        "endLine": 720,
+        "endChar": 7
+      },
+      "revId": "9827a6ce7cfa78cd9dd18dd9dac32ce424a15acd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f721fc1f_a72ff4d1",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-10-19T12:33:59Z",
+      "side": 1,
+      "message": "yes, just a rebasing artifact, this is gone in the latest CL.",
+      "parentUuid": "00c9105c_affb2615",
       "range": {
         "startLine": 693,
         "startChar": 2,
