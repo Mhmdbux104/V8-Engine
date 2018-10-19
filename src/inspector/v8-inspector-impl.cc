@@ -250,7 +250,9 @@ void V8InspectorImpl::resetContextGroup(int contextGroupId) {
   forEachSession(contextGroupId,
                  [](V8InspectorSessionImpl* session) { session->reset(); });
   m_contexts.erase(contextGroupId);
-  m_debugger->wasmTranslation()->Clear();
+  forEachContext(contextGroupId, [this](InspectedContext* context) {
+    this->m_debugger->wasmTranslation()->Clear(context->contextId());
+  });
 }
 
 void V8InspectorImpl::idleStarted() { m_isolate->SetIdle(true); }
