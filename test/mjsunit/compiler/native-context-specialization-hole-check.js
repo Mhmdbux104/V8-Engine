@@ -40,5 +40,6 @@ function g() {
 g();
 g();
 %OptimizeFunctionOnNextCall(g);
+assertOptimized(g);
 g();
 assertTrue(%GetDeoptCount(g) > 0);
