@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba1f5367_689dde59",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-19T12:29:24Z",
+      "side": 1,
+      "message": "Could you add a bit more here (max one sentence) that the r-value case is necessary because some values are not copyable.",
+      "revId": "65674a497c4d0b330ec505ef121ec004811c7f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
