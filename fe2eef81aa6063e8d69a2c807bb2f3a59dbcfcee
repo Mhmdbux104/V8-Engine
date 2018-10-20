@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96470453_cb31eab5",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-20T14:09:47Z",
+      "side": 1,
+      "message": "change this comment to reflect what you added in the else block or add comments in the beginning of the else block",
+      "range": {
+        "startLine": 1496,
+        "startChar": 7,
+        "endLine": 1496,
+        "endChar": 66
+      },
+      "revId": "fe2eef81aa6063e8d69a2c807bb2f3a59dbcfcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d0f6b0a_eaf17f52",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-20T14:09:47Z",
+      "side": 1,
+      "message": "nullptr",
+      "range": {
+        "startLine": 1503,
+        "startChar": 43,
+        "endLine": 1503,
+        "endChar": 47
+      },
+      "revId": "fe2eef81aa6063e8d69a2c807bb2f3a59dbcfcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfe1861f_1147c4f9",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-20T14:09:47Z",
+      "side": 1,
+      "message": "I am confused why we have two ResolvedLocale now. Should we rename one of them to something else?",
+      "range": {
+        "startLine": 1595,
+        "startChar": 15,
+        "endLine": 1595,
+        "endChar": 29
+      },
+      "revId": "fe2eef81aa6063e8d69a2c807bb2f3a59dbcfcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
