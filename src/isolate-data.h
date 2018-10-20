@@ -28,6 +28,9 @@ class IsolateData final {
 
 // Layout description.
 #define FIELDS(V)                                                         \
+  V(kExternalMemoryOffset, kInt64Size)                                    \
+  V(kExternalMemoryLlimitOffset, kInt64Size)                              \
+  V(kExternalMemoryAtLastMarkCompactOffset, kInt64Size)                   \
   /* roots_ */                                                            \
   V(kRootsTableOffset, RootsTable::kEntriesCount* kPointerSize)           \
   V(kRootsTableEndOffset, 0)                                              \
@@ -41,6 +44,10 @@ class IsolateData final {
   V(kMagicNumberOffset, kIntptrSize)                                      \
   /* virtual_call_target_register_ */                                     \
   V(kVirtualCallTargetRegisterOffset, kPointerSize)                       \
+  /* Unaligned size. */                                                   \
+  V(kUnalignedSize, 0)                                                    \
+  V(kPaddingOffset,                                                       \
+    8 + RoundUp<8>(static_cast<int>(kUnalignedSize)) - kUnalignedSize)    \
   /* Total size. */                                                       \
   V(kSize, 0)
 
@@ -69,6 +76,15 @@ class IsolateData final {
   // TODO(v8:6666): Remove once the root register is fully supported on ia32.
   static constexpr intptr_t kRootRegisterSentinel = 0xcafeca11;
 
+  // The amount of external memory registered through the API.
+  int64_t external_memory_ = 0;
+
+  // The limit when to trigger memory pressure from the API.
+  int64_t external_memory_limit_ = kExternalAllocationSoftLimit;
+
+  // Caches the amount of external memory registered at the last MC.
+  int64_t external_memory_at_last_mark_compact_ = 0;
+
  private:
   RootsTable roots_;
 
@@ -83,6 +99,15 @@ class IsolateData final {
   // For isolate-independent calls on ia32.
   // TODO(v8:6666): Remove once pc-relative jumps are supported on ia32.
   void* virtual_call_target_register_ = nullptr;
+
+  // Ensure the size is 8-byte aligned in order to make alignment of the field
+  // following the IsolateData field predictable. This solves the issue with
+  // C++ compilers for 32-bit platforms which are not consistent at aligning
+  // int64_t fields.
+  // In order to avoid dealing with zero-size arrays the padding size is always
+  // in the range [8, 15).
+  STATIC_ASSERT(kSize - kUnalignedSize >= 8);
+  char padding_[kSize - kUnalignedSize];
 
   V8_INLINE static void AssertPredictableLayout();
 
