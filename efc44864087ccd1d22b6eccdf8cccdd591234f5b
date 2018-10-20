@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "654e570c_6659815c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-10-20T04:52:26Z",
+      "side": 1,
+      "message": "I\u0027ll go with `DCHECK_IMPLIES` here",
+      "parentUuid": "bdc73edf_a43f227c",
+      "revId": "efc44864087ccd1d22b6eccdf8cccdd591234f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ef7f6a5_33621327",
         "filename": "src/objects/literal-objects.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "32406831_2012e218",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-10-20T04:52:26Z",
+      "side": 1,
+      "message": "I\u0027ll go with `DCHECK_IMPLIES(property-\u003eis_computed_name(), !property-\u003eis_private())` here, for consistency with the DCHECK in bytecode generator.",
+      "parentUuid": "0ef7f6a5_33621327",
+      "revId": "efc44864087ccd1d22b6eccdf8cccdd591234f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2d344b7_66eaaff3",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "efc44864087ccd1d22b6eccdf8cccdd591234f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eb022c8_c7fc39d9",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-10-20T04:52:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d344b7_66eaaff3",
+      "revId": "efc44864087ccd1d22b6eccdf8cccdd591234f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

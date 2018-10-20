@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8b2debac_c098def9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-10-20T04:52:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d04405e9_3468ba22",
+      "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3635fd03_42d6245b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb71c0b_b1223224",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-10-20T04:52:26Z",
+      "side": 1,
+      "message": "Oops, didn\u0027t know that, thanks for the reminder!",
+      "parentUuid": "3635fd03_42d6245b",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -89,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "37f9473b_ea64f0c2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-10-20T04:52:26Z",
+      "side": 1,
+      "message": "I\u0027ll go with `DCHECK_IMPLIES` here, thanks!",
+      "parentUuid": "9a6ce3b1_1d768edd",
+      "range": {
+        "startLine": 1863,
+        "startChar": 0,
+        "endLine": 1865,
+        "endChar": 9
+      },
+      "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce9a4cfc_6d5b8a7a",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
@@ -106,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "bc0eb1d5_aa1bb749",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-10-20T04:52:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce9a4cfc_6d5b8a7a",
+      "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "114a3e09_e67376e0",
         "filename": "src/objects/literal-objects.cc",
         "patchSetId": 1
@@ -120,6 +204,24 @@
       "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57fc95e2_e32b7f85",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-10-20T04:52:26Z",
+      "side": 1,
+      "message": "I\u0027ll go with `DCHECK_IMPLIES(property-\u003eis_computed_name(), !property-\u003eis_private())` here, for consistency with the DCHECK in bytecode generator.",
+      "parentUuid": "114a3e09_e67376e0",
+      "revId": "593c1905ee64cd5e9ee19399b75ceb5b54f8c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
