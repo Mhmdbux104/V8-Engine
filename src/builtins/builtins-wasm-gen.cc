@@ -29,7 +29,8 @@ class WasmBuiltinsAssembler : public CodeStubAssembler {
                             kHeapObjectTag)));
     TNode<Code> target = UncheckedCast<Code>(Load(
         MachineType::TaggedPointer(), roots,
-        IntPtrConstant(IsolateData::kBuiltinsTableOffset + id * kPointerSize)));
+        IntPtrConstant(IsolateData::kBuiltinsTableOffset -
+                       IsolateData::kRootsTableOffset + id * kPointerSize)));
     return target;
   }
 

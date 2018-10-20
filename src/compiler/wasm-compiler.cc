@@ -2996,8 +2996,9 @@ Node* WasmGraphBuilder::BuildLoadBuiltinFromInstance(int builtin_index) {
   DCHECK(Builtins::IsBuiltinId(builtin_index));
   Node* roots =
       LOAD_INSTANCE_FIELD(RootsArrayAddress, MachineType::TaggedPointer());
-  return LOAD_TAGGED_POINTER(
-      roots, IsolateData::kBuiltinsTableOffset + builtin_index * kPointerSize);
+  return LOAD_TAGGED_POINTER(roots, IsolateData::kBuiltinsTableOffset -
+                                        IsolateData::kRootsTableOffset +
+                                        builtin_index * kPointerSize);
 }
 
 // Only call this function for code which is not reused across instantiations,
