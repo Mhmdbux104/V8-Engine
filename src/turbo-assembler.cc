@@ -88,8 +88,8 @@ int32_t TurboAssemblerBase::RootRegisterOffsetForRootIndex(
 // static
 int32_t TurboAssemblerBase::RootRegisterOffsetForBuiltinIndex(
     int builtin_index) {
-  return IsolateData::kBuiltinsTableOffset - kRootRegisterBias +
-         builtin_index * kPointerSize;
+  return IsolateData::kBuiltinsTableOffset - IsolateData::kRootsTableOffset -
+         kRootRegisterBias + builtin_index * kPointerSize;
 }
 
 // static
@@ -108,7 +108,8 @@ int32_t TurboAssemblerBase::RootRegisterOffsetForExternalReferenceTableEntry(
   ExternalReferenceEncoder::Value v = encoder.Encode(reference.address());
   CHECK(!v.is_from_api());
 
-  return IsolateData::kExternalReferenceTableOffset - kRootRegisterBias +
+  return IsolateData::kExternalReferenceTableOffset -
+         IsolateData::kRootsTableOffset - kRootRegisterBias +
          ExternalReferenceTable::OffsetOfEntry(v.index());
 }
 
@@ -116,7 +117,7 @@ int32_t TurboAssemblerBase::RootRegisterOffsetForExternalReferenceTableEntry(
 bool TurboAssemblerBase::IsAddressableThroughRootRegister(
     Isolate* isolate, const ExternalReference& reference) {
   Address address = reference.address();
-  return isolate->root_register_addressable_region().contains(address);
+  return isolate->predictable_layout_region().contains(address);
 }
 
 void TurboAssemblerBase::RecordCommentForOffHeapTrampoline(int builtin_index) {
