@@ -34,6 +34,12 @@ class IsolateData final {
   /* external_reference_table_ */                                         \
   V(kExternalReferenceTableOffset, ExternalReferenceTable::SizeInBytes()) \
   V(kExternalReferenceTableEndOffset, 0)                                  \
+  /* This padding aligns IsolateData size by 8 bytes. */                  \
+  V(kPaddingOffset,                                                       \
+    8 + RoundUp<8>(static_cast<int>(kPaddingOffset)) - kPaddingOffset)    \
+  V(kExternalMemoryOffset, kInt64Size)                                    \
+  V(kExternalMemoryLlimitOffset, kInt64Size)                              \
+  V(kExternalMemoryAtLastMarkCompactOffset, kInt64Size)                   \
   /* builtins_ */                                                         \
   V(kBuiltinsTableOffset, Builtins::builtin_count* kPointerSize)          \
   V(kBuiltinsTableEndOffset, 0)                                           \
@@ -74,6 +80,24 @@ class IsolateData final {
 
   ExternalReferenceTable external_reference_table_;
 
+  // Ensure the size is 8-byte aligned in order to make alignment of the field
+  // following the IsolateData field predictable. This solves the issue with
+  // C++ compilers for 32-bit platforms which are not consistent at aligning
+  // int64_t fields.
+  // In order to avoid dealing with zero-size arrays the padding size is always
+  // in the range [8, 15).
+  STATIC_ASSERT(kPaddingOffsetEnd + 1 - kPaddingOffset >= 8);
+  char padding_[kPaddingOffsetEnd + 1 - kPaddingOffset];
+
+  // The amount of external memory registered through the API.
+  int64_t external_memory_ = 0;
+
+  // The limit when to trigger memory pressure from the API.
+  int64_t external_memory_limit_ = kExternalAllocationSoftLimit;
+
+  // Caches the amount of external memory registered at the last MC.
+  int64_t external_memory_at_last_mark_compact_ = 0;
+
   Object* builtins_[Builtins::builtin_count];
 
   // For root register verification.
@@ -83,10 +107,12 @@ class IsolateData final {
   // For isolate-independent calls on ia32.
   // TODO(v8:6666): Remove once pc-relative jumps are supported on ia32.
   void* virtual_call_target_register_ = nullptr;
-
   V8_INLINE static void AssertPredictableLayout();
 
   friend class Isolate;
+  friend class Heap;
+  FRIEND_TEST(HeapTest, ExternalLimitDefault);
+  FRIEND_TEST(HeapTest, ExternalLimitStaysAboveDefaultForExplicitHandling);
 
   DISALLOW_COPY_AND_ASSIGN(IsolateData);
 };
@@ -96,12 +122,25 @@ class IsolateData final {
 // issues because of different compilers used for snapshot generator and
 // actual V8 code.
 void IsolateData::AssertPredictableLayout() {
+  STATIC_ASSERT(std::is_standard_layout<RootsTable>::value);
+  STATIC_ASSERT(std::is_standard_layout<ExternalReferenceTable>::value);
+  STATIC_ASSERT(std::is_standard_layout<IsolateData>::value);
   STATIC_ASSERT(offsetof(IsolateData, roots_) ==
                 IsolateData::kRootsTableOffset);
   STATIC_ASSERT(offsetof(IsolateData, external_reference_table_) ==
                 IsolateData::kExternalReferenceTableOffset);
   STATIC_ASSERT(offsetof(IsolateData, builtins_) ==
                 IsolateData::kBuiltinsTableOffset);
+  STATIC_ASSERT(offsetof(IsolateData, magic_number_) ==
+                IsolateData::kMagicNumberOffset);
+  STATIC_ASSERT(offsetof(IsolateData, virtual_call_target_register_) ==
+                IsolateData::kVirtualCallTargetRegisterOffset);
+  STATIC_ASSERT(offsetof(IsolateData, external_memory_) ==
+                IsolateData::kExternalMemoryOffset);
+  STATIC_ASSERT(offsetof(IsolateData, external_memory_limit_) ==
+                IsolateData::kExternalMemoryLlimitOffset);
+  STATIC_ASSERT(offsetof(IsolateData, external_memory_at_last_mark_compact_) ==
+                IsolateData::kExternalMemoryAtLastMarkCompactOffset);
   STATIC_ASSERT(sizeof(IsolateData) == IsolateData::kSize);
 }
 
