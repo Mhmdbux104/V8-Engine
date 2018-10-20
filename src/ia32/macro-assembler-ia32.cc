@@ -64,8 +64,9 @@ void TurboAssembler::VerifyRootRegister() {
 
   Assembler::AllowExplicitEbxAccessScope read_only_access(this);
   Label root_register_ok;
-  cmp(Operand(kRootRegister,
-              IsolateData::kMagicNumberOffset - kRootRegisterBias),
+  cmp(Operand(kRootRegister, IsolateData::kMagicNumberOffset -
+                                 IsolateData::kRootsTableOffset -
+                                 kRootRegisterBias),
       Immediate(IsolateData::kRootRegisterSentinel));
   j(equal, &root_register_ok);
   int3();
@@ -1898,8 +1899,9 @@ void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
       // TODO(v8:6666): Remove once pc-relative jumps are supported on ia32.
       Assembler::AllowExplicitEbxAccessScope read_only_access(this);
       Operand virtual_call_target_register(
-          kRootRegister,
-          IsolateData::kVirtualCallTargetRegisterOffset - kRootRegisterBias);
+          kRootRegister, IsolateData::kVirtualCallTargetRegisterOffset -
+                             IsolateData::kRootsTableOffset -
+                             kRootRegisterBias);
       Move(virtual_call_target_register, Immediate(code_object));
       add(virtual_call_target_register,
           Immediate(Code::kHeaderSize - kHeapObjectTag));
@@ -1933,8 +1935,9 @@ void TurboAssembler::Jump(Handle<Code> code_object, RelocInfo::Mode rmode) {
       // TODO(v8:6666): Remove once pc-relative jumps are supported on ia32.
       Assembler::AllowExplicitEbxAccessScope read_only_access(this);
       Operand virtual_call_target_register(
-          kRootRegister,
-          IsolateData::kVirtualCallTargetRegisterOffset - kRootRegisterBias);
+          kRootRegister, IsolateData::kVirtualCallTargetRegisterOffset -
+                             IsolateData::kRootsTableOffset -
+                             kRootRegisterBias);
       Move(virtual_call_target_register, Immediate(code_object));
       add(virtual_call_target_register,
           Immediate(Code::kHeaderSize - kHeapObjectTag));
