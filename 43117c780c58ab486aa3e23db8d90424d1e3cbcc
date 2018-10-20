@@ -22,6 +22,30 @@
       "revId": "43117c780c58ab486aa3e23db8d90424d1e3cbcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a99ada_f2f9b586",
+        "filename": "test/intl/segmenter/segment-line-following-modes.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-10-20T13:35:24Z",
+      "side": 1,
+      "message": "Using \u0027\u003e\u003d\u0027 is a good idea.",
+      "parentUuid": "4950b58e_dfeb6844",
+      "range": {
+        "startLine": 51,
+        "startChar": 35,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "43117c780c58ab486aa3e23db8d90424d1e3cbcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
