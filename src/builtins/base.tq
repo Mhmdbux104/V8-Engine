@@ -258,6 +258,7 @@ extern builtin HasProperty(implicit context: Context)(
 extern macro HasProperty_Inline(implicit context: Context)(
     JSReceiver, Object): Boolean;
 
+extern macro MakeRangeError(constexpr MessageTemplate, Context): Object;
 extern macro ThrowRangeError(Context, constexpr MessageTemplate): never;
 extern macro ThrowTypeError(Context, constexpr MessageTemplate): never;
 extern macro ThrowTypeError(Context, constexpr MessageTemplate, Object): never;
@@ -1168,3 +1169,4 @@ extern macro TryIntPtrAdd(intptr, intptr): intptr
     labels IfOverflow;
 
 extern builtin ObjectToString(Context, Object): Object;
+extern builtin StringRepeat(Context, String, Number): String;

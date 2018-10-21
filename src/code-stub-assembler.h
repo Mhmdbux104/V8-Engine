@@ -3058,6 +3058,15 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
                   UndefinedConstant(), SmiConstant(message), args...);
   }
 
+  template <class... TArgs>
+  Node* MakeRangeError(MessageTemplate message, Node* context, TArgs... args) {
+    STATIC_ASSERT(sizeof...(TArgs) <= 3);
+    Node* const make_range_error = LoadContextElement(
+        LoadNativeContext(context), Context::MAKE_RANGE_ERROR_INDEX);
+    return CallJS(CodeFactory::Call(isolate()), context, make_range_error,
+                  UndefinedConstant(), SmiConstant(message), args...);
+  }
+
   void Abort(AbortReason reason) {
     CallRuntime(Runtime::kAbort, NoContextConstant(), SmiConstant(reason));
     Unreachable();
