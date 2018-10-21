@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ed72caf_18efae08",
+        "filename": "test/inspector/runtime/remote-object-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-21T03:12:29Z",
+      "side": 1,
+      "message": "It would be ideal to dump before each result:\n`expression`, generatePreview: true, returnByValue: false",
+      "revId": "923c5020c2d1494f4e6546387c8cb5e2c372cd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abb0c126_11f25df6",
+        "filename": "test/inspector/runtime/remote-object-get-properties.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-21T03:12:29Z",
+      "side": 1,
+      "message": "I didn\u0027t really grok this test. Perhaps a comment would help, or a better name.",
+      "revId": "923c5020c2d1494f4e6546387c8cb5e2c372cd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
