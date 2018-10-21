@@ -29,6 +29,7 @@ static const Address kNullAddress = 0;
 const int kApiPointerSize = sizeof(void*);  // NOLINT
 const int kApiDoubleSize = sizeof(double);  // NOLINT
 const int kApiIntSize = sizeof(int);        // NOLINT
+const int kApiInt32Size = sizeof(int32_t);  // NOLINT
 const int kApiInt64Size = sizeof(int64_t);  // NOLINT
 
 // Tag information for HeapObject.
@@ -144,15 +145,83 @@ class Internals {
   static const int kExternalTwoByteRepresentationTag = 0x02;
   static const int kExternalOneByteRepresentationTag = 0x0a;
 
-  static const int kIsolateEmbedderDataOffset = 0 * kApiPointerSize;
-  static const int kExternalMemoryOffset = 4 * kApiPointerSize;
+#ifdef V8_INTL_SUPPORT
+#define V8_HAS_INTL_SUPPORT 1
+#else
+#define V8_HAS_INTL_SUPPORT 0
+#endif
+
+#ifndef V8_INTERPRETED_REGEXP
+#define V8_HAS_INTERPRETED_REGEXP 1
+#else
+#define V8_HAS_INTERPRETED_REGEXP 0
+#endif
+
+#ifdef V8_TRACE_IGNITION
+#define V8_HAS_TRACE_IGNITION 1
+#else
+#define V8_HAS_TRACE_IGNITION 0
+#endif
+
+#ifdef V8_TRACE_FEEDBACK_UPDATES
+#define V8_HAS_TRACE_FEEDBACK_UPDATES 1
+#else
+#define V8_HAS_TRACE_FEEDBACK_UPDATES 0
+#endif
+
+  // IsolateData layout calculation.
+
+  static const int kRootsCount = 519 + (V8_HAS_INTL_SUPPORT ? 66 : 0);
+  static const int kRootsTableSize = kRootsCount * kApiPointerSize;
+
+  static const int kCppBuiltinsCount = 198 + (V8_HAS_INTL_SUPPORT ? 73 : 5);
+  static const int kNonCppBuiltinsCount = 1178 + (V8_HAS_INTL_SUPPORT ? 4 : 0);
+  static const int kBuiltinsCount = kCppBuiltinsCount + kNonCppBuiltinsCount;
+  static const int kBuiltinsTableSize = kBuiltinsCount * kApiPointerSize;
+
+  static const int kExternalReferenceCount =
+      141 + (V8_HAS_INTERPRETED_REGEXP ? 0 : 8) + (V8_HAS_INTL_SUPPORT ? 2 : 0);
+  static const int kRuntimeFunctionCount =
+      446 + (V8_HAS_TRACE_IGNITION ? 2 : 0) +
+      (V8_HAS_TRACE_FEEDBACK_UPDATES ? 1 : 0) + (V8_HAS_INTL_SUPPORT ? 7 : 0);
+  static constexpr int kSpecialReferenceCount = 1;
+  static constexpr int kIsolateAddressCount = 12;
+  static constexpr int kAccessorReferenceCount = 16;
+  static constexpr int kStubCacheReferenceCount = 12;
+  static const int kExternalReferenceTableEntryCount =
+      kSpecialReferenceCount + kExternalReferenceCount + kCppBuiltinsCount +
+      kRuntimeFunctionCount + kIsolateAddressCount + kAccessorReferenceCount +
+      kStubCacheReferenceCount;
+  static const int kExternalReferenceTableSize =
+      2 * kApiInt32Size +
+      kExternalReferenceTableEntryCount * 2 * kApiPointerSize;
+
+#undef V8_HAS_TRACE_IGNITION
+#undef V8_HAS_TRACE_FEEDBACK_UPDATES
+#undef V8_HAS_INTERPRETED_REGEXP
+#undef V8_HAS_INTL_SUPPORT
+
+  static const uint32_t kNumIsolateDataSlots = 4;
+
+  static const int kIsolateEmbedderDataOffset = 0;
+
+  static const int kIsolateRootsOffset =
+      kIsolateEmbedderDataOffset + kNumIsolateDataSlots * kApiPointerSize;
+  static const int kExternalReferenceTableOffset =
+      kIsolateRootsOffset + kRootsTableSize;
+  static const int kBuiltinsTableOffset =
+      (kExternalReferenceTableOffset + kExternalReferenceTableSize + 15) & -8;
+  static const int kExternalMemoryOffset =
+      (kBuiltinsTableOffset + kBuiltinsTableSize + kApiPointerSize +
+       kApiPointerSize + 512 + 15) &
+      -8;
   static const int kExternalMemoryLimitOffset =
       kExternalMemoryOffset + kApiInt64Size;
   static const int kExternalMemoryAtLastMarkCompactOffset =
       kExternalMemoryLimitOffset + kApiInt64Size;
-  static const int kIsolateRootsOffset = kExternalMemoryLimitOffset +
-                                         kApiInt64Size + kApiInt64Size +
-                                         kApiPointerSize + kApiPointerSize;
+  static const int kIsolateDataSize =
+      kExternalMemoryAtLastMarkCompactOffset + kApiInt64Size + 1024;
+
   static const int kUndefinedValueRootIndex = 4;
   static const int kTheHoleValueRootIndex = 5;
   static const int kNullValueRootIndex = 6;
@@ -178,8 +247,6 @@ class Internals {
 
   static const int kUndefinedOddballKind = 5;
   static const int kNullOddballKind = 3;
-
-  static const uint32_t kNumIsolateDataSlots = 4;
 
   // Soft limit for AdjustAmountofExternalAllocatedMemory. Trigger an
   // incremental GC once the external memory reaches this limit.
