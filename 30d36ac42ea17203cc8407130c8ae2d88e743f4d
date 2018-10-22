@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "7547e44f_552132b5",
+        "filename": "src/contexts.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-22T15:43:06Z",
+      "side": 1,
+      "message": "+1 for storing a C++ pointer in one Smi (in the current world).\n+1 for establishing an explicit region of raw pointers in the native context because of pointer compression. But I\u0027m also fine with doing this myself later:\n  /* TODO(ishell): [ptr-compr] this field contains a pointer to a C++ object */\n\nBTW, given that the MicrotaskQueue seems to go to the embedder\u0027s side, consider using a dedicated slot in embedder_data array (EMBEDDER_DATA_INDEX) if that makes sense.",
+      "parentUuid": "21645252_b23a0b07",
+      "revId": "30d36ac42ea17203cc8407130c8ae2d88e743f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "591337d4_7a6d2888",
         "filename": "src/isolate.cc",
         "patchSetId": 11
