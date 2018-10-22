@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "beb0bc02_e3056211",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-22T12:45:13Z",
+      "side": 1,
+      "message": "nit: there\u0027s no need for an empty else -- sorry I was just providing a generic example, should\u0027ve been more clearer",
+      "range": {
+        "startLine": 1902,
+        "startChar": 1,
+        "endLine": 1905,
+        "endChar": 9
+      },
+      "revId": "ce68a387554280cdadca5f58fdf00b42d712e3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
