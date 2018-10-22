@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08ebfe8c_196a048b",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-22T01:29:07Z",
+      "side": 1,
+      "message": "After adding the label IfInvalidStringLength to macros that returned the Buffer struct, I got CSA compilation errors.  This seemed to fix it.",
+      "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
