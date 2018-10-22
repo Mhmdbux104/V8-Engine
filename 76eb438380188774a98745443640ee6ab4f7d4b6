@@ -16,6 +16,24 @@
       "revId": "76eb438380188774a98745443640ee6ab4f7d4b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b665aa8_c724bfc4",
+        "filename": "test/inspector/runtime/internal-properties-entries-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-22T14:19:26Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "72916a74_b938862a",
+      "revId": "76eb438380188774a98745443640ee6ab4f7d4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

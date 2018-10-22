@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "79e93114_d5b026f4",
+        "filename": "test/inspector/runtime/remote-object-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-22T14:19:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ed72caf_18efae08",
+      "revId": "923c5020c2d1494f4e6546387c8cb5e2c372cd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abb0c126_11f25df6",
         "filename": "test/inspector/runtime/remote-object-get-properties.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "923c5020c2d1494f4e6546387c8cb5e2c372cd9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa6ad4db_a73068d2",
+        "filename": "test/inspector/runtime/remote-object-get-properties.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-22T14:19:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb0c126_11f25df6",
+      "revId": "923c5020c2d1494f4e6546387c8cb5e2c372cd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
