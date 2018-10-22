@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eadb9a4_2435dcd4",
+        "filename": "src/libsampler/sampler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-10-22T20:14:57Z",
+      "side": 1,
+      "message": "UnregisterIfRegistered perhaps?",
+      "revId": "34f67c34eb93bffc805cc6d40b79e417296e7a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
