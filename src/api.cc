@@ -5908,11 +5908,11 @@ bool V8::TryHandleSignal(int signum, void* info, void* context) {
 
 bool TryHandleWebAssemblyTrapPosix(int sig_code, siginfo_t* info,
                                    void* context) {
-#if V8_OS_LINUX && V8_TARGET_ARCH_X64 && !V8_OS_ANDROID
+#if V8_TARGET_ARCH_X64 && (V8_OS_LINUX || V8_OS_MACOSX) && !V8_OS_ANDROID
   return i::trap_handler::TryHandleSignal(sig_code, info, context);
-#else  // V8_OS_LINUX && V8_TARGET_ARCH_X64 && !V8_OS_ANDROID
+#else   // V8_TARGET_ARCH_X64 && (V8_OS_LINUX || V8_OS_MACOSX) && !V8_OS_ANDROID
   return false;
-#endif
+#endif  // V8_TARGET_ARCH_X64 && (V8_OS_LINUX || V8_OS_MACOSX) && !V8_OS_ANDROID
 }
 #endif
 
