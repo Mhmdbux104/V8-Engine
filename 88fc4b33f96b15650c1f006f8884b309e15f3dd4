@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "2ac2cbe0_6630da75",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-22T09:36:27Z",
+      "side": 1,
+      "message": "This ends up calling ReThrow on exceptions that were never thrown before (coming from IfInvalidStringLength). But I don\u0027t know if this is an issue.",
+      "range": {
+        "startLine": 486,
+        "startChar": 6,
+        "endLine": 486,
+        "endChar": 26
+      },
+      "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08ebfe8c_196a048b",
         "filename": "src/torque/csa-generator.cc",
         "patchSetId": 9
@@ -47,6 +70,24 @@
       "writtenOn": "2018-10-22T01:29:07Z",
       "side": 1,
       "message": "After adding the label IfInvalidStringLength to macros that returned the Buffer struct, I got CSA compilation errors.  This seemed to fix it.",
+      "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "972c5bae_81ce3ad5",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-22T09:36:27Z",
+      "side": 1,
+      "message": "That\u0027s exactly the fix, thank you!",
+      "parentUuid": "08ebfe8c_196a048b",
       "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
