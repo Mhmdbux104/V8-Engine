@@ -26,14 +26,20 @@ namespace internal {
 // thus it must never be used where only a single statement
 // is correct (e.g. an if statement branch w/o braces)!
 
-#define CHECK_OK_VALUE(x) ok); \
-  if (!*ok) return x;          \
+#define CHECK_OK_VALUE(x) ok);                             \
+  if (!*ok || scanner()->has_parser_error_set()) return x; \
   ((void)0
 #define DUMMY )  // to make indentation work
 #undef DUMMY
 
 #define CHECK_OK CHECK_OK_VALUE(Expression::Default())
 #define CHECK_OK_VOID CHECK_OK_VALUE(this->Void())
+
+#define N_CHECK_OK_VALUE(x) \
+  if (scanner()->has_parser_error_set()) return x;
+
+#define N_CHECK_OK N_CHECK_OK_VALUE(Expression::Default())
+#define N_CHECK_OK_VOID N_CHECK_OK_VALUE(this->Void())
 
 namespace {
 
@@ -164,7 +170,8 @@ PreParser::PreParseResult PreParser::PreParseFunction(
             pending_error_handler()->has_error_unidentifiable_by_preparser()
                 ? kPreParseNotIdentifiableError
                 : kPreParseSuccess));
-    Expect(Token::RPAREN, CHECK_OK_VALUE(kPreParseSuccess));
+    Expect(Token::RPAREN);
+    N_CHECK_OK_VALUE(kPreParseSuccess);
     int formals_end_position = scanner()->location().end_pos;
 
     CheckArityRestrictions(
@@ -172,7 +179,8 @@ PreParser::PreParseResult PreParser::PreParseFunction(
         formals_end_position, CHECK_OK_VALUE(kPreParseSuccess));
   }
 
-  Expect(Token::LBRACE, CHECK_OK_VALUE(kPreParseSuccess));
+  Expect(Token::LBRACE);
+  N_CHECK_OK_VALUE(kPreParseSuccess);
   DeclarationScope* inner_scope = function_scope;
   LazyParsingResult result;
 
@@ -216,9 +224,9 @@ PreParser::PreParseResult PreParser::PreParseFunction(
   } else if (stack_overflow()) {
     return kPreParseStackOverflow;
   } else if (pending_error_handler()->has_error_unidentifiable_by_preparser()) {
-    DCHECK(!*ok);
+    // DCHECK(!*ok);
     return kPreParseNotIdentifiableError;
-  } else if (!*ok) {
+  } else if (!*ok || scanner()->has_parser_error_set()) {
     DCHECK(pending_error_handler()->has_pending_error());
   } else {
     DCHECK_EQ(Token::RBRACE, scanner()->peek());
@@ -311,18 +319,21 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
   ExpressionClassifier formals_classifier(this);
   int func_id = GetNextFunctionLiteralId();
 
-  Expect(Token::LPAREN, CHECK_OK);
+  Expect(Token::LPAREN);
+  N_CHECK_OK;
   int start_position = scanner()->location().beg_pos;
   function_scope->set_start_position(start_position);
   PreParserFormalParameters formals(function_scope);
   ParseFormalParameterList(&formals, CHECK_OK);
-  Expect(Token::RPAREN, CHECK_OK);
+  Expect(Token::RPAREN);
+  N_CHECK_OK;
   int formals_end_position = scanner()->location().end_pos;
 
   CheckArityRestrictions(formals.arity, kind, formals.has_rest, start_position,
                          formals_end_position, CHECK_OK);
 
-  Expect(Token::LBRACE, CHECK_OK);
+  Expect(Token::LBRACE);
+  N_CHECK_OK;
 
   // Parse function body.
   PreParserStatementList body;
@@ -443,6 +454,8 @@ void PreParser::DeclareAndInitializeVariables(
   }
 }
 
+#undef N_CHECK_OK
+#undef N_CHECK_OK_CUSTOM
 #undef CHECK_OK
 #undef CHECK_OK_CUSTOM
 

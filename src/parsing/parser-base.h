@@ -103,8 +103,9 @@ class SourceRangeScope final {
 // thus it must never be used where only a single statement
 // is correct (e.g. an if statement branch w/o braces)!
 
-#define CHECK_OK_CUSTOM(x, ...) ok);       \
-  if (!*ok) return impl()->x(__VA_ARGS__); \
+#define CHECK_OK_CUSTOM(x, ...) ok);             \
+  if (!*ok || scanner()->has_parser_error_set()) \
+    return impl()->x(__VA_ARGS__);               \
   ((void)0
 #define DUMMY )  // to make indentation work
 #undef DUMMY
@@ -112,11 +113,21 @@ class SourceRangeScope final {
 // Used in functions where the return type is ExpressionT.
 #define CHECK_OK CHECK_OK_CUSTOM(NullExpression)
 
-#define CHECK_OK_VOID ok); \
-  if (!*ok) return;        \
+#define CHECK_OK_VOID ok);                               \
+  if (!*ok || scanner()->has_parser_error_set()) return; \
   ((void)0
 #define DUMMY )  // to make indentation work
 #undef DUMMY
+
+/// NEW macros remove later
+#define N_CHECK_OK_CUSTOM(x, ...) \
+  if (scanner()->has_parser_error_set()) return impl()->x(__VA_ARGS__);
+
+// Used in functions where the return type is ExpressionT.
+#define N_CHECK_OK N_CHECK_OK_CUSTOM(NullExpression)
+
+#define N_CHECK_OK_VOID \
+  if (scanner()->has_parser_error_set()) return;
 
 // Common base class template shared between parser and pre-parser.
 // The Impl parameter is the actual class of the parser/pre-parser,
@@ -686,11 +697,10 @@ class ParserBase {
     return false;
   }
 
-  void Expect(Token::Value token, bool* ok) {
+  void Expect(Token::Value token) {
     Token::Value next = Next();
     if (next != token) {
       ReportUnexpectedToken(next);
-      *ok = false;
     }
   }
 
@@ -745,7 +755,8 @@ class ParserBase {
 
   void ExpectContextualKeyword(Token::Value token, bool* ok) {
     DCHECK(Token::IsContextualKeyword(token));
-    Expect(Token::IDENTIFIER, CHECK_OK_CUSTOM(Void));
+    Expect(Token::IDENTIFIER);
+    N_CHECK_OK_CUSTOM(Void);
     if (scanner()->current_contextual_token() != token) {
       ReportUnexpectedToken(scanner()->current_token());
       *ok = false;
@@ -894,10 +905,9 @@ class ParserBase {
     }
   }
 
-  void ValidateExpression(bool* ok) {
+  void ValidateExpression() {
     if (!classifier()->is_valid_expression()) {
       ReportClassifierError(classifier()->expression_error());
-      *ok = false;
     }
   }
 
@@ -1398,9 +1408,8 @@ class ParserBase {
         : parser_(parser), has_seen_constructor_(false) {}
 
     void CheckClassMethodName(Token::Value property, ParsePropertyKind type,
-                              ParseFunctionFlags flags, bool is_static,
-                              bool* ok);
-    void CheckClassFieldName(bool is_static, bool* ok);
+                              ParseFunctionFlags flags, bool is_static);
+    void CheckClassFieldName(bool is_static);
 
    private:
     bool IsConstructor() {
@@ -1579,7 +1588,7 @@ ParserBase<Impl>::ParseAndClassifyIdentifier(bool* ok) {
     if (impl()->IsEvalOrArguments(name)) {
       if (impl()->IsArguments(name) && scope()->ShouldBanArguments()) {
         ReportMessage(MessageTemplate::kArgumentsDisallowedInInitializer);
-        *ok = false;
+        //*ok = false;
         return impl()->NullIdentifier();
       }
 
@@ -1608,7 +1617,7 @@ ParserBase<Impl>::ParseAndClassifyIdentifier(bool* ok) {
     return impl()->GetSymbol();
   } else {
     ReportUnexpectedToken(next);
-    *ok = false;
+    *ok = false;  // TODO (sattlerf): blocked by preparser
     return impl()->NullIdentifier();
   }
 }
@@ -1824,7 +1833,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParsePrimaryExpression(
         function_state_->set_next_function_is_likely_called();
       }
       ExpressionT expr = ParseExpressionCoverGrammar(true, CHECK_OK);
-      Expect(Token::RPAREN, ok);
+      Expect(Token::RPAREN);
       return expr;
     }
 
@@ -1873,6 +1882,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParsePrimaryExpression(
   }
 
   ReportUnexpectedToken(Next());
+  // TODO (sattlerf): fix timeout
   *ok = false;
   return impl()->NullExpression();
 }
@@ -1882,7 +1892,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseExpression(
     bool* ok) {
   ExpressionClassifier classifier(this);
   ExpressionT result = ParseExpressionCoverGrammar(true, CHECK_OK);
-  ValidateExpression(ok);
+  ValidateExpression();
   return result;
 }
 
@@ -2000,7 +2010,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseArrayLiteral(
     }
     values->Add(elem, zone_);
     if (peek() != Token::RBRACK) {
-      Expect(Token::COMMA, CHECK_OK);
+      Expect(Token::COMMA);
+      N_CHECK_OK;
     }
   }
 
@@ -2124,9 +2135,11 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParsePropertyName(
       Consume(Token::LBRACK);
       ExpressionClassifier computed_name_classifier(this);
       ExpressionT expression = ParseAssignmentExpression(true, CHECK_OK);
-      ValidateExpression(CHECK_OK);
+      ValidateExpression();
+      N_CHECK_OK;
       AccumulateFormalParameterContainmentErrors();
-      Expect(Token::RBRACK, CHECK_OK);
+      Expect(Token::RBRACK);
+      N_CHECK_OK;
       if (*kind == ParsePropertyKind::kNotSet) {
         ParsePropertyKindFromToken(peek(), kind);
       }
@@ -2254,8 +2267,8 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
           return impl()->NullLiteralProperty();
         }
         if (!*is_computed_name) {
-          checker->CheckClassFieldName(*is_static,
-                                       CHECK_OK_CUSTOM(NullLiteralProperty));
+          checker->CheckClassFieldName(*is_static);
+          N_CHECK_OK_CUSTOM(NullLiteralProperty)
         }
         ExpressionT initializer =
             ParseClassFieldInitializer(class_info, property_beg_pos, *is_static,
@@ -2284,8 +2297,8 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
 
       if (!*is_computed_name) {
         checker->CheckClassMethodName(name_token, ParsePropertyKind::kMethod,
-                                      function_flags, *is_static,
-                                      CHECK_OK_CUSTOM(NullLiteralProperty));
+                                      function_flags, *is_static);
+        N_CHECK_OK_CUSTOM(NullLiteralProperty)
       }
 
       FunctionKind kind = MethodKindFor(function_flags);
@@ -2316,8 +2329,8 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
 
       if (!*is_computed_name) {
         checker->CheckClassMethodName(name_token, kind,
-                                      ParseFunctionFlag::kIsNormal, *is_static,
-                                      CHECK_OK_CUSTOM(NullLiteralProperty));
+                                      ParseFunctionFlag::kIsNormal, *is_static);
+        N_CHECK_OK_CUSTOM(NullLiteralProperty)
         // Make sure the name expression is a string since we need a Name for
         // Runtime_DefineAccessorPropertyUnchecked and since we can determine
         // this statically we can skip the extra runtime check.
@@ -2378,7 +2391,8 @@ ParserBase<Impl>::ParseClassFieldInitializer(ClassInfo* class_info, int beg_pos,
 
     initializer =
         ParseAssignmentExpression(true, CHECK_OK_CUSTOM(NullExpression));
-    ValidateExpression(CHECK_OK_CUSTOM(NullExpression));
+    ValidateExpression();
+    N_CHECK_OK_CUSTOM(NullExpression);
   } else {
     initializer = factory()->NewUndefinedLiteral(kNoSourcePosition);
   }
@@ -2487,7 +2501,8 @@ ParserBase<Impl>::ParseObjectPropertyDefinition(ObjectLiteralChecker* checker,
         ExpressionClassifier rhs_classifier(this);
         ExpressionT rhs = ParseAssignmentExpression(
             true, CHECK_OK_CUSTOM(NullLiteralProperty));
-        ValidateExpression(CHECK_OK_CUSTOM(NullLiteralProperty));
+        ValidateExpression();
+        N_CHECK_OK_CUSTOM(NullLiteralProperty);
         AccumulateFormalParameterContainmentErrors();
         value = factory()->NewAssignment(Token::ASSIGN, lhs, rhs,
                                          kNoSourcePosition);
@@ -2618,7 +2633,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseObjectLiteral(
 
     if (peek() != Token::RBRACE) {
       // Need {} because of the CHECK_OK macro.
-      Expect(Token::COMMA, CHECK_OK);
+      Expect(Token::COMMA);
+      N_CHECK_OK;
     }
 
     fni_.Infer();
@@ -2815,7 +2831,8 @@ ParserBase<Impl>::ParseAssignmentExpression(bool accept_IN, bool* ok) {
   ExpressionClassifier rhs_classifier(this);
 
   ExpressionT right = ParseAssignmentExpression(accept_IN, CHECK_OK);
-  ValidateExpression(CHECK_OK);
+  ValidateExpression();
+  N_CHECK_OK;
   AccumulateFormalParameterContainmentErrors();
 
   // We try to estimate the set of properties set by constructors. We define a
@@ -2956,7 +2973,8 @@ ParserBase<Impl>::ParseConditionalContinuation(ExpressionT expression,
   ExpressionT right;
   {
     SourceRangeScope range_scope(scanner(), &else_range);
-    Expect(Token::COLON, CHECK_OK);
+    Expect(Token::COLON);
+    N_CHECK_OK;
     right = ParseAssignmentExpression(accept_IN, CHECK_OK);
   }
   ExpressionT expr = factory()->NewConditional(expression, left, right, pos);
@@ -3199,7 +3217,8 @@ ParserBase<Impl>::ParseLeftHandSideContinuation(ExpressionT result, bool* ok) {
         int pos = position();
         ExpressionT index = ParseExpressionCoverGrammar(true, CHECK_OK);
         result = factory()->NewProperty(result, index, pos);
-        Expect(Token::RBRACK, CHECK_OK);
+        Expect(Token::RBRACK);
+        N_CHECK_OK;
         break;
       }
 
@@ -3249,7 +3268,8 @@ ParserBase<Impl>::ParseLeftHandSideContinuation(ExpressionT result, bool* ok) {
               return factory()->NewEmptyParentheses(pos);
             }
           } else {
-            ValidateExpression(CHECK_OK);
+            ValidateExpression();
+            N_CHECK_OK;
             AccumulateFormalParameterContainmentErrors();
           }
         } else {
@@ -3457,7 +3477,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseImportExpressions(
 
     return impl()->ImportMetaExpression(pos);
   }
-  Expect(Token::LPAREN, CHECK_OK);
+  Expect(Token::LPAREN);
+  N_CHECK_OK;
   if (peek() == Token::RPAREN) {
     impl()->ReportMessageAt(scanner()->location(),
                             MessageTemplate::kImportMissingSpecifier);
@@ -3465,7 +3486,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseImportExpressions(
     return impl()->NullExpression();
   }
   ExpressionT arg = ParseAssignmentExpression(true, CHECK_OK);
-  Expect(Token::RPAREN, CHECK_OK);
+  Expect(Token::RPAREN);
+  N_CHECK_OK;
   return factory()->NewImportCallExpression(arg, pos);
 }
 
@@ -3549,7 +3571,8 @@ ParserBase<Impl>::DoParseMemberExpressionContinuation(ExpressionT expression,
         ExpressionT index = ParseExpressionCoverGrammar(true, CHECK_OK);
         expression = factory()->NewProperty(expression, index, pos);
         impl()->PushPropertyName(index);
-        Expect(Token::RBRACK, CHECK_OK);
+        Expect(Token::RBRACK);
+        N_CHECK_OK;
         break;
       }
       case Token::PERIOD: {
@@ -3605,7 +3628,8 @@ void ParserBase<Impl>::ParseFormalParameter(FormalParametersT* parameters,
     {
       ExpressionClassifier init_classifier(this);
       initializer = ParseAssignmentExpression(true, CHECK_OK_CUSTOM(Void));
-      ValidateExpression(CHECK_OK_CUSTOM(Void));
+      ValidateExpression();
+      N_CHECK_OK_CUSTOM(Void);
       ValidateFormalParameterInitializer(CHECK_OK_CUSTOM(Void));
       parameters->is_simple = false;
     }
@@ -3740,7 +3764,8 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
       ExpressionClassifier classifier(this);
       value = ParseAssignmentExpression(var_context != kForStatement,
                                         CHECK_OK_CUSTOM(NullStatement));
-      ValidateExpression(CHECK_OK_CUSTOM(NullStatement));
+      ValidateExpression();
+      N_CHECK_OK_CUSTOM(NullStatement);
       variable_loc.end_pos = end_position();
 
       if (!parsing_result->first_initializer_loc.IsValid()) {
@@ -3965,15 +3990,18 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseNativeDeclaration(
   // Allow "eval" or "arguments" for backward compatibility.
   IdentifierT name = ParseIdentifier(kAllowRestrictedIdentifiers,
                                      CHECK_OK_CUSTOM(NullStatement));
-  Expect(Token::LPAREN, CHECK_OK_CUSTOM(NullStatement));
+  Expect(Token::LPAREN);
+  N_CHECK_OK_CUSTOM(NullStatement);
   if (peek() != Token::RPAREN) {
     do {
       ParseIdentifier(kAllowRestrictedIdentifiers,
                       CHECK_OK_CUSTOM(NullStatement));
     } while (Check(Token::COMMA));
   }
-  Expect(Token::RPAREN, CHECK_OK_CUSTOM(NullStatement));
-  Expect(Token::SEMICOLON, CHECK_OK_CUSTOM(NullStatement));
+  Expect(Token::RPAREN);
+  N_CHECK_OK_CUSTOM(NullStatement);
+  Expect(Token::SEMICOLON);
+  N_CHECK_OK_CUSTOM(NullStatement);
   return impl()->DeclareNative(name, pos, ok);
 }
 
@@ -4020,7 +4048,8 @@ void ParserBase<Impl>::ParseFunctionBody(
       ExpressionClassifier classifier(this);
       ExpressionT expression =
           ParseAssignmentExpression(accept_IN, CHECK_OK_VOID);
-      ValidateExpression(CHECK_OK_VOID);
+      ValidateExpression();
+      N_CHECK_OK_VOID;
 
       if (IsAsyncFunction(kind)) {
         BlockT block = factory()->NewBlock(1, true);
@@ -4056,7 +4085,8 @@ void ParserBase<Impl>::ParseFunctionBody(
                                                 kNoSourcePosition),
                   zone());
       }
-      Expect(closing_token, CHECK_OK_VOID);
+      Expect(closing_token);
+      N_CHECK_OK_VOID;
     }
   }
 
@@ -4260,7 +4290,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
                             formal_parameters, kind,
                             FunctionLiteral::kAnonymousExpression,
                             FunctionBodyType::kBlock, true, ok);
-          CHECK(!*ok);
+          CHECK(!*ok || scanner()->has_parser_error_set());
           return impl()->NullExpression();
         }
       } else {
@@ -4359,13 +4389,15 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
     FuncNameInferrerState fni_state(&fni_);
     ExpressionClassifier extends_classifier(this);
     class_info.extends = ParseLeftHandSideExpression(CHECK_OK);
-    ValidateExpression(CHECK_OK);
+    ValidateExpression();
+    N_CHECK_OK;
     AccumulateFormalParameterContainmentErrors();
   }
 
   ClassLiteralChecker checker(this);
 
-  Expect(Token::LBRACE, CHECK_OK);
+  Expect(Token::LBRACE);
+  N_CHECK_OK;
 
   const bool has_extends = !impl()->IsNull(class_info.extends);
   while (peek() != Token::RBRACE) {
@@ -4392,7 +4424,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
       class_info.computed_field_count++;
     }
     is_constructor &= class_info.has_seen_constructor;
-    ValidateExpression(CHECK_OK);
+    ValidateExpression();
+    N_CHECK_OK;
     AccumulateFormalParameterContainmentErrors();
 
     impl()->DeclareClassProperty(name, property, property_name, property_kind,
@@ -4401,7 +4434,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
     impl()->InferFunctionName();
   }
 
-  Expect(Token::RBRACE, CHECK_OK);
+  Expect(Token::RBRACE);
+  N_CHECK_OK;
   int end_pos = end_position();
   block_scope->set_end_position(end_pos);
   return impl()->RewriteClassLiteral(block_scope, name, &class_info,
@@ -4446,7 +4480,8 @@ ParserBase<Impl>::ParseAsyncFunctionLiteral(bool* ok) {
 
     // Consuming token we did not peek yet, which could lead to a ILLEGAL token
     // in the case of a stackoverflow.
-    Expect(Token::IDENTIFIER, CHECK_OK);
+    Expect(Token::IDENTIFIER);
+    N_CHECK_OK;
     DCHECK(scanner()->CurrentMatchesContextual(Token::ANONYMOUS));
   } else if (peek_any_identifier()) {
     type = FunctionLiteral::kNamedExpression;
@@ -4611,20 +4646,18 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseV8Intrinsic(
   ExpressionClassifier classifier(this);
   if (peek() != Token::LPAREN) {
     impl()->ReportUnexpectedToken(peek());
-    *ok = false;
     return impl()->NullExpression();
   }
   bool has_spread;
   ExpressionListT args = ParseArguments(&has_spread, CHECK_OK);
 
   if (has_spread) {
-    *ok = false;
     ReportMessageAt(Scanner::Location(pos, position()),
                     MessageTemplate::kIntrinsicWithSpread, kSyntaxError);
     return impl()->NullExpression();
   }
 
-  return impl()->NewV8Intrinsic(name, args, pos, ok);
+  return impl()->NewV8Intrinsic(name, args, pos);
 }
 
 template <typename Impl>
@@ -4642,6 +4675,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseDoExpression(
 // Redefinition of CHECK_OK for parsing statements.
 #undef CHECK_OK
 #define CHECK_OK CHECK_OK_CUSTOM(NullStatement)
+#undef N_CHECK_OK
+#define N_CHECK_OK N_CHECK_OK_CUSTOM(NullStatement)
 
 template <typename Impl>
 typename ParserBase<Impl>::LazyParsingResult
@@ -4893,7 +4928,8 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
   BlockT body = factory()->NewBlock(16, false, labels);
 
   // Parse the statements and collect escaping labels.
-  Expect(Token::LBRACE, CHECK_OK_CUSTOM(NullStatement));
+  Expect(Token::LBRACE);
+  N_CHECK_OK_CUSTOM(NullStatement);
 
   CheckStackOverflow();
 
@@ -4909,7 +4945,8 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
       }
     }
 
-    Expect(Token::RBRACE, CHECK_OK_CUSTOM(NullStatement));
+    Expect(Token::RBRACE);
+    N_CHECK_OK_CUSTOM(NullStatement);
     int end_pos = end_position();
     scope()->set_end_position(end_pos);
     impl()->RecordBlockSourceRange(body, end_pos);
@@ -5059,9 +5096,11 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseIfStatement(
 
   int pos = peek_position();
   Consume(Token::IF);
-  Expect(Token::LPAREN, CHECK_OK);
+  Expect(Token::LPAREN);
+  N_CHECK_OK;
   ExpressionT condition = ParseExpression(CHECK_OK);
-  Expect(Token::RPAREN, CHECK_OK);
+  Expect(Token::RPAREN);
+  N_CHECK_OK;
 
   SourceRange then_range, else_range;
   StatementT then_statement = impl()->NullStatement();
@@ -5215,9 +5254,11 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseWithStatement(
     return impl()->NullStatement();
   }
 
-  Expect(Token::LPAREN, CHECK_OK);
+  Expect(Token::LPAREN);
+  N_CHECK_OK;
   ExpressionT expr = ParseExpression(CHECK_OK);
-  Expect(Token::RPAREN, CHECK_OK);
+  Expect(Token::RPAREN);
+  N_CHECK_OK;
 
   Scope* with_scope = NewScope(WITH_SCOPE);
   StatementT body = impl()->NullStatement();
@@ -5250,11 +5291,14 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseDoWhileStatement(
     SourceRangeScope range_scope(scanner(), &body_range);
     body = ParseStatement(nullptr, nullptr, CHECK_OK);
   }
-  Expect(Token::WHILE, CHECK_OK);
-  Expect(Token::LPAREN, CHECK_OK);
+  Expect(Token::WHILE);
+  N_CHECK_OK;
+  Expect(Token::LPAREN);
+  N_CHECK_OK;
 
   ExpressionT cond = ParseExpression(CHECK_OK);
-  Expect(Token::RPAREN, CHECK_OK);
+  Expect(Token::RPAREN);
+  N_CHECK_OK;
 
   // Allow do-statements to be terminated with and without
   // semi-colons. This allows code such as 'do;while(0)return' to
@@ -5282,9 +5326,11 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseWhileStatement(
   StatementT body = impl()->NullStatement();
 
   Consume(Token::WHILE);
-  Expect(Token::LPAREN, CHECK_OK);
+  Expect(Token::LPAREN);
+  N_CHECK_OK;
   ExpressionT cond = ParseExpression(CHECK_OK);
-  Expect(Token::RPAREN, CHECK_OK);
+  Expect(Token::RPAREN);
+  N_CHECK_OK;
   {
     SourceRangeScope range_scope(scanner(), &body_range);
     body = ParseStatement(nullptr, nullptr, CHECK_OK);
@@ -5330,9 +5376,11 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
   int switch_pos = peek_position();
 
   Consume(Token::SWITCH);
-  Expect(Token::LPAREN, CHECK_OK);
+  Expect(Token::LPAREN);
+  N_CHECK_OK;
   ExpressionT tag = ParseExpression(CHECK_OK);
-  Expect(Token::RPAREN, CHECK_OK);
+  Expect(Token::RPAREN);
+  N_CHECK_OK;
 
   auto switch_statement =
       factory()->NewSwitchStatement(labels, tag, switch_pos);
@@ -5344,7 +5392,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
     typename Types::Target target(this, switch_statement);
 
     bool default_seen = false;
-    Expect(Token::LBRACE, CHECK_OK);
+    Expect(Token::LBRACE);
+    N_CHECK_OK;
     while (peek() != Token::RBRACE) {
       // An empty label indicates the default case.
       ExpressionT label = impl()->NullExpression();
@@ -5355,7 +5404,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
         if (Check(Token::CASE)) {
           label = ParseExpression(CHECK_OK);
         } else {
-          Expect(Token::DEFAULT, CHECK_OK);
+          Expect(Token::DEFAULT);
+          N_CHECK_OK;
           if (default_seen) {
             ReportMessage(MessageTemplate::kMultipleDefaultsInSwitch);
             *ok = false;
@@ -5363,7 +5413,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
           }
           default_seen = true;
         }
-        Expect(Token::COLON, CHECK_OK);
+        Expect(Token::COLON);
+        N_CHECK_OK;
         while (peek() != Token::CASE && peek() != Token::DEFAULT &&
                peek() != Token::RBRACE) {
           StatementT stat = ParseStatementListItem(CHECK_OK);
@@ -5374,7 +5425,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
       impl()->RecordCaseClauseSourceRange(clause, clause_range);
       switch_statement->cases()->Add(clause, zone());
     }
-    Expect(Token::RBRACE, CHECK_OK);
+    Expect(Token::RBRACE);
+    N_CHECK_OK;
 
     int end_pos = end_position();
     scope()->set_end_position(end_pos);
@@ -5450,7 +5502,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseTryStatement(
               catch_info.pattern = ParseBindingPattern(CHECK_OK);
             }
 
-            Expect(Token::RPAREN, CHECK_OK);
+            Expect(Token::RPAREN);
+            N_CHECK_OK;
             impl()->RewriteCatchPattern(&catch_info, CHECK_OK);
             if (!impl()->IsNull(catch_info.init_block)) {
               catch_block->statements()->Add(catch_info.init_block, zone());
@@ -5501,7 +5554,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
   ForInfo for_info(this);
 
   Consume(Token::FOR);
-  Expect(Token::LPAREN, CHECK_OK);
+  Expect(Token::LPAREN);
+  N_CHECK_OK;
 
   if (peek() == Token::CONST || (peek() == Token::LET && IsNextLetKeyword())) {
     // The initializer contains lexical declarations,
@@ -5532,7 +5586,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
           stmt_pos, &for_info, labels, own_labels, inner_block_scope, ok);
     }
 
-    Expect(Token::SEMICOLON, CHECK_OK);
+    Expect(Token::SEMICOLON);
+    N_CHECK_OK;
 
     StatementT init = impl()->BuildInitializationBlock(
         &for_info.parsing_result, &for_info.bound_names, CHECK_OK);
@@ -5573,7 +5628,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     if (is_destructuring) {
       ValidateAssignmentPattern(CHECK_OK);
     } else {
-      ValidateExpression(CHECK_OK);
+      ValidateExpression();
+      N_CHECK_OK;
     }
 
     if (is_for_each) {
@@ -5585,7 +5641,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     init = factory()->NewExpressionStatement(expression, lhs_beg_pos);
   }
 
-  Expect(Token::SEMICOLON, CHECK_OK);
+  Expect(Token::SEMICOLON);
+  N_CHECK_OK;
 
   // Standard 'for' loop, we have parsed the initializer at this point.
   ExpressionT cond = impl()->NullExpression();
@@ -5608,7 +5665,6 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
     impl()->ReportMessageAt(for_info->parsing_result.bindings_loc,
                             MessageTemplate::kForInOfLoopMultiBindings,
                             ForEachStatement::VisitModeString(for_info->mode));
-    *ok = false;
     return impl()->NullStatement();
   }
   if (for_info->parsing_result.first_initializer_loc.IsValid() &&
@@ -5620,7 +5676,6 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
     impl()->ReportMessageAt(for_info->parsing_result.first_initializer_loc,
                             MessageTemplate::kForInOfLoopInitializer,
                             ForEachStatement::VisitModeString(for_info->mode));
-    *ok = false;
     return impl()->NullStatement();
   }
 
@@ -5638,12 +5693,14 @@ ParserBase<Impl>::ParseForEachStatementWithDeclarations(
   if (for_info->mode == ForEachStatement::ITERATE) {
     ExpressionClassifier classifier(this);
     enumerable = ParseAssignmentExpression(true, CHECK_OK);
-    ValidateExpression(CHECK_OK);
+    ValidateExpression();
+    N_CHECK_OK;
   } else {
     enumerable = ParseExpression(CHECK_OK);
   }
 
-  Expect(Token::RPAREN, CHECK_OK);
+  Expect(Token::RPAREN);
+  N_CHECK_OK;
 
   Scope* for_scope = nullptr;
   if (inner_block_scope != nullptr) {
@@ -5719,12 +5776,14 @@ ParserBase<Impl>::ParseForEachStatementWithoutDeclarations(
   if (for_info->mode == ForEachStatement::ITERATE) {
     ExpressionClassifier classifier(this);
     enumerable = ParseAssignmentExpression(true, CHECK_OK);
-    ValidateExpression(CHECK_OK);
+    ValidateExpression();
+    N_CHECK_OK;
   } else {
     enumerable = ParseExpression(CHECK_OK);
   }
 
-  Expect(Token::RPAREN, CHECK_OK);
+  Expect(Token::RPAREN);
+  N_CHECK_OK;
 
   StatementT body = impl()->NullStatement();
   SourceRange body_range;
@@ -5805,13 +5864,15 @@ typename ParserBase<Impl>::ForStatementT ParserBase<Impl>::ParseStandardForLoop(
   if (peek() != Token::SEMICOLON) {
     *cond = ParseExpression(CHECK_OK);
   }
-  Expect(Token::SEMICOLON, CHECK_OK);
+  Expect(Token::SEMICOLON);
+  N_CHECK_OK;
 
   if (peek() != Token::RPAREN) {
     ExpressionT exp = ParseExpression(CHECK_OK);
     *next = factory()->NewExpressionStatement(exp, exp->position());
   }
-  Expect(Token::RPAREN, CHECK_OK);
+  Expect(Token::RPAREN);
+  N_CHECK_OK;
 
   SourceRange body_range;
   {
@@ -5848,9 +5909,12 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
 
   // Create an in-between scope for let-bound iteration variables.
   BlockState for_state(zone(), &scope_);
-  Expect(Token::FOR, CHECK_OK);
-  Expect(Token::AWAIT, CHECK_OK);
-  Expect(Token::LPAREN, CHECK_OK);
+  Expect(Token::FOR);
+  N_CHECK_OK;
+  Expect(Token::AWAIT);
+  N_CHECK_OK;
+  Expect(Token::LPAREN);
+  N_CHECK_OK;
   scope()->set_start_position(scanner()->location().beg_pos);
   scope()->set_is_hidden();
 
@@ -5883,7 +5947,6 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
       impl()->ReportMessageAt(for_info.parsing_result.bindings_loc,
                               MessageTemplate::kForInOfLoopMultiBindings,
                               "for-await-of");
-      *ok = false;
       return impl()->NullStatement();
     }
 
@@ -5892,7 +5955,6 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
       impl()->ReportMessageAt(for_info.parsing_result.first_initializer_loc,
                               MessageTemplate::kForInOfLoopInitializer,
                               "for-await-of");
-      *ok = false;
       return impl()->NullStatement();
     }
   } else {
@@ -5908,7 +5970,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
     if (lhs->IsArrayLiteral() || lhs->IsObjectLiteral()) {
       ValidateAssignmentPattern(CHECK_OK);
     } else {
-      ValidateExpression(CHECK_OK);
+      ValidateExpression();
+      N_CHECK_OK;
       each_variable = CheckAndRewriteReferenceExpression(
           lhs, lhs_beg_pos, lhs_end_pos, MessageTemplate::kInvalidLhsInFor,
           kSyntaxError, CHECK_OK);
@@ -5924,10 +5987,12 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
   {
     ExpressionClassifier classifier(this);
     iterable = ParseAssignmentExpression(kAllowIn, CHECK_OK);
-    ValidateExpression(CHECK_OK);
+    ValidateExpression();
+    N_CHECK_OK;
   }
 
-  Expect(Token::RPAREN, CHECK_OK);
+  Expect(Token::RPAREN);
+  N_CHECK_OK;
 
   StatementT body = impl()->NullStatement();
   {
@@ -6000,7 +6065,7 @@ void ParserBase<Impl>::ObjectLiteralChecker::CheckDuplicateProto(
 template <typename Impl>
 void ParserBase<Impl>::ClassLiteralChecker::CheckClassMethodName(
     Token::Value property, ParsePropertyKind type, ParseFunctionFlags flags,
-    bool is_static, bool* ok) {
+    bool is_static) {
   DCHECK(type == ParsePropertyKind::kMethod || IsAccessor(type));
 
   if (property == Token::SMI || property == Token::NUMBER) return;
@@ -6008,7 +6073,6 @@ void ParserBase<Impl>::ClassLiteralChecker::CheckClassMethodName(
   if (is_static) {
     if (IsPrototype()) {
       this->parser()->ReportMessage(MessageTemplate::kStaticPrototype);
-      *ok = false;
       return;
     }
   } else if (IsConstructor()) {
@@ -6019,12 +6083,10 @@ void ParserBase<Impl>::ClassLiteralChecker::CheckClassMethodName(
                                       ? MessageTemplate::kConstructorIsAsync
                                       : MessageTemplate::kConstructorIsAccessor;
       this->parser()->ReportMessage(msg);
-      *ok = false;
       return;
     }
     if (has_seen_constructor_) {
       this->parser()->ReportMessage(MessageTemplate::kDuplicateConstructor);
-      *ok = false;
       return;
     }
     has_seen_constructor_ = true;
@@ -6033,21 +6095,22 @@ void ParserBase<Impl>::ClassLiteralChecker::CheckClassMethodName(
 }
 
 template <typename Impl>
-void ParserBase<Impl>::ClassLiteralChecker::CheckClassFieldName(bool is_static,
-                                                                bool* ok) {
+void ParserBase<Impl>::ClassLiteralChecker::CheckClassFieldName(
+    bool is_static) {
   if (is_static && IsPrototype()) {
     this->parser()->ReportMessage(MessageTemplate::kStaticPrototype);
-    *ok = false;
     return;
   }
 
   if (IsConstructor() || IsPrivateConstructor()) {
     this->parser()->ReportMessage(MessageTemplate::kConstructorClassField);
-    *ok = false;
     return;
   }
 }
 
+#undef N_CHECK_OK
+#undef N_CHECK_OK_CUSTOM
+#undef N_CHECK_OK_VOID
 #undef CHECK_OK
 #undef CHECK_OK_CUSTOM
 #undef CHECK_OK_VOID
