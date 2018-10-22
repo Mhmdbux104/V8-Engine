@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dbcad5d_2b22d050",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4455,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-22T07:08:52Z",
+      "side": 1,
+      "message": "Hmm, this looks like a random place to have this added check... why is it needed here? Why is it not needed in other places?",
+      "range": {
+        "startLine": 4455,
+        "startChar": 50,
+        "endLine": 4455,
+        "endChar": 77
+      },
+      "revId": "24aff80a14f9fc0a0bda80b99ff007bb26dda15f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

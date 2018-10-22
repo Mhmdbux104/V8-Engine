@@ -51,6 +51,24 @@
       "revId": "19b1b5802a2b690cd4273a1fd90b2889fc85e4f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e252fb8_73375209",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-22T07:08:52Z",
+      "side": 1,
+      "message": "Stack overflow is not a syntax error though... but yeah it should prob be something more descriptive than just \"error\". Also pls add a comment.",
+      "parentUuid": "ab7f282f_e4432b3d",
+      "revId": "19b1b5802a2b690cd4273a1fd90b2889fc85e4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
