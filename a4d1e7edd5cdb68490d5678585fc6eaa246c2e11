@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb8c53fb_b61eea97",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-22T16:36:05Z",
+      "side": 1,
+      "message": "kKindAnd...",
+      "range": {
+        "startLine": 1002,
+        "startChar": 14,
+        "endLine": 1002,
+        "endChar": 51
+      },
+      "revId": "a4d1e7edd5cdb68490d5678585fc6eaa246c2e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8347ea7_6b72a9e5",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-22T16:36:05Z",
+      "side": 1,
+      "message": "a kData property.",
+      "range": {
+        "startLine": 1008,
+        "startChar": 9,
+        "endLine": 1008,
+        "endChar": 15
+      },
+      "revId": "a4d1e7edd5cdb68490d5678585fc6eaa246c2e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
