@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7fead2e_13eb88e0",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-22T21:13:46Z",
+      "side": 1,
+      "message": "In previous line we cleanup all contexts for given contextGroupId, so this lambda function will never be called.\nYou can swap these lines.\n\nPlease add a test as well. You can take a look on the following tests to check how you can create a context group: [1].\n\n[1] https://cs.chromium.org/search/?q\u003d%22new+InspectorTest.ContextGroup%22\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "revId": "646ee7020544c69d45a193ee8cd0f2b5f89aa228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bec8f27_0c9f7bf1",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-22T21:13:46Z",
+      "side": 1,
+      "message": "It would be nice to store scriptId as string. If one day in the future we decide to encode something else to scriptId, we will need to migrate every place with scriptId as int to string.\n\ncontext_id_to_script_ids_[contextId].emplace_back(script-\u003eId());",
+      "revId": "646ee7020544c69d45a193ee8cd0f2b5f89aa228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58d8aafa_2a495584",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-22T21:13:46Z",
+      "side": 1,
+      "message": "I believe that context_id_to_fake_script_ids_[contextId].emplace_back(scriptId); should work.",
+      "revId": "646ee7020544c69d45a193ee8cd0f2b5f89aa228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14f223fe_c7c221a2",
+        "filename": "src/inspector/wasm-translation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-22T21:13:46Z",
+      "side": 1,
+      "message": "We can guarantee that script id is unique inside isolate, can we have script_id -\u003e context_group_id map instead and then pass context_group_id to clear?",
+      "revId": "646ee7020544c69d45a193ee8cd0f2b5f89aa228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
