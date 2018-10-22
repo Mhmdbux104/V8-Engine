@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bc0d6a69_ad80c5af",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-22T11:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9bd1bb2_32cfddbe",
+      "revId": "1c83aafe9bfc113f99d64c582d4534c093e0ecf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f6bc173_70029bd8",
         "filename": "src/objects/js-weak-refs-inl.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "1c83aafe9bfc113f99d64c582d4534c093e0ecf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c546ab6a_2f608d52",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-22T11:07:58Z",
+      "side": 1,
+      "message": "Oops, holdings should be cleared too (the spec says so). Added a test for it too.\n\nAlso, the spec says factory should be cleared, so, adding a test for that too..",
+      "parentUuid": "4f6bc173_70029bd8",
+      "revId": "1c83aafe9bfc113f99d64c582d4534c093e0ecf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d859b252_240ad947",
+        "filename": "test/mjsunit/harmony/weakrefs/clear-after-cleanup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-22T11:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1db7ac74_383c5507",
+      "revId": "1c83aafe9bfc113f99d64c582d4534c093e0ecf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8e92ba6_f9f0d829",
         "filename": "test/mjsunit/harmony/weakrefs/clear-inside-cleanup1.js",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "1c83aafe9bfc113f99d64c582d4534c093e0ecf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5703dce1_b4019729",
+        "filename": "test/mjsunit/harmony/weakrefs/clear-inside-cleanup1.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-10-22T11:07:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f8e92ba6_f9f0d829",
+      "revId": "1c83aafe9bfc113f99d64c582d4534c093e0ecf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
