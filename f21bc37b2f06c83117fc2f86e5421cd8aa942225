@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "6ec2a3a8_09f11bcf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2018-10-22T18:55:16Z",
+      "side": 1,
+      "message": "Could you add a more specific summary like this:\n\n* Move the external API from v8.h to a platform-specific header, v8-wasm-trap-handler-posix.h.\n\n* Move some POSIX-specific code (specifically RestoreOriginalHandler()) out of handler-shared.cc and into handler-outside-posix.cc.",
+      "revId": "f21bc37b2f06c83117fc2f86e5421cd8aa942225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "335648fe_d0e20414",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2018-10-22T18:55:16Z",
+      "side": 1,
+      "message": "Can you use a URL that will work for external people too, please?",
+      "revId": "f21bc37b2f06c83117fc2f86e5421cd8aa942225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e97be1_95ab93e8",
+        "filename": "include/v8-wasm-trap-handler-posix.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2018-10-22T18:55:16Z",
+      "side": 1,
+      "message": "Presumably this supersedes TryHandleSignal() in v8.h?  If so, can you add a TODO comment to that for removing it after Chromium is switched to using the new API?",
+      "revId": "f21bc37b2f06c83117fc2f86e5421cd8aa942225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89b89125_dc37445c",
+        "filename": "src/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5895,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2018-10-22T18:55:16Z",
+      "side": 1,
+      "message": "Since this is superseded entry point, can you make that clear by having it call TryHandleWebAssemblyTrapPosix(), and maybe add a TODO to remove it?  That will at least avoid duplicating the #ifs.",
+      "revId": "f21bc37b2f06c83117fc2f86e5421cd8aa942225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4dab5e7_50e246ad",
         "filename": "src/trap-handler/handler-outside-posix.cc",
         "patchSetId": 11
