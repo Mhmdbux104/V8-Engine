@@ -22,6 +22,30 @@
       "revId": "12e0d1f2f9c49c19ed5f899c603181677be4ad5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94af2f7f_e6d9b57b",
+        "filename": "src/ia32/macro-assembler-ia32.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-22T16:06:43Z",
+      "side": 0,
+      "message": "Possible thanks to you :)",
+      "parentUuid": "30adffe8_e438d590",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 55
+      },
+      "revId": "12e0d1f2f9c49c19ed5f899c603181677be4ad5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
