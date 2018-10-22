@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58057c06_aa1425b6",
+        "filename": "src/handles.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-22T22:50:48Z",
+      "side": 1,
+      "message": "Needed for ContextFromNeverReadOnlySpaceObject in api.cc. Comment added.",
+      "parentUuid": "b8b70580_f981d189",
+      "range": {
+        "startLine": 142,
+        "startChar": 16,
+        "endLine": 142,
+        "endChar": 60
+      },
+      "revId": "e3cf97e658da80f62ab65d369bdf14917ae86aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73ba6c3b_f3a887a9",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "e3cf97e658da80f62ab65d369bdf14917ae86aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4497fc6b_33dc1c64",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-22T22:50:48Z",
+      "side": 1,
+      "message": "No error -- this works thanks to HeapObjectPtr::operator HeapObject*, designed for a smooth incremental transition :-)\n\nBut it\u0027s a good point, this should be made consistent. Done.",
+      "parentUuid": "73ba6c3b_f3a887a9",
+      "range": {
+        "startLine": 384,
+        "startChar": 17,
+        "endLine": 384,
+        "endChar": 58
+      },
+      "revId": "e3cf97e658da80f62ab65d369bdf14917ae86aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "862fe622_a511119d",
+        "filename": "src/heap/heap-write-barrier.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-22T22:50:48Z",
+      "side": 1,
+      "message": "Same as above. Comment/TODO added.",
+      "parentUuid": "388091ea_c857adea",
+      "range": {
+        "startLine": 42,
+        "startChar": 25,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "e3cf97e658da80f62ab65d369bdf14917ae86aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e164aa0_128d924c",
         "filename": "src/heap/heap-write-barrier.h",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a93f2df7_bde9ee77",
+        "filename": "src/heap/heap-write-barrier.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-22T22:50:48Z",
+      "side": 1,
+      "message": "Same as above. Comment/TODO added.",
+      "parentUuid": "0e164aa0_128d924c",
+      "range": {
+        "startLine": 52,
+        "startChar": 20,
+        "endLine": 52,
+        "endChar": 34
+      },
+      "revId": "e3cf97e658da80f62ab65d369bdf14917ae86aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54f9477a_78740d5c",
         "filename": "src/heap/heap.h",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "e3cf97e658da80f62ab65d369bdf14917ae86aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19dccdfb_61217b0b",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-22T22:50:48Z",
+      "side": 1,
+      "message": "To keep the WRITE_BARRIER family of macros syntax-compatible with the old world, at least for now. Comment and TODO added.",
+      "parentUuid": "54f9477a_78740d5c",
+      "range": {
+        "startLine": 941,
+        "startChar": 51,
+        "endLine": 941,
+        "endChar": 65
+      },
+      "revId": "e3cf97e658da80f62ab65d369bdf14917ae86aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
