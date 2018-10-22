@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3078bd0_448203a8",
+        "filename": "src/debug/debug-scope-iterator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-22T08:43:20Z",
+      "side": 1,
+      "message": "q: Why is this change needed, shouldn\u0027t callers handle empty iterators properly? And should we do the same in CreateForGeneratorObject below?",
+      "revId": "bf6d45ed66f0013eb4747c18eda8ba7472bc7b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
