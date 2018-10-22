@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8b70580_f981d189",
+        "filename": "src/handles.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-22T09:34:35Z",
+      "side": 1,
+      "message": "I don\u0027t see why this is needed. Is this due to multiple inheritance?\nPlease add a comment.",
+      "range": {
+        "startLine": 142,
+        "startChar": 16,
+        "endLine": 142,
+        "endChar": 60
+      },
+      "revId": "e3cf97e658da80f62ab65d369bdf14917ae86aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73ba6c3b_f3a887a9",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-22T09:34:35Z",
+      "side": 1,
+      "message": "I am confused here. The heap_object is HeapObjectPtr.\nHeap::FromWritableHeapObject takes HeapObjectPtr*. Is there compile error?",
+      "range": {
+        "startLine": 384,
+        "startChar": 17,
+        "endLine": 384,
+        "endChar": 58
+      },
+      "revId": "e3cf97e658da80f62ab65d369bdf14917ae86aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "388091ea_c857adea",
+        "filename": "src/heap/heap-write-barrier.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-22T09:34:35Z",
+      "side": 1,
+      "message": "Why is this not HeapObjectPtr?",
+      "range": {
+        "startLine": 42,
+        "startChar": 25,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "e3cf97e658da80f62ab65d369bdf14917ae86aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e164aa0_128d924c",
+        "filename": "src/heap/heap-write-barrier.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-22T09:34:35Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 52,
+        "startChar": 20,
+        "endLine": 52,
+        "endChar": 34
+      },
+      "revId": "e3cf97e658da80f62ab65d369bdf14917ae86aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f9477a_78740d5c",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-22T09:34:35Z",
+      "side": 1,
+      "message": "Why is this not just HeapObjectPtr (without *)?",
+      "range": {
+        "startLine": 941,
+        "startChar": 51,
+        "endLine": 941,
+        "endChar": 65
+      },
+      "revId": "e3cf97e658da80f62ab65d369bdf14917ae86aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
