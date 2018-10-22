@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0da6777c_4f45db7d",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-22T12:18:18Z",
+      "side": 1,
+      "message": "nit: merge in one line?",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 873,
+        "endChar": 17
+      },
+      "revId": "3356f113edf6bf018c23f0a17b0e4df5e2c9c4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cadf1b4a_7a9eef43",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-22T12:18:18Z",
+      "side": 1,
+      "message": "Can\u0027t this be a CHECK instead?",
+      "revId": "3356f113edf6bf018c23f0a17b0e4df5e2c9c4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdbc197f_40f858a6",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-22T12:18:18Z",
+      "side": 1,
+      "message": "I propose to move this up after CONVERT_ARG_CHECKED, so that you can see all arguments at the top of this method.",
+      "revId": "3356f113edf6bf018c23f0a17b0e4df5e2c9c4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1e8ca81_550bce12",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-22T12:18:18Z",
+      "side": 1,
+      "message": "same here: CHECK?",
+      "revId": "3356f113edf6bf018c23f0a17b0e4df5e2c9c4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd0cba88_db04d59c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-22T12:18:18Z",
+      "side": 1,
+      "message": "same here: move up?",
+      "revId": "3356f113edf6bf018c23f0a17b0e4df5e2c9c4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9cb9ad_c8c7420f",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-22T12:18:18Z",
+      "side": 1,
+      "message": "same here: move up?",
+      "revId": "3356f113edf6bf018c23f0a17b0e4df5e2c9c4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
