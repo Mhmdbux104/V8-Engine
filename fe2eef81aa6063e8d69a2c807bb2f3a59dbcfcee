@@ -68,6 +68,30 @@
       "revId": "fe2eef81aa6063e8d69a2c807bb2f3a59dbcfcee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d39187d_1d76d77d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-22T01:29:55Z",
+      "side": 1,
+      "message": "ah... this is a struct to record the result of the ResolvedLocale :( hum... I hate the fact the return type name the same as the function. Could we rename it to ResolvedLocaleResult or something else that is different from the ResolvedLocale?",
+      "parentUuid": "bfe1861f_1147c4f9",
+      "range": {
+        "startLine": 1595,
+        "startChar": 15,
+        "endLine": 1595,
+        "endChar": 29
+      },
+      "revId": "fe2eef81aa6063e8d69a2c807bb2f3a59dbcfcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
