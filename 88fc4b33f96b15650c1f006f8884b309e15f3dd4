@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "94dbe0ff_d8675c67",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-22T07:27:08Z",
+      "side": 1,
+      "message": "Is this advance check just an early performance bailout for common cases? I ask because the precise condition should really be \u0027(lenNumber - 1) * sep.length \u003e kStringMaxLength\u0027, no? If so I think it\u0027s worth a comment, otherwise we can remove it.\n\nAre exceptions thrown by StringRepeat propagated properly through GotoIfException?",
+      "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5941b5a_336ebaca",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-22T07:27:08Z",
+      "side": 1,
+      "message": "Could you explain why it\u0027s necessary to manually thread through the exception case? Why not just throw the exception and use GotoIfException, does that not work correctly for some reason? If so, what about other possibly thrown exceptions, e.g. in StringRepeat?",
+      "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08ebfe8c_196a048b",
         "filename": "src/torque/csa-generator.cc",
         "patchSetId": 9
@@ -16,6 +50,23 @@
       "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb825926_aebed0c7",
+        "filename": "test/mjsunit/array-join-invalid-string-length.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-22T07:27:08Z",
+      "side": 1,
+      "message": "Wdyt about exposing this through a runtime function? Otherwise this seems bound to be outdated soon.",
+      "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
