@@ -2506,6 +2506,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // etc. We should probably come up with a more principled approach once
     // the JavaScript builtins are gone.
     JSObject::MigrateSlowToFast(promise_fun, 0, "Bootstrapping");
+
+#if V8_TARGET_ARCH_32_BIT
+    native_context()->set_microtask_queue_pointer(0);
+#elif V8_TARGET_ARCH_64_BIT
+    native_context()->set_microtask_queue_pointer_low(0);
+    native_context()->set_microtask_queue_pointer_high(0);
+#endif
   }
 
   {  // -- R e g E x p
@@ -5859,6 +5866,8 @@ Genesis::Genesis(
       i::PrintF("[Initializing context from scratch took %0.3f ms]\n", ms);
     }
   }
+
+  native_context()->set_microtask_queue(isolate->default_microtask_queue());
 
   // Install experimental natives. Do not include them into the
   // snapshot as we should be able to turn them off at runtime. Re-installing
