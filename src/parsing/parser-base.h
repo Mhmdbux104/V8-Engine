@@ -941,10 +941,6 @@ class ParserBase {
     }
   }
 
-  bool IsValidArrowFormalParametersStart(Token::Value token) {
-    return Token::IsAnyIdentifier(token) || token == Token::LPAREN;
-  }
-
   void ValidateArrowFormalParameters(ExpressionT expr,
                                      bool parenthesized_formals, bool is_async,
                                      bool* ok) {
@@ -2728,11 +2724,7 @@ ParserBase<Impl>::ParseAssignmentExpression(bool accept_IN, bool* ok) {
   Scope::Snapshot scope_snapshot(scope());
   int rewritable_length = static_cast<int>(
       function_state_->destructuring_assignments_to_rewrite().size());
-
-  bool is_async = peek() == Token::ASYNC &&
-                  !scanner()->HasLineTerminatorAfterNext() &&
-                  IsValidArrowFormalParametersStart(PeekAhead());
-
+  bool is_async = peek() == Token::ASYNC && PeekAhead() != Token::ARROW;
   bool parenthesized_formals = peek() == Token::LPAREN;
 
   // Parse a simple, faster sub-grammar (primary expression) if it's evident
