@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4dab5e7_50e246ad",
+        "filename": "src/trap-handler/handler-outside-posix.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-10-22T16:00:32Z",
+      "side": 1,
+      "message": "Is this supposed to be called only when g_is_default_signal_handler_registered \u003d\u003d true? Worth a CHECK?",
+      "revId": "f21bc37b2f06c83117fc2f86e5421cd8aa942225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
