@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30adffe8_e438d590",
+        "filename": "src/ia32/macro-assembler-ia32.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-22T16:04:41Z",
+      "side": 0,
+      "message": "Nice!",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 55
+      },
+      "revId": "12e0d1f2f9c49c19ed5f899c603181677be4ad5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
