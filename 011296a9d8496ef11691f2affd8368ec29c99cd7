@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "362e66f6_35d5858f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-22T08:40:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46df9916_7c852709",
+      "range": {
+        "startLine": 1459,
+        "startChar": 39,
+        "endLine": 1459,
+        "endChar": 47
+      },
+      "revId": "011296a9d8496ef11691f2affd8368ec29c99cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c155f8db_b2929c42",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "011296a9d8496ef11691f2affd8368ec29c99cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caba5ce9_1f7a7ad2",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-22T08:40:57Z",
+      "side": 1,
+      "message": "Done. As discussed offline, for me this doesn\u0027t improve readability significantly, but it also doesn\u0027t make it worse, so no strong opinion from my side.",
+      "parentUuid": "c155f8db_b2929c42",
+      "revId": "011296a9d8496ef11691f2affd8368ec29c99cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
