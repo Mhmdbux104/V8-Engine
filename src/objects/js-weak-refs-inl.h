@@ -75,7 +75,7 @@ void JSWeakCell::Nullify(
     std::function<void(HeapObject* object, Object** slot, Object* target)>
         gc_notify_updated_slot) {
   DCHECK(target()->IsJSReceiver());
-  set_target(Smi::kZero);
+  set_target(ReadOnlyRoots(isolate).undefined_value());
 
   JSWeakFactory* weak_factory = factory();
   // Remove from the JSWeakCell from the "active_cells" list of its
@@ -120,6 +120,33 @@ void JSWeakCell::Nullify(
       weak_factory,
       HeapObject::RawField(weak_factory, JSWeakFactory::kClearedCellsOffset),
       this);
+}
+
+void JSWeakCell::Clear(Isolate* isolate) {
+  // Unlink the JSWeakCell from the list it's in (if any). The JSWeakCell can be
+  // in its JSWeakFactory's active_cells list, cleared_cells list or neither (if
+  // it has been already taken out).
+
+  set_target(ReadOnlyRoots(isolate).undefined_value());
+
+  if (factory()->active_cells() == this) {
+    DCHECK(!prev()->IsJSWeakCell());
+    factory()->set_active_cells(next());
+  } else if (factory()->cleared_cells() == this) {
+    DCHECK(!prev()->IsJSWeakCell());
+    factory()->set_cleared_cells(next());
+  } else if (prev()->IsJSWeakCell()) {
+    JSWeakCell* prev_cell = JSWeakCell::cast(prev());
+    prev_cell->set_next(next());
+  }
+
+  if (next()->IsJSWeakCell()) {
+    JSWeakCell* next_cell = JSWeakCell::cast(next());
+    next_cell->set_prev(prev());
+  }
+
+  set_prev(ReadOnlyRoots(isolate).undefined_value());
+  set_next(ReadOnlyRoots(isolate).undefined_value());
 }
 
 }  // namespace internal

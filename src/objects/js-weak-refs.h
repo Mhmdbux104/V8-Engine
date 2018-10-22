@@ -94,6 +94,8 @@ class JSWeakCell : public JSObject {
       std::function<void(HeapObject* object, Object** slot, Object* target)>
           gc_notify_updated_slot);
 
+  inline void Clear(Isolate* isolate);
+
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSWeakCell);
 };
