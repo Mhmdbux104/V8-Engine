@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f8128f1f_6a5bcb46",
+        "filename": "src/contexts.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-22T15:02:53Z",
+      "side": 1,
+      "message": "These functions should use PlatformSmiTagging instead of hard coding the constants.\n\n(IMO A better solution would be to use a raw pointer in native context. See comment above).",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "30d36ac42ea17203cc8407130c8ae2d88e743f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0079ef4f_365267ee",
         "filename": "src/contexts.h",
         "patchSetId": 11
@@ -13,6 +36,47 @@
       "writtenOn": "2018-10-22T13:51:11Z",
       "side": 1,
       "message": "On 64-bit you can have arbitrary C++ pointers as Smis, as long as the least significant bit is 0, which is always the case due to C++ alignment. So you don\u0027t need to split the pointer.",
+      "revId": "30d36ac42ea17203cc8407130c8ae2d88e743f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21645252_b23a0b07",
+        "filename": "src/contexts.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-22T15:02:53Z",
+      "side": 1,
+      "message": "Encoding pointers in Smi doesn\u0027t look nice in practice.\n\nWith pointer compression Smis are going to be 31-bit on 64-bit arch.\nMaybe we should introduce a regions in NativeContext that holds embedder pointers?\nThat would require a new VisitorId for native contexts and a new body descriptor so that GC skips the region.\n\nAlso, how is this field serialized/deserialized?",
+      "parentUuid": "0079ef4f_365267ee",
+      "revId": "30d36ac42ea17203cc8407130c8ae2d88e743f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "591337d4_7a6d2888",
+        "filename": "src/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4486,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-22T15:02:53Z",
+      "side": 1,
+      "message": "Do you plan to compact the buffer in future?",
+      "range": {
+        "startLine": 4486,
+        "startChar": 21,
+        "endLine": 4486,
+        "endChar": 38
+      },
       "revId": "30d36ac42ea17203cc8407130c8ae2d88e743f4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
