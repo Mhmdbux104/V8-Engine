@@ -11,17 +11,18 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-struct WasmFeatures;
 class ErrorThrower;
+struct ModuleEnv;
 class WasmCode;
 class WasmCompilationUnit;
+struct WasmFeatures;
 
 class LiftoffCompilationUnit final {
  public:
   explicit LiftoffCompilationUnit(WasmCompilationUnit* wasm_unit)
       : wasm_unit_(wasm_unit) {}
 
-  bool ExecuteCompilation(WasmFeatures* detected);
+  bool ExecuteCompilation(ModuleEnv*, WasmFeatures* detected);
 
  private:
   WasmCompilationUnit* const wasm_unit_;
