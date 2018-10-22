@@ -83,9 +83,6 @@ module array {
     const count: Smi = Cast<Smi>(countNumber) otherwise Bailout;
     assert(start >= 0);
 
-    // If the resulting array doesn't fit in new space, use the slow path.
-    if (count >= kMaxNewSpaceFixedArrayElements) goto Bailout;
-
     typeswitch (o) {
       case (a: FastJSArrayForCopy): {
         // It's possible to modify the array length from a valueOf
@@ -98,6 +95,9 @@ module array {
         return ExtractFastJSArray(context, a, start, count);
       }
       case (a: JSArgumentsObjectWithLength): {
+        // If the resulting array doesn't fit in new space, use the slow path.
+        if (count >= kMaxNewSpaceFixedArrayElements) goto Bailout;
+
         const nativeContext: NativeContext = LoadNativeContext(context);
         const map: Map = a.map;
         if (IsFastAliasedArgumentsMap(map)) {
