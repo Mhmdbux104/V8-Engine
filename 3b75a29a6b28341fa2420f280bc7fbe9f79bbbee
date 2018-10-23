@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05fd262d_5c0dd631",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-23T11:12:17Z",
+      "side": 1,
+      "message": "nit: Seems to be a dead forward declaration.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "3b75a29a6b28341fa2420f280bc7fbe9f79bbbee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77dbcda2_ea053145",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-23T11:12:17Z",
+      "side": 1,
+      "message": "nit: Seems to be a dead forward declaration.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "3b75a29a6b28341fa2420f280bc7fbe9f79bbbee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f4a6a57_85e608a7",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-23T11:12:17Z",
+      "side": 1,
+      "message": "nit: Comment no longer applies here. Lets either drop it or move it to a more appropriate place.",
+      "range": {
+        "startLine": 558,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 46
+      },
+      "revId": "3b75a29a6b28341fa2420f280bc7fbe9f79bbbee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
