@@ -16,6 +16,7 @@
 #include "src/heap/mark-compact.h"
 #include "src/isolate.h"
 #include "src/objects/compilation-cache-inl.h"
+#include "src/objects/hash-table-inl.h"
 #include "src/objects/js-collection-inl.h"
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/templates.h"
@@ -474,10 +475,25 @@ void ObjectStatsCollectorImpl::RecordVirtualAllocationSiteDetails(
       PropertyArray* properties = boilerplate->property_array();
       RecordSimpleVirtualObjectStats(
           site, properties, ObjectStats::BOILERPLATE_PROPERTY_ARRAY_TYPE);
+
+      // These are prototypes that are in "fast mode" having property
+      // arrays but will switch over to the new small dictionary, so
+      // let's count them.
+      if (boilerplate->map()->is_prototype_map() &&
+          (properties->length() <= 256)) {
+        RecordSimpleVirtualObjectStats(
+            site, properties, ObjectStats::FUTURE_SMALL_NAME_DICTIONARY_TYPE);
+      }
     } else {
       NameDictionary* properties = boilerplate->property_dictionary();
-      RecordSimpleVirtualObjectStats(
-          site, properties, ObjectStats::BOILERPLATE_PROPERTY_DICTIONARY_TYPE);
+      if (properties->Capacity() > 256) {
+        RecordSimpleVirtualObjectStats(
+            site, properties,
+            ObjectStats::BOILERPLATE_PROPERTY_DICTIONARY_TYPE);
+      } else {
+        RecordSimpleVirtualObjectStats(
+            site, properties, ObjectStats::VIRTUAL_SMALL_NAME_DICTIONARY_TYPE);
+      }
     }
   }
   FixedArrayBase* elements = boilerplate->elements();
