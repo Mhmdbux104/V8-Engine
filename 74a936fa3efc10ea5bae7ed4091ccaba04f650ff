@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4205afc_58947b24",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-23T09:35:18Z",
+      "side": 1,
+      "message": "nit: I assume this is temporary until HeapObjectPtr fully replaces HeapObject, correct? Can we leave a TODO in that regard?",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 71
+      },
+      "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7916011_680edc5f",
+        "filename": "src/handles.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-23T09:35:18Z",
+      "side": 1,
+      "message": "question: What specifically forces this include now? Would it be possible to avoid this without too much hassle?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7518f9c4_ecb49cb0",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-23T09:35:18Z",
+      "side": 1,
+      "message": "nit: Lets also duplicate this comment.",
+      "range": {
+        "startLine": 405,
+        "startChar": 2,
+        "endLine": 405,
+        "endChar": 75
+      },
+      "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed9cbce4_df31aeaf",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-23T09:35:18Z",
+      "side": 1,
+      "message": "question (non-actionable): I guess at some point this will be changed to return an {ObjectPtr} instead, correct? Or to be more specific I assume it will be {MapPtr}/{Map} in the end that inherits from {HeapObjectPtr} similarly to what is being done to {PropertyArray} in this CL. Correct? Just wanted to confirm my own understanding of the path forward with this question.",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eb4087d_a7ef2898",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-23T09:35:18Z",
+      "side": 1,
+      "message": "nit: Not a huge fan of macros changing accessibility, we had that in \"wasm-objects.h\" for a while and it was a major annoyance. Could we at least add a comment in front of the macro recommending that this should go last in a class declaration?",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11454b07_aef06af5",
+        "filename": "src/objects/property-array.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-23T09:35:18Z",
+      "side": 1,
+      "message": "I like this. Specifically the fact that it allows us to switch one (or some) class(es) at a time and doesn\u0027t introduce a temporary state where we have {PropertyArray} and {PropertyArrayPtr} at the same time. Nice!",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
