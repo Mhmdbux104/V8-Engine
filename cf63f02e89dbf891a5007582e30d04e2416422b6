@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "740c148a_9ef6b992",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3848,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-23T15:52:54Z",
+      "side": 1,
+      "message": "The serializer will also visit this.\nIs it ok?",
+      "range": {
+        "startLine": 3843,
+        "startChar": 2,
+        "endLine": 3848,
+        "endChar": 55
+      },
+      "revId": "cf63f02e89dbf891a5007582e30d04e2416422b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d64e925_a0ab12cc",
+        "filename": "src/isolate.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2962,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-23T15:52:54Z",
+      "side": 1,
+      "message": "Please assert that there is only one element in the list.",
+      "range": {
+        "startLine": 2962,
+        "startChar": 9,
+        "endLine": 2962,
+        "endChar": 33
+      },
+      "revId": "cf63f02e89dbf891a5007582e30d04e2416422b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850f8e1b_1df9a7e9",
+        "filename": "src/microtask-queue.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-23T15:52:54Z",
+      "side": 1,
+      "message": "Nit:  DCHECK_NULL",
+      "revId": "cf63f02e89dbf891a5007582e30d04e2416422b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a971873_10900d91",
+        "filename": "src/microtask-queue.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-23T15:52:54Z",
+      "side": 1,
+      "message": "Nit: DCHECK_NOT_NULL",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 8
+      },
+      "revId": "cf63f02e89dbf891a5007582e30d04e2416422b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe39e0b_ad16ac1f",
+        "filename": "src/microtask-queue.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-23T15:52:54Z",
+      "side": 1,
+      "message": "You can make this stronger by checking the size_",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "cf63f02e89dbf891a5007582e30d04e2416422b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
