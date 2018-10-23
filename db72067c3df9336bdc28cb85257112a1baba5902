@@ -22,6 +22,30 @@
       "revId": "db72067c3df9336bdc28cb85257112a1baba5902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3f0acf_9b937320",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2659,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-23T12:22:04Z",
+      "side": 1,
+      "message": "Yes, good catch. Didn\u0027t even read that comment :)\nFixed.",
+      "parentUuid": "b2983369_bb12e30d",
+      "range": {
+        "startLine": 2659,
+        "startChar": 5,
+        "endLine": 2659,
+        "endChar": 13
+      },
+      "revId": "db72067c3df9336bdc28cb85257112a1baba5902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
