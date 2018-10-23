@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62e7e9f0_a7d26c97",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-10-23T11:54:45Z",
+      "side": 1,
+      "message": "I removed the concept that lo space reports the remaining available memory of the isolate. Instead, this should be a property of the V8 memory allocator.",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 7
+      },
+      "revId": "6d29cdde8ed2578642a9133ba7dc1af044a01c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
