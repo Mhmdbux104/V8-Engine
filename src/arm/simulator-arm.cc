@@ -641,11 +641,16 @@ void Simulator::CheckICache(base::CustomMatcherHashMap* i_cache,
   }
 }
 
+static const size_t stack_size = 1 * 1024 * 1024;  // allocate 1MB for stack
+
+bool Simulator::has_bad_sp() const {
+  return get_sp() < reinterpret_cast<Address>(stack_) ||
+         get_sp() > reinterpret_cast<Address>(stack_) + stack_size;
+}
 
 Simulator::Simulator(Isolate* isolate) : isolate_(isolate) {
   // Set up simulator support first. Some of this information is needed to
   // setup the architecture state.
-  size_t stack_size = 1 * 1024*1024;  // allocate 1MB for stack
   stack_ = reinterpret_cast<char*>(malloc(stack_size));
   pc_modified_ = false;
   icount_ = 0;

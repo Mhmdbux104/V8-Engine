@@ -106,6 +106,9 @@ void RunWithProfiler(void (*test)()) {
   v8::HandleScope scope(env->GetIsolate());
   v8::Local<v8::String> profile_name = v8_str("my_profile1");
   v8::CpuProfiler* cpu_profiler = v8::CpuProfiler::New(env->GetIsolate());
+  // TODO(petermarshall): Remove this lower interval. It is only here to flush
+  // out more flaky CPU profiler bugs.
+  cpu_profiler->SetSamplingInterval(100);
   cpu_profiler->StartProfiling(profile_name);
   (*test)();
   reinterpret_cast<i::CpuProfiler*>(cpu_profiler)->DeleteAllProfiles();

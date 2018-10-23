@@ -189,6 +189,8 @@ class Simulator : public SimulatorBase {
   // below (bad_lr, end_sim_pc).
   bool has_bad_pc() const;
 
+  bool has_bad_sp() const;
+
   // EABI variant for double arguments in use.
   bool use_eabi_hardfloat() {
 #if USE_EABI_HARDFLOAT

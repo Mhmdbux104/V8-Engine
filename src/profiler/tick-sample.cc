@@ -96,6 +96,7 @@ bool SimulatorHelper::FillRegisters(Isolate* isolate,
   if (!simulator->has_bad_pc()) {
     state->pc = reinterpret_cast<void*>(simulator->get_pc());
   }
+  if (simulator->has_bad_sp()) return false;
   state->sp = reinterpret_cast<void*>(simulator->get_register(Simulator::sp));
   state->fp = reinterpret_cast<void*>(simulator->get_register(Simulator::r11));
 #elif V8_TARGET_ARCH_ARM64
