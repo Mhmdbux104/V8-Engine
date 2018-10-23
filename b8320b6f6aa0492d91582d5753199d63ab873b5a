@@ -22,6 +22,30 @@
       "revId": "b8320b6f6aa0492d91582d5753199d63ab873b5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "039215ac_0046b536",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-23T10:43:00Z",
+      "side": 0,
+      "message": "I moved the branch into the #else part below.",
+      "parentUuid": "7a179be4_da819931",
+      "range": {
+        "startLine": 2464,
+        "startChar": 4,
+        "endLine": 2464,
+        "endChar": 36
+      },
+      "revId": "b8320b6f6aa0492d91582d5753199d63ab873b5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
