@@ -100,6 +100,15 @@ class BaseCollectionsAssembler : public CodeStubAssembler {
   TNode<JSFunction> GetInitialAddFunction(Variant variant,
                                           TNode<Context> native_context);
 
+  // Checks whether {collection} has the initial add/set function (depending on
+  // {variant}, loaded from {native_context}).
+  TNode<BoolT> HasInitialAddFunction(Variant variant,
+                                     TNode<Context> native_context,
+                                     TNode<Object> collection);
+
+  // Gets root index for the name of the add/set function.
+  TNode<Object> GetAddFunctionName(Variant variant);
+
   // Retrieves the offset to access the backing table from the collection.
   int GetTableOffset(Variant variant);
 
@@ -177,6 +186,10 @@ void BaseCollectionsAssembler::AddConstructorEntries(
     GotoIfNot(
         HasInitialCollectionPrototype(variant, native_context, collection),
         &slow_loop);
+    if (FLAG_track_constant_fields) {
+      GotoIfNot(HasInitialAddFunction(variant, native_context, collection),
+                &slow_loop);
+    }
     Branch(use_fast_loop.value(), &fast_loop, &slow_loop);
   }
   BIND(&fast_loop);
@@ -200,6 +213,10 @@ void BaseCollectionsAssembler::AddConstructorEntries(
 #if DEBUG
       CSA_ASSERT(this, HasInitialCollectionPrototype(variant, native_context,
                                                      collection));
+      if (FLAG_track_constant_fields) {
+        CSA_ASSERT(this,
+                   HasInitialAddFunction(variant, native_context, collection));
+      }
       CSA_ASSERT(this, WordEqual(original_initial_entries_map,
                                  LoadMap(initial_entries_jsarray)));
 #endif
@@ -321,6 +338,59 @@ void BaseCollectionsAssembler::AddConstructorEntriesFromIterable(
                                                 &var_exception);
   }
   BIND(&exit);
+}
+
+TNode<Object> BaseCollectionsAssembler::GetAddFunctionName(Variant variant) {
+  switch (variant) {
+    case kMap:
+    case kWeakMap:
+      return LoadRoot(RootIndex::kset_string);
+    case kSet:
+    case kWeakSet:
+      return LoadRoot(RootIndex::kadd_string);
+  }
+  UNREACHABLE();
+}
+
+TNode<BoolT> BaseCollectionsAssembler::HasInitialAddFunction(
+    Variant variant, TNode<Context> native_context, TNode<Object> collection) {
+  // With constant field tracking, we need to make sure that the add/set
+  // function in the prototype has not been tampered with. We do this by
+  // checking that the slot in the prototype's descriptor array is still marker
+  // as const.
+  DCHECK(FLAG_track_constant_fields);
+
+  // This constant has to correspond with the insertion order in the
+  // bootstrapper.
+  const int kAddFunctionDescriptorArrayIndex = 3;
+
+  TNode<Map> prototype_map =
+      LoadMap(LoadMapPrototype(LoadMap(CAST(collection))));
+  TNode<DescriptorArray> descriptors = LoadMapDescriptors(prototype_map);
+  TNode<Smi> descriptors_length = LoadWeakFixedArrayLength(descriptors);
+
+  // Assert the index is in-bounds.
+  CSA_ASSERT(this,
+             SmiLessThanOrEqual(SmiConstant(kAddFunctionDescriptorArrayIndex),
+                                descriptors_length));
+  // Assert that the name is correct. This essentially checks that
+  // kAddFunctionDescriptorArrayIndex corresponds to the insertion order in the
+  // bootstrapper.
+  CSA_ASSERT(this,
+             WordEqual(LoadWeakFixedArrayElement(
+                           descriptors, DescriptorArray::ToKeyIndex(
+                                            kAddFunctionDescriptorArrayIndex)),
+                       GetAddFunctionName(variant)));
+
+  TNode<Uint32T> details =
+      TNode<Uint32T>::UncheckedCast(DescriptorArrayGetDetails(
+          descriptors, Uint32Constant(kAddFunctionDescriptorArrayIndex)));
+
+  TNode<Uint32T> constness =
+      DecodeWord32<PropertyDetails::ConstnessField>(details);
+
+  return Word32Equal(
+      constness, Int32Constant(static_cast<int>(PropertyConstness::kConst)));
 }
 
 TNode<Object> BaseCollectionsAssembler::AllocateJSCollection(
