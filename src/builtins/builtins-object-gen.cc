@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/builtins/builtins-iterator-gen.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
 #include "src/code-stub-assembler.h"
@@ -1473,6 +1474,60 @@ TF_BUILTIN(ObjectGetOwnPropertyDescriptor, ObjectBuiltinsAssembler) {
   }
   BIND(&return_undefined);
   args.PopAndReturn(UndefinedConstant());
+}
+
+TF_BUILTIN(ObjectFromEntries, ObjectBuiltinsAssembler) {
+  TNode<Object> iterable = CAST(Parameter(Descriptor::kIterable));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+
+  Label throw_not_coercible(this, Label::kDeferred);
+  GotoIf(IsNullOrUndefined(iterable), &throw_not_coercible);
+
+  TNode<Context> native_context = LoadNativeContext(context);
+  TNode<JSFunction> object_function =
+      CAST(LoadContextElement(native_context, Context::OBJECT_FUNCTION_INDEX));
+  TNode<Map> map = CAST(LoadObjectField(
+      object_function, JSFunction::kPrototypeOrInitialMapOffset));
+  TNode<JSObject> result = CAST(AllocateJSObjectFromMap(map));
+
+  Label exit(this), loop(this), if_exception(this, Label::kDeferred);
+  CSA_ASSERT(this, Word32BinaryNot(IsNullOrUndefined(iterable)));
+
+  IteratorBuiltinsAssembler iterator_assembler(this->state());
+  IteratorRecord iterator = iterator_assembler.GetIterator(context, iterable);
+
+  CSA_ASSERT(this, Word32BinaryNot(IsUndefined(iterator.object)));
+
+  TNode<Object> fast_iterator_result_map =
+      LoadContextElement(native_context, Context::ITERATOR_RESULT_MAP_INDEX);
+  TVARIABLE(Object, var_exception);
+  Goto(&loop);
+  BIND(&loop);
+  {
+    TNode<Object> next = CAST(iterator_assembler.IteratorStep(
+        context, iterator, &exit, fast_iterator_result_map));
+    TNode<Object> next_value = CAST(iterator_assembler.IteratorValue(
+        context, next, fast_iterator_result_map));
+    TVARIABLE(Object, var_key);
+    TVARIABLE(Object, var_value);
+    LoadKeyValuePair(context, next_value, &var_key, &var_value, nullptr,
+                     &if_exception, &var_exception);
+
+    TNode<Object> ret = SetPropertyInLiteral(context, result, var_key.value(),
+                                             var_value.value());
+    GotoIfException(ret, &if_exception, &var_exception);
+    Goto(&loop);
+  }
+  BIND(&if_exception);
+  {
+    iterator_assembler.IteratorCloseOnException(context, iterator,
+                                                &var_exception);
+  }
+  BIND(&exit);
+  Return(result);
+
+  BIND(&throw_not_coercible);
+  ThrowTypeError(context, MessageTemplate::kNotIterable, iterable);
 }
 
 void ObjectBuiltinsAssembler::AddToDictionaryIf(
