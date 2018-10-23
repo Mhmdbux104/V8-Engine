@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ab053bda_34dca8fd",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-23T12:44:41Z",
+      "side": 1,
+      "message": "Yep, should be part of a follow-up CL. Removed it.",
+      "parentUuid": "05fd262d_5c0dd631",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "3b75a29a6b28341fa2420f280bc7fbe9f79bbbee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77dbcda2_ea053145",
         "filename": "src/wasm/baseline/liftoff-compiler.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c206820e_cd43b013",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-23T12:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77dbcda2_ea053145",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "3b75a29a6b28341fa2420f280bc7fbe9f79bbbee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f4a6a57_85e608a7",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "3b75a29a6b28341fa2420f280bc7fbe9f79bbbee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5a03d73_943339e4",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-23T12:44:41Z",
+      "side": 1,
+      "message": "Right. Moved it to NativeModuleSerializer::WriteHeader.",
+      "parentUuid": "1f4a6a57_85e608a7",
+      "range": {
+        "startLine": 558,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 46
+      },
+      "revId": "3b75a29a6b28341fa2420f280bc7fbe9f79bbbee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
