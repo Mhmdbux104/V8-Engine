@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "f82c9000_00b3c354",
+        "filename": "src/contexts.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-10-23T13:13:18Z",
+      "side": 1,
+      "message": "\u003e Benedikt\n\u003e On 64-bit you can have arbitrary C++ pointers as Smis, as long as the\n\u003e least significant bit is 0, which is always the case due to C++\n\u003e alignment. So you don\u0027t need to split the pointer.\n\nUpdated this to use single Smi. I thought the value couldn\u0027t exceed\nkSmiMaxValue.\n\n\u003e Ulan\n\u003e Encoding pointers in Smi doesn\u0027t look nice in practice.\n\u003e\n\u003e With pointer compression Smis are going to be 31-bit on 64-bit arch.\n\u003e Maybe we should introduce a regions in NativeContext that holds\n\u003e embedder pointers?\n\u003e That would require a new VisitorId for native contexts and a new body\n\u003e descriptor so that GC skips the region.\n\nCan we do it in a separate CL?\nRather than allocating the region in NativeContext, how about adding\na PodArray\u003cvoid*\u003e field to Context to hold pointers, so that we don\u0027t\nfix the size of the field?\n\n\u003e\n\u003eAlso, how is this field serialized/deserialized?\n\nAh, this field should not stored in the snapshot. Updated the CL to omit\nthis.\n\n\u003e Igor\n\u003e +1 for storing a C++ pointer in one Smi (in the current world).\n\u003e +1 for establishing an explicit region of raw pointers in the native\n\u003e context because of pointer compression. But I\u0027m also fine with doing\n\u003e this myself later:\n\u003e /* TODO(ishell): [ptr-compr] this field contains a pointer to a C++ object */\n\u003e\n\u003e BTW, given that the MicrotaskQueue seems to go to the embedder\u0027s side,\n\u003e consider using a dedicated slot in embedder_data array\n\u003e (EMBEDDER_DATA_INDEX) if that makes sense.\n\nI\u0027m not sure it\u0027s the best fit. As it\u0027s touched by V8, we should fix the\nindex of the slot, but the slot index of embedder_data is not under\ncontrol of V8. To store MtQ there, we need to reserve a slot index.",
+      "parentUuid": "7547e44f_552132b5",
+      "revId": "30d36ac42ea17203cc8407130c8ae2d88e743f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "591337d4_7a6d2888",
         "filename": "src/isolate.cc",
         "patchSetId": 11
@@ -101,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5d6f1928_09ec9e7a",
+        "filename": "src/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4486,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-10-23T13:13:18Z",
+      "side": 1,
+      "message": "Updated this to compact it.",
+      "parentUuid": "591337d4_7a6d2888",
+      "range": {
+        "startLine": 4486,
+        "startChar": 21,
+        "endLine": 4486,
+        "endChar": 38
+      },
+      "revId": "30d36ac42ea17203cc8407130c8ae2d88e743f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b79efeba_71c47e20",
         "filename": "src/isolate.h",
         "patchSetId": 11
@@ -112,6 +154,24 @@
       "writtenOn": "2018-10-22T13:52:43Z",
       "side": 1,
       "message": "It\u0027d be nice to still have this in a separate file nevertheless. Also since the lifetime of this is managed by the embedder we might want to have it in the API somewhere? (question for adamk and yangguo actually)",
+      "revId": "30d36ac42ea17203cc8407130c8ae2d88e743f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d85b838c_f9b5c8ba",
+        "filename": "src/isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2153,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-10-23T13:13:18Z",
+      "side": 1,
+      "message": "Moved to a separate file.",
+      "parentUuid": "b79efeba_71c47e20",
       "revId": "30d36ac42ea17203cc8407130c8ae2d88e743f4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
