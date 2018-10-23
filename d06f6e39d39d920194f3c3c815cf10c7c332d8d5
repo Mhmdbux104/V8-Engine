@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d26abc2_a1838822",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-23T12:42:00Z",
+      "side": 1,
+      "message": "please break into multiple lines like this:\n\n  \u0027custom_toolchain\u003d\"//tools/toolchain:mips-bundled\" \u0027\n  \u0027ldso_path\u003d\"//tools/mips_toolchain/sysroot/usr/lib/ld.so.1\" \u0027\n  \u0027gcc_target_rpath\u003d\"//tools/mips_toolchain/sysroot/usr/lib://tools/mips_toolchain/mips-mti-linux-gnu/lib:\\$ORIGIN/.\"\u0027\n\nyou may also need to add parentheses around the string to achieve this",
+      "revId": "d06f6e39d39d920194f3c3c815cf10c7c332d8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
