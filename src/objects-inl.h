@@ -1070,6 +1070,7 @@ bool HeapObject::NeedsRehashing() const {
       return OrderedHashMap::cast(this)->NumberOfElements() > 0;
     case ORDERED_HASH_SET_TYPE:
       return OrderedHashSet::cast(this)->NumberOfElements() > 0;
+    case SMALL_NAME_DICTIONARY_TYPE:
     case NAME_DICTIONARY_TYPE:
     case GLOBAL_DICTIONARY_TYPE:
     case NUMBER_DICTIONARY_TYPE:
@@ -1416,7 +1417,7 @@ uint32_t StringTableShape::HashForObject(Isolate* isolate, Object* object) {
   return String::cast(object)->Hash();
 }
 
-RootIndex StringTableShape::GetMapRootIndex() {
+RootIndex StringTableShape::GetMapRootIndex(int size) {
   return RootIndex::kStringTableMap;
 }
 
@@ -1773,14 +1774,17 @@ Object* GlobalDictionaryShape::Unwrap(Object* object) {
   return PropertyCell::cast(object)->name();
 }
 
-RootIndex GlobalDictionaryShape::GetMapRootIndex() {
+RootIndex GlobalDictionaryShape::GetMapRootIndex(int size) {
   return RootIndex::kGlobalDictionaryMap;
 }
 
 Name* NameDictionary::NameAt(int entry) { return Name::cast(KeyAt(entry)); }
 
-RootIndex NameDictionaryShape::GetMapRootIndex() {
-  return RootIndex::kNameDictionaryMap;
+RootIndex NameDictionaryShape::GetMapRootIndex(int size) {
+  if (size > 256) {
+    return RootIndex::kNameDictionaryMap;
+  }
+  return RootIndex::kSmallNameDictionaryMap;
 }
 
 PropertyCell* GlobalDictionary::CellAt(int entry) {
@@ -1832,11 +1836,11 @@ Handle<Object> NumberDictionaryBaseShape::AsHandle(Isolate* isolate,
   return isolate->factory()->NewNumberFromUint(key);
 }
 
-RootIndex NumberDictionaryShape::GetMapRootIndex() {
+RootIndex NumberDictionaryShape::GetMapRootIndex(int size) {
   return RootIndex::kNumberDictionaryMap;
 }
 
-RootIndex SimpleNumberDictionaryShape::GetMapRootIndex() {
+RootIndex SimpleNumberDictionaryShape::GetMapRootIndex(int size) {
   return RootIndex::kSimpleNumberDictionaryMap;
 }
 

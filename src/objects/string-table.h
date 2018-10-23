@@ -42,7 +42,7 @@ class StringTableShape : public BaseShape<StringTableKey*> {
 
   static inline Handle<Object> AsHandle(Isolate* isolate, Key key);
 
-  static inline RootIndex GetMapRootIndex();
+  static inline RootIndex GetMapRootIndex(int size = 0);
 
   static const int kPrefixSize = 0;
   static const int kEntrySize = 1;

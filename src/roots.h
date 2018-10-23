@@ -93,6 +93,7 @@ class RootVisitor;
   V(Map*, module_info_map, ModuleInfoMap)                                      \
   V(Map*, mutable_heap_number_map, MutableHeapNumberMap)                       \
   V(Map*, name_dictionary_map, NameDictionaryMap)                              \
+  V(Map*, small_name_dictionary_map, SmallNameDictionaryMap)                   \
   V(Map*, no_closures_cell_map, NoClosuresCellMap)                             \
   V(Map*, number_dictionary_map, NumberDictionaryMap)                          \
   V(Map*, one_closure_cell_map, OneClosureCellMap)                             \

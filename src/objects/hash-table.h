@@ -55,7 +55,7 @@ template <typename KeyT>
 class BaseShape {
  public:
   typedef KeyT Key;
-  static inline RootIndex GetMapRootIndex();
+  static inline RootIndex GetMapRootIndex(int size = 0);
   static const bool kNeedsHoleCheck = true;
   static Object* Unwrap(Object* key) { return key; }
   static inline bool IsKey(ReadOnlyRoots roots, Object* key);
@@ -321,7 +321,7 @@ class ObjectHashTable
 
 class EphemeronHashTableShape : public ObjectHashTableShape {
  public:
-  static inline RootIndex GetMapRootIndex();
+  static inline RootIndex GetMapRootIndex(int size = 0);
 };
 
 // EphemeronHashTable is similar to ObjectHashTable but gets special treatment
