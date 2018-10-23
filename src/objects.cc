@@ -3104,6 +3104,7 @@ VisitorId Map::GetVisitorId(Map* map) {
     case ORDERED_HASH_MAP_TYPE:
     case ORDERED_HASH_SET_TYPE:
     case NAME_DICTIONARY_TYPE:
+    case SMALL_NAME_DICTIONARY_TYPE:
     case GLOBAL_DICTIONARY_TYPE:
     case NUMBER_DICTIONARY_TYPE:
     case SIMPLE_NUMBER_DICTIONARY_TYPE:
@@ -3480,6 +3481,9 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {  // NOLINT
     case NAME_DICTIONARY_TYPE:
       os << "<NameDictionary[" << FixedArray::cast(this)->length() << "]>";
       break;
+    case SMALL_NAME_DICTIONARY_TYPE:
+      os << "<SmallNameDictionary[" << FixedArray::cast(this)->length() << "]>";
+      break;
     case GLOBAL_DICTIONARY_TYPE:
       os << "<GlobalDictionary[" << FixedArray::cast(this)->length() << "]>";
       break;
@@ -3823,6 +3827,7 @@ bool HeapObject::CanBeRehashed() const {
       // TODO(yangguo): actually support rehashing OrderedHash{Map,Set}.
       return false;
     case NAME_DICTIONARY_TYPE:
+    case SMALL_NAME_DICTIONARY_TYPE:
     case GLOBAL_DICTIONARY_TYPE:
     case NUMBER_DICTIONARY_TYPE:
     case SIMPLE_NUMBER_DICTIONARY_TYPE:
@@ -3848,6 +3853,7 @@ void HeapObject::RehashBasedOnMap(Isolate* isolate) {
       UNREACHABLE();
       break;
     case NAME_DICTIONARY_TYPE:
+    case SMALL_NAME_DICTIONARY_TYPE:
       NameDictionary::cast(this)->Rehash(isolate);
       break;
     case GLOBAL_DICTIONARY_TYPE:
@@ -13172,6 +13178,7 @@ bool CanSubclassHaveInobjectProperties(InstanceType instance_type) {
     case ORDERED_HASH_MAP_TYPE:
     case ORDERED_HASH_SET_TYPE:
     case NAME_DICTIONARY_TYPE:
+    case SMALL_NAME_DICTIONARY_TYPE:
     case GLOBAL_DICTIONARY_TYPE:
     case NUMBER_DICTIONARY_TYPE:
     case SIMPLE_NUMBER_DICTIONARY_TYPE:
@@ -16746,7 +16753,7 @@ Handle<Derived> HashTable<Derived, Shape>::NewInternal(
     Isolate* isolate, int capacity, PretenureFlag pretenure) {
   Factory* factory = isolate->factory();
   int length = EntryToIndex(capacity);
-  RootIndex map_root_index = Shape::GetMapRootIndex();
+  RootIndex map_root_index = Shape::GetMapRootIndex(capacity);
   Handle<FixedArray> array =
       factory->NewFixedArrayWithMap(map_root_index, length, pretenure);
   Handle<Derived> table = Handle<Derived>::cast(array);

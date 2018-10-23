@@ -438,6 +438,7 @@ enum InstanceType : uint16_t {
   HASH_TABLE_TYPE,        // FIRST_HASH_TABLE_TYPE
   ORDERED_HASH_MAP_TYPE,  // FIRST_DICTIONARY_TYPE
   ORDERED_HASH_SET_TYPE,
+  SMALL_NAME_DICTIONARY_TYPE,
   NAME_DICTIONARY_TYPE,
   GLOBAL_DICTIONARY_TYPE,
   NUMBER_DICTIONARY_TYPE,
@@ -953,7 +954,6 @@ class ZoneForwardList;
   V(LoadHandler, LOAD_HANDLER_TYPE)                                      \
   V(Map, MAP_TYPE)                                                       \
   V(MutableHeapNumber, MUTABLE_HEAP_NUMBER_TYPE)                         \
-  V(NameDictionary, NAME_DICTIONARY_TYPE)                                \
   V(NativeContext, NATIVE_CONTEXT_TYPE)                                  \
   V(NumberDictionary, NUMBER_DICTIONARY_TYPE)                            \
   V(Oddball, ODDBALL_TYPE)                                               \
@@ -1007,18 +1007,19 @@ class ZoneForwardList;
 
 #endif  // V8_INTL_SUPPORT
 
-#define INSTANCE_TYPE_CHECKERS_RANGE(V)                             \
-  V(Context, FIRST_CONTEXT_TYPE, LAST_CONTEXT_TYPE)                 \
-  V(Dictionary, FIRST_DICTIONARY_TYPE, LAST_DICTIONARY_TYPE)        \
-  V(FixedArray, FIRST_FIXED_ARRAY_TYPE, LAST_FIXED_ARRAY_TYPE)      \
-  V(FixedTypedArrayBase, FIRST_FIXED_TYPED_ARRAY_TYPE,              \
-    LAST_FIXED_TYPED_ARRAY_TYPE)                                    \
-  V(HashTable, FIRST_HASH_TABLE_TYPE, LAST_HASH_TABLE_TYPE)         \
-  V(JSMapIterator, FIRST_MAP_ITERATOR_TYPE, LAST_MAP_ITERATOR_TYPE) \
-  V(JSSetIterator, FIRST_SET_ITERATOR_TYPE, LAST_SET_ITERATOR_TYPE) \
-  V(Microtask, FIRST_MICROTASK_TYPE, LAST_MICROTASK_TYPE)           \
-  V(Name, FIRST_TYPE, LAST_NAME_TYPE)                               \
-  V(String, FIRST_TYPE, FIRST_NONSTRING_TYPE - 1)                   \
+#define INSTANCE_TYPE_CHECKERS_RANGE(V)                               \
+  V(Context, FIRST_CONTEXT_TYPE, LAST_CONTEXT_TYPE)                   \
+  V(NameDictionary, SMALL_NAME_DICTIONARY_TYPE, NAME_DICTIONARY_TYPE) \
+  V(Dictionary, FIRST_DICTIONARY_TYPE, LAST_DICTIONARY_TYPE)          \
+  V(FixedArray, FIRST_FIXED_ARRAY_TYPE, LAST_FIXED_ARRAY_TYPE)        \
+  V(FixedTypedArrayBase, FIRST_FIXED_TYPED_ARRAY_TYPE,                \
+    LAST_FIXED_TYPED_ARRAY_TYPE)                                      \
+  V(HashTable, FIRST_HASH_TABLE_TYPE, LAST_HASH_TABLE_TYPE)           \
+  V(JSMapIterator, FIRST_MAP_ITERATOR_TYPE, LAST_MAP_ITERATOR_TYPE)   \
+  V(JSSetIterator, FIRST_SET_ITERATOR_TYPE, LAST_SET_ITERATOR_TYPE)   \
+  V(Microtask, FIRST_MICROTASK_TYPE, LAST_MICROTASK_TYPE)             \
+  V(Name, FIRST_TYPE, LAST_NAME_TYPE)                                 \
+  V(String, FIRST_TYPE, FIRST_NONSTRING_TYPE - 1)                     \
   V(WeakFixedArray, FIRST_WEAK_FIXED_ARRAY_TYPE, LAST_WEAK_FIXED_ARRAY_TYPE)
 
 #define INSTANCE_TYPE_CHECKERS_CUSTOM(V) \
