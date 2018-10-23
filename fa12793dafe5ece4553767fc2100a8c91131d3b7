@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e176cb72_71c8cf19",
+        "filename": "src/arm/simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-10-23T18:28:02Z",
+      "side": 1,
+      "message": "prefer constexpr",
+      "revId": "fa12793dafe5ece4553767fc2100a8c91131d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9411f7f9_76a19c66",
+        "filename": "src/arm/simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-10-23T18:28:02Z",
+      "side": 1,
+      "message": "Why just for arm32?\nI\u0027m a bit surprised it causes problems on 32-bit platform. The store there is done with a single instruction (kinda atomic), so I wouldn\u0027t expect it to end up with a bogus value for SP.",
+      "revId": "fa12793dafe5ece4553767fc2100a8c91131d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51c57b7c_855ed9a4",
+        "filename": "src/arm/simulator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-10-23T18:28:02Z",
+      "side": 1,
+      "message": "nit: \u003e\u003d",
+      "revId": "fa12793dafe5ece4553767fc2100a8c91131d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72157063_eb249dbe",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-10-23T18:28:02Z",
+      "side": 1,
+      "message": "I bet all the cpu-profiler tests that rely on non-deterministic sampling are flaky. So I\u0027m not sure this line will buy us any more info on that.",
+      "revId": "fa12793dafe5ece4553767fc2100a8c91131d3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
