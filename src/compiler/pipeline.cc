@@ -2470,9 +2470,6 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
     // TODO(v8:6666): Ensure that that this configuration cooperates with
     // restricted allocatable registers above, i.e. that we guarantee a
     // restricted configuration cannot allocate kRootRegister on ia32.
-    static_assert(kRootRegister == kSpeculationPoisonRegister,
-                  "The following checks assume root equals poison register");
-    CHECK(!FLAG_untrusted_code_mitigations);
     AllocateRegisters(RegisterConfiguration::PreserveRootIA32(),
                       call_descriptor, run_verifier);
 #else
