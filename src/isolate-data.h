@@ -37,8 +37,6 @@ class IsolateData final {
   /* builtins_ */                                                         \
   V(kBuiltinsTableOffset, Builtins::builtin_count* kPointerSize)          \
   V(kBuiltinsTableEndOffset, 0)                                           \
-  /* magic_number_ */                                                     \
-  V(kMagicNumberOffset, kIntptrSize)                                      \
   /* virtual_call_target_register_ */                                     \
   V(kVirtualCallTargetRegisterOffset, kPointerSize)                       \
   /* Total size. */                                                       \
@@ -75,10 +73,6 @@ class IsolateData final {
   ExternalReferenceTable external_reference_table_;
 
   Object* builtins_[Builtins::builtin_count];
-
-  // For root register verification.
-  // TODO(v8:6666): Remove once the root register is fully supported on ia32.
-  const intptr_t magic_number_ = kRootRegisterSentinel;
 
   // For isolate-independent calls on ia32.
   // TODO(v8:6666): Remove once wasm supports pc-relative jumps to builtins on

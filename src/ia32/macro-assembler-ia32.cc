@@ -56,20 +56,6 @@ void TurboAssembler::InitializeRootRegister() {
   add(kRootRegister, Immediate(kRootRegisterBias));
 }
 
-void TurboAssembler::VerifyRootRegister() {
-  if (!FLAG_ia32_verify_root_register) return;
-
-  DCHECK(FLAG_embedded_builtins);
-
-  Label root_register_ok;
-  cmp(Operand(kRootRegister,
-              IsolateData::kMagicNumberOffset - kRootRegisterBias),
-      Immediate(IsolateData::kRootRegisterSentinel));
-  j(equal, &root_register_ok);
-  int3();
-  bind(&root_register_ok);
-}
-
 void TurboAssembler::LoadRoot(Register destination, RootIndex index) {
 #ifdef V8_EMBEDDED_BUILTINS
   if (root_array_available()) {
