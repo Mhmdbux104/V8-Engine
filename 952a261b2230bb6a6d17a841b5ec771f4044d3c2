@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71502562_08f0fca0",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-23T15:00:03Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move this constant to JSCollection and JSWeakCollection and in the bootstrapper after installation of respective functions into respective prototypes check that\n  DCHECK(JS[Weak]Collection::kAddFunctionIndex, prototype-\u003emap()-\u003eLastAdded());\n\nAnd then here STATIC_ASSERT(JSCollection::kAddFunctionIndex \u003d\u003d JSWeakCollection::kAddFunctionIndex);",
+      "revId": "952a261b2230bb6a6d17a841b5ec771f4044d3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e64fee_31a51034",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-23T15:00:03Z",
+      "side": 1,
+      "message": "This cast is not necessary.",
+      "range": {
+        "startLine": 396,
+        "startChar": 6,
+        "endLine": 396,
+        "endChar": 36
+      },
+      "revId": "952a261b2230bb6a6d17a841b5ec771f4044d3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
