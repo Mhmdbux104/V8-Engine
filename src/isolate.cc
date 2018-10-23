@@ -2520,16 +2520,14 @@ class VerboseAccountingAllocator : public AccountingAllocator {
 
   v8::internal::Segment* GetSegment(size_t size) override {
     v8::internal::Segment* memory = AccountingAllocator::GetSegment(size);
-    if (memory) {
-      size_t malloced_current = GetCurrentMemoryUsage();
-      size_t pooled_current = GetCurrentPoolSize();
+    size_t malloced_current = GetCurrentMemoryUsage();
+    size_t pooled_current = GetCurrentPoolSize();
 
-      if (last_memory_usage_ + allocation_sample_bytes_ < malloced_current ||
-          last_pool_size_ + pool_sample_bytes_ < pooled_current) {
-        PrintMemoryJSON(malloced_current, pooled_current);
-        last_memory_usage_ = malloced_current;
-        last_pool_size_ = pooled_current;
-      }
+    if (last_memory_usage_ + allocation_sample_bytes_ < malloced_current ||
+        last_pool_size_ + pool_sample_bytes_ < pooled_current) {
+      PrintMemoryJSON(malloced_current, pooled_current);
+      last_memory_usage_ = malloced_current;
+      last_pool_size_ = pooled_current;
     }
     return memory;
   }
