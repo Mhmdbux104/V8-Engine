@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8ab6fac5_8e3b8883",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-23T06:58:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7518789a_7879c3bc",
+      "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5941b5a_336ebaca",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 9
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I have switched ArrayJoin to a builtin and added CallArrayJoin that uses GotoIfException that should catch all exceptions in the general algorithm (ToString, GetProperty, invalid string lengths, etc.).",
       "parentUuid": "b5941b5a_336ebaca",
+      "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "428d063f_acab420b",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-23T06:58:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6fbfedf6_75c519b1",
       "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
