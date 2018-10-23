@@ -174,6 +174,24 @@
       "revId": "f21bc37b2f06c83117fc2f86e5421cd8aa942225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b3ebc43_e640ebad",
+        "filename": "src/trap-handler/handler-outside-posix.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-23T14:27:59Z",
+      "side": 1,
+      "message": "It is not guaranteed that this function is only called when g_is_default_signal_handler_registered is true. The reason is that when a signal is not handled correctly by the trap handler in handler-inside-posix.cc, then we call this function and then trigger the same signal again. If the signal is then handled by another signal handler, as we do it in the unittest, then this function can be called a second time.\n\nI wonder if this is a weakness of the current implementation of trap handlers on Linux: The default trap handler of V8 assumes that it is the only signal handler which can recover from a signal. However, if the embedder continues execution after a signal, then V8 would not handle any WebAssembly out of bounds traps anymore and would just crash because it removed the V8 trap handler at the first signal.\n\nOne alternative I would see is that we just call the original signal handler directly from the V8 trap handler. Is there a reason why we don\u0027t do that?",
+      "parentUuid": "d2b3f03e_2fc009c6",
+      "revId": "f21bc37b2f06c83117fc2f86e5421cd8aa942225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
