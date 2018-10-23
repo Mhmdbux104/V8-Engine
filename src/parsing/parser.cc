@@ -144,9 +144,10 @@ void Parser::GetUnexpectedTokenMessage(Token::Value token,
 // CAUTION: This macro appends extra statements after a call,
 // thus it must never be used where only a single statement
 // is correct (e.g. an if statement branch w/o braces)!
+// if (!*ok || scanner()->is_scanner_failure()) return x;
 
-#define CHECK_OK_VALUE(x) ok); \
-  if (!*ok) return x;          \
+#define CHECK_OK_VALUE(x) ok);                             \
+  if (!*ok || scanner()->has_parser_error_set()) return x; \
   ((void)0
 #define DUMMY )  // to make indentation work
 #undef DUMMY
@@ -159,6 +160,13 @@ void Parser::GetUnexpectedTokenMessage(Token::Value token,
   ((void)0
 #define DUMMY )  // to make indentation work
 #undef DUMMY
+
+// NEWMACROS
+#define RETURN_IF_PARSE_ERROR_VALUE(x) \
+  if (scanner()->has_parser_error_set()) return x;
+
+#define RETURN_IF_PARSE_ERROR RETURN_IF_PARSE_ERROR_VALUE(nullptr)
+#define RETURN_IF_PARSE_ERROR_VOID RETURN_IF_PARSE_ERROR_VALUE(this->Void())
 
 // ----------------------------------------------------------------------------
 // Implementation of Parser
@@ -363,8 +371,7 @@ Literal* Parser::ExpressionFromLiteral(Token::Value token, int pos) {
 }
 
 Expression* Parser::NewV8Intrinsic(const AstRawString* name,
-                                   ZonePtrList<Expression>* args, int pos,
-                                   bool* ok) {
+                                   ZonePtrList<Expression>* args, int pos) {
   if (extension_ != nullptr) {
     // The extension structures are only accessible while parsing the
     // very first time, not when reparsing because of lazy compilation.
@@ -389,7 +396,6 @@ Expression* Parser::NewV8Intrinsic(const AstRawString* name,
         return args->at(0);
       } else {
         ReportMessage(MessageTemplate::kNotIsvar);
-        *ok = false;
         return nullptr;
       }
     }
@@ -397,7 +403,6 @@ Expression* Parser::NewV8Intrinsic(const AstRawString* name,
     // Check that the expected number of arguments are being passed.
     if (function->nargs != -1 && function->nargs != args->length()) {
       ReportMessage(MessageTemplate::kRuntimeWrongNumArgs);
-      *ok = false;
       return nullptr;
     }
 
@@ -410,7 +415,6 @@ Expression* Parser::NewV8Intrinsic(const AstRawString* name,
   // Check that the function is defined.
   if (context_index == Context::kNotFound) {
     ReportMessage(MessageTemplate::kNotDefined, name);
-    *ok = false;
     return nullptr;
   }
 
@@ -598,6 +602,9 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
           zone());
 
       ParseModuleItemList(body, &ok);
+      if (scanner_.has_parser_error_set()) {
+        ok = false;  // Needed
+      }
       ok = ok && module()->Validate(this->scope()->AsModuleScope(),
                                     pending_error_handler(), zone());
     } else if (info->is_wrapped_as_function()) {
@@ -606,7 +613,10 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
       // Don't count the mode in the use counters--give the program a chance
       // to enable script-wide strict mode below.
       this->scope()->SetLanguageMode(info->language_mode());
-      ParseStatementList(body, Token::EOS, &ok);
+      ParseStatementList(body, Token::EOS);
+    }
+    if (scanner_.has_parser_error_set()) {
+      ok = false;  // Needed
     }
 
     // The parser will peek but not consume EOS.  Our scope logically goes all
@@ -614,7 +624,10 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
     scope->set_end_position(scanner()->peek_location().beg_pos);
 
     if (ok && is_strict(language_mode())) {
-      CheckStrictOctalLiteral(beg_pos, scanner()->location().end_pos, &ok);
+      CheckStrictOctalLiteral(beg_pos, scanner()->location().end_pos);
+      if (scanner_.has_parser_error_set()) {
+        ok = false;  // Needed
+      }
     }
     if (ok && is_sloppy(language_mode())) {
       // TODO(littledan): Function bindings on the global object that modify
@@ -624,7 +637,10 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
       InsertSloppyBlockFunctionVarBindings(scope);
     }
     if (ok) {
-      CheckConflictingVarDeclarations(scope, &ok);
+      CheckConflictingVarDeclarations(scope);
+      if (scanner_.has_parser_error_set()) {
+        ok = false;  // Needed
+      }
     }
 
     if (ok && info->parse_restriction() == ONLY_SINGLE_FUNCTION_LITERAL) {
@@ -633,7 +649,7 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
           !body->at(0)->AsExpressionStatement()->
               expression()->IsFunctionLiteral()) {
         ReportMessage(MessageTemplate::kSingleFunctionLiteral);
-        ok = false;
+        ok = false;  // Needed
       }
     }
 
@@ -691,7 +707,8 @@ void Parser::ParseWrapped(Isolate* isolate, ParseInfo* info,
   FunctionLiteral* function_literal = ParseFunctionLiteral(
       function_name, location, kSkipFunctionNameCheck, kNormalFunction,
       kNoSourcePosition, FunctionLiteral::kWrapped, LanguageMode::kSloppy,
-      arguments_for_wrapped_function, CHECK_OK_VOID);
+      arguments_for_wrapped_function);
+  RETURN_IF_PARSE_ERROR_VOID;
 
   Statement* return_statement = factory()->NewReturnStatement(
       function_literal, kNoSourcePosition, kNoSourcePosition);
@@ -820,10 +837,14 @@ FunctionLiteral* Parser::DoParseFunction(Isolate* isolate, ParseInfo* info,
         if (Check(Token::LPAREN)) {
           // '(' StrictFormalParameters ')'
           ParseFormalParameterList(&formals, &ok);
+          // ok = !scanner_.has_parser_error_set(); // NEEDED?
+          // DCHECK_EQ(ok, !scanner_.has_parser_error_set());
           if (ok) ok = Check(Token::RPAREN);
         } else {
           // BindingIdentifier
           ParseFormalParameter(&formals, &ok);
+          // ok = !scanner_.has_parser_error_set(); // NEEDED?
+          // DCHECK_EQ(ok, !scanner_.has_parser_error_set());
           if (ok) {
             DeclareFormalParameters(&formals);
           }
@@ -854,8 +875,11 @@ FunctionLiteral* Parser::DoParseFunction(Isolate* isolate, ParseInfo* info,
         // Any destructuring assignments in the current FunctionState
         // actually belong to the arrow function itself.
         const int rewritable_length = 0;
-        Expression* expression = ParseArrowFunctionLiteral(
-            accept_IN, formals, rewritable_length, &ok);
+        Expression* expression =
+            ParseArrowFunctionLiteral(accept_IN, formals, rewritable_length);
+        if (scanner_.has_parser_error_set()) {
+          ok = false;  // Needed
+        }
         if (ok) {
           // Scanning must end at the same position that was recorded
           // previously. If not, parsing has been interrupted due to a stack
@@ -869,7 +893,7 @@ FunctionLiteral* Parser::DoParseFunction(Isolate* isolate, ParseInfo* info,
             DCHECK(expression->IsFunctionLiteral());
             result = expression->AsFunctionLiteral();
           } else {
-            ok = false;
+            ok = false;  // Needed
           }
         }
       }
@@ -882,12 +906,18 @@ FunctionLiteral* Parser::DoParseFunction(Isolate* isolate, ParseInfo* info,
           info->is_wrapped_as_function()
               ? PrepareWrappedArguments(isolate, info, zone())
               : nullptr;
+      /// COUT << "ParseFuncLiuter\n";
       result = ParseFunctionLiteral(
           raw_name, Scanner::Location::invalid(), kSkipFunctionNameCheck, kind,
           kNoSourcePosition, function_type, info->language_mode(),
-          arguments_for_wrapped_function, &ok);
+          arguments_for_wrapped_function);
+      if (scanner_.has_parser_error_set()) {
+        ok = false;  // Needed
+      }
+      // DCHECK_EQ(ok, !scanner_.has_parser_error_set());
     }
 
+    DCHECK_EQ(ok, !scanner_.has_parser_error_set());
     if (ok) {
       result->set_requires_instance_fields_initializer(
           info->requires_instance_fields_initializer());
@@ -927,7 +957,7 @@ Statement* Parser::ParseModuleItem(bool* ok) {
     }
   }
 
-  return ParseStatementListItem(ok);
+  return ParseStatementListItem();
 }
 
 void Parser::ParseModuleItemList(ZonePtrList<Statement>* body, bool* ok) {
@@ -953,7 +983,8 @@ const AstRawString* Parser::ParseModuleSpecifier(bool* ok) {
   // ModuleSpecifier :
   //    StringLiteral
 
-  Expect(Token::STRING, CHECK_OK);
+  Expect(Token::STRING);
+  RETURN_IF_PARSE_ERROR;
   return GetSymbol();
 }
 
@@ -974,7 +1005,8 @@ ZoneChunkList<Parser::ExportClauseData>* Parser::ParseExportClause(
   ZoneChunkList<ExportClauseData>* export_data =
       new (zone()) ZoneChunkList<ExportClauseData>(zone());
 
-  Expect(Token::LBRACE, CHECK_OK);
+  Expect(Token::LBRACE);
+  RETURN_IF_PARSE_ERROR;
 
   Token::Value name_tok;
   while ((name_tok = peek()) != Token::RBRACE) {
@@ -985,11 +1017,13 @@ ZoneChunkList<Parser::ExportClauseData>* Parser::ParseExportClause(
                              parsing_module_)) {
       *reserved_loc = scanner()->location();
     }
-    const AstRawString* local_name = ParseIdentifierName(CHECK_OK);
+    const AstRawString* local_name = ParseIdentifierName();
+    RETURN_IF_PARSE_ERROR;
     const AstRawString* export_name = nullptr;
     Scanner::Location location = scanner()->location();
     if (CheckContextualKeyword(Token::AS)) {
-      export_name = ParseIdentifierName(CHECK_OK);
+      export_name = ParseIdentifierName();
+      RETURN_IF_PARSE_ERROR;
       // Set the location to the whole "a as b" string, so that it makes sense
       // both for errors due to "a" and for errors due to "b".
       location.end_pos = scanner()->location().end_pos;
@@ -999,10 +1033,12 @@ ZoneChunkList<Parser::ExportClauseData>* Parser::ParseExportClause(
     }
     export_data->push_back({export_name, local_name, location});
     if (peek() == Token::RBRACE) break;
-    Expect(Token::COMMA, CHECK_OK);
+    Expect(Token::COMMA);
+    RETURN_IF_PARSE_ERROR;
   }
 
-  Expect(Token::RBRACE, CHECK_OK);
+  Expect(Token::RBRACE);
+  RETURN_IF_PARSE_ERROR;
   return export_data;
 }
 
@@ -1021,26 +1057,27 @@ ZonePtrList<const Parser::NamedImport>* Parser::ParseNamedImports(int pos,
   //   BindingIdentifier
   //   IdentifierName 'as' BindingIdentifier
 
-  Expect(Token::LBRACE, CHECK_OK);
+  Expect(Token::LBRACE);
+  RETURN_IF_PARSE_ERROR;
 
   auto result = new (zone()) ZonePtrList<const NamedImport>(1, zone());
   while (peek() != Token::RBRACE) {
-    const AstRawString* import_name = ParseIdentifierName(CHECK_OK);
+    const AstRawString* import_name = ParseIdentifierName();
+    RETURN_IF_PARSE_ERROR;
     const AstRawString* local_name = import_name;
     Scanner::Location location = scanner()->location();
     // In the presence of 'as', the left-side of the 'as' can
     // be any IdentifierName. But without 'as', it must be a valid
     // BindingIdentifier.
     if (CheckContextualKeyword(Token::AS)) {
-      local_name = ParseIdentifierName(CHECK_OK);
+      local_name = ParseIdentifierName();
+      RETURN_IF_PARSE_ERROR;
     }
     if (!Token::IsIdentifier(scanner()->current_token(), LanguageMode::kStrict,
                              false, parsing_module_)) {
-      *ok = false;
       ReportMessage(MessageTemplate::kUnexpectedReserved);
       return nullptr;
     } else if (IsEvalOrArguments(local_name)) {
-      *ok = false;
       ReportMessage(MessageTemplate::kStrictEvalArguments);
       return nullptr;
     }
@@ -1053,10 +1090,12 @@ ZonePtrList<const Parser::NamedImport>* Parser::ParseNamedImports(int pos,
     result->Add(import, zone());
 
     if (peek() == Token::RBRACE) break;
-    Expect(Token::COMMA, CHECK_OK);
+    Expect(Token::COMMA);
+    RETURN_IF_PARSE_ERROR;
   }
 
-  Expect(Token::RBRACE, CHECK_OK);
+  Expect(Token::RBRACE);
+  RETURN_IF_PARSE_ERROR;
   return result;
 }
 
@@ -1077,7 +1116,8 @@ void Parser::ParseImportDeclaration(bool* ok) {
   //   '*' 'as' ImportedBinding
 
   int pos = peek_position();
-  Expect(Token::IMPORT, CHECK_OK_VOID);
+  Expect(Token::IMPORT);
+  RETURN_IF_PARSE_ERROR_VOID;
 
   Token::Value tok = peek();
 
@@ -1085,7 +1125,8 @@ void Parser::ParseImportDeclaration(bool* ok) {
   if (tok == Token::STRING) {
     Scanner::Location specifier_loc = scanner()->peek_location();
     const AstRawString* module_specifier = ParseModuleSpecifier(CHECK_OK_VOID);
-    ExpectSemicolon(CHECK_OK_VOID);
+    ExpectSemicolon();
+    RETURN_IF_PARSE_ERROR_VOID;
     module()->AddEmptyImport(module_specifier, specifier_loc);
     return;
   }
@@ -1094,8 +1135,8 @@ void Parser::ParseImportDeclaration(bool* ok) {
   const AstRawString* import_default_binding = nullptr;
   Scanner::Location import_default_binding_loc;
   if (tok != Token::MUL && tok != Token::LBRACE) {
-    import_default_binding =
-        ParseIdentifier(kDontAllowRestrictedIdentifiers, CHECK_OK_VOID);
+    import_default_binding = ParseIdentifier(kDontAllowRestrictedIdentifiers);
+    RETURN_IF_PARSE_ERROR_VOID;
     import_default_binding_loc = scanner()->location();
     DeclareVariable(import_default_binding, VariableMode::kConst,
                     kNeedsInitialization, pos, CHECK_OK_VOID);
@@ -1109,9 +1150,11 @@ void Parser::ParseImportDeclaration(bool* ok) {
     switch (peek()) {
       case Token::MUL: {
         Consume(Token::MUL);
-        ExpectContextualKeyword(Token::AS, CHECK_OK_VOID);
+        ExpectContextualKeyword(Token::AS);
+        RETURN_IF_PARSE_ERROR_VOID;
         module_namespace_binding =
-            ParseIdentifier(kDontAllowRestrictedIdentifiers, CHECK_OK_VOID);
+            ParseIdentifier(kDontAllowRestrictedIdentifiers);
+        RETURN_IF_PARSE_ERROR_VOID;
         module_namespace_binding_loc = scanner()->location();
         DeclareVariable(module_namespace_binding, VariableMode::kConst,
                         kCreatedInitialized, pos, CHECK_OK_VOID);
@@ -1123,16 +1166,17 @@ void Parser::ParseImportDeclaration(bool* ok) {
         break;
 
       default:
-        *ok = false;
         ReportUnexpectedToken(scanner()->current_token());
         return;
     }
   }
 
-  ExpectContextualKeyword(Token::FROM, CHECK_OK_VOID);
+  ExpectContextualKeyword(Token::FROM);
+  RETURN_IF_PARSE_ERROR_VOID;
   Scanner::Location specifier_loc = scanner()->peek_location();
   const AstRawString* module_specifier = ParseModuleSpecifier(CHECK_OK_VOID);
-  ExpectSemicolon(CHECK_OK_VOID);
+  ExpectSemicolon();
+  RETURN_IF_PARSE_ERROR_VOID;
 
   // Now that we have all the information, we can make the appropriate
   // declarations.
@@ -1175,26 +1219,30 @@ Statement* Parser::ParseExportDefault(bool* ok) {
   //    'export' 'default' ClassDeclaration
   //    'export' 'default' AssignmentExpression[In] ';'
 
-  Expect(Token::DEFAULT, CHECK_OK);
+  Expect(Token::DEFAULT);
+  RETURN_IF_PARSE_ERROR;
   Scanner::Location default_loc = scanner()->location();
 
   ZonePtrList<const AstRawString> local_names(1, zone());
   Statement* result = nullptr;
   switch (peek()) {
     case Token::FUNCTION:
-      result = ParseHoistableDeclaration(&local_names, true, CHECK_OK);
+      result = ParseHoistableDeclaration(&local_names, true);
+      RETURN_IF_PARSE_ERROR;
       break;
 
     case Token::CLASS:
       Consume(Token::CLASS);
-      result = ParseClassDeclaration(&local_names, true, CHECK_OK);
+      result = ParseClassDeclaration(&local_names, true);
+      RETURN_IF_PARSE_ERROR;
       break;
 
     case Token::ASYNC:
       if (PeekAhead() == Token::FUNCTION &&
           !scanner()->HasLineTerminatorAfterNext()) {
         Consume(Token::ASYNC);
-        result = ParseAsyncFunctionDeclaration(&local_names, true, CHECK_OK);
+        result = ParseAsyncFunctionDeclaration(&local_names, true);
+        RETURN_IF_PARSE_ERROR;
         break;
       }
       V8_FALLTHROUGH;
@@ -1202,8 +1250,10 @@ Statement* Parser::ParseExportDefault(bool* ok) {
     default: {
       int pos = position();
       ExpressionClassifier classifier(this);
-      Expression* value = ParseAssignmentExpression(true, CHECK_OK);
-      ValidateExpression(CHECK_OK);
+      Expression* value = ParseAssignmentExpression(true);
+      RETURN_IF_PARSE_ERROR;
+      ValidateExpression();
+      RETURN_IF_PARSE_ERROR;
       SetFunctionName(value, ast_value_factory()->default_string());
 
       const AstRawString* local_name =
@@ -1221,7 +1271,8 @@ Statement* Parser::ParseExportDefault(bool* ok) {
       result = IgnoreCompletion(
           factory()->NewExpressionStatement(assignment, kNoSourcePosition));
 
-      ExpectSemicolon(CHECK_OK);
+      ExpectSemicolon();
+      RETURN_IF_PARSE_ERROR;
       break;
     }
   }
@@ -1249,10 +1300,12 @@ void Parser::ParseExportStar(bool* ok) {
   if (!FLAG_harmony_namespace_exports || !PeekContextualKeyword(Token::AS)) {
     // 'export' '*' 'from' ModuleSpecifier ';'
     Scanner::Location loc = scanner()->location();
-    ExpectContextualKeyword(Token::FROM, CHECK_OK_VOID);
+    ExpectContextualKeyword(Token::FROM);
+    RETURN_IF_PARSE_ERROR_VOID;
     Scanner::Location specifier_loc = scanner()->peek_location();
     const AstRawString* module_specifier = ParseModuleSpecifier(CHECK_OK_VOID);
-    ExpectSemicolon(CHECK_OK_VOID);
+    ExpectSemicolon();
+    RETURN_IF_PARSE_ERROR_VOID;
     module()->AddStarExport(module_specifier, loc, specifier_loc, zone());
     return;
   }
@@ -1265,18 +1318,22 @@ void Parser::ParseExportStar(bool* ok) {
   // ~>
   //   import * as .x from "..."; export {.x as x};
 
-  ExpectContextualKeyword(Token::AS, CHECK_OK_VOID);
-  const AstRawString* export_name = ParseIdentifierName(CHECK_OK_VOID);
+  ExpectContextualKeyword(Token::AS);
+  RETURN_IF_PARSE_ERROR_VOID;
+  const AstRawString* export_name = ParseIdentifierName();
+  RETURN_IF_PARSE_ERROR_VOID;
   Scanner::Location export_name_loc = scanner()->location();
   const AstRawString* local_name = NextInternalNamespaceExportName();
   Scanner::Location local_name_loc = Scanner::Location::invalid();
   DeclareVariable(local_name, VariableMode::kConst, kCreatedInitialized, pos,
                   CHECK_OK_VOID);
 
-  ExpectContextualKeyword(Token::FROM, CHECK_OK_VOID);
+  ExpectContextualKeyword(Token::FROM);
+  RETURN_IF_PARSE_ERROR_VOID;
   Scanner::Location specifier_loc = scanner()->peek_location();
   const AstRawString* module_specifier = ParseModuleSpecifier(CHECK_OK_VOID);
-  ExpectSemicolon(CHECK_OK_VOID);
+  ExpectSemicolon();
+  RETURN_IF_PARSE_ERROR_VOID;
 
   module()->AddStarImport(local_name, module_specifier, local_name_loc,
                           specifier_loc, zone());
@@ -1292,7 +1349,8 @@ Statement* Parser::ParseExportDeclaration(bool* ok) {
   //    'export' Declaration
   //    'export' 'default' ... (handled in ParseExportDefault)
 
-  Expect(Token::EXPORT, CHECK_OK);
+  Expect(Token::EXPORT);
+  RETURN_IF_PARSE_ERROR;
   Statement* result = nullptr;
   ZonePtrList<const AstRawString> names(1, zone());
   Scanner::Location loc = scanner()->peek_location();
@@ -1327,11 +1385,11 @@ Statement* Parser::ParseExportDeclaration(bool* ok) {
         module_specifier = ParseModuleSpecifier(CHECK_OK);
       } else if (reserved_loc.IsValid()) {
         // No FromClause, so reserved words are invalid in ExportClause.
-        *ok = false;
         ReportMessageAt(reserved_loc, MessageTemplate::kUnexpectedReserved);
         return nullptr;
       }
-      ExpectSemicolon(CHECK_OK);
+      ExpectSemicolon();
+      RETURN_IF_PARSE_ERROR;
       if (module_specifier == nullptr) {
         for (const ExportClauseData& data : *export_data) {
           module()->AddExport(data.local_name, data.export_name, data.location,
@@ -1350,31 +1408,34 @@ Statement* Parser::ParseExportDeclaration(bool* ok) {
     }
 
     case Token::FUNCTION:
-      result = ParseHoistableDeclaration(&names, false, CHECK_OK);
+      result = ParseHoistableDeclaration(&names, false);
+      RETURN_IF_PARSE_ERROR;
       break;
 
     case Token::CLASS:
       Consume(Token::CLASS);
-      result = ParseClassDeclaration(&names, false, CHECK_OK);
+      result = ParseClassDeclaration(&names, false);
+      RETURN_IF_PARSE_ERROR;
       break;
 
     case Token::VAR:
     case Token::LET:
     case Token::CONST:
-      result = ParseVariableStatement(kStatementListItem, &names, CHECK_OK);
+      result = ParseVariableStatement(kStatementListItem, &names);
+      RETURN_IF_PARSE_ERROR;
       break;
 
     case Token::ASYNC:
       Consume(Token::ASYNC);
       if (peek() == Token::FUNCTION &&
           !scanner()->HasLineTerminatorBeforeNext()) {
-        result = ParseAsyncFunctionDeclaration(&names, false, CHECK_OK);
+        result = ParseAsyncFunctionDeclaration(&names, false);
+        RETURN_IF_PARSE_ERROR;
         break;
       }
       V8_FALLTHROUGH;
 
     default:
-      *ok = false;
       ReportUnexpectedToken(scanner()->current_token());
       return nullptr;
   }
@@ -1419,7 +1480,7 @@ Declaration* Parser::DeclareVariable(const AstRawString* name,
   }
   Declare(declaration, DeclarationDescriptor::NORMAL, mode, init, ok, nullptr,
           scanner()->location().end_pos);
-  if (!*ok) return nullptr;
+  if (!*ok || scanner()->has_parser_error_set()) return nullptr;
   return declaration;
 }
 
@@ -1434,7 +1495,7 @@ Variable* Parser::Declare(Declaration* declaration,
   Variable* variable = scope->DeclareVariable(
       declaration, mode, init, &sloppy_mode_block_scope_function_redefinition,
       ok);
-  if (!*ok) {
+  if (!*ok | scanner()->has_parser_error_set()) {
     // If we only have the start position of a proxy, we can't highlight the
     // whole variable name.  Pretend its length is 1 so that we highlight at
     // least the first character.
@@ -1462,7 +1523,8 @@ Block* Parser::BuildInitializationBlock(
   Block* result = factory()->NewBlock(1, true);
   for (const auto& declaration : parsing_result->declarations) {
     DeclareAndInitializeVariables(result, &(parsing_result->descriptor),
-                                  &declaration, names, CHECK_OK);
+                                  &declaration, names);
+    RETURN_IF_PARSE_ERROR;
   }
   return result;
 }
@@ -1470,8 +1532,9 @@ Block* Parser::BuildInitializationBlock(
 Statement* Parser::DeclareFunction(const AstRawString* variable_name,
                                    FunctionLiteral* function, VariableMode mode,
                                    int pos, bool is_sloppy_block_function,
-                                   ZonePtrList<const AstRawString>* names,
-                                   bool* ok) {
+                                   ZonePtrList<const AstRawString>* names) {
+  bool ook = true;
+  bool* ok = &ook;
   VariableProxy* proxy =
       factory()->NewVariableProxy(variable_name, NORMAL_VARIABLE, pos);
   Declaration* declaration =
@@ -1492,7 +1555,9 @@ Statement* Parser::DeclareFunction(const AstRawString* variable_name,
 Statement* Parser::DeclareClass(const AstRawString* variable_name,
                                 Expression* value,
                                 ZonePtrList<const AstRawString>* names,
-                                int class_token_pos, int end_pos, bool* ok) {
+                                int class_token_pos, int end_pos) {
+  bool ook = true;
+  bool* ok = &ook;
   Declaration* decl = DeclareVariable(variable_name, VariableMode::kLet,
                                       class_token_pos, CHECK_OK);
   decl->proxy()->var()->set_initializer_position(end_pos);
@@ -1536,7 +1601,6 @@ void Parser::DeclareLabel(ZonePtrList<const AstRawString>** labels,
   // make later anyway so we should go back and fix this then.
   if (ContainsLabel(*labels, label) || TargetStackContainsLabel(label)) {
     ReportMessage(MessageTemplate::kLabelRedeclaration, label);
-    *ok = false;
     return;
   }
 
@@ -1605,11 +1669,10 @@ Expression* Parser::RewriteReturn(Expression* return_value, int pos) {
   return return_value;
 }
 
-Expression* Parser::RewriteDoExpression(Block* body, int pos, bool* ok) {
+Expression* Parser::RewriteDoExpression(Block* body, int pos) {
   Variable* result = NewTemporary(ast_value_factory()->dot_result_string());
   DoExpression* expr = factory()->NewDoExpression(body, result, pos);
   if (!Rewriter::Rewrite(this, GetClosureScope(), expr, ast_value_factory())) {
-    *ok = false;
     return nullptr;
   }
   return expr;
@@ -1677,7 +1740,7 @@ void Parser::RewriteCatchPattern(CatchInfo* catch_info, bool* ok) {
 
     catch_info->init_block = factory()->NewBlock(8, true);
     DeclareAndInitializeVariables(catch_info->init_block, &descriptor, &decl,
-                                  &catch_info->bound_names, ok);
+                                  &catch_info->bound_names);
   } else {
     catch_info->bound_names.Add(catch_info->name, zone());
   }
@@ -1697,7 +1760,6 @@ void Parser::ValidateCatchBlock(const CatchInfo& catch_info, bool* ok) {
               ? Scanner::Location::invalid()
               : Scanner::Location(position, position + 1);
       ReportMessageAt(location, MessageTemplate::kVarRedeclaration, name);
-      *ok = false;
     }
   }
 }
@@ -1739,9 +1801,10 @@ Statement* Parser::RewriteTryStatement(Block* try_block, Block* catch_block,
   }
 }
 
-void Parser::ParseAndRewriteGeneratorFunctionBody(int pos, FunctionKind kind,
-                                                  ZonePtrList<Statement>* body,
-                                                  bool* ok) {
+void Parser::ParseAndRewriteGeneratorFunctionBody(
+    int pos, FunctionKind kind, ZonePtrList<Statement>* body) {
+  bool ook = true;
+  bool* ok = &ook;
   // For ES6 Generators, we just prepend the initial yield.
   Expression* initial_yield = BuildInitialYield(pos, kind);
   body->Add(factory()->NewExpressionStatement(initial_yield, kNoSourcePosition),
@@ -1750,7 +1813,9 @@ void Parser::ParseAndRewriteGeneratorFunctionBody(int pos, FunctionKind kind,
 }
 
 void Parser::ParseAndRewriteAsyncGeneratorFunctionBody(
-    int pos, FunctionKind kind, ZonePtrList<Statement>* body, bool* ok) {
+    int pos, FunctionKind kind, ZonePtrList<Statement>* body) {
+  bool ook = true;
+  bool* ok = &ook;
   // For ES2017 Async Generators, we produce:
   //
   // try {
@@ -1779,7 +1844,7 @@ void Parser::ParseAndRewriteAsyncGeneratorFunctionBody(
       factory()->NewExpressionStatement(initial_yield, kNoSourcePosition),
       zone());
   ParseStatementList(try_block->statements(), Token::RBRACE, ok);
-  if (!*ok) return;
+  if (!*ok || scanner()->has_parser_error_set()) return;
 
   // Don't create iterator result for async generators, as the resume methods
   // will create it.
@@ -1987,7 +2052,8 @@ void Parser::DesugarBindingInForEachStatement(ForInfo* for_info,
 
     DeclareAndInitializeVariables(
         each_initialization_block, &descriptor, &decl,
-        collect_names ? &for_info->bound_names : nullptr, CHECK_OK_VOID);
+        collect_names ? &for_info->bound_names : nullptr);
+    RETURN_IF_PARSE_ERROR_VOID;
 
     // Annex B.3.5 prohibits the form
     // `try {} catch(e) { for (var e of {}); }`
@@ -2006,7 +2072,6 @@ void Parser::DesugarBindingInForEachStatement(ForInfo* for_info,
               for_info->bound_names.Contains(name)) {
             ReportMessageAt(for_info->parsing_result.bindings_loc,
                             MessageTemplate::kVarRedeclaration, name);
-            *ok = false;
             return;
           }
         }
@@ -2404,8 +2469,7 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
 }
 
 void Parser::AddArrowFunctionFormalParameters(
-    ParserFormalParameters* parameters, Expression* expr, int end_pos,
-    bool* ok) {
+    ParserFormalParameters* parameters, Expression* expr, int end_pos) {
   // ArrowFunctionFormals ::
   //    Nary(Token::COMMA, VariableProxy*, Tail)
   //    Binary(Token::COMMA, NonTailArrowFunctionFormals, Tail)
@@ -2431,11 +2495,13 @@ void Parser::AddArrowFunctionFormalParameters(
     // the first child expression.
     Expression* next = nary->first();
     for (size_t i = 0; i < nary->subsequent_length(); ++i) {
-      AddArrowFunctionFormalParameters(
-          parameters, next, nary->subsequent_op_position(i), CHECK_OK_VOID);
+      AddArrowFunctionFormalParameters(parameters, next,
+                                       nary->subsequent_op_position(i));
+      RETURN_IF_PARSE_ERROR_VOID;
       next = nary->subsequent(i);
     }
-    AddArrowFunctionFormalParameters(parameters, next, end_pos, CHECK_OK_VOID);
+    AddArrowFunctionFormalParameters(parameters, next, end_pos);
+    RETURN_IF_PARSE_ERROR_VOID;
     return;
   }
 
@@ -2449,8 +2515,8 @@ void Parser::AddArrowFunctionFormalParameters(
     Expression* left = binop->left();
     Expression* right = binop->right();
     int comma_pos = binop->position();
-    AddArrowFunctionFormalParameters(parameters, left, comma_pos,
-                                     CHECK_OK_VOID);
+    AddArrowFunctionFormalParameters(parameters, left, comma_pos);
+    RETURN_IF_PARSE_ERROR_VOID;
     // LHS of comma expression should be unparenthesized.
     expr = right;
   }
@@ -2485,15 +2551,14 @@ void Parser::AddArrowFunctionFormalParameters(
 
 void Parser::DeclareArrowFunctionFormalParameters(
     ParserFormalParameters* parameters, Expression* expr,
-    const Scanner::Location& params_loc, bool* ok) {
+    const Scanner::Location& params_loc) {
   if (expr->IsEmptyParentheses()) return;
 
-  AddArrowFunctionFormalParameters(parameters, expr, params_loc.end_pos,
-                                   CHECK_OK_VOID);
+  AddArrowFunctionFormalParameters(parameters, expr, params_loc.end_pos);
+  RETURN_IF_PARSE_ERROR_VOID;
 
   if (parameters->arity > Code::kMaxArguments) {
     ReportMessageAt(params_loc, MessageTemplate::kMalformedArrowFunParamList);
-    *ok = false;
     return;
   }
 
@@ -2514,7 +2579,9 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
     FunctionNameValidity function_name_validity, FunctionKind kind,
     int function_token_pos, FunctionLiteral::FunctionType function_type,
     LanguageMode language_mode,
-    ZonePtrList<const AstRawString>* arguments_for_wrapped_function, bool* ok) {
+    ZonePtrList<const AstRawString>* arguments_for_wrapped_function) {
+  bool ook = true;
+  bool* ok = &ook;
   // Function ::
   //   '(' FormalParameterList? ')' '{' FunctionBody '}'
   //
@@ -2646,7 +2713,10 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   scope->SetScopeName(function_name);
 #endif
 
-  if (!is_wrapped) Expect(Token::LPAREN, CHECK_OK);
+  if (!is_wrapped) {
+    Expect(Token::LPAREN);
+    RETURN_IF_PARSE_ERROR;
+  }
   scope->set_start_position(position());
 
   // Eager or lazy parse? If is_lazy_top_level_function, we'll parse
@@ -2658,7 +2728,8 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
       should_preparse &&
       SkipFunction(function_name, kind, function_type, scope, &num_parameters,
                    &produced_preparsed_scope_data, is_lazy_top_level_function,
-                   &eager_compile_hint, CHECK_OK);
+                   &eager_compile_hint);
+  RETURN_IF_PARSE_ERROR;
   if (!did_preparse_successfully) {
     should_post_parallel_task = false;
     body = ParseFunction(
@@ -2693,13 +2764,15 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
   // since the function can declare itself strict.
   language_mode = scope->language_mode();
   CheckFunctionName(language_mode, function_name, function_name_validity,
-                    function_name_location, CHECK_OK);
+                    function_name_location);
+  RETURN_IF_PARSE_ERROR;
 
   if (is_strict(language_mode)) {
-    CheckStrictOctalLiteral(scope->start_position(), scope->end_position(),
-                            CHECK_OK);
+    CheckStrictOctalLiteral(scope->start_position(), scope->end_position());
+    RETURN_IF_PARSE_ERROR;
   }
-  CheckConflictingVarDeclarations(scope, CHECK_OK);
+  CheckConflictingVarDeclarations(scope);
+  RETURN_IF_PARSE_ERROR;
 
   FunctionLiteral::ParameterFlag duplicate_parameters =
       has_duplicate_parameters ? FunctionLiteral::kHasDuplicateParameters
@@ -2729,7 +2802,7 @@ bool Parser::SkipFunction(
     FunctionLiteral::FunctionType function_type,
     DeclarationScope* function_scope, int* num_parameters,
     ProducedPreParsedScopeData** produced_preparsed_scope_data, bool may_abort,
-    FunctionLiteral::EagerCompileHint* hint, bool* ok) {
+    FunctionLiteral::EagerCompileHint* hint) {
   FunctionState function_state(&function_state_, &scope_, function_scope);
   function_scope->set_zone(&preparser_zone_);
 
@@ -2745,6 +2818,9 @@ bool Parser::SkipFunction(
     LanguageMode language_mode;
     int num_inner_functions;
     bool uses_super_property;
+    if (stack_overflow()) {
+      return true;
+    }
     *produced_preparsed_scope_data =
         consumed_preparsed_scope_data_->GetDataForSkippableFunction(
             main_zone(), function_scope->start_position(), &end_position,
@@ -2755,7 +2831,8 @@ bool Parser::SkipFunction(
     function_scope->set_is_skipped_function(true);
     function_scope->set_end_position(end_position);
     scanner()->SeekForward(end_position - 1);
-    Expect(Token::RBRACE, CHECK_OK_VALUE(kLazyParsingComplete));
+    Expect(Token::RBRACE);
+    RETURN_IF_PARSE_ERROR_VALUE(kLazyParsingComplete);
     SetLanguageMode(function_scope, language_mode);
     if (uses_super_property) {
       function_scope->RecordSuperPropertyUsage();
@@ -2787,7 +2864,6 @@ bool Parser::SkipFunction(
   if (result == PreParser::kPreParseStackOverflow) {
     // Propagate stack overflow.
     set_stack_overflow();
-    *ok = false;
   } else if (pending_error_handler()->has_error_unidentifiable_by_preparser()) {
     // If we encounter an error that the preparser can not identify we reset to
     // the state before preparsing. The caller may then fully parse the function
@@ -2797,13 +2873,14 @@ bool Parser::SkipFunction(
     pending_error_handler()->clear_unidentifiable_error();
     return false;
   } else if (pending_error_handler()->has_pending_error()) {
-    *ok = false;
+    DCHECK(scanner()->has_parser_error_set());
   } else {
     set_allow_eval_cache(reusable_preparser()->allow_eval_cache());
 
     PreParserLogger* logger = reusable_preparser()->logger();
     function_scope->set_end_position(logger->end());
-    Expect(Token::RBRACE, CHECK_OK_VALUE(kLazyParsingComplete));
+    Expect(Token::RBRACE);
+    RETURN_IF_PARSE_ERROR_VALUE(kLazyParsingComplete);
     total_preparse_skipped_ +=
         function_scope->end_position() - function_scope->start_position();
     *num_parameters = logger->num_parameters();
@@ -2879,9 +2956,8 @@ void Parser::RewriteParameterInitializer(Expression* expr) {
   rewriter.Run();
 }
 
-
 Block* Parser::BuildParameterInitializationBlock(
-    const ParserFormalParameters& parameters, bool* ok) {
+    const ParserFormalParameters& parameters) {
   DCHECK(!parameters.is_simple);
   DCHECK(scope()->is_function_scope());
   DCHECK_EQ(scope(), parameters.scope);
@@ -2937,13 +3013,14 @@ Block* Parser::BuildParameterInitializationBlock(
     BlockState block_state(&scope_, param_scope);
     DeclarationParsingResult::Declaration decl(
         parameter->pattern, parameter->initializer_end_position, initial_value);
-    DeclareAndInitializeVariables(param_block, &descriptor, &decl, nullptr,
-                                  CHECK_OK);
+    DeclareAndInitializeVariables(param_block, &descriptor, &decl, nullptr);
+    RETURN_IF_PARSE_ERROR;
 
     if (param_block != init_block) {
       param_scope = param_scope->FinalizeBlockScope();
       if (param_scope != nullptr) {
-        CheckConflictingVarDeclarations(param_scope, CHECK_OK);
+        CheckConflictingVarDeclarations(param_scope);
+        RETURN_IF_PARSE_ERROR;
       }
       init_block->statements()->Add(param_block, zone());
     }
@@ -3060,30 +3137,30 @@ ZonePtrList<Statement>* Parser::ParseFunction(
       if (position < expected_parameters_end_pos) {
         ReportMessageAt(Scanner::Location(position, position + 1),
                         MessageTemplate::kArgStringTerminatesParametersEarly);
-        *ok = false;
         return nullptr;
       } else if (position > expected_parameters_end_pos) {
         ReportMessageAt(Scanner::Location(expected_parameters_end_pos - 2,
                                           expected_parameters_end_pos),
                         MessageTemplate::kUnexpectedEndOfArgString);
-        *ok = false;
         return nullptr;
       }
     }
-    Expect(Token::RPAREN, CHECK_OK);
+    Expect(Token::RPAREN);
+    RETURN_IF_PARSE_ERROR;
     int formals_end_position = scanner()->location().end_pos;
 
     CheckArityRestrictions(formals.arity, kind, formals.has_rest,
                            function_scope->start_position(),
                            formals_end_position, CHECK_OK);
-    Expect(Token::LBRACE, CHECK_OK);
+    Expect(Token::LBRACE);
+    RETURN_IF_PARSE_ERROR;
   }
   *num_parameters = formals.num_parameters();
   *function_length = formals.function_length;
 
   ZonePtrList<Statement>* body = new (zone()) ZonePtrList<Statement>(8, zone());
   ParseFunctionBody(body, function_name, pos, formals, kind, function_type,
-                    FunctionBodyType::kBlock, true, ok);
+                    FunctionBodyType::kBlock, true);
 
   RewriteDestructuringAssignments();
 
@@ -3096,8 +3173,9 @@ ZonePtrList<Statement>* Parser::ParseFunction(
 }
 
 void Parser::DeclareClassVariable(const AstRawString* name,
-                                  ClassInfo* class_info, int class_token_pos,
-                                  bool* ok) {
+                                  ClassInfo* class_info, int class_token_pos) {
+  bool ook = true;
+  bool* ok = &ook;
 #ifdef DEBUG
   scope()->SetScopeName(name);
 #endif
@@ -3136,8 +3214,10 @@ void Parser::DeclareClassProperty(const AstRawString* class_name,
                                   const AstRawString* property_name,
                                   ClassLiteralProperty::Kind kind,
                                   bool is_static, bool is_constructor,
-                                  bool is_computed_name, ClassInfo* class_info,
-                                  bool* ok) {
+                                  bool is_computed_name,
+                                  ClassInfo* class_info) {
+  bool ook = true;
+  bool* ok = &ook;
   if (is_constructor) {
     DCHECK(!class_info->constructor);
     class_info->constructor = property->value()->AsFunctionLiteral();
@@ -3213,7 +3293,7 @@ FunctionLiteral* Parser::CreateInitializerFunction(
 Expression* Parser::RewriteClassLiteral(Scope* block_scope,
                                         const AstRawString* name,
                                         ClassInfo* class_info, int pos,
-                                        int end_pos, bool* ok) {
+                                        int end_pos) {
   DCHECK_NOT_NULL(block_scope);
   DCHECK_EQ(block_scope->scope_type(), BLOCK_SCOPE);
   DCHECK_EQ(block_scope->language_mode(), LanguageMode::kStrict);
@@ -3256,7 +3336,7 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
   return class_literal;
 }
 
-void Parser::CheckConflictingVarDeclarations(Scope* scope, bool* ok) {
+void Parser::CheckConflictingVarDeclarations(Scope* scope) {
   Declaration* decl = scope->CheckConflictingVarDeclarations();
   if (decl != nullptr) {
     // In ES6, conflicting variable bindings are early errors.
@@ -3267,7 +3347,6 @@ void Parser::CheckConflictingVarDeclarations(Scope* scope, bool* ok) {
             ? Scanner::Location::invalid()
             : Scanner::Location(position, position + 1);
     ReportMessageAt(location, MessageTemplate::kVarRedeclaration, name);
-    *ok = false;
   }
 }
 
@@ -3586,8 +3665,7 @@ Expression* Parser::ExpressionListToExpression(ZonePtrList<Expression>* args) {
 
 // This method completes the desugaring of the body of async_function.
 void Parser::RewriteAsyncFunctionBody(ZonePtrList<Statement>* body,
-                                      Block* block, Expression* return_value,
-                                      bool* ok) {
+                                      Block* block, Expression* return_value) {
   // function async_function() {
   //   .generator_object = %_AsyncFunctionEnter();
   //   BuildRejectPromiseOnException({
