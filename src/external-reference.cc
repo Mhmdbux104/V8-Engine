@@ -135,6 +135,11 @@ ExternalReference ExternalReference::handle_scope_implementer_address(
   return ExternalReference(isolate->handle_scope_implementer_address());
 }
 
+ExternalReference ExternalReference::default_microtask_queue_address(
+    Isolate* isolate) {
+  return ExternalReference(isolate->default_microtask_queue_address());
+}
+
 ExternalReference ExternalReference::interpreter_dispatch_table_address(
     Isolate* isolate) {
   return ExternalReference(isolate->interpreter()->dispatch_table_address());
@@ -965,6 +970,11 @@ ExternalReference ExternalReference::wasm_thread_in_wasm_flag_address_address(
 ExternalReference ExternalReference::fixed_typed_array_base_data_offset() {
   return ExternalReference(reinterpret_cast<void*>(
       FixedTypedArrayBase::kDataOffset - kHeapObjectTag));
+}
+
+ExternalReference ExternalReference::call_enqueue_microtask_function() {
+  return ExternalReference(
+      Redirect(FUNCTION_ADDR(MicrotaskQueue::CallEnqueueMicrotask)));
 }
 
 bool operator==(ExternalReference lhs, ExternalReference rhs) {
