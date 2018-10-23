@@ -842,6 +842,8 @@ namespace internal {
   CPP(ObjectSeal)                                                              \
   TFS(ObjectToString, kReceiver)                                               \
   TFJ(ObjectValues, 1, kReceiver, kObject)                                     \
+  /* https://tc39.github.io/proposal-object-from-entries/ */                   \
+  TFJ(ObjectFromEntries, 1, kReceiver, kIterable)                              \
                                                                                \
   /* instanceof */                                                             \
   TFC(OrdinaryHasInstance, Compare, 1)                                         \
