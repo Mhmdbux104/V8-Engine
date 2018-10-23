@@ -21,8 +21,6 @@ v8::Local<v8::String> subtypeForInternalType(v8::Isolate* isolate,
   switch (type) {
     case V8InternalValueType::kEntry:
       return toV8StringInternalized(isolate, "internal#entry");
-    case V8InternalValueType::kLocation:
-      return toV8StringInternalized(isolate, "internal#location");
     case V8InternalValueType::kScope:
       return toV8StringInternalized(isolate, "internal#scope");
     case V8InternalValueType::kScopeList:
@@ -62,6 +60,8 @@ bool markArrayEntriesAsInternal(v8::Local<v8::Context> context,
 v8::Local<v8::Value> v8InternalValueTypeFrom(v8::Local<v8::Context> context,
                                              v8::Local<v8::Object> object) {
   v8::Isolate* isolate = context->GetIsolate();
+  v8::MicrotasksScope microtasksScope(isolate,
+                                      v8::MicrotasksScope::kDoNotRunMicrotasks);
   v8::Local<v8::Private> privateValue = internalSubtypePrivate(isolate);
   if (!object->HasPrivate(context, privateValue).FromMaybe(false))
     return v8::Null(isolate);
