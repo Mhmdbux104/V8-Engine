@@ -51,9 +51,9 @@ Running test: testObject
         result : [
             [0] : {
                 configurable : false
-                enumerable : true
+                enumerable : false
                 isOwn : true
-                name : d
+                name : a
                 value : {
                     description : 42
                     type : number
@@ -65,18 +65,6 @@ Running test: testObject
                 configurable : false
                 enumerable : false
                 isOwn : true
-                name : a
-                value : {
-                    description : 42
-                    type : number
-                    value : 42
-                }
-                writable : false
-            }
-            [2] : {
-                configurable : false
-                enumerable : false
-                isOwn : true
                 name : b
                 value : {
                     description : 42
@@ -85,11 +73,23 @@ Running test: testObject
                 }
                 writable : true
             }
-            [3] : {
+            [2] : {
                 configurable : true
                 enumerable : false
                 isOwn : true
                 name : c
+                value : {
+                    description : 42
+                    type : number
+                    value : 42
+                }
+                writable : false
+            }
+            [3] : {
+                configurable : false
+                enumerable : true
+                isOwn : true
+                name : d
                 value : {
                     description : 42
                     type : number
@@ -114,6 +114,7 @@ Running test: testObject
                     objectId : <objectId>
                     type : function
                 }
+                writable : false
             }
             [5] : {
                 configurable : false
