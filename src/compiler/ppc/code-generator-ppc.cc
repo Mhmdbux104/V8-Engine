@@ -554,9 +554,9 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen, Instruction* instr,
     } else {                                          \
       __ asm_instrx(result, operand);                 \
     }                                                 \
+    if (i.InputInt32(2)) __ lwsync();                 \
     DCHECK_EQ(LeaveRC, i.OutputRCBit());              \
   } while (0)
-
 
 #define ASSEMBLE_LOAD_INTEGER(asm_instr, asm_instrx) \
   do {                                               \
@@ -568,11 +568,11 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen, Instruction* instr,
     } else {                                         \
       __ asm_instrx(result, operand);                \
     }                                                \
+    if (i.InputInt32(2)) __ lwsync();                \
     DCHECK_EQ(LeaveRC, i.OutputRCBit());             \
   } while (0)
 
-
-#define ASSEMBLE_STORE_FLOAT32()                         \
+#define ASSEMBLE_STORE_FLOAT(asm_instr, asm_instrx)      \
   do {                                                   \
     size_t index = 0;                                    \
     AddressingMode mode = kMode_None;                    \
@@ -581,28 +581,13 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen, Instruction* instr,
     /* removed frsp as instruction-selector checked */   \
     /* value to be kFloat32 */                           \
     if (mode == kMode_MRI) {                             \
-      __ stfs(value, operand);                           \
+      __ asm_instr(value, operand);                      \
     } else {                                             \
-      __ stfsx(value, operand);                          \
+      __ asm_instrx(value, operand);                     \
     }                                                    \
+    if (i.InputInt32(3)) __ sync();                      \
     DCHECK_EQ(LeaveRC, i.OutputRCBit());                 \
   } while (0)
-
-
-#define ASSEMBLE_STORE_DOUBLE()                          \
-  do {                                                   \
-    size_t index = 0;                                    \
-    AddressingMode mode = kMode_None;                    \
-    MemOperand operand = i.MemoryOperand(&mode, &index); \
-    DoubleRegister value = i.InputDoubleRegister(index); \
-    if (mode == kMode_MRI) {                             \
-      __ stfd(value, operand);                           \
-    } else {                                             \
-      __ stfdx(value, operand);                          \
-    }                                                    \
-    DCHECK_EQ(LeaveRC, i.OutputRCBit());                 \
-  } while (0)
-
 
 #define ASSEMBLE_STORE_INTEGER(asm_instr, asm_instrx)    \
   do {                                                   \
@@ -615,6 +600,7 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen, Instruction* instr,
     } else {                                             \
       __ asm_instrx(value, operand);                     \
     }                                                    \
+    if (i.InputInt32(3)) __ sync();                      \
     DCHECK_EQ(LeaveRC, i.OutputRCBit());                 \
   } while (0)
 
@@ -1970,41 +1956,22 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
 #endif
     case kPPC_StoreFloat32:
-      ASSEMBLE_STORE_FLOAT32();
+      ASSEMBLE_STORE_FLOAT(stfs, stfsx);
       break;
     case kPPC_StoreDouble:
-      ASSEMBLE_STORE_DOUBLE();
+      ASSEMBLE_STORE_FLOAT(stfd, stfdx);
       break;
     case kWord32AtomicLoadInt8:
-      ASSEMBLE_ATOMIC_LOAD_INTEGER(lbz, lbzx);
-      __ extsb(i.OutputRegister(), i.OutputRegister());
-      break;
     case kPPC_AtomicLoadUint8:
-      ASSEMBLE_ATOMIC_LOAD_INTEGER(lbz, lbzx);
-      break;
     case kWord32AtomicLoadInt16:
-      ASSEMBLE_ATOMIC_LOAD_INTEGER(lha, lhax);
-      break;
     case kPPC_AtomicLoadUint16:
-      ASSEMBLE_ATOMIC_LOAD_INTEGER(lhz, lhzx);
-      break;
     case kPPC_AtomicLoadWord32:
-      ASSEMBLE_ATOMIC_LOAD_INTEGER(lwz, lwzx);
-      break;
     case kPPC_AtomicLoadWord64:
-      ASSEMBLE_ATOMIC_LOAD_INTEGER(ld, ldx);
-      break;
     case kPPC_AtomicStoreUint8:
-      ASSEMBLE_ATOMIC_STORE_INTEGER(stb, stbx);
-      break;
     case kPPC_AtomicStoreUint16:
-      ASSEMBLE_ATOMIC_STORE_INTEGER(sth, sthx);
-      break;
     case kPPC_AtomicStoreWord32:
-      ASSEMBLE_ATOMIC_STORE_INTEGER(stw, stwx);
-      break;
     case kPPC_AtomicStoreWord64:
-      ASSEMBLE_ATOMIC_STORE_INTEGER(std, stdx);
+      UNREACHABLE();
       break;
     case kWord32AtomicExchangeInt8:
       ASSEMBLE_ATOMIC_EXCHANGE_INTEGER(lbarx, stbcx);
