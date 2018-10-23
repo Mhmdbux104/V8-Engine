@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0a34718_e3a19bc2",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-23T11:31:04Z",
+      "side": 1,
+      "message": "As discussed offline: Since the file name was chosen because you intend to rename this class to CompilationEnv, we should leave a TODO here in this regard. Otherwise the file name choice seems pretty arbitrary.",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "fb90f273320c058946220f99a69585696a257e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de619be8_8ee873dc",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-23T11:31:04Z",
+      "side": 1,
+      "message": "The implementation of these functions still lives in \"module-compiler.cc\". I am borderline OK with this to untangle include dependencies, but then lets leave a comment stating where the implementation is.",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "fb90f273320c058946220f99a69585696a257e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f72e33_cdbea661",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-23T11:31:04Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 79,
+        "startChar": 59,
+        "endLine": 79,
+        "endChar": 78
+      },
+      "revId": "fb90f273320c058946220f99a69585696a257e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
