@@ -26,14 +26,20 @@ namespace internal {
 // thus it must never be used where only a single statement
 // is correct (e.g. an if statement branch w/o braces)!
 
-#define CHECK_OK_VALUE(x) ok); \
-  if (!*ok) return x;          \
+#define CHECK_OK_VALUE(x) ok);                             \
+  if (!*ok || scanner()->has_parser_error_set()) return x; \
   ((void)0
 #define DUMMY )  // to make indentation work
 #undef DUMMY
 
 #define CHECK_OK CHECK_OK_VALUE(Expression::Default())
 #define CHECK_OK_VOID CHECK_OK_VALUE(this->Void())
+
+#define RETURN_IF_PARSE_ERROR_VALUE(x) \
+  if (scanner()->has_parser_error_set()) return x;
+
+#define RETURN_IF_PARSE_ERROR RETURN_IF_PARSE_ERROR_VALUE(Expression::Default())
+#define RETURN_IF_PARSE_ERROR_VOID RETURN_IF_PARSE_ERROR_VALUE(this->Void())
 
 namespace {
 
@@ -107,7 +113,7 @@ PreParser::PreParseResult PreParser::PreParseProgram() {
   if (!ok) {
     ReportUnexpectedToken(scanner()->current_token());
   } else if (is_strict(language_mode())) {
-    CheckStrictOctalLiteral(start_position, scanner()->location().end_pos, &ok);
+    CheckStrictOctalLiteral(start_position, scanner()->location().end_pos);
   }
   return kPreParseSuccess;
 }
@@ -164,7 +170,8 @@ PreParser::PreParseResult PreParser::PreParseFunction(
             pending_error_handler()->has_error_unidentifiable_by_preparser()
                 ? kPreParseNotIdentifiableError
                 : kPreParseSuccess));
-    Expect(Token::RPAREN, CHECK_OK_VALUE(kPreParseSuccess));
+    Expect(Token::RPAREN);
+    RETURN_IF_PARSE_ERROR_VALUE(kPreParseSuccess);
     int formals_end_position = scanner()->location().end_pos;
 
     CheckArityRestrictions(
@@ -172,7 +179,8 @@ PreParser::PreParseResult PreParser::PreParseFunction(
         formals_end_position, CHECK_OK_VALUE(kPreParseSuccess));
   }
 
-  Expect(Token::LBRACE, CHECK_OK_VALUE(kPreParseSuccess));
+  Expect(Token::LBRACE);
+  RETURN_IF_PARSE_ERROR_VALUE(kPreParseSuccess);
   DeclarationScope* inner_scope = function_scope;
   LazyParsingResult result;
 
@@ -216,9 +224,9 @@ PreParser::PreParseResult PreParser::PreParseFunction(
   } else if (stack_overflow()) {
     return kPreParseStackOverflow;
   } else if (pending_error_handler()->has_error_unidentifiable_by_preparser()) {
-    DCHECK(!*ok);
+    // DCHECK(!*ok);
     return kPreParseNotIdentifiableError;
-  } else if (!*ok) {
+  } else if (!*ok || scanner()->has_parser_error_set()) {
     DCHECK(pending_error_handler()->has_pending_error());
   } else {
     DCHECK_EQ(Token::RBRACE, scanner()->peek());
@@ -227,8 +235,8 @@ PreParser::PreParseResult PreParser::PreParseFunction(
     if (!IsArrowFunction(kind)) {
       // Validate parameter names. We can do this only after parsing the
       // function, since the function can declare itself strict.
-      ValidateFormalParameters(language_mode(), allow_duplicate_parameters, ok);
-      if (!*ok) {
+      ValidateFormalParameters(language_mode(), allow_duplicate_parameters);
+      if (scanner()->has_parser_error_set()) {
         if (pending_error_handler()->has_error_unidentifiable_by_preparser()) {
           return kPreParseNotIdentifiableError;
         } else {
@@ -247,11 +255,14 @@ PreParser::PreParseResult PreParser::PreParseFunction(
       *produced_preparsed_scope_data = ProducedPreParsedScopeData::For(
           preparsed_scope_data_builder_, main_zone());
     }
-    DCHECK(!pending_error_handler()->has_error_unidentifiable_by_preparser());
+
+    if (pending_error_handler()->has_error_unidentifiable_by_preparser()) {
+      return kPreParseNotIdentifiableError;
+    }
 
     if (is_strict(function_scope->language_mode())) {
       int end_pos = scanner()->location().end_pos;
-      CheckStrictOctalLiteral(function_scope->start_position(), end_pos, ok);
+      CheckStrictOctalLiteral(function_scope->start_position(), end_pos);
     }
   }
 
@@ -311,18 +322,21 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
   ExpressionClassifier formals_classifier(this);
   int func_id = GetNextFunctionLiteralId();
 
-  Expect(Token::LPAREN, CHECK_OK);
+  Expect(Token::LPAREN);
+  RETURN_IF_PARSE_ERROR;
   int start_position = scanner()->location().beg_pos;
   function_scope->set_start_position(start_position);
   PreParserFormalParameters formals(function_scope);
   ParseFormalParameterList(&formals, CHECK_OK);
-  Expect(Token::RPAREN, CHECK_OK);
+  Expect(Token::RPAREN);
+  RETURN_IF_PARSE_ERROR;
   int formals_end_position = scanner()->location().end_pos;
 
   CheckArityRestrictions(formals.arity, kind, formals.has_rest, start_position,
                          formals_end_position, CHECK_OK);
 
-  Expect(Token::LBRACE, CHECK_OK);
+  Expect(Token::LBRACE);
+  RETURN_IF_PARSE_ERROR;
 
   // Parse function body.
   PreParserStatementList body;
@@ -341,11 +355,13 @@ PreParser::Expression PreParser::ParseFunctionLiteral(
   // Validate name and parameter names. We can do this only after parsing the
   // function, since the function can declare itself strict.
   CheckFunctionName(language_mode, function_name, function_name_validity,
-                    function_name_location, CHECK_OK);
+                    function_name_location);
+  RETURN_IF_PARSE_ERROR;
 
   int end_position = scanner()->location().end_pos;
   if (is_strict(language_mode)) {
-    CheckStrictOctalLiteral(start_position, end_position, CHECK_OK);
+    CheckStrictOctalLiteral(start_position, end_position);
+    RETURN_IF_PARSE_ERROR;
   }
 
   if (preparsed_scope_data_builder_scope) {
@@ -443,6 +459,8 @@ void PreParser::DeclareAndInitializeVariables(
   }
 }
 
+#undef RETURN_IF_PARSE_ERROR
+#undef RETURN_IF_PARSE_ERROR_CUSTOM
 #undef CHECK_OK
 #undef CHECK_OK_CUSTOM
 
