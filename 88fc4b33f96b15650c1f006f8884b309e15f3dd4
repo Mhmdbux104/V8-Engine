@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7518789a_7879c3bc",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-23T02:34:16Z",
+      "side": 1,
+      "message": "Done. It was to appease the StringRepeat TFS (had an assert that the count \u003c String::kMaxLength).  In my latest PS, I have removed StringRepeat\u0027s assert as I think it\u0027s unnecessary as StringAdd_CheckNone will properly check and throw if the overall string goes beyond String::kMaxLength.",
+      "parentUuid": "94dbe0ff_d8675c67",
+      "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5941b5a_336ebaca",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fbfedf6_75c519b1",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-23T02:34:16Z",
+      "side": 1,
+      "message": "I have switched ArrayJoin to a builtin and added CallArrayJoin that uses GotoIfException that should catch all exceptions in the general algorithm (ToString, GetProperty, invalid string lengths, etc.).",
+      "parentUuid": "b5941b5a_336ebaca",
+      "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5b3c7e7_12b7b922",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-23T02:34:16Z",
+      "side": 1,
+      "message": "This is no longer the case with the removal of the IfInvalidStringLength label.",
+      "parentUuid": "2ac2cbe0_6630da75",
+      "range": {
+        "startLine": 486,
+        "startChar": 6,
+        "endLine": 486,
+        "endChar": 26
+      },
+      "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +168,24 @@
       "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "095fe3ff_d407c686",
+        "filename": "test/mjsunit/array-join-invalid-string-length.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-23T02:34:16Z",
+      "side": 1,
+      "message": "Done. Nice! I didn\u0027t see that.",
+      "parentUuid": "bb825926_aebed0c7",
+      "revId": "88fc4b33f96b15650c1f006f8884b309e15f3dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

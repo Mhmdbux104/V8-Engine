@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1ed9c81_f4d9b43c",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-23T02:34:16Z",
+      "side": 1,
+      "message": "Tobias,\n\nI was hoping to simply make ArrayJoin a builtin, but Torque didn\u0027t like  `useToLocaleString: constexpr bool` parameter.  I got the following error:\n\n#\n# Fatal error in ../../src/torque/types.h, line 354\n# Debug check failed: !type-\u003eIsConstexpr(). \n\nShould this work? I was hoping 2 ArrayJoin builtins would be auto generated (when useToLocaleString true and the other when it\u0027s false).\n\nThanks.",
+      "revId": "a406c2d47322da830e41888aeb6a5b11172723a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
