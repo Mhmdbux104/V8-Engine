@@ -2657,8 +2657,13 @@ typename ParserBase<Impl>::ExpressionListT ParserBase<Impl>::ParseArguments(
     bool is_spread = Check(Token::ELLIPSIS);
     int expr_pos = peek_position();
 
-    ExpressionT argument =
-        ParseAssignmentExpression(true, CHECK_OK_CUSTOM(NullExpressionList));
+    ExpressionT argument;
+    {
+      ExpressionClassifier binding_classifier(this);
+      argument =
+          ParseAssignmentExpression(true, CHECK_OK_CUSTOM(NullExpressionList));
+      Accumulate(ExpressionClassifier::AllProductions);
+    }
     if (maybe_arrow) {
       if (!impl()->IsIdentifier(argument)) {
         classifier()->previous()->RecordNonSimpleParameter();
