@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0605fdfd_eb05a3b4",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-23T17:53:59Z",
+      "side": 1,
+      "message": "DCHECK that only one of these is non empty.",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 49
+      },
+      "revId": "4f472196c42e0c4dbb0e119d5d80e44b7784c968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189a0eef_6cde5969",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-23T17:53:59Z",
+      "side": 1,
+      "message": "Please add a comment explaining why this is a near_call",
+      "range": {
+        "startLine": 340,
+        "startChar": 4,
+        "endLine": 340,
+        "endChar": 54
+      },
+      "revId": "4f472196c42e0c4dbb0e119d5d80e44b7784c968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5e3f005_f2eb1a97",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-10-23T17:53:59Z",
+      "side": 1,
+      "message": "How about adding a separate simple version for wasm only and making this one private?\n\nvoid CallRecordWriteStub(Register object, Register address,\n                         RememberedSetAction remembered_set_action,\n                         SaveFPRegsMode fp_mode, Address wasm_target);\n\nThis could then dispatch to the private one and pass the record write interface descriptor.",
+      "range": {
+        "startLine": 482,
+        "startChar": 7,
+        "endLine": 482,
+        "endChar": 26
+      },
+      "revId": "4f472196c42e0c4dbb0e119d5d80e44b7784c968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
