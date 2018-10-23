@@ -34,6 +34,24 @@
       "revId": "a406c2d47322da830e41888aeb6a5b11172723a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e58b1478_cb899dee",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-23T13:41:33Z",
+      "side": 1,
+      "message": "Torque would have to duplicate the builtin for each constexpr argument combination, as it is done for generics. Technically, that\u0027s impossible for now, since constexpr values are only computed at mksnapshot time, when it is too late to create builtins.\nAn alternative would be to use generics, but that\u0027s clumsy too (using types as a replacement for boolean values) and it\u0027s impossible to call generics from CSA.\nThe current solution is not too good since it generates almost twice the amount of code necessary.\n\nI would recommend to define two builtins, that just forward to a Torque macro with constexpr argument. This way calling it from CSA is easy, and we do not duplicate the generated code. Something like:\n\nbuiltin ArrayJoinWithToLocaleString(\n      context: Context, receiver: JSReceiver,\n      sep: String, lenNumber: Number, locales: Object,\n      options: Object): Object {\n  return ArrayJoin(..., true, ...);\n}\nbuiltin ArrayJoinWithoutToLocaleString(\n      context: Context, receiver: JSReceiver,\n      sep: String, lenNumber: Number, locales: Object,\n      options: Object): Object {\n  return ArrayJoin(..., false, ...);\n}",
+      "parentUuid": "25d3b917_c322d7a8",
+      "revId": "a406c2d47322da830e41888aeb6a5b11172723a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
