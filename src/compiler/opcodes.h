@@ -380,6 +380,7 @@
   V(CheckNumber)                        \
   V(CheckInternalizedString)            \
   V(CheckReceiver)                      \
+  V(CheckReceiverOrOddball)             \
   V(CheckString)                        \
   V(CheckSymbol)                        \
   V(CheckSmi)                           \

@@ -50,7 +50,9 @@ class JSBinopReduction final {
       case CompareOperationHint::kString:
       case CompareOperationHint::kSymbol:
       case CompareOperationHint::kBigInt:
+      case CompareOperationHint::kOddball:
       case CompareOperationHint::kReceiver:
+      case CompareOperationHint::kReceiverOrOddball:
       case CompareOperationHint::kInternalizedString:
         break;
     }
@@ -69,6 +71,13 @@ class JSBinopReduction final {
     return (CompareOperationHintOf(node_->op()) ==
             CompareOperationHint::kReceiver) &&
            BothInputsMaybe(Type::Receiver());
+  }
+
+  bool IsReceiverOrOddballCompareOperation() {
+    DCHECK_EQ(1, node_->op()->EffectOutputCount());
+    return (CompareOperationHintOf(node_->op()) ==
+            CompareOperationHint::kReceiverOrOddball) &&
+           BothInputsMaybe(Type::ReceiverOrOddball());
   }
 
   bool IsStringCompareOperation() {
@@ -118,6 +127,14 @@ class JSBinopReduction final {
   void CheckLeftInputToReceiver() {
     Node* left_input = graph()->NewNode(simplified()->CheckReceiver(), left(),
                                         effect(), control());
+    node_->ReplaceInput(0, left_input);
+    update_effect(left_input);
+  }
+
+  // Inserts a CheckReceiverOrOddball for the left input.
+  void CheckLeftInputToReceiverOrOddball() {
+    Node* left_input = graph()->NewNode(simplified()->CheckReceiverOrOddball(),
+                                        left(), effect(), control());
     node_->ReplaceInput(0, left_input);
     update_effect(left_input);
   }
@@ -880,6 +897,12 @@ Reduction JSTypedLowering::ReduceJSStrictEqual(Node* node) {
     // as a strict equality comparison with a Receiver can only yield true if
     // both sides refer to the same Receiver.
     r.CheckLeftInputToReceiver();
+    return r.ChangeToPureOperator(simplified()->ReferenceEqual());
+  } else if (r.IsReceiverOrOddballCompareOperation()) {
+    // For strict equality, it's enough to know that one input is a Receiver
+    // or an Oddball, as a strict equality comparison with a Receiver and/or
+    // Oddball can only yield true if both sides refer to the same instance.
+    r.CheckLeftInputToReceiverOrOddball();
     return r.ChangeToPureOperator(simplified()->ReferenceEqual());
   } else if (r.IsStringCompareOperation()) {
     r.CheckInputsToString();
