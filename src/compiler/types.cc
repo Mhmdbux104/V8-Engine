@@ -277,6 +277,7 @@ Type::bitset BitsetType::Lub(const MapRefLike& map) {
     case ORDERED_HASH_MAP_TYPE:
     case ORDERED_HASH_SET_TYPE:
     case NAME_DICTIONARY_TYPE:
+    case SMALL_NAME_DICTIONARY_TYPE:
     case GLOBAL_DICTIONARY_TYPE:
     case NUMBER_DICTIONARY_TYPE:
     case SIMPLE_NUMBER_DICTIONARY_TYPE:

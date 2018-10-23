@@ -57,11 +57,11 @@ void HashTableBase::SetNumberOfDeletedElements(int nod) {
 }
 
 template <typename Key>
-RootIndex BaseShape<Key>::GetMapRootIndex() {
+RootIndex BaseShape<Key>::GetMapRootIndex(int size) {
   return RootIndex::kHashTableMap;
 }
 
-RootIndex EphemeronHashTableShape::GetMapRootIndex() {
+RootIndex EphemeronHashTableShape::GetMapRootIndex(int size) {
   return RootIndex::kEphemeronHashTableMap;
 }
 

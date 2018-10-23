@@ -3428,7 +3428,11 @@ TNode<NameDictionary> CodeStubAssembler::AllocateNameDictionaryWithCapacity(
   Comment("Initialize NameDictionary");
   // Initialize FixedArray fields.
   DCHECK(RootsTable::IsImmortalImmovable(RootIndex::kNameDictionaryMap));
-  StoreMapNoWriteBarrier(result, RootIndex::kNameDictionaryMap);
+  TNode<Object> map = Select<Object>(
+      IntPtrGreaterThan(capacity, IntPtrConstant(256)),
+      [=] { return LoadRoot(RootIndex::kNameDictionaryMap); },
+      [=] { return LoadRoot(RootIndex::kSmallNameDictionaryMap); });
+  StoreMapNoWriteBarrier(result, map);
   StoreObjectFieldNoWriteBarrier(result, FixedArray::kLengthOffset,
                                  SmiFromIntPtr(length));
   // Initialized HashTable fields.
@@ -6295,7 +6299,12 @@ TNode<BoolT> CodeStubAssembler::IsEphemeronHashTable(
 
 TNode<BoolT> CodeStubAssembler::IsNameDictionary(
     SloppyTNode<HeapObject> object) {
-  return HasInstanceType(object, NAME_DICTIONARY_TYPE);
+  Node* instance_type = LoadInstanceType(object);
+  return UncheckedCast<BoolT>(
+      Word32And(Int32GreaterThanOrEqual(
+                    instance_type, Int32Constant(SMALL_NAME_DICTIONARY_TYPE)),
+                Int32LessThanOrEqual(instance_type,
+                                     Int32Constant(NAME_DICTIONARY_TYPE))));
 }
 
 TNode<BoolT> CodeStubAssembler::IsGlobalDictionary(
