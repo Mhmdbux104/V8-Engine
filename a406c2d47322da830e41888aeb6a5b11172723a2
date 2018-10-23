@@ -52,6 +52,24 @@
       "revId": "a406c2d47322da830e41888aeb6a5b11172723a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ad95845_ab6cf527",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-23T14:12:29Z",
+      "side": 1,
+      "message": "Done.  Thanks for the insight on constexpr value handling!",
+      "parentUuid": "e58b1478_cb899dee",
+      "revId": "a406c2d47322da830e41888aeb6a5b11172723a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
