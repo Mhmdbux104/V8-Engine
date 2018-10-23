@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba4b1174_28a81969",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-23T08:48:29Z",
+      "side": 1,
+      "message": "WDYT about the name? I also considered just \"compilation.h\".",
+      "revId": "f0dc87bdfa2f2a8121c888e7aac58d899976ec4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
