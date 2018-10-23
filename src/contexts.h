@@ -348,6 +348,9 @@ enum ContextLookupFlags {
   NATIVE_CONTEXT_INTRINSIC_FUNCTIONS(V)                                        \
   NATIVE_CONTEXT_IMPORTED_FIELDS(V)
 
+#define NATIVE_CONTEXT_EMBEDDER_FIELDS(V) \
+  V(MICROTASK_QUEUE_INDEX, MicrotaskQueue, microtask_queue)
+
 // A table of all script contexts. Every loaded top-level script with top-level
 // lexical declarations contributes its ScriptContext into this table.
 //
@@ -481,6 +484,13 @@ class Context : public FixedArray, public NeverReadOnlySpaceObject {
     WHITE_LIST_INDEX = MIN_CONTEXT_SLOTS + 1
   };
 
+  enum EmbedderField {
+#define NATIVE_CONTEXT_EMBEDDER_SLOT(index, type, name) index,
+    NATIVE_CONTEXT_EMBEDDER_FIELDS(NATIVE_CONTEXT_EMBEDDER_SLOT)
+#undef NATIVE_CONTEXT_EMBEDDER_SLOT
+        NATIVE_CONTEXT_EMBEDDER_SLOTS
+  };
+
   // A region of native context entries containing maps for functions created
   // by Builtins::kFastNewClosure.
   static const int FIRST_FUNCTION_MAP_INDEX = SLOPPY_FUNCTION_MAP_INDEX;
@@ -568,6 +578,12 @@ class Context : public FixedArray, public NeverReadOnlySpaceObject {
   NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSORS)
 #undef NATIVE_CONTEXT_FIELD_ACCESSORS
 
+#define NATIVE_CONTEXT_EMBEDDER_FIELD_ACCESSORS(index, type, name) \
+  inline void set_##name(type* value);                             \
+  inline type* name() const;
+  NATIVE_CONTEXT_EMBEDDER_FIELDS(NATIVE_CONTEXT_EMBEDDER_FIELD_ACCESSORS)
+#undef NATIVE_CONTEXT_EMBEDDER_FIELD_ACCESSORS
+
   // Lookup the slot called name, starting with the current context.
   // There are three possibilities:
   //
@@ -612,7 +628,8 @@ class Context : public FixedArray, public NeverReadOnlySpaceObject {
 
   inline Map* GetInitialJSArrayMap(ElementsKind kind) const;
 
-  static const int kSize = kHeaderSize + NATIVE_CONTEXT_SLOTS * kPointerSize;
+  static const int kSize = kHeaderSize + NATIVE_CONTEXT_SLOTS * kPointerSize +
+                           NATIVE_CONTEXT_EMBEDDER_SLOTS * kPointerSize;
   static const int kNotFound = -1;
 
   class BodyDescriptor;

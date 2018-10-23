@@ -163,7 +163,7 @@ Object** FixedArray::data_start() {
   return HeapObject::RawField(this, OffsetOfElementAt(0));
 }
 
-Object** FixedArray::RawFieldOfElementAt(int index) {
+Object** FixedArray::RawFieldOfElementAt(int index) const {
   return HeapObject::RawField(this, OffsetOfElementAt(index));
 }
 

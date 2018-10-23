@@ -691,7 +691,7 @@ class Context::BodyDescriptor final : public BodyDescriptorBase {
                     Context::kHeaderSize + FIRST_WEAK_SLOT * kPointerSize, v);
     IterateCustomWeakPointers(
         obj, Context::kHeaderSize + FIRST_WEAK_SLOT * kPointerSize,
-        Context::kSize, v);
+        Context::kHeaderSize + NATIVE_CONTEXT_SLOTS * kPointerSize, v);
   }
 
   static inline int SizeOf(Map* map, HeapObject* object) {

@@ -141,6 +141,22 @@ bool Context::HasSameSecurityTokenAs(Context* that) const {
 NATIVE_CONTEXT_FIELDS(NATIVE_CONTEXT_FIELD_ACCESSORS)
 #undef NATIVE_CONTEXT_FIELD_ACCESSORS
 
+#define NATIVE_CONTEXT_EMBEDDER_FIELD_ACCESSORS(index, type, name) \
+  void Context::set_##name(type* value) {                          \
+    DCHECK(IsNativeContext());                                     \
+    void** embedder_slots = reinterpret_cast<void**>(              \
+        RawFieldOfElementAt(Context::NATIVE_CONTEXT_SLOTS));       \
+    embedder_slots[index] = value;                                 \
+  }                                                                \
+  type* Context::name() const {                                    \
+    DCHECK(IsNativeContext());                                     \
+    void** embedder_slots = reinterpret_cast<void**>(              \
+        RawFieldOfElementAt(Context::NATIVE_CONTEXT_SLOTS));       \
+    return static_cast<type*>(embedder_slots[index]);              \
+  }
+NATIVE_CONTEXT_EMBEDDER_FIELDS(NATIVE_CONTEXT_EMBEDDER_FIELD_ACCESSORS)
+#undef NATIVE_CONTEXT_EMBEDDER_FIELD_ACCESSORS
+
 #define CHECK_FOLLOWS2(v1, v2) STATIC_ASSERT((v1 + 1) == (v2))
 #define CHECK_FOLLOWS4(v1, v2, v3, v4) \
   CHECK_FOLLOWS2(v1, v2);              \

@@ -110,7 +110,8 @@ class V8_EXPORT_PRIVATE Factory {
   // undefined values.
   template <typename T = FixedArray>
   Handle<T> NewFixedArrayWithMap(RootIndex map_root_index, int length,
-                                 PretenureFlag pretenure = NOT_TENURED);
+                                 PretenureFlag pretenure = NOT_TENURED,
+                                 int extra_allocation_size = 0);
 
   // Allocates a weak fixed array-like object with given map and initialized
   // with undefined values.
@@ -938,11 +939,13 @@ class V8_EXPORT_PRIVATE Factory {
 
   // Allocate memory for an uninitialized array (e.g., a FixedArray or similar).
   HeapObject* AllocateRawArray(int size, PretenureFlag pretenure);
-  HeapObject* AllocateRawFixedArray(int length, PretenureFlag pretenure);
+  HeapObject* AllocateRawFixedArray(int length, PretenureFlag pretenure,
+                                    int extra_size = 0);
   HeapObject* AllocateRawWeakArrayList(int length, PretenureFlag pretenure);
   Handle<FixedArray> NewFixedArrayWithFiller(RootIndex map_root_index,
                                              int length, Object* filler,
-                                             PretenureFlag pretenure);
+                                             PretenureFlag pretenure,
+                                             int extra_size = 0);
 
   // Creates a heap object based on the map. The fields of the heap object are
   // not initialized, it's the responsibility of the caller to do that.

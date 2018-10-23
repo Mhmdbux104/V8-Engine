@@ -164,12 +164,12 @@ HeapObject* Factory::AllocateRawArray(int size, PretenureFlag pretenure) {
   return result;
 }
 
-HeapObject* Factory::AllocateRawFixedArray(int length,
-                                           PretenureFlag pretenure) {
+HeapObject* Factory::AllocateRawFixedArray(int length, PretenureFlag pretenure,
+                                           int extra_size) {
   if (length < 0 || length > FixedArray::kMaxLength) {
     isolate()->heap()->FatalProcessOutOfMemory("invalid array length");
   }
-  return AllocateRawArray(FixedArray::SizeFor(length), pretenure);
+  return AllocateRawArray(FixedArray::SizeFor(length) + extra_size, pretenure);
 }
 
 HeapObject* Factory::AllocateRawWeakArrayList(int capacity,
@@ -291,8 +291,9 @@ Handle<PropertyArray> Factory::NewPropertyArray(int length,
 
 Handle<FixedArray> Factory::NewFixedArrayWithFiller(RootIndex map_root_index,
                                                     int length, Object* filler,
-                                                    PretenureFlag pretenure) {
-  HeapObject* result = AllocateRawFixedArray(length, pretenure);
+                                                    PretenureFlag pretenure,
+                                                    int extra_size) {
+  HeapObject* result = AllocateRawFixedArray(length, pretenure, extra_size);
   DCHECK(RootsTable::IsImmortalImmovable(map_root_index));
   Map* map = Map::cast(isolate()->root(map_root_index));
   result->set_map_after_allocation(map, SKIP_WRITE_BARRIER);
@@ -304,14 +305,15 @@ Handle<FixedArray> Factory::NewFixedArrayWithFiller(RootIndex map_root_index,
 
 template <typename T>
 Handle<T> Factory::NewFixedArrayWithMap(RootIndex map_root_index, int length,
-                                        PretenureFlag pretenure) {
+                                        PretenureFlag pretenure,
+                                        int extra_size) {
   static_assert(std::is_base_of<FixedArray, T>::value,
                 "T must be a descendant of FixedArray");
   // Zero-length case must be handled outside, where the knowledge about
   // the map is.
   DCHECK_LT(0, length);
   return Handle<T>::cast(NewFixedArrayWithFiller(
-      map_root_index, length, *undefined_value(), pretenure));
+      map_root_index, length, *undefined_value(), pretenure, extra_size));
 }
 
 template <typename T>
@@ -338,7 +340,7 @@ Handle<T> Factory::NewWeakFixedArrayWithMap(RootIndex map_root_index,
 }
 
 template Handle<FixedArray> Factory::NewFixedArrayWithMap<FixedArray>(
-    RootIndex, int, PretenureFlag);
+    RootIndex, int, PretenureFlag, int);
 
 template Handle<DescriptorArray>
 Factory::NewWeakFixedArrayWithMap<DescriptorArray>(RootIndex, int,
@@ -1354,13 +1356,18 @@ Handle<Symbol> Factory::NewPrivateFieldSymbol() {
 
 Handle<NativeContext> Factory::NewNativeContext() {
   Handle<NativeContext> context = NewFixedArrayWithMap<NativeContext>(
-      RootIndex::kNativeContextMap, Context::NATIVE_CONTEXT_SLOTS, TENURED);
+      RootIndex::kNativeContextMap, Context::NATIVE_CONTEXT_SLOTS, TENURED,
+      Context::NATIVE_CONTEXT_EMBEDDER_SLOTS * kPointerSize);
   context->set_native_context(*context);
   context->set_errors_thrown(Smi::kZero);
   context->set_math_random_index(Smi::kZero);
   context->set_serialized_objects(*empty_fixed_array());
   context->set_dirty_js_weak_factories(
       ReadOnlyRoots(isolate()).undefined_value());
+
+  MemsetPointer(reinterpret_cast<void**>(context->RawFieldOfElementAt(
+                    Context::NATIVE_CONTEXT_SLOTS)),
+                static_cast<void*>(nullptr), Context::NATIVE_CONTEXT_SLOTS);
   return context;
 }
 

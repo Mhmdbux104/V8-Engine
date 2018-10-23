@@ -166,7 +166,7 @@ class FixedArray : public FixedArrayBase {
   static constexpr int OffsetOfElementAt(int index) { return SizeFor(index); }
 
   // Garbage collection support.
-  inline Object** RawFieldOfElementAt(int index);
+  inline Object** RawFieldOfElementAt(int index) const;
 
   DECL_CAST(FixedArray)
   // Maximally allowed length of a FixedArray.
