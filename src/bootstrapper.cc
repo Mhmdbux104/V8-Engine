@@ -2510,7 +2510,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // the JavaScript builtins are gone.
     JSObject::MigrateSlowToFast(promise_fun, 0, "Bootstrapping");
 
-    native_context()->set_microtask_queue_pointer(0);
+    native_context()->set_microtask_queue_pointer(*factory->NewForeign(0));
   }
 
   {  // -- R e g E x p
@@ -5882,8 +5882,9 @@ Genesis::Genesis(
 
   // Do not store MicrotaskQueue to the snapshot.
   if (!isolate->serializer_enabled()) {
-    native_context()->set_microtask_queue_pointer(
-        reinterpret_cast<Object*>(isolate->default_microtask_queue()));
+    native_context()->set_microtask_queue_pointer(*factory()->NewForeign(
+        reinterpret_cast<Address>(isolate->default_microtask_queue()),
+        TENURED));
   }
 
   // Install experimental natives. Do not include them into the
