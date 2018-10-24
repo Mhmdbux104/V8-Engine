@@ -405,14 +405,7 @@ class PreParserExpression {
   friend class PreParserScopedExpressionList;
 };
 
-
-// The pre-parser doesn't need to build lists of expressions, identifiers, or
-// the like. If the PreParser is used in variable tracking mode, it needs to
-// build lists of variables though.
-class PreParserExpressionList {};
-
 class PreParserStatement;
-
 class PreParserStatementList {
  public:
   PreParserStatementList() : PreParserStatementList(false) {}
@@ -428,18 +421,20 @@ class PreParserStatementList {
 
 class PreParserScopedStatementList {
  public:
-  PreParserScopedStatementList(Zone* zone,
-                               const PreParserStatementList& buffer) {}
+  explicit PreParserScopedStatementList(std::vector<void*>* buffer) {}
   void Add(const PreParserStatement& element) {}
 };
 
+// The pre-parser doesn't need to build lists of expressions, identifiers, or
+// the like. If the PreParser is used in variable tracking mode, it needs to
+// build lists of variables though.
+class PreParserExpressionList {};
 class PreParserScopedExpressionList {
   using VariableZoneThreadedListType =
       ZoneThreadedList<VariableProxy, VariableProxy::PreParserNext>;
 
  public:
-  PreParserScopedExpressionList(Zone* zone,
-                                const PreParserExpressionList& buffer)
+  explicit PreParserScopedExpressionList(std::vector<void*>* buffer)
       : length_(0), variables_(nullptr) {}
 
   int length() const { return length_; }
@@ -913,8 +908,6 @@ struct ParserTypes<PreParser> {
   typedef PreParserExpression ClassLiteralProperty;
   typedef PreParserExpression Suspend;
   typedef PreParserExpression RewritableExpression;
-  typedef PreParserExpressionList ExpressionList;
-  typedef PreParserExpressionList ObjectPropertyList;
   typedef PreParserExpressionList ClassPropertyList;
   typedef PreParserFormalParameters FormalParameters;
   typedef PreParserStatement Statement;
@@ -1630,14 +1623,6 @@ class PreParser : public ParserBase<PreParser> {
   PreParserExpression ExpressionFromIdentifier(
       const PreParserIdentifier& name, int start_position,
       InferName infer = InferName::kYes);
-
-  V8_INLINE PreParserExpressionList NewExpressionList(int size) const {
-    return PreParserExpressionList();
-  }
-
-  V8_INLINE PreParserExpressionList NewObjectPropertyList(int size) const {
-    return PreParserExpressionList();
-  }
 
   V8_INLINE PreParserExpressionList NewClassPropertyList(int size) const {
     return PreParserExpressionList();
