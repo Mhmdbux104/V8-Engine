@@ -4,6 +4,8 @@
 
 #ifdef V8_INTL_SUPPORT
 
+// TEST
+
 #include "src/lookup.h"
 #include "src/objects-inl.h"
 #include "src/objects/intl-objects.h"
