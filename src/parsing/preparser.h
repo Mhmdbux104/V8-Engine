@@ -469,6 +469,26 @@ class PreParserStatementList {
   bool is_null_;
 };
 
+class PreParserScopedStatementList {
+ public:
+  PreParserScopedStatementList(Zone* zone,
+                               const PreParserStatementList& buffer) {}
+  void Add(const PreParserStatement& element) {}
+};
+
+class PreParserScopedExpressionList : public PreParserExpressionList {
+ public:
+  PreParserScopedExpressionList(Zone* zone,
+                                const PreParserExpressionList& buffer)
+      : zone_(zone) {}
+  void Add(const PreParserExpression& expression) {
+    PreParserExpressionList::Add(expression, zone_);
+  }
+
+ private:
+  Zone* zone_;
+};
+
 class PreParserStatement {
  public:
   static PreParserStatement Default() {
@@ -699,7 +719,7 @@ class PreParserFactory {
     return PreParserExpression::CallTaggedTemplate();
   }
   PreParserExpression NewCallNew(const PreParserExpression& expression,
-                                 const PreParserExpressionList& arguments,
+                                 const PreParserScopedExpressionList& arguments,
                                  int pos) {
     return PreParserExpression::Default();
   }
@@ -799,8 +819,9 @@ class PreParserFactory {
     return PreParserStatement::Default();
   }
 
-  PreParserStatement NewCaseClause(const PreParserExpression& label,
-                                   PreParserStatementList statements) {
+  PreParserStatement NewCaseClause(
+      const PreParserExpression& label,
+      const PreParserScopedStatementList& statements) {
     return PreParserStatement::Default();
   }
 
@@ -921,6 +942,8 @@ struct ParserTypes<PreParser> {
   typedef PreParserFormalParameters FormalParameters;
   typedef PreParserStatement Statement;
   typedef PreParserStatementList StatementList;
+  typedef PreParserScopedStatementList ScopedStatementList;
+  typedef PreParserScopedExpressionList ScopedExpressionList;
   typedef PreParserStatement Block;
   typedef PreParserStatement BreakableStatement;
   typedef PreParserStatement IterationStatement;
@@ -1087,7 +1110,7 @@ class PreParser : public ParserBase<PreParser> {
                                            Call::PossiblyEval possibly_eval);
   V8_INLINE PreParserExpression
   SpreadCallNew(const PreParserExpression& function,
-                const PreParserExpressionList& args, int pos);
+                const PreParserScopedExpressionList& args, int pos);
 
   V8_INLINE void RewriteDestructuringAssignments() {}
 
@@ -1649,9 +1672,9 @@ class PreParser : public ParserBase<PreParser> {
     return PreParserStatementList();
   }
 
-  V8_INLINE PreParserExpression
-  NewV8Intrinsic(const PreParserIdentifier& name,
-                 const PreParserExpressionList& arguments, int pos, bool* ok) {
+  V8_INLINE PreParserExpression NewV8Intrinsic(
+      const PreParserIdentifier& name,
+      const PreParserScopedExpressionList& arguments, int pos, bool* ok) {
     return PreParserExpression::Default();
   }
 
@@ -1712,7 +1735,7 @@ class PreParser : public ParserBase<PreParser> {
   }
 
   V8_INLINE PreParserExpression
-  ExpressionListToExpression(const PreParserExpressionList& args) {
+  ExpressionListToExpression(const PreParserScopedExpressionList& args) {
     return PreParserExpression::Default(args.variables_);
   }
 
@@ -1758,8 +1781,8 @@ PreParserExpression PreParser::SpreadCall(const PreParserExpression& function,
 }
 
 PreParserExpression PreParser::SpreadCallNew(
-    const PreParserExpression& function, const PreParserExpressionList& args,
-    int pos) {
+    const PreParserExpression& function,
+    const PreParserScopedExpressionList& args, int pos) {
   return factory()->NewCallNew(function, args, pos);
 }
 
