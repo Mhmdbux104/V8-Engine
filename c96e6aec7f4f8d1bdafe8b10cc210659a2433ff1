@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42bd8e7b_d98af830",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-24T09:49:36Z",
+      "side": 1,
+      "message": "For consistency, you could wrap this in a \"BuildDecodeException64BitValue\" method, and use that for separate kWasmI64 and kWasmF64 cases.",
+      "range": {
+        "startLine": 2231,
+        "startChar": 8,
+        "endLine": 2238,
+        "endChar": 55
+      },
+      "revId": "c96e6aec7f4f8d1bdafe8b10cc210659a2433ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b471300_8933f77f",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-24T09:49:36Z",
+      "side": 1,
+      "message": "I appreciate your desire to put this in two lines of comment :)\nHowever, \"relocation\" is confusing for wasm, because we never really relocate. Maybe replace by something like \"when copied to the NativeModule\" or \"to the wasm code space\"?",
+      "range": {
+        "startLine": 262,
+        "startChar": 61,
+        "endLine": 262,
+        "endChar": 71
+      },
+      "revId": "c96e6aec7f4f8d1bdafe8b10cc210659a2433ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dfde048_fe26e586",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-24T09:49:36Z",
+      "side": 1,
+      "message": "Given that {Callable} is just a combination of the descriptor and the code handle, and the descriptor is always the RecordWriteDescriptor, you could remove the argument for that descriptor and hard-code it in the internal method below.\nJust get the code via {isolate()-\u003ebuiltins()-\u003ebuiltin_handle(Builtins::kRecordWrite)}.",
+      "revId": "c96e6aec7f4f8d1bdafe8b10cc210659a2433ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc3cf3b9_342b5d89",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-24T09:49:36Z",
+      "side": 1,
+      "message": "{wasm_target} must always be kWasmRecordWrite, right? Then we could drop that parameter, and just append \"Wasm\" to the method name.",
+      "revId": "c96e6aec7f4f8d1bdafe8b10cc210659a2433ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
