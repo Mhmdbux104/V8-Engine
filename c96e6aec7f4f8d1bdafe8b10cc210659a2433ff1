@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6c0dba6_55285b07",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-24T10:58:08Z",
+      "side": 1,
+      "message": "Done. I like it.",
+      "parentUuid": "42bd8e7b_d98af830",
+      "range": {
+        "startLine": 2231,
+        "startChar": 8,
+        "endLine": 2238,
+        "endChar": 55
+      },
+      "revId": "c96e6aec7f4f8d1bdafe8b10cc210659a2433ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b471300_8933f77f",
         "filename": "src/compiler/x64/code-generator-x64.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3b77c684_b2151bc4",
+        "filename": "src/compiler/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-24T10:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b471300_8933f77f",
+      "range": {
+        "startLine": 262,
+        "startChar": 61,
+        "endLine": 262,
+        "endChar": 71
+      },
+      "revId": "c96e6aec7f4f8d1bdafe8b10cc210659a2433ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dfde048_fe26e586",
         "filename": "src/x64/macro-assembler-x64.cc",
         "patchSetId": 3
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "765fc0eb_92cf5ebf",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-24T10:58:08Z",
+      "side": 1,
+      "message": "Done (here and throughout the rest of the file).",
+      "parentUuid": "7dfde048_fe26e586",
+      "revId": "c96e6aec7f4f8d1bdafe8b10cc210659a2433ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc3cf3b9_342b5d89",
         "filename": "src/x64/macro-assembler-x64.h",
         "patchSetId": 3
@@ -79,6 +145,24 @@
       "revId": "c96e6aec7f4f8d1bdafe8b10cc210659a2433ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5481d95f_43fb7066",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-24T10:58:08Z",
+      "side": 1,
+      "message": "Ack. As discussed offline, this is mainly to keep the {MacroAssembler}/{TurboAssembler} independent of Wasm APIs. Otherwise we\u0027d need to include the \"wasm-code-manager.h\" header here, which I\u0027d really like to avoid.",
+      "parentUuid": "dc3cf3b9_342b5d89",
+      "revId": "c96e6aec7f4f8d1bdafe8b10cc210659a2433ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
