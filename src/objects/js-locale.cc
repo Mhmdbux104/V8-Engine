@@ -35,6 +35,7 @@ namespace internal {
 
 namespace {
 
+/*
 JSLocale::CaseFirst GetCaseFirst(const char* str) {
   if (strcmp(str, "upper") == 0) return JSLocale::CaseFirst::UPPER;
   if (strcmp(str, "lower") == 0) return JSLocale::CaseFirst::LOWER;
@@ -54,6 +55,7 @@ JSLocale::Numeric GetNumeric(const char* str) {
   return strcmp(str, "true") == 0 ? JSLocale::Numeric::TRUE_VALUE
                                   : JSLocale::Numeric::FALSE_VALUE;
 }
+*/
 
 struct OptionData {
   const char* name;
@@ -63,6 +65,7 @@ struct OptionData {
 };
 
 // Inserts tags from options into locale string.
+#if 0
 Maybe<bool> InsertOptionsIntoLocale(Isolate* isolate,
                                     Handle<JSReceiver> options,
                                     char* icu_locale) {
@@ -185,8 +188,183 @@ bool PopulateLocaleWithUnicodeTags(Isolate* isolate, const char* icu_locale,
 
   return true;
 }
+#endif
+
+bool IsStructurallyValidLanguageTag(const std::string& tag_str) {
+  UErrorCode error = U_ZERO_ERROR;
+  char icu_result[ULOC_FULLNAME_CAPACITY];
+  // uloc_forLanguageTag checks the structrual validity. If the input BCP47
+  // language tag is parsed all the way to the end, it indicates that the input
+  // is structurally valid.
+  int parsed_length;
+  uloc_forLanguageTag(tag_str.c_str(), icu_result, ULOC_FULLNAME_CAPACITY,
+                      &parsed_length, &error);
+  return U_SUCCESS(error) &&
+         static_cast<size_t>(parsed_length) == tag_str.length();
+}
+
+Maybe<bool> GetStringOption(Isolate* isolate, Handle<JSReceiver> options,
+                            const char* name, const char* method,
+                            std::string* out) {
+  const std::vector<const char*> empty_values{};
+  std::unique_ptr<char[]> value = nullptr;
+  Maybe<bool> maybe = Intl::GetStringOption(isolate, options, name,
+                                            empty_values, method, &value);
+  MAYBE_RETURN(maybe, Nothing<bool>());
+  if (maybe.FromJust()) {
+    DCHECK_NOT_NULL(value.get());
+    *out = value.get();
+    return Just(true);
+  }
+  return Just(false);
+}
+
+Maybe<std::string> ApplyOptionsToTag(Isolate* isolate,
+                                     const std::string& tag_str,
+                                     Handle<JSReceiver> options,
+                                     const char* method) {
+  // 2. If IsStructurallyValidLanguageTag(tag) is false, throw a RangeError
+  // exception.
+  if (!IsStructurallyValidLanguageTag(tag_str)) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(
+            MessageTemplate::kInvalidLanguageTag,
+            isolate->factory()->NewStringFromAsciiChecked(tag_str.c_str())),
+        Nothing<std::string>());
+  }
+  // 3. Let language be ? GetOption(options, "language", "string", undefined,
+  // undefined).
+  std::string language;
+  Maybe<bool> maybe_language =
+      GetStringOption(isolate, options, "language", method, &language);
+  MAYBE_RETURN(maybe_language, Nothing<std::string>());
+
+  // 5. Let script be ? GetOption(options, "script", "string", undefined,
+  // undefined).
+  std::string script;
+  Maybe<bool> maybe_script =
+      GetStringOption(isolate, options, "script", method, &script);
+  MAYBE_RETURN(maybe_script, Nothing<std::string>());
+
+  // 7. Let region be ? GetOption(options, "region", "string", undefined,
+  // undefined).
+  std::string region;
+  Maybe<bool> maybe_region =
+      GetStringOption(isolate, options, "region", method, &region);
+  MAYBE_RETURN(maybe_region, Nothing<std::string>());
+
+  // 13. Return CanonicalizeLanguageTag(tag).
+  Maybe<std::string> maybe_canonicalized =
+      Intl::CanonicalizeLanguageTag(isolate, tag_str);
+  MAYBE_RETURN(maybe_canonicalized, Nothing<std::string>());
+  return Just(maybe_canonicalized.FromJust());
+}
 }  // namespace
 
+MaybeHandle<JSLocale> JSLocale::Initialize(Isolate* isolate,
+                                           Handle<JSLocale> locale_holder,
+                                           Handle<String> tag,
+                                           Handle<JSReceiver> options) {
+  locale_holder->set_flags(0);
+  static const char* const kMethod = "Intl.Locale";
+  // UErrorCode status = U_ZERO_ERROR;
+
+  // Note: Step 1-11 is in builtins-intl.cc
+  std::string tag_str(tag->ToCString().get());
+  // 12. Set tag to ? ApplyOptionsToTag(tag, options).
+  Maybe<std::string> maybe_apply_option =
+      ApplyOptionsToTag(isolate, tag_str, options, kMethod);
+  MAYBE_RETURN(maybe_apply_option, Handle<JSLocale>());
+
+  // 13. Let opt be a new Record.
+
+  // 14. Let calendar be ? GetOption(options, "calendar", "string", undefined,
+  // undefined).
+  std::string calendar;
+  Maybe<bool> maybe_calendar =
+      GetStringOption(isolate, options, "calendar", kMethod, &calendar);
+  MAYBE_RETURN(maybe_calendar, Handle<JSLocale>());
+
+  // 15. If calendar is not undefined, then
+  if (maybe_calendar.FromJust()) {
+    // a. If calendar does not match the (3*8alphanum) *("-" (3*8alphanum))
+    // sequence, throw a RangeError exception.
+  }
+
+  // 16. Set opt.[[ca]] to calendar.
+
+  // 17. Let collation be ? GetOption(options, "collation", "string", undefined,
+  // undefined).
+  std::string collation;
+  Maybe<bool> maybe_collation =
+      GetStringOption(isolate, options, "collation", kMethod, &collation);
+  MAYBE_RETURN(maybe_collation, Handle<JSLocale>());
+
+  // 18. If collation is not undefined, then
+  if (maybe_collation.FromJust()) {
+    // a. If collation does not match the (3*8alphanum) *("-" (3*8alphanum))
+    // sequence, throw a RangeError exception.
+  }
+
+  // 19. Set opt.[[co]] to collation.
+
+  // 20. Let hc be ? GetOption(options, "hourCycle", "string", « "h11", "h12",
+  // "h23",  "h24" », undefined).
+
+  // 21. Set opt.[[hc]] to hc.
+
+  // 22. Let kf be ? GetOption(options, "caseFirst", "string", « "upper",
+  // "lower",  "false" », undefined).
+
+  // 23. Set opt.[[kf]] to kf.
+
+  // 24. Let kn be ? GetOption(options, "numeric", "boolean", undefined,
+  // undefined).
+
+  // 25. If kn is not undefined, set kn to ! ToString(kn).
+
+  // 26. Set opt.[[kn]] to kn.
+
+  // 27. Let numberingSystem be ? GetOption(options, "numberingSystem",
+  // "string", undefined, undefined).
+  std::string numbering_system;
+  Maybe<bool> maybe_numbering_system = GetStringOption(
+      isolate, options, "numberingSystem", kMethod, &numbering_system);
+  MAYBE_RETURN(maybe_numbering_system, Handle<JSLocale>());
+
+  // 28. If numberingSystem is not undefined, then
+  if (maybe_numbering_system.FromJust()) {
+    // a. If numberingSystem does not match the  (3*8alphanum) *("-"
+    // (3*8alphanum)) sequence, throw a RangeError exception.
+  }
+
+  // 29. Set opt.[[nu]] to numberingSystem.
+
+  // 30. Let r be ! ApplyUnicodeExtensionToTag(tag, opt, relevantExtensionKeys).
+
+  // 31. Set locale.[[Locale]] to r.[[locale]].
+
+  // 32. Set locale.[[Calendar]] to r.[[ca]].
+
+  // 33. Set locale.[[Collation]] to r.[[co]].
+
+  // 34. Set locale.[[HourCycle]] to r.[[hc]].
+
+  // 35. If relevantExtensionKeys contains "kf", then
+
+  // a. Set locale.[[CaseFirst]] to r.[[kf]].
+
+  // 36. If relevantExtensionKeys contains "kn", then
+
+  // a. Set locale.[[Numeric]] to ! SameValue(r.[[kn]], "true").
+
+  // 37. Set locale.[[NumberingSystem]] to r.[[nu]].
+
+  // 38. Return locale.
+  return locale_holder;
+}
+#if 0
 MaybeHandle<JSLocale> JSLocale::Initialize(Isolate* isolate,
                                            Handle<JSLocale> locale_holder,
                                            Handle<String> locale,
@@ -315,6 +493,7 @@ MaybeHandle<JSLocale> JSLocale::Initialize(Isolate* isolate,
 
   return locale_holder;
 }
+#endif
 
 namespace {
 
