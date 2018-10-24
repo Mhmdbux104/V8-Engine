@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f7e0051a_d1c404f1",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-24T18:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383941a3_b6cda856",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 20
+      },
+      "revId": "9632c1269ab3a4e002b98d67b84c8a0d4e44b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcb545d5_cd1ee2fa",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-24T14:25:46Z",
       "side": 1,
       "message": "Naming of this one looks a bit trickier, not sure what the essential difference is between this and Constructor3.",
+      "range": {
+        "startLine": 264,
+        "startChar": 8,
+        "endLine": 264,
+        "endChar": 20
+      },
+      "revId": "9632c1269ab3a4e002b98d67b84c8a0d4e44b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac9fd587_0e8ec723",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-24T18:23:40Z",
+      "side": 1,
+      "message": "ok... I can make a new one, but just super long :(\nAny better suggestion?",
+      "parentUuid": "fcb545d5_cd1ee2fa",
       "range": {
         "startLine": 264,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "315932b9_a2fc7672",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-24T18:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b08ab05_91c39824",
+      "range": {
+        "startLine": 281,
+        "startChar": 12,
+        "endLine": 281,
+        "endChar": 22
+      },
+      "revId": "9632c1269ab3a4e002b98d67b84c8a0d4e44b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fed49832_91bb9aa2",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "9632c1269ab3a4e002b98d67b84c8a0d4e44b6a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e03bacd6_b1a118da",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-24T18:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fed49832_91bb9aa2",
+      "range": {
+        "startLine": 286,
+        "startChar": 12,
+        "endLine": 286,
+        "endChar": 13
+      },
+      "revId": "9632c1269ab3a4e002b98d67b84c8a0d4e44b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "899389f7_45678251",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-24T18:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22dbe61f_c69158fa",
+      "range": {
+        "startLine": 320,
+        "startChar": 12,
+        "endLine": 320,
+        "endChar": 13
+      },
+      "revId": "9632c1269ab3a4e002b98d67b84c8a0d4e44b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e88912ad_1e02fbfb",
         "filename": "src/builtins/builtins-intl.cc",
         "patchSetId": 4
@@ -128,6 +248,24 @@
       "writtenOn": "2018-10-24T14:25:46Z",
       "side": 1,
       "message": "Seems like this HandleScope can also be moved into the helper now? Same below.",
+      "revId": "9632c1269ab3a4e002b98d67b84c8a0d4e44b6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b73d7701_38883412",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-24T18:23:40Z",
+      "side": 1,
+      "message": "no, I don\u0027t like that idea. I think I get into trouble of that before. What happen is if somehow we add some code in this function before calling that template, we can get into strange result and until that person look carefully into that template he/she won\u0027t realize what happen.",
+      "parentUuid": "e88912ad_1e02fbfb",
       "revId": "9632c1269ab3a4e002b98d67b84c8a0d4e44b6a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
