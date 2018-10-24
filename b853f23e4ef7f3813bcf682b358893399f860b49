@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e09c95d_d66b079f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-10-24T14:06:31Z",
+      "side": 1,
+      "message": "Here we\u0027ll have a conflict.",
+      "revId": "b853f23e4ef7f3813bcf682b358893399f860b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
