@@ -234,11 +234,11 @@ Node* JSInliner::CreateArtificialFrameState(Node* node, Node* outer_frame_state,
                                             int parameter_count,
                                             BailoutId bailout_id,
                                             FrameStateType frame_state_type,
-                                            Handle<SharedFunctionInfo> shared,
+                                            SharedFunctionInfoRef shared,
                                             Node* context) {
   const FrameStateFunctionInfo* state_info =
-      common()->CreateFrameStateFunctionInfo(frame_state_type,
-                                             parameter_count + 1, 0, shared);
+      common()->CreateFrameStateFunctionInfo(
+          frame_state_type, parameter_count + 1, 0, shared.object());
 
   const Operator* op = common()->FrameState(
       bailout_id, OutputFrameStateCombine::Ignore(), state_info);
@@ -262,10 +262,10 @@ Node* JSInliner::CreateArtificialFrameState(Node* node, Node* outer_frame_state,
 namespace {
 
 // TODO(mstarzinger,verwaest): Move this predicate onto SharedFunctionInfo?
-bool NeedsImplicitReceiver(Handle<SharedFunctionInfo> shared_info) {
+bool NeedsImplicitReceiver(SharedFunctionInfoRef shared_info) {
   DisallowHeapAllocation no_gc;
-  if (!shared_info->construct_as_builtin()) {
-    return !IsDerivedConstructor(shared_info->kind());
+  if (!shared_info.construct_as_builtin()) {
+    return !IsDerivedConstructor(shared_info.kind());
   } else {
     return false;
   }
@@ -276,8 +276,8 @@ bool NeedsImplicitReceiver(Handle<SharedFunctionInfo> shared_info) {
 // Determines whether the call target of the given call {node} is statically
 // known and can be used as an inlining candidate. The {SharedFunctionInfo} of
 // the call target is provided (the exact closure might be unknown).
-bool JSInliner::DetermineCallTarget(
-    Node* node, Handle<SharedFunctionInfo>& shared_info_out) {
+base::Optional<SharedFunctionInfoRef> JSInliner::DetermineCallTarget(
+    Node* node) {
   DCHECK(IrOpcode::IsInlineeOpcode(node->opcode()));
   HeapObjectMatcher match(node->InputAt(0));
 
@@ -285,8 +285,8 @@ bool JSInliner::DetermineCallTarget(
   // calls whenever the target is a constant function object, as follows:
   //  - JSCall(target:constant, receiver, args...)
   //  - JSConstruct(target:constant, args..., new.target)
-  if (match.HasValue() && match.Value()->IsJSFunction()) {
-    Handle<JSFunction> function = Handle<JSFunction>::cast(match.Value());
+  if (match.HasValue() && match.Ref(broker()).IsJSFunction()) {
+    JSFunctionRef function = match.Ref(broker()).AsJSFunction();
 
     // Disallow cross native-context inlining for now. This means that all parts
     // of the resulting code will operate on the same global object. This also
@@ -296,13 +296,16 @@ bool JSInliner::DetermineCallTarget(
     // TODO(turbofan): We might want to revisit this restriction later when we
     // have a need for this, and we know how to model different native contexts
     // in the same graph in a compositional way.
-    if (function->context()->native_context() !=
+    if (FLAG_inline_only_serialized && !function.serialized()) {
+      printf("<<< WARNING >>> Skipping function inlining\n");
+      return base::Optional<SharedFunctionInfoRef>();
+    }
+    if (*function.context().native_context().object() !=
         info_->context()->native_context()) {
-      return false;
+      return base::Optional<SharedFunctionInfoRef>();
     }
 
-    shared_info_out = handle(function->shared(), isolate());
-    return true;
+    return function.shared();
   }
 
   // This reducer can also handle calls where the target is statically known to
@@ -318,13 +321,13 @@ bool JSInliner::DetermineCallTarget(
     // TODO(turbofan): We might consider to eagerly create the feedback vector
     // in such a case (in {DetermineCallContext} below) eventually.
     Handle<FeedbackCell> cell = p.feedback_cell();
-    if (!cell->value()->IsFeedbackVector()) return false;
+    if (!cell->value()->IsFeedbackVector())
+      return base::Optional<SharedFunctionInfoRef>();
 
-    shared_info_out = p.shared_info();
-    return true;
+    return SharedFunctionInfoRef(broker(), p.shared_info());
   }
 
-  return false;
+  return base::Optional<SharedFunctionInfoRef>();
 }
 
 // Determines statically known information about the call target (assuming that
@@ -381,25 +384,27 @@ Handle<Context> JSInliner::native_context() const {
 
 Reduction JSInliner::ReduceJSCall(Node* node) {
   DCHECK(IrOpcode::IsInlineeOpcode(node->opcode()));
-  Handle<SharedFunctionInfo> shared_info;
   JSCallAccessor call(node);
 
   // Determine the call target.
-  if (!DetermineCallTarget(node, shared_info)) return NoChange();
+  base::Optional<SharedFunctionInfoRef> sfi_optional =
+      DetermineCallTarget(node);
+  if (!sfi_optional.has_value()) return NoChange();
+  SharedFunctionInfoRef shared_info = sfi_optional.value();
 
   // Function must be inlineable.
-  if (!shared_info->IsInlineable()) {
+  if (!shared_info.IsInlineable()) {
     TRACE("Not inlining %s into %s because callee is not inlineable\n",
-          shared_info->DebugName()->ToCString().get(),
+          shared_info.DebugName()->ToCString().get(),
           info_->shared_info()->DebugName()->ToCString().get());
     return NoChange();
   }
 
   // Constructor must be constructable.
   if (node->opcode() == IrOpcode::kJSConstruct &&
-      !IsConstructable(shared_info->kind())) {
+      !IsConstructable(shared_info.kind())) {
     TRACE("Not inlining %s into %s because constructor is not constructable.\n",
-          shared_info->DebugName()->ToCString().get(),
+          shared_info.DebugName()->ToCString().get(),
           info_->shared_info()->DebugName()->ToCString().get());
     return NoChange();
   }
@@ -407,17 +412,17 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   // Class constructors are callable, but [[Call]] will raise an exception.
   // See ES6 section 9.2.1 [[Call]] ( thisArgument, argumentsList ).
   if (node->opcode() == IrOpcode::kJSCall &&
-      IsClassConstructor(shared_info->kind())) {
+      IsClassConstructor(shared_info.kind())) {
     TRACE("Not inlining %s into %s because callee is a class constructor.\n",
-          shared_info->DebugName()->ToCString().get(),
+          shared_info.DebugName()->ToCString().get(),
           info_->shared_info()->DebugName()->ToCString().get());
     return NoChange();
   }
 
   // Function contains break points.
-  if (shared_info->HasBreakInfo()) {
+  if (shared_info.HasBreakInfo()) {
     TRACE("Not inlining %s into %s because callee may contain break points\n",
-          shared_info->DebugName()->ToCString().get(),
+          shared_info.DebugName()->ToCString().get(),
           info_->shared_info()->DebugName()->ToCString().get());
     return NoChange();
   }
@@ -433,7 +438,7 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
       TRACE(
           "Not inlining %s into %s because call has exceeded the maximum depth "
           "for function inlining\n",
-          shared_info->DebugName()->ToCString().get(),
+          shared_info.DebugName()->ToCString().get(),
           info_->shared_info()->DebugName()->ToCString().get());
       return NoChange();
     }
@@ -448,15 +453,15 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
         "Try block surrounds #%d:%s and --no-inline-into-try active, so not "
         "inlining %s into %s.\n",
         exception_target->id(), exception_target->op()->mnemonic(),
-        shared_info->DebugName()->ToCString().get(),
+        shared_info.DebugName()->ToCString().get(),
         info_->shared_info()->DebugName()->ToCString().get());
     return NoChange();
   }
 
-  if (!shared_info->is_compiled() &&
-      !Compiler::Compile(shared_info, Compiler::CLEAR_EXCEPTION)) {
+  if (!shared_info.is_compiled() &&
+      !Compiler::Compile(shared_info.object(), Compiler::CLEAR_EXCEPTION)) {
     TRACE("Not inlining %s into %s because bytecode generation failed\n",
-          shared_info->DebugName()->ToCString().get(),
+          shared_info.DebugName()->ToCString().get(),
           info_->shared_info()->DebugName()->ToCString().get());
     return NoChange();
   }
@@ -465,7 +470,7 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   // After this point, we've made a decision to inline this function.
   // We shall not bailout from inlining if we got here.
 
-  TRACE("Inlining %s into %s%s\n", shared_info->DebugName()->ToCString().get(),
+  TRACE("Inlining %s into %s%s\n", shared_info.DebugName()->ToCString().get(),
         info_->shared_info()->DebugName()->ToCString().get(),
         (exception_target != nullptr) ? " (inside try-block)" : "");
 
@@ -476,7 +481,7 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
 
   // Remember that we inlined this function.
   int inlining_id = info_->AddInlinedFunction(
-      shared_info, source_positions_->GetSourcePosition(node));
+      shared_info.object(), source_positions_->GetSourcePosition(node));
 
   // Create the subgraph for the inlinee.
   Node* start;
@@ -490,8 +495,8 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
     }
     CallFrequency frequency = call.frequency();
     BytecodeGraphBuilder graph_builder(
-        zone(), shared_info, feedback_vector, BailoutId::None(), jsgraph(),
-        frequency, source_positions_, native_context(), inlining_id,
+        zone(), shared_info.object(), feedback_vector, BailoutId::None(),
+        jsgraph(), frequency, source_positions_, native_context(), inlining_id,
         flags, false, info_->is_analyze_environment_liveness());
     graph_builder.CreateGraph();
 
@@ -567,7 +572,7 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
                            check, node, create);
       receiver = create;  // The implicit receiver.
       ReplaceWithValue(dummy, result);
-    } else if (IsDerivedConstructor(shared_info->kind())) {
+    } else if (IsDerivedConstructor(shared_info.kind())) {
       Node* node_success =
           NodeProperties::FindSuccessfulControlProjection(node);
       Node* is_receiver =
@@ -607,7 +612,7 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   // Insert a JSConvertReceiver node for sloppy callees. Note that the context
   // passed into this node has to be the callees context (loaded above).
   if (node->opcode() == IrOpcode::kJSCall &&
-      is_sloppy(shared_info->language_mode()) && !shared_info->native()) {
+      is_sloppy(shared_info.language_mode()) && !shared_info.native()) {
     Node* effect = NodeProperties::GetEffectInput(node);
     if (NodeProperties::CanBePrimitive(broker(), call.receiver(), effect)) {
       CallParameters const& p = CallParametersOf(node->op());
@@ -625,7 +630,7 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   // count (i.e. value outputs of start node minus target, receiver, new target,
   // arguments count and context) have to match the number of arguments passed
   // to the call.
-  int parameter_count = shared_info->internal_formal_parameter_count();
+  int parameter_count = shared_info.internal_formal_parameter_count();
   DCHECK_EQ(parameter_count, start->op()->ValueOutputCount() - 5);
   if (call.formal_arguments() != parameter_count) {
     frame_state = CreateArtificialFrameState(

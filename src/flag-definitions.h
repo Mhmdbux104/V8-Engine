@@ -403,6 +403,9 @@ DEFINE_IMPLICATION(future, concurrent_typed_lowering)
 DEFINE_BOOL(concurrent_inlining, false,
             "run optimizing compiler's inlining phase on a separate thread")
 DEFINE_IMPLICATION(concurrent_inlining, concurrent_typed_lowering)
+DEFINE_BOOL(inline_only_serialized, false,
+            "inline a function only when its metadata was serialized")
+DEFINE_IMPLICATION(inline_only_serialized, concurrent_inlining)
 DEFINE_BOOL(strict_heap_broker, false, "fail on incomplete serialization")
 DEFINE_BOOL(trace_heap_broker, false, "trace the heap broker")
 
