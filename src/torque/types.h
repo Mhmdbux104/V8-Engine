@@ -6,6 +6,7 @@
 #define V8_TORQUE_TYPES_H_
 
 #include <algorithm>
+#include <map>
 #include <set>
 #include <string>
 #include <vector>
@@ -38,12 +39,14 @@ class Module;
 class TypeBase {
  public:
   enum class Kind {
+    kTopType,
     kAbstractType,
     kFunctionPointerType,
     kUnionType,
     kStructType
   };
   virtual ~TypeBase() = default;
+  bool IsTopType() const { return kind() == Kind::kTopType; }
   bool IsAbstractType() const { return kind() == Kind::kAbstractType; }
   bool IsFunctionPointerType() const {
     return kind() == Kind::kFunctionPointerType;
@@ -95,23 +98,26 @@ class Type : public TypeBase {
   virtual std::string GetGeneratedTypeName() const = 0;
   virtual std::string GetGeneratedTNodeTypeName() const = 0;
   virtual bool IsConstexpr() const = 0;
+  bool IsTransient() const { return transient_; }
   virtual const Type* NonConstexprVersion() const = 0;
   static const Type* CommonSupertype(const Type* a, const Type* b);
   void AddAlias(std::string alias) const { aliases_.insert(std::move(alias)); }
 
  protected:
-  Type(TypeBase::Kind kind, const Type* parent)
-      : TypeBase(kind), parent_(parent) {}
+  Type(TypeBase::Kind kind, const Type* parent, bool t)
+      : TypeBase(kind), parent_(parent), transient_(t) {}
   const Type* parent() const { return parent_; }
   void set_parent(const Type* t) { parent_ = t; }
   int Depth() const;
   virtual std::string ToExplicitString() const = 0;
+  void SetTransient() { transient_ = true; }
 
  private:
   bool IsAbstractName(const std::string& name) const;
 
   // If {parent_} is not nullptr, then this type is a subtype of {parent_}.
   const Type* parent_;
+  bool transient_;
   mutable std::set<std::string> aliases_;
 };
 
@@ -123,6 +129,35 @@ struct NameAndType {
 };
 
 std::ostream& operator<<(std::ostream& os, const NameAndType& name_and_type);
+
+class TopType final : public Type {
+ public:
+  DECLARE_TYPE_BOILERPLATE(TopType);
+  virtual std::string MangledName() const { return "top"; }
+  virtual std::string GetGeneratedTypeName() const { UNREACHABLE(); }
+  virtual std::string GetGeneratedTNodeTypeName() const {
+    return source_type_->GetGeneratedTNodeTypeName();
+  }
+  virtual bool IsConstexpr() const { return false; }
+  virtual const Type* NonConstexprVersion() const { return nullptr; }
+  virtual std::string ToExplicitString() const {
+    std::stringstream s;
+    s << "⊤ (" << source_type_->ToString() << ")";
+    return s.str();
+  }
+
+  const Type* source_type() const { return source_type_; }
+  const std::string reason() const { return reason_; }
+
+ private:
+  friend class TypeOracle;
+  explicit TopType(std::string reason, const Type* source_type)
+      : Type(Kind::kTopType, nullptr, false),
+        reason_(std::move(reason)),
+        source_type_(source_type) {}
+  std::string reason_;
+  const Type* source_type_;
+};
 
 class AbstractType final : public Type {
  public:
@@ -143,10 +178,10 @@ class AbstractType final : public Type {
 
  private:
   friend class TypeOracle;
-  AbstractType(const Type* parent, const std::string& name,
+  AbstractType(const Type* parent, const std::string& name, bool transient,
                const std::string& generated_type,
                base::Optional<const AbstractType*> non_constexpr_version)
-      : Type(Kind::kAbstractType, parent),
+      : Type(Kind::kAbstractType, parent, transient),
         name_(name),
         generated_type_(generated_type),
         non_constexpr_version_(non_constexpr_version) {
@@ -197,7 +232,7 @@ class FunctionPointerType final : public Type {
   friend class TypeOracle;
   FunctionPointerType(const Type* parent, TypeVector parameter_types,
                       const Type* return_type)
-      : Type(Kind::kFunctionPointerType, parent),
+      : Type(Kind::kFunctionPointerType, parent, false),
         parameter_types_(parameter_types),
         return_type_(return_type) {}
 
@@ -278,6 +313,9 @@ class UnionType final : public Type {
       }
       types_.insert(t);
     }
+    if (t->IsTransient()) {
+      SetTransient();
+    }
   }
 
   void Subtract(const Type* t);
@@ -288,7 +326,8 @@ class UnionType final : public Type {
   }
 
  private:
-  explicit UnionType(const Type* t) : Type(Kind::kUnionType, t), types_({t}) {}
+  explicit UnionType(const Type* t)
+      : Type(Kind::kUnionType, t, t->IsTransient()), types_({t}) {}
   void RecomputeParent();
 
   std::set<const Type*, TypeLess> types_;
@@ -324,7 +363,7 @@ class StructType final : public Type {
   friend class TypeOracle;
   StructType(Module* module, const std::string& name,
              const std::vector<NameAndType>& fields)
-      : Type(Kind::kStructType, nullptr),
+      : Type(Kind::kStructType, nullptr, false),
         module_(module),
         name_(name),
         fields_(fields) {}
