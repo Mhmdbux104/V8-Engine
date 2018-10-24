@@ -55,6 +55,7 @@
 #include "src/runtime-profiler.h"
 #include "src/setup-isolate.h"
 #include "src/simulator.h"
+#include "src/snapshot/read-only-deserializer.h"
 #include "src/snapshot/startup-deserializer.h"
 #include "src/tracing/tracing-category-observer.h"
 #include "src/trap-handler/trap-handler.h"
@@ -3081,10 +3082,12 @@ void Isolate::PrepareEmbeddedBlobForSerialization() {
   CreateOffHeapTrampolines(this);
 }
 
-bool Isolate::Init(StartupDeserializer* des) {
+bool Isolate::Init(ReadOnlyDeserializer* read_only_deserializer,
+                   StartupDeserializer* des) {
   TRACE_ISOLATE(init);
 
   base::ElapsedTimer timer;
+  DCHECK_IMPLIES(read_only_deserializer != nullptr, des != nullptr);
   if (des == nullptr && FLAG_profile_deserialization) timer.Start();
 
   time_millis_at_init_ = heap_.MonotonicallyIncreasingTimeInMs();
@@ -3217,7 +3220,10 @@ bool Isolate::Init(StartupDeserializer* des) {
     AlwaysAllocateScope always_allocate(this);
     CodeSpaceMemoryModificationScope modification_scope(&heap_);
 
-    if (!create_heap_objects) des->DeserializeInto(this);
+    if (!create_heap_objects) {
+      read_only_deserializer->DeserializeInto(this);
+      des->DeserializeInto(this);
+    }
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();
     interpreter_->InitializeDispatchTable();

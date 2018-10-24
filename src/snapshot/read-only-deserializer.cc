@@ -48,11 +48,11 @@ void ReadOnlyDeserializer::DeserializeInto(Isolate* isolate) {
     }
     DeserializeDeferredObjects();
   }
-}
 
-void ReadOnlyDeserializer::RehashHeap() {
-  DCHECK(FLAG_rehash_snapshot && can_rehash());
-  Rehash();
+  if (FLAG_rehash_snapshot && can_rehash()) {
+    isolate->heap()->InitializeHashSeed();
+    Rehash();
+  }
 }
 
 }  // namespace internal

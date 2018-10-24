@@ -91,6 +91,7 @@ class RuntimeProfiler;
 class SaveContext;
 class SetupIsolateDelegate;
 class Simulator;
+class ReadOnlyDeserializer;
 class StartupDeserializer;
 class StandardFrame;
 class StubCache;
@@ -643,7 +644,8 @@ class Isolate : private HiddenFactory {
   void InitializeLoggingAndCounters();
   bool InitializeCounters();  // Returns false if already initialized.
 
-  bool Init(StartupDeserializer* des);
+  bool Init(ReadOnlyDeserializer* read_only_deserializer,
+            StartupDeserializer* des);
 
   // True if at least one thread Enter'ed this isolate.
   bool IsInUse() { return entry_stack_ != nullptr; }

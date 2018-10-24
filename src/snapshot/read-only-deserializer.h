@@ -23,9 +23,6 @@ class ReadOnlyDeserializer final : public Deserializer<> {
 
  private:
   friend class StartupDeserializer;
-
-  // Rehash after deserializing.
-  void RehashHeap();
 };
 
 }  // namespace internal

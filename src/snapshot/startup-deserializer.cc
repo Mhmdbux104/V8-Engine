@@ -10,7 +10,6 @@
 #include "src/code-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/snapshot/builtin-deserializer.h"
-#include "src/snapshot/read-only-deserializer.h"
 #include "src/snapshot/snapshot.h"
 
 namespace v8 {
@@ -19,9 +18,6 @@ namespace internal {
 void StartupDeserializer::DeserializeInto(Isolate* isolate) {
   Initialize(isolate);
 
-  ReadOnlyDeserializer read_only_deserializer(read_only_data_);
-  read_only_deserializer.SetRehashability(can_rehash());
-  read_only_deserializer.DeserializeInto(isolate);
   BuiltinDeserializer builtin_deserializer(isolate, builtin_data_);
 
   if (!DefaultDeserializerAllocator::ReserveSpace(this,
@@ -78,8 +74,8 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
   PrintDisassembledCodeObjects();
 
   if (FLAG_rehash_snapshot && can_rehash()) {
-    isolate->heap()->InitializeHashSeed();
-    read_only_deserializer.RehashHeap();
+    DCHECK(FLAG_rehash_snapshot && can_rehash());
+    // ReadOnlyDeserializer will already have initialized the hash seed.
     Rehash();
   }
 }

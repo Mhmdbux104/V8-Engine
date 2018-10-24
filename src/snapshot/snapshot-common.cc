@@ -14,6 +14,7 @@
 #include "src/snapshot/builtin-deserializer.h"
 #include "src/snapshot/builtin-serializer.h"
 #include "src/snapshot/partial-deserializer.h"
+#include "src/snapshot/read-only-deserializer.h"
 #include "src/snapshot/snapshot-source-sink.h"
 #include "src/snapshot/startup-deserializer.h"
 #include "src/utils.h"
@@ -51,10 +52,14 @@ bool Snapshot::Initialize(Isolate* isolate) {
   BuiltinSnapshotData builtin_snapshot_data(builtin_data);
   Vector<const byte> read_only_data = ExtractReadOnlyData(blob);
   SnapshotData read_only_snapshot_data(read_only_data);
-  StartupDeserializer deserializer(
-      &startup_snapshot_data, &builtin_snapshot_data, &read_only_snapshot_data);
-  deserializer.SetRehashability(ExtractRehashability(blob));
-  bool success = isolate->Init(&deserializer);
+  // TODO(v8:8191): Only deserialize RO_SPACE once.
+  ReadOnlyDeserializer read_only_deserializer(&read_only_snapshot_data);
+  bool rehash = ExtractRehashability(blob);
+  read_only_deserializer.SetRehashability(rehash);
+  StartupDeserializer deserializer(&startup_snapshot_data,
+                                   &builtin_snapshot_data);
+  deserializer.SetRehashability(rehash);
+  bool success = isolate->Init(&read_only_deserializer, &deserializer);
   if (FLAG_profile_deserialization) {
     double ms = timer.Elapsed().InMillisecondsF();
     int bytes = startup_data.length();
