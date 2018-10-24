@@ -51,6 +51,7 @@ constexpr Register kOffHeapTrampolineRegister = kScratchRegister;
 // Convenience for platform-independent signatures.
 typedef Operand MemOperand;
 
+class CallInterfaceDescriptor;
 class StringConstantBase;
 
 enum RememberedSetAction { EMIT_REMEMBERED_SET, OMIT_REMEMBERED_SET };
@@ -478,6 +479,9 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void CallRecordWriteStub(Register object, Register address,
                            RememberedSetAction remembered_set_action,
                            SaveFPRegsMode fp_mode);
+  void CallRecordWriteStub(Register object, Register address,
+                           RememberedSetAction remembered_set_action,
+                           SaveFPRegsMode fp_mode, Address wasm_target);
 
   void MoveNumber(Register dst, double value);
   void MoveNonSmi(Register dst, double value);
@@ -519,6 +523,12 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   // Returns a register holding the smi value. The register MUST NOT be
   // modified. It may be the "smi 1 constant" register.
   Register GetSmiConstant(Smi* value);
+
+  void CallRecordWriteStub(Register object, Register address,
+                           RememberedSetAction remembered_set_action,
+                           SaveFPRegsMode fp_mode, StubCallMode stub_mode,
+                           CallInterfaceDescriptor descriptor,
+                           Handle<Code> code_target, Address wasm_target);
 };
 
 // MacroAssembler implements a collection of frequently used macros.
