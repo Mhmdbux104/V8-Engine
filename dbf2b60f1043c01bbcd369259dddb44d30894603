@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47cf9491_a8bf945b",
+        "filename": "src/pointer-with-payload.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2018-10-24T14:15:51Z",
+      "side": 1,
+      "message": "So we explicitly cast |new_payload|, which we need for line 94 anyway, and change the DCHECK to do: uintptr_t \u0026 uintptr_t.",
+      "revId": "dbf2b60f1043c01bbcd369259dddb44d30894603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
