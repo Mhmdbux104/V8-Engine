@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63b84a59_b96ada8b",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-10-24T14:22:31Z",
+      "side": 1,
+      "message": "what\u0027s the reasoning here around passing through the native context, rather than inferring it from the isolate? Would we expect to register SFIs on other contexts?",
+      "range": {
+        "startLine": 100,
+        "startChar": 48,
+        "endLine": 100,
+        "endChar": 77
+      },
+      "revId": "33b4f84d63a8a3235d32ccf9f7a22efe343f9ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
