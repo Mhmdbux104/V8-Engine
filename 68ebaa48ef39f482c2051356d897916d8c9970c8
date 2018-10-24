@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b783c57_48804e81",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2169,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-10-24T08:01:39Z",
+      "side": 1,
+      "message": "Why not stick with ConstructArrayLike, after your refactoring it does the same as your code here, no? (I probably miss a tiny detail :P)",
+      "revId": "68ebaa48ef39f482c2051356d897916d8c9970c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
