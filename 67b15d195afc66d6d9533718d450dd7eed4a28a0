@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "394a59fc_f379db90",
+        "filename": "test/mjsunit/regress/regress-crbug-897404.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-24T03:22:47Z",
+      "side": 1,
+      "message": "Jakob, need some guidance.  I\u0027m fairly certain this test is blowing up the arm build (reason for revert), as it locally eats up 1 GB (x64 mac).\n\nThis is happening as BufferInit will allocate the temporary fixed array of size `len` (which will be 2^32-1), which gets clamped to `FixedArray::kMaxLength`.\n\nI\u0027m wondering if I should introduce a \"growing\" Buffer fixed array...\n\n1) BufferInit will allocate a fixed array from `len` to `FixedArray::kMaxRegularLength`\n2) BufferAdd/BufferAddSeparators will grow the fixed array (growth rate determined by CalculateNewElementsCapacity).\n\n... Or say to hell with this test :)\n\nLet me know what you think, thanks!",
+      "revId": "67b15d195afc66d6d9533718d450dd7eed4a28a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
