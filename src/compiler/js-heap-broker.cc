@@ -283,10 +283,12 @@ class JSFunctionData : public JSObjectData {
   }
 
   void Serialize(JSHeapBroker* broker);
+  bool serialized() const { return serialized_; }
 
   NativeContextData* native_context() const { return native_context_; }
   MapData* initial_map() const { return initial_map_; }
   ObjectData* prototype() const { return prototype_; }
+  ContextData* context() const { return context_; }
   SharedFunctionInfoData* shared() const { return shared_; }
   int initial_map_instance_size_with_min_slack() const {
     CHECK(serialized_);
@@ -303,6 +305,7 @@ class JSFunctionData : public JSObjectData {
   NativeContextData* native_context_ = nullptr;
   MapData* initial_map_ = nullptr;
   ObjectData* prototype_ = nullptr;
+  ContextData* context_ = nullptr;
   SharedFunctionInfoData* shared_ = nullptr;
   int initial_map_instance_size_with_min_slack_;
 };
@@ -366,9 +369,15 @@ class ContextData : public HeapObjectData {
     return previous_;
   }
 
+  NativeContextData* native_context() const {
+    CHECK(serialized_);
+    return native_context_;
+  }
+
  private:
   bool serialized_ = false;
   ContextData* previous_ = nullptr;
+  NativeContextData* native_context_ = nullptr;
 };
 
 ContextData::ContextData(JSHeapBroker* broker, ObjectData** storage,
@@ -388,6 +397,8 @@ void ContextData::Serialize(JSHeapBroker* broker) {
     previous_ = broker->GetOrCreateData(context->previous())->AsContext();
     previous_->Serialize(broker);
   }
+  native_context_ =
+      broker->GetOrCreateData(context->native_context())->AsNativeContext();
 }
 
 class NativeContextData : public ContextData {
@@ -752,10 +763,12 @@ void JSFunctionData::Serialize(JSHeapBroker* broker) {
   DCHECK_NULL(native_context_);
   DCHECK_NULL(initial_map_);
   DCHECK_NULL(prototype_);
+  DCHECK_NULL(context_);
   DCHECK_NULL(shared_);
 
   native_context_ =
       broker->GetOrCreateData(function->native_context())->AsNativeContext();
+  context_ = broker->GetOrCreateData(function->context())->AsContext();
   shared_ = broker->GetOrCreateData(function->shared())->AsSharedFunctionInfo();
   initial_map_ = has_initial_map()
                      ? broker->GetOrCreateData(function->initial_map())->AsMap()
@@ -1399,6 +1412,10 @@ ObjectRef ContextRef::get(int index) const {
   AllowHandleDereference handle_dereference;
   Handle<Object> value(object()->get(index), broker()->isolate());
   return ObjectRef(broker(), value);
+}
+
+NativeContextRef ContextRef::native_context() const {
+  return broker()->native_context();
 }
 
 JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone)
@@ -2062,7 +2079,19 @@ BIMODAL_ACCESSOR_C(JSFunction, bool, PrototypeRequiresRuntimeLookup)
 BIMODAL_ACCESSOR(JSFunction, NativeContext, native_context)
 BIMODAL_ACCESSOR(JSFunction, Map, initial_map)
 BIMODAL_ACCESSOR(JSFunction, Object, prototype)
-BIMODAL_ACCESSOR(JSFunction, SharedFunctionInfo, shared)
+BIMODAL_ACCESSOR(JSFunction, Context, context)
+
+base::Optional<SharedFunctionInfoRef> JSFunctionRef::shared() const {
+  // TODO(mslekova): Check if the value is serialized
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleAllocation handle_allocation;
+    AllowHandleDereference allow_handle_dereference;
+    return SharedFunctionInfoRef(
+        broker(), handle(object()->shared(), broker()->isolate()));
+  }
+  return SharedFunctionInfoRef(broker(),
+                               ObjectRef::data()->AsJSFunction()->shared());
+}
 
 BIMODAL_ACCESSOR_C(JSTypedArray, bool, is_on_heap)
 BIMODAL_ACCESSOR_C(JSTypedArray, size_t, length_value)
@@ -2485,6 +2514,12 @@ void JSFunctionRef::Serialize() {
   if (broker()->mode() == JSHeapBroker::kDisabled) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsJSFunction()->Serialize(broker());
+}
+
+bool JSFunctionRef::serialized() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) return false;
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
+  return data()->AsJSFunction()->serialized();
 }
 
 void JSObjectRef::SerializeObjectCreateMap() {

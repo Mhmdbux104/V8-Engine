@@ -60,15 +60,14 @@ class JSInliner final : public AdvancedReducer {
   JSHeapBroker* const broker_;
   SourcePositionTable* const source_positions_;
 
-  bool DetermineCallTarget(Node* node,
-                           Handle<SharedFunctionInfo>& shared_info_out);
+  base::Optional<SharedFunctionInfoRef> DetermineCallTarget(Node* node);
   void DetermineCallContext(Node* node, Node*& context_out,
                             Handle<FeedbackVector>& feedback_vector_out);
 
   Node* CreateArtificialFrameState(Node* node, Node* outer_frame_state,
                                    int parameter_count, BailoutId bailout_id,
                                    FrameStateType frame_state_type,
-                                   Handle<SharedFunctionInfo> shared,
+                                   SharedFunctionInfoRef shared,
                                    Node* context = nullptr);
 
   Reduction InlineCall(Node* call, Node* new_target, Node* context,
