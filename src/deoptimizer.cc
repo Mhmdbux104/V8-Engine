@@ -809,19 +809,11 @@ void Deoptimizer::DoComputeOutputFrames() {
     }
   }
 
-#if defined(V8_TARGET_ARCH_IA32)
-  constexpr bool kShouldInitializeRootRegister = FLAG_embedded_builtins;
-#else
-  constexpr bool kShouldInitializeRootRegister = true;
-#endif
-  if (kShouldInitializeRootRegister) {
-    Address root_pointer =
-        reinterpret_cast<Address>(isolate()->roots_array_start()) +
-        kRootRegisterBias;
-    FrameDescription* topmost = output_[count - 1];
-    topmost->GetRegisterValues()->SetRegister(kRootRegister.code(),
-                                              root_pointer);
-  }
+  Address root_pointer =
+      reinterpret_cast<Address>(isolate()->roots_array_start()) +
+      kRootRegisterBias;
+  FrameDescription* topmost = output_[count - 1];
+  topmost->GetRegisterValues()->SetRegister(kRootRegister.code(), root_pointer);
 
   // Print some helpful diagnostic information.
   if (trace_scope_ != nullptr) {
@@ -1487,7 +1479,7 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   const bool must_handle_result =
       !is_topmost || deopt_kind_ == DeoptimizeKind::kLazy;
 
-#if defined(V8_TARGET_ARCH_IA32) && defined(V8_EMBEDDED_BUILTINS)
+#ifdef V8_TARGET_ARCH_IA32
   // TODO(v8:6666): Fold into Default config once root is fully supported.
   const RegisterConfiguration* config(
       RegisterConfiguration::PreserveRootIA32());
