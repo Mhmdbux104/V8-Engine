@@ -16,6 +16,24 @@
       "revId": "68ebaa48ef39f482c2051356d897916d8c9970c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f25178d_6939242e",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2169,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-10-24T08:05:49Z",
+      "side": 1,
+      "message": "`ArrayCreate` matches the abstract operation in the spec. Matching the spec more closely makes the code more readable.",
+      "parentUuid": "1b783c57_48804e81",
+      "revId": "68ebaa48ef39f482c2051356d897916d8c9970c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
