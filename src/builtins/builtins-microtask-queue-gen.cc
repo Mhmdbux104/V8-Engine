@@ -52,8 +52,10 @@ TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::GetDefaultMicrotaskQueue() {
 
 TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::GetMicrotaskQueue(
     TNode<Context> context) {
-  return UncheckedCast<IntPtrT>(BitcastTaggedToWord(
-      LoadContextElement(context, Context::MICROTASK_QUEUE_POINTER)));
+  return LoadObjectField<IntPtrT>(
+      UncheckedCast<HeapObject>(
+          LoadContextElement(context, Context::MICROTASK_QUEUE_POINTER)),
+      Foreign::kForeignAddressOffset);
 }
 
 TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::GetMicrotaskRingBuffer(
