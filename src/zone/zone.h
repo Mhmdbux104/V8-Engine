@@ -318,6 +318,49 @@ class ZoneList final {
 template <typename T>
 using ZonePtrList = ZoneList<T*>;
 
+template <typename T>
+class ScopedPtrList final {
+ public:
+  ScopedPtrList(Zone* zone, ZonePtrList<T>* buffer)
+      : zone_(zone),
+        buffer_(buffer),
+        start_(buffer->length()),
+        end_(buffer->length()) {}
+
+  ~ScopedPtrList() {
+    DCHECK_EQ(buffer_->length(), end_);
+    buffer_->Rewind(start_);
+  }
+
+  int length() const { return end_ - start_; }
+  T* at(int i) const { return buffer_->at(i + start_); }
+
+  void CopyTo(ZonePtrList<T>* target) const {
+    target->Initialize(length(), zone_);
+    for (int i = start_; i < end_; i++) {
+      target->Add(buffer_->at(i), zone_);
+    }
+  }
+
+  void Add(T* value) {
+    DCHECK_EQ(buffer_->length(), end_);
+    buffer_->Add(value, zone_);
+    ++end_;
+  }
+
+  void AddAll(const ZonePtrList<T>& list) {
+    DCHECK_EQ(buffer_->length(), end_);
+    buffer_->AddAll(list, zone_);
+    end_ += list.length();
+  }
+
+ private:
+  Zone* zone_;
+  ZonePtrList<T>* buffer_;
+  int start_;
+  int end_;
+};
+
 // ZoneThreadedList is a special variant of the ThreadedList that can be put
 // into a Zone.
 template <typename T, typename TLTraits = base::ThreadedListTraits<T>>
