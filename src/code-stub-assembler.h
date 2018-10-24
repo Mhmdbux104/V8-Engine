@@ -3071,6 +3071,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   void PerformStackCheck(TNode<Context> context);
 
+  // Checks that {object_map}'s prototype map is the {initial_prototype_map} and
+  // makes sure that the field {field_name} at {field_index_in_descriptor_array}
+  // is still constant. If it is not, go to label {if_modified}. This is useful
+  // for checking that given function has not been patched on the prototype.
+  void GotoIfInitialPrototypeFieldModified(TNode<Map> object_map,
+                                           TNode<Map> initial_prototype_map,
+                                           int field_index_in_descriptor_array,
+                                           TNode<Object> field_name,
+                                           Label* if_modified);
+
  protected:
   // Implements DescriptorArray::Search().
   void DescriptorLookup(SloppyTNode<Name> unique_name,
