@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f5a70dae_6834449a",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-24T01:44:56Z",
+      "side": 1,
+      "message": "Done. (Yes, it\u0027s temporary.)",
+      "parentUuid": "d4205afc_58947b24",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 71
+      },
+      "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7916011_680edc5f",
         "filename": "src/handles.h",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "613ecedb_13f15ead",
+        "filename": "src/handles.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-24T01:44:56Z",
+      "side": 1,
+      "message": "It is required to make std::enable_if\u003cstd::is_base_of\u003c...\u003e\u003e work: that construct needs to see subclassing relationships. Once the migration is complete, we can get rid of those enable_ifs, and (I hope) also of this include. I\u0027ve added a comment.",
+      "parentUuid": "e7916011_680edc5f",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8d88db29_d48a97b4",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-24T01:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7518f9c4_ecb49cb0",
+      "range": {
+        "startLine": 405,
+        "startChar": 2,
+        "endLine": 405,
+        "endChar": 75
+      },
+      "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed9cbce4_df31aeaf",
         "filename": "src/objects/heap-object.h",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a61ca99d_1387d1c9",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-24T01:44:56Z",
+      "side": 1,
+      "message": "Correct. There will be a CL that does to Map what this CL does to PropertyArray: it will change Map to derive from HeapObjectPtr and make this function return a (non-pointer) Map. We won\u0027t need to rename it to MapPtr because we won\u0027t have both Map and MapPtr at the same time.\n\nThe idea behind the incremental approach is to migrate objects one class at a time, starting at the leaves of the inheritance tree. We\u0027ll only need temporary ___Ptr classes where we temporarily need duplication of inner nodes in the inheritance tree.",
+      "parentUuid": "ed9cbce4_df31aeaf",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4f2cd3bf_a464e196",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-24T01:44:56Z",
+      "side": 1,
+      "message": "Done.\n\nIf you feel strongly about it, I can split this up into two macros, and leave the visibility specifiers out of it. My intuition, however, is that we\u0027d like to minimize boilerplate and maximize uniformity per class; so I was planning to eventually explore adding more things here, like merging DECL_CAST, DECL_PRINTER, DECL_VERIFIER into it (haven\u0027t looked into feasibility yet).",
+      "parentUuid": "0eb4087d_a7ef2898",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11454b07_aef06af5",
         "filename": "src/objects/property-array.h",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe73afd_846bd651",
+        "filename": "src/objects/property-array.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-24T01:44:56Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the idea :-)",
+      "parentUuid": "11454b07_aef06af5",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "74a936fa3efc10ea5bae7ed4091ccaba04f650ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
