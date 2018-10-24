@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d324799_d153c5b6",
+        "filename": "src/base/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-24T07:11:28Z",
+      "side": 1,
+      "message": "min",
+      "revId": "0dfde3ac53f647d67c47cf32d96e45a76f840764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aca772c_716a594a",
+        "filename": "src/base/macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-24T07:11:28Z",
+      "side": 1,
+      "message": "This seems a bit hackish. Stack overflow (https://stackoverflow.com/questions/22744262/cant-call-stdmax-because-minwindef-h-defines-max) points to \n\n #define NOMINMAX\n\nas the proper solution. Turns out we already have this in win32-headers.h. Could you check why that doesn\u0027t work in your case?",
+      "revId": "0dfde3ac53f647d67c47cf32d96e45a76f840764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
