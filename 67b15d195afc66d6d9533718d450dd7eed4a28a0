@@ -34,6 +34,24 @@
       "revId": "67b15d195afc66d6d9533718d450dd7eed4a28a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66f94243_010f7176",
+        "filename": "test/mjsunit/regress/regress-crbug-897404.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-10-24T12:41:38Z",
+      "side": 1,
+      "message": "Yeah I agree that landing fixes now would be best. I removed this test for now, and will reintroduce in my follow up with a better buffer allocation/growing strategy.\n\n\n\u003e Why did we remove the # non-holey element estimation?\n\nI removed it to simplify the fallback (just set loadJoinElement) and because it would not have helped in this case. The IsNoElementsProtectorCellInvalid() check fails and we completely bailout from the beginning.",
+      "parentUuid": "899cf5b0_5f916807",
+      "revId": "67b15d195afc66d6d9533718d450dd7eed4a28a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
