@@ -193,16 +193,6 @@ void ResetBlackboxedStateCache(Isolate* isolate,
 
 int EstimatedValueSize(Isolate* isolate, v8::Local<v8::Value> value);
 
-enum Builtin {
-  kObjectKeys,
-  kObjectGetPrototypeOf,
-  kObjectGetOwnPropertyDescriptor,
-  kObjectGetOwnPropertyNames,
-  kObjectGetOwnPropertySymbols,
-};
-
-Local<Function> GetBuiltin(Isolate* isolate, Builtin builtin);
-
 V8_EXPORT_PRIVATE void SetConsoleDelegate(Isolate* isolate,
                                           ConsoleDelegate* delegate);
 
@@ -220,6 +210,8 @@ class GeneratorObject {
   v8::Local<v8::Function> Function();
   debug::Location SuspendedLocation();
   bool IsSuspended();
+  bool IsClosed();
+  bool IsExecuting();
 
   static v8::Local<debug::GeneratorObject> Cast(v8::Local<v8::Value> value);
 };
@@ -478,10 +470,6 @@ enum class NativeAccessorType {
   IsBuiltin = 1 << 2
 };
 
-int GetNativeAccessorDescriptor(v8::Local<v8::Context> context,
-                                v8::Local<v8::Object> object,
-                                v8::Local<v8::Name> name);
-
 int64_t GetNextRandomInt64(v8::Isolate* isolate);
 
 v8::MaybeLocal<v8::Value> EvaluateGlobal(v8::Isolate* isolate,
@@ -518,6 +506,21 @@ class WeakMap : public v8::Object {
  private:
   WeakMap();
 };
+
+struct PropertyDescriptor {
+  bool enumerable : 1;
+  bool configurable : 1;
+  bool writable : 1;
+  bool is_array_index : 1;
+  MaybeLocal<v8::Value> value;
+  MaybeLocal<v8::Value> get;
+  MaybeLocal<v8::Value> set;
+  Local<v8::Name> name;
+  int native_accessor_flags;
+  MaybeLocal<v8::Value> exception;
+};
+bool GetOwnPropertyDescriptors(v8::Local<v8::Object> object,
+                               std::vector<PropertyDescriptor>* descriptors);
 }  // namespace debug
 }  // namespace v8
 

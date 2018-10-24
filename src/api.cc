@@ -9527,40 +9527,6 @@ v8::MaybeLocal<v8::Array> v8::Object::PreviewEntries(bool* is_key_value) {
   return v8::MaybeLocal<v8::Array>();
 }
 
-Local<Function> debug::GetBuiltin(Isolate* v8_isolate, Builtin builtin) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
-  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  i::HandleScope handle_scope(isolate);
-  i::Builtins::Name builtin_id;
-  switch (builtin) {
-    case kObjectKeys:
-      builtin_id = i::Builtins::kObjectKeys;
-      break;
-    case kObjectGetPrototypeOf:
-      builtin_id = i::Builtins::kObjectGetPrototypeOf;
-      break;
-    case kObjectGetOwnPropertyDescriptor:
-      builtin_id = i::Builtins::kObjectGetOwnPropertyDescriptor;
-      break;
-    case kObjectGetOwnPropertyNames:
-      builtin_id = i::Builtins::kObjectGetOwnPropertyNames;
-      break;
-    case kObjectGetOwnPropertySymbols:
-      builtin_id = i::Builtins::kObjectGetOwnPropertySymbols;
-      break;
-    default:
-      UNREACHABLE();
-  }
-
-  i::Handle<i::String> name = isolate->factory()->empty_string();
-  i::NewFunctionArgs args = i::NewFunctionArgs::ForBuiltinWithoutPrototype(
-      name, builtin_id, i::LanguageMode::kSloppy);
-  i::Handle<i::JSFunction> fun = isolate->factory()->NewFunction(args);
-
-  fun->shared()->DontAdaptArguments();
-  return Utils::ToLocal(handle_scope.CloseAndEscape(fun));
-}
-
 void debug::SetConsoleDelegate(Isolate* v8_isolate, ConsoleDelegate* delegate) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
@@ -9625,6 +9591,14 @@ bool debug::GeneratorObject::IsSuspended() {
   return Utils::OpenHandle(this)->is_suspended();
 }
 
+bool debug::GeneratorObject::IsClosed() {
+  return Utils::OpenHandle(this)->is_closed();
+}
+
+bool debug::GeneratorObject::IsExecuting() {
+  return Utils::OpenHandle(this)->is_executing();
+}
+
 v8::Local<debug::GeneratorObject> debug::GeneratorObject::Cast(
     v8::Local<v8::Value> value) {
   CHECK(value->IsGeneratorObject());
@@ -9680,41 +9654,6 @@ void debug::SetReturnValue(v8::Isolate* v8_isolate,
                            v8::Local<v8::Value> value) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   isolate->debug()->set_return_value(*Utils::OpenHandle(*value));
-}
-
-int debug::GetNativeAccessorDescriptor(v8::Local<v8::Context> context,
-                                       v8::Local<v8::Object> v8_object,
-                                       v8::Local<v8::Name> v8_name) {
-  i::Handle<i::JSReceiver> object = Utils::OpenHandle(*v8_object);
-  i::Handle<i::Name> name = Utils::OpenHandle(*v8_name);
-  uint32_t index;
-  if (name->AsArrayIndex(&index)) {
-    return static_cast<int>(debug::NativeAccessorType::None);
-  }
-  i::LookupIterator it = i::LookupIterator(object->GetIsolate(), object, name,
-                                           i::LookupIterator::OWN);
-  if (!it.IsFound()) return static_cast<int>(debug::NativeAccessorType::None);
-  if (it.state() != i::LookupIterator::ACCESSOR) {
-    return static_cast<int>(debug::NativeAccessorType::None);
-  }
-  i::Handle<i::Object> structure = it.GetAccessors();
-  if (!structure->IsAccessorInfo()) {
-    return static_cast<int>(debug::NativeAccessorType::None);
-  }
-  auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
-  int result = 0;
-#define IS_BUILTIN_ACESSOR(_, name, ...)                    \
-  if (*structure == *isolate->factory()->name##_accessor()) \
-    result |= static_cast<int>(debug::NativeAccessorType::IsBuiltin);
-  ACCESSOR_INFO_LIST_GENERATOR(IS_BUILTIN_ACESSOR, /* not used */)
-#undef IS_BUILTIN_ACESSOR
-  i::Handle<i::AccessorInfo> accessor_info =
-      i::Handle<i::AccessorInfo>::cast(structure);
-  if (accessor_info->getter())
-    result |= static_cast<int>(debug::NativeAccessorType::HasGetter);
-  if (accessor_info->setter())
-    result |= static_cast<int>(debug::NativeAccessorType::HasSetter);
-  return result;
 }
 
 int64_t debug::GetNextRandomInt64(v8::Isolate* v8_isolate) {
@@ -9915,6 +9854,121 @@ Local<debug::WeakMap> debug::WeakMap::New(v8::Isolate* isolate) {
 
 debug::WeakMap* debug::WeakMap::Cast(v8::Value* value) {
   return static_cast<debug::WeakMap*>(value);
+}
+
+namespace {
+int GetNativeAccessorDescriptorInternal(i::Handle<i::JSReceiver> object,
+                                        i::Handle<i::Name> name) {
+  uint32_t index;
+  if (name->AsArrayIndex(&index)) {
+    return static_cast<int>(debug::NativeAccessorType::None);
+  }
+  i::LookupIterator it = i::LookupIterator(object->GetIsolate(), object, name,
+                                           i::LookupIterator::OWN);
+  if (!it.IsFound()) return static_cast<int>(debug::NativeAccessorType::None);
+  if (it.state() != i::LookupIterator::ACCESSOR) {
+    return static_cast<int>(debug::NativeAccessorType::None);
+  }
+  i::Handle<i::Object> structure = it.GetAccessors();
+  if (!structure->IsAccessorInfo()) {
+    return static_cast<int>(debug::NativeAccessorType::None);
+  }
+  auto isolate = object->GetIsolate();
+  int result = 0;
+#define IS_BUILTIN_ACESSOR(_, name, ...)                    \
+  if (*structure == *isolate->factory()->name##_accessor()) \
+    result |= static_cast<int>(debug::NativeAccessorType::IsBuiltin);
+  ACCESSOR_INFO_LIST_GENERATOR(IS_BUILTIN_ACESSOR, /* not used */)
+#undef IS_BUILTIN_ACESSOR
+  i::Handle<i::AccessorInfo> accessor_info =
+      i::Handle<i::AccessorInfo>::cast(structure);
+  if (accessor_info->getter()) {
+    result |= static_cast<int>(debug::NativeAccessorType::HasGetter);
+  }
+  if (accessor_info->setter()) {
+    result |= static_cast<int>(debug::NativeAccessorType::HasSetter);
+  }
+  return result;
+}
+
+void AddWasThrownDescriptor(
+    i::Handle<i::Name> key, bool is_index, int native_descritor_flags,
+    const TryCatch& try_catch,
+    std::vector<debug::PropertyDescriptor>* descriptors) {
+  DCHECK(try_catch.HasCaught());
+  descriptors->emplace_back(debug::PropertyDescriptor{
+      false, false, false, is_index, v8::MaybeLocal<v8::Value>(),
+      v8::MaybeLocal<v8::Value>(), v8::MaybeLocal<v8::Value>(),
+      Utils::ToLocal(key), native_descritor_flags, try_catch.Exception()});
+}
+}  // anonymous namespace
+
+bool debug::GetOwnPropertyDescriptors(
+    v8::Local<v8::Object> v8_object,
+    std::vector<debug::PropertyDescriptor>* descriptors) {
+  i::Handle<i::JSReceiver> receiver = Utils::OpenHandle(*v8_object);
+  DCHECK(!receiver->IsJSProxy());
+  v8::Isolate* v8_isolate = v8_object->GetIsolate();
+  i::Isolate* isolate = receiver->GetIsolate();
+  i::Handle<i::FixedArray> keys;
+  if (!i::KeyAccumulator::GetKeys(receiver, i::KeyCollectionMode::kOwnOnly,
+                                  i::ALL_PROPERTIES,
+                                  i::GetKeysConversion::kConvertToString)
+           .ToHandle(&keys)) {
+    return false;
+  }
+
+  descriptors->reserve(keys->length());
+  for (int i = 0; i < keys->length(); ++i) {
+    i::Handle<i::Name> key =
+        i::Handle<i::Name>::cast(i::FixedArray::get(*keys, i, isolate));
+    int flags = GetNativeAccessorDescriptorInternal(receiver, key);
+    uint32_t index = 0;
+    bool is_index = key->AsArrayIndex(&index);
+    if (flags != static_cast<int>(debug::NativeAccessorType::None) &&
+        !(flags & static_cast<int>(debug::NativeAccessorType::IsBuiltin))) {
+      i::PropertyAttributes attributes;
+      TryCatch try_catch(v8_isolate);
+      if (!i::JSReceiver::GetPropertyAttributes(receiver, key)
+               .To(&attributes)) {
+        AddWasThrownDescriptor(key, is_index, flags, try_catch, descriptors);
+        continue;
+      }
+      descriptors->emplace_back(debug::PropertyDescriptor{
+          !(attributes & i::PropertyAttributes::DONT_ENUM),
+          !(attributes & i::PropertyAttributes::DONT_DELETE),
+          !(attributes & i::PropertyAttributes::READ_ONLY), is_index,
+          v8::MaybeLocal<v8::Value>(), v8::MaybeLocal<v8::Value>(),
+          v8::MaybeLocal<v8::Value>(), Utils::ToLocal(key), flags,
+          v8::MaybeLocal<v8::Value>()});
+      continue;
+    }
+    i::PropertyDescriptor descriptor;
+    TryCatch try_catch(v8_isolate);
+    Maybe<bool> did_get_descriptor = i::JSReceiver::GetOwnPropertyDescriptor(
+        isolate, receiver, key, &descriptor);
+    if (did_get_descriptor.IsNothing()) {
+      AddWasThrownDescriptor(key, is_index, 0, try_catch, descriptors);
+      continue;
+    }
+    if (!did_get_descriptor.FromJust()) continue;
+    v8::MaybeLocal<v8::Value> value;
+    if (descriptor.has_value()) value = Utils::ToLocal(descriptor.value());
+    v8::MaybeLocal<v8::Value> get;
+    if (descriptor.has_get() && !descriptor.get()->IsNullOrUndefined(isolate)) {
+      get = Utils::ToLocal(descriptor.get());
+    }
+    v8::MaybeLocal<v8::Value> set;
+    if (descriptor.has_set() && !descriptor.set()->IsNullOrUndefined(isolate)) {
+      set = Utils::ToLocal(descriptor.set());
+    }
+    descriptors->emplace_back(debug::PropertyDescriptor{
+        descriptor.has_enumerable() ? descriptor.enumerable() : false,
+        descriptor.has_configurable() ? descriptor.configurable() : false,
+        descriptor.has_writable() ? descriptor.writable() : false, is_index,
+        value, get, set, Utils::ToLocal(key), 0, v8::MaybeLocal<v8::Value>()});
+  }
+  return true;
 }
 
 const char* CpuProfileNode::GetFunctionNameStr() const {
