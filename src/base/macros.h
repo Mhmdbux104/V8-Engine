@@ -5,6 +5,14 @@
 #ifndef V8_BASE_MACROS_H_
 #define V8_BASE_MACROS_H_
 
+// Windows SDK 'shared\minwindef.h' defines 'min' and 'max' as macros confusing
+// the preprocessor in cases such as:
+// 'std::numeric_limits<int_t>::min()'
+// Which only gives a warning: src\base\macros.h(406): warning C4003:
+//   not enough arguments for function-like macro invocation 'min'
+// https://stackoverflow.com/questions/22744262/cant-call-stdmax-because-minwindef-h-defines-max
+#define NOMINMAX
+
 #include <limits>
 
 #include "src/base/compiler-specific.h"
