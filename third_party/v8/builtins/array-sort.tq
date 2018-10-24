@@ -1737,6 +1737,7 @@ module array {
       // TODO(szuend): Investigate performance tradeoff of skipping this step
       //               for PACKED_* and handling Undefineds during sorting.
       const nofNonUndefined: Smi = PrepareElementsForSort(context, obj, len);
+      assert(nofNonUndefined <= len);
       assert(a.map == map);
 
       sortState[kInitialReceiverLengthIdx] = len;
@@ -1757,6 +1758,7 @@ module array {
 
       if (len < 2) return receiver;
       const nofNonUndefined: Smi = PrepareElementsForSort(context, obj, len);
+      assert(nofNonUndefined <= len);
 
       sortState[kInitialReceiverLengthIdx] = len;
 
