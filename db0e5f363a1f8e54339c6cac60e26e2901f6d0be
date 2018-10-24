@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95a0248a_dc1ecca2",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-24T14:06:57Z",
+      "side": 1,
+      "message": "See the comment further down.",
+      "revId": "db0e5f363a1f8e54339c6cac60e26e2901f6d0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8436f2_96ea91e5",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13340,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-24T14:06:57Z",
+      "side": 1,
+      "message": "With this new interface, the field_name is only used in CSA_ASSERT but the associated Load happens unconditionally. We could pass in a const char* instead and create a heap constant within the CSA_ASSERT to avoid that.",
+      "revId": "db0e5f363a1f8e54339c6cac60e26e2901f6d0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47c75c4e_efb9b91a",
+        "filename": "src/regexp/regexp-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-24T14:06:57Z",
+      "side": 1,
+      "message": "Unfortunately checking exec is not enough. See https://crbug.com/v8/5577#c13 and https://docs.google.com/document/d/13I1BnsGCs3eLU0KHeCe2B5P_d2vkW1Zp83-sJOsuzFw/edit# for more information. \n\nFor a general regexp fast-path check, we need to ensure:\n\n- exec is unchanged\n- lastIndex is a data property and non-negative smi\n- flag accessors (e.g. RegExp.p.global)\n- Symbols like @@replace, @@match, @@search\n- Perhaps others, I haven\u0027t done a full survey of this since ensuring the map is unchanged was enough until now.",
+      "revId": "db0e5f363a1f8e54339c6cac60e26e2901f6d0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
