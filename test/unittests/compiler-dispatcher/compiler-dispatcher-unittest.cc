@@ -176,6 +176,7 @@ class MockPlatform : public v8::Platform {
       ASSERT_TRUE(idle_task_ != nullptr);
       idle_task_ = nullptr;
     }
+
     task->Run(deadline_in_seconds);
     delete task;
   }
@@ -346,7 +347,8 @@ TEST_F(CompilerDispatcherTest, IsEnqueued) {
   ASSERT_TRUE(dispatcher.IsEnqueued(*job_id));
   ASSERT_FALSE(dispatcher.IsEnqueued(shared));  // SFI not yet registered.
 
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
+  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared,
+                                        *i_isolate()->native_context());
   ASSERT_TRUE(dispatcher.IsEnqueued(*job_id));
   ASSERT_TRUE(dispatcher.IsEnqueued(shared));
 
@@ -369,7 +371,8 @@ TEST_F(CompilerDispatcherTest, FinishNow) {
 
   base::Optional<CompilerDispatcher::JobId> job_id =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
+  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared,
+                                        *i_isolate()->native_context());
 
   ASSERT_TRUE(dispatcher.FinishNow(shared));
   // Finishing removes the SFI from the queue.
@@ -406,7 +409,8 @@ TEST_F(CompilerDispatcherTest, CompileAndFinalize) {
 
   // Register SFI, which should schedule another idle task to finalize the
   // compilation.
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
+  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared,
+                                        *i_isolate()->native_context());
   ASSERT_TRUE(platform.IdleTaskPending());
   platform.RunIdleTask(1000.0, 0.0);
 
@@ -428,7 +432,8 @@ TEST_F(CompilerDispatcherTest, IdleTaskNoIdleTime) {
 
   base::Optional<CompilerDispatcher::JobId> job_id =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
+  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared,
+                                        *i_isolate()->native_context());
 
   // Run compile steps.
   platform.RunWorkerTasksAndBlock(V8::GetCurrentPlatform());
@@ -475,8 +480,10 @@ TEST_F(CompilerDispatcherTest, IdleTaskSmallIdleTime) {
   base::Optional<CompilerDispatcher::JobId> job_id_2 =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared_2);
 
-  dispatcher.RegisterSharedFunctionInfo(*job_id_1, *shared_1);
-  dispatcher.RegisterSharedFunctionInfo(*job_id_2, *shared_2);
+  dispatcher.RegisterSharedFunctionInfo(*job_id_1, *shared_1,
+                                        *i_isolate()->native_context());
+  dispatcher.RegisterSharedFunctionInfo(*job_id_2, *shared_2,
+                                        *i_isolate()->native_context());
 
   // Run compile steps.
   platform.RunWorkerTasksAndBlock(V8::GetCurrentPlatform());
@@ -527,7 +534,8 @@ TEST_F(CompilerDispatcherTest, IdleTaskException) {
 
   base::Optional<CompilerDispatcher::JobId> job_id =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
+  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared,
+                                        *i_isolate()->native_context());
 
   // Run compile steps and finalize.
   platform.RunWorkerTasksAndBlock(V8::GetCurrentPlatform());
@@ -550,7 +558,8 @@ TEST_F(CompilerDispatcherTest, FinishNowWithWorkerTask) {
 
   base::Optional<CompilerDispatcher::JobId> job_id =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
+  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared,
+                                        *i_isolate()->native_context());
 
   ASSERT_EQ(dispatcher.jobs_.size(), 1u);
   ASSERT_FALSE(dispatcher.jobs_.begin()->second->has_run);
@@ -589,8 +598,10 @@ TEST_F(CompilerDispatcherTest, IdleTaskMultipleJobs) {
   base::Optional<CompilerDispatcher::JobId> job_id_2 =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared_2);
 
-  dispatcher.RegisterSharedFunctionInfo(*job_id_1, *shared_1);
-  dispatcher.RegisterSharedFunctionInfo(*job_id_2, *shared_2);
+  dispatcher.RegisterSharedFunctionInfo(*job_id_1, *shared_1,
+                                        *i_isolate()->native_context());
+  dispatcher.RegisterSharedFunctionInfo(*job_id_2, *shared_2,
+                                        *i_isolate()->native_context());
 
   ASSERT_TRUE(dispatcher.IsEnqueued(shared_1));
   ASSERT_TRUE(dispatcher.IsEnqueued(shared_2));
@@ -626,7 +637,8 @@ TEST_F(CompilerDispatcherTest, FinishNowException) {
 
   base::Optional<CompilerDispatcher::JobId> job_id =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared);
-  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared);
+  dispatcher.RegisterSharedFunctionInfo(*job_id, *shared,
+                                        *i_isolate()->native_context());
 
   ASSERT_FALSE(dispatcher.FinishNow(shared));
 
@@ -749,7 +761,8 @@ TEST_F(CompilerDispatcherTest, CompileLazyFinishesDispatcherJob) {
 
   base::Optional<CompilerDispatcher::JobId> job_id =
       EnqueueUnoptimizedCompileJob(dispatcher, i_isolate(), shared);
-  dispatcher->RegisterSharedFunctionInfo(*job_id, *shared);
+  dispatcher->RegisterSharedFunctionInfo(*job_id, *shared,
+                                         *i_isolate()->native_context());
 
   // Now force the function to run and ensure CompileLazy finished and dequeues
   // it from the dispatcher.
@@ -779,11 +792,13 @@ TEST_F(CompilerDispatcherTest, CompileLazy2FinishesDispatcherJob) {
 
   base::Optional<CompilerDispatcher::JobId> job_id_1 =
       EnqueueUnoptimizedCompileJob(dispatcher, i_isolate(), shared_1);
-  dispatcher->RegisterSharedFunctionInfo(*job_id_1, *shared_1);
+  dispatcher->RegisterSharedFunctionInfo(*job_id_1, *shared_1,
+                                         *i_isolate()->native_context());
 
   base::Optional<CompilerDispatcher::JobId> job_id_2 =
       EnqueueUnoptimizedCompileJob(dispatcher, i_isolate(), shared_2);
-  dispatcher->RegisterSharedFunctionInfo(*job_id_2, *shared_2);
+  dispatcher->RegisterSharedFunctionInfo(*job_id_2, *shared_2,
+                                         *i_isolate()->native_context());
 
   ASSERT_TRUE(dispatcher->IsEnqueued(shared_1));
   ASSERT_TRUE(dispatcher->IsEnqueued(shared_2));
@@ -809,11 +824,13 @@ TEST_F(CompilerDispatcherTest, CompileMultipleOnBackgroundThread) {
 
   base::Optional<CompilerDispatcher::JobId> job_id_1 =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared_1);
-  dispatcher.RegisterSharedFunctionInfo(*job_id_1, *shared_1);
+  dispatcher.RegisterSharedFunctionInfo(*job_id_1, *shared_1,
+                                        *i_isolate()->native_context());
 
   base::Optional<CompilerDispatcher::JobId> job_id_2 =
       EnqueueUnoptimizedCompileJob(&dispatcher, i_isolate(), shared_2);
-  dispatcher.RegisterSharedFunctionInfo(*job_id_2, *shared_2);
+  dispatcher.RegisterSharedFunctionInfo(*job_id_2, *shared_2,
+                                        *i_isolate()->native_context());
 
   ASSERT_EQ(dispatcher.jobs_.size(), 2u);
   ASSERT_FALSE(dispatcher.jobs_.begin()->second->has_run);

@@ -828,7 +828,8 @@ MaybeHandle<SharedFunctionInfo> FinalizeTopLevel(
           script->FindSharedFunctionInfo(isolate, literal);
       Handle<SharedFunctionInfo> shared_for_task;
       if (maybe_shared_for_task.ToHandle(&shared_for_task)) {
-        dispatcher->RegisterSharedFunctionInfo(job_id, *shared_for_task);
+        dispatcher->RegisterSharedFunctionInfo(job_id, *shared_for_task,
+                                               *isolate->native_context());
       } else {
         dispatcher->AbortJob(job_id);
       }

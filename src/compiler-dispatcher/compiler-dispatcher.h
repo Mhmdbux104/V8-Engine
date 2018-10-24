@@ -38,6 +38,7 @@ class CompilerDispatcherTracer;
 class DeferredHandles;
 class FunctionLiteral;
 class Isolate;
+class NativeContext;
 class ParseInfo;
 class SharedFunctionInfo;
 class TimedHistogram;
@@ -88,8 +89,10 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
                                 const AstRawString* function_name,
                                 const FunctionLiteral* function_literal);
 
-  // Registers the given |function| with the compilation job |job_id|.
-  void RegisterSharedFunctionInfo(JobId job_id, SharedFunctionInfo* function);
+  // Registers the given |function| and |native_context| with the compilation
+  // job |job_id|.
+  void RegisterSharedFunctionInfo(JobId job_id, SharedFunctionInfo* function,
+                                  NativeContext* native_context);
 
   // Returns true if there is a pending job with the given id.
   bool IsEnqueued(JobId job_id) const;
@@ -122,6 +125,7 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
     ~Job();
 
     bool IsReadyToFinalize(const base::MutexGuard&) {
+      DCHECK(function.is_null() == native_context.is_null());
       return has_run && (!function.is_null() || aborted);
     }
 
@@ -132,6 +136,7 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
 
     std::unique_ptr<BackgroundCompileTask> task;
     MaybeHandle<SharedFunctionInfo> function;
+    MaybeHandle<NativeContext> native_context;
     bool has_run;
     bool aborted;
   };

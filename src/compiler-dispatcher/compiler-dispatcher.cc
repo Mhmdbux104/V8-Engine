@@ -97,8 +97,10 @@ bool CompilerDispatcher::IsEnqueued(JobId job_id) const {
 }
 
 void CompilerDispatcher::RegisterSharedFunctionInfo(
-    JobId job_id, SharedFunctionInfo* function) {
+    JobId job_id, SharedFunctionInfo* function, NativeContext* native_context) {
   DCHECK_NE(jobs_.find(job_id), jobs_.end());
+  DCHECK_NOT_NULL(function);
+  DCHECK_NOT_NULL(native_context);
 
   if (trace_compiler_dispatcher_) {
     PrintF("CompilerDispatcher: registering ");
@@ -106,9 +108,11 @@ void CompilerDispatcher::RegisterSharedFunctionInfo(
     PrintF(" with job id %zu\n", job_id);
   }
 
-  // Make a global handle to the function.
+  // Make a global handle to the function and native context.
   Handle<SharedFunctionInfo> function_handle =
       isolate_->global_handles()->Create(function);
+  Handle<NativeContext> native_context_handle =
+      isolate_->global_handles()->Create(native_context);
 
   // Register mapping.
   auto job_it = jobs_.find(job_id);
@@ -119,6 +123,7 @@ void CompilerDispatcher::RegisterSharedFunctionInfo(
   {
     base::MutexGuard lock(&mutex_);
     job->function = function_handle;
+    job->native_context = native_context_handle;
     if (job->IsReadyToFinalize(lock)) {
       // Schedule an idle task to finalize job if it is ready.
       ScheduleIdleTaskFromAnyThread(lock);
@@ -169,6 +174,8 @@ bool CompilerDispatcher::FinishNow(Handle<SharedFunctionInfo> function) {
 
   DCHECK(job->IsReadyToFinalize(&mutex_));
   DCHECK(!job->aborted);
+  DCHECK_EQ(*isolate_->native_context(),
+            *job->native_context.ToHandleChecked());
   bool success = Compiler::FinalizeBackgroundCompileTask(
       job->task.get(), function, isolate_, Compiler::KEEP_EXCEPTION);
 
@@ -338,6 +345,9 @@ void CompilerDispatcher::DoIdleWork(double deadline_in_seconds) {
 
     Job* job = it->second.get();
     if (!job->aborted) {
+      SaveContext save(isolate_);
+      isolate_->set_context(*job->native_context.ToHandleChecked());
+
       Compiler::FinalizeBackgroundCompileTask(
           job->task.get(), job->function.ToHandleChecked(), isolate_,
           Compiler::CLEAR_EXCEPTION);
@@ -369,10 +379,14 @@ CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::RemoveJob(
   DCHECK_EQ(running_background_jobs_.find(job), running_background_jobs_.end());
   DCHECK_EQ(pending_background_jobs_.find(job), pending_background_jobs_.end());
 
-  // Delete SFI associated with job if its been registered.
+  // Delete SFI and native context associated with job if its been registered.
   Handle<SharedFunctionInfo> function;
   if (job->function.ToHandle(&function)) {
     GlobalHandles::Destroy(Handle<Object>::cast(function).location());
+  }
+  Handle<NativeContext> native_context;
+  if (job->native_context.ToHandle(&native_context)) {
+    GlobalHandles::Destroy(Handle<Object>::cast(native_context).location());
   }
 
   // Delete job.
