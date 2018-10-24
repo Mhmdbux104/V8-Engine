@@ -650,6 +650,10 @@ RUNTIME_FUNCTION(Runtime_StoreDataPropertyInLiteral) {
   bool success;
   LookupIterator it = LookupIterator::PropertyOrElement(
       isolate, object, key, &success, LookupIterator::OWN);
+  if (!success) {
+    DCHECK(isolate->has_pending_exception());
+    return ReadOnlyRoots(isolate).exception();
+  }
 
   Maybe<bool> result =
       JSObject::DefineOwnPropertyIgnoreAttributes(&it, value, NONE, kDontThrow);
