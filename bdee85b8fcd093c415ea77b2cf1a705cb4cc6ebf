@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96741d06_d9ffd2c5",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-10-24T16:17:10Z",
+      "side": 1,
+      "message": "mstarzinger: I tried clearing the native context here, however we ended up failing in a bunch of asm.js tests [1], due to the call to WasmModuleObject::New in wasm::CompileToModuleObject. Is the asm.js code meant to be context independent?\n\n[1] https://ci.chromium.org/p/v8/builders/luci.v8.try/v8_linux_verify_csa_rel_ng_triggered/b8931771902382480848",
+      "range": {
+        "startLine": 508,
+        "startChar": 10,
+        "endLine": 508,
+        "endChar": 12
+      },
+      "revId": "bdee85b8fcd093c415ea77b2cf1a705cb4cc6ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
