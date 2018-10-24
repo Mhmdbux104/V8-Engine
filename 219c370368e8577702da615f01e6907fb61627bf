@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f71c92a_eb88cb2e",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8369,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-10-24T15:52:19Z",
+      "side": 1,
+      "message": "I don\u0027t think you had object-stats enabled during the Pinpoint job (it\u0027s not enabled by default on any of the telemetry tests), so that\u0027s why you probably didn\u0027t see much movement here.",
+      "range": {
+        "startLine": 8369,
+        "startChar": 8,
+        "endLine": 8369,
+        "endChar": 39
+      },
+      "revId": "219c370368e8577702da615f01e6907fb61627bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
