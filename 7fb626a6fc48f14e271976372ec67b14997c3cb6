@@ -16,6 +16,24 @@
       "revId": "7fb626a6fc48f14e271976372ec67b14997c3cb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6df184f_2e8013f1",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-10-24T15:21:22Z",
+      "side": 1,
+      "message": "Thanks, as far as I can tell that\u0027s all the uses. FWIW the original issue doesn\u0027t repro anymore.",
+      "parentUuid": "a66c783b_8666f327",
+      "revId": "7fb626a6fc48f14e271976372ec67b14997c3cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
