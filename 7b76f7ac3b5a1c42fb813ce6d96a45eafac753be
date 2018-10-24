@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40f48bb5_00617c62",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4249,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-24T14:52:09Z",
+      "side": 1,
+      "message": "Please call this copy_one_by_one.",
+      "range": {
+        "startLine": 4249,
+        "startChar": 14,
+        "endLine": 4249,
+        "endChar": 30
+      },
+      "revId": "7b76f7ac3b5a1c42fb813ce6d96a45eafac753be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ffa33a0_8e1186ae",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-10-24T14:52:09Z",
+      "side": 1,
+      "message": "As discussed, this isn\u0027t very accurate.",
+      "revId": "7b76f7ac3b5a1c42fb813ce6d96a45eafac753be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
