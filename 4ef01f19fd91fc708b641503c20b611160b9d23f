@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccfeb036_97331fd0",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-24T15:39:29Z",
+      "side": 1,
+      "message": "Can you refactor out StringBuiltinsAssembler::RequireObjectCoercible and use it here?",
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51a448eb_e5cad1ce",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-24T15:39:29Z",
+      "side": 1,
+      "message": "I\u0027m a little sad we\u0027re not re-using AddCOnstructorEntries here but at the very least we should be using AddConstructorEntriesFromIterable here. All of this is just copied from there. Please refactor it to accept a new variant or something",
+      "range": {
+        "startLine": 1485,
+        "startChar": 0,
+        "endLine": 1528,
+        "endChar": 0
+      },
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d117f8f_59a87dcd",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-24T15:39:29Z",
+      "side": 1,
+      "message": "This should just be a DCHECK(success) -- this is only used in places where we can\u0027t throw.  By adding this, it\u0027s probably out of sync with the turbofan lowering now?\n\nI ran into the same problem when implementing class fields. You can just use Runtime_CreateDataProperty instead",
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
