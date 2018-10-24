@@ -16,6 +16,24 @@
       "revId": "67b15d195afc66d6d9533718d450dd7eed4a28a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899cf5b0_5f916807",
+        "filename": "test/mjsunit/regress/regress-crbug-897404.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-24T06:57:06Z",
+      "side": 1,
+      "message": "Hmm creating a huge array does seem a bit excessive (both the JSArray in this line and conservatively allocating the Buffer). Why did we remove the # non-holey element estimation?\n\nIMO we should land a fix for the length overflow quickly, if necessary without this test. Afterwards we can look into a better buffer allocation/growing strategy. We already do similar things in a few other spots, look for GrowableFixedArray.",
+      "parentUuid": "394a59fc_f379db90",
+      "revId": "67b15d195afc66d6d9533718d450dd7eed4a28a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
