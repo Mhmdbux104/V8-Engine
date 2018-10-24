@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ebd0ff9_da232c21",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13338,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-24T15:39:42Z",
+      "side": 1,
+      "message": "GotoIfInitialPrototypePropertyModified",
+      "revId": "7514f45324f3520cd82e8823889c9b969f48cef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42ae4512_74d8ba8a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13340,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-24T15:39:42Z",
+      "side": 1,
+      "message": "Just descriptor.",
+      "range": {
+        "startLine": 13340,
+        "startChar": 8,
+        "endLine": 13340,
+        "endChar": 39
+      },
+      "revId": "7514f45324f3520cd82e8823889c9b969f48cef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f259bb07_bc4f77a2",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13349,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-24T15:39:42Z",
+      "side": 1,
+      "message": "Please update the comment.",
+      "revId": "7514f45324f3520cd82e8823889c9b969f48cef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35c898ca_c1e2945e",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13357,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-24T15:39:42Z",
+      "side": 1,
+      "message": "Please update the comment.",
+      "revId": "7514f45324f3520cd82e8823889c9b969f48cef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
