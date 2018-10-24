@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83b5711f_07777b6a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-24T08:42:53Z",
+      "side": 1,
+      "message": "nit: Lets apply the same renaming to the declaration in the \"wasm-code-manager.h\" file.",
+      "range": {
+        "startLine": 937,
+        "startChar": 58,
+        "endLine": 937,
+        "endChar": 76
+      },
+      "revId": "4cae5ca214792e41f556a5ee87e90b2b3406c5bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
