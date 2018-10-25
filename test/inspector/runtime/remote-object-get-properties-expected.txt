@@ -114,6 +114,7 @@ Running test: testObject
                     objectId : <objectId>
                     type : function
                 }
+                writable : true
             }
             [5] : {
                 configurable : false
