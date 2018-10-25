@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc3e8641_84671cb0",
+        "filename": "test/mjsunit/regress/regress-897512.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-10-25T08:27:55Z",
+      "side": 1,
+      "message": "to make this contract more obvious, coudl you introduce a {assertEquals(o51.length, 101);} before the sort?",
+      "revId": "c3a8fd93d2e377079200373cf581dc91bfe13712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
