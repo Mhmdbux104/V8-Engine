@@ -46,10 +46,6 @@ MacroAssembler::MacroAssembler(Isolate* isolate,
 }
 
 void TurboAssembler::InitializeRootRegister() {
-  // TODO(v8:6666): Initialize unconditionally once poisoning support has been
-  // removed.
-  if (!FLAG_embedded_builtins) return;
-
   ExternalReference roots_array_start =
       ExternalReference::roots_array_start(isolate());
   Move(kRootRegister, Immediate(roots_array_start));
@@ -2004,10 +2000,6 @@ void TurboAssembler::ComputeCodeStartAddress(Register dst) {
   if (pc != 0) {
     sub(dst, Immediate(pc));
   }
-}
-
-void TurboAssembler::ResetSpeculationPoisonRegister() {
-  mov(kSpeculationPoisonRegister, Immediate(-1));
 }
 
 }  // namespace internal
