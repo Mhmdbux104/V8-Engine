@@ -197,6 +197,7 @@ module array {
       context: Context, sortState: FixedArray, elements: HeapObject, index: Smi,
       value: Object): Smi {
     SetProperty(elements, index, value);
+    
     return kSuccess;
   }
 

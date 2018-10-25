@@ -1100,6 +1100,28 @@ void CodeAssembler::GotoIfException(Node* node, Label* if_exception,
   Bind(&success);
 }
 
+void CodeAssembler::HandleException(Node* node) {
+  if (state_->catch_labels_.size() == 0) return;
+  CodeAssemblerCatchLabel* label = state_->catch_labels_.back();
+
+  if (node->op()->HasProperty(Operator::kNoThrow)) {
+    return;
+  }
+
+  Label success(this), exception(this, Label::kDeferred);
+  success.MergeVariables();
+  exception.MergeVariables();
+
+  raw_assembler()->Continuations(node, success.label_, exception.label_);
+
+  Bind(&exception);
+  const Operator* op = raw_assembler()->common()->IfException();
+  Node* exception_value = raw_assembler()->AddNode(op, node, node);
+  label->AddInputs({UncheckedCast<Object>(exception_value)});
+  Goto(label->plain_label());
+  Bind(&success);
+}
+
 namespace {
 template <size_t kMaxSize>
 class NodeArray {
@@ -1151,6 +1173,7 @@ TNode<Object> CodeAssembler::CallRuntimeWithCEntryImpl(
   Node* return_value =
       raw_assembler()->CallN(call_descriptor, inputs.size(), inputs.data());
   CallEpilogue();
+  HandleException(return_value);
   return UncheckedCast<Object>(return_value);
 }
 
@@ -1206,6 +1229,7 @@ Node* CodeAssembler::CallStubN(const CallInterfaceDescriptor& descriptor,
   Node* return_value =
       raw_assembler()->CallN(call_descriptor, input_count, inputs);
   CallEpilogue();
+  HandleException(return_value);
   return return_value;
 }
 
@@ -1807,6 +1831,12 @@ const std::vector<Node*>& CodeAssemblerParameterizedLabelBase::CreatePhis(
   }
   return phi_nodes_;
 }
+
+void CodeAssemblerState::PushCatchHandler(CodeAssemblerCatchLabel* label) {
+  catch_labels_.push_back(label);
+}
+
+void CodeAssemblerState::PopCatchHandler() { catch_labels_.pop_back(); }
 
 }  // namespace compiler
 
