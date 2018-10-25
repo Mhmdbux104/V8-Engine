@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d4f119f8_eb03df35",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4861,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-25T14:36:46Z",
+      "side": 1,
+      "message": "The builtin requires arg adaption, doesn\u0027t it? You can check by calling it with an incorrect # of args, I expect the stack will be messed up post-call.",
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccfeb036_97331fd0",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 5
@@ -13,6 +30,23 @@
       "writtenOn": "2018-10-24T15:39:29Z",
       "side": 1,
       "message": "Can you refactor out StringBuiltinsAssembler::RequireObjectCoercible and use it here?",
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157fd6b2_7f7e937f",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-25T14:36:46Z",
+      "side": 1,
+      "message": "Is this the CreateDataPropertyOnObjectFunctions step? +1 on using CreateDataProperty here as Sathya said.",
       "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
