@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49057dda_83e4cc94",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-25T10:01:56Z",
+      "side": 1,
+      "message": "Now that I look at this again, it seems that the stub_mode is redundant. It is only used to determine whether it\u0027s a wasm call or a stub call, but we already see this from which of code_target and wasm_target is null. Therefore I would prefer just dropping this argument.\nSorry for not bringing this up earlier, before you ported this to all architectures :/",
+      "revId": "55b44302dd99e5593b4a11ce405e40cd3f47f575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

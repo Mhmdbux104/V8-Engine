@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7e94fb53_a6477a52",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-25T10:01:56Z",
+      "side": 1,
+      "message": "I think long-term we could just turn these macros into methods, and then pass the representation as parameter if required. For now I don\u0027t care about this name :)",
+      "parentUuid": "778b073d_1bbaaf02",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "81ca118e1ea946242327327ff0f0684ce100edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aeef5ee9_b0a66db0",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 6
