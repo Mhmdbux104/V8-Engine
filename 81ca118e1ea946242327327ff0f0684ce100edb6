@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "84a98713_d1ba6f41",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-25T11:07:07Z",
+      "side": 1,
+      "message": "Ack. Agreed, methods are probably preferable long-term.",
+      "parentUuid": "7e94fb53_a6477a52",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "81ca118e1ea946242327327ff0f0684ce100edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aeef5ee9_b0a66db0",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 6
