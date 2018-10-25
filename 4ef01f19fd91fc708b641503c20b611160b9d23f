@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "92723f45_d5fb5d49",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-25T15:54:25Z",
+      "side": 1,
+      "message": "IIRC The only difference is CreateDataPoperty can throw but SetPropertyInLiteral doesn\u0027t have support for throwing.",
+      "parentUuid": "9a288da2_397e07f5",
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51a448eb_e5cad1ce",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 5
@@ -160,6 +178,30 @@
       "side": 1,
       "message": "I think for a first draft, it\u0027s ok to not use it (we don\u0027t need to include the FastJSArray path in the initial version). It would be more stuff to review, and I\u0027m not sure how we can use lambda arguments to C++ macros from Torque anyways. Is it actually possible?\n\nIf it\u0027s strictly needed, I\u0027ll put that refactoring in a separate CL",
       "parentUuid": "51a448eb_e5cad1ce",
+      "range": {
+        "startLine": 1485,
+        "startChar": 0,
+        "endLine": 1528,
+        "endChar": 0
+      },
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d869a4_0d928309",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-25T15:54:25Z",
+      "side": 1,
+      "message": "\u003e I think for a first draft, it\u0027s ok to not use it (we don\u0027t need to include the FastJSArray path in the initial version).\n\nIt just seems wasteful to duplicate all that code and now you\u0027ll have to throw away all this after refactoring. It\u0027s fine with me as long as this is only temporary.\n\n\u003e I\u0027m not sure how we can use lambda arguments to C++ macros from Torque anyways. Is it actually possible?\n\nI don\u0027t see why it shouldn\u0027t be possible but I don\u0027t know enough about Torque. Additionally, isn\u0027t a function pointer enough?",
+      "parentUuid": "bda227f3_e60fd0f4",
       "range": {
         "startLine": 1485,
         "startChar": 0,
