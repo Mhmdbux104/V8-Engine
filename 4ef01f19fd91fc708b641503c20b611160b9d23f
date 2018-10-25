@@ -168,6 +168,24 @@
       "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d07bc23_d665a594",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-10-25T15:05:00Z",
+      "side": 1,
+      "message": "well, I guess it\u0027s not \"the common case\", only the runtime case, so maybe it\u0027s fine to do it before calling this. Fair enough.",
+      "parentUuid": "bf0a19f9_992ac45d",
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
