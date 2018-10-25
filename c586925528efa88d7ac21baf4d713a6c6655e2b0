@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9851856b_582c2ec2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-25T08:24:35Z",
+      "side": 1,
+      "message": "Is this actually defined behavior, or does it just work?",
+      "revId": "c586925528efa88d7ac21baf4d713a6c6655e2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
