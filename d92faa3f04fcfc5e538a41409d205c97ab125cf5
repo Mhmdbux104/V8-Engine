@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3766d1ae_2cb760d1",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-25T06:42:35Z",
+      "side": 1,
+      "message": "Why not put these just below GetStringOption above?",
+      "revId": "d92faa3f04fcfc5e538a41409d205c97ab125cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a27c8404_2e371fad",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-25T06:42:35Z",
+      "side": 1,
+      "message": "Should these vectors be passed by const-ref? Also below and in GetStringOption above.",
+      "revId": "d92faa3f04fcfc5e538a41409d205c97ab125cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
