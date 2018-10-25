@@ -309,8 +309,7 @@ void InstructionSelector::VisitLoad(Node* node) {
   X64OperandGenerator g(this);
 
   ArchOpcode opcode = GetLoadOpcode(load_rep);
-  InstructionOperand outputs[1];
-  outputs[0] = g.DefineAsRegister(node);
+  InstructionOperand outputs[] = {g.DefineAsRegister(node)};
   InstructionOperand inputs[3];
   size_t input_count = 0;
   AddressingMode mode =
@@ -693,47 +692,7 @@ bool TryMatchLoadWord64AndShiftRight(InstructionSelector* selector, Node* node,
         // Make sure that the addressing mode indicates the presence of an
         // immediate displacement. It seems that we never use M1 and M2, but we
         // handle them here anyways.
-        switch (mode) {
-          case kMode_MR:
-            mode = kMode_MRI;
-            break;
-          case kMode_MR1:
-            mode = kMode_MR1I;
-            break;
-          case kMode_MR2:
-            mode = kMode_MR2I;
-            break;
-          case kMode_MR4:
-            mode = kMode_MR4I;
-            break;
-          case kMode_MR8:
-            mode = kMode_MR8I;
-            break;
-          case kMode_M1:
-            mode = kMode_M1I;
-            break;
-          case kMode_M2:
-            mode = kMode_M2I;
-            break;
-          case kMode_M4:
-            mode = kMode_M4I;
-            break;
-          case kMode_M8:
-            mode = kMode_M8I;
-            break;
-          case kMode_None:
-          case kMode_MRI:
-          case kMode_MR1I:
-          case kMode_MR2I:
-          case kMode_MR4I:
-          case kMode_MR8I:
-          case kMode_M1I:
-          case kMode_M2I:
-          case kMode_M4I:
-          case kMode_M8I:
-          case kMode_Root:
-            UNREACHABLE();
-        }
+        mode = AddDisplacementToAddressingMode(mode);
         inputs[input_count++] = ImmediateOperand(ImmediateOperand::INLINE, 4);
       } else {
         // In the case that the base address was zero, the displacement will be
@@ -873,9 +832,7 @@ void InstructionSelector::VisitInt32Sub(Node* node) {
   if (m.left().Is(0)) {
     Emit(kX64Neg32, g.DefineSameAsFirst(node), g.UseRegister(m.right().node()));
   } else if (m.right().Is(0)) {
-    // TODO(jarin): We should be able to use {EmitIdentity} here
-    // (https://crbug.com/v8/7947).
-    Emit(kArchNop, g.DefineSameAsFirst(node), g.Use(m.left().node()));
+    EmitIdentity(node);
   } else if (m.right().HasValue() && g.CanBeImmediate(m.right().node())) {
     // Turn subtractions of constant values into immediate "leal" instructions
     // by negating the value.
@@ -1342,13 +1299,32 @@ void InstructionSelector::VisitTruncateInt64ToInt32(Node* node) {
     switch (value->opcode()) {
       case IrOpcode::kWord64Sar:
       case IrOpcode::kWord64Shr: {
-        Int64BinopMatcher m(value);
-        if (m.right().Is(32)) {
-          if (TryMatchLoadWord64AndShiftRight(this, value, kX64Movl)) {
+        Int64BinopMatcher shift(value);
+        if (shift.right().Is(32)) {
+          if (TryMatchLoadWord64AndShiftRight(this, shift.node(), kX64Movl)) {
             return EmitIdentity(node);
           }
           Emit(kX64Shr, g.DefineSameAsFirst(node),
-               g.UseRegister(m.left().node()), g.TempImmediate(32));
+               g.UseRegister(shift.left().node()), g.TempImmediate(32));
+          return;
+        } else if (g.CanBeImmediate(shift.right().node())) {
+          if (CanCover(shift.node(), shift.left().node()) &&
+              shift.left().IsLoad()) {
+            Node* load = shift.left().node();
+            InstructionOperand outputs[] = {g.DefineAsRegister(load)};
+            InstructionOperand inputs[3];
+            size_t input_count = 0;
+            AddressingMode mode =
+                g.GetEffectiveAddressMemoryOperand(load, inputs, &input_count);
+            InstructionCode code = kX64Movl | AddressingModeField::encode(mode);
+            Emit(code, 1, outputs, input_count, inputs);
+          }
+          ArchOpcode op = shift.node()->opcode() == IrOpcode::kWord64Sar
+                              ? kX64Sar32
+                              : kX64Shr32;
+          Emit(op, g.DefineSameAsFirst(node),
+               g.UseRegister(shift.left().node()),
+               g.UseImmediate(shift.right().node()));
           return;
         }
         break;
@@ -1671,11 +1647,17 @@ void VisitWordCompare(InstructionSelector* selector, Node* node,
   // The 32-bit comparisons automatically truncate Word64
   // values to Word32 range, no need to do that explicitly.
   if (opcode == kX64Cmp32 || opcode == kX64Test32) {
-    while (left->opcode() == IrOpcode::kTruncateInt64ToInt32) {
-      left = left->InputAt(0);
+    if (selector->CanCover(node, left)) {
+      while (left->opcode() == IrOpcode::kTruncateInt64ToInt32 &&
+             selector->CanCover(left, left->InputAt(0))) {
+        left = left->InputAt(0);
+      }
     }
-    while (right->opcode() == IrOpcode::kTruncateInt64ToInt32) {
-      right = right->InputAt(0);
+    if (selector->CanCover(node, right)) {
+      while (right->opcode() == IrOpcode::kTruncateInt64ToInt32 &&
+             selector->CanCover(right, right->InputAt(0))) {
+        right = right->InputAt(0);
+      }
     }
   }
 
