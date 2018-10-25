@@ -16,6 +16,24 @@
       "revId": "c586925528efa88d7ac21baf4d713a6c6655e2b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4cc2166_50803d24",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-25T08:33:56Z",
+      "side": 1,
+      "message": "If I understand correctly, it should be safe. Note that the {CompilationState*} is never dereferenced. It is used as an opaque pointer, just like {void*}, and is casted to the actually allocated type {CompilationStateImpl*} before each use.",
+      "parentUuid": "9851856b_582c2ec2",
+      "revId": "c586925528efa88d7ac21baf4d713a6c6655e2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
