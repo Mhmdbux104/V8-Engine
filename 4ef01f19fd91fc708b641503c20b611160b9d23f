@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "9a288da2_397e07f5",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-25T15:30:46Z",
+      "side": 1,
+      "message": "(That said, I haven\u0027t taken a closer look yet, not saying SetPropertyInLiteral is wrong. Would it have an advantage over CreateDataProperty once it\u0027s been builtin\u0027ified?)",
+      "parentUuid": "e40a70b7_774bf0d3",
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51a448eb_e5cad1ce",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 5
