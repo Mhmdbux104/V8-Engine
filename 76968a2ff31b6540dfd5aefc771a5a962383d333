@@ -45,6 +45,30 @@
       "revId": "76968a2ff31b6540dfd5aefc771a5a962383d333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f7ea9f6_fa72851f",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-10-25T07:31:20Z",
+      "side": 0,
+      "message": "Ack; I only see callers in DCHECK, verifier, and one instance in mark-compact.cc which the compiler actually could inline on its own.",
+      "parentUuid": "5d37da9a_e43db2b6",
+      "range": {
+        "startLine": 625,
+        "startChar": 21,
+        "endLine": 625,
+        "endChar": 44
+      },
+      "revId": "76968a2ff31b6540dfd5aefc771a5a962383d333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
