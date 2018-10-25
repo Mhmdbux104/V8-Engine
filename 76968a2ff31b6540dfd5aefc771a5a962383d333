@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c6e6013_325d286d",
+        "filename": "src/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-25T00:20:41Z",
+      "side": 0,
+      "message": "This function and the next few have been inlined into their respective single callers.",
+      "range": {
+        "startLine": 1552,
+        "startChar": 22,
+        "endLine": 1552,
+        "endChar": 45
+      },
+      "revId": "76968a2ff31b6540dfd5aefc771a5a962383d333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d37da9a_e43db2b6",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-25T00:20:41Z",
+      "side": 0,
+      "message": "This has been moved to the .cc file in order to avoid #including maybe-object.h here. I can move it back if you prefer.",
+      "range": {
+        "startLine": 625,
+        "startChar": 21,
+        "endLine": 625,
+        "endChar": 44
+      },
+      "revId": "76968a2ff31b6540dfd5aefc771a5a962383d333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41713c21_b0f8973f",
+        "filename": "src/profiler/tick-sample.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-25T00:20:41Z",
+      "side": 1,
+      "message": "HAS_SMI_TAG (in globals.h) changed from consuming pointers to consuming Address values, hence the changes in this file.",
+      "range": {
+        "startLine": 265,
+        "startChar": 49,
+        "endLine": 265,
+        "endChar": 60
+      },
+      "revId": "84a6519b3dfcb9a821e1814536726b0084068947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
