@@ -16,6 +16,24 @@
       "revId": "961125b7d0ec0412044186a01a0e362cffa1dae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "615b8223_45b10f0b",
+        "filename": "src/pointer-with-payload.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1293609
+      },
+      "writtenOn": "2018-10-25T13:28:25Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "922436b3_dd28cebb",
+      "revId": "961125b7d0ec0412044186a01a0e362cffa1dae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
