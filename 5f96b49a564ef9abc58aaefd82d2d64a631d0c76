@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "496b3c2e_267cde78",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3066,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-25T08:51:40Z",
+      "side": 1,
+      "message": "Is this code here correct? What if a compilation thread dequeues a compilation unit but then takes a long time to compile it? In that case we would already say that there is no outstanding compilation, but actually there still is ongoing compilation which has already started but did not finish yet.",
+      "revId": "5f96b49a564ef9abc58aaefd82d2d64a631d0c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
