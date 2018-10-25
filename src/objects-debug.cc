@@ -1276,6 +1276,13 @@ void JSWeakFactoryCleanupIterator::JSWeakFactoryCleanupIteratorVerify(
   VerifyHeapPointer(isolate, factory());
 }
 
+void WeakFactoryCleanupJobTask::WeakFactoryCleanupJobTaskVerify(
+    Isolate* isolate) {
+  CHECK(IsWeakFactoryCleanupJobTask());
+  ObjectVerify(isolate);
+  CHECK(factory()->IsJSWeakFactory());
+}
+
 void JSWeakMap::JSWeakMapVerify(Isolate* isolate) {
   CHECK(IsJSWeakMap());
   JSObjectVerify(isolate);

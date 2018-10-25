@@ -101,5 +101,13 @@ BUILTIN(WeakCellClear) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+BUILTIN(WeakFactoryCleanupJob) {
+  HandleScope scope(isolate);
+  Handle<JSWeakFactory> weak_factory = Handle<JSWeakFactory>::cast(args.atOrUndefined(isolate, 1));
+  weak_factory->set_scheduled_for_cleanup(false);
+  printf("Cleanup job!\n");
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 }  // namespace internal
 }  // namespace v8

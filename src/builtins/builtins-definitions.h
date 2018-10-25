@@ -1340,7 +1340,8 @@ namespace internal {
   CPP(WeakCellHoldingsGetter)                                                  \
   CPP(WeakFactoryCleanupIteratorNext)                                          \
   CPP(WeakFactoryConstructor)                                                  \
-  CPP(WeakFactoryMakeCell)
+  CPP(WeakFactoryMakeCell) \
+  CPP(WeakFactoryCleanupJob)
 
 #ifdef V8_INTL_SUPPORT
 #define BUILTIN_LIST_INTL(CPP, TFJ, TFS)                               \
