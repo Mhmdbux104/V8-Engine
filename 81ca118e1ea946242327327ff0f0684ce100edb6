@@ -140,6 +140,24 @@
       "revId": "81ca118e1ea946242327327ff0f0684ce100edb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0192fa0_cef56d09",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-25T10:32:02Z",
+      "side": 1,
+      "message": "Aaaaahhh, BuildDecodeException32BitValue increments index. I think the code is confusing here, but it\u0027s okay if you have your reasons.",
+      "parentUuid": "7a04c229_9d61f617",
+      "revId": "81ca118e1ea946242327327ff0f0684ce100edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
