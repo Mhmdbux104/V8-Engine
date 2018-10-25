@@ -945,12 +945,18 @@ Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
                                  Nothing<std::string>());
   }
   std::string locale(locale_str->ToCString().get());
+  return Intl::CanonicalizeLanguageTag(isolate, locale);
+}
 
+Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
+                                                 std::string locale) {
+  Factory* factory = isolate->factory();
   if (locale.length() == 0 ||
       !String::IsAscii(locale.data(), static_cast<int>(locale.length()))) {
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate,
-        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        NewRangeError(MessageTemplate::kInvalidLanguageTag,
+                      factory->NewStringFromAsciiChecked(locale.c_str())),
         Nothing<std::string>());
   }
 
@@ -972,7 +978,8 @@ Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
   if (!IsStructurallyValidLanguageTag(isolate, locale)) {
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate,
-        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        NewRangeError(MessageTemplate::kInvalidLanguageTag,
+                      factory->NewStringFromAsciiChecked(locale.c_str())),
         Nothing<std::string>());
   }
 #endif
@@ -1007,7 +1014,8 @@ Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
       error == U_STRING_NOT_TERMINATED_WARNING) {
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate,
-        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        NewRangeError(MessageTemplate::kInvalidLanguageTag,
+                      factory->NewStringFromAsciiChecked(locale.c_str())),
         Nothing<std::string>());
   }
 
@@ -1019,7 +1027,8 @@ Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
   if (U_FAILURE(error)) {
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate,
-        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        NewRangeError(MessageTemplate::kInvalidLanguageTag,
+                      factory->NewStringFromAsciiChecked(locale.c_str())),
         Nothing<std::string>());
   }
 
@@ -1952,6 +1961,32 @@ void ICUTimezoneCache::Clear() {
 base::TimezoneCache* Intl::CreateTimeZoneCache() {
   return FLAG_icu_timezone_data ? new ICUTimezoneCache()
                                 : base::OS::CreateTimezoneCache();
+}
+
+Maybe<Intl::CaseFirst> Intl::GetCaseFirst(Isolate* isolate,
+                                          Handle<JSReceiver> options,
+                                          const char* method) {
+  Maybe<Intl::CaseFirst> maybe =
+      Intl::GetStringOptionNoDefaultTo<Intl::CaseFirst>(
+          isolate, options, "caseFirst", method, {"upper", "lower", "false"},
+          {Intl::CaseFirst::kUpper, Intl::CaseFirst::kLower,
+           Intl::CaseFirst::kFalse},
+          Intl::CaseFirst::kUndefined);
+  MAYBE_RETURN(maybe, Nothing<Intl::CaseFirst>());
+  return Just(maybe.FromJust());
+}
+
+Maybe<Intl::HourCycle> Intl::GetHourCycle(Isolate* isolate,
+                                          Handle<JSReceiver> options,
+                                          const char* method) {
+  Maybe<Intl::HourCycle> maybe =
+      Intl::GetStringOptionNoDefaultTo<Intl::HourCycle>(
+          isolate, options, "hourCycle", method, {"h11", "h12", "h23", "h24"},
+          {Intl::HourCycle::kH11, Intl::HourCycle::kH12, Intl::HourCycle::kH23,
+           Intl::HourCycle::kH24},
+          Intl::HourCycle::kUndefined);
+  MAYBE_RETURN(maybe, Nothing<Intl::HourCycle>());
+  return Just(maybe.FromJust());
 }
 
 Maybe<Intl::MatcherOption> Intl::GetLocaleMatcher(Isolate* isolate,

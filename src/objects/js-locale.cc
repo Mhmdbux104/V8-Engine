@@ -8,7 +8,6 @@
 
 #include "src/objects/js-locale.h"
 
-#include <map>
 #include <memory>
 #include <string>
 #include <vector>
@@ -21,304 +20,716 @@
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-locale-inl.h"
 #include "unicode/locid.h"
+#include "unicode/strenum.h"
 #include "unicode/uloc.h"
-#include "unicode/unistr.h"
 #include "unicode/uvernum.h"
 #include "unicode/uversion.h"
-
-#if U_ICU_VERSION_MAJOR_NUM >= 59
-#include "unicode/char16ptr.h"
-#endif
 
 namespace v8 {
 namespace internal {
 
 namespace {
 
-JSLocale::CaseFirst GetCaseFirst(const char* str) {
-  if (strcmp(str, "upper") == 0) return JSLocale::CaseFirst::UPPER;
-  if (strcmp(str, "lower") == 0) return JSLocale::CaseFirst::LOWER;
-  if (strcmp(str, "false") == 0) return JSLocale::CaseFirst::FALSE_VALUE;
-  UNREACHABLE();
-}
-
-JSLocale::HourCycle GetHourCycle(const char* str) {
-  if (strcmp(str, "h11") == 0) return JSLocale::HourCycle::H11;
-  if (strcmp(str, "h12") == 0) return JSLocale::HourCycle::H12;
-  if (strcmp(str, "h23") == 0) return JSLocale::HourCycle::H23;
-  if (strcmp(str, "h24") == 0) return JSLocale::HourCycle::H24;
-  UNREACHABLE();
-}
-
-JSLocale::Numeric GetNumeric(const char* str) {
-  return strcmp(str, "true") == 0 ? JSLocale::Numeric::TRUE_VALUE
-                                  : JSLocale::Numeric::FALSE_VALUE;
-}
-
-struct OptionData {
-  const char* name;
-  const char* key;
-  const std::vector<const char*>* possible_values;
-  bool is_bool_value;
-};
-
-// Inserts tags from options into locale string.
-Maybe<bool> InsertOptionsIntoLocale(Isolate* isolate,
-                                    Handle<JSReceiver> options,
-                                    char* icu_locale) {
-  CHECK(isolate);
-  CHECK(icu_locale);
-
-  const std::vector<const char*> hour_cycle_values = {"h11", "h12", "h23",
-                                                      "h24"};
-  const std::vector<const char*> case_first_values = {"upper", "lower",
-                                                      "false"};
-  const std::vector<const char*> empty_values = {};
-  const std::array<OptionData, 6> kOptionToUnicodeTagMap = {
-      {{"calendar", "ca", &empty_values, false},
-       {"collation", "co", &empty_values, false},
-       {"hourCycle", "hc", &hour_cycle_values, false},
-       {"caseFirst", "kf", &case_first_values, false},
-       {"numeric", "kn", &empty_values, true},
-       {"numberingSystem", "nu", &empty_values, false}}};
-
-  // TODO(cira): Pass in values as per the spec to make this to be
-  // spec compliant.
-
-  for (const auto& option_to_bcp47 : kOptionToUnicodeTagMap) {
-    std::unique_ptr<char[]> value_str = nullptr;
-    bool value_bool = false;
-    Maybe<bool> maybe_found =
-        option_to_bcp47.is_bool_value
-            ? Intl::GetBoolOption(isolate, options, option_to_bcp47.name,
-                                  "locale", &value_bool)
-            : Intl::GetStringOption(isolate, options, option_to_bcp47.name,
-                                    *(option_to_bcp47.possible_values),
-                                    "locale", &value_str);
-    MAYBE_RETURN(maybe_found, Nothing<bool>());
-
-    // TODO(cira): Use fallback value if value is not found to make
-    // this spec compliant.
-    if (!maybe_found.FromJust()) continue;
-
-    if (option_to_bcp47.is_bool_value) {
-      value_str = value_bool ? isolate->factory()->true_string()->ToCString()
-                             : isolate->factory()->false_string()->ToCString();
-    }
-    DCHECK_NOT_NULL(value_str.get());
-
-    // Convert bcp47 key and value into legacy ICU format so we can use
-    // uloc_setKeywordValue.
-    const char* key = uloc_toLegacyKey(option_to_bcp47.key);
-    DCHECK_NOT_NULL(key);
-
-    // Overwrite existing, or insert new key-value to the locale string.
-    const char* value = uloc_toLegacyType(key, value_str.get());
-    UErrorCode status = U_ZERO_ERROR;
-    if (value) {
-      // TODO(cira): ICU puts artificial limit on locale length, while BCP47
-      // doesn't. Switch to C++ API when it's ready.
-      // Related ICU bug - https://ssl.icu-project.org/trac/ticket/13417.
-      uloc_setKeywordValue(key, value, icu_locale, ULOC_FULLNAME_CAPACITY,
-                           &status);
-      if (U_FAILURE(status) || status == U_STRING_NOT_TERMINATED_WARNING) {
-        return Just(false);
-      }
-    } else {
-      return Just(false);
-    }
+const char* CaseFirstCString(Intl::CaseFirst case_first) {
+  switch (case_first) {
+    case Intl::CaseFirst::kUpper:
+      return "upper";
+    case Intl::CaseFirst::kLower:
+      return "lower";
+    case Intl::CaseFirst::kFalse:
+      return "false";
+    case Intl::CaseFirst::kUndefined:
+      UNREACHABLE();
   }
-
-  return Just(true);
 }
 
-// Fills in the JSLocale object slots with Unicode tag/values.
-bool PopulateLocaleWithUnicodeTags(Isolate* isolate, const char* icu_locale,
-                                   Handle<JSLocale> locale_holder) {
-  CHECK(isolate);
-  CHECK(icu_locale);
-
-  Factory* factory = isolate->factory();
-
-  UErrorCode status = U_ZERO_ERROR;
-  UEnumeration* keywords = uloc_openKeywords(icu_locale, &status);
-  if (!keywords) return true;
-
-  char value[ULOC_FULLNAME_CAPACITY];
-  while (const char* keyword = uenum_next(keywords, nullptr, &status)) {
-    uloc_getKeywordValue(icu_locale, keyword, value, ULOC_FULLNAME_CAPACITY,
-                         &status);
-    if (U_FAILURE(status)) {
-      status = U_ZERO_ERROR;
-      continue;
-    }
-
-    // Ignore those we don't recognize - spec allows that.
-    const char* bcp47_key = uloc_toUnicodeLocaleKey(keyword);
-    if (bcp47_key) {
-      const char* bcp47_value = uloc_toUnicodeLocaleType(bcp47_key, value);
-      if (bcp47_value) {
-          if (strcmp(bcp47_key, "kn") == 0) {
-            locale_holder->set_numeric(GetNumeric(bcp47_value));
-          } else if (strcmp(bcp47_key, "ca") == 0) {
-            Handle<String> bcp47_handle =
-                factory->NewStringFromAsciiChecked(bcp47_value);
-            locale_holder->set_calendar(*bcp47_handle);
-          } else if (strcmp(bcp47_key, "kf") == 0) {
-            locale_holder->set_case_first(GetCaseFirst(bcp47_value));
-          } else if (strcmp(bcp47_key, "co") == 0) {
-            Handle<String> bcp47_handle =
-                factory->NewStringFromAsciiChecked(bcp47_value);
-            locale_holder->set_collation(*bcp47_handle);
-          } else if (strcmp(bcp47_key, "hc") == 0) {
-            locale_holder->set_hour_cycle(GetHourCycle(bcp47_value));
-          } else if (strcmp(bcp47_key, "nu") == 0) {
-            Handle<String> bcp47_handle =
-                factory->NewStringFromAsciiChecked(bcp47_value);
-            locale_holder->set_numbering_system(*bcp47_handle);
-          }
-      }
-    }
+const char* HourCycleCString(Intl::HourCycle hour_cycle) {
+  switch (hour_cycle) {
+    case Intl::HourCycle::kH11:
+      return "h11";
+    case Intl::HourCycle::kH12:
+      return "h12";
+    case Intl::HourCycle::kH23:
+      return "h23";
+    case Intl::HourCycle::kH24:
+      return "h24";
+    case Intl::HourCycle::kUndefined:
+      UNREACHABLE();
   }
+}
 
-  uenum_close(keywords);
-
+#define IN_RANGE(a, b, c) (((a) <= (b)) && ((b) <= (c)))
+// (3*8alphanum)
+bool isAlphanum(const std::string& str, size_t min, size_t max) {
+  if (!IN_RANGE(min, str.length(), max)) return false;
+  for (size_t i = 0; i < str.length(); i++) {
+    char c = str[i];
+    if (!(IN_RANGE('a', c, 'z') || IN_RANGE('A', c, 'Z') ||
+          IN_RANGE('0', c, '9')))
+      return false;
+  }
   return true;
 }
+
+bool isAlphanumList(const std::string& str, size_t min, size_t max) {
+  if (str.length() <= max) return isAlphanum(str, min, max);
+  size_t begin = 0;
+  for (size_t end; (end = str.find("-", begin)) != std::string::npos;
+       begin = end + 1) {
+    if (!isAlphanum(str.substr(begin, end), min, max)) return false;
+  }
+  return isAlphanum(str.substr(begin), min, max);
+}
+
+// (3*8alphanum) *("-" (3*8alphanum))
+bool is38AlphanumList(const std::string& str) {
+  return isAlphanumList(str, 3, 8);
+}
+
+bool isAlpha(const std::string& str, size_t min, size_t max) {
+  if (!IN_RANGE(min, str.length(), max)) return false;
+  for (size_t i = 0; i < str.length(); i++) {
+    char c = str[i];
+    if (!(IN_RANGE('a', c, 'z') || IN_RANGE('A', c, 'Z'))) return false;
+  }
+  return true;
+}
+
+bool isDigit(const std::string& str, size_t min, size_t max) {
+  if (!IN_RANGE(min, str.length(), max)) return false;
+  for (size_t i = 0; i < str.length(); i++) {
+    char c = str[i];
+    if (!IN_RANGE('0', c, '9')) return false;
+  }
+  return true;
+}
+#undef IN_RANGE
+
+// script        = 4ALPHA              ; ISO 15924 code
+bool isValidScript(const std::string& str) { return isAlpha(str, 4, 4); }
+
+// region        = 2ALPHA              ; ISO 3166-1 code
+//               / 3DIGIT              ; UN M.49 code
+bool isValidRegion(const std::string& str) {
+  return isAlpha(str, 2, 2) || isDigit(str, 3, 3);
+}
+
+Maybe<bool> GetStringOption(Isolate* isolate, Handle<JSReceiver> options,
+                            const char* name, const char* method,
+                            std::string* out) {
+  const std::vector<const char*> empty_values{};
+  std::unique_ptr<char[]> value = nullptr;
+  Maybe<bool> maybe = Intl::GetStringOption(isolate, options, name,
+                                            empty_values, method, &value);
+  MAYBE_RETURN(maybe, Nothing<bool>());
+  if (maybe.FromJust()) {
+    DCHECK_NOT_NULL(value.get());
+    *out = value.get();
+    return Just(true);
+  }
+  return Just(false);
+}
+
+Maybe<icu::Locale> LocaleForLanguageTag(Isolate* isolate,
+                                        const std::string& tag) {
+  // ICU63 Replace the following with
+  // icu::Locale locale = icu::Locale::forLanguageTag(tag, status);
+  UErrorCode status = U_ZERO_ERROR;
+  char buffer[ULOC_FULLNAME_CAPACITY];
+  // uloc_forLanguageTag checks the structrual validity. If the input BCP47
+  // language tag is parsed all the way to the end, it indicates that the input
+  // is structurally valid.
+  int parsed_length;
+  uloc_forLanguageTag(tag.c_str(), buffer, ULOC_FULLNAME_CAPACITY,
+                      &parsed_length, &status);
+  icu::Locale locale(buffer);
+  if (U_FAILURE(status) || (locale.isBogus() == TRUE) || tag.length() == 0 ||
+      static_cast<size_t>(parsed_length) != tag.length()) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(
+            MessageTemplate::kInvalidLanguageTag,
+            isolate->factory()->NewStringFromAsciiChecked(tag.c_str())),
+        Nothing<icu::Locale>());
+  }
+  return Just(locale);
+}
+
+Maybe<std::string> LocaleToLanguageTag(Isolate* isolate,
+                                       const icu::Locale& locale) {
+  CHECK(locale.isBogus() == FALSE);
+  // ICU63 Replace with
+  // locale.toLanguageTag(status);
+  UErrorCode status = U_ZERO_ERROR;
+  char buffer[ULOC_FULLNAME_CAPACITY];
+  uloc_toLanguageTag(locale.getName(), buffer, ULOC_FULLNAME_CAPACITY, TRUE,
+                     &status);
+  if (U_FAILURE(status) || (locale.isBogus() == TRUE)) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(
+            MessageTemplate::kInvalidLanguageTag,
+            isolate->factory()->NewStringFromAsciiChecked(locale.getName())),
+        Nothing<std::string>());
+  }
+  return Just(std::string(buffer));
+}
+
+std::string LocaleToString(const icu::Locale& locale) {
+  CHECK(locale.isBogus() == FALSE);
+  UErrorCode status = U_ZERO_ERROR;
+  char buffer[ULOC_FULLNAME_CAPACITY];
+  uloc_toLanguageTag(locale.getName(), buffer, ULOC_FULLNAME_CAPACITY, TRUE,
+                     &status);
+  CHECK(U_SUCCESS(status));
+  return buffer;
+}
+
+std::string LocaleGetBaseName(const icu::Locale& locale) {
+  CHECK(locale.isBogus() == FALSE);
+  UErrorCode status = U_ZERO_ERROR;
+  char buffer[ULOC_FULLNAME_CAPACITY];
+  uloc_toLanguageTag(locale.getBaseName(), buffer, ULOC_FULLNAME_CAPACITY, TRUE,
+                     &status);
+  CHECK(U_SUCCESS(status));
+  return buffer;
+}
+
+std::string LocaleGetUnicodeKeywordValue(const icu::Locale& locale,
+                                         const char* key) {
+  CHECK(locale.isBogus() == FALSE);
+  // ICU63 Replace with
+  // locale.getUnicodeKeywordValue(&status)
+  UErrorCode status = U_ZERO_ERROR;
+  char buffer[ULOC_FULLNAME_CAPACITY];
+  int32_t len = locale.getKeywordValue(uloc_toLegacyKey(key), buffer,
+                                       ULOC_FULLNAME_CAPACITY, status);
+  buffer[len] = '\0';  // null terminate
+  CHECK(U_SUCCESS(status));
+  if (len > 0) {
+    return uloc_toUnicodeLocaleType(key, buffer);
+  } else {
+    return "";
+  }
+}
+
+void InsertUnicodeExtension(icu::Locale* locale, const char* key,
+                            const std::string& value) {
+  CHECK(locale->isBogus() == FALSE);
+  UErrorCode status = U_ZERO_ERROR;
+  locale->setKeywordValue(uloc_toLegacyKey(key),
+                          uloc_toLegacyType(key, value.c_str()), status);
+  CHECK(locale->isBogus() == FALSE);
+  CHECK(U_SUCCESS(status));
+}
+
+class LocaleBuilder {
+ public:
+  LocaleBuilder() {}
+  virtual ~LocaleBuilder() {}
+  LocaleBuilder& setLanguageTag(const char* tag, UErrorCode& status) {
+    if (U_SUCCESS(status)) {
+      UErrorCode status = U_ZERO_ERROR;
+      char buffer[ULOC_FULLNAME_CAPACITY];
+      int32_t parsed_length;
+      uloc_forLanguageTag(tag, buffer, ULOC_FULLNAME_CAPACITY, &parsed_length,
+                          &status);
+      if (parsed_length == 0 ||
+          static_cast<size_t>(parsed_length) != std::strlen(tag)) {
+        status = U_ILLEGAL_ARGUMENT_ERROR;
+      }
+      if (U_SUCCESS(status)) {
+        icu::Locale temp(buffer);
+        return setLocale(temp, status);
+      }
+    }
+    return *this;
+  }
+  LocaleBuilder& setLanguage(const char* language, UErrorCode& status) {
+    if (U_SUCCESS(status)) {
+      language_ = language;
+    }
+    return *this;
+  }
+  LocaleBuilder& setScript(const char* script, UErrorCode& status) {
+    if (U_SUCCESS(status)) {
+      script_ = script;
+    }
+    return *this;
+  }
+  LocaleBuilder& setRegion(const char* region, UErrorCode& status) {
+    if (U_SUCCESS(status)) {
+      region_ = region;
+    }
+    return *this;
+  }
+  LocaleBuilder& setVariant(const char* variant, UErrorCode& status) {
+    if (U_SUCCESS(status)) {
+      variant_ = variant;
+    }
+    return *this;
+  }
+  LocaleBuilder& setExtension(char key, const char* value, UErrorCode& status) {
+    if (U_SUCCESS(status)) {
+      // TBD
+    }
+    return *this;
+  }
+  LocaleBuilder& setUnicodeKeywordValue(const char* key, const char* value,
+                                        UErrorCode& status) {
+    if (U_SUCCESS(status)) {
+      key_value_.setKeywordValue(uloc_toLegacyKey(key),
+                                 uloc_toLegacyType(key, value), status);
+    }
+    return *this;
+  }
+  LocaleBuilder& addUnicodeLocaleAttribute(const char* attribute,
+                                           UErrorCode& status) {
+    if (U_SUCCESS(status)) {
+      // TBD
+    }
+    return *this;
+  }
+  LocaleBuilder& removeUnicodeLocaleAttribute(const char* attribute,
+                                              UErrorCode& status) {
+    if (U_SUCCESS(status)) {
+      // TBD
+    }
+    return *this;
+  }
+  LocaleBuilder& clear() {
+    language_.clear();
+    script_.clear();
+    region_.clear();
+    variant_.clear();
+    clearExtensions();
+    return *this;
+  }
+  LocaleBuilder& clearExtensions() {
+    key_value_ = icu::Locale();
+    return *this;
+  }
+  LocaleBuilder& setKeywordValue(const char* key, const char* value,
+                                 UErrorCode& status) {
+    if (U_SUCCESS(status)) {
+      key_value_.setKeywordValue(key, value, status);
+    }
+    return *this;
+  }
+  LocaleBuilder& setLocale(const icu::Locale& locale, UErrorCode& status) {
+    if (U_SUCCESS(status)) {
+      this->setLanguage(locale.getLanguage(), status)
+          .setScript(locale.getScript(), status)
+          .setRegion(locale.getCountry(), status)
+          .setVariant(locale.getVariant(), status);
+      copyKeyValue(locale, &key_value_, status);
+    }
+    return *this;
+  }
+  icu::Locale build(UErrorCode& status) {
+    if (U_SUCCESS(status)) {
+      icu::Locale product(
+          (script_.empty() ? language_.c_str()
+                           : (language_ + "-" + script_).c_str()),
+          region_.c_str(), variant_.c_str());
+      copyKeyValue(key_value_, &product, status);
+      if (U_SUCCESS(status)) {
+        return product;
+      }
+    }
+    icu::Locale bogus;
+    bogus.setToBogus();
+    return bogus;
+  }
+
+ private:
+  static void copyKeyValue(const icu::Locale& from, icu::Locale* to,
+                           UErrorCode& status) {
+    std::unique_ptr<icu::StringEnumeration> iter(from.createKeywords(status));
+    if (U_SUCCESS(status) && (iter.get() != nullptr)) {
+      char value[ULOC_FULLNAME_CAPACITY];
+      const char* key;
+      while (U_SUCCESS(status) &&
+             nullptr != (key = iter->next(nullptr, status))) {
+        from.getKeywordValue(key, value, ULOC_FULLNAME_CAPACITY, status);
+        to->setKeywordValue(key, value, status);
+      }
+    }
+  }
+  std::string language_;
+  std::string script_;
+  std::string region_;
+  std::string variant_;
+  icu::Locale key_value_;  // we use a dummy locale for storage of key value
+};
+
+Maybe<icu::Locale> ApplyOptionsToTag(Isolate* isolate, const char* tag,
+                                     Handle<JSReceiver> options,
+                                     const char* method) {
+  // 2. If IsStructurallyValidLanguageTag(tag) is false, throw a RangeError
+  // exception.
+  Maybe<icu::Locale> maybe_locale = LocaleForLanguageTag(isolate, tag);
+  MAYBE_RETURN(maybe_locale, Nothing<icu::Locale>());
+  icu::Locale locale = maybe_locale.FromJust();
+
+  // 3. Let language be ? GetOption(options, "language", "string", undefined,
+  // undefined).
+  std::string language;
+  Maybe<bool> is_language_defined =
+      GetStringOption(isolate, options, "language", method, &language);
+  MAYBE_RETURN(is_language_defined, Nothing<icu::Locale>());
+
+  // 5. Let script be ? GetOption(options, "script", "string", undefined,
+  // undefined).
+  std::string script;
+  Maybe<bool> is_script_defined =
+      GetStringOption(isolate, options, "script", method, &script);
+  MAYBE_RETURN(is_script_defined, Nothing<icu::Locale>());
+
+  // 6. If script is not undefined, then
+  if (is_script_defined.FromJust()) {
+    // a. If script does not match the script production, throw a RangeError
+    // exception.
+    if (!isValidScript(script)) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(
+              MessageTemplate::kInvalidValueFor,
+              isolate->factory()->NewStringFromAsciiChecked(script.c_str()),
+              isolate->factory()->script_string()),
+          Nothing<icu::Locale>());
+    }
+  }
+
+  // 7. Let region be ? GetOption(options, "region", "string", undefined,
+  // undefined).
+  std::string region;
+  Maybe<bool> is_region_defined =
+      GetStringOption(isolate, options, "region", method, &region);
+  MAYBE_RETURN(is_region_defined, Nothing<icu::Locale>());
+
+  // 8. If region is not undefined, then
+  if (is_region_defined.FromJust()) {
+    // a. If region does not match the region production, throw a RangeError
+    // exception.
+    if (!isValidRegion(region)) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(
+              MessageTemplate::kInvalidValueFor,
+              isolate->factory()->NewStringFromAsciiChecked(region.c_str()),
+              isolate->factory()->region_string()),
+          Nothing<icu::Locale>());
+    }
+  }
+
+  UErrorCode status = U_ZERO_ERROR;
+  LocaleBuilder builder = LocaleBuilder().setLocale(locale, status);
+
+  // 10. If language is not undefined,
+  if (is_language_defined.FromJust()) {
+    builder.setLanguage(language.c_str(), status);
+    if (U_FAILURE(status)) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(
+              MessageTemplate::kInvalidValueFor,
+              isolate->factory()->NewStringFromAsciiChecked(language.c_str()),
+              isolate->factory()->language_string()),
+          Nothing<icu::Locale>());
+    }
+  }
+
+  // 12.a Else/If script is not undefined, then
+  if (is_script_defined.FromJust()) {
+    builder.setScript(script.c_str(), status);
+    if (U_FAILURE(status)) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(
+              MessageTemplate::kInvalidValueFor,
+              isolate->factory()->NewStringFromAsciiChecked(script.c_str()),
+              isolate->factory()->script_string()),
+          Nothing<icu::Locale>());
+    }
+  }
+
+  // 12.b Else/If region is not undefined, then
+  if (is_region_defined.FromJust()) {
+    builder.setRegion(region.c_str(), status);
+    if (U_FAILURE(status)) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(
+              MessageTemplate::kInvalidValueFor,
+              isolate->factory()->NewStringFromAsciiChecked(region.c_str()),
+              isolate->factory()->region_string()),
+          Nothing<icu::Locale>());
+    }
+  }
+
+  locale = builder.build(status);
+  if (U_FAILURE(status) || locale.isBogus()) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewRangeError(MessageTemplate::kLocaleBadParameters),
+        Nothing<icu::Locale>());
+  }
+
+  // 13. Return CanonicalizeLanguageTag(tag).
+  Maybe<std::string> maybe_language_tag = LocaleToLanguageTag(isolate, locale);
+  MAYBE_RETURN(maybe_language_tag, Nothing<icu::Locale>());
+
+  Maybe<std::string> maybe_canonicalized =
+      Intl::CanonicalizeLanguageTag(isolate, maybe_language_tag.FromJust());
+  MAYBE_RETURN(maybe_canonicalized, Nothing<icu::Locale>());
+
+  Maybe<icu::Locale> maybe_canonicalized_locale =
+      LocaleForLanguageTag(isolate, maybe_canonicalized.FromJust());
+  MAYBE_RETURN(maybe_canonicalized_locale, Nothing<icu::Locale>());
+  return Just(maybe_canonicalized_locale.FromJust());
+}
+
 }  // namespace
 
 MaybeHandle<JSLocale> JSLocale::Initialize(Isolate* isolate,
                                            Handle<JSLocale> locale_holder,
-                                           Handle<String> locale,
+                                           Handle<String> tag,
                                            Handle<JSReceiver> options) {
-  locale_holder->set_flags(0);
-  static const char* const kMethod = "Intl.Locale";
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
-  UErrorCode status = U_ZERO_ERROR;
-
-  // Get ICU locale format, and canonicalize it.
-  char icu_result[ULOC_FULLNAME_CAPACITY];
-
-  if (locale->length() == 0) {
-    THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kLocaleNotEmpty),
-                    JSLocale);
-  }
-
-  v8::String::Utf8Value bcp47_locale(v8_isolate, v8::Utils::ToLocal(locale));
-  CHECK_LT(0, bcp47_locale.length());
-  CHECK_NOT_NULL(*bcp47_locale);
-
-  int parsed_length = 0;
-  int icu_length =
-      uloc_forLanguageTag(*bcp47_locale, icu_result, ULOC_FULLNAME_CAPACITY,
-                          &parsed_length, &status);
-
-  if (U_FAILURE(status) ||
-      parsed_length < static_cast<int>(bcp47_locale.length()) ||
-      status == U_STRING_NOT_TERMINATED_WARNING || icu_length == 0) {
-    THROW_NEW_ERROR(
-        isolate,
-        NewRangeError(MessageTemplate::kLocaleBadParameters,
-                      isolate->factory()->NewStringFromAsciiChecked(kMethod),
-                      locale_holder),
-        JSLocale);
-  }
-
-  Maybe<bool> error = InsertOptionsIntoLocale(isolate, options, icu_result);
-  MAYBE_RETURN(error, MaybeHandle<JSLocale>());
-  if (!error.FromJust()) {
-    THROW_NEW_ERROR(
-        isolate,
-        NewRangeError(MessageTemplate::kLocaleBadParameters,
-                      isolate->factory()->NewStringFromAsciiChecked(kMethod),
-                      locale_holder),
-        JSLocale);
-  }
-
-  if (!PopulateLocaleWithUnicodeTags(isolate, icu_result, locale_holder)) {
-    THROW_NEW_ERROR(
-        isolate,
-        NewRangeError(MessageTemplate::kLocaleBadParameters,
-                      isolate->factory()->NewStringFromAsciiChecked(kMethod),
-                      locale_holder),
-        JSLocale);
-  }
-
-  // Extract language, script and region parts.
-  char icu_language[ULOC_LANG_CAPACITY];
-  uloc_getLanguage(icu_result, icu_language, ULOC_LANG_CAPACITY, &status);
-
-  char icu_script[ULOC_SCRIPT_CAPACITY];
-  uloc_getScript(icu_result, icu_script, ULOC_SCRIPT_CAPACITY, &status);
-
-  char icu_region[ULOC_COUNTRY_CAPACITY];
-  uloc_getCountry(icu_result, icu_region, ULOC_COUNTRY_CAPACITY, &status);
-
-  if (U_FAILURE(status) || status == U_STRING_NOT_TERMINATED_WARNING) {
-    THROW_NEW_ERROR(
-        isolate,
-        NewRangeError(MessageTemplate::kLocaleBadParameters,
-                      isolate->factory()->NewStringFromAsciiChecked(kMethod),
-                      locale_holder),
-        JSLocale);
-  }
-
   Factory* factory = isolate->factory();
+  static const char* const kMethod = "Intl.Locale";
+  // UErrorCode status = U_ZERO_ERROR;
 
-  // NOTE: One shouldn't use temporary handles, because they can go out of
-  // scope and be garbage collected before properly assigned.
-  // DON'T DO THIS: locale_holder->set_language(*f->NewStringAscii...);
-  Handle<String> language = factory->NewStringFromAsciiChecked(icu_language);
-  locale_holder->set_language(*language);
+  // Note: Step 1-11 is in builtins-intl.cc
+  // 12. Set tag to ? ApplyOptionsToTag(tag, options).
+  Maybe<icu::Locale> maybe_apply_option =
+      ApplyOptionsToTag(isolate, tag->ToCString().get(), options, kMethod);
+  MAYBE_RETURN(maybe_apply_option, Handle<JSLocale>());
+  icu::Locale locale = maybe_apply_option.FromJust();
 
-  if (strlen(icu_script) != 0) {
-    Handle<String> script = factory->NewStringFromAsciiChecked(icu_script);
-    locale_holder->set_script(*script);
+  // 13. Let opt be a new Record.
+
+  // 14. Let calendar be ? GetOption(options, "calendar", "string", undefined,
+  // undefined).
+  std::string calendar;
+  Maybe<bool> is_calendar_defined =
+      GetStringOption(isolate, options, "calendar", kMethod, &calendar);
+  MAYBE_RETURN(is_calendar_defined, Handle<JSLocale>());
+
+  // 15. If calendar is not undefined, then
+  if (is_calendar_defined.FromJust()) {
+    // a. If calendar does not match the (3*8alphanum) *("-" (3*8alphanum))
+    // sequence, throw a RangeError exception.
+    if (!is38AlphanumList(calendar)) {
+      THROW_NEW_ERROR(
+          isolate,
+          NewRangeError(MessageTemplate::kInvalidValueFor,
+                        factory->NewStringFromAsciiChecked(calendar.c_str()),
+                        factory->calendar_string()),
+          JSLocale);
+    }
   }
 
-  if (strlen(icu_region) != 0) {
-    Handle<String> region = factory->NewStringFromAsciiChecked(icu_region);
-    locale_holder->set_region(*region);
+  // 16. Set opt.[[ca]] to calendar.
+
+  // 17. Let collation be ? GetOption(options, "collation", "string", undefined,
+  // undefined).
+  std::string collation;
+  Maybe<bool> is_collation_defined =
+      GetStringOption(isolate, options, "collation", kMethod, &collation);
+  MAYBE_RETURN(is_collation_defined, Handle<JSLocale>());
+
+  // 18. If collation is not undefined, then
+  if (is_collation_defined.FromJust()) {
+    // a. If collation does not match the (3*8alphanum) *("-" (3*8alphanum))
+    // sequence, throw a RangeError exception.
+    if (!is38AlphanumList(collation)) {
+      THROW_NEW_ERROR(
+          isolate,
+          NewRangeError(MessageTemplate::kInvalidValueFor,
+                        factory->NewStringFromAsciiChecked(collation.c_str()),
+                        factory->collation_string()),
+          JSLocale);
+    }
   }
 
-  char icu_base_name[ULOC_FULLNAME_CAPACITY];
-  uloc_getBaseName(icu_result, icu_base_name, ULOC_FULLNAME_CAPACITY, &status);
-  // We need to convert it back to BCP47.
-  char bcp47_result[ULOC_FULLNAME_CAPACITY];
-  uloc_toLanguageTag(icu_base_name, bcp47_result, ULOC_FULLNAME_CAPACITY, true,
-                     &status);
-  if (U_FAILURE(status) || status == U_STRING_NOT_TERMINATED_WARNING) {
-    THROW_NEW_ERROR(
-        isolate,
-        NewRangeError(MessageTemplate::kLocaleBadParameters,
-                      isolate->factory()->NewStringFromAsciiChecked(kMethod),
-                      locale_holder),
-        JSLocale);
-  }
-  Handle<String> base_name = factory->NewStringFromAsciiChecked(bcp47_result);
-  locale_holder->set_base_name(*base_name);
+  // 19. Set opt.[[co]] to collation.
 
-  // Produce final representation of the locale string, for toString().
-  uloc_toLanguageTag(icu_result, bcp47_result, ULOC_FULLNAME_CAPACITY, true,
-                     &status);
-  if (U_FAILURE(status) || status == U_STRING_NOT_TERMINATED_WARNING) {
-    THROW_NEW_ERROR(
-        isolate,
-        NewRangeError(MessageTemplate::kLocaleBadParameters,
-                      isolate->factory()->NewStringFromAsciiChecked(kMethod),
-                      locale_holder),
-        JSLocale);
-  }
-  Handle<String> locale_handle =
-      factory->NewStringFromAsciiChecked(bcp47_result);
-  locale_holder->set_locale(*locale_handle);
+  // 20. Let hc be ? GetOption(options, "hourCycle", "string", « "h11", "h12",
+  // "h23",  "h24" », undefined).
+  Maybe<Intl::HourCycle> maybe_hour_cycle =
+      Intl::GetHourCycle(isolate, options, kMethod);
+  MAYBE_RETURN(maybe_hour_cycle, Handle<JSLocale>());
 
+  // 21. Set opt.[[hc]] to hc.
+
+  // 22. Let kf be ? GetOption(options, "caseFirst", "string", « "upper",
+  // "lower",  "false" », undefined).
+  Maybe<Intl::CaseFirst> maybe_case_first =
+      Intl::GetCaseFirst(isolate, options, kMethod);
+  MAYBE_RETURN(maybe_case_first, Handle<JSLocale>());
+
+  // 23. Set opt.[[kf]] to kf.
+
+  // 24. Let kn be ? GetOption(options, "numeric", "boolean", undefined,
+  // undefined).
+  bool numeric = false;
+  Maybe<bool> maybe_numeric =
+      Intl::GetBoolOption(isolate, options, "numeric", kMethod, &numeric);
+  MAYBE_RETURN(maybe_numeric, Handle<JSLocale>());
+
+  // 25. If kn is not undefined, set kn to ! ToString(kn).
+
+  // 26. Set opt.[[kn]] to kn.
+
+  // 27. Let numberingSystem be ? GetOption(options, "numberingSystem",
+  // "string", undefined, undefined).
+  std::string numbering_system;
+  Maybe<bool> is_numbering_system_defined = GetStringOption(
+      isolate, options, "numberingSystem", kMethod, &numbering_system);
+  MAYBE_RETURN(is_numbering_system_defined, Handle<JSLocale>());
+
+  // 28. If numberingSystem is not undefined, then
+  if (is_numbering_system_defined.FromJust()) {
+    // a. If numberingSystem does not match the  (3*8alphanum) *("-"
+    // (3*8alphanum)) sequence, throw a RangeError exception.
+    if (!is38AlphanumList(numbering_system)) {
+      THROW_NEW_ERROR(isolate,
+                      NewRangeError(MessageTemplate::kInvalidValueFor,
+                                    factory->NewStringFromAsciiChecked(
+                                        numbering_system.c_str()),
+                                    factory->numberingSystem_string()),
+                      JSLocale);
+    }
+  }
+
+  // 29. Set opt.[[nu]] to numberingSystem.
+
+  // 30. Let r be ! ApplyUnicodeExtensionToTag(tag, opt, relevantExtensionKeys).
+  {  // ApplyUnicodeExtensionToTag
+    if (!calendar.empty()) {
+      InsertUnicodeExtension(&locale, "ca", calendar);
+    }
+    if (!collation.empty()) {
+      InsertUnicodeExtension(&locale, "co", collation);
+    }
+    Intl::HourCycle hour_cycle = maybe_hour_cycle.FromJust();
+    if (hour_cycle != Intl::HourCycle::kUndefined) {
+      InsertUnicodeExtension(&locale, "hc", HourCycleCString(hour_cycle));
+    }
+    Intl::CaseFirst case_first = maybe_case_first.FromJust();
+    if (case_first != Intl::CaseFirst::kUndefined) {
+      InsertUnicodeExtension(&locale, "kf", CaseFirstCString(case_first));
+    }
+    if (maybe_numeric.FromJust()) {
+      InsertUnicodeExtension(&locale, "kn", numeric ? "true" : "false");
+    }
+    if (!numbering_system.empty()) {
+      InsertUnicodeExtension(&locale, "nu", numbering_system);
+    }
+  }
+
+  // 31. Set locale.[[Locale]] to r.[[locale]].
+  Handle<Managed<icu::Locale>> managed_locale =
+      Managed<icu::Locale>::FromRawPtr(isolate, 0, locale.clone());
+  locale_holder->set_icu_locale(*managed_locale);
+
+  // 32. Set locale.[[Calendar]] to r.[[ca]].
+
+  // 33. Set locale.[[Collation]] to r.[[co]].
+
+  // 34. Set locale.[[HourCycle]] to r.[[hc]].
+
+  // 35. If relevantExtensionKeys contains "kf", then
+
+  // a. Set locale.[[CaseFirst]] to r.[[kf]].
+
+  // 36. If relevantExtensionKeys contains "kn", then
+
+  // a. Set locale.[[Numeric]] to ! SameValue(r.[[kn]], "true").
+
+  // 37. Set locale.[[NumberingSystem]] to r.[[nu]].
+
+  // 38. Return locale.
   return locale_holder;
 }
 
 namespace {
+Handle<String> UnicodeKeywordValue(Isolate* isolate, Handle<JSLocale> locale,
+                                   const char* key) {
+  return isolate->factory()->NewStringFromAsciiChecked(
+      LocaleGetUnicodeKeywordValue(*(locale->icu_locale()->raw()), key)
+          .c_str());
+}
+}  // namespace
 
-Handle<String> MorphLocale(Isolate* isolate, String* language_tag,
+Handle<Object> JSLocale::Language(Isolate* isolate, Handle<JSLocale> locale) {
+  Factory* factory = isolate->factory();
+  const char* language = locale->icu_locale()->raw()->getLanguage();
+  if (language == nullptr || *language == '\0') {
+    return factory->undefined_value();
+  }
+  return factory->NewStringFromAsciiChecked(language);
+}
+
+Handle<Object> JSLocale::Script(Isolate* isolate, Handle<JSLocale> locale) {
+  Factory* factory = isolate->factory();
+  const char* script = locale->icu_locale()->raw()->getScript();
+  if (script == nullptr || *script == '\0') {
+    return factory->undefined_value();
+  }
+  return factory->NewStringFromAsciiChecked(script);
+}
+
+Handle<Object> JSLocale::Region(Isolate* isolate, Handle<JSLocale> locale) {
+  Factory* factory = isolate->factory();
+  const char* region = locale->icu_locale()->raw()->getCountry();
+  if (region == nullptr || *region == '\0') {
+    return factory->undefined_value();
+  }
+  return factory->NewStringFromAsciiChecked(region);
+}
+
+Handle<String> JSLocale::BaseName(Isolate* isolate, Handle<JSLocale> locale) {
+  return isolate->factory()->NewStringFromAsciiChecked(
+      LocaleGetBaseName(*(locale->icu_locale()->raw())).c_str());
+}
+
+Handle<Object> JSLocale::Calendar(Isolate* isolate, Handle<JSLocale> locale) {
+  return UnicodeKeywordValue(isolate, locale, "ca");
+}
+
+Handle<Object> JSLocale::CaseFirst(Isolate* isolate, Handle<JSLocale> locale) {
+  return UnicodeKeywordValue(isolate, locale, "kf");
+}
+
+Handle<Object> JSLocale::Collation(Isolate* isolate, Handle<JSLocale> locale) {
+  return UnicodeKeywordValue(isolate, locale, "co");
+}
+
+Handle<Object> JSLocale::HourCycle(Isolate* isolate, Handle<JSLocale> locale) {
+  return UnicodeKeywordValue(isolate, locale, "hc");
+}
+
+Handle<Object> JSLocale::Numeric(Isolate* isolate, Handle<JSLocale> locale) {
+  Factory* factory = isolate->factory();
+  std::string numeric =
+      LocaleGetUnicodeKeywordValue(*(locale->icu_locale()->raw()), "kn");
+  return (numeric == "true") ? factory->true_value() : factory->false_value();
+}
+
+Handle<Object> JSLocale::NumberingSystem(Isolate* isolate,
+                                         Handle<JSLocale> locale) {
+  return UnicodeKeywordValue(isolate, locale, "nu");
+}
+
+Handle<String> JSLocale::ToString(Isolate* isolate, Handle<JSLocale> locale) {
+  return isolate->factory()->NewStringFromAsciiChecked(
+      LocaleToString(*(locale->icu_locale()->raw())).c_str());
+}
+
+namespace {
+
+Handle<String> MorphLocale(Isolate* isolate, Handle<String> language_tag,
                            int32_t (*morph_func)(const char*, char*, int32_t,
                                                  UErrorCode*)) {
   Factory* factory = isolate->factory();
@@ -353,53 +764,12 @@ Handle<String> MorphLocale(Isolate* isolate, String* language_tag,
 
 }  // namespace
 
-Handle<String> JSLocale::Maximize(Isolate* isolate, String* locale) {
+Handle<String> JSLocale::Maximize(Isolate* isolate, Handle<String> locale) {
   return MorphLocale(isolate, locale, uloc_addLikelySubtags);
 }
 
-Handle<String> JSLocale::Minimize(Isolate* isolate, String* locale) {
+Handle<String> JSLocale::Minimize(Isolate* isolate, Handle<String> locale) {
   return MorphLocale(isolate, locale, uloc_minimizeSubtags);
-}
-
-Handle<String> JSLocale::CaseFirstAsString() const {
-  switch (case_first()) {
-    case CaseFirst::UPPER:
-      return GetReadOnlyRoots().upper_string_handle();
-    case CaseFirst::LOWER:
-      return GetReadOnlyRoots().lower_string_handle();
-    case CaseFirst::FALSE_VALUE:
-      return GetReadOnlyRoots().false_string_handle();
-    case CaseFirst::COUNT:
-      UNREACHABLE();
-  }
-}
-
-Handle<String> JSLocale::HourCycleAsString() const {
-  switch (hour_cycle()) {
-    case HourCycle::H11:
-      return GetReadOnlyRoots().h11_string_handle();
-    case HourCycle::H12:
-      return GetReadOnlyRoots().h12_string_handle();
-    case HourCycle::H23:
-      return GetReadOnlyRoots().h23_string_handle();
-    case HourCycle::H24:
-      return GetReadOnlyRoots().h24_string_handle();
-    case HourCycle::COUNT:
-      UNREACHABLE();
-  }
-}
-
-Handle<String> JSLocale::NumericAsString() const {
-  switch (numeric()) {
-    case Numeric::NOTSET:
-      return GetReadOnlyRoots().undefined_string_handle();
-    case Numeric::TRUE_VALUE:
-      return GetReadOnlyRoots().true_string_handle();
-    case Numeric::FALSE_VALUE:
-      return GetReadOnlyRoots().false_string_handle();
-    case Numeric::COUNT:
-      UNREACHABLE();
-  }
 }
 
 }  // namespace internal
