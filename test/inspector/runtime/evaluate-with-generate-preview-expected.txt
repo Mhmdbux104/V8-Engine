@@ -830,10 +830,11 @@ Running test: testObjInheritsGetterProperty
 
 Running test: testObjWithArrayAsProto
 {
-    description : Array
+    description : Array(2)
     overflow : false
     properties : [
     ]
+    subtype : array
     type : object
 }
 
