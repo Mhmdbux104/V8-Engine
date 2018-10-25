@@ -16,6 +16,24 @@
       "revId": "5f96b49a564ef9abc58aaefd82d2d64a631d0c76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa9bad4_4e3836ef",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3066,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-25T10:06:18Z",
+      "side": 1,
+      "message": "Yeah, this is indeed fragile.\nIt might not be a problem because before removing the AsyncCompileJob we wait for all background jobs to finish anyway. But I think it might be better to check whether all units are actually *finished* (via {outstanding_units_}).\nThis will hopefully all get simpler once the finisher task is gone :/",
+      "parentUuid": "496b3c2e_267cde78",
+      "revId": "5f96b49a564ef9abc58aaefd82d2d64a631d0c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
