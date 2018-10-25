@@ -16,6 +16,23 @@
       "revId": "dbf2b60f1043c01bbcd369259dddb44d30894603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abc8293e_ee08f884",
+        "filename": "src/pointer-with-payload.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-25T13:04:25Z",
+      "side": 1,
+      "message": "This can be now just\n  DCHECK_EQ(new_payload_ptr \u0026 kPayloadMask, new_payload_ptr);",
+      "revId": "dbf2b60f1043c01bbcd369259dddb44d30894603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
