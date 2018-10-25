@@ -1302,6 +1302,12 @@ void JSWeakFactoryCleanupIterator::JSWeakFactoryCleanupIteratorPrint(
   JSObjectPrintBody(os, this);
 }
 
+void WeakFactoryCleanupJobTask::WeakFactoryCleanupJobTaskPrint(
+    std::ostream& os) {
+  HeapObject::PrintHeader(os, "WeakFactoryCleanupJobTask");
+  os << "\n - factory: " << Brief(factory());
+}
+
 void JSWeakMap::JSWeakMapPrint(std::ostream& os) {  // NOLINT
   JSObjectPrintHeader(os, this, "JSWeakMap");
   os << "\n - table: " << Brief(table());
