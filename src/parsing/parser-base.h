@@ -3216,7 +3216,7 @@ ParserBase<Impl>::ParseLeftHandSideContinuation(ExpressionT result) {
         bool has_spread;
         ExpressionListT args(pointer_buffer());
         if (impl()->IsIdentifier(result) &&
-            impl()->IsAsync(impl()->AsIdentifier(result)) &&
+            scanner()->current_token() == Token::ASYNC &&
             !scanner()->HasLineTerminatorBeforeNext()) {
           ExpressionClassifier async_classifier(this);
           ParseArguments(&args, &has_spread, true);
