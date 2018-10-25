@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc19f9e5_5455a103",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-25T09:11:42Z",
+      "side": 1,
+      "message": "Why not STORE_FIXED_ARRAY_SLOT_TAGGED?",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "81ca118e1ea946242327327ff0f0684ce100edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeef5ee9_b0a66db0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-25T09:11:42Z",
+      "side": 1,
+      "message": "Is this \u00271\u0027 for kWasmI32 and kWasmF32, and \u00272\u0027 otherwise? I wonder if it were more readable if you just write the concrete values here. \ncase wasm::kWasmI32:\ncase wasm::kWasmF32:\n  encoded_size +\u003d 1;\n  break;\n...\n\nYou could still keep the calculation for the DCHECK.",
+      "revId": "81ca118e1ea946242327327ff0f0684ce100edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa43406_a3c3b883",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-10-25T09:11:42Z",
+      "side": 1,
+      "message": "Is a shift right missing here?",
+      "revId": "81ca118e1ea946242327327ff0f0684ce100edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
