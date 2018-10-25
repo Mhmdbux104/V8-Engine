@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a107be5f_833e207c",
+        "filename": "src/handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-25T09:14:27Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 31
+      },
+      "revId": "0f3ce85ca67ee5a0b241da6d4d8866e6488735c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
