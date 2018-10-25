@@ -1157,6 +1157,10 @@ void FeedbackNexus::Print(std::ostream& os) {  // NOLINT
       os << "ForIn:" << GetForInFeedback();
       break;
     }
+    case FeedbackSlotKind::kToBoolean: {
+      os << "ToBoolean:" << GetToBooleanFeedback();
+      break;
+    }
     case FeedbackSlotKind::kCreateClosure:
     case FeedbackSlotKind::kLiteral:
     case FeedbackSlotKind::kTypeProfile:

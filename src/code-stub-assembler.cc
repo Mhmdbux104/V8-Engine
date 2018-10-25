@@ -1329,10 +1329,16 @@ Node* CodeStubAssembler::IsRegularHeapObjectSize(Node* size) {
 }
 
 void CodeStubAssembler::BranchIfToBooleanIsTrue(Node* value, Label* if_true,
-                                                Label* if_false) {
+                                                Label* if_false,
+                                                Variable* var_type_feedback) {
   Label if_smi(this), if_notsmi(this), if_heapnumber(this, Label::kDeferred),
       if_bigint(this, Label::kDeferred);
-  // Rule out false {value}.
+
+  // Rule out boolean {value}s (true and false are likely here).
+  if (var_type_feedback != nullptr) {
+    var_type_feedback->Bind(SmiConstant(ToBooleanFeedback::kBoolean));
+  }
+  GotoIf(WordEqual(value, TrueConstant()), if_true);
   GotoIf(WordEqual(value, FalseConstant()), if_false);
 
   // Check if {value} is a Smi or a HeapObject.
@@ -1341,25 +1347,44 @@ void CodeStubAssembler::BranchIfToBooleanIsTrue(Node* value, Label* if_true,
   BIND(&if_smi);
   {
     // The {value} is a Smi, only need to check against zero.
+    if (var_type_feedback != nullptr) {
+      var_type_feedback->Bind(SmiConstant(ToBooleanFeedback::kSignedSmall));
+    }
     BranchIfSmiEqual(CAST(value), SmiConstant(0), if_false, if_true);
   }
 
   BIND(&if_notsmi);
   {
-    // Check if {value} is the empty string.
-    GotoIf(IsEmptyString(value), if_false);
-
     // The {value} is a HeapObject, load its map.
     Node* value_map = LoadMap(value);
 
+    // We still need to handle numbers specially.
+    if (var_type_feedback != nullptr) {
+      var_type_feedback->Bind(SmiConstant(ToBooleanFeedback::kNumber));
+    }
+    GotoIf(IsHeapNumberMap(value_map), &if_heapnumber);
+
     // Only null, undefined and document.all have the undetectable bit set,
     // so we can return false immediately when that bit is set.
+    // All other receiver {value}s (except document.all) are trueish.
+    if (var_type_feedback != nullptr) {
+      var_type_feedback->Bind(
+          SmiConstant(ToBooleanFeedback::kReceiverOrNullOrUndefined));
+    }
     GotoIf(IsUndetectableMap(value_map), if_false);
+    Node* value_instance_type = LoadMapInstanceType(value_map);
+    GotoIf(IsJSReceiverInstanceType(value_instance_type), if_true);
 
-    // We still need to handle numbers specially, but all other {value}s
-    // that make it here yield true.
-    GotoIf(IsHeapNumberMap(value_map), &if_heapnumber);
-    Branch(IsBigInt(value), &if_bigint, if_true);
+    // We don't collect precise feedback for anything else.
+    if (var_type_feedback != nullptr) {
+      var_type_feedback->Bind(SmiConstant(ToBooleanFeedback::kAny));
+    }
+
+    // Check if {value} is the empty string.
+    GotoIf(IsEmptyString(value), if_false);
+
+    // For BigInt we also need special treatment, everything else is true.
+    Branch(IsBigIntInstanceType(value_instance_type), &if_bigint, if_true);
 
     BIND(&if_heapnumber);
     {

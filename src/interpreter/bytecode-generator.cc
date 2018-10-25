@@ -235,7 +235,7 @@ class BytecodeGenerator::ControlScope::DeferredCommands final {
       builder()
           ->LoadLiteral(Smi::FromInt(entry.token))
           .CompareReference(token_register_)
-          .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &fall_through);
+          .JumpIfFalse(&fall_through);
 
       if (CommandUsesAccumulator(entry.command)) {
         builder()->LoadAccumulatorWithRegister(result_register_);
@@ -1445,7 +1445,7 @@ void BytecodeGenerator::VisitSwitchStatement(SwitchStatement* stmt) {
     VisitForAccumulatorValue(clause->label());
     builder()->CompareOperation(Token::Value::EQ_STRICT, tag,
                                 feedback_index(slot));
-    switch_builder.Case(ToBooleanMode::kAlreadyBoolean, i);
+    switch_builder.Case(i);
   }
 
   if (default_index >= 0) {
@@ -1647,7 +1647,7 @@ void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
     loop_builder.LoopHeader();
     builder()->SetExpressionAsStatementPosition(stmt->each());
     builder()->ForInContinue(index, cache_length);
-    loop_builder.BreakIfFalse(ToBooleanMode::kAlreadyBoolean);
+    loop_builder.BreakIfFalse();
     builder()->ForInNext(receiver, index, triple.Truncate(2),
                          feedback_index(slot));
     loop_builder.ContinueIfUndefined();
@@ -1672,7 +1672,12 @@ void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
   builder()->SetExpressionAsStatementPosition(stmt->next_result());
   VisitForEffect(stmt->next_result());
   TypeHint type_hint = VisitForAccumulatorValue(stmt->result_done());
-  loop_builder.BreakIfTrue(ToBooleanModeFromTypeHint(type_hint));
+  if (type_hint == TypeHint::kBoolean) {
+    loop_builder.BreakIfTrue();
+  } else {
+    loop_builder.BreakIfToBooleanTrue(
+        feedback_index(feedback_spec()->AddToBooleanSlot()));
+  }
 
   VisitForEffect(stmt->assign_each());
   VisitIterationBody(stmt, &loop_builder);
@@ -1879,7 +1884,7 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
               ->LoadLiteral(ast_string_constants()->prototype_string())
               .CompareOperation(Token::Value::EQ_STRICT, key,
                                 feedback_index(slot))
-              .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &done)
+              .JumpIfFalse(&done)
               .CallRuntime(Runtime::kThrowStaticPrototypeError)
               .Bind(&done);
         }
@@ -2432,7 +2437,8 @@ void BytecodeGenerator::BuildArrayLiteralSpread(Spread* spread, Register array,
   builder()->LoadNamedProperty(
       value, ast_string_constants()->done_string(),
       feedback_index(feedback_spec()->AddLoadICSlot()));
-  loop_builder.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
+  loop_builder.BreakIfToBooleanTrue(
+      feedback_index(feedback_spec()->AddToBooleanSlot()));
 
   loop_builder.LoopBody();
   builder()
@@ -3359,7 +3365,8 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
           output, ast_string_constants()->done_string(),
           feedback_index(feedback_spec()->AddLoadICSlot()));
 
-      loop.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
+      loop.BreakIfToBooleanTrue(
+          feedback_index(feedback_spec()->AddToBooleanSlot()));
 
       // Suspend the current generator.
       if (iterator_type == IteratorType::kNormal) {
@@ -3405,7 +3412,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
       .StoreAccumulatorInRegister(output_value)
       .LoadLiteral(Smi::FromInt(JSGeneratorObject::kReturn))
       .CompareReference(resume_mode)
-      .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &completion_is_output_value)
+      .JumpIfFalse(&completion_is_output_value)
       .LoadAccumulatorWithRegister(output_value);
   if (iterator_type == IteratorType::kAsync) {
     execution_control()->AsyncReturnAccumulator();
@@ -3462,7 +3469,7 @@ void BytecodeGenerator::BuildAwait(Expression* await_expr) {
       .StoreAccumulatorInRegister(resume_mode)
       .LoadLiteral(Smi::FromInt(JSGeneratorObject::kNext))
       .CompareReference(resume_mode)
-      .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &resume_next);
+      .JumpIfTrue(&resume_next);
 
   // Resume with "throw" completion (rethrow the received value).
   // TODO(leszeks): Add a debug-only check that the accumulator is
@@ -3907,8 +3914,12 @@ void BytecodeGenerator::VisitNot(UnaryOperation* expr) {
     test_result->InvertControlFlow();
     VisitInSameTestExecutionScope(expr->expression());
   } else {
-    TypeHint type_hint = VisitForAccumulatorValue(expr->expression());
-    builder()->LogicalNot(ToBooleanModeFromTypeHint(type_hint));
+    if (VisitForAccumulatorValue(expr->expression()) == TypeHint::kBoolean) {
+      builder()->LogicalNot();
+    } else {
+      FeedbackSlot slot = feedback_spec()->AddToBooleanSlot();
+      builder()->ToBooleanLogicalNot(feedback_index(slot));
+    }
     // Always returns a boolean value.
     execution_result()->SetResultIsBoolean();
   }
@@ -4603,9 +4614,12 @@ bool BytecodeGenerator::VisitLogicalOrSubExpression(Expression* expr,
     end_labels->Bind(builder());
     return true;
   } else if (!expr->ToBooleanIsFalse()) {
-    TypeHint type_hint = VisitForAccumulatorValue(expr);
-    builder()->JumpIfTrue(ToBooleanModeFromTypeHint(type_hint),
-                          end_labels->New());
+    if (VisitForAccumulatorValue(expr) == TypeHint::kBoolean) {
+      builder()->JumpIfTrue(end_labels->New());
+    } else {
+      FeedbackSlot slot = feedback_spec()->AddToBooleanSlot();
+      builder()->JumpIfToBooleanTrue(end_labels->New(), feedback_index(slot));
+    }
   }
 
   BuildIncrementBlockCoverageCounterIfEnabled(coverage_slot);
@@ -4621,9 +4635,12 @@ bool BytecodeGenerator::VisitLogicalAndSubExpression(Expression* expr,
     end_labels->Bind(builder());
     return true;
   } else if (!expr->ToBooleanIsTrue()) {
-    TypeHint type_hint = VisitForAccumulatorValue(expr);
-    builder()->JumpIfFalse(ToBooleanModeFromTypeHint(type_hint),
-                           end_labels->New());
+    if (VisitForAccumulatorValue(expr) == TypeHint::kBoolean) {
+      builder()->JumpIfFalse(end_labels->New());
+    } else {
+      FeedbackSlot slot = feedback_spec()->AddToBooleanSlot();
+      builder()->JumpIfToBooleanFalse(end_labels->New(), feedback_index(slot));
+    }
   }
 
   BuildIncrementBlockCoverageCounterIfEnabled(coverage_slot);
@@ -5053,19 +5070,37 @@ void BytecodeGenerator::VisitAndPushIntoRegisterList(Expression* expr,
   builder()->StoreAccumulatorInRegister(destination);
 }
 
-void BytecodeGenerator::BuildTest(ToBooleanMode mode,
+void BytecodeGenerator::BuildTest(TypeHint type_hint,
                                   BytecodeLabels* then_labels,
                                   BytecodeLabels* else_labels,
                                   TestFallthrough fallthrough) {
   switch (fallthrough) {
     case TestFallthrough::kThen:
-      builder()->JumpIfFalse(mode, else_labels->New());
+      if (type_hint == TypeHint::kBoolean) {
+        builder()->JumpIfFalse(else_labels->New());
+      } else {
+        FeedbackSlot slot = feedback_spec()->AddToBooleanSlot();
+        builder()->JumpIfToBooleanFalse(else_labels->New(),
+                                        feedback_index(slot));
+      }
       break;
     case TestFallthrough::kElse:
-      builder()->JumpIfTrue(mode, then_labels->New());
+      if (type_hint == TypeHint::kBoolean) {
+        builder()->JumpIfTrue(then_labels->New());
+      } else {
+        FeedbackSlot slot = feedback_spec()->AddToBooleanSlot();
+        builder()->JumpIfToBooleanTrue(then_labels->New(),
+                                       feedback_index(slot));
+      }
       break;
     case TestFallthrough::kNone:
-      builder()->JumpIfTrue(mode, then_labels->New());
+      if (type_hint == TypeHint::kBoolean) {
+        builder()->JumpIfTrue(then_labels->New());
+      } else {
+        FeedbackSlot slot = feedback_spec()->AddToBooleanSlot();
+        builder()->JumpIfToBooleanTrue(then_labels->New(),
+                                       feedback_index(slot));
+      }
       builder()->Jump(else_labels->New());
       break;
   }
@@ -5094,8 +5129,7 @@ void BytecodeGenerator::VisitForTest(Expression* expr,
     fallthrough = test_result.fallthrough();
   }
   if (!result_consumed) {
-    BuildTest(ToBooleanModeFromTypeHint(type_hint), then_labels, else_labels,
-              fallthrough);
+    BuildTest(type_hint, then_labels, else_labels, fallthrough);
   }
 }
 
@@ -5107,9 +5141,8 @@ void BytecodeGenerator::VisitInSameTestExecutionScope(Expression* expr) {
   }
   if (!execution_result()->AsTest()->result_consumed_by_test()) {
     TestResultScope* result_scope = execution_result()->AsTest();
-    BuildTest(ToBooleanModeFromTypeHint(result_scope->type_hint()),
-              result_scope->then_labels(), result_scope->else_labels(),
-              result_scope->fallthrough());
+    BuildTest(result_scope->type_hint(), result_scope->then_labels(),
+              result_scope->else_labels(), result_scope->fallthrough());
     result_scope->SetResultConsumedByTest();
   }
 }

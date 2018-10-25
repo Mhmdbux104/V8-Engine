@@ -71,6 +71,21 @@ enum StringAddFlags {
 
 std::ostream& operator<<(std::ostream& os, const StringAddFlags& flags);
 
+enum class ToBooleanHint : uint8_t {
+  kNone,
+  kSignedSmall,
+  kNumber,
+  kBoolean,
+  kReceiverOrNullOrUndefined,
+  kAny
+};
+
+inline size_t hash_value(ToBooleanHint hint) {
+  return static_cast<unsigned>(hint);
+}
+
+std::ostream& operator<<(std::ostream&, ToBooleanHint);
+
 }  // namespace internal
 }  // namespace v8
 

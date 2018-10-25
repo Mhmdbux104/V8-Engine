@@ -119,6 +119,11 @@ class JSTypeHintLowering {
                                              Node* control,
                                              FeedbackSlot slot) const;
 
+  // Potential reduction to ToBoolean operations
+  LoweringResult ReduceToBooleanOperation(Node* value, Node* effect,
+                                          Node* control,
+                                          FeedbackSlot slot) const;
+
   // Potential reduction to ToNumber operations
   LoweringResult ReduceToNumberOperation(Node* value, Node* effect,
                                          Node* control,

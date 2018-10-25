@@ -86,7 +86,7 @@ snippet: "
 "
 frame size: 10
 parameter count: 1
-bytecode array length: 124
+bytecode array length: 125
 bytecodes: [
   /*   30 E> */ B(StackCheck),
                 B(LdaTheHole),
@@ -119,14 +119,14 @@ bytecodes: [
                 B(JumpIfJSReceiver), U8(7),
                 B(CallRuntime), U16(Runtime::kThrowIteratorResultNotAnObject), R(5), U8(1),
                 B(LdaNamedProperty), R(5), U8(7), U8(14),
-                B(JumpIfToBooleanTrue), U8(21),
-                B(LdaNamedProperty), R(5), U8(8), U8(16),
+                B(JumpIfToBooleanTrue), U8(22), U8(16),
+                B(LdaNamedProperty), R(5), U8(8), U8(17),
                 B(Star), R(5),
                 B(StaInArrayLiteral), R(4), R(3), U8(3),
                 B(Ldar), R(3),
                 B(Inc), U8(2),
                 B(Star), R(3),
-                B(JumpLoop), U8(35), I8(0),
+                B(JumpLoop), U8(36), I8(0),
                 B(LdaSmi), I8(4),
                 B(StaInArrayLiteral), R(4), R(3), U8(3),
                 B(Mov), R(4), R(3),

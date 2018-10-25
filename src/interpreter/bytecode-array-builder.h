@@ -356,13 +356,9 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   // Type feedback will be recorded in the |feedback_slot|
   BytecodeArrayBuilder& UnaryOperation(Token::Value op, int feedback_slot);
 
-  enum class ToBooleanMode {
-    kConvertToBoolean,  // Perform ToBoolean conversion on accumulator.
-    kAlreadyBoolean,    // Accumulator is already a Boolean.
-  };
-
   // Unary Operators.
-  BytecodeArrayBuilder& LogicalNot(ToBooleanMode mode);
+  BytecodeArrayBuilder& LogicalNot();
+  BytecodeArrayBuilder& ToBooleanLogicalNot(int feedback_slot);
   BytecodeArrayBuilder& TypeOf();
 
   // Expects a heap object in the accumulator. Returns its super constructor in
@@ -406,8 +402,12 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& Jump(BytecodeLabel* label);
   BytecodeArrayBuilder& JumpLoop(BytecodeLabel* label, int loop_depth);
 
-  BytecodeArrayBuilder& JumpIfTrue(ToBooleanMode mode, BytecodeLabel* label);
-  BytecodeArrayBuilder& JumpIfFalse(ToBooleanMode mode, BytecodeLabel* label);
+  BytecodeArrayBuilder& JumpIfTrue(BytecodeLabel* label);
+  BytecodeArrayBuilder& JumpIfFalse(BytecodeLabel* label);
+  BytecodeArrayBuilder& JumpIfToBooleanTrue(BytecodeLabel* label,
+                                            int feedback_slot);
+  BytecodeArrayBuilder& JumpIfToBooleanFalse(BytecodeLabel* label,
+                                             int feedback_slot);
   BytecodeArrayBuilder& JumpIfNotHole(BytecodeLabel* label);
   BytecodeArrayBuilder& JumpIfJSReceiver(BytecodeLabel* label);
   BytecodeArrayBuilder& JumpIfNull(BytecodeLabel* label);
@@ -623,9 +623,6 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
 
   DISALLOW_COPY_AND_ASSIGN(BytecodeArrayBuilder);
 };
-
-V8_EXPORT_PRIVATE std::ostream& operator<<(
-    std::ostream& os, const BytecodeArrayBuilder::ToBooleanMode& mode);
 
 }  // namespace interpreter
 }  // namespace internal

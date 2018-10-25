@@ -461,13 +461,14 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::UnaryOperation(Token::Value op,
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::LogicalNot(ToBooleanMode mode) {
-  if (mode == ToBooleanMode::kAlreadyBoolean) {
-    OutputLogicalNot();
-  } else {
-    DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
-    OutputToBooleanLogicalNot();
-  }
+BytecodeArrayBuilder& BytecodeArrayBuilder::LogicalNot() {
+  OutputLogicalNot();
+  return *this;
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::ToBooleanLogicalNot(
+    int feedback_slot) {
+  OutputToBooleanLogicalNot(feedback_slot);
   return *this;
 }
 
@@ -1086,27 +1087,29 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Jump(BytecodeLabel* label) {
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfTrue(ToBooleanMode mode,
-                                                       BytecodeLabel* label) {
+BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfTrue(BytecodeLabel* label) {
   DCHECK(!label->is_bound());
-  if (mode == ToBooleanMode::kAlreadyBoolean) {
-    OutputJumpIfTrue(label, 0);
-  } else {
-    DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
-    OutputJumpIfToBooleanTrue(label, 0);
-  }
+  OutputJumpIfTrue(label, 0);
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfFalse(ToBooleanMode mode,
-                                                        BytecodeLabel* label) {
+BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfFalse(BytecodeLabel* label) {
   DCHECK(!label->is_bound());
-  if (mode == ToBooleanMode::kAlreadyBoolean) {
-    OutputJumpIfFalse(label, 0);
-  } else {
-    DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
-    OutputJumpIfToBooleanFalse(label, 0);
-  }
+  OutputJumpIfFalse(label, 0);
+  return *this;
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfToBooleanTrue(
+    BytecodeLabel* label, int feedback_slot) {
+  DCHECK(!label->is_bound());
+  OutputJumpIfToBooleanTrue(label, 0, feedback_slot);
+  return *this;
+}
+
+BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfToBooleanFalse(
+    BytecodeLabel* label, int feedback_slot) {
+  DCHECK(!label->is_bound());
+  OutputJumpIfToBooleanFalse(label, 0, feedback_slot);
   return *this;
 }
 
@@ -1142,8 +1145,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNil(BytecodeLabel* label,
                                                       NilValue nil) {
   if (op == Token::EQ) {
     // TODO(rmcilroy): Implement JumpIfUndetectable.
-    return CompareUndetectable().JumpIfTrue(ToBooleanMode::kAlreadyBoolean,
-                                            label);
+    return CompareUndetectable().JumpIfTrue(label);
   } else {
     DCHECK_EQ(Token::EQ_STRICT, op);
     if (nil == kUndefinedValue) {
@@ -1160,8 +1162,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfNotNil(BytecodeLabel* label,
                                                          NilValue nil) {
   if (op == Token::EQ) {
     // TODO(rmcilroy): Implement JumpIfUndetectable.
-    return CompareUndetectable().JumpIfFalse(ToBooleanMode::kAlreadyBoolean,
-                                             label);
+    return CompareUndetectable().JumpIfFalse(label);
   } else {
     DCHECK_EQ(Token::EQ_STRICT, op);
     if (nil == kUndefinedValue) {
@@ -1589,17 +1590,6 @@ uint32_t BytecodeArrayBuilder::GetOutputRegisterListOperand(
   if (register_optimizer_)
     register_optimizer_->PrepareOutputRegisterList(reg_list);
   return static_cast<uint32_t>(reg_list.first_register().ToOperand());
-}
-
-std::ostream& operator<<(std::ostream& os,
-                         const BytecodeArrayBuilder::ToBooleanMode& mode) {
-  switch (mode) {
-    case BytecodeArrayBuilder::ToBooleanMode::kAlreadyBoolean:
-      return os << "AlreadyBoolean";
-    case BytecodeArrayBuilder::ToBooleanMode::kConvertToBoolean:
-      return os << "ConvertToBoolean";
-  }
-  UNREACHABLE();
 }
 
 }  // namespace interpreter

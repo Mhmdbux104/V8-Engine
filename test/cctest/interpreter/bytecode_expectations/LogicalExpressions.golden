@@ -11,12 +11,12 @@ snippet: "
 "
 frame size: 1
 parameter count: 1
-bytecode array length: 9
+bytecode array length: 10
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   42 S> */ B(LdaZero),
                 B(Star), R(0),
-  /*   45 S> */ B(JumpIfToBooleanTrue), U8(4),
+  /*   45 S> */ B(JumpIfToBooleanTrue), U8(5), U8(0),
                 B(LdaSmi), I8(3),
   /*   59 S> */ B(Return),
 ]
@@ -53,12 +53,12 @@ snippet: "
 "
 frame size: 1
 parameter count: 1
-bytecode array length: 9
+bytecode array length: 10
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   42 S> */ B(LdaZero),
                 B(Star), R(0),
-  /*   45 S> */ B(JumpIfToBooleanFalse), U8(4),
+  /*   45 S> */ B(JumpIfToBooleanFalse), U8(5), U8(0),
                 B(LdaSmi), I8(3),
   /*   59 S> */ B(Return),
 ]
@@ -95,12 +95,12 @@ snippet: "
 "
 frame size: 1
 parameter count: 1
-bytecode array length: 9
+bytecode array length: 10
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   42 S> */ B(LdaZero),
                 B(Star), R(0),
-  /*   45 S> */ B(JumpIfToBooleanTrue), U8(4),
+  /*   45 S> */ B(JumpIfToBooleanTrue), U8(5), U8(0),
                 B(LdaSmi), I8(3),
   /*   67 S> */ B(Return),
 ]
@@ -115,7 +115,7 @@ snippet: "
 "
 frame size: 3
 parameter count: 1
-bytecode array length: 24
+bytecode array length: 25
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   42 S> */ B(LdaSmi), I8(2),
@@ -125,7 +125,7 @@ bytecodes: [
   /*   56 S> */ B(LdaSmi), I8(4),
                 B(Star), R(2),
   /*   59 S> */ B(Ldar), R(0),
-                B(JumpIfToBooleanTrue), U8(8),
+                B(JumpIfToBooleanTrue), U8(9), U8(0),
                 B(LdaSmi), I8(5),
                 B(Star), R(2),
                 B(LdaSmi), I8(3),
@@ -174,7 +174,7 @@ snippet: "
 "
 frame size: 3
 parameter count: 1
-bytecode array length: 276
+bytecode array length: 277
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   42 S> */ B(LdaSmi), I8(1),
@@ -184,7 +184,7 @@ bytecodes: [
   /*   60 S> */ B(LdaSmi), I8(3),
                 B(Star), R(2),
   /*   63 S> */ B(Ldar), R(0),
-                B(JumpIfToBooleanTrueConstant), U8(0),
+                B(JumpIfToBooleanTrueConstant), U8(0), U8(0),
                 B(LdaSmi), I8(1),
                 B(Star), R(1),
                 B(LdaSmi), I8(2),
@@ -317,7 +317,7 @@ bytecodes: [
   /*  623 S> */ B(Return),
 ]
 constant pool: [
-  Smi [260],
+  Smi [261],
 ]
 handlers: [
 ]
@@ -360,7 +360,7 @@ snippet: "
 "
 frame size: 3
 parameter count: 1
-bytecode array length: 275
+bytecode array length: 276
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   42 S> */ B(LdaZero),
@@ -370,7 +370,7 @@ bytecodes: [
   /*   60 S> */ B(LdaSmi), I8(3),
                 B(Star), R(2),
   /*   63 S> */ B(Ldar), R(0),
-                B(JumpIfToBooleanFalseConstant), U8(0),
+                B(JumpIfToBooleanFalseConstant), U8(0), U8(0),
                 B(LdaSmi), I8(1),
                 B(Star), R(1),
                 B(LdaSmi), I8(2),
@@ -503,7 +503,7 @@ bytecodes: [
   /*  623 S> */ B(Return),
 ]
 constant pool: [
-  Smi [260],
+  Smi [261],
 ]
 handlers: [
 ]
@@ -922,14 +922,14 @@ snippet: "
 "
 frame size: 1
 parameter count: 1
-bytecode array length: 15
+bytecode array length: 17
 bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   42 S> */ B(LdaSmi), I8(1),
                 B(Star), R(0),
-  /*   45 S> */ B(JumpIfToBooleanFalse), U8(4),
+  /*   45 S> */ B(JumpIfToBooleanFalse), U8(5), U8(0),
                 B(LdaSmi), I8(3),
-                B(JumpIfToBooleanTrue), U8(3),
+                B(JumpIfToBooleanTrue), U8(4), U8(1),
                 B(LdaZero),
                 B(LdaSmi), I8(1),
   /*   67 S> */ B(Return),

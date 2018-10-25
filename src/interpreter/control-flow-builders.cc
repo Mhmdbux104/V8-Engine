@@ -9,7 +9,6 @@ namespace v8 {
 namespace internal {
 namespace interpreter {
 
-
 BreakableControlFlowBuilder::~BreakableControlFlowBuilder() {
   BindBreakTarget();
   DCHECK(break_labels_.empty() || break_labels_.is_bound());
@@ -27,14 +26,17 @@ void BreakableControlFlowBuilder::EmitJump(BytecodeLabels* sites) {
   builder()->Jump(sites->New());
 }
 
-void BreakableControlFlowBuilder::EmitJumpIfTrue(
-    BytecodeArrayBuilder::ToBooleanMode mode, BytecodeLabels* sites) {
-  builder()->JumpIfTrue(mode, sites->New());
+void BreakableControlFlowBuilder::EmitJumpIfTrue(BytecodeLabels* sites) {
+  builder()->JumpIfTrue(sites->New());
 }
 
-void BreakableControlFlowBuilder::EmitJumpIfFalse(
-    BytecodeArrayBuilder::ToBooleanMode mode, BytecodeLabels* sites) {
-  builder()->JumpIfFalse(mode, sites->New());
+void BreakableControlFlowBuilder::EmitJumpIfFalse(BytecodeLabels* sites) {
+  builder()->JumpIfFalse(sites->New());
+}
+
+void BreakableControlFlowBuilder::EmitJumpIfToBooleanTrue(BytecodeLabels* sites,
+                                                          int feedback_index) {
+  builder()->JumpIfToBooleanTrue(sites->New(), feedback_index);
 }
 
 void BreakableControlFlowBuilder::EmitJumpIfUndefined(BytecodeLabels* sites) {

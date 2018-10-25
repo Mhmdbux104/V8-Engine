@@ -26,8 +26,6 @@ class BytecodeArrayBuilderTest : public TestWithIsolateAndZone {
   ~BytecodeArrayBuilderTest() override = default;
 };
 
-using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
-
 TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   FeedbackVectorSpec feedback_spec(zone());
   BytecodeArrayBuilder builder(zone(), 1, 131, &feedback_spec);
@@ -240,9 +238,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
       .UnaryOperation(Token::Value::BIT_NOT, 1);
 
   // Emit unary operator invocations.
-  builder.LogicalNot(ToBooleanMode::kConvertToBoolean)
-      .LogicalNot(ToBooleanMode::kAlreadyBoolean)
-      .TypeOf();
+  builder.ToBooleanLogicalNot(1).LogicalNot().TypeOf();
 
   // Emit delete
   builder.Delete(reg, LanguageMode::kSloppy).Delete(reg, LanguageMode::kStrict);
@@ -294,13 +290,13 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
         .Bind(&after_jump5)
         .JumpIfJSReceiver(&after_jump6)
         .Bind(&after_jump6)
-        .JumpIfTrue(ToBooleanMode::kConvertToBoolean, &after_jump7)
+        .JumpIfToBooleanTrue(&after_jump7, 1)
         .Bind(&after_jump7)
-        .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &after_jump8)
+        .JumpIfTrue(&after_jump8)
         .Bind(&after_jump8)
-        .JumpIfFalse(ToBooleanMode::kConvertToBoolean, &after_jump9)
+        .JumpIfToBooleanFalse(&after_jump9, 1)
         .Bind(&after_jump9)
-        .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &after_jump10)
+        .JumpIfFalse(&after_jump10)
         .Bind(&after_jump10)
         .JumpLoop(&start, 0);
   }
@@ -311,10 +307,10 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
     BytecodeLabel after_jump;
     builder.Jump(&end[0])
         .Bind(&after_jump)
-        .JumpIfTrue(ToBooleanMode::kConvertToBoolean, &end[1])
-        .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &end[2])
-        .JumpIfFalse(ToBooleanMode::kConvertToBoolean, &end[3])
-        .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &end[4])
+        .JumpIfToBooleanTrue(&end[1], 1)
+        .JumpIfTrue(&end[2])
+        .JumpIfToBooleanFalse(&end[3], 1)
+        .JumpIfFalse(&end[4])
         .JumpIfNull(&end[5])
         .JumpIfNotNull(&end[6])
         .JumpIfUndefined(&end[7])
@@ -397,7 +393,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
     // We have to skip over suspend because it returns and marks the remaining
     // bytecode dead.
     BytecodeLabel after_suspend;
-    builder.JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &after_suspend)
+    builder.JumpIfTrue(&after_suspend)
         .SuspendGenerator(reg, reg_list, 0)
         .Bind(&after_suspend)
         .ResumeGenerator(reg, reg_list);
@@ -559,7 +555,7 @@ TEST_F(BytecodeArrayBuilderTest, Constants) {
 }
 
 TEST_F(BytecodeArrayBuilderTest, ForwardJumps) {
-  static const int kFarJumpDistance = 256 + 20;
+  static const int kFarJumpDistance = 256 + 22;
 
   BytecodeArrayBuilder builder(zone(), 1, 1);
 
@@ -571,13 +567,13 @@ TEST_F(BytecodeArrayBuilderTest, ForwardJumps) {
   builder.Jump(&near0)
       .Bind(&after_jump0)
       .CompareOperation(Token::Value::EQ, reg, 1)
-      .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &near1)
+      .JumpIfTrue(&near1)
       .CompareOperation(Token::Value::EQ, reg, 2)
-      .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &near2)
+      .JumpIfFalse(&near2)
       .BinaryOperation(Token::Value::ADD, reg, 1)
-      .JumpIfTrue(ToBooleanMode::kConvertToBoolean, &near3)
+      .JumpIfToBooleanTrue(&near3, 1)
       .BinaryOperation(Token::Value::ADD, reg, 2)
-      .JumpIfFalse(ToBooleanMode::kConvertToBoolean, &near4)
+      .JumpIfToBooleanFalse(&near4, 1)
       .Bind(&near0)
       .Bind(&near1)
       .Bind(&near2)
@@ -586,53 +582,53 @@ TEST_F(BytecodeArrayBuilderTest, ForwardJumps) {
       .Jump(&far0)
       .Bind(&after_jump1)
       .CompareOperation(Token::Value::EQ, reg, 3)
-      .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &far1)
+      .JumpIfTrue(&far1)
       .CompareOperation(Token::Value::EQ, reg, 4)
-      .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &far2)
+      .JumpIfFalse(&far2)
       .BinaryOperation(Token::Value::ADD, reg, 3)
-      .JumpIfTrue(ToBooleanMode::kConvertToBoolean, &far3)
+      .JumpIfToBooleanTrue(&far3, 1)
       .BinaryOperation(Token::Value::ADD, reg, 4)
-      .JumpIfFalse(ToBooleanMode::kConvertToBoolean, &far4);
-  for (int i = 0; i < kFarJumpDistance - 22; i++) {
+      .JumpIfToBooleanFalse(&far4, 1);
+  for (int i = 0; i < kFarJumpDistance - 24; i++) {
     builder.Debugger();
   }
   builder.Bind(&far0).Bind(&far1).Bind(&far2).Bind(&far3).Bind(&far4);
   builder.Return();
 
   Handle<BytecodeArray> array = builder.ToBytecodeArray(isolate());
-  DCHECK_EQ(array->length(), 44 + kFarJumpDistance - 22 + 1);
+  DCHECK_EQ(array->length(), 48 + kFarJumpDistance - 24 + 1);
 
   BytecodeArrayIterator iterator(array);
   CHECK_EQ(iterator.current_bytecode(), Bytecode::kJump);
-  CHECK_EQ(iterator.GetUnsignedImmediateOperand(0), 22);
+  CHECK_EQ(iterator.GetUnsignedImmediateOperand(0), 24);
   iterator.Advance();
 
   // Ignore compare operation.
   iterator.Advance();
 
   CHECK_EQ(iterator.current_bytecode(), Bytecode::kJumpIfTrue);
-  CHECK_EQ(iterator.GetUnsignedImmediateOperand(0), 17);
+  CHECK_EQ(iterator.GetUnsignedImmediateOperand(0), 19);
   iterator.Advance();
 
   // Ignore compare operation.
   iterator.Advance();
 
   CHECK_EQ(iterator.current_bytecode(), Bytecode::kJumpIfFalse);
-  CHECK_EQ(iterator.GetUnsignedImmediateOperand(0), 12);
+  CHECK_EQ(iterator.GetUnsignedImmediateOperand(0), 14);
   iterator.Advance();
 
   // Ignore add operation.
   iterator.Advance();
 
   CHECK_EQ(iterator.current_bytecode(), Bytecode::kJumpIfToBooleanTrue);
-  CHECK_EQ(iterator.GetUnsignedImmediateOperand(0), 7);
+  CHECK_EQ(iterator.GetUnsignedImmediateOperand(0), 9);
   iterator.Advance();
 
   // Ignore add operation.
   iterator.Advance();
 
   CHECK_EQ(iterator.current_bytecode(), Bytecode::kJumpIfToBooleanFalse);
-  CHECK_EQ(iterator.GetUnsignedImmediateOperand(0), 2);
+  CHECK_EQ(iterator.GetUnsignedImmediateOperand(0), 3);
   iterator.Advance();
 
   CHECK_EQ(iterator.current_bytecode(), Bytecode::kJumpConstant);
@@ -670,7 +666,7 @@ TEST_F(BytecodeArrayBuilderTest, ForwardJumps) {
   CHECK_EQ(iterator.current_bytecode(),
            Bytecode::kJumpIfToBooleanFalseConstant);
   CHECK_EQ(iterator.GetConstantForIndexOperand(0),
-           Smi::FromInt(kFarJumpDistance - 20));
+           Smi::FromInt(kFarJumpDistance - 21));
   iterator.Advance();
 }
 

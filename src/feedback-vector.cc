@@ -173,6 +173,8 @@ const char* FeedbackMetadata::Kind2String(FeedbackSlotKind kind) {
       return "InstanceOf";
     case FeedbackSlotKind::kCloneObject:
       return "CloneObject";
+    case FeedbackSlotKind::kToBoolean:
+      return "ToBoolean";
     case FeedbackSlotKind::kKindsNumber:
       break;
   }
@@ -240,9 +242,10 @@ Handle<FeedbackVector> FeedbackVector::New(Isolate* isolate,
         vector->set(index, HeapObjectReference::ClearedValue(),
                     SKIP_WRITE_BARRIER);
         break;
-      case FeedbackSlotKind::kForIn:
-      case FeedbackSlotKind::kCompareOp:
       case FeedbackSlotKind::kBinaryOp:
+      case FeedbackSlotKind::kCompareOp:
+      case FeedbackSlotKind::kForIn:
+      case FeedbackSlotKind::kToBoolean:
         vector->set(index, Smi::kZero, SKIP_WRITE_BARRIER);
         break;
       case FeedbackSlotKind::kCreateClosure: {
@@ -460,9 +463,10 @@ bool FeedbackNexus::Clear() {
       // We don't clear these kinds ever.
       break;
 
+    case FeedbackSlotKind::kBinaryOp:
     case FeedbackSlotKind::kCompareOp:
     case FeedbackSlotKind::kForIn:
-    case FeedbackSlotKind::kBinaryOp:
+    case FeedbackSlotKind::kToBoolean:
       // We don't clear these, either.
       break;
 
@@ -648,6 +652,15 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
       if (hint == ForInHint::kNone) {
         return UNINITIALIZED;
       } else if (hint == ForInHint::kAny) {
+        return GENERIC;
+      }
+      return MONOMORPHIC;
+    }
+    case FeedbackSlotKind::kToBoolean: {
+      ToBooleanHint hint = GetToBooleanFeedback();
+      if (hint == ToBooleanHint::kNone) {
+        return UNINITIALIZED;
+      } else if (hint == ToBooleanHint::kAny) {
         return GENERIC;
       }
       return MONOMORPHIC;
@@ -1139,6 +1152,12 @@ ForInHint FeedbackNexus::GetForInFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kForIn);
   int feedback = Smi::ToInt(GetFeedback()->cast<Smi>());
   return ForInHintFromFeedback(feedback);
+}
+
+ToBooleanHint FeedbackNexus::GetToBooleanFeedback() const {
+  DCHECK_EQ(kind(), FeedbackSlotKind::kToBoolean);
+  int feedback = Smi::ToInt(GetFeedback()->cast<Smi>());
+  return ToBooleanHintFromFeedback(feedback);
 }
 
 Handle<FeedbackCell> FeedbackNexus::GetFeedbackCell() const {

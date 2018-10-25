@@ -386,6 +386,18 @@ JSTypeHintLowering::ReduceForInPrepareOperation(Node* enumerator, Node* effect,
   return LoweringResult::NoChange();
 }
 
+JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceToBooleanOperation(
+    Node* value, Node* effect, Node* control, FeedbackSlot slot) const {
+  DCHECK(!slot.IsInvalid());
+  FeedbackNexus nexus(feedback_vector(), slot);
+  if (Node* node = TryBuildSoftDeopt(
+          nexus, effect, control,
+          DeoptimizeReason::kInsufficientTypeFeedbackForCall)) {
+    return LoweringResult::Exit(node);
+  }
+  return LoweringResult::NoChange();
+}
+
 JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceToNumberOperation(
     Node* input, Node* effect, Node* control, FeedbackSlot slot) const {
   DCHECK(!slot.IsInvalid());

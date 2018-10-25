@@ -28,8 +28,6 @@ static int GetIndex(FeedbackSlot slot) {
   return FeedbackVector::GetIndex(slot);
 }
 
-using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
-
 TEST(InterpreterReturn) {
   HandleAndZoneScope handles;
   Isolate* isolate = handles.main_isolate();
@@ -1562,19 +1560,19 @@ TEST(InterpreterConditionalJumps) {
   builder.LoadLiteral(Smi::kZero)
       .StoreAccumulatorInRegister(reg)
       .LoadFalse()
-      .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &label[0]);
+      .JumpIfFalse(&label[0]);
   IncrementRegister(builder, reg, 1024, scratch, GetIndex(slot))
       .Bind(&label[0])
       .LoadTrue()
-      .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &done);
+      .JumpIfFalse(&done);
   IncrementRegister(builder, reg, 1, scratch, GetIndex(slot1))
       .LoadTrue()
-      .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &label[1]);
+      .JumpIfTrue(&label[1]);
   IncrementRegister(builder, reg, 2048, scratch, GetIndex(slot2))
       .Bind(&label[1]);
   IncrementRegister(builder, reg, 2, scratch, GetIndex(slot3))
       .LoadFalse()
-      .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &done1);
+      .JumpIfTrue(&done1);
   IncrementRegister(builder, reg, 4, scratch, GetIndex(slot4))
       .LoadAccumulatorWithRegister(reg)
       .Bind(&done)
@@ -1612,19 +1610,19 @@ TEST(InterpreterConditionalJumps2) {
   builder.LoadLiteral(Smi::kZero)
       .StoreAccumulatorInRegister(reg)
       .LoadFalse()
-      .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &label[0]);
+      .JumpIfFalse(&label[0]);
   IncrementRegister(builder, reg, 1024, scratch, GetIndex(slot))
       .Bind(&label[0])
       .LoadTrue()
-      .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &done);
+      .JumpIfFalse(&done);
   IncrementRegister(builder, reg, 1, scratch, GetIndex(slot1))
       .LoadTrue()
-      .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &label[1]);
+      .JumpIfTrue(&label[1]);
   IncrementRegister(builder, reg, 2048, scratch, GetIndex(slot2))
       .Bind(&label[1]);
   IncrementRegister(builder, reg, 2, scratch, GetIndex(slot3))
       .LoadFalse()
-      .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &done1);
+      .JumpIfTrue(&done1);
   IncrementRegister(builder, reg, 4, scratch, GetIndex(slot4))
       .LoadAccumulatorWithRegister(reg)
       .Bind(&done)
@@ -2294,7 +2292,7 @@ TEST(InterpreterUnaryNot) {
     Register r0(0);
     builder.LoadFalse();
     for (size_t j = 0; j < i; j++) {
-      builder.LogicalNot(ToBooleanMode::kAlreadyBoolean);
+      builder.LogicalNot();
     }
     builder.Return();
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
@@ -2326,14 +2324,19 @@ TEST(InterpreterUnaryNotNonBoolean) {
   };
 
   for (size_t i = 0; i < arraysize(object_type_tuples); i++) {
+    FeedbackVectorSpec feedback_spec(zone);
     BytecodeArrayBuilder builder(zone, 1, 0);
+
+    FeedbackSlot slot = feedback_spec.AddToBooleanSlot();
+    Handle<i::FeedbackMetadata> metadata =
+        NewFeedbackMetadata(isolate, &feedback_spec);
 
     Register r0(0);
     LoadLiteralForTest(&builder, object_type_tuples[i].first);
-    builder.LogicalNot(ToBooleanMode::kConvertToBoolean).Return();
+    builder.ToBooleanLogicalNot(GetIndex(slot)).Return();
     ast_factory.Internalize(isolate);
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(isolate);
-    InterpreterTester tester(isolate, bytecode_array);
+    InterpreterTester tester(isolate, bytecode_array, metadata);
     auto callable = tester.GetCallable<>();
     Handle<Object> return_value = callable().ToHandleChecked();
     CHECK(return_value->IsBoolean());

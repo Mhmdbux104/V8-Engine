@@ -169,7 +169,7 @@ namespace interpreter {
   V(Dec, AccumulatorUse::kReadWrite, OperandType::kIdx)                        \
   V(Negate, AccumulatorUse::kReadWrite, OperandType::kIdx)                     \
   V(BitwiseNot, AccumulatorUse::kReadWrite, OperandType::kIdx)                 \
-  V(ToBooleanLogicalNot, AccumulatorUse::kReadWrite)                           \
+  V(ToBooleanLogicalNot, AccumulatorUse::kReadWrite, OperandType::kIdx)        \
   V(LogicalNot, AccumulatorUse::kReadWrite)                                    \
   V(TypeOf, AccumulatorUse::kReadWrite)                                        \
   V(DeletePropertyStrict, AccumulatorUse::kReadWrite, OperandType::kReg)       \
@@ -302,12 +302,16 @@ namespace interpreter {
   V(JumpIfFalseConstant, AccumulatorUse::kRead, OperandType::kIdx)             \
   V(JumpIfJSReceiverConstant, AccumulatorUse::kRead, OperandType::kIdx)        \
   /* - [Start ToBoolean jumps] */                                              \
-  V(JumpIfToBooleanTrueConstant, AccumulatorUse::kRead, OperandType::kIdx)     \
-  V(JumpIfToBooleanFalseConstant, AccumulatorUse::kRead, OperandType::kIdx)    \
+  V(JumpIfToBooleanTrueConstant, AccumulatorUse::kRead, OperandType::kIdx,     \
+    OperandType::kIdx)                                                         \
+  V(JumpIfToBooleanFalseConstant, AccumulatorUse::kRead, OperandType::kIdx,    \
+    OperandType::kIdx)                                                         \
   /* - [End constant jumps] */                                                 \
   /* - [Conditional immediate jumps] */                                        \
-  V(JumpIfToBooleanTrue, AccumulatorUse::kRead, OperandType::kUImm)            \
-  V(JumpIfToBooleanFalse, AccumulatorUse::kRead, OperandType::kUImm)           \
+  V(JumpIfToBooleanTrue, AccumulatorUse::kRead, OperandType::kUImm,            \
+    OperandType::kIdx)                                                         \
+  V(JumpIfToBooleanFalse, AccumulatorUse::kRead, OperandType::kUImm,           \
+    OperandType::kIdx)                                                         \
   /* - [End ToBoolean jumps] */                                                \
   V(JumpIfTrue, AccumulatorUse::kRead, OperandType::kUImm)                     \
   V(JumpIfFalse, AccumulatorUse::kRead, OperandType::kUImm)                    \

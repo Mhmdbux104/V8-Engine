@@ -47,11 +47,10 @@ class V8_EXPORT_PRIVATE BreakableControlFlowBuilder
   // Inserts a jump to an unbound label that is patched when the corresponding
   // BindBreakTarget is called.
   void Break() { EmitJump(&break_labels_); }
-  void BreakIfTrue(BytecodeArrayBuilder::ToBooleanMode mode) {
-    EmitJumpIfTrue(mode, &break_labels_);
-  }
-  void BreakIfFalse(BytecodeArrayBuilder::ToBooleanMode mode) {
-    EmitJumpIfFalse(mode, &break_labels_);
+  void BreakIfTrue() { EmitJumpIfTrue(&break_labels_); }
+  void BreakIfFalse() { EmitJumpIfFalse(&break_labels_); }
+  void BreakIfToBooleanTrue(int feedback_index) {
+    EmitJumpIfToBooleanTrue(&break_labels_, feedback_index);
   }
   void BreakIfUndefined() { EmitJumpIfUndefined(&break_labels_); }
   void BreakIfNull() { EmitJumpIfNull(&break_labels_); }
@@ -65,10 +64,9 @@ class V8_EXPORT_PRIVATE BreakableControlFlowBuilder
 
  protected:
   void EmitJump(BytecodeLabels* labels);
-  void EmitJumpIfTrue(BytecodeArrayBuilder::ToBooleanMode mode,
-                      BytecodeLabels* labels);
-  void EmitJumpIfFalse(BytecodeArrayBuilder::ToBooleanMode mode,
-                       BytecodeLabels* labels);
+  void EmitJumpIfTrue(BytecodeLabels* labels);
+  void EmitJumpIfFalse(BytecodeLabels* labels);
+  void EmitJumpIfToBooleanTrue(BytecodeLabels* labels, int feedback_index);
   void EmitJumpIfUndefined(BytecodeLabels* labels);
   void EmitJumpIfNull(BytecodeLabels* labels);
 
@@ -156,11 +154,9 @@ class V8_EXPORT_PRIVATE SwitchBuilder final
   void SetCaseTarget(int index, CaseClause* clause);
 
   // This method is called when visiting case comparison operation for |index|.
-  // Inserts a JumpIfTrue with ToBooleanMode |mode| to a unbound label that is
-  // patched when the corresponding SetCaseTarget is called.
-  void Case(BytecodeArrayBuilder::ToBooleanMode mode, int index) {
-    builder()->JumpIfTrue(mode, &case_sites_.at(index));
-  }
+  // Inserts a JumpIfTrue to a unbound label that is patched when the
+  // corresponding SetCaseTarget is called.
+  void Case(int index) { builder()->JumpIfTrue(&case_sites_.at(index)); }
 
   // This method is called when all cases comparisons have been emitted if there
   // is a default case statement. Inserts a Jump to a unbound label that is

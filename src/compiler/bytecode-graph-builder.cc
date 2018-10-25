@@ -2439,9 +2439,22 @@ void BytecodeGraphBuilder::VisitLogicalNot() {
 }
 
 void BytecodeGraphBuilder::VisitToBooleanLogicalNot() {
-  Node* value =
-      NewNode(simplified()->ToBoolean(), environment()->LookupAccumulator());
-  Node* node = NewNode(simplified()->BooleanNot(), value);
+  PrepareEagerCheckpoint();
+  Node* operand = environment()->LookupAccumulator();
+
+  FeedbackSlot slot = bytecode_iterator().GetSlotOperand(0);
+  JSTypeHintLowering::LoweringResult lowering =
+      TryBuildSimplifiedUnaryOp(simplified()->ToBoolean(), operand, slot);
+  if (lowering.IsExit()) return;
+
+  Node* node = nullptr;
+  if (lowering.IsSideEffectFree()) {
+    node = lowering.value();
+  } else {
+    DCHECK(!lowering.Changed());
+    node = NewNode(simplified()->ToBoolean(), operand);
+  }
+  node = NewNode(simplified()->BooleanNot(), node);
   environment()->BindAccumulator(node);
 }
 

@@ -63,6 +63,7 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
     case FeedbackSlotKind::kBinaryOp:
     case FeedbackSlotKind::kLiteral:
     case FeedbackSlotKind::kCreateClosure:
+    case FeedbackSlotKind::kToBoolean:
     case FeedbackSlotKind::kTypeProfile:
       return 1;
 
@@ -248,6 +249,24 @@ ForInHint ForInHintFromFeedback(int type_feedback) {
   UNREACHABLE();
 }
 
+// Helper function to transform the feedback to ToBooleanHint.
+ToBooleanHint ToBooleanHintFromFeedback(int type_feedback) {
+  switch (type_feedback) {
+    case ToBooleanFeedback::kNone:
+      return ToBooleanHint::kNone;
+    case ToBooleanFeedback::kSignedSmall:
+      return ToBooleanHint::kSignedSmall;
+    case ToBooleanFeedback::kNumber:
+      return ToBooleanHint::kNumber;
+    case ToBooleanFeedback::kBoolean:
+      return ToBooleanHint::kBoolean;
+    case ToBooleanFeedback::kReceiverOrNullOrUndefined:
+      return ToBooleanHint::kReceiverOrNullOrUndefined;
+    default:
+      return ToBooleanHint::kAny;
+  }
+}
+
 void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
                                    int* vector_ic_count) {
   MaybeObject* megamorphic_sentinel = MaybeObject::FromObject(
@@ -321,6 +340,18 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
           gen++;
         }
         if (hint != ForInHint::kNone) {
+          with++;
+        }
+        total++;
+        break;
+      }
+      case FeedbackSlotKind::kToBoolean: {
+        int const feedback = Smi::ToInt(obj->cast<Smi>());
+        ToBooleanHint hint = ToBooleanHintFromFeedback(feedback);
+        if (hint == ToBooleanHint::kAny) {
+          gen++;
+        }
+        if (hint != ToBooleanHint::kNone) {
           with++;
         }
         total++;
@@ -433,6 +464,7 @@ void FeedbackNexus::SetFeedbackExtra(MaybeObject* feedback_extra,
 }
 
 Isolate* FeedbackNexus::GetIsolate() const { return vector()->GetIsolate(); }
+
 }  // namespace internal
 }  // namespace v8
 

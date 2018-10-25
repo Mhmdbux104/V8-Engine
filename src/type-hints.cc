@@ -85,5 +85,23 @@ std::ostream& operator<<(std::ostream& os, const StringAddFlags& flags) {
   UNREACHABLE();
 }
 
+std::ostream& operator<<(std::ostream& os, ToBooleanHint hint) {
+  switch (hint) {
+    case ToBooleanHint::kNone:
+      return os << "None";
+    case ToBooleanHint::kSignedSmall:
+      return os << "SignedSmall";
+    case ToBooleanHint::kNumber:
+      return os << "Number";
+    case ToBooleanHint::kBoolean:
+      return os << "Boolean";
+    case ToBooleanHint::kReceiverOrNullOrUndefined:
+      return os << "ReceiverOrNullOrUndefined";
+    case ToBooleanHint::kAny:
+      return os << "Any";
+  }
+  UNREACHABLE();
+}
+
 }  // namespace internal
 }  // namespace v8

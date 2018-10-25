@@ -52,6 +52,7 @@ enum class FeedbackSlotKind {
   kForIn,
   kInstanceOf,
   kCloneObject,
+  kToBoolean,
 
   kKindsNumber  // Last value indicating number of kinds.
 };
@@ -406,6 +407,10 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
     return AddSlot(FeedbackSlotKind::kCloneObject);
   }
 
+  FeedbackSlot AddToBooleanSlot() {
+    return AddSlot(FeedbackSlotKind::kToBoolean);
+  }
+
 #ifdef OBJECT_PRINT
   // For gdb debugging.
   void Print();
@@ -675,9 +680,12 @@ class FeedbackNexus final {
                                int context_slot_index);
   void ConfigureHandlerMode(const MaybeObjectHandle& handler);
 
-  // For CloneObject ICs
+  // For CloneObject ICs.
   static constexpr int kCloneObjectPolymorphicEntrySize = 2;
   void ConfigureCloneObject(Handle<Map> source_map, Handle<Map> result_map);
+
+  // For ToBoolean ICs.
+  ToBooleanHint GetToBooleanFeedback() const;
 
 // Bit positions in a smi that encodes lexical environment variable access.
 #define LEXICAL_MODE_BIT_FIELDS(V, _)  \
@@ -727,6 +735,7 @@ class FeedbackNexus final {
 inline BinaryOperationHint BinaryOperationHintFromFeedback(int type_feedback);
 inline CompareOperationHint CompareOperationHintFromFeedback(int type_feedback);
 inline ForInHint ForInHintFromFeedback(int type_feedback);
+inline ToBooleanHint ToBooleanHintFromFeedback(int type_feedback);
 
 }  // namespace internal
 }  // namespace v8

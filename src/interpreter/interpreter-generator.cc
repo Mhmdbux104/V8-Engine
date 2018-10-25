@@ -1408,16 +1408,20 @@ IGNITION_HANDLER(Inc, IncDecAssembler) { IncWithFeedback(); }
 // Decrements value in the accumulator by one.
 IGNITION_HANDLER(Dec, IncDecAssembler) { DecWithFeedback(); }
 
-// LogicalNot
+// LogicalNot <slot>
 //
 // Perform logical-not on the accumulator, first casting the
 // accumulator to a boolean value if required.
 // ToBooleanLogicalNot
 IGNITION_HANDLER(ToBooleanLogicalNot, InterpreterAssembler) {
   Node* value = GetAccumulator();
+  Node* slot_index = BytecodeOperandIdx(0);
+  Node* feedback_vector = LoadFeedbackVector();
+  VARIABLE(var_feedback, MachineRepresentation::kTaggedSigned,
+           SmiConstant(ToBooleanFeedback::kNone));
   Variable result(this, MachineRepresentation::kTagged);
   Label if_true(this), if_false(this), end(this);
-  BranchIfToBooleanIsTrue(value, &if_true, &if_false);
+  BranchIfToBooleanIsTrue(value, &if_true, &if_false, &var_feedback);
   BIND(&if_true);
   {
     result.Bind(FalseConstant());
@@ -1429,6 +1433,7 @@ IGNITION_HANDLER(ToBooleanLogicalNot, InterpreterAssembler) {
     Goto(&end);
   }
   BIND(&end);
+  UpdateFeedback(var_feedback.value(), feedback_vector, slot_index);
   SetAccumulator(result.value());
   Dispatch();
 }
@@ -2118,12 +2123,18 @@ IGNITION_HANDLER(JumpIfFalseConstant, InterpreterAssembler) {
 // referenced by the accumulator is true when the object is cast to boolean.
 IGNITION_HANDLER(JumpIfToBooleanTrue, InterpreterAssembler) {
   Node* value = GetAccumulator();
+  Node* slot_index = BytecodeOperandIdx(1);
+  Node* feedback_vector = LoadFeedbackVector();
   Node* relative_jump = BytecodeOperandUImmWord(0);
+  VARIABLE(var_feedback, MachineRepresentation::kTaggedSigned,
+           SmiConstant(ToBooleanFeedback::kNone));
   Label if_true(this), if_false(this);
-  BranchIfToBooleanIsTrue(value, &if_true, &if_false);
+  BranchIfToBooleanIsTrue(value, &if_true, &if_false, &var_feedback);
   BIND(&if_true);
+  UpdateFeedback(var_feedback.value(), feedback_vector, slot_index);
   Jump(relative_jump);
   BIND(&if_false);
+  UpdateFeedback(var_feedback.value(), feedback_vector, slot_index);
   Dispatch();
 }
 
@@ -2134,12 +2145,18 @@ IGNITION_HANDLER(JumpIfToBooleanTrue, InterpreterAssembler) {
 // cast to boolean.
 IGNITION_HANDLER(JumpIfToBooleanTrueConstant, InterpreterAssembler) {
   Node* value = GetAccumulator();
+  Node* slot_index = BytecodeOperandIdx(1);
+  Node* feedback_vector = LoadFeedbackVector();
   Node* relative_jump = LoadAndUntagConstantPoolEntryAtOperandIndex(0);
+  VARIABLE(var_feedback, MachineRepresentation::kTaggedSigned,
+           SmiConstant(ToBooleanFeedback::kNone));
   Label if_true(this), if_false(this);
-  BranchIfToBooleanIsTrue(value, &if_true, &if_false);
+  BranchIfToBooleanIsTrue(value, &if_true, &if_false, &var_feedback);
   BIND(&if_true);
+  UpdateFeedback(var_feedback.value(), feedback_vector, slot_index);
   Jump(relative_jump);
   BIND(&if_false);
+  UpdateFeedback(var_feedback.value(), feedback_vector, slot_index);
   Dispatch();
 }
 
@@ -2149,12 +2166,18 @@ IGNITION_HANDLER(JumpIfToBooleanTrueConstant, InterpreterAssembler) {
 // referenced by the accumulator is false when the object is cast to boolean.
 IGNITION_HANDLER(JumpIfToBooleanFalse, InterpreterAssembler) {
   Node* value = GetAccumulator();
+  Node* slot_index = BytecodeOperandIdx(1);
+  Node* feedback_vector = LoadFeedbackVector();
   Node* relative_jump = BytecodeOperandUImmWord(0);
+  VARIABLE(var_feedback, MachineRepresentation::kTaggedSigned,
+           SmiConstant(ToBooleanFeedback::kNone));
   Label if_true(this), if_false(this);
-  BranchIfToBooleanIsTrue(value, &if_true, &if_false);
+  BranchIfToBooleanIsTrue(value, &if_true, &if_false, &var_feedback);
   BIND(&if_true);
+  UpdateFeedback(var_feedback.value(), feedback_vector, slot_index);
   Dispatch();
   BIND(&if_false);
+  UpdateFeedback(var_feedback.value(), feedback_vector, slot_index);
   Jump(relative_jump);
 }
 
@@ -2165,12 +2188,18 @@ IGNITION_HANDLER(JumpIfToBooleanFalse, InterpreterAssembler) {
 // cast to boolean.
 IGNITION_HANDLER(JumpIfToBooleanFalseConstant, InterpreterAssembler) {
   Node* value = GetAccumulator();
+  Node* slot_index = BytecodeOperandIdx(1);
+  Node* feedback_vector = LoadFeedbackVector();
   Node* relative_jump = LoadAndUntagConstantPoolEntryAtOperandIndex(0);
+  VARIABLE(var_feedback, MachineRepresentation::kTaggedSigned,
+           SmiConstant(ToBooleanFeedback::kNone));
   Label if_true(this), if_false(this);
-  BranchIfToBooleanIsTrue(value, &if_true, &if_false);
+  BranchIfToBooleanIsTrue(value, &if_true, &if_false, &var_feedback);
   BIND(&if_true);
+  UpdateFeedback(var_feedback.value(), feedback_vector, slot_index);
   Dispatch();
   BIND(&if_false);
+  UpdateFeedback(var_feedback.value(), feedback_vector, slot_index);
   Jump(relative_jump);
 }
 

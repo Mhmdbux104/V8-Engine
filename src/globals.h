@@ -1294,14 +1294,14 @@ inline uint32_t ObjectHash(Address address) {
 class BinaryOperationFeedback {
  public:
   enum {
-    kNone = 0x0,
-    kSignedSmall = 0x1,
-    kSignedSmallInputs = 0x3,
-    kNumber = 0x7,
-    kNumberOrOddball = 0xF,
+    kNone = 0x00,
+    kSignedSmall = 0x01,
+    kSignedSmallInputs = 0x03,
+    kNumber = 0x07,
+    kNumberOrOddball = 0x0f,
     kString = 0x10,
     kBigInt = 0x20,
-    kAny = 0x7F
+    kAny = 0x7f,
   };
 };
 
@@ -1330,7 +1330,26 @@ class CompareOperationFeedback {
     kBigInt = 0x040,
     kReceiver = 0x080,
     kReceiverOrNullOrUndefined = 0x180,
-    kAny = 0x1ff
+    kAny = 0x1ff,
+  };
+};
+
+// Type feedback is encoded in such a way that we can combine the feedback
+// at different points by performing an 'OR' operation. Type feedback moves
+// to a more generic type when we combine feedback.
+//
+//   kSignedSmall -> kNumber  -> kAny
+//                   kBoolean -> kAny
+//
+class ToBooleanFeedback {
+ public:
+  enum {
+    kNone = 0x00,
+    kSignedSmall = 0x01,
+    kNumber = 0x03,
+    kBoolean = 0x04,
+    kReceiverOrNullOrUndefined = 0x08,
+    kAny = 0x1f,
   };
 };
 

@@ -65,8 +65,6 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   class TestResultScope;
   class ValueResultScope;
 
-  using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
-
   enum class TestFallthrough { kThen, kElse, kNone };
   enum class TypeHint { kAny, kBoolean, kString };
 
@@ -247,7 +245,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                                                    SourceRangeKind kind);
   void BuildIncrementBlockCoverageCounterIfEnabled(int coverage_array_slot);
 
-  void BuildTest(ToBooleanMode mode, BytecodeLabels* then_labels,
+  void BuildTest(TypeHint type_hint, BytecodeLabels* then_labels,
                  BytecodeLabels* else_labels, TestFallthrough fallthrough);
 
   // Visitors for obtaining expression result in the accumulator, in a
@@ -290,11 +288,6 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   // expression either in a top level code or an IIFE that is not within a loop
   // is eligible for one shot optimizations.
   inline bool ShouldOptimizeAsOneShot() const;
-
-  static constexpr ToBooleanMode ToBooleanModeFromTypeHint(TypeHint type_hint) {
-    return type_hint == TypeHint::kBoolean ? ToBooleanMode::kAlreadyBoolean
-                                           : ToBooleanMode::kConvertToBoolean;
-  }
 
   inline Register generator_object() const;
 
