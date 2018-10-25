@@ -86,6 +86,24 @@
       "revId": "db0e5f363a1f8e54339c6cac60e26e2901f6d0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b9650e9_55d5da96",
+        "filename": "src/regexp/regexp-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-25T09:14:33Z",
+      "side": 1,
+      "message": "As discussed offline, I think a protector that invalidates on any changes to prototype would be the safe way to go, unless we audit the spec for fast-path requirements first.\n\nIt\u0027s quite possible there\u0027s no tests for String.p.replace/match/search with tampered symbols. 😞",
+      "parentUuid": "4461c857_a688b73a",
+      "revId": "db0e5f363a1f8e54339c6cac60e26e2901f6d0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
