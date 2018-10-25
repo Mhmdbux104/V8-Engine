@@ -22,6 +22,30 @@
       "revId": "bdee85b8fcd093c415ea77b2cf1a705cb4cc6ebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38d04682_b2409f37",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-25T08:25:50Z",
+      "side": 1,
+      "message": "Ack. Thanks for letting me know. The generated asm.js code should be context independent. The {WasmModuleObject} created here also never escapes to JavaScript. But this indeed could point to a potential leak keeping the native context alive, because we install the {WasmModuleObject} (which itself is a {JSObject}) on an SFI. Thanks for flagging this.",
+      "parentUuid": "96741d06_d9ffd2c5",
+      "range": {
+        "startLine": 508,
+        "startChar": 10,
+        "endLine": 508,
+        "endChar": 12
+      },
+      "revId": "bdee85b8fcd093c415ea77b2cf1a705cb4cc6ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
