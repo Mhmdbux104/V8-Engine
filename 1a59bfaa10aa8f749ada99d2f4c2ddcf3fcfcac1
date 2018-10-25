@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a491259e_17ed0204",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-25T07:52:10Z",
+      "side": 1,
+      "message": "Ah, these names help me understand what this is.\n\nI\u0027d call this \"DisallowCallConstructor\"",
+      "range": {
+        "startLine": 265,
+        "startChar": 8,
+        "endLine": 265,
+        "endChar": 42
+      },
+      "revId": "1a59bfaa10aa8f749ada99d2f4c2ddcf3fcfcac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beddcbe6_153f9eef",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-10-25T07:52:10Z",
+      "side": 1,
+      "message": "And this would be \"CallOrConstructConstructor\"",
+      "range": {
+        "startLine": 302,
+        "startChar": 8,
+        "endLine": 302,
+        "endChar": 49
+      },
+      "revId": "1a59bfaa10aa8f749ada99d2f4c2ddcf3fcfcac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
