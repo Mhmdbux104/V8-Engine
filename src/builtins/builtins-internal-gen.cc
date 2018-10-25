@@ -944,15 +944,21 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
           is_promise_fulfill_reaction_job(this),
           is_promise_reject_reaction_job(this),
           is_promise_resolve_thenable_job(this),
+          is_js_weak_factory_cleanup_job(this),
           is_unreachable(this, Label::kDeferred);
 
-      int32_t case_values[] = {CALLABLE_TASK_TYPE, CALLBACK_TASK_TYPE,
+      int32_t case_values[] = {CALLABLE_TASK_TYPE,
+                               CALLBACK_TASK_TYPE,
                                PROMISE_FULFILL_REACTION_JOB_TASK_TYPE,
                                PROMISE_REJECT_REACTION_JOB_TASK_TYPE,
-                               PROMISE_RESOLVE_THENABLE_JOB_TASK_TYPE};
-      Label* case_labels[] = {
-          &is_callable, &is_callback, &is_promise_fulfill_reaction_job,
-          &is_promise_reject_reaction_job, &is_promise_resolve_thenable_job};
+                               PROMISE_RESOLVE_THENABLE_JOB_TASK_TYPE,
+                               WEAK_FACTORY_CLEANUP_JOB_TASK_TYPE};
+      Label* case_labels[] = {&is_callable,
+                              &is_callback,
+                              &is_promise_fulfill_reaction_job,
+                              &is_promise_reject_reaction_job,
+                              &is_promise_resolve_thenable_job,
+                              &is_js_weak_factory_cleanup_job};
       static_assert(arraysize(case_values) == arraysize(case_labels), "");
       Switch(microtask_type, &is_unreachable, case_values, case_labels,
              arraysize(case_labels));
@@ -1094,6 +1100,27 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
         RunPromiseHook(Runtime::kPromiseHookAfter, microtask_context,
                        promise_or_capability);
 
+        LeaveMicrotaskContext();
+        SetCurrentContext(current_context);
+        Goto(&loop_next);
+      }
+
+      BIND(&is_js_weak_factory_cleanup_job);
+      {
+        // Enter the context of the {microtask}.
+        TNode<Context> microtask_context = LoadObjectField<Context>(
+            microtask, WeakFactoryCleanupJobTask::kContextOffset);
+        TNode<Context> native_context = LoadNativeContext(microtask_context);
+        CSA_ASSERT(this, IsNativeContext(native_context));
+        EnterMicrotaskContext(microtask_context);
+        SetCurrentContext(native_context);
+
+        Node* const weak_factory = LoadObjectField(
+            microtask, WeakFactoryCleanupJobTask::kFactoryOffset);
+        Node* const result = CallRuntime(Runtime::kWeakFactoryCleanupJob,
+                                         native_context, weak_factory);
+
+        GotoIfException(result, &if_exception, &var_exception);
         LeaveMicrotaskContext();
         SetCurrentContext(current_context);
         Goto(&loop_next);

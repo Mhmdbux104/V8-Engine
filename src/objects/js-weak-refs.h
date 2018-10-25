@@ -6,6 +6,7 @@
 #define V8_OBJECTS_JS_WEAK_REFS_H_
 
 #include "src/objects/js-objects.h"
+#include "src/objects/microtask.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -55,8 +56,6 @@ class JSWeakFactory : public JSObject {
   // Bitfields in flags.
   class ScheduledForCleanupField : public BitField<bool, 0, 1> {};
 
-  static void CleanupJSWeakFactoriesCallback(void* data);
-
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSWeakFactory);
 };
@@ -98,6 +97,23 @@ class JSWeakCell : public JSObject {
 
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSWeakCell);
+};
+
+class WeakFactoryCleanupJobTask : public Microtask {
+ public:
+  DECL_ACCESSORS(context, Context)
+  DECL_ACCESSORS(factory, JSWeakFactory)
+
+  DECL_CAST(WeakFactoryCleanupJobTask)
+  DECL_VERIFIER(WeakFactoryCleanupJobTask)
+  DECL_PRINTER(WeakFactoryCleanupJobTask)
+
+  static const int kContextOffset = Microtask::kHeaderSize;
+  static const int kFactoryOffset = kContextOffset + kPointerSize;
+  static const int kSize = kFactoryOffset + kPointerSize;
+
+ private:
+  DISALLOW_IMPLICIT_CONSTRUCTORS(WeakFactoryCleanupJobTask);
 };
 
 class JSWeakFactoryCleanupIterator : public JSObject {

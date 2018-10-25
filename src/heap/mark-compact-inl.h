@@ -185,12 +185,14 @@ int MarkingVisitor<fixed_array_mode, retaining_path_mode,
   if (weak_cell->target()->IsHeapObject()) {
     HeapObject* target = HeapObject::cast(weak_cell->target());
     if (marking_state()->IsBlackOrGrey(target)) {
+      printf("visitingg weak cell, target alive\n");
       // Record the slot inside the JSWeakCell, since the IterateBody below
       // won't visit it.
       ObjectSlot slot =
           HeapObject::RawField(weak_cell, JSWeakCell::kTargetOffset);
       collector_->RecordSlot(weak_cell, slot, target);
     } else {
+      printf("visitingg weak cell, target maybe dead\n");
       // JSWeakCell points to a potentially dead object. We have to process
       // them when we know the liveness of the whole transitive closure.
       collector_->AddWeakCell(weak_cell);
