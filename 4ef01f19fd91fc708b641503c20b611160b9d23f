@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "11a446f5_631d58ae",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-10-25T16:16:21Z",
+      "side": 1,
+      "message": "In this case, throwing isn’t possible, since there’s no way to define a property with an incompatible descriptor on the instance, afaiuu. Even in a builtin, it’s kind of pointless validation work that could be skipped for free.0",
+      "parentUuid": "92723f45_d5fb5d49",
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51a448eb_e5cad1ce",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 5
@@ -202,6 +220,30 @@
       "side": 1,
       "message": "\u003e I think for a first draft, it\u0027s ok to not use it (we don\u0027t need to include the FastJSArray path in the initial version).\n\nIt just seems wasteful to duplicate all that code and now you\u0027ll have to throw away all this after refactoring. It\u0027s fine with me as long as this is only temporary.\n\n\u003e I\u0027m not sure how we can use lambda arguments to C++ macros from Torque anyways. Is it actually possible?\n\nI don\u0027t see why it shouldn\u0027t be possible but I don\u0027t know enough about Torque. Additionally, isn\u0027t a function pointer enough?",
       "parentUuid": "bda227f3_e60fd0f4",
+      "range": {
+        "startLine": 1485,
+        "startChar": 0,
+        "endLine": 1528,
+        "endChar": 0
+      },
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcbf9aa7_a5d14d9a",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-10-25T16:16:21Z",
+      "side": 1,
+      "message": "whether it’s a lambda or function pointer, I’m not sure Torque knows how to do it (I looked at implementation-visitor.cc and torque-parser.cc for a hint of a way to do it)",
+      "parentUuid": "b0d869a4_0d928309",
       "range": {
         "startLine": 1485,
         "startChar": 0,
