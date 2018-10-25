@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "778b073d_1bbaaf02",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-25T09:34:11Z",
+      "side": 1,
+      "message": "Ack. Because a Smi is also tagged. But we could go for the full \"STORE_FIXED_ARRAY_SLOT_TAGGED_SMI\" and \"STORE_FIXED_ARRAY_SLOT_TAGGED[_ANY]\" instead, in which case I would be fine with dropping the \"ANY\" postfix. Let me know if you\u0027d prefer that.",
+      "parentUuid": "bc19f9e5_5455a103",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "81ca118e1ea946242327327ff0f0684ce100edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aeef5ee9_b0a66db0",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 6
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "ad0ce4bd_a06a1294",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-25T09:34:11Z",
+      "side": 1,
+      "message": "Done. This is \u00272\u0027 for I32/F32 and \u00274\u0027 for i64/F64 because the values are stored in 16-bit chunks.",
+      "parentUuid": "aeef5ee9_b0a66db0",
+      "revId": "81ca118e1ea946242327327ff0f0684ce100edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fa43406_a3c3b883",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 6
@@ -56,6 +98,24 @@
       "revId": "81ca118e1ea946242327327ff0f0684ce100edb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a04c229_9d61f617",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-25T09:34:11Z",
+      "side": 1,
+      "message": "Hmm, not sure why a shift right would be required. To compose the 64-bit value from two 32-bit values the following is used: \"val64 \u003d (vals32[i] \u003c\u003c 32) | vals32[i + 1]\". WDYT?",
+      "parentUuid": "1fa43406_a3c3b883",
+      "revId": "81ca118e1ea946242327327ff0f0684ce100edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
