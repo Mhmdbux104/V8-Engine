@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f8212b14_4ea56a74",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4861,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-10-25T15:03:28Z",
+      "side": 1,
+      "message": "I don\u0027t believe we need an arguments adapter frame, however it does need to get the parameter offset based on the number of actual arguments (similar to what other builtins do, like GeneratorPrototypeNext). But yeah, I\u0027ll just add the adapter frame to change fewer things. I think we generally get a very slight performance boost when we avoid the adapter frame, though",
+      "parentUuid": "d4f119f8_eb03df35",
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccfeb036_97331fd0",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 5
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "f192aaf6_f91a253d",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-10-25T15:03:28Z",
+      "side": 1,
+      "message": "The CreateDataProperty macro is a runtime call. why would we want to invariably call into C++ in a loop? at that point, it\u0027s better to just write the entire builtin in C++.",
+      "parentUuid": "157fd6b2_7f7e937f",
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51a448eb_e5cad1ce",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 5
@@ -76,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "bda227f3_e60fd0f4",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-10-25T15:03:28Z",
+      "side": 1,
+      "message": "I think for a first draft, it\u0027s ok to not use it (we don\u0027t need to include the FastJSArray path in the initial version). It would be more stuff to review, and I\u0027m not sure how we can use lambda arguments to C++ macros from Torque anyways. Is it actually possible?\n\nIf it\u0027s strictly needed, I\u0027ll put that refactoring in a separate CL",
+      "parentUuid": "51a448eb_e5cad1ce",
+      "range": {
+        "startLine": 1485,
+        "startChar": 0,
+        "endLine": 1528,
+        "endChar": 0
+      },
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d117f8f_59a87dcd",
         "filename": "src/runtime/runtime-object.cc",
         "patchSetId": 5
@@ -87,6 +147,24 @@
       "writtenOn": "2018-10-24T15:39:29Z",
       "side": 1,
       "message": "This should just be a DCHECK(success) -- this is only used in places where we can\u0027t throw.  By adding this, it\u0027s probably out of sync with the turbofan lowering now?\n\nI ran into the same problem when implementing class fields. You can just use Runtime_CreateDataProperty instead",
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf0a19f9_992ac45d",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-10-25T15:03:28Z",
+      "side": 1,
+      "message": "This can throw if ToPropertyKey(key) produces an exception. Sure we could avoid it by doing ToPropertyKey in the stub, but that slows down the common case a bit.",
+      "parentUuid": "3d117f8f_59a87dcd",
       "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
