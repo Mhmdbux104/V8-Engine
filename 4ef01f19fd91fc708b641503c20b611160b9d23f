@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e40a70b7_774bf0d3",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-25T15:11:49Z",
+      "side": 1,
+      "message": "Because it\u0027s the operation requested by the spec? We do have plans to convert CreateDataProperty into a builtin, see https://crbug.com/v8/8213.",
+      "parentUuid": "f192aaf6_f91a253d",
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51a448eb_e5cad1ce",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 5
