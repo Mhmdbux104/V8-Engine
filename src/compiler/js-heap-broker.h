@@ -204,12 +204,16 @@ class JSFunctionRef : public JSObjectRef {
   bool PrototypeRequiresRuntimeLookup() const;
 
   void Serialize();
+  void SerializeForInlining();
+  bool serialized_for_inlining() const;
 
   // The following are available only after calling Serialize().
   ObjectRef prototype() const;
   MapRef initial_map() const;
   NativeContextRef native_context() const;
-  SharedFunctionInfoRef shared() const;
+  ContextRef context() const;
+  base::Optional<SharedFunctionInfoRef> shared() const;
+  FeedbackVectorRef feedback_vector() const;
   int InitialMapInstanceSizeWithMinSlack() const;
 };
 
@@ -245,6 +249,8 @@ class ContextRef : public HeapObjectRef {
  public:
   using HeapObjectRef::HeapObjectRef;
   Handle<Context> object() const;
+
+  NativeContextRef native_context() const;
 
   void Serialize();
   ContextRef previous() const;
@@ -484,7 +490,10 @@ class ScopeInfoRef : public HeapObjectRef {
   V(bool, HasBuiltinId)                     \
   V(BuiltinFunctionId, builtin_function_id) \
   V(bool, construct_as_builtin)             \
-  V(bool, HasBytecodeArray)
+  V(bool, HasBytecodeArray)                 \
+  V(bool, IsInlineable)                     \
+  V(bool, is_compiled)                      \
+  V(String*, DebugName)
 
 class SharedFunctionInfoRef : public HeapObjectRef {
  public:
