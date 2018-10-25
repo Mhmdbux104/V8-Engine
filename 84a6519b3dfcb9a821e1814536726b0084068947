@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9b3fbe22_1bdacdd9",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-25T12:35:16Z",
+      "side": 1,
+      "message": "suggestion: Alternatively in this case we could just separate out the MaybeObject cases into a separate {MaybeBrief} that deals with the cases where we know statically that we are dealing with a MaybeObject and have that be declared in the maybe-object.h itself. The {Brief} here would only deal with Object types. That would avoid the need to use an ambiguous {Address} here and feels overall better structured. WDYT? Totally happy with doing this in a separate CL of course.",
+      "range": {
+        "startLine": 1480,
+        "startChar": 0,
+        "endLine": 1488,
+        "endChar": 0
+      },
+      "revId": "84a6519b3dfcb9a821e1814536726b0084068947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7113daf_6bf9bbe9",
         "filename": "src/objects/maybe-object.h",
         "patchSetId": 1
