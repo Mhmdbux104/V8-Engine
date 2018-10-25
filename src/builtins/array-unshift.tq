@@ -37,7 +37,7 @@ module array {
     if (argCount > 0) {
       // a. If len + argCount > 2**53 - 1, throw a TypeError exception.
       if (length + argCount > kMaxSafeInteger) {
-        ThrowTypeError(context, kInvalidArrayLength);
+        ThrowTypeErrorNoReturn(context, kInvalidArrayLength);
       }
 
       // b. Let k be len.

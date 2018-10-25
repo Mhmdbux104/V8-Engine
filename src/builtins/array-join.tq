@@ -78,7 +78,7 @@ module array {
       return ToString_Inline(context, result);
     }
     label TypeError {
-      ThrowTypeError(context, kCalledNonCallable, prop);
+      ThrowTypeErrorNoReturn(context, kCalledNonCallable, prop);
     }
   }
 
@@ -105,7 +105,7 @@ module array {
       return length;
     }
     label IfOverflow deferred {
-      ThrowRangeError(context, kInvalidStringLength);
+      ThrowRangeErrorNoReturn(context, kInvalidStringLength);
     }
   }
 
@@ -181,7 +181,7 @@ module array {
     // Detect integer overflow
     // TODO(tebbi): Replace with overflow-checked multiplication.
     if (sepsLen / separatorLength != nofSeparatorsInt) deferred {
-        ThrowRangeError(context, kInvalidStringLength);
+        ThrowRangeErrorNoReturn(context, kInvalidStringLength);
       }
 
     const totalStringLength: intptr =
@@ -309,7 +309,7 @@ module array {
               return StringRepeat(context, sep, nofSeparators);
             }
             label IfNotSmi {
-              ThrowRangeError(context, kInvalidStringLength);
+              ThrowRangeErrorNoReturn(context, kInvalidStringLength);
             }
           } else {
             loadJoinElements = LoadJoinElement<DictionaryElements>;

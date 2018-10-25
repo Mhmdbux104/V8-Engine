@@ -170,6 +170,8 @@ const kCalledOnNullOrUndefined: constexpr MessageTemplate
     generates 'MessageTemplate::kCalledOnNullOrUndefined';
 const kInvalidStringLength: constexpr MessageTemplate
     generates 'MessageTemplate::kInvalidStringLength';
+const kIteratorValueNotAnObject: constexpr MessageTemplate
+    generates 'MessageTemplate::kIteratorValueNotAnObject';
 
 const kMaxSafeInteger: constexpr float64 generates 'kMaxSafeInteger';
 const kStringMaxLength: constexpr int31 generates 'String::kMaxLength';
@@ -259,11 +261,6 @@ extern builtin HasProperty(implicit context: Context)(
 extern macro HasProperty_Inline(implicit context: Context)(
     JSReceiver, Object): Boolean;
 
-extern macro ThrowRangeError(Context, constexpr MessageTemplate): never;
-extern macro ThrowTypeError(Context, constexpr MessageTemplate): never;
-extern macro ThrowTypeError(Context, constexpr MessageTemplate, Object): never;
-extern macro ThrowTypeError(
-    Context, constexpr MessageTemplate, Object, Object, Object): never;
 extern macro ArraySpeciesCreate(Context, Object, Number): JSReceiver;
 extern macro ArrayCreate(implicit context: Context)(Number): JSArray;
 extern macro InternalArrayCreate(Context, Number): JSArray;
@@ -643,10 +640,16 @@ macro Convert<A: type>(i: constexpr int31): A {
   return i;
 }
 extern macro ConvertElementsKindToInt(ElementsKind): int32;
+extern macro ConvertMessageTemplateToSmi(constexpr MessageTemplate): Smi;
 
 macro Convert<A: type>(elementsKind: ElementsKind): A;
 Convert<int32>(elementsKind: ElementsKind): int32 {
   return ConvertElementsKindToInt(elementsKind);
+}
+
+macro Convert<A: type>(messageTemplate: constexpr MessageTemplate): A;
+Convert<Smi>(messageTemplate: constexpr MessageTemplate): Smi {
+  return ConvertMessageTemplateToSmi(messageTemplate);
 }
 
 macro Convert<A: type>(i: int32): A;
@@ -874,6 +877,33 @@ Cast<FastJSArrayForCopy>(implicit context: Context)(o: Object):
   }
 }
 
+extern runtime ThrowRangeError(Context, Smi, ...): HeapObject;
+extern runtime ThrowTypeError(Context, Smi, ...): HeapObject;
+
+macro ThrowTypeErrorNoReturn(
+    context: Context, t: constexpr MessageTemplate): never {
+  ThrowTypeError(context, Convert<Smi>(t));
+  unreachable;
+}
+macro ThrowTypeErrorNoReturn(
+    context: Context, t: constexpr MessageTemplate, o1: Object): never {
+  ThrowTypeError(context, Convert<Smi>(t), o1);
+  unreachable;
+}
+macro ThrowRangeErrorNoReturn(
+    context: Context, t: constexpr MessageTemplate): never {
+  ThrowRangeError(context, Convert<Smi>(t));
+  unreachable;
+}
+macro ThrowTypeErrorNoReturn(
+    context: Context, t: constexpr MessageTemplate, o1: Object, o2: Object,
+    o3: Object): never {
+  ThrowTypeError(context, Convert<Smi>(t), o1, o2, o3);
+  unreachable;
+}
+extern macro GotoIfException(Object): void
+    labels Exception(Object);
+
 const kCOWMap: Map = UnsafeCast<Map>(LoadRoot(kFixedCOWArrayMapRootIndex));
 const kEmptyFixedArray: FixedArrayBase =
     UnsafeCast<FixedArrayBase>(LoadRoot(kEmptyFixedArrayRootIndex));
@@ -1009,11 +1039,50 @@ extern macro AllocateJSArray(constexpr ElementsKind, Map, Smi, Smi): JSArray;
 extern operator '[]=' macro StoreFixedDoubleArrayElementSmi(
     FixedDoubleArray, Smi, float64): void;
 
+macro LoadElementOrUndefined(a: FixedArray, i: Smi): Object {
+  const e: Object = a[i];
+  return e == Hole ? Undefined : e;
+}
+
+macro LoadElementOrUndefined(a: FixedArray, i: intptr): Object {
+  const e: Object = a[i];
+  return e == Hole ? Undefined : e;
+}
+
+macro LoadElementOrUndefined(a: FixedArray, i: constexpr int31): Object {
+  return LoadElementOrUndefined(a, Convert<intptr>(i));
+}
+
 extern macro LoadDoubleWithHoleCheck(FixedDoubleArray, Smi): float64
     labels IfHole;
 extern macro LoadDoubleWithHoleCheck(FixedDoubleArray, intptr): float64
     labels IfHole;
 extern macro StoreFixedDoubleArrayHoleSmi(FixedDoubleArray, Smi): void;
+
+macro LoadDoubleElementOrUndefined(a: FixedDoubleArray, i: Smi): Object {
+  try {
+    const f: float64 = LoadDoubleWithHoleCheck(a, i) otherwise IfHole;
+    return AllocateHeapNumberWithValue(f);
+  }
+  label IfHole {
+    return Undefined;
+  }
+}
+
+macro LoadDoubleElementOrUndefined(a: FixedDoubleArray, i: intptr): Object {
+  try {
+    const f: float64 = LoadDoubleWithHoleCheck(a, i) otherwise IfHole;
+    return AllocateHeapNumberWithValue(f);
+  }
+  label IfHole {
+    return Undefined;
+  }
+}
+
+macro LoadDoubleElementOrUndefined(
+    a: FixedDoubleArray, i: constexpr int31): Object {
+  return LoadDoubleElementOrUndefined(a, Convert<intptr>(i));
+}
 
 extern macro Call(Context, Callable, Object): Object;
 extern macro Call(Context, Callable, Object, Object): Object;
@@ -1116,6 +1185,15 @@ extern macro IsFastJSArray(Object, Context): bool;
 extern macro Typeof(Object): Object;
 extern macro LoadTargetFromFrame(): JSFunction;
 
+Cast<JSReceiver>(object: Object): JSReceiver
+    labels CastError {
+  const ho: HeapObject = Cast<HeapObject>(object) otherwise CastError;
+  if (IsJSReceiver(ho)) {
+    return UnsafeCast<JSReceiver>(object);
+  }
+  goto CastError;
+}
+
 // Return true iff number is NaN.
 macro NumberIsNaN(number: Number): bool {
   typeswitch (number) {
@@ -1170,6 +1248,51 @@ macro GetLengthProperty(implicit context: Context)(o: Object): Number {
   }
   label ToLength(length: Object) deferred {
     return ToLength_Inline(context, length);
+  }
+}
+
+struct KeyValuePair {
+  key: Object;
+  value: Object;
+}
+
+macro LoadKeyValuePair(implicit context: Context)(
+    o: Object, handleSideEffects: constexpr bool): KeyValuePair
+    labels MayHaveSideEffects, CaughtException(Object) {
+  typeswitch (o) {
+    case (a: FastJSArray): {
+      const length: Smi = a.length;
+      typeswitch (a.elements) {
+        case (elements: FixedArray): {
+          return KeyValuePair{
+            length > 0 ? LoadElementOrUndefined(elements, 0) : Undefined,
+            length > 1 ? LoadElementOrUndefined(elements, 1) : Undefined
+          };
+        }
+        case (elements: FixedDoubleArray): {
+          return KeyValuePair{
+            length > 0 ? LoadDoubleElementOrUndefined(elements, 0) : Undefined,
+            length > 1 ? LoadDoubleElementOrUndefined(elements, 1) : Undefined
+          };
+        }
+        case (Object): {
+          unreachable;
+        }
+      }
+    }
+    case (receiver: JSReceiver): {
+      if (handleSideEffects) goto MayHaveSideEffects;
+      return KeyValuePair{
+        GetProperty(receiver, Convert<Smi>(0)),
+        GetProperty(receiver, Convert<Smi>(1))
+      };
+    }
+    case (Object): {
+      ThrowTypeError(
+          context, Convert<Smi>(kIteratorValueNotAnObject),
+          o) catch CaughtException;
+      unreachable;
+    }
   }
 }
 

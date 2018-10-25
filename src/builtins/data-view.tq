@@ -74,7 +74,7 @@ module data_view {
       return Cast<JSDataView>(o) otherwise CastError;
     }
     label CastError {
-      ThrowTypeError(context, kIncompatibleMethodReceiver, method);
+      ThrowTypeErrorNoReturn(context, kIncompatibleMethodReceiver, method);
     }
   }
 
@@ -398,14 +398,14 @@ module data_view {
       getIndex = ToIndex(offset, context) otherwise RangeError;
     }
     label RangeError {
-      ThrowRangeError(context, kInvalidDataViewAccessorOffset);
+      ThrowRangeErrorNoReturn(context, kInvalidDataViewAccessorOffset);
     }
 
     let littleEndian: bool = ToBoolean(requestedLittleEndian);
     let buffer: JSArrayBuffer = dataView.buffer;
 
     if (IsDetachedBuffer(buffer)) {
-      ThrowTypeError(
+      ThrowTypeErrorNoReturn(
           context, kDetachedOperation, MakeDataViewGetterNameString(kind));
     }
 
@@ -417,7 +417,7 @@ module data_view {
     let elementSizeFloat: float64 = Convert<float64>(DataViewElementSize(kind));
 
     if (getIndexFloat + elementSizeFloat > viewSizeFloat) {
-      ThrowRangeError(context, kInvalidDataViewAccessorOffset);
+      ThrowRangeErrorNoReturn(context, kInvalidDataViewAccessorOffset);
     }
 
     let bufferIndex: uintptr = getIndexWord + viewOffsetWord;
@@ -673,7 +673,7 @@ module data_view {
       getIndex = ToIndex(offset, context) otherwise RangeError;
     }
     label RangeError {
-      ThrowRangeError(context, kInvalidDataViewAccessorOffset);
+      ThrowRangeErrorNoReturn(context, kInvalidDataViewAccessorOffset);
     }
 
     let littleEndian: bool = ToBoolean(requestedLittleEndian);
@@ -690,7 +690,7 @@ module data_view {
     }
 
     if (IsDetachedBuffer(buffer)) {
-      ThrowTypeError(
+      ThrowTypeErrorNoReturn(
           context, kDetachedOperation, MakeDataViewSetterNameString(kind));
     }
 
@@ -702,7 +702,7 @@ module data_view {
     let elementSizeFloat: float64 = Convert<float64>(DataViewElementSize(kind));
 
     if (getIndexFloat + elementSizeFloat > viewSizeFloat) {
-      ThrowRangeError(context, kInvalidDataViewAccessorOffset);
+      ThrowRangeErrorNoReturn(context, kInvalidDataViewAccessorOffset);
     }
 
     let bufferIndex: uintptr = getIndexWord + viewOffsetWord;

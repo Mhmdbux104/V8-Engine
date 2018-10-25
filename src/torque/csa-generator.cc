@@ -296,24 +296,36 @@ void CSAGenerator::EmitInstruction(const CallBuiltinInstruction& instruction,
     PrintCommaSeparatedList(out_, arguments);
     out_ << ");\n";
   } else {
+    std::string result_name = FreshNodeName();
     if (result_types.size() == 1) {
       std::string generated_type = result_types[0]->GetGeneratedTNodeTypeName();
-      stack->Push(FreshNodeName());
-      out_ << "    TNode<" << generated_type << "> " << stack->Top() << " = ";
+      stack->Push(result_name);
+      out_ << "    TNode<" << generated_type << "> " << result_name << " = ";
       if (generated_type != "Object") out_ << "CAST(";
       out_ << "CallBuiltin(Builtins::k" << instruction.builtin->name() << ", ";
       PrintCommaSeparatedList(out_, arguments);
       if (generated_type != "Object") out_ << ")";
       out_ << ");\n";
-      out_ << "    USE(" << stack->Top() << ");\n";
     } else {
       DCHECK_EQ(0, result_types.size());
-      // TODO(tebbi): Actually, builtins have to return a value, so we should
-      // not have to handle this case.
-      out_ << "    CallBuiltin(Builtins::k" << instruction.builtin->name()
-           << ", ";
+      out_ << "    Node* " << result_name << " = CallBuiltin(Builtins::k"
+           << instruction.builtin->name() << ", ";
       PrintCommaSeparatedList(out_, arguments);
       out_ << ");\n";
+    }
+    out_ << "    USE(" << result_name << ");\n";
+    if (instruction.catch_block) {
+      out_ << "    {\n";
+      out_ << "      TVARIABLE(Object, exception);\n";
+      out_ << "      Label skip(this);\n";
+      out_ << "      Label catch_label(this, {&exception});\n";
+      out_ << "      GotoIfException(" << result_name
+           << ", &catch_label, &exception);\n";
+      out_ << "      Goto(&skip);\n";
+      out_ << "      Bind(&catch_label);\n";
+      out_ << "      Goto(&" << BlockName(*instruction.catch_block)
+           << ", exception.value());\n";
+      out_ << "      Bind(&skip);\n";
     }
   }
 }
@@ -366,17 +378,17 @@ void CSAGenerator::EmitInstruction(const CallRuntimeInstruction& instruction,
     PrintCommaSeparatedList(out_, arguments);
     out_ << ");\n";
   } else {
+    std::string result_name = FreshNodeName();
     if (result_types.size() == 1) {
-      stack->Push(FreshNodeName());
+      stack->Push(result_name);
       out_ << "    TNode<" << result_types[0]->GetGeneratedTNodeTypeName()
            << "> " << stack->Top() << " = CAST(CallRuntime(Runtime::k"
            << instruction.runtime_function->name() << ", ";
       PrintCommaSeparatedList(out_, arguments);
       out_ << "));\n";
-      out_ << "    USE(" << stack->Top() << ");\n";
     } else {
       DCHECK_EQ(0, result_types.size());
-      out_ << "    CallRuntime(Runtime::k"
+      out_ << "    Node* " << result_name << " = CallRuntime(Runtime::k"
            << instruction.runtime_function->name() << ", ";
       PrintCommaSeparatedList(out_, arguments);
       out_ << ");\n";
@@ -385,6 +397,24 @@ void CSAGenerator::EmitInstruction(const CallRuntimeInstruction& instruction,
       } else {
         DCHECK(return_type == TypeOracle::GetVoidType());
       }
+    }
+    out_ << "    USE(" << result_name << ");\n";
+    if (instruction.catch_block) {
+      out_ << "    {\n";
+      out_ << "      TVARIABLE(Object, exception);\n";
+      out_ << "      Label skip(this);\n";
+      out_ << "      Label catch_label(this, {&exception});\n";
+      out_ << "      GotoIfException(" << result_name
+           << ", &catch_label, &exception);\n";
+      out_ << "      Goto(&skip);\n";
+      out_ << "      Bind(&catch_label);\n";
+      out_ << "      Goto(&" << BlockName(*instruction.catch_block)
+           << ", exception.value());\n";
+      out_ << "      Bind(&skip);\n";
+
+#if 0
+#endif
+      out_ << "    }\n";
     }
   }
 }

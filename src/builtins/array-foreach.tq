@@ -173,10 +173,10 @@ module array {
           context, o, len, callbackfn, thisArg, k);
     }
     label TypeError deferred {
-      ThrowTypeError(context, kCalledNonCallable, arguments[0]);
+      ThrowTypeErrorNoReturn(context, kCalledNonCallable, arguments[0]);
     }
     label NullOrUndefinedError deferred {
-      ThrowTypeError(
+      ThrowTypeErrorNoReturn(
           context, kCalledOnNullOrUndefined, 'Array.prototype.forEach');
     }
   }

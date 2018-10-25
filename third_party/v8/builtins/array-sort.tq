@@ -197,6 +197,7 @@ module array {
       context: Context, sortState: FixedArray, elements: HeapObject, index: Smi,
       value: Object): Smi {
     SetProperty(elements, index, value);
+    
     return kSuccess;
   }
 
@@ -241,7 +242,7 @@ module array {
       // We cannot write to read-only data properties. Throw the same TypeError
       // as SetProperty would.
       const receiver: JSReceiver = GetReceiver(sortState);
-      ThrowTypeError(
+      ThrowTypeErrorNoReturn(
           context, kStrictReadOnlyProperty, index, Typeof(receiver), receiver);
     }
     label Fail {
@@ -1711,7 +1712,7 @@ module array {
     //    throw a TypeError exception.
     const comparefnObj: Object = arguments[0];
     if (comparefnObj != Undefined && !TaggedIsCallable(comparefnObj)) {
-      ThrowTypeError(context, kBadSortComparisonFunction, comparefnObj);
+      ThrowTypeErrorNoReturn(context, kBadSortComparisonFunction, comparefnObj);
     }
 
     // 2. Let obj be ? ToObject(this value).

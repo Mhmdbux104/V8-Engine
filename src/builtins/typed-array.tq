@@ -249,7 +249,7 @@ module typed_array {
           otherwise Detached;
     }
     label Detached {
-      ThrowTypeError(
+      ThrowTypeErrorNoReturn(
           context, kDetachedOperation, '%TypedArray%.prototype.sort');
     }
     return array;
@@ -263,7 +263,7 @@ module typed_array {
     const comparefnObj: Object =
         arguments.length > 0 ? arguments[0] : Undefined;
     if (comparefnObj != Undefined && !TaggedIsCallable(comparefnObj)) {
-      ThrowTypeError(context, kBadSortComparisonFunction, comparefnObj);
+      ThrowTypeErrorNoReturn(context, kBadSortComparisonFunction, comparefnObj);
     }
 
     // 2. Let obj be the this value.

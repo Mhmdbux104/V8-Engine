@@ -266,6 +266,25 @@ base::Optional<ParseResult> MakeUnaryOperator(
                               std::vector<Statement*>{})};
 }
 
+base::Optional<ParseResult> MakeOtherwise(ParseResultIterator* child_results) {
+  auto otherwise = child_results->NextAs<std::vector<Statement*>>();
+  return ParseResult{otherwise};
+}
+
+base::Optional<ParseResult> MakeCatch(ParseResultIterator* child_results) {
+  auto name = child_results->NextAs<std::string>();
+  Expression* expression = MakeNode<IdentifierExpression>(name);
+  Statement* statement = MakeNode<ExpressionStatement>(expression);
+  std::vector<Statement*> result = {statement};
+  return ParseResult{result};
+}
+
+base::Optional<ParseResult> MakeEmptyOtherwise(
+    ParseResultIterator* child_results) {
+  std::vector<Statement*> result;
+  return ParseResult{result};
+}
+
 template <bool has_varargs>
 base::Optional<ParseResult> MakeParameterListFromTypes(
     ParseResultIterator* child_results) {
@@ -1110,9 +1129,12 @@ struct TorqueGrammar : Grammar {
                 NonemptyList<LabelAndTypes>(&labelParameter, Token(","))}))};
 
   // Result: std::vector<Statement*>
-  Symbol* optionalOtherwise{TryOrDefault<std::vector<Statement*>>(
-      Sequence({Token("otherwise"),
-                NonemptyList<Statement*>(&atomarStatement, Token(","))}))};
+  Symbol optionalOtherwise = {
+      Rule({Token("otherwise"),
+            NonemptyList<Statement*>(&atomarStatement, Token(","))},
+           MakeOtherwise),
+      Rule({Token("catch"), &identifier}, MakeCatch),
+      Rule({}, MakeEmptyOtherwise)};
 
   // Result: NameAndTypeExpression
   Symbol nameAndType = {
@@ -1178,7 +1200,7 @@ struct TorqueGrammar : Grammar {
   // Result: Expression*
   Symbol callExpression = {
       Rule({&identifier, TryOrDefault<TypeList>(&genericSpecializationTypeList),
-            &argumentList, optionalOtherwise},
+            &argumentList, &optionalOtherwise},
            MakeCall)};
 
   // Result: Expression*
