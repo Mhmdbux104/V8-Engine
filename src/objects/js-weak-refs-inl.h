@@ -33,6 +33,10 @@ CAST_ACCESSOR(JSWeakCell)
 ACCESSORS(JSWeakFactoryCleanupIterator, factory, JSWeakFactory, kFactoryOffset)
 CAST_ACCESSOR(JSWeakFactoryCleanupIterator)
 
+ACCESSORS(WeakFactoryCleanupJobTask, context, Context, kContextOffset)
+ACCESSORS(WeakFactoryCleanupJobTask, factory, JSWeakFactory, kFactoryOffset)
+CAST_ACCESSOR(WeakFactoryCleanupJobTask)
+
 void JSWeakFactory::AddWeakCell(JSWeakCell* weak_cell) {
   weak_cell->set_factory(this);
   weak_cell->set_next(active_cells());
