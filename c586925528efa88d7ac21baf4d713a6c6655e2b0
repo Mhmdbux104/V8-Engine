@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "09acbc0f_db8f91ab",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-25T15:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0575c976_4ccf30bf",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 9
+      },
+      "revId": "c586925528efa88d7ac21baf4d713a6c6655e2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9851856b_582c2ec2",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -98,6 +122,30 @@
       "revId": "c586925528efa88d7ac21baf4d713a6c6655e2b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "693cd4bb_8966b5d2",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-25T15:53:42Z",
+      "side": 1,
+      "message": "Unfortunately not, we still use the WasmModule in this header.",
+      "parentUuid": "2e6bb9b2_4239d09e",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "c586925528efa88d7ac21baf4d713a6c6655e2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
