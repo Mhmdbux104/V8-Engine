@@ -173,6 +173,13 @@ bool DateParser::Parse(Isolate* isolate, Vector<Char> str, FixedArray* out) {
     }
   }
 
+  if (legacy_parser && tz.IsEmpty() && !day.IsEmpty() && time.IsEmpty()) {
+    // ES#sec-date-time-string-format Date Time String Format
+    // "When the time zone offset is absent, date-only forms are interpreted
+    //  as a UTC time and date-time forms are interpreted as a local time."
+    tz.Set(0);
+  }
+
   bool success = day.Write(out) && time.Write(out) && tz.Write(out);
 
   if (legacy_parser && success) {
