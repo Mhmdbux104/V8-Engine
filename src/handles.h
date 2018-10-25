@@ -170,14 +170,7 @@ class Handle final : public HandleBase {
   }
 
   // Returns the address to where the raw pointer is stored.
-  V8_INLINE T** location() const {
-    return reinterpret_cast<T**>(HandleBase::location());
-  }
-  // TODO(jkummerow): This is temporary; eventually location() should
-  // return an Address*.
-  V8_INLINE Address* location_as_address_ptr() const {
-    return HandleBase::location();
-  }
+  V8_INLINE Address* location() const { return HandleBase::location(); }
 
   template <typename S>
   inline static const Handle<T> cast(Handle<S> that);
