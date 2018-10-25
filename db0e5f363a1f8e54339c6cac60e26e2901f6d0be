@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "dbba394f_b4f78f7d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13340,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-25T08:57:00Z",
+      "side": 1,
+      "message": "Passing the root index now.",
+      "parentUuid": "8e8436f2_96ea91e5",
+      "revId": "db0e5f363a1f8e54339c6cac60e26e2901f6d0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47c75c4e_efb9b91a",
         "filename": "src/regexp/regexp-utils.cc",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2018-10-24T14:06:57Z",
       "side": 1,
       "message": "Unfortunately checking exec is not enough. See https://crbug.com/v8/5577#c13 and https://docs.google.com/document/d/13I1BnsGCs3eLU0KHeCe2B5P_d2vkW1Zp83-sJOsuzFw/edit# for more information. \n\nFor a general regexp fast-path check, we need to ensure:\n\n- exec is unchanged\n- lastIndex is a data property and non-negative smi\n- flag accessors (e.g. RegExp.p.global)\n- Symbols like @@replace, @@match, @@search\n- Perhaps others, I haven\u0027t done a full survey of this since ensuring the map is unchanged was enough until now.",
+      "revId": "db0e5f363a1f8e54339c6cac60e26e2901f6d0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4461c857_a688b73a",
+        "filename": "src/regexp/regexp-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-10-25T08:57:00Z",
+      "side": 1,
+      "message": "Regarding the first three checks, the CL is sufficient, I think:\n\n* exec modification is checked here.\n* lastIndex is checked below.\n* flag is an accessor, those are not affected by constant field tracking (but might be covered later, do you want a comment here?).\n\n\nThe @@replace, @@match, @@search and @@split modification checks are not done here. I could check their constness as well here and in the runtime. Or would you prefer introducing a protector for this?\n\nI am surprised there no tests fail with the forgotten symbol tampering.  Are there any tests for those?",
+      "parentUuid": "47c75c4e_efb9b91a",
       "revId": "db0e5f363a1f8e54339c6cac60e26e2901f6d0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
