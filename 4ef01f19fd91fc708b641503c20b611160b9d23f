@@ -256,6 +256,30 @@
     },
     {
       "key": {
+        "uuid": "42824200_dd214c36",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-25T16:41:41Z",
+      "side": 1,
+      "message": "I am not exactly what you mean by lambdas here, but we definitely to support function pointers. Each one needs to be wrapped in it\u0027s own builtin.\n\nTake a look at \n\nhttps://v8.dev/docs/torque\n\nand look for \"function pointer types\".\n\nYou can see examples of how they are used in array-sort.tq",
+      "parentUuid": "dcbf9aa7_a5d14d9a",
+      "range": {
+        "startLine": 1485,
+        "startChar": 0,
+        "endLine": 1528,
+        "endChar": 0
+      },
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d117f8f_59a87dcd",
         "filename": "src/runtime/runtime-object.cc",
         "patchSetId": 5
