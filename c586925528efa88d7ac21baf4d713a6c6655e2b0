@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0575c976_4ccf30bf",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-25T13:32:20Z",
+      "side": 1,
+      "message": "nit: Empty newline between declarations.",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 9
+      },
+      "revId": "c586925528efa88d7ac21baf4d713a6c6655e2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9851856b_582c2ec2",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -34,6 +57,47 @@
       "revId": "c586925528efa88d7ac21baf4d713a6c6655e2b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa692169_34f335cb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-25T13:32:20Z",
+      "side": 1,
+      "message": "Ack. That is my understanding as well, but I am not an expert on this either.",
+      "parentUuid": "b4cc2166_50803d24",
+      "revId": "c586925528efa88d7ac21baf4d713a6c6655e2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e6bb9b2_4239d09e",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-25T13:32:20Z",
+      "side": 1,
+      "message": "Now that we no longer need the deleter, it should be possible to remove this include, forward-declare the {CompilationState} class here and only include this header in the wasm-code-manager.cc file (where the {NativeModule} destructor is declared) I think. WDYT?",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "c586925528efa88d7ac21baf4d713a6c6655e2b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
