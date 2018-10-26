@@ -9,7 +9,7 @@
 
 namespace v8_inspector {
 
-enum class V8InternalValueType { kEntry, kLocation, kScope, kScopeList };
+enum class V8InternalValueType { kEntry, kScope, kScopeList };
 
 bool markAsInternal(v8::Local<v8::Context>, v8::Local<v8::Object>,
                     V8InternalValueType);
