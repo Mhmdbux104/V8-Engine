@@ -5704,45 +5704,53 @@ Node* CodeStubAssembler::ThrowIfNotJSReceiver(Node* context, Node* value,
   return var_value_map.value();
 }
 
-void CodeStubAssembler::ThrowRangeError(Node* context, MessageTemplate message,
-                                        Node* arg0, Node* arg1, Node* arg2) {
+Node* CodeStubAssembler::ThrowRangeError(Node* context, MessageTemplate message,
+                                         Node* arg0, Node* arg1, Node* arg2) {
   Node* template_index = SmiConstant(static_cast<int>(message));
+  Node* result;
   if (arg0 == nullptr) {
-    CallRuntime(Runtime::kThrowRangeError, context, template_index);
+    result = CallRuntime(Runtime::kThrowRangeError, context, template_index);
   } else if (arg1 == nullptr) {
-    CallRuntime(Runtime::kThrowRangeError, context, template_index, arg0);
+    result =
+        CallRuntime(Runtime::kThrowRangeError, context, template_index, arg0);
   } else if (arg2 == nullptr) {
-    CallRuntime(Runtime::kThrowRangeError, context, template_index, arg0, arg1);
+    result = CallRuntime(Runtime::kThrowRangeError, context, template_index,
+                         arg0, arg1);
   } else {
-    CallRuntime(Runtime::kThrowRangeError, context, template_index, arg0, arg1,
-                arg2);
+    result = CallRuntime(Runtime::kThrowRangeError, context, template_index,
+                         arg0, arg1, arg2);
   }
   Unreachable();
+  return result;
 }
 
-void CodeStubAssembler::ThrowTypeError(Node* context, MessageTemplate message,
-                                       char const* arg0, char const* arg1) {
+Node* CodeStubAssembler::ThrowTypeError(Node* context, MessageTemplate message,
+                                        char const* arg0, char const* arg1) {
   Node* arg0_node = nullptr;
   if (arg0) arg0_node = StringConstant(arg0);
   Node* arg1_node = nullptr;
   if (arg1) arg1_node = StringConstant(arg1);
-  ThrowTypeError(context, message, arg0_node, arg1_node);
+  return ThrowTypeError(context, message, arg0_node, arg1_node);
 }
 
-void CodeStubAssembler::ThrowTypeError(Node* context, MessageTemplate message,
-                                       Node* arg0, Node* arg1, Node* arg2) {
+Node* CodeStubAssembler::ThrowTypeError(Node* context, MessageTemplate message,
+                                        Node* arg0, Node* arg1, Node* arg2) {
   Node* template_index = SmiConstant(static_cast<int>(message));
+  Node* result;
   if (arg0 == nullptr) {
-    CallRuntime(Runtime::kThrowTypeError, context, template_index);
+    result = CallRuntime(Runtime::kThrowTypeError, context, template_index);
   } else if (arg1 == nullptr) {
-    CallRuntime(Runtime::kThrowTypeError, context, template_index, arg0);
+    result =
+        CallRuntime(Runtime::kThrowTypeError, context, template_index, arg0);
   } else if (arg2 == nullptr) {
-    CallRuntime(Runtime::kThrowTypeError, context, template_index, arg0, arg1);
+    result = CallRuntime(Runtime::kThrowTypeError, context, template_index,
+                         arg0, arg1);
   } else {
-    CallRuntime(Runtime::kThrowTypeError, context, template_index, arg0, arg1,
-                arg2);
+    result = CallRuntime(Runtime::kThrowTypeError, context, template_index,
+                         arg0, arg1, arg2);
   }
   Unreachable();
+  return result;
 }
 
 TNode<BoolT> CodeStubAssembler::InstanceTypeEqual(

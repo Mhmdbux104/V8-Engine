@@ -1280,6 +1280,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   bool IsJSFunctionCall() const;
 
  private:
+  void HandleException(Node* result);
+
   TNode<Object> CallRuntimeImpl(Runtime::FunctionId function,
                                 TNode<Object> context,
                                 std::initializer_list<TNode<Object>> args);
@@ -1481,6 +1483,7 @@ class CodeAssemblerParameterizedLabel
 
  private:
   friend class internal::TorqueAssembler;
+  friend class CodeAssembler;
 
   void AddInputs(TNode<Types>... inputs) {
     CodeAssemblerParameterizedLabelBase::AddInputs(
@@ -1500,6 +1503,8 @@ class CodeAssemblerParameterizedLabel
   }
 };
 
+typedef CodeAssemblerParameterizedLabel<Object> CodeAssemblerCatchLabel;
+
 class V8_EXPORT_PRIVATE CodeAssemblerState {
  public:
   // Create with CallStub linkage.
@@ -1518,6 +1523,9 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
                      int32_t builtin_index = Builtins::kNoBuiltinId);
 
   ~CodeAssemblerState();
+
+  void PushCatchHandler(CodeAssemblerCatchLabel* label);
+  void PopCatchHandler();
 
   const char* name() const { return name_; }
   int parameter_count() const;
@@ -1549,6 +1557,7 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   ZoneSet<CodeAssemblerVariable::Impl*> variables_;
   CodeAssemblerCallback call_prologue_;
   CodeAssemblerCallback call_epilogue_;
+  std::vector<CodeAssemblerCatchLabel*> catch_labels_;
 
   DISALLOW_COPY_AND_ASSIGN(CodeAssemblerState);
 };
