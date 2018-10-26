@@ -877,12 +877,13 @@ MaybeHandle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
                                             Handle<JSArrayBuffer> old_buffer,
                                             uint32_t pages,
                                             uint32_t maximum_pages) {
+  CHECK_GE(FLAG_wasm_max_mem_pages, maximum_pages);
   if (!old_buffer->is_growable()) return {};
   void* old_mem_start = old_buffer->backing_store();
   size_t old_size = old_buffer->byte_length();
-  CHECK_GE(wasm::kV8MaxWasmMemoryBytes, old_size);
   CHECK_EQ(0, old_size % wasm::kWasmPageSize);
   size_t old_pages = old_size / wasm::kWasmPageSize;
+
   if (old_pages > maximum_pages ||            // already reached maximum
       (pages > maximum_pages - old_pages) ||  // exceeds remaining
       (pages > FLAG_wasm_max_mem_pages - old_pages)) {  // exceeds limit
@@ -890,7 +891,6 @@ MaybeHandle<JSArrayBuffer> GrowMemoryBuffer(Isolate* isolate,
   }
   size_t new_size =
       static_cast<size_t>(old_pages + pages) * wasm::kWasmPageSize;
-  CHECK_GE(wasm::kV8MaxWasmMemoryBytes, new_size);
 
   // Reusing the backing store from externalized buffers causes problems with
   // Blink's array buffers. The connection between the two is lost, which can
