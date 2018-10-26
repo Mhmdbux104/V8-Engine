@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18fb2cc5_96090e71",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-26T23:22:47Z",
+      "side": 1,
+      "message": "There is output.HasCrashed() function that we can use instead. It does have some advanced error detection on Windows, but I am not so happy with the way crashes are detected on Linux [1]:\n\n  return self.exit_code \u003c 0 and self.exit_code !\u003d -signal.SIGABRT\n\nIMHO positive non-zero exit codes should also be considered crashes. OTH, I didn\u0027t feel confident that changing the logic in this function is safe as it is used in several other places [2] and callers may actually expect it to ignore positive exit codes.\n\nPlease let me know if you think we should use that function anyway.\n\n[1]: https://cs.chromium.org/chromium/src/v8/tools/testrunner/objects/output.py?l\u003d59\u0026rcl\u003da4f6a37da361b69c87c9230152d8cfb8ce351428\n[2]: https://cs.chromium.org/search/?q\u003dfile:%5Esrc/v8/+%5C.HasCrashed\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "range": {
+        "startLine": 709,
+        "startChar": 7,
+        "endLine": 709,
+        "endChar": 28
+      },
+      "revId": "288d1cc81e5de0d476bd6108366e789d640950aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
