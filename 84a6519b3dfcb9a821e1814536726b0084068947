@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8a92f126_91900815",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-26T00:23:59Z",
+      "side": 1,
+      "message": "I\u0027m not super happy with this either. Special-casing the MaybeObject-consuming constructor doesn\u0027t help, because the Object-consuming constructor will be in the same boat when I\u0027m done. Happy to discuss options, but yeah, let\u0027s do that separately.\nRegarding ambiguity of the {Address} value: for private fields where a comment describes semantics, I\u0027m generally not very worried about type system based enforcement, because ultimately that only moves the problem -- at some point, we always end up with a plain Address, it\u0027s only a question of the number of wrapping layers around it. Maybe that thought points at a viable solution: s/struct/class/ and make {value} private?",
+      "parentUuid": "2f5d297e_d3fd1b0e",
+      "range": {
+        "startLine": 1480,
+        "startChar": 0,
+        "endLine": 1488,
+        "endChar": 0
+      },
+      "revId": "84a6519b3dfcb9a821e1814536726b0084068947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7113daf_6bf9bbe9",
         "filename": "src/objects/maybe-object.h",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "84a6519b3dfcb9a821e1814536726b0084068947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ec87e4b_2d674f76",
+        "filename": "src/objects/maybe-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-26T00:23:59Z",
+      "side": 1,
+      "message": "Yes, this is needed all over the place. For existing code:\n\n  MaybeObject* foo \u003d ...;\n  if (foo-\u003eIsCleared()) {...}\n\nthe incremental approach I\u0027m following only changes the type:\n\n  MaybeObject foo \u003d ...;\n  if (foo-\u003eIsCleared()) {...}\n\nand the operator-\u003e overload here makes sure that the second line still works. If we want, we can in the future apply s/-\u003e/./ to all those places, but for now I\u0027m considering that avoidable churn. Make sense?",
+      "parentUuid": "a7113daf_6bf9bbe9",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "84a6519b3dfcb9a821e1814536726b0084068947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
