@@ -23,7 +23,9 @@ HeapProfiler::~HeapProfiler() = default;
 
 void HeapProfiler::DeleteAllSnapshots() {
   snapshots_.clear();
-  names_.reset(new StringsStorage());
+  if (!sampling_heap_profiler_) {
+    names_.reset(new StringsStorage());
+  }
 }
 
 
