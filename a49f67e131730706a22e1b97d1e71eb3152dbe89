@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "964d16c3_fe2fbd83",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-10-26T20:54:05Z",
+      "side": 1,
+      "message": "Let\u0027s instead add a MaybeClearStringsStorage() that would check all three conditions are met before cleaning.\nThen call it from all three places where the condition is triggered. wdyt?",
+      "revId": "a49f67e131730706a22e1b97d1e71eb3152dbe89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
