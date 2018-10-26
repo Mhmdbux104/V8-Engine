@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9269b8e_f7559c5d",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-26T08:26:16Z",
+      "side": 1,
+      "message": "Making also this one more uniform. In general we should not skip test in debug mode, but if we do, debug and dcheck_always_on should go hand in hand.",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 75
+      },
+      "revId": "d8555127ef9a017609c6d7992c57c33993d1a807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
