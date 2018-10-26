@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f9dcda4_3489a2d5",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8156,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-26T08:46:59Z",
+      "side": 1,
+      "message": "I am not sure if the evaluation order is defined here.",
+      "range": {
+        "startLine": 8155,
+        "startChar": 36,
+        "endLine": 8156,
+        "endChar": 69
+      },
+      "revId": "f88ac42a3737dd5648d538f55df7e6c7ca766688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a1c4191_d866184c",
+        "filename": "src/isolate-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-26T08:46:59Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "revId": "f88ac42a3737dd5648d538f55df7e6c7ca766688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db3e7ea1_a93efbba",
+        "filename": "src/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2605,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-26T08:46:59Z",
+      "side": 1,
+      "message": "Hm, does not look UBSan-safe, but OTOH we did \"delete this;\" before, which is not better :)",
+      "revId": "f88ac42a3737dd5648d538f55df7e6c7ca766688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc010ccd_8eedb42d",
+        "filename": "src/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-26T08:46:59Z",
+      "side": 1,
+      "message": "Hm, this is not allowed by the style guide, unfortunately. I don\u0027t know of a nice alternative though, and it looks fine to me, so maybe it would be ok.",
+      "revId": "f88ac42a3737dd5648d538f55df7e6c7ca766688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba647c3d_9776b424",
+        "filename": "src/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-26T08:46:59Z",
+      "side": 1,
+      "message": "Why this assertion? Isn\u0027t any unique_ptr just a pointer (except if it has a custom deleter)?",
+      "revId": "f88ac42a3737dd5648d538f55df7e6c7ca766688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
