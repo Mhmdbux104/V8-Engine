@@ -1,0 +1,598 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "692bea60_66bbb911",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Try out TryCatch?",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb05bb09_e6161ba3",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Just drop it.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f280176_4740c510",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Just drop it.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d8f8659_d3d180ef",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Move to header :)",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b2b7fb0_9e8d0953",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Update is_own_ here. Add a test?",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e3e1c29_9089fd51",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Let\u0027s switch.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5468d8e3_423fbe6a",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Move this to FillKeys(), and also return false from should_move_to_next_stage() when at end.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36f04282_d8afe367",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "nit: blank line.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87cb12fc_e235831c",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "FillKeysForCurrentPrototypeAndStage",
+      "range": {
+        "startLine": 155,
+        "startChar": 28,
+        "endLine": 155,
+        "endChar": 36
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f016089_aca7b776",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "DCHECK(!exception_)",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd3a43d_324d6197",
+        "filename": "src/debug/debug-property-iterator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "override",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b55baa1_ab314574",
+        "filename": "src/debug/debug-property-iterator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "current_key_index_",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 19
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a7bcfd_985a4dee",
+        "filename": "src/debug/debug-property-iterator.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Let\u0027s init them all.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4311a54a_a0fe9067",
+        "filename": "src/inspector/PRESUBMIT.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Bad rebase?",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd0da6d1_ba2861c3",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Use tri-state enum?",
+      "range": {
+        "startLine": 371,
+        "startChar": 30,
+        "endLine": 371,
+        "endChar": 42
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1e6de8b_4a3d08da",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "InternalError",
+      "range": {
+        "startLine": 413,
+        "startChar": 19,
+        "endLine": 413,
+        "endChar": 62
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0e14672_de5e4fcd",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Just Response.",
+      "range": {
+        "startLine": 414,
+        "startChar": 2,
+        "endLine": 414,
+        "endChar": 13
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef136c0f_7ee7d204",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "name the bools",
+      "range": {
+        "startLine": 446,
+        "startChar": 45,
+        "endLine": 446,
+        "endChar": 49
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f65d4804_5c0519be",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "TODO(dgozman): get rid of \"injectedScript\" notion.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ad195c_fc3c57b5",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "if (type !\u003d undefined)",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e53b921_96f93f1c",
+        "filename": "src/inspector/injected-script.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "bindRemoteObjectIfNeeded",
+      "range": {
+        "startLine": 205,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 25
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38820d1f_9ef48f3d",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Maybe move this to function mirror?",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad87e8a4_ab880f47",
+        "filename": "src/inspector/v8-inspector-session-impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Undo.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e00dc19_0855eee2",
+        "filename": "test/inspector/runtime/console-methods-expected.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Let\u0027s undo!",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c186957_fa960d81",
+        "filename": "test/inspector/runtime/console-table-expected.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Nice! (c) lusha",
+      "range": {
+        "startLine": 52,
+        "startChar": 36,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36a7c95d_b21c5465",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 425,
+        "startChar": 24,
+        "endLine": 425,
+        "endChar": 48
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b33de94_0dbf9a4a",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "And this one?",
+      "range": {
+        "startLine": 426,
+        "startChar": 24,
+        "endLine": 426,
+        "endChar": 32
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fee250b_445e0fba",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "Remove this one.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed1868b1_410debb1",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "And this one.",
+      "range": {
+        "startLine": 442,
+        "startChar": 23,
+        "endLine": 442,
+        "endChar": 45
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8f1c48_c85f6011",
+        "filename": "tools/presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T17:37:46Z",
+      "side": 1,
+      "message": "And this one.",
+      "range": {
+        "startLine": 443,
+        "startChar": 23,
+        "endLine": 443,
+        "endChar": 45
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
