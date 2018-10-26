@@ -1502,6 +1502,11 @@ AsmType* AsmJsParser::AssignmentExpression() {
         // Assignment to a float32 heap can be used to convert doubles.
         current_function_builder_->Emit(kExprF32ConvertF64);
       }
+      if (heap_type->IsA(AsmType::Float64Array()) &&
+          value->IsA(AsmType::Float())) {
+        // Assignment to a float64 heap can be used to convert floats.
+        current_function_builder_->Emit(kExprF64ConvertF32);
+      }
       ret = value;
 #define V(array_type, wasmload, wasmstore, type)                         \
   if (heap_type->IsA(AsmType::array_type())) {                           \
