@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cb3c0feb_0bc0e784",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12314,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-26T16:02:06Z",
+      "side": 1,
+      "message": "Removed the comment.",
+      "parentUuid": "0af52985_40df1950",
+      "range": {
+        "startLine": 12307,
+        "startChar": 4,
+        "endLine": 12314,
+        "endChar": 13
+      },
+      "revId": "cfdddcf9cd6342d4e3ea613e068ffcbace5e039d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5acc2b4b_e73d4309",
         "filename": "src/snapshot/builtin-deserializer-allocator.cc",
         "patchSetId": 1
@@ -139,6 +163,30 @@
       "revId": "cfdddcf9cd6342d4e3ea613e068ffcbace5e039d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e7bb81c_01e5b9a6",
+        "filename": "src/snapshot/snapshot-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-26T16:02:06Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d3dbafcb_0a106d33",
+      "range": {
+        "startLine": 231,
+        "startChar": 25,
+        "endLine": 231,
+        "endChar": 55
+      },
+      "revId": "cfdddcf9cd6342d4e3ea613e068ffcbace5e039d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
