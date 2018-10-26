@@ -1674,6 +1674,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
     return UncheckedCast<Int32T>(elements_kind);
   }
 
+  TNode<Smi> ConvertMessageTemplateToSmi(MessageTemplate message) {
+    return SmiConstant(message);
+  }
+
   enum class ExtractFixedArrayFlag {
     kFixedArrays = 1,
     kFixedDoubleArrays = 2,
@@ -1936,13 +1940,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
                              MessageTemplate msg_template,
                              const char* method_name = nullptr);
 
-  void ThrowRangeError(Node* context, MessageTemplate message,
-                       Node* arg0 = nullptr, Node* arg1 = nullptr,
-                       Node* arg2 = nullptr);
-  void ThrowTypeError(Node* context, MessageTemplate message,
-                      char const* arg0 = nullptr, char const* arg1 = nullptr);
-  void ThrowTypeError(Node* context, MessageTemplate message, Node* arg0,
-                      Node* arg1 = nullptr, Node* arg2 = nullptr);
+  Node* ThrowRangeError(Node* context, MessageTemplate message,
+                        Node* arg0 = nullptr, Node* arg1 = nullptr,
+                        Node* arg2 = nullptr);
+  Node* ThrowTypeError(Node* context, MessageTemplate message,
+                       char const* arg0 = nullptr, char const* arg1 = nullptr);
+  Node* ThrowTypeError(Node* context, MessageTemplate message, Node* arg0,
+                       Node* arg1 = nullptr, Node* arg2 = nullptr);
+
+  Node* NewypeError(Node* context, MessageTemplate message, Node* arg0,
+                    Node* arg1 = nullptr, Node* arg2 = nullptr);
 
   // Type checks.
   // Check whether the map is for an object with special properties, such as a
