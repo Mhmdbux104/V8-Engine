@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e9dd440_172f8b60",
+        "filename": "src/base/macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-26T07:02:20Z",
+      "side": 1,
+      "message": "Like I said, we already have this define in base/win32-headers.h. Did you find out why that doesn\u0027t seem to work in your case?\n\nhttps://cs.chromium.org/chromium/src/v8/src/base/win32-headers.h",
+      "revId": "78e3be2428bb23aa0d2a49213d5f18106b726a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
