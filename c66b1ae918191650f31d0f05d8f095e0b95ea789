@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12135a26_92086833",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-10-26T13:31:34Z",
+      "side": 1,
+      "message": "Do you want to leave a TODO for the black bit optimization?",
+      "range": {
+        "startLine": 640,
+        "startChar": 20,
+        "endLine": 640,
+        "endChar": 21
+      },
+      "revId": "c66b1ae918191650f31d0f05d8f095e0b95ea789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
