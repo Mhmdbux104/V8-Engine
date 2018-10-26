@@ -20,10 +20,13 @@ class Zone;
 
 namespace compiler {
 
+// Forward declarations.
 class CommonOperatorBuilder;
+class CompilationDependencies;
 class SimplifiedOperatorBuilder;
 class MachineOperatorBuilder;
 class JSGraph;
+class JSHeapBroker;
 class Graph;
 class Schedule;
 class SourcePositionTable;
@@ -33,7 +36,9 @@ class V8_EXPORT_PRIVATE EffectControlLinearizer {
  public:
   enum MaskArrayIndexEnable { kDoNotMaskArrayIndex, kMaskArrayIndex };
 
-  EffectControlLinearizer(JSGraph* graph, Schedule* schedule, Zone* temp_zone,
+  EffectControlLinearizer(JSGraph* graph, JSHeapBroker* broker,
+                          CompilationDependencies* dependencies,
+                          Schedule* schedule, Zone* temp_zone,
                           SourcePositionTable* source_positions,
                           NodeOriginTable* node_origins,
                           MaskArrayIndexEnable mask_array_index);
@@ -217,6 +222,8 @@ class V8_EXPORT_PRIVATE EffectControlLinearizer {
   Isolate* isolate() const;
   JSGraph* jsgraph() const { return js_graph_; }
   Graph* graph() const;
+  JSHeapBroker* broker() const { return broker_; }
+  CompilationDependencies* dependencies() const { return dependencies_; }
   Schedule* schedule() const { return schedule_; }
   Zone* temp_zone() const { return temp_zone_; }
   CommonOperatorBuilder* common() const;
@@ -226,6 +233,8 @@ class V8_EXPORT_PRIVATE EffectControlLinearizer {
   GraphAssembler* gasm() { return &graph_assembler_; }
 
   JSGraph* js_graph_;
+  JSHeapBroker* const broker_;
+  CompilationDependencies* const dependencies_;
   Schedule* schedule_;
   Zone* temp_zone_;
   MaskArrayIndexEnable mask_array_index_;

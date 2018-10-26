@@ -1498,8 +1498,9 @@ struct EffectControlLinearizationPhase {
       // - get rid of the region markers,
       // - introduce effect phis and rewire effects to get SSA again.
       EffectControlLinearizer linearizer(
-          data->jsgraph(), schedule, temp_zone, data->source_positions(),
-          data->node_origins(), mask_array_index);
+          data->jsgraph(), data->broker(), data->dependencies(), schedule,
+          temp_zone, data->source_positions(), data->node_origins(),
+          mask_array_index);
       linearizer.Run();
     }
     {

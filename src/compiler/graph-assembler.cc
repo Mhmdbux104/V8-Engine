@@ -194,6 +194,11 @@ Node* GraphAssembler::UnsafePointerAdd(Node* base, Node* external) {
                               current_effect_, current_control_);
 }
 
+Node* GraphAssembler::Select(MachineRepresentation rep, Node* cond, Node* vtrue,
+                             Node* vfalse) {
+  return graph()->NewNode(common()->Select(rep), cond, vtrue, vfalse);
+}
+
 Node* GraphAssembler::ToNumber(Node* value) {
   return current_effect_ =
              graph()->NewNode(ToNumberOperator(), ToNumberBuiltinConstant(),

@@ -1313,6 +1313,10 @@ class Isolate : private HiddenFactory {
   bool IsPromiseThenLookupChainIntact();
   bool IsPromiseThenLookupChainIntact(Handle<JSReceiver> receiver);
 
+  // Make sure null and undefined are the only undetectable values,
+  // i.e. no one accessed document.all thus far.
+  bool IsUndetectableProtectorIntact();
+
   // On intent to set an element in object, make sure that appropriate
   // notifications occur if the set is on the elements of the array or
   // object prototype. Also ensure that changes to prototype chain between
@@ -1341,6 +1345,7 @@ class Isolate : private HiddenFactory {
   V8_EXPORT_PRIVATE void InvalidatePromiseHookProtector();
   void InvalidatePromiseResolveProtector();
   void InvalidatePromiseThenProtector();
+  void InvalidateUndetectableProtector();
 
   // Returns true if array is the initial array prototype in any native context.
   bool IsAnyInitialArrayPrototype(Handle<JSArray> array);

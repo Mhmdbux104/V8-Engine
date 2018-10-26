@@ -3659,6 +3659,11 @@ bool Isolate::IsPromiseThenLookupChainIntact(Handle<JSReceiver> receiver) {
   return IsPromiseThenLookupChainIntact();
 }
 
+bool Isolate::IsUndetectableProtectorIntact() {
+  PropertyCell* promise_hook_cell = heap()->undetectable_protector();
+  return Smi::ToInt(promise_hook_cell->value()) == kProtectorValid;
+}
+
 void Isolate::UpdateNoElementsProtectorOnSetElement(Handle<JSObject> object) {
   DisallowHeapAllocation no_gc;
   if (!object->map()->is_prototype_map()) return;
@@ -3789,6 +3794,18 @@ void Isolate::InvalidatePromiseThenProtector() {
       this, factory()->promise_then_protector(),
       handle(Smi::FromInt(kProtectorInvalid), this));
   DCHECK(!IsPromiseThenLookupChainIntact());
+}
+
+void Isolate::InvalidateUndetectableProtector() {
+  DCHECK(factory()->undetectable_protector()->value()->IsSmi());
+  DCHECK(IsUndetectableProtectorIntact());
+  if (FLAG_trace_undetectable) {
+    PrintF("Undetectable receiver optimization has been disabled.\n");
+  }
+  PropertyCell::SetValueWithInvalidation(
+      this, factory()->undetectable_protector(),
+      handle(Smi::FromInt(kProtectorInvalid), this));
+  DCHECK(!IsUndetectableProtectorIntact());
 }
 
 bool Isolate::IsAnyInitialArrayPrototype(Handle<JSArray> array) {

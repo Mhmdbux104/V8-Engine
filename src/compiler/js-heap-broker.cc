@@ -1649,6 +1649,9 @@ void JSHeapBroker::SerializeStandardObjects() {
       ->AsPropertyCell()
       ->Serialize(this);
   GetOrCreateData(f->string_length_protector())->AsCell()->Serialize(this);
+  GetOrCreateData(f->undetectable_protector())
+      ->AsPropertyCell()
+      ->Serialize(this);
 
   // CEntry stub
   GetOrCreateData(

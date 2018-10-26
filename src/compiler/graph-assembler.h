@@ -248,6 +248,9 @@ class GraphAssembler {
   template <typename... Args>
   Node* Call(const Operator* op, Args... args);
 
+  Node* Select(MachineRepresentation rep, Node* cond, Node* vtrue,
+               Node* vfalse);
+
   // Basic control operations.
   template <size_t VarCount>
   void Bind(GraphAssemblerLabel<VarCount>* label);

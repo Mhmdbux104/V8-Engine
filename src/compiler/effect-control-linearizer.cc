@@ -6,8 +6,10 @@
 
 #include "src/code-factory.h"
 #include "src/compiler/access-builder.h"
+#include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/js-graph.h"
+#include "src/compiler/js-heap-broker.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/node-origin-table.h"
@@ -21,10 +23,13 @@ namespace internal {
 namespace compiler {
 
 EffectControlLinearizer::EffectControlLinearizer(
-    JSGraph* js_graph, Schedule* schedule, Zone* temp_zone,
+    JSGraph* js_graph, JSHeapBroker* broker,
+    CompilationDependencies* dependencies, Schedule* schedule, Zone* temp_zone,
     SourcePositionTable* source_positions, NodeOriginTable* node_origins,
     MaskArrayIndexEnable mask_array_index)
     : js_graph_(js_graph),
+      broker_(broker),
+      dependencies_(dependencies),
       schedule_(schedule),
       temp_zone_(temp_zone),
       mask_array_index_(mask_array_index),
@@ -2748,28 +2753,43 @@ Node* EffectControlLinearizer::LowerObjectIsSymbol(Node* node) {
 Node* EffectControlLinearizer::LowerObjectIsUndetectable(Node* node) {
   Node* value = node->InputAt(0);
 
-  auto if_smi = __ MakeDeferredLabel();
-  auto done = __ MakeLabel(MachineRepresentation::kBit);
+  // If the {undetectable_protector} is valid, only null and undefined
+  // are undetectable, i.e. there's no document.all receiver currently,
+  // so as long as that is true we can do the more efficient comparison
+  // with undefined and null directly instead of checking the bit on the
+  // {value}s map.
+  PropertyCellRef undetectable_protector(broker(),
+                                         factory()->undetectable_protector());
+  if (undetectable_protector.value().AsSmi() == Isolate::kProtectorValid) {
+    dependencies()->DependOnProtector(undetectable_protector);
+    return __ Select(MachineRepresentation::kBit,
+                     __ WordEqual(value, __ UndefinedConstant()),
+                     __ Int32Constant(1),
+                     __ WordEqual(value, __ NullConstant()));
+  } else {
+    auto done = __ MakeLabel(MachineRepresentation::kBit);
+    auto if_smi = __ MakeDeferredLabel();
 
-  Node* check = ObjectIsSmi(value);
-  __ GotoIf(check, &if_smi);
+    Node* check = ObjectIsSmi(value);
+    __ GotoIf(check, &if_smi);
 
-  Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
-  Node* value_bit_field =
-      __ LoadField(AccessBuilder::ForMapBitField(), value_map);
-  Node* vfalse = __ Word32Equal(
-      __ Word32Equal(
-          __ Int32Constant(0),
-          __ Word32And(value_bit_field,
-                       __ Int32Constant(Map::IsUndetectableBit::kMask))),
-      __ Int32Constant(0));
-  __ Goto(&done, vfalse);
+    Node* value_map = __ LoadField(AccessBuilder::ForMap(), value);
+    Node* value_bit_field =
+        __ LoadField(AccessBuilder::ForMapBitField(), value_map);
+    Node* vfalse = __ Word32Equal(
+        __ Word32Equal(
+            __ Int32Constant(0),
+            __ Word32And(value_bit_field,
+                         __ Int32Constant(Map::IsUndetectableBit::kMask))),
+        __ Int32Constant(0));
+    __ Goto(&done, vfalse);
 
-  __ Bind(&if_smi);
-  __ Goto(&done, __ Int32Constant(0));
+    __ Bind(&if_smi);
+    __ Goto(&done, __ Int32Constant(0));
 
-  __ Bind(&done);
-  return done.PhiAt(0);
+    __ Bind(&done);
+    return done.PhiAt(0);
+  }
 }
 
 Node* EffectControlLinearizer::LowerTypeOf(Node* node) {

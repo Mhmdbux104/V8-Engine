@@ -154,22 +154,6 @@ class JSBinopReduction final {
     }
   }
 
-  // Checks that both inputs are Receiver, Null or Undefined and if
-  // we don't know statically that one side is already a Receiver,
-  // Null or Undefined, insert CheckReceiverOrNullOrUndefined nodes.
-  void CheckInputsToReceiverOrNullOrUndefined() {
-    if (!left_type().Is(Type::ReceiverOrNullOrUndefined())) {
-      CheckLeftInputToReceiverOrNullOrUndefined();
-    }
-    if (!right_type().Is(Type::ReceiverOrNullOrUndefined())) {
-      Node* right_input =
-          graph()->NewNode(simplified()->CheckReceiverOrNullOrUndefined(),
-                           right(), effect(), control());
-      node_->ReplaceInput(1, right_input);
-      update_effect(right_input);
-    }
-  }
-
   // Inserts a CheckSymbol for the left input.
   void CheckLeftInputToSymbol() {
     Node* left_input = graph()->NewNode(simplified()->CheckSymbol(), left(),
@@ -855,8 +839,8 @@ Reduction JSTypedLowering::ReduceJSEqual(Node* node) {
     r.CheckInputsToReceiver();
     return r.ChangeToPureOperator(simplified()->ReferenceEqual());
   } else if (r.IsReceiverOrNullOrUndefinedCompareOperation()) {
-    // Check that both inputs are Receiver, Null or Undefined.
-    r.CheckInputsToReceiverOrNullOrUndefined();
+    // Check that the left hand side is Receiver, Null or Undefined.
+    r.CheckLeftInputToReceiverOrNullOrUndefined();
 
     // If one side is known to be a detectable receiver now, we
     // can simply perform reference equality here, since this
@@ -865,8 +849,8 @@ Reduction JSTypedLowering::ReduceJSEqual(Node* node) {
       return r.ChangeToPureOperator(simplified()->ReferenceEqual());
     }
 
-    // Known that both sides are Receiver, Null or Undefined, the
-    // abstract equality operation can be performed like this:
+    // Knowing that the left hand side sides is Receiver, Null or Undefined,
+    // the abstract equality operation can be performed like this:
     //
     //   if ObjectIsUndetectable(left)
     //     then ObjectIsUndetectable(right)

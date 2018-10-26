@@ -247,6 +247,7 @@ class RootVisitor;
   V(PropertyCell*, promise_then_protector, PromiseThenProtector)              \
   V(PropertyCell*, set_iterator_protector, SetIteratorProtector)              \
   V(PropertyCell*, string_iterator_protector, StringIteratorProtector)        \
+  V(PropertyCell*, undetectable_protector, UndetectableProtector)             \
   /* Caches */                                                                \
   V(FixedArray*, single_character_string_cache, SingleCharacterStringCache)   \
   V(FixedArray*, string_split_cache, StringSplitCache)                        \

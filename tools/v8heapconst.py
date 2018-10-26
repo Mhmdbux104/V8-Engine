@@ -415,11 +415,12 @@ KNOWN_OBJECTS = {
   ("OLD_SPACE", 0x00829): "PromiseThenProtector",
   ("OLD_SPACE", 0x00851): "SetIteratorProtector",
   ("OLD_SPACE", 0x00879): "StringIteratorProtector",
-  ("OLD_SPACE", 0x008a1): "SingleCharacterStringCache",
-  ("OLD_SPACE", 0x010b1): "StringSplitCache",
-  ("OLD_SPACE", 0x018c1): "RegExpMultipleCache",
-  ("OLD_SPACE", 0x020d1): "DefaultMicrotaskQueue",
-  ("OLD_SPACE", 0x020e9): "BuiltinsConstantsTable",
+  ("OLD_SPACE", 0x008a1): "UndetectableProtector",
+  ("OLD_SPACE", 0x008c9): "SingleCharacterStringCache",
+  ("OLD_SPACE", 0x010d9): "StringSplitCache",
+  ("OLD_SPACE", 0x018e9): "RegExpMultipleCache",
+  ("OLD_SPACE", 0x020f9): "DefaultMicrotaskQueue",
+  ("OLD_SPACE", 0x02111): "BuiltinsConstantsTable",
 }
 
 # List of known V8 Frame Markers.

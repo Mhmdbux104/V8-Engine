@@ -82,6 +82,52 @@ Reduction CommonOperatorReducer::Reduce(Node* node) {
 Reduction CommonOperatorReducer::ReduceBranch(Node* node) {
   DCHECK_EQ(IrOpcode::kBranch, node->opcode());
   Node* const cond = node->InputAt(0);
+  if (cond->opcode() == IrOpcode::kSelect && cond->OwnedBy(node)) {
+    BranchHint hint = BranchHintOf(node->op());
+    Node* control = node->InputAt(1);
+    Node* cond_cond = cond->InputAt(0);
+    Node* cond_vtrue = cond->InputAt(1);
+    Node* cond_vfalse = cond->InputAt(2);
+
+    Node* branch = graph()->NewNode(common()->Branch(hint), cond_cond, control);
+
+    Node* branch_true =
+        graph()->NewNode(common()->Branch(hint), cond_vtrue,
+                         graph()->NewNode(common()->IfTrue(), branch));
+    Node* if_true_true = graph()->NewNode(common()->IfTrue(), branch_true);
+    Node* if_true_false = graph()->NewNode(common()->IfFalse(), branch_true);
+
+    Node* branch_false =
+        graph()->NewNode(common()->Branch(hint), cond_vfalse,
+                         graph()->NewNode(common()->IfFalse(), branch));
+    Node* if_false_true = graph()->NewNode(common()->IfTrue(), branch_false);
+    Node* if_false_false = graph()->NewNode(common()->IfFalse(), branch_false);
+
+    Node* merge_true =
+        graph()->NewNode(common()->Merge(2), if_true_true, if_false_true);
+    Node* merge_false =
+        graph()->NewNode(common()->Merge(2), if_true_false, if_false_false);
+
+    for (Node* const use : node->uses()) {
+      switch (use->opcode()) {
+        case IrOpcode::kIfTrue: {
+          Replace(use, merge_true);
+          break;
+        }
+        case IrOpcode::kIfFalse: {
+          Replace(use, merge_false);
+          break;
+        }
+        default:
+          UNREACHABLE();
+      }
+    }
+    node->Kill();  // Branch
+    cond->Kill();  // Select
+
+    Reduction const r = ReduceBranch(branch);
+    return r.Changed() ? r : Replace(branch);
+  }
   // Swap IfTrue/IfFalse on {branch} if {cond} is a BooleanNot and use the input
   // to BooleanNot as new condition for {branch}. Note we assume that {cond} was
   // already properly optimized before we get here (as guaranteed by the graph

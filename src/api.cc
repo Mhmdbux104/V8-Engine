@@ -1857,6 +1857,9 @@ void ObjectTemplate::MarkAsUndetectable() {
   auto cons = EnsureConstructor(isolate, this);
   EnsureNotInstantiated(cons, "v8::ObjectTemplate::MarkAsUndetectable");
   cons->set_undetectable(true);
+  if (isolate->IsUndetectableProtectorIntact()) {
+    isolate->InvalidateUndetectableProtector();
+  }
 }
 
 
