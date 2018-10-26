@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32a006c6_ea7e76d3",
+        "filename": "src/handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-26T05:22:32Z",
+      "side": 0,
+      "message": "I believe this was a bug: subtracting two pointers gives the difference in element multiples, whereas the MSan helper we\u0027re calling takes the size in bytes. So we were marking fewer bytes than we intended as uninitialized.",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "revId": "4dcb7f9556a5b09e4d23157b4a7115369beffbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
