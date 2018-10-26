@@ -447,6 +447,611 @@
     },
     {
       "key": {
+        "uuid": "2edc61ce_0d50f83b",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "Try |maxLength - 1| or add a TODO(alph).",
+      "range": {
+        "startLine": 134,
+        "startChar": 45,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2daaa3e_b9ef7807",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "Remove protected sections.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a82e35b_f0b065ab",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "You can have default empty ones on ValueMirror.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd857cb0_16e6be97",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "TODO(alph): drop this functionality.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "955fbb04_19323b75",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "Add a comment why there is a limit.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2250ab0c_61cf92c2",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "if (!value-\u003eIsProxy())",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a39100_7f8742e3",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "generatePreviewForProperties",
+      "range": {
+        "startLine": 769,
+        "startChar": 16,
+        "endLine": 769,
+        "endChar": 31
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e7faedc_54293b97",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "TODO(dgozman): we should remove this, annotate more embedder properties as side-effect free, and call all getters which do not produce side effects.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3725e184_337df16b",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "TODO(alph): these should be internal properties.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b711cd51_5d35ab22",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "Let\u0027s not decrement the zero.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5129a3a_fc605747",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "vector will be more efficient.",
+      "range": {
+        "startLine": 1056,
+        "startChar": 7,
+        "endLine": 1056,
+        "endChar": 20
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e137f536_b3d14904",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "Check this at the start of the loop.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a47c096_81ab14b2",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "createNativeGetter",
+      "range": {
+        "startLine": 1136,
+        "startChar": 23,
+        "endLine": 1136,
+        "endChar": 35
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc0ef47c_dd6c7b77",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1139,
+        "startChar": 23,
+        "endLine": 1139,
+        "endChar": 35
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f27c3e2_1c6fe784",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "getter_is_a_native_function",
+      "range": {
+        "startLine": 1148,
+        "startChar": 11,
+        "endLine": 1148,
+        "endChar": 25
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95871733_91a70e2e",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "// static",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e192064_d3877066",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "We can replace this with ValueMirror::addInternalProperties and direct call to debug-interface. This will eliminate extra internal types.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d997d7c1_d255af1c",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "Use vector.",
+      "range": {
+        "startLine": 1289,
+        "startChar": 7,
+        "endLine": 1289,
+        "endChar": 20
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d768b71_421d6187",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "- Drop it.\n- for (auto\u0026 mirror : mirrors)",
+      "range": {
+        "startLine": 1300,
+        "startChar": 40,
+        "endLine": 1300,
+        "endChar": 53
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7286deb1_a8210556",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "if (!*nameLimit) {\n  *overflow \u003d true;\n  return;\n}\n\n--*nameLimit;\npush_back();",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b05daa2f_33b72cf7",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "TODO(alph): description and length retrieval should move to embedder.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80622c53_c063295b",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "Pass a flag to the hairy logic in descriptionForError.",
+      "range": {
+        "startLine": 1404,
+        "startChar": 8,
+        "endLine": 1404,
+        "endChar": 27
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e451c25a_03aacf01",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "value",
+      "range": {
+        "startLine": 1471,
+        "startChar": 8,
+        "endLine": 1471,
+        "endChar": 29
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6730f04_c49ff5c3",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "ditto here and below",
+      "range": {
+        "startLine": 1503,
+        "startChar": 8,
+        "endLine": 1503,
+        "endChar": 30
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9bc28f5_fca73be8",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "Please consider removing internal type entirely.",
+      "range": {
+        "startLine": 1549,
+        "startChar": 8,
+        "endLine": 1549,
+        "endChar": 31
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e85a0536_cd04f26a",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "UNREACHABLE?",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "930d19ac_39b585fb",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "Drop it.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae92a03_eb5f8448",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "Drop it.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43432007_c272317a",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "buildEntryPreview?",
+      "range": {
+        "startLine": 56,
+        "startChar": 43,
+        "endLine": 56,
+        "endChar": 51
+      },
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b7b964_e2857b07",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "Move to cc?",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d949d878_4b0f22a5",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-26T19:59:38Z",
+      "side": 1,
+      "message": "Drop it.",
+      "revId": "8545448685a33d59c64b0e6a369161e4e610dc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e00dc19_0855eee2",
         "filename": "test/inspector/runtime/console-methods-expected.txt",
         "patchSetId": 12
