@@ -97,6 +97,7 @@ void ImplementationVisitor::BeginModuleFile(Module* module) {
          << "namespace internal {\n"
          << "\n"
          << "using Node = compiler::Node;\n"
+         << "using CatchLabel = compiler::CodeAssemblerCatchLabel;\n"
          << "\n";
 
   std::string upper_name(module->name());
@@ -1760,8 +1761,13 @@ VisitResult ImplementationVisitor::GenerateCall(
   }
 
   if (auto* builtin = Builtin::DynamicCast(callable)) {
-    assembler().Emit(
-        CallBuiltinInstruction{is_tailcall, builtin, argument_range.Size()});
+    base::Optional<Block*> catch_block;
+    if (base::Optional<Binding<LocalLabel>*> catch_handler =
+            TryLookupLabel("_catch")) {
+      catch_block = (*catch_handler)->block;
+    }
+    assembler().Emit(CallBuiltinInstruction{
+        is_tailcall, builtin, argument_range.Size(), catch_block});
     if (is_tailcall) {
       return VisitResult::NeverResult();
     } else {
@@ -1792,7 +1798,13 @@ VisitResult ImplementationVisitor::GenerateCall(
       return VisitResult(return_type, result.str());
     } else if (arguments.labels.empty() &&
                return_type != TypeOracle::GetNeverType()) {
-      assembler().Emit(CallCsaMacroInstruction{macro, constexpr_arguments});
+      base::Optional<Block*> catch_block;
+      if (base::Optional<Binding<LocalLabel>*> catch_handler =
+              TryLookupLabel("_catch")) {
+        catch_block = (*catch_handler)->block;
+      }
+      assembler().Emit(
+          CallCsaMacroInstruction{macro, constexpr_arguments, catch_block});
       size_t return_slot_count = LoweredSlotCount(return_type);
       return VisitResult(return_type, assembler().TopRange(return_slot_count));
     } else {
@@ -1806,9 +1818,14 @@ VisitResult ImplementationVisitor::GenerateCall(
       for (size_t i = 0; i < label_count; ++i) {
         label_blocks.push_back(assembler().NewBlock());
       }
-
+      base::Optional<Block*> catch_block;
+      if (base::Optional<Binding<LocalLabel>*> catch_handler =
+              TryLookupLabel("_catch")) {
+        catch_block = (*catch_handler)->block;
+      }
       assembler().Emit(CallCsaMacroAndBranchInstruction{
-          macro, constexpr_arguments, return_continuation, label_blocks});
+          macro, constexpr_arguments, return_continuation, label_blocks,
+          catch_block});
 
       for (size_t i = 0; i < label_count; ++i) {
         Binding<LocalLabel>* label = arguments.labels[i];
@@ -1848,8 +1865,13 @@ VisitResult ImplementationVisitor::GenerateCall(
       }
     }
   } else if (auto* runtime_function = RuntimeFunction::DynamicCast(callable)) {
-    assembler().Emit(CallRuntimeInstruction{is_tailcall, runtime_function,
-                                            argument_range.Size()});
+    base::Optional<Block*> catch_block;
+    if (base::Optional<Binding<LocalLabel>*> catch_handler =
+            TryLookupLabel("_catch")) {
+      catch_block = (*catch_handler)->block;
+    }
+    assembler().Emit(CallRuntimeInstruction{
+        is_tailcall, runtime_function, argument_range.Size(), catch_block});
     if (is_tailcall || return_type == TypeOracle::GetNeverType()) {
       return VisitResult::NeverResult();
     } else {
