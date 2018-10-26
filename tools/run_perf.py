@@ -781,12 +781,13 @@ class AndroidPlatform(Platform):  # pragma: no cover
       logging.info(title % "Stdout" + "\n%s", stdout)
     except android.CommandFailedException as e:
       logging.info(title % "Stdout" + "\n%s", e.output)
-      raise
+      logging.warning('>>> Test executed failed.')
+      stdout = ""  # We ignore partial stdout since it is unreliable.
     except android.TimeoutException as e:
       if e.output is not None:
         logging.info(title % "Stdout" + "\n%s", e.output)
       logging.warning(">>> Test timed out after %ss.", runnable.timeout)
-      stdout = ""
+      stdout = ""  # We ignore partial stdout since it is unreliable.
     if runnable.process_size:
       return stdout + "MaxMemory: Unsupported"
     return stdout
