@@ -193,13 +193,7 @@ void ResetBlackboxedStateCache(Isolate* isolate,
 
 int EstimatedValueSize(Isolate* isolate, v8::Local<v8::Value> value);
 
-enum Builtin {
-  kObjectKeys,
-  kObjectGetPrototypeOf,
-  kObjectGetOwnPropertyDescriptor,
-  kObjectGetOwnPropertyNames,
-  kObjectGetOwnPropertySymbols,
-};
+enum Builtin { kStringToLowerCase };
 
 Local<Function> GetBuiltin(Isolate* isolate, Builtin builtin);
 
@@ -478,10 +472,6 @@ enum class NativeAccessorType {
   IsBuiltin = 1 << 2
 };
 
-int GetNativeAccessorDescriptor(v8::Local<v8::Context> context,
-                                v8::Local<v8::Object> object,
-                                v8::Local<v8::Name> name);
-
 int64_t GetNextRandomInt64(v8::Isolate* isolate);
 
 v8::MaybeLocal<v8::Value> EvaluateGlobal(v8::Isolate* isolate,
@@ -517,6 +507,39 @@ class WeakMap : public v8::Object {
 
  private:
   WeakMap();
+};
+
+class PropertyIterator {
+ public:
+  static std::unique_ptr<PropertyIterator> Create(v8::Local<v8::Object> object);
+
+  virtual ~PropertyIterator() = default;
+
+  virtual bool Done() const = 0;
+  virtual void Advance() = 0;
+
+  virtual bool enumerable() = 0;
+  virtual bool configurable() = 0;
+  virtual bool writable() = 0;
+
+  virtual bool is_native_accessor() = 0;
+  virtual bool has_native_getter() = 0;
+  virtual bool has_native_setter() = 0;
+
+  virtual v8::Local<v8::Name> name() const = 0;
+  virtual v8::MaybeLocal<v8::Value> value() = 0;
+  virtual v8::MaybeLocal<v8::Value> getter() = 0;
+  virtual v8::MaybeLocal<v8::Value> setter() = 0;
+  virtual v8::MaybeLocal<v8::Value> exception() = 0;
+
+  virtual bool is_own() = 0;
+  virtual bool is_array_index() = 0;
+
+ protected:
+  PropertyIterator() = default;
+
+ private:
+  DISALLOW_COPY_AND_ASSIGN(PropertyIterator);
 };
 }  // namespace debug
 }  // namespace v8

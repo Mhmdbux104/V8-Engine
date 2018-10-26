@@ -285,6 +285,31 @@ class DebugEventBreakMax : public v8::debug::DebugDelegate {
 
 // --- T h e   A c t u a l   T e s t s
 
+TEST(DebugPropertyIterator) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope scope(isolate);
+
+  size_t size = 1024;  // 64160003;
+  v8::Local<v8::ArrayBuffer> buffer = v8::ArrayBuffer::New(isolate, size);
+  v8::Local<v8::Uint8Array> array = v8::Uint8Array::New(buffer, 0, size);
+
+  // v8::Local<v8::Array> array = v8::Array::New(isolate, 20);
+  // array->Set(env.local(), 5, v8::Undefined(isolate)).ToChecked();
+
+  auto iterator = v8::debug::PropertyIterator::Create(array);
+  int i = 0;
+  while (!iterator->Done()) {
+    fprintf(stderr, "%d: %s %s %s\n", ++i,
+            iterator->enumerable() ? "yes" : "no",
+            iterator->writable() ? "yes" : "no",
+            iterator->configurable() ? "yes" : "no");
+    iterator->name();
+    iterator->value();
+    iterator->Advance();
+  }
+}
+
 // Test that the debug info in the VM is in sync with the functions being
 // debugged.
 TEST(DebugInfo) {
