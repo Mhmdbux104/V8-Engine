@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f35c752_003c0573",
+        "filename": "test/mjsunit/regress/regress-crbug-898974.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-26T10:46:50Z",
+      "side": 1,
+      "message": "nit: I think we can simplify this by making the buffer smaller and using smaller numbers here.",
+      "range": {
+        "startLine": 16,
+        "startChar": 25,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "04d86094e9a9dfa4d8674acff4e53d1be645d508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
