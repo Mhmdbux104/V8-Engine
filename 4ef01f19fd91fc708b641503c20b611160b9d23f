@@ -280,6 +280,30 @@
     },
     {
       "key": {
+        "uuid": "df2ba418_00039412",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-10-26T17:23:16Z",
+      "side": 1,
+      "message": "Lambda as in a C++ lambda which generates CSA code --- I guess in the context of Torque, it would be like a \"first class Macro\" (a concept similar to the one in JSC\u0027s LLInt, in which it\u0027s perfectly possible to invoke a macro with a macro name as a parameter, and have that parameterized macro be invoked to generate some inlined code).\n\nPutting them in extra builtins is a possible workaround, but doesn\u0027t it just add additional overhead for very small bits of code? Either way, I guess that\u0027s fine for now.",
+      "parentUuid": "42824200_dd214c36",
+      "range": {
+        "startLine": 1485,
+        "startChar": 0,
+        "endLine": 1528,
+        "endChar": 0
+      },
+      "revId": "4ef01f19fd91fc708b641503c20b611160b9d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d117f8f_59a87dcd",
         "filename": "src/runtime/runtime-object.cc",
         "patchSetId": 5
