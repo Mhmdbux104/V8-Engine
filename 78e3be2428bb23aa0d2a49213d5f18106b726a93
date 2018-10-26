@@ -16,6 +16,24 @@
       "revId": "78e3be2428bb23aa0d2a49213d5f18106b726a93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a2b24a5_98d28cce",
+        "filename": "src/base/macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1188132
+      },
+      "writtenOn": "2018-10-26T13:42:57Z",
+      "side": 1,
+      "message": "Moved to `src\\base\\debug\\stack_trace_win.cc`",
+      "parentUuid": "8e9dd440_172f8b60",
+      "revId": "78e3be2428bb23aa0d2a49213d5f18106b726a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
