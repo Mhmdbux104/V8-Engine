@@ -22,6 +22,23 @@
       "revId": "ad84cd7e4de0edd9f7951e35feef774cb485eaeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcaaf91b_6cfe5dc0",
+        "filename": "tools/unittests/run_perf_test.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-27T01:45:30Z",
+      "side": 1,
+      "message": "The command.Command is set to None at this point and will be overriden after call to command.setup in the DesktopPlatform.__init__ function. However, since we simulate Linux on line 150 below, it should be safe to mock PosixCommand here.",
+      "revId": "ad84cd7e4de0edd9f7951e35feef774cb485eaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
