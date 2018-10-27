@@ -6,6 +6,7 @@
 
 #include "src/base/platform/platform.h"
 #include "src/conversions.h"
+#include "src/unicode-decoder.h"
 
 namespace v8 {
 namespace tracing {
@@ -26,14 +27,25 @@ const bool kStackTypeArray = true;
 
 void EscapeAndAppendString(const char* value, std::string* result) {
   *result += '"';
-  while (*value) {
-    unsigned char c = *value++;
+  internal::Vector<const char> utf8_str(value, strlen(value));
+  for (unibrow::Utf8Iterator utf8_iterator(utf8_str); !utf8_iterator.Done();
+       ++utf8_iterator) {
+    uint16_t c = *utf8_iterator;
     switch (c) {
-      case '\t':
-        *result += "\\t";
+      case '\b':
+        *result += "\\b";
+        break;
+      case '\f':
+        *result += "\\f";
         break;
       case '\n':
         *result += "\\n";
+        break;
+      case '\r':
+        *result += "\\r";
+        break;
+      case '\t':
+        *result += "\\t";
         break;
       case '\"':
         *result += "\\\"";
@@ -42,14 +54,13 @@ void EscapeAndAppendString(const char* value, std::string* result) {
         *result += "\\\\";
         break;
       default:
-        if (c < '\x20' || c == '\x7F') {
+        if (c < 0x20 || c >= 0x7F) {
           char number_buffer[8];
-          base::OS::SNPrintF(
-              number_buffer, arraysize(number_buffer), "\\x%02X",
-              static_cast<unsigned>(static_cast<unsigned char>(c)));
+          base::OS::SNPrintF(number_buffer, arraysize(number_buffer), "\\u%04X",
+                             c);
           *result += number_buffer;
         } else {
-          *result += c;
+          *result += static_cast<char>(c);
         }
     }
   }
