@@ -22,6 +22,30 @@
       "revId": "288d1cc81e5de0d476bd6108366e789d640950aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cd361b6_24142491",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-27T01:19:45Z",
+      "side": 1,
+      "message": "Moved this comment to the latest patchset.",
+      "parentUuid": "18fb2cc5_96090e71",
+      "range": {
+        "startLine": 709,
+        "startChar": 7,
+        "endLine": 709,
+        "endChar": 28
+      },
+      "revId": "288d1cc81e5de0d476bd6108366e789d640950aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

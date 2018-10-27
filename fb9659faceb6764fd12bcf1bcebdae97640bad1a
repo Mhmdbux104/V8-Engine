@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "835a5da5_72a45755",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-27T01:19:45Z",
+      "side": 0,
+      "message": "This file is renamed to avoid file name conflict between PRESUBMIT.py and presubmit.py on case-insensitive file systems such as NTFS on Windows.",
+      "revId": "fb9659faceb6764fd12bcf1bcebdae97640bad1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
