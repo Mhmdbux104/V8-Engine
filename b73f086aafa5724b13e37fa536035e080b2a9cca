@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9766239a_b89c0929",
+        "filename": "test/intl/segmenter/segment-line-following-modes.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-27T06:49:41Z",
+      "side": 1,
+      "message": "remove one extra SPACE please",
+      "range": {
+        "startLine": 53,
+        "startChar": 38,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "b73f086aafa5724b13e37fa536035e080b2a9cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
