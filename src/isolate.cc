@@ -2481,6 +2481,7 @@ Isolate::Isolate()
       promise_hook_(nullptr),
       host_import_module_dynamically_callback_(nullptr),
       host_initialize_import_meta_object_callback_(nullptr),
+      host_execute_dynamic_module_callback_(nullptr),
       load_start_time_ms_(0),
 #ifdef V8_INTL_SUPPORT
       language_singleton_regexp_matcher_(nullptr),
@@ -3824,6 +3825,17 @@ Handle<JSObject> Isolate::RunHostInitializeImportMetaObjectCallback(
 void Isolate::SetHostInitializeImportMetaObjectCallback(
     HostInitializeImportMetaObjectCallback callback) {
   host_initialize_import_meta_object_callback_ = callback;
+}
+
+void Isolate::RunHostExecuteDynamicModuleCallback(Handle<Module> module) {
+  v8::Local<v8::Context> api_context = v8::Utils::ToLocal(native_context());
+  host_execute_dynamic_module_callback_(
+      api_context, Utils::Convert<v8::internal::Object, DynamicModule>(module));
+}
+
+void Isolate::SetHostExecuteDynamicModuleCallback(
+    HostExecuteDynamicModuleCallback callback) {
+  host_execute_dynamic_module_callback_ = callback;
 }
 
 void Isolate::SetAtomicsWaitCallback(v8::Isolate::AtomicsWaitCallback callback,
