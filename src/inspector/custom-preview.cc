@@ -379,13 +379,8 @@ void generateCustomPreview(int sessionId, const String16& groupName,
         reportError(context, tryCatch, "cannot find context with specified id");
         return;
       }
-      (*preview)->setBodyGetterId(String16::concat(
-          "{\"injectedScriptId\":",
-          String16::fromInteger(InspectedContext::contextId(context)),
-          ",\"id\":",
-          String16::fromInteger(
-              injectedScript->bindObject(bodyFunction, groupName)),
-          "}"));
+      (*preview)->setBodyGetterId(
+          injectedScript->bindObject(bodyFunction, groupName));
     }
     return;
   }
