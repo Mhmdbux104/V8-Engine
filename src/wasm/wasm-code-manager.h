@@ -334,6 +334,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
   }
   const WasmModule* module() const { return module_.get(); }
   WasmEngine* wasm_engine() const { return wasm_engine_; }
+  size_t committed_code_space() const { return committed_code_space_.load(); }
 
   WasmCode* Lookup(Address) const;
 
@@ -494,7 +495,8 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   // using sampling based on regular intervals independent of the GC.
   static void InstallSamplingGCCallback(Isolate* isolate);
 
-  static size_t EstimateNativeModuleSize(const WasmModule* module);
+  static size_t EstimateNativeModuleCodeSize(const WasmModule* module);
+  static size_t EstimateNativeModuleNonCodeSize(const WasmModule* module);
 
  private:
   friend class NativeModule;
