@@ -67,6 +67,10 @@ class Module : public Struct, public NeverReadOnlySpaceObject {
     kErrored
   };
 
+  // TODO(neis): Don't store those in the module object?
+  DECL_INT_ACCESSORS(dfs_index)
+  DECL_INT_ACCESSORS(dfs_ancestor_index)
+
   // The exception in the case {status} is kErrored.
   Object* GetException();
 
@@ -90,6 +94,10 @@ class Module : public Struct, public NeverReadOnlySpaceObject {
   // a JSObject afterwards.
   DECL_ACCESSORS(import_meta, Object)
 
+  // Whether this module represents a dynamic module
+  DECL_INT_ACCESSORS(module_type)
+  enum Type { kSourceTextModule, kDynamicModule };
+
   // Get the ModuleInfo associated with the code.
   inline ModuleInfo* info() const;
 
@@ -111,16 +119,19 @@ class Module : public Struct, public NeverReadOnlySpaceObject {
   static void StoreVariable(Handle<Module> module, int cell_index,
                             Handle<Object> value);
 
+  static Handle<Cell> CreateDynamicExport(Isolate* isolate,
+                                          Handle<Module> module,
+                                          Handle<String> name);
+
   // Get the namespace object for [module_request] of [module].  If it doesn't
   // exist yet, it is created.
-  static Handle<JSModuleNamespace> GetModuleNamespace(Isolate* isolate,
-                                                      Handle<Module> module,
-                                                      int module_request);
+  static MaybeHandle<JSModuleNamespace> GetModuleNamespace(
+      Isolate* isolate, Handle<Module> module, int module_request);
 
   // Get the namespace object for [module].  If it doesn't exist yet, it is
   // created.
-  static Handle<JSModuleNamespace> GetModuleNamespace(Isolate* isolate,
-                                                      Handle<Module> module);
+  static MaybeHandle<JSModuleNamespace> GetModuleNamespace(
+      Isolate* isolate, Handle<Module> module);
 
   static const int kCodeOffset = HeapObject::kHeaderSize;
   static const int kExportsOffset = kCodeOffset + kPointerSize;
@@ -136,24 +147,13 @@ class Module : public Struct, public NeverReadOnlySpaceObject {
   static const int kExceptionOffset = kDfsAncestorIndexOffset + kPointerSize;
   static const int kScriptOffset = kExceptionOffset + kPointerSize;
   static const int kImportMetaOffset = kScriptOffset + kPointerSize;
-  static const int kSize = kImportMetaOffset + kPointerSize;
+  static const int kModuleTypeOffset = kImportMetaOffset + kPointerSize;
+  static const int kSize = kModuleTypeOffset + kPointerSize;
 
  private:
   friend class Factory;
 
   DECL_ACCESSORS(exception, Object)
-
-  // TODO(neis): Don't store those in the module object?
-  DECL_INT_ACCESSORS(dfs_index)
-  DECL_INT_ACCESSORS(dfs_ancestor_index)
-
-  // Helpers for Instantiate and Evaluate.
-
-  static void CreateExport(Isolate* isolate, Handle<Module> module,
-                           int cell_index, Handle<FixedArray> names);
-  static void CreateIndirectExport(Isolate* isolate, Handle<Module> module,
-                                   Handle<String> name,
-                                   Handle<ModuleInfoEntry> entry);
 
   // The [must_resolve] argument indicates whether or not an exception should be
   // thrown in case the module does not provide an export named [name]
@@ -223,6 +223,7 @@ class JSModuleNamespace : public JSObject {
 
   // The actual module whose namespace is being represented.
   DECL_ACCESSORS(module, Module)
+  DECL_INT_ACCESSORS(pending_dynamic_reexports_cnt)
 
   // Retrieve the value exported by [module] under the given [name]. If there is
   // no such export, return Just(undefined). If the export is uninitialized,
@@ -243,7 +244,10 @@ class JSModuleNamespace : public JSObject {
   };
 
   static const int kModuleOffset = JSObject::kHeaderSize;
-  static const int kHeaderSize = kModuleOffset + kPointerSize;
+  static const int kPendingDynamicReexportsCntOffset =
+      kModuleOffset + kPointerSize;
+  static const int kHeaderSize =
+      kPendingDynamicReexportsCntOffset + kPointerSize;
 
   static const int kSize = kHeaderSize + kPointerSize * kInObjectFieldCount;
 

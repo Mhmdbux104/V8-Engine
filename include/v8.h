@@ -1344,6 +1344,18 @@ class V8_EXPORT Module {
 };
 
 /**
+ * A Dynamic JavaScript module
+ */
+class V8_EXPORT DynamicModule : public Module {
+ public:
+  /**
+   * Set an export value, corresponding to an export name
+   */
+  void SetExport(Isolate* isolate, Local<String> export_name,
+                 Local<Value> value);
+};
+
+/**
  * A compiled JavaScript script, tied to a Context which was active when the
  * script was compiled.
  */
@@ -1665,6 +1677,12 @@ class V8_EXPORT ScriptCompiler {
       Isolate* isolate, Source* source,
       CompileOptions options = kNoCompileOptions,
       NoCacheReason no_cache_reason = kNoCacheNoReason);
+
+  /**
+   * Create a new Dynamic Module.
+   */
+  static V8_WARN_UNUSED_RESULT MaybeLocal<DynamicModule> CreateDynamicModule(
+      Isolate* isolate);
 
   /**
    * Compile a function for a given context. This is equivalent to running
@@ -6518,6 +6536,15 @@ typedef void (*HostInitializeImportMetaObjectCallback)(Local<Context> context,
                                                        Local<Object> meta);
 
 /**
+ * HostExecuteDynamicModuleCallback is called at the exact point
+ * of execution of a dynamic module in the graph.
+ *
+ * It should call Module::SetExport for each defined export.
+ */
+typedef void (*HostExecuteDynamicModuleCallback)(Local<Context> context,
+                                                 Local<DynamicModule> module);
+
+/**
  * PromiseHook with type kInit is called when a new promise is
  * created. When a new promise is created as part of the chain in the
  * case of Promise.then or in the intermediate promises created by
@@ -7493,6 +7520,13 @@ class V8_EXPORT Isolate {
    */
   void SetHostInitializeImportMetaObjectCallback(
       HostInitializeImportMetaObjectCallback callback);
+
+  /**
+   * This specifies the callback called by Dynamic Module records
+   * at their exact point of execution in the module graph.
+   */
+  void SetHostExecuteDynamicModuleCallback(
+      HostExecuteDynamicModuleCallback callback);
 
   /**
    * Optional notification that the system is running low on memory.

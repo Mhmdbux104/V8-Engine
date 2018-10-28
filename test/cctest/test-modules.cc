@@ -8,7 +8,9 @@
 
 namespace {
 
+using v8::Array;
 using v8::Context;
+using v8::DynamicModule;
 using v8::HandleScope;
 using v8::Isolate;
 using v8::Local;
@@ -380,11 +382,13 @@ TEST(ModuleNamespace) {
   Local<Module> module =
       ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
   CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+
   CHECK(module
             ->InstantiateModule(env.local(),
                                 CompileSpecifierAsModuleResolveCallback)
             .FromJust());
   CHECK_EQ(Module::kInstantiated, module->GetStatus());
+
   Local<Value> ns = module->GetModuleNamespace();
   CHECK_EQ(Module::kInstantiated, module->GetStatus());
   Local<v8::Object> nsobj = ns->ToObject(env.local()).ToLocalChecked();
@@ -436,6 +440,7 @@ TEST(ModuleNamespace) {
 
   CHECK(!try_catch.HasCaught());
   CHECK_EQ(Module::kInstantiated, module->GetStatus());
+
   module->Evaluate(env.local()).ToLocalChecked();
   CHECK_EQ(Module::kEvaluated, module->GetStatus());
 
@@ -470,5 +475,227 @@ TEST(ModuleNamespace) {
   }
 
   CHECK(!try_catch.HasCaught());
+}
+
+static Local<DynamicModule> dynamic;
+
+void HostExecuteDynamicModuleCallback(Local<Context> context,
+                                      Local<DynamicModule> module) {
+  Isolate* isolate = context->GetIsolate();
+  auto val = v8::Number::New(isolate, 10);
+  module->SetExport(isolate, v8_str("test"), val);
+}
+
+MaybeLocal<Module> ResolveCallbackDynamicModule(Local<Context> context,
+                                                Local<String> specifier,
+                                                Local<Module> referrer) {
+  Isolate* isolate = CcTest::isolate();
+  if (specifier->StrictEquals(v8_str("dynamic"))) {
+    return dynamic;
+  } else if (specifier->StrictEquals(v8_str("./dep1.js"))) {
+    return dep1;
+  } else if (specifier->StrictEquals(v8_str("./dep2.js"))) {
+    return dep2;
+  } else {
+    isolate->ThrowException(v8_str("boom"));
+    return MaybeLocal<Module>();
+  }
+}
+
+TEST(DynamicModule) {
+  Isolate* isolate = CcTest::isolate();
+  HandleScope scope(isolate);
+  LocalContext env;
+  v8::TryCatch try_catch(isolate);
+
+  dynamic = ScriptCompiler::CreateDynamicModule(isolate).ToLocalChecked();
+
+  isolate->SetHostExecuteDynamicModuleCallback(
+      HostExecuteDynamicModuleCallback);
+
+  Local<String> source_text = v8_str("export { test as p } from 'dynamic'");
+  ScriptOrigin origin = ModuleOrigin(v8_str("file.js"), CcTest::isolate());
+  ScriptCompiler::Source source(source_text, origin);
+  Local<Module> module =
+      ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+  CHECK_EQ(module->GetStatus(), Module::kUninstantiated);
+  CHECK(module->InstantiateModule(env.local(), ResolveCallbackDynamicModule)
+            .FromJust());
+
+  CHECK_EQ(Module::kInstantiated, module->GetStatus());
+  CHECK_EQ(Module::kInstantiated, dynamic->GetStatus());
+
+  module->Evaluate(env.local()).ToLocalChecked();
+
+  CHECK_EQ(Module::kEvaluated, module->GetStatus());
+  CHECK_EQ(Module::kEvaluated, dynamic->GetStatus());
+
+  Local<Value> ns = module->GetModuleNamespace();
+  Local<v8::Object> nsobj = ns->ToObject(env.local()).ToLocalChecked();
+
+  // export was set by dynamic execute hook
+  {
+    auto testVal = nsobj->Get(env.local(), v8_str("p")).ToLocalChecked();
+    CHECK_EQ(10, testVal->Int32Value(env.local()).FromJust());
+  }
+
+  // export can be mutated
+  {
+    auto val = v8::Number::New(isolate, 5);
+    dynamic->SetExport(isolate, v8_str("test"), val);
+
+    auto testVal = nsobj->Get(env.local(), v8_str("p")).ToLocalChecked();
+    CHECK_EQ(5, testVal->Int32Value(env.local()).FromJust());
+  }
+
+  CHECK(!try_catch.HasCaught());
+}
+
+TEST(DynamicModuleNamespaces) {
+  Isolate* isolate = CcTest::isolate();
+  HandleScope scope(isolate);
+  LocalContext env;
+  v8::TryCatch try_catch(isolate);
+
+  dynamic = ScriptCompiler::CreateDynamicModule(isolate).ToLocalChecked();
+
+  isolate->SetHostExecuteDynamicModuleCallback(
+      HostExecuteDynamicModuleCallback);
+
+  {
+    Local<String> source_text = v8_str("export * from 'dynamic'");
+    ScriptOrigin origin = ModuleOrigin(v8_str("dep1.js"), CcTest::isolate());
+    ScriptCompiler::Source source(source_text, origin);
+    dep1 = ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+  }
+
+  Local<String> source_text =
+      v8_str("import * as X from './dep1.js'; export { X }");
+  ScriptOrigin origin = ModuleOrigin(v8_str("file.js"), CcTest::isolate());
+  ScriptCompiler::Source source(source_text, origin);
+  Local<Module> module =
+      ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+  CHECK_EQ(module->GetStatus(), Module::kUninstantiated);
+  CHECK(module->InstantiateModule(env.local(), ResolveCallbackDynamicModule)
+            .FromJust());
+
+  CHECK_EQ(Module::kInstantiated, module->GetStatus());
+  CHECK_EQ(Module::kInstantiated, dep1->GetStatus());
+  CHECK_EQ(Module::kInstantiated, dynamic->GetStatus());
+
+  module->Evaluate(env.local()).ToLocalChecked();
+
+  CHECK_EQ(Module::kEvaluated, module->GetStatus());
+  CHECK_EQ(Module::kEvaluated, dep1->GetStatus());
+  CHECK_EQ(Module::kEvaluated, dynamic->GetStatus());
+
+  {
+    Local<Value> ns = dynamic->GetModuleNamespace();
+    Local<v8::Object> nsobj = ns->ToObject(env.local()).ToLocalChecked();
+
+    auto testVal = nsobj->Get(env.local(), v8_str("test")).ToLocalChecked();
+    CHECK_EQ(10, testVal->Int32Value(env.local()).FromJust());
+  }
+
+  {
+    Local<Value> ns = dep1->GetModuleNamespace();
+    Local<v8::Object> nsobj = ns->ToObject(env.local()).ToLocalChecked();
+
+    auto testVal = nsobj->Get(env.local(), v8_str("test")).ToLocalChecked();
+    CHECK_EQ(10, testVal->Int32Value(env.local()).FromJust());
+  }
+
+  Local<Value> ns = module->GetModuleNamespace();
+  Local<v8::Object> nsobj = ns->ToObject(env.local()).ToLocalChecked();
+
+  Local<Value> dyn_ns = nsobj->Get(env.local(), v8_str("X")).ToLocalChecked();
+  Local<v8::Object> dyn_nsobj = dyn_ns->ToObject(env.local()).ToLocalChecked();
+
+  auto testVal = dyn_nsobj->Get(env.local(), v8_str("test")).ToLocalChecked();
+  CHECK_EQ(10, testVal->Int32Value(env.local()).FromJust());
+
+  CHECK(!try_catch.HasCaught());
+}
+
+TEST(DynamicUnfinishedModuleNamespacesThrow) {
+  Isolate* isolate = CcTest::isolate();
+  HandleScope scope(isolate);
+  LocalContext env;
+  v8::TryCatch try_catch(isolate);
+
+  Local<v8::Object> ReferenceError =
+      CompileRun("ReferenceError")->ToObject(env.local()).ToLocalChecked();
+
+  dynamic = ScriptCompiler::CreateDynamicModule(isolate).ToLocalChecked();
+
+  isolate->SetHostExecuteDynamicModuleCallback(
+      HostExecuteDynamicModuleCallback);
+
+  {
+    Local<String> source_text =
+        v8_str("import './dep2.js'; export * from 'dynamic'");
+    ScriptOrigin origin = ModuleOrigin(v8_str("dep1.js"), CcTest::isolate());
+    ScriptCompiler::Source source(source_text, origin);
+    dep1 = ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+  }
+
+  {
+    Local<String> source_text = v8_str("import * as X from './dep1.js'");
+    ScriptOrigin origin = ModuleOrigin(v8_str("dep2.js"), CcTest::isolate());
+    ScriptCompiler::Source source(source_text, origin);
+    dep2 = ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+  }
+
+  CHECK_EQ(dep1->GetStatus(), Module::kUninstantiated);
+  CHECK(dep1->InstantiateModule(env.local(), ResolveCallbackDynamicModule)
+            .IsNothing());
+
+  CHECK_EQ(Module::kUninstantiated, dep1->GetStatus());
+  CHECK_EQ(Module::kUninstantiated, dep2->GetStatus());
+  CHECK_EQ(Module::kInstantiated, dynamic->GetStatus());
+
+  CHECK(try_catch.HasCaught());
+  // DynamicModuleNamespaceUnfinished
+  CHECK(try_catch.Exception()
+            ->InstanceOf(env.local(), ReferenceError)
+            .FromJust());
+}
+
+TEST(DynamicModuleUnknownExport) {
+  Isolate* isolate = CcTest::isolate();
+  HandleScope scope(isolate);
+  LocalContext env;
+  v8::TryCatch try_catch(isolate);
+
+  Local<v8::Object> ReferenceError =
+      CompileRun("ReferenceError")->ToObject(env.local()).ToLocalChecked();
+
+  dynamic = ScriptCompiler::CreateDynamicModule(isolate).ToLocalChecked();
+
+  isolate->SetHostExecuteDynamicModuleCallback(
+      HostExecuteDynamicModuleCallback);
+
+  Local<String> source_text = v8_str("export { p } from 'dynamic'");
+  ScriptOrigin origin = ModuleOrigin(v8_str("file.js"), CcTest::isolate());
+  ScriptCompiler::Source source(source_text, origin);
+  Local<Module> module =
+      ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
+  CHECK_EQ(module->GetStatus(), Module::kUninstantiated);
+  CHECK(module->InstantiateModule(env.local(), ResolveCallbackDynamicModule)
+            .FromJust());
+
+  CHECK_EQ(Module::kInstantiated, module->GetStatus());
+  CHECK_EQ(Module::kInstantiated, dynamic->GetStatus());
+
+  CHECK(module->Evaluate(env.local()).IsEmpty());
+
+  CHECK_EQ(Module::kErrored, module->GetStatus());
+  CHECK_EQ(Module::kErrored, dynamic->GetStatus());
+
+  CHECK(try_catch.HasCaught());
+  // ExportNameUndefined
+  CHECK(try_catch.Exception()
+            ->InstanceOf(env.local(), ReferenceError)
+            .FromJust());
 }
 }  // anonymous namespace
