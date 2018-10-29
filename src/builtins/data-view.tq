@@ -691,7 +691,6 @@ module data_view {
 
       let getIndexFloat: float64 = Convert<float64>(getIndex);
       let getIndexWord: uintptr = Convert<uintptr>(getIndexFloat);
-
       let viewOffsetWord: uintptr = dataView.byte_offset;
       let viewSizeFloat: float64 = Convert<float64>(dataView.byte_length);
       let elementSizeFloat: float64 =
@@ -713,7 +712,6 @@ module data_view {
 
       let getIndexFloat: float64 = Convert<float64>(getIndex);
       let getIndexWord: uintptr = Convert<uintptr>(getIndexFloat);
-
       let viewOffsetWord: uintptr = dataView.byte_offset;
       let viewSizeFloat: float64 = Convert<float64>(dataView.byte_length);
       let elementSizeFloat: float64 =
