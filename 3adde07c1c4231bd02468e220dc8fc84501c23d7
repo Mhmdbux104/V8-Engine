@@ -16,6 +16,47 @@
       "revId": "3adde07c1c4231bd02468e220dc8fc84501c23d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec3450f6_f7b2736d",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-29T15:07:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "31cc72db_f8076d6e",
+      "revId": "3adde07c1c4231bd02468e220dc8fc84501c23d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18971bdb_408106bd",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-29T15:07:48Z",
+      "side": 1,
+      "message": "As discussed, I assume this is a copy of the old code.",
+      "range": {
+        "startLine": 1528,
+        "startChar": 6,
+        "endLine": 1557,
+        "endChar": 7
+      },
+      "revId": "3adde07c1c4231bd02468e220dc8fc84501c23d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
