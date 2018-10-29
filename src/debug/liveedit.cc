@@ -1043,6 +1043,8 @@ void UpdatePositions(Isolate* isolate, Handle<SharedFunctionInfo> sfi,
 void LiveEdit::PatchScript(Isolate* isolate, Handle<Script> script,
                            Handle<String> new_source, bool preview,
                            debug::LiveEditResult* result) {
+  isolate->heap()->CollectAllAvailableGarbage(
+      GarbageCollectionReason::kUnknown);
   std::vector<SourceChangeRange> diffs;
   LiveEdit::CompareStrings(isolate,
                            handle(String::cast(script->source()), isolate),
