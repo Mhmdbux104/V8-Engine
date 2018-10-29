@@ -72,6 +72,29 @@
     },
     {
       "key": {
+        "uuid": "44bec89d_8fc15506",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2891,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-29T16:58:03Z",
+      "side": 1,
+      "message": "nit: I think the C++ coding style[1] wants these to be pointers instead of references. If it were up to me, I\u0027d keep it as is because I actually feel it is more readable this way. Decision is up to you. :)\n\n[1] https://google.github.io/styleguide/cppguide.html#Reference_Arguments",
+      "range": {
+        "startLine": 2891,
+        "startChar": 4,
+        "endLine": 2891,
+        "endChar": 40
+      },
+      "revId": "3db87542ff4a01cc357a0877f32741c427d05861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0bbeedd_f28fe8eb",
         "filename": "src/compiler/register-allocator.cc",
         "patchSetId": 2
