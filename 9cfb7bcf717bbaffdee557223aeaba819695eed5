@@ -52,6 +52,24 @@
       "revId": "9cfb7bcf717bbaffdee557223aeaba819695eed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6874e27_acf6febb",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-29T12:10:43Z",
+      "side": 1,
+      "message": "Ok, it\u0027s not used for the actual compilation, but it\u0027s used by the WasmCompilationUnit in ExecuteCompilation. And since the Counters are not specific to individual units, I want to move it out of the WasmCompilationUnit.\nI uploaded an alternative CL to pass the Counters explicitly where they are needed: https://crrev.com/c/1304297\n\nI still slightly favor this CL, but only because it avoids a few extra parameters.\nWDYT?",
+      "parentUuid": "01b8ab7e_275debca",
+      "revId": "9cfb7bcf717bbaffdee557223aeaba819695eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
