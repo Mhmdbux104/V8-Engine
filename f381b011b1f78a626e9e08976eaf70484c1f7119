@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "552420e4_70e9e96a",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-29T22:13:19Z",
+      "side": 1,
+      "message": "nit: I think it would make sense to move TorqueAssembler::Goto to CodeAssembler and use it here.",
+      "range": {
+        "startLine": 1122,
+        "startChar": 0,
+        "endLine": 1123,
+        "endChar": 29
+      },
+      "revId": "f381b011b1f78a626e9e08976eaf70484c1f7119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78e5508e_69b52916",
         "filename": "src/compiler/code-assembler.cc",
         "patchSetId": 5
@@ -234,6 +257,46 @@
       "revId": "f381b011b1f78a626e9e08976eaf70484c1f7119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b46752e9_00594ccf",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-29T22:13:19Z",
+      "side": 1,
+      "message": "Why bind the unused result to a Node*?",
+      "revId": "f381b011b1f78a626e9e08976eaf70484c1f7119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c83bb5dc_6a1874ba",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-29T22:13:19Z",
+      "side": 1,
+      "message": "I think this should be GetNeverType(). That being said, I think it\u0027s easier to just pass a boolean: instruction.IsBlockTerminator() should do it. (In the case of CallCsaMacroAndBranchInstruction, it would be instruction.return_continuation \u003d\u003d base::nullopt.)",
+      "range": {
+        "startLine": 336,
+        "startChar": 47,
+        "endLine": 336,
+        "endChar": 58
+      },
+      "revId": "f381b011b1f78a626e9e08976eaf70484c1f7119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
