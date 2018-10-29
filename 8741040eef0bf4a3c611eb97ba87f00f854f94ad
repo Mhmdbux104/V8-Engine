@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79ece805_8188b430",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2673,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-29T09:16:15Z",
+      "side": 0,
+      "message": "Nice, thanks for the heads-up.",
+      "range": {
+        "startLine": 2673,
+        "startChar": 2,
+        "endLine": 2673,
+        "endChar": 48
+      },
+      "revId": "8741040eef0bf4a3c611eb97ba87f00f854f94ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
