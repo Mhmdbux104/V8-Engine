@@ -1587,13 +1587,13 @@ Handle<Script> Factory::CloneScript(Handle<Script> script) {
   return new_script;
 }
 
-Handle<CallableTask> Factory::NewCallableTask(Handle<JSReceiver> callable,
-                                              Handle<Context> context) {
+Handle<CallableTask> Factory::NewCallableTask(
+    Handle<JSReceiver> callable, Handle<NativeContext> native_context) {
   DCHECK(callable->IsCallable());
   Handle<CallableTask> microtask =
       Handle<CallableTask>::cast(NewStruct(CALLABLE_TASK_TYPE));
   microtask->set_callable(*callable);
-  microtask->set_context(*context);
+  microtask->set_native_context(*native_context);
   return microtask;
 }
 
@@ -1608,15 +1608,16 @@ Handle<CallbackTask> Factory::NewCallbackTask(Handle<Foreign> callback,
 
 Handle<PromiseResolveThenableJobTask> Factory::NewPromiseResolveThenableJobTask(
     Handle<JSPromise> promise_to_resolve, Handle<JSReceiver> then,
-    Handle<JSReceiver> thenable, Handle<Context> context) {
+    Handle<JSReceiver> thenable, Handle<NativeContext> native_context) {
   DCHECK(then->IsCallable());
+  DCHECK(native_context->IsNativeContext());
   Handle<PromiseResolveThenableJobTask> microtask =
       Handle<PromiseResolveThenableJobTask>::cast(
           NewStruct(PROMISE_RESOLVE_THENABLE_JOB_TASK_TYPE));
   microtask->set_promise_to_resolve(*promise_to_resolve);
   microtask->set_then(*then);
   microtask->set_thenable(*thenable);
-  microtask->set_context(*context);
+  microtask->set_native_context(*native_context);
   return microtask;
 }
 

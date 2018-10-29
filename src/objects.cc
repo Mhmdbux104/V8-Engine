@@ -16413,7 +16413,7 @@ Handle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
           ReadOnlyRoots(isolate).promise_fulfill_reaction_job_task_map());
       Handle<PromiseFulfillReactionJobTask>::cast(task)->set_argument(
           *argument);
-      Handle<PromiseFulfillReactionJobTask>::cast(task)->set_context(
+      Handle<PromiseFulfillReactionJobTask>::cast(task)->set_native_context(
           *isolate->native_context());
       STATIC_ASSERT(PromiseReaction::kFulfillHandlerOffset ==
                     PromiseFulfillReactionJobTask::kHandlerOffset);
@@ -16425,7 +16425,7 @@ Handle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
       task->synchronized_set_map(
           ReadOnlyRoots(isolate).promise_reject_reaction_job_task_map());
       Handle<PromiseRejectReactionJobTask>::cast(task)->set_argument(*argument);
-      Handle<PromiseRejectReactionJobTask>::cast(task)->set_context(
+      Handle<PromiseRejectReactionJobTask>::cast(task)->set_native_context(
           *isolate->native_context());
       Handle<PromiseRejectReactionJobTask>::cast(task)->set_handler(handler);
       STATIC_ASSERT(PromiseReaction::kPromiseOrCapabilityOffset ==

@@ -89,15 +89,16 @@ class PromiseBuiltinsAssembler : public CodeStubAssembler {
   Node* AllocatePromiseReaction(Node* next, Node* promise_or_capability,
                                 Node* fulfill_handler, Node* reject_handler);
 
-  Node* AllocatePromiseReactionJobTask(RootIndex map_root_index, Node* context,
-                                       Node* argument, Node* handler,
-                                       Node* promise_or_capability);
-  Node* AllocatePromiseReactionJobTask(Node* map, Node* context, Node* argument,
+  Node* AllocatePromiseReactionJobTask(RootIndex map_root_index,
+                                       Node* native_context, Node* argument,
                                        Node* handler,
+                                       Node* promise_or_capability);
+  Node* AllocatePromiseReactionJobTask(Node* map, Node* native_context,
+                                       Node* argument, Node* handler,
                                        Node* promise_or_capability);
   Node* AllocatePromiseResolveThenableJobTask(Node* promise_to_resolve,
                                               Node* then, Node* thenable,
-                                              Node* context);
+                                              Node* native_context);
 
   std::pair<Node*, Node*> CreatePromiseResolvingFunctions(
       Node* promise, Node* native_context, Node* promise_context);

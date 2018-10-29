@@ -13,6 +13,8 @@
 namespace v8 {
 namespace internal {
 
+class NativeContext;
+
 // Abstract base class for all microtasks that can be scheduled on the
 // microtask queue. This class merely serves the purpose of a marker
 // interface.
@@ -53,11 +55,11 @@ class CallbackTask : public Microtask {
 class CallableTask : public Microtask {
  public:
   DECL_ACCESSORS(callable, JSReceiver)
-  DECL_ACCESSORS(context, Context)
+  DECL_ACCESSORS(native_context, NativeContext)
 
   static const int kCallableOffset = Microtask::kHeaderSize;
-  static const int kContextOffset = kCallableOffset + kPointerSize;
-  static const int kSize = kContextOffset + kPointerSize;
+  static const int kNativeContextOffset = kCallableOffset + kPointerSize;
+  static const int kSize = kNativeContextOffset + kPointerSize;
 
   // Dispatched behavior.
   DECL_CAST(CallableTask)

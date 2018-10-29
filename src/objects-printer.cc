@@ -1619,7 +1619,7 @@ void CallbackTask::CallbackTaskPrint(std::ostream& os) {  // NOLINT
 
 void CallableTask::CallableTaskPrint(std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "CallableTask");
-  os << "\n - context: " << Brief(context());
+  os << "\n - context: " << Brief(native_context());
   os << "\n - callable: " << Brief(callable());
   os << "\n";
 }
@@ -1628,7 +1628,7 @@ void PromiseFulfillReactionJobTask::PromiseFulfillReactionJobTaskPrint(
     std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "PromiseFulfillReactionJobTask");
   os << "\n - argument: " << Brief(argument());
-  os << "\n - context: " << Brief(context());
+  os << "\n - context: " << Brief(native_context());
   os << "\n - handler: " << Brief(handler());
   os << "\n - promise_or_capability: " << Brief(promise_or_capability());
   os << "\n";
@@ -1638,7 +1638,7 @@ void PromiseRejectReactionJobTask::PromiseRejectReactionJobTaskPrint(
     std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "PromiseRejectReactionJobTask");
   os << "\n - argument: " << Brief(argument());
-  os << "\n - context: " << Brief(context());
+  os << "\n - context: " << Brief(native_context());
   os << "\n - handler: " << Brief(handler());
   os << "\n - promise_or_capability: " << Brief(promise_or_capability());
   os << "\n";
@@ -1647,7 +1647,7 @@ void PromiseRejectReactionJobTask::PromiseRejectReactionJobTaskPrint(
 void PromiseResolveThenableJobTask::PromiseResolveThenableJobTaskPrint(
     std::ostream& os) {  // NOLINT
   HeapObject::PrintHeader(os, "PromiseResolveThenableJobTask");
-  os << "\n - context: " << Brief(context());
+  os << "\n - context: " << Brief(native_context());
   os << "\n - promise_to_resolve: " << Brief(promise_to_resolve());
   os << "\n - then: " << Brief(then());
   os << "\n - thenable: " << Brief(thenable());

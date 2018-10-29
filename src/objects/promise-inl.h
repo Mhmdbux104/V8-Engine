@@ -27,13 +27,15 @@ ACCESSORS(PromiseReaction, fulfill_handler, HeapObject, kFulfillHandlerOffset)
 ACCESSORS(PromiseReaction, promise_or_capability, HeapObject,
           kPromiseOrCapabilityOffset)
 
-ACCESSORS(PromiseResolveThenableJobTask, context, Context, kContextOffset)
+ACCESSORS(PromiseResolveThenableJobTask, native_context, NativeContext,
+          kNativeContextOffset)
 ACCESSORS(PromiseResolveThenableJobTask, promise_to_resolve, JSPromise,
           kPromiseToResolveOffset)
 ACCESSORS(PromiseResolveThenableJobTask, then, JSReceiver, kThenOffset)
 ACCESSORS(PromiseResolveThenableJobTask, thenable, JSReceiver, kThenableOffset)
 
-ACCESSORS(PromiseReactionJobTask, context, Context, kContextOffset)
+ACCESSORS(PromiseReactionJobTask, native_context, NativeContext,
+          kNativeContextOffset)
 ACCESSORS(PromiseReactionJobTask, argument, Object, kArgumentOffset);
 ACCESSORS(PromiseReactionJobTask, handler, HeapObject, kHandlerOffset);
 ACCESSORS(PromiseReactionJobTask, promise_or_capability, HeapObject,

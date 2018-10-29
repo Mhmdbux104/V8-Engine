@@ -433,12 +433,12 @@ class V8_EXPORT_PRIVATE Factory {
 
   // Allocate various microtasks.
   Handle<CallableTask> NewCallableTask(Handle<JSReceiver> callable,
-                                       Handle<Context> context);
+                                       Handle<NativeContext> native_context);
   Handle<CallbackTask> NewCallbackTask(Handle<Foreign> callback,
                                        Handle<Foreign> data);
   Handle<PromiseResolveThenableJobTask> NewPromiseResolveThenableJobTask(
       Handle<JSPromise> promise_to_resolve, Handle<JSReceiver> then,
-      Handle<JSReceiver> thenable, Handle<Context> context);
+      Handle<JSReceiver> thenable, Handle<NativeContext> native_context);
 
   Handle<MicrotaskQueue> NewMicrotaskQueue();
 

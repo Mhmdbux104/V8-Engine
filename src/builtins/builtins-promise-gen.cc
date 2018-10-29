@@ -417,14 +417,16 @@ Node* PromiseBuiltinsAssembler::AllocatePromiseReaction(
 }
 
 Node* PromiseBuiltinsAssembler::AllocatePromiseReactionJobTask(
-    Node* map, Node* context, Node* argument, Node* handler,
+    Node* map, Node* native_context, Node* argument, Node* handler,
     Node* promise_or_capability) {
+  CSA_ASSERT(this, IsNativeContext(native_context));
+
   Node* const microtask = Allocate(PromiseReactionJobTask::kSize);
   StoreMapNoWriteBarrier(microtask, map);
   StoreObjectFieldNoWriteBarrier(
       microtask, PromiseReactionJobTask::kArgumentOffset, argument);
   StoreObjectFieldNoWriteBarrier(
-      microtask, PromiseReactionJobTask::kContextOffset, context);
+      microtask, PromiseReactionJobTask::kNativeContextOffset, native_context);
   StoreObjectFieldNoWriteBarrier(
       microtask, PromiseReactionJobTask::kHandlerOffset, handler);
   StoreObjectFieldNoWriteBarrier(
@@ -444,12 +446,16 @@ Node* PromiseBuiltinsAssembler::AllocatePromiseReactionJobTask(
 }
 
 Node* PromiseBuiltinsAssembler::AllocatePromiseResolveThenableJobTask(
-    Node* promise_to_resolve, Node* then, Node* thenable, Node* context) {
+    Node* promise_to_resolve, Node* then, Node* thenable,
+    Node* native_context) {
+  CSA_ASSERT(this, IsNativeContext(native_context));
+
   Node* const microtask = Allocate(PromiseResolveThenableJobTask::kSize);
   StoreMapNoWriteBarrier(microtask,
                          RootIndex::kPromiseResolveThenableJobTaskMap);
   StoreObjectFieldNoWriteBarrier(
-      microtask, PromiseResolveThenableJobTask::kContextOffset, context);
+      microtask, PromiseResolveThenableJobTask::kNativeContextOffset,
+      native_context);
   StoreObjectFieldNoWriteBarrier(
       microtask, PromiseResolveThenableJobTask::kPromiseToResolveOffset,
       promise_to_resolve);
@@ -490,6 +496,7 @@ Node* PromiseBuiltinsAssembler::TriggerPromiseReactions(
   // Morph the {reactions} into PromiseReactionJobTasks and push them
   // onto the microtask queue.
   {
+    Node* native_context = LoadNativeContext(context);
     VARIABLE(var_current, MachineRepresentation::kTagged, reactions);
 
     Label loop(this, {&var_current}), done_loop(this);
@@ -509,8 +516,8 @@ Node* PromiseBuiltinsAssembler::TriggerPromiseReactions(
                                RootIndex::kPromiseFulfillReactionJobTaskMap);
         StoreObjectField(current, PromiseReactionJobTask::kArgumentOffset,
                          argument);
-        StoreObjectField(current, PromiseReactionJobTask::kContextOffset,
-                         context);
+        StoreObjectField(current, PromiseReactionJobTask::kNativeContextOffset,
+                         native_context);
         STATIC_ASSERT(PromiseReaction::kFulfillHandlerOffset ==
                       PromiseReactionJobTask::kHandlerOffset);
         STATIC_ASSERT(PromiseReaction::kPromiseOrCapabilityOffset ==
@@ -522,8 +529,8 @@ Node* PromiseBuiltinsAssembler::TriggerPromiseReactions(
                                RootIndex::kPromiseRejectReactionJobTaskMap);
         StoreObjectField(current, PromiseReactionJobTask::kArgumentOffset,
                          argument);
-        StoreObjectField(current, PromiseReactionJobTask::kContextOffset,
-                         context);
+        StoreObjectField(current, PromiseReactionJobTask::kNativeContextOffset,
+                         native_context);
         StoreObjectField(current, PromiseReactionJobTask::kHandlerOffset,
                          handler);
         STATIC_ASSERT(PromiseReaction::kPromiseOrCapabilityOffset ==
