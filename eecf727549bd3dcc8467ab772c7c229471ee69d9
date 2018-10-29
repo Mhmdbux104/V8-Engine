@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27222a9f_1d56975d",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-29T19:33:38Z",
+      "side": 1,
+      "message": "Please use value-\u003eptr() here: it\u0027s shorter now, and means we won\u0027t have to touch this line again when the Smi class is ported to the new design.",
+      "range": {
+        "startLine": 285,
+        "startChar": 29,
+        "endLine": 285,
+        "endChar": 61
+      },
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5881930f_3c767304",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-29T19:33:38Z",
+      "side": 1,
+      "message": "nit: how about just \"object\"?",
+      "range": {
+        "startLine": 160,
+        "startChar": 14,
+        "endLine": 160,
+        "endChar": 24
+      },
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39e12ec8_e0a41903",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-29T19:33:38Z",
+      "side": 1,
+      "message": "Please add:\n\n  // TODO(3770): Use \"object_ptr.IsHeapObject()\".\n\nI\u0027m right now working on a CL that will allow us to address that TODO.\n\nThanks for using ObjectPtr already, and sorry that it\u0027s for now a bit cumbersome!",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 22
+      },
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
