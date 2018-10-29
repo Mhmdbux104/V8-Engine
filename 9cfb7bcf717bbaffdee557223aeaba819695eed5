@@ -70,6 +70,24 @@
       "revId": "9cfb7bcf717bbaffdee557223aeaba819695eed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7131561_73f9d0e7",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-29T12:13:29Z",
+      "side": 1,
+      "message": "lgtm\u0027d the other CL. I prefer the extra parameter, because then CompilationEnv serves a very specific role, separate from the counters.",
+      "parentUuid": "c6874e27_acf6febb",
+      "revId": "9cfb7bcf717bbaffdee557223aeaba819695eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
