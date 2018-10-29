@@ -233,6 +233,15 @@ void VirtualMemory::Reset() {
   region_ = base::AddressRegion();
 }
 
+VirtualMemory VirtualMemory::Split(size_t new_size) {
+  CHECK_LT(new_size, size());
+  CHECK(IsAligned(new_size, page_allocator_->AllocatePageSize()));
+
+  size_t remainder_size = size() - new_size;
+  region_.set_size(new_size);
+  return VirtualMemory(page_allocator_, region_.end(), remainder_size);
+}
+
 bool VirtualMemory::SetPermissions(Address address, size_t size,
                                    PageAllocator::Permission access) {
   CHECK(InVM(address, size));
