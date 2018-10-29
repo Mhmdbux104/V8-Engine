@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "478333e9_474896b4",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-29T12:54:45Z",
+      "side": 1,
+      "message": "nit: WasmModule is const by design. For consistency with the rest of the code, suggest omitting it here.",
+      "revId": "5cc601476afe65aee1ce6df9f9dba4b7714771e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
