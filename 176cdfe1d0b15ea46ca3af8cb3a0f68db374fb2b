@@ -33,6 +33,24 @@
       "revId": "176cdfe1d0b15ea46ca3af8cb3a0f68db374fb2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a7f4e6_aeae92fc",
+        "filename": "test/mjsunit/regress/regress-crbug-899535.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-29T20:35:46Z",
+      "side": 1,
+      "message": "Yes, that\u0027s probably the reason why it took so long to fuzz this bug.",
+      "parentUuid": "0ab9f6c8_29c70c2a",
+      "revId": "176cdfe1d0b15ea46ca3af8cb3a0f68db374fb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
