@@ -16,6 +16,24 @@
       "revId": "5cc601476afe65aee1ce6df9f9dba4b7714771e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3724548_5095ed6f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-29T13:09:19Z",
+      "side": 1,
+      "message": "WasmModule is not const by design. I think it was ModuleEnv (now CompilationEnv) that\u0027s const by design. Also, the NativeModule only gives us a const pointer, so it also has to be const here.",
+      "parentUuid": "478333e9_474896b4",
+      "revId": "5cc601476afe65aee1ce6df9f9dba4b7714771e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
