@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bfa7da9b_e8a3897d",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2805,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-10-29T15:23:10Z",
+      "side": 1,
+      "message": "The underlying vectors or modified, which moves the end, so .end() is actually not constant.",
+      "parentUuid": "84d7dffe_f7808494",
+      "revId": "3db87542ff4a01cc357a0877f32741c427d05861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95ee3827_f4f6cb99",
         "filename": "src/compiler/register-allocator.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "3db87542ff4a01cc357a0877f32741c427d05861",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5564c136_94168cfc",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2817,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-10-29T15:23:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95ee3827_f4f6cb99",
+      "revId": "3db87542ff4a01cc357a0877f32741c427d05861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "83fa32c7_f22eef81",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3289,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-10-29T15:23:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c0bbeedd_f28fe8eb",
+      "revId": "3db87542ff4a01cc357a0877f32741c427d05861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a44c84d9_b5f0b2f0",
         "filename": "src/compiler/register-allocator.cc",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "3db87542ff4a01cc357a0877f32741c427d05861",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cc9d8aa_c5f55b06",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3326,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-10-29T15:23:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a44c84d9_b5f0b2f0",
+      "revId": "3db87542ff4a01cc357a0877f32741c427d05861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
