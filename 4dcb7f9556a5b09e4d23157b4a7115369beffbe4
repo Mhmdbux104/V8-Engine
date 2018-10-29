@@ -22,6 +22,30 @@
       "revId": "4dcb7f9556a5b09e4d23157b4a7115369beffbe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "679c34e3_b724e888",
+        "filename": "src/handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-29T15:40:54Z",
+      "side": 0,
+      "message": "Ack. Nice catch!",
+      "parentUuid": "32a006c6_ea7e76d3",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "revId": "4dcb7f9556a5b09e4d23157b4a7115369beffbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
