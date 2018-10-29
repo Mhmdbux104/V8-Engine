@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84d7dffe_f7808494",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2805,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-29T15:00:52Z",
+      "side": 1,
+      "message": "It might help the compiler to store the end iterator in a local variable instead of recomputing it in every iteration:\nfor (auto it \u003d active_live_ranges().begin(), end \u003d active_live_ranges().begin(); it !\u003d end; ) {...}",
+      "revId": "3db87542ff4a01cc357a0877f32741c427d05861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95ee3827_f4f6cb99",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2817,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-29T15:00:52Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "3db87542ff4a01cc357a0877f32741c427d05861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0bbeedd_f28fe8eb",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3289,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-29T15:00:52Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "3db87542ff4a01cc357a0877f32741c427d05861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a44c84d9_b5f0b2f0",
+        "filename": "src/compiler/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3326,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-29T15:00:52Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "3db87542ff4a01cc357a0877f32741c427d05861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
