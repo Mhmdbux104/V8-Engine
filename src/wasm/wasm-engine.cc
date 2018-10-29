@@ -301,6 +301,8 @@ base::LazyStaticInstance<std::shared_ptr<WasmEngine>,
 
 // static
 void WasmEngine::InitializeOncePerProcess() {
+  // Check that --wasm-max-mem-pages is not bigger than kV8MaxWasmMemoryPages.
+  CHECK_LE(FLAG_wasm_max_mem_pages, kV8MaxWasmMemoryPages);
   if (!FLAG_wasm_shared_engine) return;
   global_wasm_engine.Pointer()->reset(new WasmEngine());
 }
