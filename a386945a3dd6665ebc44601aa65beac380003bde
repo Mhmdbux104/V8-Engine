@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2bccc638_4bb16b98",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-29T14:20:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f4141e8_b8a2a0d7",
+      "revId": "a386945a3dd6665ebc44601aa65beac380003bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c150aff2_81952227",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "a386945a3dd6665ebc44601aa65beac380003bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e78fa845_f1f80ffb",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-29T14:20:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c150aff2_81952227",
+      "revId": "a386945a3dd6665ebc44601aa65beac380003bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
