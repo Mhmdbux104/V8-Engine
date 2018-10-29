@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8833d0e9_29ad3447",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-29T14:11:50Z",
+      "side": 0,
+      "message": "TODO: This method should not be called by any GC (right now we only skip it in minor GCs).",
+      "revId": "72e6c758c3007737544d66fdf1b094fbc99d541b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
