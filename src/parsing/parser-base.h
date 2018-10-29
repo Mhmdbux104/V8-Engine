@@ -3365,7 +3365,8 @@ ParserBase<Impl>::ParseFunctionExpression() {
     // We don't want dynamic functions to actually declare their name
     // "anonymous". We just want that name in the toString().
     Consume(Token::IDENTIFIER);
-    DCHECK(scanner()->CurrentMatchesContextual(Token::ANONYMOUS));
+    DCHECK_IMPLIES(!has_error(),
+                   scanner()->CurrentMatchesContextual(Token::ANONYMOUS));
   } else if (peek_any_identifier()) {
     bool is_await = false;
     name = ParseIdentifierOrStrictReservedWord(
@@ -4420,9 +4421,9 @@ ParserBase<Impl>::ParseAsyncFunctionLiteral() {
 
     // Consuming token we did not peek yet, which could lead to a ILLEGAL token
     // in the case of a stackoverflow.
-    Expect(Token::IDENTIFIER);
-    RETURN_IF_PARSE_ERROR;
-    DCHECK(scanner()->CurrentMatchesContextual(Token::ANONYMOUS));
+    Consume(Token::IDENTIFIER);
+    DCHECK_IMPLIES(!has_error(),
+                   scanner()->CurrentMatchesContextual(Token::ANONYMOUS));
   } else if (peek_any_identifier()) {
     type = FunctionLiteral::kNamedExpression;
     bool is_await = false;
@@ -4478,6 +4479,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseTemplateLiteral(
   int pos = position();
   typename Impl::TemplateLiteralState ts = impl()->OpenTemplateLiteral(pos);
   bool is_valid = CheckTemplateEscapes(forbid_illegal_escapes);
+  RETURN_IF_PARSE_ERROR;
   impl()->AddTemplateSpan(&ts, is_valid, false);
   Token::Value next;
 
