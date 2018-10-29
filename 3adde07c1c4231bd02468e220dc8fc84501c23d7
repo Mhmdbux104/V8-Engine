@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31cc72db_f8076d6e",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-29T14:19:08Z",
+      "side": 1,
+      "message": "This is the same as ChangeFloat64ToInt64 on X64 and ARM64, but might need a different opcode on other platforms.",
+      "revId": "3adde07c1c4231bd02468e220dc8fc84501c23d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
