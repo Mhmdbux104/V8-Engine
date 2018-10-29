@@ -2279,18 +2279,25 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     Object* undefined = ReadOnlyRoots(isolate).undefined_value();
     Object* value = *search_value;
 
-    // Elements beyond the capacity of the backing store treated as undefined.
-    if (value == undefined &&
-        static_cast<uint32_t>(elements_base->length()) < length) {
-      return Just(true);
-    }
-
     if (start_from >= length) return Just(false);
 
-    length = std::min(static_cast<uint32_t>(elements_base->length()), length);
+    uint32_t elements_length = static_cast<uint32_t>(elements_base->length());
+    bool access_beyond_elements = length > elements_length;
+    // Elements beyond the capacity of the backing store treated as undefined.
+    if (access_beyond_elements && start_from >= elements_length) {
+      return Just(value == undefined);
+    }
+
+    // We must not allow the empty FixedArray below, in order to be able to cast
+    // the backing store to FixedDoubleArray.
+    DCHECK_GT(elements_length, 0);
+
+    length = std::min(elements_length, length);
 
     if (!value->IsNumber()) {
       if (value == undefined) {
+        if (access_beyond_elements) return Just(true);
+
         // Search for `undefined` or The Hole. Even in the case of
         // PACKED_DOUBLE_ELEMENTS or PACKED_SMI_ELEMENTS, we might encounter The
         // Hole here, since the {length} used here can be larger than
