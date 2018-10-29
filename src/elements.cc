@@ -2287,10 +2287,18 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
 
     if (start_from >= length) return Just(false);
 
-    length = std::min(static_cast<uint32_t>(elements_base->length()), length);
+    uint32_t elements_length = static_cast<uint32_t>(elements_base->length());
+    bool access_beyond_elements = length > elements_length;
+    // This also ensures that we don't see the empty FixedArray below.
+    if (access_beyond_elements && start_from >= elements_length)
+      return Just(value == undefined);
+
+    length = std::min(elements_length, length);
 
     if (!value->IsNumber()) {
       if (value == undefined) {
+        if (access_beyond_elements) return Just(true);
+
         // Search for `undefined` or The Hole. Even in the case of
         // PACKED_DOUBLE_ELEMENTS or PACKED_SMI_ELEMENTS, we might encounter The
         // Hole here, since the {length} used here can be larger than
