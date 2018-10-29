@@ -53,11 +53,11 @@ class CallbackTask : public Microtask {
 class CallableTask : public Microtask {
  public:
   DECL_ACCESSORS(callable, JSReceiver)
-  DECL_ACCESSORS(context, Context)
+  DECL_ACCESSORS(native_context, Context)
 
   static const int kCallableOffset = Microtask::kHeaderSize;
-  static const int kContextOffset = kCallableOffset + kPointerSize;
-  static const int kSize = kContextOffset + kPointerSize;
+  static const int kNativeContextOffset = kCallableOffset + kPointerSize;
+  static const int kSize = kNativeContextOffset + kPointerSize;
 
   // Dispatched behavior.
   DECL_CAST(CallableTask)
