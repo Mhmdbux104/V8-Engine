@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b33b84a5_25768670",
+        "filename": "src/elements.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-10-29T17:47:17Z",
+      "side": 1,
+      "message": "special case looks good to me",
+      "revId": "176cdfe1d0b15ea46ca3af8cb3a0f68db374fb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab9f6c8_29c70c2a",
+        "filename": "test/mjsunit/regress/regress-crbug-899535.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-10-29T17:47:17Z",
+      "side": 1,
+      "message": "I guess the array needs to be initially non-empty or it never makes it that far in the elements accessor?",
+      "revId": "176cdfe1d0b15ea46ca3af8cb3a0f68db374fb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
