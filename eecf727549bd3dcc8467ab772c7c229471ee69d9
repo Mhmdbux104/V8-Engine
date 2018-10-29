@@ -68,6 +68,30 @@
       "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00598399_0c403226",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-10-29T22:24:08Z",
+      "side": 1,
+      "message": "On second thought, how does this even compile? There is no operator* on ObjectPtr.\nFeel free to just use the old \"Object* object \u003d reinterpret_cast\u003cObject*\u003e(address)\" for now; I\u0027ll get to porting it to ObjectPtr soon.",
+      "parentUuid": "39e12ec8_e0a41903",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 22
+      },
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
