@@ -30,6 +30,9 @@ class V8InspectorImpl;
 class V8StackTraceImpl;
 struct V8StackTraceId;
 
+enum class WrapMode { kForceValue, kNoPreview, kWithPreview };
+enum class V8InternalValueType { kNone, kEntry, kScope, kScopeList };
+
 using protocol::Response;
 using ScheduleStepIntoAsyncCallback =
     protocol::Debugger::Backend::ScheduleStepIntoAsyncCallback;
@@ -133,6 +136,12 @@ class V8Debugger : public v8::debug::DebugDelegate,
       const String16& serializedDebuggerId);
   std::shared_ptr<AsyncStackTrace> stackTraceFor(int contextGroupId,
                                                  const V8StackTraceId& id);
+
+  bool addInternalObject(v8::Local<v8::Context> context,
+                         v8::Local<v8::Object> object,
+                         V8InternalValueType type);
+  V8InternalValueType getInternalType(v8::Local<v8::Context> context,
+                                      v8::Local<v8::Object> object);
 
  private:
   void clearContinueToLocation();
@@ -252,6 +261,8 @@ class V8Debugger : public v8::debug::DebugDelegate,
 
   uint32_t m_lastStableObjectId = 0;
   v8::Global<v8::debug::WeakMap> m_stableObjectId;
+
+  v8::Global<v8::debug::WeakMap> m_internalObjects;
 
   WasmTranslation m_wasmTranslation;
 
