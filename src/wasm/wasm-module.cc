@@ -74,8 +74,8 @@ std::ostream& operator<<(std::ostream& os, const WasmFunctionName& name) {
   return os;
 }
 
-WasmModule::WasmModule(std::unique_ptr<Zone> owned)
-    : signature_zone(std::move(owned)) {}
+WasmModule::WasmModule(std::unique_ptr<Zone> signature_zone)
+    : signature_zone(std::move(signature_zone)) {}
 
 bool IsWasmCodegenAllowed(Isolate* isolate, Handle<Context> context) {
   // TODO(wasm): Once wasm has its own CSP policy, we should introduce a
@@ -312,15 +312,14 @@ inline size_t VectorSize(const std::vector<T>& vector) {
 }
 }  // namespace
 
-size_t EstimateWasmModuleSize(const WasmModule* module) {
-  size_t estimate =
-      sizeof(WasmModule) + VectorSize(module->signatures) +
-      VectorSize(module->signature_ids) + VectorSize(module->functions) +
-      VectorSize(module->data_segments) + VectorSize(module->tables) +
-      VectorSize(module->import_table) + VectorSize(module->export_table) +
-      VectorSize(module->exceptions) + VectorSize(module->table_inits);
-  // TODO(wasm): include names table and wire bytes in size estimate
-  return estimate;
+size_t WasmModule::EstimateStoredSize() const {
+  return sizeof(WasmModule) + VectorSize(globals) +
+         (signature_zone ? signature_zone->allocation_size() : 0) +
+         VectorSize(signatures) + VectorSize(signature_ids) +
+         VectorSize(functions) + VectorSize(data_segments) +
+         VectorSize(tables) + VectorSize(import_table) +
+         VectorSize(export_table) + VectorSize(exceptions) +
+         VectorSize(table_inits);
 }
 }  // namespace wasm
 }  // namespace internal
