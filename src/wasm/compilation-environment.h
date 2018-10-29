@@ -10,6 +10,7 @@
 
 namespace v8 {
 namespace internal {
+
 namespace wasm {
 
 class NativeModule;
