@@ -88,6 +88,24 @@
       "revId": "9cfb7bcf717bbaffdee557223aeaba819695eed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75e04328_6aa4e408",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-29T12:15:48Z",
+      "side": 1,
+      "message": "Ack. Closing this CL then.",
+      "parentUuid": "c7131561_73f9d0e7",
+      "revId": "9cfb7bcf717bbaffdee557223aeaba819695eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
