@@ -214,7 +214,7 @@ class Scanner {
     explicit BookmarkScope(Scanner* scanner)
         : scanner_(scanner),
           bookmark_(kNoBookmark),
-          had_parser_error_(scanner->has_parser_error_set()) {
+          had_parser_error_(scanner->has_parser_error()) {
       DCHECK_NOT_NULL(scanner_);
     }
     ~BookmarkScope() = default;
@@ -238,11 +238,17 @@ class Scanner {
 
   // Sets the Scanner into an error state to stop further scanning and terminate
   // the parsing by only returning ILLEGAL tokens after that.
-  V8_INLINE void set_parser_error() { source_->set_parser_error(); }
+  V8_INLINE void set_parser_error() {
+    source_->set_parser_error();
+    c0_ = kEndOfInput;
+    current_->token = Token::ILLEGAL;
+    next_->token = Token::ILLEGAL;
+    next_next_->token = Token::ILLEGAL;
+  }
   V8_INLINE void reset_parser_error_flag() {
     source_->reset_parser_error_flag();
   }
-  V8_INLINE bool has_parser_error_set() const {
+  V8_INLINE bool has_parser_error() const {
     return source_->has_parser_error();
   }
 
