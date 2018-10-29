@@ -5036,6 +5036,8 @@ TEST(StaticClassFieldsNoErrors) {
     "static 'a' = 0;",
     "static 'a';",
 
+    "static c = [c] = c",
+
     // ASI
     "static a = 0\n",
     "static a = 0\n b",
@@ -5125,6 +5127,8 @@ TEST(ClassFieldsNoErrors) {
     "0;",
     "'a' = 0;",
     "'a';",
+
+    "c = [c] = c",
 
     // ASI
     "a = 0\n",
