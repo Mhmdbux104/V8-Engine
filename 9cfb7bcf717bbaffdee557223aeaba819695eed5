@@ -16,6 +16,24 @@
       "revId": "9cfb7bcf717bbaffdee557223aeaba819695eed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6ba34b_262a7a80",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-29T09:55:28Z",
+      "side": 1,
+      "message": "Hm, I don\u0027t see that as an output parameter. The counters are owned by the Isolate, but can be accessed and modified from any thread. They belong to the environment that is needed to perform compilation. Where else should we put it? We could store it in the background compilation jobs and pass it to WasmCompilationUnit::ExecuteCompilation, but then I thought the purpose of this struct is exactly to encapsulate everything that is needed during ExecuteCompilation.",
+      "parentUuid": "2e277b6f_ad379997",
+      "revId": "9cfb7bcf717bbaffdee557223aeaba819695eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
