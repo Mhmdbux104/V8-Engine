@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4284f9bb_e930d69c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3713,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-10-29T11:57:47Z",
+      "side": 1,
+      "message": "Can you sprinkle comments here, explaining why we do it this way?",
+      "revId": "5e569c3f940ebdd3a39346380ef146fd3c803d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
