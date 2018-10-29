@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e277b6f_ad379997",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-29T09:51:59Z",
+      "side": 1,
+      "message": "I don\u0027t quite see how this is safe. Counters are modified during compilation (actually afterward, when the code is finished). As such, they are an output, and mutable. Everything else in the compilation environment is an immutable input. Therefore I think Counters should still remain outside environment and be based to compilations as if they were an out param.",
+      "revId": "9cfb7bcf717bbaffdee557223aeaba819695eed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
