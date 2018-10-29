@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78e5508e_69b52916",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-29T09:55:31Z",
+      "side": 1,
+      "message": "nit: I think this should be called before the {CallEpilogue} as the epilogue might add additional code that is being added into the current basic block. WDYT?",
+      "range": {
+        "startLine": 1178,
+        "startChar": 2,
+        "endLine": 1178,
+        "endChar": 17
+      },
+      "revId": "f381b011b1f78a626e9e08976eaf70484c1f7119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "948424ef_d0aac020",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-29T09:55:31Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 1234,
+        "startChar": 2,
+        "endLine": 1234,
+        "endChar": 17
+      },
+      "revId": "f381b011b1f78a626e9e08976eaf70484c1f7119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4298999_c1a5ffdd",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-29T09:55:31Z",
+      "side": 1,
+      "message": "suggestion: How about using the name Push/PopExceptionHandler instead? The main motivation is that an exception handler can be used to model both, a \"catch\" as well as a \"finally\" construct, it depends on what is being done in the handler. I am only referring about the naming in TurboFan (i.e. in CodeAssembler), Torque might very well use different nomenclature, no issues with that.",
+      "range": {
+        "startLine": 1549,
+        "startChar": 7,
+        "endLine": 1549,
+        "endChar": 23
+      },
+      "revId": "f381b011b1f78a626e9e08976eaf70484c1f7119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb026f7a_3543c4f0",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-29T09:55:31Z",
+      "side": 1,
+      "message": "suggestion: Likewise how about CodeAssemblerScopedHandler instead?",
+      "range": {
+        "startLine": 1566,
+        "startChar": 6,
+        "endLine": 1566,
+        "endChar": 30
+      },
+      "revId": "f381b011b1f78a626e9e08976eaf70484c1f7119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a65aa8_3e45e7d4",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-29T09:55:31Z",
+      "side": 1,
+      "message": "suggestion: Likewise, CodeAssemblerExceptionLabel or CodeAssemblerHandlerLabel.",
+      "range": {
+        "startLine": 1569,
+        "startChar": 27,
+        "endLine": 1569,
+        "endChar": 50
+      },
+      "revId": "f381b011b1f78a626e9e08976eaf70484c1f7119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
