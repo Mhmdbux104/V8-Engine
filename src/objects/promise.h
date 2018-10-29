@@ -27,15 +27,15 @@ class JSPromise;
 class PromiseReactionJobTask : public Microtask {
  public:
   DECL_ACCESSORS(argument, Object)
-  DECL_ACCESSORS(context, Context)
+  DECL_ACCESSORS(native_context, Context)
   DECL_ACCESSORS(handler, HeapObject)
   // [promise_or_capability]: Either a JSPromise (in case of native promises),
   // a PromiseCapability (general case), or undefined (in case of await).
   DECL_ACCESSORS(promise_or_capability, HeapObject)
 
   static const int kArgumentOffset = Microtask::kHeaderSize;
-  static const int kContextOffset = kArgumentOffset + kPointerSize;
-  static const int kHandlerOffset = kContextOffset + kPointerSize;
+  static const int kNativeContextOffset = kArgumentOffset + kPointerSize;
+  static const int kHandlerOffset = kNativeContextOffset + kPointerSize;
   static const int kPromiseOrCapabilityOffset = kHandlerOffset + kPointerSize;
   static const int kSize = kPromiseOrCapabilityOffset + kPointerSize;
 
@@ -74,13 +74,14 @@ class PromiseRejectReactionJobTask : public PromiseReactionJobTask {
 // A container struct to hold state required for PromiseResolveThenableJob.
 class PromiseResolveThenableJobTask : public Microtask {
  public:
-  DECL_ACCESSORS(context, Context)
+  DECL_ACCESSORS(native_context, Context)
   DECL_ACCESSORS(promise_to_resolve, JSPromise)
   DECL_ACCESSORS(then, JSReceiver)
   DECL_ACCESSORS(thenable, JSReceiver)
 
-  static const int kContextOffset = Microtask::kHeaderSize;
-  static const int kPromiseToResolveOffset = kContextOffset + kPointerSize;
+  static const int kNativeContextOffset = Microtask::kHeaderSize;
+  static const int kPromiseToResolveOffset =
+      kNativeContextOffset + kPointerSize;
   static const int kThenOffset = kPromiseToResolveOffset + kPointerSize;
   static const int kThenableOffset = kThenOffset + kPointerSize;
   static const int kSize = kThenableOffset + kPointerSize;

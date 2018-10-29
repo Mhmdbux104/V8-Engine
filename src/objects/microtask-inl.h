@@ -20,7 +20,7 @@ CAST_ACCESSOR(CallbackTask)
 CAST_ACCESSOR(CallableTask)
 
 ACCESSORS(CallableTask, callable, JSReceiver, kCallableOffset)
-ACCESSORS(CallableTask, context, Context, kContextOffset)
+ACCESSORS(CallableTask, native_context, Context, kNativeContextOffset)
 
 ACCESSORS(CallbackTask, callback, Foreign, kCallbackOffset)
 ACCESSORS(CallbackTask, data, Foreign, kDataOffset)

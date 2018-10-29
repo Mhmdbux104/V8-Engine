@@ -1330,8 +1330,8 @@ void CallableTask::CallableTaskVerify(Isolate* isolate) {
   MicrotaskVerify(isolate);
   VerifyHeapPointer(isolate, callable());
   CHECK(callable()->IsCallable());
-  VerifyHeapPointer(isolate, context());
-  CHECK(context()->IsContext());
+  VerifyHeapPointer(isolate, native_context());
+  CHECK(native_context()->IsNativeContext());
 }
 
 void CallbackTask::CallbackTaskVerify(Isolate* isolate) {
@@ -1345,8 +1345,8 @@ void PromiseReactionJobTask::PromiseReactionJobTaskVerify(Isolate* isolate) {
   CHECK(IsPromiseReactionJobTask());
   MicrotaskVerify(isolate);
   VerifyPointer(isolate, argument());
-  VerifyHeapPointer(isolate, context());
-  CHECK(context()->IsContext());
+  VerifyHeapPointer(isolate, native_context());
+  CHECK(native_context()->IsNativeContext());
   VerifyHeapPointer(isolate, handler());
   CHECK(handler()->IsUndefined(isolate) || handler()->IsCallable());
   VerifyHeapPointer(isolate, promise_or_capability());
@@ -1378,8 +1378,8 @@ void PromiseResolveThenableJobTask::PromiseResolveThenableJobTaskVerify(
     Isolate* isolate) {
   CHECK(IsPromiseResolveThenableJobTask());
   MicrotaskVerify(isolate);
-  VerifyHeapPointer(isolate, context());
-  CHECK(context()->IsContext());
+  VerifyHeapPointer(isolate, native_context());
+  CHECK(native_context()->IsNativeContext());
   VerifyHeapPointer(isolate, promise_to_resolve());
   CHECK(promise_to_resolve()->IsJSPromise());
   VerifyHeapPointer(isolate, then());

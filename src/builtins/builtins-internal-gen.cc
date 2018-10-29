@@ -960,19 +960,17 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
       BIND(&is_callable);
       {
         // Enter the context of the {microtask}.
-        TNode<Context> microtask_context =
-            LoadObjectField<Context>(microtask, CallableTask::kContextOffset);
-        TNode<Context> native_context = LoadNativeContext(microtask_context);
-
+        TNode<Context> native_context = LoadObjectField<Context>(
+            microtask, CallableTask::kNativeContextOffset);
         CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(microtask_context);
+        EnterMicrotaskContext(native_context);
         SetCurrentContext(native_context);
 
         TNode<JSReceiver> callable = LoadObjectField<JSReceiver>(
             microtask, CallableTask::kCallableOffset);
         Node* const result = CallJS(
             CodeFactory::Call(isolate(), ConvertReceiverMode::kNullOrUndefined),
-            microtask_context, callable, UndefinedConstant());
+            native_context, callable, UndefinedConstant());
         GotoIfException(result, &if_exception, &var_exception);
         LeaveMicrotaskContext();
         SetCurrentContext(current_context);
@@ -1006,11 +1004,10 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
       BIND(&is_promise_resolve_thenable_job);
       {
         // Enter the context of the {microtask}.
-        TNode<Context> microtask_context = LoadObjectField<Context>(
-            microtask, PromiseResolveThenableJobTask::kContextOffset);
-        TNode<Context> native_context = LoadNativeContext(microtask_context);
+        TNode<Context> native_context = LoadObjectField<Context>(
+            microtask, PromiseResolveThenableJobTask::kNativeContextOffset);
         CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(microtask_context);
+        EnterMicrotaskContext(native_context);
         SetCurrentContext(native_context);
 
         Node* const promise_to_resolve = LoadObjectField(
@@ -1032,11 +1029,10 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
       BIND(&is_promise_fulfill_reaction_job);
       {
         // Enter the context of the {microtask}.
-        TNode<Context> microtask_context = LoadObjectField<Context>(
-            microtask, PromiseReactionJobTask::kContextOffset);
-        TNode<Context> native_context = LoadNativeContext(microtask_context);
+        TNode<Context> native_context = LoadObjectField<Context>(
+            microtask, PromiseReactionJobTask::kNativeContextOffset);
         CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(microtask_context);
+        EnterMicrotaskContext(native_context);
         SetCurrentContext(native_context);
 
         Node* const argument =
@@ -1047,16 +1043,16 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset);
 
         // Run the promise before/debug hook if enabled.
-        RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
+        RunPromiseHook(Runtime::kPromiseHookBefore, native_context,
                        promise_or_capability);
 
         Node* const result =
-            CallBuiltin(Builtins::kPromiseFulfillReactionJob, microtask_context,
+            CallBuiltin(Builtins::kPromiseFulfillReactionJob, native_context,
                         argument, handler, promise_or_capability);
         GotoIfException(result, &if_exception, &var_exception);
 
         // Run the promise after/debug hook if enabled.
-        RunPromiseHook(Runtime::kPromiseHookAfter, microtask_context,
+        RunPromiseHook(Runtime::kPromiseHookAfter, native_context,
                        promise_or_capability);
 
         LeaveMicrotaskContext();
@@ -1067,11 +1063,10 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
       BIND(&is_promise_reject_reaction_job);
       {
         // Enter the context of the {microtask}.
-        TNode<Context> microtask_context = LoadObjectField<Context>(
-            microtask, PromiseReactionJobTask::kContextOffset);
-        TNode<Context> native_context = LoadNativeContext(microtask_context);
+        TNode<Context> native_context = LoadObjectField<Context>(
+            microtask, PromiseReactionJobTask::kNativeContextOffset);
         CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(microtask_context);
+        EnterMicrotaskContext(native_context);
         SetCurrentContext(native_context);
 
         Node* const argument =
@@ -1082,16 +1077,16 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             microtask, PromiseReactionJobTask::kPromiseOrCapabilityOffset);
 
         // Run the promise before/debug hook if enabled.
-        RunPromiseHook(Runtime::kPromiseHookBefore, microtask_context,
+        RunPromiseHook(Runtime::kPromiseHookBefore, native_context,
                        promise_or_capability);
 
         Node* const result =
-            CallBuiltin(Builtins::kPromiseRejectReactionJob, microtask_context,
+            CallBuiltin(Builtins::kPromiseRejectReactionJob, native_context,
                         argument, handler, promise_or_capability);
         GotoIfException(result, &if_exception, &var_exception);
 
         // Run the promise after/debug hook if enabled.
-        RunPromiseHook(Runtime::kPromiseHookAfter, microtask_context,
+        RunPromiseHook(Runtime::kPromiseHookAfter, native_context,
                        promise_or_capability);
 
         LeaveMicrotaskContext();
