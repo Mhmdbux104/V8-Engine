@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a975c891_76c4a270",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-29T17:18:16Z",
+      "side": 1,
+      "message": "Make it a member function.",
+      "range": {
+        "startLine": 753,
+        "startChar": 25,
+        "endLine": 753,
+        "endChar": 29
+      },
+      "revId": "d58d58be5b996607fa29a525633a3e8e73694b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41d81fb8_2d9621e6",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-10-29T17:18:16Z",
+      "side": 1,
+      "message": "nit: buildObjectPreviewInternal",
+      "range": {
+        "startLine": 877,
+        "startChar": 7,
+        "endLine": 877,
+        "endChar": 25
+      },
+      "revId": "d58d58be5b996607fa29a525633a3e8e73694b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
