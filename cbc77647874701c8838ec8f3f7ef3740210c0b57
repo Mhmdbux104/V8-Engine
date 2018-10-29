@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6069fd0_7287bdb6",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2334,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-29T12:45:23Z",
+      "side": 0,
+      "message": "Note: Here we implicitly converted the enum to bool, which luckily did the right thing (because kWasmOrigin \u003d\u003d 0 and kAsmJsOrigin \u003d\u003d 1).",
+      "range": {
+        "startLine": 2334,
+        "startChar": 6,
+        "endLine": 2334,
+        "endChar": 18
+      },
+      "revId": "cbc77647874701c8838ec8f3f7ef3740210c0b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
