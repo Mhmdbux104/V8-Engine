@@ -117,6 +117,14 @@ class Type : public TypeBase {
 
 using TypeVector = std::vector<const Type*>;
 
+size_t hash_value(const TypeVector& types) {
+  size_t hash = 0;
+  for (const Type* t : types) {
+    hash = base::hash_combine(hash, t);
+  }
+  return hash;
+}
+
 struct NameAndType {
   std::string name;
   const Type* type;
@@ -318,20 +326,14 @@ class StructType final : public Type {
     ReportError(s.str());
   }
   const std::string& name() const { return name_; }
-  Module* module() const { return module_; }
 
  private:
   friend class TypeOracle;
-  StructType(Module* module, const std::string& name,
-             const std::vector<NameAndType>& fields)
-      : Type(Kind::kStructType, nullptr),
-        module_(module),
-        name_(name),
-        fields_(fields) {}
+  StructType(const std::string& name, const std::vector<NameAndType>& fields)
+      : Type(Kind::kStructType, nullptr), name_(name), fields_(fields) {}
 
   const std::string& GetStructName() const { return name_; }
 
-  Module* module_;
   std::string name_;
   std::vector<NameAndType> fields_;
 };
@@ -414,9 +416,10 @@ std::ostream& operator<<(std::ostream& os, const ParameterTypes& parameters);
 enum class ParameterMode { kProcessImplicit, kIgnoreImplicit };
 
 struct Signature {
-  Signature(NameVector n, ParameterTypes p, size_t i, const Type* r,
-            LabelDeclarationVector l)
+  Signature(NameVector n, base::Optional<std::string> arguments_variable,
+            ParameterTypes p, size_t i, const Type* r, LabelDeclarationVector l)
       : parameter_names(std::move(n)),
+        arguments_variable(arguments_variable),
         parameter_types(std::move(p)),
         implicit_count(i),
         return_type(r),
@@ -424,6 +427,7 @@ struct Signature {
   Signature() : implicit_count(0), return_type(nullptr) {}
   const TypeVector& types() const { return parameter_types.types; }
   NameVector parameter_names;
+  base::Optional<std::string> arguments_variable;
   ParameterTypes parameter_types;
   size_t implicit_count;
   const Type* return_type;
