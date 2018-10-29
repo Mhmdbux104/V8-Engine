@@ -282,6 +282,17 @@ bool InstructionSelector::CanCover(Node* user, Node* node) const {
   return true;
 }
 
+bool InstructionSelector::AlwaysEmitted(Node* node) const {
+  Node* user = nullptr;
+  for (Edge const edge : node->use_edges()) {
+    if (user == nullptr) user = edge.from();
+    if (edge.from() != user) {
+      return true;
+    }
+  }
+  return false;
+}
+
 bool InstructionSelector::IsOnlyUserOfNodeInSameBlock(Node* user,
                                                       Node* node) const {
   BasicBlock* bb_user = schedule()->block(user);
