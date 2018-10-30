@@ -16,6 +16,24 @@
       "revId": "ca166b2882eaccd3794d193b666df59a9ffb41d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e2a8f1e_27cf9f5f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-30T17:50:44Z",
+      "side": 0,
+      "message": "Fair enough, increased it to 64 then. This is only an estimate anyway. In reality, it depends on a lot of things, e.g. the signature of the import.",
+      "parentUuid": "56c8ecb3_87460354",
+      "revId": "ca166b2882eaccd3794d193b666df59a9ffb41d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
