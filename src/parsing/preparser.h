@@ -685,7 +685,7 @@ class PreParserFactory {
     return PreParserExpression::Default();
   }
 
-  PreParserStatement NewEmptyStatement(int pos) {
+  PreParserStatement NewEmptyStatement() {
     return PreParserStatement::Default();
   }
 
