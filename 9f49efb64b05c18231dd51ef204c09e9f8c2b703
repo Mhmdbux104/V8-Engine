@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a833e085_113e3954",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-10-30T10:28:37Z",
+      "side": 1,
+      "message": "These tests don\u0027t have a separate feature flag at the Test262 level specifically for the proposed spec change, so grouping them here and marking them as FAIL for now seems like the best we can do. This LGTM.",
+      "revId": "9f49efb64b05c18231dd51ef204c09e9f8c2b703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df07d228_009bd743",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-10-30T10:28:37Z",
+      "side": 1,
+      "message": "Side comment: every time we update this list, we should increment a counter somewhere that boosts the priority of v8:4653. ;)",
+      "revId": "9f49efb64b05c18231dd51ef204c09e9f8c2b703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
