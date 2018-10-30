@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5bc6351_47cda4cd",
+        "filename": "src/isolate-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-30T10:14:57Z",
+      "side": 1,
+      "message": "This looks weird. Either put a return in the if and omit the else, or negate the condition.",
+      "revId": "cbaf8cd17b2265f6f04d5b39ed2813d2e2d13d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac1e713_fd1f1f19",
+        "filename": "src/isolate.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-30T10:14:57Z",
+      "side": 1,
+      "message": "The default way to pass unique_ptr is by value. Should also work here.",
+      "revId": "cbaf8cd17b2265f6f04d5b39ed2813d2e2d13d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
