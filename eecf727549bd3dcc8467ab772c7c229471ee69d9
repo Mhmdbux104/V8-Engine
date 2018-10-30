@@ -232,6 +232,24 @@
     },
     {
       "key": {
+        "uuid": "989fe1dc_a3fec055",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-30T08:55:10Z",
+      "side": 1,
+      "message": "Ack thanks. Makes sense now.",
+      "parentUuid": "18f9a2c6_28ccb90c",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fafc7cd_2cd5eaa6",
         "filename": "src/snapshot/partial-serializer.cc",
         "patchSetId": 1
@@ -281,6 +299,24 @@
       "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02929f03_2d7cd12f",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-30T08:55:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85691565_dda71851",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
