@@ -3885,7 +3885,6 @@ void Isolate::FireCallCompletedCallback() {
   if (!handle_scope_implementer()->CallDepthIsZero()) return;
 
   bool run_microtasks =
-      heap()->default_microtask_queue()->pending_microtask_count() &&
       !handle_scope_implementer()->HasMicrotasksSuppressions() &&
       handle_scope_implementer()->microtasks_policy() ==
           v8::MicrotasksPolicy::kAuto;
@@ -4164,6 +4163,13 @@ void Isolate::RunMicrotasks() {
     CHECK_EQ(0, microtask_queue->pending_microtask_count());
     CHECK_EQ(0, microtask_queue->queue()->length());
     is_running_microtasks_ = false;
+  }
+  if (FLAG_harmony_weak_refs) {
+    // TODO(marja): (spec) The discussion about when to clear the KeepDuringJob
+    // set is still open (whether to clear it after every microtask or once
+    // during a microtask checkpoint). See also
+    // https://github.com/tc39/proposal-weakrefs/issues/39 .
+    heap()->ClearKeepDuringJobSet();
   }
   FireMicrotasksCompletedCallback();
 }

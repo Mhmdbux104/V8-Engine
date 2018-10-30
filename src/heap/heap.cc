@@ -5265,6 +5265,30 @@ void Heap::AddDirtyJSWeakFactory(
   // for the root pointing to the first JSWeakFactory.
 }
 
+void Heap::AddKeepDuringJobTarget(Handle<JSReceiver> target) {
+  DCHECK(FLAG_harmony_weak_refs);
+  Handle<OrderedHashSet> table;
+  if (weak_refs_keep_during_job()->IsUndefined(isolate())) {
+    table = isolate()->factory()->NewOrderedHashSet();
+  } else {
+    table =
+        handle(OrderedHashSet::cast(weak_refs_keep_during_job()), isolate());
+  }
+  table = OrderedHashSet::Add(isolate(), table, target);
+  set_weak_refs_keep_during_job(*table);
+}
+
+void Heap::ClearKeepDuringJobSet() {
+  DCHECK(FLAG_harmony_weak_refs);
+  if (weak_refs_keep_during_job()->IsUndefined(isolate())) {
+    return;
+  }
+  Handle<OrderedHashSet> table =
+      handle(OrderedHashSet::cast(weak_refs_keep_during_job()), isolate());
+  table = OrderedHashSet::Clear(isolate(), table);
+  set_weak_refs_keep_during_job(*table);
+}
+
 size_t Heap::NumberOfTrackedHeapObjectTypes() {
   return ObjectStats::OBJECT_STATS_COUNT;
 }

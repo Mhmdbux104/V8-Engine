@@ -4578,6 +4578,10 @@ void Genesis::InitializeGlobal_harmony_weak_refs() {
     Handle<String> make_cell_name = factory->makeCell_string();
     SimpleInstallFunction(isolate(), weak_factory_prototype, make_cell_name,
                           Builtins::kWeakFactoryMakeCell, 2, false);
+
+    Handle<String> make_ref_name = factory->makeRef_string();
+    SimpleInstallFunction(isolate(), weak_factory_prototype, make_ref_name,
+                          Builtins::kWeakFactoryMakeRef, 2, false);
   }
   {
     // Create %WeakCellPrototype%
@@ -4600,6 +4604,25 @@ void Genesis::InitializeGlobal_harmony_weak_refs() {
     Handle<String> clear_name = factory->clear_string();
     SimpleInstallFunction(isolate(), weak_cell_prototype, clear_name,
                           Builtins::kWeakCellClear, 0, false);
+
+    // Create %WeakRefPrototype%
+    Handle<Map> weak_ref_map =
+        factory->NewMap(JS_WEAK_REF_TYPE, JSWeakRef::kSize);
+    native_context()->set_js_weak_ref_map(*weak_ref_map);
+
+    Handle<JSObject> weak_ref_prototype =
+        factory->NewJSObject(isolate()->object_function(), TENURED);
+    Map::SetPrototype(isolate(), weak_ref_map, weak_ref_prototype);
+    JSObject::ForceSetPrototype(weak_ref_prototype, weak_cell_prototype);
+
+    JSObject::AddProperty(
+        isolate(), weak_ref_prototype, factory->to_string_tag_symbol(),
+        factory->WeakRef_string(),
+        static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
+
+    Handle<String> deref_name = factory->deref_string();
+    SimpleInstallFunction(isolate(), weak_ref_prototype, deref_name,
+                          Builtins::kWeakRefDeref, 0, false);
   }
 
   {

@@ -14,6 +14,7 @@
   V(_, day_string, "day")                                           \
   V(_, dayPeriod_string, "dayPeriod")                               \
   V(_, decimal_string, "decimal")                                   \
+  V(_, deref_string, "deref")                                       \
   V(_, era_string, "era")                                           \
   V(_, fraction_string, "fraction")                                 \
   V(_, granularity_string, "granularity")                           \
@@ -197,6 +198,7 @@
   V(_, LinkError_string, "LinkError")                                 \
   V(_, long_string, "long")                                           \
   V(_, makeCell_string, "makeCell")                                   \
+  V(_, makeRef_string, "makeRef")                                     \
   V(_, Map_string, "Map")                                             \
   V(_, MapIterator_string, "Map Iterator")                            \
   V(_, message_string, "message")                                     \
@@ -298,6 +300,7 @@
   V(_, WeakCell_string, "WeakCell")                                   \
   V(_, WeakFactory_string, "WeakFactory")                             \
   V(_, WeakMap_string, "WeakMap")                                     \
+  V(_, WeakRef_string, "WeakRef")                                     \
   V(_, WeakSet_string, "WeakSet")                                     \
   V(_, week_string, "week")                                           \
   V(_, will_handle_string, "willHandle")                              \

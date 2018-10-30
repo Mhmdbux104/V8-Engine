@@ -74,6 +74,46 @@ BUILTIN(WeakFactoryMakeCell) {
   return *weak_cell;
 }
 
+BUILTIN(WeakFactoryMakeRef) {
+  HandleScope scope(isolate);
+  const char* method = "WeakFactory.makeRef";
+
+  CHECK_RECEIVER(JSWeakFactory, weak_factory, method);
+
+  Handle<Object> target = args.atOrUndefined(isolate, 1);
+  if (!target->IsJSReceiver()) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate,
+        NewTypeError(MessageTemplate::kMakeRefTargetMustBeObject,
+                     isolate->factory()->NewStringFromAsciiChecked(method)));
+  }
+  Handle<JSReceiver> target_receiver = Handle<JSReceiver>::cast(target);
+  Handle<Object> holdings = args.atOrUndefined(isolate, 2);
+  if (target->SameValue(*holdings)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate,
+        NewTypeError(MessageTemplate::kMakeRefTargetAndHoldingsMustNotBeSame,
+                     isolate->factory()->NewStringFromAsciiChecked(method)));
+  }
+
+  // TODO(marja): Realms.
+
+  Handle<Map> weak_ref_map(isolate->native_context()->js_weak_ref_map(),
+                           isolate);
+
+  Handle<JSWeakRef> weak_ref =
+      Handle<JSWeakRef>::cast(isolate->factory()->NewJSObjectFromMap(
+          weak_ref_map, TENURED, Handle<AllocationSite>::null()));
+  weak_ref->set_target(*target_receiver);
+  weak_ref->set_holdings(*holdings);
+  weak_factory->AddWeakCell(*weak_ref);
+
+  // The target will be kept alive until the end of the turn.
+  isolate->heap()->AddKeepDuringJobTarget(target_receiver);
+
+  return *weak_ref;
+}
+
 BUILTIN(WeakFactoryCleanupIteratorNext) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSWeakFactoryCleanupIterator, iterator, "next");
@@ -100,6 +140,19 @@ BUILTIN(WeakCellClear) {
   CHECK_RECEIVER(JSWeakCell, weak_cell, "WeakCell.clear");
   weak_cell->Clear(isolate);
   return ReadOnlyRoots(isolate).undefined_value();
+}
+
+BUILTIN(WeakRefDeref) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSWeakRef, weak_ref, "WeakRef.deref");
+  if (weak_ref->target()->IsJSReceiver()) {
+    Handle<JSReceiver> target =
+        handle(JSReceiver::cast(weak_ref->target()), isolate);
+    isolate->heap()->AddKeepDuringJobTarget(target);
+  } else {
+    DCHECK(weak_ref->target()->IsUndefined(isolate));
+  }
+  return weak_ref->target();
 }
 
 }  // namespace internal
