@@ -214,6 +214,24 @@
     },
     {
       "key": {
+        "uuid": "18f9a2c6_28ccb90c",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-30T08:46:49Z",
+      "side": 1,
+      "message": "We clear in the loop above. The steps are:\n\n- Iterate the embedder fields. Stash away the original values. If the field contents are aligned pointers, call the callback and optionally clear the values.\n- Serialize the object. Cleared fields are copied into the snapshot as zeros.\n- Obtain the back reference.\n- Iterate the embedder fields again to restore the original values. Write the serialized data (if exists) into a separate sink, with the back reference.",
+      "parentUuid": "081d6c30_c69ac882",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fafc7cd_2cd5eaa6",
         "filename": "src/snapshot/partial-serializer.cc",
         "patchSetId": 1
@@ -242,6 +260,24 @@
       "writtenOn": "2018-10-30T08:38:27Z",
       "side": 1,
       "message": "For my understanding, why not keep PutBackReference here?",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85691565_dda71851",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-30T08:46:49Z",
+      "side": 1,
+      "message": "PutBackReference uses the wrong sink to write to. Here we write to a different sink so that we can append its content at the end. That way we don\u0027t have to change deserialization and can be sure the objects we hand out to the deserializer callback are fully initialized.",
+      "parentUuid": "9e9f759b_5f2ec260",
       "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
