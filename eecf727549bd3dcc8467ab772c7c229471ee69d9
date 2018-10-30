@@ -25,6 +25,91 @@
     },
     {
       "key": {
+        "uuid": "be33e586_ce46b259",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-30T08:38:27Z",
+      "side": 1,
+      "message": "q: wouldn\u0027t it be easier to implement SetEmbedderFieldRaw on top of SetEmbedderField with a reinterpret_cast\u003cSmi*\u003e(Address)? Then we wouldn\u0027t need to duplicate WRITE_FIELD logic here.",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d6550fb_8e666825",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-30T08:38:27Z",
+      "side": 1,
+      "message": "Suggestion: we could follow the same pattern as above\n\n if (SerializeJSObjectWithEmbedderFields(...)) return;",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba055ec3_94ff82d9",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-30T08:38:27Z",
+      "side": 1,
+      "message": "Oh so this now serializes the object as well? Wdyt about \u0027SerializeJSObjectWithEmbedderFields\u0027 or similar?",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fee4faa1_69e41eb3",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-30T08:38:27Z",
+      "side": 1,
+      "message": "Nit: CHECK_GT(count, 0);\n\nIMO we could turn all startup/partial serializer DCHECKs into CHECKs since we only run them at mksnapshot time anyways.",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bfcb7a6_13e2083c",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-30T08:38:27Z",
+      "side": 1,
+      "message": "Could you add a comment pointing to where we clear the embedder field? It\u0027s not within this function, is it?",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5881930f_3c767304",
         "filename": "src/snapshot/partial-serializer.cc",
         "patchSetId": 1
@@ -89,6 +174,74 @@
         "endLine": 165,
         "endChar": 22
       },
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55bcb751_377bec75",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-30T08:38:27Z",
+      "side": 1,
+      "message": "q: Should we check that we actually have a real heap object here? E.g. by running verification on it or dereferencing the map. Or is an invalid \u0027heap object\u0027 not something that can happen here?",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "081d6c30_c69ac882",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-30T08:38:27Z",
+      "side": 1,
+      "message": "I don\u0027t really understand the clearing/restoring flow yet, where are we clearing? Why are we restoring now whereas we didn\u0027t before?",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fafc7cd_2cd5eaa6",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-30T08:38:27Z",
+      "side": 1,
+      "message": "Suggestion: A predicate, maybe in an anonymous namespace, would help clarify the meaning of \u0027data.raw_size \u003d\u003d 0\u0027 and \u0027data.raw_size \u003e 0\u0027 above.",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e9f759b_5f2ec260",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-10-30T08:38:27Z",
+      "side": 1,
+      "message": "For my understanding, why not keep PutBackReference here?",
       "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
