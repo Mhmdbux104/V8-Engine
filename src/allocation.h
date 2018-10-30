@@ -215,6 +215,12 @@ class V8_EXPORT_PRIVATE VirtualMemory final {
   // than the requested size.
   size_t size() const { return region_.size(); }
 
+  // Splits current reservation into two: one of |new_size| size and a new one
+  // having the rest. The new reservation is returned.
+  // |new_size| must be a multiple of |page_allocator|'s allocate page size and
+  // it must be less than a current reservation's |size|.
+  VirtualMemory Split(size_t new_size);
+
   // Sets permissions according to the access argument. address and size must be
   // multiples of CommitPageSize(). Returns true on success, otherwise false.
   bool SetPermissions(Address address, size_t size,
