@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "427dce3e_09232e4a",
+        "filename": "tools/PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-30T13:23:59Z",
+      "side": 1,
+      "message": "Please make sure that this whitelist still works one dir up. Could you try to break it?",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "78d6ac8ab66b8545577d3b9b07944ca13f7e79d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
