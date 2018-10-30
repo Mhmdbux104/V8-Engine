@@ -22,6 +22,30 @@
       "revId": "3f99e467f41e0fccdb76a64180f6da1990ae0bd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aa27046_da64aca6",
+        "filename": "src/allocation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-30T12:17:50Z",
+      "side": 1,
+      "message": "Indeed. Thanks!",
+      "parentUuid": "86ef0ed2_f3307d45",
+      "range": {
+        "startLine": 222,
+        "startChar": 16,
+        "endLine": 222,
+        "endChar": 21
+      },
+      "revId": "3f99e467f41e0fccdb76a64180f6da1990ae0bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
