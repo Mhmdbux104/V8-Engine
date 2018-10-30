@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9a174f2_9dbab187",
+        "filename": "src/isolate-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-10-30T13:53:12Z",
+      "side": 1,
+      "message": "Do we need to check that this is a multiple of kPageSize since we are using the page allocator interface?",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "e41bca68971c1b6529536c3d39a11eda353250bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
