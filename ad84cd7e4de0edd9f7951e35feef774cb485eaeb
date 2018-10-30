@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0a9d79b_f7203439",
+        "filename": "tools/PRESUBMIT.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-30T13:05:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f6bac5d_bce16dfc",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "ad84cd7e4de0edd9f7951e35feef774cb485eaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faffea09_0c7a2a2e",
         "filename": "tools/run_perf.py",
         "patchSetId": 21
@@ -92,6 +116,30 @@
       "revId": "ad84cd7e4de0edd9f7951e35feef774cb485eaeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7acd0f52_9b8b7dc7",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-30T13:05:53Z",
+      "side": 1,
+      "message": "Done. I move handling of the exception into the runner, which would record the fact that we had an exception, but will not yield any results for that run. The following tests will continue to run as usual.",
+      "parentUuid": "ac4abb01_880fc130",
+      "range": {
+        "startLine": 711,
+        "startChar": 6,
+        "endLine": 711,
+        "endChar": 29
+      },
+      "revId": "ad84cd7e4de0edd9f7951e35feef774cb485eaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

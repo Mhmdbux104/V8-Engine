@@ -34,6 +34,24 @@
       "revId": "fb9659faceb6764fd12bcf1bcebdae97640bad1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b198fed_862c6858",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-30T13:05:53Z",
+      "side": 0,
+      "message": "Done. This CL will copy tools/presubmit.py to tools/v8_presubmit.py. Follow-ups will update infra code and move tools/unitteests/PRESUBMIT.py to tools/ overriding tools/presubmit.py.",
+      "parentUuid": "bc6a3edc_5950cb09",
+      "revId": "fb9659faceb6764fd12bcf1bcebdae97640bad1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
