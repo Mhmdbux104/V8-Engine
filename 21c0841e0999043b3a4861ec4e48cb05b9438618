@@ -34,6 +34,24 @@
       "revId": "21c0841e0999043b3a4861ec4e48cb05b9438618",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05dc1761_13effb5a",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-30T12:37:08Z",
+      "side": 1,
+      "message": "Making the return type size_t requires some more refactoring at use sites, because some of them use uint32_t currently. So I would suggest to refactor to size_t in a separate CL.\n\nAdded max_mem_bytes() and used it in several places.",
+      "parentUuid": "d82f91d7_f42525db",
+      "revId": "21c0841e0999043b3a4861ec4e48cb05b9438618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
