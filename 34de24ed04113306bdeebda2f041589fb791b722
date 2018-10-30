@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67d3d823_dc514ff4",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-30T09:20:40Z",
+      "side": 1,
+      "message": "this should be sorted",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 11
+      },
+      "revId": "34de24ed04113306bdeebda2f041589fb791b722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec95349a_17e2cc27",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-10-30T09:20:40Z",
+      "side": 1,
+      "message": "renumber",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 8
+      },
+      "revId": "34de24ed04113306bdeebda2f041589fb791b722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
