@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "736b129e_82949116",
+        "filename": "tools/unittests/run_perf_test.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-30T14:36:17Z",
+      "side": 1,
+      "message": "Entries are now generated for each requested measurement, but list of results is still empty. I\u0027ve tried to get rid of such entries and found two options for that:\n* do not add empty results in the first place (this increases complexity due to need to check for None\u0027s in many places)\n* update Results.ToDict function to filter empty results out (this is somewhat confusing for someone unfamiliar with this code as they\u0027ll see such results being successfully added and yet JSON file written to disk or even simple \u0027print results\u0027 will not display them)\n\nI didn\u0027t like either of these solutions and thus decided to keep empty results as is. The callers will simply ignore them while trying to loop over \u0027results\u0027 entry. If you\u0027d like me to implement one of the above in a follow-up, please let me know.",
+      "revId": "b6bbade6f050a3e384b0073dfb0e0212cb47c4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
