@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8a93dce_940e7df7",
+        "filename": "src/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 9546,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-30T08:10:27Z",
+      "side": 1,
+      "message": "Do we still need this? Seems like this doesn\u0027t exist anymore on tip-of-tree.",
+      "range": {
+        "startLine": 9546,
+        "startChar": 9,
+        "endLine": 9546,
+        "endChar": 27
+      },
+      "revId": "7f03c93d2cd0a09c10774a90ad6e7f112d0a3ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f4b7c70_2f9835fd",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-30T08:10:27Z",
+      "side": 1,
+      "message": "Why can\u0027t we just use the normal PropertyDescriptor, and have to create a debug::PropertyDescriptor?",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "7f03c93d2cd0a09c10774a90ad6e7f112d0a3ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6254105_c0b7c071",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-30T08:10:27Z",
+      "side": 1,
+      "message": "Should we use v8::base::Flags for the return value?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 3
+      },
+      "revId": "7f03c93d2cd0a09c10774a90ad6e7f112d0a3ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
