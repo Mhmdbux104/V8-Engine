@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca88a8bf_b35e7376",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-30T14:19:17Z",
+      "side": 1,
+      "message": "Maybe you can even preallocate it in the constructor.",
+      "revId": "a8dc31db664f813ad5bd87d83e7b755279fb2b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
