@@ -16,6 +16,24 @@
       "revId": "21c0841e0999043b3a4861ec4e48cb05b9438618",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d82f91d7_f42525db",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-30T09:36:59Z",
+      "side": 1,
+      "message": "IMO inline is not necessary right now; we can always inline it later. What about going ahead and making the return type a size_t now?\n\nFurther suggestion: you could also add an inline max_mem_bytes() which returns a uint64_t.",
+      "parentUuid": "95e4bf44_031abeb8",
+      "revId": "21c0841e0999043b3a4861ec4e48cb05b9438618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
