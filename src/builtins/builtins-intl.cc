@@ -36,6 +36,7 @@ namespace internal {
 
 BUILTIN(StringPrototypeToUpperCaseIntl) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kStringToUpperCase);
   TO_THIS_STRING(string, "String.prototype.toUpperCase");
   string = String::Flatten(isolate, string);
   RETURN_RESULT_OR_FAILURE(isolate, Intl::ConvertToUpper(isolate, string));
@@ -43,6 +44,7 @@ BUILTIN(StringPrototypeToUpperCaseIntl) {
 
 BUILTIN(StringPrototypeNormalizeIntl) {
   HandleScope handle_scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kStringNormalize);
   TO_THIS_STRING(string, "String.prototype.normalize");
 
   Handle<Object> form_input = args.atOrUndefined(isolate, 1);
@@ -53,6 +55,8 @@ BUILTIN(StringPrototypeNormalizeIntl) {
 
 BUILTIN(V8BreakIteratorSupportedLocalesOf) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kBreakIteratorSupportedLocalesOf);
   Handle<Object> locales = args.atOrUndefined(isolate, 1);
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
@@ -64,6 +68,8 @@ BUILTIN(V8BreakIteratorSupportedLocalesOf) {
 
 BUILTIN(NumberFormatSupportedLocalesOf) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kNumberFormatSupportedLocalesOf);
   Handle<Object> locales = args.atOrUndefined(isolate, 1);
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
@@ -76,6 +82,8 @@ BUILTIN(NumberFormatSupportedLocalesOf) {
 BUILTIN(NumberFormatPrototypeFormatToParts) {
   const char* const method = "Intl.NumberFormat.prototype.formatToParts";
   HandleScope handle_scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kNumberFormatPrototypeFormatToParts);
   CHECK_RECEIVER(JSNumberFormat, number_format, method);
 
   Handle<Object> x;
@@ -93,6 +101,8 @@ BUILTIN(NumberFormatPrototypeFormatToParts) {
 BUILTIN(DateTimeFormatPrototypeResolvedOptions) {
   const char* const method = "Intl.DateTimeFormat.prototype.resolvedOptions";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kDateTimeFormatPrototypeResolvedOptions);
   CHECK_RECEIVER(JSReceiver, format_holder, method);
 
   // 3. Let dtf be ? UnwrapDateTimeFormat(dtf).
@@ -107,6 +117,8 @@ BUILTIN(DateTimeFormatPrototypeResolvedOptions) {
 
 BUILTIN(DateTimeFormatSupportedLocalesOf) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kDateTimeFormatSupportedLocalesOf);
   Handle<Object> locales = args.atOrUndefined(isolate, 1);
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
@@ -119,6 +131,8 @@ BUILTIN(DateTimeFormatSupportedLocalesOf) {
 BUILTIN(DateTimeFormatPrototypeFormatToParts) {
   const char* const method = "Intl.DateTimeFormat.prototype.formatToParts";
   HandleScope handle_scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kDateTimeFormatPrototypeFormatToParts);
   CHECK_RECEIVER(JSObject, date_format_holder, method);
   Factory* factory = isolate->factory();
 
@@ -335,6 +349,8 @@ BUILTIN(NumberFormatConstructor) {
 
 BUILTIN(NumberFormatPrototypeResolvedOptions) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kNumberFormatPrototypeResolvedOptions);
   const char* const method = "Intl.NumberFormat.prototype.resolvedOptions";
 
   // 1. Let nf be the this value.
@@ -353,6 +369,8 @@ BUILTIN(NumberFormatPrototypeResolvedOptions) {
 BUILTIN(NumberFormatPrototypeFormatNumber) {
   const char* const method = "get Intl.NumberFormat.prototype.format";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kNumberFormatPrototypeFormatNumber);
 
   // 1. Let nf be the this value.
   // 2. If Type(nf) is not Object, throw a TypeError exception.
@@ -426,6 +444,8 @@ BUILTIN(DateTimeFormatConstructor) {
 BUILTIN(DateTimeFormatPrototypeFormat) {
   const char* const method = "get Intl.DateTimeFormat.prototype.format";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kDateTimeFormatPrototypeFormat);
 
   // 1. Let dtf be this value.
   // 2. If Type(dtf) is not Object, throw a TypeError exception.
@@ -492,6 +512,8 @@ BUILTIN(ListFormatConstructor) {
 
 BUILTIN(ListFormatPrototypeResolvedOptions) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kListFormatPrototypeResolvedOptions);
   CHECK_RECEIVER(JSListFormat, format_holder,
                  "Intl.ListFormat.prototype.resolvedOptions");
   return *JSListFormat::ResolvedOptions(isolate, format_holder);
@@ -499,6 +521,8 @@ BUILTIN(ListFormatPrototypeResolvedOptions) {
 
 BUILTIN(ListFormatSupportedLocalesOf) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kListFormatSupportedLocalesOf);
   Handle<Object> locales = args.atOrUndefined(isolate, 1);
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
@@ -583,6 +607,7 @@ BUILTIN(LocaleConstructor) {
 
 BUILTIN(LocalePrototypeMaximize) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocalePrototypeMaximize);
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.maximize");
   Handle<JSFunction> constructor(
       isolate->native_context()->intl_locale_function(), isolate);
@@ -595,6 +620,7 @@ BUILTIN(LocalePrototypeMaximize) {
 
 BUILTIN(LocalePrototypeMinimize) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocalePrototypeMinimize);
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.minimize");
   Handle<JSFunction> constructor(
       isolate->native_context()->intl_locale_function(), isolate);
@@ -607,6 +633,8 @@ BUILTIN(LocalePrototypeMinimize) {
 
 BUILTIN(RelativeTimeFormatSupportedLocalesOf) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kRelativeTimeFormatSupportedLocalesOf);
   Handle<Object> locales = args.atOrUndefined(isolate, 1);
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
@@ -619,6 +647,8 @@ BUILTIN(RelativeTimeFormatSupportedLocalesOf) {
 
 BUILTIN(RelativeTimeFormatPrototypeFormat) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kRelativeTimeFormatPrototypeFormat);
   // 1. Let relativeTimeFormat be the this value.
   // 2. If Type(relativeTimeFormat) is not Object or relativeTimeFormat does not
   //    have an [[InitializedRelativeTimeFormat]] internal slot whose value is
@@ -635,6 +665,8 @@ BUILTIN(RelativeTimeFormatPrototypeFormat) {
 
 BUILTIN(RelativeTimeFormatPrototypeFormatToParts) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::
+                          kRelativeTimeFormatPrototypeFormatToParts);
   // 1. Let relativeTimeFormat be the this value.
   // 2. If Type(relativeTimeFormat) is not Object or relativeTimeFormat does not
   //    have an [[InitializedRelativeTimeFormat]] internal slot whose value is
@@ -651,6 +683,7 @@ BUILTIN(RelativeTimeFormatPrototypeFormatToParts) {
 // Locale getters.
 BUILTIN(LocalePrototypeLanguage) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocalePrototypeLanguage);
   // CHECK_RECEIVER will case locale_holder to JSLocale.
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.language");
 
@@ -659,6 +692,7 @@ BUILTIN(LocalePrototypeLanguage) {
 
 BUILTIN(LocalePrototypeScript) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocalePrototypeScript);
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.script");
 
   return locale_holder->script();
@@ -666,6 +700,7 @@ BUILTIN(LocalePrototypeScript) {
 
 BUILTIN(LocalePrototypeRegion) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocalePrototypeRegion);
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.region");
 
   return locale_holder->region();
@@ -673,6 +708,7 @@ BUILTIN(LocalePrototypeRegion) {
 
 BUILTIN(LocalePrototypeBaseName) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocalePrototypeBaseName);
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.baseName");
 
   return locale_holder->base_name();
@@ -680,6 +716,7 @@ BUILTIN(LocalePrototypeBaseName) {
 
 BUILTIN(LocalePrototypeCalendar) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocalePrototypeCalendar);
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.calendar");
 
   return locale_holder->calendar();
@@ -687,6 +724,8 @@ BUILTIN(LocalePrototypeCalendar) {
 
 BUILTIN(LocalePrototypeCaseFirst) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kLocalePrototypeCaseFirst);
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.caseFirst");
 
   return *(locale_holder->CaseFirstAsString());
@@ -694,6 +733,8 @@ BUILTIN(LocalePrototypeCaseFirst) {
 
 BUILTIN(LocalePrototypeCollation) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kLocalePrototypeCollation);
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.collation");
 
   return locale_holder->collation();
@@ -701,6 +742,8 @@ BUILTIN(LocalePrototypeCollation) {
 
 BUILTIN(LocalePrototypeHourCycle) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kLocalePrototypeHourCycle);
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.hourCycle");
 
   return *(locale_holder->HourCycleAsString());
@@ -708,6 +751,7 @@ BUILTIN(LocalePrototypeHourCycle) {
 
 BUILTIN(LocalePrototypeNumeric) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocalePrototypeNumeric);
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.numeric");
 
   switch (locale_holder->numeric()) {
@@ -724,6 +768,8 @@ BUILTIN(LocalePrototypeNumeric) {
 
 BUILTIN(LocalePrototypeNumberingSystem) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kLocalePrototypeNumberingSystem);
   CHECK_RECEIVER(JSLocale, locale_holder,
                  "Intl.Locale.prototype.numberingSystem");
 
@@ -732,6 +778,7 @@ BUILTIN(LocalePrototypeNumberingSystem) {
 
 BUILTIN(LocalePrototypeToString) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocalePrototypeToString);
   CHECK_RECEIVER(JSLocale, locale_holder, "Intl.Locale.prototype.toString");
 
   return locale_holder->locale();
@@ -747,6 +794,8 @@ BUILTIN(RelativeTimeFormatConstructor) {
 
 BUILTIN(RelativeTimeFormatPrototypeResolvedOptions) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::
+                          kRelativeTimeFormatPrototypeResolvedOptions);
   CHECK_RECEIVER(JSRelativeTimeFormat, format_holder,
                  "Intl.RelativeTimeFormat.prototype.resolvedOptions");
   return *JSRelativeTimeFormat::ResolvedOptions(isolate, format_holder);
@@ -754,7 +803,6 @@ BUILTIN(RelativeTimeFormatPrototypeResolvedOptions) {
 
 BUILTIN(StringPrototypeToLocaleLowerCase) {
   HandleScope scope(isolate);
-
   isolate->CountUsage(v8::Isolate::UseCounterFeature::kStringToLocaleLowerCase);
 
   TO_THIS_STRING(string, "String.prototype.toLocaleLowerCase");
@@ -766,7 +814,6 @@ BUILTIN(StringPrototypeToLocaleLowerCase) {
 
 BUILTIN(StringPrototypeToLocaleUpperCase) {
   HandleScope scope(isolate);
-
   isolate->CountUsage(v8::Isolate::UseCounterFeature::kStringToLocaleUpperCase);
 
   TO_THIS_STRING(string, "String.prototype.toLocaleUpperCase");
@@ -786,6 +833,8 @@ BUILTIN(PluralRulesConstructor) {
 
 BUILTIN(PluralRulesPrototypeResolvedOptions) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kPluralRulesPrototypeResolvedOptions);
   CHECK_RECEIVER(JSPluralRules, plural_rules_holder,
                  "Intl.PluralRules.prototype.resolvedOptions");
   return *JSPluralRules::ResolvedOptions(isolate, plural_rules_holder);
@@ -793,6 +842,8 @@ BUILTIN(PluralRulesPrototypeResolvedOptions) {
 
 BUILTIN(PluralRulesPrototypeSelect) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kPluralRulesPrototypeSelect);
 
   // 1. Let pr be the this value.
   // 2. If Type(pr) is not Object, throw a TypeError exception.
@@ -814,6 +865,8 @@ BUILTIN(PluralRulesPrototypeSelect) {
 
 BUILTIN(PluralRulesSupportedLocalesOf) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kPluralRulesSupportedLocalesOf);
   Handle<Object> locales = args.atOrUndefined(isolate, 1);
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
@@ -833,6 +886,8 @@ BUILTIN(CollatorConstructor) {
 
 BUILTIN(CollatorPrototypeResolvedOptions) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kCollatorPrototypeResolvedOptions);
   CHECK_RECEIVER(JSCollator, collator_holder,
                  "Intl.Collator.prototype.resolvedOptions");
   return *JSCollator::ResolvedOptions(isolate, collator_holder);
@@ -840,6 +895,8 @@ BUILTIN(CollatorPrototypeResolvedOptions) {
 
 BUILTIN(CollatorSupportedLocalesOf) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kCollatorSupportedLocalesOf);
   Handle<Object> locales = args.atOrUndefined(isolate, 1);
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
@@ -852,6 +909,8 @@ BUILTIN(CollatorSupportedLocalesOf) {
 BUILTIN(CollatorPrototypeCompare) {
   const char* const method = "get Intl.Collator.prototype.compare";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kCollatorPrototypeCompare);
 
   // 1. Let collator be this value.
   // 2. If Type(collator) is not Object, throw a TypeError exception.
@@ -911,6 +970,8 @@ BUILTIN(CollatorInternalCompare) {
 BUILTIN(SegmentIteratorPrototypeBreakType) {
   const char* const method = "get %SegmentIteratorPrototype%.breakType";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kSegmentIteratorPrototypeBreakType);
 
   CHECK_RECEIVER(JSSegmentIterator, segment_iterator, method);
   return *segment_iterator->BreakType();
@@ -920,6 +981,8 @@ BUILTIN(SegmentIteratorPrototypeBreakType) {
 BUILTIN(SegmentIteratorPrototypeFollowing) {
   const char* const method = "%SegmentIteratorPrototype%.following";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kSegmentIteratorPrototypeFollowing);
   CHECK_RECEIVER(JSSegmentIterator, segment_iterator, method);
 
   Handle<Object> from = args.atOrUndefined(isolate, 1);
@@ -934,6 +997,8 @@ BUILTIN(SegmentIteratorPrototypeFollowing) {
 BUILTIN(SegmentIteratorPrototypeNext) {
   const char* const method = "%SegmentIteratorPrototype%.next";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kSegmentIteratorPrototypeNext);
   CHECK_RECEIVER(JSSegmentIterator, segment_iterator, method);
 
   RETURN_RESULT_OR_FAILURE(isolate,
@@ -944,6 +1009,8 @@ BUILTIN(SegmentIteratorPrototypeNext) {
 BUILTIN(SegmentIteratorPrototypePreceding) {
   const char* const method = "%SegmentIteratorPrototype%.preceding";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kSegmentIteratorPrototypePreceding);
   CHECK_RECEIVER(JSSegmentIterator, segment_iterator, method);
 
   Handle<Object> from = args.atOrUndefined(isolate, 1);
@@ -958,6 +1025,8 @@ BUILTIN(SegmentIteratorPrototypePreceding) {
 BUILTIN(SegmentIteratorPrototypePosition) {
   const char* const method = "get %SegmentIteratorPrototype%.position";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kSegmentIteratorPrototypePosition);
 
   CHECK_RECEIVER(JSSegmentIterator, segment_iterator, method);
   return *JSSegmentIterator::Position(isolate, segment_iterator);
@@ -973,6 +1042,8 @@ BUILTIN(SegmenterConstructor) {
 
 BUILTIN(SegmenterSupportedLocalesOf) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kSegmenterSupportedLocalesOf);
   Handle<Object> locales = args.atOrUndefined(isolate, 1);
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
@@ -984,6 +1055,8 @@ BUILTIN(SegmenterSupportedLocalesOf) {
 
 BUILTIN(SegmenterPrototypeResolvedOptions) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kSegmenterPrototypeResolvedOptions);
   CHECK_RECEIVER(JSSegmenter, segmenter_holder,
                  "Intl.Segmenter.prototype.resolvedOptions");
   return *JSSegmenter::ResolvedOptions(isolate, segmenter_holder);
@@ -992,6 +1065,8 @@ BUILTIN(SegmenterPrototypeResolvedOptions) {
 // ecma402 #sec-Intl.Segmenter.prototype.segment
 BUILTIN(SegmenterPrototypeSegment) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kSegmenterPrototypeSegment);
   CHECK_RECEIVER(JSSegmenter, segmenter_holder,
                  "Intl.Segmenter.prototype.segment");
   Handle<Object> input_text = args.atOrUndefined(isolate, 1);
@@ -1024,6 +1099,8 @@ BUILTIN(V8BreakIteratorPrototypeResolvedOptions) {
 BUILTIN(V8BreakIteratorPrototypeAdoptText) {
   const char* const method = "get Intl.v8BreakIterator.prototype.adoptText";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kBreakIteratorPrototypeAdoptText);
 
   CHECK_RECEIVER(JSV8BreakIterator, break_iterator, method);
 
@@ -1060,6 +1137,8 @@ BUILTIN(V8BreakIteratorInternalAdoptText) {
 BUILTIN(V8BreakIteratorPrototypeFirst) {
   const char* const method = "get Intl.v8BreakIterator.prototype.first";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kBreakIteratorPrototypeFrist);
 
   CHECK_RECEIVER(JSV8BreakIterator, break_iterator, method);
 
@@ -1090,6 +1169,8 @@ BUILTIN(V8BreakIteratorInternalFirst) {
 BUILTIN(V8BreakIteratorPrototypeNext) {
   const char* const method = "get Intl.v8BreakIterator.prototype.next";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kBreakIteratorPrototypeNext);
 
   CHECK_RECEIVER(JSV8BreakIterator, break_iterator, method);
 
@@ -1119,6 +1200,8 @@ BUILTIN(V8BreakIteratorInternalNext) {
 BUILTIN(V8BreakIteratorPrototypeCurrent) {
   const char* const method = "get Intl.v8BreakIterator.prototype.current";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kBreakIteratorPrototypeCurrent);
 
   CHECK_RECEIVER(JSV8BreakIterator, break_iterator, method);
 
@@ -1148,6 +1231,8 @@ BUILTIN(V8BreakIteratorInternalCurrent) {
 BUILTIN(V8BreakIteratorPrototypeBreakType) {
   const char* const method = "get Intl.v8BreakIterator.prototype.breakType";
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kBreakIteratorPrototypeBreakType);
 
   CHECK_RECEIVER(JSV8BreakIterator, break_iterator, method);
 
