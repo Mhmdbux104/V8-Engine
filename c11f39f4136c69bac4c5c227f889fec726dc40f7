@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f8f0f47_85f66234",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-30T15:07:09Z",
+      "side": 1,
+      "message": "I changed the type to something for which we have a builtin, since this is\nnow necessary even if we never call the function pointer.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 59
+      },
+      "revId": "c11f39f4136c69bac4c5c227f889fec726dc40f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

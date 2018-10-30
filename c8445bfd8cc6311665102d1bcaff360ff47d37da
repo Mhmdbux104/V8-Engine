@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9380259c_326e86cc",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-30T15:07:09Z",
+      "side": 0,
+      "message": "This is moved to ImplementationVisitor and renamed to GenerateBuiltinDefinitions.",
+      "range": {
+        "startLine": 350,
+        "startChar": 25,
+        "endLine": 350,
+        "endChar": 39
+      },
+      "revId": "c8445bfd8cc6311665102d1bcaff360ff47d37da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
