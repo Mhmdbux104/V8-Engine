@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb838c29_847c4cec",
+        "filename": "src/api.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 9546,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-30T15:16:20Z",
+      "side": 1,
+      "message": "When we generate description for DOM node, we use this method to transform node name [1], as soon as we move the logic that generates this description from V8 to embedder, we can remove this code.\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/1295550/21/src/inspector/value-mirror.cc line 1358",
+      "parentUuid": "d8a93dce_940e7df7",
+      "range": {
+        "startLine": 9546,
+        "startChar": 9,
+        "endLine": 9546,
+        "endChar": 27
+      },
+      "revId": "7f03c93d2cd0a09c10774a90ad6e7f112d0a3ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f4b7c70_2f9835fd",
         "filename": "src/debug/debug-property-iterator.cc",
         "patchSetId": 21
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "24eec98d_e9fad384",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-30T15:16:20Z",
+      "side": 1,
+      "message": "We call this function a lot for big objects, e.g. window and getters on regular v8::PropertyDescriptor in form of v8::Object is much slower then debug::PropertyDescriptor.",
+      "parentUuid": "6f4b7c70_2f9835fd",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "7f03c93d2cd0a09c10774a90ad6e7f112d0a3ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6254105_c0b7c071",
         "filename": "src/debug/debug-property-iterator.cc",
         "patchSetId": 21
@@ -68,6 +116,30 @@
       "revId": "7f03c93d2cd0a09c10774a90ad6e7f112d0a3ba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db6bd830_26f1f3d6",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-10-30T15:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6254105_c0b7c071",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 3
+      },
+      "revId": "7f03c93d2cd0a09c10774a90ad6e7f112d0a3ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
