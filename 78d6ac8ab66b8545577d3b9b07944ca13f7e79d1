@@ -22,6 +22,30 @@
       "revId": "78d6ac8ab66b8545577d3b9b07944ca13f7e79d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "142f7dc0_2be66f5a",
+        "filename": "tools/PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-30T14:39:10Z",
+      "side": 1,
+      "message": "Verified locally that tests are run and fail if I break run_perf.py.",
+      "parentUuid": "427dce3e_09232e4a",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "78d6ac8ab66b8545577d3b9b07944ca13f7e79d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
