@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/compiler/instruction.h"
+#include "src/compiler/backend/instruction.h"
 #include "src/register-configuration.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gtest-support.h"

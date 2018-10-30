@@ -5,7 +5,7 @@
 #ifndef V8_LIVE_RANGE_BUILDER_H_
 #define V8_LIVE_RANGE_BUILDER_H_
 
-#include "src/compiler/register-allocator.h"
+#include "src/compiler/backend/register-allocator.h"
 
 namespace v8 {
 namespace internal {

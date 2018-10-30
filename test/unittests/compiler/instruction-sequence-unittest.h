@@ -7,7 +7,7 @@
 
 #include <memory>
 
-#include "src/compiler/instruction.h"
+#include "src/compiler/backend/instruction.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gmock/include/gmock/gmock.h"
 
