@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ee7f88c_b017a08e",
+        "filename": "src/compiler/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-10-30T08:36:05Z",
+      "side": 1,
+      "message": "If {node} covers {left}, then we are the only user of left. Since left uses left-\u003eInputAt(0), no other optimization can fold left-\u003eInputAt(0), and there is no harm in adding a use here that is not reflected in the graph.",
+      "range": {
+        "startLine": 1725,
+        "startChar": 8,
+        "endLine": 1725,
+        "endChar": 38
+      },
+      "revId": "e12c57b6a05af1e8ca605f663b0b29ed0701091d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
