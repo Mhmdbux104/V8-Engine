@@ -52,6 +52,24 @@
       "revId": "fb9659faceb6764fd12bcf1bcebdae97640bad1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47496a01_6e1cf86d",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-30T13:11:58Z",
+      "side": 0,
+      "message": "Follow ups:\n - https://crrev.com/c/1307474\n - https://crrev.com/c/1307423",
+      "parentUuid": "8b198fed_862c6858",
+      "revId": "fb9659faceb6764fd12bcf1bcebdae97640bad1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
