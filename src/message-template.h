@@ -358,6 +358,7 @@ namespace internal {
   T(DuplicateExport, "Duplicate export of '%'")                                \
   T(DuplicateProto,                                                            \
     "Duplicate __proto__ fields are not allowed in object literals")           \
+  T(DynamicModuleNamespaceUnfinished, "Dynamic namespace unexecuted in cycle") \
   T(ForInOfLoopInitializer,                                                    \
     "% loop variable declaration may not have an initializer.")                \
   T(ForInOfLoopMultiBindings,                                                  \
