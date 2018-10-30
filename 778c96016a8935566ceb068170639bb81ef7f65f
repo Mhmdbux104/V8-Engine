@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d288283b_1b4b1c99",
+        "filename": "tools/PRESUBMIT.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-30T17:02:51Z",
+      "side": 1,
+      "message": "FYI: I\u0027ve updated this CL and enabled all tests in unittests subdir since they all pass. Apart from run_perf_test.py and run_tests_test.py, this will also run predictable_wrapper_test.py.",
+      "revId": "778c96016a8935566ceb068170639bb81ef7f65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
