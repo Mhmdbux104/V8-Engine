@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56c8ecb3_87460354",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-30T17:33:26Z",
+      "side": 0,
+      "message": "TBH I think the import size is probably too small here, but coming up with a better number is guesswork without measuring. I would guess the real number is between 64 and 100 bytes.",
+      "revId": "ca166b2882eaccd3794d193b666df59a9ffb41d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

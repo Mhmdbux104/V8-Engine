@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47887477_b3af268f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-30T17:33:26Z",
+      "side": 1,
+      "message": "Haha, I actually think the spot bonus was for code size, but this is all black magic.",
+      "revId": "b7a4fdd56b6f06a7b80098ef48d22fa92d94140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "199d224d_421a14e3",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-30T17:33:26Z",
+      "side": 1,
+      "message": "Any reason for making this a member function? Structs shouldn\u0027t have utility methods...",
+      "revId": "b7a4fdd56b6f06a7b80098ef48d22fa92d94140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
