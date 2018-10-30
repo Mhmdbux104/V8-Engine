@@ -11,6 +11,8 @@ namespace v8 {
 namespace internal {
 namespace torque {
 
+DEFINE_CONTEXTUAL_VARIABLE(CurrentScope);
+
 std::ostream& operator<<(std::ostream& os, const Callable& m) {
   os << "callable " << m.name() << "(";
   if (m.signature().implicit_count != 0) {
