@@ -22,6 +22,30 @@
       "revId": "e41bca68971c1b6529536c3d39a11eda353250bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cef48d2_570291fc",
+        "filename": "src/isolate-allocator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-10-30T14:04:46Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to check this. The platform page allocator\u0027s allocation page size is known to be some power of 2 and 4Gb is a definitely bigger power of 2.",
+      "parentUuid": "e9a174f2_9dbab187",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "e41bca68971c1b6529536c3d39a11eda353250bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
