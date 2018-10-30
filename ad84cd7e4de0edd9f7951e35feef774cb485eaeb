@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5f6bac5d_bce16dfc",
+        "filename": "tools/PRESUBMIT.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-30T10:38:05Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "ad84cd7e4de0edd9f7951e35feef774cb485eaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "faffea09_0c7a2a2e",
         "filename": "tools/run_perf.py",
         "patchSetId": 21
@@ -18,6 +41,76 @@
         "startChar": 7,
         "endLine": 709,
         "endChar": 28
+      },
+      "revId": "ad84cd7e4de0edd9f7951e35feef774cb485eaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ac0b892_291b436b",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-30T10:38:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "faffea09_0c7a2a2e",
+      "range": {
+        "startLine": 709,
+        "startChar": 7,
+        "endLine": 709,
+        "endChar": 28
+      },
+      "revId": "ad84cd7e4de0edd9f7951e35feef774cb485eaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac4abb01_880fc130",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-30T10:38:05Z",
+      "side": 1,
+      "message": "I wonder if raising is the right thing to do. Previously I intended that we could continue collecting results for other line items even if one crashed. Such an exception might prevent that now, not?\n\nPreviously on crash, timeout or any error the regexp would usually not match in the stdout. Then the case was collected under results.errors.",
+      "range": {
+        "startLine": 711,
+        "startChar": 6,
+        "endLine": 711,
+        "endChar": 29
+      },
+      "revId": "ad84cd7e4de0edd9f7951e35feef774cb485eaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf20ce9_e6760b21",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-30T10:38:05Z",
+      "side": 1,
+      "message": "What\u0027s the meaning of results.errors now? Only non-matching regexps?",
+      "range": {
+        "startLine": 1102,
+        "startChar": 5,
+        "endLine": 1102,
+        "endChar": 19
       },
       "revId": "ad84cd7e4de0edd9f7951e35feef774cb485eaeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

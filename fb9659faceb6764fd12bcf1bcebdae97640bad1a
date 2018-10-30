@@ -16,6 +16,24 @@
       "revId": "fb9659faceb6764fd12bcf1bcebdae97640bad1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6a3edc_5950cb09",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-10-30T10:38:05Z",
+      "side": 0,
+      "message": "Simply renaming will not work since this is called on infra side. You\u0027d need to make a 3-way dance.\nhttps://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/v8/testing.py?q\u003dv8/testing.py\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d593",
+      "parentUuid": "835a5da5_72a45755",
+      "revId": "fb9659faceb6764fd12bcf1bcebdae97640bad1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
