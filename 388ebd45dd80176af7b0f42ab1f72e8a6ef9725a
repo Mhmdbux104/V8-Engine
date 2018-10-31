@@ -16,6 +16,24 @@
       "revId": "388ebd45dd80176af7b0f42ab1f72e8a6ef9725a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b3ca6bd_185a641f",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-31T19:51:42Z",
+      "side": 1,
+      "message": "The key thing not about the type of the object, but we have key of the cache, which 3 of the key map to the same type, but we may eventually cache the instances of these three keys separately. If you believe we eventually won\u0027t need to cache, then we can just can easily reduce that. But since there is a risk that we may have performance regression, I would suggest we keep the structure as this for now. and you can measure the performance, and if we figure out the impact is ignorable and do not need to add cache, I can restructure the code later to make it cleaner. But if you find out we still need to cache, then we need to change the code anyway. So I would suggest we don\u0027t spend too much time here to make it elegant but put in ASIS and change it after we get out the performance measurement data.",
+      "parentUuid": "bd364e93_2f1d8208",
+      "revId": "388ebd45dd80176af7b0f42ab1f72e8a6ef9725a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
