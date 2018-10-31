@@ -1208,6 +1208,8 @@ void V8HeapExplorer::ExtractJSPromiseReferences(HeapEntry* entry,
 
 void V8HeapExplorer::ExtractJSGeneratorObjectReferences(
     HeapEntry* entry, JSGeneratorObject* generator) {
+  SetInternalReference(entry, "bytecode_array", generator->bytecode_array(),
+                       JSGeneratorObject::kBytecodeArrayOffset);
   SetInternalReference(entry, "function", generator->function(),
                        JSGeneratorObject::kFunctionOffset);
   SetInternalReference(entry, "context", generator->context(),

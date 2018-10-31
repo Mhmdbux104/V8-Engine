@@ -98,6 +98,9 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to JSGeneratorObject::parameters_and_registers() field.
   static FieldAccess ForJSGeneratorObjectParametersAndRegisters();
 
+  // Provides access to JSGeneratorObject::bytecode_array() field.
+  static FieldAccess ForJSGeneratorObjectBytecodeArray();
+
   // Provides access to JSGeneratorObject::function() field.
   static FieldAccess ForJSGeneratorObjectFunction();
 

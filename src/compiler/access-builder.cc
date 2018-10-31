@@ -224,6 +224,16 @@ FieldAccess AccessBuilder::ForJSGeneratorObjectContext() {
 }
 
 // static
+FieldAccess AccessBuilder::ForJSGeneratorObjectBytecodeArray() {
+  FieldAccess access = {
+      kTaggedBase,         JSGeneratorObject::kBytecodeArrayOffset,
+      Handle<Name>(),      MaybeHandle<Map>(),
+      Type::Function(),    MachineType::TaggedPointer(),
+      kPointerWriteBarrier};
+  return access;
+}
+
+// static
 FieldAccess AccessBuilder::ForJSGeneratorObjectFunction() {
   FieldAccess access = {kTaggedBase,         JSGeneratorObject::kFunctionOffset,
                         Handle<Name>(),      MaybeHandle<Map>(),

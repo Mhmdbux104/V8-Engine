@@ -1147,7 +1147,7 @@ const Operator* JSOperatorBuilder::CreateAsyncFunctionObject(
       IrOpcode::kJSCreateAsyncFunctionObject,  // opcode
       Operator::kEliminatable,                 // flags
       "JSCreateAsyncFunctionObject",           // name
-      3, 1, 1, 1, 1, 0,                        // counts
+      4, 1, 1, 1, 1, 0,                        // counts
       register_count);                         // parameter
 }
 

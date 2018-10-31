@@ -60,6 +60,7 @@ RUNTIME_FUNCTION(Runtime_CreateJSGeneratorObject) {
 
   Handle<JSGeneratorObject> generator =
       isolate->factory()->NewJSGeneratorObject(function);
+  generator->set_bytecode_array(function->shared()->GetBytecodeArray());
   generator->set_function(*function);
   generator->set_context(isolate->context());
   generator->set_receiver(*receiver);
@@ -137,9 +138,7 @@ RUNTIME_FUNCTION(Runtime_AsyncGeneratorHasCatchHandlerForPC) {
   // not reach a catch handler.
   if (state < 1) return ReadOnlyRoots(isolate).false_value();
 
-  SharedFunctionInfo* shared = generator->function()->shared();
-  DCHECK(shared->HasBytecodeArray());
-  HandlerTable handler_table(shared->GetBytecodeArray());
+  HandlerTable handler_table(generator->bytecode_array());
 
   int pc = Smi::cast(generator->input_or_debug_pos())->value();
   HandlerTable::CatchPrediction catch_prediction = HandlerTable::ASYNC_AWAIT;

@@ -20,6 +20,8 @@ CAST_ACCESSOR(JSAsyncFunctionObject)
 CAST_ACCESSOR(JSAsyncGeneratorObject)
 CAST_ACCESSOR(JSGeneratorObject)
 
+ACCESSORS(JSGeneratorObject, bytecode_array, BytecodeArray,
+          kBytecodeArrayOffset)
 ACCESSORS(JSGeneratorObject, function, JSFunction, kFunctionOffset)
 ACCESSORS(JSGeneratorObject, context, Context, kContextOffset)
 ACCESSORS(JSGeneratorObject, receiver, Object, kReceiverOffset)

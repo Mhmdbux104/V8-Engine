@@ -848,6 +848,7 @@ void JSGeneratorObject::JSGeneratorObjectVerify(Isolate* isolate) {
   // In an expression like "new g()", there can be a point where a generator
   // object is allocated but its fields are all undefined, as it hasn't yet been
   // initialized by the generator.  Hence these weak checks.
+  VerifyObjectField(isolate, kBytecodeArrayOffset);
   VerifyObjectField(isolate, kFunctionOffset);
   VerifyObjectField(isolate, kContextOffset);
   VerifyObjectField(isolate, kReceiverOffset);

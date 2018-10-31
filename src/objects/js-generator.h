@@ -15,9 +15,15 @@ namespace internal {
 
 // Forward declarations.
 class JSPromise;
+class BytecodeArray;
 
 class JSGeneratorObject : public JSObject {
  public:
+  // [bytecode array]: The bytecode array corresponding to this generator
+  // object. Explicitly held strongly to prevent bytecode flushing while the
+  // generator is alive.
+  DECL_ACCESSORS(bytecode_array, BytecodeArray)
+
   // [function]: The function corresponding to this generator object.
   DECL_ACCESSORS(function, JSFunction)
 
@@ -67,7 +73,8 @@ class JSGeneratorObject : public JSObject {
   static const int kGeneratorClosed = -1;
 
   // Layout description.
-  static const int kFunctionOffset = JSObject::kHeaderSize;
+  static const int kBytecodeArrayOffset = JSObject::kHeaderSize;
+  static const int kFunctionOffset = kBytecodeArrayOffset + kPointerSize;
   static const int kContextOffset = kFunctionOffset + kPointerSize;
   static const int kReceiverOffset = kContextOffset + kPointerSize;
   static const int kInputOrDebugPosOffset = kReceiverOffset + kPointerSize;

@@ -128,6 +128,9 @@ TF_BUILTIN(AsyncFunctionEnter, AsyncFunctionBuiltinsAssembler) {
   StoreObjectFieldRoot(async_function_object,
                        JSAsyncFunctionObject::kElementsOffset,
                        RootIndex::kEmptyFixedArray);
+  StoreObjectFieldNoWriteBarrier(async_function_object,
+                                 JSAsyncFunctionObject::kBytecodeArrayOffset,
+                                 bytecode_array);
   StoreObjectFieldNoWriteBarrier(
       async_function_object, JSAsyncFunctionObject::kFunctionOffset, closure);
   StoreObjectFieldNoWriteBarrier(

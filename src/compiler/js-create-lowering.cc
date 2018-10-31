@@ -426,9 +426,9 @@ Reduction JSCreateLowering::ReduceJSCreateGeneratorObject(Node* node) {
     // Allocate a register file.
     SharedFunctionInfoRef shared = js_function.shared();
     DCHECK(shared.HasBytecodeArray());
+    BytecodeArrayRef bytecode_array = shared.GetBytecodeArray();
     int parameter_count_no_receiver = shared.internal_formal_parameter_count();
-    int size = parameter_count_no_receiver +
-               shared.GetBytecodeArray().register_count();
+    int size = parameter_count_no_receiver + bytecode_array.register_count();
     AllocationBuilder ab(jsgraph(), effect, control);
     ab.AllocateArray(size, factory()->fixed_array_map());
     for (int i = 0; i < size; ++i) {
@@ -442,11 +442,14 @@ Reduction JSCreateLowering::ReduceJSCreateGeneratorObject(Node* node) {
     a.Allocate(slack_tracking_prediction.instance_size());
     Node* empty_fixed_array = jsgraph()->EmptyFixedArrayConstant();
     Node* undefined = jsgraph()->UndefinedConstant();
+    Node* bytecode_array_node = jsgraph()->Constant(bytecode_array);
     a.Store(AccessBuilder::ForMap(), initial_map);
     a.Store(AccessBuilder::ForJSObjectPropertiesOrHash(), empty_fixed_array);
     a.Store(AccessBuilder::ForJSObjectElements(), empty_fixed_array);
     a.Store(AccessBuilder::ForJSGeneratorObjectContext(), context);
     a.Store(AccessBuilder::ForJSGeneratorObjectFunction(), closure);
+    a.Store(AccessBuilder::ForJSGeneratorObjectBytecodeArray(),
+            bytecode_array_node);
     a.Store(AccessBuilder::ForJSGeneratorObjectReceiver(), receiver);
     a.Store(AccessBuilder::ForJSGeneratorObjectInputOrDebugPos(), undefined);
     a.Store(AccessBuilder::ForJSGeneratorObjectResumeMode(),
@@ -794,6 +797,7 @@ Reduction JSCreateLowering::ReduceJSCreateAsyncFunctionObject(Node* node) {
   Node* closure = NodeProperties::GetValueInput(node, 0);
   Node* receiver = NodeProperties::GetValueInput(node, 1);
   Node* promise = NodeProperties::GetValueInput(node, 2);
+  Node* bytecode_array = NodeProperties::GetValueInput(node, 3);
   Node* context = NodeProperties::GetContextInput(node);
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
@@ -817,6 +821,7 @@ Reduction JSCreateLowering::ReduceJSCreateAsyncFunctionObject(Node* node) {
   a.Store(AccessBuilder::ForJSObjectElements(), empty_fixed_array);
   a.Store(AccessBuilder::ForJSGeneratorObjectContext(), context);
   a.Store(AccessBuilder::ForJSGeneratorObjectFunction(), closure);
+  a.Store(AccessBuilder::ForJSGeneratorObjectBytecodeArray(), bytecode_array);
   a.Store(AccessBuilder::ForJSGeneratorObjectReceiver(), receiver);
   a.Store(AccessBuilder::ForJSGeneratorObjectInputOrDebugPos(),
           jsgraph()->UndefinedConstant());

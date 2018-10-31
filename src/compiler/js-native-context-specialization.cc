@@ -233,11 +233,14 @@ Reduction JSNativeContextSpecialization::ReduceJSAsyncFunctionEnter(
   Handle<SharedFunctionInfo> shared =
       FrameStateInfoOf(frame_state->op()).shared_info().ToHandleChecked();
   DCHECK(shared->is_compiled());
+  Handle<BytecodeArray> bytecode_array =
+      handle(shared->GetBytecodeArray(), isolate());
   int register_count = shared->internal_formal_parameter_count() +
-                       shared->GetBytecodeArray()->register_count();
-  Node* value = effect =
-      graph()->NewNode(javascript()->CreateAsyncFunctionObject(register_count),
-                       closure, receiver, promise, context, effect, control);
+                       bytecode_array->register_count();
+  Node* bytecode_array_node = jsgraph()->HeapConstant(bytecode_array);
+  Node* value = effect = graph()->NewNode(
+      javascript()->CreateAsyncFunctionObject(register_count), closure,
+      receiver, promise, bytecode_array_node, context, effect, control);
   ReplaceWithValue(node, value, effect, control);
   return Replace(value);
 }
