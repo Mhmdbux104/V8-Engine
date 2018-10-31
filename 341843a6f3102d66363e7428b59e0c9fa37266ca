@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dba1cca_2596b7a9",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-31T11:55:02Z",
+      "side": 1,
+      "message": "I don\u0027t understand why this is necessary. Shouldn\u0027t this be emitted for the catch_block already, as for all blocks? And where is this definition of block_name bound?",
+      "range": {
+        "startLine": 399,
+        "startChar": 3,
+        "endLine": 404,
+        "endChar": 65
+      },
+      "revId": "341843a6f3102d66363e7428b59e0c9fa37266ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14f2b92a_d2e6f627",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-10-31T11:55:02Z",
+      "side": 1,
+      "message": "nit: base::nullopt is more readable here, since {} also looks like an empty stack.",
+      "range": {
+        "startLine": 2080,
+        "startChar": 39,
+        "endLine": 2080,
+        "endChar": 41
+      },
+      "revId": "341843a6f3102d66363e7428b59e0c9fa37266ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
