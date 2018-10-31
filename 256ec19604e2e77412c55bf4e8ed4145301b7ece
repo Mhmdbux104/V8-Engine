@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ed5b697_f76b375d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3795,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-31T08:28:28Z",
+      "side": 1,
+      "message": "Not sure what you mean by this comment. For msvc and aix, we don\u0027t iterate the dispatch table?",
+      "range": {
+        "startLine": 3794,
+        "startChar": 4,
+        "endLine": 3795,
+        "endChar": 65
+      },
+      "revId": "256ec19604e2e77412c55bf4e8ed4145301b7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a414273_525618d1",
+        "filename": "src/snapshot/default-deserializer-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-31T08:28:28Z",
+      "side": 1,
+      "message": "Do we have any other allocator? \"default\" suggests that there are more.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "256ec19604e2e77412c55bf4e8ed4145301b7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d283b264_12487740",
+        "filename": "src/snapshot/default-deserializer-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-31T08:28:28Z",
+      "side": 1,
+      "message": "This looks really weird. Can we have a call like startup_deserializer-\u003eallocator()-\u003eReserveSpace() where ReserveSpace is non-static?",
+      "range": {
+        "startLine": 157,
+        "startChar": 10,
+        "endLine": 157,
+        "endChar": 43
+      },
+      "revId": "256ec19604e2e77412c55bf4e8ed4145301b7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1c4744b_26a32f56",
+        "filename": "src/snapshot/default-serializer-allocator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-10-31T08:28:28Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 17,
+        "startChar": 11,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "256ec19604e2e77412c55bf4e8ed4145301b7ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
