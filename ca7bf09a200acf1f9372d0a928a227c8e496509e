@@ -256,6 +256,24 @@
       "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c4a1142_1d082c9c",
+        "filename": "test/mjsunit/wasm/liftoff-empty-function.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T11:56:46Z",
+      "side": 1,
+      "message": "I currently don\u0027t see the added value. The liftoff.js test tests that the flag is actually working, and for testing the functionality of the code we have all the existing unittests and mjsunit test.",
+      "parentUuid": "c37cedf6_e75fd000",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
