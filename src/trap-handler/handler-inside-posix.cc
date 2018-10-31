@@ -26,6 +26,13 @@
 #include "src/trap-handler/handler-inside-posix.h"
 
 #include <signal.h>
+
+#ifdef V8_OS_LINUX
+#include <ucontext.h>
+#elif V8_OS_MACOSX
+#include <sys/ucontext.h>
+#endif
+
 #include <stddef.h>
 #include <stdlib.h>
 
@@ -63,7 +70,8 @@ class SigUnmaskStack {
 
 bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
   // Bail out early in case we got called for the wrong kind of signal.
-  if (signum != SIGSEGV) {
+
+  if (signum != kOobSignal) {
     return false;
   }
 
@@ -94,11 +102,23 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
     SigUnmaskStack unmask(sigs);
 
     ucontext_t* uc = reinterpret_cast<ucontext_t*>(context);
+#if V8_OS_LINUX
     uintptr_t fault_addr = uc->uc_mcontext.gregs[REG_RIP];
+#elif V8_OS_MACOSX
+    uintptr_t fault_addr = uc->uc_mcontext->__ss.__rip;
+#else
+#error Unsupported platform
+#endif
     uintptr_t landing_pad = 0;
     if (TryFindLandingPad(fault_addr, &landing_pad)) {
       // Tell the caller to return to the landing pad.
+#if V8_OS_LINUX
       uc->uc_mcontext.gregs[REG_RIP] = landing_pad;
+#elif V8_OS_MACOSX
+      uc->uc_mcontext->__ss.__rip = landing_pad;
+#else
+#error Unsupported platform
+#endif
       // We will return to wasm code, so restore the g_thread_in_wasm_code flag.
       g_thread_in_wasm_code = true;
       return true;
