@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "623cf8f8_c141d6f4",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T11:01:07Z",
+      "side": 1,
+      "message": "Please add a short comment about the use of kPatchInstructionsRequired.",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "732dafdf_29b201b1",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T11:01:07Z",
+      "side": 1,
+      "message": "nit: \"instance\" (no capitalization)",
+      "range": {
+        "startLine": 87,
+        "startChar": 24,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965c9193_bfcbe474",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T11:01:07Z",
+      "side": 1,
+      "message": "nit: we usually write this as lower case \"i32\" and \"i64\". Same for \"f32\" and \"f64\".",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc306db3_c70fefb6",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T11:01:07Z",
+      "side": 1,
+      "message": "nit: Please move this down after mips64, to have the order \"mips, mips64, arm, arm64\". Or move arm and arm64 before mips and mips64 if you prefer.\nAlso add a newline after this \"elif\".",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a170407a_d8b3c2c1",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T11:01:07Z",
+      "side": 1,
+      "message": "This is unused (as I just found out), I remove it from the existing targets in this CL: https://crrev.com/c/1309814",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e028f5c_bf7c47d6",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T11:01:07Z",
+      "side": 1,
+      "message": "Please rename this definition to \"kSupportedTypes\" then. It is only used in \"CheckSupportedType\" anyway.",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98b4868_cac59988",
+        "filename": "test/mjsunit/wasm/liftoff-empty-function.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T11:01:07Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to add this test. We already have quite the same in test/mjsunit/wasm/liftoff.js. Just enable that one as soon as you support i32_add (which is probably one of the first opcodes to add).",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
