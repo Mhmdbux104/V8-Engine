@@ -1477,12 +1477,8 @@ class Isolate final : private HiddenFactory {
   // Off-heap builtins cannot embed constants within the code object itself,
   // and thus need to load them from the root list.
   bool ShouldLoadConstantsFromRootList() const {
-    if (FLAG_embedded_builtins) {
-      return (serializer_enabled() &&
-              builtins_constants_table_builder() != nullptr);
-    } else {
-      return false;
-    }
+    return FLAG_embedded_builtins &&
+           builtins_constants_table_builder() != nullptr;
   }
 
   // Called only prior to serialization.
