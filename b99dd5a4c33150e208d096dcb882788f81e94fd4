@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e45f40c1_826efc13",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-31T14:02:56Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me at all that this returns the number of elements added. But I can\u0027t think of a better design either :(",
+      "range": {
+        "startLine": 642,
+        "startChar": 27,
+        "endLine": 642,
+        "endChar": 40
+      },
+      "revId": "b99dd5a4c33150e208d096dcb882788f81e94fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7396ccf2_22bc0327",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-31T14:02:56Z",
+      "side": 1,
+      "message": "nit: const icu::NumberFormat\u0026 fmt",
+      "range": {
+        "startLine": 644,
+        "startChar": 57,
+        "endLine": 645,
+        "endChar": 70
+      },
+      "revId": "b99dd5a4c33150e208d096dcb882788f81e94fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aa54c23_df15136f",
+        "filename": "src/objects/js-number-format.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-31T14:02:56Z",
+      "side": 1,
+      "message": "Please add a comment explaining this method",
+      "revId": "b99dd5a4c33150e208d096dcb882788f81e94fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
