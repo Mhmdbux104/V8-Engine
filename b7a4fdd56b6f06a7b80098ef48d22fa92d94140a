@@ -69,6 +69,24 @@
       "revId": "b7a4fdd56b6f06a7b80098ef48d22fa92d94140a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22d75a7c_a4e571be",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-10-31T11:52:49Z",
+      "side": 1,
+      "message": "I think I would prefer this method to remain outside, and without a TODO. This is a struct very intentionally; it does not do encapsulation.",
+      "parentUuid": "7ac3c5f8_7a446817",
+      "revId": "b7a4fdd56b6f06a7b80098ef48d22fa92d94140a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
