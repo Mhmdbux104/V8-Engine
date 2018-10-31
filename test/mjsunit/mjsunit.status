@@ -894,6 +894,14 @@
 }], # arch != x64 and arch != ia32 and arch != arm64
 
 ##############################################################################
+# These tests are to check that Liftoff is used in architectures that only
+# partially support Liftoff.
+# TODO(arm): Move these tests into the main group once the port is complete.
+['arch != x64 and arch != ia32 and arch != arm64 and arch != arm', {
+  'wasm/liftoff-empty-function': [SKIP],
+}], # arch != x64 and arch != ia32 and arch != arm64 and arch != arm
+
+##############################################################################
 ['variant == slow_path and gc_stress', {
   # Slow tests.
   'regress/regress-crbug-493779': [SKIP],
