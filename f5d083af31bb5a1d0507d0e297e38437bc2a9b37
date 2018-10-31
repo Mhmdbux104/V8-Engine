@@ -16,6 +16,24 @@
       "revId": "f5d083af31bb5a1d0507d0e297e38437bc2a9b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3d9807f_bcf331ef",
+        "filename": "src/ppc/simulator-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4022,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-10-31T18:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa10cea4_31fcf703",
+      "revId": "f5d083af31bb5a1d0507d0e297e38437bc2a9b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
