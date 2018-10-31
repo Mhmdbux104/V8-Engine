@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "932eb2aa_eeb90699",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-31T19:38:28Z",
+      "side": 1,
+      "message": "Good catch! Actually, it is not. It return the total length of items in the array.",
+      "parentUuid": "e45f40c1_826efc13",
+      "range": {
+        "startLine": 642,
+        "startChar": 27,
+        "endLine": 642,
+        "endChar": 40
+      },
+      "revId": "b99dd5a4c33150e208d096dcb882788f81e94fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7396ccf2_22bc0327",
         "filename": "src/objects/js-number-format.cc",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1a177718_5e34fcc7",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-31T19:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7396ccf2_22bc0327",
+      "range": {
+        "startLine": 644,
+        "startChar": 57,
+        "endLine": 645,
+        "endChar": 70
+      },
+      "revId": "b99dd5a4c33150e208d096dcb882788f81e94fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aa54c23_df15136f",
         "filename": "src/objects/js-number-format.h",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "b99dd5a4c33150e208d096dcb882788f81e94fd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c8593d7_295cfa64",
+        "filename": "src/objects/js-number-format.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-10-31T19:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa54c23_df15136f",
+      "revId": "b99dd5a4c33150e208d096dcb882788f81e94fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
