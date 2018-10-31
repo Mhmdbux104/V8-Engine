@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a75a9e1_5808aa06",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-31T11:06:35Z",
+      "side": 1,
+      "message": "As discussed, with the added block typing, the cfg block is now properly typed and cannot be abused, and the CSA label typing will ensure that this generated code will work properly.",
+      "parentUuid": "d21bb2ff_5b6f89f5",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 400,
+        "endChar": 5
+      },
+      "revId": "8866d3b42756f3d7ebb8e220a3fe65b5104960c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dd3cee2_2b8832a8",
         "filename": "src/torque/csa-generator.cc",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "8866d3b42756f3d7ebb8e220a3fe65b5104960c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cdcddfb_5fcd0e6c",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-31T11:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dd3cee2_2b8832a8",
+      "range": {
+        "startLine": 432,
+        "startChar": 18,
+        "endLine": 432,
+        "endChar": 41
+      },
+      "revId": "8866d3b42756f3d7ebb8e220a3fe65b5104960c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "85a728a8_5e35c83d",
+        "filename": "src/torque/instructions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-31T11:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a0841b3_fb44b94b",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 226,
+        "endChar": 37
+      },
+      "revId": "8866d3b42756f3d7ebb8e220a3fe65b5104960c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dce80cda_1d57f0ca",
         "filename": "src/torque/instructions.h",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "8866d3b42756f3d7ebb8e220a3fe65b5104960c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a38b5559_01b060c7",
+        "filename": "src/torque/instructions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-31T11:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dce80cda_1d57f0ca",
+      "range": {
+        "startLine": 233,
+        "startChar": 59,
+        "endLine": 233,
+        "endChar": 64
+      },
+      "revId": "8866d3b42756f3d7ebb8e220a3fe65b5104960c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
