@@ -274,6 +274,24 @@
       "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d9a79d_1af219ed",
+        "filename": "test/mjsunit/wasm/liftoff-empty-function.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-10-31T12:53:31Z",
+      "side": 1,
+      "message": "The additional tests are to test that the patch does not BAILOUT whenever one of those opcodes is used, so ensuring that the other tests are testing the implemented Liftoff functionality. This is similar to what you said previously about the fuzzer tests catching bugs due to the larger ones bailing out.",
+      "parentUuid": "9c4a1142_1d082c9c",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
