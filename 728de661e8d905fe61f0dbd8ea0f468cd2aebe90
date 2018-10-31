@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da5191d6_5fd41ab3",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-31T11:37:18Z",
+      "side": 1,
+      "message": "According to builder name, this is a 64-bit Mac builder. Why don\u0027t we need bitness:64 for the clusterfuzz config?",
+      "revId": "728de661e8d905fe61f0dbd8ea0f468cd2aebe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e9eedb_7387ea02",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-10-31T11:37:18Z",
+      "side": 1,
+      "message": "Why are we building for clusterfuzz, but do not archive it?",
+      "revId": "728de661e8d905fe61f0dbd8ea0f468cd2aebe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
