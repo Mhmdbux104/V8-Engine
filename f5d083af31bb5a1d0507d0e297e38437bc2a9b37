@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa10cea4_31fcf703",
+        "filename": "src/ppc/simulator-ppc.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4022,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2018-10-31T18:25:41Z",
+      "side": 1,
+      "message": "Let\u0027s prefix this comment with:: \"The reservation is cleared if the processor holding ....\"",
+      "revId": "f5d083af31bb5a1d0507d0e297e38437bc2a9b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
