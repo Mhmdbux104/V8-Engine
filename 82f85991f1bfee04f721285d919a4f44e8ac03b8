@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e038f2d_d8519d34",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2573,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-10-31T17:03:20Z",
+      "side": 1,
+      "message": "profiler-\u003eDispose();",
+      "revId": "82f85991f1bfee04f721285d919a4f44e8ac03b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
