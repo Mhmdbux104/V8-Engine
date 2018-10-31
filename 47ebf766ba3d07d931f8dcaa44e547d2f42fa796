@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebd17a7e_4e73015d",
+        "filename": "test/unittests/compiler/instruction-selector-unittest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-10-31T09:31:21Z",
+      "side": 1,
+      "message": "nit: I think we should move the unittests for those files that moved as well. I don\u0027t mind the cctests, they can all stay where they are, but I think the unittest directory structure should stay in sync.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 62
+      },
+      "revId": "47ebf766ba3d07d931f8dcaa44e547d2f42fa796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
