@@ -292,6 +292,24 @@
       "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b92cb0_9c683c1c",
+        "filename": "test/mjsunit/wasm/liftoff-empty-function.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T12:59:37Z",
+      "side": 1,
+      "message": "Sounds like the new tests would test very platform specific and implementation dependent behaviour. When we add another platform, we would have to do the same dance again. We didn\u0027t do this when implementing the other platforms.\nWe have counters that track how often we bailed out from Liftoff, and we track these counters on our performance bots. Not sure if you have access to that. These counters are enough to verify that Liftoff is indeed being used IMO.",
+      "parentUuid": "e5d9a79d_1af219ed",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
