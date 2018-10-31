@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb3cb4f0_f6f14da8",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-10-31T11:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "623cf8f8_c141d6f4",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "732dafdf_29b201b1",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "0ac1e3a7_26b21277",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-10-31T11:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "732dafdf_29b201b1",
+      "range": {
+        "startLine": 87,
+        "startChar": 24,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "965c9193_bfcbe474",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fc9b343_2d239a8f",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-10-31T11:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "965c9193_bfcbe474",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "db2f18e8_e2027ef4",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-10-31T11:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc306db3_c70fefb6",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a170407a_d8b3c2c1",
         "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
         "patchSetId": 1
@@ -90,6 +168,24 @@
       "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a6c36f_876a59a5",
+        "filename": "src/wasm/baseline/liftoff-assembler-defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-10-31T11:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a170407a_d8b3c2c1",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "ec88de5c_ad2b539a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-10-31T11:53:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e028f5c_bf7c47d6",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f98b4868_cac59988",
         "filename": "test/mjsunit/wasm/liftoff-empty-function.js",
         "patchSetId": 1
@@ -121,6 +235,24 @@
       "writtenOn": "2018-10-31T11:01:07Z",
       "side": 1,
       "message": "I don\u0027t think we need to add this test. We already have quite the same in test/mjsunit/wasm/liftoff.js. Just enable that one as soon as you support i32_add (which is probably one of the first opcodes to add).",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37cedf6_e75fd000",
+        "filename": "test/mjsunit/wasm/liftoff-empty-function.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-10-31T11:53:31Z",
+      "side": 1,
+      "message": "The other patches also contain similar tests for each increment in functionality, so as to ensure that liftoff is being used and tested. Should these also be removed?",
+      "parentUuid": "f98b4868_cac59988",
       "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
