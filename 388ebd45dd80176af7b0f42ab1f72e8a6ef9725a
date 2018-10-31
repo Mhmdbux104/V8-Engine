@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd364e93_2f1d8208",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-31T18:12:19Z",
+      "side": 1,
+      "message": "No this is definitely not what I was imagining. \n\nI wonder if there\u0027s a way to share code with the templatized Constructor functions in builtins-intl.cc \n\nLet me think more about this for a bit",
+      "revId": "388ebd45dd80176af7b0f42ab1f72e8a6ef9725a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
