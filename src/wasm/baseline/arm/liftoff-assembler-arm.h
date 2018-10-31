@@ -42,6 +42,8 @@ static_assert(2 * kPointerSize == LiftoffAssembler::kStackSlotSize,
 constexpr int32_t kInstanceOffset = 2 * kPointerSize;
 constexpr int32_t kFirstStackSlotOffset = kInstanceOffset + 2 * kPointerSize;
 constexpr int32_t kConstantStackSpace = kPointerSize;
+// kPatchInstructionsRequired sets a maximum limit of how many instructions that
+// PatchPrepareStackFrame will use in order to increase the stack appropriately.
 constexpr int32_t kPatchInstructionsRequired = 4;
 
 inline MemOperand GetStackSlot(uint32_t index) {
@@ -84,7 +86,7 @@ int LiftoffAssembler::PrepareStackFrame() {
 
 void LiftoffAssembler::PatchPrepareStackFrame(int offset,
                                               uint32_t stack_slots) {
-  // Allocate space for Instance plus what is needed for the frame slots.
+  // Allocate space for instance plus what is needed for the frame slots.
   uint32_t bytes = liftoff::kConstantStackSpace + kStackSlotSize * stack_slots;
 #ifdef USE_SIMULATOR
   // When using the simulator, deal with Liftoff which allocates the stack
@@ -509,8 +511,8 @@ void LiftoffStackSlots::Construct() {
     switch (src.loc()) {
       case LiftoffAssembler::VarState::kStack: {
         switch (src.type()) {
-          // I32 and I64 can be treated as similar cases, I64 being previously
-          // split into two I32 registers
+          // i32 and i64 can be treated as similar cases, i64 being previously
+          // split into two i32 registers
           case kWasmI32:
           case kWasmI64: {
             UseScratchRegisterScope temps(asm_);
