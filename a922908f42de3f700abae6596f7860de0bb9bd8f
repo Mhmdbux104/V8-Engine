@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69cde49b_a07624ff",
+        "filename": "src/ppc/simulator-ppc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3988,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2018-10-31T03:47:50Z",
+      "side": 1,
+      "message": "From reading the spec, we do not need to clear on Loads.  We probably won\u0027t even need to implement this function... Reads by any processor can proceed even if the location is reserved or not.",
+      "revId": "a922908f42de3f700abae6596f7860de0bb9bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14d09986_4895f63c",
+        "filename": "src/ppc/simulator-ppc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3997,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2018-10-31T03:47:50Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment there that:\n- The processor holding the reservation executes another load and reserve instruction; this clears the first reservation and establishes a new one.\n\nBy using Global Monitors, we are effectively limiting one active reservation across all processors.  This would potentially serialize parallel threads executing load\u0026reserve + store conditional on unrelated memory.  Technically, this implementation would still make the simulator adhere to the spec, but seems overly heavy-handed.  Perhaps something to improve in a future commit?",
+      "revId": "a922908f42de3f700abae6596f7860de0bb9bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8281adb_1785840f",
+        "filename": "src/ppc/simulator-ppc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4005,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2018-10-31T03:47:50Z",
+      "side": 1,
+      "message": "Spec says we need to Clear Reservation if:\n- The processor holding the reservation executes a store conditional instruction to any address.\n- Another processor executes any store instruction to the address associated with the reservation\n\nDo we  need to also check thread ID in addition to checking overlap?  From the spec, the same processor can store to the reserved memory without a store conditional, and that should not invalidate the reservation.",
+      "revId": "a922908f42de3f700abae6596f7860de0bb9bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f134eb_6330ed06",
+        "filename": "src/ppc/simulator-ppc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4027,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2018-10-31T03:47:50Z",
+      "side": 1,
+      "message": "Probably should add a comment stating that the reservation is cleared if:\n- The processor holding the reservation executes a store conditional instruction to any address.",
+      "revId": "a922908f42de3f700abae6596f7860de0bb9bd8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
