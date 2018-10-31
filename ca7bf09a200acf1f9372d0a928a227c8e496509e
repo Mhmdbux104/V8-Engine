@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ceaab382_559da7d0",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T17:09:12Z",
+      "side": 1,
+      "message": "Thanks. One follow-up questions: Why is this four? Isn\u0027t it just a single \"sub\" instruction?",
+      "parentUuid": "cb3cb4f0_f6f14da8",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "732dafdf_29b201b1",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 1
@@ -218,6 +236,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "4e028f5c_bf7c47d6",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "357cef74_12f05299",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T17:09:12Z",
+      "side": 1,
+      "message": "Sorry, I should have been more clear here. This array should probably be \"kSupportedTypesArr\", and the \"kTypes_ilfd\" should be \"kSupportedTypes\".",
+      "parentUuid": "ec88de5c_ad2b539a",
       "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

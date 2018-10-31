@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22ec7291_0e150242",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T17:09:12Z",
+      "side": 1,
+      "message": "Please also update this commit message.",
+      "revId": "309517ace3a1be37fa9d675c88365acfe6e10446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6035a5a3_457dfd18",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T17:09:12Z",
+      "side": 1,
+      "message": "This can also be removed.",
+      "revId": "309517ace3a1be37fa9d675c88365acfe6e10446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b2f25cc_a3cfe315",
+        "filename": "test/mjsunit/wasm/liftoff-empty-function.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-10-31T17:09:12Z",
+      "side": 1,
+      "message": "This file is still there.",
+      "revId": "309517ace3a1be37fa9d675c88365acfe6e10446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
