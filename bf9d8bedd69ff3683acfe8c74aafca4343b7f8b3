@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fa704ed_43cf5965",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-31T12:21:09Z",
+      "side": 1,
+      "message": "Do you think it would be better to pass in the default as another argument instead of just picking the first one as the default? This seems like surprising behavior that is not very clear. I know it seems redundant, but it\u0027s better to be explicit.\n\nThen we can remove the GetStringOptionNoDefaultTo and just use this one?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 68
+      },
+      "revId": "bf9d8bedd69ff3683acfe8c74aafca4343b7f8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d030d9af_3ba63309",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-10-31T12:21:09Z",
+      "side": 1,
+      "message": "These comments are very useful, thanks! 🔥",
+      "revId": "bf9d8bedd69ff3683acfe8c74aafca4343b7f8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
