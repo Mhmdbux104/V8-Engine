@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "64e54cf2_ee570a2c",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-31T22:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ba201bf_a3427c60",
+      "revId": "0ecb457b35f0eb348b26b253bed132a3752ae0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5030c7f_be4c1090",
         "filename": "src/builtins/builtins-iterator-gen.h",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a26453e0_014afbf4",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-31T22:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5030c7f_be4c1090",
+      "range": {
+        "startLine": 43,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 75
+      },
+      "revId": "0ecb457b35f0eb348b26b253bed132a3752ae0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6c27e92_ec73c2bb",
         "filename": "src/builtins/builtins-iterator-gen.h",
         "patchSetId": 2
@@ -53,6 +95,24 @@
       "writtenOn": "2018-10-29T11:50:14Z",
       "side": 1,
       "message": "IteratorCloseOnException has \n\n  DCHECK_NOT_NULL(if_exception);\n  DCHECK_NOT_NULL(exception);",
+      "revId": "0ecb457b35f0eb348b26b253bed132a3752ae0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c01986_ac7dc553",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-31T22:10:07Z",
+      "side": 1,
+      "message": "Modified the check. Given the exception handling that landed here:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1302055\n\n... it\u0027s OK if not exception label is specified as long as there is an installed handler.",
+      "parentUuid": "f6c27e92_ec73c2bb",
       "revId": "0ecb457b35f0eb348b26b253bed132a3752ae0c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -73,6 +133,24 @@
       "revId": "0ecb457b35f0eb348b26b253bed132a3752ae0c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc8b5581_e4391719",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-10-31T22:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a115ebd1_7f2d3a71",
+      "revId": "0ecb457b35f0eb348b26b253bed132a3752ae0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
