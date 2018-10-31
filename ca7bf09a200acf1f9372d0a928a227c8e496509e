@@ -310,6 +310,24 @@
       "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c2308d8_dc2b4804",
+        "filename": "test/mjsunit/wasm/liftoff-empty-function.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-10-31T13:01:41Z",
+      "side": 1,
+      "message": "Okay, the tests will be removed.",
+      "parentUuid": "a8b92cb0_9c683c1c",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
