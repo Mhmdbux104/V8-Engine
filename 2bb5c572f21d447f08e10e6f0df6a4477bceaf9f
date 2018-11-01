@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5009934_4b5456ea",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-01T11:02:44Z",
+      "side": 1,
+      "message": "The ordering between str_values and enum_values need to be correct, otherwise this could go surprisingly wrong. I wonder if it\u0027s worthwhile to have a struct that has both the str and enum so that there is no implicit ordering? I don\u0027t think you can use the brace style initialization over templatized structs though, which makes this verbose. +Adam, in case I\u0027m missing something here to make this cleaner?",
+      "revId": "2bb5c572f21d447f08e10e6f0df6a4477bceaf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
