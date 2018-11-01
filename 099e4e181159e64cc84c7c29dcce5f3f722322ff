@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f350b52b_5d66660f",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-01T17:44:39Z",
+      "side": 1,
+      "message": "Are you sure we need this? I thought these were just for cherry picked patches",
+      "revId": "099e4e181159e64cc84c7c29dcce5f3f722322ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dc590c7_c0ad5b2e",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-01T17:44:39Z",
+      "side": 1,
+      "message": "const ref please",
+      "revId": "099e4e181159e64cc84c7c29dcce5f3f722322ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd31e6e8_14a66287",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-01T17:44:39Z",
+      "side": 1,
+      "message": "nit: prev_item_end_index is clearer",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 285,
+        "endChar": 19
+      },
+      "revId": "099e4e181159e64cc84c7c29dcce5f3f722322ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7a22a3f_8bf69f56",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-01T17:44:39Z",
+      "side": 1,
+      "message": "Not sure if the auto helps here. Let\u0027s use the type to be consistent with rest of V8",
+      "range": {
+        "startLine": 287,
+        "startChar": 7,
+        "endLine": 287,
+        "endChar": 11
+      },
+      "revId": "099e4e181159e64cc84c7c29dcce5f3f722322ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f23d623e_b36ae60e",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-01T17:44:39Z",
+      "side": 1,
+      "message": "Can you add an example of this in the comment?",
+      "revId": "099e4e181159e64cc84c7c29dcce5f3f722322ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a2d72f_1b4b9d6f",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-01T17:44:39Z",
+      "side": 1,
+      "message": "Can you remove this function and just inline it? I don\u0027t think it helps with saving much code duplication here -- it\u0027s just two lines - one to get the length and the other to call ToUnciodeStringArary. It makes readability a bit hard too. I have to jump back and forth between the callers and this and map each argument",
+      "revId": "099e4e181159e64cc84c7c29dcce5f3f722322ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a9b820_2c51f534",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-01T17:44:39Z",
+      "side": 1,
+      "message": "nit: no holder -- just call it list_format",
+      "range": {
+        "startLine": 432,
+        "startChar": 43,
+        "endLine": 432,
+        "endChar": 56
+      },
+      "revId": "099e4e181159e64cc84c7c29dcce5f3f722322ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dd8c4d3_3d77e794",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-01T17:44:39Z",
+      "side": 1,
+      "message": "Are you sure we need this? I thought these were just for cherry picked patches",
+      "revId": "099e4e181159e64cc84c7c29dcce5f3f722322ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
