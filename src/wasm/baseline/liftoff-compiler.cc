@@ -103,8 +103,15 @@ compiler::CallDescriptor* GetLoweredCallDescriptor(
                            : call_desc;
 }
 
-constexpr ValueType kTypesArr_ilfd[] = {kWasmI32, kWasmI64, kWasmF32, kWasmF64};
-constexpr Vector<const ValueType> kTypes_ilfd = ArrayVector(kTypesArr_ilfd);
+// TODO(arm): Add support for F32 registers. Fix arm32 FP registers alias.
+#if V8_TARGET_ARCH_ARM
+constexpr ValueType kSupportedTypesArr[] = {kWasmI32, kWasmI64, kWasmF64};
+#else
+constexpr ValueType kSupportedTypesArr[] = {kWasmI32, kWasmI64, kWasmF32,
+                                            kWasmF64};
+#endif
+constexpr Vector<const ValueType> kSupportedTypes =
+    ArrayVector(kSupportedTypesArr);
 
 class LiftoffCompiler {
  public:
