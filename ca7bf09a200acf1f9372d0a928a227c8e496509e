@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "7b857332_1e69eff3",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-11-01T10:15:48Z",
+      "side": 1,
+      "message": "The bytes argument in PatchPrepareStackFrame might be too large to encode into a single operand, in which case an additional move instruction is required, it may not fit here and so may need a movt and movw instruction, that makes 3 including the sub. If the constant has to be loaded from the constant pool instead, then this could take 4 including the sub.",
+      "parentUuid": "a7ccd511_73b9b8f9",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "732dafdf_29b201b1",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 1
@@ -293,6 +311,24 @@
       "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ab946d5_50d2d123",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-11-01T10:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b31c097_22071de5",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
