@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dae7f4ea_1238b93d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-01T19:55:29Z",
+      "side": 1,
+      "message": "No need for a MAYBE_RETURN followed by a return, you can just directly return the result of Intl::GetStringOptionTo.\n\nSame for the cases below.",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "705f945c_9733b43e",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-01T19:55:29Z",
+      "side": 1,
+      "message": "This should also have V8_WARN_UNUSED_RESULT.",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81d0321e_39d122fd",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-01T19:55:29Z",
+      "side": 1,
+      "message": "Is there a reason not to just call this GetStringOption? The \"To\" doesn\u0027t read particularly clearly to me, and the fact that the enum appears in callsites makes it clear to me what this does.",
+      "range": {
+        "startLine": 89,
+        "startChar": 18,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86b301bc_d8d80d91",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-01T19:55:29Z",
+      "side": 1,
+      "message": "Please add a DCHECK that str_values.size() is the same as enum_values.size().",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a854d32_47736fa8",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-01T19:55:29Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f55978_6539ece4",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-01T19:55:29Z",
+      "side": 1,
+      "message": "Why is \"false\" not handled here?",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dce52f21_b2c3bfcd",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-01T19:55:29Z",
+      "side": 1,
+      "message": "Why does this have its own helper, given that it only has a single caller?",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a611cf2_fa360dc9",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-01T19:55:29Z",
+      "side": 1,
+      "message": "Same question as GetCaseFirst, why does this have its own helper?",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c215cef_16281551",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-01T19:55:29Z",
+      "side": 1,
+      "message": "Why is this commented out?",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14390f59_255ea2d9",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-01T19:55:29Z",
+      "side": 1,
+      "message": "Same here?",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5600a7d_0565e2ee",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-01T19:55:29Z",
+      "side": 1,
+      "message": "And this?",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
