@@ -224,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "a337e32e_59a5d7a1",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-01T21:31:00Z",
+      "side": 1,
+      "message": "Can you add a test that covers this?",
+      "parentUuid": "f55d6753_922fb7b0",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dce52f21_b2c3bfcd",
         "filename": "src/objects/js-collator.cc",
         "patchSetId": 7
