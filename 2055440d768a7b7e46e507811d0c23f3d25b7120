@@ -242,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "ecfd35b9_e363d074",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-01T23:04:32Z",
+      "side": 1,
+      "message": "no, there are no way I can test that. Because if it is \"false\" it will be kUndefined, and the only place now is to pass to SetCaseFirstOption() and inside SetCaseFirstOption it will pass to ToUColAttributeValue and ToUColAttributeValue will return UCOL_OFF for both kFalse and kUndefined therefore there are no behavior differences in the current code. It is good to fix this because later we may have some other code use the ToCaseFirst() but I cannot predict non-existing code.",
+      "parentUuid": "a337e32e_59a5d7a1",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dce52f21_b2c3bfcd",
         "filename": "src/objects/js-collator.cc",
         "patchSetId": 7
