@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd530d72_b514800f",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-01T21:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae7f4ea_1238b93d",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "705f945c_9733b43e",
         "filename": "src/objects/intl-objects.h",
         "patchSetId": 7
@@ -59,6 +77,48 @@
     },
     {
       "key": {
+        "uuid": "f634c38c_29eb615b",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-01T21:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81d0321e_39d122fd",
+      "range": {
+        "startLine": 89,
+        "startChar": 18,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a2bb9d_410ef7ce",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-01T21:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "705f945c_9733b43e",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86b301bc_d8d80d91",
         "filename": "src/objects/intl-objects.h",
         "patchSetId": 7
@@ -73,6 +133,24 @@
       "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60c45fc_0a0667fd",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-01T21:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86b301bc_d8d80d91",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "3d00f854_22157db3",
+        "filename": "src/objects/js-break-iterator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-01T21:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a854d32_47736fa8",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50f55978_6539ece4",
         "filename": "src/objects/js-collator.cc",
         "patchSetId": 7
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "f55d6753_922fb7b0",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-01T21:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50f55978_6539ece4",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dce52f21_b2c3bfcd",
         "filename": "src/objects/js-collator.cc",
         "patchSetId": 7
@@ -121,6 +235,24 @@
       "writtenOn": "2018-11-01T19:55:29Z",
       "side": 1,
       "message": "Why does this have its own helper, given that it only has a single caller?",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "869814d3_1e6d82dd",
+        "filename": "src/objects/js-collator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-01T21:03:42Z",
+      "side": 1,
+      "message": "In another cl, I plan to use it for Intl.Locale. But that is a big rewrite so I want to place it into Intl here first in this cl, and that will make it harder to conflict w/ that cl. \nsee https://tc39.github.io/proposal-intl-locale/",
+      "parentUuid": "dce52f21_b2c3bfcd",
       "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "4a2f8cce_10664ec7",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-01T21:03:42Z",
+      "side": 1,
+      "message": "Same thing, in another CL, I plan to use it inside Intl.Locale.",
+      "parentUuid": "5a611cf2_fa360dc9",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7c215cef_16281551",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 7
@@ -155,6 +305,24 @@
       "writtenOn": "2018-11-01T19:55:29Z",
       "side": 1,
       "message": "Why is this commented out?",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f9a868f_ff3bf9f6",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-01T21:03:42Z",
+      "side": 1,
+      "message": "In a later cl, we need to fix a bug of using the hourCycle, but that cl is pretty big and depend on one issue Sathay is solving. so I want to have that line. But right now if I uncomment that line the compiler will get unused variable error. I would like to keep it in the comment so I can pick it up later easily.",
+      "parentUuid": "7c215cef_16281551",
       "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -178,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "f48decbf_42cb8aa0",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-01T21:03:42Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "14390f59_255ea2d9",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5600a7d_0565e2ee",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 7
@@ -189,6 +375,24 @@
       "writtenOn": "2018-11-01T19:55:29Z",
       "side": 1,
       "message": "And this?",
+      "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84d0d983_34e30ab6",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-01T21:03:42Z",
+      "side": 1,
+      "message": "The spec require us to read the option of formatMatcher but leave the behavior of \"best fit\" of how to match the format to the implementation (see https://www.ecma-international.org/ecma-402/#sec-bestfitformatmatcher ) so we currently do the same thing. But we have to read the option to conform to the spec and pass test262 tests. I want to have the line there to make it clear how to read the format_matcher here but the compiler will bark.",
+      "parentUuid": "f5600a7d_0565e2ee",
       "revId": "2055440d768a7b7e46e507811d0c23f3d25b7120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
