@@ -34,6 +34,64 @@
       "revId": "388ebd45dd80176af7b0f42ab1f72e8a6ef9725a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cda7551_79e767f4",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-01T17:51:33Z",
+      "side": 1,
+      "message": "Fair enough, let\u0027s get this in and then we can iterate on it.\n\nCan you remove this Initialize function? I don\u0027t think it adds much.",
+      "parentUuid": "7b3ca6bd_185a641f",
+      "revId": "388ebd45dd80176af7b0f42ab1f72e8a6ef9725a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597d396a_42b8de5a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-01T17:51:33Z",
+      "side": 1,
+      "message": "nit: just Initialize()",
+      "revId": "388ebd45dd80176af7b0f42ab1f72e8a6ef9725a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d49e92_7f46eda6",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-01T17:51:33Z",
+      "side": 1,
+      "message": "nit: enum class",
+      "range": {
+        "startLine": 223,
+        "startChar": 7,
+        "endLine": 223,
+        "endChar": 16
+      },
+      "revId": "388ebd45dd80176af7b0f42ab1f72e8a6ef9725a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
