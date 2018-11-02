@@ -366,6 +366,15 @@ class Scanner {
            CurrentMatchesContextualEscaped(Token::LET);
   }
 
+  template <size_t N>
+  bool LiteralEquals(const char (&s)[N]) {
+    if (!is_literal_one_byte()) return false;
+
+    Vector<const uint8_t> current = literal_one_byte_string();
+    const char* chars = reinterpret_cast<const char*>(current.start());
+    return current.length() == N - 1 && strncmp(s, chars, N - 1) == 0;
+  }
+
   UnicodeCache* unicode_cache() const { return unicode_cache_; }
 
   // Returns the location of the last seen octal literal.
