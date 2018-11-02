@@ -614,9 +614,9 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
       // unchanged if the property already exists.
       InsertSloppyBlockFunctionVarBindings(scope);
     }
-    RETURN_IF_PARSE_ERROR;
     CheckConflictingVarDeclarations(scope);
 
+    RETURN_IF_PARSE_ERROR;
     if (info->parse_restriction() == ONLY_SINGLE_FUNCTION_LITERAL) {
       if (body->length() != 1 ||
           !body->at(0)->IsExpressionStatement() ||
