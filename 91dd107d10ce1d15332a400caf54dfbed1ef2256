@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e43ccfff_d1d4a956",
+        "filename": "test/js-perf-test/Classes/run.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-02T14:45:22Z",
+      "side": 1,
+      "message": "Oops this shouldn\u0027t be commented out",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "91dd107d10ce1d15332a400caf54dfbed1ef2256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
