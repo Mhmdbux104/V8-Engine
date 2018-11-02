@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a7f6e4d9_c6e6709c",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-02T10:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27222a9f_1d56975d",
+      "range": {
+        "startLine": 285,
+        "startChar": 29,
+        "endLine": 285,
+        "endChar": 61
+      },
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be33e586_ce46b259",
         "filename": "src/objects/js-objects-inl.h",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2018-10-30T08:38:27Z",
       "side": 1,
       "message": "q: wouldn\u0027t it be easier to implement SetEmbedderFieldRaw on top of SetEmbedderField with a reinterpret_cast\u003cSmi*\u003e(Address)? Then we wouldn\u0027t need to duplicate WRITE_FIELD logic here.",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d04d0b26_8fc8c654",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-02T10:52:43Z",
+      "side": 1,
+      "message": "That would be wrong though because I also use it to store non-smis. I think duplicating a small bit of code is not too bad.",
+      "parentUuid": "be33e586_ce46b259",
       "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +135,24 @@
     },
     {
       "key": {
+        "uuid": "92fe48ab_de77dc7c",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-02T10:52:43Z",
+      "side": 1,
+      "message": "Ack. Let\u0027s change the DCHECKs in a separate CL.",
+      "parentUuid": "fee4faa1_69e41eb3",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bfcb7a6_13e2083c",
         "filename": "src/snapshot/partial-serializer.cc",
         "patchSetId": 1
@@ -107,6 +167,24 @@
       "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8686e199_148e02d5",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-02T10:52:43Z",
+      "side": 1,
+      "message": "Added comments",
+      "parentUuid": "8bfcb7a6_13e2083c",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -130,6 +208,30 @@
       "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c71b81b_79cbcc74",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-02T10:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5881930f_3c767304",
+      "range": {
+        "startLine": 160,
+        "startChar": 14,
+        "endLine": 160,
+        "endChar": 24
+      },
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +299,48 @@
     },
     {
       "key": {
+        "uuid": "846ad8af_0f45c856",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-02T10:52:43Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this. We can only write unaligned pointers if it\u0027s not a heap object. I added a DCHECK for this anyways.",
+      "parentUuid": "55bcb751_377bec75",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03a80299_67e43902",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-02T10:52:43Z",
+      "side": 1,
+      "message": "I think it is actually using this:\n\n  // Enable incremental transition.\n  operator Object*() const { return reinterpret_cast\u003cObject*\u003e(ptr()); }\n\nI rephrased this a bit.",
+      "parentUuid": "00598399_0c403226",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 22
+      },
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "081d6c30_c69ac882",
         "filename": "src/snapshot/partial-serializer.cc",
         "patchSetId": 1
@@ -250,6 +394,24 @@
     },
     {
       "key": {
+        "uuid": "cf85b961_c0ea3c8b",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-02T10:52:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "989fe1dc_a3fec055",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fafc7cd_2cd5eaa6",
         "filename": "src/snapshot/partial-serializer.cc",
         "patchSetId": 1
@@ -264,6 +426,24 @@
       "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c24d52f_bb16d452",
+        "filename": "src/snapshot/partial-serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-02T10:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fafc7cd_2cd5eaa6",
+      "revId": "eecf727549bd3dcc8467ab772c7c229471ee69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
