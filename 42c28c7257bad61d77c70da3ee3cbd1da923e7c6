@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "896b821a_7ea7d8f1",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-02T08:26:07Z",
+      "side": 1,
+      "message": "nit: does just Smi work?",
+      "range": {
+        "startLine": 575,
+        "startChar": 56,
+        "endLine": 575,
+        "endChar": 73
+      },
+      "revId": "42c28c7257bad61d77c70da3ee3cbd1da923e7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "814482cf_198bb3b6",
         "filename": "src/objects/smi.h",
         "patchSetId": 4
@@ -13,6 +36,52 @@
       "writtenOn": "2018-11-02T07:58:30Z",
       "side": 1,
       "message": "Does this really make a difference? Won\u0027t DCHECK end up as the same? Doesn\u0027t it work out-of-the box? It seems like at least base/logging in chromium does something similar already. If our base/logging DCHECK doesn\u0027t work, can we just update that instead?",
+      "revId": "42c28c7257bad61d77c70da3ee3cbd1da923e7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2606a15_ba686924",
+        "filename": "src/objects/smi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-02T08:26:07Z",
+      "side": 1,
+      "message": "comment needs updating?",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "42c28c7257bad61d77c70da3ee3cbd1da923e7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99e8e539_a72412bd",
+        "filename": "src/objects/smi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-02T08:26:07Z",
+      "side": 1,
+      "message": "extract to V8_ALLOW_NON_EMPTY_CONSTEXPR_CONSTRUCTORS or similar?",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 50
+      },
       "revId": "42c28c7257bad61d77c70da3ee3cbd1da923e7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
