@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8e0ccbaf_c7274446",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-03T00:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "896b821a_7ea7d8f1",
+      "range": {
+        "startLine": 575,
+        "startChar": 56,
+        "endLine": 575,
+        "endChar": 73
+      },
+      "revId": "42c28c7257bad61d77c70da3ee3cbd1da923e7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "814482cf_198bb3b6",
         "filename": "src/objects/smi.h",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "42c28c7257bad61d77c70da3ee3cbd1da923e7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c3345f_78a2156e",
+        "filename": "src/objects/smi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-03T00:15:35Z",
+      "side": 1,
+      "message": "It does make a difference for GCC. I\u0027ve followed Leszek\u0027s  suggestion below, which subsumes this.",
+      "parentUuid": "814482cf_198bb3b6",
+      "revId": "42c28c7257bad61d77c70da3ee3cbd1da923e7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "ad681c44_676a2cfa",
+        "filename": "src/objects/smi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-03T00:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2606a15_ba686924",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "42c28c7257bad61d77c70da3ee3cbd1da923e7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99e8e539_a72412bd",
         "filename": "src/objects/smi.h",
         "patchSetId": 4
@@ -85,6 +151,30 @@
       "revId": "42c28c7257bad61d77c70da3ee3cbd1da923e7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67ae3030_e236b6d7",
+        "filename": "src/objects/smi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-03T00:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e8e539_a72412bd",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "42c28c7257bad61d77c70da3ee3cbd1da923e7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
