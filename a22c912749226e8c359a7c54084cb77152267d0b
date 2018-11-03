@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cffe04d9_dfd50e93",
+        "filename": "src/torque/declarable.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-03T11:07:50Z",
+      "side": 1,
+      "message": "IIRC, I made this change to make the readability of exception with Generics more understandable. Is that no longer needed?",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "a22c912749226e8c359a7c54084cb77152267d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5fa0a3d_300e5c1d",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-03T11:07:50Z",
+      "side": 1,
+      "message": "Perhaps also make this \" if (builtin-\u003eIsExternal()) return;\" like the Builtin version?",
+      "revId": "a447c728eaf671385b5b5026b58675acf915a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

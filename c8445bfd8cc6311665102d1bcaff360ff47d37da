@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9424abe2_094dab05",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-03T11:07:50Z",
+      "side": 0,
+      "message": "Why did you remove this? It is still prevalently used, and I don\u0027t think it\u0027s more readable passing around the generic pointer and type vector in an ad-hoc way. If the pair naming is too imprecise and misleading, then make it perhaps a struct?",
+      "range": {
+        "startLine": 279,
+        "startChar": 40,
+        "endLine": 279,
+        "endChar": 57
+      },
+      "revId": "c8445bfd8cc6311665102d1bcaff360ff47d37da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9380259c_326e86cc",
         "filename": "src/torque/declaration-visitor.cc",
         "patchSetId": 6
