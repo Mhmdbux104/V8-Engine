@@ -104,6 +104,24 @@
       "revId": "db0e5f363a1f8e54339c6cac60e26e2901f6d0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2075ef3f_92de0ee2",
+        "filename": "src/regexp/regexp-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-05T13:53:10Z",
+      "side": 1,
+      "message": "Right, the protector would require hijacking lookups for 5 more names; that seems quite invasive. How about I address the replace/match/search/split symbol lookup in a separate CL?",
+      "parentUuid": "7b9650e9_55d5da96",
+      "revId": "db0e5f363a1f8e54339c6cac60e26e2901f6d0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
