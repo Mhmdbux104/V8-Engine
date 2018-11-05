@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "c138cdf5_f688f8b9",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-05T08:37:38Z",
+      "side": 1,
+      "message": "Ah, I see. Can you extend this comment to quickly mention that? I think it\u0027s enough to list the case of four instructions, and say that this is the maximum.",
+      "parentUuid": "7b857332_1e69eff3",
+      "revId": "ca7bf09a200acf1f9372d0a928a227c8e496509e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "732dafdf_29b201b1",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 1
