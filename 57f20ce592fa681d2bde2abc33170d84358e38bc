@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d127832_320bd5cb",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-11-05T13:34:48Z",
+      "side": 1,
+      "message": "is_private_property",
+      "revId": "57f20ce592fa681d2bde2abc33170d84358e38bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
