@@ -22,6 +22,30 @@
       "revId": "a22c912749226e8c359a7c54084cb77152267d0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccb3e4e_f4dcd60c",
+        "filename": "src/torque/declarable.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-05T09:17:10Z",
+      "side": 1,
+      "message": "For one, specializations no longer link to the generic that produced them, which made keeping this code impossible. But also, with the follow-up CL, we will actually output something like \"Foo\u003cSpecializedType\u003e\" here, which is even more precise and readable than just \"Foo\".",
+      "parentUuid": "cffe04d9_dfd50e93",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "a22c912749226e8c359a7c54084cb77152267d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
