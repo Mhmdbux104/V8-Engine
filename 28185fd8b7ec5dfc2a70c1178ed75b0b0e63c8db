@@ -16,6 +16,24 @@
       "revId": "28185fd8b7ec5dfc2a70c1178ed75b0b0e63c8db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d252543_bf830d63",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-05T12:30:50Z",
+      "side": 1,
+      "message": "Yes, they would probably dedupe.\nHowever, we only have a few RT functions that are explicitly allowed in the fuzzers. I think it makes sense to simply ignore invalid inputs for those.",
+      "parentUuid": "15d377a9_7421e815",
+      "revId": "28185fd8b7ec5dfc2a70c1178ed75b0b0e63c8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
