@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9353e51e_d07c4a96",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-11-05T22:42:23Z",
+      "side": 1,
+      "message": "got rid of maps",
+      "parentUuid": "7bec8f27_0c9f7bf1",
+      "revId": "646ee7020544c69d45a193ee8cd0f2b5f89aa228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58d8aafa_2a495584",
         "filename": "src/inspector/wasm-translation.cc",
         "patchSetId": 3
@@ -89,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "d123aafd_eb47ff34",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-11-05T22:42:23Z",
+      "side": 1,
+      "message": "got rid of maps..",
+      "parentUuid": "bbda2e66_143aa85c",
+      "revId": "646ee7020544c69d45a193ee8cd0f2b5f89aa228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14f223fe_c7c221a2",
         "filename": "src/inspector/wasm-translation.h",
         "patchSetId": 3
@@ -100,6 +136,24 @@
       "writtenOn": "2018-10-22T21:13:46Z",
       "side": 1,
       "message": "We can guarantee that script id is unique inside isolate, can we have script_id -\u003e context_group_id map instead and then pass context_group_id to clear?",
+      "revId": "646ee7020544c69d45a193ee8cd0f2b5f89aa228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b7efc0_1f03cf4a",
+        "filename": "src/inspector/wasm-translation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-11-05T22:42:23Z",
+      "side": 1,
+      "message": "changed..",
+      "parentUuid": "14f223fe_c7c221a2",
       "revId": "646ee7020544c69d45a193ee8cd0f2b5f89aa228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
