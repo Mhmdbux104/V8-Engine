@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "30656425_e9e8bd0f",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-05T11:42:26Z",
+      "side": 1,
+      "message": "Removed the comment as it\u0027s useless. let me know if you\u0027d like a different comment",
+      "parentUuid": "96470453_cb31eab5",
+      "range": {
+        "startLine": 1496,
+        "startChar": 7,
+        "endLine": 1496,
+        "endChar": 66
+      },
+      "revId": "fe2eef81aa6063e8d69a2c807bb2f3a59dbcfcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d0f6b0a_eaf17f52",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "fe2eef81aa6063e8d69a2c807bb2f3a59dbcfcee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "827fe757_a9f1b089",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-05T11:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d0f6b0a_eaf17f52",
+      "range": {
+        "startLine": 1503,
+        "startChar": 43,
+        "endLine": 1503,
+        "endChar": 47
+      },
+      "revId": "fe2eef81aa6063e8d69a2c807bb2f3a59dbcfcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -92,6 +140,30 @@
       "revId": "fe2eef81aa6063e8d69a2c807bb2f3a59dbcfcee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a1e3ba_7dc0433f",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-05T11:42:26Z",
+      "side": 1,
+      "message": "Fair enough, it is a terrible name. I\u0027ll do this in a follow on change.",
+      "parentUuid": "4d39187d_1d76d77d",
+      "range": {
+        "startLine": 1595,
+        "startChar": 15,
+        "endLine": 1595,
+        "endChar": 29
+      },
+      "revId": "fe2eef81aa6063e8d69a2c807bb2f3a59dbcfcee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
