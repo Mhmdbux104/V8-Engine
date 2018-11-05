@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15d377a9_7421e815",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-05T10:54:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t all related fuzzer crashes dupe into the same signature, which we can ignore? Feels a bit weird to add this here just for fuzzers, would we need to do the same to all runtime functions?",
+      "revId": "28185fd8b7ec5dfc2a70c1178ed75b0b0e63c8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
