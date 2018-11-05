@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af50d525_23f781b0",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-05T08:49:41Z",
+      "side": 1,
+      "message": "What is the difference from HasBytecodeArray?",
+      "range": {
+        "startLine": 235,
+        "startChar": 17,
+        "endLine": 235,
+        "endChar": 28
+      },
+      "revId": "d21889e0095c2d205fcee686e264f30bc84167ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
