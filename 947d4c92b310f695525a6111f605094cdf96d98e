@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22d1693a_a6b78c3f",
+        "filename": "src/objects/js-relative-time-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-06T11:42:46Z",
+      "side": 1,
+      "message": "This isn\u0027t consistent with any of the other intl objects. Please update all or remove this",
+      "revId": "947d4c92b310f695525a6111f605094cdf96d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9252f38_e31a1ef5",
+        "filename": "test/intl/regress-8414.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-06T11:42:46Z",
+      "side": 1,
+      "message": "Please format this file",
+      "revId": "947d4c92b310f695525a6111f605094cdf96d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2422d1eb_4ae27344",
+        "filename": "test/intl/regress-8414.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-06T11:42:46Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this anymore :)",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 45
+      },
+      "revId": "947d4c92b310f695525a6111f605094cdf96d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080c248d_c06a8101",
+        "filename": "test/intl/regress-8414.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-06T11:42:46Z",
+      "side": 1,
+      "message": "Heh, nice. It might easier to just hardcode all the constructors here, I know that\u0027s harder to update but this has the same problem when we add a non constructor to the Intl object",
+      "revId": "947d4c92b310f695525a6111f605094cdf96d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e55d5442_e08dddca",
+        "filename": "test/intl/regress-8414.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-06T11:42:46Z",
+      "side": 1,
+      "message": "Maybe store this in a variable? Or don\u0027t print this? I don\u0027t see the value in printing this if you\u0027ve got the message as part of the assertNotNull too. I guess you can crash before hitting the assert :/\n\nlet msg \u003d `new Intl.${constructor}(${loc})`;\nprint(msg);\nlet obj \u003d new Intl[constructor](loc);\nassertNotNull(obj, msg + \u0027 should not be null\u0027);",
+      "range": {
+        "startLine": 111,
+        "startChar": 10,
+        "endLine": 111,
+        "endChar": 58
+      },
+      "revId": "947d4c92b310f695525a6111f605094cdf96d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
