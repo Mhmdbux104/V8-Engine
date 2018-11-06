@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54f02602_8a451704",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-06T10:11:21Z",
+      "side": 1,
+      "message": "How about also adding ParameterMode argument?\nAnd if we do an unsigned check inside then the previous check can also be removed.",
+      "range": {
+        "startLine": 900,
+        "startChar": 41,
+        "endLine": 900,
+        "endChar": 50
+      },
+      "revId": "7b527f14614cc82b8319770f30e9bed874aa5850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b0e5d57_31356489",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3862,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-06T10:11:21Z",
+      "side": 1,
+      "message": "We can even make it bulletproof by using unsigned comparison and remove the assert above.",
+      "range": {
+        "startLine": 3862,
+        "startChar": 30,
+        "endLine": 3862,
+        "endChar": 51
+      },
+      "revId": "7b527f14614cc82b8319770f30e9bed874aa5850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
