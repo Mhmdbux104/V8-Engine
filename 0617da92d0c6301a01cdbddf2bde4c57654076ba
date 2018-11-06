@@ -22,6 +22,30 @@
       "revId": "0617da92d0c6301a01cdbddf2bde4c57654076ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3fa6a1_c4f40235",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-11-06T17:29:46Z",
+      "side": 1,
+      "message": "Yes that is guaranteed (although if the condition doesn\u0027t hold, it\u0027s not guaranteed that they aren\u0027t off-heap mostly due to tests).\n\nI\u0027ve added a #ifdef DEBUG block.",
+      "parentUuid": "7d1a82e8_70bfb966",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 63
+      },
+      "revId": "0617da92d0c6301a01cdbddf2bde4c57654076ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
