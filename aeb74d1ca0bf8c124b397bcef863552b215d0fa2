@@ -16,6 +16,24 @@
       "revId": "aeb74d1ca0bf8c124b397bcef863552b215d0fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c869b28b_26674e79",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3866,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-11-06T12:16:39Z",
+      "side": 0,
+      "message": "Sure why not.\n\n(Only the serializers/deserializers actually provide a non-empty implementation of Synchronize and they\u0027re now explicitly excluded...)",
+      "parentUuid": "1abd48de_16d0b6e0",
+      "revId": "aeb74d1ca0bf8c124b397bcef863552b215d0fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
