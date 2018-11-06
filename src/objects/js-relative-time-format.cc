@@ -153,7 +153,8 @@ MaybeHandle<JSRelativeTimeFormat> JSRelativeTimeFormat::Initialize(
     delete icu_formatter;
     FATAL(
         "Failed to create ICU relative date time formatter, are ICU data files "
-        "missing?");
+        "missing? error %d",
+        status);
   }
   CHECK_NOT_NULL(icu_formatter);
 
