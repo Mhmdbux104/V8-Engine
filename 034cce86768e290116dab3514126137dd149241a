@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abc8f329_337cb334",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-06T05:26:35Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s possible to make use of std::find here.",
+      "revId": "034cce86768e290116dab3514126137dd149241a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
