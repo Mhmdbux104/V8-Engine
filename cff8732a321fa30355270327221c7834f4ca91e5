@@ -22,6 +22,30 @@
       "revId": "cff8732a321fa30355270327221c7834f4ca91e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd2de47_e58617ad",
+        "filename": "test/intl/regress-8413.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-06T19:41:29Z",
+      "side": 1,
+      "message": "I simply test them won\u0027t return undefined but one of those acceptable option values.",
+      "parentUuid": "36a1d443_14130963",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "cff8732a321fa30355270327221c7834f4ca91e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
