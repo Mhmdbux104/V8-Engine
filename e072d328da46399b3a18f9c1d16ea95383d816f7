@@ -16,6 +16,24 @@
       "revId": "e072d328da46399b3a18f9c1d16ea95383d816f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98c3b4a7_d4732d4e",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-11-06T00:19:34Z",
+      "side": 1,
+      "message": "Passing a vector of context_ids will need us to iterate on the vector for each script (since we don\u0027t have context to script map), although I don\u0027t think usually context groups contain a lot of contexts. We can pass an unordered_set but in that case this doesn\u0027t seem to bad either. WDYT?",
+      "parentUuid": "4d861df6_4e88dc1e",
+      "revId": "e072d328da46399b3a18f9c1d16ea95383d816f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
