@@ -1,3 +1,11 @@
+per-file code-stub-assembler*=bmeurer@chromium.org
+per-file code-stub-assembler*=cbruni@chromium.org
+per-file code-stub-assembler*=gsathya@chromium.org
+per-file code-stub-assembler*=ishell@chromium.org
+per-file code-stub-assembler*=jgruber@chromium.org
+per-file code-stub-assembler*=jkummerow@chromium.org
+per-file code-stub-assembler*=petermarshall@chromium.org
+per-file code-stub-assembler*=tebbi@chromium.org
 per-file intl.*=cira@chromium.org
 per-file intl.*=mnita@google.com
 per-file intl.*=jshin@chromium.org
