@@ -93,6 +93,30 @@
       "revId": "7b527f14614cc82b8319770f30e9bed874aa5850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11e2caf4_5827bfa6",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3862,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T10:31:42Z",
+      "side": 1,
+      "message": "(Yes we could invert the condition or the function semantics)",
+      "parentUuid": "55ccf546_0c4c6651",
+      "range": {
+        "startLine": 3862,
+        "startChar": 30,
+        "endLine": 3862,
+        "endChar": 51
+      },
+      "revId": "7b527f14614cc82b8319770f30e9bed874aa5850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
