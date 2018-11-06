@@ -21,6 +21,9 @@
 #include "src/objects/debug-objects.h"
 #include "src/objects/descriptor-array.h"
 #include "src/objects/dictionary.h"
+#ifdef V8_INTL_SUPPORT
+#include "src/objects/intl-objects.h"
+#endif  // V8_INTL_SUPPORT
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/map.h"
 #include "src/objects/microtask-queue.h"
@@ -902,6 +905,11 @@ void Heap::CreateInitialObjects() {
 
   set_off_heap_trampoline_relocation_info(
       *Builtins::GenerateOffHeapTrampolineRelocInfo(isolate_));
+
+#ifdef V8_INTL_SUPPORT
+  set_intl_object_cache(*factory->NewFixedArray(
+      static_cast<int>(Intl::CacheType::kCount), TENURED));
+#endif  // V8_INTL_SUPPORT
 
   // Evaluate the hash values which will then be cached in the strings.
   isolate()->factory()->zero_string()->Hash();

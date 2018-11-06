@@ -1983,27 +1983,54 @@ MaybeHandle<JSObject> Intl::CachedOrNew(Isolate* isolate,
                                         Intl::CacheType cache_type,
                                         Handle<Object> locales,
                                         Handle<Object> options) {
-  // TODO(ftang): we may add cache mechanism here if both locales and locales
-  // are undefined.
+  Handle<JSObject> result;
+  // We only cache if both locales and options are undefined.
+  if (locales->IsUndefined() && options->IsUndefined()) {
+    Object* obj =
+        isolate->heap()->intl_object_cache()->get(static_cast<int>(cache_type));
+    if (obj != nullptr && obj->IsJSObject()) {
+      return Handle<JSObject>::cast(Handle<Object>(obj, isolate));
+    }
+  }
 
   Handle<Context> native_context =
       Handle<Context>(isolate->context()->native_context(), isolate);
 
   switch (cache_type) {
     case Intl::CacheType::kCollatorForStringLocaleCompare:
-      return New<JSCollator>(isolate, native_context->intl_collator_function(),
-                             locales, options);
+      ASSIGN_RETURN_ON_EXCEPTION(
+          isolate, result,
+          New<JSCollator>(isolate, native_context->intl_collator_function(),
+                          locales, options),
+          JSObject);
+      break;
     case Intl::CacheType::kNumberFormatForNumberToLocaleString:
-      return New<JSNumberFormat>(isolate,
-                                 native_context->intl_number_format_function(),
-                                 locales, options);
+      ASSIGN_RETURN_ON_EXCEPTION(
+          isolate, result,
+          New<JSNumberFormat>(isolate,
+                              native_context->intl_number_format_function(),
+                              locales, options),
+          JSObject);
+      break;
     case Intl::CacheType::kDateTimeFormatForDateToLocaleString:
     case Intl::CacheType::kDateTimeFormatForDateToLocaleDateString:
     case Intl::CacheType::kDateTimeFormatForDateToLocaleTimeString:
-      return New<JSDateTimeFormat>(
-          isolate, native_context->intl_date_time_format_function(), locales,
-          options);
+      ASSIGN_RETURN_ON_EXCEPTION(
+          isolate, result,
+          New<JSDateTimeFormat>(
+              isolate, native_context->intl_date_time_format_function(),
+              locales, options),
+          JSObject);
+      break;
+    case Intl::CacheType::kCount:
+      UNREACHABLE();
   }
+
+  if (locales->IsUndefined() && options->IsUndefined()) {
+    isolate->heap()->intl_object_cache()->set(static_cast<int>(cache_type),
+                                              *result);
+  }
+  return result;
 }
 
 }  // namespace internal
