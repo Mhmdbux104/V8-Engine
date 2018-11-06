@@ -16,6 +16,24 @@
       "revId": "57f20ce592fa681d2bde2abc33170d84358e38bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72cc5c74_96cee639",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2018-11-06T12:30:33Z",
+      "side": 1,
+      "message": "I am not sure about changing \"name\" to \"property\" here, as in the spec \"ClassElementName\" can expand to either \"PropertyName\" or \"PrivateName\", so this might be a little bit ambiguous?\n\nhttps://tc39.github.io/proposal-class-fields/#prod-PrivateName",
+      "parentUuid": "9d127832_320bd5cb",
+      "revId": "57f20ce592fa681d2bde2abc33170d84358e38bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
