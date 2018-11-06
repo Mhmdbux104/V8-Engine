@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c87e0990_6486ee88",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-06T05:29:46Z",
+      "side": 1,
+      "message": "Looks like a place to use std::remove_if",
+      "revId": "034cce86768e290116dab3514126137dd149241a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abc8f329_337cb334",
         "filename": "src/inspector/wasm-translation.cc",
         "patchSetId": 7
