@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "868b3149_efd585dc",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-11-06T15:03:44Z",
+      "side": 1,
+      "message": "Unrelated suggestion: this is somewhat confusing as this builder also has \"linux64\". Maybe rename this and other such mixins to target_android?",
+      "range": {
+        "startLine": 994,
+        "startChar": 15,
+        "endLine": 994,
+        "endChar": 22
+      },
+      "revId": "af936690112f0817673eafe1844df0d630f48119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
