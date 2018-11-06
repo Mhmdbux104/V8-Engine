@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36f679cf_a1ced48d",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-06T15:05:13Z",
+      "side": 1,
+      "message": "The style guide says that members should be at the end of a class.",
+      "revId": "8c8b87a7cdc77735c87f563916519e3d43e6b3e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
