@@ -2220,7 +2220,13 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
 
   TraceSchedule(data.info(), &data, data.schedule(), "schedule");
 
-  pipeline.Run<VerifyGraphPhase>(false, true);
+  pipeline.Run<VerifyGraphPhase>(true, !FLAG_optimize_csa);
+
+  if (FLAG_optimize_csa) {
+    data.reset_schedule();
+    pipeline.ComputeScheduledGraph();
+  }
+
   return pipeline.GenerateCode(call_descriptor);
 }
 

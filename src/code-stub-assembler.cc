@@ -6887,6 +6887,7 @@ ToDirectStringAssembler::ToDirectStringAssembler(
 TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
   VariableList vars({&var_string_, &var_offset_, &var_instance_type_}, zone());
   Label dispatch(this, vars);
+  Label repeat(this, vars);
   Label if_iscons(this);
   Label if_isexternal(this);
   Label if_issliced(this);
@@ -6925,7 +6926,7 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
     var_string_.Bind(lhs);
     var_instance_type_.Bind(LoadInstanceType(lhs));
 
-    Goto(&dispatch);
+    Goto(&repeat);
   }
 
   // Sliced string. Fetch parent and correct start index by offset.
@@ -6943,7 +6944,7 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
       var_string_.Bind(parent);
       var_instance_type_.Bind(LoadInstanceType(parent));
 
-      Goto(&dispatch);
+      Goto(&repeat);
     }
   }
 
@@ -6958,8 +6959,11 @@ TNode<String> ToDirectStringAssembler::TryToDirect(Label* if_bailout) {
     var_string_.Bind(actual_string);
     var_instance_type_.Bind(actual_instance_type);
 
-    Goto(&dispatch);
+    Goto(&repeat);
   }
+
+  BIND(&repeat);
+  Goto(&dispatch);
 
   // External string.
   BIND(&if_isexternal);

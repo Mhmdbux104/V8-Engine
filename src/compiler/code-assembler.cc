@@ -1094,14 +1094,20 @@ void CodeAssembler::GotoIfException(Node* node, Label* if_exception,
   raw_assembler()->Continuations(node, success.label_, exception.label_);
 
   Bind(&exception);
-  const Operator* op = raw_assembler()->common()->IfException();
-  Node* exception_value = raw_assembler()->AddNode(op, node, node);
-  if (exception_var != nullptr) {
-    exception_var->Bind(exception_value);
+  {
+    const Operator* op = raw_assembler()->common()->IfException();
+    Node* exception_value = raw_assembler()->AddNode(op, node, node);
+    if (exception_var != nullptr) {
+      exception_var->Bind(exception_value);
+    }
+    Goto(if_exception);
   }
-  Goto(if_exception);
 
   Bind(&success);
+  {
+    const Operator* op = raw_assembler()->common()->IfSuccess();
+    raw_assembler()->AddNode(op, node);
+  }
 }
 
 void CodeAssembler::HandleException(Node* node) {
