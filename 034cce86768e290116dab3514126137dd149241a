@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8e9e3126_6a4305b2",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-06T17:51:52Z",
+      "side": 1,
+      "message": "This one is unused now.",
+      "range": {
+        "startLine": 276,
+        "startChar": 54,
+        "endLine": 276,
+        "endChar": 68
+      },
+      "revId": "034cce86768e290116dab3514126137dd149241a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c87e0990_6486ee88",
         "filename": "src/inspector/wasm-translation.cc",
         "patchSetId": 7
@@ -13,6 +36,24 @@
       "writtenOn": "2018-11-06T05:29:46Z",
       "side": 1,
       "message": "Looks like a place to use std::remove_if",
+      "revId": "034cce86768e290116dab3514126137dd149241a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ccd7ab6_c643f8b4",
+        "filename": "src/inspector/wasm-translation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-06T17:51:52Z",
+      "side": 1,
+      "message": "+1. Same below.",
+      "parentUuid": "c87e0990_6486ee88",
       "revId": "034cce86768e290116dab3514126137dd149241a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
