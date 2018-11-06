@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "354e17c1_45d50eba",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T10:29:50Z",
+      "side": 1,
+      "message": "I wanted to move away from the Node*/ParameterMode combo, it seems a bit like premature optimization to me in this case. Unless, could we fit it into the TNode world somehow with union types?",
+      "parentUuid": "54f02602_8a451704",
+      "range": {
+        "startLine": 900,
+        "startChar": 41,
+        "endLine": 900,
+        "endChar": 50
+      },
+      "revId": "7b527f14614cc82b8319770f30e9bed874aa5850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b0e5d57_31356489",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-06T10:11:21Z",
       "side": 1,
       "message": "We can even make it bulletproof by using unsigned comparison and remove the assert above.",
+      "range": {
+        "startLine": 3862,
+        "startChar": 30,
+        "endLine": 3862,
+        "endChar": 51
+      },
+      "revId": "7b527f14614cc82b8319770f30e9bed874aa5850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55ccf546_0c4c6651",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3862,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T10:29:50Z",
+      "side": 1,
+      "message": "Considered that, but from a quick scan we don\u0027t have \u0027BelowOrEqual\u0027 comparisons.",
+      "parentUuid": "0b0e5d57_31356489",
       "range": {
         "startLine": 3862,
         "startChar": 30,
