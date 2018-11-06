@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "68d77afc_9bbea426",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-06T15:03:32Z",
+      "side": 1,
+      "message": "I like that! Done.\nThe only downside is that we now need a {GetWireBytesStorage} method on the CompilationState. Before, it was only extracted from within the module-compiler.cc, so we could use directly the CompilationStateImpl.\nProbably still worth it. See PS2.",
+      "parentUuid": "987dcb23_faa97402",
+      "revId": "e5f7a8ee67593eba3d50f42b2916b4204e2e324f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "572f679c_9df4f8d3",
         "filename": "src/wasm/streaming-decoder.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-11-06T14:45:55Z",
       "side": 1,
       "message": "Why don\u0027t you just let the SectionBuffer class implement the WireBytesStorage interface? Afaict the interface does not add any overhead, and it does not hurt if SectionBuffer implements some more methogs. Then section_buffers_ can store all buffers again.",
+      "revId": "e5f7a8ee67593eba3d50f42b2916b4204e2e324f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c91f5ed0_e636daad",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-06T15:03:32Z",
+      "side": 1,
+      "message": "That would not work that easily, because we need the WireBytesStorage object already before the SectionBuffers exist. So we allocate the WireBytesStorage earlier, and then set the SectionBuffer on it once we find the code section.",
+      "parentUuid": "572f679c_9df4f8d3",
       "revId": "e5f7a8ee67593eba3d50f42b2916b4204e2e324f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
