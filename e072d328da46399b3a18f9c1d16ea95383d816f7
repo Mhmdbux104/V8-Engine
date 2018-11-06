@@ -52,6 +52,24 @@
       "revId": "e072d328da46399b3a18f9c1d16ea95383d816f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50086023_0117e06a",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-11-06T01:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c0f9c5d_0ed83698",
+      "revId": "e072d328da46399b3a18f9c1d16ea95383d816f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
