@@ -451,7 +451,9 @@ export function layoutNodeGraph(graph) {
       occupation.print();
     }
   });
+}
 
+export function finalizeLayout(graph) {
   graph.maxBackEdgeNumber = 0;
   graph.visibleEdges.selectAll("path").each(function (e) {
     if (e.isBackEdge()) {

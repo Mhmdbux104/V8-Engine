@@ -5,8 +5,12 @@
 import typescript from 'rollup-plugin-typescript2';
 import node from 'rollup-plugin-node-resolve';
 
-export default {
+export default [{
   input: "src/turbo-visualizer.ts",
   plugins: [node(), typescript({abortOnError:false})],
   output: {file: "build/turbolizer.js", format: "iife", sourcemap: true}
-};
+}, {
+  input: "src/graph-layout-service.ts",
+  plugins: [node(), typescript({abortOnError:false})],
+  output: {file: "build/graph-layout-service.js", format: "iife", sourcemap: true}
+}];

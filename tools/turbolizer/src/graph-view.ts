@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 import * as d3 from "d3"
-import {layoutNodeGraph} from "../src/graph-layout"
 import {MAX_RANK_SENTINEL} from "../src/constants"
 import {GNode, nodeToStr, isNodeInitiallyVisible} from "../src/node"
 import {NODE_INPUT_WIDTH, MINIMUM_NODE_OUTPUT_APPROACH} from "../src/node"
@@ -12,6 +11,7 @@ import {Edge, edgeToStr} from "../src/edge"
 import {View, PhaseView} from "../src/view"
 import {MySelection} from "../src/selection"
 import {partial, alignUp} from "../src/util"
+import { finalizeLayout } from "./graph-layout";
 
 function nodeToStringKey(n) {
   return "" + n.id;
@@ -340,9 +340,10 @@ export class GraphView extends View implements PhaseView {
       }
     });
     g.updateGraphVisibility();
-    g.layoutGraph();
+    g.layoutGraph(() => {
     g.updateGraphVisibility();
     g.viewWholeGraph();
+    });
   }
 
   connectVisibleSelectedNodes() {
@@ -426,9 +427,10 @@ export class GraphView extends View implements PhaseView {
 
   layoutAction(graph) {
     graph.updateGraphVisibility();
-    graph.layoutGraph();
-    graph.updateGraphVisibility();
-    graph.viewWholeGraph();
+    graph.layoutGraph(() => {
+      graph.updateGraphVisibility();
+      graph.viewWholeGraph();
+    });
   }
 
   showAllAction(graph) {
@@ -634,8 +636,30 @@ export class GraphView extends View implements PhaseView {
     this.state.lastKeyDown = -1
   };
 
-  layoutGraph() {
-    layoutNodeGraph(this);
+  layoutWorker : Worker;
+  layoutGraph(callback) {
+    if (!this.layoutWorker) {
+      this.layoutWorker = new Worker("build/graph-layout-service.js");
+      this.layoutWorker.onmessage = (ev) => {
+        const result : Map<any, any> = ev.data;
+        this.nodes.forEach(function (n, i) {
+          const position = result[n.id];
+          if (position) {
+            n.x = position.x;
+            console.log(position.x + " " + position.y);
+            n.y = position.y;
+          }
+        });
+        finalizeLayout(this);
+        callback();
+      }
+    }
+    const shallowGraph : any = {};
+    console.log(this.nodes.length);
+    shallowGraph.nodes = this.nodes;
+    shallowGraph.edges = this.edges;
+    shallowGraph.state = {showTypes: this.state.showTypes};
+    this.layoutWorker.postMessage(shallowGraph);
   }
 
   selectOrigins() {
