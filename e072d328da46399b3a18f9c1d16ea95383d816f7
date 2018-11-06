@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d861df6_4e88dc1e",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-06T00:04:19Z",
+      "side": 1,
+      "message": "Let\u0027s instead pass a vector\u003cint\u003e context_ids which should be cleared. We can get them by iterating m_contexts[contextGroupId].",
+      "revId": "e072d328da46399b3a18f9c1d16ea95383d816f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
