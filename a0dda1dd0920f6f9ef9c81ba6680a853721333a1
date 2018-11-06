@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d94077c_46bda47a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-06T11:53:26Z",
+      "side": 1,
+      "message": "Please also add more motivation on why we\u0027re adding these benchmarks.\n\n\"This is a bit of a performance bottleneck currently and we\u0027re planning on improving performance by adding caching. These benchmarks will allow us to measure the improvements\"",
+      "revId": "a0dda1dd0920f6f9ef9c81ba6680a853721333a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a68b7e25_67b71047",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-06T11:53:26Z",
+      "side": 1,
+      "message": "This isn\u0027t correct right? These are methods on the prototype, not the constructor.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "a0dda1dd0920f6f9ef9c81ba6680a853721333a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40bfb539_56da80bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-06T11:53:26Z",
+      "side": 1,
+      "message": "Instead of this, can you report the results?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "a0dda1dd0920f6f9ef9c81ba6680a853721333a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7913a0_b596004a",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-06T11:53:26Z",
+      "side": 1,
+      "message": "Why is this flag required?",
+      "revId": "a0dda1dd0920f6f9ef9c81ba6680a853721333a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e988a5_e68ef025",
+        "filename": "test/js-perf-test/Numbers/toLocaleString.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-06T11:53:26Z",
+      "side": 1,
+      "message": "nit: why Default here and not elsewhere?",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "a0dda1dd0920f6f9ef9c81ba6680a853721333a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab738757_99071733",
+        "filename": "test/js-perf-test/Strings/string-localeCompare.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-06T11:53:26Z",
+      "side": 1,
+      "message": "This is going out of bounds for j \u003d 0.\n\nMaybe just another array of strings you want to compare this array with? or just remove this. I think \"fox\".localeCompare(array[j]) is good enough for a microbenchmark",
+      "range": {
+        "startLine": 16,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "a0dda1dd0920f6f9ef9c81ba6680a853721333a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
