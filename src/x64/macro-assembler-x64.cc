@@ -224,6 +224,88 @@ void TurboAssembler::CompareRoot(Operand with, RootIndex index) {
   cmpp(with, kScratchRegister);
 }
 
+void TurboAssembler::DecompressTaggedSigned(Register destination,
+                                            Operand field_operand,
+                                            Register scratch_for_debug) {
+  RecordComment("[ DecompressTaggedSigned");
+#ifdef DEBUG
+  Register expected_value = scratch_for_debug;
+  movq(expected_value, field_operand);
+  movsxlq(destination, expected_value);
+  Label ok;
+  cmpq(destination, expected_value);
+  j(equal, &ok);
+  RecordComment("DecompressTaggedSigned failed");
+  int3();
+  bind(&ok);
+#else
+  movsxlq(destination, field_operand);
+#endif
+  RecordComment("]");
+}
+
+void TurboAssembler::DecompressTaggedPointer(Register destination,
+                                             Operand field_operand,
+                                             Register scratch_for_debug) {
+  RecordComment("[ DecompressTaggedPointer");
+#ifdef DEBUG
+  Register expected_value = scratch_for_debug;
+  movq(expected_value, field_operand);
+  movsxlq(destination, expected_value);
+#else
+  movsxlq(destination, field_operand);
+#endif
+  Label ok;
+  cmpl(destination, Immediate(kClearedWeakHeapObject));
+  j(equal, &ok);
+  addq(destination, kRootRegister);
+#ifdef DEBUG
+  cmpq(destination, expected_value);
+  j(equal, &ok);
+  RecordComment("DecompressTaggedPointer failed");
+  int3();
+#endif
+  bind(&ok);
+  RecordComment("]");
+}
+
+void TurboAssembler::DecompressAnyTagged(Register destination,
+                                         Operand field_operand,
+                                         Register scratch,
+                                         Register scratch_for_debug) {
+  RecordComment("[ DecompressAnyTagged");
+#ifdef DEBUG
+  Register expected_value = scratch_for_debug;
+  movq(expected_value, field_operand);
+  movsxlq(destination, expected_value);
+#else
+  movsxlq(destination, field_operand);
+#endif
+  Label ok;
+  cmpl(destination, Immediate(kClearedWeakHeapObject));
+  j(equal, &ok);
+  Register mask = scratch;
+  movq(mask, destination);
+  // Turn Smi tag to sign bit of 32-bit value
+  rorl(mask, Immediate(1));
+  // Turn sign bit into mask in the upper 32-bits leaving garbage in the
+  // lower 32-bits.
+  movsxlq(mask, mask);
+  // Since the base is 4Gb aligned this AND operation will unconditionally
+  // zero the lower 32-bits and leave the upper 32-bits if the initial value
+  // was tagged.
+  andq(mask, kRootRegister);
+  addq(destination, mask);
+#ifdef DEBUG
+  cmpq(destination, expected_value);
+  j(equal, &ok);
+  RecordComment("Decompression failed: Tagged");
+  int3();
+#endif
+  bind(&ok);
+  RecordComment("]");
+}
+
 void MacroAssembler::RecordWriteField(Register object, int offset,
                                       Register value, Register dst,
                                       SaveFPRegsMode save_fp,
@@ -2064,7 +2146,8 @@ void MacroAssembler::AssertUndefinedOrAllocationSite(Register object) {
 }
 
 void MacroAssembler::LoadWeakValue(Register in_out, Label* target_if_cleared) {
-  cmpp(in_out, Immediate(kClearedWeakHeapObject));
+  //  cmpp(in_out, Immediate(kClearedWeakHeapObject));
+  cmpl(in_out, Immediate(kClearedWeakHeapObject));
   j(equal, target_if_cleared);
 
   andp(in_out, Immediate(~static_cast<int32_t>(kWeakHeapObjectMask)));
