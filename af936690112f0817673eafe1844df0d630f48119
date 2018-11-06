@@ -22,6 +22,30 @@
       "revId": "af936690112f0817673eafe1844df0d630f48119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb27f818_def79ca2",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-06T15:05:07Z",
+      "side": 1,
+      "message": "yep, will do in follow up",
+      "parentUuid": "868b3149_efd585dc",
+      "range": {
+        "startLine": 994,
+        "startChar": 15,
+        "endLine": 994,
+        "endChar": 22
+      },
+      "revId": "af936690112f0817673eafe1844df0d630f48119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
