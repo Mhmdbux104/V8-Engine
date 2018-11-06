@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3bfd17f_30b6744b",
+        "filename": "test/inspector/isolate-data.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-11-06T12:01:42Z",
+      "side": 0,
+      "message": "We used to ignore the promise rejection handler if the rejection happens without entered context. E.g. if RunMicrotasks is called without Context::Enter(), EnteredContext is empty.\nHowever, MicrotaskContext should be relevant on that case to report the rejection.",
+      "revId": "e18fec6b63943eb6c725f7953d391d9d81048c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f74c47cf_3b1fc121",
+        "filename": "test/inspector/sessions/runtime-evaluate-exception.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-11-06T12:01:42Z",
+      "side": 0,
+      "message": "Note: `p2.catch()` causes another promise rejection and another notification to the session.\nAdditional `()\u003d\u003e{}` is needed to ignore the rejection properly.",
+      "revId": "e18fec6b63943eb6c725f7953d391d9d81048c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
