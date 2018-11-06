@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "987dcb23_faa97402",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-06T14:45:55Z",
+      "side": 1,
+      "message": "I wonder if we should pass the wire_bytes_storage to ExecuteCompilation and not the func_body. It is not obvious here that the wire_bytes_storage has to exist at the call of ExecuteCompilation because otherwise the wire bytes could get deallocated. Passing wire_bytes_storage to ExecuteCompilation would guarantee that the wire bytes exist. The generation of the function body could be done in the function compiler.",
+      "revId": "e5f7a8ee67593eba3d50f42b2916b4204e2e324f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "572f679c_9df4f8d3",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-06T14:45:55Z",
+      "side": 1,
+      "message": "Why don\u0027t you just let the SectionBuffer class implement the WireBytesStorage interface? Afaict the interface does not add any overhead, and it does not hurt if SectionBuffer implements some more methogs. Then section_buffers_ can store all buffers again.",
+      "revId": "e5f7a8ee67593eba3d50f42b2916b4204e2e324f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
