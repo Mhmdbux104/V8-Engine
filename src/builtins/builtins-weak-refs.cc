@@ -20,13 +20,17 @@ BUILTIN(WeakFactoryConstructor) {
   Handle<JSReceiver> new_target = Handle<JSReceiver>::cast(args.new_target());
   Handle<Object> cleanup = args.atOrUndefined(isolate, 1);
 
+  if (!cleanup->IsCallable()) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kWeakRefsCleanupMustBeCallable,
+                              handle(target->shared()->Name(), isolate)));
+  }
+
   Handle<JSObject> result;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, result,
       JSObject::New(target, new_target, Handle<AllocationSite>::null()));
 
-  // TODO(marja): (spec) here we could return an error if cleanup is not a
-  // function, if the spec said so.
   Handle<JSWeakFactory> weak_factory = Handle<JSWeakFactory>::cast(result);
   weak_factory->set_native_context(*isolate->native_context());
   weak_factory->set_cleanup(*cleanup);
@@ -44,9 +48,10 @@ BUILTIN(WeakFactoryMakeCell) {
   Handle<Object> target = args.atOrUndefined(isolate, 1);
   if (!target->IsJSReceiver()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
-        isolate, NewTypeError(MessageTemplate::kMakeCellTargetMustBeObject,
-                              isolate->factory()->NewStringFromAsciiChecked(
-                                  method_name)));
+        isolate,
+        NewTypeError(
+            MessageTemplate::kWeakRefsMakeCellTargetMustBeObject,
+            isolate->factory()->NewStringFromAsciiChecked(method_name)));
   }
   Handle<JSReceiver> target_receiver = Handle<JSReceiver>::cast(target);
   Handle<Object> holdings = args.atOrUndefined(isolate, 2);
@@ -54,7 +59,7 @@ BUILTIN(WeakFactoryMakeCell) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate,
         NewTypeError(
-            MessageTemplate::kMakeCellTargetAndHoldingsMustNotBeSame,
+            MessageTemplate::kWeakRefsMakeCellTargetAndHoldingsMustNotBeSame,
             isolate->factory()->NewStringFromAsciiChecked(method_name)));
   }
 
@@ -84,9 +89,10 @@ BUILTIN(WeakFactoryMakeRef) {
   Handle<Object> target = args.atOrUndefined(isolate, 1);
   if (!target->IsJSReceiver()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
-        isolate, NewTypeError(MessageTemplate::kMakeRefTargetMustBeObject,
-                              isolate->factory()->NewStringFromAsciiChecked(
-                                  method_name)));
+        isolate,
+        NewTypeError(
+            MessageTemplate::kWeakRefsMakeRefTargetMustBeObject,
+            isolate->factory()->NewStringFromAsciiChecked(method_name)));
   }
   Handle<JSReceiver> target_receiver = Handle<JSReceiver>::cast(target);
   Handle<Object> holdings = args.atOrUndefined(isolate, 2);
@@ -94,7 +100,7 @@ BUILTIN(WeakFactoryMakeRef) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate,
         NewTypeError(
-            MessageTemplate::kMakeRefTargetAndHoldingsMustNotBeSame,
+            MessageTemplate::kWeakRefsMakeRefTargetAndHoldingsMustNotBeSame,
             isolate->factory()->NewStringFromAsciiChecked(method_name)));
   }
 
