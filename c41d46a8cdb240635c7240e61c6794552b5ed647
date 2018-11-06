@@ -22,6 +22,30 @@
       "revId": "c41d46a8cdb240635c7240e61c6794552b5ed647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faae00bd_dddd539d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-06T13:41:10Z",
+      "side": 1,
+      "message": "Ah, indeed. Dropped.",
+      "parentUuid": "089cd921_130057ae",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 16
+      },
+      "revId": "c41d46a8cdb240635c7240e61c6794552b5ed647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
