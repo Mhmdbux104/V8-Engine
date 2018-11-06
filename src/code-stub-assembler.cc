@@ -3878,11 +3878,6 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
   Comment("begin allocation of JSArray with elements");
   CHECK_EQ(allocation_flags & ~kAllowLargeObjectAllocation, 0);
   CSA_SLOW_ASSERT(this, TaggedIsPositiveSmi(length));
-  CSA_ASSERT(this, IntPtrOrSmiLessThanOrEqual(
-                       capacity,
-                       IntPtrOrSmiConstant(JSArray::kMaxFastArrayLength,
-                                           capacity_mode),
-                       capacity_mode));
 
   int base_size = JSArray::kSize;
   if (allocation_site != nullptr) base_size += AllocationMemento::kSize;
@@ -3907,6 +3902,13 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
   if (allocation_flags & kAllowLargeObjectAllocation) {
     Label next(this);
     GotoIf(IsRegularHeapObjectSize(size), &next);
+
+    // Fast arrays must be smaller or equal to JSArray::kMaxFastArrayLength.
+    CSA_CHECK(this, IntPtrOrSmiLessThanOrEqual(
+                        capacity,
+                        IntPtrOrSmiConstant(JSArray::kMaxFastArrayLength,
+                                            capacity_mode),
+                        capacity_mode));
 
     // Allocate and initialize the elements first.
     elements =
