@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36a1d443_14130963",
+        "filename": "test/intl/regress-8413.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-11-06T13:12:13Z",
+      "side": 1,
+      "message": "Chromium/v8 drop some of these locales. So, they\u0027ll fall back to root or another locale. Nonetheless, testing all of them wouldn\u0027t hurt.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "cff8732a321fa30355270327221c7834f4ca91e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
