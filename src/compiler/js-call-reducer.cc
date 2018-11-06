@@ -3327,30 +3327,28 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
   }
 
   HeapObject* heap_object;
-  if (nexus.GetFeedback()->GetHeapObjectIfWeak(&heap_object)) {
-    Handle<HeapObject> feedback(heap_object, isolate());
-    // Check if we want to use CallIC feedback here.
-    if (!ShouldUseCallICFeedback(target)) return NoChange();
+  CHECK(nexus.GetFeedback()->GetHeapObject(&heap_object));
+  Handle<HeapObject> feedback(heap_object, isolate());
 
-    if (feedback->IsCallable()) {
-      Node* target_function = jsgraph()->Constant(feedback);
+  if (ShouldUseCallICFeedback(target) && feedback->IsCallable()) {
+    Node* target_function = jsgraph()->Constant(feedback);
 
-      // Check that the {target} is still the {target_function}.
-      Node* check = graph()->NewNode(simplified()->ReferenceEqual(), target,
-                                     target_function);
-      effect = graph()->NewNode(
-          simplified()->CheckIf(DeoptimizeReason::kWrongCallTarget), check,
-          effect, control);
+    // Check that the {target} is still the {target_function}.
+    Node* check = graph()->NewNode(simplified()->ReferenceEqual(), target,
+                                   target_function);
+    effect = graph()->NewNode(
+        simplified()->CheckIf(DeoptimizeReason::kWrongCallTarget), check,
+        effect, control);
 
-      // Specialize the JSCall node to the {target_function}.
-      NodeProperties::ReplaceValueInput(node, target_function, 0);
-      NodeProperties::ReplaceEffectInput(node, effect);
+    // Specialize the JSCall node to the {target_function}.
+    NodeProperties::ReplaceValueInput(node, target_function, 0);
+    NodeProperties::ReplaceEffectInput(node, effect);
 
-      // Try to further reduce the JSCall {node}.
-      Reduction const reduction = ReduceJSCall(node);
-      return reduction.Changed() ? reduction : Changed(node);
-    }
+    // Try to further reduce the JSCall {node}.
+    Reduction const reduction = ReduceJSCall(node);
+    return reduction.Changed() ? reduction : Changed(node);
   }
+
   return NoChange();
 }
 
@@ -3752,8 +3750,8 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
     }
 
     HeapObject* feedback_object;
-    if (nexus.GetFeedback()->GetHeapObjectIfStrong(&feedback_object) &&
-        feedback_object->IsAllocationSite()) {
+    CHECK(nexus.GetFeedback()->GetHeapObject(&feedback_object));
+    if (feedback_object->IsAllocationSite()) {
       // The feedback is an AllocationSite, which means we have called the
       // Array function and collected transition (and pretenuring) feedback
       // for the resulting arrays.  This has to be kept in sync with the
@@ -3780,8 +3778,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
       NodeProperties::ReplaceValueInput(node, array_function, 1);
       NodeProperties::ChangeOp(node, javascript()->CreateArray(arity, site));
       return Changed(node);
-    } else if (nexus.GetFeedback()->GetHeapObjectIfWeak(&feedback_object) &&
-               !HeapObjectMatcher(new_target).HasValue()) {
+    } else if (!HeapObjectMatcher(new_target).HasValue()) {
       Handle<HeapObject> object(feedback_object, isolate());
       if (object->IsConstructor()) {
         Node* new_target_feedback = jsgraph()->Constant(object);
