@@ -34,6 +34,24 @@
       "revId": "e072d328da46399b3a18f9c1d16ea95383d816f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c0f9c5d_0ed83698",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-06T00:27:21Z",
+      "side": 1,
+      "message": "Good point. I agree that there are just a few contexts per group, and vector would be fine. unordered_set will most likely bring more overhead.",
+      "parentUuid": "98c3b4a7_d4732d4e",
+      "revId": "e072d328da46399b3a18f9c1d16ea95383d816f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
