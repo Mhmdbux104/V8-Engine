@@ -122,6 +122,24 @@
       "revId": "db0e5f363a1f8e54339c6cac60e26e2901f6d0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ebe93d3_403dce39",
+        "filename": "src/regexp/regexp-utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T08:32:02Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "2075ef3f_92de0ee2",
+      "revId": "db0e5f363a1f8e54339c6cac60e26e2901f6d0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "626158f4_590cc3ca",
+        "filename": "src/regexp/regexp-utils.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T08:32:02Z",
+      "side": 1,
+      "message": "q: do you think i\u0027d make sense to introduce a convenience helper for this on Map? Doesn\u0027t have to be in this CL.",
+      "revId": "b93c371fad6d2fa7e4c7dfdfa905d129aa42906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27794d59_6b037844",
+        "filename": "src/regexp/regexp-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T08:32:02Z",
+      "side": 1,
+      "message": "nit: If we\u0027re updating the comment, I\u0027d say \u0027relevant methods on the prototype\u0027 since just exec is not enough.",
+      "revId": "b93c371fad6d2fa7e4c7dfdfa905d129aa42906e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
