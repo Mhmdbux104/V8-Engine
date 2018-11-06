@@ -139,6 +139,24 @@
       "revId": "c8303e1f2e730e493c650aced89b77a81c7bacc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6ca585a_b4484e55",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T14:34:48Z",
+      "side": 1,
+      "message": "Afaik are *potentially* movable. In practice they will likely be on the initial set of heap pages whose contents are never moved.",
+      "parentUuid": "4bea4058_82c01f24",
+      "revId": "c8303e1f2e730e493c650aced89b77a81c7bacc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
