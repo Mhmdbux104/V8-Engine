@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1abd48de_16d0b6e0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3866,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T12:01:59Z",
+      "side": 0,
+      "message": "Should we add a Synchronize call now?",
+      "revId": "aeb74d1ca0bf8c124b397bcef863552b215d0fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
