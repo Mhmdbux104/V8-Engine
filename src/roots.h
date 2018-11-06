@@ -219,10 +219,18 @@ class RootVisitor;
   /* Hash seed */                                                              \
   V(ByteArray*, hash_seed, HashSeed)
 
+#ifdef V8_INTL_SUPPORT
+#define INTL_STRONG_MUTABLE_IMMOVABLE_ROOT_LIST(V) \
+  V(FixedArray*, intl_object_cache, IntlObjectCache)
+#else
+#define INTL_STRONG_MUTABLE_IMMOVABLE_ROOT_LIST(V)
+#endif  // V8_INTL_SUPPORT
+
 // Mutable roots that are known to be immortal immovable, for which we can
 // safely skip write barriers.
 #define STRONG_MUTABLE_IMMOVABLE_ROOT_LIST(V)                                 \
   ACCESSOR_INFO_ROOT_LIST(V)                                                  \
+  INTL_STRONG_MUTABLE_IMMOVABLE_ROOT_LIST(V)                                  \
   /* Maps */                                                                  \
   V(Map*, external_map, ExternalMap)                                          \
   V(Map*, message_object_map, JSMessageObjectMap)                             \

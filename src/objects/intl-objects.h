@@ -270,7 +270,9 @@ class Intl {
     kDateTimeFormatForDateToLocaleString,
     kDateTimeFormatForDateToLocaleDateString,
     kDateTimeFormatForDateToLocaleTimeString,
-    kNumberFormatForNumberToLocaleString
+    kNumberFormatForNumberToLocaleString,
+
+    kCount
   };
   // Factory method to create DateTimeFormat, NumberFormat and Collator
   // for Date.prototype.toLocale(String|DateString|TimeString),
