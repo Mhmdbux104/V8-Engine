@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "521db15c_d9ac0f9d",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-06T12:17:39Z",
+      "side": 1,
+      "message": "nit: Since this has a side-effect, I think it should be uppercase.",
+      "range": {
+        "startLine": 1610,
+        "startChar": 13,
+        "endLine": 1610,
+        "endChar": 29
+      },
+      "revId": "429384acdc310defcffb2492d91953c9158098de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
