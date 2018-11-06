@@ -9,6 +9,7 @@
 #include "src/objects-inl.h"
 #include "src/objects/descriptor-array.h"
 #include "src/objects/dictionary.h"
+#include "src/wasm/compilation-environment.h"
 #include "src/wasm/decoder.h"
 #include "src/wasm/leb-helper.h"
 #include "src/wasm/module-decoder.h"
@@ -96,9 +97,11 @@ void StreamingDecoder::Finish() {
     cursor += arraysize(module_header);
   }
   for (const auto& buffer : section_buffers_) {
-    DCHECK_LE(cursor - bytes.start() + buffer->length(), total_size_);
-    memcpy(cursor, buffer->bytes().start(), buffer->length());
-    cursor += buffer->length();
+    Vector<uint8_t> section_bytes =
+        buffer ? buffer->bytes() : code_section_buffer_->bytes();
+    DCHECK_LE(cursor - bytes.start() + section_bytes.size(), total_size_);
+    memcpy(cursor, section_bytes.start(), section_bytes.size());
+    cursor += section_bytes.size();
   }
   processor_->OnFinishedStream(std::move(bytes));
 }
@@ -437,11 +440,66 @@ StreamingDecoder::DecodeFunctionBody::Next(StreamingDecoder* streaming) {
   return base::make_unique<DecodeSectionID>(streaming->module_offset());
 }
 
+class StreamingWireBytesStorage : public WireBytesStorage {
+ public:
+  Vector<const uint8_t> GetCode(WireBytesRef ref) const override {
+    DCHECK_NOT_NULL(code_section_buffer_);
+    DCHECK_LE(code_section_buffer_->module_offset(), ref.offset());
+    uint32_t offset_in_code_buffer =
+        ref.offset() - code_section_buffer_->module_offset();
+    return code_section_buffer_->bytes().SubVector(
+        offset_in_code_buffer, offset_in_code_buffer + ref.length());
+  }
+
+ private:
+  friend class StreamingDecoder;
+
+  std::shared_ptr<StreamingDecoder::SectionBuffer> code_section_buffer_;
+
+  void SetCodeBuffer(
+      std::shared_ptr<StreamingDecoder::SectionBuffer> code_section_buffer) {
+    DCHECK_NULL(code_section_buffer_);
+    DCHECK_NOT_NULL(code_section_buffer);
+    code_section_buffer_ = code_section_buffer;
+  }
+};
+
 StreamingDecoder::StreamingDecoder(
     std::unique_ptr<StreamingProcessor> processor)
     : processor_(std::move(processor)),
       // A module always starts with a module header.
-      state_(new DecodeModuleHeader()) {}
+      state_(new DecodeModuleHeader()),
+      shared_wire_bytes_storage_(
+          std::make_shared<StreamingWireBytesStorage>()) {}
+
+std::shared_ptr<WireBytesStorage> StreamingDecoder::GetWireBytesStorage()
+    const {
+  return shared_wire_bytes_storage_;
+}
+
+StreamingDecoder::SectionBuffer* StreamingDecoder::CreateNewBuffer(
+    uint32_t module_offset, uint8_t section_id, size_t length,
+    Vector<const uint8_t> length_bytes) {
+  // Check the order of sections. Unknown sections can appear at any position.
+  if (section_id != kUnknownSectionCode) {
+    if (section_id < next_section_id_) {
+      Error("Unexpected section");
+      return nullptr;
+    }
+    next_section_id_ = section_id + 1;
+  }
+  std::unique_ptr<SectionBuffer> owned_buf = base::make_unique<SectionBuffer>(
+      module_offset, section_id, length, length_bytes);
+  SectionBuffer* buf = owned_buf.get();
+  if (section_id == kCodeSectionCode) {
+    DCHECK_NULL(code_section_buffer_);
+    code_section_buffer_ = std::move(owned_buf);
+    shared_wire_bytes_storage_->SetCodeBuffer(code_section_buffer_);
+  }
+  section_buffers_.emplace_back(std::move(owned_buf));
+  return buf;
+}
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8

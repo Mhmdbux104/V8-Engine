@@ -22,6 +22,8 @@ class WasmModuleObject;
 
 namespace wasm {
 
+class WireBytesStorage;
+
 // This class is an interface for the StreamingDecoder to start the processing
 // of the incoming module bytes.
 class V8_EXPORT_PRIVATE StreamingProcessor {
@@ -63,6 +65,9 @@ class V8_EXPORT_PRIVATE StreamingProcessor {
                            Vector<const uint8_t> wire_bytes) = 0;
 };
 
+// Accessor for the wire bytes stored in the StreamingDecoder.
+class StreamingWireBytesStorage;
+
 // The StreamingDecoder takes a sequence of byte arrays, each received by a call
 // of {OnBytesReceived}, and extracts the bytes which belong to section payloads
 // and function bodies.
@@ -97,7 +102,11 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
     return module_compiled_callback_;
   }
 
+  std::shared_ptr<WireBytesStorage> GetWireBytesStorage() const;
+
  private:
+  friend class StreamingWireBytesStorage;
+
   // TODO(ahaas): Put the whole private state of the StreamingDecoder into the
   // cc file (PIMPL design pattern).
 
@@ -199,21 +208,9 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
   class DecodeFunctionBody;
 
   // Creates a buffer for the next section of the module.
-  SectionBuffer* CreateNewBuffer(uint32_t module_offset, uint8_t id,
+  SectionBuffer* CreateNewBuffer(uint32_t module_offset, uint8_t section_id,
                                  size_t length,
-                                 Vector<const uint8_t> length_bytes) {
-    // Check the order of sections. Unknown sections can appear at any position.
-    if (id != kUnknownSectionCode) {
-      if (id < next_section_id_) {
-        Error("Unexpected section");
-        return nullptr;
-      }
-      next_section_id_ = id + 1;
-    }
-    section_buffers_.emplace_back(
-        new SectionBuffer(module_offset, id, length, length_bytes));
-    return section_buffers_.back().get();
-  }
+                                 Vector<const uint8_t> length_bytes);
 
   std::unique_ptr<DecodingState> Error(VoidResult result) {
     if (ok_) processor_->OnError(std::move(result));
@@ -267,7 +264,12 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
   std::unique_ptr<StreamingProcessor> processor_;
   bool ok_ = true;
   std::unique_ptr<DecodingState> state_;
+  // All sections except of the code section (which is shared via
+  // {StreamingWireBytesStorage}). In the place of the code section, a nullptr
+  // is placed.
   std::vector<std::unique_ptr<SectionBuffer>> section_buffers_;
+  // Code section, shared via {StreamingWireBytesStorage}.
+  std::shared_ptr<SectionBuffer> code_section_buffer_;
   uint32_t module_offset_ = 0;
   size_t total_size_ = 0;
   uint8_t next_section_id_ = kFirstSectionInModule;
@@ -277,6 +279,8 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
   // We need wire bytes in an array for deserializing cached modules.
   std::vector<uint8_t> wire_bytes_for_deserializing_;
   Vector<const uint8_t> compiled_module_bytes_;
+
+  const std::shared_ptr<StreamingWireBytesStorage> shared_wire_bytes_storage_;
 
   DISALLOW_COPY_AND_ASSIGN(StreamingDecoder);
 };

@@ -37,17 +37,19 @@ class WasmCompilationUnit final {
   // typically means to hold a std::shared_ptr<Counters>).
   // If used exclusively from a foreground thread, Isolate::counters() may be
   // used by callers to pass Counters.
-  WasmCompilationUnit(WasmEngine*, NativeModule*, FunctionBody, int index,
+  WasmCompilationUnit(WasmEngine*, NativeModule*, int index,
                       ExecutionTier = GetDefaultExecutionTier());
 
   ~WasmCompilationUnit();
 
-  void ExecuteCompilation(CompilationEnv*, Counters*, WasmFeatures* detected);
+  void ExecuteCompilation(CompilationEnv*, const FunctionBody&, Counters*,
+                          WasmFeatures* detected);
 
   NativeModule* native_module() const { return native_module_; }
   ExecutionTier mode() const { return mode_; }
   bool failed() const { return result_ == nullptr; }  // TODO(clemensh): Remove.
   WasmCode* result() const { return result_; }
+  uint32_t func_index() const { return func_index_; }
 
   static bool CompileWasmFunction(Isolate* isolate, NativeModule* native_module,
                                   WasmFeatures* detected,
@@ -59,7 +61,6 @@ class WasmCompilationUnit final {
   friend class compiler::TurbofanWasmCompilationUnit;
 
   WasmEngine* wasm_engine_;
-  FunctionBody func_body_;
   int func_index_;
   NativeModule* native_module_;
   ExecutionTier mode_;
