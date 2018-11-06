@@ -82,6 +82,24 @@
     },
     {
       "key": {
+        "uuid": "7812f298_3ab47ccd",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-06T20:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea7913a0_b596004a",
+      "revId": "a0dda1dd0920f6f9ef9c81ba6680a853721333a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09e988a5_e68ef025",
         "filename": "test/js-perf-test/Numbers/toLocaleString.js",
         "patchSetId": 5
@@ -105,6 +123,30 @@
     },
     {
       "key": {
+        "uuid": "d9bec49d_d1846224",
+        "filename": "test/js-perf-test/Numbers/toLocaleString.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-06T20:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09e988a5_e68ef025",
+      "range": {
+        "startLine": 5,
+        "startChar": 9,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "a0dda1dd0920f6f9ef9c81ba6680a853721333a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab738757_99071733",
         "filename": "test/js-perf-test/Strings/string-localeCompare.js",
         "patchSetId": 5
@@ -125,6 +167,30 @@
       "revId": "a0dda1dd0920f6f9ef9c81ba6680a853721333a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8ef6b94_709a8f21",
+        "filename": "test/js-perf-test/Strings/string-localeCompare.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-06T20:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab738757_99071733",
+      "range": {
+        "startLine": 16,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "a0dda1dd0920f6f9ef9c81ba6680a853721333a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
