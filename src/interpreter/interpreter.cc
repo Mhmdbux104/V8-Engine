@@ -99,13 +99,17 @@ size_t Interpreter::GetDispatchTableIndex(Bytecode bytecode,
 }
 
 void Interpreter::IterateDispatchTable(RootVisitor* v) {
-  Heap* heap = isolate_->heap();
+  if (FLAG_embedded_builtins && !isolate_->serializer_enabled()) return;
+
   for (int i = 0; i < kDispatchTableSize; i++) {
     Address code_entry = dispatch_table_[i];
 
+    // We should only be iterating over moveable handlers.
+    DCHECK(!InstructionStream::PcIsOffHeap(isolate_, code_entry));
+
     Object* code = code_entry == kNullAddress
                        ? nullptr
-                       : heap->GcSafeFindCodeForInnerPointer(code_entry);
+                       : Code::GetCodeFromTargetAddress(code_entry);
     Object* old_code = code;
     v->VisitRootPointer(Root::kDispatchTable, nullptr, ObjectSlot(&code));
     if (code != old_code) {
