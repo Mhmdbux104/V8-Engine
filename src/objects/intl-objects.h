@@ -210,11 +210,6 @@ class Intl {
       Isolate* isolate, Handle<JSReceiver> receiver,
       Handle<JSFunction> constructor, bool has_initialized_slot);
 
-  // A factory method to got cached objects.
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> CachedOrNewService(
-      Isolate* isolate, Handle<String> service, Handle<Object> locales,
-      Handle<Object> options, Handle<Object> internal_options);
-
   // enum for "caseFirst" option: shared by Intl.Locale and Intl.Collator.
   enum class CaseFirst { kUpper, kLower, kFalse, kUndefined };
 
