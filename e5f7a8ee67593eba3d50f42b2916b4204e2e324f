@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d35c3280_c4cfc33f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-06T15:44:22Z",
+      "side": 1,
+      "message": "I think it\u0027s worth it.",
+      "parentUuid": "68d77afc_9bbea426",
+      "revId": "e5f7a8ee67593eba3d50f42b2916b4204e2e324f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "572f679c_9df4f8d3",
         "filename": "src/wasm/streaming-decoder.h",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "That would not work that easily, because we need the WireBytesStorage object already before the SectionBuffers exist. So we allocate the WireBytesStorage earlier, and then set the SectionBuffer on it once we find the code section.",
       "parentUuid": "572f679c_9df4f8d3",
+      "revId": "e5f7a8ee67593eba3d50f42b2916b4204e2e324f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc39fb1a_e23962dd",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-06T15:44:22Z",
+      "side": 1,
+      "message": "Why do we need the WireBytesStorage object before the SectionBuffers exist? Compilation can only start when the SectionBuffer exists, because otherwise there are no bytes which should be compiled. Also, afaict, SetWireBytesStorage is called for the first time after the SectionBuffer of the code section already exists. SetWireBytesStorage is called in PrepareRuntimeObjects, which is indirectly called from ProcessCodeSectionHeader, which is called after the SectionBuffer is allocated.",
+      "parentUuid": "c91f5ed0_e636daad",
       "revId": "e5f7a8ee67593eba3d50f42b2916b4204e2e324f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
