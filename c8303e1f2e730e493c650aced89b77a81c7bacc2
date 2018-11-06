@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1c861aa6_56609fcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-11-06T14:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cadefb9_7d327bbf",
+      "revId": "c8303e1f2e730e493c650aced89b77a81c7bacc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a18b643_3b9144e0",
         "filename": "src/heap/heap.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "c8303e1f2e730e493c650aced89b77a81c7bacc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6db0592d_8181a176",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3810,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-11-06T14:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a18b643_3b9144e0",
+      "revId": "c8303e1f2e730e493c650aced89b77a81c7bacc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3bea0fa9_923f3c82",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-11-06T14:31:00Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s clearer.\n\nHeap knows much less about the bytecode handlers than Interpreter, and I\u0027d rather keep it that way.",
+      "parentUuid": "a3eb5704_3183519f",
+      "revId": "c8303e1f2e730e493c650aced89b77a81c7bacc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d90be894_a92621cb",
         "filename": "src/interpreter/interpreter.cc",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2018-11-06T12:50:45Z",
       "side": 1,
       "message": "nit: A tiny bit misleading since in most cases non-embedded builtins will also be non-movable due to how we set up the heap.",
+      "revId": "c8303e1f2e730e493c650aced89b77a81c7bacc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bea4058_82c01f24",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-11-06T14:31:00Z",
+      "side": 1,
+      "message": "I thought they were definitely movable, otherwise why would we iterate over them? Being in the builtins table keep them black, this iteration is just to keep the dispatch table pointers up to date.",
+      "parentUuid": "d90be894_a92621cb",
       "revId": "c8303e1f2e730e493c650aced89b77a81c7bacc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
