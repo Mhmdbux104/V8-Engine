@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cadefb9_7d327bbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T12:50:45Z",
+      "side": 1,
+      "message": "nit: since bytecode handler can",
+      "revId": "c8303e1f2e730e493c650aced89b77a81c7bacc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a18b643_3b9144e0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3810,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T12:50:45Z",
+      "side": 1,
+      "message": "Please mention InitializeDispatchTable specifically here.",
+      "revId": "c8303e1f2e730e493c650aced89b77a81c7bacc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3eb5704_3183519f",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T12:50:45Z",
+      "side": 1,
+      "message": "q: Maybe it\u0027d be be clearer if we\u0027d move this condition to the callsite, wdyt?",
+      "revId": "c8303e1f2e730e493c650aced89b77a81c7bacc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d90be894_a92621cb",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T12:50:45Z",
+      "side": 1,
+      "message": "nit: A tiny bit misleading since in most cases non-embedded builtins will also be non-movable due to how we set up the heap.",
+      "revId": "c8303e1f2e730e493c650aced89b77a81c7bacc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
