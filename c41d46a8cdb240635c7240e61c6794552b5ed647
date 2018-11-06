@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "089cd921_130057ae",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-06T12:49:31Z",
+      "side": 1,
+      "message": "nit: LOAD_SMI seems to be unused, can we drop it? Or alternatively rename to LOAD_TAGGED_SMI if we decide to keep it.",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 16
+      },
+      "revId": "c41d46a8cdb240635c7240e61c6794552b5ed647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
