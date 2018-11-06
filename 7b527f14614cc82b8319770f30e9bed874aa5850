@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "6baaa50e_4c128624",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T13:43:05Z",
+      "side": 1,
+      "message": "Ack +1 to consistency. I changed this to Node*/ParameterMode.",
+      "parentUuid": "f183da07_f5cf433b",
+      "range": {
+        "startLine": 900,
+        "startChar": 41,
+        "endLine": 900,
+        "endChar": 50
+      },
+      "revId": "7b527f14614cc82b8319770f30e9bed874aa5850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b0e5d57_31356489",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 2
@@ -189,6 +213,30 @@
       "revId": "7b527f14614cc82b8319770f30e9bed874aa5850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "715e3351_ea2becb7",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3862,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-06T13:43:05Z",
+      "side": 1,
+      "message": "And I realized this method already exists. The naming a bit confusing.. For Smis we use Above/Below, for intptrs we use UintPtrGreater/Less.",
+      "parentUuid": "5ef64232_0434e8f2",
+      "range": {
+        "startLine": 3862,
+        "startChar": 30,
+        "endLine": 3862,
+        "endChar": 51
+      },
+      "revId": "7b527f14614cc82b8319770f30e9bed874aa5850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
