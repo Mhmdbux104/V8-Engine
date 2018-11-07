@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "65f263fb_16f00526",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6847,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-07T18:23:03Z",
+      "side": 1,
+      "message": "need to wrap with V8_INTL_SUPPORT",
+      "revId": "59a2b63370f31f41551b96365b93af6691a26b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a74e3658_31a8db3d",
         "filename": "src/isolate.h",
         "patchSetId": 5
