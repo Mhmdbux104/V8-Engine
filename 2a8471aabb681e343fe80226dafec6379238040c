@@ -22,6 +22,30 @@
       "revId": "2a8471aabb681e343fe80226dafec6379238040c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8828d28_9e1931de",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-11-07T13:30:42Z",
+      "side": 1,
+      "message": "It does; I just duplicated it since it was missing above this line. Lookup for preparsed scopes will end up with a !scope-\u003eis_script_scope() and return nullptr to indicate it wasn\u0027t found in this local lookup part rather than not found in the entire scope chain (which isn\u0027t ready yet at that point).",
+      "parentUuid": "fb6b9abf_d0d9c326",
+      "range": {
+        "startLine": 1825,
+        "startChar": 37,
+        "endLine": 1826,
+        "endChar": 62
+      },
+      "revId": "2a8471aabb681e343fe80226dafec6379238040c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
