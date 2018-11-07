@@ -16,5 +16,14 @@ specific_include_rules = {
   ],
   "handler-inside-win.h": [
     "+src/base/macros.h",
-  ]
+  ],
+  "handler-inside-mach.h": [
+    "+src/base/macros.h",
+  ],
+  "handler-inside-mach.cc": [
+    "+mach/mach_excServer.h",
+  ],
+  "handler-outside-mach.cc": [
+    "+mach/mach_excServer.h",
+  ],
 }
