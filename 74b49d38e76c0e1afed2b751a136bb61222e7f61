@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c3fe51c_526a4ce8",
+        "filename": "src/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3093,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-07T12:53:51Z",
+      "side": 1,
+      "message": "I guess we cannot run into race conditions where a first isolate is creating a blob and the second isolate is getting initialized as well? Can we make sure somehow? What if we run a nosnap build and initialize two isolates from two threads more or less simultaneously?",
+      "range": {
+        "startLine": 3092,
+        "startChar": 3,
+        "endLine": 3093,
+        "endChar": 52
+      },
+      "revId": "74b49d38e76c0e1afed2b751a136bb61222e7f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0791c2e5_dcc2fc4a",
+        "filename": "src/isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-07T12:53:51Z",
+      "side": 1,
+      "message": "+1",
+      "range": {
+        "startLine": 1482,
+        "startChar": 20,
+        "endLine": 1482,
+        "endChar": 61
+      },
+      "revId": "74b49d38e76c0e1afed2b751a136bb61222e7f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
