@@ -77,13 +77,15 @@ class JsonParser {
   // four-digit hex escapes (uXXXX). Any other use of backslashes is invalid.
   bool ParseJsonString(Handle<String> expected);
 
-  Handle<String> ParseJsonString() {
-    Handle<String> result = ScanJsonString();
+  Handle<String> ParseJsonInternalizedString() {
+    Handle<String> result = ScanJsonInternalizedString();
     if (result.is_null()) return result;
     return factory()->InternalizeString(result);
   }
 
-  Handle<String> ScanJsonString();
+  Handle<String> ParseJsonString();
+
+  Handle<String> ScanJsonInternalizedString();
   // Creates a new string and copies prefix[start..end] into the beginning
   // of it. Then scans the rest of the string, adding characters after the
   // prefix. Called by ScanJsonString when reaching a '\' or non-Latin1 char.
