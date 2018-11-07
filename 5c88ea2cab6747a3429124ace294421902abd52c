@@ -22,6 +22,30 @@
       "revId": "5c88ea2cab6747a3429124ace294421902abd52c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e7d539b_30aa5105",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-07T09:59:46Z",
+      "side": 1,
+      "message": "I never got around to adding a dedicated predicate for this; other spots that check for the existence of an embedded blob do\n\n embedded_blob() !\u003d nullptr",
+      "parentUuid": "3540e52c_7538c646",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 43
+      },
+      "revId": "5c88ea2cab6747a3429124ace294421902abd52c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
