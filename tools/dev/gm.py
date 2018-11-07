@@ -13,7 +13,7 @@ Usage:
     gm.py [<arch>].[<mode>].[<target>] [testname...]
 
 All arguments are optional. Most combinations should work, e.g.:
-    gm.py ia32.debug x64.release d8
+    gm.py ia32.debug x64.release x64.release-my d8
     gm.py android_arm.release.check
     gm.py x64 mjsunit/foo cctest/test-bar/*
 """
@@ -236,7 +236,10 @@ class Config(object):
     return ""
 
   def GetGnArgs(self):
-    template = ARGS_TEMPLATES[self.mode]
+    # Use only substring before first - as the actual mode
+    mode = re.match("([^-]+)", self.mode).group(1)
+    print ("GetGnArgs: mode: %s" % mode)
+    template = ARGS_TEMPLATES[mode]
     arch_specific = (self.GetTargetCpu() + self.GetV8TargetCpu() +
                      self.GetTargetOS())
     return template % arch_specific
@@ -262,7 +265,7 @@ class Config(object):
     return_code, output = _CallWithOutput("autoninja -C %s %s" %
                                           (path, targets))
     if return_code != 0 and "FAILED: snapshot_blob.bin" in output:
-      csa_trap = re.compile("Specify option( --csa-trap-on-node=[^ ]*)")
+      csa_trap = re.compile("Specify option( --csa-trap-oni-node=[^ ]*)")
       match = csa_trap.search(output)
       extra_opt = match.group(1) if match else ""
       _Notify("V8 build requires your attention",
@@ -364,6 +367,8 @@ class ArgumentParser(object):
         targets.append(word)
       elif word in ACTIONS:
         actions.append(word)
+      elif any(map(lambda x: word.startswith(x + "-"), MODES)):
+        modes.append(word)
       else:
         print("Didn't understand: %s" % word)
         sys.exit(1)
