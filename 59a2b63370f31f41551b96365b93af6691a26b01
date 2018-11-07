@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a74e3658_31a8db3d",
+        "filename": "src/isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-07T10:57:28Z",
+      "side": 1,
+      "message": "This wastes 5 words on the isolate in the case we don\u0027t use the intl methods. If you use the map then we waste only 1 word on the isolate when we don\u0027t use the intl methods. Every word saved on the isolate counts :)\n\nI updated the doc to mention as well:\nhttps://docs.google.com/document/d/1u4CPDy6aifZ7PGOJmlx4TmCvVUYBhxYoifsrI0QoTJA/edit?ts\u003d5be1ac9b#bookmark\u003did.vv4lwo3n95lf",
+      "revId": "59a2b63370f31f41551b96365b93af6691a26b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
