@@ -197,7 +197,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   void RevisitObject(HeapObject* obj);
 
   void RecordWriteSlow(HeapObject* obj, HeapObjectSlot slot, Object* value);
-  void RecordWriteIntoCode(Code* host, RelocInfo* rinfo, HeapObject* value);
+  void RecordWriteIntoCode(Code host, RelocInfo* rinfo, HeapObject* value);
 
   // Returns true if the function succeeds in transitioning the object
   // from white to grey.
@@ -209,8 +209,6 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   void MarkBlackAndPush(HeapObject* obj);
 
   bool IsCompacting() { return IsMarking() && is_compacting_; }
-
-  void ActivateGeneratedStub(Code* stub);
 
   void NotifyIncompleteScanOfObject(int unscanned_bytes) {
     unscanned_bytes_of_large_object_ = unscanned_bytes;
