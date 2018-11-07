@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61f22535_4aa675fa",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-11-07T17:45:00Z",
+      "side": 1,
+      "message": "Why not use 3 shards here as well? It\u0027s not like it will consume more resources, will it?",
+      "range": {
+        "startLine": 835,
+        "startChar": 28,
+        "endLine": 835,
+        "endChar": 39
+      },
+      "revId": "9f3d2d55fa1f967ae396a1004b1146e2ebcb2747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
