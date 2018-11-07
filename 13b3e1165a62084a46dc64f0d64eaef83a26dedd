@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6346419_8fdcb56d",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-11-07T13:01:59Z",
+      "side": 1,
+      "message": "Why not a regular std::vector so we can clear memory?\nWhy don\u0027t we simply reuse the single queue for all eager literals rather than recursing?",
+      "revId": "13b3e1165a62084a46dc64f0d64eaef83a26dedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
