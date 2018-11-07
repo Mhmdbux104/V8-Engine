@@ -460,10 +460,15 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
       DCHECK(FLAG_track_constant_fields);
       DCHECK(access_info.IsDataConstantField());
       // The value must be callable therefore tagged.
-      DCHECK(CanBeTaggedPointer(access_info.field_representation()));
+      if (!CanBeTaggedPointer(access_info.field_representation())) {
+        return NoChange();
+      }
       FieldIndex field_index = access_info.field_index();
       constant = JSObject::FastPropertyAt(holder, Representation::Tagged(),
                                           field_index);
+      if (!constant->IsCallable()) {
+        return NoChange();
+      }
     }
     DCHECK(constant->IsCallable());
 
