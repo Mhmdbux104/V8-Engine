@@ -183,7 +183,8 @@ Handle<Code> CodeAssembler::GenerateCode(CodeAssemblerState* state,
   Handle<Code> code =
       Pipeline::GenerateCodeForCodeStub(
           rasm->isolate(), rasm->call_descriptor(), rasm->graph(), schedule,
-          state->kind_, state->name_, state->stub_key_, state->builtin_index_,
+          rasm->source_positions(), state->kind_, state->name_,
+          state->stub_key_, state->builtin_index_,
           should_optimize_jumps ? &jump_opt : nullptr, rasm->poisoning_level(),
           options)
           .ToHandleChecked();
@@ -192,16 +193,20 @@ Handle<Code> CodeAssembler::GenerateCode(CodeAssemblerState* state,
     jump_opt.set_optimizing();
 
     // Regenerate machine code
-    code =
-        Pipeline::GenerateCodeForCodeStub(
-            rasm->isolate(), rasm->call_descriptor(), rasm->graph(), schedule,
-            state->kind_, state->name_, state->stub_key_, state->builtin_index_,
-            &jump_opt, rasm->poisoning_level(), options)
-            .ToHandleChecked();
+    code = Pipeline::GenerateCodeForCodeStub(
+               rasm->isolate(), rasm->call_descriptor(), rasm->graph(),
+               schedule, rasm->source_positions(), state->kind_, state->name_,
+               state->stub_key_, state->builtin_index_, &jump_opt,
+               rasm->poisoning_level(), options)
+               .ToHandleChecked();
   }
 
   state->code_generated_ = true;
   return code;
+}
+
+SourcePositionTable* CodeAssembler::source_positions() {
+  return raw_assembler()->source_positions();
 }
 
 bool CodeAssembler::Is64() const { return raw_assembler()->machine()->Is64(); }
@@ -458,10 +463,18 @@ void CodeAssembler::Comment(const char* format, ...) {
   raw_assembler()->Comment(copy);
 }
 
+void CodeAssembler::SetSourcePosition(const char* file, int line, int column) {
+  int inlining_id =
+      raw_assembler()->isolate()->AddExternallyCompiledFilename(file);
+  raw_assembler()->SetCurrentPosition(
+      SourcePosition(line, column, inlining_id));
+}
+
 void CodeAssembler::Bind(Label* label) { return label->Bind(); }
 
 #if DEBUG
 void CodeAssembler::Bind(Label* label, AssemblerDebugInfo debug_info) {
+  SetSourcePosition(debug_info.file, debug_info.line, 0);
   return label->Bind(debug_info);
 }
 #endif  // DEBUG

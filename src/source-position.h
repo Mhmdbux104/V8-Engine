@@ -22,7 +22,8 @@ class SharedFunctionInfo;
 struct SourcePositionInfo;
 
 // SourcePosition stores
-// - script_offset (31 bit non-negative int or kNoSourcePosition)
+// - is_external (1 bit true/false)
+// - script_offset (30 bit non-negative int or kNoSourcePosition)
 // - inlining_id (16 bit non-negative int or kNotInlined).
 //
 // A defined inlining_id refers to positions in
@@ -32,15 +33,33 @@ class SourcePosition final {
  public:
   explicit SourcePosition(int script_offset, int inlining_id = kNotInlined)
       : value_(0) {
+    SetIsExternal(false);
     SetScriptOffset(script_offset);
     SetInliningId(inlining_id);
   }
-
+  SourcePosition(int line, int column, int inlining_id) : value_(0) {
+    SetIsExternal(true);
+    SetExternalLine(line);
+    SetExternalColumn(column);
+    SetInliningId(inlining_id);
+  }
   static SourcePosition Unknown() { return SourcePosition(kNoSourcePosition); }
   bool IsKnown() const {
-    return ScriptOffset() != kNoSourcePosition || InliningId() != kNotInlined;
+    return IsExternal() ? true
+                        : ScriptOffset() != kNoSourcePosition ||
+                              InliningId() != kNotInlined;
   }
   bool isInlined() const { return InliningId() != kNotInlined; }
+
+  bool IsExternal() const { return IsExternalField::decode(value_); }
+  int ExternalLine() const {
+    DCHECK(IsExternal());
+    return ExternalLineField::decode(value_);
+  }
+  int ExternalColumn() const {
+    DCHECK(IsExternal());
+    return ExternalColumnField::decode(value_);
+  }
 
   // Assumes that the code object is optimized
   std::vector<SourcePositionInfo> InliningStack(Handle<Code> code) const;
@@ -50,8 +69,23 @@ class SourcePosition final {
   void Print(std::ostream& out, Code* code) const;
   void PrintJson(std::ostream& out) const;
 
-  int ScriptOffset() const { return ScriptOffsetField::decode(value_) - 1; }
+  int ScriptOffset() const {
+    DCHECK(!IsExternal());
+    return ScriptOffsetField::decode(value_) - 1;
+  }
   int InliningId() const { return InliningIdField::decode(value_) - 1; }
+
+  void SetIsExternal(bool external) {
+    value_ = IsExternalField::update(value_, external);
+  }
+  void SetExternalLine(int line) {
+    DCHECK(line <= ExternalLineField::kMax - 1);
+    value_ = ExternalLineField::update(value_, line);
+  }
+  void SetExternalColumn(int column) {
+    DCHECK(column <= ExternalColumnField::kMax - 1);
+    value_ = ExternalColumnField::update(value_, column);
+  }
 
   void SetScriptOffset(int script_offset) {
     DCHECK(script_offset <= ScriptOffsetField::kMax - 2);
@@ -78,9 +112,17 @@ class SourcePosition final {
  private:
   void Print(std::ostream& out, SharedFunctionInfo* function) const;
 
+  typedef BitField64<bool, 0, 1> IsExternalField;
+
+  // The three below are only used if IsExternal() is true.
+  typedef BitField64<int, 1, 20> ExternalLineField;
+  typedef BitField64<int, 21, 10> ExternalColumnField;
+
+  // ScriptOffsetField is only used if IsExternal() is false.
+  typedef BitField64<int, 1, 30> ScriptOffsetField;
+
   // InliningId is in the high bits for better compression in
   // SourcePositionTable.
-  typedef BitField64<int, 0, 31> ScriptOffsetField;
   typedef BitField64<int, 31, 16> InliningIdField;
   // Leaving the highest bit untouched to allow for signed conversion.
   uint64_t value_;
