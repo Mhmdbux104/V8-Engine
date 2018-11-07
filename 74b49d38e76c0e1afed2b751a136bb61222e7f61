@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f5b64d3e_cc7d16dd",
+        "filename": "src/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3093,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-07T13:06:56Z",
+      "side": 1,
+      "message": "We could just put locks around setup/teardown critical sections to make sure. I guess it doesn\u0027t add much complexity over what we currently have..",
+      "parentUuid": "7c3fe51c_526a4ce8",
+      "range": {
+        "startLine": 3092,
+        "startChar": 3,
+        "endLine": 3093,
+        "endChar": 52
+      },
+      "revId": "74b49d38e76c0e1afed2b751a136bb61222e7f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0791c2e5_dcc2fc4a",
         "filename": "src/isolate.h",
         "patchSetId": 7
