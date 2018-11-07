@@ -1,0 +1,260 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "536891df_11b6de02",
+        "filename": "src/trap-handler/handler-inside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "You had a cast in the caller so that you can receive old_state as an x86_thread_state_t*. Why don’t you do the same for new_state?",
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82c6739b_2c986853",
+        "filename": "src/trap-handler/handler-inside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "Another option is to just use x86_THREAD_STATE64 directly as your desired state flavor instead of x86_THREAD_STATE (or its alias, MACHINE_THREAD_STATE). That’d give you an x86_thread_state64_t parameter, and you wouldn’t need to worry about its tsh.flavor. That wouldn’t be entirely inappropriate, since all of this code is x86_64-only anyway.",
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4753f44_9773e0a9",
+        "filename": "src/trap-handler/handler-inside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "Your code uses sizeof(x86_thread_state_t), which isn’t really consistent with this check. (These “counts” are 4 * the corresponding sizeofs.)\n\nAssuming you’re using the x86_thread_state64 variant, you really want to just make sure that old_state_count and *new_state_count are both at least x86_THREAD_STATE64_COUNT.",
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1c8d774_bceb9148",
+        "filename": "src/trap-handler/handler-inside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "That matches the sizeof here (assuming x86_thread_state64_t) based on the definition of x86_THREAD_STATE64_COUNT.",
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc5fceb_7bbbaf4e",
+        "filename": "src/trap-handler/handler-inside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "And here, you’d set *new_state_count to x86_THREAD_STATE64_COUNT, without regard to what old_state_count might have been. (Maybe it was extra-large for some reason.)",
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c1a9cc4_11350ff8",
+        "filename": "src/trap-handler/handler-outside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "It seems that you don’t need static storage duration for these. They’re never used outside of RegisterDefaultTrapHandler().",
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0cfe2ca_85cfdad2",
+        "filename": "src/trap-handler/handler-outside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "It pays to be a little more defensive with your use of Mach calls. \n\n  kern_return_t kr \u003d mach_port_allocate(…);\n  if (kr !\u003d KERN_SUCCESS) {\n    return false;\n  }\n\nSame for the next two calls.",
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd82edf6_0a109c31",
+        "filename": "src/trap-handler/handler-outside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "I thought you said you were going to use per-thread handlers.",
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46e42111_3e9c1c69",
+        "filename": "src/trap-handler/handler-outside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "This is where you could use x86_THREAD_STATE64, to avoid wrapping the 64-bit state in the header+union x86_thread_state struct.",
+      "range": {
+        "startLine": 48,
+        "startChar": 46,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b61733b3_5ae2c9b3",
+        "filename": "src/trap-handler/handler-outside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "You can check this return value against nullptr too.",
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4715106e_3d3e51f7",
+        "filename": "src/trap-handler/handler-outside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "Actually, use mach_msg_server_once(), or this handler will run forever. Or use mach_msg_server(), but put MACH_RCV_TIMEOUT into the options (where the 0 is) so that it’ll return immediately when no more messages are in the queue.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77294169_7a0c52d7",
+        "filename": "src/trap-handler/handler-outside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "You can be more surgical than 2048. Use sizeof(__RequestUnion__mach_exc_subsystem).",
+      "range": {
+        "startLine": 54,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c569880c_3ae05da8",
+        "filename": "src/trap-handler/handler-outside-mach.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "It is possible to implement this, why didn’t you?",
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c80c521_06c166e6",
+        "filename": "tools/wasm/mig.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2018-11-07T19:29:50Z",
+      "side": 1,
+      "message": "Don’t you need to fix up parsed.user_h too?",
+      "revId": "266d7bd4c58a0a6b1bb0f55521d8e63b38bf6896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
