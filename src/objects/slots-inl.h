@@ -8,10 +8,14 @@
 #include "src/objects/slots.h"
 
 #include "src/base/atomic-utils.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/maybe-object.h"
 
 namespace v8 {
 namespace internal {
+
+ObjectSlot::ObjectSlot(HeapObjectPtr* object)
+    : SlotBase(reinterpret_cast<Address>(&object->ptr_)) {}
 
 Object* ObjectSlot::Relaxed_Load() const {
   Address object_ptr = base::AsAtomicWord::Relaxed_Load(location());
