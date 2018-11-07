@@ -134,6 +134,16 @@
 #define ACCESSORS(holder, name, type, offset) \
   ACCESSORS_CHECKED(holder, name, type, offset, true)
 
+// Replacement for the above, temporarily separate to allow incremental
+// transition.
+// TODO(3770): Get rid of the duplication when the migration is complete.
+#define ACCESSORS2(holder, name, type, offset)                               \
+  type holder::name() const { return type::cast(READ_FIELD(this, offset)); } \
+  void holder::set_##name(type value, WriteBarrierMode mode) {               \
+    WRITE_FIELD(this, offset, value);                                        \
+    CONDITIONAL_WRITE_BARRIER(this, offset, value, mode);                    \
+  }
+
 #define SYNCHRONIZED_ACCESSORS_CHECKED2(holder, name, type, offset,   \
                                         get_condition, set_condition) \
   type* holder::name() const {                                        \
