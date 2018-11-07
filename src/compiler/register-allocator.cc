@@ -2744,10 +2744,6 @@ LinearScanAllocator::LinearScanAllocator(RegisterAllocationData* data,
       inactive_live_ranges_(local_zone) {
   active_live_ranges().reserve(8);
   inactive_live_ranges().reserve(8);
-  // TryAllocateFreeReg and AllocateBlockedReg assume this
-  // when allocating local arrays.
-  DCHECK_GE(RegisterConfiguration::kMaxFPRegisters,
-            this->data()->config()->num_general_registers());
 }
 
 
@@ -3035,9 +3031,9 @@ void LinearScanAllocator::FindFreeRegistersForRange(
 // - a phi. The same analysis as in the case of the input constraint applies.
 //
 void LinearScanAllocator::ProcessCurrentRange(LiveRange* current) {
-  LifetimePosition free_until_pos_buff[RegisterConfiguration::kMaxFPRegisters];
-  Vector<LifetimePosition> free_until_pos(
-      free_until_pos_buff, RegisterConfiguration::kMaxFPRegisters);
+  LifetimePosition free_until_pos_buff[RegisterConfiguration::kMaxRegisters];
+  Vector<LifetimePosition> free_until_pos(free_until_pos_buff,
+                                          RegisterConfiguration::kMaxRegisters);
   FindFreeRegistersForRange(current, free_until_pos);
   if (!TryAllocatePreferredReg(current, free_until_pos)) {
     if (current->TopLevel()->IsSplinter()) {
@@ -3074,8 +3070,9 @@ bool LinearScanAllocator::TryAllocatePreferredReg(
   return false;
 }
 
-bool LinearScanAllocator::TryAllocateFreeReg(
-    LiveRange* current, const Vector<LifetimePosition>& free_until_pos) {
+int LinearScanAllocator::PickRegisterThatIsAvailableLongest(
+    LiveRange* current, int hint,
+    const Vector<LifetimePosition>& free_until_pos) {
   int num_regs = 0;  // used only for the call to GetFPRegisterSet.
   int num_codes = num_allocatable_registers();
   const int* codes = allocatable_register_codes();
@@ -3095,10 +3092,7 @@ bool LinearScanAllocator::TryAllocateFreeReg(
   // cloberred after the call except for the argument registers, which are
   // set before the call. Hence, the argument registers always get ignored,
   // as their available time is shorter.
-  int reg;
-  if (current->FirstHintPosition(&reg) == nullptr) {
-    reg = codes[0];
-  }
+  int reg = hint == kUnassignedRegister ? codes[0] : hint;
   for (int i = 0; i < num_codes; ++i) {
     int code = codes[i];
     if (free_until_pos[code].ToInstructionIndex() >
@@ -3106,6 +3100,13 @@ bool LinearScanAllocator::TryAllocateFreeReg(
       reg = code;
     }
   }
+  return reg;
+}
+bool LinearScanAllocator::TryAllocateFreeReg(
+    LiveRange* current, const Vector<LifetimePosition>& free_until_pos) {
+  int hint = kUnassignedRegister;
+  current->FirstHintPosition(&hint);
+  int reg = PickRegisterThatIsAvailableLongest(current, hint, free_until_pos);
 
   LifetimePosition pos = free_until_pos[reg];
 
@@ -3143,20 +3144,13 @@ void LinearScanAllocator::AllocateBlockedReg(LiveRange* current) {
     return;
   }
 
-  int num_regs = num_registers();
-  int num_codes = num_allocatable_registers();
-  const int* codes = allocatable_register_codes();
   MachineRepresentation rep = current->representation();
-  if (!kSimpleFPAliasing && (rep == MachineRepresentation::kFloat32 ||
-                             rep == MachineRepresentation::kSimd128))
-    GetFPRegisterSet(rep, &num_regs, &num_codes, &codes);
-
   // use_pos keeps track of positions a register/alias is used at.
   // block_pos keeps track of positions where a register/alias is blocked
   // from.
-  LifetimePosition use_pos[RegisterConfiguration::kMaxFPRegisters];
-  LifetimePosition block_pos[RegisterConfiguration::kMaxFPRegisters];
-  for (int i = 0; i < num_regs; i++) {
+  LifetimePosition use_pos[RegisterConfiguration::kMaxRegisters];
+  LifetimePosition block_pos[RegisterConfiguration::kMaxRegisters];
+  for (int i = 0; i < RegisterConfiguration::kMaxRegisters; i++) {
     use_pos[i] = block_pos[i] = LifetimePosition::MaxPosition();
   }
 
@@ -3239,13 +3233,10 @@ void LinearScanAllocator::AllocateBlockedReg(LiveRange* current) {
     }
   }
 
-  int reg = codes[0];
-  for (int i = 1; i < num_codes; ++i) {
-    int code = codes[i];
-    if (use_pos[code] > use_pos[reg]) {
-      reg = code;
-    }
-  }
+  int hint = kUnassignedRegister;
+  register_use->HintRegister(&hint);
+  int reg = PickRegisterThatIsAvailableLongest(
+      current, hint, {use_pos, RegisterConfiguration::kMaxRegisters});
 
   if (use_pos[reg] < register_use->pos()) {
     // If there is a gap position before the next register use, we can
