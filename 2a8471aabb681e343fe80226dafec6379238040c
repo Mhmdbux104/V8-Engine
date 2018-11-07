@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb6b9abf_d0d9c326",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-07T13:18:24Z",
+      "side": 1,
+      "message": "comment doesn\u0027t apply here anymore?",
+      "range": {
+        "startLine": 1825,
+        "startChar": 37,
+        "endLine": 1826,
+        "endChar": 62
+      },
+      "revId": "2a8471aabb681e343fe80226dafec6379238040c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
