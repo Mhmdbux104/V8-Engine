@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c014a78_fd4eb0a9",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-07T16:57:19Z",
+      "side": 1,
+      "message": "I can split off this change into a separate CL.",
+      "parentUuid": "37509e0b_1da1adac",
+      "range": {
+        "startLine": 456,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 13
+      },
+      "revId": "12258696f710753e90af6ce88b3af55805c25d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f37c8fbe_d0f7ac07",
         "filename": "src/compiler.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-07T15:11:14Z",
       "side": 1,
       "message": "I\u0027m not sure that this queue-based approach is more readable TBH, it makes it look like it has to be a BFS through literals for correctness.\n\nMaybe if eager_inner_literals itself were used as a queue (or stack I guess would be better for std::vector) this would be more readable, and we could skip the inner iteration over eager_inner_literals?",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 36
+      },
+      "revId": "12258696f710753e90af6ce88b3af55805c25d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85ab6bc5_02873245",
+        "filename": "src/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-07T16:57:19Z",
+      "side": 1,
+      "message": "Not possible unfortunately, since we have places where we iterate over the eager inner literals.\n\nI\u0027m not opinionated about queue vs recursion. Toon seems to prefer the former though. I can add a comment that BFS is not necessary.",
+      "parentUuid": "f37c8fbe_d0f7ac07",
       "range": {
         "startLine": 515,
         "startChar": 0,
