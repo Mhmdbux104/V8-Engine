@@ -636,8 +636,8 @@ class InternalBuiltinsAssembler : public CodeStubAssembler {
   TNode<Context> GetCurrentContext();
   void SetCurrentContext(TNode<Context> context);
 
-  void EnterMicrotaskContext(TNode<Context> context);
-  void LeaveMicrotaskContext();
+  void EnterContext(TNode<Context> context);
+  void LeaveContext();
 
   void RunPromiseHook(Runtime::FunctionId id, TNode<Context> context,
                       SloppyTNode<HeapObject> promise_or_capability);
@@ -760,55 +760,68 @@ void InternalBuiltinsAssembler::SetCurrentContext(TNode<Context> context) {
                       context);
 }
 
-void InternalBuiltinsAssembler::EnterMicrotaskContext(
-    TNode<Context> native_context) {
+void InternalBuiltinsAssembler::EnterContext(TNode<Context> native_context) {
   CSA_ASSERT(this, IsNativeContext(native_context));
 
   auto ref = ExternalReference::handle_scope_implementer_address(isolate());
-  Node* const hsi = Load(MachineType::Pointer(), ExternalConstant(ref));
-  StoreNoWriteBarrier(
-      MachineType::PointerRepresentation(), hsi,
-      IntPtrConstant(HandleScopeImplementerOffsets::kMicrotaskContext),
-      BitcastTaggedToWord(native_context));
+  Node* hsi = Load(MachineType::Pointer(), ExternalConstant(ref));
 
-  // Load mirrored std::vector length from
-  // HandleScopeImplementer::entered_contexts_count_
-  auto type = kSizetSize == 8 ? MachineType::Uint64() : MachineType::Uint32();
-  Node* entered_contexts_length = Load(
-      type, hsi,
-      IntPtrConstant(HandleScopeImplementerOffsets::kEnteredContextsCount));
+  using ContextStack = DetachableVector<Context*>;
+  TNode<IntPtrT> capacity_offset =
+      IntPtrConstant(HandleScopeImplementer::kEnteredContextsOffset +
+                     ContextStack::kCapacityOffset);
+  TNode<IntPtrT> size_offset =
+      IntPtrConstant(HandleScopeImplementer::kEnteredContextsOffset +
+                     ContextStack::kSizeOffset);
 
-  auto rep = kSizetSize == 8 ? MachineRepresentation::kWord64
-                             : MachineRepresentation::kWord32;
+  TNode<IntPtrT> capacity =
+      UncheckedCast<IntPtrT>(Load(MachineType::IntPtr(), hsi, capacity_offset));
+  TNode<IntPtrT> size =
+      UncheckedCast<IntPtrT>(Load(MachineType::IntPtr(), hsi, size_offset));
 
-  StoreNoWriteBarrier(
-      rep, hsi,
-      IntPtrConstant(
-          HandleScopeImplementerOffsets::kEnteredContextCountDuringMicrotasks),
-      entered_contexts_length);
+  Label if_append(this), if_grow(this), done(this);
+  Branch(WordEqual(size, capacity), &if_grow, &if_append);
+  BIND(&if_append);
+  {
+    TNode<IntPtrT> data_offset =
+        IntPtrConstant(HandleScopeImplementer::kEnteredContextsOffset +
+                       ContextStack::kDataOffset);
+    StoreNoWriteBarrier(MachineType::Pointer().representation(), hsi,
+                        IntPtrAdd(data_offset, size), native_context);
+
+    TNode<IntPtrT> new_size = IntPtrAdd(size, IntPtrConstant(1));
+    StoreNoWriteBarrier(MachineType::IntPtr().representation(), hsi,
+                        size_offset, new_size);
+    Goto(&done);
+  }
+
+  BIND(&if_grow);
+  {
+    Node* function =
+        ExternalConstant(ExternalReference::call_enter_context_function());
+    CallCFunction2(MachineType::Int32(), MachineType::Pointer(),
+                   MachineType::Pointer(), function, hsi, native_context);
+    Goto(&done);
+  }
+
+  BIND(&done);
 }
 
-void InternalBuiltinsAssembler::LeaveMicrotaskContext() {
+void InternalBuiltinsAssembler::LeaveContext() {
   auto ref = ExternalReference::handle_scope_implementer_address(isolate());
+  Node* hsi = Load(MachineType::Pointer(), ExternalConstant(ref));
 
-  Node* const hsi = Load(MachineType::Pointer(), ExternalConstant(ref));
-  StoreNoWriteBarrier(
-      MachineType::PointerRepresentation(), hsi,
-      IntPtrConstant(HandleScopeImplementerOffsets::kMicrotaskContext),
-      IntPtrConstant(0));
-  if (kSizetSize == 4) {
-    StoreNoWriteBarrier(
-        MachineRepresentation::kWord32, hsi,
-        IntPtrConstant(HandleScopeImplementerOffsets::
-                           kEnteredContextCountDuringMicrotasks),
-        Int32Constant(0));
-  } else {
-    StoreNoWriteBarrier(
-        MachineRepresentation::kWord64, hsi,
-        IntPtrConstant(HandleScopeImplementerOffsets::
-                           kEnteredContextCountDuringMicrotasks),
-        Int64Constant(0));
-  }
+  using ContextStack = DetachableVector<Context*>;
+  TNode<IntPtrT> size_offset =
+      IntPtrConstant(HandleScopeImplementer::kEnteredContextsOffset +
+                     ContextStack::kSizeOffset);
+
+  TNode<IntPtrT> size =
+      UncheckedCast<IntPtrT>(Load(MachineType::IntPtr(), hsi, size_offset));
+  CSA_ASSERT(this, IntPtrLessThan(IntPtrConstant(0), size));
+  TNode<IntPtrT> new_size = IntPtrSub(size, IntPtrConstant(1));
+  StoreNoWriteBarrier(MachineType::IntPtr().representation(), hsi, size_offset,
+                      new_size);
 }
 
 void InternalBuiltinsAssembler::RunPromiseHook(
@@ -973,7 +986,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
         TNode<Context> native_context = LoadNativeContext(microtask_context);
 
         CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(native_context);
+        EnterContext(native_context);
         SetCurrentContext(native_context);
 
         TNode<JSReceiver> callable = LoadObjectField<JSReceiver>(
@@ -982,7 +995,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             CodeFactory::Call(isolate(), ConvertReceiverMode::kNullOrUndefined),
             microtask_context, callable, UndefinedConstant());
         GotoIfException(result, &if_exception, &var_exception);
-        LeaveMicrotaskContext();
+        LeaveContext();
         SetCurrentContext(current_context);
         Goto(&loop_next);
       }
@@ -1018,7 +1031,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             microtask, PromiseResolveThenableJobTask::kContextOffset);
         TNode<Context> native_context = LoadNativeContext(microtask_context);
         CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(native_context);
+        EnterContext(native_context);
         SetCurrentContext(native_context);
 
         Node* const promise_to_resolve = LoadObjectField(
@@ -1032,7 +1045,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             CallBuiltin(Builtins::kPromiseResolveThenableJob, native_context,
                         promise_to_resolve, thenable, then);
         GotoIfException(result, &if_exception, &var_exception);
-        LeaveMicrotaskContext();
+        LeaveContext();
         SetCurrentContext(current_context);
         Goto(&loop_next);
       }
@@ -1044,7 +1057,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             microtask, PromiseReactionJobTask::kContextOffset);
         TNode<Context> native_context = LoadNativeContext(microtask_context);
         CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(native_context);
+        EnterContext(native_context);
         SetCurrentContext(native_context);
 
         Node* const argument =
@@ -1067,7 +1080,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
         RunPromiseHook(Runtime::kPromiseHookAfter, microtask_context,
                        promise_or_capability);
 
-        LeaveMicrotaskContext();
+        LeaveContext();
         SetCurrentContext(current_context);
         Goto(&loop_next);
       }
@@ -1079,7 +1092,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
             microtask, PromiseReactionJobTask::kContextOffset);
         TNode<Context> native_context = LoadNativeContext(microtask_context);
         CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(native_context);
+        EnterContext(native_context);
         SetCurrentContext(native_context);
 
         Node* const argument =
@@ -1102,7 +1115,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
         RunPromiseHook(Runtime::kPromiseHookAfter, microtask_context,
                        promise_or_capability);
 
-        LeaveMicrotaskContext();
+        LeaveContext();
         SetCurrentContext(current_context);
         Goto(&loop_next);
       }
@@ -1115,14 +1128,14 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
         TNode<Context> native_context = LoadObjectField<Context>(
             weak_factory, JSWeakFactory::kNativeContextOffset);
         CSA_ASSERT(this, IsNativeContext(native_context));
-        EnterMicrotaskContext(native_context);
+        EnterContext(native_context);
         SetCurrentContext(native_context);
 
         Node* const result = CallRuntime(Runtime::kWeakFactoryCleanupJob,
                                          native_context, weak_factory);
 
         GotoIfException(result, &if_exception, &var_exception);
-        LeaveMicrotaskContext();
+        LeaveContext();
         SetCurrentContext(current_context);
         Goto(&loop_next);
       }
@@ -1135,7 +1148,7 @@ TF_BUILTIN(RunMicrotasks, InternalBuiltinsAssembler) {
         // Report unhandled exceptions from microtasks.
         CallRuntime(Runtime::kReportMessage, current_context,
                     var_exception.value());
-        LeaveMicrotaskContext();
+        LeaveContext();
         SetCurrentContext(current_context);
         Goto(&loop_next);
       }
