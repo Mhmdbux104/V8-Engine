@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4acb4fb5_56b019ea",
+        "filename": "src/detachable-vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-07T10:44:39Z",
+      "side": 1,
+      "message": "Could you please add unittests to detachable-vector-unittest.cc that push and remove elements to test the growing logic? I didn\u0027t include these originally because it was just using a vector as a backing store.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "c415501a13a0dbda2cc683061014275d1a749fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc202887_03e792cf",
+        "filename": "src/detachable-vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-07T10:44:39Z",
+      "side": 1,
+      "message": "As far as I can tell this changes the semantics of at() because std::vector at() will do a bounds check - could you add one here to keep it the same?",
+      "range": {
+        "startLine": 53,
+        "startChar": 33,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "c415501a13a0dbda2cc683061014275d1a749fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
