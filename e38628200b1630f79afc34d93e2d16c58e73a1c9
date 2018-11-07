@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4806c664_1fa18ad0",
+        "filename": "src/builtins/builtins-weak-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-07T10:15:04Z",
+      "side": 1,
+      "message": "Curious -- what happens if you just pass cleanup here?",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 72
+      },
+      "revId": "e38628200b1630f79afc34d93e2d16c58e73a1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

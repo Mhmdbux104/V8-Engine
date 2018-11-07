@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ec51cac_04947190",
+        "filename": "test/mjsunit/harmony/weakrefs/basics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-07T10:15:04Z",
+      "side": 1,
+      "message": "One of these should be a mjsunit/message/fail test",
+      "revId": "ed7b3d4dc0e9178c818132cae7befd00005aa5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
