@@ -329,13 +329,10 @@ class HandleScopeImplementer {
  public:
   explicit HandleScopeImplementer(Isolate* isolate)
       : isolate_(isolate),
-        microtask_context_(nullptr),
         spare_(nullptr),
         call_depth_(0),
         microtasks_depth_(0),
         microtasks_suppressions_(0),
-        entered_contexts_count_(0),
-        entered_context_count_during_microtasks_(0),
 #ifdef DEBUG
         debug_microtasks_depth_(0),
 #endif
@@ -390,21 +387,16 @@ class HandleScopeImplementer {
   inline void set_microtasks_policy(v8::MicrotasksPolicy policy);
   inline v8::MicrotasksPolicy microtasks_policy() const;
 
-  inline void EnterContext(Handle<Context> context);
+  static void CallEnterContext(HandleScopeImplementer* hsi, Context* context);
+
+  inline void EnterContext(Context* context);
   inline void LeaveContext();
-  inline bool LastEnteredContextWas(Handle<Context> context);
+  inline bool LastEnteredContextWas(Context* context);
+  inline size_t EnteredContextCount() const { return entered_contexts_.size(); }
 
   // Returns the last entered context or an empty handle if no
   // contexts have been entered.
   inline Handle<Context> LastEnteredContext();
-
-  inline void EnterMicrotaskContext(Handle<Context> context);
-  inline void LeaveMicrotaskContext();
-  inline Handle<Context> MicrotaskContext();
-  inline bool MicrotaskContextIsLastEnteredContext() const {
-    return microtask_context_ &&
-           entered_context_count_during_microtasks_ == entered_contexts_.size();
-  }
 
   inline void SaveContext(Context* context);
   inline Context* RestoreContext();
@@ -424,8 +416,6 @@ class HandleScopeImplementer {
     blocks_.detach();
     entered_contexts_.detach();
     saved_contexts_.detach();
-    microtask_context_ = nullptr;
-    entered_context_count_during_microtasks_ = 0;
     spare_ = nullptr;
     last_handle_before_deferred_block_ = nullptr;
     call_depth_ = 0;
@@ -456,13 +446,10 @@ class HandleScopeImplementer {
   DetachableVector<Context*> entered_contexts_;
   // Used as a stack to keep track of saved contexts.
   DetachableVector<Context*> saved_contexts_;
-  Context* microtask_context_;
   Address* spare_;
   int call_depth_;
   int microtasks_depth_;
   int microtasks_suppressions_;
-  size_t entered_contexts_count_;
-  size_t entered_context_count_during_microtasks_;
 #ifdef DEBUG
   int debug_microtasks_depth_;
 #endif
@@ -485,12 +472,7 @@ class HandleScopeImplementer {
 class HandleScopeImplementerOffsets {
  public:
   enum Offsets {
-    kMicrotaskContext = offsetof(HandleScopeImplementer, microtask_context_),
     kEnteredContexts = offsetof(HandleScopeImplementer, entered_contexts_),
-    kEnteredContextsCount =
-        offsetof(HandleScopeImplementer, entered_contexts_count_),
-    kEnteredContextCountDuringMicrotasks = offsetof(
-        HandleScopeImplementer, entered_context_count_during_microtasks_)
   };
 
  private:
@@ -527,30 +509,16 @@ bool HandleScopeImplementer::HasSavedContexts() {
   return !saved_contexts_.empty();
 }
 
-
-void HandleScopeImplementer::EnterContext(Handle<Context> context) {
-  entered_contexts_.push_back(*context);
-  entered_contexts_count_ = entered_contexts_.size();
+void HandleScopeImplementer::EnterContext(Context* context) {
+  entered_contexts_.push_back(context);
 }
 
 void HandleScopeImplementer::LeaveContext() {
   entered_contexts_.pop_back();
-  entered_contexts_count_ = entered_contexts_.size();
 }
 
-bool HandleScopeImplementer::LastEnteredContextWas(Handle<Context> context) {
-  return !entered_contexts_.empty() && entered_contexts_.back() == *context;
-}
-
-void HandleScopeImplementer::EnterMicrotaskContext(Handle<Context> context) {
-  DCHECK(!microtask_context_);
-  microtask_context_ = *context;
-  entered_context_count_during_microtasks_ = entered_contexts_.size();
-}
-
-void HandleScopeImplementer::LeaveMicrotaskContext() {
-  microtask_context_ = nullptr;
-  entered_context_count_during_microtasks_ = 0;
+bool HandleScopeImplementer::LastEnteredContextWas(Context* context) {
+  return !entered_contexts_.empty() && entered_contexts_.back() == context;
 }
 
 // If there's a spare block, use it for growing the current scope.

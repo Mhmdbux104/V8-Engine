@@ -5,67 +5,88 @@
 #ifndef V8_DETACHABLE_VECTOR_H_
 #define V8_DETACHABLE_VECTOR_H_
 
-#include <vector>
+#include <stddef.h>
+
+#include <algorithm>
+
+#include "src/base/logging.h"
 
 namespace v8 {
 namespace internal {
 
-// This class wraps a std::vector and provides a few of the common member
-// functions for accessing the data. It acts as a lazy wrapper of the vector,
-// not initiliazing the backing store until push_back() is first called. Two
-// extra methods are also provided: free() and detach(), which allow for manual
-// control of the backing store. This is currently required for use in the
-// HandleScopeImplementer. Any other class should just use a std::vector
-// directly.
+// This class wraps an array and provides a few of the common member
+// functions for accessing the data. Two extra methods are also provided: free()
+// and detach(), which allow for manual control of the backing store. This is
+// currently required for use in the HandleScopeImplementer. Any other class
+// should just use a std::vector.
 template <typename T>
 class DetachableVector {
  public:
-  DetachableVector() : vector_(nullptr) {}
-
-  ~DetachableVector() { delete vector_; }
+  DetachableVector() = default;
+  ~DetachableVector() { delete[] data_; }
 
   void push_back(const T& value) {
-    ensureAttached();
-    vector_->push_back(value);
+    if (size_ == capacity_) {
+      size_t new_capacity = std::max<size_t>(8u, capacity_ << 1);
+      Resize(new_capacity);
+    }
+
+    data_[size_] = value;
+    ++size_;
   }
 
   // Free the backing store and clear our reference to it.
   void free() {
-    delete vector_;
-    vector_ = nullptr;
+    delete[] data_;
+    data_ = nullptr;
+    capacity_ = 0;
+    size_ = 0;
   }
 
   // Clear our reference to the backing store. Does not delete it!
-  void detach() { vector_ = nullptr; }
-
-  T& at(typename std::vector<T>::size_type i) const { return vector_->at(i); }
-
-  T& back() const { return vector_->back(); }
-
-  T& front() const { return vector_->front(); }
-
-  void pop_back() { vector_->pop_back(); }
-
-  typename std::vector<T>::size_type size() const {
-    if (vector_) return vector_->size();
-    return 0;
+  void detach() {
+    data_ = nullptr;
+    capacity_ = 0;
+    size_ = 0;
   }
 
-  bool empty() const {
-    if (vector_) return vector_->empty();
-    return true;
-  }
+  T& at(size_t i) const { return data_[i]; }
+  T& back() const { return data_[size_ - 1]; }
+  T& front() const { return data_[0]; }
+  void pop_back() { --size_; }
+  size_t size() const { return size_; }
+  bool empty() const { return size_ == 0; }
+
+  static const int kDataOffset;
+  static const int kCapacityOffset;
+  static const int kSizeOffset;
 
  private:
-  std::vector<T>* vector_;
+  void Resize(size_t new_capacity) {
+    DCHECK_LE(size_, new_capacity);
+    T* new_data_ = new T[new_capacity];
+    std::copy(data_, data_ + size_, new_data_);
+    delete[] data_;
 
-  // Attach a vector backing store if not present.
-  void ensureAttached() {
-    if (vector_ == nullptr) {
-      vector_ = new std::vector<T>();
-    }
+    data_ = new_data_;
+    capacity_ = new_capacity;
   }
+
+  T* data_ = nullptr;
+
+  size_t capacity_ = 0;
+  size_t size_ = 0;
 };
+
+template <typename T>
+const int DetachableVector<T>::kDataOffset = offsetof(DetachableVector<T>,
+                                                      data_);
+template <typename T>
+const int DetachableVector<T>::kCapacityOffset = offsetof(DetachableVector<T>,
+                                                          capacity_);
+template <typename T>
+const int DetachableVector<T>::kSizeOffset = offsetof(DetachableVector<T>,
+                                                      size_);
 
 }  // namespace internal
 }  // namespace v8
