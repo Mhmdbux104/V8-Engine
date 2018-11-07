@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a216c4b2_ef97eeba",
+        "filename": "src/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7287,
+      "author": {
+        "id": 1197619
+      },
+      "writtenOn": "2018-11-07T17:14:52Z",
+      "side": 1,
+      "message": "Not sure what this line does or whether it\u0027s worth keeping.",
+      "revId": "a0e25eee1a9182007f81de06e3bbb0f170c71288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
