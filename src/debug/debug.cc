@@ -1171,7 +1171,7 @@ void Debug::DeoptimizeFunction(Handle<SharedFunctionInfo> shared) {
 
   bool found_something = false;
   Code::OptimizedCodeIterator iterator(isolate_);
-  while (Code* code = iterator.Next()) {
+  while (Code code = iterator.Next()) {
     if (code->Inlines(*shared)) {
       code->set_marked_for_deoptimization(true);
       found_something = true;

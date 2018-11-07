@@ -23,6 +23,12 @@ OBJECT_TYPE_LIST(TYPE_CHECK_FORWARDER)
 HEAP_OBJECT_TYPE_LIST(TYPE_CHECK_FORWARDER)
 #undef TYPE_CHECK_FORWARDER
 
+void ObjectPtr::Print() { reinterpret_cast<Object*>(ptr())->Print(); }
+
+void ObjectPtr::Print(std::ostream& os) {
+  reinterpret_cast<Object*>(ptr())->Print(os);
+}
+
 OBJECT_CONSTRUCTORS_IMPL(HeapObjectPtr, ObjectPtr)
 
 #define TYPE_CHECK_FORWARDER(Type)                           \
@@ -48,8 +54,35 @@ WriteBarrierMode HeapObjectPtr::GetWriteBarrierMode(
   return UPDATE_WRITE_BARRIER;
 }
 
+ReadOnlyRoots HeapObjectPtr::GetReadOnlyRoots() const {
+  // TODO(v8:7464): When RO_SPACE is embedded, this will access a global
+  // variable instead.
+  return ReadOnlyRoots(MemoryChunk::FromHeapObject(*this)->heap());
+}
+
+int HeapObjectPtr::Size() const {
+  return reinterpret_cast<HeapObject*>(ptr())->Size();
+}
+int HeapObjectPtr::SizeFromMap(Map* map) const {
+  return reinterpret_cast<HeapObject*>(ptr())->SizeFromMap(map);
+}
+
 ObjectSlot HeapObjectPtr::RawField(int byte_offset) const {
   return ObjectSlot(FIELD_ADDR(this, byte_offset));
+}
+
+Heap* NeverReadOnlySpaceObjectPtr::GetHeap() const {
+  MemoryChunk* chunk =
+      MemoryChunk::FromAddress(reinterpret_cast<const ObjectPtr*>(this)->ptr());
+  // Make sure we are not accessing an object in RO space.
+  SLOW_DCHECK(chunk->owner()->identity() != RO_SPACE);
+  Heap* heap = chunk->heap();
+  SLOW_DCHECK(heap != nullptr);
+  return heap;
+}
+
+Isolate* NeverReadOnlySpaceObjectPtr::GetIsolate() const {
+  return GetHeap()->isolate();
 }
 
 }  // namespace internal
