@@ -107,21 +107,30 @@ namespace {
 
 std::atomic<const uint8_t*> current_embedded_blob_(nullptr);
 std::atomic<uint32_t> current_embedded_blob_size_(0);
+
+// Nosnapshot builds create an embedded blob on the C++ heap. The first isolate
+// creates this blob and sets it globally. Other isolates share this existing
+// blob. We use ref-counting to free the shared blob.
+// TODO(v8:6666): Remove this once nosnapshot builds are no longer supported.
+std::atomic<int> current_embedded_blob_refs_(0);
 }  // namespace
 
 void Isolate::SetEmbeddedBlob(const uint8_t* blob, uint32_t blob_size) {
+  if (blob == nullptr) {
+    CHECK_EQ(0, blob_size);
+    return;
+  }
+
   embedded_blob_ = blob;
   embedded_blob_size_ = blob_size;
   current_embedded_blob_.store(blob, std::memory_order_relaxed);
   current_embedded_blob_size_.store(blob_size, std::memory_order_relaxed);
 
 #ifdef DEBUG
-  if (blob != nullptr) {
-    // Verify that the contents of the embedded blob are unchanged from
-    // serialization-time, just to ensure the compiler isn't messing with us.
-    EmbeddedData d = EmbeddedData::FromBlob();
-    CHECK_EQ(d.Hash(), d.CreateHash());
-  }
+  // Verify that the contents of the embedded blob are unchanged from
+  // serialization-time, just to ensure the compiler isn't messing with us.
+  EmbeddedData d = EmbeddedData::FromBlob();
+  CHECK_EQ(d.Hash(), d.CreateHash());
 #endif  // DEBUG
 }
 
@@ -2720,7 +2729,8 @@ Isolate::Isolate(std::unique_ptr<i::IsolateAllocator> isolate_allocator)
   InitializeLoggingAndCounters();
   debug_ = new Debug(this);
 
-  if (FLAG_embedded_builtins) {
+  init_memcopy_functions();
+
 #ifdef V8_MULTI_SNAPSHOTS
   if (FLAG_untrusted_code_mitigations) {
     SetEmbeddedBlob(DefaultEmbeddedBlob(), DefaultEmbeddedBlobSize());
@@ -2730,7 +2740,6 @@ Isolate::Isolate(std::unique_ptr<i::IsolateAllocator> isolate_allocator)
 #else
   SetEmbeddedBlob(DefaultEmbeddedBlob(), DefaultEmbeddedBlobSize());
 #endif
-  }
 }
 
 void Isolate::CheckIsolateLayout() {
@@ -2834,11 +2843,17 @@ void Isolate::Deinit() {
   }
 
   if (FLAG_embedded_builtins) {
-    if (DefaultEmbeddedBlob() == nullptr && embedded_blob() != nullptr) {
+    bool is_custom_blob = DefaultEmbeddedBlob() != embedded_blob();
+    if (is_custom_blob && current_embedded_blob_refs_.fetch_sub(
+                              1, std::memory_order_relaxed) == 1) {
       // We own the embedded blob. Free it.
-      uint8_t* data = const_cast<uint8_t*>(embedded_blob_);
-      InstructionStream::FreeOffHeapInstructionStream(data,
-                                                      embedded_blob_size_);
+      // TODO(v8:6666): There is a potential race condition here in the case
+      // that another thread is currently initializing while we are freeing
+      // the shared custom blob here. Since this only applies to nosnapshot
+      // builds (which are on their way out), it should be okay to take this
+      // vs. spending to time to build 100% robust infrastructure now.
+      InstructionStream::FreeOffHeapInstructionStream(
+          const_cast<uint8_t*>(embedded_blob_), embedded_blob_size_);
     }
   }
 
@@ -3025,7 +3040,6 @@ void PrintBuiltinSizes(Isolate* isolate) {
 }
 
 void CreateOffHeapTrampolines(Isolate* isolate) {
-  DCHECK(isolate->serializer_enabled());
   DCHECK_NOT_NULL(isolate->embedded_blob());
   DCHECK_NE(0, isolate->embedded_blob_size());
 
@@ -3058,20 +3072,30 @@ void CreateOffHeapTrampolines(Isolate* isolate) {
 }
 }  // namespace
 
-void Isolate::PrepareEmbeddedBlobForSerialization() {
-  // When preparing the embedded blob, ensure it doesn't exist yet.
-  DCHECK_NULL(embedded_blob());
-  DCHECK_NULL(DefaultEmbeddedBlob());
-  DCHECK(serializer_enabled());
+void Isolate::InitializeCustomEmbeddedBlob() {
+  // Note: An embedded blob may already be set at this point. This can happen
+  // e.g. in tests, when we force creation of a completely fresh Isolate
+  // (including heap objects) even though a snapshot and embedded blob already
+  // exists. It may also happen nosnapshot builds, in which the first isolate
+  // creates a custom blob on the C++ heap.
 
-  // The isolate takes ownership of this pointer into an executable mmap'd
-  // area. We muck around with const-casts because the standard use-case in
-  // shipping builds is for embedded_blob_ to point into a read-only
-  // .text-embedded section.
-  uint8_t* data;
-  uint32_t size;
-  InstructionStream::CreateOffHeapInstructionStream(this, &data, &size);
-  SetEmbeddedBlob(const_cast<const uint8_t*>(data), size);
+  if (embedded_blob() == nullptr && CurrentEmbeddedBlob() != nullptr) {
+    // Share another Isolate's existing embedded blob.
+    embedded_blob_ = CurrentEmbeddedBlob();
+    embedded_blob_size_ = CurrentEmbeddedBlobSize();
+    int previous_refs =
+        current_embedded_blob_refs_.fetch_add(1, std::memory_order_relaxed);
+    CHECK_NE(0, previous_refs);
+  } else {
+    // Create and set a new embedded blob.
+    uint8_t* data;
+    uint32_t size;
+    InstructionStream::CreateOffHeapInstructionStream(this, &data, &size);
+    SetEmbeddedBlob(const_cast<const uint8_t*>(data), size);
+    int previous_refs =
+        current_embedded_blob_refs_.fetch_add(1, std::memory_order_relaxed);
+    CHECK_EQ(0, previous_refs);
+  }
   CreateOffHeapTrampolines(this);
 }
 
@@ -3177,19 +3201,16 @@ bool Isolate::Init(StartupDeserializer* des) {
 
   bootstrapper_->Initialize(create_heap_objects);
 
-  if (FLAG_embedded_builtins) {
-    if (create_heap_objects && serializer_enabled()) {
-      builtins_constants_table_builder_ =
-          new BuiltinsConstantsTableBuilder(this);
-    }
+  if (FLAG_embedded_builtins && create_heap_objects) {
+    builtins_constants_table_builder_ = new BuiltinsConstantsTableBuilder(this);
   }
   setup_delegate_->SetupBuiltins(this);
-  if (FLAG_embedded_builtins) {
-    if (create_heap_objects && serializer_enabled()) {
-      builtins_constants_table_builder_->Finalize();
-      delete builtins_constants_table_builder_;
-      builtins_constants_table_builder_ = nullptr;
-    }
+  if (FLAG_embedded_builtins && create_heap_objects) {
+    builtins_constants_table_builder_->Finalize();
+    delete builtins_constants_table_builder_;
+    builtins_constants_table_builder_ = nullptr;
+
+    InitializeCustomEmbeddedBlob();
   }
 
   if (create_heap_objects) heap_.CreateFixedStubs();
