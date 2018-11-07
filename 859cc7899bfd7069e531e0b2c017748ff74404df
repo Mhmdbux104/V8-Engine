@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c133e48a_fff3f51e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-07T14:12:27Z",
+      "side": 1,
+      "message": "Sorry for that. Having great hardware, we didn\u0027t realize this would happen on some bots :(",
+      "revId": "859cc7899bfd7069e531e0b2c017748ff74404df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1cd5153c_95f84b36",
         "filename": "test/inspector/inspector.status",
         "patchSetId": 1
