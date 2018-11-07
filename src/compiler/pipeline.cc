@@ -1758,6 +1758,25 @@ struct BuildLiveRangesPhase {
   }
 };
 
+struct BuildBundlesPhase {
+  static const char* phase_name() { return "build live range bundles"; }
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    BundleBuilder builder(data->register_allocation_data());
+    builder.BuildBundles();
+  }
+};
+
+struct SplitLiveRangesPhase {
+  static const char* phase_name() {
+    return "split live ranges at control flow";
+  }
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    LiveRangeSplitter splitter(data->register_allocation_data(), temp_zone);
+    splitter.SplitLiveRanges();
+  }
+};
 
 struct SplinterLiveRangesPhase {
   static const char* phase_name() { return "splinter live ranges"; }
@@ -2705,6 +2724,11 @@ void PipelineImpl::AllocateRegisters(const RegisterConfiguration* config,
   Run<MeetRegisterConstraintsPhase>();
   Run<ResolvePhisPhase>();
   Run<BuildLiveRangesPhase>();
+  Run<BuildBundlesPhase>();
+  if (FLAG_turbo_presplit_ranges) {
+    Run<SplitLiveRangesPhase>();
+  }
+
   TraceSequence(info(), data, config, "before register allocation");
   if (verifier != nullptr) {
     CHECK(!data->register_allocation_data()->ExistsUseWithoutDefinition());
