@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cd5153c_95f84b36",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-07T07:33:02Z",
+      "side": 1,
+      "message": "Please include also dcheck_always_on like here:\nhttps://chromium.googlesource.com/v8/v8/+/d1cb4ef48a/test/mjsunit/mjsunit.status#213\n\nOtherwise if a dcheck indeed starts failing in this test, we won\u0027t see it in CI, but still on CQ.\n\nI\u0027ll work on a CL to unify those two switches in status files for simplicity.",
+      "range": {
+        "startLine": 37,
+        "startChar": 67,
+        "endLine": 37,
+        "endChar": 72
+      },
+      "revId": "859cc7899bfd7069e531e0b2c017748ff74404df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
