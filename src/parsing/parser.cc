@@ -149,12 +149,8 @@ void Parser::GetUnexpectedTokenMessage(Token::Value token,
 //
 //     SAFE_USE(foo);
 
-#define RETURN_IF_PARSE_ERROR_VALUE(x) \
-  if (has_error()) return x;
-
-#define RETURN_IF_PARSE_ERROR RETURN_IF_PARSE_ERROR_VALUE(nullptr)
-#define RETURN_IF_PARSE_ERROR_VOID \
-  if (has_error()) return;
+#define RETURN_IF_PARSE_ERROR \
+  if (has_error()) return nullptr;
 
 // ----------------------------------------------------------------------------
 // Implementation of Parser
@@ -327,7 +323,7 @@ Expression* Parser::ImportMetaExpression(int pos) {
                                    pos);
 }
 
-Literal* Parser::ExpressionFromLiteral(Token::Value token, int pos) {
+Expression* Parser::ExpressionFromLiteral(Token::Value token, int pos) {
   switch (token) {
     case Token::NULL_LITERAL:
       return factory()->NewNullLiteral(pos);
@@ -354,7 +350,7 @@ Literal* Parser::ExpressionFromLiteral(Token::Value token, int pos) {
     default:
       DCHECK(false);
   }
-  return nullptr;
+  return FailureExpression();
 }
 
 Expression* Parser::NewV8Intrinsic(const AstRawString* name,
@@ -384,14 +380,14 @@ Expression* Parser::NewV8Intrinsic(const AstRawString* name,
         return args.at(0);
       } else {
         ReportMessage(MessageTemplate::kNotIsvar);
-        return nullptr;
+        return FailureExpression();
       }
     }
 
     // Check that the expected number of arguments are being passed.
     if (function->nargs != -1 && function->nargs != args.length()) {
       ReportMessage(MessageTemplate::kRuntimeWrongNumArgs);
-      return nullptr;
+      return FailureExpression();
     }
 
     return factory()->NewCallRuntime(function, args, pos);
@@ -403,7 +399,7 @@ Expression* Parser::NewV8Intrinsic(const AstRawString* name,
   // Check that the function is defined.
   if (context_index == Context::kNotFound) {
     ReportMessage(MessageTemplate::kNotDefined, name);
-    return nullptr;
+    return FailureExpression();
   }
 
   return factory()->NewCallRuntime(context_index, args, pos);
@@ -614,7 +610,6 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
       // unchanged if the property already exists.
       InsertSloppyBlockFunctionVarBindings(scope);
     }
-    RETURN_IF_PARSE_ERROR;
     CheckConflictingVarDeclarations(scope);
 
     if (info->parse_restriction() == ONLY_SINGLE_FUNCTION_LITERAL) {
@@ -639,7 +634,7 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
   // Make sure the target stack is empty.
   DCHECK_NULL(target_stack_);
 
-  RETURN_IF_PARSE_ERROR;
+  if (has_error()) return nullptr;
   return result;
 }
 
@@ -867,7 +862,7 @@ FunctionLiteral* Parser::DoParseFunction(Isolate* isolate, ParseInfo* info,
           arguments_for_wrapped_function);
     }
 
-    RETURN_IF_PARSE_ERROR;
+    if (has_error()) return nullptr;
     result->set_requires_instance_members_initializer(
         info->requires_instance_members_initializer());
   }
@@ -918,7 +913,7 @@ void Parser::ParseModuleItemList(ScopedPtrList<Statement>* body) {
   DCHECK(scope()->is_module_scope());
   while (peek() != Token::EOS) {
     Statement* stat = ParseModuleItem();
-    RETURN_IF_PARSE_ERROR_VOID;
+    if (has_error()) return;
     if (stat->IsEmptyStatement()) continue;
     body->Add(stat);
   }
@@ -1018,7 +1013,6 @@ ZonePtrList<const Parser::NamedImport>* Parser::ParseNamedImports(int pos) {
       return nullptr;
     }
 
-    RETURN_IF_PARSE_ERROR;
     DeclareVariable(local_name, VariableMode::kConst, kNeedsInitialization,
                     position());
 
@@ -1069,7 +1063,6 @@ void Parser::ParseImportDeclaration() {
   if (tok != Token::MUL && tok != Token::LBRACE) {
     import_default_binding = ParseIdentifier(kDontAllowRestrictedIdentifiers);
     import_default_binding_loc = scanner()->location();
-    RETURN_IF_PARSE_ERROR_VOID;
     DeclareVariable(import_default_binding, VariableMode::kConst,
                     kNeedsInitialization, pos);
   }
@@ -1086,7 +1079,6 @@ void Parser::ParseImportDeclaration() {
         module_namespace_binding =
             ParseIdentifier(kDontAllowRestrictedIdentifiers);
         module_namespace_binding_loc = scanner()->location();
-        RETURN_IF_PARSE_ERROR_VOID;
         DeclareVariable(module_namespace_binding, VariableMode::kConst,
                         kCreatedInitialized, pos);
         break;
@@ -1176,7 +1168,6 @@ Statement* Parser::ParseExportDefault() {
       ExpressionClassifier classifier(this);
       Expression* value = ParseAssignmentExpression(true);
       ValidateExpression();
-      RETURN_IF_PARSE_ERROR;
       SetFunctionName(value, ast_value_factory()->default_string());
 
       const AstRawString* local_name =
@@ -1244,7 +1235,6 @@ void Parser::ParseExportStar() {
   Scanner::Location export_name_loc = scanner()->location();
   const AstRawString* local_name = NextInternalNamespaceExportName();
   Scanner::Location local_name_loc = Scanner::Location::invalid();
-  RETURN_IF_PARSE_ERROR_VOID;
   DeclareVariable(local_name, VariableMode::kConst, kCreatedInitialized, pos);
 
   ExpectContextualKeyword(Token::FROM);
@@ -1576,7 +1566,7 @@ Expression* Parser::RewriteDoExpression(Block* body, int pos) {
   Variable* result = NewTemporary(ast_value_factory()->dot_result_string());
   DoExpression* expr = factory()->NewDoExpression(body, result, pos);
   if (!Rewriter::Rewrite(this, GetClosureScope(), expr, ast_value_factory())) {
-    return nullptr;
+    return FailureExpression();
   }
   return expr;
 }
@@ -2658,8 +2648,6 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
     }
   }
 
-  RETURN_IF_PARSE_ERROR;
-
   // Validate function name. We can do this only after parsing the function,
   // since the function can declare itself strict.
   language_mode = scope->language_mode();
@@ -3219,6 +3207,7 @@ Expression* Parser::RewriteClassLiteral(Scope* block_scope,
 }
 
 void Parser::CheckConflictingVarDeclarations(Scope* scope) {
+  if (has_error()) return;
   Declaration* decl = scope->CheckConflictingVarDeclarations();
   if (decl != nullptr) {
     // In ES6, conflicting variable bindings are early errors.
@@ -4102,8 +4091,6 @@ Statement* Parser::FinalizeForOfStatement(ForOfStatement* loop,
   return final_loop;
 }
 
-#undef RETURN_IF_PARSE_ERROR_VOID
 #undef RETURN_IF_PARSE_ERROR
-#undef RETURN_IF_PARSE_ERROR_VALUE
 }  // namespace internal
 }  // namespace v8
