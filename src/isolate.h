@@ -41,7 +41,10 @@
 // 'icu' does not work. Use U_ICU_NAMESPACE.
 namespace U_ICU_NAMESPACE {
 
+class Collator;
+class NumberFormat;
 class RegexMatcher;
+class SimpleDateFormat;
 
 }  // namespace U_ICU_NAMESPACE
 #endif  // V8_INTL_SUPPORT
@@ -1208,6 +1211,25 @@ class Isolate final : private HiddenFactory {
     default_locale_ = locale;
   }
 
+  std::shared_ptr<icu::Collator>& cached_default_icu_collator() {
+    return cached_default_icu_collator_;
+  }
+  std::shared_ptr<icu::SimpleDateFormat>&
+  cached_default_icu_date_format_for_date() {
+    return cached_default_icu_date_format_for_date_;
+  }
+  std::shared_ptr<icu::SimpleDateFormat>&
+  cached_default_icu_date_format_for_datetime() {
+    return cached_default_icu_date_format_for_datetime_;
+  }
+  std::shared_ptr<icu::SimpleDateFormat>&
+  cached_default_icu_date_format_for_time() {
+    return cached_default_icu_date_format_for_time_;
+  }
+  std::shared_ptr<icu::NumberFormat>& cached_default_icu_number_format() {
+    return cached_default_icu_number_format_;
+  }
+
 #if USE_CHROMIUM_ICU == 0 && U_ICU_VERSION_MAJOR_NUM < 63
   void set_language_tag_regexp_matchers(
       icu::RegexMatcher* language_singleton_regexp_matcher,
@@ -1769,6 +1791,14 @@ class Isolate final : private HiddenFactory {
   icu::RegexMatcher* language_variant_regexp_matcher_ = nullptr;
 #endif  // USE_CHROMIUM_ICU == 0 && U_ICU_VERSION_MAJOR_NUM < 63
   std::string default_locale_;
+  std::shared_ptr<icu::Collator> cached_default_icu_collator_;
+  std::shared_ptr<icu::SimpleDateFormat>
+      cached_default_icu_date_format_for_date_;
+  std::shared_ptr<icu::SimpleDateFormat>
+      cached_default_icu_date_format_for_datetime_;
+  std::shared_ptr<icu::SimpleDateFormat>
+      cached_default_icu_date_format_for_time_;
+  std::shared_ptr<icu::NumberFormat> cached_default_icu_number_format_;
 #endif  // V8_INTL_SUPPORT
 
   // Whether the isolate has been created for snapshotting.
