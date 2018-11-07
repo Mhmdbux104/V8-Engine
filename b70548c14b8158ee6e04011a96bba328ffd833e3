@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d69c6c16_06ab4114",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-11-07T05:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57a35c7f_604259d6",
+      "revId": "b70548c14b8158ee6e04011a96bba328ffd833e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6ea0462_577021fe",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "aa4da676_965c5827",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-11-07T05:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6ea0462_577021fe",
+      "revId": "b70548c14b8158ee6e04011a96bba328ffd833e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "895f5764_962f15dc",
         "filename": "src/builtins/builtins-string-gen.cc",
         "patchSetId": 6
@@ -47,6 +83,24 @@
       "writtenOn": "2018-11-06T14:51:21Z",
       "side": 1,
       "message": "Ugh, is it still called fullUnicode in the spec?",
+      "revId": "b70548c14b8158ee6e04011a96bba328ffd833e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b04f461_4467b695",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-11-07T05:33:37Z",
+      "side": 1,
+      "message": "Yup, still \"fullUnicode\".",
+      "parentUuid": "895f5764_962f15dc",
       "revId": "b70548c14b8158ee6e04011a96bba328ffd833e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
