@@ -1992,9 +1992,6 @@ MaybeHandle<JSObject> Intl::CachedOrNew(Isolate* isolate,
                                         Intl::CacheType cache_type,
                                         Handle<Object> locales,
                                         Handle<Object> options) {
-  // TODO(ftang): we may add cache mechanism here if both locales and locales
-  // are undefined.
-
   Handle<Context> native_context =
       Handle<Context>(isolate->context()->native_context(), isolate);
 
@@ -2009,9 +2006,19 @@ MaybeHandle<JSObject> Intl::CachedOrNew(Isolate* isolate,
     case Intl::CacheType::kDateTimeFormatForDateToLocaleString:
     case Intl::CacheType::kDateTimeFormatForDateToLocaleDateString:
     case Intl::CacheType::kDateTimeFormatForDateToLocaleTimeString:
-      return New<JSDateTimeFormat>(
-          isolate, native_context->intl_date_time_format_function(), locales,
-          options);
+    case Intl::CacheType::kDateTimeFormatNoCache: {
+      Handle<JSFunction> constructor = Handle<JSFunction>(
+          JSFunction::cast(native_context->intl_date_time_format_function()),
+          isolate);
+      Handle<JSObject> result;
+      ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
+                                 JSObject::New(constructor, constructor,
+                                               Handle<AllocationSite>::null()),
+                                 JSObject);
+      return JSDateTimeFormat::InitializeWithCache(
+          isolate, Handle<JSDateTimeFormat>::cast(result), locales, options,
+          cache_type);
+    }
   }
 }
 
