@@ -22,6 +22,30 @@
       "revId": "001785a108f186e8953cfa6e77e3761c6c941855",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e898a4c_87f5c883",
+        "filename": "test/mjsunit/regress/regress-902552.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-11-07T16:01:41Z",
+      "side": 1,
+      "message": "I didn\u0027t know we have %OptimizeOsr. Done!",
+      "parentUuid": "165238b4_bef61c42",
+      "range": {
+        "startLine": 6,
+        "startChar": 20,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "001785a108f186e8953cfa6e77e3761c6c941855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
