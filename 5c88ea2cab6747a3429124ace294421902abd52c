@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3540e52c_7538c646",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-11-07T09:51:08Z",
+      "side": 1,
+      "message": "Jakob: Is this a reasonable check? Is there a better way?",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 43
+      },
+      "revId": "5c88ea2cab6747a3429124ace294421902abd52c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
