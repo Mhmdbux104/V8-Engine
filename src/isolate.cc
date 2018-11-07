@@ -2728,7 +2728,9 @@ Isolate::Isolate(std::unique_ptr<i::IsolateAllocator> isolate_allocator)
     SetEmbeddedBlob(TrustedEmbeddedBlob(), TrustedEmbeddedBlobSize());
   }
 #else
-  SetEmbeddedBlob(DefaultEmbeddedBlob(), DefaultEmbeddedBlobSize());
+    if (DefaultEmbeddedBlob() != nullptr) {
+      SetEmbeddedBlob(DefaultEmbeddedBlob(), DefaultEmbeddedBlobSize());
+    }
 #endif
   }
 }
@@ -2834,7 +2836,7 @@ void Isolate::Deinit() {
   }
 
   if (FLAG_embedded_builtins) {
-    if (DefaultEmbeddedBlob() == nullptr && embedded_blob() != nullptr) {
+    if (DefaultEmbeddedBlob() != embedded_blob()) {
       // We own the embedded blob. Free it.
       uint8_t* data = const_cast<uint8_t*>(embedded_blob_);
       InstructionStream::FreeOffHeapInstructionStream(data,
@@ -3025,7 +3027,6 @@ void PrintBuiltinSizes(Isolate* isolate) {
 }
 
 void CreateOffHeapTrampolines(Isolate* isolate) {
-  DCHECK(isolate->serializer_enabled());
   DCHECK_NOT_NULL(isolate->embedded_blob());
   DCHECK_NE(0, isolate->embedded_blob_size());
 
@@ -3059,19 +3060,24 @@ void CreateOffHeapTrampolines(Isolate* isolate) {
 }  // namespace
 
 void Isolate::PrepareEmbeddedBlobForSerialization() {
-  // When preparing the embedded blob, ensure it doesn't exist yet.
-  DCHECK_NULL(embedded_blob());
-  DCHECK_NULL(DefaultEmbeddedBlob());
-  DCHECK(serializer_enabled());
-
+  // Note: An embedded blob may already be set at this point. This can happen
+  // e.g. in tests, when we force creation of a completely fresh Isolate
+  // (including heap objects) even though a snapshot and embedded blob already
+  // exists.
+  //
   // The isolate takes ownership of this pointer into an executable mmap'd
   // area. We muck around with const-casts because the standard use-case in
   // shipping builds is for embedded_blob_ to point into a read-only
   // .text-embedded section.
-  uint8_t* data;
-  uint32_t size;
-  InstructionStream::CreateOffHeapInstructionStream(this, &data, &size);
-  SetEmbeddedBlob(const_cast<const uint8_t*>(data), size);
+
+  if (embedded_blob() == nullptr && CurrentEmbeddedBlob() != nullptr) {
+    SetEmbeddedBlob(CurrentEmbeddedBlob(), CurrentEmbeddedBlobSize());
+  } else {
+    uint8_t* data;
+    uint32_t size;
+    InstructionStream::CreateOffHeapInstructionStream(this, &data, &size);
+    SetEmbeddedBlob(const_cast<const uint8_t*>(data), size);
+  }
   CreateOffHeapTrampolines(this);
 }
 
@@ -3177,19 +3183,16 @@ bool Isolate::Init(StartupDeserializer* des) {
 
   bootstrapper_->Initialize(create_heap_objects);
 
-  if (FLAG_embedded_builtins) {
-    if (create_heap_objects && serializer_enabled()) {
-      builtins_constants_table_builder_ =
-          new BuiltinsConstantsTableBuilder(this);
-    }
+  if (FLAG_embedded_builtins && create_heap_objects) {
+    builtins_constants_table_builder_ = new BuiltinsConstantsTableBuilder(this);
   }
   setup_delegate_->SetupBuiltins(this);
-  if (FLAG_embedded_builtins) {
-    if (create_heap_objects && serializer_enabled()) {
-      builtins_constants_table_builder_->Finalize();
-      delete builtins_constants_table_builder_;
-      builtins_constants_table_builder_ = nullptr;
-    }
+  if (FLAG_embedded_builtins && create_heap_objects) {
+    builtins_constants_table_builder_->Finalize();
+    delete builtins_constants_table_builder_;
+    builtins_constants_table_builder_ = nullptr;
+
+    PrepareEmbeddedBlobForSerialization();
   }
 
   if (create_heap_objects) heap_.CreateFixedStubs();

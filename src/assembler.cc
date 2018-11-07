@@ -68,13 +68,15 @@ AssemblerOptions AssemblerOptions::Default(
   bool serializer =
       isolate->serializer_enabled() || explicitly_support_serialization;
   options.record_reloc_info_for_serialization = serializer;
-  options.enable_root_array_delta_access = !serializer;
+  options.enable_root_array_delta_access =
+      !serializer && !isolate->ShouldLoadConstantsFromRootList();
 #ifdef USE_SIMULATOR
   // Don't generate simulator specific code if we are building a snapshot, which
   // might be run on real hardware.
   options.enable_simulator_code = !serializer;
 #endif
-  options.inline_offheap_trampolines = !serializer;
+  options.inline_offheap_trampolines =
+      !serializer && !isolate->ShouldLoadConstantsFromRootList();
 
 #if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
   const base::AddressRegion& code_range =
