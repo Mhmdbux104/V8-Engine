@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bc4a41c_0f601553",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3677,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-07T08:41:11Z",
+      "side": 0,
+      "message": "Also here; does Code::cast not contain dynamic type checks any more?",
+      "revId": "aacd3709d535ff2405cfe1aa11c57ac7bf5b47b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
