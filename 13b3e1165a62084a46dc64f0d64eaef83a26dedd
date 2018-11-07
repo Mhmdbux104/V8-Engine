@@ -16,6 +16,23 @@
       "revId": "13b3e1165a62084a46dc64f0d64eaef83a26dedd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8fd2d4f_4c5209f5",
+        "filename": "src/compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-11-07T13:05:11Z",
+      "side": 1,
+      "message": "These function names are quite bad. I\u0027m not sure what GenerateAndFinalize / ExecuteAndFinalize would do without reading the code.",
+      "revId": "13b3e1165a62084a46dc64f0d64eaef83a26dedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
