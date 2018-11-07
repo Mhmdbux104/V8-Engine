@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "165238b4_bef61c42",
+        "filename": "test/mjsunit/regress/regress-902552.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-07T11:03:45Z",
+      "side": 1,
+      "message": "Fly by comment: Can this be done without the large loop but with some native method for calling gc or osr, etc?",
+      "range": {
+        "startLine": 6,
+        "startChar": 20,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "001785a108f186e8953cfa6e77e3761c6c941855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
