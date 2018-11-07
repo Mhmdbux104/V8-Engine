@@ -71,10 +71,238 @@ Schedule* RawMachineAssembler::Export() {
     PrintF("--- EDGE SPLIT AND PROPAGATED DEFERRED SCHEDULE ------------\n");
     StdoutStream{} << *schedule_;
   }
+  if (FLAG_optimize_csa) {
+    MakeReschedulable();
+  }
   // Invalidate RawMachineAssembler.
   Schedule* schedule = schedule_;
   schedule_ = nullptr;
   return schedule;
+}
+
+void RawMachineAssembler::MakeReschedulable() {
+  std::vector<Node*> block_final_control(schedule_->all_blocks_.size());
+  std::vector<Node*> block_final_effect(schedule_->all_blocks_.size());
+
+  struct LoopHeader {
+    BasicBlock* block;
+    Node* loop_node;
+    Node* effect_phi;
+  };
+  std::vector<LoopHeader> loop_headers;
+
+  // These are hoisted outside of the loop to avoid re-allocation.
+  std::vector<Node*> control_inputs;
+  std::vector<Node*> effect_inputs;
+
+  for (BasicBlock* block : *schedule_->rpo_order()) {
+    Node* current_control;
+    Node* current_effect;
+    if (block == schedule_->start()) {
+      current_control = current_effect = graph()->start();
+    } else if (block == schedule_->end()) {
+      for (size_t i = 0; i < block->PredecessorCount(); ++i) {
+        NodeProperties::MergeControlToEnd(
+            graph(), common(), block->PredecessorAt(i)->control_input());
+      }
+    } else if (block->IsLoopHeader()) {
+      // The graph()->start() inputs are just placeholders until we computed the
+      // real back-edges and re-structure the control flow so the loop has
+      // exactly two predecessors.
+      current_control = graph()->NewNode(common()->Loop(2), graph()->start(),
+                                         graph()->start());
+      current_effect =
+          graph()->NewNode(common()->EffectPhi(2), graph()->start(),
+                           graph()->start(), current_control);
+
+      Node* terminate = graph()->NewNode(common()->Terminate(), current_effect,
+                                         current_control);
+      NodeProperties::MergeControlToEnd(graph(), common(), terminate);
+      loop_headers.push_back(
+          LoopHeader{block, current_control, current_effect});
+    } else if (block->PredecessorCount() == 1) {
+      BasicBlock* predecessor = block->PredecessorAt(0);
+      DCHECK_LT(predecessor->rpo_number(), block->rpo_number());
+      current_effect = block_final_effect[predecessor->id().ToSize()];
+      current_control = block_final_control[predecessor->id().ToSize()];
+    } else {
+      control_inputs.clear();
+      effect_inputs.clear();
+      int predecessor_count = static_cast<int>(block->PredecessorCount());
+      for (int i = 0; i < predecessor_count; ++i) {
+        BasicBlock* predecessor = block->PredecessorAt(i);
+        DCHECK_LT(predecessor->rpo_number(), block->rpo_number());
+        control_inputs.push_back(
+            block_final_control[predecessor->id().ToSize()]);
+        effect_inputs.push_back(block_final_effect[predecessor->id().ToSize()]);
+      }
+      current_control = graph()->NewNode(
+          common()->Merge(predecessor_count),
+          static_cast<int>(control_inputs.size()), control_inputs.data());
+      effect_inputs.push_back(current_control);
+      current_effect = graph()->NewNode(common()->EffectPhi(predecessor_count),
+                                        static_cast<int>(effect_inputs.size()),
+                                        effect_inputs.data());
+    }
+
+    auto update_current_control_and_effect = [&](Node* node) {
+      if (node->op()->EffectInputCount() > 0) {
+        DCHECK_EQ(1, node->op()->EffectInputCount());
+        switch (node->opcode()) {
+          case IrOpcode::kIfException:
+            NodeProperties::ReplaceEffectInput(node, current_effect);
+            break;
+          default:
+            node->AppendInput(graph()->zone(), current_effect);
+            break;
+        }
+      }
+      if (node->op()->ControlInputCount() > 0) {
+        DCHECK_EQ(1, node->op()->ControlInputCount());
+        switch (node->opcode()) {
+          case IrOpcode::kPhi:
+          case IrOpcode::kIfValue:
+          case IrOpcode::kIfDefault:
+          case IrOpcode::kIfException:
+          case IrOpcode::kIfSuccess:
+            NodeProperties::ReplaceControlInput(node, current_control);
+            break;
+          default:
+            node->AppendInput(graph()->zone(), current_control);
+            break;
+        }
+      }
+      if (node->op()->EffectOutputCount() > 0) {
+        DCHECK_EQ(1, node->op()->EffectOutputCount());
+        current_effect = node;
+      }
+      if (node->op()->ControlOutputCount() > 0) {
+        current_control = node;
+      }
+    };
+
+    for (Node* node : *block) {
+      update_current_control_and_effect(node);
+    }
+    Node* block_terminator = block->control_input();
+    if (block_terminator) {
+      update_current_control_and_effect(block_terminator);
+    }
+
+    block_final_effect[block->id().ToSize()] = current_effect;
+    block_final_control[block->id().ToSize()] = current_control;
+  }
+
+  // Fix-up loop backedges and re-structure control flow so that loop nodes have
+  // exactly two control predecessors.
+  for (const LoopHeader& loop_header : loop_headers) {
+    BasicBlock* block = loop_header.block;
+    std::vector<BasicBlock*> loop_entrances;
+    std::vector<BasicBlock*> loop_backedges;
+    for (size_t i = 0; i < block->PredecessorCount(); ++i) {
+      BasicBlock* predecessor = block->PredecessorAt(i);
+      if (block->LoopContains(predecessor)) {
+        loop_backedges.push_back(predecessor);
+      } else {
+        DCHECK(loop_backedges.empty());
+        loop_entrances.push_back(predecessor);
+      }
+    }
+    DCHECK(!loop_entrances.empty());
+    DCHECK(!loop_backedges.empty());
+
+    int entrance_count = static_cast<int>(loop_entrances.size());
+    int backedge_count = static_cast<int>(loop_backedges.size());
+    Node* control_entrance =
+        CreateNodeFromPredecessors(loop_entrances, block_final_control,
+                                   common()->Merge(entrance_count), {});
+    Node* control_backedge =
+        CreateNodeFromPredecessors(loop_backedges, block_final_control,
+                                   common()->Merge(backedge_count), {});
+    Node* effect_entrance = CreateNodeFromPredecessors(
+        loop_entrances, block_final_effect, common()->EffectPhi(entrance_count),
+        {control_entrance});
+    Node* effect_backedge = CreateNodeFromPredecessors(
+        loop_backedges, block_final_effect, common()->EffectPhi(backedge_count),
+        {control_backedge});
+
+    loop_header.loop_node->ReplaceInput(0, control_entrance);
+    loop_header.loop_node->ReplaceInput(1, control_backedge);
+    loop_header.effect_phi->ReplaceInput(0, effect_entrance);
+    loop_header.effect_phi->ReplaceInput(1, effect_backedge);
+
+    for (Node* node : *block) {
+      if (node->opcode() == IrOpcode::kPhi) {
+        MakePhiBinary(node, static_cast<int>(loop_entrances.size()),
+                      control_entrance, control_backedge);
+      }
+    }
+  }
+}
+
+Node* RawMachineAssembler::CreateNodeFromPredecessors(
+    const std::vector<BasicBlock*> predecessors,
+    const std::vector<Node*>& sidetable, const Operator* op,
+    const std::vector<Node*>& additional_inputs) {
+  if (predecessors.size() == 1) {
+    return sidetable[predecessors.front()->id().ToSize()];
+  }
+  std::vector<Node*> inputs;
+  for (BasicBlock* predecessor : predecessors) {
+    inputs.push_back(sidetable[predecessor->id().ToSize()]);
+  }
+  for (Node* additional_input : additional_inputs) {
+    inputs.push_back(additional_input);
+  }
+  return graph()->NewNode(op, static_cast<int>(inputs.size()), inputs.data());
+}
+
+void RawMachineAssembler::MakePhiBinary(Node* phi, int split_point,
+                                        Node* left_control,
+                                        Node* right_control) {
+  int value_count = phi->op()->ValueInputCount();
+  if (value_count == 2) return;
+  DCHECK_LT(split_point, value_count);
+  DCHECK_GT(split_point, 0);
+
+  MachineRepresentation rep = PhiRepresentationOf(phi->op());
+  int left_input_count = split_point;
+  int right_input_count = value_count - split_point;
+
+  Node* left_input;
+  if (left_input_count == 1) {
+    left_input = NodeProperties::GetValueInput(phi, 0);
+  } else {
+    std::vector<Node*> inputs;
+    for (int i = 0; i < left_input_count; ++i) {
+      inputs.push_back(NodeProperties::GetValueInput(phi, i));
+    }
+    inputs.push_back(left_control);
+    left_input =
+        graph()->NewNode(common()->Phi(rep, static_cast<int>(left_input_count)),
+                         static_cast<int>(inputs.size()), inputs.data());
+  }
+
+  Node* right_input;
+  if (right_input_count == 1) {
+    right_input = NodeProperties::GetValueInput(phi, split_point);
+  } else {
+    std::vector<Node*> inputs;
+    for (int i = split_point; i < value_count; ++i) {
+      inputs.push_back(NodeProperties::GetValueInput(phi, i));
+    }
+    inputs.push_back(right_control);
+    right_input = graph()->NewNode(
+        common()->Phi(rep, static_cast<int>(right_input_count)),
+        static_cast<int>(inputs.size()), inputs.data());
+  }
+
+  Node* control = NodeProperties::GetControlInput(phi);
+  phi->TrimInputCount(3);
+  phi->ReplaceInput(0, left_input);
+  phi->ReplaceInput(1, right_input);
+  phi->ReplaceInput(2, control);
+  NodeProperties::ChangeOp(phi, common()->Phi(rep, 2));
 }
 
 Node* RawMachineAssembler::TargetParameter() {
@@ -101,7 +329,16 @@ void RawMachineAssembler::Branch(Node* condition, RawMachineLabel* true_val,
   Node* branch = MakeNode(
       common()->Branch(BranchHint::kNone, IsSafetyCheck::kNoSafetyCheck), 1,
       &condition);
-  schedule()->AddBranch(CurrentBlock(), branch, Use(true_val), Use(false_val));
+  BasicBlock* true_block = schedule()->NewBasicBlock();
+  BasicBlock* false_block = schedule()->NewBasicBlock();
+  schedule()->AddBranch(CurrentBlock(), branch, true_block, false_block);
+
+  true_block->AddNode(MakeNode(common()->IfTrue(), 0, nullptr));
+  schedule()->AddGoto(true_block, Use(true_val));
+
+  false_block->AddNode(MakeNode(common()->IfFalse(), 0, nullptr));
+  schedule()->AddGoto(false_block, Use(false_val));
+
   current_block_ = nullptr;
 }
 
@@ -119,7 +356,7 @@ void RawMachineAssembler::Switch(Node* index, RawMachineLabel* default_label,
                                  size_t case_count) {
   DCHECK_NE(schedule()->end(), current_block_);
   size_t succ_count = case_count + 1;
-  Node* switch_node = AddNode(common()->Switch(succ_count), index);
+  Node* switch_node = MakeNode(common()->Switch(succ_count), 1, &index);
   BasicBlock** succ_blocks = zone()->NewArray<BasicBlock*>(succ_count);
   for (size_t index = 0; index < case_count; ++index) {
     int32_t case_value = case_values[index];
@@ -455,9 +692,9 @@ BasicBlock* RawMachineAssembler::EnsureBlock(RawMachineLabel* label) {
 void RawMachineAssembler::Bind(RawMachineLabel* label) {
   DCHECK_NULL(current_block_);
   DCHECK(!label->bound_);
-  label->bound_ = true;
   current_block_ = EnsureBlock(label);
   current_block_->set_deferred(label->deferred_);
+  label->bound_ = true;
 }
 
 #if DEBUG

@@ -1102,6 +1102,7 @@ void CodeAssembler::GotoIfException(Node* node, Label* if_exception,
   Goto(if_exception);
 
   Bind(&success);
+  raw_assembler()->AddNode(raw_assembler()->common()->IfSuccess(), node);
 }
 
 void CodeAssembler::HandleException(Node* node) {
@@ -1124,7 +1125,9 @@ void CodeAssembler::HandleException(Node* node) {
   Node* exception_value = raw_assembler()->AddNode(op, node, node);
   label->AddInputs({UncheckedCast<Object>(exception_value)});
   Goto(label->plain_label());
+
   Bind(&success);
+  raw_assembler()->AddNode(raw_assembler()->common()->IfSuccess(), node);
 }
 
 namespace {
