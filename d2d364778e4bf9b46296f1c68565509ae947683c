@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4dd4c70_36a9cf94",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-07T11:10:12Z",
+      "side": 1,
+      "message": "In the bright future there could also be a property_array_template prepared along with the descriptor_array_template.",
+      "revId": "d2d364778e4bf9b46296f1c68565509ae947683c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6120386c_b9ab0478",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-07T11:10:12Z",
+      "side": 1,
+      "message": "This is not enough. Let\u0027s do it this way:\nHandle\u003cMap\u003e map;\nif (FLAG_track_constant_fields) {\n  // TODO(...): support caching of zero in-object properties map\n  // by ObjectLiteralMapFromCache().\n  map \u003d Map::Create(isolate, 0);\n} else {\n  map \u003d factory-\u003eObjectLiteralMapFromCache(...);\n}\nor maybe implement caching in this CL. You need to distinguish zero in-object properties with slack tracking from zero in-object properties without slack tracking.",
+      "revId": "d2d364778e4bf9b46296f1c68565509ae947683c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
