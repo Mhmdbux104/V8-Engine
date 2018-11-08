@@ -84,6 +84,9 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
     // We set {ok_} to false to turn all future calls to the StreamingDecoder
     // into no-ops.
     ok_ = false;
+    // Reset the streaming processor. No more callbacks are expected. Also, the
+    // streaming processor keeps more state alive, like the AsyncCompileJob.
+    processor_ = nullptr;
   }
 
   // Caching support.
