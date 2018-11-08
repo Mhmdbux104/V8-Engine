@@ -88,8 +88,7 @@ class RegExpMacroAssemblerIA32: public NativeRegExpMacroAssembler {
   // Called from RegExp if the stack-guard is triggered.
   // If the code object is relocated, the return address is fixed before
   // returning.
-  static int CheckStackGuardState(Address* return_address,
-                                  Code* re_code,
+  static int CheckStackGuardState(Address* return_address, Code re_code,
                                   Address re_frame);
 
  private:
