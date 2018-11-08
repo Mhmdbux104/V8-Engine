@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f82af152_c85f824d",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-08T16:15:06Z",
+      "side": 1,
+      "message": "This parameter seems to be not necessary here.",
+      "range": {
+        "startLine": 1878,
+        "startChar": 52,
+        "endLine": 1878,
+        "endChar": 68
+      },
+      "revId": "66a92e73a89a60efc59031dbe19a5ad73a4c0397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6072ef3_d0ec13d0",
         "filename": "test/message/fail/invalid-spread-2.out",
         "patchSetId": 3
