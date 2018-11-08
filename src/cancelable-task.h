@@ -86,7 +86,7 @@ class V8_EXPORT_PRIVATE CancelableTaskManager {
 class V8_EXPORT_PRIVATE Cancelable {
  public:
   explicit Cancelable(CancelableTaskManager* parent)
-      : parent_(parent), status_(kWaiting), id_(parent->Register(this)) {}
+      : parent_(parent), id_(parent->Register(this)) {}
 
   virtual ~Cancelable();
 
@@ -95,14 +95,23 @@ class V8_EXPORT_PRIVATE Cancelable {
   // a platform. This step transfers ownership to the platform, which destroys
   // the task after running it. Since the exact time is not known, we cannot
   // access the object after handing it to a platform.
-  CancelableTaskManager::Id id() { return id_; }
+  CancelableTaskManager::Id id() const { return id_; }
 
  protected:
-  bool TryRun() { return CompareExchangeStatus(kWaiting, kRunning); }
-  bool IsRunning() const {
-    return status_.load(std::memory_order_acquire) == kRunning;
+  bool TryRun() {
+    Status expected = kWaiting;
+    return status_.compare_exchange_strong(expected, kRunning,
+                                           std::memory_order_acq_rel);
   }
-  intptr_t CancelAttempts() { return cancel_counter_; }
+
+  bool IsRunning() const {
+    return status_.load(std::memory_order_acquire) >= kRunning;
+  }
+
+  bool CancelAttempted() const {
+    Status status = status_.load(std::memory_order_acquire);
+    return status == kCanceled || status == kRunningTriedCancel;
+  }
 
  private:
   friend class CancelableTaskManager;
@@ -112,31 +121,17 @@ class V8_EXPORT_PRIVATE Cancelable {
   //   succeed.
   // |kCanceled|: The task has been canceled. {TryRun} will fail.
   // |kRunning|: The task is currently running and cannot be canceled anymore.
-  enum Status { kWaiting, kCanceled, kRunning };
+  // |kRunningTriedCancel|: The task is currently running but was tried to be
+  //   canceled.
+  enum Status { kWaiting, kCanceled, kRunning, kRunningTriedCancel };
 
   // Use {CancelableTaskManager} to abort a task that has not yet been
   // executed.
-  bool Cancel() {
-    if (CompareExchangeStatus(kWaiting, kCanceled)) {
-      return true;
-    }
-    cancel_counter_++;
-    return false;
-  }
-
-  bool CompareExchangeStatus(Status expected, Status desired) {
-    return status_.compare_exchange_strong(expected, desired,
-                                           std::memory_order_acq_rel);
-  }
+  bool Cancel();
 
   CancelableTaskManager* const parent_;
   std::atomic<Status> status_{kWaiting};
   const CancelableTaskManager::Id id_;
-
-  // The counter is incremented for failing tries to cancel a task. This can be
-  // used by the task itself as an indication how often external entities tried
-  // to abort it.
-  std::atomic<intptr_t> cancel_counter_{0};
 
   DISALLOW_COPY_AND_ASSIGN(Cancelable);
 };

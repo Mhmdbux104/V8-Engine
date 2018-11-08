@@ -19,6 +19,32 @@ Cancelable::~Cancelable() {
   }
 }
 
+bool Cancelable::Cancel() {
+  // {expected} is updated by each {compare_exchange_weak}.
+  Status expected = kWaiting;
+  while (true) {
+    switch (expected) {
+      case kWaiting:
+        if (status_.compare_exchange_weak(expected, kCanceled,
+                                          std::memory_order_acq_rel)) {
+          return true;
+        }
+        continue;
+      case kRunning:
+        if (status_.compare_exchange_weak(expected, kRunningTriedCancel,
+                                          std::memory_order_acq_rel)) {
+          return false;
+        }
+        continue;
+      case kRunningTriedCancel:
+        return false;
+      case kCanceled:
+        break;  // hits UNREACHABLE()
+    }
+    UNREACHABLE();
+  }
+}
+
 CancelableTaskManager::CancelableTaskManager()
     : task_id_counter_(0), canceled_(false) {}
 

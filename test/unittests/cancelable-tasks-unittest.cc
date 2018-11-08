@@ -36,7 +36,7 @@ class TestTask : public Task, public Cancelable {
     switch (mode_) {
       case kWaitTillCanceledAgain:
         // Simple busy wait until the main thread tried to cancel.
-        while (CancelAttempts() == 0) {
+        while (!CancelAttempted()) {
         }
         break;
       case kCheckNotRun:
@@ -227,7 +227,7 @@ TEST_F(CancelableTaskManagerTest, ThreadedMultipleTasksStartedTryAbortAll) {
   ThreadedRunner runner1(NewTask(&result1, TestTask::kWaitTillCanceledAgain));
   ThreadedRunner runner2(NewTask(&result2, TestTask::kWaitTillCanceledAgain));
   runner1.Start();
-  // Busy wait on result to make sure task1 is done.
+  // Busy wait on result to make sure task1 has started.
   while (result1.load() == 0) {
   }
   EXPECT_EQ(TryAbortResult::kTaskRunning, manager()->TryAbortAll());
