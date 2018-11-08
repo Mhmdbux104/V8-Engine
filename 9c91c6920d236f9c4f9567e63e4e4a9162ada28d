@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26b1f79a_ae15df65",
+        "filename": "src/code-events.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-08T10:22:16Z",
+      "side": 1,
+      "message": "nit: Is this include really needed? For the two lines touched below in this file having a forward declaration should sufficed AFAICT. If that is the case then I\u0027d vote for a forward declaration instead.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3897a875_7247d0ad",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-08T10:22:16Z",
+      "side": 1,
+      "message": "nit: [... is a raw Address] instead of MaybeObjectSlot [because ...]",
+      "range": {
+        "startLine": 184,
+        "startChar": 20,
+        "endLine": 184,
+        "endChar": 36
+      },
+      "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd46edb_f03020e7",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-08T10:22:16Z",
+      "side": 1,
+      "message": "nit: s/don\u0027t want/can\u0027t/",
+      "range": {
+        "startLine": 562,
+        "startChar": 31,
+        "endLine": 562,
+        "endChar": 41
+      },
+      "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59185dbb_4967dedb",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-08T10:22:16Z",
+      "side": 1,
+      "message": "nit: Let\u0027s also reference v8:3770 in the TODO here.",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46411548_e1381ecc",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-08T10:22:16Z",
+      "side": 1,
+      "message": "nit: The \"inline\" keyword is no longer needed I think.",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b741513_522cc52c",
+        "filename": "src/visitors.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-08T10:22:16Z",
+      "side": 1,
+      "message": "nit: Likewise, I think a forward declaration of {Code} should suffice here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
