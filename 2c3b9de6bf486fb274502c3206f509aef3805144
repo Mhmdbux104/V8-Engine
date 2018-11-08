@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55a07fc2_00ba3e30",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7286,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-08T10:52:20Z",
+      "side": 1,
+      "message": "Is this cast required? I think you can directly open a handle to a JSPromise:\nhttps://cs.chromium.org/chromium/src/v8/src/api.h?l\u003d120\u0026rcl\u003d5c68fccfed65a164046107b53ed5dc39b2578d1a",
+      "revId": "2c3b9de6bf486fb274502c3206f509aef3805144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf3e077_61610d6b",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7287,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-08T10:52:20Z",
+      "side": 1,
+      "message": "Should there be a DCHECK(!js_promise-\u003ehas_handler()) before this or can this happen?",
+      "revId": "2c3b9de6bf486fb274502c3206f509aef3805144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
