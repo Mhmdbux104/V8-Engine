@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89e79e95_fb3d26bf",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-08T17:25:49Z",
+      "side": 1,
+      "message": "nit: Lets include \u003catomic\u003e just for completeness.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 24
+      },
+      "revId": "f41bc93b29f94e607b5bf601938efc6114f75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dfa6236_c52c8a5b",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-08T17:25:49Z",
+      "side": 1,
+      "message": "question: Why not \"memory_order::release\" here? Could you elaborate on this, I am not super familiar with this argument.",
+      "range": {
+        "startLine": 129,
+        "startChar": 43,
+        "endLine": 129,
+        "endChar": 68
+      },
+      "revId": "f41bc93b29f94e607b5bf601938efc6114f75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d576e0e_173cfed7",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-08T17:25:49Z",
+      "side": 1,
+      "message": "nit: There seem to be two places where this initial value is defined, here and in the constructor. Could we reduce it to one (don\u0027t care which one)?",
+      "range": {
+        "startLine": 133,
+        "startChar": 29,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "f41bc93b29f94e607b5bf601938efc6114f75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
