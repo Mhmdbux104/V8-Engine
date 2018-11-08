@@ -8,6 +8,7 @@
 
 #include "src/objects/js-number-format.h"
 
+#include <memory>
 #include <set>
 #include <string>
 
@@ -217,6 +218,30 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
   // set the flags to 0 ASAP.
   number_format->set_flags(0);
   Factory* factory = isolate->factory();
+  bool can_cache =
+      locales->IsUndefined(isolate) && options_obj->IsUndefined(isolate);
+  if (can_cache) {
+    // We can use cache
+    std::shared_ptr<icu::NumberFormat> cached =
+        std::static_pointer_cast<icu::NumberFormat>(
+            isolate->get_cached_icu_object(
+                Isolate::ICUObjectCacheType::kDefaultNumberFormat));
+    if (cached.get() != nullptr) {
+      // Cache hit
+      Handle<Managed<icu::NumberFormat>> managed_format =
+          Managed<icu::NumberFormat>::FromSharedPtr(isolate, 0, cached);
+      Handle<String> locale_str = isolate->factory()->NewStringFromAsciiChecked(
+          Intl::DefaultLocale(isolate).c_str());
+
+      // Set all the necessary fields to the default values.
+      number_format->set_icu_number_format(*managed_format);
+      number_format->set_locale(*locale_str);
+      number_format->set_style(Style::DECIMAL);
+      number_format->set_bound_format(*factory->undefined_value());
+      // return from cache
+      return number_format;
+    }
+  }
 
   // 1. Let requestedLocales be ? CanonicalizeLocaleList(locales).
   Maybe<std::vector<std::string>> maybe_requested_locales =
@@ -452,6 +477,11 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
   number_format->set_icu_number_format(*managed_number_format);
   number_format->set_bound_format(*factory->undefined_value());
 
+  if (can_cache) {
+    isolate->get_cached_icu_object(
+        Isolate::ICUObjectCacheType::kDefaultNumberFormat) =
+        std::static_pointer_cast<icu::UObject>(managed_number_format->get());
+  }
   // 31. Return numberFormat.
   return number_format;
 }

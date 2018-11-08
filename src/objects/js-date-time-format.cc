@@ -501,6 +501,10 @@ MaybeHandle<String> JSDateTimeFormat::ToLocaleDateTime(
 
   // 4. Let dateFormat be ? Construct(%DateTimeFormat%, « locales, options »).
   Handle<JSObject> object;
+  // We cannot cache unless both locales and option are undefined.
+  if (!(locales->IsUndefined(isolate) && options->IsUndefined(isolate))) {
+    cache_type = Intl::CacheType::kDateTimeFormatNoCache;
+  }
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, object,
       Intl::CachedOrNew(isolate, cache_type, locales, internal_options),
@@ -751,6 +755,53 @@ enum FormatMatcherOption { kBestFit, kBasic };
 MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
     Isolate* isolate, Handle<JSDateTimeFormat> date_time_format,
     Handle<Object> locales, Handle<Object> input_options) {
+  return JSDateTimeFormat::InitializeWithCache(
+      isolate, date_time_format, locales, input_options,
+      Intl::CacheType::kDateTimeFormatNoCache);
+}
+
+MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::InitializeWithCache(
+    Isolate* isolate, Handle<JSDateTimeFormat> date_time_format,
+    Handle<Object> locales, Handle<Object> input_options,
+    Intl::CacheType cache_type) {
+  if (cache_type != Intl::CacheType::kDateTimeFormatNoCache) {
+    std::shared_ptr<icu::SimpleDateFormat> cached;
+    switch (cache_type) {
+      case Intl::CacheType::kDateTimeFormatForDateToLocaleDateString:
+        cached = std::static_pointer_cast<icu::SimpleDateFormat>(
+            isolate->get_cached_icu_object(
+                Isolate::ICUObjectCacheType::kDefaultSimpleDateFormatForDate));
+        break;
+      case Intl::CacheType::kDateTimeFormatForDateToLocaleString:
+        cached = std::static_pointer_cast<icu::SimpleDateFormat>(
+            isolate->get_cached_icu_object(
+                Isolate::ICUObjectCacheType::kDefaultSimpleDateFormat));
+        break;
+      case Intl::CacheType::kDateTimeFormatForDateToLocaleTimeString:
+        cached = std::static_pointer_cast<icu::SimpleDateFormat>(
+            isolate->get_cached_icu_object(
+                Isolate::ICUObjectCacheType::kDefaultSimpleDateFormatForTime));
+        break;
+      default:
+        UNREACHABLE();
+    }
+
+    if (cached.get() != nullptr) {
+      // Cache hit
+      Handle<Managed<icu::SimpleDateFormat>> managed_format =
+          Managed<icu::SimpleDateFormat>::FromSharedPtr(isolate, 0, cached);
+      Handle<Managed<icu::Locale>> managed_locale =
+          Managed<icu::Locale>::FromRawPtr(
+              isolate, 0,
+              Intl::CreateICULocale(Intl::DefaultLocale(isolate)).clone());
+
+      // Set all the necessary fields
+      date_time_format->set_icu_simple_date_format(*managed_format);
+      date_time_format->set_icu_locale(*managed_locale);
+      // return from cache
+      return date_time_format;
+    }
+  }
   // 1. Let requestedLocales be ? CanonicalizeLocaleList(locales).
   Maybe<std::vector<std::string>> maybe_requested_locales =
       Intl::CanonicalizeLocaleList(isolate, locales);
@@ -903,6 +954,29 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
       Managed<icu::SimpleDateFormat>::FromUniquePtr(isolate, 0,
                                                     std::move(date_format));
   date_time_format->set_icu_simple_date_format(*managed_format);
+
+  switch (cache_type) {
+    case Intl::CacheType::kDateTimeFormatForDateToLocaleDateString:
+      isolate->get_cached_icu_object(
+          Isolate::ICUObjectCacheType::kDefaultSimpleDateFormatForDate) =
+          std::static_pointer_cast<icu::UObject>(managed_format->get());
+      break;
+    case Intl::CacheType::kDateTimeFormatForDateToLocaleString:
+      isolate->get_cached_icu_object(
+          Isolate::ICUObjectCacheType::kDefaultSimpleDateFormat) =
+          std::static_pointer_cast<icu::UObject>(managed_format->get());
+      break;
+    case Intl::CacheType::kDateTimeFormatForDateToLocaleTimeString:
+      isolate->get_cached_icu_object(
+          Isolate::ICUObjectCacheType::kDefaultSimpleDateFormatForTime) =
+          std::static_pointer_cast<icu::UObject>(managed_format->get());
+      break;
+    case Intl::CacheType::kDateTimeFormatNoCache:
+      break;
+    default:
+      UNREACHABLE();
+  }
+
   return date_time_format;
 }
 
