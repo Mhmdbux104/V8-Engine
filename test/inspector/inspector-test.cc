@@ -15,6 +15,7 @@
 
 #include "src/base/platform/platform.h"
 #include "src/flags.h"
+#include "src/isolate.h"
 #include "src/utils.h"
 #include "src/vector.h"
 
@@ -1074,6 +1075,7 @@ int main(int argc, char* argv[]) {
   v8::V8::SetFlagsFromCommandLine(&argc, argv, true);
   v8::V8::InitializeExternalStartupData(argv[0]);
   v8::V8::Initialize();
+  i::Isolate::DisableEmbeddedBlobRefcounting();
 
   v8::base::Semaphore ready_semaphore(0);
 
@@ -1129,6 +1131,7 @@ int main(int argc, char* argv[]) {
   frontend_runner.Join();
   backend_runner.Join();
 
+  i::Isolate::FreeCurrentEmbeddedBlob();
   delete startup_data.data;
   UtilsExtension::ClearAllSessions();
   return 0;
