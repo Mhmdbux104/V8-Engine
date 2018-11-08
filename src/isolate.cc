@@ -4041,6 +4041,23 @@ MaybeHandle<Object> Isolate::RunPrepareStackTraceCallback(
   return Utils::OpenHandle(*stack);
 }
 
+int Isolate::AddExternallyCompiledFilename(const char* filename) {
+  for (size_t i = 0; i < external_compile_filenames_.size(); i++) {
+    if (strcmp(filename, external_compile_filenames_[i]) == 0) {
+      return static_cast<int>(i);
+    }
+  }
+  external_compile_filenames_.push_back(filename);
+  return static_cast<int>(external_compile_filenames_.size()) - 1;
+}
+
+const char* Isolate::GetExternallyCompiledFilename(int index) const {
+  DCHECK_GE(index, 0);
+  size_t i = static_cast<size_t>(index);
+  DCHECK(i < external_compile_filenames_.size());
+  return external_compile_filenames_[i];
+}
+
 void Isolate::SetPrepareStackTraceCallback(PrepareStackTraceCallback callback) {
   prepare_stack_trace_callback_ = callback;
 }
