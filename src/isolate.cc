@@ -107,22 +107,36 @@ namespace {
 
 std::atomic<const uint8_t*> current_embedded_blob_(nullptr);
 std::atomic<uint32_t> current_embedded_blob_size_(0);
+
+// Nosnapshot builds create an embedded blob on the C++ heap. The first isolate
+// creates this blob and sets it globally. Other isolates share this existing
+// blob. We use ref-counting to free the shared blob.
+// TODO(v8:6666): Remove this once nosnapshot builds are no longer supported.
+base::LazyMutex current_embedded_blob_refs_mutex_ = LAZY_MUTEX_INITIALIZER;
+int current_embedded_blob_refs_ = 0;
 }  // namespace
 
 void Isolate::SetEmbeddedBlob(const uint8_t* blob, uint32_t blob_size) {
+  CHECK_NOT_NULL(blob);
+
   embedded_blob_ = blob;
   embedded_blob_size_ = blob_size;
   current_embedded_blob_.store(blob, std::memory_order_relaxed);
   current_embedded_blob_size_.store(blob_size, std::memory_order_relaxed);
 
 #ifdef DEBUG
-  if (blob != nullptr) {
-    // Verify that the contents of the embedded blob are unchanged from
-    // serialization-time, just to ensure the compiler isn't messing with us.
-    EmbeddedData d = EmbeddedData::FromBlob();
-    CHECK_EQ(d.Hash(), d.CreateHash());
-  }
+  // Verify that the contents of the embedded blob are unchanged from
+  // serialization-time, just to ensure the compiler isn't messing with us.
+  EmbeddedData d = EmbeddedData::FromBlob();
+  CHECK_EQ(d.Hash(), d.CreateHash());
 #endif  // DEBUG
+}
+
+void Isolate::ClearEmbeddedBlob() {
+  embedded_blob_ = nullptr;
+  embedded_blob_size_ = 0;
+  current_embedded_blob_.store(nullptr, std::memory_order_relaxed);
+  current_embedded_blob_size_.store(0, std::memory_order_relaxed);
 }
 
 const uint8_t* Isolate::embedded_blob() const { return embedded_blob_; }
@@ -2720,17 +2734,7 @@ Isolate::Isolate(std::unique_ptr<i::IsolateAllocator> isolate_allocator)
   InitializeLoggingAndCounters();
   debug_ = new Debug(this);
 
-  if (FLAG_embedded_builtins) {
-#ifdef V8_MULTI_SNAPSHOTS
-  if (FLAG_untrusted_code_mitigations) {
-    SetEmbeddedBlob(DefaultEmbeddedBlob(), DefaultEmbeddedBlobSize());
-  } else {
-    SetEmbeddedBlob(TrustedEmbeddedBlob(), TrustedEmbeddedBlobSize());
-  }
-#else
-  SetEmbeddedBlob(DefaultEmbeddedBlob(), DefaultEmbeddedBlobSize());
-#endif
-  }
+  InitializeDefaultEmbeddedBlob();
 }
 
 void Isolate::CheckIsolateLayout() {
@@ -2833,14 +2837,7 @@ void Isolate::Deinit() {
     wasm_engine_.reset();
   }
 
-  if (FLAG_embedded_builtins) {
-    if (DefaultEmbeddedBlob() == nullptr && embedded_blob() != nullptr) {
-      // We own the embedded blob. Free it.
-      uint8_t* data = const_cast<uint8_t*>(embedded_blob_);
-      InstructionStream::FreeOffHeapInstructionStream(data,
-                                                      embedded_blob_size_);
-    }
-  }
+  TearDownEmbeddedBlob();
 
   delete interpreter_;
   interpreter_ = nullptr;
@@ -3025,7 +3022,6 @@ void PrintBuiltinSizes(Isolate* isolate) {
 }
 
 void CreateOffHeapTrampolines(Isolate* isolate) {
-  DCHECK(isolate->serializer_enabled());
   DCHECK_NOT_NULL(isolate->embedded_blob());
   DCHECK_NE(0, isolate->embedded_blob_size());
 
@@ -3058,21 +3054,95 @@ void CreateOffHeapTrampolines(Isolate* isolate) {
 }
 }  // namespace
 
-void Isolate::PrepareEmbeddedBlobForSerialization() {
-  // When preparing the embedded blob, ensure it doesn't exist yet.
-  DCHECK_NULL(embedded_blob());
-  DCHECK_NULL(DefaultEmbeddedBlob());
-  DCHECK(serializer_enabled());
+void Isolate::InitializeDefaultEmbeddedBlob() {
+  const uint8_t* blob = DefaultEmbeddedBlob();
+  uint32_t size = DefaultEmbeddedBlobSize();
 
-  // The isolate takes ownership of this pointer into an executable mmap'd
-  // area. We muck around with const-casts because the standard use-case in
-  // shipping builds is for embedded_blob_ to point into a read-only
-  // .text-embedded section.
+#ifdef V8_MULTI_SNAPSHOTS
+  if (!FLAG_untrusted_code_mitigations) {
+    blob = TrustedEmbeddedBlob();
+    size = TrustedEmbeddedBlobSize();
+  }
+#endif
+
+  if (blob == nullptr && CurrentEmbeddedBlob() != nullptr) {
+    // Another special case to support nosnap builds. Specifically, this handles
+    // tests that first create a snapshot from scratch, and then spawn a new
+    // isolate using that snapshot. Deserialization needs an embedded blob to
+    // properly handle off-heap trampolines.
+    // TODO(jgruber,v8:8350): Remove once nosnap builds are gone.
+
+    // TODO(jgruber): Refactor this & custom initialization. Custom init can
+    // most likely be simplified if we pull parts in here.
+    // TODO(jgruber): Add constants table size verification to the blob.
+    //
+    // A nosnap build, share another Isolate's existing embedded blob.
+    base::MutexGuard guard(current_embedded_blob_refs_mutex_.Pointer());
+    blob = CurrentEmbeddedBlob();
+    size = CurrentEmbeddedBlobSize();
+    CHECK_NE(0, current_embedded_blob_refs_);
+    current_embedded_blob_refs_++;
+  }
+
+  if (blob == nullptr) {
+    CHECK_EQ(0, size);
+  } else {
+    SetEmbeddedBlob(blob, size);
+  }
+}
+
+void Isolate::InitializeCustomEmbeddedBlob() {
+  // This function is tricky. There are a few possible situations in which we
+  // can reach this point:
+  //
+  // 1. During mksnapshot in a plain old snapshot build. This is where we
+  //    create the blob that is later compiled into the binary. Both global and
+  //    local blobs will be nullptr.
+  // 2. In serialization cctests, in which the currently running build uses a
+  //    snapshot (and has a DefaultEmbeddedBlob), but the test forces creation
+  //    of a fresh isolate. In this case, we should create and set a new custom
+  //    blob.
+  // 3. In nosnapshot builds (which don't have a DefaultEmbeddedBlob). The first
+  //    Isolate will create and set a custom blob. All following Isolates will
+  //    reuse this blob. We use a poor-man's refcounting scheme to handle blob
+  //    lifetime. This is not thread-safe but should be fine in practice
+  //    (this config is only used in tests and will be deprecated).
+
+  if (embedded_blob() != nullptr) return;
+
+  // Create and set a new embedded blob.
   uint8_t* data;
   uint32_t size;
   InstructionStream::CreateOffHeapInstructionStream(this, &data, &size);
+
+  base::MutexGuard guard(current_embedded_blob_refs_mutex_.Pointer());
+  CHECK_EQ(0, current_embedded_blob_refs_);
   SetEmbeddedBlob(const_cast<const uint8_t*>(data), size);
+  current_embedded_blob_refs_++;
+
   CreateOffHeapTrampolines(this);
+}
+
+void Isolate::TearDownEmbeddedBlob() {
+  const bool is_binary_embedded_blob =
+#ifdef V8_MULTI_SNAPSHOTS
+      embedded_blob() == DefaultEmbeddedBlob() ||
+      embedded_blob() == TrustedEmbeddedBlob();
+#else
+      embedded_blob() == DefaultEmbeddedBlob();
+#endif
+
+  // Nothing to do in case the blob is embedded into the binary or unset.
+  if (is_binary_embedded_blob || embedded_blob() == nullptr) return;
+
+  base::MutexGuard guard(current_embedded_blob_refs_mutex_.Pointer());
+  current_embedded_blob_refs_--;
+  if (current_embedded_blob_refs_ == 0) {
+    // We own the embedded blob and are the last holder. Free it.
+    InstructionStream::FreeOffHeapInstructionStream(
+        const_cast<uint8_t*>(embedded_blob_), embedded_blob_size_);
+    ClearEmbeddedBlob();
+  }
 }
 
 bool Isolate::Init(StartupDeserializer* des) {
@@ -3177,19 +3247,16 @@ bool Isolate::Init(StartupDeserializer* des) {
 
   bootstrapper_->Initialize(create_heap_objects);
 
-  if (FLAG_embedded_builtins) {
-    if (create_heap_objects && serializer_enabled()) {
-      builtins_constants_table_builder_ =
-          new BuiltinsConstantsTableBuilder(this);
-    }
+  if (FLAG_embedded_builtins && create_heap_objects) {
+    builtins_constants_table_builder_ = new BuiltinsConstantsTableBuilder(this);
   }
   setup_delegate_->SetupBuiltins(this);
-  if (FLAG_embedded_builtins) {
-    if (create_heap_objects && serializer_enabled()) {
-      builtins_constants_table_builder_->Finalize();
-      delete builtins_constants_table_builder_;
-      builtins_constants_table_builder_ = nullptr;
-    }
+  if (FLAG_embedded_builtins && create_heap_objects) {
+    builtins_constants_table_builder_->Finalize();
+    delete builtins_constants_table_builder_;
+    builtins_constants_table_builder_ = nullptr;
+
+    InitializeCustomEmbeddedBlob();
   }
 
   if (create_heap_objects) heap_.CreateFixedStubs();
