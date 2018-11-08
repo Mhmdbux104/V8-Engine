@@ -34,6 +34,12 @@ class JSDateTimeFormat : public JSObject {
       Isolate* isolate, Handle<JSDateTimeFormat> date_time_format,
       Handle<Object> locales, Handle<Object> options);
 
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSDateTimeFormat>
+  InitializeWithCache(Isolate* isolate,
+                      Handle<JSDateTimeFormat> date_time_format,
+                      Handle<Object> locales, Handle<Object> options,
+                      Intl::CacheType cache);
+
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> ResolvedOptions(
       Isolate* isolate, Handle<JSDateTimeFormat> date_time_format);
 
