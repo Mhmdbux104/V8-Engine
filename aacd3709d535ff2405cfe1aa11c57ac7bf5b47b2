@@ -16,6 +16,24 @@
       "revId": "aacd3709d535ff2405cfe1aa11c57ac7bf5b47b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc2a9c5c_1b809643",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3677,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-08T22:46:40Z",
+      "side": 0,
+      "message": "Code::cast does contain type checks, but this comment from 2008(!) is just plain outdated: (1) there is no IC::Clear any more, and (2) ever since the \"new GC\" landed in 2011, it is fine to access maps during \"the marking phase\" (\u003dincremental marking, or these days even concurrent).",
+      "parentUuid": "4bc4a41c_0f601553",
+      "revId": "aacd3709d535ff2405cfe1aa11c57ac7bf5b47b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1552f16f_0ccb462e",
+        "filename": "src/code-events.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-08T22:46:40Z",
+      "side": 1,
+      "message": "We can declare functions with just forward declarations of class Code. Implementations like in line 168-171 below require the #include.",
+      "parentUuid": "d6525200_24dd1f90",
+      "revId": "e4e99d7b0e20dd86d2f94a4c765b894322fd0f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c746e4bd_9a4f82d6",
         "filename": "src/frames.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "e4e99d7b0e20dd86d2f94a4c765b894322fd0f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4081371b_6b5cd4ae",
+        "filename": "src/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-08T22:46:40Z",
+      "side": 1,
+      "message": "No. I was being optimistic. Undoing that, in the hopes that it\u0027ll fix the win_rel test failures.",
+      "parentUuid": "c746e4bd_9a4f82d6",
+      "revId": "e4e99d7b0e20dd86d2f94a4c765b894322fd0f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

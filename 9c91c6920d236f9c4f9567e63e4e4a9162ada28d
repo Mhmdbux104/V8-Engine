@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b2deead_34e54ad1",
+        "filename": "src/code-events.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-08T22:46:40Z",
+      "side": 1,
+      "message": "Unfortunately this is needed. Line 92 does not need it, but line 170 does.",
+      "parentUuid": "26b1f79a_ae15df65",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3897a875_7247d0ad",
         "filename": "src/heap/incremental-marking.h",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8df6543_c971f780",
+        "filename": "src/heap/incremental-marking.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-08T22:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3897a875_7247d0ad",
+      "range": {
+        "startLine": 184,
+        "startChar": 20,
+        "endLine": 184,
+        "endChar": 36
+      },
+      "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "248072b6_9a6580c6",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-08T22:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dd46edb_f03020e7",
+      "range": {
+        "startLine": 562,
+        "startChar": 31,
+        "endLine": 562,
+        "endChar": 41
+      },
+      "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59185dbb_4967dedb",
         "filename": "src/objects/heap-object.h",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "543f525f_f2e4492a",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-08T22:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59185dbb_4967dedb",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5216ffb4_d2c7af3b",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-08T22:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46411548_e1381ecc",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b741513_522cc52c",
         "filename": "src/visitors.h",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1b2409f_d7ddc54a",
+        "filename": "src/visitors.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-08T22:46:40Z",
+      "side": 1,
+      "message": "No; implementations like line 127 need the class definition (declarations like line 124 don\u0027t).",
+      "parentUuid": "2b741513_522cc52c",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "9c91c6920d236f9c4f9567e63e4e4a9162ada28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
