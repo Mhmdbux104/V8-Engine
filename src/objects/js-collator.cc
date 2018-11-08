@@ -251,6 +251,25 @@ MaybeHandle<JSCollator> JSCollator::Initialize(Isolate* isolate,
                                                Handle<JSCollator> collator,
                                                Handle<Object> locales,
                                                Handle<Object> options_obj) {
+  // If this is default w both locales and options_obj as undefined
+  // Just try to get the icu_collator from the cached copy.
+  bool can_cache =
+      (locales->IsUndefined(isolate) && options_obj->IsUndefined(isolate));
+  if (can_cache) {
+    // We can use cache
+    std::shared_ptr<icu::Collator> cached =
+        std::static_pointer_cast<icu::Collator>(isolate->get_cached_icu_object(
+            Isolate::ICUObjectCacheType::kDefaultCollator));
+    if (cached.get() != nullptr) {
+      // Cache hit
+      Handle<Managed<icu::Collator>> managed_collator =
+          Managed<icu::Collator>::FromSharedPtr(isolate, 0, cached);
+      // Set all the necessary fields
+      collator->set_icu_collator(*managed_collator);
+      // return from cache
+      return collator;
+    }
+  }
   // 1. Let requestedLocales be ? CanonicalizeLocaleList(locales).
   Maybe<std::vector<std::string>> maybe_requested_locales =
       Intl::CanonicalizeLocaleList(isolate, locales);
@@ -508,6 +527,12 @@ MaybeHandle<JSCollator> JSCollator::Initialize(Isolate* isolate,
       Managed<icu::Collator>::FromUniquePtr(isolate, 0,
                                             std::move(icu_collator));
   collator->set_icu_collator(*managed_collator);
+
+  if (can_cache) {
+    isolate->get_cached_icu_object(
+        Isolate::ICUObjectCacheType::kDefaultCollator) =
+        std::static_pointer_cast<icu::UObject>(managed_collator->get());
+  }
 
   // 29. Return collator.
   return collator;
