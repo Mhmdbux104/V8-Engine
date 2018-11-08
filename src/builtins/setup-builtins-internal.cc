@@ -9,6 +9,7 @@
 #include "src/code-events.h"
 #include "src/compiler/code-assembler.h"
 #include "src/handles-inl.h"
+#include "src/instruction-stream.h"
 #include "src/interface-descriptors.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter-generator.h"
@@ -225,7 +226,10 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
     for (RelocIterator it(code, kRelocMask); !it.done(); it.next()) {
       RelocInfo* rinfo = it.rinfo();
       if (RelocInfo::IsCodeTargetMode(rinfo->rmode())) {
-        Code* target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+        Address target_address = rinfo->target_address();
+        CHECK(!InstructionStream::PcIsOffHeap(isolate, target_address));
+        Code* target = Code::GetCodeFromTargetAddress(target_address);
+        CHECK(target->IsCode());
         DCHECK_IMPLIES(RelocInfo::IsRelativeCodeTarget(rinfo->rmode()),
                        Builtins::IsIsolateIndependent(target->builtin_index()));
         if (!target->is_builtin()) continue;

@@ -94,9 +94,8 @@ class IsolateData final {
 
   Object** builtins() { return &builtins_[0]; }
 
-  // For root register verification.
-  // TODO(v8:6666): Remove once the root register is fully supported on ia32.
-  static constexpr intptr_t kRootRegisterSentinel = 0xcafeca11;
+  static constexpr intptr_t kMagicNumberValue = 0xcafeca11;
+  intptr_t magic_number() const { return magic_number_; }
 
  private:
 // Static layout definition.
@@ -142,9 +141,8 @@ class IsolateData final {
 
   Object* builtins_[Builtins::builtin_count] = {};
 
-  // For root register verification.
-  // TODO(v8:6666): Remove once the root register is fully supported on ia32.
-  const intptr_t magic_number_ = kRootRegisterSentinel;
+  // For isolate-data verification.
+  const intptr_t magic_number_ = kMagicNumberValue;
 
   // For isolate-independent calls on ia32.
   // TODO(v8:6666): Remove once wasm supports pc-relative jumps to builtins on

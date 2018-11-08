@@ -1945,7 +1945,7 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
         CHECK_NE(builtin_index, Builtins::kNoBuiltinId);
         UseScratchRegisterScope temps(this);
         Register scratch = temps.AcquireX();
-        EmbeddedData d = EmbeddedData::FromBlob();
+        EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate());
         Address entry = d.InstructionStartOfBuiltin(builtin_index);
         Ldr(scratch, Operand(entry, RelocInfo::OFF_HEAP_TARGET));
         Jump(scratch, cond);
@@ -2003,7 +2003,7 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode) {
         CHECK_NE(builtin_index, Builtins::kNoBuiltinId);
         UseScratchRegisterScope temps(this);
         Register scratch = temps.AcquireX();
-        EmbeddedData d = EmbeddedData::FromBlob();
+        EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate());
         Address entry = d.InstructionStartOfBuiltin(builtin_index);
         Ldr(scratch, Operand(entry, RelocInfo::OFF_HEAP_TARGET));
         Call(scratch);
