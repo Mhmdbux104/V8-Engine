@@ -421,7 +421,7 @@ v8::StartupData WarmUpSnapshotDataBlob(v8::SnapshotCreator* snapshot_creator,
 void WriteEmbeddedFile(v8::SnapshotCreator* creator, SnapshotWriter* writer) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(creator->GetIsolate());
   isolate->PrepareEmbeddedBlobForSerialization();
-  i::EmbeddedData embedded_blob = i::EmbeddedData::FromBlob();
+  i::EmbeddedData embedded_blob = i::EmbeddedData::FromCurrentBlob(isolate);
   writer->WriteEmbedded(&embedded_blob);
 }
 }  // namespace

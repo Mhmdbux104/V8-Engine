@@ -1865,7 +1865,7 @@ void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
         // Inline the trampoline.
         RecordCommentForOffHeapTrampoline(builtin_index);
         CHECK_NE(builtin_index, Builtins::kNoBuiltinId);
-        EmbeddedData d = EmbeddedData::FromBlob();
+        EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate());
         Address entry = d.InstructionStartOfBuiltin(builtin_index);
         call(entry, RelocInfo::OFF_HEAP_TARGET);
         return;
@@ -1891,7 +1891,7 @@ void TurboAssembler::Jump(Handle<Code> code_object, RelocInfo::Mode rmode) {
         // Inline the trampoline.
         RecordCommentForOffHeapTrampoline(builtin_index);
         CHECK_NE(builtin_index, Builtins::kNoBuiltinId);
-        EmbeddedData d = EmbeddedData::FromBlob();
+        EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate());
         Address entry = d.InstructionStartOfBuiltin(builtin_index);
         jmp(entry, RelocInfo::OFF_HEAP_TARGET);
         return;

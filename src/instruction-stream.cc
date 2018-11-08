@@ -25,7 +25,7 @@ bool InstructionStream::PcIsOffHeap(Isolate* isolate, Address pc) {
 Code* InstructionStream::TryLookupCode(Isolate* isolate, Address address) {
   if (!PcIsOffHeap(isolate, address)) return nullptr;
 
-  EmbeddedData d = EmbeddedData::FromBlob();
+  EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate);
   if (address < d.InstructionStartOfBuiltin(0)) return nullptr;
 
   // Note: Addresses within the padding section between builtins (i.e. within
@@ -54,7 +54,7 @@ Code* InstructionStream::TryLookupCode(Isolate* isolate, Address address) {
 void InstructionStream::CreateOffHeapInstructionStream(Isolate* isolate,
                                                        uint8_t** data,
                                                        uint32_t* size) {
-  EmbeddedData d = EmbeddedData::FromIsolate(isolate);
+  EmbeddedData d = EmbeddedData::CreateFromIsolate(isolate);
 
   v8::PageAllocator* page_allocator = v8::internal::GetPlatformPageAllocator();
   const uint32_t page_size =

@@ -548,20 +548,18 @@ Address Code::constant_pool() const {
 }
 
 Code* Code::GetCodeFromTargetAddress(Address address) {
-  {
-    // TODO(jgruber,v8:6666): Support embedded builtins here. We'd need to pass
-    // in the current isolate.
-    Address start = reinterpret_cast<Address>(Isolate::CurrentEmbeddedBlob());
-    Address end = start + Isolate::CurrentEmbeddedBlobSize();
-    CHECK(address < start || address >= end);
-  }
-
   HeapObject* code = HeapObject::FromAddress(address - Code::kHeaderSize);
   // GetCodeFromTargetAddress might be called when marking objects during mark
   // sweep. reinterpret_cast is therefore used instead of the more appropriate
   // Code::cast. Code::cast does not work when the object's map is
   // marked.
   Code* result = reinterpret_cast<Code*>(code);
+
+  // TODO(jgruber,v8:6666): Support embedded builtins here. We'd need to pass
+  // in the current isolate. This DCHECK looks strange but should crash when the
+  // given address is not within the managed heap.
+  DCHECK(result->GetHeap()->Contains(result));
+
   return result;
 }
 
