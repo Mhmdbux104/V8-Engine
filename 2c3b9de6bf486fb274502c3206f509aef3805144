@@ -105,6 +105,24 @@
       "revId": "2c3b9de6bf486fb274502c3206f509aef3805144",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18b45d90_af425d56",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7287,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-08T17:06:47Z",
+      "side": 1,
+      "message": "It makes sense to have a DCHECK here (especially) if we don\u0027t know why this shouldn\u0027t happen. It sounds like the spec is also broken and it should have an assert as well.",
+      "parentUuid": "fee64b79_71d63396",
+      "revId": "2c3b9de6bf486fb274502c3206f509aef3805144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
