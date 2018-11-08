@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3783a157_533a4c82",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5191,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-08T14:14:26Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct. At least for one-byte strings (String::IsOneByteRepresentationUnderneath) you can tell that it is one-byte.",
+      "range": {
+        "startLine": 5191,
+        "startChar": 2,
+        "endLine": 5191,
+        "endChar": 39
+      },
+      "revId": "9ca620c8809d8dae4261ee133634b57846d7f45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2392b05_8b091df7",
+        "filename": "src/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5307,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-08T14:14:26Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 5307,
+        "startChar": 14,
+        "endLine": 5307,
+        "endChar": 33
+      },
+      "revId": "9ca620c8809d8dae4261ee133634b57846d7f45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
