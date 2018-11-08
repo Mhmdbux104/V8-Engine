@@ -42,6 +42,7 @@
 namespace U_ICU_NAMESPACE {
 
 class RegexMatcher;
+class UObject;
 
 }  // namespace U_ICU_NAMESPACE
 #endif  // V8_INTL_SUPPORT
@@ -1211,6 +1212,15 @@ class Isolate final : private HiddenFactory {
     default_locale_ = locale;
   }
 
+  // enum to access the icu object cache.
+  enum ICUObjectCacheType{
+      kDefaultCollator, kDefaultNumberFormat, kDefaultSimpleDateFormat,
+      kDefaultSimpleDateFormatForTime, kDefaultSimpleDateFormatForDate};
+
+  std::shared_ptr<icu::UObject>& get_cached_icu_object(
+      ICUObjectCacheType cache_type);
+
+  void clear_cached_icu_object(ICUObjectCacheType cache_type);
 #if USE_CHROMIUM_ICU == 0 && U_ICU_VERSION_MAJOR_NUM < 63
   void set_language_tag_regexp_matchers(
       icu::RegexMatcher* language_singleton_regexp_matcher,
@@ -1772,6 +1782,10 @@ class Isolate final : private HiddenFactory {
   icu::RegexMatcher* language_variant_regexp_matcher_ = nullptr;
 #endif  // USE_CHROMIUM_ICU == 0 && U_ICU_VERSION_MAJOR_NUM < 63
   std::string default_locale_;
+
+  std::unordered_map<ICUObjectCacheType, std::shared_ptr<icu::UObject>>
+      icu_object_cache_;
+
 #endif  // V8_INTL_SUPPORT
 
   // Whether the isolate has been created for snapshotting.
