@@ -53,6 +53,9 @@ namespace wasm {
 
 namespace {
 
+// Callbacks will receive either {kFailedCompilation} or both
+// {kFinishedBaselineCompilation} and {kFinishedTopTierCompilation}, in that
+// order. If tier up is off, both events are delivered right after each other.
 enum class CompilationEvent : uint8_t {
   kFinishedBaselineCompilation,
   kFinishedTopTierCompilation,
@@ -2433,36 +2436,47 @@ class AsyncCompileJob::CompilationStateCallback {
     // This callback is only being called from a foreground task.
     switch (event) {
       case CompilationEvent::kFinishedBaselineCompilation:
+        DCHECK(!last_event_.has_value());
         if (job_->DecrementAndCheckFinisherCount()) {
           job_->isolate()->set_context(*job_->native_context_);
           job_->FinishCompile(true);
         }
-        return;
-      case CompilationEvent::kFinishedTopTierCompilation: {
+        break;
+      case CompilationEvent::kFinishedTopTierCompilation:
+        DCHECK_EQ(CompilationEvent::kFinishedBaselineCompilation, last_event_);
         // Notify embedder that compilation is finished.
-        std::shared_ptr<StreamingDecoder> stream = job_->stream_.lock();
-        if (stream && stream->module_compiled_callback()) {
-          stream->module_compiled_callback()(job_->module_object_);
+        if (std::shared_ptr<StreamingDecoder> stream = job_->stream_.lock()) {
+          if (stream->module_compiled_callback()) {
+            stream->module_compiled_callback()(job_->module_object_);
+          }
         }
-        return;
-      }
-      case CompilationEvent::kFailedCompilation: {
+        break;
+      case CompilationEvent::kFailedCompilation:
+        DCHECK(!last_event_.has_value());
         DCHECK_NOT_NULL(error_result);
 
         job_->isolate()->set_context(*job_->native_context_);
-        ErrorThrower thrower(job_->isolate(), "AsyncCompilation");
-        thrower.CompileFailed(*error_result);
-        Handle<Object> error = thrower.Reify();
+        {
+          ErrorThrower thrower(job_->isolate(), "AsyncCompilation");
+          thrower.CompileFailed(*error_result);
+          Handle<Object> error = thrower.Reify();
+          job_->AsyncCompileFailed(error);
+        }
 
-        job_->AsyncCompileFailed(error);
-        return;
-      }
+        break;
+      default:
+        UNREACHABLE();
     }
-    UNREACHABLE();
+#ifdef DEBUG
+    last_event_ = event;
+#endif
   }
 
  private:
   std::shared_ptr<AsyncCompileJob> job_;
+#ifdef DEBUG
+  base::Optional<CompilationEvent> last_event_;
+#endif
 };
 
 // A closure to run a compilation step (either as foreground or background
