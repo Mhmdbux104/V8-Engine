@@ -87,12 +87,23 @@ class EmbeddedData final {
   const uint8_t* data() const { return data_; }
   uint32_t size() const { return size_; }
 
+  Address data_address() const {
+    return reinterpret_cast<internal::Address>(data_);
+  }
+
   void Dispose() { delete[] data_; }
 
   Address InstructionStartOfBuiltin(int i) const;
   uint32_t InstructionSizeOfBuiltin(int i) const;
 
   bool ContainsBuiltin(int i) const { return InstructionSizeOfBuiltin(i) > 0; }
+  bool ContainsAddress(Address addr) {
+    return IsInRange(addr, data_address(), data_address() + size_);
+  }
+
+  uint32_t AddressForHashing(Address addr) {
+    return static_cast<uint32_t>(addr - data_address());
+  }
 
   // Padded with kCodeAlignment.
   uint32_t PaddedInstructionSizeOfBuiltin(int i) const {

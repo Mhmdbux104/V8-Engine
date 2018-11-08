@@ -14,6 +14,7 @@
 #include "src/objects/slots.h"
 #include "src/register-configuration.h"
 #include "src/safepoint-table.h"
+#include "src/snapshot/snapshot.h"
 #include "src/string-stream.h"
 #include "src/visitors.h"
 #include "src/vm-state-inl.h"
@@ -2134,8 +2135,16 @@ InnerPointerToCodeCache::InnerPointerToCodeCacheEntry*
     InnerPointerToCodeCache::GetCacheEntry(Address inner_pointer) {
   isolate_->counters()->pc_to_code()->Increment();
   DCHECK(base::bits::IsPowerOfTwo(kInnerPointerToCodeCacheSize));
-  uint32_t hash = ComputeUnseededHash(
-      ObjectAddressForHashing(reinterpret_cast<void*>(inner_pointer)));
+  uint32_t hashable_addr;
+  EmbeddedData d = EmbeddedData::FromBlob();
+  if (d.ContainsAddress(inner_pointer)) {
+    // Ensure that we get predictable hashes for addresses in embedded code.
+    hashable_addr = d.AddressForHashing(inner_pointer);
+  } else {
+    hashable_addr =
+        ObjectAddressForHashing(reinterpret_cast<void*>(inner_pointer));
+  }
+  uint32_t hash = ComputeUnseededHash(hashable_addr);
   uint32_t index = hash & (kInnerPointerToCodeCacheSize - 1);
   InnerPointerToCodeCacheEntry* entry = cache(index);
   if (entry->inner_pointer == inner_pointer) {
