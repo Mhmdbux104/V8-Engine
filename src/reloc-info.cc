@@ -373,6 +373,7 @@ void RelocInfo::set_target_address(Address target,
   if (write_barrier_mode == UPDATE_WRITE_BARRIER && host() != nullptr &&
       IsCodeTargetMode(rmode_)) {
     Code* target_code = Code::GetCodeFromTargetAddress(target);
+    DCHECK(target_code->IsCode());
     MarkingBarrierForCode(host(), this, target_code);
   }
 }
@@ -455,6 +456,7 @@ void RelocInfo::Print(Isolate* isolate, std::ostream& os) {  // NOLINT
        << ")";
   } else if (IsCodeTargetMode(rmode_)) {
     const Address code_target = target_address();
+    CHECK(!InstructionStream::PcIsOffHeap(isolate, code_target));
     Code* code = Code::GetCodeFromTargetAddress(code_target);
     DCHECK(code->IsCode());
     os << " (" << Code::Kind2String(code->kind());

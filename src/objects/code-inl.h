@@ -548,13 +548,10 @@ Address Code::constant_pool() const {
 }
 
 Code* Code::GetCodeFromTargetAddress(Address address) {
-  {
-    // TODO(jgruber,v8:6666): Support embedded builtins here. We'd need to pass
-    // in the current isolate.
-    Address start = reinterpret_cast<Address>(Isolate::CurrentEmbeddedBlob());
-    Address end = start + Isolate::CurrentEmbeddedBlobSize();
-    CHECK(address < start || address >= end);
-  }
+  // Note: This function requires the target address to be located on the
+  // managed heap and point exactly at the first instruction of a Code object.
+  // Specifically, this means that target addresses pointing into an embedded
+  // builtin are unsupported (use Heap::GcSafeFindCodeForInnerPointer instead).
 
   HeapObject* code = HeapObject::FromAddress(address - Code::kHeaderSize);
   // GetCodeFromTargetAddress might be called when marking objects during mark
@@ -562,6 +559,16 @@ Code* Code::GetCodeFromTargetAddress(Address address) {
   // Code::cast. Code::cast does not work when the object's map is
   // marked.
   Code* result = reinterpret_cast<Code*>(code);
+
+  // This function is called during garbage collection and thus can verify
+  // neither the result object's type nor that it is contained by the managed
+  // heap (we may currently be evacuating). What we can verify though is that
+  // the Code object points at a valid Isolate.
+  static_assert(std::is_base_of<NeverReadOnlySpaceObject, Code>::value,
+                "Cannot fetch the isolate from objects in ReadOnlySpace.");
+  DCHECK_EQ(IsolateData::kMagicNumberValue,
+            result->GetIsolate()->isolate_data()->magic_number());
+
   return result;
 }
 
