@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6072ef3_d0ec13d0",
+        "filename": "test/message/fail/invalid-spread-2.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-11-08T16:00:36Z",
+      "side": 1,
+      "message": "This is in line with what we do for default arguments for rest:\n\n(...a\u003d1)\n    ^\nSyntaxError: Rest parameter may not have a default initializer",
+      "revId": "66a92e73a89a60efc59031dbe19a5ad73a4c0397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
