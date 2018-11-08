@@ -65,7 +65,8 @@ Reduction DeadCodeElimination::Reduce(Node* node) {
     case IrOpcode::kDeoptimize:
     case IrOpcode::kReturn:
     case IrOpcode::kTerminate:
-      return ReduceDeoptimizeOrReturnOrTerminate(node);
+    case IrOpcode::kTailCall:
+      return ReduceGraphTerminatorExceptThrow(node);
     case IrOpcode::kThrow:
       return PropagateDeadControl(node);
     case IrOpcode::kBranch:
@@ -281,10 +282,9 @@ Reduction DeadCodeElimination::ReduceEffectNode(Node* node) {
   return NoChange();
 }
 
-Reduction DeadCodeElimination::ReduceDeoptimizeOrReturnOrTerminate(Node* node) {
-  DCHECK(node->opcode() == IrOpcode::kDeoptimize ||
-         node->opcode() == IrOpcode::kReturn ||
-         node->opcode() == IrOpcode::kTerminate);
+Reduction DeadCodeElimination::ReduceGraphTerminatorExceptThrow(Node* node) {
+  DCHECK(IrOpcode::IsGraphTerminator(node->opcode()) &&
+         node->opcode() != IrOpcode::kThrow);
   Reduction reduction = PropagateDeadControl(node);
   if (reduction.Changed()) return reduction;
   if (FindDeadInput(node) != nullptr) {
