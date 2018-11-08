@@ -102,7 +102,6 @@ class V8_EXPORT_PRIVATE Cancelable {
   bool IsRunning() const {
     return status_.load(std::memory_order_acquire) == kRunning;
   }
-  intptr_t CancelAttempts() { return cancel_counter_; }
 
  private:
   friend class CancelableTaskManager;
@@ -116,13 +115,7 @@ class V8_EXPORT_PRIVATE Cancelable {
 
   // Use {CancelableTaskManager} to abort a task that has not yet been
   // executed.
-  bool Cancel() {
-    if (CompareExchangeStatus(kWaiting, kCanceled)) {
-      return true;
-    }
-    cancel_counter_++;
-    return false;
-  }
+  bool Cancel() { return CompareExchangeStatus(kWaiting, kCanceled); }
 
   bool CompareExchangeStatus(Status expected, Status desired) {
     return status_.compare_exchange_strong(expected, desired,
@@ -132,11 +125,6 @@ class V8_EXPORT_PRIVATE Cancelable {
   CancelableTaskManager* const parent_;
   std::atomic<Status> status_{kWaiting};
   const CancelableTaskManager::Id id_;
-
-  // The counter is incremented for failing tries to cancel a task. This can be
-  // used by the task itself as an indication how often external entities tried
-  // to abort it.
-  std::atomic<intptr_t> cancel_counter_{0};
 
   DISALLOW_COPY_AND_ASSIGN(Cancelable);
 };
