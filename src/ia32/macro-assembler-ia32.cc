@@ -975,7 +975,12 @@ void MacroAssembler::CallStub(CodeStub* stub) {
 
 void TurboAssembler::CallStubDelayed(CodeStub* stub) {
   DCHECK(AllowThisStubCall(stub));  // Calls are not allowed in some stubs.
-  call(stub);
+  if (isolate() != nullptr && isolate()->ShouldLoadConstantsFromRootList()) {
+    stub->set_isolate(isolate());
+    Call(stub->GetCode(), RelocInfo::CODE_TARGET);
+  } else {
+    call(stub);
+  }
 }
 
 void MacroAssembler::TailCallStub(CodeStub* stub) {
@@ -1865,7 +1870,7 @@ void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
         // Inline the trampoline.
         RecordCommentForOffHeapTrampoline(builtin_index);
         CHECK_NE(builtin_index, Builtins::kNoBuiltinId);
-        EmbeddedData d = EmbeddedData::FromBlob();
+        EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate());
         Address entry = d.InstructionStartOfBuiltin(builtin_index);
         call(entry, RelocInfo::OFF_HEAP_TARGET);
         return;
@@ -1891,7 +1896,7 @@ void TurboAssembler::Jump(Handle<Code> code_object, RelocInfo::Mode rmode) {
         // Inline the trampoline.
         RecordCommentForOffHeapTrampoline(builtin_index);
         CHECK_NE(builtin_index, Builtins::kNoBuiltinId);
-        EmbeddedData d = EmbeddedData::FromBlob();
+        EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate());
         Address entry = d.InstructionStartOfBuiltin(builtin_index);
         jmp(entry, RelocInfo::OFF_HEAP_TARGET);
         return;

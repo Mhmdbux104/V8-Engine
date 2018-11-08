@@ -3845,7 +3845,7 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
       // Inline the trampoline.
       RecordCommentForOffHeapTrampoline(builtin_index);
       CHECK_NE(builtin_index, Builtins::kNoBuiltinId);
-      EmbeddedData d = EmbeddedData::FromBlob();
+      EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate());
       Address entry = d.InstructionStartOfBuiltin(builtin_index);
       li(t9, Operand(entry, RelocInfo::OFF_HEAP_TARGET));
       Jump(t9, 0, cond, rs, rt, bd);
@@ -3965,7 +3965,7 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
       // Inline the trampoline.
       RecordCommentForOffHeapTrampoline(builtin_index);
       CHECK_NE(builtin_index, Builtins::kNoBuiltinId);
-      EmbeddedData d = EmbeddedData::FromBlob();
+      EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate());
       Address entry = d.InstructionStartOfBuiltin(builtin_index);
       li(t9, Operand(entry, RelocInfo::OFF_HEAP_TARGET));
       Call(t9, 0, cond, rs, rt, bd);
@@ -4474,12 +4474,16 @@ void TurboAssembler::CallStubDelayed(CodeStub* stub, Condition cond,
                                      Register r1, const Operand& r2,
                                      BranchDelaySlot bd) {
   DCHECK(AllowThisStubCall(stub));  // Stub calls are not allowed in some stubs.
-
-  BlockTrampolinePoolScope block_trampoline_pool(this);
-  UseScratchRegisterScope temps(this);
-  Register scratch = temps.Acquire();
-  li(scratch, Operand::EmbeddedCode(stub));
-  Call(scratch);
+  if (isolate() != nullptr && isolate()->ShouldLoadConstantsFromRootList()) {
+    stub->set_isolate(isolate());
+    Call(stub->GetCode(), RelocInfo::CODE_TARGET, cond, r1, r2, bd);
+  } else {
+    BlockTrampolinePoolScope block_trampoline_pool(this);
+    UseScratchRegisterScope temps(this);
+    Register scratch = temps.Acquire();
+    li(scratch, Operand::EmbeddedCode(stub));
+    Call(scratch);
+  }
 }
 
 void MacroAssembler::TailCallStub(CodeStub* stub,

@@ -96,30 +96,15 @@ extern const uint8_t* TrustedEmbeddedBlob();
 extern uint32_t TrustedEmbeddedBlobSize();
 #endif
 
-namespace {
-// These variables provide access to the current embedded blob without requiring
-// an isolate instance. This is needed e.g. by Code::InstructionStart, which may
-// not have access to an isolate but still needs to access the embedded blob.
-// The variables are initialized by each isolate in Init(). Writes and reads are
-// relaxed since we can guarantee that the current thread has initialized these
-// variables before accessing them. Different threads may race, but this is fine
-// since they all attempt to set the same values of the blob pointer and size.
-
-std::atomic<const uint8_t*> current_embedded_blob_(nullptr);
-std::atomic<uint32_t> current_embedded_blob_size_(0);
-}  // namespace
-
 void Isolate::SetEmbeddedBlob(const uint8_t* blob, uint32_t blob_size) {
   embedded_blob_ = blob;
   embedded_blob_size_ = blob_size;
-  current_embedded_blob_.store(blob, std::memory_order_relaxed);
-  current_embedded_blob_size_.store(blob_size, std::memory_order_relaxed);
 
 #ifdef DEBUG
   if (blob != nullptr) {
     // Verify that the contents of the embedded blob are unchanged from
     // serialization-time, just to ensure the compiler isn't messing with us.
-    EmbeddedData d = EmbeddedData::FromBlob();
+    EmbeddedData d = EmbeddedData::FromCurrentBlob(this);
     CHECK_EQ(d.Hash(), d.CreateHash());
   }
 #endif  // DEBUG
@@ -127,17 +112,6 @@ void Isolate::SetEmbeddedBlob(const uint8_t* blob, uint32_t blob_size) {
 
 const uint8_t* Isolate::embedded_blob() const { return embedded_blob_; }
 uint32_t Isolate::embedded_blob_size() const { return embedded_blob_size_; }
-
-// static
-const uint8_t* Isolate::CurrentEmbeddedBlob() {
-  return current_embedded_blob_.load(std::memory_order::memory_order_relaxed);
-}
-
-// static
-uint32_t Isolate::CurrentEmbeddedBlobSize() {
-  return current_embedded_blob_size_.load(
-      std::memory_order::memory_order_relaxed);
-}
 
 void ThreadLocalTop::Initialize(Isolate* isolate) {
   *this = ThreadLocalTop();
@@ -3032,7 +3006,7 @@ void CreateOffHeapTrampolines(Isolate* isolate) {
   HandleScope scope(isolate);
   Builtins* builtins = isolate->builtins();
 
-  EmbeddedData d = EmbeddedData::FromBlob();
+  EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate);
 
   CodeSpaceMemoryModificationScope code_allocation(isolate->heap());
   for (int i = 0; i < Builtins::builtin_count; i++) {

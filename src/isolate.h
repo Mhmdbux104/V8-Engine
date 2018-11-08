@@ -1497,9 +1497,6 @@ class Isolate final : private HiddenFactory {
     return builtins_constants_table_builder_;
   }
 
-  static const uint8_t* CurrentEmbeddedBlob();
-  static uint32_t CurrentEmbeddedBlobSize();
-
   // These always return the same result as static methods above, but don't
   // access the global atomic variable (and thus *might be* slightly faster).
   const uint8_t* embedded_blob() const;

@@ -197,7 +197,7 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
           Builtins::IsIsolateIndependent(builtin_index)) {
         // Inline the trampoline.
         RecordCommentForOffHeapTrampoline(builtin_index);
-        EmbeddedData d = EmbeddedData::FromBlob();
+        EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate());
         Address entry = d.InstructionStartOfBuiltin(builtin_index);
         // Use ip directly instead of using UseScratchRegisterScope, as we do
         // not preserve scratch registers across calls.
@@ -270,7 +270,7 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
         // Inline the trampoline.
         RecordCommentForOffHeapTrampoline(builtin_index);
         DCHECK(Builtins::IsBuiltinId(builtin_index));
-        EmbeddedData d = EmbeddedData::FromBlob();
+        EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate());
         Address entry = d.InstructionStartOfBuiltin(builtin_index);
         // Use ip directly instead of using UseScratchRegisterScope, as we do
         // not preserve scratch registers across calls.
@@ -1567,13 +1567,17 @@ void MacroAssembler::CallStub(CodeStub* stub, Condition cond) {
 
 void TurboAssembler::CallStubDelayed(CodeStub* stub) {
   DCHECK(AllowThisStubCall(stub));  // Stub calls are not allowed in some stubs.
+  if (isolate() != nullptr && isolate()->ShouldLoadConstantsFromRootList()) {
+    stub->set_isolate(isolate());
+    Call(stub->GetCode(), RelocInfo::CODE_TARGET);
+  } else {
+    // Block constant pool for the call instruction sequence.
+    ConstantPoolUnavailableScope constant_pool_unavailable(this);
 
-  // Block constant pool for the call instruction sequence.
-  ConstantPoolUnavailableScope constant_pool_unavailable(this);
-
-  mov(ip, Operand::EmbeddedCode(stub));
-  mtctr(ip);
-  bctrl();
+    mov(ip, Operand::EmbeddedCode(stub));
+    mtctr(ip);
+    bctrl();
+  }
 }
 
 void MacroAssembler::TailCallStub(CodeStub* stub, Condition cond) {
