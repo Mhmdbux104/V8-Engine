@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bcb78adc_be2a067c",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2095,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-11-08T14:30:06Z",
+      "side": 1,
+      "message": "Yes, my understanding as well.  I looked through the StringIndexOf TFS and experimented with trying to redefine index and length properties on the ToString-ed flags string, I don\u0027t think it\u0027s possibly for side-effects.",
+      "parentUuid": "438a5026_74286305",
+      "revId": "b98a50109cd688bb20e0c91200548ab1981c2fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8a63e6d_50ca4834",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "b98a50109cd688bb20e0c91200548ab1981c2fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed1a598d_ae75b1b6",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-11-08T14:30:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8a63e6d_50ca4834",
+      "revId": "b98a50109cd688bb20e0c91200548ab1981c2fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
