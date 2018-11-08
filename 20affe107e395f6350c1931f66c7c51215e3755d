@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "410b4de9_b7d86fca",
+        "filename": "src/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4993,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-08T09:29:51Z",
+      "side": 1,
+      "message": "I\u0027m sorry that I broke this but... In my CL I wanted to change this operation to compare only lower 32 bits and not the whole word (with enabled pointer compression the upper 32 bits of a cleared weak reference will not be 0). Is this comparison doing the right thing?",
+      "revId": "20affe107e395f6350c1931f66c7c51215e3755d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
