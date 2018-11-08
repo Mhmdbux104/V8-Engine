@@ -14556,6 +14556,9 @@ class SetFunctionEntryHookTest {
     instance_->OnEntryHook(function, return_addr_location);
   }
 
+  static void NoopEntryHook(uintptr_t function,
+                            uintptr_t return_addr_location) {}
+
   static void RuntimeCallback(const v8::FunctionCallbackInfo<v8::Value>& args) {
     CHECK_NOT_NULL(instance_);
     args.GetReturnValue().Set(v8_num(42));
@@ -14836,7 +14839,10 @@ void SetFunctionEntryHookTest::RunTest() {
   Reset();
 
   // Make sure a second isolate is unaffected by the previous entry hook.
+  // Set a dummy entry hook to preserve a deterministic builtins constants
+  // table in this second isolate.
   create_params = v8::Isolate::CreateParams();
+  create_params.entry_hook = NoopEntryHook;
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   isolate = v8::Isolate::New(create_params);
   {
