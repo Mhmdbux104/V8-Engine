@@ -545,7 +545,7 @@ bool Deserializer::ReadData(UnalignedSlot current, UnalignedSlot limit,
         current.Advance(skip);
 
         CHECK_NOT_NULL(isolate->embedded_blob());
-        EmbeddedData d = EmbeddedData::FromBlob();
+        EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate);
         Address address = d.InstructionStartOfBuiltin(builtin_index);
         CHECK_NE(kNullAddress, address);
 

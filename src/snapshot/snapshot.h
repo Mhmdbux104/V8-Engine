@@ -52,8 +52,8 @@ class SnapshotData : public SerializedData {
 
 class EmbeddedData final {
  public:
-  static EmbeddedData FromIsolate(Isolate* isolate);
-  static EmbeddedData FromBlob();
+  static EmbeddedData CreateFromIsolate(Isolate* isolate);
+  static EmbeddedData FromCurrentBlob(Isolate* isolate);
 
   const uint8_t* data() const { return data_; }
   uint32_t size() const { return size_; }

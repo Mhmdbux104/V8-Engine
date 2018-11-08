@@ -548,20 +548,23 @@ Address Code::constant_pool() const {
 }
 
 Code* Code::GetCodeFromTargetAddress(Address address) {
-  {
-    // TODO(jgruber,v8:6666): Support embedded builtins here. We'd need to pass
-    // in the current isolate.
-    Address start = reinterpret_cast<Address>(Isolate::CurrentEmbeddedBlob());
-    Address end = start + Isolate::CurrentEmbeddedBlobSize();
-    CHECK(address < start || address >= end);
-  }
-
   HeapObject* code = HeapObject::FromAddress(address - Code::kHeaderSize);
   // GetCodeFromTargetAddress might be called when marking objects during mark
   // sweep. reinterpret_cast is therefore used instead of the more appropriate
   // Code::cast. Code::cast does not work when the object's map is
   // marked.
   Code* result = reinterpret_cast<Code*>(code);
+
+  // TODO(jgruber,v8:6666): Support embedded builtins here. We'd need to pass
+  // in the current isolate.
+  // Unfortunately we can only do a very weak DCHECK here that verifies the
+  // Isolate can be fetched from the result object (so it's likely valid). We
+  // cannot check its type (see the comment above). And we cannot check it's
+  // contained in the heap (due to Code-like objects produced by wasm). So we at
+  // least verify the magic number contained within the isolate.
+  DCHECK_EQ(IsolateData::kRootRegisterSentinel,
+            result->GetIsolate()->isolate_data()->magic_number());
+
   return result;
 }
 

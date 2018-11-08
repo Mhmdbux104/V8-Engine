@@ -197,7 +197,7 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
           Builtins::IsIsolateIndependent(builtin_index)) {
         // Inline the trampoline.
         RecordCommentForOffHeapTrampoline(builtin_index);
-        EmbeddedData d = EmbeddedData::FromBlob();
+        EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate());
         Address entry = d.InstructionStartOfBuiltin(builtin_index);
         // Use ip directly instead of using UseScratchRegisterScope, as we do
         // not preserve scratch registers across calls.
@@ -270,7 +270,7 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
         // Inline the trampoline.
         RecordCommentForOffHeapTrampoline(builtin_index);
         DCHECK(Builtins::IsBuiltinId(builtin_index));
-        EmbeddedData d = EmbeddedData::FromBlob();
+        EmbeddedData d = EmbeddedData::FromCurrentBlob(isolate());
         Address entry = d.InstructionStartOfBuiltin(builtin_index);
         // Use ip directly instead of using UseScratchRegisterScope, as we do
         // not preserve scratch registers across calls.

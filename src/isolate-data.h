@@ -94,6 +94,8 @@ class IsolateData final {
 
   Object** builtins() { return &builtins_[0]; }
 
+  intptr_t magic_number() const { return magic_number_; }
+
   // For root register verification.
   // TODO(v8:6666): Remove once the root register is fully supported on ia32.
   static constexpr intptr_t kRootRegisterSentinel = 0xcafeca11;

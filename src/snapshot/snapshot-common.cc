@@ -257,7 +257,9 @@ void FinalizeEmbeddedCodeTargets(Isolate* isolate, EmbeddedData* blob) {
 
       RelocInfo* rinfo = on_heap_it.rinfo();
       DCHECK_EQ(rinfo->rmode(), off_heap_it.rinfo()->rmode());
+      CHECK(!InstructionStream::PcIsOffHeap(isolate, rinfo->target_address()));
       Code* target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+      CHECK(target->IsCode());
       CHECK(Builtins::IsIsolateIndependentBuiltin(target));
 
       // Do not emit write-barrier for off-heap writes.
@@ -281,7 +283,7 @@ void FinalizeEmbeddedCodeTargets(Isolate* isolate, EmbeddedData* blob) {
 }  // namespace
 
 // static
-EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
+EmbeddedData EmbeddedData::CreateFromIsolate(Isolate* isolate) {
   Builtins* builtins = isolate->builtins();
 
   // Store instruction stream lengths and offsets.
@@ -375,9 +377,9 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
   return d;
 }
 
-EmbeddedData EmbeddedData::FromBlob() {
-  const uint8_t* data = Isolate::CurrentEmbeddedBlob();
-  uint32_t size = Isolate::CurrentEmbeddedBlobSize();
+EmbeddedData EmbeddedData::FromCurrentBlob(Isolate* isolate) {
+  const uint8_t* data = isolate->embedded_blob();
+  uint32_t size = isolate->embedded_blob_size();
   DCHECK_NOT_NULL(data);
   DCHECK_LT(0, size);
   return {data, size};
