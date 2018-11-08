@@ -22,6 +22,30 @@
       "revId": "0fa9c41197c92c7de4a3cb8abc1f63e80ec1a7f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be9ab68_14d20411",
+        "filename": "test/unittests/cancelable-tasks-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-08T16:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c86d7e6_f8e02a46",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 64
+      },
+      "revId": "0fa9c41197c92c7de4a3cb8abc1f63e80ec1a7f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
