@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09142fd7_f304ccf8",
+        "filename": "src/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2140,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-08T19:56:17Z",
+      "side": 1,
+      "message": "This will fail for builds without embedded builtins (they don\u0027t have embedded blobs). Suggestion:\n\n if (InstructionStream::PcIsOffHeap(isolate_, inner_pointer)) {\n   ...\n }\n\n(Yes InstructionStream and EmbeddedData should be merged at some point.)",
+      "revId": "696051daac58ddff62f974780dda792984f918b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a86fd423_aec0cbd4",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-08T19:56:17Z",
+      "side": 1,
+      "message": "nit: Could we inline the reinterpret case below until there\u0027s another use site?",
+      "revId": "696051daac58ddff62f974780dda792984f918b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08af555b_66cb8f26",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-08T19:56:17Z",
+      "side": 1,
+      "message": "This duplicates InstructionStream::PcIsOffHeap, let\u0027s remove it and merge the two classes at some point.",
+      "revId": "696051daac58ddff62f974780dda792984f918b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4de3083_dacccda6",
+        "filename": "src/snapshot/snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-08T19:56:17Z",
+      "side": 1,
+      "message": "Please DCHECK that addr is within the expected range.",
+      "revId": "696051daac58ddff62f974780dda792984f918b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
