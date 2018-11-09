@@ -22,6 +22,53 @@
       "revId": "4ff93e7d0035823523fd93c670a6561176d0671f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "977555f9_711a1af5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-09T12:31:27Z",
+      "side": 1,
+      "message": "+1.",
+      "parentUuid": "613fe5c3_4bebcfa4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "4ff93e7d0035823523fd93c670a6561176d0671f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "093e5169_11b40363",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-09T12:31:27Z",
+      "side": 1,
+      "message": "Note: With this, we can likely remove bunch of SetType calls from the load elimination phase (since nodes will be typed automatically).",
+      "range": {
+        "startLine": 2104,
+        "startChar": 2,
+        "endLine": 2104,
+        "endChar": 22
+      },
+      "revId": "4ff93e7d0035823523fd93c670a6561176d0671f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
