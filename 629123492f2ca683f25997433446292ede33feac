@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e434aabb_a37454a4",
+        "filename": "src/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-09T07:26:43Z",
+      "side": 1,
+      "message": "Summarize is called in a lot of places. Only one of them uses parameters, and only behind a flag (for now). GetParameters allocates onto the heap, increasing GC pressure.\n\nI would feel a lot more comfortable if this is done optionally or on-demand.",
+      "range": {
+        "startLine": 1068,
+        "startChar": 6,
+        "endLine": 1068,
+        "endChar": 21
+      },
+      "revId": "629123492f2ca683f25997433446292ede33feac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dbf2356_4cf929fd",
+        "filename": "src/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-09T07:26:43Z",
+      "side": 1,
+      "message": "I think this is wrong. If you are in an inlined frame, this gives you the parameters for the call to the outer function. E.g.\n\nfunction bar(a) {\n  throw new Error();\n}\n\nfunction foo(a, b) {\n  bar(a+1);\n}\n\nfoo(1)\n\nYou would get the parameter 1 twice.\n\nPlease add tests. I\u0027m aware that at this point you can\u0027t add JS tests, but what about cctests?",
+      "range": {
+        "startLine": 1529,
+        "startChar": 26,
+        "endLine": 1529,
+        "endChar": 41
+      },
+      "revId": "629123492f2ca683f25997433446292ede33feac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
