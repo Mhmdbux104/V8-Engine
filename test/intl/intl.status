@@ -38,6 +38,10 @@
   '*': [SKIP],
 }],  # variant == no_wasm_traps
 
+['variant == stress', {
+  'regress-8413-*': [SKIP],
+}],  # variant == stress
+
 ['system == windows', {
   # noi18n cannot turn on ICU backend for Date
   'relative-time-format/default-locale-fr-CA': [SKIP],
