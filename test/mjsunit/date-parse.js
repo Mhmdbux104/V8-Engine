@@ -230,7 +230,12 @@ var testCasesMisc = [
     ['Jan 01 2000 08:00 PM UT', 946756800000],
     ['Jan 01 08:00 PM UT 2000', 946756800000],
     ['Saturday, 01-Jan-00 08:00 PM UT', 946756800000],
-    ['01 Jan 00 08:00 PM +0000', 946756800000]];
+    ['01 Jan 00 08:00 PM +0000', 946756800000],
+    // Test that date-only forms without a timezone are interpreted as UTC,
+    // including legacy implementation
+    ['2000-5-03', 957312000000],
+    ['2000-5-3', 957312000000],
+    ['2000-05-03', 957312000000]];
 
 // Test different version of the ES5 date time string format.
 var testCasesES5Misc = [
