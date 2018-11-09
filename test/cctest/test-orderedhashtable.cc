@@ -1302,7 +1302,7 @@ TEST(OrderedNameDictionaryInsertion) {
   CHECK(OrderedNameDictionary::HasKey(isolate, *dict, *key2));
 }
 
-TEST(OrderedNameDictionaryFindEntry) {
+TEST(OrderedNameDictionaryFindEntryAndValueAt) {
   LocalContext context;
   Isolate* isolate = GetIsolateFrom(&context);
   Factory* factory = isolate->factory();
@@ -1326,6 +1326,9 @@ TEST(OrderedNameDictionaryFindEntry) {
   int entry = dict->FindEntry(isolate, *key1);
   CHECK_NE(entry, OrderedNameDictionary::kNotFound);
 
+  Handle<Object> found = handle(dict->ValueAt(entry), isolate);
+  CHECK(found->SameValue(*value));
+
   Handle<Symbol> key2 = factory->NewSymbol();
   CHECK(!OrderedNameDictionary::HasKey(isolate, *dict, *key2));
   dict = OrderedNameDictionary::Add(isolate, dict, key2, value, details);
@@ -1337,9 +1340,13 @@ TEST(OrderedNameDictionaryFindEntry) {
 
   entry = dict->FindEntry(isolate, *key1);
   CHECK_NE(entry, OrderedNameDictionary::kNotFound);
+  found = handle(dict->ValueAt(entry), isolate);
+  CHECK(found->SameValue(*value));
 
   entry = dict->FindEntry(isolate, *key2);
   CHECK_NE(entry, OrderedNameDictionary::kNotFound);
+  found = handle(dict->ValueAt(entry), isolate);
+  CHECK(found->SameValue(*value));
 }
 
 }  // namespace test_orderedhashtable
