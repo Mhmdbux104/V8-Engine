@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "701880fb_0f917a6b",
+        "filename": "src/parsing/scanner-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-09T13:38:58Z",
+      "side": 1,
+      "message": "I like it! Added.",
+      "parentUuid": "50385bb3_bd74e364",
+      "revId": "b03ebec6a4d0711d57a302fa3f1666b493e9db26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27349ecb_c58c4bc7",
         "filename": "src/parsing/scanner-inl.h",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "99c96cd5_0542d057",
+        "filename": "src/parsing/scanner-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-09T13:38:58Z",
+      "side": 1,
+      "message": "Nice idea, done.",
+      "parentUuid": "27349ecb_c58c4bc7",
+      "revId": "b03ebec6a4d0711d57a302fa3f1666b493e9db26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca90e037_b33c0b52",
         "filename": "src/utils.h",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "b03ebec6a4d0711d57a302fa3f1666b493e9db26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebf02b37_2c86cbe2",
+        "filename": "src/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-09T13:38:58Z",
+      "side": 1,
+      "message": "Because of constexpr, the DCHECK_LE code is too non-constexpr-y (esp. building strings etc.)",
+      "parentUuid": "ca90e037_b33c0b52",
+      "revId": "b03ebec6a4d0711d57a302fa3f1666b493e9db26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
