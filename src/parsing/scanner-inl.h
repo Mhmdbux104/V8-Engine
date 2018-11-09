@@ -288,56 +288,137 @@ V8_INLINE Token::Value Scanner::ScanIdentifierOrKeyword() {
   return ScanIdentifierOrKeywordInner(&literal);
 }
 
+// Character flags for the fast path of scanning a keyword or identifier token.
+enum class ScanFlags : uint8_t {
+  kTerminatesLiteral = 1 << 0,
+  // "Cannot" rather than "can" so that this flag can be ORed together across
+  // multiple characters.
+  kCannotBeKeyword = 1 << 1,
+  kNeedsSlowPath = 1 << 2,
+};
+constexpr uint8_t GetScanFlags(char c) {
+  uint8_t scan_flags = 0;
+  // Keywords are all lowercase and only contain letters and '_'. Note that
+  // non-identifier characters do not set this flag, so that it plays well with
+  // kTerminatesLiteral
+  // TODO(leszeks): We could probably get an even tighter measure here if not
+  // all letters are present in keywords.
+  if (IsAsciiIdentifier(c)) {
+    if (!IsInRange(c, 'a', 'z') && c != '_') {
+      scan_flags |= static_cast<uint8_t>(ScanFlags::kCannotBeKeyword);
+    }
+  }
+  // Anything that isn't an identifier character will terminate the literal, or
+  // at least terminates the literal fast path processing (like an escape).
+  if (!IsAsciiIdentifier(c)) {
+    scan_flags |= static_cast<uint8_t>(ScanFlags::kTerminatesLiteral);
+  }
+  // Escapes are processed on the slow path.
+  if (c == '\\') {
+    scan_flags |= static_cast<uint8_t>(ScanFlags::kNeedsSlowPath);
+  }
+  return scan_flags;
+}
+bool TerminatesLiteral(uint8_t scan_flags) {
+  return (scan_flags & static_cast<uint8_t>(ScanFlags::kTerminatesLiteral));
+}
+bool CanBeKeyword(uint8_t scan_flags) {
+  return !(scan_flags & static_cast<uint8_t>(ScanFlags::kCannotBeKeyword));
+}
+bool NeedsSlowPath(uint8_t scan_flags) {
+  return (scan_flags & static_cast<uint8_t>(ScanFlags::kNeedsSlowPath));
+}
+// Table of precomputed scan flags for the 128 ASCII characters, for branchless
+// flag calculation during the scan.
+static constexpr const uint8_t character_scan_flags[128] = {
+    GetScanFlags(0),   GetScanFlags(1),   GetScanFlags(2),   GetScanFlags(3),
+    GetScanFlags(4),   GetScanFlags(5),   GetScanFlags(6),   GetScanFlags(7),
+    GetScanFlags(8),   GetScanFlags(9),   GetScanFlags(10),  GetScanFlags(11),
+    GetScanFlags(12),  GetScanFlags(13),  GetScanFlags(14),  GetScanFlags(15),
+    GetScanFlags(16),  GetScanFlags(17),  GetScanFlags(18),  GetScanFlags(19),
+    GetScanFlags(20),  GetScanFlags(21),  GetScanFlags(22),  GetScanFlags(23),
+    GetScanFlags(24),  GetScanFlags(25),  GetScanFlags(26),  GetScanFlags(27),
+    GetScanFlags(28),  GetScanFlags(29),  GetScanFlags(30),  GetScanFlags(31),
+    GetScanFlags(32),  GetScanFlags(33),  GetScanFlags(34),  GetScanFlags(35),
+    GetScanFlags(36),  GetScanFlags(37),  GetScanFlags(38),  GetScanFlags(39),
+    GetScanFlags(40),  GetScanFlags(41),  GetScanFlags(42),  GetScanFlags(43),
+    GetScanFlags(44),  GetScanFlags(45),  GetScanFlags(46),  GetScanFlags(47),
+    GetScanFlags(48),  GetScanFlags(49),  GetScanFlags(50),  GetScanFlags(51),
+    GetScanFlags(52),  GetScanFlags(53),  GetScanFlags(54),  GetScanFlags(55),
+    GetScanFlags(56),  GetScanFlags(57),  GetScanFlags(58),  GetScanFlags(59),
+    GetScanFlags(60),  GetScanFlags(61),  GetScanFlags(62),  GetScanFlags(63),
+    GetScanFlags(64),  GetScanFlags(65),  GetScanFlags(66),  GetScanFlags(67),
+    GetScanFlags(68),  GetScanFlags(69),  GetScanFlags(70),  GetScanFlags(71),
+    GetScanFlags(72),  GetScanFlags(73),  GetScanFlags(74),  GetScanFlags(75),
+    GetScanFlags(76),  GetScanFlags(77),  GetScanFlags(78),  GetScanFlags(79),
+    GetScanFlags(80),  GetScanFlags(81),  GetScanFlags(82),  GetScanFlags(83),
+    GetScanFlags(84),  GetScanFlags(85),  GetScanFlags(86),  GetScanFlags(87),
+    GetScanFlags(88),  GetScanFlags(89),  GetScanFlags(90),  GetScanFlags(91),
+    GetScanFlags(92),  GetScanFlags(93),  GetScanFlags(94),  GetScanFlags(95),
+    GetScanFlags(96),  GetScanFlags(97),  GetScanFlags(98),  GetScanFlags(99),
+    GetScanFlags(100), GetScanFlags(101), GetScanFlags(102), GetScanFlags(103),
+    GetScanFlags(104), GetScanFlags(105), GetScanFlags(106), GetScanFlags(107),
+    GetScanFlags(108), GetScanFlags(109), GetScanFlags(110), GetScanFlags(111),
+    GetScanFlags(112), GetScanFlags(113), GetScanFlags(114), GetScanFlags(115),
+    GetScanFlags(116), GetScanFlags(117), GetScanFlags(118), GetScanFlags(119),
+    GetScanFlags(120), GetScanFlags(121), GetScanFlags(122), GetScanFlags(123),
+    GetScanFlags(124), GetScanFlags(125), GetScanFlags(126), GetScanFlags(127)};
+
 V8_INLINE Token::Value Scanner::ScanIdentifierOrKeywordInner(
     LiteralScope* literal) {
   DCHECK(unicode_cache_->IsIdentifierStart(c0_));
   bool escaped = false;
-  if (IsInRange(c0_, 'a', 'z') || c0_ == '_') {
-    do {
+
+  STATIC_ASSERT(arraysize(character_scan_flags) == kMaxAscii + 1);
+  if (V8_LIKELY(static_cast<uint32_t>(c0_) <= kMaxAscii)) {
+    if (V8_LIKELY(c0_ != '\\')) {
+      uint8_t scan_flags = character_scan_flags[c0_];
+      DCHECK(!TerminatesLiteral(scan_flags));
       AddLiteralChar(static_cast<char>(c0_));
-      Advance();
-    } while (IsInRange(c0_, 'a', 'z') || c0_ == '_');
+      AdvanceUntil([this, &scan_flags](uc32 c0) {
+        if (V8_UNLIKELY(static_cast<uint32_t>(c0_) > kMaxAscii)) {
+          // A non-ascii character means we need to drop through to the slow
+          // path.
+          // TODO(leszeks): This would be most efficient as a goto to the slow
+          // path, check codegen and maybe use a bool instead.
+          scan_flags |= static_cast<uint8_t>(ScanFlags::kNeedsSlowPath);
+          return false;
+        }
+        scan_flags |= character_scan_flags[c0];
+        if (TerminatesLiteral(scan_flags)) {
+          return true;
+        } else {
+          AddLiteralChar(static_cast<char>(c0));
+          return false;
+        }
+      });
 
-    if (IsDecimalDigit(c0_) || IsInRange(c0_, 'A', 'Z') || c0_ == '$') {
-      // Identifier starting with lowercase or _.
-      do {
-        AddLiteralChar(static_cast<char>(c0_));
-        Advance();
-      } while (IsAsciiIdentifier(c0_));
-
-      if (c0_ <= kMaxAscii && c0_ != '\\') {
-        literal->Complete();
-        return Token::IDENTIFIER;
+      if (V8_LIKELY(!NeedsSlowPath(scan_flags))) {
+        if (CanBeKeyword(scan_flags)) {
+          // Could be a keyword or identifier.
+          Vector<const uint8_t> chars = next().literal_chars.one_byte_literal();
+          Token::Value token =
+              KeywordOrIdentifierToken(chars.start(), chars.length());
+          if (token == Token::IDENTIFIER ||
+              token == Token::FUTURE_STRICT_RESERVED_WORD ||
+              Token::IsContextualKeyword(token))
+            literal->Complete();
+          return token;
+        } else {
+          literal->Complete();
+          return Token::IDENTIFIER;
+        }
       }
-    } else if (c0_ <= kMaxAscii && c0_ != '\\') {
-      // Only a-z+ or _: could be a keyword or identifier.
-      Vector<const uint8_t> chars = next().literal_chars.one_byte_literal();
-      Token::Value token =
-          KeywordOrIdentifierToken(chars.start(), chars.length());
-      if (token == Token::IDENTIFIER ||
-          token == Token::FUTURE_STRICT_RESERVED_WORD ||
-          Token::IsContextualKeyword(token))
-        literal->Complete();
-      return token;
+    } else {
+      // Special case for escapes at the start of an identifier.
+      escaped = true;
+      uc32 c = ScanIdentifierUnicodeEscape();
+      DCHECK(!unicode_cache_->IsIdentifierStart(-1));
+      if (c == '\\' || !unicode_cache_->IsIdentifierStart(c)) {
+        return Token::ILLEGAL;
+      }
+      AddLiteralChar(c);
     }
-  } else if (IsInRange(c0_, 'A', 'Z') || c0_ == '$') {
-    do {
-      AddLiteralChar(static_cast<char>(c0_));
-      Advance();
-    } while (IsAsciiIdentifier(c0_));
-
-    if (c0_ <= kMaxAscii && c0_ != '\\') {
-      literal->Complete();
-      return Token::IDENTIFIER;
-    }
-  } else if (c0_ == '\\') {
-    escaped = true;
-    uc32 c = ScanIdentifierUnicodeEscape();
-    DCHECK(!unicode_cache_->IsIdentifierStart(-1));
-    if (c == '\\' || !unicode_cache_->IsIdentifierStart(c)) {
-      return Token::ILLEGAL;
-    }
-    AddLiteralChar(c);
   }
 
   return ScanIdentifierOrKeywordInnerSlow(literal, escaped);
