@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55265f33_abba2db4",
+        "filename": "src/task-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-09T12:58:18Z",
+      "side": 1,
+      "message": "I think you should remove this function.\n(1) It is dead code at the moment.\n(2) It easily leads to bugs. The lifetime of most of the entities in V8 is bounded to the lifetime of the isolate, or maybe the lifetime of the wasm-engine. However, the lifetime of the platform is potentially longer. Therefore tasks in V8 should always be canceled when the isolate is torn down, or the wasm-engine is torn down.\n\nIf you really think that this function is necessary, and you plan to use it, then please add a big comment saying that other people should not use it, and use CancelableTasks instead.",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "7fa8f43c14c4b94a25baa4287441b217ca7004c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
