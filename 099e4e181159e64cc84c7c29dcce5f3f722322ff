@@ -116,6 +116,24 @@
     },
     {
       "key": {
+        "uuid": "f21a8d9f_8fdb418b",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-09T11:57:58Z",
+      "side": 1,
+      "message": "Frank -- this function needs to be removed.",
+      "parentUuid": "f5a2d72f_1b4b9d6f",
+      "revId": "099e4e181159e64cc84c7c29dcce5f3f722322ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2a9b820_2c51f534",
         "filename": "src/objects/js-list-format.cc",
         "patchSetId": 17
