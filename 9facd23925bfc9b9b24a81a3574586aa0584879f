@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acac9dd4_c9b98f37",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 5917,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-09T09:11:09Z",
+      "side": 1,
+      "message": "The result of this is that to when creating a custom startup snapshot, we cannot run microtasks.\n\nI\u0027d rather always set this here, and clear it when we serialize the context in PartialSerializer::Serialize. And assert there that the microtask queue is empty before clearing.\n\nWe could also use a test for this in test-serialize.cc, e.g. extend the script here to post to the microtask queue via async/await: https://cs.chromium.org/chromium/src/v8/test/cctest/test-serialize.cc?type\u003dcs\u0026q\u003dPartiallySerializeCustomContext\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d600",
+      "range": {
+        "startLine": 5914,
+        "startChar": 2,
+        "endLine": 5917,
+        "endChar": 3
+      },
+      "revId": "9facd23925bfc9b9b24a81a3574586aa0584879f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
