@@ -34,6 +34,24 @@
       "revId": "20affe107e395f6350c1931f66c7c51215e3755d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc2c4040_35a40fac",
+        "filename": "src/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4993,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-09T10:53:06Z",
+      "side": 1,
+      "message": "Ok, I see. Thank you.\nLet\u0027s postpone solving this problem till we start working on supporting pointer compression on MIPS64.",
+      "parentUuid": "f7e60a89_376a437c",
+      "revId": "20affe107e395f6350c1931f66c7c51215e3755d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
