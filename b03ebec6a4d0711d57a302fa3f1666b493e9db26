@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50385bb3_bd74e364",
+        "filename": "src/parsing/scanner-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-09T11:55:18Z",
+      "side": 1,
+      "message": "How about using something similar to INT_1_TO_63_LIST?",
+      "revId": "b03ebec6a4d0711d57a302fa3f1666b493e9db26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
