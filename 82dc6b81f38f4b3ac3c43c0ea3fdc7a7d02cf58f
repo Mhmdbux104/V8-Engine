@@ -16,6 +16,24 @@
       "revId": "82dc6b81f38f4b3ac3c43c0ea3fdc7a7d02cf58f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd421b5c_e1539049",
+        "filename": "src/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-09T13:55:43Z",
+      "side": 1,
+      "message": "as discussed offline: we\u0027ll leave it as is and do a follow-up CL to clean up things",
+      "parentUuid": "582f1079_a6e90cb8",
+      "revId": "82dc6b81f38f4b3ac3c43c0ea3fdc7a7d02cf58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
