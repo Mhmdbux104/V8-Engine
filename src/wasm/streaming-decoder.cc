@@ -76,9 +76,7 @@ void StreamingDecoder::Finish() {
   }
 
   TRACE_STREAMING("Finish\n");
-  if (!ok()) {
-    return;
-  }
+  if (!ok()) return;
 
   if (!state_->is_finishing_allowed()) {
     // The byte stream ended too early, we report an error.
@@ -105,10 +103,9 @@ void StreamingDecoder::Finish() {
 
 void StreamingDecoder::Abort() {
   TRACE_STREAMING("Abort\n");
-  if (ok()) {
-    ok_ = false;
-    processor_->OnAbort();
-  }
+  if (!ok()) return;  // Failed already.
+  processor_->OnAbort();
+  Fail();
 }
 
 void StreamingDecoder::SetModuleCompiledCallback(
