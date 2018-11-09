@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e19a047e_dea915b7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1806,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-09T12:43:32Z",
+      "side": 0,
+      "message": "Is this token needed?",
+      "range": {
+        "startLine": 1806,
+        "startChar": 9,
+        "endLine": 1806,
+        "endChar": 18
+      },
+      "revId": "b407d27450c2f3b53f55fb036b2d296cd2b89be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
