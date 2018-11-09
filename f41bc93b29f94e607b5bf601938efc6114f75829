@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "4a0e4b92_8a958555",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-09T11:01:27Z",
+      "side": 1,
+      "message": "Since the only public method is Cancel and we do not expose IsRunning(), I think this should work.\n\nThere is dependency between TryRun()/Cancel() and IsRunning().\nFor example the destructor does:\n  if (TryRun() || IsRunning()) {\n    parent_-\u003eRemoveFinishedTask(id_);\n  }\n\nThe potential issue might be if TryRun() fails and IsRunning() pre-fetches the old value.\nIn this case, the order doesn\u0027t matter, but that is not obvious.\n\nIf you want to make the code robust, you could remove IsRunning and make TryRun return the observed value.\nif (TryRun(\u0026observed) || observed \u003d\u003d kRunning) {...}\n\nOr make IsRunning seq_cst.",
+      "parentUuid": "b8fc4098_4ced16ff",
+      "range": {
+        "startLine": 129,
+        "startChar": 43,
+        "endLine": 129,
+        "endChar": 68
+      },
+      "revId": "f41bc93b29f94e607b5bf601938efc6114f75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d576e0e_173cfed7",
         "filename": "src/cancelable-task.h",
         "patchSetId": 4
