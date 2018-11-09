@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6aa14c85_f34bc0b3",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1251373
+      },
+      "writtenOn": "2018-11-09T17:56:43Z",
+      "side": 1,
+      "message": "Friendly amendment… could you make this:  “#define V8_MINIMUM_ICU_VERSION 63” and static_assert(V8_MINIMUM_ICU_VERSION … ?  This would allow Node to pull out the minimum version from the source, for earlier checks.  Probably could string-paste the V8_MINIMUM_ICU_VERSION variable into the assert message also, that way there\u0027s only one line to update when it\u0027s time to bump this.",
+      "revId": "da826c1a72656271a1f8c05078a1444b202b1622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
