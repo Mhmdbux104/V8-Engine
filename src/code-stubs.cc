@@ -123,6 +123,7 @@ Handle<Code> PlatformCodeStub::GenerateCode() {
 
   // Generate the handler table.
   int handler_table_offset = GenerateHandlerTable(&masm);
+  int code_comments_offset = masm.WriteCodeComments();
 
   // Create the code object.
   CodeDesc desc;
@@ -131,7 +132,8 @@ Handle<Code> PlatformCodeStub::GenerateCode() {
   Handle<Code> new_object = factory->NewCode(
       desc, Code::STUB, masm.CodeObject(), Builtins::kNoBuiltinId,
       MaybeHandle<ByteArray>(), DeoptimizationData::Empty(isolate()),
-      NeedsImmovableCode(), GetKey(), false, 0, 0, handler_table_offset);
+      NeedsImmovableCode(), GetKey(), false, 0, 0, handler_table_offset,
+      code_comments_offset);
   return new_object;
 }
 

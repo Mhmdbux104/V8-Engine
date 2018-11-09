@@ -102,9 +102,12 @@ Code* BuildWithMacroAssembler(Isolate* isolate, int32_t builtin_index,
   DCHECK(!masm.has_frame());
   generator(&masm);
   CodeDesc desc;
+  int code_comments_offset = masm.WriteCodeComments();
   masm.GetCode(isolate, &desc);
   Handle<Code> code = isolate->factory()->NewCode(
-      desc, Code::BUILTIN, masm.CodeObject(), builtin_index);
+      desc, Code::BUILTIN, masm.CodeObject(), builtin_index,
+      MaybeHandle<ByteArray>(), MaybeHandle<DeoptimizationData>(), kMovable, 0,
+      false, 0, 0, 0, code_comments_offset);
   PostBuildProfileAndTracing(isolate, *code, s_name);
   return *code;
 }

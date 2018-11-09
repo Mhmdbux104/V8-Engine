@@ -137,6 +137,8 @@ class CodeGenerator final : public GapResolver::Assembler {
   TurboAssembler* tasm() { return &tasm_; }
   size_t GetSafepointTableOffset() const { return safepoints_.GetCodeOffset(); }
   size_t GetHandlerTableOffset() const { return handler_table_offset_; }
+  size_t GetConstantPoolOffset() const { return constant_pool_offset_; }
+  size_t GetCodeCommentsOffset() const { return code_comments_offset_; }
 
   const ZoneVector<int>& block_starts() const { return block_starts_; }
   const ZoneVector<int>& instr_starts() const { return instr_starts_; }
@@ -417,10 +419,12 @@ class CodeGenerator final : public GapResolver::Assembler {
   ZoneDeque<DeoptimizationExit*> deoptimization_exits_;
   ZoneDeque<DeoptimizationState*> deoptimization_states_;
   ZoneDeque<DeoptimizationLiteral> deoptimization_literals_;
-  size_t inlined_function_count_;
+  size_t inlined_function_count_ = 0;
   TranslationBuffer translations_;
-  int handler_table_offset_;
-  int last_lazy_deopt_pc_;
+  int handler_table_offset_ = 0;
+  int last_lazy_deopt_pc_ = 0;
+  int constant_pool_offset_ = 0;
+  int code_comments_offset_ = 0;
 
   // kArchCallCFunction could be reached either:
   //   kArchCallCFunction;

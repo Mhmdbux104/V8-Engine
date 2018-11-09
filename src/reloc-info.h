@@ -14,6 +14,35 @@ namespace internal {
 class CodeReference;
 class EmbeddedData;
 
+const char* TextForCodeComment(Address code_comments_start, intptr_t offset);
+class CodeCommentsIterator {
+ public:
+  explicit CodeCommentsIterator(Address code_comments_start)
+      : code_comments_start_(code_comments_start),
+        size_(code_comments_start
+                  ? *reinterpret_cast<uint32_t*>(code_comments_start)
+                  : 0),
+        current_entry_(code_comments_start + sizeof(uint32_t)) {}
+
+  uint32_t size() const { return size_; }
+  const char* GetComment() const {
+    return reinterpret_cast<const char*>(current_entry_ + 8);
+  }
+  uint32_t GetCommentSize() const {
+    return *reinterpret_cast<uint32_t*>(current_entry_ + 4);
+  }
+  uint32_t GetPCOffset() const {
+    return *reinterpret_cast<uint32_t*>(current_entry_);
+  }
+  void Next() { current_entry_ = current_entry_ + 8 + GetCommentSize(); }
+  bool HasCurrent() { return current_entry_ < code_comments_start_ + size_; }
+
+ private:
+  Address code_comments_start_;
+  uint32_t size_;
+  Address current_entry_;
+};
+
 // Specifies whether to perform icache flush operations on RelocInfo updates.
 // If FLUSH_ICACHE_IF_NEEDED, the icache will always be flushed if an
 // instruction was modified. If SKIP_ICACHE_FLUSH the flush will always be
@@ -61,7 +90,6 @@ class RelocInfo {
     WASM_STUB_CALL,
 
     RUNTIME_ENTRY,
-    COMMENT,
 
     EXTERNAL_REFERENCE,  // The address of an external C++ function.
     INTERNAL_REFERENCE,  // An address inside the same function.
@@ -140,7 +168,6 @@ class RelocInfo {
   static constexpr bool IsWasmStubCall(Mode mode) {
     return mode == WASM_STUB_CALL;
   }
-  static constexpr bool IsComment(Mode mode) { return mode == COMMENT; }
   static constexpr bool IsConstPool(Mode mode) { return mode == CONST_POOL; }
   static constexpr bool IsVeneerPool(Mode mode) { return mode == VENEER_POOL; }
   static constexpr bool IsDeoptPosition(Mode mode) {

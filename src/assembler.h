@@ -180,6 +180,24 @@ struct V8_EXPORT_PRIVATE AssemblerOptions {
       Isolate* isolate, bool explicitly_support_serialization = false);
 };
 
+class CodeCommentsWriter {
+ public:
+  // Return the offset of the start of this comment from
+  // the end of the comment section.
+  size_t Add(int pc_offset, std::string comment);
+  void Emit(Assembler* assm);
+
+ private:
+  static constexpr uint8_t kPCOffsetSize = 4;
+  static constexpr uint8_t kCommentLengthSize = 4;
+  struct CodeCommentEntry {
+    int pc_offset;
+    std::string comment;
+  };
+  size_t byte_count_ = 0;
+  std::vector<CodeCommentEntry> comments_;
+};
+
 class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
  public:
   AssemblerBase(const AssemblerOptions& options, void* buffer, int buffer_size);
@@ -245,6 +263,10 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
   // Used to print the name of some special registers.
   static const char* GetSpecialRegisterName(int code) { return "UNKNOWN"; }
 
+  // Record a comment relocation entry that can be used by a disassembler.
+  // Use --code-comments to enable.
+  void RecordComment(const char* msg);
+
  protected:
   // Add 'target' to the {code_targets_} vector, if necessary, and return the
   // offset at which it is stored.
@@ -291,6 +313,8 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
     return true;
   }
 
+  CodeCommentsWriter code_comments_writer_;
+
  private:
   // Before we copy code into the code space, we sometimes cannot encode
   // call/jump code targets as we normally would, as the difference between the
@@ -314,6 +338,7 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
   // Constant pool.
   friend class FrameAndConstantPoolScope;
   friend class ConstantPoolUnavailableScope;
+  friend class CodeCommentsWriter;
 };
 
 // Avoids emitting debug code during the lifetime of this scope object.

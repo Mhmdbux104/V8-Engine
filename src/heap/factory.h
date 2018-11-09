@@ -763,7 +763,8 @@ class V8_EXPORT_PRIVATE Factory {
                        Movability movability = kMovable, uint32_t stub_key = 0,
                        bool is_turbofanned = false, int stack_slots = 0,
                        int safepoint_table_offset = 0,
-                       int handler_table_offset = 0);
+                       int handler_table_offset = 0,
+                       int code_comments_offset = 0);
 
   // Like NewCode, this function allocates a new code object (fully
   // initialized). It may return an empty handle if the allocation does not
@@ -777,7 +778,8 @@ class V8_EXPORT_PRIVATE Factory {
           MaybeHandle<DeoptimizationData>(),
       Movability movability = kMovable, uint32_t stub_key = 0,
       bool is_turbofanned = false, int stack_slots = 0,
-      int safepoint_table_offset = 0, int handler_table_offset = 0);
+      int safepoint_table_offset = 0, int handler_table_offset = 0,
+      int code_comments_offset = 0);
 
   // Allocates a new code object and initializes it as the trampoline to the
   // given off-heap entry point.
