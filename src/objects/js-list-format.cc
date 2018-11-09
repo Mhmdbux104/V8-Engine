@@ -343,12 +343,10 @@ Maybe<bool> ToUnicodeStringArray(Isolate* isolate, Handle<JSArray> array,
                                  icu::UnicodeString items[], uint32_t length) {
   Factory* factory = isolate->factory();
   // In general, ElementsAccessor::Get actually isn't guaranteed to give us the
-  // elements in order. But given that it was created by a builtin we control,
-  // it shouldn't be possible for it to be problematic. Add DCHECK to ensure
-  // that.
-  DCHECK(array->HasFastPackedElements());
+  // elements in order. But if it is a holey array, it will cause the exception
+  // with the IsString check.
   auto* accessor = array->GetElementsAccessor();
-  DCHECK(length == accessor->NumberOfElements(*array));
+  CHECK(length == accessor->NumberOfElements(*array));
   // ecma402 #sec-createpartsfromlist
   // 2. If list contains any element value such that Type(value) is not String,
   // throw a TypeError exception.
@@ -359,7 +357,7 @@ Maybe<bool> ToUnicodeStringArray(Isolate* isolate, Handle<JSArray> array,
   // whole list to check that they're all strings before going further.
   for (uint32_t i = 0; i < length; i++) {
     Handle<Object> item = accessor->Get(array, i);
-    DCHECK(!item.is_null());
+    CHECK(!item.is_null());
     if (!item->IsString()) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate,
@@ -377,22 +375,6 @@ Maybe<bool> ToUnicodeStringArray(Isolate* isolate, Handle<JSArray> array,
 }
 
 }  // namespace
-
-Maybe<bool> FormatListCommon(Isolate* isolate, Handle<JSArray> list,
-                             uint32_t* length,
-                             std::unique_ptr<icu::UnicodeString[]>& array) {
-  DCHECK(!list->IsUndefined());
-  *length = list->GetElementsAccessor()->NumberOfElements(*list);
-  array.reset(new icu::UnicodeString[*length]);
-
-  // ecma402 #sec-createpartsfromlist
-  // 2. If list contains any element value such that Type(value) is not String,
-  // throw a TypeError exception.
-  MAYBE_RETURN(ToUnicodeStringArray(isolate, list, array.get(), *length),
-               Nothing<bool>());
-
-  return Just(true);
-}
 
 // ecma402 #sec-formatlist
 MaybeHandle<String> JSListFormat::FormatList(Isolate* isolate,
