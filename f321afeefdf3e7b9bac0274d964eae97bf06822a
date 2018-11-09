@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70c79e4c_984919b2",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-11-09T19:12:00Z",
+      "side": 0,
+      "message": "What about MIPS and PPC? We could either tack on ARM and ARM64 here or farm this out to a separate #ifdef in the wasm/ directory.",
+      "revId": "f321afeefdf3e7b9bac0274d964eae97bf06822a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
