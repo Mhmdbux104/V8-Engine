@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ccaae66_4e2ea92a",
+        "filename": "test/intl/intl.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-09T09:47:03Z",
+      "side": 1,
+      "message": "nit: Please add a comment for the reason. E.g. too slow.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 27
+      },
+      "revId": "cfdd511ddad631d01c842a99481f144711a10426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
