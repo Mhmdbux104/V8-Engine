@@ -346,9 +346,9 @@ Maybe<bool> ToUnicodeStringArray(Isolate* isolate, Handle<JSArray> array,
   // elements in order. But given that it was created by a builtin we control,
   // it shouldn't be possible for it to be problematic. Add DCHECK to ensure
   // that.
-  DCHECK(array->HasFastPackedElements());
+  CHECK(array->HasFastPackedElements());
   auto* accessor = array->GetElementsAccessor();
-  DCHECK(length == accessor->NumberOfElements(*array));
+  CHECK(length == accessor->NumberOfElements(*array));
   // ecma402 #sec-createpartsfromlist
   // 2. If list contains any element value such that Type(value) is not String,
   // throw a TypeError exception.
@@ -377,22 +377,6 @@ Maybe<bool> ToUnicodeStringArray(Isolate* isolate, Handle<JSArray> array,
 }
 
 }  // namespace
-
-Maybe<bool> FormatListCommon(Isolate* isolate, Handle<JSArray> list,
-                             uint32_t* length,
-                             std::unique_ptr<icu::UnicodeString[]>& array) {
-  DCHECK(!list->IsUndefined());
-  *length = list->GetElementsAccessor()->NumberOfElements(*list);
-  array.reset(new icu::UnicodeString[*length]);
-
-  // ecma402 #sec-createpartsfromlist
-  // 2. If list contains any element value such that Type(value) is not String,
-  // throw a TypeError exception.
-  MAYBE_RETURN(ToUnicodeStringArray(isolate, list, array.get(), *length),
-               Nothing<bool>());
-
-  return Just(true);
-}
 
 // ecma402 #sec-formatlist
 MaybeHandle<String> JSListFormat::FormatList(Isolate* isolate,
