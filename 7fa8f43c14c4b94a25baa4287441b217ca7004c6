@@ -22,6 +22,30 @@
       "revId": "7fa8f43c14c4b94a25baa4287441b217ca7004c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25eccd5a_1208979f",
+        "filename": "src/task-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-09T14:12:49Z",
+      "side": 1,
+      "message": "Ack. Will remove this for now, and maybe reintroduce when I need it, or only introduce this in a wasm-specific file.",
+      "parentUuid": "55265f33_abba2db4",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "7fa8f43c14c4b94a25baa4287441b217ca7004c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
