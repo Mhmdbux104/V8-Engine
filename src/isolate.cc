@@ -2431,7 +2431,7 @@ Handle<Context> Isolate::GetIncumbentContext() {
   // no cross-context function running, then the incumbent realm must match
   // the entry realm.
   v8::Local<v8::Context> entered_context =
-      reinterpret_cast<v8::Isolate*>(this)->GetEnteredContext();
+      reinterpret_cast<v8::Isolate*>(this)->GetEnteredOrMicrotaskContext();
   return Utils::OpenHandle(*entered_context);
 }
 
@@ -4166,6 +4166,8 @@ void Isolate::RunMicrotasks() {
     TRACE_EVENT0("v8.execute", "RunMicrotasks");
     TRACE_EVENT_CALL_STATS_SCOPED(this, "v8", "V8.RunMicrotasks");
 
+    size_t entered_context_count =
+        handle_scope_implementer()->EnteredContextCount();
     MaybeHandle<Object> maybe_exception;
     MaybeHandle<Object> maybe_result = Execution::RunMicrotasks(
         this, Execution::MessageHandling::kReport, &maybe_exception);
@@ -4174,7 +4176,11 @@ void Isolate::RunMicrotasks() {
     if (maybe_result.is_null() && maybe_exception.is_null()) {
       microtask_queue->set_queue(ReadOnlyRoots(heap()).empty_fixed_array());
       microtask_queue->set_pending_microtask_count(0);
-      handle_scope_implementer()->LeaveMicrotaskContext();
+
+      while (entered_context_count <
+             handle_scope_implementer()->EnteredContextCount()) {
+        handle_scope_implementer()->LeaveContext();
+      }
       SetTerminationOnExternalTryCatch();
     }
     CHECK_EQ(0, microtask_queue->pending_microtask_count());
