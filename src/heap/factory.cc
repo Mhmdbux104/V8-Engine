@@ -63,7 +63,8 @@ void InitializeCode(Heap* heap, Handle<Code> code, int object_size,
                     Handle<ByteArray> reloc_info,
                     Handle<CodeDataContainer> data_container, uint32_t stub_key,
                     bool is_turbofanned, int stack_slots,
-                    int safepoint_table_offset, int handler_table_offset) {
+                    int safepoint_table_offset, int handler_table_offset,
+                    int code_comments_offset) {
   DCHECK(IsAligned(code->address(), kCodeAlignment));
   DCHECK_IMPLIES(
       !heap->memory_allocator()->code_range().is_empty(),
@@ -83,6 +84,7 @@ void InitializeCode(Heap* heap, Handle<Code> code, int object_size,
   code->set_stub_key(stub_key);
   code->set_source_position_table(*source_position_table);
   code->set_constant_pool_offset(desc.instr_size - desc.constant_pool_size);
+  code->set_code_comments_offset(code_comments_offset);
   code->set_builtin_index(builtin_index);
 
   // Allow self references to created code object by patching the handle to
@@ -2574,7 +2576,8 @@ MaybeHandle<Code> Factory::TryNewCode(
     int32_t builtin_index, MaybeHandle<ByteArray> maybe_source_position_table,
     MaybeHandle<DeoptimizationData> maybe_deopt_data, Movability movability,
     uint32_t stub_key, bool is_turbofanned, int stack_slots,
-    int safepoint_table_offset, int handler_table_offset) {
+    int safepoint_table_offset, int handler_table_offset,
+    int code_comments_offset) {
   // Allocate objects needed for code initialization.
   Handle<ByteArray> reloc_info = NewByteArray(
       desc.reloc_size,
@@ -2613,7 +2616,8 @@ MaybeHandle<Code> Factory::TryNewCode(
     InitializeCode(heap, code, object_size, desc, kind, self_ref, builtin_index,
                    source_position_table, deopt_data, reloc_info,
                    data_container, stub_key, is_turbofanned, stack_slots,
-                   safepoint_table_offset, handler_table_offset);
+                   safepoint_table_offset, handler_table_offset,
+                   code_comments_offset);
   }
   // Flush the instruction cache after changing the permissions.
   code->FlushICache();
@@ -2626,7 +2630,8 @@ Handle<Code> Factory::NewCode(
     int32_t builtin_index, MaybeHandle<ByteArray> maybe_source_position_table,
     MaybeHandle<DeoptimizationData> maybe_deopt_data, Movability movability,
     uint32_t stub_key, bool is_turbofanned, int stack_slots,
-    int safepoint_table_offset, int handler_table_offset) {
+    int safepoint_table_offset, int handler_table_offset,
+    int code_comments_offset) {
   // Allocate objects needed for code initialization.
   Handle<ByteArray> reloc_info = NewByteArray(
       desc.reloc_size,
@@ -2663,7 +2668,8 @@ Handle<Code> Factory::NewCode(
     InitializeCode(heap, code, object_size, desc, kind, self_ref, builtin_index,
                    source_position_table, deopt_data, reloc_info,
                    data_container, stub_key, is_turbofanned, stack_slots,
-                   safepoint_table_offset, handler_table_offset);
+                   safepoint_table_offset, handler_table_offset,
+                   code_comments_offset);
   }
   // Flush the instruction cache after changing the permissions.
   code->FlushICache();

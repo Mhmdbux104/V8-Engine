@@ -1057,6 +1057,7 @@ template("run_mksnapshot") {
                                         "root_out_dir") + "/mksnapshot",
                          root_build_dir),
       "--turbo_instruction_scheduling",
+      "--code-comments",
     ]
 
     args += invoker.args

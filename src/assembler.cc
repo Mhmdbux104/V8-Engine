@@ -197,7 +197,8 @@ void Assembler::RecordDeoptReason(DeoptimizeReason reason,
 void Assembler::RecordComment(const char* msg) {
   if (FLAG_code_comments) {
     EnsureSpace ensure_space(this);
-    RecordRelocInfo(RelocInfo::COMMENT, reinterpret_cast<intptr_t>(msg));
+    size_t id = code_comments_writer_.Add(msg);
+    RecordRelocInfo(RelocInfo::COMMENT, static_cast<intptr_t>(id));
   }
 }
 
@@ -244,6 +245,29 @@ void AssemblerBase::UpdateCodeTarget(intptr_t code_target_index,
 
 void AssemblerBase::ReserveCodeTargetSpace(size_t num_of_code_targets) {
   code_targets_.reserve(num_of_code_targets);
+}
+
+void CodeCommentsWriter::Emit(Assembler* assm) {
+  for (auto i = comments_.begin(); i != comments_.end(); ++i) {
+    for (char c : *i) {
+      EnsureSpace ensure_space(assm);
+      assm->db(c);
+    }
+    assm->db(0);
+  }
+}
+
+size_t CodeCommentsWriter::Add(std::string comment) {
+  size_t offset = byte_count_;
+  comments_.push_back(comment);
+  byte_count_ += comment.size() + 1;
+  return offset;
+}
+
+int TurboAssemblerBase::WriteCodeComments() {
+  int offset = pc_offset();
+  code_comments_writer_.Emit(this);
+  return offset;
 }
 
 }  // namespace internal

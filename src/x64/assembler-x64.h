@@ -1961,6 +1961,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void set_byte_at(int pos, byte value) { buffer_[pos] = value; }
 
  protected:
+  friend class CodeCommentsWriter;
   // Call near indirect
   void call(Operand operand);
 

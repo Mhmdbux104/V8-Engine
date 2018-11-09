@@ -270,6 +270,15 @@ static void PrintRelocInfo(StringBuilder* out, Isolate* isolate,
   }
 }
 
+namespace {
+const char* TextForCodeComment(CodeReference code, intptr_t offset) {
+  const char* code_comments_section =
+      reinterpret_cast<const char*>(code.code_comments());
+  DCHECK_NOT_NULL(code_comments_section);
+  return code_comments_section + offset;
+}
+}  // namespace
+
 static int DecodeIt(Isolate* isolate, ExternalReferenceEncoder* ref_encoder,
                     std::ostream* os, CodeReference code,
                     const V8NameConverter& converter, byte* begin, byte* end,
@@ -329,8 +338,7 @@ static int DecodeIt(Isolate* isolate, ExternalReferenceEncoder* ref_encoder,
       while (!it->done() && it->rinfo()->pc() < reinterpret_cast<Address>(pc)) {
         if (RelocInfo::IsComment(it->rinfo()->rmode())) {
           // For comments just collect the text.
-          comments.push_back(
-              reinterpret_cast<const char*>(it->rinfo()->data()));
+          comments.push_back(TextForCodeComment(code, it->rinfo()->data()));
         } else {
           // For other reloc info collect all data.
           pcs.push_back(it->rinfo()->pc());
@@ -406,7 +414,7 @@ static int DecodeIt(Isolate* isolate, ExternalReferenceEncoder* ref_encoder,
     for ( ; !it->done(); it->next()) {
       if (RelocInfo::IsComment(it->rinfo()->rmode())) {
         out.AddFormatted("                  %s",
-                         reinterpret_cast<const char*>(it->rinfo()->data()));
+                         TextForCodeComment(code, it->rinfo()->data()));
         DumpBuffer(os, &out);
       }
     }

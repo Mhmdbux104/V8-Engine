@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-load('test/mjsunit/wasm/wasm-constants.js');
-load('test/mjsunit/wasm/wasm-module-builder.js');
+load('/usr/local/google/home/sigurds/code/v8/test/mjsunit/wasm/wasm-constants.js');
+load('/usr/local/google/home/sigurds/code/v8/test/mjsunit/wasm/wasm-module-builder.js');
 
 // Also enable predictable mode. Otherwise, concurrent recompilation will be
 // enabled, and the code generator will not try to print the InliningStack

@@ -163,10 +163,10 @@ void CodeStatistics::EnterComment(Isolate* isolate, const char* comment,
 
 // Call for each nested comment start (start marked with '[ xxx', end marked
 // with ']'.  RelocIterator 'it' must point to a comment reloc info.
-void CodeStatistics::CollectCommentStatistics(Isolate* isolate,
+void CodeStatistics::CollectCommentStatistics(Isolate* isolate, Code* code,
                                               RelocIterator* it) {
   DCHECK(!it->done());
-  DCHECK(it->rinfo()->rmode() == RelocInfo::COMMENT);
+  DCHECK(RelocInfo::IsComment(it->rinfo()->rmode()));
   const char* tmp = reinterpret_cast<const char*>(it->rinfo()->data());
   if (tmp[0] != '[') {
     // Not a nested comment; skip
@@ -174,8 +174,9 @@ void CodeStatistics::CollectCommentStatistics(Isolate* isolate,
   }
 
   // Search for end of nested comment or a new nested comment
+  size_t offset = static_cast<size_t>(it->rinfo()->data());
   const char* const comment_txt =
-      reinterpret_cast<const char*>(it->rinfo()->data());
+      reinterpret_cast<const char*>(code->raw_instruction_end()) - offset;
   Address prev_pc = it->rinfo()->pc();
   int flat_delta = 0;
   it->next();
@@ -183,13 +184,13 @@ void CodeStatistics::CollectCommentStatistics(Isolate* isolate,
     // All nested comments must be terminated properly, and therefore exit
     // from loop.
     DCHECK(!it->done());
-    if (it->rinfo()->rmode() == RelocInfo::COMMENT) {
+    if (RelocInfo::IsComment(it->rinfo()->rmode())) {
       const char* const txt =
           reinterpret_cast<const char*>(it->rinfo()->data());
       flat_delta += static_cast<int>(it->rinfo()->pc() - prev_pc);
       if (txt[0] == ']') break;  // End of nested  comment
       // A new comment
-      CollectCommentStatistics(isolate, it);
+      CollectCommentStatistics(isolate, code, it);
       // Skip code that was covered with previous comment
       prev_pc = it->rinfo()->pc();
     }
@@ -212,9 +213,9 @@ void CodeStatistics::CollectCodeCommentStatistics(HeapObject* obj,
   int delta = 0;
   Address prev_pc = code->raw_instruction_start();
   while (!it.done()) {
-    if (it.rinfo()->rmode() == RelocInfo::COMMENT) {
+    if (RelocInfo::IsComment(it.rinfo()->rmode())) {
       delta += static_cast<int>(it.rinfo()->pc() - prev_pc);
-      CollectCommentStatistics(isolate, &it);
+      CollectCommentStatistics(isolate, code, &it);
       prev_pc = it.rinfo()->pc();
     }
     it.next();

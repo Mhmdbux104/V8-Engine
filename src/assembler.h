@@ -180,6 +180,19 @@ struct V8_EXPORT_PRIVATE AssemblerOptions {
       Isolate* isolate, bool explicitly_support_serialization = false);
 };
 
+class CodeCommentsWriter {
+ public:
+  // Return the offset of the start of this comment from
+  // the end of the comment section.
+  size_t Add(std::string comment);
+  void Emit(Assembler* assm);
+
+ private:
+  struct CodeCommentEntry {};
+  size_t byte_count_ = 0;
+  std::vector<std::string> comments_;
+};
+
 class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
  public:
   AssemblerBase(const AssemblerOptions& options, void* buffer, int buffer_size);
@@ -291,6 +304,8 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
     return true;
   }
 
+  CodeCommentsWriter code_comments_writer_;
+
  private:
   // Before we copy code into the code space, we sometimes cannot encode
   // call/jump code targets as we normally would, as the difference between the
@@ -314,6 +329,7 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
   // Constant pool.
   friend class FrameAndConstantPoolScope;
   friend class ConstantPoolUnavailableScope;
+  friend class CodeCommentsWriter;
 };
 
 // Avoids emitting debug code during the lifetime of this scope object.

@@ -15102,7 +15102,7 @@ void Code::Disassemble(const char* name, std::ostream& os, Address current_pc) {
 
   os << "RelocInfo (size = " << relocation_size() << ")\n";
   for (RelocIterator it(this); !it.done(); it.next()) {
-    it.rinfo()->Print(isolate, os);
+    it.rinfo()->Print(isolate, code_comments(), os);
   }
   os << "\n";
 

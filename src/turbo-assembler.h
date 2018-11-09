@@ -74,6 +74,8 @@ class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
   static bool IsAddressableThroughRootRegister(
       Isolate* isolate, const ExternalReference& reference);
 
+  int WriteCodeComments();
+
  protected:
   TurboAssemblerBase(const AssemblerOptions& options, void* buffer,
                      int buffer_size)

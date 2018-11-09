@@ -64,10 +64,7 @@ CodeGenerator::CodeGenerator(
       deoptimization_exits_(zone()),
       deoptimization_states_(zone()),
       deoptimization_literals_(zone()),
-      inlined_function_count_(0),
       translations_(zone()),
-      handler_table_offset_(0),
-      last_lazy_deopt_pc_(0),
       caller_registers_saved_(false),
       jump_tables_(nullptr),
       ools_(nullptr),
@@ -316,6 +313,8 @@ void CodeGenerator::AssembleCode() {
     }
   }
 
+  code_comments_offset_ = tasm()->WriteCodeComments();
+
   result_ = kSuccess;
 }
 
@@ -400,11 +399,13 @@ MaybeHandle<Code> CodeGenerator::FinalizeCode() {
     unwinding_info_writer_.eh_frame_writer()->GetEhFrame(&desc);
   }
 
+  constant_pool_offset_ = desc.instr_size - desc.constant_pool_size;
+
   MaybeHandle<Code> maybe_code = isolate()->factory()->TryNewCode(
       desc, info()->code_kind(), Handle<Object>(), info()->builtin_index(),
       source_positions, deopt_data, kMovable, info()->stub_key(), true,
       frame()->GetTotalFrameSlotCount(), safepoints()->GetCodeOffset(),
-      handler_table_offset_);
+      handler_table_offset_, code_comments_offset_);
 
   Handle<Code> code;
   if (!maybe_code.ToHandle(&code)) {
