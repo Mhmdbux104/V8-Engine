@@ -134,6 +134,24 @@
     },
     {
       "key": {
+        "uuid": "2e6e20d3_a4f372a4",
+        "filename": "src/objects/js-list-format.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-09T12:13:39Z",
+      "side": 1,
+      "message": "Ah, I see you did that here https://chromium-review.googlesource.com/c/v8/v8/+/1328642 but might be better to split it out into a separate patch",
+      "parentUuid": "f21a8d9f_8fdb418b",
+      "revId": "099e4e181159e64cc84c7c29dcce5f3f722322ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2a9b820_2c51f534",
         "filename": "src/objects/js-list-format.cc",
         "patchSetId": 17
