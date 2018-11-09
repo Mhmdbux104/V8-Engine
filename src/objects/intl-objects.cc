@@ -34,6 +34,10 @@
 #include "unicode/numsys.h"
 #include "unicode/timezone.h"
 #include "unicode/ustring.h"
+#include "unicode/uvernum.h"  // U_ICU_VERSION_MAJOR_NUM
+
+static_assert(63 <= U_ICU_VERSION_MAJOR_NUM,
+              "v8 is required to build with ICU 63 and up");
 
 namespace v8 {
 namespace internal {
