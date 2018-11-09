@@ -16,6 +16,24 @@
       "revId": "20affe107e395f6350c1931f66c7c51215e3755d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e60a89_376a437c",
+        "filename": "src/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4993,
+      "author": {
+        "id": 1192879
+      },
+      "writtenOn": "2018-11-09T10:17:15Z",
+      "side": 1,
+      "message": "Don\u0027t worry, this happens all the time. MIPS64 doesn\u0027t have 32-bit comparison. Instead it relies that the 32-bit register values are properly sign-extended. I executed all the tests and no failures were introduced, so it should work.",
+      "parentUuid": "410b4de9_b7d86fca",
+      "revId": "20affe107e395f6350c1931f66c7c51215e3755d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
