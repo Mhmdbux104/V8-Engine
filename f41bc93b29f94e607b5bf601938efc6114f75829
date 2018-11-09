@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7351b769_050dfaff",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-09T09:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89e79e95_fb3d26bf",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 24
+      },
+      "revId": "f41bc93b29f94e607b5bf601938efc6114f75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1dfa6236_c52c8a5b",
         "filename": "src/cancelable-task.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e4447365_ebad83b8",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-09T09:00:27Z",
+      "side": 1,
+      "message": "To be honest, this was mostly to be on the safe side. compare_exchange is a load and a store, so having acquire semantics on the load and release semantics on the store is definitely strong enough.\nBut thinking more about it, I think that relaxed memory semantics is actually enough here. There are no dependencies to other atomic operations, so we don\u0027t need any synchronization here, just atomicity on this single value.\nI changed both accesses to {status_} to use relaxed memory order now.",
+      "parentUuid": "1dfa6236_c52c8a5b",
+      "range": {
+        "startLine": 129,
+        "startChar": 43,
+        "endLine": 129,
+        "endChar": 68
+      },
+      "revId": "f41bc93b29f94e607b5bf601938efc6114f75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d576e0e_173cfed7",
         "filename": "src/cancelable-task.h",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "f41bc93b29f94e607b5bf601938efc6114f75829",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b16647be_781417f3",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-09T09:00:27Z",
+      "side": 1,
+      "message": "Sure, I actually wanted to remove the constructor argument.",
+      "parentUuid": "7d576e0e_173cfed7",
+      "range": {
+        "startLine": 133,
+        "startChar": 29,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "f41bc93b29f94e607b5bf601938efc6114f75829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
