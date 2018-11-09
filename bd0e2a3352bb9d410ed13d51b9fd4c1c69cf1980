@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3df2378a_f57b4d4e",
+        "filename": "src/detachable-vector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-09T10:32:43Z",
+      "side": 1,
+      "message": "What is the advantage of having a separate Base class here? Couldn\u0027t they just be combined?",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "bd0e2a3352bb9d410ed13d51b9fd4c1c69cf1980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff3c386d_766a03a7",
+        "filename": "src/detachable-vector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-09T10:32:43Z",
+      "side": 1,
+      "message": "Can you add a test for this too, please?",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "bd0e2a3352bb9d410ed13d51b9fd4c1c69cf1980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa443a8_c5ea7a08",
+        "filename": "test/unittests/detachable-vector-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-09T10:32:43Z",
+      "side": 1,
+      "message": "Nice test, thanks",
+      "revId": "bd0e2a3352bb9d410ed13d51b9fd4c1c69cf1980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
