@@ -1324,6 +1324,7 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
     DCHECK_EQ(eval_scope_position, 0);
     eval_scope_position = -parameters_end_pos;
   }
+  /*
   CompilationCache* compilation_cache = isolate->compilation_cache();
   InfoCellPair eval_result = compilation_cache->LookupEval(
       source, outer_info, context, language_mode, eval_scope_position);
@@ -1331,34 +1332,36 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
   if (eval_result.has_feedback_cell()) {
     feedback_cell = handle(eval_result.feedback_cell(), isolate);
   }
+  */
 
   Handle<SharedFunctionInfo> shared_info;
   Handle<Script> script;
-  bool allow_eval_cache;
+  // bool allow_eval_cache;
+  /*
   if (eval_result.has_shared()) {
     shared_info = Handle<SharedFunctionInfo>(eval_result.shared(), isolate);
     script = Handle<Script>(Script::cast(shared_info->script()), isolate);
     allow_eval_cache = true;
   } else {
-    ParseInfo parse_info(isolate);
-    script = parse_info.CreateScript(
-        isolate, source, OriginOptionsForEval(outer_info->script()));
-    script->set_compilation_type(Script::COMPILATION_TYPE_EVAL);
-    script->set_eval_from_shared(*outer_info);
-    if (eval_position == kNoSourcePosition) {
-      // If the position is missing, attempt to get the code offset by
-      // walking the stack. Do not translate the code offset into source
-      // position, but store it as negative value for lazy translation.
-      StackTraceFrameIterator it(isolate);
-      if (!it.done() && it.is_javascript()) {
-        FrameSummary summary = FrameSummary::GetTop(it.javascript_frame());
-        script->set_eval_from_shared(
-            summary.AsJavaScript().function()->shared());
-        script->set_origin_options(OriginOptionsForEval(*summary.script()));
-        eval_position = -summary.code_offset();
-      } else {
-        eval_position = 0;
-      }
+  */
+  ParseInfo parse_info(isolate);
+  script = parse_info.CreateScript(isolate, source,
+                                   OriginOptionsForEval(outer_info->script()));
+  script->set_compilation_type(Script::COMPILATION_TYPE_EVAL);
+  script->set_eval_from_shared(*outer_info);
+  if (eval_position == kNoSourcePosition) {
+    // If the position is missing, attempt to get the code offset by
+    // walking the stack. Do not translate the code offset into source
+    // position, but store it as negative value for lazy translation.
+    StackTraceFrameIterator it(isolate);
+    if (!it.done() && it.is_javascript()) {
+      FrameSummary summary = FrameSummary::GetTop(it.javascript_frame());
+      script->set_eval_from_shared(summary.AsJavaScript().function()->shared());
+      script->set_origin_options(OriginOptionsForEval(*summary.script()));
+      eval_position = -summary.code_offset();
+    } else {
+      eval_position = 0;
+    }
     }
     script->set_eval_from_position(eval_position);
 
@@ -1374,33 +1377,38 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
     if (!CompileToplevel(&parse_info, isolate).ToHandle(&shared_info)) {
       return MaybeHandle<JSFunction>();
     }
+    /*
     allow_eval_cache = parse_info.allow_eval_cache();
   }
+  */
 
-  // If caller is strict mode, the result must be in strict mode as well.
-  DCHECK(is_sloppy(language_mode) || is_strict(shared_info->language_mode()));
+    // If caller is strict mode, the result must be in strict mode as well.
+    DCHECK(is_sloppy(language_mode) || is_strict(shared_info->language_mode()));
 
-  Handle<JSFunction> result;
-  if (eval_result.has_shared()) {
-    if (eval_result.has_feedback_cell()) {
-      result = isolate->factory()->NewFunctionFromSharedFunctionInfo(
-          shared_info, context, feedback_cell, NOT_TENURED);
-    } else {
-      result = isolate->factory()->NewFunctionFromSharedFunctionInfo(
-          shared_info, context, NOT_TENURED);
-      JSFunction::EnsureFeedbackVector(result);
-      if (allow_eval_cache) {
-        // Make sure to cache this result.
-        Handle<FeedbackCell> new_feedback_cell(result->feedback_cell(),
-                                               isolate);
-        compilation_cache->PutEval(source, outer_info, context, shared_info,
-                                   new_feedback_cell, eval_scope_position);
+    Handle<JSFunction> result;
+    /*
+    if (eval_result.has_shared()) {
+      if (eval_result.has_feedback_cell()) {
+        result = isolate->factory()->NewFunctionFromSharedFunctionInfo(
+            shared_info, context, feedback_cell, NOT_TENURED);
+      } else {
+        result = isolate->factory()->NewFunctionFromSharedFunctionInfo(
+            shared_info, context, NOT_TENURED);
+        JSFunction::EnsureFeedbackVector(result);
+        if (allow_eval_cache) {
+          // Make sure to cache this result.
+          Handle<FeedbackCell> new_feedback_cell(result->feedback_cell(),
+                                                 isolate);
+          compilation_cache->PutEval(source, outer_info, context, shared_info,
+                                     new_feedback_cell, eval_scope_position);
+        }
       }
-    }
-  } else {
+    } else {
+    */
     result = isolate->factory()->NewFunctionFromSharedFunctionInfo(
         shared_info, context, NOT_TENURED);
     JSFunction::EnsureFeedbackVector(result);
+    /*
     if (allow_eval_cache) {
       // Add the SharedFunctionInfo and the LiteralsArray to the eval cache if
       // we didn't retrieve from there.
@@ -1409,8 +1417,9 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
                                  new_feedback_cell, eval_scope_position);
     }
   }
+  */
 
-  return result;
+    return result;
 }
 
 
