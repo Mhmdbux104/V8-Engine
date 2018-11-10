@@ -164,6 +164,18 @@ const UChar* GetUCharBufferFromFlat(const String::FlatContent& flat,
   }
 }
 
+template <typename T>
+MaybeHandle<T> New(Isolate* isolate, Object* constructor_obj,
+                   Handle<Object> locales, Handle<Object> options) {
+  Handle<JSFunction> constructor =
+      Handle<JSFunction>(JSFunction::cast(constructor_obj), isolate);
+  Handle<JSObject> result;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, result,
+      JSObject::New(constructor, constructor, Handle<AllocationSite>::null()),
+      T);
+  return T::Initialize(isolate, Handle<T>::cast(result), locales, options);
+}
 }  // namespace
 
 const uint8_t* Intl::ToLatin1LowerTable() { return &kToLower[0]; }
@@ -900,25 +912,43 @@ MaybeHandle<Object> Intl::StringLocaleCompare(Isolate* isolate,
                                               Handle<String> string2,
                                               Handle<Object> locales,
                                               Handle<Object> options) {
-  Handle<JSObject> collator;
+  bool can_cache =
+      locales->IsUndefined(isolate) && options->IsUndefined(isolate);
+  if (can_cache) {
+    // Both locales and options are undefined, check the cache.
+    icu::Collator* cached =
+        static_cast<icu::Collator*>(isolate->get_cached_icu_object(
+            Isolate::ICUObjectCacheType::kDefaultCollator));
+    // We may use the cached icu::Collator for a fast path.
+    if (cached != nullptr) {
+      return Intl::CompareStrings(isolate, cached, string1, string2);
+    }
+  }
+
+  Handle<JSCollator> collator;
   ASSIGN_RETURN_ON_EXCEPTION(
       isolate, collator,
-      CachedOrNew(isolate, Intl::CacheType::kCollatorForStringLocaleCompare,
-                  locales, options),
+      New<JSCollator>(
+          isolate,
+          isolate->context()->native_context()->intl_collator_function(),
+          locales, options),
       Object);
-  CHECK(collator->IsJSCollator());
-  return Intl::CompareStrings(isolate, Handle<JSCollator>::cast(collator),
-                              string1, string2);
+  if (can_cache) {
+    isolate->set_icu_object_to_cache(
+        Isolate::ICUObjectCacheType::kDefaultCollator,
+        std::static_pointer_cast<icu::UObject>(
+            collator->icu_collator()->get()));
+  }
+  return Intl::CompareStrings(isolate, collator->icu_collator()->raw(), string1,
+                              string2);
 }
 
 // ecma402/#sec-collator-comparestrings
 Handle<Object> Intl::CompareStrings(Isolate* isolate,
-                                    Handle<JSCollator> collator,
+                                    icu::Collator* icu_collator,
                                     Handle<String> string1,
                                     Handle<String> string2) {
   Factory* factory = isolate->factory();
-  icu::Collator* icu_collator = collator->icu_collator()->raw();
-  CHECK_NOT_NULL(icu_collator);
 
   string1 = String::Flatten(isolate, string1);
   string2 = String::Flatten(isolate, string2);
@@ -938,18 +968,6 @@ MaybeHandle<String> Intl::NumberToLocaleString(Isolate* isolate,
                                                Handle<Object> num,
                                                Handle<Object> locales,
                                                Handle<Object> options) {
-  Handle<JSObject> number_format_holder;
-  // 2. Let numberFormat be ? Construct(%NumberFormat%, « locales, options »).
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, number_format_holder,
-      CachedOrNew(isolate,
-                  Intl::CacheType::kNumberFormatForNumberToLocaleString,
-                  locales, options),
-      String);
-  DCHECK(number_format_holder->IsJSNumberFormat());
-  Handle<JSNumberFormat> number_format = Handle<JSNumberFormat>(
-      JSNumberFormat::cast(*number_format_holder), isolate);
-
   Handle<Object> number_obj;
   ASSIGN_RETURN_ON_EXCEPTION(isolate, number_obj,
                              Object::ToNumber(isolate, num), String);
@@ -957,8 +975,38 @@ MaybeHandle<String> Intl::NumberToLocaleString(Isolate* isolate,
   // Spec treats -0 and +0 as 0.
   double number = number_obj->Number() + 0;
 
+  bool can_cache =
+      locales->IsUndefined(isolate) && options->IsUndefined(isolate);
+  if (can_cache) {
+    icu::NumberFormat* cached =
+        static_cast<icu::NumberFormat*>(isolate->get_cached_icu_object(
+            Isolate::ICUObjectCacheType::kDefaultNumberFormat));
+    // We may use the cached icu::NumberFormat for a fast path.
+    if (cached != nullptr) {
+      return JSNumberFormat::FormatNumber(isolate, cached, number);
+    }
+  }
+
+  Handle<JSNumberFormat> number_format;
+  // 2. Let numberFormat be ? Construct(%NumberFormat%, « locales, options »).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, number_format,
+      New<JSNumberFormat>(
+          isolate,
+          isolate->context()->native_context()->intl_number_format_function(),
+          locales, options),
+      String);
+
+  if (can_cache) {
+    isolate->set_icu_object_to_cache(
+        Isolate::ICUObjectCacheType::kDefaultNumberFormat,
+        std::static_pointer_cast<icu::UObject>(
+            number_format->icu_number_format()->get()));
+  }
+
   // Return FormatNumber(numberFormat, x).
-  return JSNumberFormat::FormatNumber(isolate, number_format, number);
+  return JSNumberFormat::FormatNumber(
+      isolate, number_format->icu_number_format()->raw(), number);
 }
 
 namespace {
@@ -1734,46 +1782,5 @@ Maybe<Intl::MatcherOption> Intl::GetLocaleMatcher(Isolate* isolate,
       {Intl::MatcherOption::kLookup, Intl::MatcherOption::kBestFit},
       Intl::MatcherOption::kLookup);
 }
-
-template <typename T>
-MaybeHandle<JSObject> New(Isolate* isolate, Object* constructor_obj,
-                          Handle<Object> locales, Handle<Object> options) {
-  Handle<JSFunction> constructor =
-      Handle<JSFunction>(JSFunction::cast(constructor_obj), isolate);
-  Handle<JSObject> result;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, result,
-      JSObject::New(constructor, constructor, Handle<AllocationSite>::null()),
-      JSObject);
-  return T::Initialize(isolate, Handle<T>::cast(result), locales, options);
-}
-
-MaybeHandle<JSObject> Intl::CachedOrNew(Isolate* isolate,
-                                        Intl::CacheType cache_type,
-                                        Handle<Object> locales,
-                                        Handle<Object> options) {
-  // TODO(ftang): we may add cache mechanism here if both locales and locales
-  // are undefined.
-
-  Handle<Context> native_context =
-      Handle<Context>(isolate->context()->native_context(), isolate);
-
-  switch (cache_type) {
-    case Intl::CacheType::kCollatorForStringLocaleCompare:
-      return New<JSCollator>(isolate, native_context->intl_collator_function(),
-                             locales, options);
-    case Intl::CacheType::kNumberFormatForNumberToLocaleString:
-      return New<JSNumberFormat>(isolate,
-                                 native_context->intl_number_format_function(),
-                                 locales, options);
-    case Intl::CacheType::kDateTimeFormatForDateToLocaleString:
-    case Intl::CacheType::kDateTimeFormatForDateToLocaleDateString:
-    case Intl::CacheType::kDateTimeFormatForDateToLocaleTimeString:
-      return New<JSDateTimeFormat>(
-          isolate, native_context->intl_date_time_format_function(), locales,
-          options);
-  }
-}
-
 }  // namespace internal
 }  // namespace v8
