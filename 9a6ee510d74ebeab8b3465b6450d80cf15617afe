@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c5eb0be_86524033",
+        "filename": "src/js/macros.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-12T13:32:32Z",
+      "side": 1,
+      "message": "looks unused",
+      "revId": "9a6ee510d74ebeab8b3465b6450d80cf15617afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "befbd982_03e7075d",
+        "filename": "src/js/macros.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-12T13:32:32Z",
+      "side": 1,
+      "message": "looks like this isn\u0027t used either?",
+      "revId": "9a6ee510d74ebeab8b3465b6450d80cf15617afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1be04ca_372776d5",
+        "filename": "src/js/macros.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-12T13:32:32Z",
+      "side": 1,
+      "message": "can this be removed too?",
+      "range": {
+        "startLine": 55,
+        "startChar": 49,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "9a6ee510d74ebeab8b3465b6450d80cf15617afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fe9c968_98d0a4e3",
+        "filename": "src/js/macros.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-12T13:32:32Z",
+      "side": 1,
+      "message": "looks unused too",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "9a6ee510d74ebeab8b3465b6450d80cf15617afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
