@@ -124,8 +124,6 @@ class CompilationStateImpl {
     return baseline_compilation_finished_;
   }
 
-  bool has_outstanding_units() const { return outstanding_units_ > 0; }
-
   CompileMode compile_mode() const { return compile_mode_; }
   WasmFeatures* detected_features() { return &detected_features_; }
 
@@ -2292,9 +2290,16 @@ void AsyncCompileJob::Start() {
 }
 
 void AsyncCompileJob::Abort() {
-  // Removing this job will trigger the destructor, which will cancel all
-  // compilation.
-  isolate_->wasm_engine()->RemoveCompileJob(this);
+  background_task_manager_.CancelAndWait();
+  if (native_module_) Impl(native_module_->compilation_state())->Abort();
+  // Tell the streaming decoder that the AsyncCompileJob is not available
+  // anymore.
+  // TODO(ahaas): Is this notification really necessary? Check
+  // https://crbug.com/888170.
+  if (std::shared_ptr<StreamingDecoder> stream = stream_.lock()) {
+    stream->NotifyCompilationEnded();
+  }
+  CancelPendingForegroundTask();
 }
 
 class AsyncStreamingProcessor final : public StreamingProcessor {
@@ -2331,28 +2336,23 @@ class AsyncStreamingProcessor final : public StreamingProcessor {
   void CommitCompilationUnits();
 
   ModuleDecoder decoder_;
-  AsyncCompileJob* job_;
+  std::shared_ptr<AsyncCompileJob> job_;
   std::unique_ptr<CompilationUnitBuilder> compilation_unit_builder_;
   uint32_t next_function_ = 0;
 };
 
 std::shared_ptr<StreamingDecoder> AsyncCompileJob::CreateStreamingDecoder() {
-  DCHECK_NULL(stream_);
-  stream_.reset(
-      new StreamingDecoder(base::make_unique<AsyncStreamingProcessor>(this)));
-  return stream_;
+  DCHECK(!stream_.lock());  // {stream_} weak_ptr is empty.
+  std::shared_ptr<StreamingDecoder> stream = std::make_shared<StreamingDecoder>(
+      base::make_unique<AsyncStreamingProcessor>(this));
+  stream_ = stream;  // keep weak pointer.
+  return stream;
 }
 
 AsyncCompileJob::~AsyncCompileJob() {
-  background_task_manager_.CancelAndWait();
-  if (native_module_) Impl(native_module_->compilation_state())->Abort();
-  // Tell the streaming decoder that the AsyncCompileJob is not available
-  // anymore.
-  // TODO(ahaas): Is this notification really necessary? Check
-  // https://crbug.com/888170.
-  if (stream_) stream_->NotifyCompilationEnded();
-  CancelPendingForegroundTask();
+  Abort();
   for (auto d : deferred_handles_) delete d;
+  isolate_->wasm_engine()->RemoveCompileJob(this);
 }
 
 void AsyncCompileJob::PrepareRuntimeObjects(
@@ -2420,15 +2420,53 @@ void AsyncCompileJob::FinishCompile(bool compile_wrappers) {
 }
 
 void AsyncCompileJob::AsyncCompileFailed(Handle<Object> error_reason) {
-  // {job} keeps the {this} pointer alive.
-  std::shared_ptr<AsyncCompileJob> job =
-      isolate_->wasm_engine()->RemoveCompileJob(this);
   resolver_->OnCompilationFailed(error_reason);
 }
 
 void AsyncCompileJob::AsyncCompileSucceeded(Handle<WasmModuleObject> result) {
   resolver_->OnCompilationSucceeded(result);
 }
+
+class AsyncCompileJob::CompilationStateCallback {
+ public:
+  explicit CompilationStateCallback(AsyncCompileJob* job)
+      : job_(job->shared_from_this()) {}
+
+  void operator()(CompilationEvent event, const VoidResult* error_result) {
+    // This callback is only being called from a foreground task.
+    switch (event) {
+      case CompilationEvent::kFinishedBaselineCompilation:
+        if (job_->DecrementAndCheckFinisherCount()) {
+          job_->isolate()->set_context(*job_->native_context_);
+          job_->FinishCompile(true);
+        }
+        return;
+      case CompilationEvent::kFinishedTopTierCompilation: {
+        // Notify embedder that compilation is finished.
+        std::shared_ptr<StreamingDecoder> stream = job_->stream_.lock();
+        if (stream && stream->module_compiled_callback()) {
+          stream->module_compiled_callback()(job_->module_object_);
+        }
+        return;
+      }
+      case CompilationEvent::kFailedCompilation: {
+        DCHECK_NOT_NULL(error_result);
+
+        job_->isolate()->set_context(*job_->native_context_);
+        ErrorThrower thrower(job_->isolate(), "AsyncCompilation");
+        thrower.CompileFailed(*error_result);
+        Handle<Object> error = thrower.Reify();
+
+        job_->AsyncCompileFailed(error);
+        return;
+      }
+    }
+    UNREACHABLE();
+  }
+
+ private:
+  std::shared_ptr<AsyncCompileJob> job_;
+};
 
 // A closure to run a compilation step (either as foreground or background
 // task) and schedule the next step(s), if any.
@@ -2460,7 +2498,7 @@ class AsyncCompileJob::CompileTask : public CancelableTask {
       // their own task manager.
       : CancelableTask(on_foreground ? job->isolate_->cancelable_task_manager()
                                      : &job->background_task_manager_),
-        job_(job),
+        job_(job->shared_from_this()),
         on_foreground_(on_foreground) {}
 
   ~CompileTask() override {
@@ -2470,7 +2508,7 @@ class AsyncCompileJob::CompileTask : public CancelableTask {
   void RunInternal() final {
     if (!job_) return;
     if (on_foreground_) ResetPendingForegroundTask();
-    job_->step_->Run(job_, on_foreground_);
+    job_->step_->Run(job_.get(), on_foreground_);
     // After execution, reset {job_} such that we don't try to reset the pending
     // foreground task when the task is deleted.
     job_ = nullptr;
@@ -2482,9 +2520,10 @@ class AsyncCompileJob::CompileTask : public CancelableTask {
   }
 
  private:
-  // {job_} will be cleared to cancel a pending task.
-  AsyncCompileJob* job_;
-  bool on_foreground_;
+  // Compile tasks (foreground and background) keep the {AsyncCompileJob} alive
+  // via shared_ptr. It will be cleared to cancel a pending task.
+  std::shared_ptr<AsyncCompileJob> job_;
+  const bool on_foreground_;
 
   void ResetPendingForegroundTask() const {
     DCHECK_EQ(this, job_->pending_foreground_task_);
@@ -2634,53 +2673,7 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
 
     CompilationStateImpl* compilation_state =
         Impl(job->native_module_->compilation_state());
-    {
-      compilation_state->SetCallback(
-          [job](CompilationEvent event, const VoidResult* error_result) {
-            // Callback is called from a foreground thread.
-            switch (event) {
-              case CompilationEvent::kFinishedBaselineCompilation:
-                if (job->DecrementAndCheckFinisherCount()) {
-                  SaveContext saved_context(job->isolate());
-                  job->isolate()->set_context(*job->native_context_);
-                  job->FinishCompile(true);
-                }
-                return;
-              case CompilationEvent::kFinishedTopTierCompilation:
-                // Notify embedder that compilation is finished.
-                if (job->stream_ && job->stream_->module_compiled_callback()) {
-                  job->stream_->module_compiled_callback()(job->module_object_);
-                }
-                // If a foreground task or a finisher is pending, we rely on
-                // FinishModule to remove the job.
-                if (!job->pending_foreground_task_ &&
-                    job->outstanding_finishers_.load() == 0) {
-                  job->isolate_->wasm_engine()->RemoveCompileJob(job);
-                }
-                return;
-              case CompilationEvent::kFailedCompilation: {
-                DCHECK_NOT_NULL(error_result);
-                // Tier-up compilation should not fail if baseline compilation
-                // did not fail.
-                DCHECK(!Impl(job->native_module_->compilation_state())
-                            ->baseline_compilation_finished());
-
-                SaveContext saved_context(job->isolate());
-                job->isolate()->set_context(*job->native_context_);
-                ErrorThrower thrower(job->isolate(), "AsyncCompilation");
-                thrower.CompileFailed(*error_result);
-                Handle<Object> error = thrower.Reify();
-
-                DeferredHandleScope deferred(job->isolate());
-                error = handle(*error, job->isolate());
-                job->deferred_handles_.push_back(deferred.Detach());
-                job->DoSync<CompileFailed>(error);
-                return;
-              }
-            }
-            UNREACHABLE();
-          });
-    }
+    compilation_state->SetCallback(CompilationStateCallback{job});
     if (start_compilation_) {
       // TODO(ahaas): Try to remove the {start_compilation_} check when
       // streaming decoding is done in the background. If
@@ -2736,30 +2729,16 @@ class AsyncCompileJob::FinishModule : public CompileStep {
   void RunInForeground(AsyncCompileJob* job) override {
     TRACE_COMPILE("(6) Finish module...\n");
     job->AsyncCompileSucceeded(job->module_object_);
-
-    size_t num_functions = job->native_module_->num_functions() -
-                           job->native_module_->num_imported_functions();
-    auto* compilation_state = Impl(job->native_module_->compilation_state());
-    if (compilation_state->compile_mode() == CompileMode::kRegular ||
-        num_functions == 0) {
-      // If we do not tier up, the async compile job is done here and
-      // can be deleted.
-      job->isolate_->wasm_engine()->RemoveCompileJob(job);
-      return;
-    }
-    DCHECK_EQ(CompileMode::kTiering, compilation_state->compile_mode());
-    if (!compilation_state->has_outstanding_units()) {
-      job->isolate_->wasm_engine()->RemoveCompileJob(job);
-    }
   }
 };
 
 AsyncStreamingProcessor::AsyncStreamingProcessor(AsyncCompileJob* job)
     : decoder_(job->enabled_features_),
-      job_(job),
+      job_(job->shared_from_this()),
       compilation_unit_builder_(nullptr) {}
 
 void AsyncStreamingProcessor::FinishAsyncCompileJobWithError(ResultBase error) {
+  TRACE_STREAMING("Finish streaming with error.\n");
   DCHECK(error.failed());
   // Make sure all background tasks stopped executing before we change the state
   // of the AsyncCompileJob to DecodeFail.
@@ -3177,6 +3156,8 @@ void CompilationStateImpl::Abort() {
     }
   }
   background_task_manager_.CancelAndWait();
+  // No more callbacks after abort.
+  callback_ = nullptr;
 }
 
 void CompilationStateImpl::SetError(uint32_t func_index,
@@ -3198,8 +3179,20 @@ void CompilationStateImpl::SetError(uint32_t func_index,
 
 void CompilationStateImpl::NotifyOnEvent(CompilationEvent event,
                                          const VoidResult* error_result) {
+  if (!callback_) return;
+  SaveContext saved_context(isolate_);
   HandleScope scope(isolate_);
-  if (callback_) callback_(event, error_result);
+  callback_(event, error_result);
+  bool is_last_event =
+      event == CompilationEvent::kFinishedTopTierCompilation ||
+      event == CompilationEvent::kFailedCompilation ||
+      (!FLAG_wasm_tier_up &&
+       event == CompilationEvent::kFinishedBaselineCompilation);
+  if (is_last_event) {
+    // Reset the callback to free memory. No further callbacks are expected
+    // after these events.
+    callback_ = nullptr;
+  }
 }
 
 void CompileJsToWasmWrappers(Isolate* isolate,
