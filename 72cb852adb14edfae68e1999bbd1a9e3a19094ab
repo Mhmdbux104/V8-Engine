@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "47af1e9c_66eab17f",
+        "filename": "src/isolate.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-12T21:35:15Z",
+      "side": 1,
+      "message": "Weird, I wonder if it\u0027s due to this being inside an ifdef. Anyway, if it\u0027s what git cl format does, I\u0027m not gonna argue further.",
+      "parentUuid": "23332647_bd6b2c48",
+      "revId": "72cb852adb14edfae68e1999bbd1a9e3a19094ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35dfb3d6_05495568",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 16

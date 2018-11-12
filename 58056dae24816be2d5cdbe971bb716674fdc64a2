@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b09bc43_fdfba51a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-12T21:35:15Z",
+      "side": 1,
+      "message": "Apologies for all the back-and-forth on these comments. A bit of copy-editing for clarity:\n\n// We only cache the instance when both locales and options are undefined,\n// as that is the only case when the specified side-effects of examining\n// those arguments are unobservable.",
+      "revId": "58056dae24816be2d5cdbe971bb716674fdc64a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
