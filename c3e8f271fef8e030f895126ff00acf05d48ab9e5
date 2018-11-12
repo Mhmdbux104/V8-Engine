@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8a3e2ba_496be1b6",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-12T10:46:14Z",
+      "side": 1,
+      "message": "I think this check should be at the very beginning of Finish()",
+      "revId": "c3e8f271fef8e030f895126ff00acf05d48ab9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f286b0af_db634f21",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-12T10:46:14Z",
+      "side": 1,
+      "message": "Could you use processor_.reset() to clearly show that the processor is deallocated here?",
+      "revId": "c3e8f271fef8e030f895126ff00acf05d48ab9e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
