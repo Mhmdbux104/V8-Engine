@@ -34,6 +34,24 @@
       "revId": "f321afeefdf3e7b9bac0274d964eae97bf06822a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0971951d_91a65f40",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-11-12T11:35:57Z",
+      "side": 0,
+      "message": "I think we should configure V8 to support defaults appropriate for itself and configure Chromium separately. Also, I recognize the cost is relatively low, but we shouldn\u0027t go through a long, complicated path that never succeeds on a platform because of the aesthetics of a flag.",
+      "parentUuid": "44b46edd_0b23c9e8",
+      "revId": "f321afeefdf3e7b9bac0274d964eae97bf06822a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
