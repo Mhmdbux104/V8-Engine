@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a32e4895_d6a5d24a",
+        "filename": "src/js/macros.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T13:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c5eb0be_86524033",
+      "revId": "9a6ee510d74ebeab8b3465b6450d80cf15617afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "befbd982_03e7075d",
         "filename": "src/js/macros.py",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "9a6ee510d74ebeab8b3465b6450d80cf15617afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50214086_024041a6",
+        "filename": "src/js/macros.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T13:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "befbd982_03e7075d",
+      "revId": "9a6ee510d74ebeab8b3465b6450d80cf15617afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +115,54 @@
       "revId": "9a6ee510d74ebeab8b3465b6450d80cf15617afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "105ff9f6_c7cdb2c1",
+        "filename": "src/js/macros.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T13:56:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3fe9c968_98d0a4e3",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "9a6ee510d74ebeab8b3465b6450d80cf15617afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adf7ada9_534204ec",
+        "filename": "src/js/macros.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T13:56:49Z",
+      "side": 1,
+      "message": "Still used in typedarray.js.",
+      "parentUuid": "c1be04ca_372776d5",
+      "range": {
+        "startLine": 55,
+        "startChar": 49,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "9a6ee510d74ebeab8b3465b6450d80cf15617afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
