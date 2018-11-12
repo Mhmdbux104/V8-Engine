@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "23332647_bd6b2c48",
+        "filename": "src/isolate.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-12T20:38:47Z",
+      "side": 1,
+      "message": "It IS what the git cl format produced. I have no control over that. I formatted as what you wrote but git cl format turn that into this.",
+      "parentUuid": "8a50f5e3_312d8e36",
+      "revId": "72cb852adb14edfae68e1999bbd1a9e3a19094ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35dfb3d6_05495568",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 16
@@ -33,6 +51,24 @@
       "revId": "72cb852adb14edfae68e1999bbd1a9e3a19094ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe370d7_3559e74c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-12T20:38:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35dfb3d6_05495568",
+      "revId": "72cb852adb14edfae68e1999bbd1a9e3a19094ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
