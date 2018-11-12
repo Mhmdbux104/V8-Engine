@@ -8736,8 +8736,21 @@ void Isolate::GetCodeRange(void** start, size_t* length_in_bytes) {
 
 MemoryRange Isolate::GetEmbeddedCodeRange() {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
-  return {reinterpret_cast<const void*>(isolate->embedded_blob()),
-          isolate->embedded_blob_size()};
+  MemoryRange range;
+  range.start = reinterpret_cast<const void*>(isolate->embedded_blob());
+  range.length_in_bytes = isolate->embedded_blob_size();
+  return range;
+}
+
+JSEntryStub Isolate::GetJSEntryStub() {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  i::Code* js_entry = isolate->heap()->js_entry_code();
+
+  JSEntryStub js_entry_stub;
+  js_entry_stub.code.start =
+      reinterpret_cast<const void*>(js_entry->InstructionStart());
+  js_entry_stub.code.length_in_bytes = js_entry->InstructionSize();
+  return js_entry_stub;
 }
 
 #define CALLBACK_SETTER(ExternalName, Type, InternalName)      \
