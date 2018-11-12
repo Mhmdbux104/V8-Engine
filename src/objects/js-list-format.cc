@@ -11,6 +11,7 @@
 #include <memory>
 #include <vector>
 
+#include "src/elements-inl.h"
 #include "src/elements.h"
 #include "src/heap/factory.h"
 #include "src/isolate.h"
@@ -339,16 +340,16 @@ std::vector<icu::FieldPosition> GenerateFieldPosition(
 }
 
 // Extract String from JSArray into array of UnicodeString
-Maybe<bool> ToUnicodeStringArray(Isolate* isolate, Handle<JSArray> array,
-                                 icu::UnicodeString items[], uint32_t length) {
+Maybe<bool> ToUnicodeStringArray(
+    Isolate* isolate, Handle<JSArray> array,
+    std::unique_ptr<icu::UnicodeString[]>& result) {
   Factory* factory = isolate->factory();
   // In general, ElementsAccessor::Get actually isn't guaranteed to give us the
-  // elements in order. But given that it was created by a builtin we control,
-  // it shouldn't be possible for it to be problematic. Add DCHECK to ensure
-  // that.
-  DCHECK(array->HasFastPackedElements());
+  // elements in order. But if it is a holey array, it will cause the exception
+  // with the IsString check.
   auto* accessor = array->GetElementsAccessor();
-  DCHECK(length == accessor->NumberOfElements(*array));
+  uint32_t length = accessor->NumberOfElements(*array);
+
   // ecma402 #sec-createpartsfromlist
   // 2. If list contains any element value such that Type(value) is not String,
   // throw a TypeError exception.
@@ -358,61 +359,45 @@ Maybe<bool> ToUnicodeStringArray(Isolate* isolate, Handle<JSArray> array,
   // the way the spec's written it looks like we're supposed to run through the
   // whole list to check that they're all strings before going further.
   for (uint32_t i = 0; i < length; i++) {
-    Handle<Object> item = accessor->Get(array, i);
-    DCHECK(!item.is_null());
-    if (!item->IsString()) {
-      THROW_NEW_ERROR_RETURN_VALUE(
-          isolate,
-          NewTypeError(MessageTemplate::kArrayItemNotType,
-                       factory->list_string(), factory->NewNumber(i),
-                       factory->String_string()),
-          Nothing<bool>());
+    if (accessor->HasElement(*array, i)) {
+      Handle<Object> item = accessor->Get(array, i);
+      if (!item.is_null() && item->IsString()) continue;
     }
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewTypeError(MessageTemplate::kArrayItemNotType, factory->list_string(),
+                     factory->NewNumber(i), factory->String_string()),
+        Nothing<bool>());
   }
+
+  result.reset(new icu::UnicodeString[length]);
+
   for (uint32_t i = 0; i < length; i++) {
     Handle<String> string = Handle<String>::cast(accessor->Get(array, i));
-    items[i] = Intl::ToICUUnicodeString(isolate, string);
+    result[i] = Intl::ToICUUnicodeString(isolate, string);
   }
   return Just(true);
 }
 
 }  // namespace
 
-Maybe<bool> FormatListCommon(Isolate* isolate, Handle<JSArray> list,
-                             uint32_t* length,
-                             std::unique_ptr<icu::UnicodeString[]>& array) {
-  DCHECK(!list->IsUndefined());
-  *length = list->GetElementsAccessor()->NumberOfElements(*list);
-  array.reset(new icu::UnicodeString[*length]);
-
-  // ecma402 #sec-createpartsfromlist
-  // 2. If list contains any element value such that Type(value) is not String,
-  // throw a TypeError exception.
-  MAYBE_RETURN(ToUnicodeStringArray(isolate, list, array.get(), *length),
-               Nothing<bool>());
-
-  return Just(true);
-}
-
 // ecma402 #sec-formatlist
 MaybeHandle<String> JSListFormat::FormatList(Isolate* isolate,
                                              Handle<JSListFormat> format,
                                              Handle<JSArray> list) {
   DCHECK(!list->IsUndefined());
-  uint32_t length = list->GetElementsAccessor()->NumberOfElements(*list);
-  std::unique_ptr<icu::UnicodeString[]> array(new icu::UnicodeString[length]);
-
   // ecma402 #sec-createpartsfromlist
   // 2. If list contains any element value such that Type(value) is not String,
   // throw a TypeError exception.
-  MAYBE_RETURN(ToUnicodeStringArray(isolate, list, array.get(), length),
-               Handle<String>());
+  std::unique_ptr<icu::UnicodeString[]> array;
+  MAYBE_RETURN(ToUnicodeStringArray(isolate, list, array), Handle<String>());
 
   icu::ListFormatter* formatter = format->icu_formatter()->raw();
   CHECK_NOT_NULL(formatter);
 
   UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString formatted;
+  uint32_t length = list->GetElementsAccessor()->NumberOfElements(*list);
   formatter->format(array.get(), length, formatted, status);
   DCHECK(U_SUCCESS(status));
 
@@ -434,14 +419,11 @@ std::set<std::string> JSListFormat::GetAvailableLocales() {
 MaybeHandle<JSArray> JSListFormat::FormatListToParts(
     Isolate* isolate, Handle<JSListFormat> format, Handle<JSArray> list) {
   DCHECK(!list->IsUndefined());
-  uint32_t length = list->GetElementsAccessor()->NumberOfElements(*list);
-  std::unique_ptr<icu::UnicodeString[]> array(new icu::UnicodeString[length]);
-
   // ecma402 #sec-createpartsfromlist
   // 2. If list contains any element value such that Type(value) is not String,
   // throw a TypeError exception.
-  MAYBE_RETURN(ToUnicodeStringArray(isolate, list, array.get(), length),
-               Handle<JSArray>());
+  std::unique_ptr<icu::UnicodeString[]> array;
+  MAYBE_RETURN(ToUnicodeStringArray(isolate, list, array), Handle<JSArray>());
 
   icu::ListFormatter* formatter = format->icu_formatter()->raw();
   CHECK_NOT_NULL(formatter);
@@ -449,6 +431,7 @@ MaybeHandle<JSArray> JSListFormat::FormatListToParts(
   UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString formatted;
   icu::FieldPositionIterator iter;
+  uint32_t length = list->GetElementsAccessor()->NumberOfElements(*list);
   formatter->format(array.get(), length, formatted, &iter, status);
   DCHECK(U_SUCCESS(status));
 
