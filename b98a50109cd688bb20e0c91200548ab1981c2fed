@@ -2,6 +2,91 @@
   "comments": [
     {
       "key": {
+        "uuid": "469bca7d_c45c1df9",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2038,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T09:09:02Z",
+      "side": 1,
+      "message": "Just noticed now, please use BranchIfIsFastRegExp instead (IsFastRegExp is itself a wrapper around that).",
+      "revId": "b98a50109cd688bb20e0c91200548ab1981c2fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251d2dce_fa0fec1b",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T09:09:02Z",
+      "side": 1,
+      "message": "I think there may be an (old) spec violation here. See https://crbug.com/v8/8445. It\u0027s possible to modify RegExp.constructor without leaving the fast path.",
+      "revId": "b98a50109cd688bb20e0c91200548ab1981c2fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81b1fad8_ff652892",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2065,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T09:09:02Z",
+      "side": 1,
+      "message": "Nit: newline before this please, also below.",
+      "revId": "b98a50109cd688bb20e0c91200548ab1981c2fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11f9e0ca_b907b9e2",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T09:09:02Z",
+      "side": 1,
+      "message": "I think we can remove the UncheckedCast.",
+      "revId": "b98a50109cd688bb20e0c91200548ab1981c2fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4435bd7_5bcfc0fa",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2091,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T09:09:02Z",
+      "side": 1,
+      "message": "Nit: since you\u0027re here let\u0027s remove these const\u0027s, and please use StringConstant.",
+      "revId": "b98a50109cd688bb20e0c91200548ab1981c2fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "438a5026_74286305",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 7
