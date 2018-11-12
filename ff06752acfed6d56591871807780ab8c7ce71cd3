@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "852e4aaf_f4c49c0c",
+        "filename": "src/runtime/runtime-intl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-12T13:28:23Z",
+      "side": 0,
+      "message": "Ujjwal has this covered: https://chromium-review.googlesource.com/c/v8/v8/+/1329705",
+      "revId": "ff06752acfed6d56591871807780ab8c7ce71cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
