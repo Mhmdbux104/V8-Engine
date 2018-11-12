@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d5d2023_3152ce8a",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-12T14:08:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a2c38e8d_080e31db",
+      "revId": "b26cf788c5b75826ffca3b10239b67559a2bc6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ac7bc47_d98d6f1c",
         "filename": "test/cctest/test-orderedhashtable.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-11-12T13:54:42Z",
       "side": 1,
       "message": "nit: maybe use a Smi for the value, otherwise you\u0027ll have the very same object since both strings are internalized.",
+      "revId": "b26cf788c5b75826ffca3b10239b67559a2bc6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2bde474_1c2de259",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-12T14:08:59Z",
+      "side": 1,
+      "message": "Nice catch! Fixed it here: https://chromium-review.googlesource.com/c/v8/v8/+/1329700/1/test/cctest/test-orderedhashtable.cc",
+      "parentUuid": "5ac7bc47_d98d6f1c",
       "revId": "b26cf788c5b75826ffca3b10239b67559a2bc6c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
