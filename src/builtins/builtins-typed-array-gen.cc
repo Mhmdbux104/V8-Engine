@@ -886,42 +886,57 @@ TNode<JSFunction> TypedArrayBuiltinsAssembler::GetDefaultConstructor(
 }
 
 TNode<JSReceiver> TypedArrayBuiltinsAssembler::TypedArraySpeciesConstructor(
-    TNode<Context> context, TNode<JSTypedArray> exemplar) {
-  TVARIABLE(JSReceiver, var_constructor);
-  Label slow(this), done(this);
-
+    TNode<Context> context, TNode<JSTypedArray> exemplar,
+    Label* if_non_default_constructor,
+    TVariable<JSReceiver>* var_non_default_constructor) {
   // Let defaultConstructor be the intrinsic object listed in column one of
   // Table 52 for exemplar.[[TypedArrayName]].
   TNode<JSFunction> default_constructor =
       GetDefaultConstructor(context, exemplar);
 
-  var_constructor = default_constructor;
-  Node* map = LoadMap(exemplar);
-  GotoIfNot(IsPrototypeTypedArrayPrototype(context, map), &slow);
-  Branch(IsTypedArraySpeciesProtectorCellInvalid(), &slow, &done);
+  TNode<Map> map = LoadMap(exemplar);
+
+  Label fast(this), slow(this, Label::kDeferred);
+  Branch(Word32And(IsPrototypeTypedArrayPrototype(context, map),
+                   Word32BinaryNot(IsTypedArraySpeciesProtectorCellInvalid())),
+         &fast, &slow);
 
   BIND(&slow);
-  var_constructor = SpeciesConstructor(context, exemplar, default_constructor);
-  Goto(&done);
+  *var_non_default_constructor =
+      SpeciesConstructor(context, exemplar, default_constructor);
+  Goto(if_non_default_constructor);
 
-  BIND(&done);
-  return var_constructor.value();
+  BIND(&fast);
+  return default_constructor;
 }
 
 TNode<JSTypedArray> TypedArrayBuiltinsAssembler::SpeciesCreateByArrayBuffer(
     TNode<Context> context, TNode<JSTypedArray> exemplar,
     TNode<JSArrayBuffer> buffer, TNode<Number> byte_offset, TNode<Smi> len,
     const char* method_name) {
+  Label done(this), if_non_default_constructor(this, Label::kDeferred);
+  TVARIABLE(JSReceiver, var_constructor);
+  TVARIABLE(JSReceiver, var_new_typed_array);
+
   // Let constructor be ? SpeciesConstructor(exemplar, defaultConstructor).
-  TNode<JSReceiver> constructor =
-      TypedArraySpeciesConstructor(context, exemplar);
+  var_constructor = TypedArraySpeciesConstructor(
+      context, exemplar, &if_non_default_constructor, &var_constructor);
 
   // Let newTypedArray be ? Construct(constructor, argumentList).
-  TNode<JSReceiver> new_object =
-      Construct(context, constructor, buffer, byte_offset, len);
+  // Fast path when constructor is the default/builtin constructor.
+  var_new_typed_array = CAST(
+      CallBuiltin(Builtins::kCreateTypedArray, context, var_constructor.value(),
+                  var_constructor.value(), buffer, byte_offset, len));
+  Goto(&done);
+
+  BIND(&if_non_default_constructor);
+  var_new_typed_array =
+      Construct(context, var_constructor.value(), buffer, byte_offset, len);
+  Goto(&done);
 
   // Perform ? ValidateTypedArray(newTypedArray).
-  return ValidateTypedArray(context, new_object, method_name);
+  BIND(&done);
+  return ValidateTypedArray(context, var_new_typed_array.value(), method_name);
 }
 
 TNode<JSTypedArray> TypedArrayBuiltinsAssembler::SpeciesCreateByLength(
