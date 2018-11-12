@@ -286,7 +286,7 @@ void CSAGenerator::EmitInstruction(
   }
   for (size_t i = 0; i < label_names.size(); ++i) {
     out_ << "    if (" << label_names[i] << ".is_used()) {\n";
-    out_ << "      Bind(&" << label_names[i] << ");\n";
+    out_ << "      BIND(&" << label_names[i] << ");\n";
     out_ << "      Goto(&" << BlockName(instruction.label_blocks[i]);
     for (const std::string& value : *stack) {
       out_ << ", " << value;
@@ -410,7 +410,7 @@ void CSAGenerator::PostCallableExceptionPreparation(
     }
     out_ << ", " << catch_name << "_exception_object);\n";
     if (!return_type->IsNever()) {
-      out_ << "      Bind(&" << catch_name << "_skip);\n";
+      out_ << "      BIND(&" << catch_name << "_skip);\n";
     }
     out_ << "    }\n";
   }
