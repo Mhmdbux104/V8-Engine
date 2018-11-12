@@ -142,7 +142,8 @@ class Handle final : public HandleBase {
                             std::is_convertible<S*, T*>::value ||
                             std::is_same<T, Object>::value ||
                             (std::is_same<T, HeapObject>::value &&
-                             std::is_same<S, Code>::value)>::type>
+                             (std::is_same<S, Code>::value ||
+                              std::is_same<S, Map>::value))>::type>
   V8_INLINE Handle(Handle<S> handle) : HandleBase(handle) {}
 
   // The NeverReadOnlySpaceObject special-case is needed for the
