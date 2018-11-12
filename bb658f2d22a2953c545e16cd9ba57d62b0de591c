@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0f915817_10f64a38",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-12T09:37:16Z",
+      "side": 1,
+      "message": "I agree - two labels and a guarantee that it jumps to one of them would be nice. Inlining it is also fine by me.",
+      "parentUuid": "3de3d25a_179cf85e",
+      "revId": "bb658f2d22a2953c545e16cd9ba57d62b0de591c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ae256dc_00e7c3a9",
         "filename": "src/builtins/builtins-typed-array-gen.h",
         "patchSetId": 3
