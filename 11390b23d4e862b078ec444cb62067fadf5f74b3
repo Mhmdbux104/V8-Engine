@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89103d36_6c2423ad",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Suggestion: DCHECK(FLAG_code_comments).",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d35bbdd_09af2614",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Suggestion: we could store the comment length in the CodeCommentEntry struct, then we wouldn\u0027t need to repeat this logic here.",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17455a9a_ae220e1f",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "nit: Personally I\u0027d write \u0027\\0\u0027 for clarity.",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fab9569_cd66dd18",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Suggestion: DCHECK(FLAG_code_comments).",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70729b04_21c9c440",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "q: Why not make this part of AssemblerBase (like RecordComment) and make code_comments_writer_ private?",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00f1ccc8_3ae10791",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Looking at the impl it seems like this returns the offset from the start of the comments section instead, and that appears to be unused at the callsite. Could this just return void?",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bf2c6fa_51554d9e",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Please document the structure of the emitted section.\n\n byte count\n comment 0 offset\n comment 0 size\n comment 0 null-terminated c string\n ...",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a52059d_33b3cd5b",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "I was a bit confused while reading this, since there\u0027s similarly-named PCOffset things elsewhere that mean something completely different. \n\nPlease add a comment, and could we use kUInt32Size instead of \u00274\u0027?",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94f06599_9f8041fa",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "I realized after our chat that we don\u0027t even need this since we guarantee all comment strings are null-terminated anyways. Still nice to have I guess :)",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38b4d64f_852b7325",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "q: Is this needed? From a quick look we only use public methods?",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abb271db_1ab7cfdd",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "From a quick look and without total insight into the compilation process:\n\nThis is very similar to safepoint_table_offset and handler_table_offset and it\u0027d probably make sense to stay consistent. The current solution seems okay to me, although this particular call site does feel a bit weird. setup-builtins-internal shouldn\u0027t really have to deal with generating the inline comments section. \n\n+1 on moving these offsets into CodeDesc at some point.",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71fc59aa_9e359173",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "We don\u0027t need code in here, do we?",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "442475ce_9aa2cdff",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Suggestion: for (...)",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba3edf53_aceb5853",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "I don\u0027t get the point of this at all. Why do we care how far the current commented pc is from instruction_end()? It somehow looks like this is supposed to be the \u0027comment size\u0027. Any idea perhaps? :)",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92f25d24_49c23dc0",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Wdyt about CodeCommentsIterator::Print and using that here and in wasm/?",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5bfb4a3_a3c1b9d2",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "IMO the upper bounds check should be a CHECK and then we can \n\n return offset \u003d\u003d 0 ? kNullAddress : ...",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93db7447_88f65a04",
+        "filename": "src/objects/code.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Hmm if I remember correctly header padding was 0 prior to this, so this may push us over the line and increase each Code header by 32 bytes. \n\nIf so, we\u0027ll need to do something clever (pack the offset somewhere) or add a build-time flag to compile this in.",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67a708b2_d27e4228",
+        "filename": "src/objects/code.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Thinking out loud.. For documentation purposes, maybe we could architecture-dependent static asserts \n\n STATIC_ASSERT(kHeaderSize - kHeaderPaddingStart \u003d\u003d \u003carch-dependent constant\u003e)",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25966b07_d7c02af7",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Unused?",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965eabd7_3e234b16",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Let\u0027s perhaps put this in its own dedicated code-comments-iterator file? Would it make sense to have code-comments.{h,cc} and bundle all related things (this and the writer) in there?\n\nAnd another thing: Please add a short comment, it won\u0027t be clear to all readers that this iterates a special inlined region of the instruction stream.",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c121a2_4d6701fe",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Suggestion: CHECK_NOT_NULL(code_comments_start)",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5edca262_c5add423",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Would be nice if this could use the same named constants as assembler.h, also below.",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01355d45_70428a1c",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T10:53:45Z",
+      "side": 1,
+      "message": "Is this necessary? We can always read from code_comments_start_.",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
