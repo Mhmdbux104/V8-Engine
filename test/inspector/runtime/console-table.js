@@ -53,12 +53,30 @@ const { session, contextGroup, Protocol } =
     expression: `console.table([john, jane, emily], ['firstName'])`
   });
   await waitConsoleAPICalledAndDump();
+  Protocol.Runtime.evaluate({
+    expression: `var bigTable = new Array(103);
+      bigTable.fill(['a', 'b']);
+      console.table(bigTable);`
+  });
+  await waitConsoleAPICalledAndDump(true /* concise */);
   InspectorTest.completeTest();
 })()
 
-async function waitConsoleAPICalledAndDump() {
+/**
+ * @param {boolean=} concise
+ */
+async function waitConsoleAPICalledAndDump(concise) {
   const { params : {
     args: [ arg ]
   } } = await Protocol.Runtime.onceConsoleAPICalled();
+  const preview = arg.preview;
+  if (concise) {
+    if (Array.isArray(preview.properties)) {
+      const firstProperty = preview.properties[0];
+      InspectorTest.logMessage(`First property:`);
+      InspectorTest.logMessage(firstProperty);
+      preview.properties = `<PropertiesArray(${preview.properties.length})>`;
+    }
+  }
   InspectorTest.logMessage(arg.preview);
 }

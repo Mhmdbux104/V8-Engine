@@ -325,3 +325,35 @@ console.table
     subtype : array
     type : object
 }
+First property:
+{
+    name : 0
+    subtype : array
+    type : object
+    value : Array(2)
+    valuePreview : {
+        description : Array(2)
+        overflow : false
+        properties : [
+            [0] : {
+                name : 0
+                type : string
+                value : a
+            }
+            [1] : {
+                name : 1
+                type : string
+                value : b
+            }
+        ]
+        subtype : array
+        type : object
+    }
+}
+{
+    description : Array(103)
+    overflow : false
+    properties : <PropertiesArray(103)>
+    subtype : array
+    type : object
+}
