@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4981b814_848f05bd",
+        "filename": "src/counters.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-12T14:10:39Z",
+      "side": 1,
+      "message": "nit: We are not very consistent about where to put this, but we seem to usually put this in the list below.",
+      "revId": "a51ee17e242161729cb40fd1ba360b27522c97e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d690ca_a175c48b",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-12T14:10:39Z",
+      "side": 1,
+      "message": "Please remove ;)",
+      "revId": "a51ee17e242161729cb40fd1ba360b27522c97e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
