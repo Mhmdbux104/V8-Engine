@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2c38e8d_080e31db",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-12T13:54:42Z",
+      "side": 1,
+      "message": "I wonder whether we could create a small generic helper to share the code between the differentHashMap implementations at some point, seems quite easy to miss out a step:\n\n  MaybeHandle\u003cT\u003e Add\u003cT\u003e(isolate, Handle\u003c...\u003e table, \n     [\u003d](Handle\u003cSmallOrderedNameDictionary\u003e table, int new_entry) { \n       table-\u003eSetDataEntry(...);\n       table-\u003eSetDataEntry(...);\n       table-\u003eSetDataEntry(...);\n   });\n\nanyway, future CL :).. if.",
+      "revId": "b26cf788c5b75826ffca3b10239b67559a2bc6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ac7bc47_d98d6f1c",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-12T13:54:42Z",
+      "side": 1,
+      "message": "nit: maybe use a Smi for the value, otherwise you\u0027ll have the very same object since both strings are internalized.",
+      "revId": "b26cf788c5b75826ffca3b10239b67559a2bc6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
