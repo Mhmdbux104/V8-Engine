@@ -16,6 +16,24 @@
       "revId": "f321afeefdf3e7b9bac0274d964eae97bf06822a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b46edd_0b23c9e8",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-12T10:44:22Z",
+      "side": 0,
+      "message": "The main motivation here is to test the same configuration that chromium uses. And in chromium it\u0027s always enabled.\nWould you prefer to change chromium to only enable on ia32 and x64?\n\nOn non-supported platforms, we only pay for some allocations for Liftoff compilation, then we immediately bail out when starting actual compilation:\nhttps://cs.chromium.org/chromium/src/v8/src/wasm/function-compiler.cc?l\u003d88\nI would argue that we can afford that.",
+      "parentUuid": "70c79e4c_984919b2",
+      "revId": "f321afeefdf3e7b9bac0274d964eae97bf06822a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
