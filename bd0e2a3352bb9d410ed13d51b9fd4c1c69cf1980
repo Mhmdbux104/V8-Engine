@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "94cc94e4_b4706ca4",
+        "filename": "src/detachable-vector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-11-12T05:05:05Z",
+      "side": 1,
+      "message": "This is to avoid exporting variables from the class template.\nAs they are used by EXPECT_EQ in the test binary, we need a symbol for them in libv8.so, and need to omit that symbol from the unittest binary.\nThat is, we needed to control the template instantiation explicitly with `extern template` and explicit template instantiation, which is annoying as the behavior around that differs among gcc, clang and cl.exe.",
+      "parentUuid": "3df2378a_f57b4d4e",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "bd0e2a3352bb9d410ed13d51b9fd4c1c69cf1980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff3c386d_766a03a7",
         "filename": "src/detachable-vector.h",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "bd0e2a3352bb9d410ed13d51b9fd4c1c69cf1980",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb02cfe_f34324c6",
+        "filename": "src/detachable-vector.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-11-12T05:05:05Z",
+      "side": 1,
+      "message": "Sure. Added one.",
+      "parentUuid": "ff3c386d_766a03a7",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "bd0e2a3352bb9d410ed13d51b9fd4c1c69cf1980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
