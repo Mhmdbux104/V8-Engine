@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5005429a_a06808c7",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-12T13:49:31Z",
+      "side": 1,
+      "message": "Out of curiosity, why is it not passed by value?",
+      "range": {
+        "startLine": 77,
+        "startChar": 22,
+        "endLine": 77,
+        "endChar": 40
+      },
+      "revId": "6ee0dbbbfa043a68a185566e030c4fd66a123bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
