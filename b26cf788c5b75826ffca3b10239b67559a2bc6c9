@@ -69,6 +69,24 @@
       "revId": "b26cf788c5b75826ffca3b10239b67559a2bc6c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79934c20_1b81767f",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-12T14:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2bde474_1c2de259",
+      "revId": "b26cf788c5b75826ffca3b10239b67559a2bc6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
