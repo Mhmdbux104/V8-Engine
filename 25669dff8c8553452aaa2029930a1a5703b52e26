@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bed3497_6fe1457d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-12T08:27:26Z",
+      "side": 1,
+      "message": "To be honest, I don\u0027t think all this macro magic is required. Just this is fine:\n\n  STATIC_ASSERT(V8_MINIMUM_ICU_VERSION \u003c\u003d U_ICU_VERSION_MAJOR_NUM);\n\nIt\u0027s straightforward to look this up in the code. I\u0027ll leave it to you though.",
+      "revId": "25669dff8c8553452aaa2029930a1a5703b52e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
