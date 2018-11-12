@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7384861d_a1718afc",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-12T14:41:28Z",
+      "side": 1,
+      "message": "I didn\u0027t check whethere there are sensitive call sites outside. Maybe these two functions are candidates to be put back in the header again at some point.\n\nAnyway, let\u0027s wat for profiling results, I imagine the NameDictionary being more critical though.",
+      "revId": "0818f3ee0a1041d2c16755c80ba0a1930e4aafda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e05d74_4731e13d",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-12T14:41:28Z",
+      "side": 1,
+      "message": "same object agai, though here it doesn\u0027t matter.",
+      "revId": "0818f3ee0a1041d2c16755c80ba0a1930e4aafda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
