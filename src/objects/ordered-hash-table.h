@@ -455,7 +455,11 @@ class SmallOrderedHashTable : public HeapObject {
     setByte(kNumberOfDeletedElementsOffset, 0, num);
   }
 
-  static const Offset kNumberOfElementsOffset = kHeaderSize;
+  static const int kPrefixPointerSize = Derived::kPrefixPointerSize;
+
+  static const Offset kPrefixOffset = kHeaderSize;
+  static const Offset kNumberOfElementsOffset =
+      kPrefixOffset + kPrefixPointerSize;
   static const Offset kNumberOfDeletedElementsOffset =
       kNumberOfElementsOffset + kOneByteSize;
   static const Offset kNumberOfBucketsOffset =
@@ -508,6 +512,8 @@ class SmallOrderedHashSet : public SmallOrderedHashTable<SmallOrderedHashSet> {
   static const int kKeyIndex = 0;
   static const int kEntrySize = 1;
 
+  static const int kPrefixPointerSize = 0;
+
   // Adds |value| to |table|, if the capacity isn't enough, a new
   // table is created. The original |table| is returned if there is
   // capacity to store |value| otherwise the new table is returned.
@@ -527,6 +533,8 @@ class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
   static const int kKeyIndex = 0;
   static const int kValueIndex = 1;
   static const int kEntrySize = 2;
+
+  static const int kPrefixPointerSize = 0;
 
   // Adds |value| to |table|, if the capacity isn't enough, a new
   // table is created. The original |table| is returned if there is
@@ -604,6 +612,7 @@ class OrderedNameDictionary
 
   static const int kValueOffset = 1;
   static const int kPropertyDetailsOffset = 2;
+  static const int kPrefixPointerSize = 0;
 };
 
 class SmallOrderedNameDictionary
