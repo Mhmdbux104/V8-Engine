@@ -112,6 +112,10 @@
 #include "src/trap-handler/handler-inside-win.h"
 #endif
 
+#if V8_OS_MACOSX
+#include "src/trap-handler/handler-inside-mach.h"
+#endif
+
 namespace v8 {
 
 /*
@@ -5908,6 +5912,23 @@ bool TryHandleWebAssemblyTrapWindows(EXCEPTION_POINTERS* exception) {
   return i::trap_handler::TryHandleWasmTrap(exception);
 #endif
   return false;
+}
+#endif
+
+#if V8_OS_MACOSX
+bool TryHandleWebAssemblyTrapMach(
+    mach_port_t exception_port, exception_type_t exception,
+    const mach_exception_data_t code, mach_msg_type_number_t code_count,
+    int* flavor, const x86_thread_state64_t* old_state,
+    mach_msg_type_number_t old_state_count, x86_thread_state64_t* new_state,
+    mach_msg_type_number_t* new_state_count) {
+#if V8_TARGET_ARCH_X64
+  return i::trap_handler::TryHandleWasmTrap(
+      exception_port, exception, code, code_count, flavor, old_state,
+      old_state_count, new_state, new_state_count);
+#else
+  return false;
+#endif
 }
 #endif
 
