@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "520386a0_33cee033",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-12T09:18:02Z",
+      "side": 1,
+      "message": "nit: Why not use the same pattern as all the other Cast functions above? (I mean \u0027if (... Cast\u003cHeapObject\u003e ...) { ... } else { }\u0027).",
+      "revId": "1f475494d74165bf14f201a3744b22d580513072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
