@@ -8740,6 +8740,13 @@ MemoryRange Isolate::GetEmbeddedCodeRange() {
           isolate->embedded_blob_size()};
 }
 
+JSEntryStub Isolate::GetJSEntryStub() {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  i::Code* js_entry = isolate->heap()->js_entry_code();
+  return {{reinterpret_cast<const void*>(js_entry->InstructionStart()),
+           js_entry->InstructionSize()}};
+}
+
 #define CALLBACK_SETTER(ExternalName, Type, InternalName)      \
   void Isolate::Set##ExternalName(Type callback) {             \
     i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this); \
