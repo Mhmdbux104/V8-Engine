@@ -216,6 +216,7 @@ v8_source_set("cctest_sources") {
     "test-sampler-api.cc",
     "test-serialize.cc",
     "test-smi-lexicographic-compare.cc",
+    "test-stack-unwinder.cc",
     "test-strings.cc",
     "test-strtod.cc",
     "test-symbols.cc",
