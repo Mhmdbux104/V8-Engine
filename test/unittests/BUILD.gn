@@ -278,6 +278,10 @@ v8_source_set("unittests_sources") {
     sources += [ "wasm/trap-handler-win-unittest.cc" ]
   }
 
+  if (is_mac) {
+    sources += [ "wasm/trap-handler-mach-unittest.cc" ]
+  }
+
   configs = [
     "../..:external_config",
     "../..:internal_config_base",
