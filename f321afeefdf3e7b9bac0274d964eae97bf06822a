@@ -52,6 +52,24 @@
       "revId": "f321afeefdf3e7b9bac0274d964eae97bf06822a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54126b70_2321f28f",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-12T11:46:58Z",
+      "side": 0,
+      "message": "Ack. Will upload a CL to introduce a similar logic in chromium. We will have to remember to keep them somewhat in sync then.",
+      "parentUuid": "0971951d_91a65f40",
+      "revId": "f321afeefdf3e7b9bac0274d964eae97bf06822a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
