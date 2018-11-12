@@ -44,6 +44,10 @@ void PartialSerializer::Serialize(Context** o, bool include_global_proxy) {
   // Reset math random cache to get fresh random numbers.
   MathRandom::ResetContext(context_);
 
+  DCHECK_EQ(0, reinterpret_cast<MicrotaskQueue*>(
+                   context_->microtask_queue_pointer()->size()));
+  context_->set_microtask_queue_pointer(nullptr);
+
   VisitRootPointer(Root::kPartialSnapshotCache, nullptr,
                    ObjectSlot(reinterpret_cast<Address>(o)));
   SerializeDeferredObjects();

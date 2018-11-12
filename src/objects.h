@@ -165,7 +165,6 @@
 //           - PromiseFulfillReactionJobTask
 //           - PromiseRejectReactionJobTask
 //         - PromiseResolveThenableJobTask
-//       - MicrotaskQueue
 //       - Module
 //       - ModuleInfoEntry
 //     - FeedbackCell
@@ -418,8 +417,6 @@ enum InstanceType : uint16_t {
   PROMISE_RESOLVE_THENABLE_JOB_TASK_TYPE,
   WEAK_FACTORY_CLEANUP_JOB_TASK_TYPE,  // LAST_MICROTASK_TYPE
 
-  MICROTASK_QUEUE_TYPE,
-
   ALLOCATION_SITE_TYPE,
   // FixedArrays.
   FIXED_ARRAY_TYPE,  // FIRST_FIXED_ARRAY_TYPE
@@ -651,7 +648,6 @@ class LayoutDescriptor;
 class LookupIterator;
 class FieldType;
 class MaybeObjectSlot;
-class MicrotaskQueue;
 class Module;
 class ModuleInfoEntry;
 class ObjectHashTable;
