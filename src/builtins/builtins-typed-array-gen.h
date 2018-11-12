@@ -75,8 +75,23 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
   TNode<JSFunction> GetDefaultConstructor(TNode<Context> context,
                                           TNode<JSTypedArray> exemplar);
 
+  TNode<JSReceiver> TypedArraySpeciesConstructor(
+      TNode<Context> context, TNode<JSTypedArray> exemplar,
+      Label* if_non_default_constructor,
+      TVariable<JSReceiver>* var_non_default_constructor);
+
+  // TODO(pwong): Remove once all callers can specialize default constructor
+  // handling.
   TNode<JSReceiver> TypedArraySpeciesConstructor(TNode<Context> context,
-                                                 TNode<JSTypedArray> exemplar);
+                                                 TNode<JSTypedArray> exemplar) {
+    TVARIABLE(JSReceiver, var_constructor);
+    Label done(this);
+    var_constructor = TypedArraySpeciesConstructor(context, exemplar, &done,
+                                                   &var_constructor);
+    Goto(&done);
+    BIND(&done);
+    return var_constructor.value();
+  }
 
   TNode<JSTypedArray> SpeciesCreateByArrayBuffer(TNode<Context> context,
                                                  TNode<JSTypedArray> exemplar,
