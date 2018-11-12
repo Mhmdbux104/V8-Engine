@@ -34,6 +34,13 @@ RootIndex SmallOrderedHashSet::GetMapRootIndex() {
 }
 
 inline Object* OrderedHashMap::ValueAt(int entry) {
+  DCHECK_NE(entry, kNotFound);
+  DCHECK_LT(entry, this->UsedCapacity());
+  return get(EntryToIndex(entry) + kValueOffset);
+}
+
+inline Object* OrderedNameDictionary::ValueAt(int entry) {
+  DCHECK_NE(entry, kNotFound);
   DCHECK_LT(entry, this->UsedCapacity());
   return get(EntryToIndex(entry) + kValueOffset);
 }
