@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39eb4ab7_3058d105",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-12T10:15:28Z",
+      "side": 1,
+      "message": "nit: Can this be called other? gerrit\u0027s and my editors primitive syntax highlighting thinks this is keyword",
+      "range": {
+        "startLine": 333,
+        "startChar": 44,
+        "endLine": 333,
+        "endChar": 50
+      },
+      "revId": "a27f05ff2f27fc557631a580aad3c027c588aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57dd6ef_7b65d922",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-12T10:15:28Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 391,
+        "startChar": 53,
+        "endLine": 391,
+        "endChar": 59
+      },
+      "revId": "a27f05ff2f27fc557631a580aad3c027c588aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
