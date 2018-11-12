@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fb1eaad8_7459baa4",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-12T14:54:16Z",
+      "side": 1,
+      "message": "ACK.",
+      "parentUuid": "7384861d_a1718afc",
+      "revId": "0818f3ee0a1041d2c16755c80ba0a1930e4aafda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76e05d74_4731e13d",
         "filename": "test/cctest/test-orderedhashtable.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "0818f3ee0a1041d2c16755c80ba0a1930e4aafda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d08af0_316b5640",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-12T14:54:16Z",
+      "side": 1,
+      "message": "fixed it in https://chromium-review.googlesource.com/c/v8/v8/+/1329700/3/test/cctest/test-orderedhashtable.cc",
+      "parentUuid": "76e05d74_4731e13d",
+      "revId": "0818f3ee0a1041d2c16755c80ba0a1930e4aafda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
