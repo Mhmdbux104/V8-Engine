@@ -441,11 +441,15 @@ class ConcurrentMarkingVisitor final
 
   template <typename T>
   int VisitJSObjectSubclass(Map* map, T* object) {
+    if (!ShouldVisit(object)) return 0;
+
     int size = T::BodyDescriptor::SizeOf(map, object);
     int used_size = map->UsedInstanceSize();
     DCHECK_LE(used_size, size);
     DCHECK_GE(used_size, T::kHeaderSize);
-    return VisitWithSnapshot(map, object, used_size, size);
+    VisitMapPointer(object, object->map_slot());
+    T::BodyDescriptor::IterateBody(map, object, used_size, this);
+    return size;
   }
 
   template <typename T>
@@ -462,12 +466,9 @@ class ConcurrentMarkingVisitor final
 
   template <typename T>
   int VisitLeftTrimmableArray(Map* map, T* object) {
-    // The synchronized_length() function checks that the length is a Smi.
-    // This is not necessarily the case if the array is being left-trimmed.
-    Object* length = object->unchecked_synchronized_length();
     if (!ShouldVisit(object)) return 0;
-    // The cached length must be the actual length as the array is not black.
-    // Left trimming marks the array black before over-writing the length.
+
+    Object* length = object->unchecked_synchronized_length();
     DCHECK(length->IsSmi());
     int size = T::SizeFor(Smi::ToInt(length));
     VisitMapPointer(object, object->map_slot());

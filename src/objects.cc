@@ -4376,7 +4376,7 @@ void MigrateFastToFast(Handle<JSObject> object, Handle<Map> new_map) {
 
   int old_instance_size = old_map->instance_size();
 
-  heap->NotifyObjectLayoutChange(*object, old_instance_size, no_allocation);
+  // heap->NotifyObjectLayoutChange(*object, old_instance_size, no_allocation);
 
   // Copy (real) inobject properties. If necessary, stop at number_of_fields to
   // avoid overwriting |one_pointer_filler_map|.
@@ -4492,7 +4492,7 @@ void MigrateFastToSlow(Handle<JSObject> object, Handle<Map> new_map,
 
   Heap* heap = isolate->heap();
   int old_instance_size = map->instance_size();
-  heap->NotifyObjectLayoutChange(*object, old_instance_size, no_allocation);
+  // heap->NotifyObjectLayoutChange(*object, old_instance_size, no_allocation);
 
   // Resize the object in the heap if necessary.
   int new_instance_size = new_map->instance_size();
