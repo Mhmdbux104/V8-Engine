@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/counters.h"
+#include "src/counters-inl.h"
 
 #include <iomanip>
 
