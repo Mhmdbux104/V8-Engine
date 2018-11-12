@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a50f5e3_312d8e36",
+        "filename": "src/isolate.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-12T19:55:25Z",
+      "side": 1,
+      "message": "This formatting looks strange, is this what `git cl format` produced? I\u0027d expect:\n\nenum class Whatever {\n  kOne,\n  kTwo,\n..\n};",
+      "revId": "72cb852adb14edfae68e1999bbd1a9e3a19094ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35dfb3d6_05495568",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-12T19:55:25Z",
+      "side": 1,
+      "message": "As Sathya asked, please make this comment explain why caching is safe (there are no observable side-effects of looking up properties on options and locales), not just that this is a common case. I think that additional explanation might make the second sentence incorrect, too, so it might be best to remove it.",
+      "revId": "72cb852adb14edfae68e1999bbd1a9e3a19094ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
