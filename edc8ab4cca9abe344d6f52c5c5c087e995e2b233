@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43358c7e_74892d29",
+        "filename": "tools/torque/format-torque.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-13T13:49:51Z",
+      "side": 1,
+      "message": "You can probably just pass Undefined as the filename rather than having a separate flag.",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "edc8ab4cca9abe344d6f52c5c5c087e995e2b233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
