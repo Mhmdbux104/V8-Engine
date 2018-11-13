@@ -248,6 +248,7 @@ class ParserBase {
         allow_harmony_dynamic_import_(false),
         allow_harmony_import_meta_(false),
         allow_harmony_private_fields_(false),
+        allow_harmony_private_methods_(false),
         allow_eval_cache_(true) {
     pointer_buffer_.reserve(128);
   }
@@ -258,6 +259,7 @@ class ParserBase {
 
   ALLOW_ACCESSORS(natives);
   ALLOW_ACCESSORS(harmony_public_fields);
+  ALLOW_ACCESSORS(harmony_private_methods);
   ALLOW_ACCESSORS(harmony_static_fields);
   ALLOW_ACCESSORS(harmony_dynamic_import);
   ALLOW_ACCESSORS(harmony_import_meta);
@@ -1412,6 +1414,7 @@ class ParserBase {
   bool allow_harmony_dynamic_import_;
   bool allow_harmony_import_meta_;
   bool allow_harmony_private_fields_;
+  bool allow_harmony_private_methods_;
   bool allow_eval_cache_;
 };
 
@@ -1944,9 +1947,6 @@ inline bool ParsePropertyKindFromToken(Token::Value token,
     case Token::SEMICOLON:
       *kind = ParsePropertyKind::kClassField;
       return true;
-    case Token::PRIVATE_NAME:
-      *kind = ParsePropertyKind::kClassField;
-      return true;
     default:
       break;
   }
@@ -2045,6 +2045,24 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParsePropertyName(
       return expression;
     }
 
+    case Token::PRIVATE_NAME:
+      is_array_index = false;
+      *is_private = true;
+      Consume(Token::PRIVATE_NAME);
+      *name = impl()->GetSymbol();
+
+      if (*kind == ParsePropertyKind::kNotSet) {
+        ParsePropertyKindFromToken(peek(), kind);
+      }
+
+      if (!allow_harmony_private_methods() &&
+          (IsAccessor(*kind) || *kind == ParsePropertyKind::kMethod)) {
+        ReportUnexpectedToken(scanner()->current_token());
+        return impl()->FailureExpression();
+      }
+
+      break;
+
     case Token::ELLIPSIS:
       if (*kind == ParsePropertyKind::kNotSet) {
         *name = impl()->NullIdentifier();
@@ -2128,11 +2146,6 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
       name_expression = ParsePropertyName(name, &kind, &function_flags,
                                           is_computed_name, is_private);
     }
-  } else if (name_token == Token::PRIVATE_NAME) {
-    Consume(Token::PRIVATE_NAME);
-    *is_private = true;
-    *name = impl()->GetSymbol();
-    name_expression = factory()->NewStringLiteral(*name, position());
   } else {
     name_expression = ParsePropertyName(name, &kind, &function_flags,
                                         is_computed_name, is_private);
@@ -5850,6 +5863,11 @@ void ParserBase<Impl>::CheckClassMethodName(IdentifierT name,
       return;
     }
     *has_seen_constructor = true;
+    return;
+  }
+
+  if (impl()->IdentifierEquals(name, avf->private_constructor_string())) {
+    ReportMessage(MessageTemplate::kConstructorClassField);
     return;
   }
 }
