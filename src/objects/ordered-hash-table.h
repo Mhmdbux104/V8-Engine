@@ -23,7 +23,42 @@ class OrderedHashTableBase : public FixedArray {
   static const int kNotFound = -1;
   static const int kMinCapacity = 4;
 
-  static const int kNumberOfElementsIndex = 0;
+  static const int kPrefixPointerSize = 0;
+  static const int kNumberOfElementsIndex = kPrefixPointerSize;
+  // The next table is stored at the same index as the nof elements.
+  static const int kNextTableIndex = kNumberOfElementsIndex;
+  static const int kNumberOfDeletedElementsIndex = kNumberOfElementsIndex + 1;
+  static const int kNumberOfBucketsIndex = kNumberOfDeletedElementsIndex + 1;
+  static const int kHashTableStartIndex = kNumberOfBucketsIndex + 1;
+  static const int kRemovedHolesIndex = kHashTableStartIndex;
+
+  static constexpr const int kNumberOfElementsOffset =
+      FixedArray::OffsetOfElementAt(kNumberOfElementsIndex);
+  static constexpr const int kNextTableOffset =
+      FixedArray::OffsetOfElementAt(kNextTableIndex);
+  static constexpr const int kNumberOfDeletedElementsOffset =
+      FixedArray::OffsetOfElementAt(kNumberOfDeletedElementsIndex);
+  static constexpr const int kNumberOfBucketsOffset =
+      FixedArray::OffsetOfElementAt(kNumberOfBucketsIndex);
+  static constexpr const int kHashTableStartOffset =
+      FixedArray::OffsetOfElementAt(kHashTableStartIndex);
+
+  static const int kLoadFactor = 2;
+
+  // NumberOfDeletedElements is set to kClearedTableSentinel when
+  // the table is cleared, which allows iterator transitions to
+  // optimize that case.
+  static const int kClearedTableSentinel = -1;
+};
+
+class OrderedNameDictionaryBase : public FixedArray {
+ public:
+  static const int kNotFound = -1;
+  static const int kMinCapacity = 4;
+
+  // We use the prefix to store the hash code of the object.
+  static const int kPrefixPointerSize = kPointerSize;
+  static const int kNumberOfElementsIndex = kPrefixPointerSize;
   // The next table is stored at the same index as the nof elements.
   static const int kNextTableIndex = kNumberOfElementsIndex;
   static const int kNumberOfDeletedElementsIndex = kNumberOfElementsIndex + 1;
@@ -62,6 +97,7 @@ class OrderedHashTableBase : public FixedArray {
 // Originally attributed to Tyler Close.
 //
 // Memory layout:
+//   [ kPrefixPointerSize ] : Prefix
 //   [0]: element count
 //   [1]: deleted element count
 //   [2]: bucket count
@@ -80,14 +116,15 @@ class OrderedHashTableBase : public FixedArray {
 // table:
 //
 // Memory layout for obsolete table:
+//   [ kPrefixPointerSize ] : Prefix
 //   [0]: bucket count
 //   [1]: Next newer table
 //   [2]: Number of removed holes or -1 when the table was cleared.
 //   [3..(3 + NumberOfRemovedHoles() - 1)]: The indexes of the removed holes.
 //   [3 + NumberOfRemovedHoles()..length]: Not used
 //
-template <class Derived, int entrysize>
-class OrderedHashTable : public OrderedHashTableBase {
+template <class Base, class Derived, int entrysize>
+class OrderedHashTable : public Base {
  public:
   // Returns an OrderedHashTable with a capacity of at least |capacity|.
   static Handle<Derived> Allocate(Isolate* isolate, int capacity,
@@ -116,11 +153,11 @@ class OrderedHashTable : public OrderedHashTableBase {
   int FindEntry(Isolate* isolate, Object* key);
 
   int NumberOfElements() const {
-    return Smi::ToInt(get(kNumberOfElementsIndex));
+    return Smi::ToInt(this->get(Base::kNumberOfElementsIndex));
   }
 
   int NumberOfDeletedElements() const {
-    return Smi::ToInt(get(kNumberOfDeletedElementsIndex));
+    return Smi::ToInt(this->get(Base::kNumberOfDeletedElementsIndex));
   }
 
   // Returns the number of contiguous entries in the data table, starting at 0,
@@ -129,76 +166,85 @@ class OrderedHashTable : public OrderedHashTableBase {
     return NumberOfElements() + NumberOfDeletedElements();
   }
 
-  int NumberOfBuckets() const { return Smi::ToInt(get(kNumberOfBucketsIndex)); }
+  int NumberOfBuckets() const {
+    return Smi::ToInt(this->get(Base::kNumberOfBucketsIndex));
+  }
 
   // Returns an index into |this| for the given entry.
   int EntryToIndex(int entry) {
-    return kHashTableStartIndex + NumberOfBuckets() + (entry * kEntrySize);
+    return Base::kHashTableStartIndex + NumberOfBuckets() +
+           (entry * kEntrySize);
   }
 
   int HashToBucket(int hash) { return hash & (NumberOfBuckets() - 1); }
 
   int HashToEntry(int hash) {
     int bucket = HashToBucket(hash);
-    Object* entry = this->get(kHashTableStartIndex + bucket);
+    Object* entry = this->get(Base::kHashTableStartIndex + bucket);
     return Smi::ToInt(entry);
   }
 
   int NextChainEntry(int entry) {
-    Object* next_entry = get(EntryToIndex(entry) + kChainOffset);
+    Object* next_entry = this->get(EntryToIndex(entry) + kChainOffset);
     return Smi::ToInt(next_entry);
   }
 
   // use KeyAt(i)->IsTheHole(isolate) to determine if this is a deleted entry.
   Object* KeyAt(int entry) {
     DCHECK_LT(entry, this->UsedCapacity());
-    return get(EntryToIndex(entry));
+    return this->get(EntryToIndex(entry));
   }
 
-  bool IsObsolete() { return !get(kNextTableIndex)->IsSmi(); }
+  bool IsObsolete() { return !this->get(Base::kNextTableIndex)->IsSmi(); }
 
   // The next newer table. This is only valid if the table is obsolete.
-  Derived* NextTable() { return Derived::cast(get(kNextTableIndex)); }
+  Derived* NextTable() {
+    return Derived::cast(this->get(Base::kNextTableIndex));
+  }
 
   // When the table is obsolete we store the indexes of the removed holes.
   int RemovedIndexAt(int index) {
-    return Smi::ToInt(get(kRemovedHolesIndex + index));
+    return Smi::ToInt(this->get(Base::kRemovedHolesIndex + index));
   }
 
   static const int kEntrySize = entrysize + 1;
   static const int kChainOffset = entrysize;
 
   static const int kMaxCapacity =
-      (FixedArray::kMaxLength - kHashTableStartIndex) /
-      (1 + (kEntrySize * kLoadFactor));
+      (FixedArray::kMaxLength - Base::kHashTableStartIndex) /
+      (1 + (kEntrySize * Base::kLoadFactor));
 
  protected:
   static Handle<Derived> Rehash(Isolate* isolate, Handle<Derived> table,
                                 int new_capacity);
 
   void SetNumberOfBuckets(int num) {
-    set(kNumberOfBucketsIndex, Smi::FromInt(num));
+    this->set(Base::kNumberOfBucketsIndex, Smi::FromInt(num));
   }
 
   void SetNumberOfElements(int num) {
-    set(kNumberOfElementsIndex, Smi::FromInt(num));
+    this->set(Base::kNumberOfElementsIndex, Smi::FromInt(num));
   }
 
   void SetNumberOfDeletedElements(int num) {
-    set(kNumberOfDeletedElementsIndex, Smi::FromInt(num));
+    this->set(Base::kNumberOfDeletedElementsIndex, Smi::FromInt(num));
   }
 
   // Returns the number elements that can fit into the allocated buffer.
-  int Capacity() { return NumberOfBuckets() * kLoadFactor; }
+  int Capacity() { return NumberOfBuckets() * Base::kLoadFactor; }
 
-  void SetNextTable(Derived* next_table) { set(kNextTableIndex, next_table); }
+  void SetNextTable(Derived* next_table) {
+    this->set(Base::kNextTableIndex, next_table);
+  }
 
   void SetRemovedIndexAt(int index, int removed_index) {
-    return set(kRemovedHolesIndex + index, Smi::FromInt(removed_index));
+    return this->set(Base::kRemovedHolesIndex + index,
+                     Smi::FromInt(removed_index));
   }
 };
 
-class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1> {
+class OrderedHashSet
+    : public OrderedHashTable<OrderedHashTableBase, OrderedHashSet, 1> {
  public:
   DECL_CAST(OrderedHashSet)
 
@@ -213,7 +259,8 @@ class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1> {
   static inline bool Is(Handle<HeapObject> table);
 };
 
-class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
+class OrderedHashMap
+    : public OrderedHashTable<OrderedHashTableBase, OrderedHashMap, 2> {
  public:
   DECL_CAST(OrderedHashMap)
 
@@ -233,6 +280,33 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
   static const int kValueOffset = 1;
 };
 
+class SmallOrderedHashTableBase : public HeapObject {
+ public:
+  static const int kPrefixOffset = kHeaderSize;
+  static const int kPrefixPointerSize = 0;
+  static const int kNumberOfElementsOffset = kPrefixOffset + kPrefixPointerSize;
+  static const int kNumberOfDeletedElementsOffset =
+      kNumberOfElementsOffset + kOneByteSize;
+  static const int kNumberOfBucketsOffset =
+      kNumberOfDeletedElementsOffset + kOneByteSize;
+  static const constexpr int kDataTableStartOffset =
+      RoundUp<kPointerSize>(kNumberOfBucketsOffset);
+};
+
+class SmallOrderedNameDictionaryBase : public HeapObject {
+ public:
+  static const int kPrefixOffset = kHeaderSize;
+  // The hashcode of the object is stored in the prefix
+  static const int kPrefixPointerSize = kPointerSize;
+  static const int kNumberOfElementsOffset = kPrefixOffset + kPrefixPointerSize;
+  static const int kNumberOfDeletedElementsOffset =
+      kNumberOfElementsOffset + kOneByteSize;
+  static const int kNumberOfBucketsOffset =
+      kNumberOfDeletedElementsOffset + kOneByteSize;
+  static const constexpr int kDataTableStartOffset =
+      RoundUp<kPointerSize>(kNumberOfBucketsOffset);
+};
+
 // This is similar to the OrderedHashTable, except for the memory
 // layout where we use byte instead of Smi. The max capacity of this
 // is only 254, we transition to an OrderedHashTable beyond that
@@ -242,10 +316,13 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
 // that the DataTable entries start aligned. A bucket or chain value
 // of 255 is used to denote an unknown entry.
 //
-// Memory layout: [ Header ]  [ Padding ] [ DataTable ] [ HashTable ] [ Chains ]
+// Memory layout: [Prefix] [ Header ]  [ Padding ] [ DataTable ] [ HashTable ] [
+// Chains ]
 //
 // The index are represented as bytes, on a 64 bit machine with
 // kEntrySize = 1, capacity = 4 and entries = 2:
+//
+// [ kPrefixSize ] : Prefix
 //
 // [ Header ]  :
 //    [0] : Number of elements
@@ -271,8 +348,8 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
 //    [44] : empty
 //    [45] : empty
 //
-template <class Derived>
-class SmallOrderedHashTable : public HeapObject {
+template <class Base, class Derived>
+class SmallOrderedHashTable : public Base {
  public:
   // Offset points to a relative location in the table
   typedef int Offset;
@@ -315,8 +392,8 @@ class SmallOrderedHashTable : public HeapObject {
     int data_table_size = DataTableSizeFor(capacity);
     int hash_table_size = capacity / kLoadFactor;
     int chain_table_size = capacity;
-    int total_size = kDataTableStartOffset + data_table_size + hash_table_size +
-                     chain_table_size;
+    int total_size = Base::kDataTableStartOffset + data_table_size +
+                     hash_table_size + chain_table_size;
 
     return RoundUp(total_size, kPointerSize);
   }
@@ -332,20 +409,22 @@ class SmallOrderedHashTable : public HeapObject {
 
   // Returns the number elements that are present in the table.
   int NumberOfElements() const {
-    int nof_elements = getByte(kNumberOfElementsOffset, 0);
+    int nof_elements = getByte(Base::kNumberOfElementsOffset, 0);
     DCHECK_LE(nof_elements, Capacity());
 
     return nof_elements;
   }
 
   int NumberOfDeletedElements() const {
-    int nof_deleted_elements = getByte(kNumberOfDeletedElementsOffset, 0);
+    int nof_deleted_elements = getByte(Base::kNumberOfDeletedElementsOffset, 0);
     DCHECK_LE(nof_deleted_elements, Capacity());
 
     return nof_deleted_elements;
   }
 
-  int NumberOfBuckets() const { return getByte(kNumberOfBucketsOffset, 0); }
+  int NumberOfBuckets() const {
+    return getByte(Base::kNumberOfBucketsOffset, 0);
+  }
 
   DECL_VERIFIER(SmallOrderedHashTable)
 
@@ -380,11 +459,12 @@ class SmallOrderedHashTable : public HeapObject {
   Offset GetBucketsStartOffset() const {
     int capacity = Capacity();
     int data_table_size = DataTableSizeFor(capacity);
-    return kDataTableStartOffset + data_table_size;
+    return Base::kDataTableStartOffset + data_table_size;
   }
 
   Address GetHashTableStartAddress(int capacity) const {
-    return FIELD_ADDR(this, kDataTableStartOffset + DataTableSizeFor(capacity));
+    return FIELD_ADDR(this,
+                      Base::kDataTableStartOffset + DataTableSizeFor(capacity));
   }
 
   void SetFirstEntry(int bucket, byte value) {
@@ -406,7 +486,7 @@ class SmallOrderedHashTable : public HeapObject {
 
     int data_table_size = DataTableSizeFor(capacity);
     int hash_table_size = nof_buckets;
-    return kDataTableStartOffset + data_table_size + hash_table_size;
+    return Base::kDataTableStartOffset + data_table_size + hash_table_size;
   }
 
   void SetNextEntry(int entry, int next_entry) {
@@ -443,25 +523,19 @@ class SmallOrderedHashTable : public HeapObject {
     return entry;
   }
 
-  void SetNumberOfBuckets(int num) { setByte(kNumberOfBucketsOffset, 0, num); }
+  void SetNumberOfBuckets(int num) {
+    setByte(Base::kNumberOfBucketsOffset, 0, num);
+  }
 
   void SetNumberOfElements(int num) {
     DCHECK_LE(static_cast<unsigned>(num), Capacity());
-    setByte(kNumberOfElementsOffset, 0, num);
+    setByte(Base::kNumberOfElementsOffset, 0, num);
   }
 
   void SetNumberOfDeletedElements(int num) {
     DCHECK_LE(static_cast<unsigned>(num), Capacity());
-    setByte(kNumberOfDeletedElementsOffset, 0, num);
+    setByte(Base::kNumberOfDeletedElementsOffset, 0, num);
   }
-
-  static const Offset kNumberOfElementsOffset = kHeaderSize;
-  static const Offset kNumberOfDeletedElementsOffset =
-      kNumberOfElementsOffset + kOneByteSize;
-  static const Offset kNumberOfBucketsOffset =
-      kNumberOfDeletedElementsOffset + kOneByteSize;
-  static const constexpr Offset kDataTableStartOffset =
-      RoundUp<kPointerSize>(kNumberOfBucketsOffset);
 
   static constexpr int DataTableSizeFor(int capacity) {
     return capacity * Derived::kEntrySize * kPointerSize;
@@ -470,12 +544,14 @@ class SmallOrderedHashTable : public HeapObject {
   // This is used for accessing the non |DataTable| part of the
   // structure.
   byte getByte(Offset offset, ByteIndex index) const {
-    DCHECK(offset < kDataTableStartOffset || offset >= GetBucketsStartOffset());
+    DCHECK(offset < Base::kDataTableStartOffset ||
+           offset >= GetBucketsStartOffset());
     return READ_BYTE_FIELD(this, offset + (index * kOneByteSize));
   }
 
   void setByte(Offset offset, ByteIndex index, byte value) {
-    DCHECK(offset < kDataTableStartOffset || offset >= GetBucketsStartOffset());
+    DCHECK(offset < Base::kDataTableStartOffset ||
+           offset >= GetBucketsStartOffset());
     WRITE_BYTE_FIELD(this, offset + (index * kOneByteSize), value);
   }
 
@@ -483,7 +559,7 @@ class SmallOrderedHashTable : public HeapObject {
     DCHECK_LT(entry, Capacity());
     int offset_in_datatable = entry * Derived::kEntrySize * kPointerSize;
     int offset_in_entry = relative_index * kPointerSize;
-    return kDataTableStartOffset + offset_in_datatable + offset_in_entry;
+    return Base::kDataTableStartOffset + offset_in_datatable + offset_in_entry;
   }
 
   int UsedCapacity() const {
@@ -499,7 +575,9 @@ class SmallOrderedHashTable : public HeapObject {
   friend class CodeStubAssembler;
 };
 
-class SmallOrderedHashSet : public SmallOrderedHashTable<SmallOrderedHashSet> {
+class SmallOrderedHashSet
+    : public SmallOrderedHashTable<SmallOrderedHashTableBase,
+                                   SmallOrderedHashSet> {
  public:
   DECL_CAST(SmallOrderedHashSet)
 
@@ -518,7 +596,9 @@ class SmallOrderedHashSet : public SmallOrderedHashTable<SmallOrderedHashSet> {
   static inline RootIndex GetMapRootIndex();
 };
 
-class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
+class SmallOrderedHashMap
+    : public SmallOrderedHashTable<SmallOrderedHashTableBase,
+                                   SmallOrderedHashMap> {
  public:
   DECL_CAST(SmallOrderedHashMap)
 
@@ -555,7 +635,8 @@ class OrderedHashTableHandler {
 
   // TODO(gsathya): Move this to OrderedHashTable
   static const int OrderedHashTableMinSize =
-      SmallOrderedHashTable<SmallTable>::kGrowthHack << 1;
+      SmallOrderedHashTable<SmallOrderedHashTableBase, SmallTable>::kGrowthHack
+      << 1;
 };
 
 class OrderedHashMapHandler
@@ -577,7 +658,8 @@ class OrderedHashSetHandler
 };
 
 class OrderedNameDictionary
-    : public OrderedHashTable<OrderedNameDictionary, 3> {
+    : public OrderedHashTable<OrderedNameDictionaryBase, OrderedNameDictionary,
+                              3> {
  public:
   DECL_CAST(OrderedNameDictionary)
 
@@ -607,7 +689,8 @@ class OrderedNameDictionary
 };
 
 class SmallOrderedNameDictionary
-    : public SmallOrderedHashTable<SmallOrderedNameDictionary> {
+    : public SmallOrderedHashTable<SmallOrderedNameDictionaryBase,
+                                   SmallOrderedNameDictionary> {
  public:
   DECL_CAST(SmallOrderedNameDictionary)
 
