@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "259972d4_e7471a25",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-13T07:33:50Z",
+      "side": 1,
+      "message": "Nice, I like it.",
+      "parentUuid": "399b9903_f7547938",
+      "revId": "bb658f2d22a2953c545e16cd9ba57d62b0de591c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ae256dc_00e7c3a9",
         "filename": "src/builtins/builtins-typed-array-gen.h",
         "patchSetId": 3
