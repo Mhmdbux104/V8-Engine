@@ -1010,6 +1010,11 @@ ExternalReference ExternalReference::atomic_pair_compare_exchange_function() {
       Redirect(FUNCTION_ADDR(atomic_pair_compare_exchange)));
 }
 
+ExternalReference ExternalReference::call_enter_context_function() {
+  return ExternalReference(Redirect(
+      FUNCTION_ADDR(&HandleScopeImplementer::CallEnterMicrotaskContext)));
+}
+
 bool operator==(ExternalReference lhs, ExternalReference rhs) {
   return lhs.address() == rhs.address();
 }
