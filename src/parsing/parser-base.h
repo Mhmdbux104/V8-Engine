@@ -180,8 +180,10 @@ enum class ParsePropertyKind : uint8_t {
   kAccessorSetter,
   kValue,
   kShorthand,
+  kAssign,
   kMethod,
   kClassField,
+  kShorthandOrClassField,
   kSpread,
   kNotSet
 };
@@ -246,6 +248,7 @@ class ParserBase {
         allow_harmony_dynamic_import_(false),
         allow_harmony_import_meta_(false),
         allow_harmony_private_fields_(false),
+        allow_harmony_private_methods_(false),
         allow_eval_cache_(true) {
     pointer_buffer_.reserve(128);
   }
@@ -256,6 +259,7 @@ class ParserBase {
 
   ALLOW_ACCESSORS(natives);
   ALLOW_ACCESSORS(harmony_public_fields);
+  ALLOW_ACCESSORS(harmony_private_methods);
   ALLOW_ACCESSORS(harmony_static_fields);
   ALLOW_ACCESSORS(harmony_dynamic_import);
   ALLOW_ACCESSORS(harmony_import_meta);
@@ -1016,7 +1020,7 @@ class ParserBase {
   void CheckClassFieldName(IdentifierT name, bool is_static);
   void CheckClassMethodName(IdentifierT name, ParsePropertyKind type,
                             ParseFunctionFlags flags, bool is_static,
-                            bool* has_seen_constructor);
+                            bool is_private, bool* has_seen_constructor);
   ExpressionT ParseMemberInitializer(ClassInfo* class_info, int beg_pos,
                                      bool is_static);
   ObjectLiteralPropertyT ParseObjectPropertyDefinition(bool* has_seen_proto,
@@ -1410,6 +1414,7 @@ class ParserBase {
   bool allow_harmony_dynamic_import_;
   bool allow_harmony_import_meta_;
   bool allow_harmony_private_fields_;
+  bool allow_harmony_private_methods_;
   bool allow_eval_cache_;
 };
 
@@ -1927,18 +1932,19 @@ inline bool ParsePropertyKindFromToken(Token::Value token,
       *kind = ParsePropertyKind::kValue;
       return true;
     case Token::COMMA:
-    case Token::RBRACE:
-    case Token::ASSIGN:
       *kind = ParsePropertyKind::kShorthand;
+      return true;
+    case Token::RBRACE:
+      *kind = ParsePropertyKind::kShorthandOrClassField;
+      return true;
+    case Token::ASSIGN:
+      *kind = ParsePropertyKind::kAssign;
       return true;
     case Token::LPAREN:
       *kind = ParsePropertyKind::kMethod;
       return true;
     case Token::MUL:
     case Token::SEMICOLON:
-      *kind = ParsePropertyKind::kClassField;
-      return true;
-    case Token::PRIVATE_NAME:
       *kind = ParsePropertyKind::kClassField;
       return true;
     default:
@@ -2039,6 +2045,24 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParsePropertyName(
       return expression;
     }
 
+    case Token::PRIVATE_NAME:
+      is_array_index = false;
+      *is_private = true;
+      Consume(Token::PRIVATE_NAME);
+      *name = impl()->GetSymbol();
+
+      if (*kind == ParsePropertyKind::kNotSet) {
+        ParsePropertyKindFromToken(peek(), kind);
+      }
+
+      if (!allow_harmony_private_methods() &&
+          (IsAccessor(*kind) || *kind == ParsePropertyKind::kMethod)) {
+        ReportUnexpectedToken(scanner()->current_token());
+        return impl()->FailureExpression();
+      }
+
+      break;
+
     case Token::ELLIPSIS:
       if (*kind == ParsePropertyKind::kNotSet) {
         *name = impl()->NullIdentifier();
@@ -2076,6 +2100,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParsePropertyName(
   if (*kind == ParsePropertyKind::kNotSet) {
     ParsePropertyKindFromToken(peek(), kind);
   }
+
   impl()->PushLiteralName(*name);
   return is_array_index ? factory()->NewNumberLiteral(index, pos)
                         : factory()->NewStringLiteral(*name, pos);
@@ -2122,11 +2147,6 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
       name_expression = ParsePropertyName(name, &kind, &function_flags,
                                           is_computed_name, is_private);
     }
-  } else if (name_token == Token::PRIVATE_NAME) {
-    Consume(Token::PRIVATE_NAME);
-    *is_private = true;
-    *name = impl()->GetSymbol();
-    name_expression = factory()->NewStringLiteral(*name, position());
   } else {
     name_expression = ParsePropertyName(name, &kind, &function_flags,
                                         is_computed_name, is_private);
@@ -2138,7 +2158,9 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
   }
 
   switch (kind) {
+    case ParsePropertyKind::kAssign:
     case ParsePropertyKind::kClassField:
+    case ParsePropertyKind::kShorthandOrClassField:
     case ParsePropertyKind::kNotSet:  // This case is a name followed by a name
                                       // or other property. Here we have to
                                       // assume that's an uninitialized field
@@ -2147,8 +2169,6 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
                                       // semicolon. If not, there will be a
                                       // syntax error after parsing the first
                                       // name as an uninitialized field.
-    case ParsePropertyKind::kShorthand:
-    case ParsePropertyKind::kValue:
       if (allow_harmony_public_fields() || allow_harmony_private_fields()) {
         *property_kind = ClassLiteralProperty::FIELD;
         *is_private = name_token == Token::PRIVATE_NAME;
@@ -2184,7 +2204,8 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
 
       if (!*is_computed_name) {
         CheckClassMethodName(*name, ParsePropertyKind::kMethod, function_flags,
-                             *is_static, &class_info->has_seen_constructor);
+                             *is_static, *is_private,
+                             &class_info->has_seen_constructor);
       }
 
       FunctionKind kind = MethodKindFor(function_flags);
@@ -2215,7 +2236,8 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
 
       if (!*is_computed_name) {
         CheckClassMethodName(*name, kind, ParseFunctionFlag::kIsNormal,
-                             *is_static, &class_info->has_seen_constructor);
+                             *is_static, *is_private,
+                             &class_info->has_seen_constructor);
         // Make sure the name expression is a string since we need a Name for
         // Runtime_DefineAccessorPropertyUnchecked and since we can determine
         // this statically we can skip the extra runtime check.
@@ -2242,6 +2264,8 @@ ParserBase<Impl>::ParseClassPropertyDefinition(
       impl()->SetFunctionNameFromPropertyName(result, *name, prefix);
       return result;
     }
+    case ParsePropertyKind::kValue:
+    case ParsePropertyKind::kShorthand:
     case ParsePropertyKind::kSpread:
       ReportUnexpectedTokenAt(
           Scanner::Location(name_token_position, name_expression->position()),
@@ -2354,6 +2378,8 @@ ParserBase<Impl>::ParseObjectPropertyDefinition(bool* has_seen_proto,
       return result;
     }
 
+    case ParsePropertyKind::kAssign:
+    case ParsePropertyKind::kShorthandOrClassField:
     case ParsePropertyKind::kShorthand: {
       // PropertyDefinition
       //    IdentifierReference
@@ -5814,11 +5840,17 @@ template <typename Impl>
 void ParserBase<Impl>::CheckClassMethodName(IdentifierT name,
                                             ParsePropertyKind type,
                                             ParseFunctionFlags flags,
-                                            bool is_static,
+                                            bool is_static, bool is_private,
                                             bool* has_seen_constructor) {
   DCHECK(type == ParsePropertyKind::kMethod || IsAccessor(type));
 
   AstValueFactory* avf = ast_value_factory();
+
+  if (is_private &&
+      impl()->IdentifierEquals(name, avf->private_constructor_string())) {
+    ReportMessage(MessageTemplate::kConstructorClassField);
+    return;
+  }
 
   if (is_static) {
     if (impl()->IdentifierEquals(name, avf->prototype_string())) {
