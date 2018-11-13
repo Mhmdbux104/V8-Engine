@@ -7,6 +7,7 @@
 #include <memory>
 #include <sstream>
 
+#include "src/asan.h"
 #include "src/base/bits.h"
 #include "src/deoptimizer.h"
 #include "src/frames-inl.h"
@@ -434,6 +435,10 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
   MSAN_MEMORY_IS_INITIALIZED(
       state->fp + CommonFrameConstants::kContextOrFrameTypeOffset,
       kPointerSize);
+  ASAN_UNPOISON_MEMORY_REGION(
+      reinterpret_cast<void*>(state->fp +
+                              CommonFrameConstants::kContextOrFrameTypeOffset),
+      kPointerSize);
   intptr_t marker = Memory<intptr_t>(
       state->fp + CommonFrameConstants::kContextOrFrameTypeOffset);
   if (!iterator->can_access_heap_objects_) {
@@ -444,6 +449,10 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
     // reliable.
     MSAN_MEMORY_IS_INITIALIZED(
         state->fp + StandardFrameConstants::kFunctionOffset, kPointerSize);
+    ASAN_UNPOISON_MEMORY_REGION(
+        reinterpret_cast<void*>(state->fp +
+                                StandardFrameConstants::kFunctionOffset),
+        kPointerSize);
     Object* maybe_function =
         Memory<Object*>(state->fp + StandardFrameConstants::kFunctionOffset);
     if (!StackFrame::IsTypeMarker(marker)) {
