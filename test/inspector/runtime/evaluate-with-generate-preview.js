@@ -50,7 +50,7 @@ var set = new Set([1, 2, 3]);
 var bigSet = new Set();
 var mixedSet = new Set();
 for (var i = 0; i < 10; i++) {
-  bigSet.add(i);
+  bigSet.add({a: i, b: i, c: i, d: i, e: i, f: i});
   mixedSet["_prop_" + i] = 1;
   mixedSet.add(i);
 }
