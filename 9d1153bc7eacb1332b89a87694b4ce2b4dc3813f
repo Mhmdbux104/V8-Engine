@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e9ac41fe_d31269ff",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-13T15:53:04Z",
+      "side": 1,
+      "message": "nit: Lets leave a TODO that support for jump optimization needs to be added.",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 41
+      },
+      "revId": "9d1153bc7eacb1332b89a87694b4ce2b4dc3813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9471eed0_7ec1f56d",
         "filename": "src/compiler/raw-machine-assembler.cc",
         "patchSetId": 13
@@ -93,6 +116,29 @@
       "revId": "9d1153bc7eacb1332b89a87694b4ce2b4dc3813f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "621fcedc_947815bc",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-13T15:53:04Z",
+      "side": 1,
+      "message": "suggestion: If we decide to keep this approach when measurements agree, then I\u0027d vote for encapsulating this functionality into a separate class (maybe even a separate file). Conceptually this takes Graph+Schedule and returns a Graph, no other fields from the raw-machine-assembler should be needed. Can we leave a TODO in that regard?",
+      "range": {
+        "startLine": 986,
+        "startChar": 0,
+        "endLine": 995,
+        "endChar": 48
+      },
+      "revId": "9d1153bc7eacb1332b89a87694b4ce2b4dc3813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
