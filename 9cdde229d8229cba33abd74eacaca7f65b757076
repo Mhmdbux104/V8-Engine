@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a238076f_5d50b684",
+        "filename": "include/v8.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 9352,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2018-11-13T15:01:19Z",
+      "side": 1,
+      "message": "Can we make this const void*?",
+      "range": {
+        "startLine": 9352,
+        "startChar": 32,
+        "endLine": 9352,
+        "endChar": 37
+      },
+      "revId": "9cdde229d8229cba33abd74eacaca7f65b757076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
