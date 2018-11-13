@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8541d3f4_13953089",
+        "filename": "src/parsing/scanner-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-13T10:53:06Z",
+      "side": 1,
+      "message": "Does this change now?",
+      "revId": "5f507e58fe31023c9bee863875c32faf9c530a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
