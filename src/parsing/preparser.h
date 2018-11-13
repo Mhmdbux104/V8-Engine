@@ -33,12 +33,6 @@ class PreParserIdentifier {
   static PreParserIdentifier Null() {
     return PreParserIdentifier(kNullIdentifier);
   }
-  static PreParserIdentifier Eval() {
-    return PreParserIdentifier(kEvalIdentifier);
-  }
-  static PreParserIdentifier Arguments() {
-    return PreParserIdentifier(kArgumentsIdentifier);
-  }
   static PreParserIdentifier Constructor() {
     return PreParserIdentifier(kConstructorIdentifier);
   }
@@ -55,10 +49,7 @@ class PreParserIdentifier {
     return PreParserIdentifier(kPrivateNameIdentifier);
   }
   bool IsNull() const { return type_ == kNullIdentifier; }
-  bool IsEval() const { return type_ == kEvalIdentifier; }
   bool IsAsync() const { return type_ == kAsyncIdentifier; }
-  bool IsArguments() const { return type_ == kArgumentsIdentifier; }
-  bool IsEvalOrArguments() const { return IsEval() || IsArguments(); }
   bool IsConstructor() const { return type_ == kConstructorIdentifier; }
   bool IsAwait() const { return type_ == kAwaitIdentifier; }
   bool IsName() const { return type_ == kNameIdentifier; }
@@ -649,7 +640,6 @@ class PreParserFactory {
       PreParserExpression expression, const PreParserExpressionList& arguments,
       int pos, Call::PossiblyEval possibly_eval = Call::NOT_EVAL) {
     if (possibly_eval == Call::IS_POSSIBLY_EVAL) {
-      DCHECK(expression.IsIdentifier() && expression.AsIdentifier().IsEval());
       return PreParserExpression::CallEval();
     }
     return PreParserExpression::Call();
@@ -1254,7 +1244,7 @@ class PreParser : public ParserBase<PreParser> {
 
   // Helper functions for recursive descent.
   V8_INLINE bool IsEval(const PreParserIdentifier& identifier) const {
-    return identifier.IsEval();
+    return identifier.string_ == ast_value_factory()->eval_string();
   }
 
   V8_INLINE bool IsAsync(const PreParserIdentifier& identifier) const {
@@ -1262,12 +1252,12 @@ class PreParser : public ParserBase<PreParser> {
   }
 
   V8_INLINE bool IsArguments(const PreParserIdentifier& identifier) const {
-    return identifier.IsArguments();
+    return identifier.string_ == ast_value_factory()->arguments_string();
   }
 
   V8_INLINE bool IsEvalOrArguments(
       const PreParserIdentifier& identifier) const {
-    return identifier.IsEvalOrArguments();
+    return IsEval(identifier) || IsArguments(identifier);
   }
 
   V8_INLINE bool IsAwait(const PreParserIdentifier& identifier) const {

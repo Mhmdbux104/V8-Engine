@@ -46,14 +46,6 @@ PreParserIdentifier GetSymbolHelper(Scanner* scanner) {
   if (scanner->literal_contains_escapes()) {
     return PreParserIdentifier::Default();
   }
-  switch (scanner->current_contextual_token()) {
-    case Token::EVAL:
-      return PreParserIdentifier::Eval();
-    case Token::ARGUMENTS:
-      return PreParserIdentifier::Arguments();
-    default:
-      break;
-  }
   return PreParserIdentifier::Default();
 }
 
