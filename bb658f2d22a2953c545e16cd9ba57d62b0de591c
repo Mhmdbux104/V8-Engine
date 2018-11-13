@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "399b9903_f7547938",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-11-13T07:10:46Z",
+      "side": 1,
+      "message": "I tried the labels and inlining approaches, both duplicated (in SpeciesCreateByArrayBuffer, SpeciesCreateByLength) the creation of the typed array.\n\nWhat I ended up with is moving in the creation of the typed array and renamed TypedArraySpeciesConstructor to TypedArraySepciesCreate.  This not only removed the duplication, but seems to map closer to the spec text (there is no TypedArraySpeciesConstructor, but there is a TypedArraySpeciesCreate).\n\nHere\u0027s the diff from the last review: https://chromium-review.googlesource.com/c/v8/v8/+/1331154/3..9\n\nWDYT?",
+      "parentUuid": "0f915817_10f64a38",
+      "revId": "bb658f2d22a2953c545e16cd9ba57d62b0de591c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ae256dc_00e7c3a9",
         "filename": "src/builtins/builtins-typed-array-gen.h",
         "patchSetId": 3
@@ -51,6 +69,24 @@
       "revId": "bb658f2d22a2953c545e16cd9ba57d62b0de591c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c04bb50_60e2cd35",
+        "filename": "src/builtins/builtins-typed-array-gen.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-11-13T07:10:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae256dc_00e7c3a9",
+      "revId": "bb658f2d22a2953c545e16cd9ba57d62b0de591c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
