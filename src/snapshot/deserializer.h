@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "src/objects/js-array.h"
+#include "src/objects/maybe-object.h"
 #include "src/snapshot/deserializer-allocator.h"
 #include "src/snapshot/serializer-common.h"
 #include "src/snapshot/snapshot-source-sink.h"
@@ -42,6 +43,7 @@ class Deserializer : public SerializerDeserializer {
   template <class Data>
   Deserializer(Data* data, bool deserializing_user_code)
       : isolate_(nullptr),
+        cleared_weak_ref_(kNullAddress),
         source_(data->Payload()),
         magic_number_(data->GetMagicNumber()),
         external_reference_table_(nullptr),
@@ -131,6 +133,7 @@ class Deserializer : public SerializerDeserializer {
 
   // Cached current isolate.
   Isolate* isolate_;
+  HeapObjectReference cleared_weak_ref_;
 
   // Objects from the attached object descriptions in the serialized user code.
   std::vector<Handle<HeapObject>> attached_objects_;

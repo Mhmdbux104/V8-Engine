@@ -12,7 +12,6 @@
 #include "src/objects/hash-table.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
-#include "src/objects/maybe-object.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi.h"
 #include "src/objects/string.h"
@@ -79,6 +78,7 @@ void Deserializer::Initialize(Isolate* isolate) {
   DCHECK_NULL(isolate_);
   DCHECK_NOT_NULL(isolate);
   isolate_ = isolate;
+  cleared_weak_ref_ = HeapObjectReference::ClearedValue(isolate_);
   DCHECK_NULL(external_reference_table_);
   external_reference_table_ = isolate->external_reference_table();
 #ifdef DEBUG
@@ -648,6 +648,11 @@ bool Deserializer::ReadData(UnalignedSlot current, UnalignedSlot limit,
         current.Advance();
         break;
       }
+
+      case kClearedWeakReference:
+        UnalignedCopy(current, cleared_weak_ref_);
+        current.Advance();
+        break;
 
       case kWeakPrefix:
         DCHECK(!allocator()->next_reference_is_weak());
