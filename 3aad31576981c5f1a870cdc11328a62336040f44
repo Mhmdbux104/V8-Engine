@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca97f12c_0dcad822",
+        "filename": "src/trap-handler/handler-outside-mach.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-13T14:49:29Z",
+      "side": 1,
+      "message": "I also tried to create my own queue here, but that also did not work.",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "3aad31576981c5f1a870cdc11328a62336040f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
