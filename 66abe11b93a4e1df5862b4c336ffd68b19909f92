@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d989189_51328a8d",
+        "filename": "src/compiler/mips/instruction-selector-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-13T11:41:02Z",
+      "side": 1,
+      "message": "question: Do we still need four temporary registers here? It looks like the code generator gets by with only three now. But I might just be missing something.",
+      "range": {
+        "startLine": 249,
+        "startChar": 52,
+        "endLine": 249,
+        "endChar": 68
+      },
+      "revId": "66abe11b93a4e1df5862b4c336ffd68b19909f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0de71c82_d87fba8b",
+        "filename": "src/compiler/mips/instruction-selector-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-13T11:41:02Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 256,
+        "startChar": 52,
+        "endLine": 256,
+        "endChar": 68
+      },
+      "revId": "66abe11b93a4e1df5862b4c336ffd68b19909f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdae43a8_b0eb7f18",
+        "filename": "src/compiler/mips/instruction-selector-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-13T11:41:02Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 262,
+        "startChar": 54,
+        "endLine": 262,
+        "endChar": 70
+      },
+      "revId": "66abe11b93a4e1df5862b4c336ffd68b19909f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
