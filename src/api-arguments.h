@@ -176,6 +176,8 @@ class FunctionCallbackArguments
   inline Handle<Object> Call(CallHandlerInfo* handler);
 
  private:
+  void Foo(void* addr);
+
   inline JSObject* holder();
 
   internal::Address* argv_;

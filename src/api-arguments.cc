@@ -6,6 +6,10 @@
 
 #include "src/api-arguments-inl.h"
 
+#undef DISALLOW_ASSIGN
+#undef DISALLOW_COPY_AND_ASSIGN
+#include "../../base/debug/stack_trace.h"
+
 namespace v8 {
 namespace internal {
 
@@ -46,6 +50,25 @@ FunctionCallbackArguments::FunctionCallbackArguments(
   slot_at(T::kReturnValueIndex).store(the_hole);
   DCHECK((*slot_at(T::kHolderIndex))->IsHeapObject());
   DCHECK((*slot_at(T::kIsolateIndex))->IsSmi());
+}
+
+void FunctionCallbackArguments::Foo(void* addr) {
+  static std::map<void*, std::string>* names = nullptr;
+  if (names == nullptr) {
+    names = new std::map<void*, std::string>();
+  }
+  auto it = names->find(addr);
+  if (it == names->end()) {
+    ::base::debug::StackTrace st(&addr, 1);
+    // std::string name = st.ToString().substr(18);
+    // name = name.substr(0, name.length() - 1);
+    // std::cout << name << std::endl;
+    std::string name = st.ToString();
+    std::cout << name << std::endl;
+    names->insert(std::make_pair(addr, name));
+  } else {
+    std::cout << it->second << std::endl;
+  }
 }
 
 }  // namespace internal
