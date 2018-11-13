@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "333d08aa_eebdf595",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-13T11:01:46Z",
+      "side": 1,
+      "message": "This cast seems scary and unnecessary. In the future, if there\u0027s a refactoring then we could potentially pass in a non JSFunction to this function causing bugs.\n\nIt\u0027d be better to do the casting in the caller and have this function accept a Handle\u003cJSFunction\u003e constructor.",
+      "range": {
+        "startLine": 171,
+        "startChar": 25,
+        "endLine": 171,
+        "endChar": 41
+      },
+      "revId": "6c7e02ee80dad481f4a6fab642b68f0ca77bd29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
