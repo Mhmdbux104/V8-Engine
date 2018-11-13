@@ -885,6 +885,8 @@ class ObjectMirror final : public ValueMirror {
         protocol::Array<PropertyPreview>::create();
     std::unique_ptr<protocol::Array<EntryPreview>> entriesPreview;
     bool overflow = false;
+    int originalNameLimit = *nameLimit;
+    int originalIndexLimit = *indexLimit;
 
     v8::Local<v8::Value> value = m_value;
     while (value->IsProxy()) value = value.As<v8::Proxy>()->GetTarget();
@@ -912,8 +914,11 @@ class ObjectMirror final : public ValueMirror {
             mirrors[i].value->buildPropertyPreview(context, mirrors[i].name,
                                                    &preview);
             if (generatePreviewForProperties) {
-              mirrors[i].value->buildObjectPreview(context, false, nameLimit,
-                                                   indexLimit, &valuePreview);
+              int innerNameLimit = originalNameLimit;
+              int innerIndexLimit = originalIndexLimit;
+              mirrors[i].value->buildObjectPreview(
+                  context, false, &innerNameLimit, &innerIndexLimit,
+                  &valuePreview);
             }
           } else {
             preview = PropertyPreview::create()
@@ -936,16 +941,18 @@ class ObjectMirror final : public ValueMirror {
         } else {
           entriesPreview = protocol::Array<EntryPreview>::create();
           for (const auto& entry : entries) {
+            int innerNameLimit = originalNameLimit;
+            int innerIndexLimit = originalIndexLimit;
             std::unique_ptr<ObjectPreview> valuePreview;
             entry.value->buildEntryPreview(
-                context, generatePreviewForProperties, nameLimit, indexLimit,
-                &valuePreview);
+                context, generatePreviewForProperties, &innerNameLimit,
+                &innerIndexLimit, &valuePreview);
             if (!valuePreview) continue;
             std::unique_ptr<ObjectPreview> keyPreview;
             if (entry.key) {
-              entry.key->buildEntryPreview(context,
-                                           generatePreviewForProperties,
-                                           nameLimit, indexLimit, &keyPreview);
+              entry.key->buildEntryPreview(
+                  context, generatePreviewForProperties, &innerNameLimit,
+                  &innerIndexLimit, &keyPreview);
               if (!keyPreview) continue;
             }
             std::unique_ptr<EntryPreview> entryPreview =

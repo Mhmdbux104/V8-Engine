@@ -448,7 +448,7 @@ std::unique_ptr<protocol::Runtime::RemoteObject> InjectedScript::wrapTable(
 
   auto mirror = ValueMirror::create(context, table);
   std::unique_ptr<ObjectPreview> preview;
-  int limit = 100;
+  int limit = 1000;
   mirror->buildObjectPreview(context, true /* generatePreviewForProperties */,
                              &limit, &limit, &preview);
 
