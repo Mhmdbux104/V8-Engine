@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21aea2dc_8c1f9837",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-13T14:02:23Z",
+      "side": 1,
+      "message": "Can you pass in a shared_ptr directly? Thereby it is obvious for the user of CompilationStateCallback that the CompilationStateCallback takes partial ownership of `job`. Passing in a normal pointer means typically that there is no ownership transfer.",
+      "range": {
+        "startLine": 2432,
+        "startChar": 13,
+        "endLine": 2432,
+        "endChar": 36
+      },
+      "revId": "f84606f25f25818c598dd9a23985199248358d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cab4480_7002e94e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2500,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-13T14:02:23Z",
+      "side": 1,
+      "message": "As the name suggests, `shared_from_this` should only be called on `this`. I think it would be better to already pass a shared_ptr to the constructor. If we are consequent enough, there should not be a single AsyncCompileJob* anywhere in the code base.",
+      "range": {
+        "startLine": 2500,
+        "startChar": 18,
+        "endLine": 2500,
+        "endChar": 34
+      },
+      "revId": "f84606f25f25818c598dd9a23985199248358d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb3727c_7fe86c91",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2736,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-13T14:02:23Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "f84606f25f25818c598dd9a23985199248358d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
