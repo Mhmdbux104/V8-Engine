@@ -1965,7 +1965,8 @@ void VisitAtomicExchange(InstructionSelector* selector, Node* node,
 void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
                                                FlagsContinuation* cont) {
   // Try to combine with comparisons against 0 by simply inverting the branch.
-  while (value->opcode() == IrOpcode::kWord32Equal && CanCover(user, value)) {
+  while (value->opcode() == IrOpcode::kWord32Equal && CanCover(user, value) &&
+         value->OwnedBy(user)) {
     Int32BinopMatcher m(value);
     if (!m.right().Is(0)) break;
 
