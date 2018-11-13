@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6dba5d30_be6ea612",
+        "filename": "src/compiler/raw-machine-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-13T09:59:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9471eed0_7ec1f56d",
+      "range": {
+        "startLine": 145,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 27
+      },
+      "revId": "9d1153bc7eacb1332b89a87694b4ce2b4dc3813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e4e5264_4bd67c4d",
         "filename": "src/compiler/raw-machine-assembler.cc",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1631a673_feced084",
+        "filename": "src/compiler/raw-machine-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-13T09:59:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2e4e5264_4bd67c4d",
+      "range": {
+        "startLine": 210,
+        "startChar": 29,
+        "endLine": 210,
+        "endChar": 43
+      },
+      "revId": "9d1153bc7eacb1332b89a87694b4ce2b4dc3813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f147109_bc042b06",
         "filename": "src/flag-definitions.h",
         "patchSetId": 13
@@ -59,6 +107,30 @@
       "writtenOn": "2018-11-13T09:34:53Z",
       "side": 1,
       "message": "Why is this necessary? Don\u0027t we suffer from turning this off?",
+      "range": {
+        "startLine": 445,
+        "startChar": 1,
+        "endLine": 445,
+        "endChar": 61
+      },
+      "revId": "9d1153bc7eacb1332b89a87694b4ce2b4dc3813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "733cb92c_ba4f36b8",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-13T09:59:47Z",
+      "side": 1,
+      "message": "Yes, this probably costs us a bit of performance. Supporting this is additional work, which I wanted to avoid initially. The way it is hooked up at the moment by running GenerteCodeForCodeStub several times didn\u0027t work anymore.",
+      "parentUuid": "8f147109_bc042b06",
       "range": {
         "startLine": 445,
         "startChar": 1,
