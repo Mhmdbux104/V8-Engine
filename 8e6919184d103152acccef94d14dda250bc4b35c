@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9c908b9_46f097d5",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5085,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-13T14:21:26Z",
+      "side": 1,
+      "message": "nit: I would prefer a simple \"Handle\u003cCode\u003e code \u003d maybe_code.ToHandleChecked();\".",
+      "revId": "8e6919184d103152acccef94d14dda250bc4b35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8797dde_959a1383",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5147,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-13T14:21:26Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "8e6919184d103152acccef94d14dda250bc4b35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
