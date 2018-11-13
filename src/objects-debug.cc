@@ -1437,10 +1437,10 @@ void JSPromise::JSPromiseVerify(Isolate* isolate) {
   }
 }
 
-template <typename Derived>
-void SmallOrderedHashTable<Derived>::SmallOrderedHashTableVerify(
+template <class Base, class Derived>
+void SmallOrderedHashTable<Base, Derived>::SmallOrderedHashTableVerify(
     Isolate* isolate) {
-  CHECK(IsSmallOrderedHashTable());
+  CHECK(this->IsSmallOrderedHashTable());
 
   int capacity = Capacity();
   CHECK_GE(capacity, kMinCapacity);
@@ -1463,7 +1463,7 @@ void SmallOrderedHashTable<Derived>::SmallOrderedHashTableVerify(
   for (int entry = 0; entry < NumberOfElements(); entry++) {
     for (int offset = 0; offset < Derived::kEntrySize; offset++) {
       Object* val = GetDataEntry(entry, offset);
-      VerifyPointer(isolate, val);
+      this->VerifyPointer(isolate, val);
     }
   }
 
@@ -1485,10 +1485,13 @@ void SmallOrderedHashTable<Derived>::SmallOrderedHashTableVerify(
 }
 
 template void SmallOrderedHashTable<
+    SmallOrderedHashTableBase,
     SmallOrderedHashMap>::SmallOrderedHashTableVerify(Isolate* isolate);
 template void SmallOrderedHashTable<
+    SmallOrderedHashTableBase,
     SmallOrderedHashSet>::SmallOrderedHashTableVerify(Isolate* isolate);
 template void SmallOrderedHashTable<
+    SmallOrderedNameDictionaryBase,
     SmallOrderedNameDictionary>::SmallOrderedHashTableVerify(Isolate* isolate);
 
 void JSRegExp::JSRegExpVerify(Isolate* isolate) {

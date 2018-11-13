@@ -1610,9 +1610,10 @@ void Foreign::set_foreign_address(Address value) {
   WRITE_UINTPTR_FIELD(this, kForeignAddressOffset, value);
 }
 
-template <class Derived>
-void SmallOrderedHashTable<Derived>::SetDataEntry(int entry, int relative_index,
-                                                  Object* value) {
+template <class Base, class Derived>
+void SmallOrderedHashTable<Base, Derived>::SetDataEntry(int entry,
+                                                        int relative_index,
+                                                        Object* value) {
   DCHECK_NE(kNotFound, entry);
   Address entry_offset = GetDataEntryOffset(entry, relative_index);
   RELAXED_WRITE_FIELD(this, entry_offset, value);
