@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e16aeaf6_94a93fd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-13T15:41:49Z",
+      "side": 1,
+      "message": "nit: tracking, and is the description outdated? This CL updates the fast path check everywhere, not just in string search, right?",
+      "revId": "7b9d513d7ecba41317617058ed044a111d4b59d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b87d4149_ead7d5f0",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-13T15:41:49Z",
+      "side": 1,
+      "message": "I still think we should be conservative and check all relevant properties in all RegExp fast path checks first, and possibly relax individual callsites later after going through the spec \u0026 implementation in detail.\n\nWasn\u0027t that what we wanted to do? Did something change?",
+      "revId": "7b9d513d7ecba41317617058ed044a111d4b59d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "922c2cbb_4d7725ac",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13598,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-13T15:41:49Z",
+      "side": 1,
+      "message": "Oh :( I was hoping we could test the constness of multiple fields at once with a bitmask but I see that\u0027s not possible with the current DescriptorArray/PropertyDetails structure. \n\n(I suppose extending DescriptorArray with a ConstnessCache bitfield is not something we want to do? It\u0027d trade 1 Smi-sized field per descriptor array for cheaper fast-path checks.)\n\n((Or even a single bit somewhere on the DescriptorArray that is set whenever any property is set to Mutable.))\n\nWe could still optimize for checking multiple properties though by AND\u0027ing the details first and masking / checking PropertyConstness::kConst after the loop.",
+      "revId": "7b9d513d7ecba41317617058ed044a111d4b59d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
