@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fc5d01b6_daeb4b07",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-11-14T21:54:28Z",
+      "side": 1,
+      "message": "This behavior has been present since 2013 [1], and I think console.table is not popular enough to worry about size.\nI\u0027m open to reducing the limit, but I prefer keeping the old behavior, since I\u0027m worried limit\u003d100 will lead to more frequent, incorrect tables.\n\nConsider the case:\n`arr \u003d [\n  {b0, b1, b2, ... b99, b100},\n  {a0, a1, a2, ... a99, a100, b0, b1, b2, ... b99, b100},\n]`\n\nWith limit\u003d100, frontend receives a valuePreview that looks like:\n`[\n  {b0, b1, b2, ... b99, b100},\n  {a0, a1, a2, ... a99, a100},\n]`\n\nwhich is misleading, because DT will see no \"b0\" ... \"b100\" entries in the 2nd entry, and will show \u0027undefined\u0027 when they are actually defined.  Because of this, `console.table` has always been incorrect when entries have \u003e1k properties.\n\n[1] https://bugs.webkit.org/show_bug.cgi?id\u003d109453",
+      "parentUuid": "1e8ae5b9_3172db49",
+      "revId": "cf5e08cde3208b2d8e0f28b3be1515dcdc0a8e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94f35d09_6f53e482",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2018-11-14T17:59:12Z",
       "side": 1,
       "message": "Why zero? Does it mean we don\u0027t need any preview? Let\u0027s not build property previews for entries at all? Do we even need the entry preview then?",
+      "revId": "cf5e08cde3208b2d8e0f28b3be1515dcdc0a8e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66393197_0804f466",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-11-14T21:54:28Z",
+      "side": 1,
+      "message": "\u003e Do we even need the entry preview then?\n\nDT frontend still relies on the description/type/subtype in the preview.\nI\u0027ve uploaded a followup CL that stops populating the \u0027properties\u0027 within EntryPreviews.  It should reduce the data sent over the wire.",
+      "parentUuid": "94f35d09_6f53e482",
       "revId": "cf5e08cde3208b2d8e0f28b3be1515dcdc0a8e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -82,6 +118,24 @@
       "writtenOn": "2018-11-14T17:59:12Z",
       "side": 1,
       "message": "Why is this one affected? It is not console.table, is it?",
+      "revId": "cf5e08cde3208b2d8e0f28b3be1515dcdc0a8e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4cbccb_2f387ffb",
+        "filename": "test/inspector/runtime/remote-object-expected.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-11-14T21:54:28Z",
+      "side": 1,
+      "message": "This is unrelated to console.table, I\u0027ll remove from this CL.",
+      "parentUuid": "f337fbc1_e2dff417",
       "revId": "cf5e08cde3208b2d8e0f28b3be1515dcdc0a8e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
