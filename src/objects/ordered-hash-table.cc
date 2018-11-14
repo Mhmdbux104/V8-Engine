@@ -12,8 +12,8 @@
 namespace v8 {
 namespace internal {
 
-template <class Derived, int entrysize>
-Handle<Derived> OrderedHashTable<Derived, entrysize>::Allocate(
+template <class Derived, int entrysize, int kPrefixSize>
+Handle<Derived> OrderedHashTable<Derived, entrysize, kPrefixSize>::Allocate(
     Isolate* isolate, int capacity, PretenureFlag pretenure) {
   // Capacity must be a power of two, since we depend on being able
   // to divide and multiple by 2 (kLoadFactor) to derive capacity
@@ -35,11 +35,13 @@ Handle<Derived> OrderedHashTable<Derived, entrysize>::Allocate(
   table->SetNumberOfBuckets(num_buckets);
   table->SetNumberOfElements(0);
   table->SetNumberOfDeletedElements(0);
+  Derived::InitializePrefix(*table);
   return table;
 }
 
-template <class Derived, int entrysize>
-Handle<Derived> OrderedHashTable<Derived, entrysize>::EnsureGrowable(
+template <class Derived, int entrysize, int kPrefixSize>
+Handle<Derived>
+OrderedHashTable<Derived, entrysize, kPrefixSize>::EnsureGrowable(
     Isolate* isolate, Handle<Derived> table) {
   DCHECK(!table->IsObsolete());
 
@@ -54,8 +56,8 @@ Handle<Derived> OrderedHashTable<Derived, entrysize>::EnsureGrowable(
                 (nod < (capacity >> 1)) ? capacity << 1 : capacity);
 }
 
-template <class Derived, int entrysize>
-Handle<Derived> OrderedHashTable<Derived, entrysize>::Shrink(
+template <class Derived, int entrysize, int kPrefixSize>
+Handle<Derived> OrderedHashTable<Derived, entrysize, kPrefixSize>::Shrink(
     Isolate* isolate, Handle<Derived> table) {
   DCHECK(!table->IsObsolete());
 
@@ -65,8 +67,8 @@ Handle<Derived> OrderedHashTable<Derived, entrysize>::Shrink(
   return Rehash(isolate, table, capacity / 2);
 }
 
-template <class Derived, int entrysize>
-Handle<Derived> OrderedHashTable<Derived, entrysize>::Clear(
+template <class Derived, int entrysize, int kPrefixSize>
+Handle<Derived> OrderedHashTable<Derived, entrysize, kPrefixSize>::Clear(
     Isolate* isolate, Handle<Derived> table) {
   DCHECK(!table->IsObsolete());
 
@@ -79,9 +81,10 @@ Handle<Derived> OrderedHashTable<Derived, entrysize>::Clear(
   return new_table;
 }
 
-template <class Derived, int entrysize>
-bool OrderedHashTable<Derived, entrysize>::HasKey(Isolate* isolate,
-                                                  Derived* table, Object* key) {
+template <class Derived, int entrysize, int kPrefixSize>
+bool OrderedHashTable<Derived, entrysize, kPrefixSize>::HasKey(Isolate* isolate,
+                                                               Derived* table,
+                                                               Object* key) {
   DCHECK((entrysize == 1 && table->IsOrderedHashSet()) ||
          (entrysize == 2 && table->IsOrderedHashMap()) ||
          (entrysize == 3 && table->IsOrderedNameDictionary()));
@@ -90,9 +93,9 @@ bool OrderedHashTable<Derived, entrysize>::HasKey(Isolate* isolate,
   return entry != kNotFound;
 }
 
-template <class Derived, int entrysize>
-int OrderedHashTable<Derived, entrysize>::FindEntry(Isolate* isolate,
-                                                    Object* key) {
+template <class Derived, int entrysize, int kPrefixSize>
+int OrderedHashTable<Derived, entrysize, kPrefixSize>::FindEntry(
+    Isolate* isolate, Object* key) {
   int entry;
   // This special cases for Smi, so that we avoid the HandleScope
   // creation below.
@@ -182,8 +185,8 @@ HeapObject* OrderedHashMap::GetEmpty(ReadOnlyRoots ro_roots) {
   return ro_roots.empty_ordered_hash_map();
 }
 
-template <class Derived, int entrysize>
-Handle<Derived> OrderedHashTable<Derived, entrysize>::Rehash(
+template <class Derived, int entrysize, int kPrefixSize>
+Handle<Derived> OrderedHashTable<Derived, entrysize, kPrefixSize>::Rehash(
     Isolate* isolate, Handle<Derived> table, int new_capacity) {
   DCHECK(!table->IsObsolete());
 
@@ -219,15 +222,17 @@ Handle<Derived> OrderedHashTable<Derived, entrysize>::Rehash(
 
   DCHECK_EQ(nod, removed_holes_index);
 
+  Derived::CopyPrefix(new_table, table);
   new_table->SetNumberOfElements(nof);
   table->SetNextTable(*new_table);
 
   return new_table;
 }
 
-template <class Derived, int entrysize>
-bool OrderedHashTable<Derived, entrysize>::Delete(Isolate* isolate,
-                                                  Derived* table, Object* key) {
+template <class Derived, int entrysize, int kPrefixSize>
+bool OrderedHashTable<Derived, entrysize, kPrefixSize>::Delete(Isolate* isolate,
+                                                               Derived* table,
+                                                               Object* key) {
   DisallowHeapAllocation no_gc;
   int entry = table->FindEntry(isolate, key);
   if (entry == kNotFound) return false;
@@ -339,8 +344,8 @@ Handle<OrderedNameDictionary> OrderedNameDictionary::Add(
 }
 
 template <>
-int OrderedHashTable<OrderedNameDictionary, 3>::FindEntry(Isolate* isolate,
-                                                          Object* key) {
+int OrderedHashTable<OrderedNameDictionary, 3, 1>::FindEntry(Isolate* isolate,
+                                                             Object* key) {
   DisallowHeapAllocation no_gc;
 
   DCHECK(key->IsUniqueName());
@@ -362,92 +367,87 @@ int OrderedHashTable<OrderedNameDictionary, 3>::FindEntry(Isolate* isolate,
   return kNotFound;
 }
 
-template Handle<OrderedHashSet> OrderedHashTable<OrderedHashSet, 1>::Allocate(
-    Isolate* isolate, int capacity, PretenureFlag pretenure);
+template Handle<OrderedHashSet>
+OrderedHashTable<OrderedHashSet, 1, 0>::Allocate(Isolate* isolate, int capacity,
+                                                 PretenureFlag pretenure);
 
 template Handle<OrderedHashSet>
-OrderedHashTable<OrderedHashSet, 1>::EnsureGrowable(
+OrderedHashTable<OrderedHashSet, 1, 0>::EnsureGrowable(
     Isolate* isolate, Handle<OrderedHashSet> table);
 
-template Handle<OrderedHashSet> OrderedHashTable<OrderedHashSet, 1>::Shrink(
+template Handle<OrderedHashSet> OrderedHashTable<OrderedHashSet, 1, 0>::Shrink(
     Isolate* isolate, Handle<OrderedHashSet> table);
 
-template Handle<OrderedHashSet> OrderedHashTable<OrderedHashSet, 1>::Clear(
+template Handle<OrderedHashSet> OrderedHashTable<OrderedHashSet, 1, 0>::Clear(
     Isolate* isolate, Handle<OrderedHashSet> table);
 
-template bool OrderedHashTable<OrderedHashSet, 1>::HasKey(Isolate* isolate,
-                                                          OrderedHashSet* table,
-                                                          Object* key);
+template bool OrderedHashTable<OrderedHashSet, 1, 0>::HasKey(
+    Isolate* isolate, OrderedHashSet* table, Object* key);
 
-template bool OrderedHashTable<OrderedHashSet, 1>::Delete(Isolate* isolate,
-                                                          OrderedHashSet* table,
-                                                          Object* key);
+template bool OrderedHashTable<OrderedHashSet, 1, 0>::Delete(
+    Isolate* isolate, OrderedHashSet* table, Object* key);
 
-template int OrderedHashTable<OrderedHashSet, 1>::FindEntry(Isolate* isolate,
-                                                            Object* key);
-
-template Handle<OrderedHashMap> OrderedHashTable<OrderedHashMap, 2>::Allocate(
-    Isolate* isolate, int capacity, PretenureFlag pretenure);
+template int OrderedHashTable<OrderedHashSet, 1, 0>::FindEntry(Isolate* isolate,
+                                                               Object* key);
 
 template Handle<OrderedHashMap>
-OrderedHashTable<OrderedHashMap, 2>::EnsureGrowable(
+OrderedHashTable<OrderedHashMap, 2, 0>::Allocate(Isolate* isolate, int capacity,
+                                                 PretenureFlag pretenure);
+
+template Handle<OrderedHashMap>
+OrderedHashTable<OrderedHashMap, 2, 0>::EnsureGrowable(
     Isolate* isolate, Handle<OrderedHashMap> table);
 
-template Handle<OrderedHashMap> OrderedHashTable<OrderedHashMap, 2>::Shrink(
+template Handle<OrderedHashMap> OrderedHashTable<OrderedHashMap, 2, 0>::Shrink(
     Isolate* isolate, Handle<OrderedHashMap> table);
 
-template Handle<OrderedHashMap> OrderedHashTable<OrderedHashMap, 2>::Clear(
+template Handle<OrderedHashMap> OrderedHashTable<OrderedHashMap, 2, 0>::Clear(
     Isolate* isolate, Handle<OrderedHashMap> table);
 
-template bool OrderedHashTable<OrderedHashMap, 2>::HasKey(Isolate* isolate,
-                                                          OrderedHashMap* table,
-                                                          Object* key);
+template bool OrderedHashTable<OrderedHashMap, 2, 0>::HasKey(
+    Isolate* isolate, OrderedHashMap* table, Object* key);
 
-template bool OrderedHashTable<OrderedHashMap, 2>::Delete(Isolate* isolate,
-                                                          OrderedHashMap* table,
-                                                          Object* key);
+template bool OrderedHashTable<OrderedHashMap, 2, 0>::Delete(
+    Isolate* isolate, OrderedHashMap* table, Object* key);
 
-template int OrderedHashTable<OrderedHashMap, 2>::FindEntry(Isolate* isolate,
-                                                            Object* key);
+template int OrderedHashTable<OrderedHashMap, 2, 0>::FindEntry(Isolate* isolate,
+                                                               Object* key);
 
 template Handle<OrderedNameDictionary>
-OrderedHashTable<OrderedNameDictionary, 3>::Allocate(Isolate* isolate,
-                                                     int capacity,
-                                                     PretenureFlag pretenure);
+OrderedHashTable<OrderedNameDictionary, 3, 1>::Allocate(
+    Isolate* isolate, int capacity, PretenureFlag pretenure);
 
-template bool OrderedHashTable<OrderedNameDictionary, 3>::HasKey(
+template bool OrderedHashTable<OrderedNameDictionary, 3, 1>::HasKey(
     Isolate* isolate, OrderedNameDictionary* table, Object* key);
 
 template Handle<OrderedNameDictionary>
-OrderedHashTable<OrderedNameDictionary, 3>::EnsureGrowable(
+OrderedHashTable<OrderedNameDictionary, 3, 1>::EnsureGrowable(
     Isolate* isolate, Handle<OrderedNameDictionary> table);
 
 template <>
 Handle<SmallOrderedHashSet>
-SmallOrderedHashTable<SmallOrderedHashSet>::Allocate(Isolate* isolate,
-                                                     int capacity,
-                                                     PretenureFlag pretenure) {
+SmallOrderedHashTable<SmallOrderedHashSet, 0>::Allocate(
+    Isolate* isolate, int capacity, PretenureFlag pretenure) {
   return isolate->factory()->NewSmallOrderedHashSet(capacity, pretenure);
 }
 
 template <>
 Handle<SmallOrderedHashMap>
-SmallOrderedHashTable<SmallOrderedHashMap>::Allocate(Isolate* isolate,
-                                                     int capacity,
-                                                     PretenureFlag pretenure) {
+SmallOrderedHashTable<SmallOrderedHashMap, 0>::Allocate(
+    Isolate* isolate, int capacity, PretenureFlag pretenure) {
   return isolate->factory()->NewSmallOrderedHashMap(capacity, pretenure);
 }
 
 template <>
 Handle<SmallOrderedNameDictionary>
-SmallOrderedHashTable<SmallOrderedNameDictionary>::Allocate(
+SmallOrderedHashTable<SmallOrderedNameDictionary, 1>::Allocate(
     Isolate* isolate, int capacity, PretenureFlag pretenure) {
   return isolate->factory()->NewSmallOrderedNameDictionary(capacity, pretenure);
 }
 
-template <class Derived>
-void SmallOrderedHashTable<Derived>::Initialize(Isolate* isolate,
-                                                int capacity) {
+template <class Derived, int kPrefixSize>
+void SmallOrderedHashTable<Derived, kPrefixSize>::Initialize(Isolate* isolate,
+                                                             int capacity) {
   DisallowHeapAllocation no_gc;
   int num_buckets = capacity / kLoadFactor;
   int num_chains = capacity;
@@ -455,6 +455,7 @@ void SmallOrderedHashTable<Derived>::Initialize(Isolate* isolate,
   SetNumberOfBuckets(num_buckets);
   SetNumberOfElements(0);
   SetNumberOfDeletedElements(0);
+  Derived::InitializePrefix(Derived::cast(this));
 
   Address hashtable_start = GetHashTableStartAddress(capacity);
   memset(reinterpret_cast<byte*>(hashtable_start), kNotFound,
@@ -596,16 +597,17 @@ MaybeHandle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::Add(
   return table;
 }
 
-template <class Derived>
-bool SmallOrderedHashTable<Derived>::HasKey(Isolate* isolate,
-                                            Handle<Object> key) {
+template <class Derived, int kPrefixSize>
+bool SmallOrderedHashTable<Derived, kPrefixSize>::HasKey(Isolate* isolate,
+                                                         Handle<Object> key) {
   DisallowHeapAllocation no_gc;
   return FindEntry(isolate, *key) != kNotFound;
 }
 
-template <class Derived>
-bool SmallOrderedHashTable<Derived>::Delete(Isolate* isolate, Derived* table,
-                                            Object* key) {
+template <class Derived, int kPrefixSize>
+bool SmallOrderedHashTable<Derived, kPrefixSize>::Delete(Isolate* isolate,
+                                                         Derived* table,
+                                                         Object* key) {
   DisallowHeapAllocation no_gc;
   int entry = table->FindEntry(isolate, key);
   if (entry == kNotFound) return false;
@@ -624,14 +626,15 @@ bool SmallOrderedHashTable<Derived>::Delete(Isolate* isolate, Derived* table,
   return true;
 }
 
-template <class Derived>
-Handle<Derived> SmallOrderedHashTable<Derived>::Rehash(Isolate* isolate,
-                                                       Handle<Derived> table,
-                                                       int new_capacity) {
+template <class Derived, int kPrefixSize>
+Handle<Derived> SmallOrderedHashTable<Derived, kPrefixSize>::Rehash(
+    Isolate* isolate, Handle<Derived> table, int new_capacity) {
   DCHECK_GE(kMaxCapacity, new_capacity);
 
-  Handle<Derived> new_table = SmallOrderedHashTable<Derived>::Allocate(
-      isolate, new_capacity, Heap::InNewSpace(*table) ? NOT_TENURED : TENURED);
+  Handle<Derived> new_table =
+      SmallOrderedHashTable<Derived, kPrefixSize>::Allocate(
+          isolate, new_capacity,
+          Heap::InNewSpace(*table) ? NOT_TENURED : TENURED);
   int nof = table->NumberOfElements();
   int nod = table->NumberOfDeletedElements();
   int new_entry = 0;
@@ -659,11 +662,13 @@ Handle<Derived> SmallOrderedHashTable<Derived>::Rehash(Isolate* isolate,
 
     new_table->SetNumberOfElements(nof);
   }
+
+  Derived::CopyPrefix(new_table, table);
   return new_table;
 }
 
-template <class Derived>
-MaybeHandle<Derived> SmallOrderedHashTable<Derived>::Grow(
+template <class Derived, int kPrefixSize>
+MaybeHandle<Derived> SmallOrderedHashTable<Derived, kPrefixSize>::Grow(
     Isolate* isolate, Handle<Derived> table) {
   int capacity = table->Capacity();
   int new_capacity = capacity;
@@ -689,8 +694,9 @@ MaybeHandle<Derived> SmallOrderedHashTable<Derived>::Grow(
   return Rehash(isolate, table, new_capacity);
 }
 
-template <class Derived>
-int SmallOrderedHashTable<Derived>::FindEntry(Isolate* isolate, Object* key) {
+template <class Derived, int kPrefixSize>
+int SmallOrderedHashTable<Derived, kPrefixSize>::FindEntry(Isolate* isolate,
+                                                           Object* key) {
   DisallowHeapAllocation no_gc;
   Object* hash = key->GetHash();
 
@@ -707,7 +713,7 @@ int SmallOrderedHashTable<Derived>::FindEntry(Isolate* isolate, Object* key) {
 }
 
 template <>
-int SmallOrderedHashTable<SmallOrderedNameDictionary>::FindEntry(
+int SmallOrderedHashTable<SmallOrderedNameDictionary, 1>::FindEntry(
     Isolate* isolate, Object* key) {
   DisallowHeapAllocation no_gc;
   DCHECK(key->IsUniqueName());
@@ -725,36 +731,36 @@ int SmallOrderedHashTable<SmallOrderedNameDictionary>::FindEntry(
   return kNotFound;
 }
 
-template bool SmallOrderedHashTable<SmallOrderedHashSet>::HasKey(
+template bool SmallOrderedHashTable<SmallOrderedHashSet, 0>::HasKey(
     Isolate* isolate, Handle<Object> key);
 template Handle<SmallOrderedHashSet>
-SmallOrderedHashTable<SmallOrderedHashSet>::Rehash(
+SmallOrderedHashTable<SmallOrderedHashSet, 0>::Rehash(
     Isolate* isolate, Handle<SmallOrderedHashSet> table, int new_capacity);
 template MaybeHandle<SmallOrderedHashSet>
-SmallOrderedHashTable<SmallOrderedHashSet>::Grow(
+SmallOrderedHashTable<SmallOrderedHashSet, 0>::Grow(
     Isolate* isolate, Handle<SmallOrderedHashSet> table);
-template void SmallOrderedHashTable<SmallOrderedHashSet>::Initialize(
+template void SmallOrderedHashTable<SmallOrderedHashSet, 0>::Initialize(
     Isolate* isolate, int capacity);
 
-template bool SmallOrderedHashTable<SmallOrderedHashMap>::HasKey(
+template bool SmallOrderedHashTable<SmallOrderedHashMap, 0>::HasKey(
     Isolate* isolate, Handle<Object> key);
 template Handle<SmallOrderedHashMap>
-SmallOrderedHashTable<SmallOrderedHashMap>::Rehash(
+SmallOrderedHashTable<SmallOrderedHashMap, 0>::Rehash(
     Isolate* isolate, Handle<SmallOrderedHashMap> table, int new_capacity);
 template MaybeHandle<SmallOrderedHashMap>
-SmallOrderedHashTable<SmallOrderedHashMap>::Grow(
+SmallOrderedHashTable<SmallOrderedHashMap, 0>::Grow(
     Isolate* isolate, Handle<SmallOrderedHashMap> table);
-template void SmallOrderedHashTable<SmallOrderedHashMap>::Initialize(
+template void SmallOrderedHashTable<SmallOrderedHashMap, 0>::Initialize(
     Isolate* isolate, int capacity);
 
-template bool SmallOrderedHashTable<SmallOrderedHashMap>::Delete(
+template bool SmallOrderedHashTable<SmallOrderedHashMap, 0>::Delete(
     Isolate* isolate, SmallOrderedHashMap* table, Object* key);
-template bool SmallOrderedHashTable<SmallOrderedHashSet>::Delete(
+template bool SmallOrderedHashTable<SmallOrderedHashSet, 0>::Delete(
     Isolate* isolate, SmallOrderedHashSet* table, Object* key);
 
-template void SmallOrderedHashTable<SmallOrderedNameDictionary>::Initialize(
+template void SmallOrderedHashTable<SmallOrderedNameDictionary, 1>::Initialize(
     Isolate* isolate, int capacity);
-template bool SmallOrderedHashTable<SmallOrderedNameDictionary>::HasKey(
+template bool SmallOrderedHashTable<SmallOrderedNameDictionary, 1>::HasKey(
     Isolate* isolate, Handle<Object> key);
 
 template <class SmallTable, class LargeTable>

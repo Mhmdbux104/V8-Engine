@@ -9,6 +9,10 @@
 
 #include "src/heap/heap.h"
 #include "src/objects/fixed-array-inl.h"
+#include "src/objects/property-array.h"
+
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
 
 namespace v8 {
 namespace internal {
@@ -111,7 +115,55 @@ inline bool SmallOrderedHashSet::Is(Handle<HeapObject> table) {
 inline bool SmallOrderedHashMap::Is(Handle<HeapObject> table) {
   return table->IsSmallOrderedHashMap();
 }
+
+inline void OrderedNameDictionary::SetHash(int hash) {
+  DCHECK(PropertyArray::HashField::is_valid(hash));
+  this->set(kPrefixIndex, Smi::FromInt(hash));
+}
+
+inline int OrderedNameDictionary::Hash() {
+  Object* hash_obj = this->get(kPrefixIndex);
+  int hash = Smi::ToInt(hash_obj);
+  DCHECK(PropertyArray::HashField::is_valid(hash));
+  return hash;
+}
+
+void SmallOrderedNameDictionary::SetHash(int hash) {
+  DCHECK(PropertyArray::HashField::is_valid(hash));
+  WRITE_INT_FIELD(this, kPrefixOffset, hash);
+}
+
+int SmallOrderedNameDictionary::Hash() {
+  int hash = READ_INT_FIELD(this, kPrefixOffset);
+  DCHECK(PropertyArray::HashField::is_valid(hash));
+  return hash;
+}
+
+inline void SmallOrderedNameDictionary::CopyPrefix(
+    Handle<SmallOrderedNameDictionary> new_table,
+    Handle<SmallOrderedNameDictionary> old_table) {
+  new_table->SetHash(old_table->Hash());
+}
+
+inline void OrderedNameDictionary::CopyPrefix(
+    Handle<OrderedNameDictionary> new_table,
+    Handle<OrderedNameDictionary> old_table) {
+  new_table->SetHash(old_table->Hash());
+}
+
+inline void SmallOrderedNameDictionary::InitializePrefix(
+    SmallOrderedNameDictionary* table) {
+  table->SetHash(PropertyArray::kNoHashSentinel);
+}
+
+inline void OrderedNameDictionary::InitializePrefix(
+    OrderedNameDictionary* table) {
+  table->SetHash(PropertyArray::kNoHashSentinel);
+}
+
 }  // namespace internal
 }  // namespace v8
+
+#include "src/objects/object-macros-undef.h"
 
 #endif  // V8_OBJECTS_ORDERED_HASH_TABLE_INL_H_

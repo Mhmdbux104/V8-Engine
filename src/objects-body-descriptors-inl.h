@@ -273,8 +273,8 @@ class JSArrayBufferView::BodyDescriptor final : public BodyDescriptorBase {
   }
 };
 
-template <typename Derived>
-class SmallOrderedHashTable<Derived>::BodyDescriptor final
+template <typename Derived, int kPrefixSize>
+class SmallOrderedHashTable<Derived, kPrefixSize>::BodyDescriptor final
     : public BodyDescriptorBase {
  public:
   static bool IsValidSlot(Map map, HeapObject* obj, int offset) {
@@ -880,15 +880,15 @@ ReturnType BodyDescriptorApply(InstanceType type, T1 p1, T2 p2, T3 p3, T4 p4) {
       return Op::template apply<BytecodeArray::BodyDescriptor>(p1, p2, p3, p4);
     case SMALL_ORDERED_HASH_SET_TYPE:
       return Op::template apply<
-          SmallOrderedHashTable<SmallOrderedHashSet>::BodyDescriptor>(p1, p2,
-                                                                      p3, p4);
+          SmallOrderedHashTable<SmallOrderedHashSet, 0>::BodyDescriptor>(
+          p1, p2, p3, p4);
     case SMALL_ORDERED_HASH_MAP_TYPE:
       return Op::template apply<
-          SmallOrderedHashTable<SmallOrderedHashMap>::BodyDescriptor>(p1, p2,
-                                                                      p3, p4);
+          SmallOrderedHashTable<SmallOrderedHashMap, 0>::BodyDescriptor>(
+          p1, p2, p3, p4);
     case SMALL_ORDERED_NAME_DICTIONARY_TYPE:
       return Op::template apply<
-          SmallOrderedHashTable<SmallOrderedNameDictionary>::BodyDescriptor>(
+          SmallOrderedHashTable<SmallOrderedNameDictionary, 1>::BodyDescriptor>(
           p1, p2, p3, p4);
     case CODE_DATA_CONTAINER_TYPE:
       return Op::template apply<CodeDataContainer::BodyDescriptor>(p1, p2, p3,

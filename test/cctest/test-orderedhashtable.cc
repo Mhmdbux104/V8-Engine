@@ -1682,6 +1682,62 @@ TEST(SmallOrderedNameDictionaryDetailsAtAndDetailsAtPut) {
   CHECK_EQ(other.AsSmi(), found.AsSmi());
 }
 
+TEST(OrderedNameDictionaryPrefix) {
+  LocalContext context;
+  Isolate* isolate = GetIsolateFrom(&context);
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  Handle<OrderedNameDictionary> dict = factory->NewOrderedNameDictionary();
+  CHECK_EQ(dict->Hash(), PropertyArray::kNoHashSentinel);
+
+  dict->SetHash(100);
+  CHECK_EQ(dict->Hash(), 100);
+
+  Handle<String> value = isolate->factory()->InternalizeUtf8String("bar");
+  PropertyDetails details = PropertyDetails::Empty();
+
+  // Grow the dict and make sure the hash is copied over.
+  char buf[10];
+  for (int i = 0; i < 100; i++) {
+    CHECK_LT(0, snprintf(buf, sizeof(buf), "foo%d", i));
+    Handle<String> key = isolate->factory()->InternalizeUtf8String(buf);
+    dict = OrderedNameDictionary::Add(isolate, dict, key, value, details);
+    Verify(isolate, dict);
+  }
+
+  CHECK_EQ(dict->Hash(), 100);
+}
+
+TEST(SmallOrderedNameDictionaryPrefix) {
+  LocalContext context;
+  Isolate* isolate = GetIsolateFrom(&context);
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  Handle<SmallOrderedNameDictionary> dict =
+      factory->NewSmallOrderedNameDictionary();
+  CHECK_EQ(dict->Hash(), PropertyArray::kNoHashSentinel);
+
+  dict->SetHash(100);
+  CHECK_EQ(dict->Hash(), 100);
+
+  Handle<String> value = isolate->factory()->InternalizeUtf8String("bar");
+  PropertyDetails details = PropertyDetails::Empty();
+
+  // Grow the dict and make sure the hash is copied over.
+  char buf[10];
+  for (int i = 0; i < SmallOrderedNameDictionary::kMaxCapacity; i++) {
+    CHECK_LT(0, snprintf(buf, sizeof(buf), "foo%d", i));
+    Handle<String> key = isolate->factory()->InternalizeUtf8String(buf);
+    dict = SmallOrderedNameDictionary::Add(isolate, dict, key, value, details)
+               .ToHandleChecked();
+    Verify(isolate, dict);
+  }
+
+  CHECK_EQ(dict->Hash(), 100);
+}
+
 }  // namespace test_orderedhashtable
 }  // namespace internal
 }  // namespace v8
