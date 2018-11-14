@@ -304,6 +304,7 @@ class V8_EXPORT_PRIVATE UsePosition final
 class SpillRange;
 class RegisterAllocationData;
 class TopLevelLiveRange;
+class LiveRangeBundle;
 
 // Representation of SSA values' live ranges as a collection of (continuous)
 // intervals over the instruction ordering.
@@ -336,6 +337,7 @@ class V8_EXPORT_PRIVATE LiveRange : public NON_EXPORTED_BASE(ZoneObject) {
   void UnsetAssignedRegister();
 
   bool spilled() const { return SpilledField::decode(bits_); }
+  void Unspill();
   void Spill();
 
   RegisterKind kind() const;
@@ -427,6 +429,12 @@ class V8_EXPORT_PRIVATE LiveRange : public NON_EXPORTED_BASE(ZoneObject) {
   void Print(const RegisterConfiguration* config, bool with_children) const;
   void Print(bool with_children) const;
 
+  void set_bundle(LiveRangeBundle* bundle) { bundle_ = bundle; }
+  LiveRangeBundle* get_bundle() const { return bundle_; }
+  bool RegisterFromBundle(int* hint) const;
+  void UpdateBundleRegister(int reg) const;
+  void UpdateBundleSpillState() const;
+
  private:
   friend class TopLevelLiveRange;
   explicit LiveRange(int relative_id, MachineRepresentation rep,
@@ -463,8 +471,86 @@ class V8_EXPORT_PRIVATE LiveRange : public NON_EXPORTED_BASE(ZoneObject) {
   mutable UsePosition* current_hint_position_;
   // Cache the last position splintering stopped at.
   mutable UsePosition* splitting_pointer_;
+  LiveRangeBundle* bundle_ = nullptr;
 
   DISALLOW_COPY_AND_ASSIGN(LiveRange);
+};
+
+struct LiveRangeOrdering {
+  bool operator()(const LiveRange* left, const LiveRange* right) const {
+    return left->Start() < right->Start();
+  }
+};
+class LiveRangeBundle : public ZoneObject {
+ public:
+  bool AddRange(LiveRange* range) {
+    DCHECK_NULL(range->get_bundle());
+    if (UsesOverlap(range->first_interval())) return false;
+    ranges.insert(range);
+    range->set_bundle(this);
+    InsertUses(range->first_interval());
+    return true;
+  }
+
+  bool Merge(LiveRangeBundle* other);
+  void MergeSpillRanges();
+
+  int id() { return id_; }
+
+  int reg() { return reg_; }
+
+  void set_reg(int reg) {
+    DCHECK_EQ(reg_, kUnassignedRegister);
+    reg_ = reg;
+  }
+
+  void set_starts_out_spilled() {
+    DCHECK_EQ(reg_, kUnassignedRegister);
+    initially_spilled_ = true;
+  }
+
+  bool initially_spilled() { return initially_spilled_; }
+
+ private:
+  static int bundle_id;
+  class Range {
+   public:
+    Range(int s, int e) : start(s), end(e) {}
+    Range(LifetimePosition s, LifetimePosition e)
+        : start(s.value()), end(e.value()) {}
+    int start;
+    int end;
+  };
+
+  struct RangeOrdering {
+    bool operator()(const Range left, const Range right) const {
+      return left.start < right.start;
+    }
+  };
+  bool UsesOverlap(UseInterval* interval) {
+    auto use = uses_.begin();
+    while (interval != nullptr && use != uses_.end()) {
+      if (use->end <= interval->start().value()) {
+        ++use;
+      } else if (interval->end().value() <= use->start) {
+        interval = interval->next();
+      } else {
+        return true;
+      }
+    }
+    return false;
+  }
+  void InsertUses(UseInterval* interval) {
+    while (interval != nullptr) {
+      uses_.insert({interval->start(), interval->end()});
+      interval = interval->next();
+    }
+  }
+  std::set<LiveRange*, LiveRangeOrdering> ranges;
+  std::set<Range, RangeOrdering> uses_;
+  int id_ = bundle_id++;
+  int reg_ = kUnassignedRegister;
+  int initially_spilled_ = false;
 };
 
 class V8_EXPORT_PRIVATE TopLevelLiveRange final : public LiveRange {
@@ -582,6 +668,7 @@ class V8_EXPORT_PRIVATE TopLevelLiveRange final : public LiveRange {
   void Verify() const;
   void VerifyChildrenInOrder() const;
 
+  LiveRange* GetChildCovers(LifetimePosition pos) const;
   int GetNextChildId() {
     return IsSplinter() ? splintered_from()->GetNextChildId()
                         : ++last_child_id_;
@@ -823,6 +910,19 @@ class RegisterAllocationData final : public ZoneObject {
     return preassigned_slot_ranges_;
   }
 
+  void RememberSpillState(RpoNumber block,
+                          std::vector<TopLevelLiveRange*> state) {
+    spill_state_.emplace(std::make_pair(block, state));
+  }
+
+  std::vector<TopLevelLiveRange*> GetSpillState(RpoNumber block) {
+    auto result = spill_state_.find(block);
+    CHECK(result != spill_state_.end());
+    return result->second;
+  }
+
+  void ResetSpillState() { spill_state_.clear(); }
+
  private:
   int GetNextLiveRangeId();
 
@@ -845,6 +945,7 @@ class RegisterAllocationData final : public ZoneObject {
   BitVector* assigned_double_registers_;
   int virtual_register_count_;
   RangesWithPreassignedSlots preassigned_slot_ranges_;
+  ZoneMap<RpoNumber, std::vector<TopLevelLiveRange*>> spill_state_;
 
   DISALLOW_COPY_AND_ASSIGN(RegisterAllocationData);
 };
@@ -943,6 +1044,18 @@ class LiveRangeBuilder final : public ZoneObject {
   ZoneMap<InstructionOperand*, UsePosition*> phi_hints_;
 
   DISALLOW_COPY_AND_ASSIGN(LiveRangeBuilder);
+};
+
+class BundleBuilder final : public ZoneObject {
+ public:
+  explicit BundleBuilder(RegisterAllocationData* data) : data_(data) {}
+
+  void BuildBundles();
+
+ private:
+  RegisterAllocationData* data() const { return data_; }
+  InstructionSequence* code() const { return data_->code(); }
+  RegisterAllocationData* data_;
 };
 
 class RegisterAllocator : public ZoneObject {
