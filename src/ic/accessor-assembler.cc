@@ -2724,14 +2724,8 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p) {
 
     BIND(&if_notinternalized);
     {
-      // Try to internalize the {name}.
-      Node* function = ExternalConstant(
-          ExternalReference::try_internalize_string_function());
-      Node* const isolate_ptr =
-          ExternalConstant(ExternalReference::isolate_address(isolate()));
-      var_name.Bind(CallCFunction2(
-          MachineType::AnyTagged(), MachineType::Pointer(),
-          MachineType::AnyTagged(), function, isolate_ptr, name));
+      var_name.Bind(
+          CallRuntime(Runtime::kTryInternalizeString, p->context, name));
       Goto(&if_internalized);
     }
 

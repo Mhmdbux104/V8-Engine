@@ -803,11 +803,6 @@ ExternalReference ExternalReference::copy_typed_array_elements_slice() {
       Redirect(FUNCTION_ADDR(CopyTypedArrayElementsSlice)));
 }
 
-ExternalReference ExternalReference::try_internalize_string_function() {
-  return ExternalReference(
-      Redirect(FUNCTION_ADDR(StringTable::LookupStringIfExists_NoAllocate)));
-}
-
 static Address LexicographicCompareWrapper(Isolate* isolate, Address smi_x,
                                            Address smi_y) {
   Smi x(smi_x);

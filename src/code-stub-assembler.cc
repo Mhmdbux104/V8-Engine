@@ -8179,13 +8179,9 @@ void CodeStubAssembler::TryInternalizeString(
   DCHECK(var_index->rep() == MachineType::PointerRepresentation());
   DCHECK_EQ(var_internalized->rep(), MachineRepresentation::kTagged);
   CSA_SLOW_ASSERT(this, IsString(string));
-  Node* function =
-      ExternalConstant(ExternalReference::try_internalize_string_function());
-  Node* const isolate_ptr =
-      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   Node* result =
-      CallCFunction2(MachineType::AnyTagged(), MachineType::Pointer(),
-                     MachineType::AnyTagged(), function, isolate_ptr, string);
+      CallRuntime(Runtime::kTryInternalizeString, NoContextConstant(), string);
   Label internalized(this);
   GotoIf(TaggedIsNotSmi(result), &internalized);
   Node* word_result = SmiUntag(result);
