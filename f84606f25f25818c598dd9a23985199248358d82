@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1cedcafc_b8cd3863",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-14T10:48:50Z",
+      "side": 1,
+      "message": "Done. This requires passing around shared_ptrs a bit more, but I guess that is acceptable.",
+      "parentUuid": "21aea2dc_8c1f9837",
+      "range": {
+        "startLine": 2432,
+        "startChar": 13,
+        "endLine": 2432,
+        "endChar": 36
+      },
+      "revId": "f84606f25f25818c598dd9a23985199248358d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cab4480_7002e94e",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-13T14:02:23Z",
       "side": 1,
       "message": "As the name suggests, `shared_from_this` should only be called on `this`. I think it would be better to already pass a shared_ptr to the constructor. If we are consequent enough, there should not be a single AsyncCompileJob* anywhere in the code base.",
+      "range": {
+        "startLine": 2500,
+        "startChar": 18,
+        "endLine": 2500,
+        "endChar": 34
+      },
+      "revId": "f84606f25f25818c598dd9a23985199248358d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2882b74f_f310aae5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2500,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-14T10:48:50Z",
+      "side": 1,
+      "message": "Not sure if \"shared_from_this\" really implies that it should only be called on \"this\", but I agree that we should pass in the shared_ptr externally.\nDone that.\nI still think there are valid cases where it\u0027s ok (actually best) to pass a raw pointer. If the caller already holds the shared_ptr, and the called method does not store that pointer anywhere, this is actually the right thing to do.",
+      "parentUuid": "0cab4480_7002e94e",
       "range": {
         "startLine": 2500,
         "startChar": 18,
@@ -62,6 +110,24 @@
       "revId": "f84606f25f25818c598dd9a23985199248358d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a687fc1_7bc1bf56",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2736,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-14T10:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb3727c_7fe86c91",
+      "revId": "f84606f25f25818c598dd9a23985199248358d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
