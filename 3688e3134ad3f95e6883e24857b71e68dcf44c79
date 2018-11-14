@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6234f624_75a9d1c8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-14T11:35:49Z",
+      "side": 1,
+      "message": "If Liftoff bails out, could/should we invalidate the matching TurboFan compilation unit? If so, can you add a TODO?",
+      "revId": "3688e3134ad3f95e6883e24857b71e68dcf44c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0d4138_9da13ca4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-14T11:35:49Z",
+      "side": 1,
+      "message": "Why do you rename it to tier when it is still called unit-\u003emode()? I think you should not rename it half-way in this CL.",
+      "range": {
+        "startLine": 647,
+        "startChar": 16,
+        "endLine": 647,
+        "endChar": 20
+      },
+      "revId": "3688e3134ad3f95e6883e24857b71e68dcf44c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2665eea_7861dcec",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3083,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-14T11:35:49Z",
+      "side": 1,
+      "message": "This DCHECK looks weird, because kRegular and kTiering are the only two values the compile_mode_ can have.",
+      "range": {
+        "startLine": 3083,
+        "startChar": 2,
+        "endLine": 3083,
+        "endChar": 8
+      },
+      "revId": "3688e3134ad3f95e6883e24857b71e68dcf44c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3950e7b3_fe5db20c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3091,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-14T11:35:49Z",
+      "side": 1,
+      "message": "Does this DCHECK mean that if tiering is turned off, then there are no tiering units, and therefore no outstanding_tiering_units? I wonder if a comment would be nice which explains the invariants behind these DCHECKs.",
+      "revId": "3688e3134ad3f95e6883e24857b71e68dcf44c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67125e83_13e59803",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3098,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-14T11:35:49Z",
+      "side": 1,
+      "message": "I think the code here is hard to understand. The following code seems simpler to me:\n\nif (*units_counter \u003d\u003d 0) {\n  if (!baseline_compilation_finished_) {\n    baseline_compilation_finished_ \u003d true;\n    NotifyOnEvent(CompilationEvent::kFinishedBaselineCompilation, nullptr);\n    if (!is_tiering_mode) {\n      NotifyOnEvent(CompilationEvent::kFinishedTopTierCompilation, nullptr);\n    }\n  } else {\n    NotifyOnEvent(CompilationEvent::kFinishedTopTierCompilation, nullptr);\n  }\n}",
+      "revId": "3688e3134ad3f95e6883e24857b71e68dcf44c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
