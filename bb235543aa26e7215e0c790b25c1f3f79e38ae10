@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95dd3f33_d18b1a3c",
+        "filename": "src/builtins/builtins-regexp-gen.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-14T08:16:05Z",
+      "side": 1,
+      "message": "nit: additional",
+      "revId": "bb235543aa26e7215e0c790b25c1f3f79e38ae10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
