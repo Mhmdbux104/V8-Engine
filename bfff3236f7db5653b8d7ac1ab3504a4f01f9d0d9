@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c24a7252_57076bb3",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-14T14:54:08Z",
+      "side": 1,
+      "message": "I added this to avoid recomputation of the cleared weak reference. Removed, as we discussed offline.",
+      "parentUuid": "653bb5df_2537dcc3",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "bfff3236f7db5653b8d7ac1ab3504a4f01f9d0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0de0e381_47a5bfe0",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "25b5d219_4eeb8633",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-14T14:54:08Z",
+      "side": 1,
+      "message": "I removed the field and now it is clear that we write a cleared weak reference here. The exact value of the cleared weak reference was defined so that it will never overlap with the real heap object pointer. So I guess it\u0027s ok.",
+      "parentUuid": "0de0e381_47a5bfe0",
+      "range": {
+        "startLine": 653,
+        "startChar": 8,
+        "endLine": 653,
+        "endChar": 21
+      },
+      "revId": "bfff3236f7db5653b8d7ac1ab3504a4f01f9d0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "485db505_7b642d0c",
         "filename": "src/snapshot/serializer.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "bfff3236f7db5653b8d7ac1ab3504a4f01f9d0d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab9e2cb8_b4d72119",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-14T14:54:08Z",
+      "side": 1,
+      "message": "As discussed offline, this will not be necessary once we switch to 32-bit tagged pointers, but in the near future we have to deserialize cleared weak references differently. Added a TODO.",
+      "parentUuid": "485db505_7b642d0c",
+      "range": {
+        "startLine": 678,
+        "startChar": 28,
+        "endLine": 678,
+        "endChar": 51
+      },
+      "revId": "bfff3236f7db5653b8d7ac1ab3504a4f01f9d0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
