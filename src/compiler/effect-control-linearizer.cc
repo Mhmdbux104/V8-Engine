@@ -3788,20 +3788,14 @@ void EffectControlLinearizer::LowerCheckEqualsInternalizedString(
                          __ Int32Constant(kStringTag | kNotInternalizedTag)),
           frame_state);
 
-      // Try to find the {val} in the string table.
-      MachineSignature::Builder builder(graph()->zone(), 1, 2);
-      builder.AddReturn(MachineType::AnyTagged());
-      builder.AddParam(MachineType::Pointer());
-      builder.AddParam(MachineType::AnyTagged());
-      Node* try_internalize_string_function = __ ExternalConstant(
-          ExternalReference::try_internalize_string_function());
-      Node* const isolate_ptr =
-          __ ExternalConstant(ExternalReference::isolate_address(isolate()));
-      auto call_descriptor =
-          Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
+      Operator::Properties properties = Operator::kNoDeopt | Operator::kNoThrow;
+      Runtime::FunctionId id = Runtime::kTryInternalizeString;
+      auto call_descriptor = Linkage::GetRuntimeCallDescriptor(
+          graph()->zone(), id, 1, properties, CallDescriptor::kNoFlags);
       Node* val_internalized =
-          __ Call(common()->Call(call_descriptor),
-                  try_internalize_string_function, isolate_ptr, val);
+          __ Call(call_descriptor, __ CEntryStubConstant(1), val,
+                  __ ExternalConstant(ExternalReference::Create(id)),
+                  __ Int32Constant(1), __ NoContextConstant());
 
       // Now see if the results match.
       __ DeoptimizeIfNot(DeoptimizeReason::kWrongName, VectorSlotPair(),

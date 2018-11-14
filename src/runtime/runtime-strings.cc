@@ -251,6 +251,12 @@ RUNTIME_FUNCTION(Runtime_InternalizeString) {
   return *isolate->factory()->InternalizeString(string);
 }
 
+RUNTIME_FUNCTION(Runtime_TryInternalizeString) {
+  DCHECK_EQ(1, args.length());
+  return StringTable::LookupStringIfExists_NoAllocate(isolate,
+                                                      String::cast(args[0]));
+}
+
 RUNTIME_FUNCTION(Runtime_StringCharCodeAt) {
   HandleScope handle_scope(isolate);
   DCHECK_EQ(2, args.length());
