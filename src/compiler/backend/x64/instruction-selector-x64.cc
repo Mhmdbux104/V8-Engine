@@ -1965,6 +1965,20 @@ void VisitAtomicExchange(InstructionSelector* selector, Node* node,
 void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
                                                FlagsContinuation* cont) {
   // Try to combine with comparisons against 0 by simply inverting the branch.
+  // We need to remember the original user for the general case below, as the
+  // code checks whether it can move the value's computation to the current
+  // position by checking conflicting uses between value and user. For example
+  //
+  // a = Int32Add(a, b);
+  // c = Word32Compare(a, 0, cond)
+  // Branch(c, true_label, false_label)
+  //
+  // Here, if we took the Word32Compare as user and the add as value, we could
+  // generate
+  //
+  // c = Word32Compare(a, 0, cond);
+  // a = Int32Add(a, b) and Branch(true_label, false_label)
+  Node* orig_user = user;
   while (value->opcode() == IrOpcode::kWord32Equal && CanCover(user, value)) {
     Int32BinopMatcher m(value);
     if (!m.right().Is(0)) break;
@@ -2103,7 +2117,7 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
   }
 
   // Branch could not be combined with a compare, emit compare against 0.
-  VisitCompareZero(this, user, value, kX64Cmp32, cont);
+  VisitCompareZero(this, orig_user, value, kX64Cmp32, cont);
 }
 
 void InstructionSelector::VisitSwitch(Node* node, const SwitchInfo& sw) {
