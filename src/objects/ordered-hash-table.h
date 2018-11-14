@@ -28,6 +28,7 @@ namespace internal {
 // Originally attributed to Tyler Close.
 //
 // Memory layout:
+//   [kPrefixSize] : Prefix
 //   [0]: element count
 //   [1]: deleted element count
 //   [2]: bucket count
@@ -52,7 +53,7 @@ namespace internal {
 //   [3..(3 + NumberOfRemovedHoles() - 1)]: The indexes of the removed holes.
 //   [3 + NumberOfRemovedHoles()..length]: Not used
 //
-template <class Derived, int entrysize>
+template <class Derived, int entrysize, int kPrefixSize>
 class OrderedHashTable : public FixedArray {
  public:
   // Returns an OrderedHashTable with a capacity of at least |capacity|.
@@ -137,7 +138,7 @@ class OrderedHashTable : public FixedArray {
   static const int kNotFound = -1;
   static const int kMinCapacity = 4;
 
-  static const int kNumberOfElementsIndex = 0;
+  static const int kNumberOfElementsIndex = kPrefixSize;
   // The next table is stored at the same index as the nof elements.
   static const int kNextTableIndex = kNumberOfElementsIndex;
   static const int kNumberOfDeletedElementsIndex = kNumberOfElementsIndex + 1;
@@ -236,10 +237,13 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
 // that the DataTable entries start aligned. A bucket or chain value
 // of 255 is used to denote an unknown entry.
 //
-// Memory layout: [ Header ]  [ Padding ] [ DataTable ] [ HashTable ] [ Chains ]
+// Memory layout: [ Prefix ] [ Header ]  [ Padding ] [ DataTable ] [ HashTable ]
+// [ Chains ]
 //
 // The index are represented as bytes, on a 64 bit machine with
 // kEntrySize = 1, capacity = 4 and entries = 2:
+//
+// [ kPrefixSize ] : Prefix
 //
 // [ Header ]  :
 //    [0] : Number of elements
@@ -265,7 +269,7 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
 //    [44] : empty
 //    [45] : empty
 //
-template <class Derived>
+template <class Derived, int kPrefixSize>
 class SmallOrderedHashTable : public HeapObject {
  public:
   // Offset points to a relative location in the table
@@ -449,7 +453,9 @@ class SmallOrderedHashTable : public HeapObject {
     setByte(kNumberOfDeletedElementsOffset, 0, num);
   }
 
-  static const Offset kNumberOfElementsOffset = kHeaderSize;
+  static const Offset kPrefixOffset = kHeaderSize;
+  static const Offset kNumberOfElementsOffset =
+      kPrefixOffset + (kPrefixSize * kPointerSize);
   static const Offset kNumberOfDeletedElementsOffset =
       kNumberOfElementsOffset + kOneByteSize;
   static const Offset kNumberOfBucketsOffset =
