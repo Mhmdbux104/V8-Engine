@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "src/objects/js-array.h"
+#include "src/objects/maybe-object.h"
 #include "src/snapshot/deserializer-allocator.h"
 #include "src/snapshot/serializer-common.h"
 #include "src/snapshot/snapshot-source-sink.h"

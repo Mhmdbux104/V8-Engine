@@ -12,7 +12,6 @@
 #include "src/objects/hash-table.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
-#include "src/objects/maybe-object.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi.h"
 #include "src/objects/string.h"
@@ -648,6 +647,11 @@ bool Deserializer::ReadData(UnalignedSlot current, UnalignedSlot limit,
         current.Advance();
         break;
       }
+
+      case kClearedWeakReference:
+        UnalignedCopy(current, HeapObjectReference::ClearedValue(isolate_));
+        current.Advance();
+        break;
 
       case kWeakPrefix:
         DCHECK(!allocator()->next_reference_is_weak());
