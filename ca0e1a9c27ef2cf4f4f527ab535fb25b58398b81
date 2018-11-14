@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ae12043_7984658d",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2534,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-14T15:42:37Z",
+      "side": 1,
+      "message": "Should probably be regexp_prototype ;)",
+      "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7487fc96_ced5cbe6",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-14T15:42:37Z",
+      "side": 1,
+      "message": "While not strictly necessary, let\u0027s keep this at the top of the function please.",
+      "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b468e4_c09c4a8a",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-14T15:42:37Z",
+      "side": 1,
+      "message": "Oh, somehow I thought from earlier today that we would have a single protector for all Species things. Guess I misunderstood? Anyways, this also looks fine.",
+      "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a545fc6_1c69eabb",
+        "filename": "src/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-14T15:42:37Z",
+      "side": 1,
+      "message": "nit: maybe now would be a good time to generalize this comment.",
+      "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97974a3b_ccd825a6",
+        "filename": "src/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-14T15:42:37Z",
+      "side": 1,
+      "message": "I think this should be *holder as above. Typed arrays below are a special case (see the comment).\n\nOh and nit: keep the order of branches consistent (array, promise, typed-array, regexp). For bonus points alpha-sort :D",
+      "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0b7dac_7c6cba04",
+        "filename": "src/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-14T15:42:37Z",
+      "side": 1,
+      "message": "Not directly related to this CL, but this case seems really unlikely to me. Maybe it made more sense when we only had a single protector. By now I\u0027d just remove it (also above).",
+      "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
