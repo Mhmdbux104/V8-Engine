@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "653bb5df_2537dcc3",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-14T14:17:48Z",
+      "side": 1,
+      "message": "Do we really need to cache it here? Do we have many cleared weak references?",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "bfff3236f7db5653b8d7ac1ab3504a4f01f9d0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0de0e381_47a5bfe0",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-14T14:17:48Z",
+      "side": 1,
+      "message": "I guess we only need this if we are writing the full 64-bit pointer to an off-heap location, right? Can we make sure that we are not writing to an on-heap location here?",
+      "range": {
+        "startLine": 653,
+        "startChar": 8,
+        "endLine": 653,
+        "endChar": 21
+      },
+      "revId": "bfff3236f7db5653b8d7ac1ab3504a4f01f9d0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "485db505_7b642d0c",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-14T14:17:48Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused here.\n\nWith pointer compression, we should only see the compressed 32-bit value here, since this is a field that is part of a host object on the heap. In that case, we don\u0027t see the isolate-dependent higher 32 bits, and don\u0027t really need to serialize that.\n\nI would only expect this to be relevant when we serialize roots that are stored off-heap, i.e. through VisitRootPointers. There, pointers into the heap would be stored as full 64-bit values, and the deserializer needs to restore these full 64-bit values.\n\nWhat did I overlook?",
+      "range": {
+        "startLine": 678,
+        "startChar": 28,
+        "endLine": 678,
+        "endChar": 51
+      },
+      "revId": "bfff3236f7db5653b8d7ac1ab3504a4f01f9d0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
