@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c64235f_009788c7",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2790,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-11-14T10:32:12Z",
+      "side": 1,
+      "message": "I think this name is confusing. Can we find a better name? It somehow feels we should be able to just consistently use the LoadFeedbackVector() helper above, which jumps to a label if there\u0027s no feedback vector?",
+      "revId": "180522bfb1b79960d6ac2a0b14c2847eb82f1bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b02b0b7_97bdb95e",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-11-14T10:32:12Z",
+      "side": 1,
+      "message": "Why pass the done here? Looking at the uses below we could just keep it with straight control flow?",
+      "revId": "180522bfb1b79960d6ac2a0b14c2847eb82f1bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "819b5d96_a4a197fd",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-11-14T10:32:12Z",
+      "side": 1,
+      "message": "TNode\u003cFeedbackVector\u003e wouldn\u0027t be valid, since it can also be Undefined.",
+      "revId": "180522bfb1b79960d6ac2a0b14c2847eb82f1bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
