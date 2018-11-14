@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6eb06437_41d12504",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-14T13:04:33Z",
+      "side": 1,
+      "message": "With this CL it can easily happen that this callback is never called. The AsyncCompileJob does not keep the StreamingDecoder alive anymore. This means that only the embedder (Chrome) keeps the StreamingDecoder alive, but this means that we can only expect the StreamingDecoder to be alive until the call to FinishStream. However, the call here happens after FinishStream, when TurboFan compilation has finished.",
+      "revId": "edb782769feb01ad8c2d4a6d950eba211156892b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc6faf89_8d08473b",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-14T13:04:33Z",
+      "side": 1,
+      "message": "Can\u0027t this just be a list now?",
+      "revId": "edb782769feb01ad8c2d4a6d950eba211156892b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
