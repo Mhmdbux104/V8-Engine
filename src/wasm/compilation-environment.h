@@ -79,7 +79,7 @@ class CompilationState {
  public:
   ~CompilationState();
 
-  void CancelAndWait();
+  void AbortCompilation();
 
   void SetError(uint32_t func_index, const ResultBase& error_result);
 
