@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88023336_c80b7cbb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2451,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-14T11:48:32Z",
+      "side": 1,
+      "message": "It feels like this DCHECK would be nicer if CompilationEvent provided one more value which could be used as the initial value for last_event_. Do you think it could be acceptable to add such a value in debug mode?",
+      "revId": "0ad1d2dc5c4f09b877c22a8f44e19c16abafd52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
