@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c651b9b_c0523f1c",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-14T16:09:35Z",
+      "side": 1,
+      "message": "If you prefer, you can also write this as a constexpr function:\n\ntemplate \u003ctypename T\u003e\nconstexpr bool AllScalar() {\n  return std::is_scalar\u003cT\u003e::value || std::is_void\u003cT\u003e::value;\n}\ntemplate \u003ctypename T1, typename T2, typename... Rest\u003e\nconstexpr bool AllScalar() {\n  return AllScalar\u003cT1\u003e() \u0026\u0026 AllScalar\u003cT2, Rest...\u003e();\n}",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 17
+      },
+      "revId": "f928466929ce449ba4359bf8ebfe54288cc2e81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad08bde2_71e0f91d",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-14T16:09:35Z",
+      "side": 1,
+      "message": "This is not necessary.",
+      "range": {
+        "startLine": 182,
+        "startChar": 7,
+        "endLine": 182,
+        "endChar": 30
+      },
+      "revId": "f928466929ce449ba4359bf8ebfe54288cc2e81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
