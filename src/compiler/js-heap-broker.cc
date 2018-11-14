@@ -315,12 +315,15 @@ class JSFunctionData : public JSObjectData {
   }
 
   void Serialize(JSHeapBroker* broker);
+  void SerializeForInlining(JSHeapBroker* broker);
+  bool serialized_for_inlining() const { return serialized_for_inlining_; }
 
   ContextData* context() const { return context_; }
   NativeContextData* native_context() const { return native_context_; }
   MapData* initial_map() const { return initial_map_; }
   ObjectData* prototype() const { return prototype_; }
   SharedFunctionInfoData* shared() const { return shared_; }
+  FeedbackVectorData* feedback_vector() const { return feedback_vector_; }
   int initial_map_instance_size_with_min_slack() const {
     CHECK(serialized_);
     return initial_map_instance_size_with_min_slack_;
@@ -332,12 +335,14 @@ class JSFunctionData : public JSObjectData {
   bool PrototypeRequiresRuntimeLookup_;
 
   bool serialized_ = false;
+  bool serialized_for_inlining_ = false;
 
   ContextData* context_ = nullptr;
   NativeContextData* native_context_ = nullptr;
   MapData* initial_map_ = nullptr;
   ObjectData* prototype_ = nullptr;
   SharedFunctionInfoData* shared_ = nullptr;
+  FeedbackVectorData* feedback_vector_ = nullptr;
   int initial_map_instance_size_with_min_slack_;
 };
 
@@ -400,9 +405,15 @@ class ContextData : public HeapObjectData {
     return previous_;
   }
 
+  NativeContextData* native_context() const {
+    CHECK(serialized_);
+    return native_context_;
+  }
+
  private:
   bool serialized_ = false;
   ContextData* previous_ = nullptr;
+  NativeContextData* native_context_ = nullptr;
 };
 
 ContextData::ContextData(JSHeapBroker* broker, ObjectData** storage,
@@ -422,6 +433,8 @@ void ContextData::Serialize(JSHeapBroker* broker) {
     previous_ = broker->GetOrCreateData(context->previous())->AsContext();
     previous_->Serialize(broker);
   }
+  native_context_ =
+      broker->GetOrCreateData(context->native_context())->AsNativeContext();
 }
 
 class NativeContextData : public ContextData {
@@ -810,6 +823,21 @@ void JSFunctionData::Serialize(JSHeapBroker* broker) {
     // object_function, as used by GetObjectCreateMap. If no further use sites
     // show up, we should move this into NativeContextData::Serialize.
     initial_map_->SerializePrototype(broker);
+  }
+}
+
+void JSFunctionData::SerializeForInlining(JSHeapBroker* broker) {
+  if (serialized_for_inlining_) return;
+  serialized_for_inlining_ = true;
+
+  TraceScope tracer(broker, this, "JSFunctionData::SerializeForInlining");
+  Handle<JSFunction> function = Handle<JSFunction>::cast(object());
+
+  if (function->has_feedback_vector()) {
+    DCHECK_NULL(feedback_vector_);
+
+    feedback_vector_ = broker->GetOrCreateData(function->feedback_vector())
+                           ->AsFeedbackVector();
   }
 }
 
@@ -1466,6 +1494,10 @@ ObjectRef ContextRef::get(int index) const {
   AllowHandleDereference handle_dereference;
   Handle<Object> value(object()->get(index), broker()->isolate());
   return ObjectRef(broker(), value);
+}
+
+NativeContextRef ContextRef::native_context() const {
+  return broker()->native_context();
 }
 
 JSHeapBroker::JSHeapBroker(Isolate* isolate, Zone* broker_zone)
@@ -2137,7 +2169,19 @@ BIMODAL_ACCESSOR(JSFunction, Context, context)
 BIMODAL_ACCESSOR(JSFunction, NativeContext, native_context)
 BIMODAL_ACCESSOR(JSFunction, Map, initial_map)
 BIMODAL_ACCESSOR(JSFunction, Object, prototype)
-BIMODAL_ACCESSOR(JSFunction, SharedFunctionInfo, shared)
+BIMODAL_ACCESSOR(JSFunction, FeedbackVector, feedback_vector)
+
+base::Optional<SharedFunctionInfoRef> JSFunctionRef::shared() const {
+  // TODO(mslekova): Check if the value is serialized
+  if (broker()->mode() == JSHeapBroker::kDisabled) {
+    AllowHandleAllocation handle_allocation;
+    AllowHandleDereference allow_handle_dereference;
+    return SharedFunctionInfoRef(
+        broker(), handle(object()->shared(), broker()->isolate()));
+  }
+  return SharedFunctionInfoRef(broker(),
+                               ObjectRef::data()->AsJSFunction()->shared());
+}
 
 BIMODAL_ACCESSOR_C(JSTypedArray, bool, is_on_heap)
 BIMODAL_ACCESSOR_C(JSTypedArray, size_t, length_value)
@@ -2568,6 +2612,18 @@ void JSFunctionRef::Serialize() {
   if (broker()->mode() == JSHeapBroker::kDisabled) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsJSFunction()->Serialize(broker());
+}
+
+void JSFunctionRef::SerializeForInlining() {
+  if (broker()->mode() == JSHeapBroker::kDisabled) return;
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
+  data()->AsJSFunction()->SerializeForInlining(broker());
+}
+
+bool JSFunctionRef::serialized_for_inlining() const {
+  if (broker()->mode() == JSHeapBroker::kDisabled) return false;
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
+  return data()->AsJSFunction()->serialized_for_inlining();
 }
 
 void JSObjectRef::SerializeObjectCreateMap() {
