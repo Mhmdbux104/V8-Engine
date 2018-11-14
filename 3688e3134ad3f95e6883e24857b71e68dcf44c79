@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e25a826e_b7532944",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-14T12:31:06Z",
+      "side": 1,
+      "message": "Yes, added a TODO in function-compiler.cc, where we do the fallback to TF.",
+      "parentUuid": "6234f624_75a9d1c8",
+      "revId": "3688e3134ad3f95e6883e24857b71e68dcf44c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df0d4138_9da13ca4",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "fb5e13f1_0f6cf833",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-14T12:31:06Z",
+      "side": 1,
+      "message": "Ack. This was inconsistent before (see \"ExecutionTier mode() const { return mode_; }\").\nFixing this in a separate CL: https://crrev.com/c/1335688",
+      "parentUuid": "df0d4138_9da13ca4",
+      "range": {
+        "startLine": 647,
+        "startChar": 16,
+        "endLine": 647,
+        "endChar": 20
+      },
+      "revId": "3688e3134ad3f95e6883e24857b71e68dcf44c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2665eea_7861dcec",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2018-11-14T11:35:49Z",
       "side": 1,
       "message": "This DCHECK looks weird, because kRegular and kTiering are the only two values the compile_mode_ can have.",
+      "range": {
+        "startLine": 3083,
+        "startChar": 2,
+        "endLine": 3083,
+        "endChar": 8
+      },
+      "revId": "3688e3134ad3f95e6883e24857b71e68dcf44c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d887f70f_1a80307b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3083,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-14T12:31:06Z",
+      "side": 1,
+      "message": "Yes, the purpose of this DCHECK is to ensure that the bools below make sense. Do you suggest to just drop it?",
+      "parentUuid": "d2665eea_7861dcec",
       "range": {
         "startLine": 3083,
         "startChar": 2,
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "51e0d9b2_02b5c672",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3091,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-14T12:31:06Z",
+      "side": 1,
+      "message": "These are just sanity checks. Added comments.",
+      "parentUuid": "3950e7b3_fe5db20c",
+      "revId": "3688e3134ad3f95e6883e24857b71e68dcf44c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67125e83_13e59803",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -96,6 +180,24 @@
       "revId": "3688e3134ad3f95e6883e24857b71e68dcf44c79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26306d09_bf5d8b5d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3098,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-14T12:31:06Z",
+      "side": 1,
+      "message": "Yes, I like that! Done.",
+      "parentUuid": "67125e83_13e59803",
+      "revId": "3688e3134ad3f95e6883e24857b71e68dcf44c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
