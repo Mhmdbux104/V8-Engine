@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "77df9e40_40408501",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-14T08:41:10Z",
+      "side": 1,
+      "message": "Here\u0027s a repro:\n\n  $ dd8\n  d8\u003e Object.defineProperty(RegExp, Symbol.species, { get() { console.log(\"Hello World\"); return RegExp; }});\n  d8\u003e \"abc\".split(/./)\n  [\"\", \"\", \"\", \"\"]\n\n  $ dd8 --force-slow-path\n  d8\u003e Object.defineProperty(RegExp, Symbol.species, { get() { console.log(\"Hello World\"); return RegExp; }});\n  d8\u003e \"abc\".split(/./)\n  Hello World\n  [\"\", \"\", \"\", \"\"]",
+      "parentUuid": "d450f05d_63274aaf",
+      "revId": "b98a50109cd688bb20e0c91200548ab1981c2fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81b1fad8_ff652892",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 7
