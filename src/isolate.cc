@@ -2885,9 +2885,6 @@ Isolate::~Isolate() {
   delete entry_stack_;
   entry_stack_ = nullptr;
 
-  delete unicode_cache_;
-  unicode_cache_ = nullptr;
-
   delete date_cache_;
   date_cache_ = nullptr;
 
