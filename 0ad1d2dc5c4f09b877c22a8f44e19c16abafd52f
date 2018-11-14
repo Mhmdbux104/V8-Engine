@@ -16,6 +16,24 @@
       "revId": "0ad1d2dc5c4f09b877c22a8f44e19c16abafd52f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51591783_f4f69d7d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2451,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-14T12:10:08Z",
+      "side": 1,
+      "message": "This would add an enum value which must be handled in all switches, so I would like to avoid that. I felt like base::Optional would work pretty well here: Either there was a previous value, or there was none.",
+      "parentUuid": "88023336_c80b7cbb",
+      "revId": "0ad1d2dc5c4f09b877c22a8f44e19c16abafd52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
