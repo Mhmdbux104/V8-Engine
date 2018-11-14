@@ -457,6 +457,9 @@ class SmallOrderedHashTable : public HeapObject {
   static const constexpr Offset kDataTableStartOffset =
       RoundUp<kPointerSize>(kNumberOfBucketsOffset);
 
+  // Why does this not work but having a constexpr method
+  // (DataTableSizeFor) access the variable from Derived method work?
+  static const int kEntry = Derived::kEntrySize;
   static constexpr int DataTableSizeFor(int capacity) {
     return capacity * Derived::kEntrySize * kPointerSize;
   }
