@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f240ec8a_b90e20de",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-14T09:31:00Z",
+      "side": 1,
+      "message": "remove entirely?",
+      "range": {
+        "startLine": 504,
+        "startChar": 3,
+        "endLine": 504,
+        "endChar": 45
+      },
+      "revId": "ac721512c2921fdbd18ca568b68bd3b615d5f44b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
