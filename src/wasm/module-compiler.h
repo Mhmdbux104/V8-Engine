@@ -65,8 +65,11 @@ Address CompileLazy(Isolate*, NativeModule*, uint32_t func_index);
 // allocates on the V8 heap (e.g. creating the module object) must be a
 // foreground task. All other tasks (e.g. decoding and validating, the majority
 // of the work of compilation) can be background tasks.
+// AsyncCompileJobs are stored in shared_ptr by all tasks which need to keep
+// them alive. {std::enable_shared_from_this} allows to regain a shared_ptr from
+// a raw ptr.
 // TODO(wasm): factor out common parts of this with the synchronous pipeline.
-class AsyncCompileJob {
+class AsyncCompileJob : public std::enable_shared_from_this<AsyncCompileJob> {
  public:
   AsyncCompileJob(Isolate* isolate, const WasmFeatures& enabled_features,
                   std::unique_ptr<byte[]> bytes_copy, size_t length,
@@ -92,7 +95,6 @@ class AsyncCompileJob {
   class DecodeModule;            // Step 1  (async)
   class DecodeFail;              // Step 1b (sync)
   class PrepareAndStartCompile;  // Step 2  (sync)
-  class CompileFailed;           // Step 4b (sync)
   class CompileWrappers;         // Step 5  (sync)
   class FinishModule;            // Step 6  (sync)
 
@@ -165,11 +167,12 @@ class AsyncCompileJob {
   // A reference to a pending foreground task, or {nullptr} if none is pending.
   CompileTask* pending_foreground_task_ = nullptr;
 
-  // The AsyncCompileJob owns the StreamingDecoder because the StreamingDecoder
-  // contains data which is needed by the AsyncCompileJob for streaming
-  // compilation. The AsyncCompileJob does not actively use the
-  // StreamingDecoder.
-  std::shared_ptr<StreamingDecoder> stream_;
+  // The {AsyncCompileJob} is transitively owned by the {StreamingDecoder} (via
+  // {StreamingProcessor}), so it cannot own back the StreamingDecoder. It needs
+  // a reference though to call callbacks. Thus keep a {weak_ptr} to the
+  // {StreamingDecoder}. If this object dies, we obviously don't need to call
+  // callbacks any more anyway.
+  std::weak_ptr<StreamingDecoder> stream_;
 };
 
 }  // namespace wasm
