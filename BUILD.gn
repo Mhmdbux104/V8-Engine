@@ -1737,6 +1737,8 @@ v8_source_set("v8_base") {
     "src/compiler/branch-elimination.h",
     "src/compiler/bytecode-analysis.cc",
     "src/compiler/bytecode-analysis.h",
+    "src/compiler/bytecode-copy-builder.cc",
+    "src/compiler/bytecode-copy-builder.h",
     "src/compiler/bytecode-graph-builder.cc",
     "src/compiler/bytecode-graph-builder.h",
     "src/compiler/bytecode-liveness-map.cc",
