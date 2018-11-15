@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adb93add_16d8e4d6",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-15T05:47:32Z",
+      "side": 1,
+      "message": "nit: the rest of the square bracket notation is used for indices, I think technically you may have to start at 0 here and renumber the rest",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "2f95c3aed31024b59d18611243b313a2a8f330c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16ea54f8_bbda39c6",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-15T05:47:32Z",
+      "side": 1,
+      "message": "so an alternative, which I think is what we were discussing before, is to add a \"static int PrefixSize()\" method to all Derived classes, and read it into a const kPrefixSize field (I think that should work).\n\nBut, the current version is more consistent with entrysize, so no strong opinion on which is better.",
+      "range": {
+        "startLine": 56,
+        "startChar": 44,
+        "endLine": 56,
+        "endChar": 55
+      },
+      "revId": "2f95c3aed31024b59d18611243b313a2a8f330c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
