@@ -555,7 +555,9 @@ void DeclarationScope::HoistSloppyBlockFunctions(AstNodeFactory* factory) {
       // example, that does not prevent hoisting of the function in
       // `{ let e; try {} catch (e) { function e(){} } }`
       do {
-        var = query_scope->LookupLocal(name);
+        var = query_scope->scope_info_.is_null()
+                  ? query_scope->LookupLocal(name)
+                  : query_scope->LookupInScopeInfo(name);
         if (var != nullptr && IsLexical(var)) {
           should_hoist = false;
           break;
@@ -910,6 +912,10 @@ void Scope::ReplaceOuterScope(Scope* outer) {
 }
 
 Variable* Scope::LookupInScopeInfo(const AstRawString* name) {
+  DCHECK(!scope_info_.is_null());
+  Variable* cached = variables_.Lookup(name);
+  if (cached) return cached;
+
   Handle<String> name_handle = name->string();
   // The Scope is backed up by ScopeInfo. This means it cannot operate in a
   // heap-independent mode, and all strings must be internalized immediately. So
@@ -957,14 +963,6 @@ Variable* Scope::LookupInScopeInfo(const AstRawString* name) {
                                      maybe_assigned_flag);
   var->AllocateTo(location, index);
   return var;
-}
-
-Variable* Scope::Lookup(const AstRawString* name) {
-  for (Scope* scope = this; scope != nullptr; scope = scope->outer_scope()) {
-    Variable* var = scope->LookupLocal(name);
-    if (var != nullptr) return var;
-  }
-  return nullptr;
 }
 
 Variable* DeclarationScope::DeclareParameter(const AstRawString* name,
@@ -1800,18 +1798,7 @@ Variable* Scope::NonLocal(const AstRawString* name, VariableMode mode) {
 Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
                         Scope* outer_scope_end, bool force_context_allocation) {
   while (true) {
-    DCHECK_NE(outer_scope_end, scope);
-    // Short-cut: whenever we find a debug-evaluate scope, just look everything
-    // up dynamically. Debug-evaluate doesn't properly create scope info for the
-    // lookups it does. It may not have a valid 'this' declaration, and anything
-    // accessed through debug-evaluate might invalidly resolve to
-    // stack-allocated variables.
-    // TODO(yangguo): Remove once debug-evaluate creates proper ScopeInfo for
-    // the scopes in which it's evaluating.
-    if (V8_UNLIKELY(scope->is_debug_evaluate_scope_)) {
-      return scope->NonLocal(proxy->raw_name(), VariableMode::kDynamic);
-    }
-
+    DCHECK(!scope->is_debug_evaluate_scope_);
     // Try to find the variable in this scope.
     Variable* var = scope->LookupLocal(proxy->raw_name());
 
@@ -1840,6 +1827,9 @@ Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
 
     force_context_allocation |= scope->is_function_scope();
     scope = scope->outer_scope_;
+    if (!scope->scope_info_.is_null()) {
+      return LookupInScopeInfoBackedScopes(proxy, scope, outer_scope_end);
+    }
   }
 
   // We may just be trying to find all free variables. In that case, don't
@@ -1870,13 +1860,62 @@ bool CanBeShadowed(Scope* scope, Variable* var) {
 }
 };  // namespace
 
+Variable* Scope::LookupInScopeInfoBackedScopes(VariableProxy* proxy,
+                                               Scope* scope,
+                                               Scope* outer_scope_end) {
+  do {
+    DCHECK_NE(outer_scope_end, scope);
+    // Short-cut: whenever we find a debug-evaluate scope, just look everything
+    // up dynamically. Debug-evaluate doesn't properly create scope info for the
+    // lookups it does. It may not have a valid 'this' declaration, and anything
+    // accessed through debug-evaluate might invalidly resolve to
+    // stack-allocated variables.
+    // TODO(yangguo): Remove once debug-evaluate creates proper ScopeInfo for
+    // the scopes in which it's evaluating.
+    if (V8_UNLIKELY(scope->is_debug_evaluate_scope_)) {
+      return scope->NonLocal(proxy->raw_name(), VariableMode::kDynamic);
+    }
+
+    // Try to find the variable in this scope.
+    Variable* var = scope->LookupInScopeInfo(proxy->raw_name());
+    if (var != nullptr) return var;
+
+    if (scope->outer_scope_ == outer_scope_end) break;
+
+    DCHECK(!scope->is_script_scope());
+    if (V8_UNLIKELY(scope->is_with_scope())) {
+      return LookupWith(proxy, scope, outer_scope_end, true);
+    }
+    if (V8_UNLIKELY(scope->is_declaration_scope() &&
+                    scope->AsDeclarationScope()->calls_sloppy_eval())) {
+      return LookupSloppyEval(proxy, scope, outer_scope_end, true);
+    }
+
+    scope = scope->outer_scope_;
+  } while (!scope->is_script_scope());
+
+  // We may just be trying to find all free variables. In that case, don't
+  // declare them in the outer scope.
+  // TODO(marja): Separate Lookup for preparsed scopes better.
+  if (!scope->is_script_scope()) return nullptr;
+  if (V8_UNLIKELY(proxy->is_private_name())) return nullptr;
+
+  // No binding has been found. Declare a variable on the global object.
+  return scope->AsDeclarationScope()->DeclareDynamicGlobal(proxy->raw_name(),
+                                                           NORMAL_VARIABLE);
+}
+
 Variable* Scope::LookupWith(VariableProxy* proxy, Scope* scope,
                             Scope* outer_scope_end,
                             bool force_context_allocation) {
   DCHECK(scope->is_with_scope());
 
-  Variable* var = Lookup(proxy, scope->outer_scope_, outer_scope_end,
-                         force_context_allocation);
+  Variable* var = scope->outer_scope_->scope_info_.is_null()
+                      ? Lookup(proxy, scope->outer_scope_, outer_scope_end,
+                               force_context_allocation)
+                      : LookupInScopeInfoBackedScopes(
+                            proxy, scope->outer_scope_, outer_scope_end);
+
   if (!CanBeShadowed(scope, var)) return var;
 
   // The current scope is a with scope, so the variable binding can not be
@@ -1900,8 +1939,11 @@ Variable* Scope::LookupSloppyEval(VariableProxy* proxy, Scope* scope,
   DCHECK(scope->is_declaration_scope() &&
          scope->AsDeclarationScope()->calls_sloppy_eval());
 
-  Variable* var = Lookup(proxy, scope->outer_scope_, outer_scope_end,
-                         force_context_allocation);
+  Variable* var = scope->outer_scope_->scope_info_.is_null()
+                      ? Lookup(proxy, scope->outer_scope_, outer_scope_end,
+                               force_context_allocation)
+                      : LookupInScopeInfoBackedScopes(
+                            proxy, scope->outer_scope_, outer_scope_end);
   if (!CanBeShadowed(scope, var)) return var;
 
   // A variable binding may have been found in an outer scope, but the current
