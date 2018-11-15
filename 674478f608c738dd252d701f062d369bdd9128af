@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e77e8fe8_1e6a2612",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-11-15T14:00:38Z",
+      "side": 1,
+      "message": "Turned this into a CHECK and applied all the changes also to stores (ReduceJSStoreGlobal). Please have another look.",
+      "parentUuid": "63d69761_d195cf24",
+      "revId": "674478f608c738dd252d701f062d369bdd9128af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "167e787f_587b6fdd",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 6
