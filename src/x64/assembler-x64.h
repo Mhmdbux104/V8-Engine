@@ -2455,6 +2455,9 @@ class EnsureSpace {
 #endif
 };
 
+const char* RegisterName(Register);
+const char* RegisterName(XMMRegister);
+
 }  // namespace internal
 }  // namespace v8
 

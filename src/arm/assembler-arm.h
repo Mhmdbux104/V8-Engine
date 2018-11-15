@@ -1757,6 +1757,13 @@ class UseScratchRegisterScope {
   VfpRegList old_available_vfp_;
 };
 
+const char* RegisterName(Register);
+const char* RegisterName(SwVfpRegister);
+const char* RegisterName(DwVfpRegister);
+const char* RegisterName(LowDwVfpRegister);
+const char* RegisterName(QwNeonRegister);
+const char* RegisterName(CRegister);
+
 }  // namespace internal
 }  // namespace v8
 

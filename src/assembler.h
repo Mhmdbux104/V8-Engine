@@ -527,10 +527,21 @@ class RegisterBase {
   int reg_code_;
 };
 
-template <typename SubType, int kAfterLastRegister>
-inline std::ostream& operator<<(std::ostream& os,
-                                RegisterBase<SubType, kAfterLastRegister> reg) {
-  return reg.is_valid() ? os << "r" << reg.code() : os << "<invalid reg>";
+// Helper macros to define a {RegisterName} method based on a macro list
+// containing all names.
+#define REGISTER_NAMES_NAME(name) #name,
+#define REGISTER_NAMES(RegType, LIST)                                   \
+  const char* RegisterName(RegType reg) {                               \
+    static constexpr const char* names[] = {LIST(REGISTER_NAMES_NAME)}; \
+    if (!reg.is_valid()) return "invalid";                              \
+    DCHECK_GT(arraysize(names), reg.code());                            \
+    return names[reg.code()];                                           \
+  }
+
+template <typename RegType,
+          typename = decltype(RegisterName(std::declval<RegType>()))>
+inline std::ostream& operator<<(std::ostream& os, RegType reg) {
+  return os << RegisterName(reg);
 }
 
 }  // namespace internal

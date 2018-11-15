@@ -3645,6 +3645,8 @@ class EnsureSpace {
   }
 };
 
+const char* RegisterName(CPURegister);
+
 }  // namespace internal
 }  // namespace v8
 

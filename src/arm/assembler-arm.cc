@@ -5421,6 +5421,13 @@ Register UseScratchRegisterScope::Acquire() {
   return reg;
 }
 
+REGISTER_NAMES(Register, GENERAL_REGISTERS)
+REGISTER_NAMES(SwVfpRegister, FLOAT_REGISTERS)
+REGISTER_NAMES(DwVfpRegister, DOUBLE_REGISTERS)
+REGISTER_NAMES(LowDwVfpRegister, LOW_DOUBLE_REGISTERS)
+REGISTER_NAMES(QwNeonRegister, SIMD128_REGISTERS)
+REGISTER_NAMES(CRegister, C_REGISTERS)
+
 }  // namespace internal
 }  // namespace v8
 

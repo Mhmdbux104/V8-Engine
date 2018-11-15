@@ -2257,6 +2257,10 @@ class UseScratchRegisterScope {
   RegList old_available_;
 };
 
+const char* RegisterName(Register);
+const char* RegisterName(FPURegister);
+const char* RegisterName(MSARegister);
+
 }  // namespace internal
 }  // namespace v8
 
