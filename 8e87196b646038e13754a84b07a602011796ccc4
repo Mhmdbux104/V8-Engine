@@ -22,6 +22,30 @@
       "revId": "8e87196b646038e13754a84b07a602011796ccc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2067c78d_f4a12356",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-15T10:52:12Z",
+      "side": 1,
+      "message": "holder_is_receiver or receiver_is_holder could be an alternative.",
+      "parentUuid": "9bbb0b1b_e7c04e7b",
+      "range": {
+        "startLine": 446,
+        "startChar": 9,
+        "endLine": 446,
+        "endChar": 27
+      },
+      "revId": "8e87196b646038e13754a84b07a602011796ccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
