@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "722873ff_de5f2dec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-15T09:38:16Z",
+      "side": 1,
+      "message": "It seems a bit weird to make this guarantee here.\nI think you should only make dict-mode object if the runtime would do the same thing:\n- always if we have a null_prototoype\n- too many properties (see  Map::TooManyFastProperties)",
+      "revId": "0e7be1555de43d69d30ffc07043389464378650d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
