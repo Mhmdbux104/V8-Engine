@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8ecc1b0_a9ca69d3",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-15T09:34:34Z",
+      "side": 1,
+      "message": "This is {int} because I want to desperately avoid including the \"wasm-code-manager.h\" file here. Alternative solutions welcome. :)",
+      "range": {
+        "startLine": 58,
+        "startChar": 46,
+        "endLine": 58,
+        "endChar": 49
+      },
+      "revId": "acebfe0ab8a2431d831bfb09e0f56e5ac1284400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
