@@ -1440,8 +1440,8 @@ void JSPromise::JSPromiseVerify(Isolate* isolate) {
   }
 }
 
-template <typename Derived>
-void SmallOrderedHashTable<Derived>::SmallOrderedHashTableVerify(
+template <typename Derived, int kPrefixSize>
+void SmallOrderedHashTable<Derived, kPrefixSize>::SmallOrderedHashTableVerify(
     Isolate* isolate) {
   CHECK(IsSmallOrderedHashTable());
 
@@ -1488,11 +1488,12 @@ void SmallOrderedHashTable<Derived>::SmallOrderedHashTableVerify(
 }
 
 template void SmallOrderedHashTable<
-    SmallOrderedHashMap>::SmallOrderedHashTableVerify(Isolate* isolate);
+    SmallOrderedHashMap, 0>::SmallOrderedHashTableVerify(Isolate* isolate);
 template void SmallOrderedHashTable<
-    SmallOrderedHashSet>::SmallOrderedHashTableVerify(Isolate* isolate);
-template void SmallOrderedHashTable<
-    SmallOrderedNameDictionary>::SmallOrderedHashTableVerify(Isolate* isolate);
+    SmallOrderedHashSet, 0>::SmallOrderedHashTableVerify(Isolate* isolate);
+template void
+SmallOrderedHashTable<SmallOrderedNameDictionary,
+                      1>::SmallOrderedHashTableVerify(Isolate* isolate);
 
 void JSRegExp::JSRegExpVerify(Isolate* isolate) {
   JSObjectVerify(isolate);

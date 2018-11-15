@@ -28,31 +28,38 @@ namespace internal {
 // Originally attributed to Tyler Close.
 //
 // Memory layout:
-//   [0]: element count
-//   [1]: deleted element count
-//   [2]: bucket count
-//   [3..(3 + NumberOfBuckets() - 1)]: "hash table", where each item is an
-//                            offset into the data table (see below) where the
-//                            first item in this bucket is stored.
-//   [3 + NumberOfBuckets()..length]: "data table", an array of length
-//                            Capacity() * kEntrySize, where the first entrysize
-//                            items are handled by the derived class and the
-//                            item at kChainOffset is another entry into the
-//                            data table indicating the next entry in this hash
-//                            bucket.
+//   [0] : Prefix
+//   [kPrefixSize]: element count
+//   [kPrefixSize + 1]: deleted element count
+//   [kPrefixSize + 2]: bucket count
+//   [kPrefixSize + 3..(3 + NumberOfBuckets() - 1)]: "hash table",
+//                            where each item is an offset into the
+//                            data table (see below) where the first
+//                            item in this bucket is stored.
+
+//   [kPrefixSize + 3 + NumberOfBuckets()..length]: "data table", an
+//                            array of length Capacity() * kEntrySize,
+//                            where the first entrysize items are
+//                            handled by the derived class and the
+//                            item at kChainOffset is another entry
+//                            into the data table indicating the next
+//                            entry in this hash bucket.
 //
 // When we transition the table to a new version we obsolete it and reuse parts
 // of the memory to store information how to transition an iterator to the new
 // table:
 //
 // Memory layout for obsolete table:
-//   [0]: bucket count
-//   [1]: Next newer table
-//   [2]: Number of removed holes or -1 when the table was cleared.
-//   [3..(3 + NumberOfRemovedHoles() - 1)]: The indexes of the removed holes.
-//   [3 + NumberOfRemovedHoles()..length]: Not used
+//   [0] : Prefix
+//   [kPrefixSize + 0]: bucket count
+//   [kPrefixSize + 1]: Next newer table
+//   [kPrefixSize + 2]: Number of removed holes or -1 when the table was
+//                      cleared.
+//   [kPrefixSize + 3..(3 + NumberOfRemovedHoles() - 1)]: The indexes
+//                      of the removed holes.
+//   [kPrefixSize + 3 + NumberOfRemovedHoles()..length]: Not used
 //
-template <class Derived, int entrysize>
+template <class Derived, int entrysize, int kPrefixSize>
 class OrderedHashTable : public FixedArray {
  public:
   // Returns an OrderedHashTable with a capacity of at least |capacity|.
@@ -137,7 +144,8 @@ class OrderedHashTable : public FixedArray {
   static const int kNotFound = -1;
   static const int kMinCapacity = 4;
 
-  static const int kNumberOfElementsIndex = 0;
+  static const int kPrefixIndex = 0;
+  static const int kNumberOfElementsIndex = kPrefixIndex + kPrefixSize;
   // The next table is stored at the same index as the nof elements.
   static const int kNextTableIndex = kNumberOfElementsIndex;
   static const int kNumberOfDeletedElementsIndex = kNumberOfElementsIndex + 1;
@@ -192,7 +200,7 @@ class OrderedHashTable : public FixedArray {
   }
 };
 
-class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1> {
+class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1, 0> {
  public:
   DECL_CAST(OrderedHashSet)
 
@@ -205,9 +213,12 @@ class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1> {
   static HeapObject* GetEmpty(ReadOnlyRoots ro_roots);
   static inline RootIndex GetMapRootIndex();
   static inline bool Is(Handle<HeapObject> table);
+  static void InitializePrefix(OrderedHashSet* table) {}
+  static void CopyPrefix(Handle<OrderedHashSet> new_table,
+                         Handle<OrderedHashSet> old_table) {}
 };
 
-class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
+class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2, 0> {
  public:
   DECL_CAST(OrderedHashMap)
 
@@ -225,6 +236,9 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
   static inline bool Is(Handle<HeapObject> table);
 
   static const int kValueOffset = 1;
+  static void InitializePrefix(OrderedHashMap* table) {}
+  static void CopyPrefix(Handle<OrderedHashMap> new_table,
+                         Handle<OrderedHashMap> old_table) {}
 };
 
 // This is similar to the OrderedHashTable, except for the memory
@@ -236,10 +250,19 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
 // that the DataTable entries start aligned. A bucket or chain value
 // of 255 is used to denote an unknown entry.
 //
-// Memory layout: [ Header ]  [ Padding ] [ DataTable ] [ HashTable ] [ Chains ]
+// The prefix size is calculated as the kPrefixSize * kPointerSize.
+//
+// Memory layout: [ Prefix ] [ Header ]  [ Padding ] [ DataTable ] [ HashTable ]
+// [ Chains ]
 //
 // The index are represented as bytes, on a 64 bit machine with
 // kEntrySize = 1, capacity = 4 and entries = 2:
+//
+// [ 0 ] : Prefix
+//
+// Note: For the sake of brevity, the following start with index 0
+// but, they actually start from kPrefixSize * kPointerSize to
+// account for the the prefix.
 //
 // [ Header ]  :
 //    [0] : Number of elements
@@ -265,7 +288,7 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
 //    [44] : empty
 //    [45] : empty
 //
-template <class Derived>
+template <class Derived, int kPrefixSize>
 class SmallOrderedHashTable : public HeapObject {
  public:
   // Offset points to a relative location in the table
@@ -449,7 +472,9 @@ class SmallOrderedHashTable : public HeapObject {
     setByte(kNumberOfDeletedElementsOffset, 0, num);
   }
 
-  static const Offset kNumberOfElementsOffset = kHeaderSize;
+  static const Offset kPrefixOffset = kHeaderSize;
+  static const Offset kNumberOfElementsOffset =
+      kPrefixOffset + (kPrefixSize * kPointerSize);
   static const Offset kNumberOfDeletedElementsOffset =
       kNumberOfElementsOffset + kOneByteSize;
   static const Offset kNumberOfBucketsOffset =
@@ -493,7 +518,8 @@ class SmallOrderedHashTable : public HeapObject {
   friend class CodeStubAssembler;
 };
 
-class SmallOrderedHashSet : public SmallOrderedHashTable<SmallOrderedHashSet> {
+class SmallOrderedHashSet
+    : public SmallOrderedHashTable<SmallOrderedHashSet, 0> {
  public:
   DECL_CAST(SmallOrderedHashSet)
 
@@ -510,9 +536,14 @@ class SmallOrderedHashSet : public SmallOrderedHashTable<SmallOrderedHashSet> {
                                               Handle<Object> key);
   static inline bool Is(Handle<HeapObject> table);
   static inline RootIndex GetMapRootIndex();
+
+  static void InitializePrefix(SmallOrderedHashSet* table) {}
+  static void CopyPrefix(Handle<SmallOrderedHashSet> new_table,
+                         Handle<SmallOrderedHashSet> old_table) {}
 };
 
-class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
+class SmallOrderedHashMap
+    : public SmallOrderedHashTable<SmallOrderedHashMap, 0> {
  public:
   DECL_CAST(SmallOrderedHashMap)
 
@@ -531,6 +562,9 @@ class SmallOrderedHashMap : public SmallOrderedHashTable<SmallOrderedHashMap> {
                                               Handle<Object> value);
   static inline bool Is(Handle<HeapObject> table);
   static inline RootIndex GetMapRootIndex();
+  static void InitializePrefix(SmallOrderedHashMap* table) {}
+  static void CopyPrefix(Handle<SmallOrderedHashMap> new_table,
+                         Handle<SmallOrderedHashMap> old_table) {}
 };
 
 // TODO(gsathya): Rename this to OrderedHashTable, after we rename
@@ -549,7 +583,7 @@ class OrderedHashTableHandler {
 
   // TODO(gsathya): Move this to OrderedHashTable
   static const int OrderedHashTableMinSize =
-      SmallOrderedHashTable<SmallTable>::kGrowthHack << 1;
+      SmallOrderedHashTable<SmallTable, 0>::kGrowthHack << 1;
 };
 
 class OrderedHashMapHandler
@@ -571,7 +605,7 @@ class OrderedHashSetHandler
 };
 
 class OrderedNameDictionary
-    : public OrderedHashTable<OrderedNameDictionary, 3> {
+    : public OrderedHashTable<OrderedNameDictionary, 3, 1> {
  public:
   DECL_CAST(OrderedNameDictionary)
 
@@ -593,6 +627,14 @@ class OrderedNameDictionary
   // Set the details for entry.
   inline void DetailsAtPut(int entry, PropertyDetails value);
 
+  inline void SetHash(int hash);
+
+  inline int Hash();
+
+  inline static void InitializePrefix(OrderedNameDictionary* table);
+  inline static void CopyPrefix(Handle<OrderedNameDictionary> new_table,
+                                Handle<OrderedNameDictionary> old_table);
+
   static HeapObject* GetEmpty(ReadOnlyRoots ro_roots);
   static inline RootIndex GetMapRootIndex();
 
@@ -601,7 +643,7 @@ class OrderedNameDictionary
 };
 
 class SmallOrderedNameDictionary
-    : public SmallOrderedHashTable<SmallOrderedNameDictionary> {
+    : public SmallOrderedHashTable<SmallOrderedNameDictionary, 1> {
  public:
   DECL_CAST(SmallOrderedNameDictionary)
 
@@ -618,6 +660,14 @@ class SmallOrderedNameDictionary
 
   // Set the details for entry.
   inline void DetailsAtPut(int entry, PropertyDetails value);
+
+  inline void SetHash(int hash);
+
+  inline int Hash();
+
+  inline static void InitializePrefix(SmallOrderedNameDictionary* table);
+  inline static void CopyPrefix(Handle<SmallOrderedNameDictionary> new_table,
+                                Handle<SmallOrderedNameDictionary> old_table);
 
   static const int kKeyIndex = 0;
   static const int kValueIndex = 1;
