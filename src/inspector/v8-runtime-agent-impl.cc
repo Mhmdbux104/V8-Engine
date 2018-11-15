@@ -274,6 +274,9 @@ void V8RuntimeAgentImpl::evaluate(
     maybeResultValue = v8::debug::EvaluateGlobal(
         m_inspector->isolate(), toV8String(m_inspector->isolate(), expression),
         throwOnSideEffect.fromMaybe(false));
+    if (scope.tryCatch().HasTerminated()) {
+      m_inspector->debugger()->reportTermination();
+    }
   }  // Run microtasks before returning result.
 
   // Re-initialize after running client's code, as it could have destroyed
