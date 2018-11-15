@@ -66,6 +66,39 @@ class V8_EXPORT_PRIVATE Scheduler {
                                  // coupled to another node, or not yet known.
   };
 
+  class SchedulableNodesQueue {
+   public:
+    explicit SchedulableNodesQueue(Zone* zone)
+        : first_queue_(zone), second_queue_(zone) {}
+
+    void push(Node* node) {
+      // Deprioritize nodes without value outputs. Since we schedule backwards,
+      // this results in these nodes being scheduled earlier in their basic
+      // block, which shortens life ranges.
+      if (node->op()->ValueOutputCount() > 0) {
+        first_queue_.push(node);
+      } else {
+        second_queue_.push(node);
+      }
+    }
+    Node* front() {
+      if (first_queue_.empty()) return second_queue_.front();
+      return first_queue_.front();
+    }
+    void pop() {
+      if (first_queue_.empty()) {
+        second_queue_.pop();
+      } else {
+        first_queue_.pop();
+      }
+    }
+    bool empty() const { return first_queue_.empty() && second_queue_.empty(); }
+
+   private:
+    ZoneQueue<Node*> first_queue_;
+    ZoneQueue<Node*> second_queue_;
+  };
+
   Zone* zone_;
   Graph* graph_;
   Schedule* schedule_;
@@ -73,7 +106,7 @@ class V8_EXPORT_PRIVATE Scheduler {
   ZoneVector<NodeVector*>
       scheduled_nodes_;                  // Per-block list of nodes in reverse.
   NodeVector schedule_root_nodes_;       // Fixed root nodes seed the worklist.
-  ZoneQueue<Node*> schedule_queue_;      // Worklist of schedulable nodes.
+  SchedulableNodesQueue schedule_queue_;  // Worklist of schedulable nodes.
   ZoneVector<SchedulerData> node_data_;  // Per-node data for all nodes.
   CFGBuilder* control_flow_builder_;     // Builds basic blocks for controls.
   SpecialRPONumberer* special_rpo_;      // Special RPO numbering of blocks.

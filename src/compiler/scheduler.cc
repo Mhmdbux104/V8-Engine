@@ -1367,11 +1367,17 @@ class ScheduleLateNodeVisitor {
     for (Node* const root : *roots) {
       ProcessQueue(root);
     }
+    auto* queue = &(scheduler_->schedule_queue_);
+    do {
+      Node* const node = queue->front();
+      queue->pop();
+      VisitNode(node);
+    } while (!queue->empty());
   }
 
  private:
   void ProcessQueue(Node* root) {
-    ZoneQueue<Node*>* queue = &(scheduler_->schedule_queue_);
+    auto* queue = &(scheduler_->schedule_queue_);
     for (Node* node : root->inputs()) {
       // Don't schedule coupled nodes on their own.
       if (scheduler_->GetPlacement(node) == Scheduler::kCoupled) {
@@ -1382,11 +1388,6 @@ class ScheduleLateNodeVisitor {
       if (scheduler_->GetData(node)->unscheduled_count_ != 0) continue;
 
       queue->push(node);
-      do {
-        Node* const node = queue->front();
-        queue->pop();
-        VisitNode(node);
-      } while (!queue->empty());
     }
   }
 
