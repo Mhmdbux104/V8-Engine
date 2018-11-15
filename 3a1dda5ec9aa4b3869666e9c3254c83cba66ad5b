@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eeaccc9_03a86867",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-11-15T10:45:00Z",
+      "side": 1,
+      "message": "Since this only registers a dependency, the comment sounds misleading. I\u0027d jsut remove it.",
+      "revId": "3a1dda5ec9aa4b3869666e9c3254c83cba66ad5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5917a0aa_4e8bf963",
+        "filename": "test/mjsunit/compiler/instance-of-overridden-has-instance.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2018-11-15T10:45:00Z",
+      "side": 1,
+      "message": "Nit: remove empty lines",
+      "revId": "3a1dda5ec9aa4b3869666e9c3254c83cba66ad5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
