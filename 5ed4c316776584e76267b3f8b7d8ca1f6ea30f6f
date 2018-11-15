@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4381168_5b434ecb",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-11-15T09:06:17Z",
+      "side": 1,
+      "message": "For now, let\u0027s keep it like this, there\u0027s a discussion going on what to do with the naked C++ pointers.",
+      "parentUuid": "e3ed8148_dc33254a",
+      "revId": "5ed4c316776584e76267b3f8b7d8ca1f6ea30f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0fe43499_cab25b48",
         "filename": "src/builtins/builtins-microtask-queue-gen.cc",
         "patchSetId": 49
