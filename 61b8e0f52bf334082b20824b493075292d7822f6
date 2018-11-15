@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c110776c_23a5566b",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-15T21:55:34Z",
+      "side": 1,
+      "message": "is there a way to do this in a deferred label, since it has to throw, and takes up a good chunk of code?",
+      "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
