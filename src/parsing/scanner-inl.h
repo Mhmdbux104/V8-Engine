@@ -47,7 +47,7 @@ constexpr Token::Value GetOneCharToken(char c) {
       c == '"' ? Token::STRING :
       c == '\'' ? Token::STRING :
       c == '`' ? Token::TEMPLATE_SPAN :
-      c == '\\' ? Token::IDENTIFIER :
+      c == '\\' ? Token::ESCAPED_KEYWORD :
       // Whitespace or line terminator
       c == ' ' ? Token::WHITESPACE :
       c == '\t' ? Token::WHITESPACE :
@@ -181,11 +181,6 @@ V8_INLINE Token::Value KeywordOrIdentifierToken(const uint8_t* input,
 #undef KEYWORD_GROUP_CASE
 }
 
-V8_INLINE Token::Value Scanner::ScanIdentifierOrKeyword() {
-  next().literal_chars.Start();
-  return ScanIdentifierOrKeywordInner();
-}
-
 // Character flags for the fast path of scanning a keyword or identifier token.
 enum class ScanFlags : uint8_t {
   kTerminatesLiteral = 1 << 0,
@@ -238,53 +233,61 @@ static constexpr const uint8_t character_scan_flags[128] = {
 #undef CALL_GET_SCAN_FLAGS
 };
 
-V8_INLINE Token::Value Scanner::ScanIdentifierOrKeywordInner() {
+V8_INLINE Token::Value Scanner::ScanAsciiIdentifierOrKeyword() {
   DCHECK(IsIdentifierStart(c0_));
-  bool escaped = false;
+  DCHECK(IsAsciiIdentifier(c0_));
 
   STATIC_ASSERT(arraysize(character_scan_flags) == kMaxAscii + 1);
-  if (V8_LIKELY(static_cast<uint32_t>(c0_) <= kMaxAscii)) {
-    if (V8_LIKELY(c0_ != '\\')) {
-      uint8_t scan_flags = character_scan_flags[c0_];
-      DCHECK(!TerminatesLiteral(scan_flags));
-      AddLiteralChar(static_cast<char>(c0_));
-      AdvanceUntil([this, &scan_flags](uc32 c0) {
-        if (V8_UNLIKELY(static_cast<uint32_t>(c0) > kMaxAscii)) {
-          // A non-ascii character means we need to drop through to the slow
-          // path.
-          // TODO(leszeks): This would be most efficient as a goto to the slow
-          // path, check codegen and maybe use a bool instead.
-          scan_flags |= static_cast<uint8_t>(ScanFlags::kNeedsSlowPath);
-          return true;
-        }
-        uint8_t char_flags = character_scan_flags[c0];
-        scan_flags |= char_flags;
-        if (TerminatesLiteral(char_flags)) {
-          return true;
-        } else {
-          AddLiteralChar(static_cast<char>(c0));
-          return false;
-        }
-      });
+  DCHECK_LE(static_cast<uint32_t>(c0_), kMaxAscii);
+  DCHECK_NE(c0_, '\\');
 
-      if (V8_LIKELY(!NeedsSlowPath(scan_flags))) {
-        if (!CanBeKeyword(scan_flags)) return Token::IDENTIFIER;
-        // Could be a keyword or identifier.
-        Vector<const uint8_t> chars = next().literal_chars.one_byte_literal();
-        return KeywordOrIdentifierToken(chars.start(), chars.length());
-      }
-    } else {
-      // Special case for escapes at the start of an identifier.
-      escaped = true;
-      uc32 c = ScanIdentifierUnicodeEscape();
-      DCHECK(!IsIdentifierStart(-1));
-      if (c == '\\' || !IsIdentifierStart(c)) {
-        return Token::ILLEGAL;
-      }
-      AddLiteralChar(c);
+  uint8_t scan_flags = character_scan_flags[c0_];
+  DCHECK(!TerminatesLiteral(scan_flags));
+  AddLiteralChar(static_cast<char>(c0_));
+  AdvanceUntil([this, &scan_flags](uc32 c0) {
+    if (V8_UNLIKELY(static_cast<uint32_t>(c0) > kMaxAscii)) {
+      // A non-ascii character means we need to drop through to the slow
+      // path.
+      // TODO(leszeks): This would be most efficient as a goto to the slow
+      // path, check codegen and maybe use a bool instead.
+      scan_flags |= static_cast<uint8_t>(ScanFlags::kNeedsSlowPath);
+      return true;
     }
+    uint8_t char_flags = character_scan_flags[c0];
+    scan_flags |= char_flags;
+    if (TerminatesLiteral(char_flags)) {
+      return true;
+    } else {
+      AddLiteralChar(static_cast<char>(c0));
+      return false;
+    }
+  });
+
+  if (V8_LIKELY(!NeedsSlowPath(scan_flags))) {
+    if (!CanBeKeyword(scan_flags)) return Token::IDENTIFIER;
+    // Could be a keyword or identifier.
+    Vector<const uint8_t> chars = next().literal_chars.one_byte_literal();
+    return KeywordOrIdentifierToken(chars.start(), chars.length());
   }
 
+  return ScanIdentifierOrKeywordInnerSlow(false);
+}
+
+V8_INLINE Token::Value Scanner::ScanNonAsciiIdentifierOrKeyword() {
+  // Make sure we shouldn't be on the fast path.
+  DCHECK(!IsAsciiIdentifier(c0_));
+
+  bool escaped = false;
+  if (V8_UNLIKELY(c0_ == '\\')) {
+    // Special case for escapes at the start of an identifier.
+    escaped = true;
+    uc32 c = ScanIdentifierUnicodeEscape();
+    DCHECK(!IsIdentifierStart(-1));
+    if (c == '\\' || !IsIdentifierStart(c)) {
+      return Token::ILLEGAL;
+    }
+    AddLiteralChar(c);
+  }
   return ScanIdentifierOrKeywordInnerSlow(escaped);
 }
 
@@ -318,7 +321,6 @@ V8_INLINE Token::Value Scanner::ScanSingleToken() {
 
     if (V8_LIKELY(static_cast<unsigned>(c0_) <= kMaxAscii)) {
       token = one_char_tokens[c0_];
-
       switch (token) {
         case Token::LPAREN:
         case Token::RPAREN:
@@ -476,7 +478,22 @@ V8_INLINE Token::Value Scanner::ScanSingleToken() {
           return ScanNumber(false);
 
         case Token::IDENTIFIER:
-          return ScanIdentifierOrKeyword();
+          next().literal_chars.Start();
+          return ScanAsciiIdentifierOrKeyword();
+
+        case Token::ESCAPED_KEYWORD:
+          next().literal_chars.Start();
+          {
+            // Special case for escapes at the start of an identifier.
+            DCHECK_EQ(c0_, '\\');
+            uc32 c = ScanIdentifierUnicodeEscape();
+            DCHECK(!IsIdentifierStart(-1));
+            if (c == '\\' || !IsIdentifierStart(c)) {
+              return Token::ILLEGAL;
+            }
+            AddLiteralChar(c);
+          }
+          return ScanIdentifierOrKeywordInnerSlow(true);
 
         default:
           UNREACHABLE();
@@ -485,7 +502,8 @@ V8_INLINE Token::Value Scanner::ScanSingleToken() {
 
     if (IsIdentifierStart(c0_) ||
         (CombineSurrogatePair() && IsIdentifierStart(c0_))) {
-      return ScanIdentifierOrKeyword();
+      next().literal_chars.Start();
+      return ScanIdentifierOrKeywordInnerSlow(false);
     }
     if (c0_ == kEndOfInput) {
       return source_->has_parser_error() ? Token::ILLEGAL : Token::EOS;

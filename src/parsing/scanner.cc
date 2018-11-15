@@ -571,7 +571,12 @@ Token::Value Scanner::ScanPrivateName() {
   }
 
   AddLiteralCharAdvance();
-  Token::Value token = ScanIdentifierOrKeywordInner();
+  Token::Value token;
+  if (IsAsciiIdentifier(c0_)) {
+    token = ScanAsciiIdentifierOrKeyword();
+  } else {
+    token = ScanNonAsciiIdentifierOrKeyword();
+  }
   return token == Token::ILLEGAL ? Token::ILLEGAL : Token::PRIVATE_NAME;
 }
 

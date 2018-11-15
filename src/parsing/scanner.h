@@ -728,8 +728,11 @@ class Scanner {
   bool ScanImplicitOctalDigits(int start_pos, NumberKind* kind);
 
   Token::Value ScanNumber(bool seen_period);
-  V8_INLINE Token::Value ScanIdentifierOrKeyword();
-  V8_INLINE Token::Value ScanIdentifierOrKeywordInner();
+  // Fast path identifier scan for IsAsciiIdentifier == true.
+  V8_INLINE Token::Value ScanAsciiIdentifierOrKeyword();
+  // Slow path identifier scan for IsAsciiIdentifier == false.
+  V8_INLINE Token::Value ScanNonAsciiIdentifierOrKeyword();
+  // Shared slow path for both of the above.
   Token::Value ScanIdentifierOrKeywordInnerSlow(bool escaped);
 
   Token::Value ScanString();
