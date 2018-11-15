@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "592c6c79_50149fbb",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2534,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-15T13:48:56Z",
+      "side": 1,
+      "message": "Right, fixed and also added a test.",
+      "parentUuid": "6ae12043_7984658d",
+      "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7487fc96_ced5cbe6",
         "filename": "src/builtins/builtins-regexp-gen.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6922bc38_6d8b466b",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-15T13:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7487fc96_ced5cbe6",
+      "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97b468e4_c09c4a8a",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2018-11-14T15:42:37Z",
       "side": 1,
       "message": "Oh, somehow I thought from earlier today that we would have a single protector for all Species things. Guess I misunderstood? Anyways, this also looks fine.",
+      "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca82ea29_e36b487d",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-15T13:48:56Z",
+      "side": 1,
+      "message": "Yeah, I just copied whatever we had for the other species thingies.",
+      "parentUuid": "97b468e4_c09c4a8a",
       "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "b21055e5_c0426fa2",
+        "filename": "src/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-15T13:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a545fc6_1c69eabb",
+      "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97974a3b_ccd825a6",
         "filename": "src/lookup.cc",
         "patchSetId": 1
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e571dae6_f3c671d4",
+        "filename": "src/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-15T13:48:56Z",
+      "side": 1,
+      "message": "Trouble is, the order was not consistent before I came here.\n\nHere it is array, promise, typed-array; in the fast checks it is array, typed-array, promise. Now it should be alpha-sorted.",
+      "parentUuid": "97974a3b_ccd825a6",
+      "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b0b7dac_7c6cba04",
         "filename": "src/lookup.cc",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a7d0c5b_77d2abf6",
+        "filename": "src/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-15T13:48:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b0b7dac_7c6cba04",
+      "revId": "ca0e1a9c27ef2cf4f4f527ab535fb25b58398b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
