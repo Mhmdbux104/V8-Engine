@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce8c856e_7b213515",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-15T13:43:48Z",
+      "side": 1,
+      "message": "This used to be {use_block-\u003edominator()} and was changed to {use_block}. This is causing regressions on Blazor.",
+      "range": {
+        "startLine": 1527,
+        "startChar": 22,
+        "endLine": 1527,
+        "endChar": 31
+      },
+      "revId": "df19854c63afb99882c965307f977d8a8dfa9c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
