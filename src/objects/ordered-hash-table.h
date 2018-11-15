@@ -137,34 +137,33 @@ class OrderedHashTable : public FixedArray {
   static const int kNotFound = -1;
   static const int kMinCapacity = 4;
 
-  static const int kNumberOfElementsIndex = 0;
+  const int kPrefixSize = Derived::PrefixSize();
+  const int kNumberOfElementsIndex = kPrefixSize;
   // The next table is stored at the same index as the nof elements.
-  static const int kNextTableIndex = kNumberOfElementsIndex;
-  static const int kNumberOfDeletedElementsIndex = kNumberOfElementsIndex + 1;
-  static const int kNumberOfBucketsIndex = kNumberOfDeletedElementsIndex + 1;
-  static const int kHashTableStartIndex = kNumberOfBucketsIndex + 1;
-  static const int kRemovedHolesIndex = kHashTableStartIndex;
+  const int kNextTableIndex = kNumberOfElementsIndex;
+  const int kNumberOfDeletedElementsIndex = kNumberOfElementsIndex + 1;
+  const int kNumberOfBucketsIndex = kNumberOfDeletedElementsIndex + 1;
+  const int kHashTableStartIndex = kNumberOfBucketsIndex + 1;
+  const int kRemovedHolesIndex = kHashTableStartIndex;
 
-  static constexpr const int kNumberOfElementsOffset =
+  const int kNumberOfElementsOffset =
       FixedArray::OffsetOfElementAt(kNumberOfElementsIndex);
-  static constexpr const int kNextTableOffset =
-      FixedArray::OffsetOfElementAt(kNextTableIndex);
-  static constexpr const int kNumberOfDeletedElementsOffset =
+  const int kNextTableOffset = FixedArray::OffsetOfElementAt(kNextTableIndex);
+  const int kNumberOfDeletedElementsOffset =
       FixedArray::OffsetOfElementAt(kNumberOfDeletedElementsIndex);
-  static constexpr const int kNumberOfBucketsOffset =
+  const int kNumberOfBucketsOffset =
       FixedArray::OffsetOfElementAt(kNumberOfBucketsIndex);
-  static constexpr const int kHashTableStartOffset =
+  const int kHashTableStartOffset =
       FixedArray::OffsetOfElementAt(kHashTableStartIndex);
 
-  static const int kLoadFactor = 2;
+  const int kLoadFactor = 2;
 
   // NumberOfDeletedElements is set to kClearedTableSentinel when
   // the table is cleared, which allows iterator transitions to
   // optimize that case.
-  static const int kClearedTableSentinel = -1;
-  static const int kMaxCapacity =
-      (FixedArray::kMaxLength - kHashTableStartIndex) /
-      (1 + (kEntrySize * kLoadFactor));
+  const int kClearedTableSentinel = -1;
+  const int kMaxCapacity = (FixedArray::kMaxLength - kHashTableStartIndex) /
+                           (1 + (kEntrySize * kLoadFactor));
 
  protected:
   static Handle<Derived> Rehash(Isolate* isolate, Handle<Derived> table,
@@ -205,6 +204,7 @@ class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1> {
   static HeapObject* GetEmpty(ReadOnlyRoots ro_roots);
   static inline RootIndex GetMapRootIndex();
   static inline bool Is(Handle<HeapObject> table);
+  static int PrefixSize() { return 0; }
 };
 
 class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
@@ -225,6 +225,7 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
   static inline bool Is(Handle<HeapObject> table);
 
   static const int kValueOffset = 1;
+  static int PrefixSize() { return 0; }
 };
 
 // This is similar to the OrderedHashTable, except for the memory
@@ -598,6 +599,7 @@ class OrderedNameDictionary
 
   static const int kValueOffset = 1;
   static const int kPropertyDetailsOffset = 2;
+  static int PrefixSize() { return 1; }
 };
 
 class SmallOrderedNameDictionary
