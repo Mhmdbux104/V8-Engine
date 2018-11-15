@@ -22,6 +22,30 @@
       "revId": "d21889e0095c2d205fcee686e264f30bc84167ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f8384b0_0501e4c7",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-15T11:50:11Z",
+      "side": 1,
+      "message": "For JS functions nothing, but for other is_compiled would also return true for API or builtin SFIs",
+      "parentUuid": "af50d525_23f781b0",
+      "range": {
+        "startLine": 235,
+        "startChar": 17,
+        "endLine": 235,
+        "endChar": 28
+      },
+      "revId": "d21889e0095c2d205fcee686e264f30bc84167ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
