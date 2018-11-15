@@ -1801,6 +1801,98 @@ void Scheduler::MovePlannedNodes(BasicBlock* from, BasicBlock* to) {
 
 #undef TRACE
 
+void IntraBlockScheduler::UpdateSchedule() {
+  auto it = schedule_->all_blocks();
+  for (auto block = it->begin(); block != it->end(); ++block) {
+    RescheduleBlock(const_cast<BasicBlock*>(*block));
+  }
+}
+
+bool NodeIsInBlock(Node* node, BasicBlock* block) {
+  return std::find(block->begin(), block->end(), node) != block->end();
+}
+
+bool OnlyUsedOutsideOfBlock(Node* node, BasicBlock* block) {
+  bool only_external_uses = true;
+  Node::Uses uses = node->uses();
+  for (auto use = uses.begin(); use != uses.end(); ++use) {
+    Node* use_node = (*use);
+    if (NodeIsInBlock(use_node, block)) {
+      only_external_uses = false;
+      break;
+    }
+  }
+  return only_external_uses;
+}
+
+bool AlreadyInNewSchedule(Node* node, std::vector<Node*>& schedule) {
+  return std::find(schedule.begin(), schedule.end(), node) != schedule.end();
+}
+
+bool AllUsesAlreadyInSchedule(Node* node, std::vector<Node*>& schedule,
+                              BasicBlock* block) {
+  auto uses = node->uses();
+  for (auto use = uses.begin(); use != uses.end(); ++use) {
+    if (NodeIsInBlock(*use, block) && !AlreadyInNewSchedule(*use, schedule)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+void IntraBlockScheduler::RescheduleBlock(BasicBlock* block) {
+  std::vector<Node*> updated_schedule;
+  std::vector<Node*> prefix;
+  std::deque<Node*> worklist;
+  // Copy over all phi nodes.
+  for (auto instruction = block->begin(); instruction != block->end();
+       instruction++) {
+    if (IrOpcode::IsPhiOpcode((*instruction)->opcode())) {
+      prefix.push_back(*instruction);
+    } else if (IrOpcode::IsMergeOpcode((*instruction)->opcode())) {
+      prefix.push_back(*instruction);
+    } else if ((*instruction)->opcode() == IrOpcode::kStart) {
+      prefix.push_back(*instruction);
+    } else if ((*instruction)->opcode() == IrOpcode::kParameter) {
+      prefix.push_back(*instruction);
+    } else if (IrOpcode::IsIfProjectionOpcode((*instruction)->opcode())) {
+      prefix.push_back(*instruction);
+    } else if (OnlyUsedOutsideOfBlock(*instruction, block)) {
+      worklist.push_back(*instruction);
+    }
+  }
+  // Schedule node and add satisfied used instructions to worklist
+  while (!worklist.empty()) {
+    Node* item = worklist.front();
+    worklist.pop_front();
+    updated_schedule.push_back(item);
+    auto inputs = item->inputs();
+    for (auto input = inputs.begin(); input != inputs.end(); ++input) {
+      if (!NodeIsInBlock(*input, block)) continue;
+      if (AllUsesAlreadyInSchedule(*input, updated_schedule, block)) {
+        DCHECK(std::find(updated_schedule.begin(), updated_schedule.end(),
+                         *input) == updated_schedule.end());
+        if (std::find(worklist.begin(), worklist.end(), *input) ==
+            worklist.end()) {
+          if (std::find(prefix.begin(), prefix.end(), *input) == prefix.end()) {
+            worklist.push_front(*input);
+          }
+        }
+      }
+    }
+  }
+
+  DCHECK_EQ(block->size(), prefix.size() + updated_schedule.size());
+  block->ClearNodes();
+  for (auto it = prefix.begin(); it != prefix.end(); ++it) {
+    block->AddNode(*it);
+  }
+  for (auto it = updated_schedule.rbegin(); it != updated_schedule.rend();
+       ++it) {
+    block->AddNode(*it);
+  }
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

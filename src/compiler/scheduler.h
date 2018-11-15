@@ -127,6 +127,17 @@ class V8_EXPORT_PRIVATE Scheduler {
 
 DEFINE_OPERATORS_FOR_FLAGS(Scheduler::Flags)
 
+class V8_EXPORT_PRIVATE IntraBlockScheduler {
+ public:
+  explicit IntraBlockScheduler(Schedule* schedule) : schedule_(schedule) {}
+
+  void UpdateSchedule();
+
+ private:
+  void RescheduleBlock(BasicBlock* block);
+  Schedule* schedule_;
+};
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

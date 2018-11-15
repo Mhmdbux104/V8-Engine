@@ -108,6 +108,7 @@ class V8_EXPORT_PRIVATE BasicBlock final
   reverse_iterator rend() { return nodes_.rend(); }
 
   void AddNode(Node* node);
+  void ClearNodes();
   template <class InputIterator>
   void InsertNodes(iterator insertion_point, InputIterator insertion_start,
                    InputIterator insertion_end) {

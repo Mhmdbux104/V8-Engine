@@ -55,6 +55,7 @@ void BasicBlock::AddPredecessor(BasicBlock* predecessor) {
 
 void BasicBlock::AddNode(Node* node) { nodes_.push_back(node); }
 
+void BasicBlock::ClearNodes() { nodes_.clear(); }
 
 void BasicBlock::set_control(Control control) {
   control_ = control;

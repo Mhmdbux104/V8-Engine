@@ -476,7 +476,7 @@ class PipelineImpl final {
   bool OptimizeGraph(Linkage* linkage);
 
   // Substep B.1. Produce a scheduled graph.
-  void ComputeScheduledGraph();
+  void ComputeScheduledGraph(bool reschedule = false);
 
   // Substep B.2. Select instructions from a scheduled graph.
   bool SelectInstructions(Linkage* linkage);
@@ -1030,7 +1030,8 @@ PipelineWasmCompilationJob::ExecuteJobImpl() {
     data_.node_origins()->RemoveDecorator();
   }
 
-  pipeline_.ComputeScheduledGraph();
+  pipeline_.ComputeScheduledGraph(true);
+
   if (!pipeline_.SelectInstructions(&linkage_)) return FAILED;
   pipeline_.AssembleCode(&linkage_);
   return SUCCEEDED;
@@ -2235,7 +2236,7 @@ bool Pipeline::AllocateRegistersForTesting(const RegisterConfiguration* config,
   return !data.compilation_failed();
 }
 
-void PipelineImpl::ComputeScheduledGraph() {
+void PipelineImpl::ComputeScheduledGraph(bool reschedule) {
   PipelineData* data = this->data_;
 
   // We should only schedule the graph if it is not scheduled yet.
@@ -2246,6 +2247,12 @@ void PipelineImpl::ComputeScheduledGraph() {
 
   Run<ComputeSchedulePhase>();
   TraceSchedule(data->info(), data->isolate(), data->schedule(), "schedule");
+  if (reschedule) {
+    IntraBlockScheduler block_scheduler(data->schedule());
+    block_scheduler.UpdateSchedule();
+    TraceSchedule(data->info(), data->isolate(), data->schedule(),
+                  "reschedule");
+  }
 }
 
 bool PipelineImpl::SelectInstructions(Linkage* linkage) {
