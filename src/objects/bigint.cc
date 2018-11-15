@@ -185,7 +185,9 @@ class MutableBigInt : public FreshlyAllocatedBigInt,
   inline void set_sign(bool new_sign) {
     intptr_t bitfield = READ_INTPTR_FIELD(this, kBitfieldOffset);
     bitfield = SignBits::update(static_cast<uint32_t>(bitfield), new_sign);
-    WRITE_INTPTR_FIELD(this, kBitfieldOffset, bitfield);
+    // We do an atomic write because the GC may read the length from the same
+    // bitfield concurrently.
+    RELAXED_WRITE_INTPTR_FIELD(this, kBitfieldOffset, bitfield);
   }
   inline void set_length(int new_length) {
     intptr_t bitfield = READ_INTPTR_FIELD(this, kBitfieldOffset);
