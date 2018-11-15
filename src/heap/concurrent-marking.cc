@@ -138,8 +138,7 @@ class ConcurrentMarkingVisitor final
     }
   }
 
-  void VisitPointers(HeapObject* host, ObjectSlot start,
-                     ObjectSlot end) override {
+  void VisitPointers(HeapObject* host, ObjectSlot start, ObjectSlot end) final {
     for (ObjectSlot slot = start; slot < end; ++slot) {
       Object* object = slot.Relaxed_Load();
       DCHECK(!HasWeakHeapObjectTag(object));
@@ -150,7 +149,7 @@ class ConcurrentMarkingVisitor final
   }
 
   void VisitPointers(HeapObject* host, MaybeObjectSlot start,
-                     MaybeObjectSlot end) override {
+                     MaybeObjectSlot end) final {
     for (MaybeObjectSlot slot = start; slot < end; ++slot) {
       MaybeObject object = slot.Relaxed_Load();
       HeapObject* heap_object;
@@ -168,7 +167,28 @@ class ConcurrentMarkingVisitor final
   // Weak list pointers should be ignored during marking. The lists are
   // reconstructed after GC.
   void VisitCustomWeakPointers(HeapObject* host, ObjectSlot start,
-                               ObjectSlot end) override {}
+                               ObjectSlot end) final {}
+
+  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
+    DCHECK(rinfo->rmode() == RelocInfo::EMBEDDED_OBJECT);
+    HeapObject* object = HeapObject::cast(rinfo->target_object());
+    MarkCompactCollector::RecordRelocSlot(host, rinfo, object);
+    if (!marking_state_.IsBlackOrGrey(object)) {
+      if (host->IsWeakObject(object)) {
+        weak_objects_->weak_objects_in_code.Push(task_id_,
+                                                 std::make_pair(object, host));
+      } else {
+        MarkObject(object);
+      }
+    }
+  }
+
+  void VisitCodeTarget(Code host, RelocInfo* rinfo) final {
+    DCHECK(RelocInfo::IsCodeTargetMode(rinfo->rmode()));
+    Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+    MarkCompactCollector::RecordRelocSlot(host, rinfo, target);
+    MarkObject(target);
+  }
 
   void VisitPointersInSnapshot(HeapObject* host, const SlotSnapshot& snapshot) {
     for (int i = 0; i < snapshot.number_of_slots(); i++) {
@@ -287,15 +307,6 @@ class ConcurrentMarkingVisitor final
 
   int VisitFixedDoubleArray(Map map, FixedDoubleArray* object) {
     return VisitLeftTrimmableArray(map, object);
-  }
-
-  // ===========================================================================
-  // Code object ===============================================================
-  // ===========================================================================
-
-  int VisitCode(Map map, Code object) {
-    bailout_.Push(object);
-    return 0;
   }
 
   // ===========================================================================
@@ -658,6 +669,7 @@ void ConcurrentMarking::Run(int task_id, TaskState* task_state) {
     weak_objects_->discovered_ephemerons.FlushToGlobal(task_id);
     weak_objects_->weak_references.FlushToGlobal(task_id);
     weak_objects_->js_weak_cells.FlushToGlobal(task_id);
+    weak_objects_->weak_objects_in_code.FlushToGlobal(task_id);
     base::AsAtomicWord::Relaxed_Store<size_t>(&task_state->marked_bytes, 0);
     total_marked_bytes_ += marked_bytes;
 
