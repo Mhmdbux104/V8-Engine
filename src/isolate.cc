@@ -3328,6 +3328,15 @@ bool Isolate::Init(StartupDeserializer* des) {
     if (!create_heap_objects) des->DeserializeInto(this);
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();
+
+    // Set the interpreter entry trampoline entry point now that builtins are
+    // initialized.
+    Handle<Code> code = BUILTIN_CODE(this, InterpreterEntryTrampoline);
+    DCHECK(builtins()->is_initialized());
+    DCHECK(code->is_off_heap_trampoline() || Heap::IsImmovable(*code));
+    interpreter_->SetInterpreterEntryTrampolineInstructionStart(
+        code->InstructionStart());
+
     interpreter_->InitializeDispatchTable();
     heap_.NotifyDeserializationComplete();
   }
