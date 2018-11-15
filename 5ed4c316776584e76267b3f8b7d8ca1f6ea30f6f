@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3ed8148_dc33254a",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-15T08:39:11Z",
+      "side": 1,
+      "message": "Given that we no longer allocate in V8 heap here, it looks like this whole function could have been implemented in C++. I see no benefits anymore having a separate TF implementation. It\u0027s going to be same expensive to call a C++ function directly instead of this builtin.",
+      "revId": "5ed4c316776584e76267b3f8b7d8ca1f6ea30f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fe43499_cab25b48",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-15T08:39:11Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "5ed4c316776584e76267b3f8b7d8ca1f6ea30f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "967f0284_54c48a89",
+        "filename": "src/contexts.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-15T08:39:11Z",
+      "side": 1,
+      "message": "FYI: I think I\u0027ll soon move this to embedder_data array.",
+      "revId": "5ed4c316776584e76267b3f8b7d8ca1f6ea30f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
