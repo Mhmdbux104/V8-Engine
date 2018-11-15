@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b4dee8a_c96affdd",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-11-15T23:50:31Z",
+      "side": 1,
+      "message": "Do you want to add this file to the CL as well?\n\necho \u0027$DONOTEVALUATE \u003d () \u003d\u003e {};\u0027 \u003e test/test262/harness-adapt-donotevaluate.js",
+      "revId": "b5945adb5eaadf33be32045802693f39cf1dff39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
