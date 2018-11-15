@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "528fd604_c21b8ef3",
+        "filename": "src/interpreter/interpreter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-15T18:12:55Z",
+      "side": 1,
+      "message": "Please be consistent and initialize this in the constructor with the other fields.",
+      "revId": "15e17c63e5825121fb6a86cf38e33ee326367824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "642a6759_bc283ef5",
+        "filename": "src/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3340,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-15T18:12:55Z",
+      "side": 1,
+      "message": "How about just changing this to Initialize and do all the logic above here too?",
+      "revId": "15e17c63e5825121fb6a86cf38e33ee326367824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
