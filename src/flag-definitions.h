@@ -196,7 +196,8 @@ DEFINE_IMPLICATION(harmony_class_fields, harmony_private_fields)
   V(harmony_class_fields, "harmony fields in class literals")      \
   V(harmony_await_optimization, "harmony await taking 1 tick")     \
   V(harmony_regexp_sequence, "RegExp Unicode sequence properties") \
-  V(harmony_weak_refs, "harmony weak references")
+  V(harmony_weak_refs, "harmony weak references")                  \
+  V(harmony_object_from_entries, "harmony Object.fromEntries()")
 
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_INPROGRESS(V) \
