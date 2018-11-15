@@ -3326,6 +3326,9 @@ bool Isolate::Init(StartupDeserializer* des) {
     if (!create_heap_objects) des->DeserializeInto(this);
     load_stub_cache_->Initialize();
     store_stub_cache_->Initialize();
+    DCHECK(builtins()->is_initialized());
+    interpreter_->SetInterpreterEntryTrampolineInstructionStart(
+        BUILTIN_CODE(this, InterpreterEntryTrampoline)->InstructionStart());
     interpreter_->InitializeDispatchTable();
     heap_.NotifyDeserializationComplete();
   }
