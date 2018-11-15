@@ -1,0 +1,92 @@
+// Copyright 2018 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace object {
+  transitioning javascript builtin
+  ObjectPrototypeFromEntries(implicit context: Context)(receiver: Object):
+      Object {
+    try {
+      const iterable: Object = receiver;
+      if (IsNullOrUndefined(iterable)) goto Throw;
+
+      let isFastArray: bool =
+          IsFastJSArrayWithNoCustomIteration(iterable, context);
+
+      while (true) {
+        // Executes in a loop to reallocate the result object after bailing out
+        // from the fast case.
+        const objectFunction: JSFunction = GetObjectFunction();
+        const map: Map = Cast<Map>(objectFunction.prototype_or_initial_map)
+            otherwise unreachable;
+        const result: JSObject = AllocateJSObjectFromMap(map);
+
+        if (isFastArray) {
+          // Skip the iteration protocol
+          try {
+            const array: FastJSArray = UnsafeCast<FastJSArray>(iterable);
+            const length: Smi = array.length;
+            typeswitch (array.elements) {
+              case (elements: FixedArray): {
+                for (let k: Smi = 0; k < length; ++k) {
+                  const value: Object =
+                      array::LoadElementOrUndefined(elements, k);
+                  const pair: KeyValuePair =
+                      collections::LoadKeyValuePairNoSideEffects(value)
+                      otherwise Bailout;
+                  CreateDataProperty(result, pair.key, pair.value);
+                }
+                return result;
+              }
+              case (elements: FixedDoubleArray): {
+                for (let k: Smi = 0; k < length; ++k) {
+                  const value: Object =
+                      array::LoadElementOrUndefined(elements, k);
+                  const pair: KeyValuePair =
+                      collections::LoadKeyValuePairNoSideEffects(value)
+                      otherwise Bailout;
+                  CreateDataProperty(result, pair.key, pair.value);
+                }
+                return result;
+              }
+              case (Object): deferred {
+                unreachable;
+              }
+            }
+          }
+          label Bailout deferred {
+            // Because skipping the iteration protocol violates the spec, we
+            // bailout and use the protocol if the operation would be observable
+            isFastArray = false;
+            continue;
+          }
+        } else {
+          const fastIteratorResultMap: Map =
+              Cast<Map>(LoadNativeContext(context)[ITERATOR_RESULT_MAP_INDEX])
+              otherwise unreachable;
+          let i: IteratorRecord = iterator::GetIterator(iterable);
+          try {
+            assert(!IsNullOrUndefined(i.object));
+            while (true) {
+              const step: Object =
+                  iterator::IteratorStep(i, fastIteratorResultMap)
+                  otherwise return result;
+              const iteratorValue: Object =
+                  iterator::IteratorValue(step, fastIteratorResultMap);
+              const pair: KeyValuePair =
+                  collections::LoadKeyValuePair(iteratorValue);
+              CreateDataProperty(result, pair.key, pair.value);
+            }
+            return result;
+          } catch (e) deferred {
+            iterator::IteratorCloseOnException(i, e);
+          }
+        }
+      }
+    }
+    label Throw deferred {
+      ThrowTypeError(context, kNotIterable);
+    }
+    unreachable;
+  }
+}
