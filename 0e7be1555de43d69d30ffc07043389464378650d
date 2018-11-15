@@ -16,6 +16,24 @@
       "revId": "0e7be1555de43d69d30ffc07043389464378650d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9350fc7_fae55e40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-11-15T09:51:44Z",
+      "side": 1,
+      "message": "We could do that, but that would be even more dead code. I\u0027d leave that for later when there\u0027s a consumer that needs that.",
+      "parentUuid": "722873ff_de5f2dec",
+      "revId": "0e7be1555de43d69d30ffc07043389464378650d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
