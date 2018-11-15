@@ -81,6 +81,74 @@
       "revId": "0e7be1555de43d69d30ffc07043389464378650d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee9dc6d2_c03f3de5",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24534,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-15T10:31:36Z",
+      "side": 1,
+      "message": "Can you explicitly cann Verfiy on each createt object instance? (see test/cctest/test-orderedhashtable.cc)",
+      "revId": "0e7be1555de43d69d30ffc07043389464378650d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac265fd0_733e58d4",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24541,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-15T10:31:36Z",
+      "side": 1,
+      "message": "Can you add a test with non-null prototypes and properties?",
+      "revId": "0e7be1555de43d69d30ffc07043389464378650d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4145423_ea5464b0",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24560,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-15T10:31:36Z",
+      "side": 1,
+      "message": "Please add a test mixing properties and elements.",
+      "revId": "0e7be1555de43d69d30ffc07043389464378650d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32c36685_b967b591",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24571,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-15T10:31:36Z",
+      "side": 1,
+      "message": "Maybe add another test where you generate something around 500 properties, well above the runtime\u0027s fast properties limit.",
+      "revId": "0e7be1555de43d69d30ffc07043389464378650d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
