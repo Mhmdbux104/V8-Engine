@@ -137,7 +137,8 @@ class OrderedHashTable : public FixedArray {
   static const int kNotFound = -1;
   static const int kMinCapacity = 4;
 
-  static const int kNumberOfElementsIndex = 0;
+  static const int kPrefixSize = Derived::kPrefixSize();
+  static const int kNumberOfElementsIndex = kPrefixSize;
   // The next table is stored at the same index as the nof elements.
   static const int kNextTableIndex = kNumberOfElementsIndex;
   static const int kNumberOfDeletedElementsIndex = kNumberOfElementsIndex + 1;
@@ -205,6 +206,7 @@ class OrderedHashSet : public OrderedHashTable<OrderedHashSet, 1> {
   static HeapObject* GetEmpty(ReadOnlyRoots ro_roots);
   static inline RootIndex GetMapRootIndex();
   static inline bool Is(Handle<HeapObject> table);
+  static const int kPrefixSize = 0;
 };
 
 class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
@@ -225,6 +227,7 @@ class OrderedHashMap : public OrderedHashTable<OrderedHashMap, 2> {
   static inline bool Is(Handle<HeapObject> table);
 
   static const int kValueOffset = 1;
+  static const int kPrefixSize = 0;
 };
 
 // This is similar to the OrderedHashTable, except for the memory
@@ -598,6 +601,7 @@ class OrderedNameDictionary
 
   static const int kValueOffset = 1;
   static const int kPropertyDetailsOffset = 2;
+  static const int kPrefixSize = 1;
 };
 
 class SmallOrderedNameDictionary
