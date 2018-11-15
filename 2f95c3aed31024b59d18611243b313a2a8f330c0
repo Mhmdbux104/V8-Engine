@@ -45,6 +45,30 @@
       "revId": "2f95c3aed31024b59d18611243b313a2a8f330c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4994d6a_a7c3d835",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-15T10:08:35Z",
+      "side": 1,
+      "message": "I don\u0027t think that works either:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1337573\n\nI can\u0027t store into a const kPrefixSize, I\u0027d have to do something like this here:\n  static constexpr int PrefixSize() { return Derived::kPrefixSize; }\n\nand then define a kPrefixSize in all the Derived classes. This would also mean that I\u0027d have to change KNumberOfElementsIndex, kNextTableIndex, kNumberOfDeletedElementsIndex, kNumberOfBucketsIndex, kHashtableStartIndex, kRemovedHolesIndex to be methods too. \n\nIs that a better approach? I\u0027d be using these methods from CSA so they must be compile time.",
+      "parentUuid": "16ea54f8_bbda39c6",
+      "range": {
+        "startLine": 56,
+        "startChar": 44,
+        "endLine": 56,
+        "endChar": 55
+      },
+      "revId": "2f95c3aed31024b59d18611243b313a2a8f330c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
