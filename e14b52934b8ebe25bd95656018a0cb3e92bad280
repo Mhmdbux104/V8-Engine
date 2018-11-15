@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afcf03e2_148a003b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-15T14:35:05Z",
+      "side": 1,
+      "message": "nit: will",
+      "range": {
+        "startLine": 1149,
+        "startChar": 66,
+        "endLine": 1149,
+        "endChar": 69
+      },
+      "revId": "e14b52934b8ebe25bd95656018a0cb3e92bad280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
