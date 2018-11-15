@@ -2890,6 +2890,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
       SloppyTNode<HeapObject> value, int additional_offset = 0,
       ParameterMode parameter_mode = INTPTR_PARAMETERS);
 
+  TNode<HeapObject> CreateTuple2(Node* value1, Node* value2);
+
   // Create a new AllocationSite and install it into a feedback vector.
   TNode<AllocationSite> CreateAllocationSiteInFeedbackVector(
       SloppyTNode<FeedbackVector> feedback_vector, TNode<Smi> slot);

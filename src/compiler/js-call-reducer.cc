@@ -274,6 +274,16 @@ Reduction JSCallReducer::ReduceFunctionPrototypeApply(Node* node) {
   CallParameters const& p = CallParametersOf(node->op());
   size_t arity = p.arity();
   DCHECK_LE(2u, arity);
+  Handle<JSFunction> feedback_receiver;
+  Node* receiver = node->InputAt(1);
+  if (TryGetCallReceiverFeedback(p, receiver).ToHandle(&feedback_receiver)) {
+    Node* control = NodeProperties::GetControlInput(node);
+    Node* effect = NodeProperties::GetEffectInput(node);
+    Node* receiver_function =
+        BuildCheckConstant(receiver, feedback_receiver, &effect, control);
+    NodeProperties::ReplaceValueInput(node, receiver_function, 1);
+    NodeProperties::ReplaceEffectInput(node, effect);
+  }
   ConvertReceiverMode convert_mode = ConvertReceiverMode::kAny;
   if (arity == 2) {
     // Neither thisArg nor argArray was provided.
@@ -519,6 +529,17 @@ Reduction JSCallReducer::ReduceFunctionPrototypeCall(Node* node) {
   // undefined instead.
   size_t arity = p.arity();
   DCHECK_LE(2u, arity);
+  Handle<JSFunction> feedback_receiver;
+  Node* receiver = node->InputAt(1);
+  if (TryGetCallReceiverFeedback(p, receiver).ToHandle(&feedback_receiver)) {
+    Node* control = NodeProperties::GetControlInput(node);
+    Node* effect = NodeProperties::GetEffectInput(node);
+    Node* receiver_function =
+        BuildCheckConstant(receiver, feedback_receiver, &effect, control);
+    NodeProperties::ReplaceValueInput(node, receiver_function, 1);
+    NodeProperties::ReplaceEffectInput(node, effect);
+  }
+
   ConvertReceiverMode convert_mode;
   if (arity == 2) {
     // The thisArg was not provided, use undefined as receiver.
@@ -3218,6 +3239,26 @@ base::Optional<HeapObjectRef> GetHeapObjectFeedback(
 
 }  // namespace
 
+MaybeHandle<JSFunction> JSCallReducer::TryGetCallReceiverFeedback(
+    CallParameters const& p, Node* receiver) {
+  if (!p.feedback().IsValid()) return MaybeHandle<JSFunction>();
+  FeedbackNexus nexus(p.feedback().vector(), p.feedback().slot());
+
+  HeapObject* object;
+  if (!nexus.GetFeedback().GetHeapObjectIfStrong(&object)) {
+    return MaybeHandle<JSFunction>();
+  }
+  Handle<Object> feedback(object, isolate());
+  if (!feedback->IsTuple2()) return MaybeHandle<JSFunction>();
+  if (!ShouldUseCallICFeedback(receiver)) return MaybeHandle<JSFunction>();
+  Handle<Object> cell =
+      handle(Handle<Tuple2>::cast(feedback)->value2(), isolate());
+  if (cell->IsJSFunction()) {
+    return MaybeHandle<JSFunction>(JSFunction::cast(*cell), isolate());
+  }
+  return MaybeHandle<JSFunction>();
+}
+
 Reduction JSCallReducer::ReduceJSCall(Node* node) {
   DCHECK_EQ(IrOpcode::kJSCall, node->opcode());
   CallParameters const& p = CallParametersOf(node->op());
@@ -3338,14 +3379,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
       GetHeapObjectFeedback(broker(), nexus);
   if (feedback.has_value() && ShouldUseCallICFeedback(target) &&
       feedback->map().is_callable()) {
-    Node* target_function = jsgraph()->Constant(*feedback);
-
-    // Check that the {target} is still the {target_function}.
-    Node* check = graph()->NewNode(simplified()->ReferenceEqual(), target,
-                                   target_function);
-    effect = graph()->NewNode(
-        simplified()->CheckIf(DeoptimizeReason::kWrongCallTarget), check,
-        effect, control);
+    Node* target_function =
+        BuildCheckConstant(target, feedback->object(), &effect, control);
 
     // Specialize the JSCall node to the {target_function}.
     NodeProperties::ReplaceValueInput(node, target_function, 0);
@@ -3354,9 +3389,25 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
     // Try to further reduce the JSCall {node}.
     Reduction const reduction = ReduceJSCall(node);
     return reduction.Changed() ? reduction : Changed(node);
+  } else if (feedback->IsTuple2()) {
+    CHECK(false);
   }
 
   return NoChange();
+}
+
+Node* JSCallReducer::BuildCheckConstant(Node* node, Handle<Object> constant,
+                                        Node** effect, Node* control) {
+  Node* constant_node = jsgraph()->Constant(constant);
+
+  // Check that the {node} is still the {constant}.
+  Node* check =
+      graph()->NewNode(simplified()->ReferenceEqual(), constant_node, node);
+  // TODO(mslekova): Think if we need a new DeoptimizeReason
+  *effect = graph()->NewNode(
+      simplified()->CheckIf(DeoptimizeReason::kWrongCallTarget), check, *effect,
+      control);
+  return constant_node;
 }
 
 Reduction JSCallReducer::ReduceJSCall(Node* node,

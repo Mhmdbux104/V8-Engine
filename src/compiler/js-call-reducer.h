@@ -22,6 +22,7 @@ namespace compiler {
 
 // Forward declarations.
 class CallFrequency;
+class CallParameters;
 class CommonOperatorBuilder;
 class CompilationDependencies;
 struct FieldAccess;
@@ -113,6 +114,12 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   Reduction ReduceJSCallWithSpread(Node* node);
   Reduction ReduceRegExpPrototypeTest(Node* node);
   Reduction ReduceReturnReceiver(Node* node);
+
+  Node* BuildCheckConstant(Node* node, Handle<Object> constant, Node** effect,
+                           Node* control);
+  MaybeHandle<JSFunction> TryGetCallReceiverFeedback(CallParameters const& p,
+                                                     Node* receiver);
+
   Reduction ReduceStringPrototypeIndexOf(Node* node);
   Reduction ReduceStringPrototypeSubstring(Node* node);
   Reduction ReduceStringPrototypeSlice(Node* node);

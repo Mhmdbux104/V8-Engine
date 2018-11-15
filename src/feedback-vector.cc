@@ -624,7 +624,8 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
         return GENERIC;
       } else if (feedback->IsWeakOrCleared() ||
                  (feedback->GetHeapObjectIfStrong(&heap_object) &&
-                  heap_object->IsAllocationSite())) {
+                  (heap_object->IsAllocationSite() ||
+                   heap_object->IsTuple2()))) {
         return MONOMORPHIC;
       }
 

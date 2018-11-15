@@ -10680,6 +10680,17 @@ TNode<MaybeObject> CodeStubAssembler::StoreWeakReferenceInFeedbackVector(
   return weak_value;
 }
 
+TNode<HeapObject> CodeStubAssembler::CreateTuple2(Node* value1, Node* value2) {
+  TNode<IntPtrT> size = IntPtrConstant(Tuple2::kSize);
+  TNode<HeapObject> tuple = Allocate(size, CodeStubAssembler::kPretenured);
+
+  // Initialize the WeakCell.
+  StoreMapNoWriteBarrier(tuple, Tuple2MapConstant());
+  StoreObjectField(tuple, Tuple2::kValue1Offset, value1);
+  StoreObjectField(tuple, Tuple2::kValue2Offset, value2);
+  return tuple;
+}
+
 TNode<BoolT> CodeStubAssembler::NotHasBoilerplate(
     TNode<Object> maybe_literal_site) {
   return TaggedIsSmi(maybe_literal_site);

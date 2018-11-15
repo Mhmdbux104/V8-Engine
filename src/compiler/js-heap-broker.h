@@ -79,6 +79,7 @@ enum class OddballType : uint8_t {
   V(Name)                          \
   V(PropertyCell)                  \
   V(SharedFunctionInfo)            \
+  V(Tuple2)                        \
   /* Subtypes of Object */         \
   V(HeapObject)
 
@@ -173,6 +174,12 @@ class HeapObjectRef : public ObjectRef {
 
   // See the comment on the HeapObjectType class.
   HeapObjectType GetHeapObjectType() const;
+};
+
+class Tuple2Ref : public HeapObjectRef {
+ public:
+  using HeapObjectRef::HeapObjectRef;
+  Handle<Tuple2> object() const;
 };
 
 class PropertyCellRef : public HeapObjectRef {

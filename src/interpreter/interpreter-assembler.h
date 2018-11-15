@@ -156,14 +156,16 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // an INSTANCEOF_IC in the |feedback_vector| at |slot_id|.
   void CollectCallableFeedback(compiler::Node* target, compiler::Node* context,
                                compiler::Node* feedback_vector,
-                               compiler::Node* slot_id);
+                               compiler::Node* slot_id,
+                               compiler::Node* receiver_register);
 
   // Collect CALL_IC feedback for |target| function in the
   // |feedback_vector| at |slot_id|, and the call counts in
   // the |feedback_vector| at |slot_id+1|.
   void CollectCallFeedback(compiler::Node* target, compiler::Node* context,
                            compiler::Node* feedback_vector,
-                           compiler::Node* slot_id);
+                           compiler::Node* slot_id,
+                           compiler::Node* receiver_register);
 
   // Call JSFunction or Callable |function| with |args| arguments, possibly
   // including the receiver depending on |receiver_mode|. After the call returns
@@ -353,6 +355,7 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
       int operand_index, OperandSize operand_size,
       LoadSensitivity needs_poisoning = LoadSensitivity::kCritical);
 
+ public:
   // Returns the word-size sign-extended register index for bytecode operand
   // |operand_index| in the current bytecode. Value is not poisoned on
   // speculation since the value loaded from the register is poisoned instead.
@@ -360,6 +363,7 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
       int operand_index,
       LoadSensitivity needs_poisoning = LoadSensitivity::kCritical);
 
+ private:
   // Returns the word zero-extended index immediate for bytecode operand
   // |operand_index| in the current bytecode for use when loading a .
   compiler::Node* BytecodeOperandConstantPoolIdx(

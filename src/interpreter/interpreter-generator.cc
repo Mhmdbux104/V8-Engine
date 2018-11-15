@@ -1524,9 +1524,14 @@ class InterpreterJSCallAssembler : public InterpreterAssembler {
     Node* slot_id = BytecodeOperandIdx(3);
     Node* feedback_vector = LoadFeedbackVector();
     Node* context = GetContext();
+    Node* receiver_reg = nullptr;
+    if (receiver_mode != ConvertReceiverMode::kNullOrUndefined) {
+      receiver_reg = BytecodeOperandReg(1);
+    }
 
     // Collect the {function} feedback.
-    CollectCallFeedback(function, context, feedback_vector, slot_id);
+    CollectCallFeedback(function, context, feedback_vector, slot_id,
+                        receiver_reg);
 
     // Call the function and dispatch to the next handler.
     CallJSAndDispatch(function, context, args, receiver_mode);
@@ -1557,9 +1562,14 @@ class InterpreterJSCallAssembler : public InterpreterAssembler {
     Node* slot_id = BytecodeOperandIdx(kSlotOperandIndex);
     Node* feedback_vector = LoadFeedbackVector();
     Node* context = GetContext();
+    Node* receiver_reg =
+        (receiver_mode == ConvertReceiverMode::kNullOrUndefined)
+            ? nullptr
+            : BytecodeOperandReg(kFirstArgumentOperandIndex);
 
     // Collect the {function} feedback.
-    CollectCallFeedback(function, context, feedback_vector, slot_id);
+    CollectCallFeedback(function, context, feedback_vector, slot_id,
+                        receiver_reg);
 
     switch (kRecieverAndArgOperandCount) {
       case 0:
@@ -1876,7 +1886,7 @@ IGNITION_HANDLER(TestInstanceOf, InterpreterAssembler) {
   Node* context = GetContext();
 
   // Record feedback for the {callable} in the {feedback_vector}.
-  CollectCallableFeedback(callable, context, feedback_vector, slot_id);
+  CollectCallableFeedback(callable, context, feedback_vector, slot_id, nullptr);
 
   // Perform the actual instanceof operation.
   SetAccumulator(InstanceOf(object, callable, context));

@@ -719,7 +719,8 @@ void InterpreterAssembler::IncrementCallCount(Node* feedback_vector,
 
 void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
                                                    Node* feedback_vector,
-                                                   Node* slot_id) {
+                                                   Node* slot_id,
+                                                   Node* receiver_register) {
   Label extra_checks(this, Label::kDeferred), done(this);
 
   // Check if we have monomorphic {target} feedback already.
@@ -737,7 +738,21 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
 
   BIND(&extra_checks);
   {
-    Label initialize(this), mark_megamorphic(this);
+    Label initialize(this), mark_megamorphic(this),
+        initialize_call_builtin(this), initialize_call_apply_builtin(this),
+        create_weak_cell(this), check_apply_call(this);
+
+    // Check if call or apply builtin tuple.
+    if (receiver_register) {
+      Comment("check call/apply builtin tuple.");
+      Label if_not_strong(this);
+      TNode<HeapObject> feedback_obj =
+          GetHeapObjectIfStrong(feedback, &if_not_strong);
+      Node* is_call_tuple =
+          WordEqual(LoadMap(feedback_obj), Tuple2MapConstant());
+      Branch(is_call_tuple, &check_apply_call, &if_not_strong);
+      BIND(&if_not_strong);
+    }
 
     Comment("check if weak reference");
     Node* is_uninitialized = WordEqual(
@@ -751,16 +766,63 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
     Comment("check if weak reference is cleared");
     Branch(IsCleared(feedback), &initialize, &mark_megamorphic);
 
+    if (receiver_register) {
+      BIND(&check_apply_call);
+      {
+        Comment("check target and receiver for apply/call feedback");
+        // Passing nullptr for the if_not_strong case, as this was checked
+        // before jumping to the check_apply_call label.
+        TNode<HeapObject> feedback_obj = GetHeapObjectIfStrong(feedback, &done);
+
+        // If the call is not the same builtin, go megamorphic.
+        Node* feedback_target =
+            LoadObjectField(feedback_obj, Tuple2::kValue2Offset);
+        GotoIfNot(WordEqual(target, feedback_target), &mark_megamorphic);
+
+        // If we are not calling the same receiver, go monomorphic for the
+        // builtin function (i.e., create the weak cell).
+        Node* receiver = LoadRegister(receiver_register);
+        Node* feedback_receiver_cell =
+            LoadObjectField(feedback_obj, Tuple2::kValue1Offset);
+        Node* feedback_receiver = LoadCellValue(feedback_receiver_cell);
+        GotoIfNot(WordEqual(receiver, feedback_receiver), &create_weak_cell);
+
+        // Otherwise we are done.
+        // Print("check_apply_call");
+        Goto(&done);
+      }
+    }
+
     BIND(&initialize);
+    Node* native_context;
     {
       // Check if {target} is a JSFunction in the current native context.
       Comment("check if function in same native context");
       GotoIf(TaggedIsSmi(target), &mark_megamorphic);
+      native_context = LoadNativeContext(context);
+
       // Check if the {target} is a JSFunction or JSBoundFunction
       // in the current native context.
       VARIABLE(var_current, MachineRepresentation::kTagged, target);
-      Label loop(this, &var_current), done_loop(this);
-      Goto(&loop);
+      Label loop(this, &var_current);  //, done_loop(this);
+
+      // If we have a receiver, then try to collect feedback for call/apply
+      // builtins.
+      if (receiver_register) {
+        Node* target_code = LoadObjectField(target, JSFunction::kCodeOffset);
+        Node* builtin_index = LoadObjectField(
+            target_code, Code::kBuiltinIndexOffset, MachineType::Int32());
+        GotoIf(Word32Equal(builtin_index,
+                           Int32Constant(Builtins::kFunctionPrototypeApply)),
+               &initialize_call_apply_builtin);
+        Branch(Word32Equal(builtin_index,
+                           Int32Constant(Builtins::kFunctionPrototypeCall)),
+               &initialize_call_apply_builtin, &loop);
+      } else {
+        Goto(&loop);
+      }
+
+      // Goto(&loop);
       BIND(&loop);
       {
         Label if_boundfunction(this), if_function(this);
@@ -779,8 +841,8 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
           Node* current_context =
               LoadObjectField(current, JSFunction::kContextOffset);
           Node* current_native_context = LoadNativeContext(current_context);
-          Branch(WordEqual(LoadNativeContext(context), current_native_context),
-                 &done_loop, &mark_megamorphic);
+          Branch(WordEqual(native_context, current_native_context),
+                 &create_weak_cell, &mark_megamorphic);
         }
 
         BIND(&if_boundfunction);
@@ -791,11 +853,35 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
           Goto(&loop);
         }
       }
-      BIND(&done_loop);
+      BIND(&create_weak_cell);
+      Comment("create weak cell");
       StoreWeakReferenceInFeedbackVector(feedback_vector, slot_id,
                                          CAST(target));
       ReportFeedbackUpdate(feedback_vector, slot_id, "Call:Initialize");
       Goto(&done);
+    }
+
+    if (receiver_register) {
+      BIND(&initialize_call_apply_builtin);
+      {
+        // Check the receiver is a JS function in the same native context
+        Node* receiver = LoadRegister(receiver_register);
+        GotoIfNot(IsJSFunction(receiver), &create_weak_cell);
+        Node* receiver_context =
+            LoadObjectField(receiver, JSFunction::kContextOffset);
+        Node* receiver_native_context = LoadNativeContext(receiver_context);
+        GotoIfNot(WordEqual(native_context, receiver_native_context),
+                  &create_weak_cell);
+
+        // Create the call/apply feedback tuple.
+        TNode<HeapObject> feedback_tuple =
+            CreateTuple2(SloppyTNode<HeapObject>(receiver), target);
+        StoreFeedbackVectorSlot(feedback_vector, SmiTag(slot_id),
+                                feedback_tuple, UPDATE_WRITE_BARRIER, 0,
+                                CodeStubAssembler::SMI_PARAMETERS);
+
+        Goto(&done);
+      }
     }
 
     BIND(&mark_megamorphic);
@@ -819,12 +905,14 @@ void InterpreterAssembler::CollectCallableFeedback(Node* target, Node* context,
 
 void InterpreterAssembler::CollectCallFeedback(Node* target, Node* context,
                                                Node* feedback_vector,
-                                               Node* slot_id) {
+                                               Node* slot_id,
+                                               Node* receiver_register) {
   // Increment the call count.
   IncrementCallCount(feedback_vector, slot_id);
 
   // Collect the callable {target} feedback.
-  CollectCallableFeedback(target, context, feedback_vector, slot_id);
+  CollectCallableFeedback(target, context, feedback_vector, slot_id,
+                          receiver_register);
 }
 
 void InterpreterAssembler::CallJSAndDispatch(
@@ -901,7 +989,7 @@ void InterpreterAssembler::CallJSWithSpreadAndDispatch(
     Node* feedback_vector) {
   DCHECK(Bytecodes::MakesCallAlongCriticalPath(bytecode_));
   DCHECK_EQ(Bytecodes::GetReceiverMode(bytecode_), ConvertReceiverMode::kAny);
-  CollectCallFeedback(function, context, feedback_vector, slot_id);
+  CollectCallFeedback(function, context, feedback_vector, slot_id, nullptr);
   Comment("call using CallWithSpread builtin");
   Callable callable = CodeFactory::InterpreterPushArgsThenCall(
       isolate(), ConvertReceiverMode::kAny,

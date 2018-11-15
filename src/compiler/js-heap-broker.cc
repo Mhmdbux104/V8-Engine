@@ -91,6 +91,11 @@ class HeapObjectData : public ObjectData {
   MapData* const map_;
 };
 
+class Tuple2Data : public HeapObjectData {
+ public:
+  Tuple2Data(JSHeapBroker* broker, ObjectData** storage, Handle<Tuple2> object);
+};
+
 class PropertyCellData : public HeapObjectData {
  public:
   PropertyCellData(JSHeapBroker* broker, ObjectData** storage,
@@ -131,6 +136,10 @@ class TraceScope {
     broker_->IncrementTracingIndentation();
   }
 };
+
+Tuple2Data::Tuple2Data(JSHeapBroker* broker, ObjectData** storage,
+                       Handle<Tuple2> object)
+    : HeapObjectData(broker, storage, object) {}
 
 PropertyCellData::PropertyCellData(JSHeapBroker* broker, ObjectData** storage,
                                    Handle<PropertyCell> object)
