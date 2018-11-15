@@ -69,6 +69,30 @@
       "revId": "2f95c3aed31024b59d18611243b313a2a8f330c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e576b7e_d7951c3e",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-15T10:25:23Z",
+      "side": 1,
+      "message": "Oh -- non static values for these won\u0027t work because they\u0027re referenced from outside the class.",
+      "parentUuid": "c4994d6a_a7c3d835",
+      "range": {
+        "startLine": 56,
+        "startChar": 44,
+        "endLine": 56,
+        "endChar": 55
+      },
+      "revId": "2f95c3aed31024b59d18611243b313a2a8f330c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
