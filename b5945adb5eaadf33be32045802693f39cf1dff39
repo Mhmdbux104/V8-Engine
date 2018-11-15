@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9b951d90_0b9ff7cb",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-11-15T23:55:04Z",
+      "side": 1,
+      "message": "This is just one example for testing. Mathias will be adding this status for many more tests.",
+      "revId": "b5945adb5eaadf33be32045802693f39cf1dff39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b4dee8a_c96affdd",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 1
@@ -16,6 +33,23 @@
       "revId": "b5945adb5eaadf33be32045802693f39cf1dff39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2ab895_bd8bc35c",
+        "filename": "tools/testrunner/local/statusfile.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-11-15T23:55:04Z",
+      "side": 1,
+      "message": "We can try to generalize this to all tests, but we\u0027d need to move script wrapper replacing DONOTEVALUATE out of test262 test suite to some generic location. Not sure if that would be useful for anything though. I wish we could add suite-specific status flags, or can we?",
+      "revId": "b5945adb5eaadf33be32045802693f39cf1dff39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
