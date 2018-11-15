@@ -22,6 +22,30 @@
       "revId": "df19854c63afb99882c965307f977d8a8dfa9c9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb4228a6_897d8dd4",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-11-15T13:50:19Z",
+      "side": 1,
+      "message": "Ach! Fix in flight.",
+      "parentUuid": "ce8c856e_7b213515",
+      "range": {
+        "startLine": 1527,
+        "startChar": 22,
+        "endLine": 1527,
+        "endChar": 31
+      },
+      "revId": "df19854c63afb99882c965307f977d8a8dfa9c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
