@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "913838e8_6bf8fcae",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-15T01:22:06Z",
+      "side": 1,
+      "message": "Should be `Uint32T`",
+      "revId": "c0c6b786824900efd527b80ab3500794651161e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98fdadbd_c8440755",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4069,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-15T01:22:06Z",
+      "side": 1,
+      "message": "Not sure, but this may require `needs_stack_check_ \u003d true;`",
+      "revId": "c0c6b786824900efd527b80ab3500794651161e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f85c6317_1da39ccc",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-15T01:22:06Z",
+      "side": 1,
+      "message": "Result should be unsigned",
+      "revId": "c0c6b786824900efd527b80ab3500794651161e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "317eff18_65b30eeb",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-15T01:22:06Z",
+      "side": 1,
+      "message": "Change this behavior to use unsigned count, as of https://github.com/WebAssembly/threads/pull/110",
+      "revId": "c0c6b786824900efd527b80ab3500794651161e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d930247_bf7d98c3",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-15T01:22:06Z",
+      "side": 1,
+      "message": "Sort alphabetically? (it\u0027s mostly sorted now)",
+      "revId": "c0c6b786824900efd527b80ab3500794651161e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db49456_d8a8afa3",
+        "filename": "src/wasm/wasm-opcodes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-15T01:22:06Z",
+      "side": 1,
+      "message": "This should be just `atomic_wake` not `i32.atomic_wake`",
+      "revId": "c0c6b786824900efd527b80ab3500794651161e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d44da9ff_0043405a",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-15T01:22:06Z",
+      "side": 1,
+      "message": "Just `AtomicWake`",
+      "revId": "c0c6b786824900efd527b80ab3500794651161e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e73a97a5_56d5a5fd",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-15T01:22:06Z",
+      "side": 1,
+      "message": "Not sure these tests are worthwhile as is, they are testing a lot of Atomics.* functionality, but not much of atomics.wake. Might be better to port these over later when you have the wasm atomics.wait instruction implemented.",
+      "revId": "c0c6b786824900efd527b80ab3500794651161e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
