@@ -279,6 +279,41 @@
       "revId": "c0c6b786824900efd527b80ab3500794651161e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b88f1728_4805fa4d",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-15T22:19:07Z",
+      "side": 1,
+      "message": "It seems odd to me that it\u0027s primarily using the JavaScript API to do this. I\u0027d expect to see a more focused test here for wasm. As it is, I spent a lot of time looking for where the wasm function was actually being used.",
+      "parentUuid": "4ba87730_74154942",
+      "revId": "c0c6b786824900efd527b80ab3500794651161e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9332d0af_68cef2d5",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-15T22:19:07Z",
+      "side": 1,
+      "message": "If you decide to keep these tests, remove these alternatives (undefined, NaN) as they are not relevant for wasm (they\u0027re testing the API surface of Atomics.wait)",
+      "revId": "c0c6b786824900efd527b80ab3500794651161e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
