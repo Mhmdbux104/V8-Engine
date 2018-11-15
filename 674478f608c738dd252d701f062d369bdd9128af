@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "167e787f_587b6fdd",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-11-15T07:44:22Z",
+      "side": 1,
+      "message": "You don\u0027t need the CHECK here, as the ::cast() below does a dcheck.",
+      "revId": "674478f608c738dd252d701f062d369bdd9128af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b28ae61_7afe83b9",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2018-11-15T07:44:22Z",
+      "side": 1,
+      "message": "(;´༎ຶД༎ຶ`)",
+      "revId": "674478f608c738dd252d701f062d369bdd9128af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
