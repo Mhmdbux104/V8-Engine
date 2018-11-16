@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c419d6fb_706e3068",
+        "filename": "src/compiler/backend/instruction.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-11-16T12:29:40Z",
+      "side": 1,
+      "message": "Done. (and moved others to be decl-site initialized).",
+      "parentUuid": "f4f9dcc1_44206ae3",
+      "range": {
+        "startLine": 646,
+        "startChar": 0,
+        "endLine": 647,
+        "endChar": 26
+      },
+      "revId": "934aa4270ae81ca79caaf7c12b74c8d44b551a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ff9acd2_ae4450c5",
         "filename": "src/flag-definitions.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-16T10:32:45Z",
       "side": 1,
       "message": "+1 on landing this disabled first as you suggested.",
+      "range": {
+        "startLine": 498,
+        "startChar": 33,
+        "endLine": 498,
+        "endChar": 37
+      },
+      "revId": "934aa4270ae81ca79caaf7c12b74c8d44b551a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c872ce9_d3fd1710",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-11-16T12:29:40Z",
+      "side": 1,
+      "message": "Yep, just doing a cq dry run with it enabled.",
+      "parentUuid": "8ff9acd2_ae4450c5",
       "range": {
         "startLine": 498,
         "startChar": 33,
