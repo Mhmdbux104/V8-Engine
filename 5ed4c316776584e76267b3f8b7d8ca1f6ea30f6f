@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "515afea2_2bb01429",
+        "filename": "src/builtins/builtins-microtask-queue-gen.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-11-16T05:46:47Z",
+      "side": 1,
+      "message": "As we are using a ring buffer to store the microtask and it grows exponentially, |if_grow| branch should be rare, and we\u0027ll rarely call the C++ function here.\n\nIIUC, we are assuming it\u0027s expensive to cross the boundary of TF and C++, comparing to TF-to-TF builtin call. If they are equally expensive actually, we should merge this to C++ impl as you say.\nDo you have some data or insight for that?",
+      "parentUuid": "e4381168_5b434ecb",
+      "revId": "5ed4c316776584e76267b3f8b7d8ca1f6ea30f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0fe43499_cab25b48",
         "filename": "src/builtins/builtins-microtask-queue-gen.cc",
         "patchSetId": 49
