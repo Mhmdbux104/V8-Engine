@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a77fe750_3e59e53c",
+        "filename": "src/arm/frame-constants-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-16T15:12:50Z",
+      "side": 1,
+      "message": "suggestion: Empty newline after first include for readability.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 30
+      },
+      "revId": "b7160b2a354b864b14a8e1d0e27c99e671a39ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc8d3453_e8d34053",
+        "filename": "test/cctest/test-utils-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-16T15:12:50Z",
+      "side": 1,
+      "message": "suggestion: Empty newline after first include for readability.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "b7160b2a354b864b14a8e1d0e27c99e671a39ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
