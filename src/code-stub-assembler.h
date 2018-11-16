@@ -427,6 +427,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
     return TNode<JSArray>::UncheckedCast(p_o);
   }
 
+  TNode<JSArray> RawCastObjectToFastJSArrayWithNoCustomIteration(
+      TNode<Object> p_o) {
+    return TNode<JSArray>::UncheckedCast(p_o);
+  }
+
   TNode<JSFunction> RawCastObjectToJSFunction(TNode<Object> p_o) {
     return TNode<JSFunction>::UncheckedCast(p_o);
   }
@@ -818,6 +823,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
   }
   void BranchIfFastJSArrayForCopy(Node* object, Node* context, Label* if_true,
                                   Label* if_false);
+  void BranchIfFastJSArrayWithNoCustomIteration(Node* object, Node* context,
+                                                Label* if_true,
+                                                Label* if_false);
 
   // Branches to {if_true} when --force-slow-path flag has been passed.
   // It's used for testing to ensure that slow path implementation behave
