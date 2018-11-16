@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9dccf7d5_bcae218f",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-16T21:51:22Z",
+      "side": 1,
+      "message": "Sure, that looks even cleaner.",
+      "parentUuid": "f1052193_7ef05796",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "2731c478460bd03b4ad4335f7e98a89afdaa4d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "132399c2_eaac9ecd",
         "filename": "src/builtins/object-fromentries.tq",
         "patchSetId": 6
