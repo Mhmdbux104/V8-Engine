@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b02a4c36_e6b18228",
+        "filename": "test/cctest/compiler/test-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-16T12:34:24Z",
+      "side": 1,
+      "message": "nit: Can we move this helper into the {TestEnvironment} class?",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 1
+      },
+      "revId": "5f825e68b636e2de9edc9ea348e015a32e1d5361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
