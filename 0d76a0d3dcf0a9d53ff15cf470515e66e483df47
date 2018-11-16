@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c316168d_da6529c3",
+        "filename": "test/test262/harness-adapt-donotevaluate.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-11-16T00:28:47Z",
+      "side": 1,
+      "message": "It’s not necessarily a SyntaxError; it could be any kind of exception. Suggested edit:\n\n// V8 has several long-standing bugs where \"early errors\", i.e. errors that\n// are supposed to be thrown at parse time, end up being thrown at runtime\n// instead. This file is used to implement the FAIL_PHASE_ONLY outcome as\n// used in test/test262/test262.status. Tests marked with this outcome are\n// run in a special mode that verifies that a) V8 throws an exception at\n// all, and b) that the exception has the correct type. See crbug.com/v8/8467\n// for details.",
+      "range": {
+        "startLine": 6,
+        "startChar": 45,
+        "endLine": 6,
+        "endChar": 56
+      },
+      "revId": "0d76a0d3dcf0a9d53ff15cf470515e66e483df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
