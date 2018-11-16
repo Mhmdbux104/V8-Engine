@@ -203,7 +203,15 @@ class GlobalPropertyDependency final
 
   bool IsValid() const override {
     Handle<PropertyCell> cell = cell_.object();
-    return type_ == cell->property_details().cell_type() &&
+    // The dependency is never valid if the cell is 'invalidated'.
+    // Unfortunately, the invalidated state is represented in counter-intuitive
+    // way - property cell type must be kInvalidated *and* the value must be
+    // hole.
+    bool is_invalidated =
+        cell->property_details().cell_type() ==
+            PropertyCellType::kInvalidated &&
+        cell->value() == *(cell_.isolate()->factory()->the_hole_value());
+    return !is_invalidated && type_ == cell->property_details().cell_type() &&
            read_only_ == cell->property_details().IsReadOnly();
   }
 
