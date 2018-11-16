@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "22f201d8_f78c5207",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-16T00:19:12Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s a nice simplification. Done.",
+      "parentUuid": "5c651b9b_c0523f1c",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 17
+      },
+      "revId": "f928466929ce449ba4359bf8ebfe54288cc2e81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad08bde2_71e0f91d",
         "filename": "src/external-reference.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f928466929ce449ba4359bf8ebfe54288cc2e81f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d5075d1_f1bf4dfc",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-16T00:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad08bde2_71e0f91d",
+      "range": {
+        "startLine": 182,
+        "startChar": 7,
+        "endLine": 182,
+        "endChar": 30
+      },
+      "revId": "f928466929ce449ba4359bf8ebfe54288cc2e81f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
