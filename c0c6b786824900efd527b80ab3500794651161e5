@@ -300,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "3ea802fc_cc84291b",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-11-16T02:42:10Z",
+      "side": 1,
+      "message": "Changed tests as discussed.",
+      "parentUuid": "b88f1728_4805fa4d",
+      "revId": "c0c6b786824900efd527b80ab3500794651161e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9332d0af_68cef2d5",
         "filename": "test/mjsunit/wasm/futex.js",
         "patchSetId": 3
@@ -314,6 +332,24 @@
       "revId": "c0c6b786824900efd527b80ab3500794651161e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "339e6181_c8da5676",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-11-16T02:42:10Z",
+      "side": 1,
+      "message": "changed",
+      "parentUuid": "9332d0af_68cef2d5",
+      "revId": "c0c6b786824900efd527b80ab3500794651161e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
