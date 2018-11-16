@@ -22,6 +22,30 @@
       "revId": "0d76a0d3dcf0a9d53ff15cf470515e66e483df47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b47994d2_0df5d7ad",
+        "filename": "test/test262/harness-adapt-donotevaluate.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-11-16T00:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c316168d_da6529c3",
+      "range": {
+        "startLine": 6,
+        "startChar": 45,
+        "endLine": 6,
+        "endChar": 56
+      },
+      "revId": "0d76a0d3dcf0a9d53ff15cf470515e66e483df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
