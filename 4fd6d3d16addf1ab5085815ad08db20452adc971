@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04d2393c_3deddf30",
+        "filename": "src/global-handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-11-16T15:35:13Z",
+      "side": 1,
+      "message": "Open for naming suggestions.",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 44
+      },
+      "revId": "4fd6d3d16addf1ab5085815ad08db20452adc971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
