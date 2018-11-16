@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2aae5278_6fd645c0",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10543,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-16T22:55:07Z",
+      "side": 1,
+      "message": "Correct, but a JS_ARRAY instance type combined with a fast elements kind does guarantee Smi length. Only JSArrays with DICTIONARY_ELEMENTS can have HeapNumber lengths. In short, SmiUntag(LoadFastJSArrayLength(object)) is safe.",
+      "range": {
+        "startLine": 10543,
+        "startChar": 22,
+        "endLine": 10543,
+        "endChar": 77
+      },
+      "revId": "dfa262ce3a833a1c92b680b51b4ea1be202a1dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
