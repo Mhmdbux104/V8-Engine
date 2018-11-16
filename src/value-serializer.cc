@@ -1149,6 +1149,7 @@ void ValueDeserializer::TransferArrayBuffer(
 }
 
 MaybeHandle<Object> ValueDeserializer::ReadObject() {
+  DisallowJavascriptExecution no_js(isolate_);
   MaybeHandle<Object> result = ReadObjectInternal();
 
   // ArrayBufferView is special in that it consumes the value before it, even
@@ -1593,6 +1594,7 @@ MaybeHandle<JSMap> ValueDeserializer::ReadJSMap() {
     }
 
     Handle<Object> argv[2];
+    AllowJavascriptExecution allow_js(isolate_);
     if (!ReadObject().ToHandle(&argv[0]) || !ReadObject().ToHandle(&argv[1]) ||
         Execution::Call(isolate_, map_set, map, arraysize(argv), argv)
             .is_null()) {
@@ -1629,6 +1631,7 @@ MaybeHandle<JSSet> ValueDeserializer::ReadJSSet() {
     }
 
     Handle<Object> argv[1];
+    AllowJavascriptExecution allow_js(isolate_);
     if (!ReadObject().ToHandle(&argv[0]) ||
         Execution::Call(isolate_, set_add, set, arraysize(argv), argv)
             .is_null()) {
