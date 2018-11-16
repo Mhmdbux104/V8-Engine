@@ -1352,6 +1352,13 @@ void Scheduler::ScheduleEarly() {
 // -----------------------------------------------------------------------------
 // Phase 5: Schedule nodes late.
 
+// Deprioritize effect chain nodes. Since we schedule backwards,
+// this means that value nodes are scheduled before the latest effect
+// chain node possible.
+int Scheduler::SchedulableNodesQueue::PriorityClass(Node* node) {
+  if (node->op()->EffectOutputCount() > 0) return 1;
+  return 0;
+}
 
 class ScheduleLateNodeVisitor {
  public:
@@ -1365,13 +1372,19 @@ class ScheduleLateNodeVisitor {
   // Run the schedule late algorithm on a set of fixed root nodes.
   void Run(NodeVector* roots) {
     for (Node* const root : *roots) {
-      ProcessQueue(root);
+      EnqueueRootInputs(root);
     }
+    auto* queue = &(scheduler_->schedule_queue_);
+    do {
+      Node* const node = queue->front();
+      queue->pop();
+      VisitNode(node);
+    } while (!queue->empty());
   }
 
  private:
-  void ProcessQueue(Node* root) {
-    ZoneQueue<Node*>* queue = &(scheduler_->schedule_queue_);
+  void EnqueueRootInputs(Node* root) {
+    auto* queue = &(scheduler_->schedule_queue_);
     for (Node* node : root->inputs()) {
       // Don't schedule coupled nodes on their own.
       if (scheduler_->GetPlacement(node) == Scheduler::kCoupled) {
@@ -1382,11 +1395,6 @@ class ScheduleLateNodeVisitor {
       if (scheduler_->GetData(node)->unscheduled_count_ != 0) continue;
 
       queue->push(node);
-      do {
-        Node* const node = queue->front();
-        queue->pop();
-        VisitNode(node);
-      } while (!queue->empty());
     }
   }
 
