@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "37ea4ea7_882be5dc",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2790,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-11-16T13:54:20Z",
+      "side": 1,
+      "message": "I renamed it to LoadFeedbackVectorUnchecked. The reason I added this is because in some cases like ld/st bytecode handlers, we load the feedback in interpreter-generator and use it in the accessor-assembler. I thought having a check in accessor-assembler would be easier instead of duplicating the check. I am happy to change the implementation to use the LoadFeedbackVector helper though.",
+      "parentUuid": "9c64235f_009788c7",
+      "revId": "180522bfb1b79960d6ac2a0b14c2847eb82f1bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b02b0b7_97bdb95e",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "14b5f2c6_408cf9c8",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-11-16T13:54:20Z",
+      "side": 1,
+      "message": "Done. I was just trying to save on one Goto, but since our backend would optimize away empty basic blocks it wasn\u0027t necessary.",
+      "parentUuid": "5b02b0b7_97bdb95e",
+      "revId": "180522bfb1b79960d6ac2a0b14c2847eb82f1bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "819b5d96_a4a197fd",
         "filename": "src/interpreter/interpreter-assembler.cc",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "180522bfb1b79960d6ac2a0b14c2847eb82f1bde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54bafc7f_39242f4a",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-11-16T13:54:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "819b5d96_a4a197fd",
+      "revId": "180522bfb1b79960d6ac2a0b14c2847eb82f1bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
