@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95031317_2a0a5b71",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-16T13:17:14Z",
+      "side": 1,
+      "message": "nit: This could be one line.",
+      "revId": "119dec568aa6ad6837c845a2886f388346a7a47a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
