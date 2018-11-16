@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "fea39a6b_0602c877",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-16T08:07:36Z",
+      "side": 1,
+      "message": "How about wrapping the fast case (i.e. everything from here to line 63) in a separate macro like is done in array-slice.tq? e.g.\n\n  try {\n    return HandleFastObjectPrototypeFromEntries(o) otherwise Slow;\n  }\n  label Slow {}",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa1cc365_fd303cda",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-16T08:07:36Z",
+      "side": 1,
+      "message": "Perhaps turn this into a transient type that derives from FastJSArray just like FastJSArray derives form JSArray? That way you can use a typeswitch. Transient types can only be used/are valid from the type that they are casted and the first side-effect (i.e. until the code hits a method/builtin/runtime marked \"transitioning\"). This makes sure that folks don\u0027t accidentally make a type of FastJSArrayWithNoCustomIteration and then use it after a side effect that would change that assumption.",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37b61bd_4e35166e",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-16T08:07:36Z",
+      "side": 1,
+      "message": "I\u0027d recommend not doing this in a loop. How about factoring the code out and putting it into a separate \"objects.tq\" file:\n\n  macro AllocateEmptyJSObject(implicit context: Context)(): JSObject {\n    const objectFunction: JSFunction \u003d GetObjectFunction();\n    const map: Map \u003d Cast\u003cMap\u003e(objectFunction.prototype_or_initial_map)\n              otherwise unreachable;\n    return AllocateJSObjectFromMap(map);    \n  }\n\nThe amount of code you save by doing this in the loop is likely negligible because it\u0027s super short and you are adding the loop/isFastArray logic. In this new scheme, you\u0027d call it twice, once in the fast-case macro I describe above, once in the slow case:\n\n  const result: JSObject \u003d AllocateEmptyJSObject();",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9750f45_c1c39e13",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-16T08:07:36Z",
+      "side": 1,
+      "message": "I assume that you are guaranteed this won\u0027t have side effects because it\u0027s always a pristine JSObject and it can\u0027t be mucked with indirectly such that the original object being iterated is mutated in some way, e.g. through a ToObject or some nonsense like that?",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c110776c_23a5566b",
         "filename": "src/builtins/object-fromentries.tq",
         "patchSetId": 5
@@ -31,6 +123,24 @@
       "side": 1,
       "message": "Do you mean like in line 52 below?",
       "parentUuid": "c110776c_23a5566b",
+      "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22618bdd_7ff0622b",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-16T08:07:36Z",
+      "side": 1,
+      "message": "My understanding is that in this case, the result of LoadElementOrUndefined will be (Number | Undefined), in the Number case, it will always throw. In the undefined case, it\u0027s not a JSReceiver. Either way, won\u0027t this always throw? To keep the code simple, I would eliminate this type case, and just make the \"case (Object): { goto Bailout; }\", because this case will be so rare and unuseful that it\u0027s not worth generating any code for it at all and you can just rely on the normal slow logic to do the right thing.",
+      "parentUuid": "46efc141_004a54f2",
       "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
