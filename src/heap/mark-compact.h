@@ -624,7 +624,16 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
 
   static bool IsOnEvacuationCandidate(MaybeObject obj);
 
-  void RecordRelocSlot(Code host, RelocInfo* rinfo, Object* target);
+  struct TypedSlotInfo {
+    bool should_record;
+    MemoryChunk* memory_chunk;
+    SlotType slot_type;
+    uint32_t host_offset;
+    uint32_t offset;
+  };
+  static TypedSlotInfo GetTypedSlotInfo(Code host, RelocInfo* rinfo,
+                                        Object* target);
+  static void RecordRelocSlot(Code host, RelocInfo* rinfo, Object* target);
   V8_INLINE static void RecordSlot(HeapObject* object, ObjectSlot slot,
                                    HeapObject* target);
   V8_INLINE static void RecordSlot(HeapObject* object, HeapObjectSlot slot,
