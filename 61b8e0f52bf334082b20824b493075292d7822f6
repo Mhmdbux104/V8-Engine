@@ -16,6 +16,24 @@
       "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46efc141_004a54f2",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-16T07:05:07Z",
+      "side": 1,
+      "message": "Do you mean like in line 52 below?",
+      "parentUuid": "c110776c_23a5566b",
+      "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
