@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a0876b7_361f7836",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-16T18:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fea39a6b_0602c877",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa1cc365_fd303cda",
         "filename": "src/builtins/object-fromentries.tq",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7cd40bc_5215524d",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-16T18:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa1cc365_fd303cda",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0f474ea2_c7318446",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-16T18:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c37b61bd_4e35166e",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9750f45_c1c39e13",
         "filename": "src/builtins/object-fromentries.tq",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2018-11-16T08:07:36Z",
       "side": 1,
       "message": "I assume that you are guaranteed this won\u0027t have side effects because it\u0027s always a pristine JSObject and it can\u0027t be mucked with indirectly such that the original object being iterated is mutated in some way, e.g. through a ToObject or some nonsense like that?",
+      "range": {
+        "startLine": 37,
+        "startChar": 18,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4ea4ef_41e0a1fb",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-16T18:11:40Z",
+      "side": 1,
+      "message": "Ah, I think this can actually have side effects, we need to bail out if `key` would result in `key.toString()` or `key[Symbol.toPrimitive]()` to be called.",
+      "parentUuid": "b9750f45_c1c39e13",
       "range": {
         "startLine": 37,
         "startChar": 18,
@@ -144,6 +240,24 @@
       "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b2c4d84_e17c0eba",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-16T18:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22618bdd_7ff0622b",
+      "revId": "61b8e0f52bf334082b20824b493075292d7822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
