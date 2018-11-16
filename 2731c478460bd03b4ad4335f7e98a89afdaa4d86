@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f1052193_7ef05796",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-16T19:16:03Z",
+      "side": 1,
+      "message": "Done --- wouldn\u0027t it make sense to also do this for the outer typeswitch?\n\n```\nconst array: FastJSArrayWithNoCustomIteration \u003d Cast\u003cFastJSArrayWithNoCustomIteration\u003e(iterable) otherwise IfSlow;\n```\n\nSomewhat related: I\u0027m not a big fan of having to write out the fully qualified type in the declaration and as a type parameter to Cast\u003cT\u003e --- I would prefer something like `const auto array \u003d Cast\u003cFullyQualifiedTypeParameter\u003e(iterable)`.",
+      "parentUuid": "9bed04e5_a5e5019c",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "2731c478460bd03b4ad4335f7e98a89afdaa4d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "132399c2_eaac9ecd",
         "filename": "src/builtins/object-fromentries.tq",
         "patchSetId": 6
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "ef474056_75bc6838",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-16T19:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "132399c2_eaac9ecd",
+      "revId": "2731c478460bd03b4ad4335f7e98a89afdaa4d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "675f18a6_b0d85048",
         "filename": "src/builtins/object-fromentries.tq",
         "patchSetId": 6
@@ -53,6 +95,30 @@
       "writtenOn": "2018-11-16T18:35:42Z",
       "side": 1,
       "message": "Is there now a test for this case, too? I could really tell at first blush because of the large amount of new test code. If not, could you make sure to test this case specifically.",
+      "range": {
+        "startLine": 23,
+        "startChar": 33,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "2731c478460bd03b4ad4335f7e98a89afdaa4d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92cd0d48_f86b07fc",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-16T19:16:03Z",
+      "side": 1,
+      "message": "yes, the 3 test cases added in the last patchset verify this",
+      "parentUuid": "675f18a6_b0d85048",
       "range": {
         "startLine": 23,
         "startChar": 33,
