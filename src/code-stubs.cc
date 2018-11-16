@@ -288,17 +288,13 @@ TF_STUB(ElementsTransitionAndStoreStub, CodeStubAssembler) {
   } else {
     TransitionElementsKind(receiver, map, stub->from_kind(), stub->to_kind(),
                            &miss);
-    EmitElementStore(receiver, key, value, stub->to_kind(), stub->store_mode(),
-                     &miss, context);
+    EmitElementStore(receiver, key, value, stub->store_mode(), &miss, context);
     Return(value);
   }
 
   BIND(&miss);
-  {
-    Comment("Miss");
-    TailCallRuntime(Runtime::kElementsTransitionAndStoreIC_Miss, context,
-                    receiver, key, value, map, slot, vector);
-  }
+  TailCallRuntime(Runtime::kElementsTransitionAndStoreIC_Miss, context,
+                  receiver, key, value, map, slot, vector);
 }
 
 int JSEntryStub::GenerateHandlerTable(MacroAssembler* masm) {
@@ -320,16 +316,12 @@ TF_STUB(StoreFastElementStub, CodeStubAssembler) {
 
   Label miss(this);
 
-  EmitElementStore(receiver, key, value, stub->elements_kind(),
-                   stub->store_mode(), &miss, context);
+  EmitElementStore(receiver, key, value, stub->store_mode(), &miss, context);
   Return(value);
 
   BIND(&miss);
-  {
-    Comment("Miss");
-    TailCallRuntime(Runtime::kKeyedStoreIC_Miss, context, value, slot, vector,
-                    receiver, key);
-  }
+  TailCallRuntime(Runtime::kKeyedStoreIC_Miss, context, value, slot, vector,
+                  receiver, key);
 }
 
 // static

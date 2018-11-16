@@ -10101,6 +10101,75 @@ MachineRepresentation ElementsKindToMachineRepresentation(ElementsKind kind) {
 
 }  // namespace
 
+#define ELEMENTS_KINDS(V)           \
+  V(PACKED_SMI_ELEMENTS)            \
+  V(HOLEY_SMI_ELEMENTS)             \
+  V(PACKED_ELEMENTS)                \
+  V(HOLEY_ELEMENTS)                 \
+  V(PACKED_DOUBLE_ELEMENTS)         \
+  V(HOLEY_DOUBLE_ELEMENTS)          \
+  V(DICTIONARY_ELEMENTS)            \
+  V(FAST_SLOPPY_ARGUMENTS_ELEMENTS) \
+  V(SLOW_SLOPPY_ARGUMENTS_ELEMENTS) \
+  V(FAST_STRING_WRAPPER_ELEMENTS)   \
+  V(SLOW_STRING_WRAPPER_ELEMENTS)   \
+  V(UINT8_ELEMENTS)                 \
+  V(INT8_ELEMENTS)                  \
+  V(UINT16_ELEMENTS)                \
+  V(INT16_ELEMENTS)                 \
+  V(UINT32_ELEMENTS)                \
+  V(INT32_ELEMENTS)                 \
+  V(FLOAT32_ELEMENTS)               \
+  V(FLOAT64_ELEMENTS)               \
+  V(UINT8_CLAMPED_ELEMENTS)         \
+  V(BIGUINT64_ELEMENTS)             \
+  V(BIGINT64_ELEMENTS)
+
+#define CASE(_) +1
+STATIC_ASSERT(ELEMENTS_KINDS(CASE) == kElementsKindCount);
+#undef CASE
+
+void CodeStubAssembler::DispatchByElementsKind(
+    TNode<Int32T> elements_kind, const ElementsKindSwitchCase& case_function) {
+  Label next(this), if_unknown_type(this, Label::kDeferred);
+
+  int32_t elements_kinds[] = {
+#define ELEMENTS_KINDS_CASE(KIND) KIND,
+      ELEMENTS_KINDS(ELEMENTS_KINDS_CASE)
+#undef ELEMENTS_KINDS_CASE
+  };
+
+#define ELEMENTS_KINDS_CASE(KIND) Label if_##KIND(this);
+  ELEMENTS_KINDS(ELEMENTS_KINDS_CASE)
+#undef ELEMENTS_KINDS_CASE
+
+  Label* elements_kind_labels[] = {
+#define ELEMENTS_KINDS_CASE(KIND) &if_##KIND,
+      ELEMENTS_KINDS(ELEMENTS_KINDS_CASE)
+#undef ELEMENTS_KINDS_CASE
+  };
+  STATIC_ASSERT(arraysize(elements_kinds) == arraysize(elements_kind_labels));
+
+  Switch(elements_kind, &if_unknown_type, elements_kinds, elements_kind_labels,
+         arraysize(elements_kinds));
+
+#define ELEMENTS_KINDS_CASE(KIND) \
+  BIND(&if_##KIND);               \
+  {                               \
+    case_function(KIND);          \
+    Goto(&next);                  \
+  }
+  ELEMENTS_KINDS(ELEMENTS_KINDS_CASE)
+#undef ELEMENTS_KINDS_CASE
+
+  BIND(&if_unknown_type);
+  Unreachable();
+
+  BIND(&next);
+}
+
+#undef ELEMENTS_KINDS
+
 void CodeStubAssembler::StoreElement(Node* elements, ElementsKind kind,
                                      Node* index, Node* value,
                                      ParameterMode mode) {
@@ -10341,15 +10410,16 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
     GotoIf(IsFixedCOWArrayMap(LoadMap(elements)), bailout);
   }
 
-  // TODO(ishell): introduce TryToIntPtrOrSmi() and use OptimalParameterMode().
+  // TODO(ishell): introduce TryToIntPtrOrSmi() and use
+  // OptimalParameterMode().
   ParameterMode parameter_mode = INTPTR_PARAMETERS;
   TNode<IntPtrT> intptr_key = TryToIntptr(key, bailout);
 
   if (IsFixedTypedArrayElementsKind(elements_kind)) {
     Label done(this);
 
-    // IntegerIndexedElementSet converts value to a Number/BigInt prior to the
-    // bounds check.
+    // IntegerIndexedElementSet converts value to a Number/BigInt prior to
+    // the bounds check.
     value = PrepareValueForWriteToTypedArray(CAST(value), elements_kind,
                                              CAST(context));
 
@@ -10370,9 +10440,12 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
       // Skip the store if we write beyond the length or
       // to a property with a negative integer index.
       GotoIfNot(UintPtrLessThan(intptr_key, length), &done);
-    } else {
-      DCHECK_EQ(STANDARD_STORE, store_mode);
+    } else if (store_mode == STANDARD_STORE) {
       GotoIfNot(UintPtrLessThan(intptr_key, length), bailout);
+    } else {
+      // This case is produced due to the dispatched version of
+      // EmitElementStore.
+      DebugBreak();
     }
 
     if (elements_kind == BIGINT64_ELEMENTS ||
@@ -10393,44 +10466,55 @@ void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
     Goto(&done);
 
     BIND(&done);
-    return;
-  }
-  DCHECK(IsSmiOrObjectElementsKind(elements_kind) ||
-         IsDoubleElementsKind(elements_kind));
+  } else if (IsFastElementsKind(elements_kind)) {
+    Node* length = SelectImpl(
+        IsJSArray(object), [=]() { return LoadJSArrayLength(object); },
+        [=]() { return LoadFixedArrayBaseLength(elements); },
+        MachineRepresentation::kTagged);
+    length = TaggedToParameter(length, parameter_mode);
 
-  Node* length =
-      SelectImpl(IsJSArray(object), [=]() { return LoadJSArrayLength(object); },
-                 [=]() { return LoadFixedArrayBaseLength(elements); },
-                 MachineRepresentation::kTagged);
-  length = TaggedToParameter(length, parameter_mode);
+    // In case value is stored into a fast smi array, assure that the
+    // value is a smi before manipulating the backing store. Otherwise the
+    // backing store may be left in an invalid state.
+    if (IsSmiElementsKind(elements_kind)) {
+      GotoIfNot(TaggedIsSmi(value), bailout);
+    } else if (IsDoubleElementsKind(elements_kind)) {
+      value = TryTaggedToFloat64(value, bailout);
+    }
 
-  // In case value is stored into a fast smi array, assure that the value is
-  // a smi before manipulating the backing store. Otherwise the backing store
-  // may be left in an invalid state.
-  if (IsSmiElementsKind(elements_kind)) {
-    GotoIfNot(TaggedIsSmi(value), bailout);
-  } else if (IsDoubleElementsKind(elements_kind)) {
-    value = TryTaggedToFloat64(value, bailout);
-  }
+    if (IsGrowStoreMode(store_mode)) {
+      elements = CheckForCapacityGrow(object, elements, elements_kind, length,
+                                      intptr_key, parameter_mode, bailout);
+    } else {
+      GotoIfNot(UintPtrLessThan(intptr_key, length), bailout);
+    }
 
-  if (IsGrowStoreMode(store_mode)) {
-    elements = CheckForCapacityGrow(object, elements, elements_kind, length,
-                                    intptr_key, parameter_mode, bailout);
-  } else {
-    GotoIfNot(UintPtrLessThan(intptr_key, length), bailout);
-  }
+    // If we didn't grow {elements}, it might still be COW, in which case
+    // we copy it now.
+    if (!IsSmiOrObjectElementsKind(elements_kind)) {
+      CSA_ASSERT(this, Word32BinaryNot(IsFixedCOWArrayMap(LoadMap(elements))));
+    } else if (IsCOWHandlingStoreMode(store_mode)) {
+      elements = CopyElementsOnWrite(object, elements, elements_kind, length,
+                                     parameter_mode, bailout);
+    }
 
-  // If we didn't grow {elements}, it might still be COW, in which case we
-  // copy it now.
-  if (!IsSmiOrObjectElementsKind(elements_kind)) {
     CSA_ASSERT(this, Word32BinaryNot(IsFixedCOWArrayMap(LoadMap(elements))));
-  } else if (IsCOWHandlingStoreMode(store_mode)) {
-    elements = CopyElementsOnWrite(object, elements, elements_kind, length,
-                                   parameter_mode, bailout);
+    StoreElement(elements, elements_kind, intptr_key, value, parameter_mode);
+  } else {
+    // Can't Unreachable() here due to the dispatch setup.
+    DebugBreak();
   }
+}
 
-  CSA_ASSERT(this, Word32BinaryNot(IsFixedCOWArrayMap(LoadMap(elements))));
-  StoreElement(elements, elements_kind, intptr_key, value, parameter_mode);
+void CodeStubAssembler::EmitElementStore(Node* object, Node* key, Node* value,
+                                         KeyedAccessStoreMode store_mode,
+                                         Label* bailout, Node* context) {
+  // Use sparingly. This produces a *lot* of code.
+  DispatchByElementsKind(LoadElementsKind(object),
+                         [=](ElementsKind elements_kind) {
+                           EmitElementStore(object, key, value, elements_kind,
+                                            store_mode, bailout, context);
+                         });
 }
 
 Node* CodeStubAssembler::CheckForCapacityGrow(Node* object, Node* elements,
