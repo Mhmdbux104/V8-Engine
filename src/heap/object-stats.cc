@@ -5,6 +5,7 @@
 
 #include "src/heap/object-stats.h"
 
+#include <unordered_map>
 #include <unordered_set>
 
 #include "src/assembler-inl.h"
@@ -317,8 +318,35 @@ void ObjectStats::RecordVirtualObjectStats(VirtualInstanceType type,
 
 Isolate* ObjectStats::isolate() { return heap()->isolate(); }
 
+#define STATS_LIST(V)            \
+  V(call_code)                   \
+  V(prototype_template)          \
+  V(prototype_provider_template) \
+  V(parent_template)             \
+  V(named_property_handler)      \
+  V(indexed_property_handler)    \
+  V(instance_template)           \
+  V(class_name)                  \
+  V(signature)                   \
+  V(instance_call_handler)       \
+  V(access_check_info)
+
+#define STAT(NAME) +1
+const int kFunctionTemplateInfoNumStats = 0 STATS_LIST(STAT);
+#undef STAT
+
+struct FunctionTemplateStats {
+#define STAT(NAME) std::unordered_map<Object*, int> NAME;
+  STATS_LIST(STAT)
+#undef STAT
+
+  std::unordered_map<std::bitset<kFunctionTemplateInfoNumStats>, int>
+      defined_sets;
+};
+
 class ObjectStatsCollectorImpl {
  public:
+  FunctionTemplateStats stats;
   enum Phase {
     kPhase1,
     kPhase2,
@@ -503,6 +531,19 @@ void ObjectStatsCollectorImpl::RecordVirtualFunctionTemplateInfoDetails(
         fti, CallHandlerInfo::cast(fti->instance_call_handler()),
         ObjectStats::FUNCTION_TEMPLATE_INFO_ENTRIES_TYPE);
   }
+
+  HeapObject* undefined = ReadOnlyRoots(isolate()).undefined_value();
+  std::bitset<kFunctionTemplateInfoNumStats> defined_set(0);
+
+  int i = 0;
+#define STAT(NAME)                                         \
+  ++stats.NAME[fti->NAME()];                               \
+  defined_set[(kFunctionTemplateInfoNumStats - i++ - 1)] = \
+      fti->NAME() != undefined;
+  STATS_LIST(STAT)
+#undef STAT
+
+  ++stats.defined_sets[defined_set];
 }
 
 void ObjectStatsCollectorImpl::RecordVirtualJSGlobalObjectDetails(
@@ -1013,7 +1054,123 @@ void IterateHeap(Heap* heap, ObjectStatsVisitor* visitor) {
   }
 }
 
+void PrintStats(const char* name, Heap* heap,
+                std::unordered_map<Object*, int> map) {
+  std::vector<std::pair<int, Object*>> counts;
+  for (auto object_count_pair : map) {
+    counts.push_back(
+        std::make_pair(object_count_pair.second, object_count_pair.first));
+  }
+  std::sort(counts.begin(), counts.end(),
+            [](auto& x, auto& y) { return x.first > y.first; });
+  printf("  %s:\n", name);
+  ReadOnlyRoots roots(heap);
+  size_t i;
+  for (i = 0; i < 10 && i < map.size(); ++i) {
+    auto p = counts[i];
+    int c = p.first;
+    Object* o = p.second;
+    if (c <= 1) break;
+    std::string name;
+    if (o == roots.undefined_value()) {
+      name = "undefined";
+    } else if (o == roots.the_hole_value()) {
+      name = "hole";
+    } else if (o == roots.null_value()) {
+      name = "null";
+    } else {
+      name = std::string("0x") + std::to_string((size_t)o);
+    }
+    printf("    %s : %d\n", name.c_str(), c);
+  }
+  int count = 0;
+  for (; i < map.size(); ++i) {
+    if (counts[i].first <= 1) break;
+    ++count;
+  }
+  if (count > 0) {
+    printf("    other non-singletons : %d\n", count);
+  }
+  printf("    singletons : %zu\n", map.size() - i);
+}
+
 }  // namespace
+
+struct Node {
+  Node(int id, std::bitset<kFunctionTemplateInfoNumStats> bits, int node_count)
+      : bits(bits), node_count(node_count), id(id) {}
+  void Print() {
+    printf("Node(%d) : '%s' %4d +%4d =%4d (", id, bits_str().c_str(),
+           node_count, total_count - node_count, total_count);
+    for (Node* prev : prevs) {
+      printf(" %d", prev->id);
+    }
+    printf(" )\n");
+  }
+
+  std::string bits_str() const { return bits.to_string('-', 'X').c_str(); }
+
+  void PrintDigraph() {
+    printf("  node%d [ shape=\"box\", label=\"%s\\n(%d/%d)\\n+ %d = %zu\" ];\n",
+           id, bits_str().c_str(), bits.count(), kFunctionTemplateInfoNumStats,
+           node_count, total_count);
+    for (Node* prev : prevs) {
+      printf("  node%d -> node%d;\n", id, prev->id);
+    }
+  }
+
+  int CalculateTotal(std::unordered_set<Node*>* seen) {
+    if (seen->count(this)) {
+      // printf("shortcut return 0 (%d)\n", node_count);
+      return 0;
+    }
+    seen->insert(this);
+    int total = node_count;
+    for (auto* prev : prevs) {
+      total += prev->CalculateTotal(seen);
+    }
+    // printf("Return %d\n", total);
+    return total;
+  }
+
+  std::bitset<kFunctionTemplateInfoNumStats> bits;
+  std::vector<Node*> prevs;
+  int node_count;
+  int total_count = 0;
+  int id;
+};
+
+void PrintVectorBits(const std::vector<Node>& nodes) {
+  printf("%-28s:", "Counts");
+  for (size_t i = 0; i < nodes.size(); ++i) {
+    printf("%4d", nodes[i].node_count);
+  }
+  printf("\n");
+  int c = 0;
+#define STAT(NAME)                               \
+  printf("%-28s:", #NAME);                       \
+  for (size_t i = 0; i < nodes.size(); ++i) {    \
+    printf("%4s", nodes[i].bits[c] ? "X" : "_"); \
+  }                                              \
+  ++c;                                           \
+  printf("\n");
+
+  STATS_LIST(STAT)
+#undef STAT
+  printf("\n%-28s:", "Pop Counts");
+  for (size_t i = 0; i < nodes.size(); ++i) {
+    printf("%4zu", nodes[i].bits.count());
+  }
+  printf("\n");
+}
+
+void print_rank(int start, int end, const std::vector<Node>& nodes) {
+  printf("  { rank = same;");
+  for (int j = start; j < end; ++j) {
+    printf(" node%d", nodes[j].id);
+  }
+  printf(" }\n");
+}
 
 void ObjectStatsCollector::Collect() {
   ObjectStatsCollectorImpl live_collector(heap_, live_);
@@ -1024,7 +1181,91 @@ void ObjectStatsCollector::Collect() {
                                static_cast<ObjectStatsCollectorImpl::Phase>(i));
     IterateHeap(heap_, &visitor);
   }
+  printf("\n\nFunctionTemplateStats:\n");
+  FunctionTemplateStats& stats = live_collector.stats;
+
+#define STAT(NAME) PrintStats(#NAME, heap_, stats.NAME);
+  STATS_LIST(STAT)
+#undef STAT
+
+  std::vector<Node> nodes;
+  nodes.push_back(Node(0, 0, 0));
+  int id = 1;
+  for (auto object_count_pair : stats.defined_sets) {
+    nodes.push_back(
+        Node(id++, object_count_pair.first, object_count_pair.second));
+  }
+
+  std::sort(nodes.begin(), nodes.end(),
+            [](auto& x, auto& y) { return x.node_count > y.node_count; });
+  std::vector<Node> pop_nodes(nodes);
+  std::sort(pop_nodes.begin(), pop_nodes.end(),
+            [](auto& x, auto& y) { return x.bits.count() < y.bits.count(); });
+
+  printf("  Defined classes:\n");
+  for (auto node : nodes) {
+    int c = node.node_count;
+    printf("    %s : %d\n", node.bits_str().c_str(), c);
+  }
+  printf("\n");
+
+  PrintVectorBits(nodes);
+  printf("\n\n");
+  PrintVectorBits(pop_nodes);
+  printf("\n");
+  int pos = 0;
+  for (int c = 0; c < 13; ++c) {
+    while (pos < static_cast<int>(pop_nodes.size())) {
+      Node& current = pop_nodes[pos];
+      if (static_cast<int>(current.bits.count()) > c) break;
+
+      for (int i = pos - 1; i >= 0; --i) {
+        if ((current.bits | pop_nodes[i].bits) == current.bits) {
+          bool already = false;
+          for (Node* p : current.prevs) {
+            if ((p->bits | pop_nodes[i].bits) == p->bits) {
+              already = true;
+              break;
+            }
+          }
+          if (!already) {
+            current.prevs.push_back(&pop_nodes[i]);
+          }
+        }
+      }
+      ++pos;
+    }
+  }
+
+  for (Node& node : pop_nodes) {
+    std::unordered_set<Node*> seen;
+    printf("New CalculateTotal\n");
+    node.total_count = node.CalculateTotal(&seen);
+    node.Print();
+  }
+
+  printf("\n\ndigraph lattice {\n");
+  for (Node& node : pop_nodes) {
+    node.PrintDigraph();
+  }
+  int c = 0;
+  int last = 0;
+  int i = 0;
+  printf("  rankdir=BT;\n");
+  for (Node& node : pop_nodes) {
+    if (static_cast<int>(node.bits.count()) > c) {
+      print_rank(last, i, pop_nodes);
+
+      last = i;
+      c = static_cast<int>(node.bits.count());
+    }
+    ++i;
+  }
+  print_rank(last, i, pop_nodes);
+  printf("}\n\n");
 }
+
+#undef STATS_LIST
 
 }  // namespace internal
 }  // namespace v8
