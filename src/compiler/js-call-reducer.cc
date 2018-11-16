@@ -3240,22 +3240,21 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
         return NoChange();
       }
 
-      return ReduceJSCall(node, function.shared());
+      return ReduceJSCall(node, function.shared().value());
     } else if (target_ref.IsJSBoundFunction()) {
       JSBoundFunctionRef function = target_ref.AsJSBoundFunction();
       function.Serialize();
 
-      ObjectRef bound_this = function.bound_this();
       ConvertReceiverMode const convert_mode =
-          bound_this.IsNullOrUndefined()
+          function.bound_this().IsNullOrUndefined()
               ? ConvertReceiverMode::kNullOrUndefined
               : ConvertReceiverMode::kNotNullOrUndefined;
 
       // Patch {node} to use [[BoundTargetFunction]] and [[BoundThis]].
       NodeProperties::ReplaceValueInput(
           node, jsgraph()->Constant(function.bound_target_function()), 0);
-      NodeProperties::ReplaceValueInput(node, jsgraph()->Constant(bound_this),
-                                        1);
+      NodeProperties::ReplaceValueInput(
+          node, jsgraph()->Constant(function.bound_this()), 1);
 
       // Insert the [[BoundArguments]] for {node}.
       FixedArrayRef bound_arguments = function.bound_arguments();
@@ -3829,7 +3828,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
       function.Serialize();
 
       // Do not reduce constructors with break points.
-      if (function.shared().HasBreakInfo()) return NoChange();
+      if (function.shared().value().HasBreakInfo()) return NoChange();
 
       // Don't inline cross native context.
       if (!function.native_context().equals(native_context())) {
@@ -3837,8 +3836,8 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
       }
 
       // Check for known builtin functions.
-      int builtin_id = function.shared().HasBuiltinId()
-                           ? function.shared().builtin_id()
+      int builtin_id = function.shared().value().HasBuiltinId()
+                           ? function.shared().value().builtin_id()
                            : Builtins::kNoBuiltinId;
       switch (builtin_id) {
         case Builtins::kArrayConstructor: {
@@ -3877,7 +3876,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
         case Builtins::kPromiseConstructor:
           return ReducePromiseConstructor(node);
         case Builtins::kTypedArrayConstructor:
-          return ReduceTypedArrayConstructor(node, function.shared());
+          return ReduceTypedArrayConstructor(node, function.shared().value());
         default:
           break;
       }
@@ -5565,7 +5564,7 @@ Reduction JSCallReducer::ReducePromiseConstructor(Node* node) {
       PropertyCellRef(broker(), factory()->promise_hook_protector()));
 
   SharedFunctionInfoRef promise_shared =
-      native_context().promise_function().shared();
+      native_context().promise_function().shared().value();
 
   // Insert a construct stub frame into the chain of frame states. This will
   // reconstruct the proper frame when deoptimizing within the constructor.
@@ -7156,7 +7155,7 @@ Reduction JSCallReducer::ReduceNumberConstructor(Node* node) {
 
   // Create the artificial frame state in the middle of the Number constructor.
   SharedFunctionInfoRef shared_info =
-      native_context().number_function().shared();
+      native_context().number_function().shared().value();
   Node* stack_parameters[] = {receiver};
   int stack_parameter_count = arraysize(stack_parameters);
   Node* continuation_frame_state =

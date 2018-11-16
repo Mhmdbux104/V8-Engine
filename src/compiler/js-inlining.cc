@@ -287,6 +287,7 @@ bool JSInliner::DetermineCallTarget(
   //  - JSConstruct(target:constant, args..., new.target)
   if (match.HasValue() && match.Value()->IsJSFunction()) {
     Handle<JSFunction> function = Handle<JSFunction>::cast(match.Value());
+    JSFunctionRef ref = JSFunctionRef(broker(), function);
 
     // Disallow cross native-context inlining for now. This means that all parts
     // of the resulting code will operate on the same global object. This also
@@ -296,6 +297,9 @@ bool JSInliner::DetermineCallTarget(
     // TODO(turbofan): We might want to revisit this restriction later when we
     // have a need for this, and we know how to model different native contexts
     // in the same graph in a compositional way.
+    if (FLAG_inline_only_serialized && !ref.serialized_for_inlining()) {
+      return false;
+    }
     if (function->context()->native_context() !=
         info_->context()->native_context()) {
       return false;
@@ -361,6 +365,8 @@ void JSInliner::DetermineCallContext(
 
     // The inlinee uses the locally provided context at instantiation.
     context_out = NodeProperties::GetContextInput(match.node());
+    // TODO(mslekova): Use refs in CreateClosureParameters and remove the
+    // handle here.
     feedback_vector_out =
         handle(FeedbackVector::cast(cell->value()), isolate());
     return;
@@ -493,6 +499,8 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
       flags |= JSTypeHintLowering::kBailoutOnUninitialized;
     }
     CallFrequency frequency = call.frequency();
+
+    // TODO(mslekova): Brokerize BytecodeGraphBuilder and remove .object()'s.
     BytecodeGraphBuilder graph_builder(
         zone(), bytecode_array, shared_info, feedback_vector, BailoutId::None(),
         jsgraph(), frequency, source_positions_, native_context(), inlining_id,
