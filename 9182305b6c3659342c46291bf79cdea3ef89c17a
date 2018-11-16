@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4053a15_4090b30e",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-16T16:30:29Z",
+      "side": 1,
+      "message": "Please add a brief comment",
+      "range": {
+        "startLine": 839,
+        "startChar": 2,
+        "endLine": 839,
+        "endChar": 19
+      },
+      "revId": "9182305b6c3659342c46291bf79cdea3ef89c17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fadf7b45_4966a2f0",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-16T16:30:29Z",
+      "side": 1,
+      "message": "nit - newline after",
+      "revId": "9182305b6c3659342c46291bf79cdea3ef89c17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18205957_1ca70261",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-16T16:30:29Z",
+      "side": 1,
+      "message": "nit - move this after the comment, and maybe call it something like push_stack_frame or similar?",
+      "revId": "9182305b6c3659342c46291bf79cdea3ef89c17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b884e3f8_535b5c7d",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-16T16:30:29Z",
+      "side": 1,
+      "message": "How difficult would it be to have a new \"no_feedback_vector\" map now. This feels slightly hacky to use the many feedback cell here.",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 62
+      },
+      "revId": "9182305b6c3659342c46291bf79cdea3ef89c17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dc5034e_5387c9fb",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-16T16:30:29Z",
+      "side": 1,
+      "message": "How about just passing many_closures_cell() here instead and not having to update DeclareGlobals ?",
+      "range": {
+        "startLine": 212,
+        "startChar": 43,
+        "endLine": 212,
+        "endChar": 68
+      },
+      "revId": "9182305b6c3659342c46291bf79cdea3ef89c17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
