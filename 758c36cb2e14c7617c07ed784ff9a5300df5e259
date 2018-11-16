@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75ad6590_9dd0b235",
+        "filename": "src/arm/macro-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-16T15:17:45Z",
+      "side": 1,
+      "message": "This should be included only by macro-assembler.h itself, why is this cycle needed?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "758c36cb2e14c7617c07ed784ff9a5300df5e259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e86a38_cb17996a",
+        "filename": "src/arm64/macro-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-16T15:17:45Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "758c36cb2e14c7617c07ed784ff9a5300df5e259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea7d66a_96a8a768",
+        "filename": "src/ia32/macro-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-16T15:17:45Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "758c36cb2e14c7617c07ed784ff9a5300df5e259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91ce2b72_b56407e7",
+        "filename": "src/interface-descriptors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-16T15:17:45Z",
+      "side": 1,
+      "message": "nit: Empty newline after first include for readability.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "758c36cb2e14c7617c07ed784ff9a5300df5e259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be675ebe_9142ca92",
+        "filename": "src/mips/macro-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-16T15:17:45Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "758c36cb2e14c7617c07ed784ff9a5300df5e259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79fb37cc_f13bf6df",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-16T15:17:45Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "758c36cb2e14c7617c07ed784ff9a5300df5e259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
