@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2408cb3_77154b04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-16T10:04:07Z",
+      "side": 1,
+      "message": "I\u0027d like to keep the option open to create fast-property objects.\n\nI\u0027m fine with keeping the current implementation, but not giving strong gaurantees on the actual object representation. The comment in v8.h does that actually nicely. Probably just stating that it will behave akin to Object.create is good enough.",
+      "revId": "1eba3f1437372d9e1f0a844dcb527928dc493ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
