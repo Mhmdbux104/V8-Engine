@@ -167,6 +167,7 @@ class TestCase(testcase.D8TestCase):
           .get('negative', {})
           .get('type', None)
     )
+    self.fail_phase_only = False
 
   def _get_files_params(self):
     return (
@@ -175,6 +176,8 @@ class TestCase(testcase.D8TestCase):
          if self.path.startswith('built-ins/Atomics') else []) +
         self._get_includes() +
         (["--module"] if "module" in self.test_record else []) +
+        ([os.path.join(self.root, "harness-adapt-donotevaluate.js")]
+         if self.fail_phase_only else []) +
         [self._get_source_path()]
     )
 
@@ -192,6 +195,11 @@ class TestCase(testcase.D8TestCase):
   def _get_includes(self):
     return [os.path.join(self._base_path(filename), filename)
             for filename in self.test_record.get("includes", [])]
+
+  def _parse_status_file_outcomes(self, outcomes):
+    if statusfile.FAIL_PHASE_ONLY in outcomes:
+      self.fail_phase_only = True
+    return super(TestCase, self)._parse_status_file_outcomes(outcomes)
 
   def _base_path(self, filename):
     if filename in TEST_262_NATIVE_FILES:
