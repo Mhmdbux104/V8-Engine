@@ -400,6 +400,8 @@ class ThreadLocalTop {
   Address handler_ = kNullAddress;
   // C function that was called at c entry.
   Address c_function_ = kNullAddress;
+  Address fast_c_call_caller_fp_ = kNullAddress;
+  Address fast_c_call_caller_sp_ = kNullAddress;
 
   // Throwing an exception may cause a Promise rejection.  For this purpose
   // we keep track of a stack of nested promises and the corresponding
@@ -726,6 +728,21 @@ class Isolate final : private HiddenFactory {
   inline Address* c_entry_fp_address() {
     return &thread_local_top_.c_entry_fp_;
   }
+
+  static Address fast_c_call_caller_fp(ThreadLocalTop* thread) {
+    return thread->fast_c_call_caller_fp_;
+  }
+  inline Address* fast_c_call_caller_fp_address() {
+    return &thread_local_top_.fast_c_call_caller_fp_;
+  }
+
+  static Address fast_c_call_caller_sp(ThreadLocalTop* thread) {
+    return thread->fast_c_call_caller_sp_;
+  }
+  inline Address* fast_c_call_caller_sp_address() {
+    return &thread_local_top_.fast_c_call_caller_sp_;
+  }
+
   inline Address* handler_address() { return &thread_local_top_.handler_; }
   inline Address* c_function_address() {
     return &thread_local_top_.c_function_;
