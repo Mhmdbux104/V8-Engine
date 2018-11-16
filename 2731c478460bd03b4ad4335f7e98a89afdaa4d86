@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bed04e5_a5e5019c",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-16T18:35:42Z",
+      "side": 1,
+      "message": "Since you only handle Fixed arrays and no other type, it might be better in this case to just came:\n\n  const elements: FixedArray \u003d Cast\u003cFixedArray\u003e(array.elements) otherwise IfSlow;",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "2731c478460bd03b4ad4335f7e98a89afdaa4d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "132399c2_eaac9ecd",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-16T18:35:42Z",
+      "side": 1,
+      "message": "Similar to above:\n\n  if (IsJSReceiver(pair.key)) goto IfSlow;",
+      "revId": "2731c478460bd03b4ad4335f7e98a89afdaa4d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "675f18a6_b0d85048",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-16T18:35:42Z",
+      "side": 1,
+      "message": "Is there now a test for this case, too? I could really tell at first blush because of the large amount of new test code. If not, could you make sure to test this case specifically.",
+      "range": {
+        "startLine": 23,
+        "startChar": 33,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "2731c478460bd03b4ad4335f7e98a89afdaa4d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
