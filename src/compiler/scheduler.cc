@@ -1352,6 +1352,34 @@ void Scheduler::ScheduleEarly() {
 // -----------------------------------------------------------------------------
 // Phase 5: Schedule nodes late.
 
+namespace {
+// Detect nodes that end more live-ranges than they open, by looking at the
+// number of value inputs that are only used by this node.
+bool IsCollapsingNode(Node* node) {
+  int consumed_inputs = 0;
+  for (int i = 0; i < node->op()->ValueInputCount(); ++i) {
+    Node* input = NodeProperties::GetValueInput(node, i);
+    if (input->InputCount() == 0) {
+      // Ignore constant nodes, since they don't produce live ranges.
+      continue;
+    }
+    if (input->UseCount() - input->op()->EffectOutputCount() == 1)
+      ++consumed_inputs;
+  }
+  return consumed_inputs > 1;
+}
+}  // namespace
+
+// Deprioritize effect chain nodes. Since we schedule backwards,
+// this means that value nodes are scheduled before the latest effect
+// chain node possible.
+// Deprioritize collapsing nodes even more, to schedule them early relative to
+// the effect chain.
+int Scheduler::SchedulableNodesQueue::PriorityClass(Node* node) {
+  if (node->op()->EffectOutputCount() > 0) return 1;
+  if (IsCollapsingNode(node)) return 2;
+  return 0;
+}
 
 class ScheduleLateNodeVisitor {
  public:
@@ -1367,11 +1395,17 @@ class ScheduleLateNodeVisitor {
     for (Node* const root : *roots) {
       ProcessQueue(root);
     }
+    auto* queue = &(scheduler_->schedule_queue_);
+    do {
+      Node* const node = queue->front();
+      queue->pop();
+      VisitNode(node);
+    } while (!queue->empty());
   }
 
  private:
   void ProcessQueue(Node* root) {
-    ZoneQueue<Node*>* queue = &(scheduler_->schedule_queue_);
+    auto* queue = &(scheduler_->schedule_queue_);
     for (Node* node : root->inputs()) {
       // Don't schedule coupled nodes on their own.
       if (scheduler_->GetPlacement(node) == Scheduler::kCoupled) {
@@ -1382,11 +1416,6 @@ class ScheduleLateNodeVisitor {
       if (scheduler_->GetData(node)->unscheduled_count_ != 0) continue;
 
       queue->push(node);
-      do {
-        Node* const node = queue->front();
-        queue->pop();
-        VisitNode(node);
-      } while (!queue->empty());
     }
   }
 
