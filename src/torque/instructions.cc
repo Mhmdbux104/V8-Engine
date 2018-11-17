@@ -85,6 +85,17 @@ void InstructionBase::InvalidateTransientTypes(
   }
 }
 
+void CallIntrinsicInstruction::TypeInstruction(Stack<const Type*>* stack,
+                                               ControlFlowGraph* cfg) const {
+  if (name == "RawCast") {
+    const Type* arg_type = stack->Pop();
+    USE(arg_type);
+    stack->PushMany(LowerType(return_type));
+  } else {
+    UNREACHABLE();
+  }
+}
+
 void CallCsaMacroInstruction::TypeInstruction(Stack<const Type*>* stack,
                                               ControlFlowGraph* cfg) const {
   std::vector<const Type*> parameter_types =

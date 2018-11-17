@@ -269,6 +269,17 @@ base::Optional<ParseResult> MakeBinaryOperator(
                               std::vector<Statement*>{})};
 }
 
+base::Optional<ParseResult> MakeIntrinsic(ParseResultIterator* child_results) {
+  auto callee = child_results->NextAs<LocationExpression*>();
+  auto args = child_results->NextAs<std::vector<Expression*>>();
+  IdentifierExpression* intrinsic = IdentifierExpression::cast(callee);
+  if (intrinsic->namespace_qualification.size() != 0) {
+    ReportError("cannot use namespaces quailifiers with intrinsics");
+  }
+  Expression* result = MakeNode<IntrinsicExpression>(intrinsic, args);
+  return ParseResult{result};
+}
+
 base::Optional<ParseResult> MakeUnaryOperator(
     ParseResultIterator* child_results) {
   auto op = child_results->NextAs<std::string>();
@@ -1229,8 +1240,13 @@ struct TorqueGrammar : Grammar {
       {&identifierExpression, &argumentList, optionalOtherwise}, MakeCall)};
 
   // Result: Expression*
+  Symbol intrinsicExpression = {
+      Rule({Token("%"), &identifierExpression, &argumentList}, MakeIntrinsic)};
+
+  // Result: Expression*
   Symbol primaryExpression = {
       Rule({&callExpression}),
+      Rule({&intrinsicExpression}),
       Rule({&locationExpression},
            CastParseResult<LocationExpression*, Expression*>),
       Rule({&decimalLiteral}, MakeNumberLiteralExpression),

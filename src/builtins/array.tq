@@ -54,7 +54,8 @@ namespace array {
     return LoadElementOrUndefined(a, Convert<intptr>(i));
   }
 
-  macro LoadElementOrUndefined(a: FixedDoubleArray, i: Smi): Object {
+  macro LoadElementOrUndefined(a: FixedDoubleArray, i: Smi): Number|
+      /**/ Undefined {
     try {
       const f: float64 = LoadDoubleWithHoleCheck(a, i) otherwise IfHole;
       return AllocateHeapNumberWithValue(f);
@@ -64,7 +65,8 @@ namespace array {
     }
   }
 
-  macro LoadElementOrUndefined(a: FixedDoubleArray, i: intptr): Object {
+  macro LoadElementOrUndefined(a: FixedDoubleArray, i: intptr): Number|
+      /**/ Undefined {
     try {
       const f: float64 = LoadDoubleWithHoleCheck(a, i) otherwise IfHole;
       return AllocateHeapNumberWithValue(f);
@@ -74,8 +76,8 @@ namespace array {
     }
   }
 
-  macro LoadElementOrUndefined(a: FixedDoubleArray, i: constexpr int31):
-      Object {
+  macro LoadElementOrUndefined(a: FixedDoubleArray, i: constexpr int31): Number|
+      /**/ Undefined {
     return LoadElementOrUndefined(a, Convert<intptr>(i));
   }
 

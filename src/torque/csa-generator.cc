@@ -128,6 +128,21 @@ void CSAGenerator::EmitInstruction(
   }
 }
 
+void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
+                                   Stack<std::string>* stack) {
+  size_t slot_count = LoweredSlotCount(TypeOracle::GetObjectType());
+  VisitResult arg =
+      VisitResult(TypeOracle::GetObjectType(), stack->TopRange(slot_count));
+  std::stringstream s;
+  EmitCSAValue(arg, *stack, s);
+  stack->PopMany(slot_count);
+  std::string result = FreshNodeName();
+  stack->Push(result);
+  out_ << "    TNode<" << instruction.return_type->GetGeneratedTNodeTypeName()
+       << "> " << result << " = CAST(" << s.str() << ");\n";
+  out_ << "    USE(" << result << ");\n";
+}
+
 void CSAGenerator::EmitInstruction(const CallCsaMacroInstruction& instruction,
                                    Stack<std::string>* stack) {
   std::vector<std::string> constexpr_arguments =

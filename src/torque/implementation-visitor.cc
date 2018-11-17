@@ -1847,6 +1847,57 @@ VisitResult ImplementationVisitor::Visit(CallExpression* expr,
   }
 }
 
+VisitResult ImplementationVisitor::Visit(IntrinsicExpression* expr) {
+  TypeVector specialization_types =
+      GetTypeVector(expr->callee->generic_arguments);
+
+  const Type* return_type = TypeOracle::GetVoidType();
+  std::vector<const Type*> parameter_types;
+  if (expr->callee->name == "RawCast") {
+    if (specialization_types.size() == 0 || specialization_types.size() > 1) {
+      ReportError("Unsupported number of specialization types to " +
+                  expr->callee->name + " (expected 1)");
+    }
+    return_type = specialization_types[0];
+    parameter_types.push_back(TypeOracle::GetObjectType());
+  } else {
+    ReportError("Unknown intrinsic %" + expr->callee->name);
+  }
+
+  Arguments arguments;
+  QualifiedName name =
+      QualifiedName(expr->callee->namespace_qualification, expr->callee->name);
+  for (Expression* arg : expr->arguments)
+    arguments.parameters.push_back(Visit(arg));
+
+  std::vector<VisitResult> converted_arguments;
+  StackRange argument_range = assembler().TopRange(0);
+  std::vector<std::string> constexpr_arguments;
+
+  if (arguments.parameters.size() != parameter_types.size()) {
+    ReportError("Incorrect number of arguments to intrinsic %" +
+                expr->callee->name + ": expected " +
+                std::to_string(parameter_types.size()));
+  }
+
+  for (size_t current = 0; current < arguments.parameters.size(); ++current) {
+    const Type* to_type = parameter_types[current];
+    VisitResult converted =
+        GenerateImplicitConvert(to_type, arguments.parameters[current]);
+    converted_arguments.push_back(converted);
+    if (converted.IsOnStack()) {
+      argument_range.Extend(converted.stack_range());
+    } else {
+      constexpr_arguments.push_back(converted.constexpr_value());
+    }
+  }
+
+  assembler().Emit(CallIntrinsicInstruction{expr->callee->name, return_type,
+                                            constexpr_arguments});
+  size_t return_slot_count = LoweredSlotCount(return_type);
+  return VisitResult(return_type, assembler().TopRange(return_slot_count));
+}
+
 void ImplementationVisitor::GenerateBranch(const VisitResult& condition,
                                            Block* true_block,
                                            Block* false_block) {

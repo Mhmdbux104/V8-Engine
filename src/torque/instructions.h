@@ -30,6 +30,7 @@ class RuntimeFunction;
   V(PushUninitializedInstruction)     \
   V(PushCodePointerInstruction)       \
   V(CallCsaMacroInstruction)          \
+  V(CallIntrinsicInstruction)         \
   V(NamespaceConstantInstruction)     \
   V(CallCsaMacroAndBranchInstruction) \
   V(CallBuiltinInstruction)           \
@@ -185,6 +186,19 @@ struct NamespaceConstantInstruction : InstructionBase {
       : constant(constant) {}
 
   NamespaceConstant* constant;
+};
+
+struct CallIntrinsicInstruction : InstructionBase {
+  TORQUE_INSTRUCTION_BOILERPLATE()
+  CallIntrinsicInstruction(std::string name, const Type* return_type,
+                           std::vector<std::string> constexpr_arguments)
+      : name(name),
+        return_type(return_type),
+        constexpr_arguments(constexpr_arguments) {}
+
+  std::string name;
+  const Type* return_type;
+  std::vector<std::string> constexpr_arguments;
 };
 
 struct CallCsaMacroInstruction : InstructionBase {

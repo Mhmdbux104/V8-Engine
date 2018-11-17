@@ -19,6 +19,7 @@ namespace torque {
 
 #define AST_EXPRESSION_NODE_KIND_LIST(V) \
   V(CallExpression)                      \
+  V(IntrinsicExpression)                 \
   V(StructExpression)                    \
   V(LogicalOrExpression)                 \
   V(LogicalAndExpression)                \
@@ -199,6 +200,17 @@ struct IdentifierExpression : LocationExpression {
   std::vector<std::string> namespace_qualification;
   std::string name;
   std::vector<TypeExpression*> generic_arguments;
+};
+
+struct IntrinsicExpression : Expression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(IntrinsicExpression)
+  IntrinsicExpression(SourcePosition pos, IdentifierExpression* callee,
+                      std::vector<Expression*> arguments)
+      : Expression(kKind, pos),
+        callee(callee),
+        arguments(std::move(arguments)) {}
+  IdentifierExpression* callee;
+  std::vector<Expression*> arguments;
 };
 
 struct CallExpression : Expression {
