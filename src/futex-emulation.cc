@@ -86,6 +86,24 @@ void AtomicsWaitWakeHandle::Wake() {
   isolate_->futex_wait_list_node()->NotifyWake();
 }
 
+Object* FutexEmulation::WaitJs(Isolate* isolate,
+                               Handle<JSArrayBuffer> array_buffer, size_t addr,
+                               int32_t value, double rel_timeout_ms) {
+  Object* res = Wait(isolate, array_buffer, addr, value, rel_timeout_ms);
+  if (res->IsSmi()) {
+    int val = Smi::ToInt(res);
+    if (val == 0) {
+      return ReadOnlyRoots(isolate).ok();
+    } else if (val == 1) {
+      return ReadOnlyRoots(isolate).not_equal();
+    } else if (val == 2) {
+      return ReadOnlyRoots(isolate).timed_out();
+    }
+    UNREACHABLE();
+  }
+  return res;
+}
+
 Object* FutexEmulation::Wait(Isolate* isolate,
                              Handle<JSArrayBuffer> array_buffer, size_t addr,
                              int32_t value, double rel_timeout_ms) {
@@ -139,7 +157,7 @@ Object* FutexEmulation::Wait(Isolate* isolate,
     ResetWaitingOnScopeExit reset_waiting(node);
 
     if (*p != value) {
-      result = ReadOnlyRoots(isolate).not_equal();
+      result = Smi::FromInt(1);
       callback_result = AtomicsWaitEvent::kNotEqual;
       break;
     }
@@ -197,7 +215,7 @@ Object* FutexEmulation::Wait(Isolate* isolate,
       }
 
       if (!node->waiting_) {
-        result = ReadOnlyRoots(isolate).ok();
+        result = Smi::FromInt(0);
         break;
       }
 
@@ -205,7 +223,7 @@ Object* FutexEmulation::Wait(Isolate* isolate,
       if (use_timeout) {
         current_time = base::TimeTicks::Now();
         if (current_time >= timeout_time) {
-          result = ReadOnlyRoots(isolate).timed_out();
+          result = Smi::FromInt(2);
           callback_result = AtomicsWaitEvent::kTimedOut;
           break;
         }
