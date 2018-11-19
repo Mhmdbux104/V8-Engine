@@ -363,7 +363,7 @@ class AstValueFactory {
   const AstConsString* empty_cons_string_;
 
   // Caches one character lowercase strings (for minified code).
-  AstRawString* one_character_strings_[26];
+  AstRawString* one_character_strings_[128];
 
   Zone* zone_;
 
