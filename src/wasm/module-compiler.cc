@@ -123,6 +123,10 @@ class CompilationStateImpl {
   }
 
   bool baseline_compilation_finished() const {
+    CHECK_EQ(baseline_compilation_finished_,
+             outstanding_baseline_units_ == 0 ||
+                 (compile_mode_ == CompileMode::kTiering &&
+                  outstanding_tiering_units_ == 0));
     return baseline_compilation_finished_;
   }
 
@@ -218,6 +222,10 @@ class CompilationStateImpl {
   void NotifyOnEvent(CompilationEvent event, const VoidResult* error_result);
 
   std::vector<std::unique_ptr<WasmCompilationUnit>>& finish_units() {
+    CHECK_EQ(baseline_compilation_finished_,
+             outstanding_baseline_units_ == 0 ||
+                 (compile_mode_ == CompileMode::kTiering &&
+                  outstanding_tiering_units_ == 0));
     return baseline_compilation_finished_ ? tiering_finish_units_
                                           : baseline_finish_units_;
   }
@@ -3065,6 +3073,10 @@ bool CompilationStateImpl::HasCompilationUnitToFinish() {
 }
 
 void CompilationStateImpl::OnFinishedUnit() {
+  CHECK_EQ(baseline_compilation_finished_,
+           outstanding_baseline_units_ == 0 ||
+               (compile_mode_ == CompileMode::kTiering &&
+                outstanding_tiering_units_ == 0));
   // If we are *not* compiling in tiering mode, then all units are counted as
   // baseline units.
   bool is_tiering_mode = compile_mode_ == CompileMode::kTiering;
@@ -3104,6 +3116,10 @@ void CompilationStateImpl::OnFinishedUnit() {
       NotifyOnEvent(CompilationEvent::kFinishedTopTierCompilation, nullptr);
     }
   }
+  CHECK_EQ(baseline_compilation_finished_,
+           outstanding_baseline_units_ == 0 ||
+               (compile_mode_ == CompileMode::kTiering &&
+                outstanding_tiering_units_ == 0));
 }
 
 void CompilationStateImpl::ScheduleUnitForFinishing(
