@@ -146,6 +146,7 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
 
   // Load the FeedbackVector for the current function.
   compiler::TNode<FeedbackVector> LoadFeedbackVector();
+  compiler::TNode<FeedbackVector> LoadFeedbackVector(Label* if_undefined);
 
   // Load the FeedbackVector for the current function. The returned node
   // could be undefined.
