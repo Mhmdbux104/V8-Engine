@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0e6e3f5_0473fcd9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-19T15:17:24Z",
+      "side": 1,
+      "message": "The style guide says we should not use unsigned. I guess it\u0027s better to use int, or uint32_t if you want: https://google.github.io/styleguide/cppguide.html#Integer_Types.\n\nThe same below.",
+      "range": {
+        "startLine": 464,
+        "startChar": 2,
+        "endLine": 464,
+        "endChar": 10
+      },
+      "revId": "cef6c3a79bd935755706a49ae8c0bb000b61c6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
