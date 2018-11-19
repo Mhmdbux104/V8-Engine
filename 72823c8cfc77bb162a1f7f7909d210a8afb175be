@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2b0feb6_a775e7de",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1739,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-19T12:28:21Z",
+      "side": 0,
+      "message": "I don\u0027t understand what\u0027s going on here yet - are the CSA- and runtime fast-path checks out of sync? How do we call Runtime_RegExpReplace in the case when\n\n IsUnmodifiedRegExp \u003d\u003d true\n function_replace \u003d\u003d true\n\n? Or are you you only shuffling around the checks so that we could theoretically handle this case correctly? If so, wdyt about an assertion instead?",
+      "revId": "72823c8cfc77bb162a1f7f7909d210a8afb175be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
