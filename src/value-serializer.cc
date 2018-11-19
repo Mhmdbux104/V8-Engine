@@ -1864,6 +1864,8 @@ MaybeHandle<JSObject> ValueDeserializer::ReadHostObject() {
   uint32_t id = next_id_++;
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   v8::Local<v8::Object> object;
+
+  AllowJavascriptExecution allow_js(isolate_);
   if (!delegate_->ReadHostObject(v8_isolate).ToLocal(&object)) {
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate_, JSObject);
     return MaybeHandle<JSObject>();
