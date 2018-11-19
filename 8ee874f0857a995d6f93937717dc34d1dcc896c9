@@ -16,6 +16,24 @@
       "revId": "8ee874f0857a995d6f93937717dc34d1dcc896c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c211a4ca_a4475c5b",
+        "filename": "src/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-19T15:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c3de933_5632e520",
+      "revId": "8ee874f0857a995d6f93937717dc34d1dcc896c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
