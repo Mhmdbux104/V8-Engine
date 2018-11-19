@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8841fc74_7f3dd001",
+        "filename": "src/heap/slot-set.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-11-19T09:30:56Z",
+      "side": 1,
+      "message": "nit: const ref",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "e7097567a39fbbb5ed573f5ec2a2b58bd4687626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1e9bd1_64c38c13",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-11-19T09:30:56Z",
+      "side": 1,
+      "message": "Should this be a relaxed load?",
+      "range": {
+        "startLine": 461,
+        "startChar": 19,
+        "endLine": 461,
+        "endChar": 24
+      },
+      "revId": "e7097567a39fbbb5ed573f5ec2a2b58bd4687626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f78d6106_fce58bcf",
+        "filename": "src/heap/slot-set.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-11-19T09:30:56Z",
+      "side": 1,
+      "message": "nit: not sure if it helps but this could be std::stack\u003cunique_ptr\u003cChunk\u003e\u003e as the stack is owning the chunk and then used to free them. (might very well result in the same code though...)",
+      "range": {
+        "startLine": 540,
+        "startChar": 13,
+        "endLine": 540,
+        "endChar": 18
+      },
+      "revId": "e7097567a39fbbb5ed573f5ec2a2b58bd4687626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
