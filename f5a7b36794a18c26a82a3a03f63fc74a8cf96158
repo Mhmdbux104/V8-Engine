@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "6b8ec1bf_bd546838",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-11-19T22:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "337bf331_183bd03f",
+      "revId": "f5a7b36794a18c26a82a3a03f63fc74a8cf96158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce266ca3_700e5d80",
         "filename": "test/mjsunit/wasm/wasm-constants.js",
         "patchSetId": 7
@@ -50,6 +68,24 @@
       "revId": "f5a7b36794a18c26a82a3a03f63fc74a8cf96158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fff98dc2_c00c1348",
+        "filename": "test/mjsunit/wasm/wasm-constants.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1131655
+      },
+      "writtenOn": "2018-11-19T22:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce266ca3_700e5d80",
+      "revId": "f5a7b36794a18c26a82a3a03f63fc74a8cf96158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
