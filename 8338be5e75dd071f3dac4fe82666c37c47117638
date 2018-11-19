@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9191be26_94443426",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-19T22:17:50Z",
+      "side": 1,
+      "message": "Might be cleaner to use a switch here instead.",
+      "revId": "8338be5e75dd071f3dac4fe82666c37c47117638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "301cb297_c0b12aea",
+        "filename": "src/futex-emulation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-19T22:17:50Z",
+      "side": 1,
+      "message": "Add comment how this is different from WaitJs?",
+      "revId": "8338be5e75dd071f3dac4fe82666c37c47117638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "744e6c7d_b167daab",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-19T22:17:50Z",
+      "side": 1,
+      "message": "Share this logic with Runtime_WasmAtomicWake above?",
+      "revId": "8338be5e75dd071f3dac4fe82666c37c47117638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afb7dc02_9d29d27e",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-19T22:17:50Z",
+      "side": 1,
+      "message": "nit: `index \u003e\u003e\u003e 2` looks more normal to me here, since it works similar to asm.js",
+      "revId": "8338be5e75dd071f3dac4fe82666c37c47117638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5f80edf_dbd726e4",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-19T22:17:50Z",
+      "side": 1,
+      "message": "You can use ${WasmI32AtomicWaitFunction.toString()} in the template literal for this",
+      "revId": "8338be5e75dd071f3dac4fe82666c37c47117638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1566d36_bb370077",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-19T22:17:50Z",
+      "side": 1,
+      "message": "Why 1 hour?",
+      "revId": "8338be5e75dd071f3dac4fe82666c37c47117638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
