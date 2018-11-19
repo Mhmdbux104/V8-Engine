@@ -224,6 +224,12 @@ class EmbeddedFileWriter {
     return current_line_length;
   }
 
+  static int WriteQuad(PlatformDependentEmbeddedFileWriter* w,
+                       int current_line_length, const uint8_t* data) {
+    const uint64_t* quad_ptr = reinterpret_cast<const uint64_t*>(data);
+    return current_line_length + w->HexLiteral(*quad_ptr);
+  }
+
   static int WriteDirectiveOrSeparator(PlatformDependentEmbeddedFileWriter* w,
                                        int current_line_length,
                                        DataDirective directive) {
@@ -240,7 +246,7 @@ class EmbeddedFileWriter {
 
   static int WriteLineEndIfNeeded(FILE* fp, int current_line_length,
                                   int write_size) {
-    static const int kTextWidth = 80;
+    static const int kTextWidth = 100;
     // Check if adding ',0xFF...FF\n"' would force a line wrap. This doesn't use
     // the actual size of the string to be written to determine this so it's
     // more conservative than strictly needed.
@@ -258,7 +264,25 @@ class EmbeddedFileWriter {
     int current_line_length = 0;
 
     uint32_t i = 0;
-#ifndef V8_OS_WIN
+#ifdef V8_OS_WIN
+    // Windows MASM doesn't have an .octa directive, use QWORDs instead.
+    // Note: MASM *really* does not like large data streams. It takes over 5
+    // minutes to assemble the ~350K lines of embedded.S produced when using
+    // BYTE directives in a debug build. QWORD produces roughly 120KLOC and
+    // reduces assembly time to ~40 seconds. Still terrible, but much better
+    // than before.
+    // TODO(v8:8475): Use nasm or yasm instead of MASM.
+    const uint32_t size_of_quad = 8;
+    for (; i <= size - size_of_quad; i += size_of_quad) {
+      current_line_length =
+          WriteDirectiveOrSeparator(w, current_line_length, kQuad);
+      current_line_length = WriteQuad(w->fp(), current_line_length, data + i);
+      current_line_length =
+          WriteLineEndIfNeeded(w->fp(), current_line_length, size_of_quad);
+    }
+    if (current_line_length != 0) w->Newline();
+    current_line_length = 0;
+#else
     const uint32_t size_of_octa = 16;
     for (; i <= size - size_of_octa; i += size_of_octa) {
       current_line_length =
