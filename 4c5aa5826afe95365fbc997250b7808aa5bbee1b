@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "4c9f966c_93371cdd",
+        "filename": "include/v8.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 9341,
+      "author": {
+        "id": 1002120
+      },
+      "writtenOn": "2018-11-19T17:00:35Z",
+      "side": 1,
+      "message": "Whatever makes the most sense for the V8 API is fine with me. Having one function to return the UnwindState would be slightly simpler from the caller\u0027s perspective.",
+      "parentUuid": "b471b1d8_f9f8beba",
+      "range": {
+        "startLine": 9341,
+        "startChar": 33,
+        "endLine": 9341,
+        "endChar": 64
+      },
+      "revId": "4c5aa5826afe95365fbc997250b7808aa5bbee1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06245b7a_c7b0bd3e",
         "filename": "include/v8.h",
         "patchSetId": 35
