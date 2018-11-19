@@ -1156,9 +1156,9 @@ void LiftoffAssembler::AssertUnreachable(AbortReason reason) {
 
 void LiftoffAssembler::PushRegisters(LiftoffRegList regs) {
   LiftoffRegList gp_regs = regs & kGpCacheRegList;
-  unsigned num_gp_regs = gp_regs.GetNumRegsSet();
+  uint32_t num_gp_regs = gp_regs.GetNumRegsSet();
   if (num_gp_regs) {
-    unsigned offset = num_gp_regs * kPointerSize;
+    uint32_t offset = num_gp_regs * kPointerSize;
     daddiu(sp, sp, -offset);
     while (!gp_regs.is_empty()) {
       LiftoffRegister reg = gp_regs.GetFirstRegSet();
@@ -1169,10 +1169,10 @@ void LiftoffAssembler::PushRegisters(LiftoffRegList regs) {
     DCHECK_EQ(offset, 0);
   }
   LiftoffRegList fp_regs = regs & kFpCacheRegList;
-  unsigned num_fp_regs = fp_regs.GetNumRegsSet();
+  uint32_t num_fp_regs = fp_regs.GetNumRegsSet();
   if (num_fp_regs) {
     daddiu(sp, sp, -(num_fp_regs * kStackSlotSize));
-    unsigned offset = 0;
+    uint32_t offset = 0;
     while (!fp_regs.is_empty()) {
       LiftoffRegister reg = fp_regs.GetFirstRegSet();
       TurboAssembler::Sdc1(reg.fp(), MemOperand(sp, offset));
@@ -1185,7 +1185,7 @@ void LiftoffAssembler::PushRegisters(LiftoffRegList regs) {
 
 void LiftoffAssembler::PopRegisters(LiftoffRegList regs) {
   LiftoffRegList fp_regs = regs & kFpCacheRegList;
-  unsigned fp_offset = 0;
+  uint32_t fp_offset = 0;
   while (!fp_regs.is_empty()) {
     LiftoffRegister reg = fp_regs.GetFirstRegSet();
     TurboAssembler::Ldc1(reg.fp(), MemOperand(sp, fp_offset));
@@ -1194,7 +1194,7 @@ void LiftoffAssembler::PopRegisters(LiftoffRegList regs) {
   }
   if (fp_offset) daddiu(sp, sp, fp_offset);
   LiftoffRegList gp_regs = regs & kGpCacheRegList;
-  unsigned gp_offset = 0;
+  uint32_t gp_offset = 0;
   while (!gp_regs.is_empty()) {
     LiftoffRegister reg = gp_regs.GetLastRegSet();
     ld(reg.gp(), MemOperand(sp, gp_offset));

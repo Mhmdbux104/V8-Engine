@@ -245,7 +245,7 @@ class LiftoffRegList {
 
   constexpr bool is_empty() const { return regs_ == 0; }
 
-  constexpr unsigned GetNumRegsSet() const {
+  constexpr uint32_t GetNumRegsSet() const {
     return base::bits::CountPopulation(regs_);
   }
 
@@ -266,13 +266,13 @@ class LiftoffRegList {
 
   LiftoffRegister GetFirstRegSet() const {
     DCHECK(!is_empty());
-    unsigned first_code = base::bits::CountTrailingZeros(regs_);
+    uint32_t first_code = base::bits::CountTrailingZeros(regs_);
     return LiftoffRegister::from_liftoff_code(first_code);
   }
 
   LiftoffRegister GetLastRegSet() const {
     DCHECK(!is_empty());
-    unsigned last_code =
+    uint32_t last_code =
         8 * sizeof(regs_) - 1 - base::bits::CountLeadingZeros(regs_);
     return LiftoffRegister::from_liftoff_code(last_code);
   }

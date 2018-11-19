@@ -1390,10 +1390,10 @@ void LiftoffAssembler::PushRegisters(LiftoffRegList regs) {
     gp_regs.clear(reg);
   }
   LiftoffRegList fp_regs = regs & kFpCacheRegList;
-  unsigned num_fp_regs = fp_regs.GetNumRegsSet();
+  uint32_t num_fp_regs = fp_regs.GetNumRegsSet();
   if (num_fp_regs) {
     subp(rsp, Immediate(num_fp_regs * kStackSlotSize));
-    unsigned offset = 0;
+    uint32_t offset = 0;
     while (!fp_regs.is_empty()) {
       LiftoffRegister reg = fp_regs.GetFirstRegSet();
       Movsd(Operand(rsp, offset), reg.fp());
@@ -1406,7 +1406,7 @@ void LiftoffAssembler::PushRegisters(LiftoffRegList regs) {
 
 void LiftoffAssembler::PopRegisters(LiftoffRegList regs) {
   LiftoffRegList fp_regs = regs & kFpCacheRegList;
-  unsigned fp_offset = 0;
+  uint32_t fp_offset = 0;
   while (!fp_regs.is_empty()) {
     LiftoffRegister reg = fp_regs.GetFirstRegSet();
     Movsd(reg.fp(), Operand(rsp, fp_offset));

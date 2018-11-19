@@ -1893,7 +1893,7 @@ bool LiftoffCompilationUnit::ExecuteCompilation(CompilationEnv* env,
     PrintF(
         "wasm-compilation liftoff phase 1 ok: %u bytes, %0.3f ms decode and "
         "compile\n",
-        static_cast<unsigned>(func_body.end - func_body.start), compile_ms);
+        static_cast<uint32_t>(func_body.end - func_body.start), compile_ms);
   }
 
   CodeDesc desc;

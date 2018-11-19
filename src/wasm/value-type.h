@@ -65,8 +65,8 @@ class LoadType {
       : val_(val) {}
 
   constexpr LoadTypeValue value() const { return val_; }
-  constexpr unsigned size_log_2() const { return kLoadSizeLog2[val_]; }
-  constexpr unsigned size() const { return 1 << size_log_2(); }
+  constexpr uint32_t size_log_2() const { return kLoadSizeLog2[val_]; }
+  constexpr uint32_t size() const { return 1 << size_log_2(); }
   constexpr ValueType value_type() const { return kValueType[val_]; }
   constexpr MachineType mem_type() const { return kMemType[val_]; }
 
@@ -132,8 +132,8 @@ class StoreType {
       : val_(val) {}
 
   constexpr StoreTypeValue value() const { return val_; }
-  constexpr unsigned size_log_2() const { return kStoreSizeLog2[val_]; }
-  constexpr unsigned size() const { return 1 << size_log_2(); }
+  constexpr uint32_t size_log_2() const { return kStoreSizeLog2[val_]; }
+  constexpr uint32_t size() const { return 1 << size_log_2(); }
   constexpr ValueType value_type() const { return kValueType[val_]; }
   constexpr MachineRepresentation mem_rep() const { return kMemRep[val_]; }
 
