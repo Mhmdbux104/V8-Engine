@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e64e05da_d8621030",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-11-19T14:47:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4053a15_4090b30e",
+      "range": {
+        "startLine": 839,
+        "startChar": 2,
+        "endLine": 839,
+        "endChar": 19
+      },
+      "revId": "9182305b6c3659342c46291bf79cdea3ef89c17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fadf7b45_4966a2f0",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 4
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "a2b19250_fe3686cc",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-11-19T14:47:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fadf7b45_4966a2f0",
+      "revId": "9182305b6c3659342c46291bf79cdea3ef89c17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18205957_1ca70261",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "9182305b6c3659342c46291bf79cdea3ef89c17a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e547570_cbebe5f2",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-11-19T14:47:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18205957_1ca70261",
+      "revId": "9182305b6c3659342c46291bf79cdea3ef89c17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "38b865e1_76d4105c",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-11-19T14:47:15Z",
+      "side": 1,
+      "message": "Done. It isn\u0027t very difficult. I added a new map.",
+      "parentUuid": "b884e3f8_535b5c7d",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 62
+      },
+      "revId": "9182305b6c3659342c46291bf79cdea3ef89c17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dc5034e_5387c9fb",
         "filename": "src/runtime/runtime-scopes.cc",
         "patchSetId": 4
@@ -93,6 +177,30 @@
       "writtenOn": "2018-11-16T16:30:29Z",
       "side": 1,
       "message": "How about just passing many_closures_cell() here instead and not having to update DeclareGlobals ?",
+      "range": {
+        "startLine": 212,
+        "startChar": 43,
+        "endLine": 212,
+        "endChar": 68
+      },
+      "revId": "9182305b6c3659342c46291bf79cdea3ef89c17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8c091b8_2187c4f1",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-11-19T14:47:15Z",
+      "side": 1,
+      "message": "I am not sure I understood it right, When we do have feedback vector, we could have multiple feedback cells corresponding to different slots in the vector. Also we need feedback_vector for other declarations. Let me know if I understood it wrong.",
+      "parentUuid": "4dc5034e_5387c9fb",
       "range": {
         "startLine": 212,
         "startChar": 43,
