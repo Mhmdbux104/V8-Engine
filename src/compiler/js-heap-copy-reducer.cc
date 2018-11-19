@@ -8,6 +8,7 @@
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/js-operator.h"
 #include "src/compiler/node-properties.h"
+#include "src/compiler/simplified-operator.h"
 #include "src/heap/factory-inl.h"
 #include "src/objects/map.h"
 #include "src/objects/scope-info.h"
@@ -97,6 +98,14 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
     case IrOpcode::kJSStoreNamed: {
       NamedAccess const& p = NamedAccessOf(node->op());
       NameRef(broker(), p.name());
+      break;
+    }
+    case IrOpcode::kLoadField: {
+      FieldAccess access = FieldAccessOf(node->op());
+      Handle<Map> handle;
+      if (access.map.ToHandle(&handle)) {
+        NameRef(broker(), handle);
+      }
       break;
     }
     default:
