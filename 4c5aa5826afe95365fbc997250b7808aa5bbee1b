@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "b471b1d8_f9f8beba",
+        "filename": "include/v8.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 9341,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-19T16:32:17Z",
+      "side": 1,
+      "message": "Not sure. I guess every caller is just going to smoosh those 3 things into an UnwindState anyway so might as well do it for them. Mike do you have an opinion?",
+      "parentUuid": "772f4265_8acec8d9",
+      "range": {
+        "startLine": 9341,
+        "startChar": 33,
+        "endLine": 9341,
+        "endChar": 64
+      },
+      "revId": "4c5aa5826afe95365fbc997250b7808aa5bbee1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39c24241_ea2feba2",
+        "filename": "include/v8.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 9341,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-19T16:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a7849ef_132f5fe2",
+      "range": {
+        "startLine": 9341,
+        "startChar": 5,
+        "endLine": 9341,
+        "endChar": 28
+      },
+      "revId": "4c5aa5826afe95365fbc997250b7808aa5bbee1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06245b7a_c7b0bd3e",
         "filename": "include/v8.h",
         "patchSetId": 35
@@ -68,6 +116,30 @@
       "revId": "4c5aa5826afe95365fbc997250b7808aa5bbee1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a047385_7c6366ac",
+        "filename": "include/v8.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 9352,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-19T16:32:17Z",
+      "side": 1,
+      "message": "This keeps it consistent with the rest of the unwinder which uses void* for everything",
+      "parentUuid": "06245b7a_c7b0bd3e",
+      "range": {
+        "startLine": 9352,
+        "startChar": 38,
+        "endLine": 9352,
+        "endChar": 43
+      },
+      "revId": "4c5aa5826afe95365fbc997250b7808aa5bbee1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
