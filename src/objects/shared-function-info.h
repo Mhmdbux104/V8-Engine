@@ -498,8 +498,7 @@ class SharedFunctionInfo : public HeapObject, public NeverReadOnlySpaceObject {
 
   // Flush compiled data from this function, setting it back to CompileLazy and
   // clearing any feedback metadata.
-  static inline void DiscardCompiled(Isolate* isolate,
-                                     Handle<SharedFunctionInfo> shared_info);
+  void DiscardCompiled(Isolate* isolate);
 
   // Check whether or not this function is inlineable.
   bool IsInlineable();

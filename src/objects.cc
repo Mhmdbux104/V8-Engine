@@ -13974,6 +13974,77 @@ bool SharedFunctionInfo::HasSourceCode() const {
          !reinterpret_cast<Script*>(script())->source()->IsUndefined(isolate);
 }
 
+void SharedFunctionInfo::DiscardCompiled(Isolate* isolate) {
+  DisallowHeapAllocation no_gc;
+  DCHECK(CanDiscardCompiled());
+
+  String* inferred_name_val = inferred_name();
+  int start_position = StartPosition();
+  int end_position = EndPosition();
+  int function_literal_id = FunctionLiteralId(isolate);
+
+  if (is_compiled()) {
+    HeapObject* outer_scope_info;
+    if (scope_info()->HasOuterScopeInfo()) {
+      outer_scope_info = scope_info()->OuterScopeInfo();
+    } else {
+      outer_scope_info = ReadOnlyRoots(isolate).the_hole_value();
+    }
+    // Raw setter to avoid validity checks, since we're performing the unusual
+    // task of decompiling.
+    set_raw_outer_scope_info_or_feedback_metadata(outer_scope_info);
+  } else {
+    DCHECK(outer_scope_info()->IsScopeInfo() ||
+           outer_scope_info()->IsTheHole());
+  }
+
+  if (HasUncompiledDataWithPreParsedScope()) {
+    // If this is uncompiled data with a pre-parsed scope data, we can just
+    // clear out the scope data and keep the uncompiled data.
+    ClearPreParsedScopeData();
+  } else {
+    // Replace the compiled data with a new UncompiledData, without pre-parsed
+    // scope, and update the function data to point to it. To avoid allocation,
+    // right-trim the compiled data to be the new UncompiledData.
+    HeapObject* compiled_data;
+    if (HasBytecodeArray()) {
+      compiled_data = GetBytecodeArray();
+    } else {
+      CHECK(HasAsmWasmData());
+      compiled_data = asm_wasm_data();
+    }
+
+    // The size of the old compiled data should always be larger than an
+    // UncompiledData object.
+    int compiled_data_size = compiled_data->Size();
+    CHECK_GE(compiled_data_size, UncompiledDataWithoutPreParsedScope::kSize);
+
+    // Swap the map.
+    Heap* heap = isolate->heap();
+    heap->NotifyObjectLayoutChange(compiled_data, compiled_data_size, no_gc);
+    compiled_data->synchronized_set_map(
+        GetReadOnlyRoots().uncompiled_data_without_pre_parsed_scope_map());
+
+    // Fill the remaining space with filler.
+    heap->CreateFillerObjectAt(
+        compiled_data->address() + UncompiledDataWithoutPreParsedScope::kSize,
+        compiled_data_size - UncompiledDataWithoutPreParsedScope::kSize,
+        ClearRecordedSlots::kYes);
+
+    // Initialize the uncompiled_data.
+    UncompiledData* uncompiled_data = UncompiledData::cast(compiled_data);
+    uncompiled_data->set_inferred_name(inferred_name_val);
+    uncompiled_data->set_start_position(start_position);
+    uncompiled_data->set_end_position(end_position);
+    uncompiled_data->set_function_literal_id(function_literal_id);
+    uncompiled_data->clear_padding();
+
+    // Use the raw function data setter to avoid
+    // validity checks, since we're performing the unusual task of decompiling.
+    set_function_data(uncompiled_data);
+  }
+}
+
 // static
 Handle<Object> SharedFunctionInfo::GetSourceCode(
     Handle<SharedFunctionInfo> shared) {
@@ -14329,7 +14400,7 @@ int SharedFunctionInfo::FunctionLiteralId(Isolate* isolate) const {
   }
 
   // Otherwise, search for the function in the SFI's script's function list,
-  // and return its index in that list.e
+  // and return its index in that list.
   return FindIndexInScript(isolate);
 }
 
