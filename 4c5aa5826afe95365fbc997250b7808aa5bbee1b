@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "772f4265_8acec8d9",
+        "filename": "include/v8.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 9341,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-19T13:34:41Z",
+      "side": 1,
+      "message": "Does it make sense to unify these three APIs to just return an UnwindState?",
+      "range": {
+        "startLine": 9341,
+        "startChar": 33,
+        "endLine": 9341,
+        "endChar": 64
+      },
+      "revId": "4c5aa5826afe95365fbc997250b7808aa5bbee1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a7849ef_132f5fe2",
+        "filename": "include/v8.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 9341,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-19T13:34:41Z",
+      "side": 1,
+      "message": "Do we need to add more comment on how often we need to call this to get up-to-date ranges?",
+      "range": {
+        "startLine": 9341,
+        "startChar": 5,
+        "endLine": 9341,
+        "endChar": 28
+      },
+      "revId": "4c5aa5826afe95365fbc997250b7808aa5bbee1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06245b7a_c7b0bd3e",
+        "filename": "include/v8.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 9352,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-19T13:34:41Z",
+      "side": 1,
+      "message": "SetStackLimit uses uintptr_t, does it make sense here too?",
+      "range": {
+        "startLine": 9352,
+        "startChar": 38,
+        "endLine": 9352,
+        "endChar": 43
+      },
+      "revId": "4c5aa5826afe95365fbc997250b7808aa5bbee1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
