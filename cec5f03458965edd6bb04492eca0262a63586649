@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "065583d3_8e935a48",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-19T16:01:31Z",
+      "side": 1,
+      "message": "Since the meat of the Cast/IS functions are implemented in CSA, I\u0027ve just added some quick comments.",
+      "parentUuid": "ac4bae63_f82fc29a",
+      "revId": "cec5f03458965edd6bb04492eca0262a63586649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fefa7c41_19581a7f",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -30,6 +48,30 @@
       "writtenOn": "2018-11-19T11:36:16Z",
       "side": 1,
       "message": "I think we should have a convention of always putting the Context first and making it implicit. However, the other BranchIf* functions don\u0027t adhere tho this (yet)...",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 960,
+        "endChar": 71
+      },
+      "revId": "cec5f03458965edd6bb04492eca0262a63586649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ea0025_cb8b8beb",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-19T16:01:31Z",
+      "side": 1,
+      "message": "I think it\u0027s probably fine to change this one --- Just a question, if `context` is implicit, is it possible to provide a custom one for cases where it\u0027s needed (which is not the case for this method currently)?",
+      "parentUuid": "fefa7c41_19581a7f",
       "range": {
         "startLine": 960,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "da995c12_7172811f",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-19T16:01:31Z",
+      "side": 1,
+      "message": "gone now",
+      "parentUuid": "c7e4aea6_8c18fa88",
+      "range": {
+        "startLine": 969,
+        "startChar": 0,
+        "endLine": 974,
+        "endChar": 1
+      },
+      "revId": "cec5f03458965edd6bb04492eca0262a63586649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "315f935d_751458dd",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -85,6 +151,30 @@
       "revId": "cec5f03458965edd6bb04492eca0262a63586649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59d2520_4224bb94",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-19T16:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315f935d_751458dd",
+      "range": {
+        "startLine": 1218,
+        "startChar": 0,
+        "endLine": 1222,
+        "endChar": 3
+      },
+      "revId": "cec5f03458965edd6bb04492eca0262a63586649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +215,30 @@
       "revId": "cec5f03458965edd6bb04492eca0262a63586649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff8ee22_4828eb41",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-19T16:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1de8381e_af012be9",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 65
+      },
+      "revId": "cec5f03458965edd6bb04492eca0262a63586649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
