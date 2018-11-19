@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d14a30db_17c0ac4f",
+        "filename": "src/snapshot/embedded-file-writer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-11-19T15:56:13Z",
+      "side": 1,
+      "message": "fair enough",
+      "parentUuid": "0491d891_9382375d",
+      "range": {
+        "startLine": 231,
+        "startChar": 36,
+        "endLine": 231,
+        "endChar": 46
+      },
+      "revId": "8dd54a077445380095d369308917f68eb9a1fc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cda2a1e_1c2a9a3e",
         "filename": "src/snapshot/embedded-file-writer.h",
         "patchSetId": 5
