@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5077262e_362632f7",
+        "filename": "src/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-19T22:02:24Z",
+      "side": 1,
+      "message": "Should we check for \"fast_c_sp \u003c\u003d sp\" to make sure it works for other calling conventions like stdcall (where callee removes arguments from the stack). Not sure if V8 supports any platform that uses such convention though.",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3106de85_da3c5893",
+        "filename": "src/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-19T22:02:24Z",
+      "side": 1,
+      "message": "nit: drop {}",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e079c44e_941796c3",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-19T22:02:24Z",
+      "side": 1,
+      "message": "Can it be null? If yes, then above lines will fail, right?",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d21527a_0f3ea561",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-19T22:02:24Z",
+      "side": 1,
+      "message": "Swap the assignments. Otherwise, when fp is set, but sp is not yet, the sampler code will assume it\u0027s already in the fast-call and use the wrong sp.",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
