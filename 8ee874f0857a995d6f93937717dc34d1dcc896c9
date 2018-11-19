@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c3de933_5632e520",
+        "filename": "src/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-19T08:48:42Z",
+      "side": 1,
+      "message": "I think this could go into IsolateData (\u003d data that is guaranteed to be easily accessible through the roots ptr)",
+      "revId": "8ee874f0857a995d6f93937717dc34d1dcc896c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
