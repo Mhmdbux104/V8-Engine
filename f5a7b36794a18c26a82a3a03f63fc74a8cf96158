@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "161a6c5d_3d6d16ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-19T22:12:08Z",
+      "side": 1,
+      "message": "Remove I32",
+      "revId": "f5a7b36794a18c26a82a3a03f63fc74a8cf96158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337bf331_183bd03f",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-19T22:12:08Z",
+      "side": 1,
+      "message": "Comment about why this is written as a string.",
+      "revId": "f5a7b36794a18c26a82a3a03f63fc74a8cf96158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce266ca3_700e5d80",
+        "filename": "test/mjsunit/wasm/wasm-constants.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-19T22:12:08Z",
+      "side": 1,
+      "message": "Remove I32",
+      "revId": "f5a7b36794a18c26a82a3a03f63fc74a8cf96158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
