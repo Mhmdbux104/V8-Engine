@@ -46,6 +46,30 @@
       "revId": "cef6c3a79bd935755706a49ae8c0bb000b61c6ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98c9379_1852daef",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-19T20:28:49Z",
+      "side": 1,
+      "message": "See https://chromium-review.googlesource.com/c/v8/v8/+/1342663",
+      "parentUuid": "37f30bbe_fb13165a",
+      "range": {
+        "startLine": 464,
+        "startChar": 2,
+        "endLine": 464,
+        "endChar": 10
+      },
+      "revId": "cef6c3a79bd935755706a49ae8c0bb000b61c6ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
