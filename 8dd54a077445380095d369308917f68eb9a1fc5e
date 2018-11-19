@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0491d891_9382375d",
+        "filename": "src/snapshot/embedded-file-writer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-19T15:52:24Z",
+      "side": 1,
+      "message": "Imo that only makes sense if we change the entire naming convention in the writer. All functions currently follow this style, e.g.:\n\n SectionText\n HexLiteral\n Comment\n Newline\n ...",
+      "parentUuid": "945f0924_d031357f",
+      "range": {
+        "startLine": 231,
+        "startChar": 36,
+        "endLine": 231,
+        "endChar": 46
+      },
+      "revId": "8dd54a077445380095d369308917f68eb9a1fc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2cda2a1e_1c2a9a3e",
         "filename": "src/snapshot/embedded-file-writer.h",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8bd6f321_45d737e8",
+        "filename": "src/snapshot/embedded-file-writer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-19T15:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cda2a1e_1c2a9a3e",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 5
+      },
+      "revId": "8dd54a077445380095d369308917f68eb9a1fc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdecf752_96260211",
         "filename": "src/snapshot/embedded-file-writer.h",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "8dd54a077445380095d369308917f68eb9a1fc5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f50e687_4d6796c4",
+        "filename": "src/snapshot/embedded-file-writer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-19T15:52:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdecf752_96260211",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "8dd54a077445380095d369308917f68eb9a1fc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
