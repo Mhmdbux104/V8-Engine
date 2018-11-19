@@ -226,7 +226,37 @@ SafeStackFrameIterator::SafeStackFrameIterator(
   StackFrame::Type type;
   ThreadLocalTop* top = isolate->thread_local_top();
   bool advance_frame = true;
-  if (IsValidTop(top)) {
+
+  Address fast_c_fp = isolate->isolate_data()->fast_c_call_caller_fp();
+  Address fast_c_sp = isolate->isolate_data()->fast_c_call_caller_sp();
+  // 'Fast C calls' are a special type of C call where we call directly from JS
+  // to C without an exit frame inbetween. The CEntryStub is responsible for
+  // setting Isolate::c_entry_fp, meaning that it won't be set for fast C calls.
+  // To keep the stack itereable, we store the FP and SP of the caller of the
+  // fast C call on the isolate. This is guaranteed to be the topmost JS frame,
+  // because fast C calls cannot call back into JS. We start iterating the stack
+  // from this topmost JS frame.
+  // Check that both are set, because we can interrupt the setting of the FP and
+  // SP themselves.
+  if (fast_c_fp && fast_c_sp) {
+    // Once the FP and SP are set, we could still be directly before or directly
+    // after the call instruction. This is a problem because the PC we derive
+    // from the SP would be garbage in this case. We can detect this by checking
+    // whether the current SP is the same as the stored SP.
+    if (fast_c_sp == sp) {
+      return;
+    }
+
+    type = StackFrame::Type::OPTIMIZED;
+    top_frame_type_ = type;
+    state.fp = fast_c_fp;
+    state.sp = fast_c_sp;
+    // The saved SP was taken right before the call instruction, so the return
+    // address will be the next thing on the stack.
+    state.pc_address = reinterpret_cast<Address*>(fast_c_sp - kRegisterSize);
+
+    advance_frame = false;
+  } else if (IsValidTop(top)) {
     type = ExitFrame::GetStateForFramePointer(Isolate::c_entry_fp(top), &state);
     top_frame_type_ = type;
   } else if (IsValidStackAddress(fp)) {

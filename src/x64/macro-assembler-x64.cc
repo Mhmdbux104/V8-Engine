@@ -2663,7 +2663,23 @@ void TurboAssembler::CallCFunction(Register function, int num_arguments) {
     CheckStackAlignment();
   }
 
+  // Save the frame pointer and PC address so that the stack layout remains
+  // iterable, even without an ExitFrame which normally exists between JS and C
+  // frames. We actually save the stack pointer here, and then the call pushes
+  // the current PC as the return address. The profiler will read the saved SP
+  // and then add a pointer size to it to find the PC/return address.
+  Operand saved_fp_address(kRootRegister,
+                           IsolateData::fast_c_call_caller_fp_offset());
+  Operand saved_sp_address(kRootRegister,
+                           IsolateData::fast_c_call_caller_sp_offset());
+  movp(saved_fp_address, rbp);
+  movp(saved_sp_address, rsp);
+
   call(function);
+
+  movp(saved_fp_address, Immediate(0));
+  movp(saved_sp_address, Immediate(0));
+
   DCHECK_NE(base::OS::ActivationFrameAlignment(), 0);
   DCHECK_GE(num_arguments, 0);
   int argument_slots_on_stack =
