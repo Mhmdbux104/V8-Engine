@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "945f0924_d031357f",
+        "filename": "src/snapshot/embedded-file-writer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-11-19T15:41:26Z",
+      "side": 1,
+      "message": "I find this function name really confusing - Sorry if I introduced it - since it doesn\u0027t look like it has side-effects.\n\nCan you rename it to WriteHexLiteral?",
+      "range": {
+        "startLine": 231,
+        "startChar": 36,
+        "endLine": 231,
+        "endChar": 46
+      },
+      "revId": "8dd54a077445380095d369308917f68eb9a1fc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cda2a1e_1c2a9a3e",
+        "filename": "src/snapshot/embedded-file-writer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-11-19T15:41:26Z",
+      "side": 1,
+      "message": "could you factor out the constants into the #ifdef and then share the loop.\nYou\u0027ll need to macro WriteQuad and WriteOcta but it will be clearer what code you\u0027re sharing.",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 5
+      },
+      "revId": "8dd54a077445380095d369308917f68eb9a1fc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdecf752_96260211",
+        "filename": "src/snapshot/embedded-file-writer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2018-11-19T15:41:26Z",
+      "side": 1,
+      "message": "these 2 lines are shared in both paths of the #ifdef",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "8dd54a077445380095d369308917f68eb9a1fc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
