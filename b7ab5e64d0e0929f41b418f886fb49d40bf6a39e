@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8578ef74_f88c7f90",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14020,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-19T15:45:25Z",
+      "side": 1,
+      "message": "could there be a static asserts on UncompiledDataWithoutPreParsedScope::kSize and BytecodeArray:kHeaderSize / whatever the equivalent for AsmWasmData is?",
+      "range": {
+        "startLine": 14020,
+        "startChar": 4,
+        "endLine": 14020,
+        "endChar": 12
+      },
+      "revId": "b7ab5e64d0e0929f41b418f886fb49d40bf6a39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ead81a_4040e144",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14044,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-19T15:45:25Z",
+      "side": 1,
+      "message": "this set is unnecessary with the trimming, no? Maybe a DCHECK instead?",
+      "range": {
+        "startLine": 14044,
+        "startChar": 4,
+        "endLine": 14044,
+        "endChar": 39
+      },
+      "revId": "b7ab5e64d0e0929f41b418f886fb49d40bf6a39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
