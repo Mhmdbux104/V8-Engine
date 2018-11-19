@@ -132,6 +132,9 @@ constexpr int kIntptrSize = sizeof(intptr_t);
 constexpr int kUIntptrSize = sizeof(uintptr_t);
 constexpr int kPointerSize = sizeof(void*);
 constexpr int kPointerHexDigits = kPointerSize == 4 ? 8 : 12;
+// TODO(ishell): use kTaggedSize instead of kPointerSize for the cases where
+// we store tagged values.
+constexpr int kTaggedSize = kPointerSize;
 #if V8_TARGET_ARCH_X64 && V8_TARGET_ARCH_32_BIT
 constexpr int kRegisterSize = kPointerSize + kPointerSize;
 #else
