@@ -18,8 +18,7 @@ StringHasher::StringHasher(int length, uint64_t seed)
     : length_(length),
       raw_running_hash_(static_cast<uint32_t>(seed)),
       array_index_(0),
-      is_array_index_(0 < length_ && length_ <= String::kMaxArrayIndexSize),
-      is_first_char_(true) {
+      is_array_index_(IsInRange(length, 1, String::kMaxArrayIndexSize)) {
   DCHECK(FLAG_randomize_hashes || raw_running_hash_ == 0);
 }
 
@@ -44,24 +43,14 @@ uint32_t StringHasher::GetHashCore(uint32_t running_hash) {
   return running_hash;
 }
 
+template <typename Char>
 uint32_t StringHasher::ComputeRunningHash(uint32_t running_hash,
-                                          const uc16* chars, int length) {
-  DCHECK_NOT_NULL(chars);
-  DCHECK_GE(length, 0);
-  for (int i = 0; i < length; ++i) {
+                                          const Char* chars, int length) {
+  DCHECK_LE(0, length);
+  DCHECK_IMPLIES(0 < length, chars != nullptr);
+  const Char* end = &chars[length];
+  while (chars != end) {
     running_hash = AddCharacterCore(running_hash, *chars++);
-  }
-  return running_hash;
-}
-
-uint32_t StringHasher::ComputeRunningHashOneByte(uint32_t running_hash,
-                                                 const char* chars,
-                                                 int length) {
-  DCHECK_NOT_NULL(chars);
-  DCHECK_GE(length, 0);
-  for (int i = 0; i < length; ++i) {
-    uint16_t c = static_cast<uint16_t>(*chars++);
-    running_hash = AddCharacterCore(running_hash, c);
   }
   return running_hash;
 }
@@ -79,19 +68,13 @@ bool StringHasher::UpdateIndex(uint16_t c) {
     return false;
   }
   int d = c - '0';
-  if (is_first_char_) {
-    is_first_char_ = false;
-    if (d == 0 && length_ > 1) {
-      is_array_index_ = false;
-      return false;
-    }
-  }
   if (array_index_ > 429496729U - ((d + 3) >> 3)) {
     is_array_index_ = false;
     return false;
   }
   array_index_ = array_index_ * 10 + d;
-  return true;
+  is_array_index_ = array_index_ != 0 || length_ == 1;
+  return is_array_index_;
 }
 
 template <typename Char>
@@ -107,18 +90,36 @@ inline void StringHasher::AddCharacters(const Char* chars, int length) {
       }
     }
   }
-  for (; i < length; i++) {
-    DCHECK(!is_array_index_);
-    AddCharacter(chars[i]);
-  }
+  raw_running_hash_ =
+      ComputeRunningHash(raw_running_hash_, &chars[i], length - i);
 }
 
 template <typename schar>
 uint32_t StringHasher::HashSequentialString(const schar* chars, int length,
                                             uint64_t seed) {
-  StringHasher hasher(length, seed);
-  if (!hasher.has_trivial_hash()) hasher.AddCharacters(chars, length);
-  return hasher.GetHashField();
+  if (IsInRange(length, 1, String::kMaxArrayIndexSize) &&
+      IsDecimalDigit(chars[0]) && (length == 1 || chars[0] != '0')) {
+    uint32_t index = chars[0] - '0';
+    int i = 1;
+    while (true) {
+      if (i == length) return MakeArrayIndexHash(index, length);
+      schar c = chars[i++];
+      if (!IsDecimalDigit(c)) break;
+      int d = c - '0';
+      if (index > 429496729U - ((d + 3) >> 3)) break;
+      index = index * 10 + d;
+    }
+  }
+
+  if (length > String::kMaxHashCalcLength) {
+    return (length << String::kHashShift) | String::kIsNotArrayIndexMask;
+  }
+
+  uint32_t hash =
+      ComputeRunningHash(static_cast<uint32_t>(seed), chars, length);
+
+  return (GetHashCore(hash) << String::kHashShift) |
+         String::kIsNotArrayIndexMask;
 }
 
 IteratingStringHasher::IteratingStringHasher(int len, uint64_t seed)
