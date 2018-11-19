@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b46f696_48edbf9c",
+        "filename": "src/builtins/object-fromentries.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-19T08:13:20Z",
+      "side": 1,
+      "message": "q: Not familiar with how torque handles this, what happens if no receiver argument is passed? Does torque automatically substitute in undefined? Do we have a test for that?",
+      "revId": "cec5f03458965edd6bb04492eca0262a63586649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
