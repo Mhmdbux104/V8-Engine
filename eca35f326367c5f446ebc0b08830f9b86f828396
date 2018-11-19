@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4869bb6_3bf99e06",
+        "filename": "src/string-hasher-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-19T15:53:54Z",
+      "side": 1,
+      "message": "Add some comments about what fast paths these are? Maybe add some DCHECKs that they match the iterating version?",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "eca35f326367c5f446ebc0b08830f9b86f828396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6ada9e_2149c370",
+        "filename": "src/string-hasher-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-19T15:53:54Z",
+      "side": 1,
+      "message": "maybe extract to a function, e.g. bool TryAddIndexChar(uint32_t* current_index, char c)",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 31
+      },
+      "revId": "eca35f326367c5f446ebc0b08830f9b86f828396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
