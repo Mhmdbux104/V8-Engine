@@ -16,7 +16,8 @@ namespace internal {
 
 typedef compiler::CodeAssemblerState CodeAssemblerState;
 
-class PromiseBuiltinsAssembler : public CodeStubAssembler {
+class PromiseBuiltinsAssembler : public CodeStubAssembler,
+                                 public IteratorBuiltinsFromDSLAssembler {
  public:
   enum PromiseResolvingFunctionContextSlot {
     // The promise which resolve/reject callbacks fulfill.
@@ -72,7 +73,7 @@ class PromiseBuiltinsAssembler : public CodeStubAssembler {
   };
 
   explicit PromiseBuiltinsAssembler(compiler::CodeAssemblerState* state)
-      : CodeStubAssembler(state) {}
+      : CodeStubAssembler(state), IteratorBuiltinsFromDSLAssembler(state) {}
   // These allocate and initialize a promise with pending state and
   // undefined fields.
   //
@@ -182,10 +183,9 @@ class PromiseBuiltinsAssembler : public CodeStubAssembler {
 
   Node* CreateThrowerFunction(Node* reason, Node* native_context);
 
-  Node* PerformPromiseAll(
-      Node* context, Node* constructor, Node* capability,
-      const IteratorBuiltinsFromDSLAssembler::IteratorRecord& record,
-      Label* if_exception, Variable* var_exception);
+  Node* PerformPromiseAll(Node* context, Node* constructor, Node* capability,
+                          const IteratorRecord& record, Label* if_exception,
+                          Variable* var_exception);
 
   void SetForwardingHandlerIfTrue(Node* context, Node* condition,
                                   const NodeGenerator& object);
