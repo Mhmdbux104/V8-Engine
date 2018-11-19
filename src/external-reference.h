@@ -70,6 +70,8 @@ class StatsCounter;
   V(debug_restart_fp_address, "Debug::restart_fp_address()")                   \
   V(wasm_thread_in_wasm_flag_address_address,                                  \
     "&Isolate::thread_in_wasm_flag_address")                                   \
+  V(fast_c_call_caller_fp, "IsolateData::fast_c_call_caller_fp_address")       \
+  V(fast_c_call_caller_sp, "IsolateData::fast_c_call_caller_sp_address")       \
   EXTERNAL_REFERENCE_LIST_NON_INTERPRETED_REGEXP(V)
 
 #define EXTERNAL_REFERENCE_LIST(V)                                            \
