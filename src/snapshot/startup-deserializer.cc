@@ -47,7 +47,7 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
 
     // Flush the instruction cache for the entire code-space. Must happen after
     // builtins deserialization.
-    FlushICacheForNewIsolate();
+    FlushICache();
   }
 
   isolate->heap()->set_native_contexts_list(
@@ -59,9 +59,7 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
         ReadOnlyRoots(isolate).undefined_value());
   }
 
-  // Issue code events for newly deserialized code objects.
-  LOG_CODE_EVENT(isolate, LogCodeObjects());
-  LOG_CODE_EVENT(isolate, LogCompiledFunctions());
+  LogNewObjectEvents();
 
   isolate->builtins()->MarkInitialized();
 
@@ -77,7 +75,7 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
   }
 }
 
-void StartupDeserializer::FlushICacheForNewIsolate() {
+void StartupDeserializer::FlushICache() {
   DCHECK(!deserializing_user_code());
   // The entire isolate is newly deserialized. Simply flush all code pages.
   for (Page* p : *isolate()->heap()->code_space()) {
@@ -87,24 +85,23 @@ void StartupDeserializer::FlushICacheForNewIsolate() {
 
 void StartupDeserializer::PrintDisassembledCodeObjects() {
 #ifdef ENABLE_DISASSEMBLER
-  if (FLAG_print_builtin_code) {
-    Heap* heap = isolate()->heap();
-    HeapIterator iterator(heap);
-    DisallowHeapAllocation no_gc;
+  if (!FLAG_print_builtin_code) return;
+  Heap* heap = isolate()->heap();
+  HeapIterator iterator(heap);
+  DisallowHeapAllocation no_gc;
 
-    CodeTracer::Scope tracing_scope(isolate()->GetCodeTracer());
-    OFStream os(tracing_scope.file());
+  CodeTracer::Scope tracing_scope(isolate()->GetCodeTracer());
+  OFStream os(tracing_scope.file());
 
-    for (HeapObject* obj = iterator.next(); obj != nullptr;
-         obj = iterator.next()) {
-      if (obj->IsCode()) {
-        Code code = Code::cast(obj);
-        // Printing of builtins and bytecode handlers is handled during their
-        // deserialization.
-        if (code->kind() != Code::BUILTIN &&
-            code->kind() != Code::BYTECODE_HANDLER) {
-          code->PrintBuiltinCode(isolate(), nullptr);
-        }
+  for (HeapObject* obj = iterator.next(); obj != nullptr;
+       obj = iterator.next()) {
+    if (obj->IsCode()) {
+      Code code = Code::cast(obj);
+      // Printing of builtins and bytecode handlers is handled during their
+      // deserialization.
+      if (code->kind() != Code::BUILTIN &&
+          code->kind() != Code::BYTECODE_HANDLER) {
+        code->PrintBuiltinCode(isolate(), nullptr);
       }
     }
   }
