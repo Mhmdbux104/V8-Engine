@@ -735,6 +735,8 @@ StartupData SnapshotCreator::CreateBlob(
     isolate->heap()->CompactWeakArrayLists(internal::TENURED);
   }
 
+  i::DisallowHeapAllocation no_gc_from_here_on;
+
   isolate->heap()->read_only_space()->ClearStringPaddingIfNeeded();
 
   if (function_code_handling == FunctionCodeHandling::kClear) {
@@ -758,13 +760,10 @@ StartupData SnapshotCreator::CreateBlob(
         }
       }
     }
-    i::AllowHeapAllocation allocate_for_discard;
     for (i::Handle<i::SharedFunctionInfo> shared : sfis_to_clear) {
-      i::SharedFunctionInfo::DiscardCompiled(isolate, shared);
+      shared->DiscardCompiled(isolate);
     }
   }
-
-  i::DisallowHeapAllocation no_gc_from_here_on;
 
   int num_contexts = num_additional_contexts + 1;
   std::vector<i::Context*> contexts;
