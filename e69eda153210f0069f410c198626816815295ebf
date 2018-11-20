@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a3ba966_3cfb22b8",
+        "filename": "src/external-reference.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-20T10:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd8c458_a1b923e7",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5077262e_362632f7",
         "filename": "src/frames.cc",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "e69eda153210f0069f410c198626816815295ebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e2f63f0_eebbfd60",
+        "filename": "src/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-20T10:36:55Z",
+      "side": 1,
+      "message": "I think we only use stdcall for the Win32 API.. not sure if it is generally supported outside of that but given that this is the safe stack frame iterator, we should bail out if something doesn\u0027t make sense so I\u0027ll add this",
+      "parentUuid": "5077262e_362632f7",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3ea8e394_02676842",
+        "filename": "src/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-20T10:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3106de85_da3c5893",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82b1852c_399ede8e",
         "filename": "src/frames.cc",
         "patchSetId": 8
@@ -67,6 +121,24 @@
       "revId": "e69eda153210f0069f410c198626816815295ebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a841d2_ecc3c1b0",
+        "filename": "src/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-20T10:36:55Z",
+      "side": 1,
+      "message": "The problem is that we don\u0027t know the actual frame type. In the future we could check against the embedded builtins range to distinguish between builtin and optimized. But these could be wasm frames, psosibly even interpreter frames, although I think the interpreter only does fast c calls via builtins e.g. call to an IC, then the IC does a fast c call. So this is kind of... best guess for now",
+      "parentUuid": "82b1852c_399ede8e",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "eaaf455e_d3078874",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-20T10:36:55Z",
+      "side": 1,
+      "message": "Yes it can be null - wasm uses this with a null isolate so this has coverage already. The external references in this case are just offsets to the isolate pointer so they won\u0027t fail with a null isolate, they just won\u0027t make sense.",
+      "parentUuid": "e079c44e_941796c3",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d21527a_0f3ea561",
         "filename": "src/ia32/macro-assembler-ia32.cc",
         "patchSetId": 8
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "2a0fd7e4_22933154",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-20T10:36:55Z",
+      "side": 1,
+      "message": "Nice, thanks",
+      "parentUuid": "8d21527a_0f3ea561",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "801813f1_5c0cbf18",
         "filename": "src/isolate-data.h",
         "patchSetId": 8
@@ -118,6 +226,24 @@
       "revId": "e69eda153210f0069f410c198626816815295ebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c702b4e9_6f0a0885",
+        "filename": "src/isolate-data.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-20T10:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "801813f1_5c0cbf18",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
