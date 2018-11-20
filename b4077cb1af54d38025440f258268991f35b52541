@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5aa07ac1_a7b9c55d",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-20T15:40:21Z",
+      "side": 1,
+      "message": "nit: hpayer ;)",
+      "revId": "b4077cb1af54d38025440f258268991f35b52541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5acfe9f7_75a672e2",
         "filename": "src/snapshot/serializer-common.h",
         "patchSetId": 3
