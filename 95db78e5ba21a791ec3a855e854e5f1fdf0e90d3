@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "630628c7_fbcb5744",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-20T09:05:42Z",
+      "side": 1,
+      "message": "Could you please add a comment explaining why these are not handled?",
+      "range": {
+        "startLine": 615,
+        "startChar": 6,
+        "endLine": 618,
+        "endChar": 39
+      },
+      "revId": "95db78e5ba21a791ec3a855e854e5f1fdf0e90d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
