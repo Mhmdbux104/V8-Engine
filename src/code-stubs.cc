@@ -275,10 +275,7 @@ TF_STUB(ElementsTransitionAndStoreStub, CodeStubAssembler) {
   Node* vector = Parameter(Descriptor::kVector);
   Node* context = Parameter(Descriptor::kContext);
 
-  Comment(
-      "ElementsTransitionAndStoreStub: from_kind=%s, to_kind=%s, store_mode=%d",
-      ElementsKindToString(stub->from_kind()),
-      ElementsKindToString(stub->to_kind()), stub->store_mode());
+  Comment("ElementsTransitionAndStoreStub: store_mode=%d", stub->store_mode());
 
   Label miss(this);
 
@@ -286,19 +283,19 @@ TF_STUB(ElementsTransitionAndStoreStub, CodeStubAssembler) {
     // Tracing elements transitions is the job of the runtime.
     Goto(&miss);
   } else {
-    TransitionElementsKind(receiver, map, stub->from_kind(), stub->to_kind(),
-                           &miss);
-    EmitElementStore(receiver, key, value, stub->to_kind(), stub->store_mode(),
-                     &miss, context);
+    DispatchForElementsKindTransition(
+        LoadElementsKind(receiver), LoadMapElementsKind(map),
+        [=, &miss](ElementsKind from_kind, ElementsKind to_kind) {
+          TransitionElementsKind(receiver, map, from_kind, to_kind, &miss);
+          EmitElementStore(receiver, key, value, stub->store_mode(), &miss,
+                           context);
+        });
     Return(value);
   }
 
   BIND(&miss);
-  {
-    Comment("Miss");
-    TailCallRuntime(Runtime::kElementsTransitionAndStoreIC_Miss, context,
-                    receiver, key, value, map, slot, vector);
-  }
+  TailCallRuntime(Runtime::kElementsTransitionAndStoreIC_Miss, context,
+                  receiver, key, value, map, slot, vector);
 }
 
 int JSEntryStub::GenerateHandlerTable(MacroAssembler* masm) {
@@ -308,8 +305,7 @@ int JSEntryStub::GenerateHandlerTable(MacroAssembler* masm) {
 }
 
 TF_STUB(StoreFastElementStub, CodeStubAssembler) {
-  Comment("StoreFastElementStub: elements_kind=%s, store_mode=%d",
-          ElementsKindToString(stub->elements_kind()), stub->store_mode());
+  Comment("StoreFastElementStub: store_mode=%d", stub->store_mode());
 
   Node* receiver = Parameter(Descriptor::kReceiver);
   Node* key = Parameter(Descriptor::kName);
@@ -320,30 +316,23 @@ TF_STUB(StoreFastElementStub, CodeStubAssembler) {
 
   Label miss(this);
 
-  EmitElementStore(receiver, key, value, stub->elements_kind(),
-                   stub->store_mode(), &miss, context);
+  DispatchByElementsKind(LoadElementsKind(receiver),
+                         [=, &miss](ElementsKind elements_kind) {
+                           EmitElementStore(receiver, key, value, elements_kind,
+                                            stub->store_mode(), &miss, context);
+                         });
   Return(value);
 
   BIND(&miss);
-  {
-    Comment("Miss");
-    TailCallRuntime(Runtime::kKeyedStoreIC_Miss, context, value, slot, vector,
-                    receiver, key);
-  }
+  TailCallRuntime(Runtime::kKeyedStoreIC_Miss, context, value, slot, vector,
+                  receiver, key);
 }
 
 // static
 void StoreFastElementStub::GenerateAheadOfTime(Isolate* isolate) {
-  StoreFastElementStub(isolate, HOLEY_ELEMENTS, STANDARD_STORE).GetCode();
-  StoreFastElementStub(isolate, HOLEY_ELEMENTS,
-                       STORE_AND_GROW_NO_TRANSITION_HANDLE_COW)
+  StoreFastElementStub(isolate, STANDARD_STORE).GetCode();
+  StoreFastElementStub(isolate, STORE_AND_GROW_NO_TRANSITION_HANDLE_COW)
       .GetCode();
-  for (int i = FIRST_FAST_ELEMENTS_KIND; i <= LAST_FAST_ELEMENTS_KIND; i++) {
-    ElementsKind kind = static_cast<ElementsKind>(i);
-    StoreFastElementStub(isolate, kind, STANDARD_STORE).GetCode();
-    StoreFastElementStub(isolate, kind, STORE_AND_GROW_NO_TRANSITION_HANDLE_COW)
-        .GetCode();
-  }
 }
 
 
