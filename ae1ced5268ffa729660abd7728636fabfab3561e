@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15b13d1e_0e3728d8",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-20T19:33:13Z",
+      "side": 1,
+      "message": "This should use the elements-kind-specific overload for {to_kind}, not the generic version that emits 22 cases.",
+      "range": {
+        "startLine": 290,
+        "startChar": 10,
+        "endLine": 290,
+        "endChar": 26
+      },
+      "revId": "ae1ced5268ffa729660abd7728636fabfab3561e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
