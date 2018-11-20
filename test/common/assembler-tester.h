@@ -23,6 +23,10 @@ static inline uint8_t* AllocateAssemblerBuffer(
   return static_cast<uint8_t*>(result);
 }
 
+static inline bool FreeAssemblerBuffer(uint8_t* buffer, size_t size) {
+  return FreePages(GetPlatformPageAllocator(), buffer, size);
+}
+
 static inline void MakeAssemblerBufferExecutable(uint8_t* buffer,
                                                  size_t allocated) {
   // Flush the instruction cache as part of making the buffer executable.
