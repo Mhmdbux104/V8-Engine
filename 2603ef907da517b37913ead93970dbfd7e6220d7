@@ -22,6 +22,30 @@
       "revId": "2603ef907da517b37913ead93970dbfd7e6220d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85210356_7e32babd",
+        "filename": "src/parsing/scanner-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-11-20T12:45:37Z",
+      "side": 1,
+      "message": "Good catch. Added a check for !NeedsSlowPath since that\u0027s the only flag we\u0027ll check on scan_flags beyond CanBeKeyword.",
+      "parentUuid": "2e3ee710_ce09d435",
+      "range": {
+        "startLine": 256,
+        "startChar": 6,
+        "endLine": 256,
+        "endChar": 16
+      },
+      "revId": "2603ef907da517b37913ead93970dbfd7e6220d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
