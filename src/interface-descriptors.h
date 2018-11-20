@@ -77,6 +77,7 @@ namespace internal {
   V(WasmMemoryGrow)                   \
   V(WasmThrow)                        \
   V(WasmAtomicWake)                   \
+  V(WasmAtomicWait32)                 \
   V(CloneObjectWithVector)            \
   BUILTIN_LIST_TFS(V)
 
@@ -1112,6 +1113,16 @@ class WasmAtomicWakeDescriptor final : public CallInterfaceDescriptor {
                                     MachineType::Uint32(),  // kAddress
                                     MachineType::Uint32())  // kCount
   DECLARE_DESCRIPTOR(WasmAtomicWakeDescriptor, CallInterfaceDescriptor)
+};
+
+class WasmAtomicWait32Descriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kAddress, kExpectedValue, kTimeout)
+  DEFINE_RESULT_AND_PARAMETER_TYPES(MachineType::Uint32(),   // result 1
+                                    MachineType::Uint32(),   // kAddress
+                                    MachineType::Int32(),    // kExpectedValue
+                                    MachineType::Float64())  // kTimeout
+  DECLARE_DESCRIPTOR(WasmAtomicWait32Descriptor, CallInterfaceDescriptor)
 };
 
 class CloneObjectWithVectorDescriptor final : public CallInterfaceDescriptor {
