@@ -2494,7 +2494,7 @@ TEST(NativeFrameStackTrace) {
     i::PrintF("Ratio: %f\n", valid_samples_ratio);
     // TODO(alph): Investigate other causes of dropped frames. The ratio
     // should be close to 99%.
-    CHECK_GE(valid_samples_ratio, 0.3);
+    CHECK_GE(valid_samples_ratio, 0.75);
   }
 
   profile->Delete();

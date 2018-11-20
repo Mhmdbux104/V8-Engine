@@ -76,6 +76,12 @@ class IsolateData final {
     return kVirtualCallTargetRegisterOffset - kIsolateRootBias;
   }
 
+  // The FP and SP that are saved right before a 'Fast-C-Call'.
+  Address* fast_c_call_caller_fp_address() { return &fast_c_call_caller_fp_; }
+  Address* fast_c_call_caller_sp_address() { return &fast_c_call_caller_sp_; }
+  Address fast_c_call_caller_fp() { return fast_c_call_caller_fp_; }
+  Address fast_c_call_caller_sp() { return fast_c_call_caller_sp_; }
+
   // Returns true if this address points to data stored in this instance.
   // If it's the case then the value can be accessed indirectly through the
   // root register.
@@ -110,6 +116,8 @@ class IsolateData final {
   V(kBuiltinsTableOffset, Builtins::builtin_count* kPointerSize)          \
   V(kMagicNumberOffset, kIntptrSize)                                      \
   V(kVirtualCallTargetRegisterOffset, kPointerSize)                       \
+  V(kFastCCallCallerFPOffset, kPointerSize)                               \
+  V(kFastCCallCallerSPOffset, kPointerSize)                               \
   /* This padding aligns IsolateData size by 8 bytes. */                  \
   V(kPaddingOffset,                                                       \
     8 + RoundUp<8>(static_cast<int>(kPaddingOffset)) - kPaddingOffset)    \
@@ -152,6 +160,13 @@ class IsolateData final {
   // ia32 (otherwise the arguments adaptor call runs out of registers).
   void* virtual_call_target_register_ = nullptr;
 
+  // Stores the state of the caller for 'Fast-C-Calls' so that the sampling CPU
+  // profiler can iterate the stack during such calls. These are stored on
+  // IsolateData so that they can be stored to with only one move instruction in
+  // compiled code.
+  Address fast_c_call_caller_fp_ = kNullAddress;
+  Address fast_c_call_caller_sp_ = kNullAddress;
+
   // Ensure the size is 8-byte aligned in order to make alignment of the field
   // following the IsolateData field predictable. This solves the issue with
   // C++ compilers for 32-bit platforms which are not consistent at aligning
@@ -192,6 +207,10 @@ void IsolateData::AssertPredictableLayout() {
                 kExternalMemoryLlimitOffset);
   STATIC_ASSERT(offsetof(IsolateData, external_memory_at_last_mark_compact_) ==
                 kExternalMemoryAtLastMarkCompactOffset);
+  STATIC_ASSERT(offsetof(IsolateData, fast_c_call_caller_fp_) ==
+                kFastCCallCallerFPOffset);
+  STATIC_ASSERT(offsetof(IsolateData, fast_c_call_caller_sp_) ==
+                kFastCCallCallerSPOffset);
   STATIC_ASSERT(sizeof(IsolateData) == IsolateData::kSize);
 }
 
