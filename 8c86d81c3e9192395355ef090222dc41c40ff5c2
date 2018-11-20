@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "daeaa58b_9581a3ea",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-20T10:58:52Z",
+      "side": 1,
+      "message": "That\u0027s only possible if declaration and definition are merged. I did this now in PS4, as it also saves the explicit definition in the assembler-*.cc.",
+      "parentUuid": "74d2e6b8_c85923cc",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 43
+      },
+      "revId": "8c86d81c3e9192395355ef090222dc41c40ff5c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5950a8b8_1101866a",
         "filename": "src/base/macros.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "8c86d81c3e9192395355ef090222dc41c40ff5c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19009cfd_bef7820e",
+        "filename": "src/base/macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-20T10:58:52Z",
+      "side": 1,
+      "message": "Ack, removed.",
+      "parentUuid": "5950a8b8_1101866a",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 71
+      },
+      "revId": "8c86d81c3e9192395355ef090222dc41c40ff5c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
