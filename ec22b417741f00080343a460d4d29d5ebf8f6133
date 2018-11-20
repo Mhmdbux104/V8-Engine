@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "800a82bd_05f19e3e",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-20T14:11:49Z",
+      "side": 1,
+      "message": "nit: We could add a brief one or two line comment explaining the rough approach behind this queue (i.e. that it is essentially a simple priority queue maintaining a set of classes of priorities depending on the local/non-global heuristic implemented in {PriorityClass}).",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "ec22b417741f00080343a460d4d29d5ebf8f6133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10e101db_9c720fea",
+        "filename": "src/compiler/scheduler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-20T14:11:49Z",
+      "side": 1,
+      "message": "nit: Please keep alpha-sorted.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "ec22b417741f00080343a460d4d29d5ebf8f6133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
