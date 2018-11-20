@@ -65,10 +65,7 @@ CodeGenerator::CodeGenerator(
       deoptimization_exits_(zone()),
       deoptimization_states_(zone()),
       deoptimization_literals_(zone()),
-      inlined_function_count_(0),
       translations_(zone()),
-      handler_table_offset_(0),
-      last_lazy_deopt_pc_(0),
       caller_registers_saved_(false),
       jump_tables_(nullptr),
       ools_(nullptr),
@@ -403,6 +400,9 @@ MaybeHandle<Code> CodeGenerator::FinalizeCode() {
   if (unwinding_info_writer_.eh_frame_writer()) {
     unwinding_info_writer_.eh_frame_writer()->GetEhFrame(&desc);
   }
+
+  constant_pool_offset_ =
+      desc.instr_size - desc.constant_pool_size - desc.code_comments_size;
 
   MaybeHandle<Code> maybe_code = isolate()->factory()->TryNewCode(
       desc, info()->code_kind(), Handle<Object>(), info()->builtin_index(),
