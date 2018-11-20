@@ -295,8 +295,27 @@ RUNTIME_FUNCTION(Runtime_WasmI32AtomicWait) {
                                      base::Time::kMicrosecondsPerMillisecond);
   Handle<JSArrayBuffer> array_buffer =
       getSharedArrayBuffer(instance, isolate, address);
-  return FutexEmulation::Wait(isolate, array_buffer, address, expected_value,
-                              timeout);
+  return FutexEmulation::Wait32(isolate, array_buffer, address, expected_value,
+                                timeout);
+}
+
+RUNTIME_FUNCTION(Runtime_WasmI64AtomicWait) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(5, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
+  CONVERT_NUMBER_CHECKED(uint32_t, address, Uint32, args[1]);
+  CONVERT_NUMBER_CHECKED(uint32_t, expected_value_top, Uint32, args[2]);
+  CONVERT_NUMBER_CHECKED(uint32_t, expected_value_bottom, Uint32, args[3]);
+  CONVERT_DOUBLE_ARG_CHECKED(timeout, 4);
+  int64_t expected_value = static_cast<int64_t>(expected_value_top) << 32;
+  expected_value |= static_cast<int64_t>(expected_value_bottom);
+  timeout = timeout < 0 ? V8_INFINITY
+                        : timeout / (base::Time::kNanosecondsPerMicrosecond *
+                                     base::Time::kMicrosecondsPerMillisecond);
+  Handle<JSArrayBuffer> array_buffer =
+      getSharedArrayBuffer(instance, isolate, address);
+  return FutexEmulation::Wait64(isolate, array_buffer, address, expected_value,
+                                timeout);
 }
 
 }  // namespace internal
