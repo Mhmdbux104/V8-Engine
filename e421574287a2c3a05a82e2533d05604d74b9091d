@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9124582a_e9251056",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-20T13:34:54Z",
+      "side": 1,
+      "message": "Number | Undefined is hardly longer than NumberOrUndefined, and more explicit. I\u0027d vote for using it explicitly.",
+      "range": {
+        "startLine": 57,
+        "startChar": 61,
+        "endLine": 57,
+        "endChar": 79
+      },
+      "revId": "e421574287a2c3a05a82e2533d05604d74b9091d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
