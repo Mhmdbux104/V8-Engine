@@ -128,6 +128,10 @@ class TestCase(object):
     if expected_outcomes and statusfile.PASS in outcomes:
       expected_outcomes.append(statusfile.PASS)
 
+    # This flag does not affect the test execution or outcome parsing by
+    # default, but subclasses can implement custom logic when it is set.
+    self.fail_phase_only = statusfile.FAIL_PHASE_ONLY in outcomes
+
     # Avoid creating multiple instances of a list with a single FAIL.
     if expected_outcomes == outproc.OUTCOMES_FAIL:
       return outproc.OUTCOMES_FAIL
