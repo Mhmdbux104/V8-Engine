@@ -2843,6 +2843,20 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
                                          ElementsKind elements_kind,
                                          TNode<Context> context);
 
+  // Essentially turns a runtime elements kind (TNode<Int32T>) into
+  // the compile-time type (int) by dispatching over the runtime type and
+  // emitting a specialized copy of the given case function for each elements
+  // kind. Use with caution. This produces a *lot* of code.
+  typedef std::function<void(ElementsKind)> ElementsKindSwitchCase;
+  void DispatchByElementsKind(TNode<Int32T> elements_kind,
+                              const ElementsKindSwitchCase& case_function);
+
+  typedef std::function<void(ElementsKind, ElementsKind)>
+      ElementsKindElementsKindSwitchCase;
+  void DispatchForElementsKindTransition(
+      TNode<Int32T> from_kind, TNode<Int32T> to_kind,
+      const ElementsKindElementsKindSwitchCase& case_function);
+
   // Store value to an elements array with given elements kind.
   void StoreElement(Node* elements, ElementsKind kind, Node* index, Node* value,
                     ParameterMode mode);
@@ -2867,6 +2881,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler : public compiler::CodeAssembler {
 
   void EmitElementStore(Node* object, Node* key, Node* value,
                         ElementsKind elements_kind,
+                        KeyedAccessStoreMode store_mode, Label* bailout,
+                        Node* context);
+
+  void EmitElementStore(Node* object, Node* key, Node* value,
                         KeyedAccessStoreMode store_mode, Label* bailout,
                         Node* context);
 
