@@ -22,6 +22,30 @@
       "revId": "e421574287a2c3a05a82e2533d05604d74b9091d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b9687e4_32ef8524",
+        "filename": "src/builtins/array.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-20T15:02:02Z",
+      "side": 1,
+      "message": "As discussed, the formatter currently has problem with returns of union types, so let\u0027s keep this for now.",
+      "parentUuid": "9124582a_e9251056",
+      "range": {
+        "startLine": 57,
+        "startChar": 61,
+        "endLine": 57,
+        "endChar": 79
+      },
+      "revId": "e421574287a2c3a05a82e2533d05604d74b9091d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
