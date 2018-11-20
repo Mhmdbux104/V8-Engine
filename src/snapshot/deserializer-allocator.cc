@@ -29,10 +29,13 @@ Address DeserializerAllocator::AllocateRaw(AllocationSpace space, int size) {
   if (space == LO_SPACE) {
     AlwaysAllocateScope scope(isolate());
     LargeObjectSpace* lo_space = isolate()->heap()->lo_space();
-    // TODO(jgruber): May be cleaner to pass in executability as an argument.
+    // TODO(hpyeyr): Remove Executability since we have a code large object
+    // space. Also support deserialization into this space.
     Executability exec =
         static_cast<Executability>(deserializer_->source()->Get());
-    AllocationResult result = lo_space->AllocateRaw(size, exec);
+    USE(exec);
+    DCHECK_EQ(exec, NOT_EXECUTABLE);
+    AllocationResult result = lo_space->AllocateRaw(size);
     HeapObject* obj = result.ToObjectChecked();
     deserialized_large_objects_.push_back(obj);
     return obj->address();
