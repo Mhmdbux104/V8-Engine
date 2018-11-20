@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e69b36e_9a1d5d34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-20T00:34:10Z",
+      "side": 1,
+      "message": "Forgot to mention this last time, but perhaps remove prototype here because that implies that it\u0027s not meant to ship.",
+      "revId": "6986629122bac457cf6294db38873bcd12d42fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0773cdc9_18f81d3a",
+        "filename": "src/futex-emulation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-20T00:34:10Z",
+      "side": 1,
+      "message": "This should be an enum instead of raw numbers, so we can match the values in WaitJs too.",
+      "revId": "6986629122bac457cf6294db38873bcd12d42fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c785a42_f4facd26",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-20T00:34:10Z",
+      "side": 1,
+      "message": "Maybe clearer as `WasmI32AtomicWait`",
+      "revId": "6986629122bac457cf6294db38873bcd12d42fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "598c35fe_d2ddf333",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-20T00:34:10Z",
+      "side": 1,
+      "message": "nit: indent",
+      "revId": "6986629122bac457cf6294db38873bcd12d42fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
