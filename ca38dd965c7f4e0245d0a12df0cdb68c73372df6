@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b0a5d53_6d5ad159",
+        "filename": "src/string-hasher-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-20T07:00:27Z",
+      "side": 1,
+      "message": "nit: do-while loop?",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 11
+      },
+      "revId": "ca38dd965c7f4e0245d0a12df0cdb68c73372df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
