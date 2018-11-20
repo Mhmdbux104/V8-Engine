@@ -65,6 +65,48 @@
     },
     {
       "key": {
+        "uuid": "1f84711f_5c956b16",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-11-20T16:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a5c4060_26848e26",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "b4077cb1af54d38025440f258268991f35b52541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c0859e0_125c1d5d",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-11-20T16:28:06Z",
+      "side": 1,
+      "message": "wat :)",
+      "parentUuid": "5aa07ac1_a7b9c55d",
+      "revId": "b4077cb1af54d38025440f258268991f35b52541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5acfe9f7_75a672e2",
         "filename": "src/snapshot/serializer-common.h",
         "patchSetId": 3
@@ -76,6 +118,24 @@
       "writtenOn": "2018-11-20T15:39:45Z",
       "side": 1,
       "message": "So is this still correct? Looks like the static assert above was guarding it.",
+      "revId": "b4077cb1af54d38025440f258268991f35b52541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9722288_d2cdbcc8",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-11-20T16:28:06Z",
+      "side": 1,
+      "message": "This is correct for the deserializer since lo code object deserialization is with this CL not supported.",
+      "parentUuid": "5acfe9f7_75a672e2",
       "revId": "b4077cb1af54d38025440f258268991f35b52541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
