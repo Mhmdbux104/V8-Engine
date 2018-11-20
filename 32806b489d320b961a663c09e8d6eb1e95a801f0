@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f747d1e1_9b77bddb",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-20T09:51:08Z",
+      "side": 1,
+      "message": "This is going to override the value set below. _parse_status_file_outcomes is called by _prepare_outcomes which is called by the TestCase constructor.",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 32
+      },
+      "revId": "32806b489d320b961a663c09e8d6eb1e95a801f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef970edc_a35cc8ae",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-20T09:51:08Z",
+      "side": 1,
+      "message": "Should this not be before --module?",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 41
+      },
+      "revId": "32806b489d320b961a663c09e8d6eb1e95a801f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dc1c152_2467968a",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-20T09:51:08Z",
+      "side": 1,
+      "message": "When extracting this information we should also transform the outcomes for other logic to continue working:\nhttps://cs.chromium.org/chromium/src/v8/tools/testrunner/objects/testcase.py?q\u003d_parse_status_file_outcomes\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d114\n\nE.g. turn FAIL_PHASE_ONLY into FAIL when passing this further to the super call?",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 33
+      },
+      "revId": "32806b489d320b961a663c09e8d6eb1e95a801f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2299cbac_4c9f0483",
+        "filename": "tools/testrunner/local/statusfile.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-20T09:51:08Z",
+      "side": 1,
+      "message": "That we need a test262-only status file entry here is the weak point here I think.\n\nMaybe we could add the logic that triggers fail_phase_only to the general test case class? And just call some method for the extra args. It\u0027d be empty by default and only test262 overrides it?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "32806b489d320b961a663c09e8d6eb1e95a801f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
