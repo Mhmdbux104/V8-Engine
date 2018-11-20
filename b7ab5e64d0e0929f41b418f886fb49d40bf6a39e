@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b1761a54_ad149b97",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14020,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-20T23:59:13Z",
+      "side": 1,
+      "message": "AsmWasmData was a FixedArray so it wasn\u0027t super easy to do this, but I had to rework it to be a fixed struct for other reasons (see dependent patch) so I have now added some static asserts.",
+      "parentUuid": "8578ef74_f88c7f90",
+      "range": {
+        "startLine": 14020,
+        "startChar": 4,
+        "endLine": 14020,
+        "endChar": 12
+      },
+      "revId": "b7ab5e64d0e0929f41b418f886fb49d40bf6a39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8ead81a_4040e144",
         "filename": "src/objects.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-19T15:45:25Z",
       "side": 1,
       "message": "this set is unnecessary with the trimming, no? Maybe a DCHECK instead?",
+      "range": {
+        "startLine": 14044,
+        "startChar": 4,
+        "endLine": 14044,
+        "endChar": 39
+      },
+      "revId": "b7ab5e64d0e0929f41b418f886fb49d40bf6a39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76702c0d_c753b867",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14044,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-20T23:59:13Z",
+      "side": 1,
+      "message": "No it\u0027s not because the function_data could be set to InterpreterData (which in turn holds onto the bytecode array) rather than the array itself.",
+      "parentUuid": "c8ead81a_4040e144",
       "range": {
         "startLine": 14044,
         "startChar": 4,
