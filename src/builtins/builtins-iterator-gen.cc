@@ -16,8 +16,6 @@
 namespace v8 {
 namespace internal {
 
-typedef IteratorBuiltinsFromDSLAssembler::IteratorRecord IteratorRecord;
-
 using compiler::Node;
 
 TNode<Object> IteratorBuiltinsAssembler::GetIteratorMethod(Node* context,
@@ -25,19 +23,18 @@ TNode<Object> IteratorBuiltinsAssembler::GetIteratorMethod(Node* context,
   return GetProperty(context, object, factory()->iterator_symbol());
 }
 
-IteratorRecord IteratorBuiltinsAssembler::GetIterator(Node* context,
-                                                      Node* object,
-                                                      Label* if_exception,
-                                                      Variable* exception) {
+IteratorBuiltinsAssembler::IteratorRecord
+IteratorBuiltinsAssembler::GetIterator(Node* context, Node* object,
+                                       Label* if_exception,
+                                       Variable* exception) {
   Node* method = GetIteratorMethod(context, object);
   return GetIterator(context, object, method, if_exception, exception);
 }
 
-IteratorRecord IteratorBuiltinsAssembler::GetIterator(Node* context,
-                                                      Node* object,
-                                                      Node* method,
-                                                      Label* if_exception,
-                                                      Variable* exception) {
+IteratorBuiltinsAssembler::IteratorRecord
+IteratorBuiltinsAssembler::GetIterator(Node* context, Node* object,
+                                       Node* method, Label* if_exception,
+                                       Variable* exception) {
   GotoIfException(method, if_exception, exception);
 
   Label if_not_callable(this, Label::kDeferred), if_callable(this);
