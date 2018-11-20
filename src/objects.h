@@ -760,6 +760,7 @@ class ZoneForwardList;
   V(InternalizedString)                        \
   V(JSArgumentsObject)                         \
   V(JSArray)                                   \
+  V(JSArgumentsObjectWithLength)               \
   V(JSArrayBuffer)                             \
   V(JSArrayBufferView)                         \
   V(JSArrayIterator)                           \
@@ -929,6 +930,7 @@ class ZoneForwardList;
   V(HeapNumber, HEAP_NUMBER_TYPE)                                        \
   V(JSArgumentsObject, JS_ARGUMENTS_TYPE)                                \
   V(JSArray, JS_ARRAY_TYPE)                                              \
+  V(JSArgumentsObjectWithLength, JS_ARRAY_TYPE)                          \
   V(JSArrayBuffer, JS_ARRAY_BUFFER_TYPE)                                 \
   V(JSArrayIterator, JS_ARRAY_ITERATOR_TYPE)                             \
   V(JSAsyncFromSyncIterator, JS_ASYNC_FROM_SYNC_ITERATOR_TYPE)           \
