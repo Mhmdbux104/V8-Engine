@@ -739,8 +739,11 @@ int IncrementalMarking::VisitObject(Map map, HeapObject* obj) {
     // 3. The object is a string that was colored black before
     //    unsafe layout change.
     // 4. The object is materizalized by the deoptimizer.
+    // 5. The object is an UncompiledData object which replaced compiled code
+    //    during SharedFunctionInfo::DiscardCompiled().
     DCHECK(obj->IsHashTable() || obj->IsPropertyArray() ||
-           obj->IsFixedArray() || obj->IsJSObject() || obj->IsString());
+           obj->IsFixedArray() || obj->IsJSObject() || obj->IsString() ||
+           obj->IsUncompiledDataWithoutPreParsedScope());
   }
   DCHECK(marking_state()->IsBlack(obj));
   WhiteToGreyAndPush(map);
