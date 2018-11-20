@@ -853,7 +853,7 @@ ObjectSlot HeapObject::map_slot() {
 
 MapWord HeapObject::map_word() const {
   return MapWord(
-      reinterpret_cast<uintptr_t>(RELAXED_READ_FIELD(this, kMapOffset)));
+      reinterpret_cast<uintptr_t>(RELAXED_READ_FIELD_RAW(this, kMapOffset)));
 }
 
 
@@ -865,7 +865,7 @@ void HeapObject::set_map_word(MapWord map_word) {
 
 MapWord HeapObject::synchronized_map_word() const {
   return MapWord(
-      reinterpret_cast<Address>(ACQUIRE_READ_FIELD(this, kMapOffset)));
+      reinterpret_cast<Address>(ACQUIRE_READ_FIELD_RAW(this, kMapOffset)));
 }
 
 

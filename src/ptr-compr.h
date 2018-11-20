@@ -16,6 +16,10 @@ constexpr size_t kPtrComprHeapReservationSize = size_t{4} * GB;
 constexpr size_t kPtrComprIsolateRootBias = kPtrComprHeapReservationSize / 2;
 constexpr size_t kPtrComprIsolateRootAlignment = size_t{4} * GB;
 
+V8_INLINE Address ReadDecompressTagged(Address address);
+V8_INLINE Address AquireReadDecompressTagged(Address address);
+V8_INLINE Address RelaxedReadDecompressTagged(Address address);
+
 }  // namespace internal
 }  // namespace v8
 

@@ -387,6 +387,7 @@ static void NoExternalReferencesCallback() {
 bool Deserializer::ReadData(UnalignedSlot current, UnalignedSlot limit,
                             int source_space, Address current_object_address) {
   Isolate* const isolate = isolate_;
+
   // Write barrier support costs around 1% in startup time.  In fact there
   // are no new space objects in current boot snapshots, so it's not needed,
   // but that may change.

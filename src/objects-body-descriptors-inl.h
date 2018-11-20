@@ -24,6 +24,23 @@ int FlexibleBodyDescriptor<start_offset>::SizeOf(Map map, HeapObject* object) {
 }
 
 bool BodyDescriptorBase::IsValidSlotImpl(Map map, HeapObject* obj, int offset) {
+#ifdef V8_COMPRESS_POINTERS
+  STATIC_ASSERT(kEmbedderDataSlotSize == 2 * kPointerSize);
+  int header_size = JSObject::GetHeaderSize(map);
+  int inobject_fields_offset = map->GetInObjectPropertyOffset(0);
+  // Embedder fields are located between header and inobject properties.
+  if (header_size != inobject_fields_offset &&
+      IsInRange(offset, header_size, inobject_fields_offset - 1)) {
+    // offset points to embedder fields area:
+    // [header_size, inobject_fields_offset).
+    return (offset - EmbedderDataArray::kHeaderSize) % kEmbedderDataSlotSize ==
+           EmbedderDataSlot::kTaggedPayloadOffset;
+  }
+#else
+  // We store raw aligned pointers as Smis, so it's safe to treat the whole
+  // embedder field area as tagged slots.
+  STATIC_ASSERT(kEmbedderDataSlotSize == kTaggedSize);
+#endif
   if (!FLAG_unbox_double_fields || map->HasFastPointerLayout()) {
     return true;
   } else {
@@ -40,6 +57,28 @@ template <typename ObjectVisitor>
 void BodyDescriptorBase::IterateBodyImpl(Map map, HeapObject* obj,
                                          int start_offset, int end_offset,
                                          ObjectVisitor* v) {
+#ifdef V8_COMPRESS_POINTERS
+  STATIC_ASSERT(kEmbedderDataSlotSize == 2 * kPointerSize);
+  int header_size = std::min(JSObject::GetHeaderSize(map), end_offset);
+  int inobject_fields_offset =
+      std::min(map->GetInObjectPropertyOffset(0), end_offset);
+  // Embedder fields are located between header and inobject properties.
+  if (header_size != inobject_fields_offset) {
+    // There are embeder fields.
+    IteratePointers(obj, start_offset, header_size, v);
+    // Iterate only tagged payload of the embedder slots and skip raw payload.
+    for (int offset = header_size + EmbedderDataSlot::kTaggedPayloadOffset;
+         offset < inobject_fields_offset; offset += kEmbedderDataSlotSize) {
+      IteratePointer(obj, offset, v);
+    }
+    // Proceed processing inobject properties.
+    start_offset = inobject_fields_offset;
+  }
+#else
+  // We store raw aligned pointers as Smis, so it's safe to iterate the whole
+  // embedder field area as tagged slots.
+  STATIC_ASSERT(kEmbedderDataSlotSize == kTaggedSize);
+#endif
   if (!FLAG_unbox_double_fields || map->HasFastPointerLayout()) {
     IteratePointers(obj, start_offset, end_offset, v);
   } else {
@@ -723,17 +762,36 @@ class CodeDataContainer::BodyDescriptor final : public BodyDescriptorBase {
 class EmbedderDataArray::BodyDescriptor final : public BodyDescriptorBase {
  public:
   static bool IsValidSlot(Map map, HeapObject* obj, int offset) {
+#ifdef V8_COMPRESS_POINTERS
+    STATIC_ASSERT(kEmbedderDataSlotSize == 2 * kPointerSize);
+    return (offset < EmbedderDataArray::kHeaderSize) ||
+           ((offset - EmbedderDataArray::kHeaderSize) % kEmbedderDataSlotSize ==
+            EmbedderDataSlot::kTaggedPayloadOffset);
+#else
+    STATIC_ASSERT(kEmbedderDataSlotSize == kTaggedSize);
     // We store raw aligned pointers as Smis, so it's safe to iterate the whole
     // array.
     return true;
+#endif
   }
 
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject* obj, int object_size,
                                  ObjectVisitor* v) {
+#ifdef V8_COMPRESS_POINTERS
+    STATIC_ASSERT(kEmbedderDataSlotSize == 2 * kPointerSize);
+    // Iterate only tagged payload of the embedder slots and skip raw payload.
+    for (int offset = EmbedderDataArray::OffsetOfElementAt(0) +
+                      EmbedderDataSlot::kTaggedPayloadOffset;
+         offset < object_size; offset += kEmbedderDataSlotSize) {
+      IteratePointer(obj, offset, v);
+    }
+#else
     // We store raw aligned pointers as Smis, so it's safe to iterate the whole
     // array.
+    STATIC_ASSERT(kEmbedderDataSlotSize == kTaggedSize);
     IteratePointers(obj, EmbedderDataArray::kHeaderSize, object_size, v);
+#endif
   }
 
   static inline int SizeOf(Map map, HeapObject* object) {

@@ -272,8 +272,10 @@ class GlobalHandles::Node {
       int field_count = jsobject->GetEmbedderFieldCount();
       for (int i = 0; i < v8::kEmbedderFieldsInWeakCallback; ++i) {
         if (field_count == i) break;
-        auto field = jsobject->GetEmbedderField(i);
-        if (field->IsSmi()) embedder_fields[i] = field;
+        void* pointer;
+        if (jsobject->GetEmbedderFieldSlot(i).ToAlignedPointer(&pointer)) {
+          embedder_fields[i] = pointer;
+        }
       }
     }
 

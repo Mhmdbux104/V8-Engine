@@ -16,6 +16,10 @@
 
 #include <src/v8memory.h>
 
+#ifdef V8_COMPRESS_POINTERS
+#include "src/ptr-compr-inl.h"
+#endif
+
 // Since this changes visibility, it should always be last in a class
 // definition.
 #define OBJECT_CONSTRUCTORS(Type, Super)          \
@@ -271,23 +275,59 @@
 
 #define FIELD_ADDR(p, offset) ((p)->ptr() + offset - kHeapObjectTag)
 
-#define READ_FIELD(p, offset) \
+#define READ_FIELD_RAW(p, offset) \
   (*reinterpret_cast<Object* const*>(FIELD_ADDR(p, offset)))
 
-#define READ_WEAK_FIELD(p, offset) \
+#define READ_WEAK_FIELD_RAW(p, offset) \
   MaybeObject(*reinterpret_cast<Address*>(FIELD_ADDR(p, offset)))
 
-#define ACQUIRE_READ_FIELD(p, offset)           \
+#define ACQUIRE_READ_FIELD_RAW(p, offset)       \
   reinterpret_cast<Object*>(base::Acquire_Load( \
       reinterpret_cast<const base::AtomicWord*>(FIELD_ADDR(p, offset))))
 
-#define RELAXED_READ_FIELD(p, offset)           \
+#define RELAXED_READ_FIELD_RAW(p, offset)       \
   reinterpret_cast<Object*>(base::Relaxed_Load( \
       reinterpret_cast<const base::AtomicWord*>(FIELD_ADDR(p, offset))))
 
-#define RELAXED_READ_WEAK_FIELD(p, offset) \
-  MaybeObject(base::Relaxed_Load(          \
+#define RELAXED_READ_WEAK_FIELD_RAW(p, offset) \
+  MaybeObject(base::Relaxed_Load(              \
       reinterpret_cast<const base::AtomicWord*>(FIELD_ADDR(p, offset))))
+
+#ifdef V8_COMPRESS_POINTERS
+
+#if V8_TARGET_BIG_ENDIAN
+#error "Field access macros are not suitable for big-endian architectures yet"
+#endif
+
+#define READ_FIELD(p, offset) \
+  reinterpret_cast<Object*>(ReadDecompressTagged(FIELD_ADDR(p, offset)))
+
+#define READ_WEAK_FIELD(p, offset) \
+  MaybeObject(ReadDecompressTagged(FIELD_ADDR(p, offset)))
+
+#define ACQUIRE_READ_FIELD(p, offset) \
+  reinterpret_cast<Object*>(AquireReadDecompressTagged(FIELD_ADDR(p, offset)))
+
+#define RELAXED_READ_FIELD(p, offset) \
+  reinterpret_cast<Object*>(RelaxedReadDecompressTagged(FIELD_ADDR(p, offset)))
+
+#define RELAXED_READ_WEAK_FIELD(p, offset) \
+  MaybeObject(RelaxedReadDecompressTagged(FIELD_ADDR(p, offset)))
+
+#else  // V8_COMPRESS_POINTERS
+
+#define READ_FIELD(p, offset) READ_FIELD_RAW(p, offset)
+
+#define READ_WEAK_FIELD(p, offset) READ_WEAK_FIELD_RAW(p, offset)
+
+#define ACQUIRE_READ_FIELD(p, offset) ACQUIRE_READ_FIELD_RAW(p, offset)
+
+#define RELAXED_READ_FIELD(p, offset) RELAXED_READ_FIELD_RAW(p, offset)
+
+#define RELAXED_READ_WEAK_FIELD(p, offset) \
+  RELAXED_READ_WEAK_FIELD_RAW(p, offset)
+
+#endif  // V8_COMPRESS_POINTERS
 
 #ifdef V8_CONCURRENT_MARKING
 #define WRITE_FIELD(p, offset, value)                             \
