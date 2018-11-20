@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dca62127_09c63b05",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-20T10:45:00Z",
+      "side": 1,
+      "message": "nit: Lets be specific and use {SchedulableNodesQueue} for readability here. Also we could add a one line comment in front of the loop here like \"// Fixpoint to drain the queue of schedulable nodes.\" or similar.",
+      "range": {
+        "startLine": 1377,
+        "startChar": 4,
+        "endLine": 1377,
+        "endChar": 8
+      },
+      "revId": "fd368dc755d95fd35b326eb368cd674d259ff1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38a9c7db_ad281e67",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-20T10:45:00Z",
+      "side": 1,
+      "message": "I like the new name. Thanks!",
+      "range": {
+        "startLine": 1386,
+        "startChar": 7,
+        "endLine": 1386,
+        "endChar": 24
+      },
+      "revId": "fd368dc755d95fd35b326eb368cd674d259ff1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "861dd4c9_53b68dcd",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-20T10:45:00Z",
+      "side": 1,
+      "message": "nit: Lets be specific and use {SchedulableNodesQueue} for readability here.",
+      "range": {
+        "startLine": 1387,
+        "startChar": 4,
+        "endLine": 1387,
+        "endChar": 8
+      },
+      "revId": "fd368dc755d95fd35b326eb368cd674d259ff1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c0b0e7_c756acfa",
+        "filename": "src/compiler/scheduler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-20T10:45:00Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027d vote to move this class into the cc-file (into the \"Phase 5\" section) because it feels like that is where it belongs conceptually. The {schedule_queue} field below would in that case need to be a pointer and the queue itself would be zone allocated. This keeps the header clean of implementation details. WDYT?",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "fd368dc755d95fd35b326eb368cd674d259ff1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
