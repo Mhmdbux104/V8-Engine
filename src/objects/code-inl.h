@@ -569,6 +569,20 @@ Address Code::constant_pool() const {
   return kNullAddress;
 }
 
+int Code::code_comments_offset() const {
+  return READ_INT_FIELD(this, kCodeCommentsOffset);
+}
+
+void Code::set_code_comments_offset(int value) {
+  WRITE_INT_FIELD(this, kCodeCommentsOffset, value);
+}
+
+Address Code::code_comments() const {
+  int offset = code_comments_offset();
+  CHECK(offset < InstructionSize());
+  return offset == 0 ? kNullAddress : InstructionStart() + offset;
+}
+
 Code Code::GetCodeFromTargetAddress(Address address) {
   {
     // TODO(jgruber,v8:6666): Support embedded builtins here. We'd need to pass

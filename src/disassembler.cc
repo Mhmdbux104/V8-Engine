@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "src/assembler-inl.h"
+#include "src/code-comments.h"
 #include "src/code-reference.h"
 #include "src/code-stubs.h"
 #include "src/debug/debug.h"
@@ -281,6 +282,7 @@ static int DecodeIt(Isolate* isolate, ExternalReferenceEncoder* ref_encoder,
   disasm::Disassembler d(converter,
                          disasm::Disassembler::kContinueOnUnimplementedOpcode);
   RelocIterator* it = nullptr;
+  CodeCommentsIterator cit(code.code_comments());
   if (!code.is_null()) {
     it = new RelocIterator(code);
   } else {
@@ -327,18 +329,17 @@ static int DecodeIt(Isolate* isolate, ExternalReferenceEncoder* ref_encoder,
     std::vector<intptr_t> datas;
     if (it != nullptr) {
       while (!it->done() && it->rinfo()->pc() < reinterpret_cast<Address>(pc)) {
-        if (RelocInfo::IsComment(it->rinfo()->rmode())) {
-          // For comments just collect the text.
-          comments.push_back(
-              reinterpret_cast<const char*>(it->rinfo()->data()));
-        } else {
-          // For other reloc info collect all data.
-          pcs.push_back(it->rinfo()->pc());
-          rmodes.push_back(it->rinfo()->rmode());
-          datas.push_back(it->rinfo()->data());
-        }
+        // Collect all data.
+        pcs.push_back(it->rinfo()->pc());
+        rmodes.push_back(it->rinfo()->rmode());
+        datas.push_back(it->rinfo()->data());
         it->next();
       }
+    }
+    while (cit.HasCurrent() &&
+           cit.GetPCOffset() < static_cast<Address>(pc - begin)) {
+      comments.push_back(cit.GetComment());
+      cit.Next();
     }
 
     // Comments.
@@ -402,14 +403,11 @@ static int DecodeIt(Isolate* isolate, ExternalReferenceEncoder* ref_encoder,
   }
 
   // Emit comments following the last instruction (if any).
-  if (it != nullptr) {
-    for ( ; !it->done(); it->next()) {
-      if (RelocInfo::IsComment(it->rinfo()->rmode())) {
-        out.AddFormatted("                  %s",
-                         reinterpret_cast<const char*>(it->rinfo()->data()));
-        DumpBuffer(os, &out);
-      }
-    }
+  while (cit.HasCurrent() &&
+         cit.GetPCOffset() < static_cast<Address>(pc - begin)) {
+    out.AddFormatted("                  %s", cit.GetComment());
+    DumpBuffer(os, &out);
+    cit.Next();
   }
 
   delete it;

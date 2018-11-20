@@ -105,6 +105,10 @@ class Code : public HeapObjectPtr {
   inline int constant_pool_offset() const;
   inline void set_constant_pool_offset(int offset);
 
+  inline int code_comments_offset() const;
+  inline void set_code_comments_offset(int offset);
+  inline Address code_comments() const;
+
   // Unchecked accessors to be used during GC.
   inline ByteArray* unchecked_relocation_info() const;
 
@@ -388,7 +392,8 @@ class Code : public HeapObjectPtr {
   static const int kSafepointTableOffsetOffset = kFlagsOffset + kIntSize;
   static const int kHandlerTableOffsetOffset =
       kSafepointTableOffsetOffset + kIntSize;
-  static const int kStubKeyOffset = kHandlerTableOffsetOffset + kIntSize;
+  static const int kCodeCommentsOffset = kHandlerTableOffsetOffset + kIntSize;
+  static const int kStubKeyOffset = kCodeCommentsOffset + kIntSize;
   static const int kConstantPoolOffset = kStubKeyOffset + kIntSize;
   static const int kBuiltinIndexOffset =
       kConstantPoolOffset + kConstantPoolSize;
