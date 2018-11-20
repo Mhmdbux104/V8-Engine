@@ -5778,7 +5778,33 @@ void TurboAssembler::CallCFunctionHelper(Register function,
       function = t9;
     }
 
+    // Save the frame pointer and PC address so that the stack layout remains
+    // iterable, even without an ExitFrame which normally exists between JS and
+    // C frames. We actually save the stack pointer here, and then the call
+    // pushes the current PC as the return address. The profiler will read the
+    // saved SP and then add a pointer size to it to find the PC/return address.
+    ExternalReference saved_fp_address =
+        ExternalReference::fast_c_call_caller_fp_address(isolate());
+    ExternalReference saved_sp_address =
+        ExternalReference::fast_c_call_caller_sp_address(isolate());
+    if (isolate() != nullptr) {
+      UseScratchRegisterScope temps(this);
+      Register scratch = temps.Acquire();
+      li(scratch, saved_sp_address);
+      Sd(sp, MemOperand(scratch));
+      li(scratch, saved_fp_address);
+      Sd(fp, MemOperand(scratch));
+    }
+
     Call(function);
+
+    if (isolate() != nullptr) {
+      // We don't unset the SP; the FP is the source of truth.
+      UseScratchRegisterScope temps(this);
+      Register scratch = temps.Acquire();
+      li(scratch, saved_fp_address);
+      Sd(zero_reg, MemOperand(scratch));
+    }
   }
 
   int stack_passed_arguments = CalculateStackPassedWords(
