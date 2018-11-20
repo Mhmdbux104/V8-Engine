@@ -3021,7 +3021,8 @@ void PrintBuiltinSizes(Isolate* isolate) {
     const char* name = builtins->name(i);
     const char* kind = Builtins::KindNameOf(i);
     Code* code = builtins->builtin(i);
-    PrintF(stdout, "%s Builtin, %s, %d\n", kind, name, code->InstructionSize());
+    PrintF(stdout, "%s Builtin, %s, %d, (source position size) %d\n", kind,
+           name, code->InstructionSize(), code->SourcePositionTable()->Size());
   }
 }
 
@@ -3187,6 +3188,7 @@ bool Isolate::Init(StartupDeserializer* des) {
   setup_delegate_->SetupBuiltins(this);
   if (FLAG_embedded_builtins) {
     if (create_heap_objects && serializer_enabled()) {
+      PrepareBuiltinSourcePositionMap();
       builtins_constants_table_builder_->Finalize();
       delete builtins_constants_table_builder_;
       builtins_constants_table_builder_ = nullptr;
@@ -4039,6 +4041,45 @@ MaybeHandle<Object> Isolate::RunPrepareStackTraceCallback(
                                     Utils::ToLocal(sites)),
       MaybeHandle<Object>());
   return Utils::OpenHandle(*stack);
+}
+
+int Isolate::AddExternallyCompiledFilename(const char* filename) {
+  for (size_t i = 0; i < external_compile_filenames_.size(); i++) {
+    if (strcmp(filename, external_compile_filenames_[i]) == 0) {
+      return static_cast<int>(i);
+    }
+  }
+  external_compile_filenames_.push_back(filename);
+  return static_cast<int>(external_compile_filenames_.size()) - 1;
+}
+
+const char* Isolate::GetExternallyCompiledFilename(int index) const {
+  DCHECK_GE(index, 0);
+  size_t i = static_cast<size_t>(index);
+  DCHECK(i < external_compile_filenames_.size());
+  return external_compile_filenames_[i];
+}
+
+int Isolate::GetExternallyCompiledFilenameCount() const {
+  return static_cast<int>(external_compile_filenames_.size());
+}
+
+std::map<int, std::vector<unsigned char>>&
+Isolate::GetBuiltinSourcePositionMap() {
+  return builtin_source_;
+}
+
+void Isolate::PrepareBuiltinSourcePositionMap() {
+  Builtins* builtins = this->builtins();
+  for (int i = 0; i < Builtins::builtin_count; i++) {
+    // Retrieve the SourcePositionTable and copy it.
+    Code* code = builtins->builtin(i);
+    size_t size = code->SourcePositionTable()->length();
+    std::vector<unsigned char> data(size);
+    memcpy(data.data(), code->SourcePositionTable()->GetDataStartAddress(),
+           size);
+    builtin_source_.insert(std::pair<int, std::vector<unsigned char>>(i, data));
+  }
 }
 
 void Isolate::SetPrepareStackTraceCallback(PrepareStackTraceCallback callback) {

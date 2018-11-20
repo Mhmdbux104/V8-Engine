@@ -72,8 +72,7 @@
 #endif  // !V8_OS_WIN
 
 #define V8_ASM_DECLARE_FUNCTION(NAME) \
-  V8_ASM_LABEL(NAME)                  \
-  V8_ASM_TYPE(NAME)
+  ".globl " NAME "\n" V8_ASM_LABEL(NAME) V8_ASM_TYPE(NAME)
 
 // clang-format off
 #if defined(V8_OS_AIX)

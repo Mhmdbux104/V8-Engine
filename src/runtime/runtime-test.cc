@@ -546,6 +546,7 @@ RUNTIME_FUNCTION(Runtime_DebugPrint) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
 
+  base::OS::DebugBreak();
   // Hack: The argument is passed as Object* but here it's really a
   // MaybeObject.
   MaybeObject maybe_object(reinterpret_cast<Address>(args[0]));

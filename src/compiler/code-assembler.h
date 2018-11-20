@@ -22,6 +22,7 @@
 #include "src/objects/map.h"
 #include "src/objects/maybe-object.h"
 #include "src/runtime/runtime.h"
+#include "src/source-position.h"
 #include "src/zone/zone-containers.h"
 
 namespace v8 {
@@ -320,6 +321,7 @@ class CodeAssemblerState;
 class Node;
 class RawMachineAssembler;
 class RawMachineLabel;
+class SourcePositionTable;
 
 typedef ZoneVector<CodeAssemblerVariable*> CodeAssemblerVariableList;
 
@@ -815,6 +817,10 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   void DebugBreak();
   void Unreachable();
   void Comment(const char* format, ...);
+
+  // For creating scopes.
+  SourcePositionTable* source_positions();
+  void SetSourcePosition(const char* file, int line, int column);
 
   void Bind(Label* label);
 #if DEBUG
@@ -1607,6 +1613,7 @@ class V8_EXPORT_PRIVATE CodeAssemblerState {
   std::vector<CodeAssemblerExceptionHandlerLabel*> exception_handler_labels_;
   typedef uint32_t VariableId;
   VariableId next_variable_id_ = 0;
+
   VariableId NextVariableId() { return next_variable_id_++; }
 
   DISALLOW_COPY_AND_ASSIGN(CodeAssemblerState);
