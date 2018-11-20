@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b731c7c_887a799c",
+        "filename": "src/parsing/scanner-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-11-20T14:06:17Z",
+      "side": 1,
+      "message": "I would even have checked (scan_flags \u0026 ~kCannotBeKeyword) \u003d\u003d 0\n\nSpeaking of which, why doesn\u0027t kCannotBeKeyword fall into kTerminatesLiteral?",
+      "range": {
+        "startLine": 259,
+        "startChar": 14,
+        "endLine": 259,
+        "endChar": 27
+      },
+      "revId": "0d2dcb0c4a71e0fd3acfea150436eed4f23cec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
