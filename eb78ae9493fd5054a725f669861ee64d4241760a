@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df248fdb_1930d297",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-11-20T09:17:38Z",
+      "side": 1,
+      "message": "rename page to chunk or memory_chunk",
+      "range": {
+        "startLine": 203,
+        "startChar": 38,
+        "endLine": 203,
+        "endChar": 42
+      },
+      "revId": "eb78ae9493fd5054a725f669861ee64d4241760a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
