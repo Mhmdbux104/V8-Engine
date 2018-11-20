@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "dcd8c458_a1b923e7",
+        "filename": "src/external-reference.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-20T08:11:24Z",
+      "side": 1,
+      "message": "nit: please keep the _address part",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5077262e_362632f7",
         "filename": "src/frames.cc",
         "patchSetId": 8
@@ -36,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "82b1852c_399ede8e",
+        "filename": "src/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-20T08:11:24Z",
+      "side": 1,
+      "message": "Not familiar with SSFIterator, is it okay to just assume OPTIMIZED here?",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e079c44e_941796c3",
         "filename": "src/ia32/macro-assembler-ia32.cc",
         "patchSetId": 8
@@ -64,6 +98,23 @@
       "writtenOn": "2018-11-19T22:02:24Z",
       "side": 1,
       "message": "Swap the assignments. Otherwise, when fp is set, but sp is not yet, the sampler code will assume it\u0027s already in the fast-call and use the wrong sp.",
+      "revId": "e69eda153210f0069f410c198626816815295ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "801813f1_5c0cbf18",
+        "filename": "src/isolate-data.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-20T08:11:24Z",
+      "side": 1,
+      "message": "Please keep these consistent too, FastCCallCallerFPOffset.",
       "revId": "e69eda153210f0069f410c198626816815295ebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
