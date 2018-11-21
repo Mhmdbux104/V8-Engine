@@ -143,7 +143,8 @@ class TestSuite(object):
 
   def FilterTestCasesByStatus(self,
                               slow_tests_mode=None,
-                              pass_fail_tests_mode=None):
+                              pass_fail_tests_mode=None,
+                              run_skipped=False):
     """Filters tests by outcomes from status file.
 
     Status file has to be loaded before using this function.
@@ -151,6 +152,7 @@ class TestSuite(object):
     Args:
       slow_tests_mode: What to do with slow tests.
       pass_fail_tests_mode: What to do with pass or fail tests.
+      run_skipped: Whether to run skipped tests.
 
     Mode options:
       None (default) - don't skip
