@@ -46,6 +46,30 @@
       "revId": "3ff45b6d7ede13f61192c328e587eda7b3b50601",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d025926c_0c8a9ed0",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14028,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-21T10:18:57Z",
+      "side": 1,
+      "message": "\u003e is this an issue or do we need different functions for each situation?\n\nKeeping the code that runs during GC minimal and separate would be preferable.\nThe execution environment is different during GC. For example, write barrier does not work and we need to record slots manually. We cannot change markbits and visit objects.\n\n\u003e Regarding snapshot of, the asm_wasm data is no longer a fixed array, so that one should be possible.\n\nThen snapshotting would work if we make a separate visitor for it. How large is the asm_wasm_data?\n\n\u003e For aging, this should only happen when the bytecode array is already old (and not while concurrent marking is active) - do we still need the snapshotting there?\n\nYou mean this code is invoked for bytecode arrays only during GC?",
+      "parentUuid": "53c07450_4665219b",
+      "range": {
+        "startLine": 14028,
+        "startChar": 4,
+        "endLine": 14028,
+        "endChar": 34
+      },
+      "revId": "3ff45b6d7ede13f61192c328e587eda7b3b50601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
