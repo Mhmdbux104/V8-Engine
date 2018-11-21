@@ -51,14 +51,15 @@
   V(RegressMissingWriteBarrierInAllocate)                 \
   V(WriteBarriersInCopyJSObject)
 
-#define HEAP_TEST(Name)                                                   \
-  CcTest register_test_##Name(v8::internal::heap::HeapTester::Test##Name, \
-                              __FILE__, #Name, true, true);               \
+#define HEAP_TEST(Name)                                                       \
+  CcTest register_test_##Name(v8::internal::heap::HeapTester::Test##Name,     \
+                              __FILE__, #Name, true, TestMode::kInitialized); \
   void v8::internal::heap::HeapTester::Test##Name()
 
 #define UNINITIALIZED_HEAP_TEST(Name)                                     \
   CcTest register_test_##Name(v8::internal::heap::HeapTester::Test##Name, \
-                              __FILE__, #Name, true, false);              \
+                              __FILE__, #Name, true,                      \
+                              TestMode::kUninitialized);                  \
   void v8::internal::heap::HeapTester::Test##Name()
 
 #define THREADED_HEAP_TEST(Name)                          \

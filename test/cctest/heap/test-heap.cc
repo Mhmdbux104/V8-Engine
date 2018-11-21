@@ -5726,9 +5726,21 @@ TEST(Regress618958) {
          !heap->incremental_marking()->IsStopped()));
 }
 
+#if !V8_USE_SNAPSHOT
+TEST_WITH_SETUP(YoungGenerationLargeObjectAllocation) {
+#else
 TEST(YoungGenerationLargeObjectAllocation) {
+#endif
   if (FLAG_minor_mc) return;
+
   FLAG_young_generation_large_objects = true;
+
+#if !V8_USE_SNAPSHOT
+  // nosnap builds must create an Isolate here to ensure objects created during
+  // builtin generation end up in the correct space.
+  CcTest::Setup();
+#endif
+
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());
   Heap* heap = CcTest::heap();

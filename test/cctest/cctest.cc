@@ -54,11 +54,11 @@ v8::ArrayBuffer::Allocator* CcTest::allocator_ = nullptr;
 v8::Isolate* CcTest::isolate_ = nullptr;
 
 CcTest::CcTest(TestFunction* callback, const char* file, const char* name,
-               bool enabled, bool initialize)
+               bool enabled, TestMode mode)
     : callback_(callback),
       name_(name),
       enabled_(enabled),
-      initialize_(initialize),
+      mode_(mode),
       prev_(last_) {
   // Find the base name of this test (const_cast required on Windows).
   char *basename = strrchr(const_cast<char *>(file), '/');
@@ -79,22 +79,30 @@ CcTest::CcTest(TestFunction* callback, const char* file, const char* name,
   last_ = this;
 }
 
+void CcTest::Setup() {
+  CHECK_NULL(isolate_);
+  CHECK_EQ(initialization_state_, kUnset);
+  initialization_state_ = kInitialized;
+  v8::Isolate::CreateParams create_params;
+  create_params.array_buffer_allocator = allocator_;
+  isolate_ = v8::Isolate::New(create_params);
+  isolate_->Enter();
+}
 
 void CcTest::Run() {
-  if (!initialize_) {
-    CHECK_NE(initialization_state_, kInitialized);
-    initialization_state_ = kUninitialized;
-    CHECK_NULL(CcTest::isolate_);
-  } else {
-    CHECK_NE(initialization_state_, kUninitialized);
-    initialization_state_ = kInitialized;
-    if (isolate_ == nullptr) {
-      v8::Isolate::CreateParams create_params;
-      create_params.array_buffer_allocator = allocator_;
-      isolate_ = v8::Isolate::New(create_params);
-    }
-    isolate_->Enter();
+  switch (mode_) {
+    case TestMode::kUninitialized:
+      CHECK_NE(initialization_state_, kInitialized);
+      initialization_state_ = kUninitialized;
+      CHECK_NULL(CcTest::isolate_);
+      break;
+    case TestMode::kInitialized:
+      CcTest::Setup();
+      break;
+    case TestMode::kInitializedExplicitly:
+      break;
   }
+
 #ifdef DEBUG
   const size_t active_isolates = i::Isolate::non_disposed_isolates();
 #endif  // DEBUG
@@ -104,16 +112,30 @@ void CcTest::Run() {
   // the test. Stray Isolates lead to stray tasks in the platform which can
   // interact weirdly when swapping in new platforms (for testing) or during
   // shutdown.
-  DCHECK_EQ(active_isolates, i::Isolate::non_disposed_isolates());
+  if (mode_ == TestMode::kInitializedExplicitly) {
+    DCHECK_EQ(active_isolates + 1, i::Isolate::non_disposed_isolates());
+  } else {
+    DCHECK_EQ(active_isolates, i::Isolate::non_disposed_isolates());
+  }
 #endif  // DEBUG
-  if (initialize_) {
-    if (v8::Locker::IsActive()) {
-      v8::Locker locker(isolate_);
-      EmptyMessageQueues(isolate_);
-    } else {
-      EmptyMessageQueues(isolate_);
-    }
-    isolate_->Exit();
+  switch (mode_) {
+    case TestMode::kUninitialized:
+      CHECK_NULL(isolate_);
+      return;
+    case TestMode::kInitializedExplicitly:
+      // Isolate must be explicitly initialized
+      CHECK_NOT_NULL(isolate_);
+      CHECK_EQ(initialization_state_, kInitialized);
+      V8_FALLTHROUGH;
+    case TestMode::kInitialized:
+      if (v8::Locker::IsActive()) {
+        v8::Locker locker(isolate_);
+        EmptyMessageQueues(isolate_);
+      } else {
+        EmptyMessageQueues(isolate_);
+      }
+      isolate_->Exit();
+      return;
   }
 }
 

@@ -61,23 +61,38 @@ class Zone;
 }  // namespace v8
 
 #ifndef TEST
-#define TEST(Name)                                                      \
-  static void Test##Name();                                             \
-  CcTest register_test_##Name(Test##Name, __FILE__, #Name, true, true); \
+#define TEST(Name)                                               \
+  static void Test##Name();                                      \
+  CcTest register_test_##Name(Test##Name, __FILE__, #Name, true, \
+                              TestMode::kInitialized);           \
+  static void Test##Name()
+#endif
+
+// Some tests will need to set up flags before the isolate is created
+// end entered, to ensure consistent flags between the test case and
+// the initial isolate setup.
+// This requires a call to the `CcTest::Setup()`
+#ifndef TEST_WITH_SETUP
+#define TEST_WITH_SETUP(Name)                                    \
+  static void Test##Name();                                      \
+  CcTest register_test_##Name(Test##Name, __FILE__, #Name, true, \
+                              TestMode::kInitializedExplicitly); \
   static void Test##Name()
 #endif
 
 #ifndef UNINITIALIZED_TEST
-#define UNINITIALIZED_TEST(Name)                                         \
-  static void Test##Name();                                              \
-  CcTest register_test_##Name(Test##Name, __FILE__, #Name, true, false); \
+#define UNINITIALIZED_TEST(Name)                                 \
+  static void Test##Name();                                      \
+  CcTest register_test_##Name(Test##Name, __FILE__, #Name, true, \
+                              TestMode::kUninitialized);         \
   static void Test##Name()
 #endif
 
 #ifndef DISABLED_TEST
-#define DISABLED_TEST(Name)                                              \
-  static void Test##Name();                                              \
-  CcTest register_test_##Name(Test##Name, __FILE__, #Name, false, true); \
+#define DISABLED_TEST(Name)                                  \
+  static void Test##Name();                                  \
+  CcTest register_test_##Name(Test##Name, __FILE__, #Name,   \
+                              false TestMode::kInitialized); \
   static void Test##Name()
 #endif
 
@@ -102,12 +117,12 @@ typedef v8::internal::EnumSet<CcTestExtensionIds> CcTestExtensionFlags;
   EXTENSION_LIST(DEFINE_EXTENSION_FLAG)
 #undef DEFINE_EXTENSION_FLAG
 
-
+enum class TestMode { kUninitialized, kInitialized, kInitializedExplicitly };
 class CcTest {
  public:
-  typedef void (TestFunction)();
+  typedef void(TestFunction)();
   CcTest(TestFunction* callback, const char* file, const char* name,
-         bool enabled, bool initialize);
+         bool enabled, TestMode mode);
   ~CcTest() { i::DeleteArray(file_); }
   void Run();
   static CcTest* last() { return last_; }
@@ -164,6 +179,7 @@ class CcTest {
       CcTestExtensionFlags extensions,
       v8::Isolate* isolate = CcTest::isolate());
 
+  static void Setup();
   static void TearDown();
 
  private:
@@ -172,7 +188,7 @@ class CcTest {
   const char* file_;
   const char* name_;
   bool enabled_;
-  bool initialize_;
+  TestMode mode_;
   CcTest* prev_;
   static CcTest* last_;
   static v8::ArrayBuffer::Allocator* allocator_;
