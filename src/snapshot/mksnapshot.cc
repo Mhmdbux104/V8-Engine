@@ -16,6 +16,7 @@
 #include "src/snapshot/partial-serializer.h"
 #include "src/snapshot/snapshot.h"
 #include "src/snapshot/startup-serializer.h"
+#include "src/source-position-table.h"
 
 namespace {
 
@@ -297,7 +298,18 @@ int main(int argc, char** argv) {
         i_isolate->heap()->ConfigureHeap(0, 0, code_range_size);
       }
       v8::SnapshotCreator snapshot_creator(isolate);
-      if (i::FLAG_embedded_builtins) WriteEmbeddedFile(&embedded_writer);
+      if (i::FLAG_embedded_builtins) {
+        i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+        std::vector<const char*> external_names;
+        for (int i = 0; i < i_isolate->GetExternallyCompiledFilenameCount();
+             i++) {
+          external_names.push_back(i_isolate->GetExternallyCompiledFilename(i));
+        }
+        embedded_writer.SetNames(&external_names);
+        embedded_writer.SetSourcePositions(
+            &(i_isolate->GetBuiltinSourcePositionMap()));
+        WriteEmbeddedFile(&embedded_writer);
+      }
       blob = CreateSnapshotDataBlob(&snapshot_creator, embed_script.get());
     }
 

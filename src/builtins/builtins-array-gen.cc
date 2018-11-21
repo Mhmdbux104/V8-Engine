@@ -2659,6 +2659,7 @@ TF_BUILTIN(ArrayFilterLoopLazyDeoptContinuation, ArrayBuiltinsAssembler) {
 }
 
 TF_BUILTIN(ArrayFilter, ArrayBuiltinsAssembler) {
+  SetSourcePosition(__FILE__, __LINE__, 0);
   TNode<IntPtrT> argc =
       ChangeInt32ToIntPtr(Parameter(Descriptor::kJSActualArgumentsCount));
   CodeStubArguments args(this, argc);

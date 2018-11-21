@@ -183,8 +183,9 @@ Handle<Code> CodeAssembler::GenerateCode(CodeAssemblerState* state,
 
     code = Pipeline::GenerateCodeForCodeStub(
                rasm->isolate(), rasm->call_descriptor(), graph, nullptr,
-               state->kind_, state->name_, state->stub_key_,
-               state->builtin_index_, nullptr, rasm->poisoning_level(), options)
+               rasm->source_positions(), state->kind_, state->name_,
+               state->stub_key_, state->builtin_index_, nullptr,
+               rasm->poisoning_level(), options)
                .ToHandleChecked();
   } else {
     Schedule* schedule = rasm->Export();
@@ -193,13 +194,13 @@ Handle<Code> CodeAssembler::GenerateCode(CodeAssemblerState* state,
     bool should_optimize_jumps =
         rasm->isolate()->serializer_enabled() && FLAG_turbo_rewrite_far_jumps;
 
-    code =
-        Pipeline::GenerateCodeForCodeStub(
-            rasm->isolate(), rasm->call_descriptor(), rasm->graph(), schedule,
-            state->kind_, state->name_, state->stub_key_, state->builtin_index_,
-            should_optimize_jumps ? &jump_opt : nullptr,
-            rasm->poisoning_level(), options)
-            .ToHandleChecked();
+    code = Pipeline::GenerateCodeForCodeStub(
+               rasm->isolate(), rasm->call_descriptor(), rasm->graph(),
+               schedule, rasm->source_positions(), state->kind_, state->name_,
+               state->stub_key_, state->builtin_index_,
+               should_optimize_jumps ? &jump_opt : nullptr,
+               rasm->poisoning_level(), options)
+               .ToHandleChecked();
 
     if (jump_opt.is_optimizable()) {
       jump_opt.set_optimizing();
@@ -207,15 +208,19 @@ Handle<Code> CodeAssembler::GenerateCode(CodeAssemblerState* state,
       // Regenerate machine code
       code = Pipeline::GenerateCodeForCodeStub(
                  rasm->isolate(), rasm->call_descriptor(), rasm->graph(),
-                 schedule, state->kind_, state->name_, state->stub_key_,
-                 state->builtin_index_, &jump_opt, rasm->poisoning_level(),
-                 options)
+                 schedule, rasm->source_positions(), state->kind_, state->name_,
+                 state->stub_key_, state->builtin_index_, &jump_opt,
+                 rasm->poisoning_level(), options)
                  .ToHandleChecked();
     }
   }
 
   state->code_generated_ = true;
   return code;
+}
+
+SourcePositionTable* CodeAssembler::source_positions() {
+  return raw_assembler()->source_positions();
 }
 
 bool CodeAssembler::Is64() const { return raw_assembler()->machine()->Is64(); }
@@ -472,10 +477,20 @@ void CodeAssembler::Comment(const char* format, ...) {
   raw_assembler()->Comment(copy);
 }
 
+void CodeAssembler::SetSourcePosition(const char* file, int line, int column) {
+  int inlining_id =
+      raw_assembler()->isolate()->AddExternallyCompiledFilename(file);
+  SourcePosition p(line, column, inlining_id);
+  DCHECK(p.ExternalLine() == line);
+  raw_assembler()->SetCurrentPosition(
+      SourcePosition(line, column, inlining_id));
+}
+
 void CodeAssembler::Bind(Label* label) { return label->Bind(); }
 
 #if DEBUG
 void CodeAssembler::Bind(Label* label, AssemblerDebugInfo debug_info) {
+  SetSourcePosition(debug_info.file, debug_info.line, 0);
   return label->Bind(debug_info);
 }
 #endif  // DEBUG

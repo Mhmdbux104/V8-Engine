@@ -108,6 +108,8 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
   fprintf(fp_, "_%s:\n", name);
 }
 
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {}
+
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
   DeclareLabel(name);
@@ -187,6 +189,8 @@ void PlatformDependentEmbeddedFileWriter::Comment(const char* string) {
 void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
   fprintf(fp_, "%s:\n", name);
 }
+
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {}
 
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
@@ -276,6 +280,8 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
   fprintf(fp_, "_%s LABEL %s\n", name, DirectiveAsString(kByte));
 #endif
 }
+
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {}
 
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
@@ -367,6 +373,10 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
   fprintf(fp_, "%s:\n", name);
 }
 
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {
+  fprintf(fp_, ".loc %d %d is_stmt 1\n", fileid, line);
+}
+
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
   DeclareLabel(name);
@@ -379,6 +389,7 @@ void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
   // Other ELF Format binaries use ".type <function name>, @function"
   // to create a DWARF subprogram entry.
   fprintf(fp_, ".type %s, @function\n", name);
+  fprintf(fp_, ".globl %s\n", name);
 #endif
 }
 
@@ -389,7 +400,14 @@ int PlatformDependentEmbeddedFileWriter::HexLiteral(uint64_t value) {
   return fprintf(fp_, "0x%" PRIx64, value);
 }
 
-void PlatformDependentEmbeddedFileWriter::FilePrologue() {}
+void PlatformDependentEmbeddedFileWriter::FilePrologue() {
+  // Write out the filenames for builtin debugging.
+  if (names_ != nullptr) {
+    for (size_t i = 0; i < names_->size(); i++) {
+      fprintf(fp_, ".file %d \"%s\"\n", i + 1, (*names_)[i]);
+    }
+  }
+}
 
 void PlatformDependentEmbeddedFileWriter::FileEpilogue() {}
 

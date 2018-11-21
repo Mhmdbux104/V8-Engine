@@ -549,6 +549,7 @@ RUNTIME_FUNCTION(Runtime_DebugPrint) {
   DCHECK_EQ(1, args.length());
 
   MaybeObject maybe_object(*args.address_of_arg_at(0));
+  // base::OS::DebugBreak();
 
   StdoutStream os;
   if (maybe_object->IsCleared()) {

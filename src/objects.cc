@@ -14540,6 +14540,11 @@ int AbstractCode::SourcePosition(int offset) {
   for (SourcePositionTableIterator iterator(source_position_table());
        !iterator.done() && iterator.code_offset() <= offset;
        iterator.Advance()) {
+    // At this point a code object with External source positions isn't going
+    // to have non-external positions, so we can exit.
+    if (iterator.source_position().IsExternal()) {
+      return position;
+    }
     position = iterator.source_position().ScriptOffset();
   }
   return position;
@@ -15061,9 +15066,16 @@ void Code::Disassemble(const char* name, std::ostream& os, Address current_pc) {
   if (!it.done()) {
     os << "Source positions:\n pc offset  position\n";
     for (; !it.done(); it.Advance()) {
-      os << std::setw(10) << std::hex << it.code_offset() << std::dec
-         << std::setw(10) << it.source_position().ScriptOffset()
-         << (it.is_statement() ? "  statement" : "") << "\n";
+      os << std::setw(10) << std::hex << it.code_offset() << std::dec;
+      if (it.source_position().IsExternal()) {
+        os << std::setw(10) << it.source_position().ExternalLine()
+           << std::setw(10) << it.source_position().ExternalColumn()
+           << isolate->GetExternallyCompiledFilename(
+                  it.source_position().InliningId());
+      } else {
+        os << std::setw(10) << it.source_position().ScriptOffset();
+      }
+      os << (it.is_statement() ? "  statement" : "") << "\n";
     }
     os << "\n";
   }

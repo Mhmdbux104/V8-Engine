@@ -10,6 +10,7 @@
 
 #include "src/globals.h"
 #include "src/snapshot/snapshot.h"
+#include "src/source-position-table.h"
 
 namespace v8 {
 namespace internal {
@@ -29,6 +30,13 @@ class PlatformDependentEmbeddedFileWriter final {
  public:
   void SetFile(FILE* fp) { fp_ = fp; }
 
+  void SetNames(std::vector<const char*>* names) { names_ = names; }
+
+  void SetSourcePositions(
+      std::map<int, std::vector<unsigned char>>* source_positions) {
+    source_positions_ = source_positions;
+  }
+
   void SectionText();
   void SectionData();
   void SectionRoData();
@@ -40,6 +48,7 @@ class PlatformDependentEmbeddedFileWriter final {
 
   void DeclareLabel(const char* name);
 
+  void SourceInfo(int fileid, int line);
   void DeclareFunctionBegin(const char* name);
   void DeclareFunctionEnd(const char* name);
 
@@ -63,6 +72,8 @@ class PlatformDependentEmbeddedFileWriter final {
 
  private:
   FILE* fp_ = nullptr;
+  std::vector<const char*>* names_ = nullptr;
+  std::map<int, std::vector<unsigned char>>* source_positions_ = nullptr;
 };
 
 // Generates the embedded.S file which is later compiled into the final v8
@@ -84,6 +95,13 @@ class EmbeddedFileWriter {
     embedded_variant_ = embedded_variant;
   }
 
+  void SetNames(std::vector<const char*>* names) { names_ = names; }
+
+  void SetSourcePositions(
+      std::map<int, std::vector<unsigned char>>* source_positions) {
+    source_positions_ = source_positions;
+  }
+
   void WriteEmbedded(const i::EmbeddedData* blob) const {
     MaybeWriteEmbeddedFile(blob);
   }
@@ -96,6 +114,8 @@ class EmbeddedFileWriter {
 
     PlatformDependentEmbeddedFileWriter writer;
     writer.SetFile(fp);
+    writer.SetNames(names_);
+    writer.SetSourcePositions(source_positions_);
 
     WriteFilePrologue(&writer);
     WriteMetadataSection(&writer, blob);
@@ -135,8 +155,8 @@ class EmbeddedFileWriter {
     w->AlignToCodeAlignment();
     w->DeclareLabel(embedded_blob_data_symbol);
 
-    WriteBinaryContentsAsInlineAssembly(w, blob->data(),
-                                        i::EmbeddedData::RawDataOffset());
+    WriteBinaryContentsAsInlineAssembly(
+        w, blob->data(), i::EmbeddedData::RawDataOffset(), nullptr);
   }
 
   void WriteInstructionStreams(PlatformDependentEmbeddedFileWriter* w,
@@ -162,10 +182,21 @@ class EmbeddedFileWriter {
       // that labels do not insert bytes into the middle of the blob byte
       // stream.
       w->DeclareFunctionBegin(builtin_symbol);
+
+      auto positions = source_positions_->find(i);
+      unsigned char* data = nullptr;
+      size_t length = 0;
+      if (positions != source_positions_->end()) {
+        data = positions->second.data();
+        length = positions->second.size();
+      }
+      v8::internal::Vector<const unsigned char> vpos(data, length);
+      v8::internal::SourcePositionTableIterator iterator(vpos);
+
       WriteBinaryContentsAsInlineAssembly(
           w,
           reinterpret_cast<const uint8_t*>(blob->InstructionStartOfBuiltin(i)),
-          blob->PaddedInstructionSizeOfBuiltin(i));
+          blob->PaddedInstructionSizeOfBuiltin(i), &iterator);
       w->DeclareFunctionEnd(builtin_symbol);
     }
     w->Newline();
@@ -277,32 +308,80 @@ class EmbeddedFileWriter {
 
   static void WriteBinaryContentsAsInlineAssembly(
       PlatformDependentEmbeddedFileWriter* w, const uint8_t* data,
-      uint32_t size) {
+      uint32_t size, v8::internal::SourcePositionTableIterator* positions) {
     int current_line_length = 0;
 
+    uint32_t source_offset = static_cast<uint32_t>(
+        (positions == nullptr || positions->done()) ? (size + 1)
+                                                    : positions->code_offset());
+
     uint32_t i = 0;
-
-    // Begin by writing out byte chunks.
-    for (; i <= size - kByteChunkSize; i += kByteChunkSize) {
-      current_line_length = WriteDirectiveOrSeparator(w, current_line_length,
-                                                      kByteChunkDirective);
-      current_line_length = WriteByteChunk(w, current_line_length, data + i);
-      current_line_length =
-          WriteLineEndIfNeeded(w, current_line_length, kByteChunkSize);
+    bool wrote_octa = false;
+    while (i < size) {
+      if (source_offset == i) {
+        // Write source directive.
+        DCHECK(positions != nullptr);
+        if (current_line_length > 0) {
+          // End the previous line.
+          w->Newline();
+        }
+        current_line_length = 0;
+        w->SourceInfo(positions->source_position().InliningId() + 1,
+                      positions->source_position().ExternalLine());
+        positions->Advance();
+        source_offset = static_cast<uint32_t>(
+            positions->done() ? (size + 1) : positions->code_offset());
+      }
+      if (source_offset < (i + kByteChunkSize) ||
+          i >= (size - kByteChunkSize)) {
+        // Write a byte.
+        if (wrote_octa && current_line_length > 0) {
+          w->Newline();
+          current_line_length = 0;
+        }
+        current_line_length =
+            WriteDirectiveOrSeparator(w, current_line_length, kByte);
+        current_line_length +=
+            w->HexLiteral(data[i]);  // fprintf(fp, "0x%x", data[i]);
+        current_line_length = WriteLineEndIfNeeded(w, current_line_length, 1);
+        wrote_octa = false;
+        i++;
+      } else {
+        // Write octa
+        current_line_length = WriteDirectiveOrSeparator(w, current_line_length,
+                                                        kByteChunkDirective);
+        current_line_length = WriteByteChunk(w, current_line_length, data + i);
+        current_line_length =
+            WriteLineEndIfNeeded(w, current_line_length, kByteChunkSize);
+        wrote_octa = true;
+        i += kByteChunkSize;
+      }
     }
-    if (current_line_length != 0) w->Newline();
-    current_line_length = 0;
 
-    // Write any trailing bytes one-by-one.
-    for (; i < size; i++) {
-      current_line_length =
-          WriteDirectiveOrSeparator(w, current_line_length, kByte);
-      current_line_length += w->HexLiteral(data[i]);
-      current_line_length = WriteLineEndIfNeeded(w, current_line_length, 1);
-    }
+    /*
+        // Begin by writing out byte chunks.
+        for (; i <= size - kByteChunkSize; i += kByteChunkSize) {
+          current_line_length = WriteDirectiveOrSeparator(w,
+       current_line_length, kByteChunkDirective); current_line_length =
+       WriteByteChunk(w, current_line_length, data + i); current_line_length =
+              WriteLineEndIfNeeded(w, current_line_length, kByteChunkSize);
+        }
+        if (current_line_length != 0) w->Newline();
+        current_line_length = 0;
+
+        // Write any trailing bytes one-by-one.
+        for (; i < size; i++) {
+          current_line_length =
+              WriteDirectiveOrSeparator(w, current_line_length, kByte);
+          current_line_length += w->HexLiteral(data[i]);
+          current_line_length = WriteLineEndIfNeeded(w, current_line_length, 1);
+        }
+    */
     if (current_line_length != 0) w->Newline();
   }
 
+  std::vector<const char*>* names_ = nullptr;
+  std::map<int, std::vector<unsigned char>>* source_positions_ = nullptr;
   const char* embedded_cpp_path_ = nullptr;
   const char* embedded_variant_ = kDefaultEmbeddedVariant;
 };
