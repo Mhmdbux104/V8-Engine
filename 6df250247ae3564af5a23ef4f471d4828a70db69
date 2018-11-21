@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72d531d8_2f12f5f8",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-11-21T14:16:29Z",
+      "side": 1,
+      "message": "!node-\u003eIsDead()",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "6df250247ae3564af5a23ef4f471d4828a70db69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
