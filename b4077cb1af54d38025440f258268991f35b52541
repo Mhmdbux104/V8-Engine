@@ -163,6 +163,24 @@
       "revId": "b4077cb1af54d38025440f258268991f35b52541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5e1e179_9eab8ccf",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-21T09:47:52Z",
+      "side": 1,
+      "message": "I see, is that worth a comment? As a future reader this currently looks very confusing to me.",
+      "parentUuid": "d9722288_d2cdbcc8",
+      "revId": "b4077cb1af54d38025440f258268991f35b52541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
