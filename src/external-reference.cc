@@ -941,6 +941,11 @@ static uint64_t atomic_pair_compare_exchange(intptr_t address,
 FUNCTION_REFERENCE(atomic_pair_compare_exchange_function,
                    atomic_pair_compare_exchange)
 
+ExternalReference ExternalReference::call_enter_context_function() {
+  return ExternalReference(Redirect(
+      FUNCTION_ADDR(&HandleScopeImplementer::CallEnterMicrotaskContext)));
+}
+
 bool operator==(ExternalReference lhs, ExternalReference rhs) {
   return lhs.address() == rhs.address();
 }

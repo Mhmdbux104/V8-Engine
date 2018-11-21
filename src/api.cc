@@ -1151,7 +1151,7 @@ void Context::Enter() {
   i::Isolate* isolate = env->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::HandleScopeImplementer* impl = isolate->handle_scope_implementer();
-  impl->EnterContext(env);
+  impl->EnterContext(*env);
   impl->SaveContext(isolate->context());
   isolate->set_context(*env);
 }
@@ -1161,8 +1161,7 @@ void Context::Exit() {
   i::Isolate* isolate = env->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::HandleScopeImplementer* impl = isolate->handle_scope_implementer();
-  if (!Utils::ApiCheck(impl->LastEnteredContextWas(env),
-                       "v8::Context::Exit()",
+  if (!Utils::ApiCheck(impl->LastEnteredContextWas(*env), "v8::Context::Exit()",
                        "Cannot exit non-entered context")) {
     return;
   }
@@ -10554,6 +10553,11 @@ void EmbedderHeapTracer::GarbageCollectionForTesting(
 
 namespace internal {
 
+const size_t HandleScopeImplementer::kEnteredContextsOffset =
+    offsetof(HandleScopeImplementer, entered_contexts_);
+const size_t HandleScopeImplementer::kIsMicrotaskContextOffset =
+    offsetof(HandleScopeImplementer, is_microtask_context_);
+
 void HandleScopeImplementer::FreeThreadResources() {
   Free();
 }
@@ -10627,11 +10631,6 @@ void HandleScopeImplementer::IterateThis(RootVisitor* v) {
     v->VisitRootPointers(Root::kHandleScope, nullptr, start,
                          start + static_cast<int>(context_lists[i]->size()));
   }
-  if (microtask_context_) {
-    v->VisitRootPointer(
-        Root::kHandleScope, nullptr,
-        ObjectSlot(reinterpret_cast<Address>(&microtask_context_)));
-  }
 }
 
 void HandleScopeImplementer::Iterate(RootVisitor* v) {
@@ -10645,6 +10644,13 @@ char* HandleScopeImplementer::Iterate(RootVisitor* v, char* storage) {
       reinterpret_cast<HandleScopeImplementer*>(storage);
   scope_implementer->IterateThis(v);
   return storage + ArchiveSpacePerThread();
+}
+
+// static
+int HandleScopeImplementer::CallEnterMicrotaskContext(
+    HandleScopeImplementer* hsi, Context* context) {
+  hsi->EnterMicrotaskContext(context);
+  return 0;
 }
 
 DeferredHandles* HandleScopeImplementer::Detach(Address* prev_limit) {
