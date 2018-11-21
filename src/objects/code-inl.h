@@ -470,14 +470,21 @@ inline HandlerTable::CatchPrediction Code::GetBuiltinCatchPrediction() {
 }
 
 int Code::builtin_index() const {
-  int index = READ_INT_FIELD(this, kBuiltinIndexOffset);
+  int data = READ_UINT32_FIELD(this, kBuiltinIndexAndCodeCommentsOffset);
+  int index = BuiltinIndexField::decode(data);
+  if (index == BuiltinIndexField::kMax) index = -1;
   DCHECK(index == -1 || Builtins::IsBuiltinId(index));
   return index;
 }
 
 void Code::set_builtin_index(int index) {
   DCHECK(index == -1 || Builtins::IsBuiltinId(index));
-  WRITE_INT_FIELD(this, kBuiltinIndexOffset, index);
+  static_assert(Builtins::builtin_count <= BuiltinIndexField::kMax,
+                "BuiltinIndexField too small");
+  int data = READ_UINT32_FIELD(this, kBuiltinIndexAndCodeCommentsOffset);
+  if (index == -1) index = BuiltinIndexField::kMax;
+  data = BuiltinIndexField::update(data, index);
+  WRITE_INT_FIELD(this, kBuiltinIndexAndCodeCommentsOffset, data);
 }
 
 bool Code::is_builtin() const { return builtin_index() != -1; }
@@ -567,6 +574,26 @@ Address Code::constant_pool() const {
     }
   }
   return kNullAddress;
+}
+
+int Code::code_comments_offset() const {
+  int data = READ_UINT32_FIELD(this, kBuiltinIndexAndCodeCommentsOffset);
+  int offset = CodeCommentsOffsetField::decode(data);
+  return offset * kCodeCommentsOffsetFactor;
+}
+
+void Code::set_code_comments_offset(int offset) {
+  DCHECK_EQ(offset % kCodeCommentsOffsetFactor, 0);
+  offset /= kCodeCommentsOffsetFactor;
+  int data = READ_UINT32_FIELD(this, kBuiltinIndexAndCodeCommentsOffset);
+  data = CodeCommentsOffsetField::update(data, offset);
+  WRITE_INT_FIELD(this, kBuiltinIndexAndCodeCommentsOffset, data);
+}
+
+Address Code::code_comments() const {
+  int offset = code_comments_offset();
+  CHECK(offset < InstructionSize());
+  return offset == 0 ? kNullAddress : InstructionStart() + offset;
 }
 
 Code Code::GetCodeFromTargetAddress(Address address) {
