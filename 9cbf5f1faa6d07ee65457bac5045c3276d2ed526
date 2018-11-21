@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf49e6e3_6c917104",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2018-11-21T17:10:54Z",
+      "side": 1,
+      "message": "There\u0027s a scope that makes scratch registers easier and safer to use:\nUseScratchRegisterScope temps(masm);\nRegister scratch \u003d temps.AcquireX();\nRegister scratch2 \u003d temps.AcquireX();\n\nArm (and I think Mips) have similar scopes.",
+      "revId": "9cbf5f1faa6d07ee65457bac5045c3276d2ed526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c4a0d85_31a4c54c",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2018-11-21T17:10:54Z",
+      "side": 1,
+      "message": "\"Bind\" - capitals distinguish macro assembler from assembler in the Arm64 backend·",
+      "revId": "9cbf5f1faa6d07ee65457bac5045c3276d2ed526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed658e69_fcc1a99b",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2018-11-21T17:10:54Z",
+      "side": 1,
+      "message": "There\u0027s a zero register called xzr, so here this is just Str(xzr, MemOperand(scratch1))",
+      "revId": "9cbf5f1faa6d07ee65457bac5045c3276d2ed526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
