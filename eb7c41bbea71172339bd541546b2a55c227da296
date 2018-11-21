@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa149dd9_02031c28",
+        "filename": "src/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-21T12:21:13Z",
+      "side": 1,
+      "message": "question: This is used to access the context stored in the thread local top from generated code (likewise for the {pending_handler_context} field). Are there any problems with this or can we just assume that storing to this word from generated code is safe?",
+      "range": {
+        "startLine": 675,
+        "startChar": 11,
+        "endLine": 675,
+        "endChar": 26
+      },
+      "revId": "eb7c41bbea71172339bd541546b2a55c227da296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
