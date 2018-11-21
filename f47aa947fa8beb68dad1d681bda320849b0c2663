@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78e7f4a5_084a6160",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-21T02:20:33Z",
+      "side": 1,
+      "message": "high instead of top, low instead of bottom. Here and elsewhere in the CL",
+      "revId": "f47aa947fa8beb68dad1d681bda320849b0c2663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a64c937c_d588c05e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4131,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-21T02:20:33Z",
+      "side": 1,
+      "message": "Can you use Int64Lowering::LowerNode here instead?",
+      "revId": "f47aa947fa8beb68dad1d681bda320849b0c2663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad65a939_8405bc21",
+        "filename": "src/futex-emulation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-21T02:20:33Z",
+      "side": 1,
+      "message": "nit: put this above the static class variables, newlines separating them",
+      "revId": "f47aa947fa8beb68dad1d681bda320849b0c2663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5236e050_ead67820",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-21T02:20:33Z",
+      "side": 1,
+      "message": "I think the \u003c\u003c and | need to be performed on uint64_t, then converted to int64_t later, since shifting into the sign bit is UB.",
+      "revId": "f47aa947fa8beb68dad1d681bda320849b0c2663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80cfd6e9_168f1435",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-21T02:20:33Z",
+      "side": 1,
+      "message": "Factor out this calculation into a function, and share with ones above.",
+      "revId": "f47aa947fa8beb68dad1d681bda320849b0c2663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9eb78f6_ba770fd8",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-21T02:20:33Z",
+      "side": 1,
+      "message": "comments on what this does?",
+      "revId": "f47aa947fa8beb68dad1d681bda320849b0c2663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9740dda1_b65edbb4",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-21T02:20:33Z",
+      "side": 1,
+      "message": "Use order low, high so this more clearly matches with 1, 2 above?",
+      "revId": "f47aa947fa8beb68dad1d681bda320849b0c2663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7255ad43_1a0f1c9d",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-21T02:20:33Z",
+      "side": 1,
+      "message": "val_top and val_bottom aren\u0027t used in this test, remove here and in other adapters",
+      "revId": "f47aa947fa8beb68dad1d681bda320849b0c2663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa970e2_caf9ac5a",
+        "filename": "test/mjsunit/wasm/futex.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-21T02:20:33Z",
+      "side": 1,
+      "message": "As we discussed, this test is getting a bit too complex now. Perhaps split 32- and 64-bit cases so the differences (*2 etc) can be better explained.",
+      "revId": "f47aa947fa8beb68dad1d681bda320849b0c2663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
