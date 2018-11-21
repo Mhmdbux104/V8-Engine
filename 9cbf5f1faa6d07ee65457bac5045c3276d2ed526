@@ -104,6 +104,40 @@
       "revId": "9cbf5f1faa6d07ee65457bac5045c3276d2ed526",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a86fa72e_5e63e715",
+        "filename": "src/frames.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-21T20:12:57Z",
+      "side": 1,
+      "message": "Should it be DCHECK_NE(0, fast_c_pc) instead?",
+      "revId": "9cbf5f1faa6d07ee65457bac5045c3276d2ed526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcbf32d9_47bfd4ca",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-21T20:12:57Z",
+      "side": 1,
+      "message": "Can you generate \"lea 0(%rip), %scratch\" instead?",
+      "revId": "9cbf5f1faa6d07ee65457bac5045c3276d2ed526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
