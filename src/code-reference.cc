@@ -49,5 +49,15 @@ int CodeReference::relocation_size() const {
                      : wasm_code_->reloc_info().length();
 }
 
+Address CodeReference::code_comments() const {
+  if (kind_ == JS) {
+    return js_code_->code_comments();
+  } else {
+    if (wasm_code_->code_comments_offset() <= 0) return kNullAddress;
+    return reinterpret_cast<Address>(wasm_code_->instructions().start()) +
+           wasm_code_->code_comments_offset();
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
