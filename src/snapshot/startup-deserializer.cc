@@ -47,7 +47,7 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
 
     // Flush the instruction cache for the entire code-space. Must happen after
     // builtins deserialization.
-    FlushICacheForNewIsolate();
+    FlushICache();
   }
 
   isolate->heap()->set_native_contexts_list(
@@ -59,17 +59,10 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
         ReadOnlyRoots(isolate).undefined_value());
   }
 
-  // Issue code events for newly deserialized code objects.
-  LOG_CODE_EVENT(isolate, LogCodeObjects());
-  LOG_CODE_EVENT(isolate, LogCompiledFunctions());
 
   isolate->builtins()->MarkInitialized();
 
-  // If needed, print the dissassembly of deserialized code objects.
-  // Needs to be called after the builtins are marked as initialized, in order
-  // to display the builtin names.
-  PrintDisassembledCodeObjects();
-
+  LogNewObjectEvents();
   if (FLAG_rehash_snapshot && can_rehash()) {
     isolate->heap()->InitializeHashSeed();
     read_only_deserializer.RehashHeap();
@@ -77,7 +70,7 @@ void StartupDeserializer::DeserializeInto(Isolate* isolate) {
   }
 }
 
-void StartupDeserializer::FlushICacheForNewIsolate() {
+void StartupDeserializer::FlushICache() {
   DCHECK(!deserializing_user_code());
   // The entire isolate is newly deserialized. Simply flush all code pages.
   for (Page* p : *isolate()->heap()->code_space()) {
@@ -85,30 +78,39 @@ void StartupDeserializer::FlushICacheForNewIsolate() {
   }
 }
 
-void StartupDeserializer::PrintDisassembledCodeObjects() {
+void StartupDeserializer::LogNewObjectEvents() {
+  if (!FLAG_print_builtin_code && !FLAG_trace_maps) return;
+  Heap* heap = isolate()->heap();
+  HeapIterator iterator(heap);
+  DisallowHeapAllocation no_gc;
+
 #ifdef ENABLE_DISASSEMBLER
-  if (FLAG_print_builtin_code) {
-    Heap* heap = isolate()->heap();
-    HeapIterator iterator(heap);
-    DisallowHeapAllocation no_gc;
+  CodeTracer::Scope tracing_scope(isolate()->GetCodeTracer());
+  OFStream os(tracing_scope.file());
+#endif
 
-    CodeTracer::Scope tracing_scope(isolate()->GetCodeTracer());
-    OFStream os(tracing_scope.file());
-
-    for (HeapObject* obj = iterator.next(); obj != nullptr;
-         obj = iterator.next()) {
-      if (obj->IsCode()) {
-        Code code = Code::cast(obj);
-        // Printing of builtins and bytecode handlers is handled during their
-        // deserialization.
-        if (code->kind() != Code::BUILTIN &&
-            code->kind() != Code::BYTECODE_HANDLER) {
-          code->PrintBuiltinCode(isolate(), nullptr);
-        }
+  for (HeapObject* obj = iterator.next(); obj != nullptr;
+       obj = iterator.next()) {
+    if (FLAG_trace_maps && obj->IsMap()) {
+      // Log all Maps available after startup deserialization.
+      Map map = Map::cast(obj);
+      LOG(isolate(), MapCreate(map));
+      LOG(isolate(), MapDetails(map));
+    } else if (FLAG_print_builtin_code && obj->IsCode()) {
+#ifdef ENABLE_DISASSEMBLER
+      // If needed, print the dissassembly of deserialized code objects.
+      // Needs to be called after the builtins are marked as initialized, in
+      // order to display the builtin names.
+      Code code = Code::cast(obj);
+      // Printing of builtins and bytecode handlers is handled during their
+      // deserialization.
+      if (code->kind() != Code::BUILTIN &&
+          code->kind() != Code::BYTECODE_HANDLER) {
+        code->PrintBuiltinCode(isolate(), nullptr);
       }
+#endif
     }
   }
-#endif
 }
 
 }  // namespace internal

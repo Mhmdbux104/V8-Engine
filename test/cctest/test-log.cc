@@ -146,8 +146,8 @@ class ScopedLoggerInitializer {
     return true;
   }
 
-  std::unordered_set<uintptr_t> ExtractAllAddresses(std::string search_term,
-                                                    size_t address_column) {
+  std::unordered_set<uintptr_t> ExtractUniqueLogAddresses(
+      std::string search_term, size_t address_column) {
     CHECK_GT(log_.size(), 0);
     std::unordered_set<uintptr_t> result;
     size_t start = 0;
@@ -164,6 +164,15 @@ class ScopedLoggerInitializer {
       uintptr_t address =
           strtoll(columns.at(address_column).c_str(), nullptr, 16);
       if (address == 0) continue;
+      if (result.find(address) != result.end()) {
+        for (size_t i = 0; i < start; i++) {
+          printf("%s\n", log_.at(i).c_str());
+        }
+        printf("%zu\n", start);
+        V8_Fatal(__FILE__, __LINE__, "%s, ... %p apperead twice:\n    %s",
+                 search_term.c_str(), reinterpret_cast<void*>(address),
+                 log_.at(start - 1).c_str());
+      }
       result.insert(address);
     }
     return result;
@@ -723,15 +732,25 @@ TEST(TraceMaps) {
     ScopedLoggerInitializer logger(saved_log, saved_prof, isolate);
     // Try to create many different kind of maps to make sure the logging won't
     // crash. More detailed tests are implemented separately.
-    const char* source_text =
-        "let a = {};"
-        "for (let i = 0; i < 500; i++) { a['p'+i] = i };"
-        "class Test { constructor(i) { this.a = 1; this['p'+i] = 1; }};"
-        "let t = new Test();"
-        "t.b = 1; t.c = 1; t.d = 3;"
-        "for (let i = 0; i < 100; i++) { t = new Test(i) };"
-        "t.b = {};";
-    CompileRun(source_text);
+    const char* source_text = R"(
+      let a = {};
+      for (let i = 0; i < 500; i++) {
+        a['p'+i] = i
+      };
+      class Test {
+        constructor(i) {
+          this.a = 1;
+          this['p'+i] = 1;
+        }
+      };
+      let t = new Test();
+      t.b = 1; t.c = 1; t.d = 3;
+      for (let i = 0; i < 100; i++) {
+        t = new Test(i)
+      };
+      t.b = {};
+    )";
+    CompileRunChecked(isolate, source_text);
 
     logger.StopLogging();
 
@@ -744,7 +763,53 @@ TEST(TraceMaps) {
   isolate->Dispose();
 }
 
-TEST(LogMaps) {
+namespace {
+// Ensure that all Maps found on the heap have a single corresponding map-create
+// and map-details entry in the v8.log.
+void ValidateMapDetailsLogging(v8::Isolate* isolate,
+                               ScopedLoggerInitializer* logger) {
+  std::unordered_set<uintptr_t> map_create_addresses =
+      logger->ExtractUniqueLogAddresses("map-create", 2);
+  std::unordered_set<uintptr_t> map_details_addresses =
+      logger->ExtractUniqueLogAddresses("map-details", 2);
+
+  // Iterate over all maps on the heap.
+  i::Heap* heap = reinterpret_cast<i::Isolate*>(isolate)->heap();
+  i::HeapIterator iterator(heap);
+  i::DisallowHeapAllocation no_gc;
+  size_t i = 0;
+  for (i::HeapObject* obj = iterator.next(); obj != nullptr;
+       obj = iterator.next()) {
+    if (!obj->IsMap()) continue;
+    i++;
+    uintptr_t address = reinterpret_cast<uintptr_t>(obj);
+    if (map_create_addresses.find(address) == map_create_addresses.end()) {
+      i::Map::cast(obj)->Print();
+      V8_Fatal(__FILE__, __LINE__,
+               "Map (%p, #%zu) creation not logged during startup with "
+               "--trace-maps!"
+               "\n# Expected Log Line: map-create, ... %p",
+               reinterpret_cast<void*>(obj), i, reinterpret_cast<void*>(obj));
+    } else if (map_details_addresses.find(address) ==
+               map_details_addresses.end()) {
+      i::Map::cast(obj)->Print();
+      V8_Fatal(__FILE__, __LINE__,
+               "Map (%p, #%zu) details not logged during startup with "
+               "--trace-maps!"
+               "\n# Expected Log Line: map-details, ... %p",
+               reinterpret_cast<void*>(obj), i, reinterpret_cast<void*>(obj));
+    }
+  }
+}
+
+}  // namespace
+
+TEST(LogMapsDetailsStartup) {
+  // Reusing map addresses might cause these tests to fail.
+  if (i::FLAG_gc_global || i::FLAG_stress_compaction ||
+      i::FLAG_stress_incremental_marking) {
+    return;
+  }
   // Test that all Map details from Maps in the snapshot are logged properly.
   SETUP_FLAGS();
   i::FLAG_trace_maps = true;
@@ -754,27 +819,141 @@ TEST(LogMaps) {
   {
     ScopedLoggerInitializer logger(saved_log, saved_prof, isolate);
     logger.StopLogging();
-    std::unordered_set<uintptr_t> map_addresses =
-        logger.ExtractAllAddresses("map-details", 2);
-    i::Heap* heap = reinterpret_cast<i::Isolate*>(isolate)->heap();
-    i::HeapIterator iterator(heap);
-    i::DisallowHeapAllocation no_gc;
-
-    // Iterate over all maps on the heap.
-    size_t i = 0;
-    for (i::HeapObject* obj = iterator.next(); obj != nullptr;
-         obj = iterator.next()) {
-      i++;
-      if (!obj->IsMap()) continue;
-      uintptr_t address = reinterpret_cast<uintptr_t>(obj);
-      if (map_addresses.find(address) != map_addresses.end()) continue;
-      i::Map::cast(obj)->Print();
-      V8_Fatal(__FILE__, __LINE__,
-               "Map (%p, #%zu) was not logged during startup with --trace-maps!"
-               "\n# Expected Log Line: map_details, ... %p",
-               reinterpret_cast<void*>(obj), i, reinterpret_cast<void*>(obj));
-    }
+    ValidateMapDetailsLogging(isolate, &logger);
   }
+
+  i::FLAG_log_function_events = false;
+  isolate->Dispose();
+}
+
+TEST(LogMapsDetailsCode) {
+  // Reusing map addresses might cause these tests to fail.
+  if (i::FLAG_gc_global || i::FLAG_stress_compaction ||
+      i::FLAG_stress_incremental_marking) {
+    return;
+  }
+  SETUP_FLAGS();
+  i::FLAG_trace_maps = true;
+  v8::Isolate::CreateParams create_params;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = v8::Isolate::New(create_params);
+  const char* source = R"(
+    // Normal properties overflowing into dict-mode.
+    let a = {};
+    for (let i = 0; i < 500; i++) {
+      a['p'+i] = i
+    };
+    // Constructor / initial maps
+    function Constructor(dictElements=false) {
+      this.a = 1;
+      this.b = 2;
+      this.c = 3;
+      if (dictElements) {
+        this[0xFFFFF] = 1;
+      }
+      this.d = 4;
+      this.e = 5;
+      this.f = 5;
+    }
+    // Keep objects and their maps alive to avoid reusing map addresses.
+    let instances = [];
+    let instance;
+    for (let i =0; i < 500; i++) {
+      instances.push(new Constructor());
+    }
+    // Map deprecation.
+    for (let i =0; i < 500; i++) {
+      instance = new Constructor();
+      instance.d = 1.1;
+      instances.push(instance);
+    }
+    for (let i =0; i < 500; i++) {
+      instance = new Constructor();
+      instance.b = 1.1;
+      instances.push(instance);
+    }
+    for (let i =0; i < 500; i++) {
+      instance = new Constructor();
+      instance.c = Object;
+      instances.push(instance);
+    }
+    // Create instance with dict-elements.
+    instances.push(new Constructor(true));
+
+    // Class
+    class Test {
+      constructor(i) {
+        this.a = 1;
+        this['p'+i] = 1;
+      }
+    };
+    let t = new Test();
+    t.b = 1; t.c = 1; t.d = 3;
+    for (let i = 0; i < 100; i++) {
+      t = new Test(i);
+      instances.push(t);
+    }
+    t.b = {};
+
+    // Anonymous classes
+    function create(value) {
+      return new class {
+        constructor() {
+          this.value = value;
+        }
+      }
+    }
+    for (let i = 0; i < 100; i++) {
+      instances.push(create(i));
+    };
+
+    // Modifying some protoypes.
+    Array.prototype.helper = () => 1;
+    [1,2,3].helper();
+  )";
+  {
+    ScopedLoggerInitializer logger(saved_log, saved_prof, isolate);
+    CompileRunChecked(isolate, source);
+    logger.StopLogging();
+    ValidateMapDetailsLogging(isolate, &logger);
+  }
+
+  i::FLAG_log_function_events = false;
+  isolate->Dispose();
+}
+
+TEST(LogMapsDetailsContexts) {
+  // Reusing map addresses might cause these tests to fail.
+  if (i::FLAG_gc_global || i::FLAG_stress_compaction ||
+      i::FLAG_stress_incremental_marking) {
+    return;
+  }
+  // Test that all Map details from Maps in the snapshot are logged properly.
+  SETUP_FLAGS();
+  i::FLAG_trace_maps = true;
+  v8::Isolate::CreateParams create_params;
+  create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+  v8::Isolate* isolate = v8::Isolate::New(create_params);
+
+  {
+    ScopedLoggerInitializer logger(saved_log, saved_prof, isolate);
+    // Use the default context.
+    CompileRunChecked(isolate, "{a:1}");
+    // Create additional contexts.
+    v8::Local<v8::Context> env1 = v8::Context::New(isolate);
+    env1->Enter();
+    CompileRun(env1, "{b:1}").ToLocalChecked();
+
+    v8::Local<v8::Context> env2 = v8::Context::New(isolate);
+    env2->Enter();
+    CompileRun(env2, "{c:1}").ToLocalChecked();
+    env2->Exit();
+    env1->Exit();
+
+    logger.StopLogging();
+    ValidateMapDetailsLogging(isolate, &logger);
+  }
+
   i::FLAG_log_function_events = false;
   isolate->Dispose();
 }
