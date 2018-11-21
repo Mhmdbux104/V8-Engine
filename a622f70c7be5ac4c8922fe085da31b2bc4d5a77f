@@ -22,6 +22,30 @@
       "revId": "a622f70c7be5ac4c8922fe085da31b2bc4d5a77f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf49736_966a013b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4537,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-21T15:16:32Z",
+      "side": 1,
+      "message": "At this CL we still encode raw pointer as one Smi.\nand the \"\u0026\u0026 pointer0 \u0026\u0026\" mimics the old code.",
+      "parentUuid": "2079bb62_45f829df",
+      "range": {
+        "startLine": 4537,
+        "startChar": 68,
+        "endLine": 4537,
+        "endChar": 76
+      },
+      "revId": "a622f70c7be5ac4c8922fe085da31b2bc4d5a77f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
