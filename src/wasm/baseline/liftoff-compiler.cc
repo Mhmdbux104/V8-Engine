@@ -1601,6 +1601,12 @@ class LiftoffCompiler {
         !CheckSupportedType(decoder, kSupportedTypes, imm.sig->GetReturn(0),
                             "return"))
       return;
+    uint32_t num_params = static_cast<uint32_t>(imm.sig->parameter_count());
+    for (uint32_t i = 0; i < num_params; ++i) {
+      if (!CheckSupportedType(decoder, kSupportedTypes, imm.sig->GetParam(i),
+                              "param"))
+        return;
+    }
 
     auto call_descriptor =
         compiler::GetWasmCallDescriptor(compilation_zone_, imm.sig);
