@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6684e365_c6aa1ebd",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-11-21T12:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fa2f218_fc370ac8",
+      "revId": "63fe7aff30afdf2273c2e88f1a8e57a4a3716d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bea380b_dae7e2e4",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-11-21T12:12:04Z",
       "side": 1,
       "message": "Probably this should be in the else block to be fully correct.",
+      "revId": "63fe7aff30afdf2273c2e88f1a8e57a4a3716d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06efd095_7d1b7df0",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-11-21T12:51:44Z",
+      "side": 1,
+      "message": "In the if-case we\u0027re in has_error() anyway, and we won\u0027t be able to proceed so this doesn\u0027t matter.",
+      "parentUuid": "0bea380b_dae7e2e4",
       "revId": "63fe7aff30afdf2273c2e88f1a8e57a4a3716d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
