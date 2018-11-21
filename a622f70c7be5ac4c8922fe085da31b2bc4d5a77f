@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2079bb62_45f829df",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4537,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-21T13:40:02Z",
+      "side": 1,
+      "message": "If this pointer is computed by combining two tagged values, I think the compiler can optimize away the null check.\n\nShould we compare with 0 explicitly?",
+      "range": {
+        "startLine": 4537,
+        "startChar": 68,
+        "endLine": 4537,
+        "endChar": 76
+      },
+      "revId": "a622f70c7be5ac4c8922fe085da31b2bc4d5a77f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
