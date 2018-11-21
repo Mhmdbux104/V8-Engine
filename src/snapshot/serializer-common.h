@@ -110,7 +110,7 @@ class SerializerDeserializer : public RootVisitor {
 
   // We do not support young generation large objects.
   STATIC_ASSERT(LAST_SPACE == NEW_LO_SPACE);
-  STATIC_ASSERT(LAST_SPACE - 1 == LO_SPACE);
+  STATIC_ASSERT(LAST_SPACE - 2 == LO_SPACE);
   static const int kNumberOfPreallocatedSpaces = CODE_SPACE + 1;
   static const int kNumberOfSpaces = LO_SPACE + 1;
 
