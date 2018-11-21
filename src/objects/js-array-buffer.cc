@@ -91,6 +91,7 @@ void JSArrayBuffer::Setup(Handle<JSArrayBuffer> array_buffer, Isolate* isolate,
   }
   array_buffer->set_byte_length(byte_length);
   array_buffer->set_bit_field(0);
+  array_buffer->clear_optional_padding_field();
   array_buffer->set_is_external(is_external);
   array_buffer->set_is_neuterable(shared_flag == SharedFlag::kNotShared);
   array_buffer->set_is_shared(shared_flag == SharedFlag::kShared);
@@ -129,6 +130,9 @@ bool JSArrayBuffer::SetupAllocatingData(Handle<JSArrayBuffer> array_buffer,
     if (data == nullptr) {
       isolate->counters()->array_buffer_new_size_failures()->AddSample(
           ConvertToMb(allocated_length));
+      // Initialize the object as empty one to avoid confusing heap verifier.
+      JSArrayBuffer::Setup(array_buffer, isolate, false, nullptr, 0,
+                           SharedFlag::kNotShared);
       return false;
     }
   } else {
