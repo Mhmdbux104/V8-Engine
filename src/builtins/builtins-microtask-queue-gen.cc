@@ -52,10 +52,10 @@ TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::GetDefaultMicrotaskQueue() {
 
 TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::GetMicrotaskQueue(
     TNode<Context> context) {
-  // TODO(ishell): move microtask queue pointer to embedder data array.
-  int offset = Context::SlotOffset(Context::MICROTASK_QUEUE_POINTER);
-  return UncheckedCast<IntPtrT>(
-      Load(MachineType::Pointer(), context, IntPtrConstant(offset)));
+  TNode<EmbedderDataArray> embedder_data =
+      CAST(LoadContextElement(context, Context::EMBEDDER_DATA_INDEX));
+  return LoadObjectField<IntPtrT>(embedder_data,
+                                  EmbedderDataArray::kMicrotaskQueueOffset);
 }
 
 TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::GetMicrotaskRingBuffer(

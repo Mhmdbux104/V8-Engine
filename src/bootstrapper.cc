@@ -2764,8 +2764,6 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   }
 
   // Initialize the embedder data slot.
-  // TODO(ishell): microtask queue pointer will be moved from native context
-  // to the embedder data array so we don't need an empty embedder data array.
   Handle<EmbedderDataArray> embedder_data = factory->NewEmbedderDataArray(0);
   native_context()->set_embedder_data(*embedder_data);
 
@@ -5926,8 +5924,9 @@ Genesis::Genesis(
     }
   }
 
-  native_context()->set_microtask_queue_pointer(
-      reinterpret_cast<Object*>(isolate->default_microtask_queue()));
+  // TODO(ishell): remove cast once embedder_data slot has a proper type.
+  i::EmbedderDataArray::cast(native_context()->embedder_data())
+      ->set_microtask_queue(isolate->default_microtask_queue());
 
   // Install experimental natives. Do not include them into the
   // snapshot as we should be able to turn them off at runtime. Re-installing

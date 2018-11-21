@@ -23,6 +23,16 @@ SMI_ACCESSORS(EmbedderDataArray, length, kLengthOffset)
 
 OBJECT_CONSTRUCTORS_IMPL(EmbedderDataArray, HeapObjectPtr)
 
+MicrotaskQueue* EmbedderDataArray::microtask_queue() const {
+  return reinterpret_cast<MicrotaskQueue*>(
+      READ_INTPTR_FIELD(this, kMicrotaskQueueOffset));
+}
+
+void EmbedderDataArray::set_microtask_queue(MicrotaskQueue* microtask_queue) {
+  WRITE_INTPTR_FIELD(this, kMicrotaskQueueOffset,
+                     reinterpret_cast<intptr_t>(microtask_queue));
+}
+
 Address EmbedderDataArray::slots_start() {
   return FIELD_ADDR(this, OffsetOfElementAt(0));
 }

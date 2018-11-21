@@ -18,6 +18,7 @@ Handle<EmbedderDataArray> EmbedderDataArray::EnsureCapacity(
   DisallowHeapAllocation no_gc;
   // Last new space allocation does not require any write barriers.
   size_t size = array->length() * kEmbedderDataSlotSize;
+  new_array->set_microtask_queue(array->microtask_queue());
   MemCopy(reinterpret_cast<void*>(new_array->slots_start()),
           reinterpret_cast<void*>(array->slots_start()), size);
   return new_array;

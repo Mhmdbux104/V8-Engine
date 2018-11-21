@@ -124,7 +124,8 @@ class Internals {
   static const int kForeignAddressOffset = kApiTaggedSize;
   static const int kJSObjectHeaderSize = 3 * kApiTaggedSize;
   static const int kFixedArrayHeaderSize = 2 * kApiTaggedSize;
-  static const int kEmbedderDataArrayHeaderSize = 2 * kApiTaggedSize;
+  static const int kEmbedderDataArrayHeaderSize =
+      2 * kApiTaggedSize + kApiSystemPointerSize;
   static const int kEmbedderDataSlotSize =
 #ifdef V8_COMPRESS_POINTERS
       2 *

@@ -725,7 +725,7 @@ class EmbedderDataArray::BodyDescriptor final : public BodyDescriptorBase {
   static bool IsValidSlot(Map map, HeapObject* obj, int offset) {
     // We store raw aligned pointers as Smis, so it's safe to iterate the whole
     // array.
-    return true;
+    return offset >= EmbedderDataArray::kHeaderSize;
   }
 
   template <typename ObjectVisitor>
