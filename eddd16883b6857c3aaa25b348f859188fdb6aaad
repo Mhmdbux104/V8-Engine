@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c21061f_36fceb60",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-21T09:18:55Z",
+      "side": 1,
+      "message": "This likely breaks code caching for scripts that have large code objects, e.g. asmjs or wasm.\n\nI\u0027m a bit surprised that this doesn\u0027t break any tests.",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "eddd16883b6857c3aaa25b348f859188fdb6aaad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
