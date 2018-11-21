@@ -154,6 +154,21 @@ WasmMemoryTracker::~WasmMemoryTracker() {
   DCHECK_EQ(allocated_address_space_, 0u);
 }
 
+void* WasmMemoryTracker::TryAllocateBackingStoreForTesting(
+    Heap* heap, size_t size, void** allocation_base,
+    size_t* allocation_length) {
+  return TryAllocateBackingStore(this, heap, size, allocation_base,
+                                 allocation_length);
+}
+
+void WasmMemoryTracker::FreeBackingStoreForTesting(Isolate* isolate,
+                                                   base::AddressRegion memory) {
+  ReleaseReservation(memory.size());
+  void* base = reinterpret_cast<void*>(memory.begin());
+  ReleaseAllocation(isolate, base);
+  CHECK(FreePages(GetPlatformPageAllocator(), base, memory.size()));
+}
+
 bool WasmMemoryTracker::ReserveAddressSpace(size_t num_bytes,
                                             ReservationLimit limit) {
   size_t reservation_limit =
