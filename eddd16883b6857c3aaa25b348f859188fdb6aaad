@@ -22,6 +22,30 @@
       "revId": "eddd16883b6857c3aaa25b348f859188fdb6aaad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2773d20_323afcd7",
+        "filename": "src/snapshot/deserializer-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-11-21T09:23:08Z",
+      "side": 1,
+      "message": "Right, I am wondering if we never deserialize large code objects. Let\u0027s play safe - I will address this TODO right away.",
+      "parentUuid": "2c21061f_36fceb60",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "eddd16883b6857c3aaa25b348f859188fdb6aaad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
