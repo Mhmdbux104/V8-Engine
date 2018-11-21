@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fa2f218_fc370ac8",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-21T12:12:04Z",
+      "side": 1,
+      "message": "next_arrow_formals_parenthesized_ \u003d false; ?",
+      "revId": "63fe7aff30afdf2273c2e88f1a8e57a4a3716d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bea380b_dae7e2e4",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-21T12:12:04Z",
+      "side": 1,
+      "message": "Probably this should be in the else block to be fully correct.",
+      "revId": "63fe7aff30afdf2273c2e88f1a8e57a4a3716d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
