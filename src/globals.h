@@ -446,7 +446,7 @@ constexpr intptr_t kDoubleAlignmentMask = kDoubleAlignment - 1;
 
 // Desired alignment for generated code is 32 bytes (to improve cache line
 // utilization).
-constexpr int kCodeAlignmentBits = 5;
+constexpr int kCodeAlignmentBits = 6;
 constexpr intptr_t kCodeAlignment = 1 << kCodeAlignmentBits;
 constexpr intptr_t kCodeAlignmentMask = kCodeAlignment - 1;
 
