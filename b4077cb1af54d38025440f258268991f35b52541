@@ -181,6 +181,24 @@
       "revId": "b4077cb1af54d38025440f258268991f35b52541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5528a070_87f744b4",
+        "filename": "src/snapshot/serializer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-11-21T10:09:12Z",
+      "side": 1,
+      "message": "Make sense! Done.",
+      "parentUuid": "d5e1e179_9eab8ccf",
+      "revId": "b4077cb1af54d38025440f258268991f35b52541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
