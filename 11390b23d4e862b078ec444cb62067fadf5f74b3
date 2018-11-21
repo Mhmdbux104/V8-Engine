@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "19ed15e3_861980d6",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89103d36_6c2423ad",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d35bbdd_09af2614",
         "filename": "src/assembler.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c3b336_7c0b5cbd",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d35bbdd_09af2614",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8f74ee7b_239f6718",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17455a9a_ae220e1f",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fab9569_cd66dd18",
         "filename": "src/assembler.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9be6f49a_3ec22789",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fab9569_cd66dd18",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "3921a732_8bb75fd2",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "I\u0027d like to, but AssemblerBase doesn\u0027t have methods for writing to the instruction stream yet. It seems like dd/dq/emit would be candidates, but this needs to be cleaned up first. So for now, things have to live at the assembler level at least, which is where I moved it now.",
+      "parentUuid": "70729b04_21c9c440",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00f1ccc8_3ae10791",
         "filename": "src/assembler.h",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aa191fa_c1bf1460",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f1ccc8_3ae10791",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "d5bd6bbb_4aaa697f",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bf2c6fa_51554d9e",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a52059d_33b3cd5b",
         "filename": "src/assembler.h",
         "patchSetId": 3
@@ -135,6 +261,24 @@
       "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc8bae9a_a3133705",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a52059d_33b3cd5b",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "416c69e7_c50b0bfa",
+        "filename": "src/assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38b4d64f_852b7325",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abb271db_1ab7cfdd",
         "filename": "src/builtins/setup-builtins-internal.cc",
         "patchSetId": 3
@@ -186,6 +348,24 @@
       "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b50619c8_608c5926",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb271db_1ab7cfdd",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -206,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "998039c9_6a2ac27b",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71fc59aa_9e359173",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "442475ce_9aa2cdff",
         "filename": "src/heap/code-stats.cc",
         "patchSetId": 3
@@ -223,6 +421,24 @@
     },
     {
       "key": {
+        "uuid": "94b90c66_050d0f15",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "442475ce_9aa2cdff",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba3edf53_aceb5853",
         "filename": "src/heap/code-stats.cc",
         "patchSetId": 3
@@ -234,6 +450,24 @@
       "writtenOn": "2018-11-12T10:53:45Z",
       "side": 1,
       "message": "I don\u0027t get the point of this at all. Why do we care how far the current commented pc is from instruction_end()? It somehow looks like this is supposed to be the \u0027comment size\u0027. Any idea perhaps? :)",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16362976_4c7cab88",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "I think it is trying to gauge how much of our generated assembly has an associated comment that explains what it does. Not sure there is any point in maintaining this further.",
+      "parentUuid": "ba3edf53_aceb5853",
       "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +491,24 @@
     },
     {
       "key": {
+        "uuid": "768680a9_5153c03f",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15118,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92f25d24_49c23dc0",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5bfb4a3_a3c1b9d2",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 3
@@ -274,6 +526,24 @@
     },
     {
       "key": {
+        "uuid": "7510383a_39555fed",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5bfb4a3_a3c1b9d2",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93db7447_88f65a04",
         "filename": "src/objects/code.h",
         "patchSetId": 3
@@ -288,6 +558,24 @@
       "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c62f095f_3ca89db1",
+        "filename": "src/objects/code.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "I\u0027ve added the constraint that the code comments section needs to be 128 byte aligned. We can then store the offset / 128 in bit stolen from the builtin index.",
+      "parentUuid": "93db7447_88f65a04",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -325,6 +613,24 @@
     },
     {
       "key": {
+        "uuid": "ef300d3c_8221d691",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25966b07_d7c02af7",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "965eabd7_3e234b16",
         "filename": "src/reloc-info.h",
         "patchSetId": 3
@@ -339,6 +645,24 @@
       "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c25de102_fa20075f",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Great idea!",
+      "parentUuid": "965eabd7_3e234b16",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -359,6 +683,24 @@
     },
     {
       "key": {
+        "uuid": "e527d9e0_0f540ad0",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "It is designed to handle null as well. This makes it easier to use at call-sites (if you pass null, HasCurrent will be false). I\u0027ll add a comment.",
+      "parentUuid": "73c121a2_4d6701fe",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5edca262_c5add423",
         "filename": "src/reloc-info.h",
         "patchSetId": 3
@@ -376,6 +718,24 @@
     },
     {
       "key": {
+        "uuid": "a4c89b4a_55fd1bea",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5edca262_c5add423",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01355d45_70428a1c",
         "filename": "src/reloc-info.h",
         "patchSetId": 3
@@ -390,6 +750,24 @@
       "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26168524_15fd582d",
+        "filename": "src/reloc-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-21T09:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01355d45_70428a1c",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
