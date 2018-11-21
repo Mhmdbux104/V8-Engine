@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb65f1d6_19329589",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-21T16:13:29Z",
+      "side": 1,
+      "message": "Please shorten this line.\nAim for \u003c\u003d 50 characters (soft limit).\nSee https://www.chromium.org/developers/contributing-code#TOC-Writing-commit-descriptions",
+      "revId": "c1f237c8297eb7c525025c4cb82698bd3b17f140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01af540_1199d2ff",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-21T16:13:29Z",
+      "side": 1,
+      "message": "nit: maybe add \"f32\".",
+      "revId": "c1f237c8297eb7c525025c4cb82698bd3b17f140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
