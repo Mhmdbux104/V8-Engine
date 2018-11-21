@@ -15,6 +15,8 @@
 namespace v8 {
 namespace internal {
 
+class MicrotaskQueue;
+
 // This is a storage array for embedder data fields stored in native context.
 // It's basically an "array of EmbedderDataSlots".
 // Note, if the pointer compression is enabled the embedder data slot also
@@ -22,14 +24,18 @@ namespace internal {
 class EmbedderDataArray : public HeapObjectPtr {
  public:
   // [length]: length of the array in an embedder data slots.
-  V8_INLINE int length() const;
-  V8_INLINE void set_length(int value);
+  DECL_PRIMITIVE_ACCESSORS(length, int);
 
   DECL_CAST2(EmbedderDataArray)
 
+  DECL_PRIMITIVE_ACCESSORS(microtask_queue, MicrotaskQueue*)
+
 // Layout description.
-#define EMBEDDER_DATA_ARRAY_FIELDS(V) \
-  V(kLengthOffset, kTaggedSize)       \
+#define EMBEDDER_DATA_ARRAY_FIELDS(V)          \
+  /* Raw data. */                              \
+  V(kLengthOffset, kTaggedSize)                \
+  V(kMicrotaskQueueOffset, kSystemPointerSize) \
+  /* Header size. */                           \
   V(kHeaderSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
@@ -65,7 +71,7 @@ class EmbedderDataArray : public HeapObjectPtr {
       (kMaxSize - kHeaderSize) / kEmbedderDataSlotSize;
 
  private:
-  STATIC_ASSERT(kHeaderSize == Internals::kFixedArrayHeaderSize);
+  STATIC_ASSERT(kHeaderSize == Internals::kEmbedderDataArrayHeaderSize);
 
   OBJECT_CONSTRUCTORS(EmbedderDataArray, HeapObjectPtr);
 };

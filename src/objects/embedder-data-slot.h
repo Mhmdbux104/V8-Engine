@@ -38,6 +38,8 @@ class EmbedderDataSlot
 
 #ifdef V8_COMPRESS_POINTERS
   static constexpr int kRawPayloadOffset = kTaggedSize;
+#else
+  static constexpr int kRawPayloadOffset = 0;
 #endif
   static constexpr int kTaggedPayloadOffset = 0;
   static constexpr int kRequiredPtrAlignment = kSmiTagSize;

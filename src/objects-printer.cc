@@ -993,6 +993,7 @@ void PrintWeakArrayElements(std::ostream& os, T* array) {
 void EmbedderDataArray::EmbedderDataArrayPrint(std::ostream& os) {
   PrintHeader(os, "EmbedderDataArray");
   os << "\n - length: " << length();
+  os << "\n - microtask_queue: " << microtask_queue();
   EmbedderDataSlot start(*this, 0);
   EmbedderDataSlot end(*this, length());
   for (EmbedderDataSlot slot = start; slot < end; ++slot) {

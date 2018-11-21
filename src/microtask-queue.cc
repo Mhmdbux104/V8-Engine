@@ -64,11 +64,11 @@ MicrotaskQueue::~MicrotaskQueue() {
 }
 
 // static
-Object* MicrotaskQueue::CallEnqueueMicrotask(Isolate* isolate,
-                                             intptr_t microtask_queue_pointer,
-                                             Microtask* microtask) {
-  reinterpret_cast<MicrotaskQueue*>(microtask_queue_pointer)
-      ->EnqueueMicrotask(microtask);
+Object* MicrotaskQueue::CallEnqueueMicrotask(
+    Isolate* isolate, MicrotaskQueue* microtask_queue_pointer,
+    Microtask* microtask) {
+  DCHECK_NOT_NULL(microtask_queue_pointer);
+  microtask_queue_pointer->EnqueueMicrotask(microtask);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 

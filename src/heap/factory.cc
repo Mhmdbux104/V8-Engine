@@ -439,6 +439,7 @@ Handle<EmbedderDataArray> Factory::NewEmbedderDataArray(
       AllocateRawWithImmortalMap(size, pretenure, *embedder_data_array_map());
   Handle<EmbedderDataArray> array(EmbedderDataArray::cast(result), isolate());
   array->set_length(length);
+  array->set_microtask_queue(nullptr);
 
   if (length > 0) {
     ObjectSlot start(array->slots_start());
