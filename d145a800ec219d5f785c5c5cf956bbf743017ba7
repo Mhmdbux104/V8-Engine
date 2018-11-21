@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f596ea4_df56d416",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-21T11:44:34Z",
+      "side": 1,
+      "message": "The Google C++ style says passing by lvalue reference should be replaced with passing by pointer.",
+      "range": {
+        "startLine": 132,
+        "startChar": 39,
+        "endLine": 133,
+        "endChar": 49
+      },
+      "revId": "d145a800ec219d5f785c5c5cf956bbf743017ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68e868e9_2d770fec",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-21T11:44:34Z",
+      "side": 1,
+      "message": "compiler::TNode",
+      "range": {
+        "startLine": 167,
+        "startChar": 17,
+        "endLine": 167,
+        "endChar": 22
+      },
+      "revId": "d145a800ec219d5f785c5c5cf956bbf743017ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb0aeb54_e772fe49",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-21T11:44:34Z",
+      "side": 1,
+      "message": "DCHECK_EQ(1, results.size());\nout_ \u003c\u003c results[0] \u003c\u003c \" \u003d \";",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 5
+      },
+      "revId": "d145a800ec219d5f785c5c5cf956bbf743017ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215f5f47_95cb3599",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-21T11:44:34Z",
+      "side": 1,
+      "message": "DynamicCast",
+      "range": {
+        "startLine": 300,
+        "startChar": 28,
+        "endLine": 300,
+        "endChar": 32
+      },
+      "revId": "d145a800ec219d5f785c5c5cf956bbf743017ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3930786e_4dca2531",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-21T11:44:34Z",
+      "side": 1,
+      "message": "Perhaps this should be called IntrinsicCallExpression.",
+      "range": {
+        "startLine": 1845,
+        "startChar": 41,
+        "endLine": 1845,
+        "endChar": 60
+      },
+      "revId": "d145a800ec219d5f785c5c5cf956bbf743017ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d214be18_8a470813",
+        "filename": "src/torque/instructions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-21T11:44:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also do\n if (macro-\u003eIsTransitioning()) {\n    InvalidateTransientTypes(stack);\n  }\nhere? It\u0027s unused as yet, but might be a bug if we ever have transitioning intrinsics.",
+      "revId": "d145a800ec219d5f785c5c5cf956bbf743017ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36737b4d_225fd7ad",
+        "filename": "src/torque/instructions.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-21T11:44:34Z",
+      "side": 1,
+      "message": "This can never happen (also in CallCsaMacroInstruction::TypeInstruction and CallCsaMacroAndBranchInstruction::TypeInstruction).",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 65
+      },
+      "revId": "d145a800ec219d5f785c5c5cf956bbf743017ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2991c3fc_19fe4214",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-21T11:44:34Z",
+      "side": 1,
+      "message": "MakeIntrinsicDeclaration",
+      "range": {
+        "startLine": 396,
+        "startChar": 28,
+        "endLine": 396,
+        "endChar": 41
+      },
+      "revId": "d145a800ec219d5f785c5c5cf956bbf743017ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d51bdef8_5e0e9aca",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-21T11:44:34Z",
+      "side": 1,
+      "message": "The second \"return false\" can happen after the MatchString() call has succeeded and changed pos. To avoid that, we must only update pos if we return true:\n\nInputPosition current \u003d *pos;\nif (!MatchString(\"%\", \u0026current)) return false;\nif (!MatchChar(std::isalpha, \u0026current)) return false;\n  while (MatchChar(std::isalnum, \u0026current) || MatchString(\"_\", \u0026current)){\n}\n*pos \u003d current;\nreturn true;",
+      "range": {
+        "startLine": 1058,
+        "startChar": 4,
+        "endLine": 1062,
+        "endChar": 16
+      },
+      "revId": "d145a800ec219d5f785c5c5cf956bbf743017ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
