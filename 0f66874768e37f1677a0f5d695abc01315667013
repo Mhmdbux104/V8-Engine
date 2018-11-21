@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62a9db41_ee482938",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-21T17:16:42Z",
+      "side": 1,
+      "message": "This is not correctly formatted now. Add a newline after the subject. And try to make the description a full sentence.\nSomething like:\n\n[liftoff][arm] Implement stack access\n\nThis adds stack access functionality for the arm32 port of Liftoff.",
+      "revId": "0f66874768e37f1677a0f5d695abc01315667013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
