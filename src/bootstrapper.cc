@@ -343,8 +343,10 @@ Handle<Context> Bootstrapper::CreateEnvironment(
       return Handle<Context>();
     }
   }
-  // Log all maps created during bootstrapping.
-  if (FLAG_trace_maps) LOG(isolate_, LogMaps());
+  if (FLAG_trace_maps && !isolate_->initialized_from_snapshot()) {
+    // Log all create maps during bootstrapping without snapshots.
+    LOG(isolate_, LogMaps());
+  }
   return scope.CloseAndEscape(env);
 }
 
@@ -359,7 +361,10 @@ Handle<JSGlobalProxy> Bootstrapper::NewRemoteContext(
     if (global_proxy.is_null()) return Handle<JSGlobalProxy>();
   }
   // Log all maps created during bootstrapping.
-  if (FLAG_trace_maps) LOG(isolate_, LogMaps());
+  if (FLAG_trace_maps && !isolate_->initialized_from_snapshot()) {
+    // Log all create maps during bootstrapping without snapshots.
+    LOG(isolate_, LogMaps());
+  }
   return scope.CloseAndEscape(global_proxy);
 }
 
