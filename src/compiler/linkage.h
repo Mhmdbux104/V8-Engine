@@ -10,7 +10,6 @@
 #include "src/compiler/frame.h"
 #include "src/compiler/operator.h"
 #include "src/globals.h"
-#include "src/interface-descriptors.h"
 #include "src/machine-type.h"
 #include "src/reglist.h"
 #include "src/runtime/runtime.h"
