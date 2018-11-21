@@ -22,6 +22,30 @@
       "revId": "eb7c41bbea71172339bd541546b2a55c227da296",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d83141d6_5b0b3d1f",
+        "filename": "src/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-21T20:07:13Z",
+      "side": 1,
+      "message": "Excellent point! I agree that it would be more consistent to make the field in ThreadLocalTop a raw Address. I\u0027ve added a TODO comment to that effect. In the meantime, the current behavior is safe (I\u0027ve added a STATIC_ASSERT for that too).",
+      "parentUuid": "aa149dd9_02031c28",
+      "range": {
+        "startLine": 675,
+        "startChar": 11,
+        "endLine": 675,
+        "endChar": 26
+      },
+      "revId": "eb7c41bbea71172339bd541546b2a55c227da296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
