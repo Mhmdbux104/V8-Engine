@@ -2135,6 +2135,8 @@ wasm::WasmCode* Pipeline::GenerateCodeForWasmNativeStub(
       code_generator->frame()->GetTotalFrameSlotCount(),
       code_generator->GetSafepointTableOffset(),
       code_generator->GetHandlerTableOffset(),
+      code_generator->GetConstantPoolOffset(),
+      code_generator->GetCodeCommentsOffset(),
       code_generator->GetProtectedInstructions(),
       code_generator->GetSourcePositionTable(),
       static_cast<wasm::WasmCode::Kind>(wasm_kind), wasm::WasmCode::kOther);
@@ -2371,6 +2373,8 @@ wasm::WasmCode* Pipeline::GenerateCodeForWasmFunction(
       code_generator->frame()->GetTotalFrameSlotCount(),
       code_generator->GetSafepointTableOffset(),
       code_generator->GetHandlerTableOffset(),
+      code_generator->GetConstantPoolOffset(),
+      code_generator->GetCodeCommentsOffset(),
       code_generator->GetProtectedInstructions(),
       code_generator->GetSourcePositionTable(), wasm::WasmCode::kFunction,
       wasm::WasmCode::kTurbofan);
