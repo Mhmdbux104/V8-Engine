@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdde799d_d84af06b",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14028,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-21T09:11:51Z",
+      "side": 1,
+      "message": "I thought that we are going to change the object type only during GC when concurrent marking is not running.\n\nTo make the layout change safe for concurrent marking, we need the visitors of BytecodeArray and FixedArray(for asm_wasm_data) to snapshot the object slots:\nhttps://cs.chromium.org/chromium/src/v8/src/heap/concurrent-marking.cc?rcl\u003d2ecd5f54a495900cffb0af290eb2eba39017263c\u0026l\u003d479\n\nUnfortunately, both visitors already do custom things that do not work with snapshotting:\n1) BytecodeArray has to be aged during marking, so the visitor has side effects.\n2) FixedArray can be left-trimmed, so the visitor snapshots the length before synchronizing.",
+      "range": {
+        "startLine": 14028,
+        "startChar": 4,
+        "endLine": 14028,
+        "endChar": 34
+      },
+      "revId": "3ff45b6d7ede13f61192c328e587eda7b3b50601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
