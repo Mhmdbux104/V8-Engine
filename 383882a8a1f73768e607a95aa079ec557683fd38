@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a10cf188_1f779038",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-21T15:09:11Z",
+      "side": 1,
+      "message": "nit, in case you want to land this approach: You can use foreach here:\nfor (ValueType t : imm.sig-\u003eparameters()) ...",
+      "revId": "383882a8a1f73768e607a95aa079ec557683fd38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
