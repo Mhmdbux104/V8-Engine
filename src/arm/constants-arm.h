@@ -37,6 +37,7 @@ inline int DecodeConstantPoolLength(int instr) {
 
 // Number of registers in normal ARM mode.
 const int kNumRegisters = 16;
+constexpr int kRegSizeInBitsLog2 = 5;
 
 // VFP support.
 const int kNumVFPSingleRegisters = 32;
