@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "500d5d37_62e42ff4",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4431,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-21T12:19:25Z",
+      "side": 1,
+      "message": "How about \n  DCHECK(is_strict(language_mode());\n  DCHECK(impl()-\u003eIsEvalOrArguments(impl()-\u003eAsIdentifier(expression)));\nfor future readers, because it\u0027s not clear that !IsValidReferenceExpression(...) implies all that.",
+      "revId": "c3a89df1203135b24a3afbcad8bd67631bdc9111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
