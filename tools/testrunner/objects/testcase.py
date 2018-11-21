@@ -107,6 +107,12 @@ class TestCase(object):
 
       outcomes = self.suite.statusfile.get_outcomes(self.name, self.variant)
       self._statusfile_outcomes = filter(not_flag, outcomes)
+      if self.suite.test_config.run_skipped:
+        # Drop "SKIP" modifier if we want to run skipped tests.
+        self._statusfile_outcomes = [
+          outcome for outcome in self._statusfile_outcomes
+          if outcome != statusfile.SKIP
+        ]
       self._statusfile_flags = filter(is_flag, outcomes)
     self.expected_outcomes = (
       self._parse_status_file_outcomes(self._statusfile_outcomes))
