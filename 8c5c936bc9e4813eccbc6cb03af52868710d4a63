@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "8859186a_7778bf94",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-11-22T11:55:24Z",
+      "side": 1,
+      "message": "Requiring dst_offset would require using the internal logic of GetHalfStackSlot which would spread this logic across the file, making it harder to reason/modify how the stack slots work.\nI do not want to mess around with the stack slot logic elsewhere as I prefer the current cleaner interface to it. For those reasons I believe the current version should suffice.",
+      "parentUuid": "206aea6d_fd91e7d6",
+      "revId": "8c5c936bc9e4813eccbc6cb03af52868710d4a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d274892_e6ec2ec3",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 3
