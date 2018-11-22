@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7e47d31_fb283ea0",
+        "filename": "src/arm/macro-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-22T09:33:03Z",
+      "side": 1,
+      "message": "nit: We usually use --debug-code. That also matches the output of --help.",
+      "range": {
+        "startLine": 288,
+        "startChar": 11,
+        "endLine": 288,
+        "endChar": 21
+      },
+      "revId": "a7bd036501552ed5845da539d36b40d1997541f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
