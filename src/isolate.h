@@ -731,6 +731,7 @@ class Isolate final : private HiddenFactory {
   inline Address* c_entry_fp_address() {
     return &thread_local_top_.c_entry_fp_;
   }
+
   inline Address* handler_address() { return &thread_local_top_.handler_; }
   inline Address* c_function_address() {
     return &thread_local_top_.c_function_;
