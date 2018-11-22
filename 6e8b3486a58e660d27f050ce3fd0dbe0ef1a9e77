@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faa034ff_18ca707a",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-22T14:22:03Z",
+      "side": 1,
+      "message": "NativeContext::kHeaderSize",
+      "range": {
+        "startLine": 1387,
+        "startChar": 27,
+        "endLine": 1387,
+        "endChar": 68
+      },
+      "revId": "6e8b3486a58e660d27f050ce3fd0dbe0ef1a9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28348619_7285716e",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-22T14:22:03Z",
+      "side": 1,
+      "message": "Please also assert that SizeFor(length()) \u003d\u003d map()-\u003einstance_size()",
+      "range": {
+        "startLine": 746,
+        "startChar": 1,
+        "endLine": 746,
+        "endChar": 58
+      },
+      "revId": "6e8b3486a58e660d27f050ce3fd0dbe0ef1a9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6cc2add_94e42876",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-22T14:22:03Z",
+      "side": 1,
+      "message": "This is unreachable.",
+      "range": {
+        "startLine": 1494,
+        "startChar": 46,
+        "endLine": 1494,
+        "endChar": 74
+      },
+      "revId": "6e8b3486a58e660d27f050ce3fd0dbe0ef1a9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
