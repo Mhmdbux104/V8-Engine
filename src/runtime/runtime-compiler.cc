@@ -32,6 +32,13 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
   }
 #endif
 
+  if (function->is_compiled()) {
+    // Function has had bytecode flushed, clear out it's code field to be
+    // consistent with the shared function info.
+    DCHECK(!function->shared()->is_compiled());
+    function->set_code(isolate->builtins()->builtin(i::Builtins::kCompileLazy));
+  }
+
   StackLimitCheck check(isolate);
   if (check.JsHasOverflowed(kStackSpaceRequiredForCompilation * KB)) {
     return isolate->StackOverflow();

@@ -76,6 +76,10 @@ class UncompiledData : public HeapObject {
 
   DECL_CAST(UncompiledData)
 
+  inline static void Initialize(UncompiledData* data, String* inferred_name,
+                                int start_position, int end_position,
+                                int function_literal_id);
+
 #define UNCOMPILED_DATA_FIELDS(V)         \
   V(kStartOfPointerFieldsOffset, 0)       \
   V(kInferredNameOffset, kPointerSize)    \
@@ -129,6 +133,11 @@ class UncompiledDataWithPreParsedScope : public UncompiledData {
   DECL_CAST(UncompiledDataWithPreParsedScope)
   DECL_PRINTER(UncompiledDataWithPreParsedScope)
   DECL_VERIFIER(UncompiledDataWithPreParsedScope)
+
+  inline static void Initialize(UncompiledDataWithPreParsedScope* data,
+                                String* inferred_name, int start_position,
+                                int end_position, int function_literal_id,
+                                PreParsedScopeData* scope_data);
 
 #define UNCOMPILED_DATA_WITH_PRE_PARSED_SCOPE_FIELDS(V) \
   V(kStartOfPointerFieldsOffset, 0)                     \
@@ -502,10 +511,17 @@ class SharedFunctionInfo : public HeapObject, public NeverReadOnlySpaceObject {
   static void DiscardCompiled(Isolate* isolate,
                               Handle<SharedFunctionInfo> shared_info);
 
-  // Flush the bytecode from this function, making it uncompiled. This function
-  // should only be called during the GCs atomic pause when no concurrent
-  // marking is ongoing.
-  void FlushBytecode(Isolate* isolate);
+  // Discard the feedback metadata. If called during GC then
+  // |gc_notify_updated_slot| should be used to record any slot updates.
+  void DiscardFeedbackMetadata(
+      Isolate* isolate,
+      std::function<void(HeapObject* object, ObjectSlot slot,
+                         HeapObject* target)>
+          gc_notify_updated_slot =
+              [](HeapObject* object, ObjectSlot slot, HeapObject* target) {});
+
+  // Returns true if the function has old bytecode that could be flushed.
+  inline bool ShouldFlushBytecode();
 
   // Check whether or not this function is inlineable.
   bool IsInlineable();
@@ -600,6 +616,7 @@ class SharedFunctionInfo : public HeapObject, public NeverReadOnlySpaceObject {
   /* Pointer fields. */                                    \
   V(kStartOfPointerFieldsOffset, 0)                        \
   V(kFunctionDataOffset, kPointerSize)                     \
+  V(kStartOfAlwaysStrongPointerFieldsOffset, 0)            \
   V(kNameOrScopeInfoOffset, kPointerSize)                  \
   V(kOuterScopeInfoOrFeedbackMetadataOffset, kPointerSize) \
   V(kScriptOrDebugInfoOffset, kPointerSize)                \
@@ -621,9 +638,7 @@ class SharedFunctionInfo : public HeapObject, public NeverReadOnlySpaceObject {
 
   static const int kAlignedSize = POINTER_SIZE_ALIGN(kSize);
 
-  typedef FixedBodyDescriptor<kStartOfPointerFieldsOffset,
-                              kEndOfPointerFieldsOffset, kAlignedSize>
-      BodyDescriptor;
+  class BodyDescriptor;
 
 // Bit positions in |flags|.
 #define FLAGS_BIT_FIELDS(V, _)                           \
@@ -684,9 +699,6 @@ class SharedFunctionInfo : public HeapObject, public NeverReadOnlySpaceObject {
   // Find the index of this function in the parent script. Slow path of
   // FunctionLiteralId.
   int FindIndexInScript(Isolate* isolate) const;
-
-  // Discard the feedback metadata.
-  void DiscardFeedbackMetadata(Isolate* isolate);
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(SharedFunctionInfo);
 };

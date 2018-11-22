@@ -436,6 +436,22 @@ void SharedFunctionInfo::set_bytecode_array(BytecodeArray* bytecode) {
   set_function_data(bytecode);
 }
 
+bool SharedFunctionInfo::ShouldFlushBytecode() {
+  if (!FLAG_flush_bytecode) return false;
+
+  // TODO(rmcilroy): Enable bytecode flushing for resumable functions.
+  if (IsResumableFunction(kind()) || !allows_lazy_compilation()) return false;
+
+  // Get a snapshot of the function data field, and if it is a bytecode array,
+  // check if it is old. Note, this is done this way since this function can be
+  // called by the concurrent marker.
+  Object* data = function_data();
+  if (!data->IsBytecodeArray()) return false;
+
+  BytecodeArray* bytecode = BytecodeArray::cast(data);
+  return bytecode->IsOld();
+}
+
 Code SharedFunctionInfo::InterpreterTrampoline() const {
   DCHECK(HasInterpreterData());
   return interpreter_data()->interpreter_trampoline();
@@ -553,6 +569,26 @@ void SharedFunctionInfo::ClearPreParsedScopeData() {
 
   // Ensure that the clear was successful.
   DCHECK(HasUncompiledDataWithoutPreParsedScope());
+}
+
+// static
+void UncompiledData::Initialize(UncompiledData* data, String* inferred_name,
+                                int start_position, int end_position,
+                                int function_literal_id) {
+  data->set_inferred_name(inferred_name);
+  data->set_start_position(start_position);
+  data->set_end_position(end_position);
+  data->set_function_literal_id(function_literal_id);
+  data->clear_padding();
+}
+
+void UncompiledDataWithPreParsedScope::Initialize(
+    UncompiledDataWithPreParsedScope* data, String* inferred_name,
+    int start_position, int end_position, int function_literal_id,
+    PreParsedScopeData* scope_data) {
+  UncompiledData::Initialize(data, inferred_name, start_position, end_position,
+                             function_literal_id);
+  data->set_pre_parsed_scope_data(scope_data);
 }
 
 bool SharedFunctionInfo::HasWasmExportedFunctionData() const {

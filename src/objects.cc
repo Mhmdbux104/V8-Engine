@@ -14107,7 +14107,10 @@ bool SharedFunctionInfo::HasSourceCode() const {
          !reinterpret_cast<Script*>(script())->source()->IsUndefined(isolate);
 }
 
-void SharedFunctionInfo::DiscardFeedbackMetadata(Isolate* isolate) {
+void SharedFunctionInfo::DiscardFeedbackMetadata(
+    Isolate* isolate,
+    std::function<void(HeapObject* object, ObjectSlot slot, HeapObject* target)>
+        gc_notify_updated_slot) {
   DisallowHeapAllocation no_gc;
   if (is_compiled()) {
     HeapObject* outer_scope_info;
@@ -14119,61 +14122,17 @@ void SharedFunctionInfo::DiscardFeedbackMetadata(Isolate* isolate) {
     // Raw setter to avoid validity checks, since we're performing the unusual
     // task of decompiling.
     set_raw_outer_scope_info_or_feedback_metadata(outer_scope_info);
+    gc_notify_updated_slot(
+        this,
+        HeapObject::RawField(
+            this, SharedFunctionInfo::kOuterScopeInfoOrFeedbackMetadataOffset),
+        outer_scope_info);
   } else {
     DCHECK(outer_scope_info()->IsScopeInfo() ||
            outer_scope_info()->IsTheHole());
   }
 
   // TODO(rmcilroy): Possibly discard ScopeInfo here as well.
-}
-
-void SharedFunctionInfo::FlushBytecode(Isolate* isolate) {
-  // Should only be called during GCs atomic pause.
-  DisallowHeapAllocation no_gc;
-  DCHECK(!isolate->heap()->incremental_marking()->IsMarking());
-  DCHECK(HasBytecodeArray());
-
-  String* inferred_name_val = inferred_name();
-  int start_position = StartPosition();
-  int end_position = EndPosition();
-  int function_literal_id = FunctionLiteralId(isolate);
-
-  DiscardFeedbackMetadata(isolate);
-
-  // The size of the bytecode array should always be larger than an
-  // UncompiledData object.
-  STATIC_ASSERT(BytecodeArray::SizeFor(0) >=
-                UncompiledDataWithoutPreParsedScope::kSize);
-
-  // Replace bytecode array with an uncompiled data array.
-  HeapObject* compiled_data = GetBytecodeArray();
-  int compiled_data_size = compiled_data->Size();
-
-  // Swap the map.
-  Heap* heap = isolate->heap();
-  heap->NotifyObjectLayoutChange(compiled_data, compiled_data_size, no_gc);
-  compiled_data->synchronized_set_map(
-      GetReadOnlyRoots().uncompiled_data_without_pre_parsed_scope_map());
-
-  // Clear any remaining space with filler and clear any slots.
-  heap->ClearRecordedSlotRange(compiled_data->address(),
-                               compiled_data->address() + compiled_data_size);
-  heap->CreateFillerObjectAt(
-      compiled_data->address() + UncompiledDataWithoutPreParsedScope::kSize,
-      compiled_data_size - UncompiledDataWithoutPreParsedScope::kSize,
-      ClearRecordedSlots::kNo);
-
-  // Initialize the uncompiled_data.
-  UncompiledData* uncompiled_data = UncompiledData::cast(compiled_data);
-  uncompiled_data->set_inferred_name(inferred_name_val);
-  uncompiled_data->set_start_position(start_position);
-  uncompiled_data->set_end_position(end_position);
-  uncompiled_data->set_function_literal_id(function_literal_id);
-  uncompiled_data->clear_padding();
-
-  // Use the raw function data setter to avoid
-  // validity checks, since we're performing the unusual task of decompiling.
-  set_function_data(uncompiled_data);
 }
 
 // static
