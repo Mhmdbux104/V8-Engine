@@ -3590,6 +3590,21 @@ void LargeObjectSpace::FreeUnmarkedObjects() {
   }
 }
 
+void LargeObjectSpace::PromoteMarkedObjects() {
+  LargePage* current = first_page();
+  IncrementalMarking::NonAtomicMarkingState* marking_state =
+      heap()->incremental_marking()->non_atomic_marking_state();
+  objects_size_ = 0;
+  while (current) {
+    LargePage* next_current = current->next_page();
+    HeapObject* object = current->GetObject();
+    DCHECK(!marking_state->IsGrey(object));
+    if (marking_state->IsBlack(object)) {
+      PromoteNewLargeObject(current);
+    }
+    current = next_current;
+  }
+}
 
 bool LargeObjectSpace::Contains(HeapObject* object) {
   Address address = object->address();
