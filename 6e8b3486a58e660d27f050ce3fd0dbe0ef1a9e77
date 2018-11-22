@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2f615e3b_aae22555",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-22T14:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa034ff_18ca707a",
+      "range": {
+        "startLine": 1387,
+        "startChar": 27,
+        "endLine": 1387,
+        "endChar": 68
+      },
+      "revId": "6e8b3486a58e660d27f050ce3fd0dbe0ef1a9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28348619_7285716e",
         "filename": "src/objects-debug.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1275e552_621ad453",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-22T14:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28348619_7285716e",
+      "range": {
+        "startLine": 746,
+        "startChar": 1,
+        "endLine": 746,
+        "endChar": 58
+      },
+      "revId": "6e8b3486a58e660d27f050ce3fd0dbe0ef1a9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6cc2add_94e42876",
         "filename": "src/objects-inl.h",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "6e8b3486a58e660d27f050ce3fd0dbe0ef1a9e77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c4b581c_3f406633",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-22T14:42:11Z",
+      "side": 1,
+      "message": "No, all contexts are in the fixed array range in order to be able to use get()/set() methods from FixedArrayBase for contexts.",
+      "parentUuid": "f6cc2add_94e42876",
+      "range": {
+        "startLine": 1494,
+        "startChar": 46,
+        "endLine": 1494,
+        "endChar": 74
+      },
+      "revId": "6e8b3486a58e660d27f050ce3fd0dbe0ef1a9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
