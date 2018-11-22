@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7a674af1_623577f1",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-11-22T20:41:11Z",
+      "side": 1,
+      "message": "That\u0027s why I liked the inlined version :) -- done.",
+      "parentUuid": "8cd1ee7e_b633d9e8",
+      "range": {
+        "startLine": 961,
+        "startChar": 6,
+        "endLine": 961,
+        "endChar": 55
+      },
+      "revId": "aa910abb6ee6491b08ec6f8728ce8824f7317c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a0aa29b_aeba6ed2",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 3
@@ -92,6 +116,30 @@
       "revId": "aa910abb6ee6491b08ec6f8728ce8824f7317c56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "701c1886_cdb78beb",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-11-22T20:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a0aa29b_aeba6ed2",
+      "range": {
+        "startLine": 1030,
+        "startChar": 3,
+        "endLine": 1030,
+        "endChar": 53
+      },
+      "revId": "aa910abb6ee6491b08ec6f8728ce8824f7317c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
