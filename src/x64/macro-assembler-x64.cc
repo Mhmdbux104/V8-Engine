@@ -2663,7 +2663,28 @@ void TurboAssembler::CallCFunction(Register function, int num_arguments) {
     CheckStackAlignment();
   }
 
+  // Save the frame pointer and PC so that the stack layout remains iterable,
+  // even without an ExitFrame which normally exists between JS and C frames.
+  ExternalReference saved_fp_address =
+      ExternalReference::fast_c_call_caller_fp_address(isolate());
+  ExternalReference saved_pc_address =
+      ExternalReference::fast_c_call_caller_pc_address(isolate());
+  if (isolate() != nullptr) {
+    Label get_pc;
+    CHECK_NE(kScratchRegister, function);
+    leaq(kScratchRegister, Operand(&get_pc, 0));
+    bind(&get_pc);
+    movp(ExternalReferenceAsOperand(saved_pc_address), kScratchRegister);
+    movp(ExternalReferenceAsOperand(saved_fp_address), rbp);
+  }
+
   call(function);
+
+  if (isolate() != nullptr) {
+    // We don't unset the PC; the FP is the source of truth.
+    movp(ExternalReferenceAsOperand(saved_fp_address), Immediate(0));
+  }
+
   DCHECK_NE(base::OS::ActivationFrameAlignment(), 0);
   DCHECK_GE(num_arguments, 0);
   int argument_slots_on_stack =
