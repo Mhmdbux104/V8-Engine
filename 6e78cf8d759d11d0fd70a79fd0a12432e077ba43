@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d8a3cff_e31156db",
+        "filename": "test/intl/regress-8469.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-11-22T15:38:37Z",
+      "side": 1,
+      "message": "do you need this check? The locale id checks are in many other tests.",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 80
+      },
+      "revId": "6e78cf8d759d11d0fd70a79fd0a12432e077ba43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ee24a6_0ad13c5a",
+        "filename": "test/intl/regress-8469.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-11-22T15:38:37Z",
+      "side": 1,
+      "message": "timezone id validity test are in other tests.",
+      "range": {
+        "startLine": 468,
+        "startChar": 2,
+        "endLine": 468,
+        "endChar": 84
+      },
+      "revId": "6e78cf8d759d11d0fd70a79fd0a12432e077ba43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "599b13ab_a3edfbc9",
+        "filename": "test/intl/regress-8469.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-11-22T15:38:37Z",
+      "side": 1,
+      "message": "You need to make a DTF without any option and \u0027u-tz\u0027 and save the resolved timezone value outside the loop. Inside the loop, you need to make a DTF with each tzlist entry (u-tz-\u003centry\u003e) and make sure that the resolved tz is the same as the one obtained outside the loop.",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 47
+      },
+      "revId": "6e78cf8d759d11d0fd70a79fd0a12432e077ba43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
