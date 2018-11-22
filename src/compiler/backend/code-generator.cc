@@ -144,7 +144,7 @@ void CodeGenerator::AssembleCode() {
 
   // Place function entry hook if requested to do so.
   if (linkage()->GetIncomingDescriptor()->IsJSFunctionCall()) {
-    ProfileEntryHookStub::MaybeCallEntryHookDelayed(tasm(), zone());
+    tasm()->MaybeCallEntryHook();
   }
 
   // Check that {kJavaScriptCallCodeStartRegister} has been set correctly.

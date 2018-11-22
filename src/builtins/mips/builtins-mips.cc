@@ -367,7 +367,7 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
   //  -- a3: argc
   //  -- s0: argv
   // -----------------------------------
-  ProfileEntryHookStub::MaybeCallEntryHook(masm);
+  masm->MaybeCallEntryHook();
 
   // Enter an internal frame.
   {
@@ -788,7 +788,7 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
 // The function builds an interpreter frame.  See InterpreterFrameConstants in
 // frames.h for its layout.
 void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
-  ProfileEntryHookStub::MaybeCallEntryHook(masm);
+  masm->MaybeCallEntryHook();
 
   Register closure = a1;
   Register feedback_vector = a2;
@@ -2298,7 +2298,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   // If argv_mode == kArgvInRegister:
   // a2: pointer to the first argument
 
-  ProfileEntryHookStub::MaybeCallEntryHook(masm);
+  masm->MaybeCallEntryHook();
 
   if (argv_mode == kArgvInRegister) {
     // Move argv into the correct register.

@@ -39,6 +39,11 @@ class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
   void set_has_frame(bool v) { has_frame_ = v; }
   bool has_frame() const { return has_frame_; }
 
+  // A platform-independent interface to Call.
+  virtual void Call(Handle<Code> code, RelocInfo::Mode rmode) = 0;
+
+  void MaybeCallEntryHook();
+
   // Loads the given constant or external reference without embedding its direct
   // pointer. The produced code is isolate-independent.
   void IndirectLoadConstant(Register destination, Handle<HeapObject> object);

@@ -355,7 +355,7 @@ void Builtins::Generate_ConstructedNonConstructable(MacroAssembler* masm) {
 
 static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
                                              bool is_construct) {
-  ProfileEntryHookStub::MaybeCallEntryHook(masm);
+  masm->MaybeCallEntryHook();
 
   // Expects five C++ function parameters.
   // - Object* new_target
@@ -857,7 +857,7 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
 // The function builds an interpreter frame.  See InterpreterFrameConstants in
 // frames.h for its layout.
 void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
-  ProfileEntryHookStub::MaybeCallEntryHook(masm);
+  masm->MaybeCallEntryHook();
 
   Register closure = rdi;
   Register feedback_vector = rbx;
@@ -2404,7 +2404,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   // If argv_mode == kArgvInRegister:
   // r15: pointer to the first argument
 
-  ProfileEntryHookStub::MaybeCallEntryHook(masm);
+  masm->MaybeCallEntryHook();
 
 #ifdef _WIN64
   // Windows 64-bit ABI passes arguments in rcx, rdx, r8, r9. It requires the
@@ -2850,6 +2850,40 @@ void Builtins::Generate_InternalArrayConstructorImpl(MacroAssembler* masm) {
 
   __ bind(&fast_elements_case);
   GenerateInternalArrayConstructorCase(masm, PACKED_ELEMENTS);
+}
+
+void Builtins::Generate_ProfileEntryHook(MacroAssembler* masm) {
+  // This stub can be called from essentially anywhere, so it needs to save
+  // all volatile and callee-save registers.
+  const size_t kNumSavedRegisters = 2;
+  __ pushq(arg_reg_1);
+  __ pushq(arg_reg_2);
+
+  // Calculate the original stack pointer and store it in the second arg.
+  __ leap(arg_reg_2,
+          Operand(rsp, kNumSavedRegisters * kRegisterSize + kPCOnStackSize));
+
+  // Calculate the function address to the first arg.
+  __ movp(arg_reg_1, Operand(rsp, kNumSavedRegisters * kRegisterSize));
+  __ subp(arg_reg_1, Immediate(Assembler::kShortCallInstructionLength));
+
+  // Save the remainder of the volatile registers.
+  masm->PushCallerSaved(kSaveFPRegs, arg_reg_1, arg_reg_2);
+
+  AllowExternalCallThatCantCauseGC scope(masm);
+
+  const int kArgumentCount = 2;
+  ExternalReference target =
+      ExternalReference::address_of_function_entry_hook(masm->isolate());
+  __ PrepareCallCFunction(kArgumentCount);
+  __ CallCFunction(target, kArgumentCount);
+
+  // Restore volatile regs.
+  masm->PopCallerSaved(kSaveFPRegs, arg_reg_1, arg_reg_2);
+  __ popq(arg_reg_2);
+  __ popq(arg_reg_1);
+
+  __ Ret();
 }
 
 #undef __

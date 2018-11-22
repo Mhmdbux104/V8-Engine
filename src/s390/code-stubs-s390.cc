@@ -38,7 +38,7 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
 
   {
     NoRootArrayScope no_root_array(masm);
-    ProfileEntryHookStub::MaybeCallEntryHook(masm);
+    masm->MaybeCallEntryHook();
 
 // saving floating point registers
 #if V8_TARGET_ARCH_S390X

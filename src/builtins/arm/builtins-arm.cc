@@ -533,7 +533,7 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
   // r3: argc
   // r4: argv
   // r5-r6, r8 and cp may be clobbered
-  ProfileEntryHookStub::MaybeCallEntryHook(masm);
+  masm->MaybeCallEntryHook();
 
   // Enter an internal frame.
   {
@@ -827,7 +827,7 @@ static void AdvanceBytecodeOffsetOrReturn(MacroAssembler* masm,
 // The function builds an interpreter frame.  See InterpreterFrameConstants in
 // frames.h for its layout.
 void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
-  ProfileEntryHookStub::MaybeCallEntryHook(masm);
+  masm->MaybeCallEntryHook();
 
   Register closure = r1;
   Register feedback_vector = r2;
@@ -2269,7 +2269,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   //
   // If argv_mode == kArgvInRegister:
   // r2: pointer to the first argument
-  ProfileEntryHookStub::MaybeCallEntryHook(masm);
+  masm->MaybeCallEntryHook();
 
   __ mov(r5, Operand(r1));
 
@@ -2668,6 +2668,44 @@ void Builtins::Generate_InternalArrayConstructorImpl(MacroAssembler* masm) {
 
   __ bind(&fast_elements_case);
   GenerateInternalArrayConstructorCase(masm, PACKED_ELEMENTS);
+}
+
+void Builtins::Generate_ProfileEntryHook(MacroAssembler* masm) {
+  // The entry hook is a "push lr" instruction, followed by a call.
+  const int32_t kReturnAddressDistanceFromFunctionStart = 3 * kInstrSize;
+
+  // This should contain all kCallerSaved registers.
+  const RegList kSavedRegs = 1 << 0 |  // r0
+                             1 << 1 |  // r1
+                             1 << 2 |  // r2
+                             1 << 3 |  // r3
+                             1 << 5 |  // r5
+                             1 << 9;   // r9
+  // We also save lr, so the count here is one higher than the mask indicates.
+  const int32_t kNumSavedRegs = 7;
+
+  DCHECK_EQ(kCallerSaved & kSavedRegs, kCallerSaved);
+
+  // Save all caller-save registers as this may be called from anywhere.
+  __ stm(db_w, sp, kSavedRegs | lr.bit());
+
+  // Compute the function's address for the first argument.
+  __ sub(r0, lr, Operand(kReturnAddressDistanceFromFunctionStart));
+
+  // The caller's return address is above the saved temporaries.
+  // Grab that for the second argument to the hook.
+  __ add(r1, sp, Operand(kNumSavedRegs * kPointerSize));
+
+  AllowExternalCallThatCantCauseGC scope(masm);
+
+  const int kArgumentCount = 2;
+  ExternalReference target =
+      ExternalReference::address_of_function_entry_hook(masm->isolate());
+  __ PrepareCallCFunction(kArgumentCount);
+  __ CallCFunction(target, kArgumentCount);
+
+  // Also pop pc to get Ret(0).
+  __ ldm(ia_w, sp, kSavedRegs | pc.bit());
 }
 
 #undef __

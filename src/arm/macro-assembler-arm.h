@@ -322,10 +322,11 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void Call(Address target, RelocInfo::Mode rmode, Condition cond = al,
             TargetAddressStorageMode mode = CAN_INLINE_TARGET_ADDRESS,
             bool check_constant_pool = true);
-  void Call(Handle<Code> code, RelocInfo::Mode rmode = RelocInfo::CODE_TARGET,
-            Condition cond = al,
-            TargetAddressStorageMode mode = CAN_INLINE_TARGET_ADDRESS,
-            bool check_constant_pool = true);
+  void Call(Handle<Code> code, RelocInfo::Mode rmode, Condition cond,
+            TargetAddressStorageMode mode, bool check_constant_pool);
+  void Call(Handle<Code> code, RelocInfo::Mode rmode) override {
+    return Call(code, rmode, al, CAN_INLINE_TARGET_ADDRESS, true);
+  }
   void Call(Label* target);
 
   // This should only be used when assembling a deoptimizer call because of

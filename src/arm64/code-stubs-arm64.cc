@@ -54,7 +54,7 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
 
     __ PushCalleeSavedRegisters();
 
-    ProfileEntryHookStub::MaybeCallEntryHook(masm);
+    masm->MaybeCallEntryHook();
 
     // Set up the reserved register for 0.0.
     __ Fmov(fp_zero, 0.0);
