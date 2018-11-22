@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "62c787eb_d974392c",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-22T09:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f107e2c7_1dfc880b",
+      "revId": "9dec75ff32fdbec1c686451b74d1557c2a99c6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61cd98ae_70db5415",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "9dec75ff32fdbec1c686451b74d1557c2a99c6d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd9eaf07_9bf0999d",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-22T09:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61cd98ae_70db5415",
+      "revId": "9dec75ff32fdbec1c686451b74d1557c2a99c6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
