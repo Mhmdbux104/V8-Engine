@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b4339373_4eb503b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-11-22T11:37:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151879ae_cff8083d",
+      "revId": "8c5c936bc9e4813eccbc6cb03af52868710d4a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43950772_7864796b",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2018-11-22T09:44:43Z",
       "side": 1,
       "message": "This is very similar logic than Spill. Do you think it makes sense to factor this out to a separate method (private, i.e. in the \"liftoff\" namespace)?",
+      "revId": "8c5c936bc9e4813eccbc6cb03af52868710d4a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc9e8649_682d8680",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-11-22T11:37:45Z",
+      "side": 1,
+      "message": "It is very similar in structure but the details are quite different, only the switch case can be separated out, and then the destinations stored to are different, one requiring a method to be called and another using sp and a local variable. If separated out it would require the src_reg, dst_low, and dst_high.\n\nIf you think that would make a better solution then I can do that.",
+      "parentUuid": "b9d24082_75930bc6",
       "revId": "8c5c936bc9e4813eccbc6cb03af52868710d4a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
