@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dbe527b_fd364f6e",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-22T16:29:31Z",
+      "side": 1,
+      "message": "stray edit?",
+      "revId": "19d278cc90ac3cd1bd11987926d22e1b5ed09815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a929df5_f55e64ff",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-22T16:29:31Z",
+      "side": 1,
+      "message": "I think (I didn\u0027t try...) it is possible to change OBJECT_CONSTRUCTORS so it can be used with templated types too, by using __VA_ARGS__:\n\n#define OBJECT_CONSTRUCTORS(Type, ...)            \\\n public:                                          \\\n  constexpr Type() : __VA_ARGS__() {}\n\nThen it should be possible to write OBJECT_CONSTRUCTORS(Type, Super\u003cT1, T2\u003e). I think this would be somewhat more readable at the use-site.",
+      "revId": "19d278cc90ac3cd1bd11987926d22e1b5ed09815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07928671_9e3c22bb",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-22T16:29:31Z",
+      "side": 1,
+      "message": "Passing in bound names from outside is a bit weird, wouldn\u0027t it be sufficient to choose fixed but sufficiently rare names for Template1 and Template2? Something like:\n\n#define CAST_ACCESSOR_T2(Type) \\\ntemplate\u003ctypename TemplateParameter1, typename TemplateParameter2\u003e ...",
+      "revId": "19d278cc90ac3cd1bd11987926d22e1b5ed09815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbaf22bd_1b36c351",
+        "filename": "test/cctest/test-dictionary.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-22T16:29:31Z",
+      "side": 1,
+      "message": "ObjectHashTable doesn\u0027t have a copy constructor?",
+      "range": {
+        "startLine": 191,
+        "startChar": 68,
+        "endLine": 191,
+        "endChar": 75
+      },
+      "revId": "19d278cc90ac3cd1bd11987926d22e1b5ed09815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
