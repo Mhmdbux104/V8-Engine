@@ -30,11 +30,13 @@ static inline void MakeAssemblerBufferExecutable(uint8_t* buffer,
   // some older Arm64 kernels there is a bug which causes an access error on
   // cache flush instructions to trigger access error on non-writable memory.
   // See https://bugs.chromium.org/p/v8/issues/detail?id=8157
-  Assembler::FlushICache(buffer, allocated);
 
   bool result = SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
                                v8::PageAllocator::kReadExecute);
   CHECK(result);
+
+  // TODO(mstarzinger): Only for experimentation, do not land!
+  Assembler::FlushICache(buffer, allocated);
 }
 
 static inline void MakeAssemblerBufferWritable(uint8_t* buffer,
