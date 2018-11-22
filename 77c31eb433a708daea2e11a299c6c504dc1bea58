@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f239978_92eafac2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-22T18:01:07Z",
+      "side": 1,
+      "message": "Old commit message for previous approach - updated.",
+      "parentUuid": "e403926e_c45a8464",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d75e697_32a32d13",
         "filename": "src/objects.cc",
         "patchSetId": 6
@@ -59,6 +83,30 @@
       "writtenOn": "2018-11-22T12:25:41Z",
       "side": 1,
       "message": "Is this dead code? What\u0027s the plan?",
+      "range": {
+        "startLine": 14130,
+        "startChar": 25,
+        "endLine": 14130,
+        "endChar": 38
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ebf54a8_ba9e2786",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14130,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-22T18:01:07Z",
+      "side": 1,
+      "message": "It will be used in a followup CL that implements the bytecode flushing.",
+      "parentUuid": "deff7fcb_9bd1658c",
       "range": {
         "startLine": 14130,
         "startChar": 25,
@@ -140,6 +188,54 @@
     },
     {
       "key": {
+        "uuid": "61ee220b_3fbd8b72",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14154,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-22T18:01:07Z",
+      "side": 1,
+      "message": "I was relying on this for the pending_layout_change_object_ verification, not for the slot recording, as discussed offline, using a set_map_after_allocation instead.",
+      "parentUuid": "09edbcf6_8c51850c",
+      "range": {
+        "startLine": 14154,
+        "startChar": 8,
+        "endLine": 14154,
+        "endChar": 32
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74a710af_04245e20",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14154,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-22T18:01:07Z",
+      "side": 1,
+      "message": "Ack, this is probably something we want to do in CreateFillerObjectAt, but in a different CL.",
+      "parentUuid": "52cc8401_fb783f60",
+      "range": {
+        "startLine": 14154,
+        "startChar": 2,
+        "endLine": 14154,
+        "endChar": 32
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d365df3c_ba2f0765",
         "filename": "src/objects.cc",
         "patchSetId": 6
@@ -151,6 +247,30 @@
       "writtenOn": "2018-11-22T12:46:05Z",
       "side": 1,
       "message": "This also has no effect in GC, because the store_buffer is disabled and flushed.\n\n    RememberedSet\u003cOLD_TO_NEW\u003e::RemoveRange(page, start_address,\n                                           start_address + size,\n                                           SlotSet::PREFREE_EMPTY_BUCKETS);\nIn general we would need to also remove the typed slot, but BytecodeArray does not have them.\nSo this can be skipped:\n    RememberedSet\u003cOLD_TO_NEW\u003e::RemoveRangeTyped(page, start_address,\n                                                start_address + size);",
+      "range": {
+        "startLine": 14159,
+        "startChar": 2,
+        "endLine": 14160,
+        "endChar": 78
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "290cfeab_8be96563",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14160,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-22T18:01:07Z",
+      "side": 1,
+      "message": "Done, and also RememberedSet\u003cOLD_TO_OLD\u003e",
+      "parentUuid": "d365df3c_ba2f0765",
       "range": {
         "startLine": 14159,
         "startChar": 2,
@@ -186,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "6590b442_b68f5763",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14164,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-22T18:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c53382e3_3fbe060a",
+      "range": {
+        "startLine": 14161,
+        "startChar": 1,
+        "endLine": 14164,
+        "endChar": 30
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84f15e9c_e106adbd",
         "filename": "src/objects.cc",
         "patchSetId": 6
@@ -209,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "508a55bc_dd45fcfc",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14173,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-22T18:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84f15e9c_e106adbd",
+      "range": {
+        "startLine": 14168,
+        "startChar": 0,
+        "endLine": 14173,
+        "endChar": 0
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "972b78ad_650bfec3",
         "filename": "src/objects.cc",
         "patchSetId": 6
@@ -229,6 +397,30 @@
       "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "775105c3_9baaa923",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14176,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-22T18:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "972b78ad_650bfec3",
+      "range": {
+        "startLine": 14176,
+        "startChar": 2,
+        "endLine": 14176,
+        "endChar": 37
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
