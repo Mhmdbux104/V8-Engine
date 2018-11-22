@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29f5c14c_9c7116e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-22T10:02:02Z",
+      "side": 1,
+      "message": "Same as before ;)",
+      "revId": "e98385cfacdef955024397ea8fa8ebfb9442cb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82162b49_52ec6b0a",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-22T10:02:02Z",
+      "side": 1,
+      "message": "I am not sure what this is supposed to do. Is this an optimization to enable more OOO execution? Can you add a short comment about this?",
+      "revId": "e98385cfacdef955024397ea8fa8ebfb9442cb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
