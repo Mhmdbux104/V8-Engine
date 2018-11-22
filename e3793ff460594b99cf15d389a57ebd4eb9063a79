@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "188bb5f8_e4f1a1cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-22T14:12:20Z",
+      "side": 1,
+      "message": "Sorry for the nit-picking, but this needs to be wrapped to 80 columns.\nGerrit does not do that automatically, unfortunately.",
+      "revId": "e3793ff460594b99cf15d389a57ebd4eb9063a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
