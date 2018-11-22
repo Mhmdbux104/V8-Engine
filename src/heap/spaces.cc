@@ -3750,6 +3750,25 @@ void NewLargeObjectSpace::Flip() {
   }
 }
 
+void NewLargeObjectSpace::FreeAllObjects() {
+  LargePage* current = first_page();
+  objects_size_ = 0;
+  while (current) {
+    LargePage* next_current = current->next_page();
+    memory_chunk_list_.Remove(current);
+
+    // Free the chunk.
+    size_ -= static_cast<int>(current->size());
+    AccountUncommitted(current->size());
+    page_count_--;
+
+    RemoveChunkMapEntries(current);
+    heap()->memory_allocator()->Free<MemoryAllocator::kPreFreeAndQueue>(
+        current);
+    current = next_current;
+  }
+}
+
 CodeLargeObjectSpace::CodeLargeObjectSpace(Heap* heap)
     : LargeObjectSpace(heap, CODE_LO_SPACE) {}
 
