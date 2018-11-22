@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce190885_79d8981e",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2018-11-22T14:02:54Z",
+      "side": 1,
+      "message": "You don\u0027t need this now.",
+      "revId": "6ef17d0524e1956f2a789d043362286a9fdbdf24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc228e0a_48a5e9f8",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2018-11-22T14:02:54Z",
+      "side": 1,
+      "message": "You only need one scratch register here, so you should be able to use the Scope.\n\nLooking into this further, I found that there\u0027s only one scratch register available because the other other one is allocated in the caller for the function register.",
+      "revId": "6ef17d0524e1956f2a789d043362286a9fdbdf24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
