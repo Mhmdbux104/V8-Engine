@@ -22,6 +22,30 @@
       "revId": "3990bd0175166988ee70afc6023f59d7724f356e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "380bf2ce_f0a893e3",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-22T14:29:20Z",
+      "side": 1,
+      "message": "Ah, true! It appeared here as a result of c\u0026p from above.",
+      "parentUuid": "c2bb621d_cef824a2",
+      "range": {
+        "startLine": 175,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 67
+      },
+      "revId": "3990bd0175166988ee70afc6023f59d7724f356e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
