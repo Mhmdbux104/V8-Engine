@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2bb621d_cef824a2",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-22T14:00:26Z",
+      "side": 1,
+      "message": "JSArrayBufferView doesn\u0027t have embedder fields - they exist at the end of the JSTypedArray or JSDataView, so it doesn\u0027t make sense to have this field on JSArrayBufferView. Is it used?",
+      "range": {
+        "startLine": 175,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 67
+      },
+      "revId": "3990bd0175166988ee70afc6023f59d7724f356e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
