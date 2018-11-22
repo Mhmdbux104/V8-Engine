@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "935d187e_5ba2d7fb",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-22T17:59:29Z",
+      "side": 1,
+      "message": "Ulan: function_data() can be changed by the mutator during execute (e.g., from UncompiledData to the BytecodeArray). I\u0027m assuming I need to change it\u0027s accessors to use RELAXED_STORE/LOAD since this ShouldFlushBytecode can be called by the concurrent marker? \n\nI tried running this in TSAN and never got an error, but I guess I just wasn\u0027t getting concurrent marking / mutator ordering to show the potential race?",
+      "range": {
+        "startLine": 448,
+        "startChar": 17,
+        "endLine": 448,
+        "endChar": 32
+      },
+      "revId": "c61238902e49206f0b0979529918ab342bccedff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
