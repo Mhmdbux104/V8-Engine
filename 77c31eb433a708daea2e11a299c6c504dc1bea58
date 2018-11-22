@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "3d75e697_32a32d13",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14121,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-22T12:46:05Z",
+      "side": 1,
+      "message": "If this runs in GC, then the write barrier will not trigger (it is disabled during GC), so we need to manually record slots to evacuation candidates.\nHere is an example: https://cs.chromium.org/chromium/src/v8/src/objects/js-weak-refs-inl.h?rcl\u003d2ecd5f54a495900cffb0af290eb2eba39017263c\u0026l\u003d100\n\nIf outer_scope_info is guaranteed to be immovable root, then we can skip it.",
+      "range": {
+        "startLine": 14121,
+        "startChar": 4,
+        "endLine": 14121,
+        "endChar": 68
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "deff7fcb_9bd1658c",
         "filename": "src/objects.cc",
         "patchSetId": 6
@@ -41,6 +64,29 @@
         "startChar": 25,
         "endLine": 14130,
         "endChar": 38
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c568c5ff_1a870a2b",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14131,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-22T12:46:05Z",
+      "side": 1,
+      "message": "DCHECK_NE(isolate-\u003eheap()-\u003egc_state() \u003d\u003d NOT_IN_GC)",
+      "range": {
+        "startLine": 14131,
+        "startChar": 2,
+        "endLine": 14131,
+        "endChar": 51
       },
       "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -71,6 +117,75 @@
     },
     {
       "key": {
+        "uuid": "09edbcf6_8c51850c",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14154,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-22T12:46:05Z",
+      "side": 1,
+      "message": "This will not trigger because marking is not in progress.\nWe need to manually invoke the part related to slots recording:\nif (mark_compact_collector()-\u003eis_compacting() \u0026\u0026\n        MayContainRecordedSlots(object)) {\n      MemoryChunk::FromHeapObject(object)-\u003eRegisterObjectWithInvalidatedSlots(\n          object, size);\n}",
+      "range": {
+        "startLine": 14154,
+        "startChar": 8,
+        "endLine": 14154,
+        "endChar": 32
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d365df3c_ba2f0765",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14160,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-22T12:46:05Z",
+      "side": 1,
+      "message": "This also has no effect in GC, because the store_buffer is disabled and flushed.\n\n    RememberedSet\u003cOLD_TO_NEW\u003e::RemoveRange(page, start_address,\n                                           start_address + size,\n                                           SlotSet::PREFREE_EMPTY_BUCKETS);\nIn general we would need to also remove the typed slot, but BytecodeArray does not have them.\nSo this can be skipped:\n    RememberedSet\u003cOLD_TO_NEW\u003e::RemoveRangeTyped(page, start_address,\n                                                start_address + size);",
+      "range": {
+        "startLine": 14159,
+        "startChar": 2,
+        "endLine": 14160,
+        "endChar": 78
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c53382e3_3fbe060a",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14164,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-22T12:46:05Z",
+      "side": 1,
+      "message": "This needs a guard that the object is not in large object space.\nif (!heap-\u003eIsLargeObject(compiled_data)) {...}",
+      "range": {
+        "startLine": 14161,
+        "startChar": 1,
+        "endLine": 14164,
+        "endChar": 30
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84f15e9c_e106adbd",
         "filename": "src/objects.cc",
         "patchSetId": 6
@@ -87,6 +202,29 @@
         "startChar": 0,
         "endLine": 14173,
         "endChar": 0
+      },
+      "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "972b78ad_650bfec3",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14176,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-22T12:46:05Z",
+      "side": 1,
+      "message": "Ditto about recording a slot.",
+      "range": {
+        "startLine": 14176,
+        "startChar": 2,
+        "endLine": 14176,
+        "endChar": 37
       },
       "revId": "77c31eb433a708daea2e11a299c6c504dc1bea58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
