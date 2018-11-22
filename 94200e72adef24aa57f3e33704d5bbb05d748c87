@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e269e83_e038ae08",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-22T08:37:14Z",
+      "side": 1,
+      "message": "nit: created. Perhaps mention here and below how maps are logged for snapshot builds?",
+      "revId": "94200e72adef24aa57f3e33704d5bbb05d748c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c22f98_8e4fca6a",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-22T08:37:14Z",
+      "side": 1,
+      "message": "nit: keep this next to the other Log* functions? \nWhy does this have DisallowHeapAllocation and others don\u0027t?",
+      "revId": "94200e72adef24aa57f3e33704d5bbb05d748c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d54a6041_101526c3",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-22T08:37:14Z",
+      "side": 1,
+      "message": "Is this needed? Could we get by with a forward decl?",
+      "revId": "94200e72adef24aa57f3e33704d5bbb05d748c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38917e2e_545926d8",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-22T08:37:14Z",
+      "side": 1,
+      "message": "Printing builtins needs a bit of refactoring love, right now we do it in a few different spots for snap/nosnap builds but we could just have a single callsite in Isolate::Init.",
+      "revId": "94200e72adef24aa57f3e33704d5bbb05d748c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
