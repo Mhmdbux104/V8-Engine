@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f107e2c7_1dfc880b",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-22T08:10:49Z",
+      "side": 1,
+      "message": "Please document what types Array can be - from the function name it isn\u0027t clear that this refers to FixedArray \u0026 friends.",
+      "revId": "9dec75ff32fdbec1c686451b74d1557c2a99c6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61cd98ae_70db5415",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-22T08:10:49Z",
+      "side": 1,
+      "message": "Also here.",
+      "revId": "9dec75ff32fdbec1c686451b74d1557c2a99c6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
