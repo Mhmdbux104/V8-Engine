@@ -499,8 +499,13 @@ class SharedFunctionInfo : public HeapObject, public NeverReadOnlySpaceObject {
 
   // Flush compiled data from this function, setting it back to CompileLazy and
   // clearing any feedback metadata.
-  static inline void DiscardCompiled(Isolate* isolate,
-                                     Handle<SharedFunctionInfo> shared_info);
+  static void DiscardCompiled(Isolate* isolate,
+                              Handle<SharedFunctionInfo> shared_info);
+
+  // Flush the bytecode from this function, making it uncompiled. This function
+  // should only be called during the GCs atomic pause when no concurrent
+  // marking is ongoing.
+  void FlushBytecode(Isolate* isolate);
 
   // Check whether or not this function is inlineable.
   bool IsInlineable();
@@ -679,6 +684,9 @@ class SharedFunctionInfo : public HeapObject, public NeverReadOnlySpaceObject {
   // Find the index of this function in the parent script. Slow path of
   // FunctionLiteralId.
   int FindIndexInScript(Isolate* isolate) const;
+
+  // Discard the feedback metadata.
+  void DiscardFeedbackMetadata(Isolate* isolate);
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(SharedFunctionInfo);
 };
