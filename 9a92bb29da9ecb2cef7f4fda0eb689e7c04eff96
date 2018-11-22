@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39cad0dc_dbd3f12b",
+        "filename": "src/isolate-data.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-22T10:46:45Z",
+      "side": 1,
+      "message": "nit: I\u0027d just mention TurboAssembler::CallCFunction by name here and below.",
+      "revId": "9a92bb29da9ecb2cef7f4fda0eb689e7c04eff96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
