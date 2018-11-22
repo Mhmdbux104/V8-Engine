@@ -296,7 +296,9 @@ void ScavengerCollector::HandleSurvivingNewLargeObjects() {
     LargePage* page = LargePage::FromHeapObject(object);
     heap_->lo_space()->PromoteNewLargeObject(page);
   }
-  DCHECK(heap_->new_lo_space()->IsEmpty());
+  // Since we promote all surviving large objects immediatelly, all remaining
+  // large objects must be dead.
+  heap_->new_lo_space()->FreeAllObjects();
 }
 
 void ScavengerCollector::MergeSurvivingNewLargeObjects(
