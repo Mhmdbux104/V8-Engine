@@ -2992,6 +2992,7 @@ class LargeObjectSpace : public Space {
 
   // Frees unmarked objects.
   void FreeUnmarkedObjects();
+  void PromoteMarkedObjects();
 
   void InsertChunkMapEntries(LargePage* page);
   void RemoveChunkMapEntries(LargePage* page);
