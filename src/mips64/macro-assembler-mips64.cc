@@ -5778,7 +5778,40 @@ void TurboAssembler::CallCFunctionHelper(Register function,
       function = t9;
     }
 
+    // Save the frame pointer and PC so that the stack layout remains iterable,
+    // even without an ExitFrame which normally exists between JS and C frames.
+    ExternalReference saved_fp_address =
+        ExternalReference::fast_c_call_caller_fp_address(isolate());
+    ExternalReference saved_pc_address =
+        ExternalReference::fast_c_call_caller_pc_address(isolate());
+    if (isolate() != nullptr) {
+      Register scratch1 = t1;
+      Register scratch2 = t2;
+      CHECK_NE(function, scratch1);
+      CHECK_NE(function, scratch2);
+
+      Label get_pc;
+      mov(scratch1, ra);
+      Call(&get_pc);
+
+      bind(&get_pc);
+      mov(scratch2, ra);
+      mov(ra, scratch1);
+
+      li(scratch1, saved_pc_address);
+      Sd(scratch2, MemOperand(scratch1));
+      li(scratch1, saved_fp_address);
+      Sd(fp, MemOperand(scratch1));
+    }
+
     Call(function);
+
+    if (isolate() != nullptr) {
+      // We don't unset the PC; the FP is the source of truth.
+      Register scratch = t1;
+      li(scratch, saved_fp_address);
+      Sd(zero_reg, MemOperand(scratch));
+    }
   }
 
   int stack_passed_arguments = CalculateStackPassedWords(
