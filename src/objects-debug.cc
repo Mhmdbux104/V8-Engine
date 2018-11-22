@@ -1568,6 +1568,7 @@ void JSProxy::JSProxyVerify(Isolate* isolate) {
 
 void JSArrayBuffer::JSArrayBufferVerify(Isolate* isolate) {
   CHECK(IsJSArrayBuffer());
+  check_optional_padding_field();
   JSObjectVerify(isolate);
 }
 
