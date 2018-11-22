@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4cca2b3_607714ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-22T09:53:19Z",
+      "side": 1,
+      "message": "Again too long. Maybe just:\n[liftoff][arm] Implement basic i32 functionality\n\nAnd then it\u0027s good practice to add a short description, like:\nThis implements arithmetic operations on i32, comparisons, and conditional jumps.",
+      "revId": "cf477174a723e1de844bde315b026e9245dee673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a08cb91_2181c6b6",
+        "filename": "src/arm/constants-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-22T09:53:19Z",
+      "side": 1,
+      "message": "I like the switch to constexpr, but now we have a weird mix of const and constexpr here. Can you just make all these constants (lines 39 to 54) constexpr?",
+      "revId": "cf477174a723e1de844bde315b026e9245dee673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
