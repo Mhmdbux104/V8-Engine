@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9b33a446_c409ca6e",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-22T14:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce190885_79d8981e",
+      "revId": "6ef17d0524e1956f2a789d043362286a9fdbdf24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc228e0a_48a5e9f8",
         "filename": "src/arm64/macro-assembler-arm64.cc",
         "patchSetId": 20
@@ -30,6 +48,24 @@
       "writtenOn": "2018-11-22T14:02:54Z",
       "side": 1,
       "message": "You only need one scratch register here, so you should be able to use the Scope.\n\nLooking into this further, I found that there\u0027s only one scratch register available because the other other one is allocated in the caller for the function register.",
+      "revId": "6ef17d0524e1956f2a789d043362286a9fdbdf24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27bf1768_e0ee280f",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-11-22T14:32:11Z",
+      "side": 1,
+      "message": "Unfortunately the Mov needs a scratch too when it calls IndirectLoadExternalReference.\nI could refactor these functions so that the scratch for the function is not used until after the PC and FP have been stored, that would free up one register. Probably not that helpful on 64bit where we have to push 2 registers anyway?",
+      "parentUuid": "dc228e0a_48a5e9f8",
       "revId": "6ef17d0524e1956f2a789d043362286a9fdbdf24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
