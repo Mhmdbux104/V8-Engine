@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "92f20b4a_ce02f115",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4442,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-11-22T15:55:46Z",
+      "side": 1,
+      "message": "Done. I will add a LO bit for chunks in a follow up cl.",
+      "parentUuid": "bd5d2317_1f114492",
+      "range": {
+        "startLine": 4442,
+        "startChar": 35,
+        "endLine": 4442,
+        "endChar": 46
+      },
+      "revId": "6c3eee1399eada10c9ae38de9aabf9ca447f6dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6a072ba_91de7b01",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-22T15:41:28Z",
       "side": 1,
       "message": "ditto here",
+      "range": {
+        "startLine": 4462,
+        "startChar": 35,
+        "endLine": 4462,
+        "endChar": 46
+      },
+      "revId": "6c3eee1399eada10c9ae38de9aabf9ca447f6dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e468199a_ae79c67a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4462,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-11-22T15:55:46Z",
+      "side": 1,
+      "message": "Added a DCHECK. Young lo don\u0027t need that.",
+      "parentUuid": "f6a072ba_91de7b01",
       "range": {
         "startLine": 4462,
         "startChar": 35,
