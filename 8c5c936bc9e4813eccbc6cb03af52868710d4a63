@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "206aea6d_fd91e7d6",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-22T11:50:00Z",
+      "side": 1,
+      "message": "I think the arguments can be src_reg, type, dst_reg and dst_offset, similar to the Store method in liftoff-assembler-ia32.h, line 70.\n\nI don\u0027t insist on that change. Your decision.",
+      "parentUuid": "fc9e8649_682d8680",
+      "revId": "8c5c936bc9e4813eccbc6cb03af52868710d4a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d274892_e6ec2ec3",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 3
