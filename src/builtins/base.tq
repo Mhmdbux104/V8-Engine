@@ -546,6 +546,11 @@ CastHeapObject<Constructor>(o: HeapObject): Constructor
     labels CastError {
   return HeapObjectToConstructor(o) otherwise CastError;
 }
+CastHeapObject<HeapNumber>(o: HeapObject): HeapNumber
+    labels CastError {
+  if (IsHeapNumber(o)) return %RawCast<HeapNumber>(o);
+  goto CastError;
+}
 
 macro Cast<A: type>(o: HeapObject): A
     labels CastError {
@@ -762,82 +767,31 @@ Convert<intptr>(r: RawPtr): intptr {
   return Signed(r);
 }
 
-extern macro UnsafeCastNumberToHeapNumber(Number): HeapNumber;
-extern macro UnsafeCastObjectToFixedArrayBase(Object): FixedArrayBase;
-extern macro UnsafeCastObjectToFixedArray(Object): FixedArray;
-extern macro UnsafeCastObjectToContext(Object): Context;
-extern macro UnsafeCastObjectToFixedDoubleArray(Object): FixedDoubleArray;
-extern macro UnsafeCastObjectToHeapNumber(Object): HeapNumber;
-extern macro UnsafeCastObjectToCallable(Object): Callable;
-extern macro UnsafeCastObjectToSmi(Object): Smi;
-extern macro UnsafeCastObjectToNumber(Object): Number;
-extern macro UnsafeCastObjectToHeapObject(Object): HeapObject;
-extern macro UnsafeCastObjectToJSArray(Object): JSArray;
-extern macro UnsafeCastObjectToFixedTypedArrayBase(Object): FixedTypedArrayBase;
-extern macro UnsafeCastObjectToNumberDictionary(Object): NumberDictionary;
-extern macro UnsafeCastObjectToJSReceiver(Object): JSReceiver;
-extern macro UnsafeCastObjectToJSObject(Object): JSObject;
-extern macro UnsafeCastObjectToMap(Object): Map;
-extern macro UnsafeCastObjectToString(Object): String;
+macro UnsafeCast<A: type>(implicit context: Context)(o: Object): A {
+  assert((Cast<A>(o) otherwise unreachable) == o);
+  return %RawCast<A>(o);
+}
 
-macro UnsafeCast<A: type>(n: Number): A;
-UnsafeCast<HeapNumber>(n: Number): HeapNumber {
-  return UnsafeCastNumberToHeapNumber(n);
-}
-UnsafeCast<Smi>(o: Number): Smi {
-  return UnsafeCastObjectToSmi(o);
-}
-macro UnsafeCast<A: type>(o: Object): A;
 UnsafeCast<Object>(o: Object): Object {
   return o;
 }
-UnsafeCast<FixedArray>(o: Object): FixedArray {
-  return UnsafeCastObjectToFixedArray(o);
+
+UnsafeCast<NumberDictionary>(implicit context: Context)(o: Object):
+    NumberDictionary {
+  return %RawCast<NumberDictionary>(o);
 }
-UnsafeCast<FixedDoubleArray>(o: Object): FixedDoubleArray {
-  return UnsafeCastObjectToFixedDoubleArray(o);
+
+UnsafeCast<Context>(implicit context: Context)(o: Object): Context {
+  return %RawCast<Context>(o);
 }
-UnsafeCast<HeapNumber>(o: Object): HeapNumber {
-  return UnsafeCastObjectToHeapNumber(o);
+
+UnsafeCast<JSObject>(implicit context: Context)(o: Object): JSObject {
+  return %RawCast<JSObject>(o);
 }
-UnsafeCast<Callable>(o: Object): Callable {
-  return UnsafeCastObjectToCallable(o);
-}
-UnsafeCast<Smi>(o: Object): Smi {
-  return UnsafeCastObjectToSmi(o);
-}
-UnsafeCast<Number>(o: Object): Number {
-  return UnsafeCastObjectToNumber(o);
-}
-UnsafeCast<HeapObject>(o: Object): HeapObject {
-  return UnsafeCastObjectToHeapObject(o);
-}
-UnsafeCast<JSArray>(o: Object): JSArray {
-  return UnsafeCastObjectToJSArray(o);
-}
-UnsafeCast<FixedTypedArrayBase>(o: Object): FixedTypedArrayBase {
-  return UnsafeCastObjectToFixedTypedArrayBase(o);
-}
-UnsafeCast<NumberDictionary>(o: Object): NumberDictionary {
-  return UnsafeCastObjectToNumberDictionary(o);
-}
-UnsafeCast<JSReceiver>(o: Object): JSReceiver {
-  return UnsafeCastObjectToJSReceiver(o);
-}
-UnsafeCast<JSObject>(o: Object): JSObject {
-  return UnsafeCastObjectToJSObject(o);
-}
-UnsafeCast<Map>(o: Object): Map {
-  return UnsafeCastObjectToMap(o);
-}
-UnsafeCast<FixedArrayBase>(o: Object): FixedArrayBase {
-  return UnsafeCastObjectToFixedArrayBase(o);
-}
-UnsafeCast<Context>(o: Object): Context {
-  return UnsafeCastObjectToContext(o);
-}
-UnsafeCast<String>(o: Object): String {
-  return UnsafeCastObjectToString(o);
+
+UnsafeCast<FixedTypedArrayBase>(implicit context: Context)(o: Object):
+    FixedTypedArrayBase {
+  return %RawCast<FixedTypedArrayBase>(o);
 }
 
 macro BranchIfJSArgumentsObjectWithLength(implicit context: Context)(o: Object):
@@ -852,31 +806,20 @@ macro BranchIfJSArgumentsObjectWithLength(implicit context: Context)(o: Object):
   goto True;
 }
 
-UnsafeCast<JSArgumentsObjectWithLength>(implicit context: Context)(o: Object):
-    JSArgumentsObjectWithLength {
-  assert(BranchIfJSArgumentsObjectWithLength(o));
-  return %RawCast<JSArgumentsObjectWithLength>(o);
-}
-
 Cast<JSArgumentsObjectWithLength>(implicit context: Context)(o: Object):
     JSArgumentsObjectWithLength
     labels CastError {
   if (BranchIfJSArgumentsObjectWithLength(o)) {
-    return UnsafeCast<JSArgumentsObjectWithLength>(o);
+    return %RawCast<JSArgumentsObjectWithLength>(o);
   } else {
     goto CastError;
   }
 }
 
-UnsafeCast<FastJSArray>(implicit context: Context)(o: Object): FastJSArray {
-  assert(BranchIfFastJSArray(o, context));
-  return %RawCast<FastJSArray>(o);
-}
-
 Cast<FastJSArray>(implicit context: Context)(o: Object): FastJSArray
     labels CastError {
   if (BranchIfFastJSArray(o, context)) {
-    return UnsafeCast<FastJSArray>(o);
+    return %RawCast<FastJSArray>(o);
   } else {
     goto CastError;
   }
@@ -885,37 +828,26 @@ Cast<FastJSArray>(implicit context: Context)(o: Object): FastJSArray
 Cast<FastJSArray>(implicit context: Context)(ho: HeapObject): FastJSArray
     labels CastError {
   if (BranchIfFastJSArray(ho, context)) {
-    return UnsafeCast<FastJSArray>(ho);
+    return %RawCast<FastJSArray>(ho);
   } else {
     goto CastError;
   }
-}
-
-UnsafeCast<FastJSArrayForCopy>(implicit context: Context)(o: Object):
-    FastJSArrayForCopy {
-  assert(BranchIfFastJSArrayForCopy(o, context));
-  return %RawCast<FastJSArrayForCopy>(o);
 }
 
 Cast<FastJSArrayForCopy>(implicit context: Context)(o: Object):
     FastJSArrayForCopy
     labels CastError {
   if (BranchIfFastJSArrayForCopy(o, context)) {
-    return UnsafeCast<FastJSArrayForCopy>(o);
+    return %RawCast<FastJSArrayForCopy>(o);
   } else {
     goto CastError;
   }
 }
 
-UnsafeCast<JSFunction>(implicit context: Context)(o: Object): JSFunction {
-  assert(IsJSFunction(Cast<HeapObject>(o) otherwise unreachable));
-  return %RawCast<JSFunction>(o);
-}
-
 Cast<JSFunction>(implicit context: Context)(o: Object): JSFunction
     labels CastError {
   if (IsJSFunction(Cast<HeapObject>(o) otherwise CastError)) {
-    return UnsafeCast<JSFunction>(o);
+    return %RawCast<JSFunction>(o);
   } else {
     goto CastError;
   }
@@ -924,7 +856,7 @@ Cast<JSFunction>(implicit context: Context)(o: Object): JSFunction
 Cast<Map>(o: Object): Map
     labels CastError {
   if (IsMap(Cast<HeapObject>(o) otherwise CastError)) {
-    return UnsafeCast<Map>(o);
+    return %RawCast<Map>(o);
   } else {
     goto CastError;
   }
@@ -933,15 +865,15 @@ Cast<Map>(o: Object): Map
 Cast<JSReceiver>(o: Object): JSReceiver
     labels CastError {
   if (IsJSReceiver(Cast<HeapObject>(o) otherwise CastError)) {
-    return UnsafeCast<JSReceiver>(o);
+    return %RawCast<JSReceiver>(o);
   } else {
     goto CastError;
   }
 }
 
-const kCOWMap: Map = UnsafeCast<Map>(LoadRoot(kFixedCOWArrayMapRootIndex));
+const kCOWMap: Map = %RawCast<Map>(LoadRoot(kFixedCOWArrayMapRootIndex));
 const kEmptyFixedArray: FixedArrayBase =
-    UnsafeCast<FixedArrayBase>(LoadRoot(kEmptyFixedArrayRootIndex));
+    %RawCast<FixedArrayBase>(LoadRoot(kEmptyFixedArrayRootIndex));
 
 extern macro BranchIfFastJSArray(Object, Context): never
     labels Taken, NotTaken;
