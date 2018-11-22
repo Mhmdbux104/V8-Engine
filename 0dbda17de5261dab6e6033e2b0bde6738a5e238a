@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a077103_d7c390fd",
+        "filename": "src/objects-printer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2356,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-22T11:53:43Z",
+      "side": 1,
+      "message": "marja@ just run across this, looks like it also needs to be updated to use ptr().",
+      "revId": "0dbda17de5261dab6e6033e2b0bde6738a5e238a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
