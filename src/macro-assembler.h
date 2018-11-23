@@ -171,8 +171,8 @@ class ConstantPoolUnavailableScope {
 
 class AllowExternalCallThatCantCauseGC: public FrameScope {
  public:
-  explicit AllowExternalCallThatCantCauseGC(MacroAssembler* masm)
-      : FrameScope(masm, StackFrame::NONE) { }
+  explicit AllowExternalCallThatCantCauseGC(TurboAssembler* tasm)
+      : FrameScope(tasm, StackFrame::NONE) {}
 };
 
 
