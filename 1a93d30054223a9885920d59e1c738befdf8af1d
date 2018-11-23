@@ -16,6 +16,24 @@
       "revId": "1a93d30054223a9885920d59e1c738befdf8af1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b20e98b8_351b5225",
+        "filename": "src/torque/declarable.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-11-23T09:54:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "936ddbf3_6f5a0829",
+      "revId": "1a93d30054223a9885920d59e1c738befdf8af1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
