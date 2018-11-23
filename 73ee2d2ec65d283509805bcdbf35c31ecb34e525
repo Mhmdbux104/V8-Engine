@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c450482e_81ba0769",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3054,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-23T16:16:19Z",
+      "side": 1,
+      "message": "Note, you mark \"()\" as parethesized twice.",
+      "revId": "73ee2d2ec65d283509805bcdbf35c31ecb34e525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
