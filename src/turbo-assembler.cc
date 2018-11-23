@@ -25,6 +25,10 @@ TurboAssemblerBase::TurboAssemblerBase(Isolate* isolate,
   }
 }
 
+void TurboAssemblerBase::MaybeCallFunctionEntryHook() {
+  if (isolate()->function_entry_hook() != nullptr) CallFunctionEntryHook();
+}
+
 void TurboAssemblerBase::IndirectLoadConstant(Register destination,
                                               Handle<HeapObject> object) {
   CHECK(root_array_available_);
