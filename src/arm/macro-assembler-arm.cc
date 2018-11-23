@@ -1681,39 +1681,6 @@ void MacroAssembler::CallStub(CodeStub* stub,
        false);
 }
 
-void TurboAssembler::CallStubDelayed(CodeStub* stub) {
-  DCHECK(AllowThisStubCall(stub));  // Stub calls are not allowed in some stubs.
-  if (isolate() != nullptr && isolate()->ShouldLoadConstantsFromRootList()) {
-    stub->set_isolate(isolate());
-    Call(stub->GetCode(), RelocInfo::CODE_TARGET, al, CAN_INLINE_TARGET_ADDRESS,
-         false);
-  } else {
-    // Block constant pool for the call instruction sequence.
-    BlockConstPoolScope block_const_pool(this);
-
-#ifdef DEBUG
-    Label start;
-    bind(&start);
-#endif
-
-    // Call sequence on V7 or later may be :
-    //  movw  ip, #... @ call address low 16
-    //  movt  ip, #... @ call address high 16
-    //  blx   ip
-    //                      @ return address
-    // Or for pre-V7 or values that may be back-patched
-    // to avoid ICache flushes:
-    //  ldr   ip, [pc, #...] @ call address
-    //  blx   ip
-    //                      @ return address
-
-    mov(ip, Operand::EmbeddedCode(stub));
-    blx(ip, al);
-
-    DCHECK_EQ(kCallStubSize, SizeOfCodeGeneratedSince(&start));
-  }
-}
-
 void MacroAssembler::TailCallStub(CodeStub* stub, Condition cond) {
   Jump(stub->GetCode(), RelocInfo::CODE_TARGET, cond);
 }
@@ -2426,6 +2393,37 @@ void TurboAssembler::ComputeCodeStartAddress(Register dst) {
 
 void TurboAssembler::ResetSpeculationPoisonRegister() {
   mov(kSpeculationPoisonRegister, Operand(-1));
+}
+
+void TurboAssembler::CallFunctionEntryHook() {
+  static constexpr RegList kSavedRegisters =
+      Register::ListOf<r0, r1, r2, r3, r5, r9, lr>();
+  static constexpr int32_t kSavedRegisterCount = NumRegs(kSavedRegisters);
+  DCHECK_EQ(kCallerSaved & kSavedRegisters, kCallerSaved);
+
+  // Save volatile registers.
+  stm(db_w, sp, kSavedRegisters);
+
+  // Calculate the entry point of the current Code object and store it in the
+  // first arg.
+  ComputeCodeStartAddress(r0);
+
+  // Calculate the original stack pointer and store it in the second arg.
+  add(r1, sp, Operand(kSavedRegisterCount * kPointerSize));
+
+  // The isolate is the third arg.
+  Move(r2, Operand(ExternalReference::isolate_address(isolate())));
+
+  AllowExternalCallThatCantCauseGC scope(this);
+
+  static constexpr int kArgumentCount = 3;
+  PrepareCallCFunction(kArgumentCount, 0, r3);
+  ExternalReference target =
+      ExternalReference::function_entry_hook_trampoline();
+  CallCFunction(target, kArgumentCount, 0);
+
+  // Restore volatile regs.
+  ldm(ia_w, sp, kSavedRegisters);
 }
 
 }  // namespace internal

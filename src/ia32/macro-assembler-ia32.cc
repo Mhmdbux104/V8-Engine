@@ -966,16 +966,6 @@ void MacroAssembler::CallStub(CodeStub* stub) {
   Call(stub->GetCode(), RelocInfo::CODE_TARGET);
 }
 
-void TurboAssembler::CallStubDelayed(CodeStub* stub) {
-  DCHECK(AllowThisStubCall(stub));  // Calls are not allowed in some stubs.
-  if (isolate() != nullptr && isolate()->ShouldLoadConstantsFromRootList()) {
-    stub->set_isolate(isolate());
-    Call(stub->GetCode(), RelocInfo::CODE_TARGET);
-  } else {
-    call(stub);
-  }
-}
-
 void MacroAssembler::TailCallStub(CodeStub* stub) {
   Jump(stub->GetCode(), RelocInfo::CODE_TARGET);
 }
@@ -1984,6 +1974,42 @@ void TurboAssembler::ComputeCodeStartAddress(Register dst) {
   if (pc != 0) {
     sub(dst, Immediate(pc));
   }
+}
+
+void TurboAssembler::CallFunctionEntryHook() {
+  // Save volatile registers.
+  const int kNumSavedRegisters = 3;
+  push(eax);
+  push(ecx);
+  push(edx);
+
+  // arg0: entry point of the current Code object.
+  ComputeCodeStartAddress(ecx);
+
+  // arg1: the original stack pointer.
+  lea(eax, Operand(esp, kNumSavedRegisters * kPointerSize));
+
+  const int kArgumentCount = 3;
+  PrepareCallCFunction(kArgumentCount, edx);
+
+  // arg2: the isolate.
+  Move(edx, Immediate(ExternalReference::isolate_address(isolate())));
+
+  // Store args on the stack.
+  mov(Operand(esp, 2 * kPointerSize), edx);
+  mov(Operand(esp, 1 * kPointerSize), eax);
+  mov(Operand(esp, 0 * kPointerSize), ecx);
+
+  AllowExternalCallThatCantCauseGC scope(this);
+
+  ExternalReference target =
+      ExternalReference::function_entry_hook_trampoline();
+  CallCFunction(target, kArgumentCount);
+
+  // Restore volatile regs.
+  pop(edx);
+  pop(ecx);
+  pop(eax);
 }
 
 }  // namespace internal
