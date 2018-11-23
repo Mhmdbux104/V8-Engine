@@ -144,6 +144,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
     call(target, rmode);
   }
 
+  void CallFunctionEntryHook() override;
+
   inline bool AllowThisStubCall(CodeStub* stub);
   void CallStubDelayed(CodeStub* stub);
 

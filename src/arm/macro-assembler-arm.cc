@@ -2428,6 +2428,37 @@ void TurboAssembler::ResetSpeculationPoisonRegister() {
   mov(kSpeculationPoisonRegister, Operand(-1));
 }
 
+void TurboAssembler::CallFunctionEntryHook() {
+  static constexpr RegList kSavedRegisters =
+      Register::ListOf<r0, r1, r2, r3, r5, r9, lr>();
+  static constexpr int32_t kSavedRegisterCount = NumRegs(kSavedRegisters);
+  DCHECK_EQ(kCallerSaved & kSavedRegisters, kCallerSaved);
+
+  // Save volatile registers.
+  stm(db_w, sp, kSavedRegisters);
+
+  // Calculate the entry point of the current Code object and store it in the
+  // first arg.
+  ComputeCodeStartAddress(r0);
+
+  // Calculate the original stack pointer and store it in the second arg.
+  add(r1, sp, Operand(kSavedRegisterCount * kPointerSize));
+
+  // The isolate is the third arg.
+  Move(r2, Operand(ExternalReference::isolate_address(isolate())));
+
+  AllowExternalCallThatCantCauseGC scope(this);
+
+  static constexpr int kArgumentCount = 3;
+  PrepareCallCFunction(kArgumentCount, 0, r3);
+  ExternalReference target =
+      ExternalReference::function_entry_hook_trampoline();
+  CallCFunction(target, kArgumentCount, 0);
+
+  // Restore volatile regs.
+  ldm(ia_w, sp, kSavedRegisters);
+}
+
 }  // namespace internal
 }  // namespace v8
 

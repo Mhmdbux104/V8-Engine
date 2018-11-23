@@ -337,6 +337,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
     CheckConstPool(false, false);
   }
 
+  void CallFunctionEntryHook() override;
+
   // Emit code to discard a non-negative number of pointer-sized elements
   // from the stack, clobbering only the sp register.
   void Drop(int count, Condition cond = al);

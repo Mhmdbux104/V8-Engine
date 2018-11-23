@@ -42,7 +42,7 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
 
   {
     NoRootArrayScope no_root_array(masm);
-    ProfileEntryHookStub::MaybeCallEntryHook(masm);
+    masm->MaybeCallFunctionEntryHook();
 
     // PPC LINUX ABI:
     // preserve LR in pre-reserved slot in caller's frame

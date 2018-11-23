@@ -882,6 +882,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void CallForDeoptimization(Address target, int deopt_id,
                              RelocInfo::Mode rmode);
 
+  void CallFunctionEntryHook() override;
+
   // Calls a C function.
   // The called function is not allowed to trigger a
   // garbage collection, since that might move the code and invalidate the

@@ -146,6 +146,11 @@ ExternalReference ExternalReference::interpreter_dispatch_counters(
       isolate->interpreter()->bytecode_dispatch_counters_table());
 }
 
+ExternalReference ExternalReference::address_of_function_entry_hook(
+    Isolate* isolate) {
+  return ExternalReference(isolate->address_of_function_entry_hook());
+}
+
 ExternalReference
 ExternalReference::address_of_interpreter_entry_trampoline_instruction_start(
     Isolate* isolate) {
@@ -822,6 +827,26 @@ ExternalReference ExternalReference::wasm_thread_in_wasm_flag_address_address(
 ExternalReference ExternalReference::fixed_typed_array_base_data_offset() {
   return ExternalReference(reinterpret_cast<void*>(
       FixedTypedArrayBase::kDataOffset - kHeapObjectTag));
+}
+
+namespace {
+
+void FunctionEntryHookTrampoline(intptr_t function, intptr_t stack_pointer,
+                                 Isolate* isolate) {
+  FunctionEntryHook entry_hook = isolate->function_entry_hook();
+
+  CHECK_NOT_NULL(entry_hook);
+  CHECK_NE(function, kNullAddress);
+  CHECK_NE(stack_pointer, kNullAddress);
+
+  entry_hook(function, stack_pointer);
+}
+
+}  // namespace
+
+ExternalReference ExternalReference::function_entry_hook_trampoline() {
+  static ApiFunction dispatcher(FUNCTION_ADDR(FunctionEntryHookTrampoline));
+  return ExternalReference::Create(&dispatcher, BUILTIN_CALL);
 }
 
 static int64_t atomic_pair_load(intptr_t address) {
