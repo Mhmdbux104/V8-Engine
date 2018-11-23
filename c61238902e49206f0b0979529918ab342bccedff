@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2323dcca_1e10aab5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-23T11:12:34Z",
+      "side": 1,
+      "message": "Opps, good catch, thanks!",
+      "parentUuid": "0b2a3783_2e7aad0b",
+      "range": {
+        "startLine": 1983,
+        "startChar": 6,
+        "endLine": 1983,
+        "endChar": 42
+      },
+      "revId": "c61238902e49206f0b0979529918ab342bccedff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5313010b_1c171d2d",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2018-11-22T19:02:43Z",
       "side": 1,
       "message": "I think it can happen that flushing_candidate-\u003eShouldFlushBytecode() \u003d\u003d false at this point, i.e. it was true during concurrent marking, but then changed to false later on.\nWould that be okay?",
+      "range": {
+        "startLine": 2016,
+        "startChar": 27,
+        "endLine": 2016,
+        "endChar": 45
+      },
+      "revId": "c61238902e49206f0b0979529918ab342bccedff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f7fc41_94dd275f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-23T11:12:34Z",
+      "side": 1,
+      "message": "Yes I was just thinking about this case after a comment by Hannes on the document. The bytecode could have been re-executed between marking and this point, causing it to become young again, however if it is still white then it is no longer executing, so it should be safe to flush (although perhaps sub-optimal since it\u0027s now young again). I think this is fine since it would be an unlikely edge-case, and the alternative would mean we would need to transitively mark the bytecode and anything it points to at this point of the atomic pause, which doesn\u0027t seem like a good idea. WDYT?",
+      "parentUuid": "5313010b_1c171d2d",
       "range": {
         "startLine": 2016,
         "startChar": 27,
