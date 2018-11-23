@@ -5,9 +5,9 @@
 #ifndef V8_OBJECTS_API_CALLBACKS_INL_H_
 #define V8_OBJECTS_API_CALLBACKS_INL_H_
 
-#include "src/objects/api-callbacks.h"
-
 #include "src/heap/heap-inl.h"
+#include "src/heap/heap-write-barrier.h"
+#include "src/objects/api-callbacks.h"
 #include "src/objects/name.h"
 #include "src/objects/templates.h"
 
