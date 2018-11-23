@@ -45,7 +45,7 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
     // 0 arg slots on mips64 (4 args slots on mips)
     // args -- in a4/a4 on mips64, on stack on mips
 
-    ProfileEntryHookStub::MaybeCallEntryHook(masm);
+    masm->MaybeCallFunctionEntryHook();
 
     // Save callee saved registers on the stack.
     __ MultiPush(kCalleeSaved | ra.bit());

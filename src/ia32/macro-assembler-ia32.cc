@@ -1986,6 +1986,40 @@ void TurboAssembler::ComputeCodeStartAddress(Register dst) {
   }
 }
 
+void TurboAssembler::CallFunctionEntryHook() {
+  // Save volatile registers.
+  const int kNumSavedRegisters = 3;
+  push(eax);
+  push(ecx);
+  push(edx);
+
+  // Calculate the original stack pointer (later stored in the second arg).
+  lea(eax, Operand(esp, kNumSavedRegisters * kPointerSize));
+
+  // Calculate the entry point of the current Code object (later stored in the
+  // first arg).
+  ComputeCodeStartAddress(ecx);
+
+  const int kArgumentCount = 2;
+  PrepareCallCFunction(kArgumentCount, edx);
+
+  // Store args on the stack.
+  mov(Operand(esp, 1 * kPointerSize), eax);
+  mov(Operand(esp, 0 * kPointerSize), ecx);
+
+  AllowExternalCallThatCantCauseGC scope(this);
+
+  ExternalReference target =
+      ExternalReference::address_of_function_entry_hook(isolate());
+  mov(eax, ExternalReferenceAsOperand(target, eax));
+  CallCFunction(eax, kArgumentCount);
+
+  // Restore volatile regs.
+  pop(edx);
+  pop(ecx);
+  pop(eax);
+}
+
 }  // namespace internal
 }  // namespace v8
 

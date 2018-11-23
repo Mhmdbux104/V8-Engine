@@ -1349,6 +1349,9 @@ class Isolate final : private HiddenFactory {
 
   void DumpAndResetStats();
 
+  Address address_of_function_entry_hook() {
+    return reinterpret_cast<Address>(&function_entry_hook_);
+  }
   FunctionEntryHook function_entry_hook() { return function_entry_hook_; }
   void set_function_entry_hook(FunctionEntryHook function_entry_hook) {
     function_entry_hook_ = function_entry_hook;

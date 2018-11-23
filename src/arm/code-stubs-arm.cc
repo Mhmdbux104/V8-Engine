@@ -43,7 +43,7 @@ void JSEntryStub::Generate(MacroAssembler* masm) {
   {
     NoRootArrayScope no_root_array(masm);
 
-    ProfileEntryHookStub::MaybeCallEntryHook(masm);
+    masm->MaybeCallFunctionEntryHook();
 
     // Called from C, so do not pop argc and args on exit (preserve sp)
     // No need to save register-passed args
