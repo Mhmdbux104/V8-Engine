@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31d81db8_3c48ffe2",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-11-23T10:50:58Z",
+      "side": 1,
+      "message": "fyi: This is now using the same mechanism as the concurrent version, i.e., it\u0027s going through the worklist. This allows us to get rid of local caches completely.\n\n(It is safe to hold a JSObject but it is unsafe to hold the \u003cvoid*,void*\u003e pair when being done in V8.)",
+      "range": {
+        "startLine": 77,
+        "startChar": 36,
+        "endLine": 77,
+        "endChar": 40
+      },
+      "revId": "326a7632f11c42aac3abe0db90ebb45a671526ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
