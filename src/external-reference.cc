@@ -824,6 +824,26 @@ ExternalReference ExternalReference::fixed_typed_array_base_data_offset() {
       FixedTypedArrayBase::kDataOffset - kHeapObjectTag));
 }
 
+namespace {
+
+void FunctionEntryHookTrampoline(intptr_t function, intptr_t stack_pointer,
+                                 Isolate* isolate) {
+  FunctionEntryHook entry_hook = isolate->function_entry_hook();
+
+  CHECK_NOT_NULL(entry_hook);
+  CHECK_NE(function, kNullAddress);
+  CHECK_NE(stack_pointer, kNullAddress);
+
+  entry_hook(function, stack_pointer);
+}
+
+}  // namespace
+
+ExternalReference ExternalReference::function_entry_hook_trampoline() {
+  static ApiFunction dispatcher(FUNCTION_ADDR(FunctionEntryHookTrampoline));
+  return ExternalReference::Create(&dispatcher, BUILTIN_CALL);
+}
+
 static int64_t atomic_pair_load(intptr_t address) {
   return std::atomic_load(reinterpret_cast<std::atomic<int64_t>*>(address));
 }
