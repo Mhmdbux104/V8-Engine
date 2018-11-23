@@ -1712,23 +1712,6 @@ void TurboAssembler::AssertPositiveOrZero(Register value) {
   }
 }
 
-void TurboAssembler::CallStubDelayed(CodeStub* stub) {
-  DCHECK(AllowThisStubCall(stub));  // Stub calls are not allowed in some stubs.
-  if (isolate() != nullptr && isolate()->ShouldLoadConstantsFromRootList()) {
-    stub->set_isolate(isolate());
-    Call(stub->GetCode(), RelocInfo::CODE_TARGET);
-  } else {
-    BlockPoolsScope scope(this);
-#ifdef DEBUG
-    Label start;
-    Bind(&start);
-#endif
-    Operand operand = Operand::EmbeddedCode(stub);
-    near_call(operand.heap_object_request());
-    DCHECK_EQ(kNearCallSize, SizeOfCodeGeneratedSince(&start));
-  }
-}
-
 void MacroAssembler::CallStub(CodeStub* stub) {
   DCHECK(AllowThisStubCall(stub));  // Stub calls are not allowed in some stubs.
   Call(stub->GetCode(), RelocInfo::CODE_TARGET);
@@ -3362,8 +3345,41 @@ void TurboAssembler::ResetSpeculationPoisonRegister() {
   Mov(kSpeculationPoisonRegister, -1);
 }
 
-#undef __
+void TurboAssembler::CallFunctionEntryHook() {
+  // Save volatile registers.
+  // TODO(jbramley): What about FP registers?
+  PushCPURegList(kCallerSaved);
+  DCHECK(kCallerSaved.IncludesAliasOf(lr));
 
+  static const int kSavedRegisterCount = kCallerSaved.Count();
+  DCHECK_EQ(kSavedRegisterCount % 2, 0);
+
+  // Calculate the entry point of the current Code object and store it in the
+  // first arg.
+  ComputeCodeStartAddress(x0);
+
+  // Calculate the original stack pointer and store it in the second arg.
+  SlotAddress(x1, kSavedRegisterCount);
+
+  // The isolate is the third arg.
+  Mov(x2, ExternalReference::isolate_address(isolate()));
+
+  {
+    // Create a dummy frame, as CallCFunction requires this.
+    FrameScope frame(this, StackFrame::MANUAL);
+
+    AllowExternalCallThatCantCauseGC scope(this);
+
+    static constexpr int kArgumentCount = 3;
+    ExternalReference target =
+        ExternalReference::function_entry_hook_trampoline();
+    CallCFunction(target, kArgumentCount, 0);
+  }
+
+  PopCPURegList(kCallerSaved);
+}
+
+#undef __
 
 }  // namespace internal
 }  // namespace v8

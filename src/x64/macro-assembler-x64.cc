@@ -563,16 +563,6 @@ void TurboAssembler::Abort(AbortReason reason) {
   int3();
 }
 
-void TurboAssembler::CallStubDelayed(CodeStub* stub) {
-  DCHECK(AllowThisStubCall(stub));  // Calls are not allowed in some stubs
-  if (isolate() != nullptr && isolate()->ShouldLoadConstantsFromRootList()) {
-    stub->set_isolate(isolate());
-    Call(stub->GetCode(), RelocInfo::CODE_TARGET);
-  } else {
-    call(stub);
-  }
-}
-
 void MacroAssembler::CallStub(CodeStub* stub) {
   DCHECK(AllowThisStubCall(stub));  // Calls are not allowed in some stubs
   Call(stub->GetCode(), RelocInfo::CODE_TARGET);
@@ -2701,6 +2691,40 @@ void TurboAssembler::ComputeCodeStartAddress(Register dst) {
 void TurboAssembler::ResetSpeculationPoisonRegister() {
   // TODO(tebbi): Perhaps, we want to put an lfence here.
   Set(kSpeculationPoisonRegister, -1);
+}
+
+void TurboAssembler::CallFunctionEntryHook() {
+  // Save volatile registers.
+  const size_t kNumSavedRegisters = 3;
+  pushq(arg_reg_1);
+  pushq(arg_reg_2);
+  pushq(arg_reg_3);
+
+  // arg0: entry point of the current Code object.
+  ComputeCodeStartAddress(arg_reg_1);
+
+  // arg1: the original stack pointer.
+  leap(arg_reg_2, Operand(rsp, kNumSavedRegisters * kRegisterSize));
+
+  // arg2: the isolate.
+  Move(arg_reg_3, ExternalReference::isolate_address(isolate()));
+
+  // Save the remainder of the volatile registers.
+  PushCallerSaved(kSaveFPRegs, arg_reg_1, arg_reg_2, arg_reg_3);
+
+  AllowExternalCallThatCantCauseGC scope(this);
+
+  static constexpr int kArgumentCount = 3;
+  ExternalReference target =
+      ExternalReference::function_entry_hook_trampoline();
+  PrepareCallCFunction(kArgumentCount);
+  CallCFunction(target, kArgumentCount);
+
+  // Restore volatile regs.
+  PopCallerSaved(kSaveFPRegs, arg_reg_1, arg_reg_2, arg_reg_3);
+  popq(arg_reg_3);
+  popq(arg_reg_2);
+  popq(arg_reg_1);
 }
 
 }  // namespace internal
