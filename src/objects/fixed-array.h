@@ -15,8 +15,8 @@
 
 namespace v8 {
 namespace internal {
-
-class WeakArrayBodyDescriptor;
+typedef FlexibleWeakBodyDescriptor<HeapObject::kHeaderSize>
+    WeakArrayBodyDescriptor;
 
 #define FIXED_ARRAY_SUB_INSTANCE_TYPE_LIST(V)    \
   V(BYTECODE_ARRAY_CONSTANT_POOL_SUB_TYPE)       \
@@ -428,10 +428,10 @@ class WeakFixedArray : public HeapObject {
   DECL_PRINTER(WeakFixedArray)
   DECL_VERIFIER(WeakFixedArray)
 
-  typedef WeakArrayBodyDescriptor BodyDescriptor;
-
+  // Layout description.
   static const int kLengthOffset = HeapObject::kHeaderSize;
   static const int kHeaderSize = kLengthOffset + kPointerSize;
+  typedef WeakArrayBodyDescriptor BodyDescriptor;
 
   static const int kMaxLength =
       (FixedArray::kMaxSize - kHeaderSize) / kPointerSize;
@@ -490,11 +490,12 @@ class WeakArrayList : public HeapObject, public NeverReadOnlySpaceObject {
   inline int synchronized_capacity() const;
   inline void synchronized_set_capacity(int value);
 
-  typedef WeakArrayBodyDescriptor BodyDescriptor;
 
   static const int kCapacityOffset = HeapObject::kHeaderSize;
   static const int kLengthOffset = kCapacityOffset + kPointerSize;
   static const int kHeaderSize = kLengthOffset + kPointerSize;
+
+  typedef WeakArrayBodyDescriptor BodyDescriptor;
 
   static const int kMaxCapacity =
       (FixedArray::kMaxSize - kHeaderSize) / kPointerSize;

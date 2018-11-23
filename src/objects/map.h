@@ -27,6 +27,7 @@ namespace internal {
   V(ConsString)                          \
   V(DataHandler)                         \
   V(DataObject)                          \
+  V(DescriptorArray)                     \
   V(EmbedderDataArray)                   \
   V(EphemeronHashTable)                  \
   V(FeedbackCell)                        \

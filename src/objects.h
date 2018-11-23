@@ -85,7 +85,6 @@
 //       - ByteArray
 //       - BytecodeArray
 //       - FixedArray
-//         - DescriptorArray
 //         - FrameArray
 //         - HashTable
 //           - Dictionary
@@ -127,6 +126,7 @@
 //     - HeapNumber
 //     - BigInt
 //     - Cell
+//     - DescriptorArray
 //     - PropertyCell
 //     - PropertyArray
 //     - Code
@@ -453,8 +453,8 @@ enum InstanceType : uint16_t {
   WITH_CONTEXT_TYPE,  // LAST_FIXED_ARRAY_TYPE, LAST_CONTEXT_TYPE
 
   WEAK_FIXED_ARRAY_TYPE,  // FIRST_WEAK_FIXED_ARRAY_TYPE
-  DESCRIPTOR_ARRAY_TYPE,
   TRANSITION_ARRAY_TYPE,  // LAST_WEAK_FIXED_ARRAY_TYPE
+  DESCRIPTOR_ARRAY_TYPE,
 
   // Misc.
   CALL_HANDLER_INFO_TYPE,
@@ -1772,6 +1772,9 @@ class FixedBodyDescriptor;
 
 template <int start_offset>
 class FlexibleBodyDescriptor;
+
+template <int start_offset>
+class FlexibleWeakBodyDescriptor;
 
 template <class ParentBodyDescriptor, class ChildBodyDescriptor>
 class SubclassBodyDescriptor;

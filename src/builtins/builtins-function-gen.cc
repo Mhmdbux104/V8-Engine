@@ -47,11 +47,11 @@ TF_BUILTIN(FastFunctionPrototypeBind, CodeStubAssembler) {
   Comment("Check descriptor array length");
   TNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
   // Minimum descriptor array length required for fast path.
-  const int min_descriptors_length = DescriptorArray::LengthFor(i::Max(
-      JSFunction::kLengthDescriptorIndex, JSFunction::kNameDescriptorIndex));
-  TNode<Smi> descriptors_length = LoadWeakFixedArrayLength(descriptors);
-  GotoIf(SmiLessThanOrEqual(descriptors_length,
-                            SmiConstant(min_descriptors_length)),
+  const int min_nof_descriptors = std::max(JSFunction::kLengthDescriptorIndex,
+                                           JSFunction::kNameDescriptorIndex);
+  TNode<Uint32T> nof_descriptors = LoadNumberOfDescriptors(descriptors);
+  GotoIf(Uint32LessThanOrEqual(nof_descriptors,
+                               Uint32Constant(min_nof_descriptors)),
          &slow);
 
   // Check whether the length and name properties are still present as
