@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64d1afdd_2dc8d0ff",
+        "filename": "tools/locs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-11-23T15:37:55Z",
+      "side": 1,
+      "message": "Nit: your Main() could return something...",
+      "range": {
+        "startLine": 327,
+        "startChar": 11,
+        "endLine": 327,
+        "endChar": 17
+      },
+      "revId": "e4bbaf15ab198702269607fc749efa41009a1bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
