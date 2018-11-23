@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d65e2fd5_2d5fb46c",
+        "filename": "src/objects/js-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-23T09:07:04Z",
+      "side": 1,
+      "message": "While you move this, do you want to make these constexpr?",
+      "revId": "1c9b345a790a8dd1cb5f5410cdf09f6021526953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
