@@ -16,6 +16,24 @@
       "revId": "b50d9d4320c6010e6a39ba7a5e859329c2882468",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a5124e3_1a428267",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5226,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-23T12:57:17Z",
+      "side": 1,
+      "message": "Ack. Yeah, that\u0027s better. Totally overlooked that in my review. Thanks!",
+      "parentUuid": "54326593_a7777ec2",
+      "revId": "b50d9d4320c6010e6a39ba7a5e859329c2882468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
