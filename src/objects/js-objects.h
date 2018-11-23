@@ -7,6 +7,7 @@
 
 #include "src/objects.h"
 #include "src/objects/embedder-data-slot.h"
+#include "src/objects/instance-type.h"
 #include "src/objects/property-array.h"
 
 // Has to be the last include (doesn't have include guards):
