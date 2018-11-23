@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "8b31dc82_479f1b81",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-23T11:41:23Z",
+      "side": 1,
+      "message": "Those can\u0027t change, only whether it has bytecode and whether the bytecode is old.",
+      "parentUuid": "6efc460f_8a11c061",
+      "range": {
+        "startLine": 2016,
+        "startChar": 27,
+        "endLine": 2016,
+        "endChar": 45
+      },
+      "revId": "c61238902e49206f0b0979529918ab342bccedff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06a3dcff_360304b7",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 2
