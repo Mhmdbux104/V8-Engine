@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5507a858_f9e6b08c",
+        "filename": "test/cctest/test-icache.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-23T15:13:35Z",
+      "side": 1,
+      "message": "Maybe add a comment that the buffer has to be \u003e\u003d 8KB to reproduce the failure?",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "0b9d7e01ad7b0edec3a2f9dbf9f788025c58b538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "548624d0_5dce93c2",
+        "filename": "test/cctest/test-icache.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-23T15:13:35Z",
+      "side": 1,
+      "message": "What do the dots mean?",
+      "range": {
+        "startLine": 163,
+        "startChar": 18,
+        "endLine": 163,
+        "endChar": 21
+      },
+      "revId": "0b9d7e01ad7b0edec3a2f9dbf9f788025c58b538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
