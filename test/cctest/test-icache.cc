@@ -17,6 +17,7 @@ using F0 = int(int);
 #define __ masm.
 
 static constexpr int kNumInstr = 100;
+static constexpr int kNumIterations = 5;
 
 static void FloodWithInc(Isolate* isolate, byte* buffer, size_t allocated) {
   MacroAssembler masm(isolate, buffer, static_cast<int>(allocated),
@@ -32,6 +33,9 @@ static void FloodWithInc(Isolate* isolate, byte* buffer, size_t allocated) {
     __ addl(rax, Immediate(1));
   }
 #elif V8_TARGET_ARCH_ARM64
+  __ Reset();
+  __ Msr(NZCV, xzr);
+  __ Msr(FPCR, xzr);
   for (int i = 0; i < kNumInstr; ++i) {
     __ Add(x0, x0, Operand(1));
   }
@@ -70,6 +74,10 @@ static void FloodWithNop(Isolate* isolate, byte* buffer, size_t allocated) {
   __ mov(eax, Operand(esp, kPointerSize));
 #elif V8_TARGET_ARCH_X64
   __ movl(rax, arg_reg_1);
+#elif V8_TARGET_ARCH_ARM64
+  __ Reset();
+  __ Msr(NZCV, xzr);
+  __ Msr(FPCR, xzr);
 #elif V8_TARGET_ARCH_MIPS
   __ mov(v0, a0);
 #elif V8_TARGET_ARCH_MIPS64
@@ -87,21 +95,30 @@ TEST(TestFlushICacheOfWritable) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handles(isolate);
   size_t allocated;
-  byte* buffer = AllocateAssemblerBuffer(&allocated);
-  FloodWithInc(isolate, buffer, allocated);
-  MakeAssemblerBufferExecutable(buffer, allocated);
 
-  // Allow calling the function from C++.
-  auto f = GeneratedCode<F0>::FromBuffer(isolate, buffer);
+  for (int i = 0; i < kNumIterations; ++i) {
+    byte* buffer = AllocateAssemblerBuffer(&allocated, 8 * KB);
 
-  CHECK_EQ(23 + kNumInstr, f.Call(23));  // Call into generated code.
-  CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
-                       v8::PageAllocator::kReadWrite));
-  FloodWithNop(isolate, buffer, allocated);
-  Assembler::FlushICache(buffer, allocated);
-  CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
-                       v8::PageAllocator::kReadExecute));
-  CHECK_EQ(23, f.Call(23));  // Call into generated code.
+    // Allow calling the function from C++.
+    auto f = GeneratedCode<F0>::FromBuffer(isolate, buffer);
+
+    CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
+                         v8::PageAllocator::kReadWrite));
+    FloodWithInc(isolate, buffer, allocated);
+    Assembler::FlushICache(buffer, allocated);
+    CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
+                         v8::PageAllocator::kReadExecute));
+    CHECK_EQ(23 + kNumInstr, f.Call(23));  // Call into generated code.
+    CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
+                         v8::PageAllocator::kReadWrite));
+    FloodWithNop(isolate, buffer, allocated);
+    Assembler::FlushICache(buffer, allocated);
+    CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
+                         v8::PageAllocator::kReadExecute));
+    CHECK_EQ(23, f.Call(23));  // Call into generated code.
+
+    CHECK(FreePages(GetPlatformPageAllocator(), buffer, allocated));
+  }
 }
 
 // Order of operation for this test case:
@@ -110,42 +127,56 @@ TEST(TestFlushICacheOfExecutable) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handles(isolate);
   size_t allocated;
-  byte* buffer = AllocateAssemblerBuffer(&allocated);
-  FloodWithInc(isolate, buffer, allocated);
-  MakeAssemblerBufferExecutable(buffer, allocated);
 
-  // Allow calling the function from C++.
-  auto f = GeneratedCode<F0>::FromBuffer(isolate, buffer);
+  for (int i = 0; i < kNumIterations; ++i) {
+    byte* buffer = AllocateAssemblerBuffer(&allocated, 8 * KB);
 
-  CHECK_EQ(23 + kNumInstr, f.Call(23));  // Call into generated code.
-  CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
-                       v8::PageAllocator::kReadWrite));
-  FloodWithNop(isolate, buffer, allocated);
-  CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
-                       v8::PageAllocator::kReadExecute));
-  Assembler::FlushICache(buffer, allocated);
-  CHECK_EQ(23, f.Call(23));  // Call into generated code.
+    // Allow calling the function from C++.
+    auto f = GeneratedCode<F0>::FromBuffer(isolate, buffer);
+
+    CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
+                         v8::PageAllocator::kReadWrite));
+    FloodWithInc(isolate, buffer, allocated);
+    CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
+                         v8::PageAllocator::kReadExecute));
+    Assembler::FlushICache(buffer, allocated);
+    CHECK_EQ(23 + kNumInstr, f.Call(23));  // Call into generated code.
+    CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
+                         v8::PageAllocator::kReadWrite));
+    FloodWithNop(isolate, buffer, allocated);
+    CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
+                         v8::PageAllocator::kReadExecute));
+    Assembler::FlushICache(buffer, allocated);
+    CHECK_EQ(23, f.Call(23));  // Call into generated code.
+
+    CHECK(FreePages(GetPlatformPageAllocator(), buffer, allocated));
+  }
 }
 
 // Order of operation for this test case:
-//   exec -> perm(RWX) -> patch -> flush -> exec
+//   perm(RWX) -> ... -> exec -> patch -> flush -> exec
 TEST(TestFlushICacheOfWritableAndExecutable) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handles(isolate);
   size_t allocated;
-  byte* buffer = AllocateAssemblerBuffer(&allocated);
-  FloodWithInc(isolate, buffer, allocated);
-  MakeAssemblerBufferExecutable(buffer, allocated);
 
-  // Allow calling the function from C++.
-  auto f = GeneratedCode<F0>::FromBuffer(isolate, buffer);
+  for (int i = 0; i < kNumIterations; ++i) {
+    byte* buffer = AllocateAssemblerBuffer(&allocated, 8 * KB);
 
-  CHECK_EQ(23 + kNumInstr, f.Call(23));  // Call into generated code.
-  CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
-                       v8::PageAllocator::kReadWriteExecute));
-  FloodWithNop(isolate, buffer, allocated);
-  Assembler::FlushICache(buffer, allocated);
-  CHECK_EQ(23, f.Call(23));  // Call into generated code.
+    // Allow calling the function from C++.
+    auto f = GeneratedCode<F0>::FromBuffer(isolate, buffer);
+
+    CHECK(SetPermissions(GetPlatformPageAllocator(), buffer, allocated,
+                         v8::PageAllocator::kReadWriteExecute));
+    FloodWithInc(isolate, buffer, allocated);
+    Assembler::FlushICache(buffer, allocated);
+    CHECK_EQ(23 + kNumInstr, f.Call(23));  // Call into generated code.
+    FloodWithNop(isolate, buffer, allocated);
+    Assembler::FlushICache(buffer, allocated);
+    CHECK_EQ(23, f.Call(23));  // Call into generated code.
+
+    CHECK(FreePages(GetPlatformPageAllocator(), buffer, allocated));
+  }
 }
 
 #undef __
