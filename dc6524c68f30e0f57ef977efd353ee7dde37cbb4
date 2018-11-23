@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc2b3a88_68b02010",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-23T10:53:16Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this fail if {dst.low_gp()} equals {lhs.high_gp()} or {rhs.high_gp()}?\nFor ia32, we have special logic in place to handle such cases, see OpWithCarry.",
+      "revId": "dc6524c68f30e0f57ef977efd353ee7dde37cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64f235bc_99518516",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-23T10:53:16Z",
+      "side": 1,
+      "message": "This is a requirement by the arm assembler I assume?",
+      "revId": "dc6524c68f30e0f57ef977efd353ee7dde37cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29dbbef3_83531971",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-23T10:53:16Z",
+      "side": 1,
+      "message": "nit: You can save a few lines by just assigning {dst.high_gp()} and {dst.low_gp()} here, and overwriting below.",
+      "revId": "dc6524c68f30e0f57ef977efd353ee7dde37cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67c0a0c6_fd7f10a8",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-23T10:53:16Z",
+      "side": 1,
+      "message": "Why is this logic needed? At the point where {dst} is overwritten, we already computed everything else in {scratch}, and just add that to {dst_hi}.",
+      "revId": "dc6524c68f30e0f57ef977efd353ee7dde37cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
