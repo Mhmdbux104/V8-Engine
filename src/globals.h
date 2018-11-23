@@ -230,13 +230,17 @@ constexpr int kExternalAllocationSoftLimit =
 // memory. This also applies to new space allocation, since objects are never
 // migrated from new space to large object space. Takes double alignment into
 // account.
-//
-// Current value: Page::kAllocatableMemory (on 32-bit arch) - 512 (slack).
-constexpr int kMaxRegularHeapObjectSize = 507136;
+
+constexpr int kPageSizeDifferenceFactor = 1;
+constexpr int kMaxRegularHeapObjectSize =
+    1 << (kPageSizeBits - kPageSizeDifferenceFactor);
 
 // Objects smaller or equal kMaxNewSpaceHeapObjectSize are allocated in the
 // new large object space.
 constexpr int kMaxNewSpaceHeapObjectSize = 32 * KB;
+
+STATIC_ASSERT(kMaxNewSpaceHeapObjectSize < kMaxRegularHeapObjectSize);
+STATIC_ASSERT(kMaxRegularHeapObjectSize < 1 << kPageSizeBits);
 
 constexpr int kBitsPerByte = 8;
 constexpr int kBitsPerByteLog2 = 3;

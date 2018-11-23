@@ -1897,16 +1897,20 @@ class V8_EXPORT_PRIVATE FreeList {
   // This is a conservative upper bound. The actual maximum block size takes
   // padding and alignment of data and code pages into account.
   static const size_t kMaxBlockSize = Page::kPageSize;
+  static const size_t kMaxObjectSizeDifferenceFactor = 1;
 
   static const size_t kTiniestListMax = 0xa * kPointerSize;
   static const size_t kTinyListMax = 0x1f * kPointerSize;
   static const size_t kSmallListMax = 0xff * kPointerSize;
   static const size_t kMediumListMax = 0x7ff * kPointerSize;
-  static const size_t kLargeListMax = 0x3fff * kPointerSize;
+  static const size_t kLargeListMax =
+      kMaxRegularHeapObjectSize >> kMaxObjectSizeDifferenceFactor;
   static const size_t kTinyAllocationMax = kTiniestListMax;
   static const size_t kSmallAllocationMax = kTinyListMax;
   static const size_t kMediumAllocationMax = kSmallListMax;
   static const size_t kLargeAllocationMax = kMediumListMax;
+
+  STATIC_ASSERT(kMediumListMax < kLargeListMax);
 
   // Walks all available categories for a given |type| and tries to retrieve
   // a node. Returns nullptr if the category is empty.

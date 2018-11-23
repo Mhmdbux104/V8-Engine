@@ -31,7 +31,9 @@ class ConstructorBuiltins {
       NameDictionary::kMaxRegularCapacity / 3 * 2;
 
  private:
-  static const int kMaximumSlots = 0x8000;
+  static const int kHeapObjectSizeDifferenceFactor = 4;
+  static const int kMaximumSlots =
+      kMaxRegularHeapObjectSize >> kHeapObjectSizeDifferenceFactor;
   static const int kSmallMaximumSlots = 10;
 
   // FastNewFunctionContext can only allocate closures which fit in the
