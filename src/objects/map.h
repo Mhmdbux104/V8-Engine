@@ -9,6 +9,7 @@
 #include "src/objects.h"
 #include "src/objects/code.h"
 #include "src/objects/heap-object.h"
+#include "src/objects/instance-type.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
