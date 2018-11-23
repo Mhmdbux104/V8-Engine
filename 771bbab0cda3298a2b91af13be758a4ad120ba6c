@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0c8bf55_62b8f39e",
+        "filename": "src/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-11-23T12:33:24Z",
+      "side": 1,
+      "message": "This may impact benchmarks.",
+      "range": {
+        "startLine": 235,
+        "startChar": 40,
+        "endLine": 235,
+        "endChar": 41
+      },
+      "revId": "771bbab0cda3298a2b91af13be758a4ad120ba6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
