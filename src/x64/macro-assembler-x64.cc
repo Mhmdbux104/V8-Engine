@@ -563,16 +563,6 @@ void TurboAssembler::Abort(AbortReason reason) {
   int3();
 }
 
-void TurboAssembler::CallStubDelayed(CodeStub* stub) {
-  DCHECK(AllowThisStubCall(stub));  // Calls are not allowed in some stubs
-  if (isolate() != nullptr && isolate()->ShouldLoadConstantsFromRootList()) {
-    stub->set_isolate(isolate());
-    Call(stub->GetCode(), RelocInfo::CODE_TARGET);
-  } else {
-    call(stub);
-  }
-}
-
 void MacroAssembler::CallStub(CodeStub* stub) {
   DCHECK(AllowThisStubCall(stub));  // Calls are not allowed in some stubs
   Call(stub->GetCode(), RelocInfo::CODE_TARGET);
@@ -1720,6 +1710,38 @@ void TurboAssembler::RetpolineJump(Register reg) {
   bind(&setup_target);
   movq(Operand(rsp, 0), reg);
   ret(0);
+}
+
+void TurboAssembler::CallFunctionEntryHook() {
+  // This can be called from essentially anywhere, so we need to save all
+  // volatile and callee-save registers.
+  const size_t kNumSavedRegisters = 2;
+  pushq(arg_reg_1);
+  pushq(arg_reg_2);
+
+  // Calculate the entry point of the current Code object and store it in the
+  // first arg.
+  ComputeCodeStartAddress(arg_reg_1);
+
+  // Calculate the original stack pointer and store it in the second arg.
+  leap(arg_reg_2, Operand(rsp, kNumSavedRegisters * kRegisterSize));
+
+  // Save the remainder of the volatile registers.
+  PushCallerSaved(kSaveFPRegs, arg_reg_1, arg_reg_2);
+
+  AllowExternalCallThatCantCauseGC scope(this);
+
+  const int kArgumentCount = 2;
+  ExternalReference target =
+      ExternalReference::address_of_function_entry_hook(isolate());
+  movp(rax, ExternalReferenceAsOperand(target));
+  PrepareCallCFunction(kArgumentCount);
+  CallCFunction(rax, kArgumentCount);
+
+  // Restore volatile regs.
+  PopCallerSaved(kSaveFPRegs, arg_reg_1, arg_reg_2);
+  popq(arg_reg_2);
+  popq(arg_reg_1);
 }
 
 void TurboAssembler::Pextrd(Register dst, XMMRegister src, int8_t imm8) {

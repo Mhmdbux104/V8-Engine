@@ -146,6 +146,11 @@ ExternalReference ExternalReference::interpreter_dispatch_counters(
       isolate->interpreter()->bytecode_dispatch_counters_table());
 }
 
+ExternalReference ExternalReference::address_of_function_entry_hook(
+    Isolate* isolate) {
+  return ExternalReference(isolate->address_of_function_entry_hook());
+}
+
 ExternalReference
 ExternalReference::address_of_interpreter_entry_trampoline_instruction_start(
     Isolate* isolate) {
