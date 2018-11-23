@@ -176,7 +176,9 @@ class HashTable : public HashTableBase {
   static const int kMinShrinkCapacity = 16;
 
   // Maximum length to create a regular HashTable (aka. non large object).
-  static const int kMaxRegularCapacity = 16384;
+  static const int kMaxObjectSizeDifferenceFactor = 5;
+  static const int kMaxRegularCapacity =
+      kMaxRegularHeapObjectSize >> kMaxObjectSizeDifferenceFactor;
 
   // Returns the index for an entry (of the key)
   static constexpr inline int EntryToIndex(int entry) {
