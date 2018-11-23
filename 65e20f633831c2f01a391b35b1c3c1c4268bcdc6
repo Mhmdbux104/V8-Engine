@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fc6d61b_4085e6cc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-23T12:24:22Z",
+      "side": 1,
+      "message": "nit: Lets DCHECK that the kind is in the [FirstMathBuiltin,LastMathBuiltin] range here.",
+      "range": {
+        "startLine": 1614,
+        "startChar": 0,
+        "endLine": 1615,
+        "endChar": 77
+      },
+      "revId": "65e20f633831c2f01a391b35b1c3c1c4268bcdc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
