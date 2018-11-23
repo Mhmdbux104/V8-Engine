@@ -16,6 +16,24 @@
       "revId": "1c9b345a790a8dd1cb5f5410cdf09f6021526953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "096cea87_67940aac",
+        "filename": "src/objects/js-generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-11-23T09:12:27Z",
+      "side": 1,
+      "message": "I\u0027d prefer to not couple that change into the splitting CLs, because we should prob unify this field declaration style with the macro version. (Or alternatively, kill the macro version and use this style w/ constexpr.) But that\u0027s a separate cleanup project.",
+      "parentUuid": "d65e2fd5_2d5fb46c",
+      "revId": "1c9b345a790a8dd1cb5f5410cdf09f6021526953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
