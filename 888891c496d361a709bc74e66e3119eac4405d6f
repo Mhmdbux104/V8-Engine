@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfb6679c_84ee1c9d",
+        "filename": "src/heap/embedder-tracing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-23T14:12:48Z",
+      "side": 1,
+      "message": "resize(0) ?",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 46
+      },
+      "revId": "888891c496d361a709bc74e66e3119eac4405d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
