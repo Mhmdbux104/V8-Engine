@@ -68,6 +68,30 @@
       "revId": "6e78cf8d759d11d0fd70a79fd0a12432e077ba43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dbd5011_3fa63812",
+        "filename": "test/intl/regress-8469.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-11-24T09:32:20Z",
+      "side": 1,
+      "message": "\u003e You need to make a DTF without any option and \u0027u-tz\u0027 and save the resolved ....\n\n\u003d\u003d\u003e You need to make a DTF without any option and without \u0027u-tz-\u003ctimezone\u003e\u0027 in the locale name and save the resolved ....",
+      "parentUuid": "599b13ab_a3edfbc9",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 47
+      },
+      "revId": "6e78cf8d759d11d0fd70a79fd0a12432e077ba43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
