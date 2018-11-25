@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d942ddbd_57e4d17a",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-25T06:42:00Z",
+      "side": 1,
+      "message": "If you add an AllowHeapAllocation scope to this block, with a comment along the lines of \"Allowing allocation here invalidates {input_start} and {input_end}, but that\u0027s OK because we\u0027re about to return anyway\", that should address the check failures, I think?",
+      "range": {
+        "startLine": 293,
+        "startChar": 4,
+        "endLine": 293,
+        "endChar": 29
+      },
+      "revId": "a6d7f627b40a5c99864ad71bf49ab597e0ace91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

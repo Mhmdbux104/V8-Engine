@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07e21123_a3139118",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-25T06:42:00Z",
+      "side": 0,
+      "message": "Why was this dropped?",
+      "range": {
+        "startLine": 613,
+        "startChar": 2,
+        "endLine": 613,
+        "endChar": 41
+      },
+      "revId": "ca086a497cc46ecf6eea92baa99283e292291624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
