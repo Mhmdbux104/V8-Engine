@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a825b125_85a4cc41",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-26T12:06:18Z",
+      "side": 1,
+      "message": "The type Int16T is not defined. I tried adding it, but then I got compile error on casting from Int16T to Int32T.",
+      "parentUuid": "95c07289_cc171b4a",
+      "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e8cb8ef_596d0aaa",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2018-11-26T10:11:48Z",
       "side": 1,
       "message": "I think this function is not necessary anymore given that the DescriptorArray is no longer a part of fixed array class hierarchy.",
+      "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9036fe39_ea0d8e83",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-26T12:06:18Z",
+      "side": 1,
+      "message": "This is still necessary because we use the generic LoadArrayElement for loading from the descriptor array.",
+      "parentUuid": "6e8cb8ef_596d0aaa",
       "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "52ae2228_bcb80efe",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 13707,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-26T12:06:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a30063f8_d80c5511",
+      "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d84006a_c5f35b93",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 5
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "049646cc_87247998",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-26T12:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d84006a_c5f35b93",
+      "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "077c8a46_700d1b2b",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 5
@@ -84,6 +156,24 @@
       "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93c32942_eaadb165",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-26T12:06:18Z",
+      "side": 1,
+      "message": "Added equivalent asserts:\n  DCHECK_LT(0, descriptors_to_trim);\n  DCHECK_LE(0, new_nof_all_descriptors);",
+      "parentUuid": "077c8a46_700d1b2b",
+      "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "4d5a82b3_aa142a4a",
+        "filename": "src/map-updater.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-26T12:06:18Z",
+      "side": 1,
+      "message": "We need \u003cint\u003e because old_nof_ is int, number_of_descriptors() is int16_t",
+      "parentUuid": "d49eb918_bd3d97f3",
+      "range": {
+        "startLine": 445,
+        "startChar": 14,
+        "endLine": 445,
+        "endChar": 19
+      },
+      "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8030911e_614ae5b1",
         "filename": "src/objects-debug.cc",
         "patchSetId": 5
@@ -130,6 +244,30 @@
       "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "771d07fe_95976fad",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-26T12:06:18Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "8030911e_614ae5b1",
+      "range": {
+        "startLine": 771,
+        "startChar": 51,
+        "endLine": 771,
+        "endChar": 57
+      },
+      "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "6920ec35_9dbffd8e",
+        "filename": "src/objects/descriptor-array.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-26T12:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07f172be_a46daf22",
+      "range": {
+        "startLine": 151,
+        "startChar": 16,
+        "endLine": 151,
+        "endChar": 51
+      },
+      "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "009dc8f4_8ca18618",
         "filename": "src/objects/descriptor-array.h",
         "patchSetId": 5
@@ -173,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "de0b2208_61298849",
+        "filename": "src/objects/descriptor-array.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-26T12:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "009dc8f4_8ca18618",
+      "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80c43cb5_322aea5b",
         "filename": "src/objects/descriptor-array.h",
         "patchSetId": 5
@@ -184,6 +364,24 @@
       "writtenOn": "2018-11-26T10:11:48Z",
       "side": 1,
       "message": "I don\u0027t think it\u0027s necessary. SizeFor() or OffsetOfDescriptorAt() should be enough.",
+      "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca37d6b_9bf8a8de",
+        "filename": "src/objects/descriptor-array.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-26T12:06:18Z",
+      "side": 1,
+      "message": "This is a low-level offset (i.e. per element of array, not descriptor number). It is used by get() and set() below.",
+      "parentUuid": "80c43cb5_322aea5b",
       "revId": "d16e0631317421caf86603dfdcd7db24838f870c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
