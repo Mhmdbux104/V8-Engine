@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60ad9489_56bd7e9c",
+        "filename": "tools/locs.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-26T18:07:14Z",
+      "side": 1,
+      "message": "CI doesn\u0027t really support python3 yet. It doesn\u0027t matter unless this script is supposed to run in CI at some point.",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "53dcadfeaedb4e794ac2fb34e3f15bc73d4586a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33f5abeb_325cec71",
+        "filename": "tools/locs.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-26T18:07:14Z",
+      "side": 1,
+      "message": "nit: sort",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "53dcadfeaedb4e794ac2fb34e3f15bc73d4586a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a45af76_3d769370",
+        "filename": "tools/locs.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-26T18:07:14Z",
+      "side": 1,
+      "message": "nit: python style guide mandates using underscores, like is_tracker. This is for instance methods and toplevel methods... but not so important if it stays consistent.",
+      "range": {
+        "startLine": 220,
+        "startChar": 6,
+        "endLine": 220,
+        "endChar": 15
+      },
+      "revId": "53dcadfeaedb4e794ac2fb34e3f15bc73d4586a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7bed3c9_da402815",
+        "filename": "tools/locs.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-26T18:07:14Z",
+      "side": 1,
+      "message": "nit: 80 char",
+      "range": {
+        "startLine": 294,
+        "startChar": 8,
+        "endLine": 295,
+        "endChar": 19
+      },
+      "revId": "53dcadfeaedb4e794ac2fb34e3f15bc73d4586a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
