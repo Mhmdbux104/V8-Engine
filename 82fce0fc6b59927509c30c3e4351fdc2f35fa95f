@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f022894_9e605784",
+        "filename": "src/allocation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-11-26T19:53:14Z",
+      "side": 1,
+      "message": "Hello! When called from StoreBuffer::SetUp() in src/heap/store-buffer.cc line 41 on PPC64LE, size \u003d\u003d requested_size \u003d\u003d kStoreBufferSize(0x4000) * kStoreBuffers(2) \u003d\u003d 0x8000, CommitPageSize() \u003d\u003d 0x10000. Therefore, the DCHECK fails.",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 61
+      },
+      "revId": "82fce0fc6b59927509c30c3e4351fdc2f35fa95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
