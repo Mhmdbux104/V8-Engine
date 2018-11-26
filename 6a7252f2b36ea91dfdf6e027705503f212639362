@@ -141,6 +141,30 @@
       "revId": "6a7252f2b36ea91dfdf6e027705503f212639362",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce52876c_8bef3f1a",
+        "filename": "test/mjsunit/es9/regress/regress-904167.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-26T14:37:32Z",
+      "side": 1,
+      "message": "The flag is called --gc-interval\nIt would be nice to avoid long-running loops in order to reduce testing time.",
+      "parentUuid": "547b726c_bb86a8b2",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "6a7252f2b36ea91dfdf6e027705503f212639362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
