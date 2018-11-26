@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6a613a3_9f5305d2",
+        "filename": "src/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 9842,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T14:06:09Z",
+      "side": 0,
+      "message": "So this is no longer needed?",
+      "revId": "0453d41885703db10389b3955126e6a72c3ce75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

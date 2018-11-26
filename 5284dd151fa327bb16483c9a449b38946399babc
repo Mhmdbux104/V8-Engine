@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59455f39_df2dfce9",
+        "filename": "src/log.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T14:06:09Z",
+      "side": 1,
+      "message": "foind? ;) I mean, it\u0027s nice that we reduce the typo count and all.",
+      "revId": "5284dd151fa327bb16483c9a449b38946399babc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da06344_bec7603c",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T14:06:09Z",
+      "side": 1,
+      "message": "DCHECK(FLAG_trace_maps)?",
+      "revId": "5284dd151fa327bb16483c9a449b38946399babc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4fb634e_e5950b65",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T14:06:09Z",
+      "side": 1,
+      "message": "q: Why can this be limited to deserializing_user_code?",
+      "revId": "5284dd151fa327bb16483c9a449b38946399babc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bd312a7_072681a5",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T14:06:09Z",
+      "side": 1,
+      "message": "You removed LO_SPACE since that is now guaranteed to be non-executable, correct?",
+      "revId": "5284dd151fa327bb16483c9a449b38946399babc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8c4a08f_5a5e66ef",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T14:06:09Z",
+      "side": 1,
+      "message": "Perhaps a short comment would help explain why we don\u0027t just log the created map (like e.g. LogScriptEvents above). I\u0027m not sure I understand myself, the Map should already be fully initialized at this point, no? Is it because you need other objects that hang off the Map?",
+      "revId": "5284dd151fa327bb16483c9a449b38946399babc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68a760c4_ecc1dfbb",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T14:06:09Z",
+      "side": 1,
+      "message": "Could this also be LogNewMapEvents for consistency?",
+      "revId": "5284dd151fa327bb16483c9a449b38946399babc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
