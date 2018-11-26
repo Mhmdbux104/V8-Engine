@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "757cd38e_d3580bab",
+        "filename": "src/api-natives.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-26T09:44:45Z",
+      "side": 1,
+      "message": "nit: If this is the only use then we could forward declare {InstanceType} here.",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 44
+      },
+      "revId": "86432a26cd4f5312417f7b73b3152191a23b4d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "527bb46b_312e7dbd",
+        "filename": "src/objects/allocation-site.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-26T09:44:45Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 132,
+        "startChar": 30,
+        "endLine": 132,
+        "endChar": 42
+      },
+      "revId": "86432a26cd4f5312417f7b73b3152191a23b4d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
