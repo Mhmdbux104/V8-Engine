@@ -68,6 +68,29 @@
       "revId": "849f107d456d6ffabc6ac6dd5da4bf2d95a6c56f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "002337c0_944e2c81",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-26T14:15:44Z",
+      "side": 1,
+      "message": "nit: When printing {WasmCode} the passed isolate will be null, but we should still be able to get a reloc iterator. That is also the reason a {CodeReference} is passed here. Please make sure this still works for {WasmCode}.",
+      "range": {
+        "startLine": 286,
+        "startChar": 22,
+        "endLine": 286,
+        "endChar": 35
+      },
+      "revId": "849f107d456d6ffabc6ac6dd5da4bf2d95a6c56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
