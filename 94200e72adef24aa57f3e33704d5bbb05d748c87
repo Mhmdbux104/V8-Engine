@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d5487ffe_9f663054",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-26T12:33:46Z",
+      "side": 1,
+      "message": "refactored into separate helper Bootstrapper::LogMaps with better comment.",
+      "parentUuid": "6e269e83_e038ae08",
+      "revId": "94200e72adef24aa57f3e33704d5bbb05d748c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c22f98_8e4fca6a",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 14
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a808fc02_d0dacf66",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-26T12:33:46Z",
+      "side": 1,
+      "message": "this one takes a raw pointer as argument then a DisallowHeapAllocation is required. (There should be a lint rule for this).",
+      "parentUuid": "e4c22f98_8e4fca6a",
+      "revId": "94200e72adef24aa57f3e33704d5bbb05d748c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d54a6041_101526c3",
         "filename": "src/snapshot/deserializer.h",
         "patchSetId": 14
@@ -50,6 +86,24 @@
       "revId": "94200e72adef24aa57f3e33704d5bbb05d748c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5026340d_c770ef49",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-26T12:33:46Z",
+      "side": 1,
+      "message": "code is impliclitly included somewhere else but its definitely needed for the vector\u003cCode\u003e (somehow the vector impl needs the full Code implenetation for constructor semantics and object sizes... a downside of the ubsan compatible implenentation, then again, storing raw HeapObjects in std containers is tricky business).\n\nThe same is for the map vector. At the point where we log the maps there is no handle scope available (I don\u0027t know whether this is a general assumption in the deserializer).",
+      "parentUuid": "d54a6041_101526c3",
+      "revId": "94200e72adef24aa57f3e33704d5bbb05d748c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
