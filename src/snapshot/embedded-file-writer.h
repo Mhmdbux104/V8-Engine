@@ -45,6 +45,7 @@ class PlatformDependentEmbeddedFileWriter final {
 
   // Returns the number of printed characters.
   int HexLiteral(uint64_t value);
+  int PrintByte(uint8_t value);
 
   void Comment(const char* string);
   void Newline() { fprintf(fp_, "\n"); }
@@ -280,6 +281,17 @@ class EmbeddedFileWriter {
   static void WriteBinaryContentsAsInlineAssembly(
       PlatformDependentEmbeddedFileWriter* w, const uint8_t* data,
       uint32_t size) {
+#if defined(V8_OS_AIX)
+    int current_line_length = 0;
+    uint32_t i = 0;
+    for (; i < size; i++) {
+      current_line_length =
+          WriteDirectiveOrSeparator(w, current_line_length, kByte);
+      current_line_length += w->PrintByte(data[i]);
+      current_line_length = WriteLineEndIfNeeded(w, current_line_length, 1);
+    }
+    if (current_line_length != 0) w->Newline();
+#else
     int current_line_length = 0;
 
     uint32_t i = 0;
@@ -303,6 +315,7 @@ class EmbeddedFileWriter {
       current_line_length = WriteLineEndIfNeeded(w, current_line_length, 1);
     }
     if (current_line_length != 0) w->Newline();
+#endif
   }
 
   const char* embedded_src_path_ = nullptr;
