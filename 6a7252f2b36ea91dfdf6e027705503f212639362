@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1fa193fe_0140eb60",
+        "filename": "test/mjsunit/es9/regress/regress-904167.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-26T14:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "202beb6b_6e03047f",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 45
+      },
+      "revId": "6a7252f2b36ea91dfdf6e027705503f212639362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eabdfa9b_e56c366c",
         "filename": "test/mjsunit/es9/regress/regress-904167.js",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "although, theres a “gc after N allocations” thing I can use instead isnt there? I thought there was, I’ll see if I can do that tomorrow.",
       "parentUuid": "6223585b_7ec97396",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "6a7252f2b36ea91dfdf6e027705503f212639362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "547b726c_bb86a8b2",
+        "filename": "test/mjsunit/es9/regress/regress-904167.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-11-26T14:10:20Z",
+      "side": 1,
+      "message": "yeah, that flag doesn\u0027t exist anymore if it ever did (maybe it was from Chakra or JSC, but I don\u0027t see it in JSC on trunk either!).\n\nSo, I guess either we use the loop, or just get rid of the test?",
+      "parentUuid": "b41a9dec_00504946",
       "range": {
         "startLine": 13,
         "startChar": 20,
