@@ -29160,7 +29160,7 @@ TEST(PreviewSetIteratorEntriesWithDeleted) {
   v8::Local<v8::Context> context = env.local();
 
   {
-    // Create set, delete entry, create iterator, preview.
+    // Create set, delete entry, create keys iterator, preview.
     v8::Local<v8::Object> iterator =
         CompileRun("var set = new Set([1,2,3]); set.delete(1); set.keys()")
             ->ToObject(context)
@@ -29180,9 +29180,9 @@ TEST(PreviewSetIteratorEntriesWithDeleted) {
                     .FromJust());
   }
   {
-    // Create set, create iterator, delete entry, preview.
+    // Create set, create values iterator, delete entry, preview.
     v8::Local<v8::Object> iterator =
-        CompileRun("var set = new Set([1,2,3]); set.keys()")
+        CompileRun("var set = new Set([1,2,3]); set.values()")
             ->ToObject(context)
             .ToLocalChecked();
     CompileRun("set.delete(1);");
@@ -29201,7 +29201,7 @@ TEST(PreviewSetIteratorEntriesWithDeleted) {
                     .FromJust());
   }
   {
-    // Create set, create iterator, delete entry, iterate, preview.
+    // Create set, create keys iterator, delete entry, iterate, preview.
     v8::Local<v8::Object> iterator =
         CompileRun("var set = new Set([1,2,3]); var it = set.keys(); it")
             ->ToObject(context)
@@ -29218,9 +29218,10 @@ TEST(PreviewSetIteratorEntriesWithDeleted) {
                     .FromJust());
   }
   {
-    // Create set, create iterator, delete entry, iterate until empty, preview.
+    // Create set, create values iterator, delete entry, iterate until empty,
+    // preview.
     v8::Local<v8::Object> iterator =
-        CompileRun("var set = new Set([1,2,3]); var it = set.keys(); it")
+        CompileRun("var set = new Set([1,2,3]); var it = set.values(); it")
             ->ToObject(context)
             .ToLocalChecked();
     CompileRun("set.delete(1); it.next(); it.next();");
@@ -29231,7 +29232,7 @@ TEST(PreviewSetIteratorEntriesWithDeleted) {
     CHECK_EQ(0, entries->Length());
   }
   {
-    // Create set, create iterator, delete entry, iterate, trigger rehash,
+    // Create set, create keys iterator, delete entry, iterate, trigger rehash,
     // preview.
     v8::Local<v8::Object> iterator =
         CompileRun("var set = new Set([1,2,3]); var it = set.keys(); it")
@@ -29250,6 +29251,36 @@ TEST(PreviewSetIteratorEntriesWithDeleted) {
                           ->Int32Value(context)
                           .FromJust());
     }
+  }
+  {
+    // Create set, delete entry, create entries iterator, preview.
+    v8::Local<v8::Object> iterator =
+        CompileRun("var set = new Set([1,2,3]); set.delete(2); set.entries()")
+            ->ToObject(context)
+            .ToLocalChecked();
+    bool is_key;
+    v8::Local<v8::Array> entries =
+        iterator->PreviewEntries(&is_key).ToLocalChecked();
+    CHECK(is_key);
+    CHECK_EQ(4, entries->Length());
+    uint32_t first = entries->Get(context, 0)
+                         .ToLocalChecked()
+                         ->Int32Value(context)
+                         .FromJust();
+    uint32_t second = entries->Get(context, 2)
+                          .ToLocalChecked()
+                          ->Int32Value(context)
+                          .FromJust();
+    CHECK_EQ(1, first);
+    CHECK_EQ(3, second);
+    CHECK_EQ(first, entries->Get(context, 1)
+                        .ToLocalChecked()
+                        ->Int32Value(context)
+                        .FromJust());
+    CHECK_EQ(second, entries->Get(context, 3)
+                         .ToLocalChecked()
+                         ->Int32Value(context)
+                         .FromJust());
   }
 }
 
@@ -29332,7 +29363,7 @@ TEST(PreviewMapIteratorEntriesWithDeleted) {
                                          "var map = new Map();"
                                          "var key = {}; map.set(key, 1);"
                                          "map.set({}, 2); map.set({}, 3);"
-                                         "var it = map.values(); it")
+                                         "var it = map.keys(); it")
                                          ->ToObject(context)
                                          .ToLocalChecked();
     CompileRun("map.delete(key); it.next(); it.next();");
