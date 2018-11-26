@@ -22,6 +22,30 @@
       "revId": "82fce0fc6b59927509c30c3e4351fdc2f35fa95f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2967a125_f894864b",
+        "filename": "src/allocation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-26T20:15:54Z",
+      "side": 1,
+      "message": "The requested_size in StoreBuffer::Setup() must be rounded up to page_allocator-\u003eCommitPageSize().\nMaybe it even makes sense to compute kStoreBufferSize and kStoreBufferMask values dynamically based on CommitPageSize to avoid memory wastage.\nUlan, WDYT?",
+      "parentUuid": "8f022894_9e605784",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 61
+      },
+      "revId": "82fce0fc6b59927509c30c3e4351fdc2f35fa95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
