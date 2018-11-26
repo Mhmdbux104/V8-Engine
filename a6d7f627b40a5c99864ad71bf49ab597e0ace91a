@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fc801054_42d4776c",
+        "filename": "src/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-26T06:52:01Z",
+      "side": 1,
+      "message": "nice catch!",
+      "range": {
+        "startLine": 897,
+        "startChar": 11,
+        "endLine": 897,
+        "endChar": 80
+      },
+      "revId": "a6d7f627b40a5c99864ad71bf49ab597e0ace91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d942ddbd_57e4d17a",
         "filename": "src/regexp/regexp-macro-assembler.cc",
         "patchSetId": 2
@@ -13,6 +36,30 @@
       "writtenOn": "2018-11-25T06:42:00Z",
       "side": 1,
       "message": "If you add an AllowHeapAllocation scope to this block, with a comment along the lines of \"Allowing allocation here invalidates {input_start} and {input_end}, but that\u0027s OK because we\u0027re about to return anyway\", that should address the check failures, I think?",
+      "range": {
+        "startLine": 293,
+        "startChar": 4,
+        "endLine": 293,
+        "endChar": 29
+      },
+      "revId": "a6d7f627b40a5c99864ad71bf49ab597e0ace91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cbb691a_3be7e357",
+        "filename": "src/regexp/regexp-macro-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-26T06:52:01Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "d942ddbd_57e4d17a",
       "range": {
         "startLine": 293,
         "startChar": 4,
