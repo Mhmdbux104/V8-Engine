@@ -98,7 +98,7 @@ class ArrayBuiltinsAssembler : public CodeStubAssembler {
   Node* callbackfn() { return callbackfn_; }
   Node* this_arg() { return this_arg_; }
   TNode<Number> k() { return CAST(k_.value()); }
-  Node* a() { return a_.value(); }
+  TNode<JSArray> a() { return UncheckedCast<JSArray>(a_.value()); }
 
   void ReturnFromBuiltin(Node* value);
 

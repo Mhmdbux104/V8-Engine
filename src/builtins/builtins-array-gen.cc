@@ -366,7 +366,7 @@ Node* ArrayBuiltinsAssembler::FindProcessor(Node* k_value, Node* k) {
     Goto(&done);
 
     BIND(&slow);
-    SetPropertyStrict(context(), CAST(a()), CAST(k), CAST(mapped_value));
+    SetPropertyStrict(context(), a(), CAST(k), CAST(mapped_value));
     Goto(&done);
 
     BIND(&detached);
