@@ -87,10 +87,7 @@ struct SmiTagging<8> {
 };
 
 #if defined(V8_COMPRESS_POINTERS) || defined(V8_31BIT_SMIS_ON_64BIT_ARCH)
-static_assert(
-    kApiSystemPointerSize == kApiInt64Size,
-    "Pointer compression can be enabled only for 64-bit architectures");
-typedef SmiTagging<4> PlatformSmiTagging;
+typedef SmiTagging<kApiIntSize> PlatformSmiTagging;
 #else
 typedef SmiTagging<kApiSystemPointerSize> PlatformSmiTagging;
 #endif
