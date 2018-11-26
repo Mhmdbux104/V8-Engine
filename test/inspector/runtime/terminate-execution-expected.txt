@@ -53,14 +53,9 @@ Pause inside microtask and terminate execution
     }
 }
 {
-    type : string
-    value : separate eval after while(true)
-}
-{
-    id : <messageId>
-    result : {
-        result : {
-            type : undefined
-        }
+    error : {
+        code : -32000
+        message : Execution was terminated
     }
+    id : <messageId>
 }

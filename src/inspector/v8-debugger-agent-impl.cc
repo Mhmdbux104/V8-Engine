@@ -1081,6 +1081,9 @@ Response V8DebuggerAgentImpl::evaluateOnCallFrame(
     }
     maybeResultValue = it->Evaluate(toV8String(m_isolate, expression),
                                     throwOnSideEffect.fromMaybe(false));
+    if (scope.tryCatch().HasTerminated()) {
+      m_inspector->debugger()->reportTermination();
+    }
   }
   // Re-initialize after running client's code, as it could have destroyed
   // context or session.
