@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc51620b_39ec81cb",
+        "filename": "src/assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-26T14:07:08Z",
+      "side": 1,
+      "message": "nit: I assume this is the only reason the below {WriteComments} method has to be declared in {Assembler} instead of {AssemblerBase}, correct? Could we move the {DataAlign} to {AssemblerBase} instead?",
+      "range": {
+        "startLine": 206,
+        "startChar": 5,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "849f107d456d6ffabc6ac6dd5da4bf2d95a6c56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eece0f3_811b9a22",
+        "filename": "src/assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-26T14:07:08Z",
+      "side": 1,
+      "message": "nit: Comment is outdated, s/a comment relocation entry/an inline code comment/",
+      "range": {
+        "startLine": 248,
+        "startChar": 22,
+        "endLine": 248,
+        "endChar": 38
+      },
+      "revId": "849f107d456d6ffabc6ac6dd5da4bf2d95a6c56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27f73400_18cc8cbc",
+        "filename": "src/code-reference.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-26T14:07:08Z",
+      "side": 1,
+      "message": "nit: Could we add a {WasmCode::code_comments} helper instead?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "849f107d456d6ffabc6ac6dd5da4bf2d95a6c56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
