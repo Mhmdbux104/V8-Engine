@@ -91,7 +91,7 @@ enum WaitReturnValue : int { kOk = 0, kNotEqual = 1, kTimedOut = 2 };
 Object* FutexEmulation::WaitJs(Isolate* isolate,
                                Handle<JSArrayBuffer> array_buffer, size_t addr,
                                int32_t value, double rel_timeout_ms) {
-  Object* res = Wait(isolate, array_buffer, addr, value, rel_timeout_ms);
+  Object* res = Wait32(isolate, array_buffer, addr, value, rel_timeout_ms);
   if (res->IsSmi()) {
     int val = Smi::ToInt(res);
     switch (val) {
@@ -108,14 +108,26 @@ Object* FutexEmulation::WaitJs(Isolate* isolate,
   return res;
 }
 
+Object* FutexEmulation::Wait32(Isolate* isolate,
+                               Handle<JSArrayBuffer> array_buffer, size_t addr,
+                               int32_t value, double rel_timeout_ms) {
+  return Wait<int32_t>(isolate, array_buffer, addr, value, rel_timeout_ms);
+}
+
+Object* FutexEmulation::Wait64(Isolate* isolate,
+                               Handle<JSArrayBuffer> array_buffer, size_t addr,
+                               int64_t value, double rel_timeout_ms) {
+  return Wait<int64_t>(isolate, array_buffer, addr, value, rel_timeout_ms);
+}
+
+template <typename T>
 Object* FutexEmulation::Wait(Isolate* isolate,
                              Handle<JSArrayBuffer> array_buffer, size_t addr,
-                             int32_t value, double rel_timeout_ms) {
+                             T value, double rel_timeout_ms) {
   DCHECK_LT(addr, array_buffer->byte_length());
 
   void* backing_store = array_buffer->backing_store();
-  int32_t* p =
-      reinterpret_cast<int32_t*>(static_cast<int8_t*>(backing_store) + addr);
+  T* p = reinterpret_cast<T*>(static_cast<int8_t*>(backing_store) + addr);
 
   FutexWaitListNode* node = isolate->futex_wait_list_node();
   node->backing_store_ = backing_store;
