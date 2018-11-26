@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba3d37dd_322f7870",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-26T09:57:52Z",
+      "side": 1,
+      "message": "As discussed offline: Another alternative would be to add {DisallowHeapAllocation*} as an argument to {GetChars}, that way all call sites need to statically provide a witness that they in fact opened a scope. It is still not error-proof because the scope can still be in the wrong place or one can fabricate a bogus pointer, but it at least forces all callers to think about it. I have seen this used in other places in V8 IIRC. Just a suggestion, I am totally fine with the current approach as well, up to you which you think is preferable.",
+      "range": {
+        "startLine": 479,
+        "startChar": 27,
+        "endLine": 479,
+        "endChar": 35
+      },
+      "revId": "fd9919cfa71dcc12af83d6a4fbc153ff50a74d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
