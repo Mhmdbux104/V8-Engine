@@ -180,6 +180,12 @@ MaybeObjectSlot HeapObjectPtr::RawMaybeWeakField(int byte_offset) const {
   return MaybeObjectSlot(FIELD_ADDR(this, byte_offset));
 }
 
+#ifdef VERIFY_HEAP
+void HeapObjectPtr::VerifyObjectField(Isolate* isolate, int offset) {
+  HeapObject::VerifyPointer(isolate, READ_FIELD(this, offset));
+}
+#endif
+
 Address HeapObjectPtr::GetFieldAddress(int field_offset) const {
   return FIELD_ADDR(this, field_offset);
 }

@@ -173,6 +173,7 @@ class HeapObjectPtr : public ObjectPtr {
 #endif
   void HeapObjectVerify(Isolate* isolate);
 #ifdef VERIFY_HEAP
+  inline void VerifyObjectField(Isolate* isolate, int offset);
   static void VerifyHeapPointer(Isolate* isolate, Object* p);
 #endif
 
