@@ -85,7 +85,8 @@ void InitializeCode(Heap* heap, Handle<Code> code, int object_size,
   code->set_deoptimization_data(*deopt_data);
   code->set_stub_key(stub_key);
   code->set_source_position_table(*source_position_table);
-  code->set_constant_pool_offset(desc.instr_size - desc.constant_pool_size);
+  code->set_constant_pool_offset(desc.constant_pool_offset());
+  code->set_code_comments_offset(desc.code_comments_offset());
   code->set_builtin_index(builtin_index);
 
   // Allow self references to created code object by patching the handle to

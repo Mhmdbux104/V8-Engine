@@ -716,9 +716,16 @@ struct CodeDesc {
   int instr_size;
   int reloc_size;
   int constant_pool_size;
+  int code_comments_size;
   byte* unwinding_info;
   int unwinding_info_size;
   Assembler* origin;
+  int constant_pool_offset() const {
+    return instr_size - code_comments_size - constant_pool_size;
+  }
+  int code_comments_offset() const {
+    return code_comments_size ? (instr_size - code_comments_size) : 0;
+  }
 };
 
 // State for inline cache call sites. Aliased as IC::State.
