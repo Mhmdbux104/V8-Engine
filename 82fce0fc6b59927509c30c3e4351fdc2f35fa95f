@@ -118,6 +118,30 @@
       "revId": "82fce0fc6b59927509c30c3e4351fdc2f35fa95f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66c7e3db_50f1a259",
+        "filename": "src/allocation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2018-11-26T21:05:46Z",
+      "side": 1,
+      "message": "OK, Thank you!",
+      "parentUuid": "91d3c009_7d786cd3",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 61
+      },
+      "revId": "82fce0fc6b59927509c30c3e4351fdc2f35fa95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
