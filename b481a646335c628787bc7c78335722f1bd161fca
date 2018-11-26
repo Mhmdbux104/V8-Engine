@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "075881aa_27bdc1a8",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-26T12:44:46Z",
+      "side": 1,
+      "message": "I think it\u0027s more readable like this:\n\n  try {\n    if (IsFastAliasedArgumentsMap(map)) goto True;\n    if (IsSloppyArgumentsMap(map)) goto True;\n    if (IsStrictArgumentsMap(map)) goto True;\n    if (IsSlowAliasedArgumentsMap(map)) goto True;\n    goto CastError;\n  }\n  label True {\n    return %RawCast\u003cJSArgumentsObjectWithLength\u003e(o);\n  }",
+      "range": {
+        "startLine": 611,
+        "startChar": 0,
+        "endLine": 618,
+        "endChar": 50
+      },
+      "revId": "b481a646335c628787bc7c78335722f1bd161fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5be124a7_39f38879",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-26T12:44:46Z",
+      "side": 1,
+      "message": "It\u0027s possible to remove this code duplication. Same for the helpers above.\n\nmacro Is\u003cA: type, B: type\u003e(implicit context: Context)(o: B): bool {\n  return (BranchIf\u003cA\u003e(o)) ? true : false;\n}",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 917,
+        "endChar": 1
+      },
+      "revId": "b481a646335c628787bc7c78335722f1bd161fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c6852fe_917a8d32",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-26T12:44:46Z",
+      "side": 1,
+      "message": "Perhaps add a comment why these overloads are necessary?",
+      "revId": "b481a646335c628787bc7c78335722f1bd161fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f42a14d5_d2ee526f",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-26T12:44:46Z",
+      "side": 1,
+      "message": "Or",
+      "range": {
+        "startLine": 422,
+        "startChar": 13,
+        "endLine": 422,
+        "endChar": 15
+      },
+      "revId": "b481a646335c628787bc7c78335722f1bd161fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24d4b54f_260c2acd",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-11-26T12:44:46Z",
+      "side": 1,
+      "message": "Here and above, the non-implicit context parameters are a bit non-uniform. Is there a reason for this?",
+      "range": {
+        "startLine": 466,
+        "startChar": 27,
+        "endLine": 466,
+        "endChar": 45
+      },
+      "revId": "b481a646335c628787bc7c78335722f1bd161fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
