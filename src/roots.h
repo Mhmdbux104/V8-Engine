@@ -61,7 +61,7 @@ class RootVisitor;
   V(Map, feedback_vector_map, FeedbackVectorMap)                               \
   V(ScopeInfo, empty_scope_info, EmptyScopeInfo)                               \
   V(FixedArray, empty_fixed_array, EmptyFixedArray)                            \
-  V(DescriptorArray*, empty_descriptor_array, EmptyDescriptorArray)            \
+  V(DescriptorArray, empty_descriptor_array, EmptyDescriptorArray)             \
   /* Entries beyond the first 32                                            */ \
   /* Oddballs */                                                               \
   V(Oddball*, arguments_marker, ArgumentsMarker)                               \
@@ -206,7 +206,7 @@ class RootVisitor;
   V(PropertyCell*, empty_property_cell, EmptyPropertyCell)                     \
   V(NameDictionary, empty_property_dictionary, EmptyPropertyDictionary)        \
   V(InterceptorInfo*, noop_interceptor_info, NoOpInterceptorInfo)              \
-  V(WeakFixedArray*, empty_weak_fixed_array, EmptyWeakFixedArray)              \
+  V(WeakFixedArray, empty_weak_fixed_array, EmptyWeakFixedArray)               \
   V(WeakArrayList*, empty_weak_array_list, EmptyWeakArrayList)                 \
   /* Special numbers */                                                        \
   V(HeapNumber*, nan_value, NanValue)                                          \

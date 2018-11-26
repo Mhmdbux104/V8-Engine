@@ -61,14 +61,14 @@ class DescriptorArray : public WeakFixedArray {
   inline EnumCache* GetEnumCache();
 
   void ClearEnumCache();
-  inline void CopyEnumCacheFrom(DescriptorArray* array);
+  inline void CopyEnumCacheFrom(DescriptorArray array);
   // Initialize or change the enum cache,
   static void SetEnumCache(Handle<DescriptorArray> descriptors,
                            Isolate* isolate, Handle<FixedArray> keys,
                            Handle<FixedArray> indices);
 
   // Accessors for fetching instance descriptor at descriptor number.
-  inline Name GetKey(int descriptor_number);
+  inline Name GetKey(int descriptor_number) const;
   inline ObjectSlot GetKeySlot(int descriptor_number);
   inline Object* GetStrongValue(int descriptor_number);
   inline void SetValue(int descriptor_number, Object* value);
@@ -123,7 +123,7 @@ class DescriptorArray : public WeakFixedArray {
   // necessary.
   V8_INLINE int SearchWithCache(Isolate* isolate, Name name, Map map);
 
-  bool IsEqualUpTo(DescriptorArray* desc, int nof_descriptors);
+  bool IsEqualUpTo(DescriptorArray desc, int nof_descriptors);
 
   // Allocates a DescriptorArray, but returns the singleton
   // empty descriptor array object if number_of_descriptors is 0.
@@ -131,7 +131,7 @@ class DescriptorArray : public WeakFixedArray {
       Isolate* isolate, int number_of_descriptors, int slack,
       PretenureFlag pretenure = NOT_TENURED);
 
-  DECL_CAST(DescriptorArray)
+  DECL_CAST2(DescriptorArray)
 
   // Constant for denoting key was not found.
   static const int kNotFound = -1;
@@ -171,7 +171,7 @@ class DescriptorArray : public WeakFixedArray {
   bool IsSortedNoDuplicates(int valid_descriptors = -1);
 
   // Are two DescriptorArrays equal?
-  bool IsEqualTo(DescriptorArray* other);
+  bool IsEqualTo(DescriptorArray other);
 #endif
 
   // Returns the fixed array length required to hold number_of_descriptors
@@ -199,12 +199,12 @@ class DescriptorArray : public WeakFixedArray {
 
   // Transfer a complete descriptor from the src descriptor array to this
   // descriptor array.
-  void CopyFrom(int index, DescriptorArray* src);
+  void CopyFrom(int index, DescriptorArray src);
 
   // Swap first and second descriptor.
   inline void SwapSortedKeys(int first, int second);
 
-  DISALLOW_IMPLICIT_CONSTRUCTORS(DescriptorArray);
+  OBJECT_CONSTRUCTORS(DescriptorArray, WeakFixedArray);
 };
 
 }  // namespace internal
