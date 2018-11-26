@@ -22,6 +22,30 @@
       "revId": "fd9919cfa71dcc12af83d6a4fbc153ff50a74d70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a0e8eeb_e3b720d5",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-11-26T11:44:56Z",
+      "side": 1,
+      "message": "Actually I really like this and started to do it (I think that the \"severity\" of raw pointers floating around justifies the extra step of passing \u0026no_gc and thusly getting static compile-time guarantees that the right things are done).\n\nHowever it seems to double the line count, esp. because structures built around GetChars() are also built and handed around. I\u0027d like to land that as a second CL which takes this improved level of tool support as a base.",
+      "parentUuid": "ba3d37dd_322f7870",
+      "range": {
+        "startLine": 479,
+        "startChar": 27,
+        "endLine": 479,
+        "endChar": 35
+      },
+      "revId": "fd9919cfa71dcc12af83d6a4fbc153ff50a74d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
