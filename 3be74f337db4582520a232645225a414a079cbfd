@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49b0e5ee_22e9fe09",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-11-26T22:56:17Z",
+      "side": 1,
+      "message": "I\u0027d like to try to summarize why this is changing, to confirm and clarify for myself.\n\nNormally, inspector\u0027s terminateExecution() call will move us back to the bottom call, and after we CancelTerminateExecution(), execution returns to normal.\n\nIn the case when terminateExecution() moves us up to within a TryCatch, this CL makes us clear the scheduled exception in more cases.  Clearing the exception results in an unhandled TryCatch, so we need to CancelTerminateExecution() in places where a TryCatch can be used (Runtime.evaluate).\n\nIs this correct?\n\nDoes inspector also need to call reportTermination() in other places that runs a script or calls a function [1]?\n\n[1] https://cs.chromium.org/chromium/src/v8/src/inspector/v8-runtime-agent-impl.cc?gsn\u003dAddMicrotasksCompletedCallback\u0026q\u003druntime-agent\u0026g\u003d0\u0026l\u003d179",
+      "revId": "3be74f337db4582520a232645225a414a079cbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "482dab23_3870a091",
+        "filename": "test/inspector/debugger/terminate-execution-on-pause.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-11-26T22:56:17Z",
+      "side": 1,
+      "message": "Can we save this promise and await it at the end of this test on L42?\n\nCurrently, the next test `testTerminateRuntimeEvaluate`\u0027s expectation shows 2 instances of \"Execution was terminated\", the first of which belongs to this test\u0027s expectation.",
+      "revId": "3be74f337db4582520a232645225a414a079cbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
