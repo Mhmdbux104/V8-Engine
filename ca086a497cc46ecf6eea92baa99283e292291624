@@ -22,6 +22,30 @@
       "revId": "ca086a497cc46ecf6eea92baa99283e292291624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4efd90f2_e9bbd8da",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-11-26T09:02:33Z",
+      "side": 0,
+      "message": "Ah, thank you, it shouldn\u0027t be. Fixed.",
+      "parentUuid": "07e21123_a3139118",
+      "range": {
+        "startLine": 613,
+        "startChar": 2,
+        "endLine": 613,
+        "endChar": 41
+      },
+      "revId": "ca086a497cc46ecf6eea92baa99283e292291624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
