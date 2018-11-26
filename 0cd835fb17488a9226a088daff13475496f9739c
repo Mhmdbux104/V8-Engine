@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8defea44_917480b9",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2379,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T09:37:08Z",
+      "side": 1,
+      "message": "I agree with the previous comment that having this outside the !\u003d nullptr check looks unsafe; the ExternalReference construction dereferences the isolate arg. Let\u0027s just inline it at the callsites?",
+      "revId": "0cd835fb17488a9226a088daff13475496f9739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d26c2429_9620d676",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2384,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T09:37:08Z",
+      "side": 1,
+      "message": "nit: Push(scratch)",
+      "revId": "0cd835fb17488a9226a088daff13475496f9739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1cab661_2a0db8b1",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T09:37:08Z",
+      "side": 1,
+      "message": "Pop(scratch)",
+      "revId": "0cd835fb17488a9226a088daff13475496f9739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07ffcff4_aba60452",
+        "filename": "src/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T09:37:08Z",
+      "side": 1,
+      "message": "Are these caller-saved? May be worth a short comment :) Also the call-pop sequence to get the pc.",
+      "revId": "0cd835fb17488a9226a088daff13475496f9739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da153522_b71c0c6f",
+        "filename": "src/isolate.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T09:37:08Z",
+      "side": 1,
+      "message": "leftover",
+      "revId": "0cd835fb17488a9226a088daff13475496f9739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01cb49a5_530e074a",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 5427,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T09:37:08Z",
+      "side": 1,
+      "message": "Please comment why it\u0027s safe to clobber t5",
+      "revId": "0cd835fb17488a9226a088daff13475496f9739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ab87dce_2e3e7c51",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 5428,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T09:37:08Z",
+      "side": 1,
+      "message": "There\u0027s an AreAliased helper for that.",
+      "revId": "0cd835fb17488a9226a088daff13475496f9739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08e23aff_fab3fa66",
+        "filename": "src/mips/macro-assembler-mips.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 5434,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T09:37:08Z",
+      "side": 1,
+      "message": "ComputeCodeStartAddress does something similar, but without a Call. Just fyi, although it may be nice to stay consistent. No strong opinion.",
+      "revId": "0cd835fb17488a9226a088daff13475496f9739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1284fa3_00718f4f",
+        "filename": "src/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 5790,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-26T09:37:08Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "0cd835fb17488a9226a088daff13475496f9739c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
