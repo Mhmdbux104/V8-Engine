@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "202beb6b_6e03047f",
+        "filename": "test/mjsunit/es9/regress/regress-904167.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-26T04:21:03Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to set these flags manually, as the test driver has a variant where it sets them automatically.",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 45
+      },
+      "revId": "6a7252f2b36ea91dfdf6e027705503f212639362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eabdfa9b_e56c366c",
+        "filename": "test/mjsunit/es9/regress/regress-904167.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-26T04:21:03Z",
+      "side": 1,
+      "message": "Does this need so many iterations to hit the bug?",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "6a7252f2b36ea91dfdf6e027705503f212639362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
