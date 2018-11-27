@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d5d88bfc_458e74a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-27T13:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c9f78b1_86b07030",
+      "revId": "902b86553434c7e372b6eafb6fae402db0d44192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "934c8625_071693bf",
         "filename": "tools/locs.py",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a41cfbdb_3aca7337",
+        "filename": "tools/locs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-27T13:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "934c8625_071693bf",
+      "range": {
+        "startLine": 285,
+        "startChar": 21,
+        "endLine": 285,
+        "endChar": 48
+      },
+      "revId": "902b86553434c7e372b6eafb6fae402db0d44192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd8e02ea_284ab631",
         "filename": "tools/locs.py",
         "patchSetId": 1
@@ -62,6 +104,30 @@
       "revId": "902b86553434c7e372b6eafb6fae402db0d44192",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee8bb60_6fcd80e8",
+        "filename": "tools/locs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-27T13:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd8e02ea_284ab631",
+      "range": {
+        "startLine": 320,
+        "startChar": 6,
+        "endLine": 321,
+        "endChar": 89
+      },
+      "revId": "902b86553434c7e372b6eafb6fae402db0d44192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
