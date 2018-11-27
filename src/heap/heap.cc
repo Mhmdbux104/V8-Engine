@@ -2512,6 +2512,12 @@ bool Heap::IsLargeObject(HeapObject* object) {
          new_lo_space()->Contains(object);
 }
 
+bool Heap::IsInYoungGeneration(HeapObject* object) {
+  return Heap::InNewSpace(object) ||
+         (MemoryChunk::FromHeapObject(object)->IsInNewLargeObjectSpace() &&
+          !scavenger_collector_->IsSurvivingNewLargeObject(object));
+}
+
 #ifdef ENABLE_SLOW_DCHECKS
 namespace {
 
