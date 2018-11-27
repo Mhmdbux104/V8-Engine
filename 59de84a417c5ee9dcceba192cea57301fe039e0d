@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04e16ead_12178efd",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-27T19:51:17Z",
+      "side": 1,
+      "message": "let\u0027s reset status before doing the icu call -- see my other comment for the reasoning. Please make this change in the other changes as well",
+      "revId": "59de84a417c5ee9dcceba192cea57301fe039e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

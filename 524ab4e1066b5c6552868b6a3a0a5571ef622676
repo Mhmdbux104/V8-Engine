@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b58e3dbc_011075e9",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-11-27T19:51:17Z",
+      "side": 0,
+      "message": "I think it\u0027s useful to have this because if in the future we refactor this part out then we might no reset the status variable to a non error value. In general I like to follow the pattern of:\n(a) reset status\n(b) call icu\n(c) check status\n\nThis helps with the code review as well as I no longer have to thread through the value of status through this entire function.",
+      "revId": "524ab4e1066b5c6552868b6a3a0a5571ef622676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
