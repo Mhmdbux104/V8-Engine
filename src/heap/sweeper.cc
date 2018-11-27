@@ -318,6 +318,12 @@ int Sweeper::RawSweep(Page* p, FreeListRebuildingMode free_list_mode,
     Map map = object->synchronized_map();
     int size = object->SizeFromMap(map);
     live_bytes += size;
+    // Descriptor arrays have additional marking information that needs
+    // to be cleared.
+    if (map->instance_type() == DESCRIPTOR_ARRAY_TYPE) {
+      reinterpret_cast<DescriptorArray*>(object)
+          ->set_number_of_marked_descriptors(0);
+    }
     if (rebuild_skip_list) {
       int new_region_start = SkipList::RegionNumber(free_end);
       int new_region_end =

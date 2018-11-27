@@ -182,6 +182,17 @@ inline void MarkingBarrierForElements(Heap* heap, HeapObject* object) {
   Heap::MarkingBarrierForElementsSlow(heap, object);
 }
 
+inline void MarkingBarrierForDescriptorArray(Heap* heap,
+                                             HeapObject* descriptor_array,
+                                             int number_of_own_descriptors) {
+  heap_internals::MemoryChunk* chunk =
+      heap_internals::MemoryChunk::FromHeapObject(descriptor_array);
+  if (!chunk->IsMarking()) return;
+
+  Heap::MarkingBarrierForDescriptorArraySlow(heap, descriptor_array,
+                                             number_of_own_descriptors);
+}
+
 inline void MarkingBarrierForCode(Code host, RelocInfo* rinfo,
                                   HeapObject* object) {
   DCHECK(!HasWeakHeapObjectTag(object));
