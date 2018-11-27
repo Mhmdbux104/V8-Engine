@@ -135,20 +135,14 @@ const char* FeedbackMetadata::Kind2String(FeedbackSlotKind kind) {
       return "LoadGlobalNotInsideTypeof";
     case FeedbackSlotKind::kLoadKeyed:
       return "LoadKeyed";
-    case FeedbackSlotKind::kStoreNamedSloppy:
-      return "StoreNamedSloppy";
-    case FeedbackSlotKind::kStoreNamedStrict:
-      return "StoreNamedStrict";
+    case FeedbackSlotKind::kStoreNamed:
+      return "StoreNamed";
     case FeedbackSlotKind::kStoreOwnNamed:
       return "StoreOwnNamed";
-    case FeedbackSlotKind::kStoreGlobalSloppy:
-      return "StoreGlobalSloppy";
-    case FeedbackSlotKind::kStoreGlobalStrict:
-      return "StoreGlobalStrict";
-    case FeedbackSlotKind::kStoreKeyedSloppy:
-      return "StoreKeyedSloppy";
-    case FeedbackSlotKind::kStoreKeyedStrict:
-      return "StoreKeyedStrict";
+    case FeedbackSlotKind::kStoreGlobal:
+      return "StoreGlobal";
+    case FeedbackSlotKind::kStoreKeyed:
+      return "StoreKeyed";
     case FeedbackSlotKind::kStoreInArrayLiteral:
       return "StoreInArrayLiteral";
     case FeedbackSlotKind::kBinaryOp:
@@ -228,8 +222,7 @@ Handle<FeedbackVector> FeedbackVector::New(Isolate* isolate,
     switch (kind) {
       case FeedbackSlotKind::kLoadGlobalInsideTypeof:
       case FeedbackSlotKind::kLoadGlobalNotInsideTypeof:
-      case FeedbackSlotKind::kStoreGlobalSloppy:
-      case FeedbackSlotKind::kStoreGlobalStrict:
+      case FeedbackSlotKind::kStoreGlobal:
         vector->set(index, isolate->heap()->empty_weak_cell(),
                     SKIP_WRITE_BARRIER);
         break;
@@ -252,11 +245,9 @@ Handle<FeedbackVector> FeedbackVector::New(Isolate* isolate,
         break;
       case FeedbackSlotKind::kLoadProperty:
       case FeedbackSlotKind::kLoadKeyed:
-      case FeedbackSlotKind::kStoreNamedSloppy:
-      case FeedbackSlotKind::kStoreNamedStrict:
+      case FeedbackSlotKind::kStoreNamed:
       case FeedbackSlotKind::kStoreOwnNamed:
-      case FeedbackSlotKind::kStoreKeyedSloppy:
-      case FeedbackSlotKind::kStoreKeyedStrict:
+      case FeedbackSlotKind::kStoreKeyed:
       case FeedbackSlotKind::kStoreInArrayLiteral:
       case FeedbackSlotKind::kStoreDataPropertyInLiteral:
       case FeedbackSlotKind::kTypeProfile:
@@ -402,8 +393,7 @@ Handle<FixedArray> FeedbackNexus::EnsureExtraArrayOfSize(int length) {
 void FeedbackNexus::ConfigureUninitialized() {
   Isolate* isolate = GetIsolate();
   switch (kind()) {
-    case FeedbackSlotKind::kStoreGlobalSloppy:
-    case FeedbackSlotKind::kStoreGlobalStrict:
+    case FeedbackSlotKind::kStoreGlobal:
     case FeedbackSlotKind::kLoadGlobalNotInsideTypeof:
     case FeedbackSlotKind::kLoadGlobalInsideTypeof: {
       SetFeedback(isolate->heap()->empty_weak_cell(), SKIP_WRITE_BARRIER);
@@ -454,10 +444,8 @@ bool FeedbackNexus::Clear() {
       feedback_updated = true;
       break;
 
-    case FeedbackSlotKind::kStoreNamedSloppy:
-    case FeedbackSlotKind::kStoreNamedStrict:
-    case FeedbackSlotKind::kStoreKeyedSloppy:
-    case FeedbackSlotKind::kStoreKeyedStrict:
+    case FeedbackSlotKind::kStoreNamed:
+    case FeedbackSlotKind::kStoreKeyed:
     case FeedbackSlotKind::kStoreInArrayLiteral:
     case FeedbackSlotKind::kStoreOwnNamed:
     case FeedbackSlotKind::kLoadProperty:
@@ -468,8 +456,7 @@ bool FeedbackNexus::Clear() {
       }
       break;
 
-    case FeedbackSlotKind::kStoreGlobalSloppy:
-    case FeedbackSlotKind::kStoreGlobalStrict:
+    case FeedbackSlotKind::kStoreGlobal:
     case FeedbackSlotKind::kLoadGlobalNotInsideTypeof:
     case FeedbackSlotKind::kLoadGlobalInsideTypeof:
     case FeedbackSlotKind::kCall:
@@ -525,8 +512,7 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
       UNREACHABLE();
       break;
 
-    case FeedbackSlotKind::kStoreGlobalSloppy:
-    case FeedbackSlotKind::kStoreGlobalStrict:
+    case FeedbackSlotKind::kStoreGlobal:
     case FeedbackSlotKind::kLoadGlobalNotInsideTypeof:
     case FeedbackSlotKind::kLoadGlobalInsideTypeof: {
       if (feedback->IsSmi()) return MONOMORPHIC;
@@ -539,10 +525,8 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
       return UNINITIALIZED;
     }
 
-    case FeedbackSlotKind::kStoreNamedSloppy:
-    case FeedbackSlotKind::kStoreNamedStrict:
-    case FeedbackSlotKind::kStoreKeyedSloppy:
-    case FeedbackSlotKind::kStoreKeyedStrict:
+    case FeedbackSlotKind::kStoreNamed:
+    case FeedbackSlotKind::kStoreKeyed:
     case FeedbackSlotKind::kStoreInArrayLiteral:
     case FeedbackSlotKind::kStoreOwnNamed:
     case FeedbackSlotKind::kLoadProperty:

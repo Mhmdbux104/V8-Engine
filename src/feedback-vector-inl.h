@@ -72,13 +72,10 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
     case FeedbackSlotKind::kLoadGlobalInsideTypeof:
     case FeedbackSlotKind::kLoadGlobalNotInsideTypeof:
     case FeedbackSlotKind::kLoadKeyed:
-    case FeedbackSlotKind::kStoreNamedSloppy:
-    case FeedbackSlotKind::kStoreNamedStrict:
+    case FeedbackSlotKind::kStoreNamed:
     case FeedbackSlotKind::kStoreOwnNamed:
-    case FeedbackSlotKind::kStoreGlobalSloppy:
-    case FeedbackSlotKind::kStoreGlobalStrict:
-    case FeedbackSlotKind::kStoreKeyedSloppy:
-    case FeedbackSlotKind::kStoreKeyedStrict:
+    case FeedbackSlotKind::kStoreGlobal:
+    case FeedbackSlotKind::kStoreKeyed:
     case FeedbackSlotKind::kStoreInArrayLiteral:
     case FeedbackSlotKind::kStoreDataPropertyInLiteral:
       return 2;
@@ -170,8 +167,12 @@ void FeedbackVector::set(int index, Object* value, WriteBarrierMode mode) {
   CONDITIONAL_WRITE_BARRIER(GetHeap(), this, offset, value, mode);
 }
 
-inline Object** FeedbackVector::slots_start() {
+Object** FeedbackVector::slots_start() {
   return HeapObject::RawField(this, kFeedbackSlotsOffset);
+}
+
+LanguageMode FeedbackVector::language_mode() const {
+  return shared_function_info()->language_mode();
 }
 
 // Helper function to transform the feedback to BinaryOperationHint.
@@ -258,13 +259,10 @@ void FeedbackVector::ComputeCounts(int* with_type_info, int* generic,
       case FeedbackSlotKind::kLoadGlobalInsideTypeof:
       case FeedbackSlotKind::kLoadGlobalNotInsideTypeof:
       case FeedbackSlotKind::kLoadKeyed:
-      case FeedbackSlotKind::kStoreNamedSloppy:
-      case FeedbackSlotKind::kStoreNamedStrict:
+      case FeedbackSlotKind::kStoreNamed:
       case FeedbackSlotKind::kStoreOwnNamed:
-      case FeedbackSlotKind::kStoreGlobalSloppy:
-      case FeedbackSlotKind::kStoreGlobalStrict:
-      case FeedbackSlotKind::kStoreKeyedSloppy:
-      case FeedbackSlotKind::kStoreKeyedStrict:
+      case FeedbackSlotKind::kStoreGlobal:
+      case FeedbackSlotKind::kStoreKeyed:
       case FeedbackSlotKind::kStoreInArrayLiteral:
       case FeedbackSlotKind::kStoreDataPropertyInLiteral:
       case FeedbackSlotKind::kTypeProfile: {
@@ -373,6 +371,10 @@ FeedbackSlot FeedbackMetadataIterator::Next() {
 
 int FeedbackMetadataIterator::entry_size() const {
   return FeedbackMetadata::GetSlotSize(kind());
+}
+
+LanguageMode FeedbackNexus::GetLanguageMode() const {
+  return vector()->language_mode();
 }
 
 Object* FeedbackNexus::GetFeedback() const { return vector()->Get(slot()); }

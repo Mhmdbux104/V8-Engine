@@ -17,6 +17,7 @@ namespace internal {
 
 using compiler::CodeAssemblerState;
 using compiler::Node;
+using compiler::TNode;
 
 //////////////////// Private helpers.
 
@@ -773,7 +774,7 @@ void AccessorAssembler::HandleStoreICNativeDataProperty(
   Node* accessor_info = LoadDescriptorValue(LoadMap(holder), descriptor);
   CSA_CHECK(this, IsAccessorInfo(accessor_info));
 
-  Node* language_mode = GetLanguageMode(p->vector, p->slot);
+  Node* language_mode = GetLanguageMode(p->vector);
 
   TailCallRuntime(Runtime::kStoreCallbackProperty, p->context, p->receiver,
                   holder, accessor_info, p->name, p->value, language_mode);
@@ -1136,15 +1137,11 @@ void AccessorAssembler::HandleStoreICProtoHandler(
   }
 }
 
-Node* AccessorAssembler::GetLanguageMode(Node* vector, Node* slot) {
-  VARIABLE(var_language_mode, MachineRepresentation::kTaggedSigned,
-           SmiConstant(LanguageMode::kStrict));
-  Label language_mode_determined(this);
-  BranchIfStrictMode(vector, slot, &language_mode_determined);
-  var_language_mode.Bind(SmiConstant(LanguageMode::kSloppy));
-  Goto(&language_mode_determined);
-  BIND(&language_mode_determined);
-  return var_language_mode.value();
+TNode<Smi> AccessorAssembler::GetLanguageMode(
+    SloppyTNode<FeedbackVector> vector) {
+  return SelectConstant<Smi>(
+      IsStrictMode(vector), SmiConstant(LanguageMode::kStrict),
+      SmiConstant(LanguageMode::kSloppy), MachineRepresentation::kTaggedSigned);
 }
 
 void AccessorAssembler::HandleStoreToProxy(const StoreICParameters* p,
@@ -1156,7 +1153,7 @@ void AccessorAssembler::HandleStoreToProxy(const StoreICParameters* p,
   Label if_index(this), if_unique_name(this),
       to_name_failed(this, Label::kDeferred);
 
-  Node* language_mode = GetLanguageMode(p->vector, p->slot);
+  Node* language_mode = GetLanguageMode(p->vector);
 
   if (support_elements == kSupportElements) {
     TryToName(p->name, &if_index, &var_index, &if_unique_name, &var_unique,
@@ -1728,8 +1725,18 @@ void AccessorAssembler::NameDictionaryNegativeLookup(Node* object, Node* name,
   BIND(&done);
 }
 
-void AccessorAssembler::BranchIfStrictMode(Node* vector, Node* slot,
-                                           Label* if_strict) {
+TNode<BoolT> AccessorAssembler::IsStrictMode(
+    SloppyTNode<FeedbackVector> vector) {
+  TNode<SharedFunctionInfo> shared_info = LoadObjectField<SharedFunctionInfo>(
+      vector, FeedbackVector::kSharedFunctionInfoOffset);
+
+  TNode<Uint32T> compiler_hints = LoadObjectField<Uint32T>(
+      shared_info, SharedFunctionInfo::kCompilerHintsOffset);
+
+  return IsSetWord32<SharedFunctionInfo::IsStrictBit>(compiler_hints);
+}
+
+Node* AccessorAssembler::GetSlotKind(Node* vector, Node* slot) {
   Node* sfi =
       LoadObjectField(vector, FeedbackVector::kSharedFunctionInfoOffset);
   Node* metadata =
@@ -1753,16 +1760,7 @@ void AccessorAssembler::BranchIfStrictMode(Node* vector, Node* slot,
   Node* shift = Int32Mul(word_offset, Int32Constant(kBitsPerItem));
   const int kMask = FeedbackMetadata::VectorICComputer::kMask;
   Node* kind = Word32And(Word32Shr(data, shift), Int32Constant(kMask));
-
-  STATIC_ASSERT(FeedbackSlotKind::kStoreGlobalSloppy <=
-                FeedbackSlotKind::kLastSloppyKind);
-  STATIC_ASSERT(FeedbackSlotKind::kStoreKeyedSloppy <=
-                FeedbackSlotKind::kLastSloppyKind);
-  STATIC_ASSERT(FeedbackSlotKind::kStoreNamedSloppy <=
-                FeedbackSlotKind::kLastSloppyKind);
-  GotoIfNot(Int32LessThanOrEqual(kind, Int32Constant(static_cast<int>(
-                                           FeedbackSlotKind::kLastSloppyKind))),
-            if_strict);
+  return kind;
 }
 
 void AccessorAssembler::InvalidateValidityCellIfPrototype(Node* map,

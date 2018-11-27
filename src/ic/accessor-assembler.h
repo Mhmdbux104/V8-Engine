@@ -6,6 +6,7 @@
 #define V8_IC_ACCESSOR_ASSEMBLER_H_
 
 #include "src/code-stub-assembler.h"
+#include "src/feedback-vector.h"
 
 namespace v8 {
 namespace internal {
@@ -58,7 +59,7 @@ class AccessorAssembler : public CodeStubAssembler {
 
   struct LoadICParameters {
     LoadICParameters(Node* context, Node* receiver, Node* name, Node* slot,
-                     Node* vector, Node* holder = nullptr)
+                     SloppyTNode<FeedbackVector> vector, Node* holder = nullptr)
         : context(context),
           receiver(receiver),
           name(name),
@@ -70,7 +71,7 @@ class AccessorAssembler : public CodeStubAssembler {
     Node* receiver;
     Node* name;
     Node* slot;
-    Node* vector;
+    SloppyTNode<FeedbackVector> vector;
     Node* holder;
   };
 
@@ -103,7 +104,10 @@ class AccessorAssembler : public CodeStubAssembler {
       ElementSupport support_elements = kOnlyProperties);
   void JumpIfDataProperty(Node* details, Label* writable, Label* readonly);
 
-  void BranchIfStrictMode(Node* vector, Node* slot, Label* if_strict);
+  TNode<BoolT> IsStrictMode(SloppyTNode<FeedbackVector> vector);
+  TNode<Smi> GetLanguageMode(SloppyTNode<FeedbackVector> vector);
+
+  Node* GetSlotKind(Node* vector, Node* slot);
 
   void InvalidateValidityCellIfPrototype(Node* map, Node* bitfield2 = nullptr);
 
@@ -229,8 +233,6 @@ class AccessorAssembler : public CodeStubAssembler {
                            const OnCodeHandler& on_code_handler,
                            const OnFoundOnReceiver& on_found_on_receiver,
                            Label* miss, ICMode ic_mode);
-
-  Node* GetLanguageMode(Node* vector, Node* slot);
 
   Node* PrepareValueForStore(Node* handler_word, Node* holder,
                              Representation representation, Node* transition,

@@ -1550,9 +1550,8 @@ void BytecodeGenerator::VisitForInAssignment(Expression* expr) {
       const AstRawString* name =
           property->key()->AsLiteral()->AsRawPropertyName();
       builder()->LoadAccumulatorWithRegister(value);
-      FeedbackSlot slot = feedback_spec()->AddStoreICSlot(language_mode());
-      builder()->StoreNamedProperty(object, name, feedback_index(slot),
-                                    language_mode());
+      FeedbackSlot slot = feedback_spec()->AddStoreICSlot();
+      builder()->StoreNamedProperty(object, name, feedback_index(slot));
       builder()->LoadAccumulatorWithRegister(value);
       break;
     }
@@ -1563,9 +1562,8 @@ void BytecodeGenerator::VisitForInAssignment(Expression* expr) {
       Register object = VisitForRegisterValue(property->obj());
       Register key = VisitForRegisterValue(property->key());
       builder()->LoadAccumulatorWithRegister(value);
-      FeedbackSlot slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
-      builder()->StoreKeyedProperty(object, key, feedback_index(slot),
-                                    language_mode());
+      FeedbackSlot slot = feedback_spec()->AddKeyedStoreICSlot();
+      builder()->StoreKeyedProperty(object, key, feedback_index(slot));
       builder()->LoadAccumulatorWithRegister(value);
       break;
     }
@@ -1898,12 +1896,12 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
 
     if (FunctionLiteral::NeedsHomeObject(
             expr->instance_fields_initializer_function())) {
-      FeedbackSlot slot = feedback_spec()->AddStoreICSlot(language_mode());
+      FeedbackSlot slot = feedback_spec()->AddStoreICSlot();
       builder()->LoadAccumulatorWithRegister(prototype).StoreHomeObjectProperty(
-          initializer, feedback_index(slot), language_mode());
+          initializer, feedback_index(slot));
     }
 
-    FeedbackSlot slot = feedback_spec()->AddStoreICSlot(language_mode());
+    FeedbackSlot slot = feedback_spec()->AddStoreICSlot();
     builder()
         ->LoadAccumulatorWithRegister(initializer)
         .StoreClassFieldsInitializer(class_constructor, feedback_index(slot))
@@ -1916,11 +1914,10 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr) {
         VisitForRegisterValue(expr->static_fields_initializer());
 
     if (FunctionLiteral::NeedsHomeObject(expr->static_fields_initializer())) {
-      FeedbackSlot slot = feedback_spec()->AddStoreICSlot(language_mode());
+      FeedbackSlot slot = feedback_spec()->AddStoreICSlot();
       builder()
           ->LoadAccumulatorWithRegister(class_constructor)
-          .StoreHomeObjectProperty(initializer, feedback_index(slot),
-                                   language_mode());
+          .StoreHomeObjectProperty(initializer, feedback_index(slot));
     }
 
     builder()
@@ -2334,14 +2331,13 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
     DCHECK(!subexpr->IsSpread());
     if (CompileTimeValue::IsCompileTimeValue(subexpr)) continue;
     if (slot.IsInvalid()) {
-      slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
+      slot = feedback_spec()->AddKeyedStoreICSlot();
     }
     builder()
         ->LoadLiteral(Smi::FromInt(array_index))
         .StoreAccumulatorInRegister(index);
     VisitForAccumulatorValue(subexpr);
-    builder()->StoreKeyedProperty(literal, index, feedback_index(slot),
-                                  language_mode());
+    builder()->StoreKeyedProperty(literal, index, feedback_index(slot));
   }
   if (iter != expr->EndValue()) {
     builder()->LoadLiteral(array_index).StoreAccumulatorInRegister(index);
@@ -2351,7 +2347,7 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
     FeedbackSlot index_slot = feedback_spec()->AddBinaryOpICSlot();
     // TODO(neis): Only create length_slot when there are holes.
     FeedbackSlot length_slot =
-        feedback_spec()->AddStoreICSlot(LanguageMode::kStrict);
+        feedback_spec()->AddStoreICSlot();
     for (; iter != expr->EndValue(); ++iter) {
       Expression* subexpr = *iter;
       if (subexpr->IsSpread()) {
@@ -2372,8 +2368,7 @@ void BytecodeGenerator::VisitArrayLiteral(ArrayLiteral* expr) {
             ->LoadAccumulatorWithRegister(index)
             .UnaryOperation(Token::INC, feedback_index(index_slot))
             .StoreAccumulatorInRegister(index)
-            .StoreNamedProperty(literal, length, feedback_index(length_slot),
-                                LanguageMode::kStrict);
+            .StoreNamedProperty(literal, length, feedback_index(length_slot));
       }
     }
   }
@@ -2659,7 +2654,7 @@ void BytecodeGenerator::BuildVariableAssignment(
       break;
     }
     case VariableLocation::UNALLOCATED: {
-      FeedbackSlot slot = GetCachedStoreGlobalICSlot(language_mode(), variable);
+      FeedbackSlot slot = GetCachedStoreGlobalICSlot(variable);
       builder()->StoreGlobal(variable->raw_name(), feedback_index(slot));
       break;
     }
@@ -2839,28 +2834,26 @@ void BytecodeGenerator::VisitAssignment(Assignment* expr) {
       break;
     }
     case NAMED_PROPERTY: {
-      FeedbackSlot slot = feedback_spec()->AddStoreICSlot(language_mode());
+      FeedbackSlot slot = feedback_spec()->AddStoreICSlot();
       Register value;
       if (!execution_result()->IsEffect()) {
         value = register_allocator()->NewRegister();
         builder()->StoreAccumulatorInRegister(value);
       }
-      builder()->StoreNamedProperty(object, name, feedback_index(slot),
-                                    language_mode());
+      builder()->StoreNamedProperty(object, name, feedback_index(slot));
       if (!execution_result()->IsEffect()) {
         builder()->LoadAccumulatorWithRegister(value);
       }
       break;
     }
     case KEYED_PROPERTY: {
-      FeedbackSlot slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
+      FeedbackSlot slot = feedback_spec()->AddKeyedStoreICSlot();
       Register value;
       if (!execution_result()->IsEffect()) {
         value = register_allocator()->NewRegister();
         builder()->StoreAccumulatorInRegister(value);
       }
-      builder()->StoreKeyedProperty(object, key, feedback_index(slot),
-                                    language_mode());
+      builder()->StoreKeyedProperty(object, key, feedback_index(slot));
       if (!execution_result()->IsEffect()) {
         builder()->LoadAccumulatorWithRegister(value);
       }
@@ -3860,28 +3853,26 @@ void BytecodeGenerator::VisitCountOperation(CountOperation* expr) {
       break;
     }
     case NAMED_PROPERTY: {
-      FeedbackSlot slot = feedback_spec()->AddStoreICSlot(language_mode());
+      FeedbackSlot slot = feedback_spec()->AddStoreICSlot();
       Register value;
       if (!execution_result()->IsEffect()) {
         value = register_allocator()->NewRegister();
         builder()->StoreAccumulatorInRegister(value);
       }
-      builder()->StoreNamedProperty(object, name, feedback_index(slot),
-                                    language_mode());
+      builder()->StoreNamedProperty(object, name, feedback_index(slot));
       if (!execution_result()->IsEffect()) {
         builder()->LoadAccumulatorWithRegister(value);
       }
       break;
     }
     case KEYED_PROPERTY: {
-      FeedbackSlot slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
+      FeedbackSlot slot = feedback_spec()->AddKeyedStoreICSlot();
       Register value;
       if (!execution_result()->IsEffect()) {
         value = register_allocator()->NewRegister();
         builder()->StoreAccumulatorInRegister(value);
       }
-      builder()->StoreKeyedProperty(object, key, feedback_index(slot),
-                                    language_mode());
+      builder()->StoreKeyedProperty(object, key, feedback_index(slot));
       if (!execution_result()->IsEffect()) {
         builder()->LoadAccumulatorWithRegister(value);
       }
@@ -4654,10 +4645,10 @@ void BytecodeGenerator::VisitSetHomeObject(Register value, Register home_object,
                                            LiteralProperty* property) {
   Expression* expr = property->value();
   if (FunctionLiteral::NeedsHomeObject(expr)) {
-    FeedbackSlot slot = feedback_spec()->AddStoreICSlot(language_mode());
+    FeedbackSlot slot = feedback_spec()->AddStoreICSlot();
     builder()
         ->LoadAccumulatorWithRegister(home_object)
-        .StoreHomeObjectProperty(value, feedback_index(slot), language_mode());
+        .StoreHomeObjectProperty(value, feedback_index(slot));
   }
 }
 
@@ -4975,16 +4966,13 @@ FeedbackSlot BytecodeGenerator::GetCachedLoadGlobalICSlot(
   return slot;
 }
 
-FeedbackSlot BytecodeGenerator::GetCachedStoreGlobalICSlot(
-    LanguageMode language_mode, Variable* variable) {
-  FeedbackSlotKind slot_kind = is_strict(language_mode)
-                                   ? FeedbackSlotKind::kStoreGlobalStrict
-                                   : FeedbackSlotKind::kStoreGlobalSloppy;
+FeedbackSlot BytecodeGenerator::GetCachedStoreGlobalICSlot(Variable* variable) {
+  FeedbackSlotKind slot_kind = FeedbackSlotKind::kStoreGlobal;
   FeedbackSlot slot = feedback_slot_cache()->Get(slot_kind, variable);
   if (!slot.IsInvalid()) {
     return slot;
   }
-  slot = feedback_spec()->AddStoreGlobalICSlot(language_mode);
+  slot = feedback_spec()->AddStoreGlobalICSlot();
   feedback_slot_cache()->Put(slot_kind, variable, slot);
   return slot;
 }

@@ -1000,8 +1000,7 @@ void BytecodeGraphBuilder::VisitStaGlobal() {
       CreateVectorSlotPair(bytecode_iterator().GetIndexOperand(1));
   Node* value = environment()->LookupAccumulator();
 
-  LanguageMode language_mode =
-      feedback.vector()->GetLanguageMode(feedback.slot());
+  LanguageMode language_mode = feedback.vector()->language_mode();
   const Operator* op = javascript()->StoreGlobal(language_mode, name, feedback);
   Node* node = NewNode(op, value);
   environment()->RecordAfterState(node, Environment::kAttachFrameState);
@@ -1372,8 +1371,7 @@ void BytecodeGraphBuilder::BuildNamedStore(StoreMode store_mode) {
     op = javascript()->StoreNamedOwn(name, feedback);
   } else {
     DCHECK_EQ(StoreMode::kNormal, store_mode);
-    LanguageMode language_mode =
-        feedback.vector()->GetLanguageMode(feedback.slot());
+    LanguageMode language_mode = feedback.vector()->language_mode();
     op = javascript()->StoreNamed(language_mode, name, feedback);
   }
 
@@ -1408,8 +1406,7 @@ void BytecodeGraphBuilder::VisitStaKeyedProperty() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
   VectorSlotPair feedback =
       CreateVectorSlotPair(bytecode_iterator().GetIndexOperand(2));
-  LanguageMode language_mode =
-      feedback.vector()->GetLanguageMode(feedback.slot());
+  LanguageMode language_mode = feedback.vector()->language_mode();
   const Operator* op = javascript()->StoreProperty(language_mode, feedback);
 
   JSTypeHintLowering::LoweringResult lowering =

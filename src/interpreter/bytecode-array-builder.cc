@@ -825,21 +825,15 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::CollectTypeProfile(int position) {
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreNamedProperty(
-    Register object, size_t name_index, int feedback_slot,
-    LanguageMode language_mode) {
-  // Ensure that language mode is in sync with the IC slot kind.
-  DCHECK_EQ(GetLanguageModeFromSlotKind(feedback_vector_spec()->GetKind(
-                FeedbackVector::ToSlot(feedback_slot))),
-            language_mode);
+    Register object, size_t name_index, int feedback_slot) {
   OutputStaNamedProperty(object, name_index, feedback_slot);
   return *this;
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreNamedProperty(
-    Register object, const AstRawString* name, int feedback_slot,
-    LanguageMode language_mode) {
+    Register object, const AstRawString* name, int feedback_slot) {
   size_t name_index = GetConstantPoolEntry(name);
-  return StoreNamedProperty(object, name_index, feedback_slot, language_mode);
+  return StoreNamedProperty(object, name_index, feedback_slot);
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreNamedOwnProperty(
@@ -854,12 +848,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreNamedOwnProperty(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreKeyedProperty(
-    Register object, Register key, int feedback_slot,
-    LanguageMode language_mode) {
-  // Ensure that language mode is in sync with the IC slot kind.
-  DCHECK_EQ(GetLanguageModeFromSlotKind(feedback_vector_spec()->GetKind(
-                FeedbackVector::ToSlot(feedback_slot))),
-            language_mode);
+    Register object, Register key, int feedback_slot) {
   OutputStaKeyedProperty(object, key, feedback_slot);
   return *this;
 }
@@ -871,16 +860,15 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreInArrayLiteral(
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreHomeObjectProperty(
-    Register object, int feedback_slot, LanguageMode language_mode) {
+    Register object, int feedback_slot) {
   size_t name_index = HomeObjectSymbolConstantPoolEntry();
-  return StoreNamedProperty(object, name_index, feedback_slot, language_mode);
+  return StoreNamedProperty(object, name_index, feedback_slot);
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::StoreClassFieldsInitializer(
     Register constructor, int feedback_slot) {
   size_t name_index = ClassFieldsSymbolConstantPoolEntry();
-  return StoreNamedProperty(constructor, name_index, feedback_slot,
-                            LanguageMode::kStrict);
+  return StoreNamedProperty(constructor, name_index, feedback_slot);
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadClassFieldsInitializer(

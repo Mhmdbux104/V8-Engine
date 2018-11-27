@@ -91,18 +91,11 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
       feedback_spec.AddLoadGlobalICSlot(NOT_INSIDE_TYPEOF);
   FeedbackSlot load_global_typeof_slot =
       feedback_spec.AddLoadGlobalICSlot(INSIDE_TYPEOF);
-  FeedbackSlot sloppy_store_global_slot =
-      feedback_spec.AddStoreGlobalICSlot(LanguageMode::kSloppy);
+  FeedbackSlot store_global_slot = feedback_spec.AddStoreGlobalICSlot();
   FeedbackSlot load_slot = feedback_spec.AddLoadICSlot();
   FeedbackSlot keyed_load_slot = feedback_spec.AddKeyedLoadICSlot();
-  FeedbackSlot sloppy_store_slot =
-      feedback_spec.AddStoreICSlot(LanguageMode::kSloppy);
-  FeedbackSlot strict_store_slot =
-      feedback_spec.AddStoreICSlot(LanguageMode::kStrict);
-  FeedbackSlot sloppy_keyed_store_slot =
-      feedback_spec.AddKeyedStoreICSlot(LanguageMode::kSloppy);
-  FeedbackSlot strict_keyed_store_slot =
-      feedback_spec.AddKeyedStoreICSlot(LanguageMode::kStrict);
+  FeedbackSlot store_slot = feedback_spec.AddStoreICSlot();
+  FeedbackSlot keyed_store_slot = feedback_spec.AddKeyedStoreICSlot();
   FeedbackSlot store_own_slot = feedback_spec.AddStoreOwnICSlot();
   FeedbackSlot store_array_element_slot =
       feedback_spec.AddStoreInArrayLiteralICSlot();
@@ -113,7 +106,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
       .LoadGlobal(name, load_global_slot.ToInt(), TypeofMode::NOT_INSIDE_TYPEOF)
       .LoadGlobal(name, load_global_typeof_slot.ToInt(),
                   TypeofMode::INSIDE_TYPEOF)
-      .StoreGlobal(name, sloppy_store_global_slot.ToInt());
+      .StoreGlobal(name, store_global_slot.ToInt());
 
   // Emit context operations.
   builder.PushContext(reg)
@@ -135,14 +128,8 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   // Emit load / store property operations.
   builder.LoadNamedProperty(reg, name, load_slot.ToInt())
       .LoadKeyedProperty(reg, keyed_load_slot.ToInt())
-      .StoreNamedProperty(reg, name, sloppy_store_slot.ToInt(),
-                          LanguageMode::kSloppy)
-      .StoreKeyedProperty(reg, reg, sloppy_keyed_store_slot.ToInt(),
-                          LanguageMode::kSloppy)
-      .StoreNamedProperty(reg, name, strict_store_slot.ToInt(),
-                          LanguageMode::kStrict)
-      .StoreKeyedProperty(reg, reg, strict_keyed_store_slot.ToInt(),
-                          LanguageMode::kStrict)
+      .StoreNamedProperty(reg, name, store_slot.ToInt())
+      .StoreKeyedProperty(reg, reg, keyed_store_slot.ToInt())
       .StoreNamedOwnProperty(reg, name, store_own_slot.ToInt())
       .StoreInArrayLiteral(reg, reg, store_array_element_slot.ToInt());
 
