@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2f828b9c_35950f69",
+        "filename": "test/intl/regress-8469.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-27T08:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d8a3cff_e31156db",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 80
+      },
+      "revId": "6e78cf8d759d11d0fd70a79fd0a12432e077ba43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1ee24a6_0ad13c5a",
         "filename": "test/intl/regress-8469.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "6e78cf8d759d11d0fd70a79fd0a12432e077ba43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a264f009_54fff788",
+        "filename": "test/intl/regress-8469.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-27T08:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1ee24a6_0ad13c5a",
+      "range": {
+        "startLine": 468,
+        "startChar": 2,
+        "endLine": 468,
+        "endChar": 84
+      },
+      "revId": "6e78cf8d759d11d0fd70a79fd0a12432e077ba43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -92,6 +140,30 @@
       "revId": "6e78cf8d759d11d0fd70a79fd0a12432e077ba43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7280e6b_c5d098b1",
+        "filename": "test/intl/regress-8469.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-27T08:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbd5011_3fa63812",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 47
+      },
+      "revId": "6e78cf8d759d11d0fd70a79fd0a12432e077ba43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
