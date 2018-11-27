@@ -1179,7 +1179,7 @@ void LiveEdit::PatchScript(Isolate* isolate, Handle<Script> script,
     }
   }
   SharedFunctionInfo::ScriptIterator it(isolate, *new_script);
-  for (SharedFunctionInfo sfi = it.Next(); !sfi.is_null(); sfi = it.Next()) {
+  while (SharedFunctionInfo sfi = it.Next()) {
     if (!sfi->HasBytecodeArray()) continue;
     FixedArray constants = sfi->GetBytecodeArray()->constant_pool();
     for (int i = 0; i < constants->length(); ++i) {
