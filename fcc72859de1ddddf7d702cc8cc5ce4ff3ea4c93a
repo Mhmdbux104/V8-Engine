@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "581c0b68_52418d40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-27T12:58:36Z",
+      "side": 1,
+      "message": "nit: that",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 47
+      },
+      "revId": "fcc72859de1ddddf7d702cc8cc5ce4ff3ea4c93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d2f0b8_f2a972fe",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-27T12:58:36Z",
+      "side": 1,
+      "message": "Calling this will_restart sounds better.",
+      "range": {
+        "startLine": 371,
+        "startChar": 7,
+        "endLine": 371,
+        "endChar": 22
+      },
+      "revId": "fcc72859de1ddddf7d702cc8cc5ce4ff3ea4c93a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
