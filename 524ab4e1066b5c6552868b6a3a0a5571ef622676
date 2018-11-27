@@ -16,6 +16,24 @@
       "revId": "524ab4e1066b5c6552868b6a3a0a5571ef622676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb305ea9_cf6bcd45",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-11-27T22:59:26Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b58e3dbc_011075e9",
+      "revId": "524ab4e1066b5c6552868b6a3a0a5571ef622676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
