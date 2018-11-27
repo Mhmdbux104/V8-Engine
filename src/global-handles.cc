@@ -74,9 +74,9 @@ class GlobalHandles::Node {
     *first_free = this;
   }
 
-  void Acquire(Object* object) {
+  void Acquire(Address object_ptr) {
     DCHECK(state() == FREE);
-    object_ = object->ptr();
+    object_ = object_ptr;
     class_id_ = v8::HeapProfiler::kPersistentHandleNoClassId;
     set_independent(false);
     set_active(false);
@@ -526,8 +526,7 @@ GlobalHandles::~GlobalHandles() {
   first_block_ = nullptr;
 }
 
-
-Handle<Object> GlobalHandles::Create(Object* value) {
+Handle<Object> GlobalHandles::Create(ObjectPtr value) {
   if (first_free_ == nullptr) {
     first_block_ = new NodeBlock(this, first_block_);
     first_block_->PutNodesOnFreeList(&first_free_);
@@ -536,7 +535,7 @@ Handle<Object> GlobalHandles::Create(Object* value) {
   // Take the first node in the free list.
   Node* result = first_free_;
   first_free_ = result->next_free();
-  result->Acquire(value);
+  result->Acquire(value.ptr());
   if (Heap::InNewSpace(value) && !result->is_in_new_space_list()) {
     new_space_nodes_.push_back(result);
     result->set_in_new_space_list(true);
@@ -544,8 +543,12 @@ Handle<Object> GlobalHandles::Create(Object* value) {
   return result->handle();
 }
 
+Handle<Object> GlobalHandles::Create(Object* value) {
+  return Create(ObjectPtr(reinterpret_cast<Address>(value)));
+}
+
 Handle<Object> GlobalHandles::Create(Address value) {
-  return Create(reinterpret_cast<Object*>(value));
+  return Create(ObjectPtr(value));
 }
 
 Handle<Object> GlobalHandles::CopyGlobal(Address* location) {
