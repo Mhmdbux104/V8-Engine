@@ -22,6 +22,30 @@
       "revId": "e0fd0ef5fed5bb24614718abd21964e7856a6aea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42c8816a_8a29b299",
+        "filename": "src/microtask-queue.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-11-27T12:50:41Z",
+      "side": 1,
+      "message": "SG. Can we avoid allocating the minimum buffer when both capacity_ and size_ are zero?",
+      "parentUuid": "0e5d3fe3_f3966989",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 15
+      },
+      "revId": "e0fd0ef5fed5bb24614718abd21964e7856a6aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
