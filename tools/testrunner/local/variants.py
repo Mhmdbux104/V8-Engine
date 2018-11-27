@@ -5,7 +5,7 @@
 # Use this to run several variants of the tests.
 ALL_VARIANT_FLAGS = {
   "code_serializer": [["--cache=code"]],
-  "default": [[]],
+  "default": [["--flush-bytecode"]],
   "future": [["--future"]],
   "gc_stats": [["--gc_stats=1"]],
   # Alias of exhaustive variants, but triggering new test framework features.
