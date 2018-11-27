@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d42492fe_8b8d05e2",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-27T08:51:28Z",
+      "side": 1,
+      "message": "Not quite. Terminating inside of Runtime.evaluate worked so far, because it usually is called without any JavaScript frames below it.\n\nTerminating inside of Debugger.evaluateOnCallFrame never worked, because by definition we have JavaScript frames below it. So after the evaluated script is terminated, we do not fire V8Debugger::terminateExecutionCompletedCallback.\n\nThis CL does not clear termination in more cases. The only difference wrt TryCatch is this:\n\nBefore this CL:\n\n{\n  v8::TryCatch trycatch(isolate);\n  // bottom-most call into V8\n  v8::ScriptCompiler::Compile(script)-\u003eRun(); // \u003c-- terminates\n  // termination is already cleared here\n  CHECK(!isolate-\u003eIsExecutionTerminating());\n  CHECK(trycatch-\u003eHasTerminated());\n}\n\n\nAfter this CL:\n\n{\n  v8::TryCatch trycatch(isolate);\n  // bottom-most call into V8\n  v8::ScriptCompiler::Compile(script)-\u003eRun(); // \u003c-- terminates\n  // termination is not yet cleared here\n  CHECK(isolate-\u003eIsExecutionTerminating());\n  CHECK(trycatch-\u003eHasTerminated());\n}  // termination is cleared here",
+      "parentUuid": "49b0e5ee_22e9fe09",
+      "revId": "3be74f337db4582520a232645225a414a079cbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "482dab23_3870a091",
         "filename": "test/inspector/debugger/terminate-execution-on-pause.js",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2018-11-26T22:56:17Z",
       "side": 1,
       "message": "Can we save this promise and await it at the end of this test on L42?\n\nCurrently, the next test `testTerminateRuntimeEvaluate`\u0027s expectation shows 2 instances of \"Execution was terminated\", the first of which belongs to this test\u0027s expectation.",
+      "revId": "3be74f337db4582520a232645225a414a079cbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3daf945d_10b1ffc2",
+        "filename": "test/inspector/debugger/terminate-execution-on-pause.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-27T08:51:28Z",
+      "side": 1,
+      "message": "Good call. Done.",
+      "parentUuid": "482dab23_3870a091",
       "revId": "3be74f337db4582520a232645225a414a079cbfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

@@ -16,6 +16,24 @@
       "revId": "d034d0882482866d4466d2341b3f4e4a502b22b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0276963e_9eb4f8be",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8985,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-27T08:51:28Z",
+      "side": 0,
+      "message": "Previously, if we leave the bottom-most V8 frame after termination, and we enter this through a MicrotasksScope, this termination check passes, and we call Isolate::RunMicrotasks. The important piece here is not so much that we run microtasks (I will fix this in another CL) at the end of RunMicrotasks, but that we call the MicrotasksCompletedCallback.\n\nNow, if we leave the bottom-most V8 frame after termination, we only clear the pending exception once we leave the v8::TryCatch scope around it. There are a few use cases where this has not happened yet when we leave the MicrotasksScope, so this termination check fails. We end up not calling MicrotasksCompletedCallback, which is required though.\n\nSo to recap: this is not so much to run microtasks, but to trigger the MicrotasksCompletedCallback.",
+      "parentUuid": "5cc690d6_5ee6eb7c",
+      "revId": "d034d0882482866d4466d2341b3f4e4a502b22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
