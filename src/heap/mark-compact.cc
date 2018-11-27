@@ -1174,6 +1174,11 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
       if (mode != MigrationMode::kFast)
         base->ExecuteMigrationObservers(dest, src, dst, size);
       dst->IterateBodyFast(dst->map(), size, base->record_visitor_);
+      // Descriptor arrays have additional marking information that needs
+      // to be cleared.
+      if (dst->IsDescriptorArray()) {
+        DescriptorArray::cast(dst)->set_number_of_marked_descriptors(0);
+      }
     } else if (dest == CODE_SPACE) {
       DCHECK_CODEOBJECT_SIZE(size, base->heap_->code_space());
       base->heap_->CopyBlock(dst_addr, src_addr, size);

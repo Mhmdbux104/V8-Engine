@@ -952,6 +952,9 @@ class MarkingVisitor final
   void VisitCustomWeakPointers(HeapObject* host, ObjectSlot start,
                                ObjectSlot end) final {}
 
+  V8_INLINE void VisitDescriptors(DescriptorArray* descriptor_array,
+                                  int number_of_own_descriptors);
+
  private:
   // Granularity in which FixedArrays are scanned if |fixed_array_mode|
   // is true.

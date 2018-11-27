@@ -372,12 +372,9 @@ void MarkingVisitor<fixed_array_mode, retaining_path_mode,
       VisitPointers(descriptors, descriptors->GetFirstPointerSlot(),
                     descriptors->GetDescriptorSlot(0));
     }
-    int start = 0;
-    int end = map->NumberOfOwnDescriptors();
-    if (start < end) {
-      VisitPointers(descriptors,
-                    MaybeObjectSlot(descriptors->GetDescriptorSlot(start)),
-                    MaybeObjectSlot(descriptors->GetDescriptorSlot(end)));
+    int number_of_own_descriptors = map->NumberOfOwnDescriptors();
+    if (number_of_own_descriptors) {
+      VisitDescriptors(descriptors, number_of_own_descriptors);
     }
   }
 
@@ -386,6 +383,28 @@ void MarkingVisitor<fixed_array_mode, retaining_path_mode,
   // pointer to it.
   Map::BodyDescriptor::IterateBody(
       map->map(), map, Map::BodyDescriptor::SizeOf(map->map(), map), this);
+}
+
+template <FixedArrayVisitationMode fixed_array_mode,
+          TraceRetainingPathMode retaining_path_mode, typename MarkingState>
+void MarkingVisitor<fixed_array_mode, retaining_path_mode, MarkingState>::
+    VisitDescriptors(DescriptorArray* descriptor_array,
+                     int number_of_own_descriptors) {
+  int16_t old_marked = descriptor_array->number_of_marked_descriptors();
+  int16_t new_marked = static_cast<int16_t>(number_of_own_descriptors);
+  DCHECK_EQ(static_cast<int>(new_marked), number_of_own_descriptors);
+  while (old_marked < new_marked) {
+    int16_t actual_marked = descriptor_array->cas_number_of_marked_descriptors(
+        old_marked, new_marked);
+    if (actual_marked == old_marked) {
+      VisitPointers(
+          descriptor_array,
+          MaybeObjectSlot(descriptor_array->GetDescriptorSlot(old_marked)),
+          MaybeObjectSlot(descriptor_array->GetDescriptorSlot(new_marked)));
+      break;
+    }
+    old_marked = actual_marked;
+  }
 }
 
 void MarkCompactCollector::MarkObject(HeapObject* host, HeapObject* obj) {
