@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "c57974c7_0a217052",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-27T13:29:12Z",
+      "side": 1,
+      "message": "Two things:\n1) If we spill a register which appears in a register pair, we always spill the whole pair. E.g. if local#0 is being held in {rax,rcx}, and we need to spill {rax}, then the whole local#0 will be marked as spilled. {rcx} can still have other uses though.\n2) EmitBinOp does not pin anything. The {lhs, rhs} is the initializer list used as \"try_first\" candidates. For pinned registers, it would be {LiftoffRegList::ForRegs(lhs, rhs)}. (Sorry, this is confusing, I know :/ )\nThis \"try_first\" list if only being used if one of the registers/register pairs in them is completely unused. Otherwise, we fall back to using any other free registers or spilling if needed.",
+      "parentUuid": "3c1db369_d0314fac",
+      "revId": "dc6524c68f30e0f57ef977efd353ee7dde37cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64f235bc_99518516",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 2
