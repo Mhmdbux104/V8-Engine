@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "009bf8ec_8da3e370",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-27T22:48:20Z",
+      "side": 1,
+      "message": "For MarkCompactCollector::AddTransitionArray, which moved to the -inl.h to avoid including transitions.h in mark-compact.h.\n\nYou\u0027re making a good point though; in the spirit of IWYU I\u0027ve explicitly added fixed-array-inl.h too.",
+      "parentUuid": "6ac617c4_26be8b91",
+      "revId": "5f3a0c7276f956e58f96da6cd4af866c09d91717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45f571bf_af62112b",
         "filename": "src/objects/map.h",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "5f3a0c7276f956e58f96da6cd4af866c09d91717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbf2cbe2_10fe3ea4",
+        "filename": "src/objects/map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-27T22:48:20Z",
+      "side": 1,
+      "message": "It\u0027s usually at the top because we usually want it in the \"public:\" section and being at the top makes that obvious -- similar to how deriving from NeverReadOnlySpaceObject was very obvious right in the class declaration.\n\nMutableBigInt is somewhat non-standard and puts it at the end because that\u0027s where it includes object-macros.h for a small section of the bigint.cc file.",
+      "parentUuid": "45f571bf_af62112b",
+      "revId": "5f3a0c7276f956e58f96da6cd4af866c09d91717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
