@@ -5608,6 +5608,27 @@ void Heap::MarkingBarrierForElementsSlow(Heap* heap, HeapObject* object) {
   }
 }
 
+void Heap::MarkingBarrierForDescriptorArraySlow(
+    Heap* heap, HeapObject* raw_descriptor_array,
+    int number_of_own_descriptors) {
+  DCHECK(heap->incremental_marking()->IsMarking());
+  DescriptorArray* descriptor_array =
+      DescriptorArray::cast(raw_descriptor_array);
+  int16_t old_marked = descriptor_array->number_of_marked_descriptors();
+  int16_t new_marked = static_cast<int16_t>(number_of_own_descriptors);
+  DCHECK_EQ(static_cast<int>(new_marked), number_of_own_descriptors);
+  while (old_marked < new_marked) {
+    int16_t actual_marked = descriptor_array->cas_number_of_marked_descriptors(
+        old_marked, new_marked);
+    if (actual_marked == old_marked) {
+      heap->incremental_marking()->MarkDescriptors(descriptor_array, old_marked,
+                                                   new_marked);
+      break;
+    }
+    old_marked = actual_marked;
+  }
+}
+
 void Heap::MarkingBarrierForCodeSlow(Code host, RelocInfo* rinfo,
                                      HeapObject* object) {
   Heap* heap = Heap::FromWritableHeapObject(host);

@@ -212,6 +212,9 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   // the concurrent marker.
   void MarkBlackAndPush(HeapObject* obj);
 
+  // Marks the range of descriptors in the given array.
+  void MarkDescriptors(DescriptorArray* array, int start, int end);
+
   bool IsCompacting() { return IsMarking() && is_compacting_; }
 
   void NotifyIncompleteScanOfObject(int unscanned_bytes) {
