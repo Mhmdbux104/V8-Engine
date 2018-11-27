@@ -143,14 +143,12 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   // in the accumulator.
   BytecodeArrayBuilder& StoreNamedProperty(Register object,
                                            const AstRawString* name,
-                                           int feedback_slot,
-                                           LanguageMode language_mode);
+                                           int feedback_slot);
   // Store a property named by a constant from the constant pool. The value to
   // be stored should be in the accumulator.
   BytecodeArrayBuilder& StoreNamedProperty(Register object,
                                            size_t constant_pool_entry,
-                                           int feedback_slot,
-                                           LanguageMode language_mode);
+                                           int feedback_slot);
   // Store an own property named by a constant from the constant pool. The
   // value to be stored should be in the accumulator.
   BytecodeArrayBuilder& StoreNamedOwnProperty(Register object,
@@ -159,8 +157,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   // Store a property keyed by a value in a register. The value to be stored
   // should be in the accumulator.
   BytecodeArrayBuilder& StoreKeyedProperty(Register object, Register key,
-                                           int feedback_slot,
-                                           LanguageMode language_mode);
+                                           int feedback_slot);
   // Store an own element in an array literal. The value to be stored should be
   // in the accumulator.
   BytecodeArrayBuilder& StoreInArrayLiteral(Register array, Register index,
@@ -168,8 +165,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   // Store the home object property. The value to be stored should be in the
   // accumulator.
   BytecodeArrayBuilder& StoreHomeObjectProperty(Register object,
-                                                int feedback_slot,
-                                                LanguageMode language_mode);
+                                                int feedback_slot);
 
   // Store the class fields property. The initializer to be stored should
   // be in the accumulator.

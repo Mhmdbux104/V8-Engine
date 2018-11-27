@@ -26,22 +26,15 @@ enum class FeedbackSlotKind {
   // There must be no such slots in the system.
   kInvalid,
 
-  // Sloppy kinds come first, for easy language mode testing.
-  kStoreGlobalSloppy,
-  kStoreNamedSloppy,
-  kStoreKeyedSloppy,
-  kLastSloppyKind = kStoreKeyedSloppy,
-
-  // Strict and language mode unaware kinds.
   kCall,
   kLoadProperty,
   kLoadGlobalNotInsideTypeof,
   kLoadGlobalInsideTypeof,
   kLoadKeyed,
-  kStoreGlobalStrict,
-  kStoreNamedStrict,
+  kStoreGlobal,
+  kStoreNamed,
   kStoreOwnNamed,
-  kStoreKeyedStrict,
+  kStoreKeyed,
   kStoreInArrayLiteral,
   kBinaryOp,
   kCompareOp,
@@ -73,13 +66,11 @@ inline bool IsKeyedLoadICKind(FeedbackSlotKind kind) {
 }
 
 inline bool IsStoreGlobalICKind(FeedbackSlotKind kind) {
-  return kind == FeedbackSlotKind::kStoreGlobalSloppy ||
-         kind == FeedbackSlotKind::kStoreGlobalStrict;
+  return kind == FeedbackSlotKind::kStoreGlobal;
 }
 
 inline bool IsStoreICKind(FeedbackSlotKind kind) {
-  return kind == FeedbackSlotKind::kStoreNamedSloppy ||
-         kind == FeedbackSlotKind::kStoreNamedStrict;
+  return kind == FeedbackSlotKind::kStoreNamed;
 }
 
 inline bool IsStoreOwnICKind(FeedbackSlotKind kind) {
@@ -91,8 +82,7 @@ inline bool IsStoreDataPropertyInLiteralKind(FeedbackSlotKind kind) {
 }
 
 inline bool IsKeyedStoreICKind(FeedbackSlotKind kind) {
-  return kind == FeedbackSlotKind::kStoreKeyedSloppy ||
-         kind == FeedbackSlotKind::kStoreKeyedStrict;
+  return kind == FeedbackSlotKind::kStoreKeyed;
 }
 
 inline bool IsStoreInArrayLiteralICKind(FeedbackSlotKind kind) {
@@ -112,19 +102,6 @@ inline TypeofMode GetTypeofModeFromSlotKind(FeedbackSlotKind kind) {
   return (kind == FeedbackSlotKind::kLoadGlobalInsideTypeof)
              ? INSIDE_TYPEOF
              : NOT_INSIDE_TYPEOF;
-}
-
-inline LanguageMode GetLanguageModeFromSlotKind(FeedbackSlotKind kind) {
-  DCHECK(IsStoreICKind(kind) || IsStoreOwnICKind(kind) ||
-         IsStoreGlobalICKind(kind) || IsKeyedStoreICKind(kind));
-  STATIC_ASSERT(FeedbackSlotKind::kStoreGlobalSloppy <=
-                FeedbackSlotKind::kLastSloppyKind);
-  STATIC_ASSERT(FeedbackSlotKind::kStoreKeyedSloppy <=
-                FeedbackSlotKind::kLastSloppyKind);
-  STATIC_ASSERT(FeedbackSlotKind::kStoreNamedSloppy <=
-                FeedbackSlotKind::kLastSloppyKind);
-  return (kind <= FeedbackSlotKind::kLastSloppyKind) ? LanguageMode::kSloppy
-                                                     : LanguageMode::kStrict;
 }
 
 std::ostream& operator<<(std::ostream& os, FeedbackSlotKind kind);
@@ -237,10 +214,7 @@ class FeedbackVector : public HeapObject {
     return GetTypeofModeFromSlotKind(GetKind(slot));
   }
 
-  // Returns language mode encoded into kind of given slot.
-  inline LanguageMode GetLanguageMode(FeedbackSlot slot) const {
-    return GetLanguageModeFromSlotKind(GetKind(slot));
-  }
+  inline LanguageMode language_mode() const;
 
 #ifdef OBJECT_PRINT
   // For gdb debugging.
@@ -344,29 +318,20 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
     return AddSlot(FeedbackSlotKind::kLoadKeyed);
   }
 
-  FeedbackSlot AddStoreICSlot(LanguageMode language_mode) {
-    STATIC_ASSERT(LanguageModeSize == 2);
-    return AddSlot(is_strict(language_mode)
-                       ? FeedbackSlotKind::kStoreNamedStrict
-                       : FeedbackSlotKind::kStoreNamedSloppy);
+  FeedbackSlot AddStoreICSlot() {
+    return AddSlot(FeedbackSlotKind::kStoreNamed);
   }
 
   FeedbackSlot AddStoreOwnICSlot() {
     return AddSlot(FeedbackSlotKind::kStoreOwnNamed);
   }
 
-  FeedbackSlot AddStoreGlobalICSlot(LanguageMode language_mode) {
-    STATIC_ASSERT(LanguageModeSize == 2);
-    return AddSlot(is_strict(language_mode)
-                       ? FeedbackSlotKind::kStoreGlobalStrict
-                       : FeedbackSlotKind::kStoreGlobalSloppy);
+  FeedbackSlot AddStoreGlobalICSlot() {
+    return AddSlot(FeedbackSlotKind::kStoreGlobal);
   }
 
-  FeedbackSlot AddKeyedStoreICSlot(LanguageMode language_mode) {
-    STATIC_ASSERT(LanguageModeSize == 2);
-    return AddSlot(is_strict(language_mode)
-                       ? FeedbackSlotKind::kStoreKeyedStrict
-                       : FeedbackSlotKind::kStoreKeyedSloppy);
+  FeedbackSlot AddKeyedStoreICSlot() {
+    return AddSlot(FeedbackSlotKind::kStoreKeyed);
   }
 
   FeedbackSlot AddStoreInArrayLiteralICSlot() {
@@ -571,9 +536,7 @@ class FeedbackNexus final {
   FeedbackSlot slot() const { return slot_; }
   FeedbackSlotKind kind() const { return kind_; }
 
-  inline LanguageMode GetLanguageMode() const {
-    return vector()->GetLanguageMode(slot());
-  }
+  inline LanguageMode GetLanguageMode() const;
 
   InlineCacheState ic_state() const { return StateFromFeedback(); }
   bool IsUninitialized() const { return StateFromFeedback() == UNINITIALIZED; }
