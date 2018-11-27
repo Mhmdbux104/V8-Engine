@@ -15,6 +15,7 @@
 #include "src/debug/debug.h"
 #include "src/ic/accessor-assembler.h"
 #include "src/ic/binary-op-assembler.h"
+#include "src/ic/ic.h"
 #include "src/interpreter/bytecode-flags.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter-assembler.h"
@@ -206,7 +207,7 @@ class InterpreterStoreGlobalAssembler : public InterpreterAssembler {
                                   OperandScale operand_scale)
       : InterpreterAssembler(state, bytecode, operand_scale) {}
 
-  void StaGlobalProperty() {
+  void StaGlobalProperty(LanguageMode language_mode) {
     Node* context = GetContext();
 
     // Store the global via the StoreGlobalIC.
@@ -216,7 +217,7 @@ class InterpreterStoreGlobalAssembler : public InterpreterAssembler {
     Node* smi_slot = SmiTag(raw_slot);
     Node* feedback_vector = LoadFeedbackVector();
     CallBuiltin(Builtins::kStoreGlobalIC, context, name, value, smi_slot,
-                feedback_vector);
+                feedback_vector, SmiConstant(language_mode));
     Dispatch();
   }
 };
@@ -226,7 +227,7 @@ class InterpreterStoreGlobalAssembler : public InterpreterAssembler {
 // Store the value in the accumulator into the global with name in constant pool
 // entry <name_index> in strict mode. Uses FeedBackVector slot <slot> if valid.
 IGNITION_HANDLER(StaGlobalStrict, InterpreterStoreGlobalAssembler) {
-  StaGlobalProperty();
+  StaGlobalProperty(LanguageMode::kStrict);
 }
 
 // StaGlobal <name_index> <slot>
@@ -234,7 +235,7 @@ IGNITION_HANDLER(StaGlobalStrict, InterpreterStoreGlobalAssembler) {
 // Store the value in the accumulator into the global with name in constant pool
 // entry <name_index> in sloppy mode. Uses FeedBackVector slot <slot> if valid.
 IGNITION_HANDLER(StaGlobalSloppy, InterpreterStoreGlobalAssembler) {
-  StaGlobalProperty();
+  StaGlobalProperty(LanguageMode::kSloppy);
 }
 
 // LdaContextSlot <context> <slot_index> <depth>
@@ -573,7 +574,8 @@ class InterpreterStoreNamedPropertyAssembler : public InterpreterAssembler {
                                          OperandScale operand_scale)
       : InterpreterAssembler(state, bytecode, operand_scale) {}
 
-  void StaNamedProperty(Callable ic) {
+  void StaNamedProperty(Callable ic, LanguageMode language_mode,
+                        bool is_own_property) {
     Node* code_target = HeapConstant(ic.code());
     Node* object = LoadRegisterAtOperandIndex(0);
     Node* name = LoadConstantPoolEntryAtOperandIndex(1);
@@ -582,8 +584,11 @@ class InterpreterStoreNamedPropertyAssembler : public InterpreterAssembler {
     Node* smi_slot = SmiTag(raw_slot);
     Node* feedback_vector = LoadFeedbackVector();
     Node* context = GetContext();
-    Node* result = CallStub(ic.descriptor(), code_target, context, object, name,
-                            value, smi_slot, feedback_vector);
+    int flags = StoreIC::LanguageModeBits::encode(language_mode) |
+                StoreIC::OwnPropertyBits::encode(is_own_property);
+    Node* result =
+        CallStub(ic.descriptor(), code_target, context, object, name, value,
+                 smi_slot, feedback_vector, SmiConstant(flags));
     // To avoid special logic in the deoptimizer to re-materialize the value in
     // the accumulator, we overwrite the accumulator after the IC call. It
     // doesn't really matter what we write to the accumulator here, since we
@@ -602,7 +607,7 @@ class InterpreterStoreNamedPropertyAssembler : public InterpreterAssembler {
 IGNITION_HANDLER(StaNamedPropertyStrict,
                  InterpreterStoreNamedPropertyAssembler) {
   Callable ic = Builtins::CallableFor(isolate(), Builtins::kStoreIC);
-  StaNamedProperty(ic);
+  StaNamedProperty(ic, LanguageMode::kStrict, false);
 }
 
 // StaNamedPropertySloppy <object> <name_index> <slot>
@@ -613,7 +618,7 @@ IGNITION_HANDLER(StaNamedPropertyStrict,
 IGNITION_HANDLER(StaNamedPropertySloppy,
                  InterpreterStoreNamedPropertyAssembler) {
   Callable ic = Builtins::CallableFor(isolate(), Builtins::kStoreIC);
-  StaNamedProperty(ic);
+  StaNamedProperty(ic, LanguageMode::kSloppy, false);
 }
 
 // StaNamedOwnProperty <object> <name_index> <slot>
@@ -623,7 +628,7 @@ IGNITION_HANDLER(StaNamedPropertySloppy,
 // accumulator.
 IGNITION_HANDLER(StaNamedOwnProperty, InterpreterStoreNamedPropertyAssembler) {
   Callable ic = CodeFactory::StoreOwnICInOptimizedCode(isolate());
-  StaNamedProperty(ic);
+  StaNamedProperty(ic, LanguageMode::kStrict, true);
 }
 
 class InterpreterStoreKeyedPropertyAssembler : public InterpreterAssembler {
@@ -633,7 +638,7 @@ class InterpreterStoreKeyedPropertyAssembler : public InterpreterAssembler {
                                          OperandScale operand_scale)
       : InterpreterAssembler(state, bytecode, operand_scale) {}
 
-  void StaKeyedProperty() {
+  void StaKeyedProperty(LanguageMode language_mode) {
     Node* object = LoadRegisterAtOperandIndex(0);
     Node* name = LoadRegisterAtOperandIndex(1);
     Node* value = GetAccumulator();
@@ -641,8 +646,9 @@ class InterpreterStoreKeyedPropertyAssembler : public InterpreterAssembler {
     Node* smi_slot = SmiTag(raw_slot);
     Node* feedback_vector = LoadFeedbackVector();
     Node* context = GetContext();
-    Node* result = CallBuiltin(Builtins::kKeyedStoreIC, context, object, name,
-                               value, smi_slot, feedback_vector);
+    Node* result =
+        CallBuiltin(Builtins::kKeyedStoreIC, context, object, name, value,
+                    smi_slot, feedback_vector, SmiConstant(language_mode));
     // To avoid special logic in the deoptimizer to re-materialize the value in
     // the accumulator, we overwrite the accumulator after the IC call. It
     // doesn't really matter what we write to the accumulator here, since we
@@ -677,7 +683,7 @@ IGNITION_HANDLER(StaNamedPropertyNoFeedback,
 // the key <key> with the value in the accumulator in strict mode.
 IGNITION_HANDLER(StaKeyedPropertyStrict,
                  InterpreterStoreKeyedPropertyAssembler) {
-  StaKeyedProperty();
+  StaKeyedProperty(LanguageMode::kStrict);
 }
 
 // StaKeyedPropertySloppy <object> <key> <slot>
@@ -686,7 +692,7 @@ IGNITION_HANDLER(StaKeyedPropertyStrict,
 // the key <key> with the value in the accumulator in sloppy mode.
 IGNITION_HANDLER(StaKeyedPropertySloppy,
                  InterpreterStoreKeyedPropertyAssembler) {
-  StaKeyedProperty();
+  StaKeyedProperty(LanguageMode::kSloppy);
 }
 
 // StaInArrayLiteral <array> <index> <slot>
