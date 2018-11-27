@@ -125,21 +125,59 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   class Snapshot final {
    public:
+    Snapshot()
+        : outer_scope_and_calls_eval_(nullptr, false),
+          top_unresolved_(),
+          top_local_() {}
     inline explicit Snapshot(Scope* scope);
+
     ~Snapshot() {
-      // Restore previous calls_eval bit if needed.
+      // If we're still active, restore eval flag.
+      if (outer_scope_and_calls_eval_.GetPointer() != nullptr) {
+        RestoreEvalFlag();
+      }
+    }
+
+    void RestoreEvalFlag() {
+      // Restore previous calls_eval bit on the outer scope.
       if (outer_scope_and_calls_eval_.GetPayload()) {
         outer_scope_and_calls_eval_->scope_calls_eval_ = true;
       }
     }
 
-    void Reparent(DeclarationScope* new_parent) const;
+    Snapshot& operator=(Snapshot&& source) V8_NOEXCEPT {
+      outer_scope_and_calls_eval_ = source.outer_scope_and_calls_eval_,
+      top_inner_scope_ = source.top_inner_scope_;
+      top_unresolved_ = source.top_unresolved_;
+      top_local_ = source.top_local_;
+      called_eval_ = outer_scope_and_calls_eval_->scope_calls_eval_;
+
+      source.RestoreEvalFlag();
+      source.Clear();
+
+      return *this;
+    }
+
+    void Reparent(DeclarationScope* new_parent);
 
    private:
+    void Clear() {
+      outer_scope_and_calls_eval_.SetPointer(nullptr);
+      outer_scope_and_calls_eval_.SetPayload(false);
+      top_inner_scope_ = nullptr;
+      top_local_ = base::ThreadedList<Variable>::Iterator();
+      top_unresolved_ = UnresolvedList::Iterator();
+    }
+
     PointerWithPayload<Scope, bool, 1> outer_scope_and_calls_eval_;
     Scope* top_inner_scope_;
     UnresolvedList::Iterator top_unresolved_;
     base::ThreadedList<Variable>::Iterator top_local_;
+    bool called_eval_ = false;
+
+    // Disallow copy and move.
+    Snapshot(const Snapshot&) = delete;
+    Snapshot(Snapshot&&) = delete;
   };
 
   enum class DeserializationMode { kIncludingVariables, kScopesOnly };
