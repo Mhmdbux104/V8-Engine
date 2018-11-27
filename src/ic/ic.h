@@ -297,6 +297,9 @@ class StoreIC : public IC {
   bool LookupForWrite(LookupIterator* it, Handle<Object> value,
                       StoreOrigin store_origin);
 
+  class LanguageModeBits : public BitField<LanguageMode, 0, 1> {};
+  class OwnPropertyBits : public BitField<bool, LanguageModeBits::kNext, 1> {};
+
  protected:
   // Stub accessors.
   virtual Handle<Code> slow_stub() const {
