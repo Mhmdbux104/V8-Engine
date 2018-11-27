@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "38c5bb78_0e744c7e",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-27T13:00:21Z",
+      "side": 1,
+      "message": "I am not sure if that would be an invalid state.\nLook at LiftoffCompiler::EmitBinOp.\nIt pops rhs and lhs, then finds unused registers for dst. If both rhs and lhs are still used (e.g. via locals), we call GetUnusedRegister for i64 without any pinned registers. If there are no free registers, we will choose two registers for spilling, and return them. Those two registers can be any registers. They can completely or partially overlap lhs or rhs or both.\nThe fuzzers should be able to find this, but if you agree that this is a problem I would prefer to fix it right away.",
+      "parentUuid": "813c9ed5_a731cdc4",
+      "revId": "dc6524c68f30e0f57ef977efd353ee7dde37cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64f235bc_99518516",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 2
@@ -69,6 +87,24 @@
       "revId": "dc6524c68f30e0f57ef977efd353ee7dde37cbb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b92d5d76_ddf0f6ad",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-27T13:00:21Z",
+      "side": 1,
+      "message": "Ack. I couldn\u0027t follow completely, but it would be nice to see the simplified code.",
+      "parentUuid": "55baa86f_7a1b883f",
+      "revId": "dc6524c68f30e0f57ef977efd353ee7dde37cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +157,24 @@
       "revId": "dc6524c68f30e0f57ef977efd353ee7dde37cbb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3806bfd9_d152aee5",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-27T13:00:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "20587a7a_7ef5fef2",
+      "revId": "dc6524c68f30e0f57ef977efd353ee7dde37cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
