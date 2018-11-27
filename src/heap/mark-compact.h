@@ -934,6 +934,7 @@ class MarkingVisitor final
   V8_INLINE int VisitJSDataView(Map map, JSDataView* object);
   V8_INLINE int VisitJSTypedArray(Map map, JSTypedArray* object);
   V8_INLINE int VisitMap(Map map, Map object);
+  V8_INLINE int VisitDescriptorArray(Map map, DescriptorArray* object);
   V8_INLINE int VisitTransitionArray(Map map, TransitionArray* object);
   V8_INLINE int VisitJSWeakCell(Map map, JSWeakCell* object);
 
@@ -951,6 +952,9 @@ class MarkingVisitor final
   // reconstructed after GC.
   void VisitCustomWeakPointers(HeapObject* host, ObjectSlot start,
                                ObjectSlot end) final {}
+
+  V8_INLINE void VisitDescriptors(DescriptorArray* descriptor_array,
+                                  int number_of_own_descriptors);
 
  private:
   // Granularity in which FixedArrays are scanned if |fixed_array_mode|
