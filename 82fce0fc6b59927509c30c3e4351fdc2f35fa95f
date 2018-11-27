@@ -142,6 +142,30 @@
       "revId": "82fce0fc6b59927509c30c3e4351fdc2f35fa95f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1226fdfb_44455f62",
+        "filename": "src/allocation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-27T11:35:32Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/1351007",
+      "parentUuid": "66c7e3db_50f1a259",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 61
+      },
+      "revId": "82fce0fc6b59927509c30c3e4351fdc2f35fa95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
