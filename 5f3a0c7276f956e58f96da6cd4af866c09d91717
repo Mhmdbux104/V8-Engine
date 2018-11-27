@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ac617c4_26be8b91",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-27T19:13:52Z",
+      "side": 1,
+      "message": "Out of curiosity, why was this include needed? I\u0027d have thought fixed-array-inl.h would be the thing to add.",
+      "revId": "5f3a0c7276f956e58f96da6cd4af866c09d91717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f571bf_af62112b",
+        "filename": "src/objects/map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-27T19:13:52Z",
+      "side": 1,
+      "message": "Style question: in the BigInt CL, this went at the bottom, here it\u0027s at the top. Any particular reason?",
+      "revId": "5f3a0c7276f956e58f96da6cd4af866c09d91717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
