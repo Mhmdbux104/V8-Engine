@@ -46,6 +46,30 @@
       "revId": "e0fd0ef5fed5bb24614718abd21964e7856a6aea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86840429_e59cd731",
+        "filename": "src/microtask-queue.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-27T12:53:49Z",
+      "side": 1,
+      "message": "Yes, not allocating when capacity_ is zero makes sense.\nI see that it is handled by \"if (capacity_ \u003c\u003d kMinimumCapacity)\"",
+      "parentUuid": "42c8816a_8a29b299",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 15
+      },
+      "revId": "e0fd0ef5fed5bb24614718abd21964e7856a6aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
