@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aa6e8fd_ce0189f5",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-27T18:41:52Z",
+      "side": 1,
+      "message": "Let\u0027s move this to EvaluateScope destructor. That\u0027s exactly the RAII scope for wrapping evaluations which can terminate.",
+      "revId": "3a92e582388a7520f80f0860f8f2d595d81be340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd1e14ec_196ebc06",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-27T18:41:52Z",
+      "side": 1,
+      "message": "Looks like this is true when and only when m_terminateExecutionCallback is non-null. Can we drop this bool?",
+      "revId": "3a92e582388a7520f80f0860f8f2d595d81be340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ffabc81_83a19c8f",
+        "filename": "test/inspector/debugger/terminate-execution-on-pause.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-27T18:41:52Z",
+      "side": 1,
+      "message": "Let\u0027s await this resume to avoid flakiness.",
+      "revId": "3a92e582388a7520f80f0860f8f2d595d81be340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b8f5082_d5cde4ba",
+        "filename": "test/inspector/debugger/terminate-execution-on-pause.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-27T18:41:52Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "3a92e582388a7520f80f0860f8f2d595d81be340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
