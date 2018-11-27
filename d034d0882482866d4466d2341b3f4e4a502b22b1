@@ -34,6 +34,24 @@
       "revId": "d034d0882482866d4466d2341b3f4e4a502b22b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "943d222e_87f9aa64",
+        "filename": "src/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8985,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-11-27T11:08:51Z",
+      "side": 0,
+      "message": "I see, so dropping this ensures the callback will definitely trigger when needed.  Thank you for explaining.",
+      "parentUuid": "0276963e_9eb4f8be",
+      "revId": "d034d0882482866d4466d2341b3f4e4a502b22b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

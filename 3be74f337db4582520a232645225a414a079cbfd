@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "15f49a8a_82ce529c",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1230559
+      },
+      "writtenOn": "2018-11-27T11:08:51Z",
+      "side": 1,
+      "message": "I see.  This makes sense to clear after exiting the TryCatch.  And since clearing termination now happens at a different time, we need an explicit reportTermination().",
+      "parentUuid": "d42492fe_8b8d05e2",
+      "revId": "3be74f337db4582520a232645225a414a079cbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "482dab23_3870a091",
         "filename": "test/inspector/debugger/terminate-execution-on-pause.js",
         "patchSetId": 6
