@@ -3760,7 +3760,7 @@ void NewLargeObjectSpace::FreeAllObjects() {
         current);
     current = next_current;
   }
-  DCHECK_EQ(objects_size_, 0);
+  objects_size_ = 0;
 }
 
 CodeLargeObjectSpace::CodeLargeObjectSpace(Heap* heap)
