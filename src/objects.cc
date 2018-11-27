@@ -14731,13 +14731,10 @@ bool Code::IsIsolateIndependent(Isolate* isolate) {
   constexpr int all_real_modes_mask =
       (1 << (RelocInfo::LAST_REAL_RELOC_MODE + 1)) - 1;
   constexpr int mode_mask = all_real_modes_mask &
-                            ~RelocInfo::ModeMask(RelocInfo::COMMENT) &
                             ~RelocInfo::ModeMask(RelocInfo::CONST_POOL) &
                             ~RelocInfo::ModeMask(RelocInfo::OFF_HEAP_TARGET) &
                             ~RelocInfo::ModeMask(RelocInfo::VENEER_POOL);
   STATIC_ASSERT(RelocInfo::LAST_REAL_RELOC_MODE == RelocInfo::VENEER_POOL);
-  STATIC_ASSERT(RelocInfo::ModeMask(RelocInfo::COMMENT) ==
-                (1 << RelocInfo::COMMENT));
   STATIC_ASSERT(mode_mask ==
                 (RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
                  RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET) |
@@ -15122,10 +15119,13 @@ void Code::Disassemble(const char* name, std::ostream& os, Address current_pc) {
         has_safepoint_info() ? safepoint_table_offset() : size;
     int constant_pool_offset = this->constant_pool_offset();
     int handler_offset = handler_table_offset() ? handler_table_offset() : size;
+    int comments_offset =
+        code_comments_offset() <= 0 ? size : code_comments_offset();
 
     // Stop before reaching any embedded tables
     int code_size =
-        Min(handler_offset, Min(safepoint_offset, constant_pool_offset));
+        Min(Min(handler_offset, Min(safepoint_offset, constant_pool_offset)),
+            comments_offset);
     os << "Instructions (size = " << code_size << ")\n";
     DisassembleCodeRange(isolate, os, *this, InstructionStart(), code_size,
                          current_pc);
@@ -15212,6 +15212,10 @@ void Code::Disassemble(const char* name, std::ostream& os, Address current_pc) {
         reinterpret_cast<byte*>(unwinding_info_end()));
     eh_frame_disassembler.DisassembleToStream(os);
     os << "\n";
+  }
+
+  if (code_comments_offset() > 0) {
+    PrintCodeCommentsSection(os, code_comments());
   }
 }
 #endif  // ENABLE_DISASSEMBLER

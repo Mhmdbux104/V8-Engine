@@ -126,7 +126,6 @@ int HandlerTable::LengthForRange(int entries) {
 // static
 int HandlerTable::EmitReturnTableStart(Assembler* masm, int entries) {
   masm->DataAlign(sizeof(int32_t));  // Make sure entries are aligned.
-  masm->RecordComment(";;; Exception handler table.");
   int table_start = masm->pc_offset();
   masm->dd(entries);
   return table_start;

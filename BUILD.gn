@@ -1149,6 +1149,10 @@ template("run_mksnapshot") {
       args += [ rebase_path(v8_embed_script, root_build_dir) ]
     }
 
+    if (v8_enable_debugging_features) {
+      args += [ "--code-comments" ]
+    }
+
     if (v8_enable_fast_mksnapshot) {
       args += [
         "--no-turbo-rewrite-far-jumps",
@@ -1734,6 +1738,8 @@ v8_source_set("v8_base") {
     "src/char-predicates.cc",
     "src/char-predicates.h",
     "src/checks.h",
+    "src/code-comments.cc",
+    "src/code-comments.h",
     "src/code-events.h",
     "src/code-factory.cc",
     "src/code-factory.h",
@@ -2242,7 +2248,6 @@ v8_source_set("v8_base") {
     "src/lookup-inl.h",
     "src/lookup.cc",
     "src/lookup.h",
-    "src/lsan.h",
     "src/machine-type.cc",
     "src/machine-type.h",
     "src/macro-assembler-inl.h",
