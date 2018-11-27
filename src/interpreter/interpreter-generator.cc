@@ -200,22 +200,41 @@ IGNITION_HANDLER(LdaGlobalInsideTypeof, InterpreterLoadGlobalAssembler) {
   LdaGlobal(kSlotOperandIndex, kNameOperandIndex, INSIDE_TYPEOF);
 }
 
+class InterpreterStoreGlobalAssembler : public InterpreterAssembler {
+ public:
+  InterpreterStoreGlobalAssembler(CodeAssemblerState* state, Bytecode bytecode,
+                                  OperandScale operand_scale)
+      : InterpreterAssembler(state, bytecode, operand_scale) {}
+
+  void StaGlobalProperty() {
+    Node* context = GetContext();
+
+    // Store the global via the StoreGlobalIC.
+    Node* name = LoadConstantPoolEntryAtOperandIndex(0);
+    Node* value = GetAccumulator();
+    Node* raw_slot = BytecodeOperandIdx(1);
+    Node* smi_slot = SmiTag(raw_slot);
+    Node* feedback_vector = LoadFeedbackVector();
+    CallBuiltin(Builtins::kStoreGlobalIC, context, name, value, smi_slot,
+                feedback_vector);
+    Dispatch();
+  }
+};
+
+// StaGlobalStrict <name_index> <slot>
+//
+// Store the value in the accumulator into the global with name in constant pool
+// entry <name_index> in strict mode. Uses FeedBackVector slot <slot> if valid.
+IGNITION_HANDLER(StaGlobalStrict, InterpreterStoreGlobalAssembler) {
+  StaGlobalProperty();
+}
+
 // StaGlobal <name_index> <slot>
 //
 // Store the value in the accumulator into the global with name in constant pool
-// entry <name_index> using FeedBackVector slot <slot>.
-IGNITION_HANDLER(StaGlobal, InterpreterAssembler) {
-  Node* context = GetContext();
-
-  // Store the global via the StoreGlobalIC.
-  Node* name = LoadConstantPoolEntryAtOperandIndex(0);
-  Node* value = GetAccumulator();
-  Node* raw_slot = BytecodeOperandIdx(1);
-  Node* smi_slot = SmiTag(raw_slot);
-  Node* feedback_vector = LoadFeedbackVector();
-  CallBuiltin(Builtins::kStoreGlobalIC, context, name, value, smi_slot,
-              feedback_vector);
-  Dispatch();
+// entry <name_index> in sloppy mode. Uses FeedBackVector slot <slot> if valid.
+IGNITION_HANDLER(StaGlobalSloppy, InterpreterStoreGlobalAssembler) {
+  StaGlobalProperty();
 }
 
 // LdaContextSlot <context> <slot_index> <depth>
@@ -575,12 +594,24 @@ class InterpreterStoreNamedPropertyAssembler : public InterpreterAssembler {
   }
 };
 
-// StaNamedProperty <object> <name_index> <slot>
+// StaNamedPropertyStrict <object> <name_index> <slot>
 //
-// Calls the StoreIC at FeedBackVector slot <slot> for <object> and
-// the name in constant pool entry <name_index> with the value in the
+// Calls the StoreIC in strict mode at FeedBackVector slot <slot> for <object>
+// and the name in constant pool entry <name_index> with the value in the
 // accumulator.
-IGNITION_HANDLER(StaNamedProperty, InterpreterStoreNamedPropertyAssembler) {
+IGNITION_HANDLER(StaNamedPropertyStrict,
+                 InterpreterStoreNamedPropertyAssembler) {
+  Callable ic = Builtins::CallableFor(isolate(), Builtins::kStoreIC);
+  StaNamedProperty(ic);
+}
+
+// StaNamedPropertySloppy <object> <name_index> <slot>
+//
+// Calls the StoreIC in sloppy mode at FeedBackVector slot <slot> for <object>
+// and the name in constant pool entry <name_index> with the value in the
+// accumulator.
+IGNITION_HANDLER(StaNamedPropertySloppy,
+                 InterpreterStoreNamedPropertyAssembler) {
   Callable ic = Builtins::CallableFor(isolate(), Builtins::kStoreIC);
   StaNamedProperty(ic);
 }
@@ -594,6 +625,33 @@ IGNITION_HANDLER(StaNamedOwnProperty, InterpreterStoreNamedPropertyAssembler) {
   Callable ic = CodeFactory::StoreOwnICInOptimizedCode(isolate());
   StaNamedProperty(ic);
 }
+
+class InterpreterStoreKeyedPropertyAssembler : public InterpreterAssembler {
+ public:
+  InterpreterStoreKeyedPropertyAssembler(CodeAssemblerState* state,
+                                         Bytecode bytecode,
+                                         OperandScale operand_scale)
+      : InterpreterAssembler(state, bytecode, operand_scale) {}
+
+  void StaKeyedProperty() {
+    Node* object = LoadRegisterAtOperandIndex(0);
+    Node* name = LoadRegisterAtOperandIndex(1);
+    Node* value = GetAccumulator();
+    Node* raw_slot = BytecodeOperandIdx(2);
+    Node* smi_slot = SmiTag(raw_slot);
+    Node* feedback_vector = LoadFeedbackVector();
+    Node* context = GetContext();
+    Node* result = CallBuiltin(Builtins::kKeyedStoreIC, context, object, name,
+                               value, smi_slot, feedback_vector);
+    // To avoid special logic in the deoptimizer to re-materialize the value in
+    // the accumulator, we overwrite the accumulator after the IC call. It
+    // doesn't really matter what we write to the accumulator here, since we
+    // restore to the correct value on the outside. Storing the result means we
+    // don't need to keep unnecessary state alive across the callstub.
+    SetAccumulator(result);
+    Dispatch();
+  }
+};
 
 // StaNamedPropertyNoFeedback <object> <name_index>
 //
@@ -613,27 +671,22 @@ IGNITION_HANDLER(StaNamedPropertyNoFeedback,
   Dispatch();
 }
 
-// StaKeyedProperty <object> <key> <slot>
+// StaKeyedPropertyStrict <object> <key> <slot>
 //
 // Calls the KeyedStoreIC at FeedbackVector slot <slot> for <object> and
-// the key <key> with the value in the accumulator.
-IGNITION_HANDLER(StaKeyedProperty, InterpreterAssembler) {
-  Node* object = LoadRegisterAtOperandIndex(0);
-  Node* name = LoadRegisterAtOperandIndex(1);
-  Node* value = GetAccumulator();
-  Node* raw_slot = BytecodeOperandIdx(2);
-  Node* smi_slot = SmiTag(raw_slot);
-  Node* feedback_vector = LoadFeedbackVector();
-  Node* context = GetContext();
-  Node* result = CallBuiltin(Builtins::kKeyedStoreIC, context, object, name,
-                             value, smi_slot, feedback_vector);
-  // To avoid special logic in the deoptimizer to re-materialize the value in
-  // the accumulator, we overwrite the accumulator after the IC call. It
-  // doesn't really matter what we write to the accumulator here, since we
-  // restore to the correct value on the outside. Storing the result means we
-  // don't need to keep unnecessary state alive across the callstub.
-  SetAccumulator(result);
-  Dispatch();
+// the key <key> with the value in the accumulator in strict mode.
+IGNITION_HANDLER(StaKeyedPropertyStrict,
+                 InterpreterStoreKeyedPropertyAssembler) {
+  StaKeyedProperty();
+}
+
+// StaKeyedPropertySloppy <object> <key> <slot>
+//
+// Calls the KeyedStoreIC at FeedbackVector slot <slot> for <object> and
+// the key <key> with the value in the accumulator in sloppy mode.
+IGNITION_HANDLER(StaKeyedPropertySloppy,
+                 InterpreterStoreKeyedPropertyAssembler) {
+  StaKeyedProperty();
 }
 
 // StaInArrayLiteral <array> <index> <slot>
