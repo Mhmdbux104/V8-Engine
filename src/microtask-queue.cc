@@ -111,6 +111,10 @@ int MicrotaskQueue::RunMicrotasks(Isolate* isolate) {
 
 void MicrotaskQueue::IterateMicrotasks(RootVisitor* visitor) {
   if (!size_) {
+    delete[] ring_buffer_;
+    ring_buffer_ = nullptr;
+    capacity_ = 0;
+    start_ = 0;
     return;
   }
 
