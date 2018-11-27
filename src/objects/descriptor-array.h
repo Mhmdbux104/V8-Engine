@@ -153,6 +153,8 @@ class DescriptorArray : public HeapObject {
 
   // Garbage collection support.
   DECL_INT16_ACCESSORS(number_of_marked_descriptors)
+  // Performs atomic compare-and-swap operation on number_of_marked_descriptors.
+  int16_t cas_number_of_marked_descriptors(int16_t expected, int16_t value);
   static constexpr int SizeFor(int number_of_all_descriptors) {
     return offset(number_of_all_descriptors * kEntrySize);
   }

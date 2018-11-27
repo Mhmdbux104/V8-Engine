@@ -1136,6 +1136,14 @@ RELAXED_INT16_ACCESSORS(DescriptorArray, number_of_marked_descriptors,
                         kNumberOfMarkedDescriptorsOffset)
 RELAXED_INT16_ACCESSORS(DescriptorArray, filler16bits, kFiller16BitsOffset)
 
+inline int16_t DescriptorArray::cas_number_of_marked_descriptors(
+    int16_t expected, int16_t value) {
+  return base::Relaxed_CompareAndSwap(
+      reinterpret_cast<base::Atomic16*>(
+          FIELD_ADDR(this, kNumberOfMarkedDescriptorsOffset)),
+      expected, value);
+}
+
 inline int16_t DescriptorArray::number_of_slack_descriptors() const {
   return number_of_all_descriptors() - number_of_descriptors();
 }

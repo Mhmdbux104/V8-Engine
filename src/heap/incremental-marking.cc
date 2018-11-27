@@ -149,6 +149,13 @@ void IncrementalMarking::MarkBlackAndPush(HeapObject* obj) {
   }
 }
 
+void IncrementalMarking::VisitDescriptors(DescriptorArray* descriptor_array,
+                                          int number_of_own_descriptors) {
+  IncrementalMarkingMarkingVisitor visitor(heap()->mark_compact_collector(),
+                                           marking_state());
+  visitor.VisitDescriptors(descriptor_array, number_of_own_descriptors);
+}
+
 void IncrementalMarking::NotifyLeftTrimming(HeapObject* from, HeapObject* to) {
   DCHECK(IsMarking());
   DCHECK(MemoryChunk::FromAddress(from->address())->SweepingDone());

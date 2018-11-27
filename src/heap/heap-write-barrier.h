@@ -63,6 +63,8 @@ void MarkingBarrier(HeapObjectPtr* object, ObjectSlot slot, Object* value);
 void MarkingBarrier(HeapObjectPtr* object, MaybeObjectSlot slot,
                     MaybeObject value);
 void MarkingBarrierForElements(Heap* heap, HeapObject* object);
+void MarkingBarrierForDescriptorArray(Heap* heap, HeapObject* descriptor_array,
+                                      int number_of_own_descriptors);
 void MarkingBarrierForCode(Code host, RelocInfo* rinfo, HeapObject* object);
 
 }  // namespace internal

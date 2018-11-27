@@ -212,6 +212,10 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   // the concurrent marker.
   void MarkBlackAndPush(HeapObject* obj);
 
+  // Ensures that all descriptors int range [0, number_of_own_descripts)
+  // are visited.
+  void VisitDescriptors(DescriptorArray* array, int number_of_own_descriptors);
+
   bool IsCompacting() { return IsMarking() && is_compacting_; }
 
   void NotifyIncompleteScanOfObject(int unscanned_bytes) {
