@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "69d298da_0750d467",
+        "filename": "src/log.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-27T08:04:27Z",
+      "side": 1,
+      "message": "lol, I\u0027ve got very very partial perception it seems.",
+      "parentUuid": "59455f39_df2dfce9",
+      "revId": "5284dd151fa327bb16483c9a449b38946399babc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6da06344_bec7603c",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 16
@@ -33,6 +51,24 @@
       "revId": "5284dd151fa327bb16483c9a449b38946399babc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5e8b27c_69071899",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-27T08:04:27Z",
+      "side": 1,
+      "message": "This is checked already in MapCreate and MapDetails, will move it inside the loop.",
+      "parentUuid": "6da06344_bec7603c",
+      "revId": "5284dd151fa327bb16483c9a449b38946399babc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "830d45a5_f2aceb30",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-27T08:04:27Z",
+      "side": 1,
+      "message": "because all users (aka the ObjectDeserializer) of new_allocation_sites_ have deserializing_user_code set :).\n\nAccording to https://cs.chromium.org/chromium/src/v8/src/snapshot/startup-deserializer.cc?type\u003dcs\u0026q\u003dset_allocation_sites_list\u0026g\u003d0\u0026l\u003d54 for full startup deserialization the AllocationSites are set up separately, and you probably don\u0027t want to walk the full heap again for partial deserialiation.",
+      "parentUuid": "f4fb634e_e5950b65",
+      "revId": "5284dd151fa327bb16483c9a449b38946399babc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bd312a7_072681a5",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 16
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "a8597465_ee513477",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-27T08:04:27Z",
+      "side": 1,
+      "message": "Good catch, that was not on purpose, I wanted to drop only the deserializing_user_code() check.",
+      "parentUuid": "0bd312a7_072681a5",
+      "revId": "5284dd151fa327bb16483c9a449b38946399babc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8c4a08f_5a5e66ef",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 16
@@ -84,6 +156,24 @@
       "revId": "5284dd151fa327bb16483c9a449b38946399babc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "424d3fb5_d6c1c91e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-27T08:04:27Z",
+      "side": 1,
+      "message": "The map is not fully initialized yet. I just rechecked and I get errors on unitialized backpointer.",
+      "parentUuid": "d8c4a08f_5a5e66ef",
+      "revId": "5284dd151fa327bb16483c9a449b38946399babc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

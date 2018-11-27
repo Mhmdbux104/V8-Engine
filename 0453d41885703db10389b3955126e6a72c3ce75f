@@ -16,6 +16,24 @@
       "revId": "0453d41885703db10389b3955126e6a72c3ce75f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36727604_1b54fd3a",
+        "filename": "src/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 9842,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-11-27T08:04:27Z",
+      "side": 0,
+      "message": "This causes duplicate MapEvents, ConnectTransition does emit a MapEvent and from the special elements transition symbol you can figure out what it was indeed.",
+      "parentUuid": "c6a613a3_9f5305d2",
+      "revId": "0453d41885703db10389b3955126e6a72c3ce75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
