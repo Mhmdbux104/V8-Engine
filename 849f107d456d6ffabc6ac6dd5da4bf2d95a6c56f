@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f58bc043_71659b8e",
+        "filename": "src/assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-27T13:34:56Z",
+      "side": 1,
+      "message": "Ack. Ah, missed that part, thanks for clarifying. Just disregard this comment then.",
+      "parentUuid": "4e051d62_00f5adf9",
+      "range": {
+        "startLine": 206,
+        "startChar": 5,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "849f107d456d6ffabc6ac6dd5da4bf2d95a6c56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5eece0f3_811b9a22",
         "filename": "src/assembler.h",
         "patchSetId": 14

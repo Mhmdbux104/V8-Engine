@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb5f8441_8d63ed60",
+        "filename": "src/code-reference.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-27T13:34:56Z",
+      "side": 1,
+      "message": "nit: Lets use {return kind_ \u003d\u003d JS ? js_code_-\u003ecode_comments() : wasm_code_-\u003ecode_comments()} for readability, then it is easy to see that this is in sync with all the other getters above.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "3399610c9bbfd9cde100eaabea7ba2bc03849058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17d185a4_8d1b3f00",
+        "filename": "src/heap/code-stats.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-27T13:34:56Z",
+      "side": 1,
+      "message": "nit: Lets keep these alpha-sorted.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "3399610c9bbfd9cde100eaabea7ba2bc03849058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c1f5e6b_ae9d50cb",
+        "filename": "src/objects/code.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-27T13:34:56Z",
+      "side": 1,
+      "message": "nit: Lets add a short \"[code_comments_offset]: Offset of the code comment section.\" or similar just to indicate that this is an object field as well.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 39
+      },
+      "revId": "3399610c9bbfd9cde100eaabea7ba2bc03849058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
