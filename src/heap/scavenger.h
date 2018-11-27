@@ -35,6 +35,11 @@ class ScavengerCollector {
 
   void CollectGarbage();
 
+  bool IsSurvivingNewLargeObject(HeapObject* object) {
+    return surviving_new_large_objects_.find(object) !=
+           surviving_new_large_objects_.end();
+  }
+
  private:
   void MergeSurvivingNewLargeObjects(
       const SurvivingNewLargeObjectsMap& objects);
