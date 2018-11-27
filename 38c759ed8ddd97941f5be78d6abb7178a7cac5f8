@@ -22,6 +22,30 @@
       "revId": "38c759ed8ddd97941f5be78d6abb7178a7cac5f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f5bd9a2_4732a0e0",
+        "filename": "src/global-handles.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-27T22:55:22Z",
+      "side": 1,
+      "message": "No reason. Done.",
+      "parentUuid": "3c105c10_94369b17",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 22
+      },
+      "revId": "38c759ed8ddd97941f5be78d6abb7178a7cac5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
