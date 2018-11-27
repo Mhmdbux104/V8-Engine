@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "3c1db369_d0314fac",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2018-11-27T13:21:13Z",
+      "side": 1,
+      "message": "LiftoffCompiler::EmitBinOp only doesn\u0027t pin left and right if it doesn\u0027t have to because result_rc is a different type. So GetUnusedRegister here always pins lhs and rhs, meaning that the returned register cannot overlap with them.\nGetUnusedRegister also always spills the register before returning.\nThe occurence of a high_gp() being spilt and a low_gp() not being spilt would break all of the implementation code that handles it as nowhere are spilt values handled directly.\n\nI fail to see how this case could arise, and if it could then it would be a bug on the side of the generic code, not the implementation code.",
+      "parentUuid": "38c5bb78_0e744c7e",
+      "revId": "dc6524c68f30e0f57ef977efd353ee7dde37cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64f235bc_99518516",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 2
