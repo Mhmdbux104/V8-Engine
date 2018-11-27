@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4e051d62_00f5adf9",
+        "filename": "src/assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-27T13:19:19Z",
+      "side": 1,
+      "message": "We could if we also move the db(byte b) method; those have slightly different behavior on all platforms, because they check all kinds of invariants.",
+      "parentUuid": "fc51620b_39ec81cb",
+      "range": {
+        "startLine": 206,
+        "startChar": 5,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "849f107d456d6ffabc6ac6dd5da4bf2d95a6c56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5eece0f3_811b9a22",
         "filename": "src/assembler.h",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "849f107d456d6ffabc6ac6dd5da4bf2d95a6c56f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16eb9680_bfc0127f",
+        "filename": "src/assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-27T13:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eece0f3_811b9a22",
+      "range": {
+        "startLine": 248,
+        "startChar": 22,
+        "endLine": 248,
+        "endChar": 38
+      },
+      "revId": "849f107d456d6ffabc6ac6dd5da4bf2d95a6c56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b21f2d0c_e051764c",
+        "filename": "src/code-reference.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-27T13:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27f73400_18cc8cbc",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "849f107d456d6ffabc6ac6dd5da4bf2d95a6c56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "002337c0_944e2c81",
         "filename": "src/disassembler.cc",
         "patchSetId": 14
@@ -91,6 +163,30 @@
       "revId": "849f107d456d6ffabc6ac6dd5da4bf2d95a6c56f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f38424eb_dd915551",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-27T13:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "002337c0_944e2c81",
+      "range": {
+        "startLine": 286,
+        "startChar": 22,
+        "endLine": 286,
+        "endChar": 35
+      },
+      "revId": "849f107d456d6ffabc6ac6dd5da4bf2d95a6c56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
