@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "e720ab02_b5c196da",
+        "filename": "src/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3921a732_8bb75fd2",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00f1ccc8_3ae10791",
         "filename": "src/assembler.h",
         "patchSetId": 3
@@ -468,6 +486,24 @@
       "side": 1,
       "message": "I think it is trying to gauge how much of our generated assembly has an associated comment that explains what it does. Not sure there is any point in maintaining this further.",
       "parentUuid": "ba3edf53_aceb5853",
+      "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adcb37a0_6646efbf",
+        "filename": "src/heap/code-stats.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Yeah +1 on removal. Maybe this made sense at some point I don\u0027t think it does currently.",
+      "parentUuid": "16362976_4c7cab88",
       "revId": "11390b23d4e862b078ec444cb62067fadf5f74b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

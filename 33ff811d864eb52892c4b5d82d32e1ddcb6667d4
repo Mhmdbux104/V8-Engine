@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "500a518a_6c23aed6",
+        "filename": "src/handler-table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 0,
+      "message": "q: did this move somewhere else?",
+      "revId": "33ff811d864eb52892c4b5d82d32e1ddcb6667d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "560c5210_9ea4d191",
+        "filename": "BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Nit: I\u0027d suggest something like\n\n if (v8_enable_debugging_features) {\n  args +\u003d [ \"--code-comments\" ]\n  if (v8_enable_slow_dchecks) ...\n }",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f142919_95281604",
+        "filename": "src/assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Nit: Any reason not to just pass this by const reference?",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9060973f_a681b764",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "This would then be + kUInt32Size.",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f3f42cd_ab74d5cb",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Why not inline these in their only use-sites below?",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf62191_a02157af",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Just for safety, let\u0027s CHECK_EQ(GetCommentSize(), strlen(comment) + 1)",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd49dbc2_a62b61d6",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Should this be kOffsetToCommentString?",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "168a660d_ed048490",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Please use a named constant instead of kUInt32Size",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7016c6b6_dd0fa338",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Nit: !\u003d kNullAddress",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06b59172_38965f0f",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Same here (const ref). IMO it\u0027s simpler than mucking with std::move and the outcome will be the same (\u003d one string copy performed).",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e02fc265_a50030e7",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "nit: Slight preference for EntryCount() or similar, entries() sounds like it returns the entries themselves.",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660ac6d1_5dd808e9",
+        "filename": "src/code-comments.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Took me a while to grasp that this is the table header. Perhaps add a \u0027--------\u0027 line to make that clear? Maybe I\u0027m a bit slow today :)",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccbe0ee3_8c9c23db",
+        "filename": "src/code-comments.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Why not a fixed-size integer for this as well? (CodeCommentsIterator::GetPCOffset() returns a uint32_t)",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "714a38ac_faf05d6a",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Nice.",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca9c24b5_5ff83d59",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Does this work if code.is_null() ?",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41ce63fa_0d9073f7",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Not sure I understand this condition - what does the first part (\u0027!isolate\u0027) cover that the second (\u0027!PcIsOffHeap\u0027) doesn\u0027t?",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ee3e1d_a3e8d7f1",
+        "filename": "src/globals.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "This comment may need to be updated for the new layout.",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c49d53fc_a07044ff",
+        "filename": "src/globals.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Do we need to special-case an empty code comments section? We don\u0027t do that for constant_pool_offset.",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7bb49bf_5b67c7fd",
+        "filename": "src/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 15123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "This would be simplified if the condition were removed in CodeDesc::code_comments_offset()",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42ad89fa_8a8e0ac4",
+        "filename": "src/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 15127,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "nit: maybe nicer with std::min(\u003cinitializer_list\u003e)",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8db624be_e9892fa2",
+        "filename": "src/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 15217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "What about has_code_comments() to mirror has_unwinding_info() above?",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf036b66_8710875d",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "suggestion: \n\n DCHECK_LE(offset, CodeCommentsOffsetField::kMax)",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85fafee2_e937e93b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T13:33:21Z",
+      "side": 1,
+      "message": "Note: this (and related callsites) would also need to be updated if the special-casing for empty code comments were removed from code_comments_offset.",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
