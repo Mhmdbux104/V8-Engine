@@ -233,6 +233,24 @@
     },
     {
       "key": {
+        "uuid": "fd77c982_e9d81ba7",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T11:48:35Z",
+      "side": 1,
+      "message": "Ok, now it\u0027s questionable whether the local variables {dst_hi} and {dst_lo} are needed. We don\u0027t have them for {src} and {dst} either.",
+      "parentUuid": "7ad56dbe_bd0cbc0c",
+      "revId": "dc6524c68f30e0f57ef977efd353ee7dde37cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67c0a0c6_fd7f10a8",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
         "patchSetId": 2
