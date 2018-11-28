@@ -7,6 +7,7 @@
 
 #include "src/objects/hash-table.h"
 #include "src/objects/js-regexp.h"
+#include "src/objects/shared-function-info.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -41,15 +42,32 @@ class InfoCellPair {
  public:
   InfoCellPair() : shared_(nullptr), feedback_cell_(nullptr) {}
   InfoCellPair(SharedFunctionInfo* shared, FeedbackCell* feedback_cell)
-      : shared_(shared), feedback_cell_(feedback_cell) {}
+      : is_compiled_scope_(shared ? shared->is_compiled_scope()
+                                  : IsCompiledScope()),
+        shared_(shared),
+        feedback_cell_(feedback_cell) {}
 
-  FeedbackCell* feedback_cell() const { return feedback_cell_; }
-  SharedFunctionInfo* shared() const { return shared_; }
+  FeedbackCell* feedback_cell() const {
+    DCHECK(is_compiled_scope_.is_compiled());
+    return feedback_cell_;
+  }
+  SharedFunctionInfo* shared() const {
+    DCHECK(is_compiled_scope_.is_compiled());
+    return shared_;
+  }
 
-  bool has_feedback_cell() const { return feedback_cell_ != nullptr; }
-  bool has_shared() const { return shared_ != nullptr; }
+  bool has_feedback_cell() const {
+    return feedback_cell_ != nullptr && is_compiled_scope_.is_compiled();
+  }
+  bool has_shared() const {
+    // Only return true if SFI is compiled - the bytecode could have been
+    // flushed while it's in the compilation cache, and not yet have been
+    // removed form the compilation cache.
+    return shared_ != nullptr && is_compiled_scope_.is_compiled();
+  }
 
  private:
+  IsCompiledScope is_compiled_scope_;
   SharedFunctionInfo* shared_;
   FeedbackCell* feedback_cell_;
 };
