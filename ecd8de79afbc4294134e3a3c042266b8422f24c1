@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "2720d4a6_d3a2d51f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T17:01:14Z",
+      "side": 1,
+      "message": "The operation below is actually following WebIDL now; this spec link is \"legacy\", afaik.",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffffc181_5ed802c4",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 2
@@ -47,6 +64,64 @@
       "writtenOn": "2018-11-28T16:46:10Z",
       "side": 1,
       "message": "Is std::abs needed here? The negative case should already be handled by the if below.",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90b79ca5_690a54a0",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T17:01:14Z",
+      "side": 1,
+      "message": "You could also just use !std::isfinite()",
+      "parentUuid": "081f6a21_96ba73e1",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f37e40b_9ab2151c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T17:01:14Z",
+      "side": 1,
+      "message": "\"must be convertible to a valid number\" would be more accurate.",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09074705_b0affd48",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T17:01:14Z",
+      "side": 1,
+      "message": "Elsewhere we usually use std::numeric_limits\u003cuint32_t\u003e::max().",
+      "range": {
+        "startLine": 431,
+        "startChar": 24,
+        "endLine": 431,
+        "endChar": 34
+      },
       "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -98,6 +173,57 @@
       "writtenOn": "2018-11-28T16:46:10Z",
       "side": 1,
       "message": "This creates a use-after-free, as the std::string will be deallocated after this statement. Also, it seems that the generated string is only used for error messages, which are expected to happen rarely. So you better generate the string only when needed.\nNote that there is the i::String::ToCString method, which should do what you are doing manually here. You can use \"str.ToCString().get()\" directly in an argument list, the unique pointer will stay alive until the end of that statement.",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee85f93e_3bb3fd1d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T17:01:14Z",
+      "side": 1,
+      "message": "It seems like ToNonWrappingUint32 should return a bool and take the number as an out-param, so that this can bail out if, e.g., the ToNumber conversion fails.",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc82bd2_b3130df6",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T17:01:14Z",
+      "side": 1,
+      "message": "Can you point to what this corresponds to in the spec? This is a WebIDL Dictionary, iirc, and I don\u0027t recall there being anything like this in WebIDL.",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc226b7_1082ee9c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T17:01:14Z",
+      "side": 1,
+      "message": "Why?",
       "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
