@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3df81907_2ec2a2ca",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T18:43:06Z",
+      "side": 1,
+      "message": "Using a macro for this seems like a lot of overhead. Instead, you can pass argument_name as an i::Handle\u003ci::String\u003e to EnforceUint32 (by using OpenHandle in the caller), and then just do str-\u003eToCString().get() in the TypeError calls.",
+      "revId": "2c8dfc96e338e5591e9ea6478ac8f9b8db733b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d75fcb5d_9881476e",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T18:43:06Z",
+      "side": 1,
+      "message": "As noted in my comment, !std::isfinite() would take care of both of these.",
+      "revId": "2c8dfc96e338e5591e9ea6478ac8f9b8db733b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06659f0a_04e20949",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T18:43:06Z",
+      "side": 1,
+      "message": "This should be an early return too, that makes all the failure cases handled the same way.",
+      "revId": "2c8dfc96e338e5591e9ea6478ac8f9b8db733b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

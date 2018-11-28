@@ -417,6 +417,24 @@
     },
     {
       "key": {
+        "uuid": "b93e6c23_bc3418ab",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T18:43:06Z",
+      "side": 1,
+      "message": "You don\u0027t need to explicitly check for an empty object. Instead, the GetIntegerProperty below will fail (since the \"initial\" property is not present). So you should be able to just remove this entirely.",
+      "parentUuid": "f41d3819_0a1ebbaa",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6fc226b7_1082ee9c",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 2
@@ -446,6 +464,24 @@
       "side": 1,
       "message": "It\u0027s in the spec tests https://github.com/WebAssembly/spec/blob/master/test/js-api/memory/constructor.any.js#L89.\n\nHowever, it\u0027s also unspecified, based on https://webassembly.org/docs/js/, and even Proxy is not mentioned. Should I raise an issue? and for my last comment too?",
       "parentUuid": "6fc226b7_1082ee9c",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd9c2a8_6102736a",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T18:43:06Z",
+      "side": 1,
+      "message": "Ah, thanks for the pointer.\n\nI believe you\u0027re misunderstanding the intention of the test. It\u0027s not suggesting that the implementation should treat Objects and Proxies differently, but rather that we should not be calling Has() at all, even for Objects. And instead we should just do the \"Get\". See the algorithm at https://heycam.github.io/webidl/#es-dictionary for converting a JS object to a dictionary, which only calls \"Get\", not \"Has\".",
+      "parentUuid": "3d293da5_f2b7daad",
       "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
