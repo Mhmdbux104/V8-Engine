@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d21254f_87efdb13",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T16:46:10Z",
+      "side": 1,
+      "message": "Please move this below the \"wasm-js.h\" include, and add empty lines around it.",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffffc181_5ed802c4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T16:46:10Z",
+      "side": 1,
+      "message": "I would recommend to turn this around and exit early if v is undefined or not a number. That saves a lot of indentation and makes this function more consistent.",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "081f6a21_96ba73e1",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T16:46:10Z",
+      "side": 1,
+      "message": "Is std::abs needed here? The negative case should already be handled by the if below.",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3572f872_a7685eb4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T16:46:10Z",
+      "side": 1,
+      "message": "Please mention which range (\"must be in uint32 range\").",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19c7e163_b0bc24c0",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T16:46:10Z",
+      "side": 1,
+      "message": "Locals are generally passed by value. But I think this method is short enough to just inline it.",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16cd1243_5c75c90f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T16:46:10Z",
+      "side": 1,
+      "message": "This creates a use-after-free, as the std::string will be deallocated after this statement. Also, it seems that the generated string is only used for error messages, which are expected to happen rarely. So you better generate the string only when needed.\nNote that there is the i::String::ToCString method, which should do what you are doing manually here. You can use \"str.ToCString().get()\" directly in an argument list, the unique pointer will stay alive until the end of that statement.",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
