@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8a58036_586c4da6",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-28T19:56:32Z",
+      "side": 1,
+      "message": "nit: I think this place is where we actually need the no_gc, so this copy of this comment should be dropped? (Keep the others below though!)",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 74
+      },
+      "revId": "97ee23c440de38f0dbd96232bc256726ba9f85d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
