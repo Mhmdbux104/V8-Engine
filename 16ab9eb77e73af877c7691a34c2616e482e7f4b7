@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fb767e3_e9dce548",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T12:19:55Z",
+      "side": 1,
+      "message": "Suggestion:\nI think the code would get a bit nicer if the ordering checks would be done in a separate method, called from the switch. This would avoid these unhandy local variables:\n\n  bool CheckUnorderedSection(SectionCode section_code) {\n    if (HasSeenUnorderedSection(section_code)) {\n      errorf(pc(), \"Multiple %s sections not allowed\",\n             SectionName(section_code));\n      return false;\n    }\n    SetSeenUnorderedSection(section_code);\n\n    switch (section_code) {\n      case kDataCountSectionCode:\n        return CheckSectionOrder(section_code, kElementSectionCode, kCodeSectionCode);\n      case kExceptionSectionCode:\n        return CheckSectionOrder(section_code, kImportSectionCode, kExportSectionCode);\n      default:\n        UNREACHABLE();\n    }\n  }",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c68ba966_6b758260",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T12:19:55Z",
+      "side": 1,
+      "message": "The style guide recommends against \"else after return\".",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "824380d1_2be842c6",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T12:19:55Z",
+      "side": 1,
+      "message": "I believe this is wrong, and should be \"\u003c\u003d\". Fixing the original code in this CL: https://crrev.com/c/1352301",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe1ac67_5bb6398f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T12:19:55Z",
+      "side": 1,
+      "message": "nit: Since this is the only use of {CheckUnorderedSection}, you could just return a boolean value whether validation passed, and use that here instead of {failed()}.",
+      "range": {
+        "startLine": 391,
+        "startChar": 8,
+        "endLine": 392,
+        "endChar": 29
+      },
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c80c1cf_b60003c0",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T12:19:55Z",
+      "side": 1,
+      "message": "Why is this Reset needed?",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36293962_df3bdcb0",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T12:19:55Z",
+      "side": 1,
+      "message": "This should be lower case: has_seen_unordered_section.",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7669a2e8_9824d415",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T12:19:55Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad34bcc5_1891d426",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T12:19:55Z",
+      "side": 1,
+      "message": "As these section codes are not spec\u0027ed, we should not explicitly assign values here. Maybe add another comment above (saying that these are internal section codes for sections encoded as unknown section with a special name), and just omit the value.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b102806_7dc7c80d",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T12:19:55Z",
+      "side": 1,
+      "message": "Please add another test with the order: Start, DataCount, Element.\nI believe this should fail, but doesn\u0027t currently (analogous to https://crrev.com/c/1352301).",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20e44597_84dcf864",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T12:19:55Z",
+      "side": 1,
+      "message": "Please check for a specific error message here.",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828a2e59_cc6dc666",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T12:19:55Z",
+      "side": 1,
+      "message": "Please check for a specific error message here.",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3631e23d_bc40618b",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T12:19:55Z",
+      "side": 1,
+      "message": "Please check for a specific error message here.",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
