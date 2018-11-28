@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "870b0fa9_dd5346e8",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T17:17:46Z",
+      "side": 1,
+      "message": "We should respect {pinned} here.",
+      "revId": "d3dbe63f833892fd13e008938ad5532e5b67966b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
