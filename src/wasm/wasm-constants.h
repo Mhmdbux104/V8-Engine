@@ -71,14 +71,15 @@ enum SectionCode : int8_t {
   kElementSectionCode = 9,     // Elements section
   kCodeSectionCode = 10,       // Function code
   kDataSectionCode = 11,       // Data segments
-  kNameSectionCode = 12,       // Name section (encoded as a string)
+  kDataCountSectionCode = 12,  // Number of data segments
   kExceptionSectionCode = 13,  // Exception section
-  kSourceMappingURLSectionCode = 14,  // Source Map URL section
+  kNameSectionCode = 14,       // Name section (encoded as a string)
+  kSourceMappingURLSectionCode = 15,  // Source Map URL section
 
   // Helper values
   kFirstSectionInModule = kTypeSectionCode,
   kLastKnownModuleSection = kSourceMappingURLSectionCode,
-  kFirstUnorderedSection = kNameSectionCode,
+  kFirstUnorderedSection = kDataCountSectionCode,
 };
 
 // Binary encoding of name section kinds.
