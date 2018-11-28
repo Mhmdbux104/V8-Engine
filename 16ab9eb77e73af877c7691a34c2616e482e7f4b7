@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1c91316e_3c37bc22",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-28T23:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fb767e3_e9dce548",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c68ba966_6b758260",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b017cba3_fb0fdf34",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-28T23:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c68ba966_6b758260",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "824380d1_2be842c6",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7eec28f_2f0bfc8e",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-28T23:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "824380d1_2be842c6",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "fac7eef9_9e3e5bfb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-28T23:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fe1ac67_5bb6398f",
+      "range": {
+        "startLine": 391,
+        "startChar": 8,
+        "endLine": 392,
+        "endChar": 29
+      },
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c80c1cf_b60003c0",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 1
@@ -87,6 +165,24 @@
       "writtenOn": "2018-11-28T12:19:55Z",
       "side": 1,
       "message": "Why is this Reset needed?",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3dfdf63_f5699b75",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-28T23:47:54Z",
+      "side": 1,
+      "message": "This mimics the behavior of CheckFunctionsCount. Though now that I look at it, maybe it\u0027s better to stash the pc() itself. I switched to doing it that way.",
+      "parentUuid": "3c80c1cf_b60003c0",
       "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "8b36116e_c01d9078",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-28T23:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36293962_df3bdcb0",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7669a2e8_9824d415",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 1
@@ -124,6 +238,24 @@
       "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4a3197_84a4a9dd",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-28T23:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7669a2e8_9824d415",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -150,6 +282,30 @@
     },
     {
       "key": {
+        "uuid": "bdf1173a_d4edcfe0",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-28T23:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad34bcc5_1891d426",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b102806_7dc7c80d",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 1
@@ -164,6 +320,24 @@
       "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab201884_c6aef49d",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-28T23:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b102806_7dc7c80d",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -184,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "09f1a8ba_be50dcaf",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-28T23:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20e44597_84dcf864",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "828a2e59_cc6dc666",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 1
@@ -201,6 +393,24 @@
     },
     {
       "key": {
+        "uuid": "579a77eb_1c0cc800",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-28T23:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828a2e59_cc6dc666",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3631e23d_bc40618b",
         "filename": "test/unittests/wasm/module-decoder-unittest.cc",
         "patchSetId": 1
@@ -215,6 +425,24 @@
       "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccd1ff78_deafcb80",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-28T23:47:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3631e23d_bc40618b",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
