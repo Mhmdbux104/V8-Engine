@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb9df4bc_0d286c56",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T17:39:43Z",
+      "side": 1,
+      "message": "This still does not work. The returned pointer is not valid after leaving this function. I recommend to just pass the {property} object to {ConvertToUint32}, and call ToCString() in the error case only:\nthrower-\u003eTypeError(\"Property %s must be ...\", property.ToCString().get())",
+      "revId": "4d6df36318bdb37664c0322fe9e22330c0650c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
