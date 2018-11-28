@@ -229,11 +229,18 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
   explicit ScavengeVisitor(Scavenger* scavenger);
 
   V8_INLINE void VisitPointers(HeapObject* host, ObjectSlot start,
-                               ObjectSlot end) final;
+                               ObjectSlot end) final {
+    return VisitPointersImpl(host, start, end);
+  }
   V8_INLINE void VisitPointers(HeapObject* host, MaybeObjectSlot start,
-                               MaybeObjectSlot end) final;
+                               MaybeObjectSlot end) final {
+    return VisitPointersImpl(host, start, end);
+  }
 
  private:
+  template <typename TSlot>
+  V8_INLINE void VisitPointersImpl(HeapObject* host, TSlot start, TSlot end);
+
   Scavenger* const scavenger_;
 };
 
