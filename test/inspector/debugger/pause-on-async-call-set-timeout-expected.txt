@@ -1,4 +1,4 @@
-Checks Debugger.scheduleStepIntoAsync with setTimeout.
+Checks Debugger.pauseOnAsynCall with setTimeout.
 
 Running test: testSetTimeout
 paused at:
@@ -11,9 +11,6 @@ debugger; setTimeout(() => #1, 0);
 Running test: testDebuggerStmtBeforeCallback1
 paused at:
 debugger; #setTimeout(() => 1, 0);debugger;
-
-paused at:
-debugger; setTimeout(() => 1, 0);#debugger;
 
 paused at:
 #debugger//should-break-here
