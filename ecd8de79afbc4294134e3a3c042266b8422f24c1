@@ -329,6 +329,24 @@
     },
     {
       "key": {
+        "uuid": "9410115a_d9b9b417",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-28T17:36:03Z",
+      "side": 1,
+      "message": "I\u0027ve used the ToCString method as you mentioned. I need to pass the string and eagerly generate it because other CLs are reyling on the same ToNonWrappingUint32 operation and some passes a string literal (not a property access).",
+      "parentUuid": "16cd1243_5c75c90f",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ee85f93e_3bb3fd1d",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 2
