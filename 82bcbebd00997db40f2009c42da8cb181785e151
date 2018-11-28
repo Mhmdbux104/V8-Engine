@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "462fb306_62738fa8",
+        "filename": "test/inspector/debugger/pause-on-async-call-set-timeout-expected.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-11-28T20:01:35Z",
+      "side": 0,
+      "message": "I believe that it is feature. :)",
+      "revId": "82bcbebd00997db40f2009c42da8cb181785e151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e0a90bc_9d09003c",
+        "filename": "test/inspector/debugger/schedule-step-into-async.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-11-28T20:01:35Z",
+      "side": 0,
+      "message": "Similar functionality is covered by pause-on-async-call.js test.",
+      "revId": "82bcbebd00997db40f2009c42da8cb181785e151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
