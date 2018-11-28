@@ -16,6 +16,24 @@
       "revId": "4d6df36318bdb37664c0322fe9e22330c0650c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a66ed7c3_7f655025",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-28T18:23:52Z",
+      "side": 1,
+      "message": "Ok, that\u0027s right. My main concern is genericity (for other CL), but if I pass consistently a `Local\u003cString\u003e` it will work I guess. Some negligible string boxing will happen and in error path unboxing.",
+      "parentUuid": "cb9df4bc_0d286c56",
+      "revId": "4d6df36318bdb37664c0322fe9e22330c0650c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
