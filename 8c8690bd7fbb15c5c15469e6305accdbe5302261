@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae92a1e7_5bd0f77f",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1119620
+      },
+      "writtenOn": "2018-11-28T13:56:29Z",
+      "side": 1,
+      "message": "Simple \"arm_version\u003d6\" cross-builds actually only set \"-march\u003darmv6\", so this check fails. We could be strict here, but before this patch we didn\u0027t even check for Armv6 here. I suspect it might cause more trouble than it\u0027s worth.\n\nFor now at least, I will make this accept __ARM_ARCH_6__. If we ever want to make this check tighter, we should first update build/config/arm.gni (from Chromium) to set -march\u003darmv6k rather than just -march\u003darmv6.",
+      "revId": "8c8690bd7fbb15c5c15469e6305accdbe5302261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
