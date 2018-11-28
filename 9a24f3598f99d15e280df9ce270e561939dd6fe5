@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ada3416_000151e8",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-28T16:19:42Z",
+      "side": 1,
+      "message": "nit: this if is unnecessary now",
+      "revId": "9a24f3598f99d15e280df9ce270e561939dd6fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
