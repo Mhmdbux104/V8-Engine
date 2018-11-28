@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46f8be40_3223eb2e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T09:39:50Z",
+      "side": 1,
+      "message": "Nit: This whole code would be a bit shorter if you just place the \"int reg_code \u003d param_loc.AsRegister();\" before the #if, and then \"if (type \u003d\u003d kWasmF32) reg_code /\u003d 2;\".",
+      "revId": "d81b4975dbb86f8b0c763c5081b2700b5b53428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
