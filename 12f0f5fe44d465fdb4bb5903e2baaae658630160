@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da02ea0a_ee7c8a34",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T11:42:58Z",
+      "side": 1,
+      "message": "Oh, wait, this is not correct. This is bailing out, even though it should just return false now. Can you please fix that?",
+      "revId": "12f0f5fe44d465fdb4bb5903e2baaae658630160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6cea2b3_88dfe1fd",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-28T11:42:58Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "12f0f5fe44d465fdb4bb5903e2baaae658630160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
