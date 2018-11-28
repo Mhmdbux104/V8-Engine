@@ -2001,22 +2001,10 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
 
 void Compiler::PostInstantiation(Handle<JSFunction> function,
                                  PretenureFlag pretenure) {
-  Handle<SharedFunctionInfo> shared(function->shared(), function->GetIsolate());
+  Isolate* isolate = function->GetIsolate();
+  Handle<SharedFunctionInfo> shared(function->shared(), isolate);
 
-  if (FLAG_always_opt && shared->allows_lazy_compilation() &&
-      !shared->optimization_disabled() && !shared->HasAsmWasmData() &&
-      shared->is_compiled()) {
-    JSFunction::EnsureFeedbackVector(function);
-
-    if (!function->IsOptimized()) {
-      // Only mark for optimization if we don't already have optimized code.
-      if (!function->HasOptimizedCode()) {
-        function->MarkForOptimization(ConcurrencyMode::kNotConcurrent);
-      }
-    }
-  }
-
-  if (shared->is_compiled() && !shared->HasAsmWasmData()) {
+  if (shared->HasBytecodeArray()) {
     JSFunction::EnsureFeedbackVector(function);
 
     Code code = function->has_feedback_vector()
@@ -2030,11 +2018,17 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
     }
   }
 
+  if (FLAG_always_opt && shared->allows_lazy_compilation() &&
+      !shared->optimization_disabled() && !shared->HasAsmWasmData() &&
+      shared->is_compiled() && !function->IsOptimized() &&
+      !function->HasOptimizedCode()) {
+    function->MarkForOptimization(ConcurrencyMode::kNotConcurrent);
+  }
+
   if (shared->is_toplevel() || shared->is_wrapped()) {
     // If it's a top-level script, report compilation to the debugger.
-    Handle<Script> script(
-        handle(Script::cast(shared->script()), function->GetIsolate()));
-    function->GetIsolate()->debug()->OnAfterCompile(script);
+    Handle<Script> script(handle(Script::cast(shared->script()), isolate));
+    isolate->debug()->OnAfterCompile(script);
   }
 }
 

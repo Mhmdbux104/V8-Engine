@@ -12677,6 +12677,19 @@ void JSFunction::MarkForOptimization(ConcurrencyMode mode) {
 // static
 void JSFunction::EnsureFeedbackVector(Handle<JSFunction> function) {
   Isolate* const isolate = function->GetIsolate();
+
+  DCHECK(function->shared()->is_compiled());
+
+  // Don't allocate a feedback vector for asm wasm code.
+  if (function->shared()->HasAsmWasmData()) return;
+
+  // Hold bytecode array while allocating feedback vector to ensure it's not
+  // flushed during feedback vector allocation.
+  DCHECK(function->shared()->HasBytecodeArray());
+  Handle<BytecodeArray> retain_bytecode(
+      handle(function->shared()->GetBytecodeArray(), isolate));
+  USE(retain_bytecode);
+
   if (function->feedback_cell()->value()->IsUndefined(isolate)) {
     Handle<SharedFunctionInfo> shared(function->shared(), isolate);
     if (!shared->HasAsmWasmData()) {
