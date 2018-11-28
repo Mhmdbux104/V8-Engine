@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "3c99c53e_b3595803",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-28T10:51:28Z",
+      "side": 1,
+      "message": "I think the change was actually correct, just wanted to make sure of the reasoning :) LO_SPACE can no longer contain Code objects AFAIK.",
+      "parentUuid": "a8597465_ee513477",
+      "revId": "5284dd151fa327bb16483c9a449b38946399babc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8c4a08f_5a5e66ef",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 16
