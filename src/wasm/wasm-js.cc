@@ -4,6 +4,8 @@
 
 #include "src/wasm/wasm-js.h"
 
+#include <string>
+
 #include "src/api-inl.h"
 #include "src/api-natives.h"
 #include "src/assert-scope.h"
@@ -410,6 +412,42 @@ class AsyncInstantiateCompileResultResolver
 };
 
 }  // namespace
+
+std::string ToString(const char* name) { return std::string(name); }
+
+// Web IDL: '[EnforceRange] unsigned long'
+// Previously called ToNonWrappingUint32 in the draft WebAssembly JS spec.
+// https://heycam.github.io/webidl/#EnforceRange
+template <typename T>
+bool EnforceUint32(const T argument_name, Local<v8::Value> v,
+                   Local<Context> context, ErrorThrower* thrower,
+                   uint32_t* res) {
+  double double_number;
+
+  if (!v->NumberValue(context).To(&double_number)) {
+    thrower->TypeError("%s must be convertible to a number",
+                       ToString(argument_name).c_str());
+    return false;
+  }
+  if (!std::isfinite(double_number)) {
+    thrower->TypeError("%s must be convertible to a valid number",
+                       ToString(argument_name).c_str());
+    return false;
+  }
+  if (double_number < 0) {
+    thrower->TypeError("%s must be non-negative",
+                       ToString(argument_name).c_str());
+    return false;
+  }
+  if (double_number > std::numeric_limits<uint32_t>::max()) {
+    thrower->TypeError("%s must be in the unsigned long range",
+                       ToString(argument_name).c_str());
+    return false;
+  }
+
+  *res = static_cast<uint32_t>(double_number);
+  return true;
+}
 
 // WebAssembly.compile(bytes) -> Promise
 void WebAssemblyCompile(const v8::FunctionCallbackInfo<v8::Value>& args) {
@@ -1266,8 +1304,10 @@ void WebAssemblyMemoryGrow(const v8::FunctionCallbackInfo<v8::Value>& args) {
   Local<Context> context = isolate->GetCurrentContext();
   EXTRACT_THIS(receiver, WasmMemoryObject);
 
-  int64_t delta_size = 0;
-  if (!args[0]->IntegerValue(context).To(&delta_size)) return;
+  uint32_t delta_size;
+  if (!EnforceUint32("Argument 0", args[0], context, &thrower, &delta_size)) {
+    return;
+  }
 
   int64_t max_size64 = receiver->maximum_pages();
   if (max_size64 < 0 || max_size64 > int64_t{i::wasm::max_mem_pages()}) {
@@ -1278,15 +1318,24 @@ void WebAssemblyMemoryGrow(const v8::FunctionCallbackInfo<v8::Value>& args) {
     thrower.RangeError("This memory cannot be grown");
     return;
   }
-  int64_t old_size = old_buffer->byte_length() / i::wasm::kWasmPageSize;
-  int64_t new_size64 = old_size + delta_size;
-  if (delta_size < 0 || max_size64 < new_size64 || new_size64 < old_size) {
-    thrower.RangeError(new_size64 < old_size ? "trying to shrink memory"
-                                             : "maximum memory size exceeded");
+  uint32_t old_size =
+      static_cast<uint32_t>(old_buffer->byte_length() / i::wasm::kWasmPageSize);
+  uint32_t new_size = old_size + delta_size;
+
+  if (delta_size > max_size64) {
+    thrower.TypeError("Maximum memory size exceeded");
     return;
   }
-  int32_t ret = i::WasmMemoryObject::Grow(i_isolate, receiver,
-                                          static_cast<uint32_t>(delta_size));
+  if (new_size > max_size64) {
+    thrower.RangeError("Maximum memory size exceeded");
+    return;
+  }
+  if (new_size < old_size) {
+    thrower.RangeError("Trying to shrink memory");
+    return;
+  }
+
+  int32_t ret = i::WasmMemoryObject::Grow(i_isolate, receiver, delta_size);
   if (ret == -1) {
     thrower.RangeError("Unable to grow instance memory.");
     return;
