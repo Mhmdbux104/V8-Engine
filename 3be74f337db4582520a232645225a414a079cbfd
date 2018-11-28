@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "bd7ccc2f_2122d479",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-28T09:20:36Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "15f49a8a_82ce529c",
+      "revId": "3be74f337db4582520a232645225a414a079cbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "482dab23_3870a091",
         "filename": "test/inspector/debugger/terminate-execution-on-pause.js",
         "patchSetId": 6
