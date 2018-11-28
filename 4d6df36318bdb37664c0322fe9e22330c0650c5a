@@ -34,6 +34,24 @@
       "revId": "4d6df36318bdb37664c0322fe9e22330c0650c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7a35287_118819ad",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-28T18:47:04Z",
+      "side": 1,
+      "message": "Just wanted to dig into this a little more. There\u0027s no extra \"boxing\" or \"unboxing\" here. Strings are always on the GC\u0027d heap (thus \"boxed\"), and OpenHandle is just a C++ cast between the public and private APIs and thus should have no runtime cost.",
+      "parentUuid": "a66ed7c3_7f655025",
+      "revId": "4d6df36318bdb37664c0322fe9e22330c0650c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
