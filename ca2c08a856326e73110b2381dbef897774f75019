@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44183cbd_5a389c50",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-28T23:36:45Z",
+      "side": 1,
+      "message": "This was not checked before in lines 977-988. Do we really need it? Was it a bug?",
+      "revId": "ca2c08a856326e73110b2381dbef897774f75019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "016bbe98_7a5f0ce9",
+        "filename": "test/inspector/debugger/pause-on-async-call-set-timeout.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-28T23:36:45Z",
+      "side": 1,
+      "message": "Why didn\u0027t we break in () \u003d\u003e 1?",
+      "revId": "ca2c08a856326e73110b2381dbef897774f75019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8235b9d_865a0e8b",
+        "filename": "test/inspector/debugger/pause-on-async-call-set-timeout.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-28T23:36:45Z",
+      "side": 1,
+      "message": "Why do we resume twice in a row?",
+      "revId": "ca2c08a856326e73110b2381dbef897774f75019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
