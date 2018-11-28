@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "70d171e1_373e0238",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-28T09:19:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aa6e8fd_ce0189f5",
+      "revId": "3a92e582388a7520f80f0860f8f2d595d81be340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd1e14ec_196ebc06",
         "filename": "src/inspector/v8-debugger.cc",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "3a92e582388a7520f80f0860f8f2d595d81be340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b7efd29_8fabde8f",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-28T09:19:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd1e14ec_196ebc06",
+      "revId": "3a92e582388a7520f80f0860f8f2d595d81be340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "04b30507_05e134b2",
+        "filename": "test/inspector/debugger/terminate-execution-on-pause.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-28T09:19:16Z",
+      "side": 1,
+      "message": "I\u0027m now awaiting *all* the resumes :)",
+      "parentUuid": "7ffabc81_83a19c8f",
+      "revId": "3a92e582388a7520f80f0860f8f2d595d81be340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b8f5082_d5cde4ba",
         "filename": "test/inspector/debugger/terminate-execution-on-pause.js",
         "patchSetId": 8
@@ -67,6 +121,24 @@
       "revId": "3a92e582388a7520f80f0860f8f2d595d81be340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db081af4_8525b285",
+        "filename": "test/inspector/debugger/terminate-execution-on-pause.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-28T09:19:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b8f5082_d5cde4ba",
+      "revId": "3a92e582388a7520f80f0860f8f2d595d81be340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
