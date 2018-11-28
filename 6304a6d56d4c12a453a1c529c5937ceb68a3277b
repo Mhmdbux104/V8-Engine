@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ff6e306_0e790538",
+        "filename": "src/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2030,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-28T11:47:30Z",
+      "side": 1,
+      "message": "nit: Likewise.",
+      "range": {
+        "startLine": 2030,
+        "startChar": 26,
+        "endLine": 2030,
+        "endChar": 32
+      },
+      "revId": "6304a6d56d4c12a453a1c529c5937ceb68a3277b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e15f1c2_7a10a86c",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12691,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-28T11:47:30Z",
+      "side": 1,
+      "message": "As discussed offline: If feel unintuitive for the caller of {FeedbackVector::New} to be responsible for holding a strong reference. This feels more like an internal invariant of the {FeedbackVector::New} which should enforce atomicity of its internal operation itself. Would it make sense to move this into {FeedbackVector::New} instead?",
+      "range": {
+        "startLine": 12690,
+        "startChar": 0,
+        "endLine": 12691,
+        "endChar": 47
+      },
+      "revId": "6304a6d56d4c12a453a1c529c5937ceb68a3277b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dfcafb0_206f013f",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12694,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-28T11:47:30Z",
+      "side": 1,
+      "message": "nit: Could just drop the {handle} wrapper since we are using constructor syntax anyways.",
+      "range": {
+        "startLine": 12694,
+        "startChar": 6,
+        "endLine": 12694,
+        "endChar": 13
+      },
+      "revId": "6304a6d56d4c12a453a1c529c5937ceb68a3277b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
