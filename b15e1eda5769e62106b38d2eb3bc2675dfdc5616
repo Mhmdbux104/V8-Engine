@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0265075_fafe2555",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-29T09:42:28Z",
+      "side": 1,
+      "message": "nit: I think the error message would read nicer if we change \"%s\" to \"Property \u0027%s\u0027\".",
+      "revId": "b15e1eda5769e62106b38d2eb3bc2675dfdc5616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2c3f33c_c2846dc9",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-29T09:42:28Z",
+      "side": 1,
+      "message": "You can save a lot of logic (and ~8 lines) by just initializing this turning this into a bool:\nbool has_maximum \u003d is_proxy || descriptor-\u003eHas(context, maximum_key).FromMaybe(false);",
+      "revId": "b15e1eda5769e62106b38d2eb3bc2675dfdc5616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
