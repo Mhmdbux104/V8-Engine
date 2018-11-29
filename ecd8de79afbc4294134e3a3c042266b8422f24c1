@@ -347,6 +347,24 @@
     },
     {
       "key": {
+        "uuid": "329c6343_2ee01938",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-29T09:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9410115a_d9b9b417",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee85f93e_3bb3fd1d",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 2
@@ -435,6 +453,24 @@
     },
     {
       "key": {
+        "uuid": "c2609adf_c1291b7a",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-29T09:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b93e6c23_bc3418ab",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fc226b7_1082ee9c",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 2
@@ -482,6 +518,42 @@
       "side": 1,
       "message": "Ah, thanks for the pointer.\n\nI believe you\u0027re misunderstanding the intention of the test. It\u0027s not suggesting that the implementation should treat Objects and Proxies differently, but rather that we should not be calling Has() at all, even for Objects. And instead we should just do the \"Get\". See the algorithm at https://heycam.github.io/webidl/#es-dictionary for converting a JS object to a dictionary, which only calls \"Get\", not \"Has\".",
       "parentUuid": "3d293da5_f2b7daad",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4666c64f_8292d596",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-29T09:20:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fbd9c2a8_6102736a",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dcf1614_706353dd",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-29T09:20:07Z",
+      "side": 1,
+      "message": "That\u0027s confusing because the JS spec (I linked previously) explictly does that check. My understanding is that the WebIDL version is the most up-to-date and probably should be implemented here.\n\nHowever, I think that could be a followup CL because it\u0027s across the entire JS-API and will cause conflicts currently. Does that sound good to you?",
+      "parentUuid": "fbd9c2a8_6102736a",
       "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
