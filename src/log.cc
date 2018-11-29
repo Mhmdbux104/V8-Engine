@@ -10,6 +10,7 @@
 
 #include "src/api-inl.h"
 #include "src/bailout-reason.h"
+#include "src/base/memcopy.h"
 #include "src/base/platform/platform.h"
 #include "src/bootstrapper.h"
 #include "src/code-stubs.h"
@@ -34,7 +35,6 @@
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-objects-inl.h"
 
-#include "src/utils.h"
 #include "src/version.h"
 
 namespace v8 {

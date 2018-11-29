@@ -12,9 +12,9 @@
 #include "src/allocation.h"
 #include "src/assembler.h"
 #include "src/base/functional.h"
+#include "src/base/memcopy.h"
 #include "src/base/platform/platform.h"
 #include "src/ostreams.h"
-#include "src/utils.h"
 #include "src/wasm/wasm-limits.h"
 
 namespace v8 {

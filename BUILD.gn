@@ -3193,6 +3193,8 @@ v8_component("v8_libbase") {
     "src/base/lsan-page-allocator.cc",
     "src/base/lsan-page-allocator.h",
     "src/base/macros.h",
+    "src/base/memcopy.cc",
+    "src/base/memcopy.h",
     "src/base/once.cc",
     "src/base/once.h",
     "src/base/optional.h",

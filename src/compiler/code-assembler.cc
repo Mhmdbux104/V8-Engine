@@ -6,6 +6,7 @@
 
 #include <ostream>
 
+#include "src/base/memcopy.h"
 #include "src/code-factory.h"
 #include "src/compiler/backend/instruction-selector.h"
 #include "src/compiler/graph.h"
@@ -22,7 +23,6 @@
 #include "src/macro-assembler.h"
 #include "src/objects-inl.h"
 #include "src/objects/smi.h"
-#include "src/utils.h"
 #include "src/zone/zone.h"
 
 namespace v8 {

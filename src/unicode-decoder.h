@@ -7,9 +7,9 @@
 
 #include <sys/types.h>
 #include <algorithm>
+#include "src/base/memcopy.h"
 #include "src/globals.h"
 #include "src/unicode.h"
-#include "src/utils.h"
 #include "src/vector.h"
 
 namespace unibrow {

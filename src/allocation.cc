@@ -9,10 +9,11 @@
 #include "src/base/lazy-instance.h"
 #include "src/base/logging.h"
 #include "src/base/lsan-page-allocator.h"
+#include "src/base/memcopy.h"
 #include "src/base/page-allocator.h"
 #include "src/base/platform/platform.h"
-#include "src/utils.h"
 #include "src/v8.h"
+#include "src/vector.h"
 
 #if V8_LIBC_BIONIC
 #include <malloc.h>  // NOLINT

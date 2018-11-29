@@ -9,6 +9,7 @@
 
 #include "src/assembler-inl.h"
 #include "src/base/bits.h"
+#include "src/base/memcopy.h"
 #include "src/compilation-cache.h"
 #include "src/counters.h"
 #include "src/globals.h"
@@ -21,7 +22,6 @@
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/slots.h"
 #include "src/objects/templates.h"
-#include "src/utils.h"
 
 namespace v8 {
 namespace internal {

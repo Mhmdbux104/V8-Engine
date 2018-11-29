@@ -8,8 +8,8 @@
 #include "src/zone/zone.h"
 
 #include "src/base/macros.h"
+#include "src/base/memcopy.h"
 #include "src/base/platform/platform.h"
-#include "src/utils.h"
 
 namespace v8 {
 namespace internal {
