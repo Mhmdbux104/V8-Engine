@@ -4,6 +4,7 @@
 
 #include "src/compiler/backend/register-allocator.h"
 
+#include <algorithm>
 #include <iomanip>
 
 #include "src/assembler-inl.h"
@@ -425,6 +426,53 @@ void LiveRange::UnsetAssignedRegister() {
   bits_ = AssignedRegisterField::update(bits_, kUnassignedRegister);
 }
 
+void LiveRange::Zap() {
+  first_interval_ = last_interval_ = nullptr;
+  first_pos_ = nullptr;
+  last_processed_use_ = nullptr;
+  current_interval_ = nullptr;
+}
+LiveRange* LiveRange::CombineWithNext() {
+  DCHECK_NOT_NULL(next_);
+  LiveRange* result = nullptr;
+  if (next_->Start() == End()) {
+    TRACE("Combining %d:%d with %d\n", TopLevel()->vreg(), relative_id(),
+          next()->relative_id());
+    last_interval_->set_next(next_->first_interval());
+    last_interval_ = next_->last_interval_;
+    // Do not zap here, otherwise it cannot be removed anymore.
+    // next_->first_interval_ = nullptr;
+    // next_->last_interval_ = nullptr;
+    if (first_pos() == nullptr) {
+      first_pos_ = next_->first_pos();
+    } else {
+      UsePosition* ptr = first_pos_;
+      while (ptr->next() != nullptr) {
+        ptr = ptr->next();
+      }
+      ptr->set_next(next_->first_pos());
+    }
+    result = next_;
+    result->relative_id_ = -1;
+    next_ = next_->next_;
+    for (LiveRange* ptr = next_; ptr != nullptr; ptr = ptr->next_) {
+      ptr->relative_id_--;
+    }
+    top_level_->last_child_id_--;
+
+    // Clear caches;
+    last_processed_use_ = nullptr;
+    current_interval_ = nullptr;
+  }
+  return result;
+}
+
+void LiveRange::Unspill() {
+  DCHECK(spilled());
+  set_spilled(false);
+  bits_ = AssignedRegisterField::update(bits_, kUnassignedRegister);
+}
+
 void LiveRange::Spill() {
   DCHECK(!spilled());
   DCHECK(!TopLevel()->HasNoSpillType());
@@ -510,6 +558,7 @@ bool LiveRange::CanBeSpilled(LifetimePosition pos) const {
 bool LiveRange::IsTopLevel() const { return top_level_ == this; }
 
 InstructionOperand LiveRange::GetAssignedOperand() const {
+  DCHECK(!IsEmpty());
   if (HasRegisterAssigned()) {
     DCHECK(!spilled());
     return AllocatedOperand(LocationOperand::REGISTER, representation(),
@@ -550,6 +599,7 @@ void LiveRange::AdvanceLastProcessedMarker(
 LiveRange* LiveRange::SplitAt(LifetimePosition position, Zone* zone) {
   int new_id = TopLevel()->GetNextChildId();
   LiveRange* child = new (zone) LiveRange(new_id, representation(), TopLevel());
+  child->set_bundle(bundle_);
   // If we split, we do so because we're about to switch registers or move
   // to/from a slot, so there's no value in connecting hints.
   DetachAt(position, child, zone, DoNotConnectHints);
@@ -690,9 +740,14 @@ bool LiveRange::ShouldBeAllocatedBefore(const LiveRange* other) const {
   LifetimePosition other_start = other->Start();
   if (start == other_start) {
     UsePosition* pos = first_pos();
-    if (pos == nullptr) return false;
     UsePosition* other_pos = other->first_pos();
+    // To make the order total, handle the case where both positions are null.
+    if (pos == other_pos) return TopLevel()->vreg() < other->TopLevel()->vreg();
+    if (pos == nullptr) return false;
     if (other_pos == nullptr) return true;
+    // To make the order total, handle the case where both positions are equal.
+    if (pos->pos() == other_pos->pos())
+      return TopLevel()->vreg() < other->TopLevel()->vreg();
     return pos->pos() < other_pos->pos();
   }
   return start < other_start;
@@ -730,6 +785,22 @@ bool LiveRange::Covers(LifetimePosition position) const {
     if (interval->start() > position) return false;
   }
   return false;
+}
+
+LifetimePosition LiveRange::NextEndAfter(LifetimePosition position) const {
+  UseInterval* start_search = FirstSearchIntervalForPosition(position);
+  while (start_search->end() < position) {
+    start_search = start_search->next();
+  }
+  return start_search->end();
+}
+
+LifetimePosition LiveRange::NextStartAfter(LifetimePosition position) const {
+  UseInterval* start_search = FirstSearchIntervalForPosition(position);
+  while (start_search->start() < position) {
+    start_search = start_search->next();
+  }
+  return start_search->start();
 }
 
 LifetimePosition LiveRange::FirstIntersection(LiveRange* other) const {
@@ -771,6 +842,23 @@ void LiveRange::Print(bool with_children) const {
   Print(RegisterConfiguration::Default(), with_children);
 }
 
+bool LiveRange::RegisterFromBundle(int* hint) const {
+  if (bundle_ == nullptr || bundle_->reg() == kUnassignedRegister) return false;
+  // if (bundle_->initially_spilled()) return false;
+  *hint = bundle_->reg();
+  return true;
+}
+
+void LiveRange::UpdateBundleRegister(int reg) const {
+  if (bundle_ == nullptr || bundle_->reg() != kUnassignedRegister) return;
+  bundle_->set_reg(reg);
+}
+
+void LiveRange::UpdateBundleSpillState() const {
+  if (bundle_ == nullptr || bundle_->reg() != kUnassignedRegister) return;
+  bundle_->set_starts_out_spilled();
+}
+
 struct TopLevelLiveRange::SpillMoveInsertionList : ZoneObject {
   SpillMoveInsertionList(int gap_index, InstructionOperand* operand,
                          SpillMoveInsertionList* next)
@@ -790,6 +878,7 @@ TopLevelLiveRange::TopLevelLiveRange(int vreg, MachineRepresentation rep)
       spilled_in_deferred_blocks_(false),
       spill_start_index_(kMaxInt),
       last_pos_(nullptr),
+      last_child_covers_(this),
       splinter_(nullptr),
       has_preassigned_slot_(false) {
   bits_ |= SpillTypeField::encode(SpillType::kNoSpillType);
@@ -1020,6 +1109,16 @@ void TopLevelLiveRange::VerifyChildrenInOrder() const {
   }
 }
 
+LiveRange* TopLevelLiveRange::GetChildCovers(LifetimePosition pos) {
+  // LiveRange* child = last_child_covers_;
+  LiveRange* child = this;
+  while (child != nullptr && child->End() <= pos) {
+    child = child->next();
+  }
+  last_child_covers_ = child;
+  return !child || !child->Covers(pos) ? nullptr : child;
+}
+
 void TopLevelLiveRange::Verify() const {
   VerifyChildrenInOrder();
   for (const LiveRange* child = this; child != nullptr; child = child->next()) {
@@ -1178,49 +1277,61 @@ void PrintBlockRow(std::ostream& os, const InstructionBlocks& blocks) {
 }
 }  // namespace
 
+void LinearScanAllocator::PrintRangeRow(std::ostream& os,
+                                        const TopLevelLiveRange* toplevel) {
+  int position = 0;
+  os << std::setw(3) << toplevel->vreg()
+     << (toplevel->IsSplinter() ? "s:" : ": ");
+
+  for (const LiveRange* range = toplevel; range != nullptr;
+       range = range->next()) {
+    for (UseInterval* interval = range->first_interval(); interval != nullptr;
+         interval = interval->next()) {
+      LifetimePosition start = interval->start();
+      LifetimePosition end = interval->end();
+      CHECK_GE(start.value(), position);
+      for (; start.value() > position; position++) {
+        os << ' ';
+      }
+      int length = end.value() - start.value();
+      constexpr int kMaxPrefixLength = 32;
+      char buffer[kMaxPrefixLength];
+      int max_prefix_length = std::min(length + 1, kMaxPrefixLength);
+      int prefix;
+      if (range->spilled()) {
+        prefix = snprintf(buffer, max_prefix_length, "|ss");
+      } else {
+        const char* reg_name;
+        if (range->assigned_register() == kUnassignedRegister) {
+          reg_name = "???";
+        } else {
+          reg_name = RegisterName(range->assigned_register());
+        }
+        prefix = snprintf(buffer, max_prefix_length, "|%s", reg_name);
+      }
+      os << buffer;
+      position += std::min(prefix, max_prefix_length - 1);
+      CHECK_GE(end.value(), position);
+      const char line_style = range->spilled() ? '-' : '=';
+      for (; end.value() > position; position++) {
+        os << line_style;
+      }
+    }
+  }
+  os << '\n';
+}
+
 void LinearScanAllocator::PrintRangeOverview(std::ostream& os) {
+  PrintBlockRow(os, code()->instruction_blocks());
+  for (auto toplevel : data()->fixed_live_ranges()) {
+    if (toplevel == nullptr) continue;
+    PrintRangeRow(os, toplevel);
+  }
   int rowcount = 0;
   for (auto toplevel : data()->live_ranges()) {
     if (!CanProcessRange(toplevel)) continue;
     if (rowcount++ % 10 == 0) PrintBlockRow(os, code()->instruction_blocks());
-    int position = 0;
-    os << std::setw(3) << toplevel->vreg()
-       << (toplevel->IsSplinter() ? "s:" : ": ");
-    for (LiveRange* range = toplevel; range != nullptr; range = range->next()) {
-      for (UseInterval* interval = range->first_interval(); interval != nullptr;
-           interval = interval->next()) {
-        LifetimePosition start = interval->start();
-        LifetimePosition end = interval->end();
-        CHECK_GE(start.value(), position);
-        for (; start.value() > position; position++) {
-          os << ' ';
-        }
-        int length = end.value() - start.value();
-        constexpr int kMaxPrefixLength = 32;
-        char buffer[kMaxPrefixLength];
-        int max_prefix_length = std::min(length + 1, kMaxPrefixLength);
-        int prefix;
-        if (range->spilled()) {
-          prefix = snprintf(buffer, max_prefix_length, "|ss");
-        } else {
-          const char* reg_name;
-          if (range->assigned_register() == kUnassignedRegister) {
-            reg_name = "???";
-          } else {
-            reg_name = RegisterName(range->assigned_register());
-          }
-          prefix = snprintf(buffer, max_prefix_length, "|%s", reg_name);
-        }
-        os << buffer;
-        position += std::min(prefix, max_prefix_length - 1);
-        CHECK_GE(end.value(), position);
-        const char line_style = range->spilled() ? '-' : '=';
-        for (; end.value() > position; position++) {
-          os << line_style;
-        }
-      }
-    }
-    os << '\n';
+    PrintRangeRow(os, toplevel);
   }
 }
 
@@ -1371,7 +1482,8 @@ RegisterAllocationData::RegisterAllocationData(
       assigned_registers_(nullptr),
       assigned_double_registers_(nullptr),
       virtual_register_count_(code->VirtualRegisterCount()),
-      preassigned_slot_ranges_(zone) {
+      preassigned_slot_ranges_(zone),
+      spill_state_(zone) {
   if (!kSimpleFPAliasing) {
     fixed_float_live_ranges_.resize(this->config()->num_float_registers(),
                                     nullptr);
@@ -2509,6 +2621,89 @@ bool LiveRangeBuilder::NextIntervalStartsInDifferentBlocks(
   return block->rpo_number() < next_block->rpo_number();
 }
 
+void BundleBuilder::BuildBundles() {
+  TRACE("Build bundles\n");
+  // Process the blocks in reverse order.
+  for (int block_id = code()->InstructionBlockCount() - 1; block_id >= 0;
+       --block_id) {
+    InstructionBlock* block =
+        code()->InstructionBlockAt(RpoNumber::FromInt(block_id));
+    TRACE("Block B%d\n", block_id);
+    for (auto phi : block->phis()) {
+      LiveRange* out_range =
+          data()->GetOrCreateLiveRangeFor(phi->virtual_register());
+      LiveRangeBundle* out = out_range->get_bundle();
+      if (out == nullptr) {
+        out = new (data()->allocation_zone()) LiveRangeBundle();
+        out->AddRange(out_range);
+      }
+      TRACE("Processing phi for v%d with %d:%d\n", phi->virtual_register(),
+            out_range->TopLevel()->vreg(), out_range->relative_id());
+      for (auto input : phi->operands()) {
+        LiveRange* input_range = data()->GetOrCreateLiveRangeFor(input);
+        TRACE("Input value v%d with range %d:%d\n", input,
+              input_range->TopLevel()->vreg(), input_range->relative_id());
+        LiveRangeBundle* input_bundle = input_range->get_bundle();
+        if (input_bundle != nullptr) {
+          TRACE("Merge\n");
+          if (out->Merge(input_bundle))
+            TRACE("Merged %d and %d to %d\n", phi->virtual_register(), input,
+                  out->id());
+        } else {
+          TRACE("Add\n");
+          if (out->AddRange(input_range))
+            TRACE("Added %d and %d to %d\n", phi->virtual_register(), input,
+                  out->id());
+        }
+      }
+    }
+    TRACE("Done block B%d\n", block_id);
+  }
+}
+
+int LiveRangeBundle::bundle_id = 0;
+bool LiveRangeBundle::Merge(LiveRangeBundle* other) {
+  if (other == this) return true;
+
+  auto iter1 = uses_.begin();
+  auto iter2 = other->uses_.begin();
+
+  while (iter1 != uses_.end() && iter2 != other->uses_.end()) {
+    if (iter1->start > iter2->end) {
+      ++iter2;
+    } else if (iter2->start > iter1->end) {
+      ++iter1;
+    } else {
+      TRACE("No merge %d:%d %d:%d\n", iter1->start, iter1->end, iter2->start,
+            iter2->end);
+      return false;
+    }
+  }
+  // We can merge
+  for (auto it = other->ranges.begin(); it != other->ranges.end(); ++it) {
+    (*it)->set_bundle(this);
+    InsertUses((*it)->first_interval());
+  }
+  ranges.insert(other->ranges.begin(), other->ranges.end());
+  other->ranges.clear();
+
+  return true;
+}
+
+void LiveRangeBundle::MergeSpillRanges() {
+  SpillRange* target = nullptr;
+  for (auto range : ranges) {
+    if (range->TopLevel()->HasSpillRange()) {
+      SpillRange* current = range->TopLevel()->GetSpillRange();
+      if (target == nullptr) {
+        target = current;
+      } else if (target != current) {
+        target->TryMerge(current);
+      }
+    }
+  }
+}
+
 RegisterAllocator::RegisterAllocator(RegisterAllocationData* data,
                                      RegisterKind kind)
     : data_(data),
@@ -2692,6 +2887,7 @@ void RegisterAllocator::Spill(LiveRange* range) {
     data()->AssignSpillRangeToLiveRange(first);
   }
   range->Spill();
+  range->UpdateBundleSpillState();
 }
 
 const char* RegisterAllocator::RegisterName(int register_code) const {
@@ -2705,7 +2901,9 @@ LinearScanAllocator::LinearScanAllocator(RegisterAllocationData* data,
     : RegisterAllocator(data, kind),
       unhandled_live_ranges_(local_zone),
       active_live_ranges_(local_zone),
-      inactive_live_ranges_(local_zone) {
+      inactive_live_ranges_(local_zone),
+      next_active_ranges_change_(LifetimePosition::Invalid()),
+      next_inactive_ranges_change_(LifetimePosition::Invalid()) {
   active_live_ranges().reserve(8);
   inactive_live_ranges().reserve(8);
   // TryAllocateFreeReg and AllocateBlockedReg assume this
@@ -2714,12 +2912,201 @@ LinearScanAllocator::LinearScanAllocator(RegisterAllocationData* data,
             this->data()->config()->num_general_registers());
 }
 
+void LinearScanAllocator::DropNotLiveRanges(RangeWithRegisterSet& to_be_live,
+                                            LifetimePosition position) {
+  for (auto it = active_live_ranges().begin();
+       it != active_live_ranges().end();) {
+    LiveRange* active_range = *it;
+    TopLevelLiveRange* toplevel = (*it)->TopLevel();
+    auto found = to_be_live.find(toplevel);
+    if (found == to_be_live.end()) {
+      // Was not life before, spill it.
+      // Fixed registers are exempt from this. They might have been
+      // added from incative at the block boundary but we know that
+      // they cannot conflict as they are built before register
+      // allocation starts. It would be algorithmically fine to split
+      // them and reschedule but the code does not allow to do this.
+      if (toplevel->IsFixed()) {
+        TRACE("Keeping reactivated fixed range for %s\n",
+              RegisterName(toplevel->assigned_register()));
+        ++it;
+      } else {
+        // When putting a range back, we have to add back the tail that
+        // we might have split off when we reloaded it. Otherwise we
+        // might keep generating small split-offs.
+        if (active_range->spilled() && active_range->next() != nullptr &&
+            active_range->next()->ShouldRecombine()) {
+          DCHECK(active_range->next()->Start() == active_range->End());
+          // TODO(herhut) Make this less ugly.
+          LiveRange* removed = active_range->CombineWithNext();
+          if (removed) {
+            auto removed_cnt = unhandled_live_ranges().erase(removed);
+            DCHECK_EQ(removed_cnt, 1);
+            USE(removed_cnt);
+            removed->Zap();
+          }
+        }
+        TRACE("Putting back %d:%d\n", toplevel->vreg(),
+              active_range->relative_id());
+        LiveRange* split = SplitRangeAt(active_range, position);
+        DCHECK_NE(split, active_range);
+
+        // Make sure we revisit this range once it has a use that requires
+        // a register.
+        UsePosition* next_use = split->NextRegisterPosition(position);
+        if (next_use != nullptr) {
+          // Move to the start of the gap before use so that we have a space
+          // to perform the potential reload. Otherwise, do not spill but add
+          // to unhandled for reallocation.
+          LifetimePosition revisit_at = next_use->pos().FullStart();
+          if (position < revisit_at) {
+            TRACE("Next use at %d\n", revisit_at.value());
+            LiveRange* third_part = SplitRangeAt(split, revisit_at);
+            DCHECK_NE(split, third_part);
+            Spill(split);
+            third_part->SetRecombine();
+            AddToUnhandled(third_part);
+          } else {
+            AddToUnhandled(split);
+          }
+        } else {
+          Spill(split);
+        }
+        it = ActiveToHandled(it);
+      }
+    } else {
+      // This range is meant to be life, keep it.
+      to_be_live.erase(found);
+      if ((*found).expected_register == active_range->assigned_register()) {
+        // Was life and in correct register, simply pass through.
+        TRACE("Keeping %d:%d in %s\n", toplevel->vreg(),
+              active_range->relative_id(),
+              RegisterName(active_range->assigned_register()));
+        ++it;
+      } else {
+        // Was life before but wrong register. Split and schedule for
+        // allocation.
+        // TODO(herhut): Assign register right away to avoid allocator picking
+        // wrong one. Needs to take inactive ranges into account!
+        TRACE("Scheduling %d:%d\n", toplevel->vreg(),
+              active_range->relative_id());
+        LiveRange* split = SplitRangeAt(active_range, position);
+        AddToUnhandled(split);
+        it = ActiveToHandled(it);
+      }
+    }
+  }
+}
+
+LiveRange* LinearScanAllocator::AssignRegisterOnReload(LiveRange* range,
+                                                       int reg) {
+  // We know the register is currently free but it might be in
+  // use by a currently inactive range. So we might not be able
+  // to reload for the full distance. In such case, split here.
+  // TODO(herhut):
+  // It might be better if we could use the normal unhandled queue and
+  // give reloading registers pecedence. That way we would compute the
+  // intersection for the entire future.
+  LifetimePosition new_end = range->End();
+  for (auto inactive : inactive_live_ranges()) {
+    // TODO(herhut): Take aliasing into account
+    if (inactive->assigned_register() != reg) continue;
+    for (auto interval = inactive->first_interval(); interval != nullptr;
+         interval = interval->next()) {
+      if (interval->start() > new_end) break;
+      if (interval->end() <= range->Start()) continue;
+      if (new_end > interval->start()) new_end = interval->start();
+    }
+  }
+  if (new_end != range->End()) {
+    TRACE("Found new end for %d:%d at %d\n", range->TopLevel()->vreg(),
+          range->relative_id(), new_end.value());
+    LiveRange* tail = SplitRangeAt(range, new_end);
+    AddToUnhandled(tail);
+  }
+  SetLiveRangeAssignedRegister(range, reg);
+  return range;
+}
+
+void LinearScanAllocator::ReloadLiveRanges(RangeWithRegisterSet& to_be_live,
+                                           LifetimePosition position) {
+  for (RangeWithRegister range_with_register : to_be_live) {
+    TopLevelLiveRange* range = range_with_register.range;
+    int reg = range_with_register.expected_register;
+    LiveRange* to_resurrect = range->GetChildCovers(position);
+    if (to_resurrect == nullptr) {
+      TRACE("No candidate for %d at %d\n", range->vreg(), position.value());
+    } else {
+      // We might be resurrecting a range that we spilled until its next use
+      // before. In such cases, we have to unsplit it before processing as
+      // otherwise we might get register changes from one range to the other
+      // in the middle of blocks.
+      // If there is a gap between this range and the next, we can just keep
+      // it as a register change won't hurt.
+      if (to_resurrect->spilled() && to_resurrect->next() != nullptr &&
+          to_resurrect->next()->ShouldRecombine()) {
+        DCHECK(to_resurrect->next()->Start() == to_resurrect->End());
+        // TODO(herhut) Make this less ugly.
+        LiveRange* removed = to_resurrect->CombineWithNext();
+        if (removed) {
+          auto removed_cnt = unhandled_live_ranges().erase(removed);
+          DCHECK_EQ(removed_cnt, 1);
+          USE(removed_cnt);
+          removed->Zap();
+        }
+      }
+      if (to_resurrect->Start() == position) {
+        // This range already starts at this block. It might have been spilled,
+        // so we have to unspill it. Otherwise, it is already in the unhandled
+        // queue waiting for processing.
+        DCHECK(!to_resurrect->HasRegisterAssigned());
+        TRACE("Reload %d:%d starting at %d itself\n", range->vreg(),
+              to_resurrect->relative_id(), position.value());
+        if (to_resurrect->spilled()) {
+          to_resurrect->Unspill();
+          AddToUnhandled(to_resurrect);
+        } else {
+          // Assign the preassigned register if we know. Otherwise, nothing to
+          // do as already in unhandeled.
+          if (reg != kUnassignedRegister) {
+            auto erased_cnt = unhandled_live_ranges().erase(to_resurrect);
+            DCHECK_EQ(erased_cnt, 1);
+            USE(erased_cnt);
+            to_resurrect = AssignRegisterOnReload(to_resurrect, reg);
+            AddToActive(to_resurrect);
+          }
+        }
+      } else {
+        // This range was spilled before. We have to split it and schedule the
+        // second part for allocation (or assign the register if we know).
+        DCHECK(to_resurrect->spilled());
+        LiveRange* split = SplitRangeAt(to_resurrect, position);
+        TRACE("Reload %d:%d starting at %d as %d\n", range->vreg(),
+              to_resurrect->relative_id(), split->Start().value(),
+              split->relative_id());
+        DCHECK_NE(split, to_resurrect);
+        if (reg != kUnassignedRegister) {
+          split = AssignRegisterOnReload(split, reg);
+          AddToActive(split);
+        } else {
+          AddToUnhandled(split);
+        }
+      }
+    }
+  }
+}
+
 void LinearScanAllocator::AllocateRegisters() {
   DCHECK(unhandled_live_ranges().empty());
   DCHECK(active_live_ranges().empty());
   DCHECK(inactive_live_ranges().empty());
 
   SplitAndSpillRangesDefinedByMemoryOperand();
+  data()->ResetSpillState();
+
+  if (FLAG_trace_alloc) {
+    PrintRangeOverview(std::cout);
+  }
 
   const size_t live_ranges_size = data()->live_ranges().size();
   for (TopLevelLiveRange* range : data()->live_ranges()) {
@@ -2752,42 +3139,285 @@ void LinearScanAllocator::AllocateRegisters() {
     }
   }
 
-  while (!unhandled_live_ranges().empty()) {
-    LiveRange* current = *unhandled_live_ranges().begin();
-    unhandled_live_ranges().erase(unhandled_live_ranges().begin());
-    LifetimePosition position = current->Start();
+  RpoNumber last_block = RpoNumber::FromInt(0);
+  // TODO(herhut) Better way to get rpo of last block
+  RpoNumber max_blocks =
+      RpoNumber::FromInt(code()->InstructionBlockCount() - 1);
+  LifetimePosition next_block_boundary =
+      LifetimePosition::InstructionFromInstructionIndex(
+          data()
+              ->code()
+              ->InstructionBlockAt(last_block)
+              ->last_instruction_index())
+          .NextFullStart();
+  while (!unhandled_live_ranges().empty() ||
+         (FLAG_turbo_early_fix_spills && last_block < max_blocks)) {
+    LiveRange* current = unhandled_live_ranges().empty()
+                             ? nullptr
+                             : *unhandled_live_ranges().begin();
+    LifetimePosition position =
+        current ? current->Start() : next_block_boundary;
 #ifdef DEBUG
     allocation_finger_ = position;
 #endif
+    if (FLAG_turbo_early_fix_spills) {
+      if (position >= next_block_boundary) {
+        TRACE("Processing boundary at %d leaving %d\n",
+              next_block_boundary.value(), last_block.ToInt());
+
+        // Forward state to before block boundary
+        LifetimePosition end_of_block = next_block_boundary.PrevStart().End();
+        ForwardStateTo(end_of_block);
+
+        // Remember this state.
+        InstructionBlock* current_block = data()->code()->GetInstructionBlock(
+            next_block_boundary.ToInstructionIndex());
+
+        // Store current spill state (as the state at end of block). For
+        // simplicity, we store the active ranges, e.g., the live ranges that
+        // are not spilled.
+        data()->RememberSpillState(last_block, {active_live_ranges().begin(),
+                                                active_live_ranges().end()});
+
+        bool fallthrough = (current_block->PredecessorCount() == 1) &&
+                           current_block->predecessors()[0].IsNext(
+                               current_block->rpo_number());
+
+        // Only reset the state if this was not a direct fallthrough. Otherwise
+        // control flow resolution will get confused (it does not expect changes
+        // across fallthrough edges.).
+
+        // Also do not process deferred blocks. Splintering takes care of their
+        // control flow.
+        fallthrough = fallthrough || current_block->IsDeferred();
+
+        if (!fallthrough) {
+// Allow allocation at current position.
+#ifdef DEBUG
+          allocation_finger_ = next_block_boundary;
+#endif
+
+          // We are currently at next_block_boundary - 1. Move the state to the
+          // actual block boundary position. In particular, we have to
+          // reactivate inactive ranges so that they get rescheduled for
+          // allocation if they were not live at the predecessors.
+          ForwardStateTo(next_block_boundary);
+
+          auto has_no_info = [this, current_block](RpoNumber pred) {
+            InstructionBlock* pred_block = code()->InstructionBlockAt(pred);
+            return (!current_block->IsDeferred() && pred_block->IsDeferred()) ||
+                   (pred_block->rpo_number() > current_block->rpo_number());
+          };
+
+          RangeWithRegisterSet to_be_live;
+
+          // If we end up deciding to use the state of the immediate
+          // predecessor, it is better not to perform a change. It would lead to
+          // the same outcome anyway.
+          bool no_change_required = false;
+
+          auto pick_state_from = [this, current_block](
+                                     RpoNumber pred,
+                                     RangeWithRegisterSet* to_be_live) -> bool {
+            TRACE("Using information from B%d\n", pred.ToInt());
+            bool is_noop = pred.IsNext(current_block->rpo_number());
+            if (!is_noop) {
+              auto spill_state = data()->GetSpillState(pred);
+              to_be_live->insert(spill_state.begin(), spill_state.end());
+            }
+            return is_noop;
+          };
+
+          // Multiple cases here:
+          // 1) We have a single predecessor => this is a control flow split, so
+          //     just restore the predecessor state
+          // 2) We have two predecessors => this is a conditional, so break ties
+          //     based on what to do based on forward uses, trying to benefit
+          //     the same branch if in doubt (make one path fast)
+          // 3) We have many predecessors => this is a switch. Compute union
+          //     based on majority, break ties by looking forward.
+          if (current_block->PredecessorCount() == 1) {
+            TRACE("Single predecessor for B%d\n",
+                  current_block->rpo_number().ToInt());
+            no_change_required =
+                pick_state_from(current_block->predecessors()[0], &to_be_live);
+          } else if (current_block->PredecessorCount() == 2) {
+            TRACE("Two predecessors for B%d\n",
+                  current_block->rpo_number().ToInt());
+            // If one of the branches does not contribute any information,
+            // e.g. because it is deferred or a back edge, we can short cut
+            // here right away.
+            if (has_no_info(current_block->predecessors()[0])) {
+              no_change_required = pick_state_from(
+                  current_block->predecessors()[1], &to_be_live);
+            } else if (has_no_info(current_block->predecessors()[1])) {
+              no_change_required = pick_state_from(
+                  current_block->predecessors()[0], &to_be_live);
+            } else {
+              // Pick the state that would generate the least spill/reloads.
+              // First, look at all ranges and figure out which ones have an
+              // imminent use (which would trigger a reload anyway).
+              auto left =
+                  data()->GetSpillState(current_block->predecessors()[0]);
+              auto right =
+                  data()->GetSpillState(current_block->predecessors()[1]);
+              std::set<TopLevelLiveRange*> all_ranges;
+              for (auto item : left) all_ranges.insert(item->TopLevel());
+              for (auto item : right) all_ranges.insert(item->TopLevel());
+              for (auto it = all_ranges.begin(); it != all_ranges.end();) {
+                LiveRange* at_next_block =
+                    (*it)->GetChildCovers(next_block_boundary);
+                if (at_next_block == nullptr ||
+                    at_next_block->NextUsePositionRegisterIsBeneficial(
+                        next_block_boundary) == nullptr) {
+                  it = all_ranges.erase(it);
+                } else {
+                  ++it;
+                }
+              }
+              // There are no beneficial register uses. Look at any use at all.
+              // We do not account for all uses, like flowing into a phi. So
+              // we just look at ranges still being live.
+              if (all_ranges.empty()) {
+                TRACE("Looking at only uses\n");
+                for (auto item : left) all_ranges.insert(item->TopLevel());
+                for (auto item : right) all_ranges.insert(item->TopLevel());
+                for (auto it = all_ranges.begin(); it != all_ranges.end();) {
+                  LiveRange* at_next_block =
+                      (*it)->GetChildCovers(next_block_boundary);
+                  if (at_next_block == nullptr) {
+                    it = all_ranges.erase(it);
+                  } else {
+                    ++it;
+                  }
+                }
+              }
+              // Now all_ranges contains those ranges that matter. Count which
+              // side matches this most.
+              size_t leftcnt = 0;
+              for (auto range : left) {
+                if (all_ranges.find(range->TopLevel()) != all_ranges.end()) {
+                  leftcnt++;
+                }
+              }
+              size_t rightcnt = 0;
+              for (auto range : right) {
+                if (all_ranges.find(range->TopLevel()) != all_ranges.end()) {
+                  rightcnt++;
+                }
+              }
+              TRACE("Vote went %zu vs %zu\n", leftcnt, rightcnt);
+              // Pick the side with most ranges that matter.
+              if (leftcnt > rightcnt) {
+                no_change_required = pick_state_from(
+                    current_block->predecessors()[0], &to_be_live);
+              } else {
+                no_change_required = pick_state_from(
+                    current_block->predecessors()[1], &to_be_live);
+              }
+            }
+          } else {
+            // Merge at the end of, e.g., a switch.
+            struct Vote {
+              size_t count;
+              int used_registers[RegisterConfiguration::kMaxFPRegisters];
+            };
+            std::map<TopLevelLiveRange*, Vote> counts;
+            int deferred_blocks = 0;
+            for (RpoNumber pred : current_block->predecessors()) {
+              if (has_no_info(pred)) {
+                // Back edge of a loop count as deferred here too.
+                deferred_blocks++;
+                continue;
+              }
+              for (LiveRange* range : data()->GetSpillState(pred)) {
+                TopLevelLiveRange* toplevel = range->TopLevel();
+                auto previous = counts.find(toplevel);
+                if (previous == counts.end()) {
+                  auto result =
+                      counts.emplace(std::make_pair(toplevel, Vote{0, {0}}));
+                  CHECK(result.second);
+                  previous = result.first;
+                }
+                previous->second.count++;
+                previous->second.used_registers[range->assigned_register()]++;
+              }
+            }
+
+            // Choose the live ranges from the majority.
+            const size_t majority =
+                (current_block->PredecessorCount() + 1 - deferred_blocks) / 2;
+            bool taken_registers[RegisterConfiguration::kMaxFPRegisters] = {0};
+            auto assign_to_live = [this, counts, majority](
+                                      auto filter,
+                                      RangeWithRegisterSet* to_be_live,
+                                      bool* taken_registers) {
+              for (auto val : counts) {
+                if (!filter(val.first)) continue;
+                if (val.second.count >= majority) {
+                  int register_max = 0;
+                  int reg = kUnassignedRegister;
+                  for (int idx = 0;
+                       idx < RegisterConfiguration::kMaxFPRegisters; idx++) {
+                    if (val.second.used_registers[idx] > register_max) {
+                      reg = idx;
+                      register_max = val.second.used_registers[idx];
+                    }
+                  }
+                  if (taken_registers[reg]) {
+                    reg = kUnassignedRegister;
+                  } else {
+                    taken_registers[reg] = true;
+                  }
+                  to_be_live->emplace(val.first, reg);
+                  TRACE("Reset %d as live due vote %zu in %s\n",
+                        val.first->TopLevel()->vreg(), val.second.count,
+                        reg == kUnassignedRegister ? "unassigned"
+                                                   : RegisterName(reg));
+                }
+              }
+            };
+            // First round, process fixed registers, as these have precedence.
+            // There is only one fixed range per register, so we cannot have
+            // conflicts.
+            assign_to_live([](auto r) { return r->IsFixed(); }, &to_be_live,
+                           taken_registers);
+            // Second round, process the rest.
+            assign_to_live([](auto r) { return !r->IsFixed(); }, &to_be_live,
+                           taken_registers);
+          }
+
+          if (!no_change_required) {
+            DropNotLiveRanges(to_be_live, next_block_boundary);
+            ReloadLiveRanges(to_be_live, next_block_boundary);
+          }
+
+          // Now forward to current position
+          ForwardStateTo(next_block_boundary);
+        }
+        // Update block information
+        last_block = current_block->rpo_number();
+        next_block_boundary = LifetimePosition::InstructionFromInstructionIndex(
+                                  current_block->last_instruction_index())
+                                  .NextFullStart();
+
+        // Try again.
+        continue;
+      }
+    }
+
+    DCHECK_NOT_NULL(current);
+
     TRACE("Processing interval %d:%d start=%d\n", current->TopLevel()->vreg(),
           current->relative_id(), position.value());
+
+    // Now we can erase current, as we are sure to process it.
+    unhandled_live_ranges().erase(unhandled_live_ranges().begin());
 
     if (current->IsTopLevel() && TryReuseSpillForPhi(current->TopLevel()))
       continue;
 
-    for (auto it = active_live_ranges().begin();
-         it != active_live_ranges().end();) {
-      LiveRange* cur_active = *it;
-      if (cur_active->End() <= position) {
-        it = ActiveToHandled(it);
-      } else if (!cur_active->Covers(position)) {
-        it = ActiveToInactive(it);
-      } else {
-        ++it;
-      }
-    }
-
-    for (auto it = inactive_live_ranges().begin();
-         it != inactive_live_ranges().end();) {
-      LiveRange* cur_inactive = *it;
-      if (cur_inactive->End() <= position) {
-        it = InactiveToHandled(it);
-      } else if (cur_inactive->Covers(position)) {
-        it = InactiveToActive(it);
-      } else {
-        ++it;
-      }
-    }
+    ForwardStateTo(position);
 
     DCHECK(!current->HasRegisterAssigned() && !current->spilled());
 
@@ -2825,21 +3455,26 @@ void LinearScanAllocator::SetLiveRangeAssignedRegister(LiveRange* range,
   data()->MarkAllocated(range->representation(), reg);
   range->set_assigned_register(reg);
   range->SetUseHints(reg);
+  range->UpdateBundleRegister(reg);
   if (range->IsTopLevel() && range->TopLevel()->is_phi()) {
     data()->GetPhiMapValueFor(range->TopLevel())->set_assigned_register(reg);
   }
 }
 
 void LinearScanAllocator::AddToActive(LiveRange* range) {
-  TRACE("Add live range %d:%d to active\n", range->TopLevel()->vreg(),
-        range->relative_id());
+  TRACE("Add live range %d:%d in %s to active\n", range->TopLevel()->vreg(),
+        range->relative_id(), RegisterName(range->assigned_register()));
   active_live_ranges().push_back(range);
+  next_active_ranges_change_ =
+      std::min(next_active_ranges_change_, range->NextEndAfter(range->Start()));
 }
 
 void LinearScanAllocator::AddToInactive(LiveRange* range) {
   TRACE("Add live range %d:%d to inactive\n", range->TopLevel()->vreg(),
         range->relative_id());
   inactive_live_ranges().push_back(range);
+  next_inactive_ranges_change_ = std::min(
+      next_inactive_ranges_change_, range->NextStartAfter(range->Start()));
 }
 
 void LinearScanAllocator::AddToUnhandled(LiveRange* range) {
@@ -2860,11 +3495,13 @@ ZoneVector<LiveRange*>::iterator LinearScanAllocator::ActiveToHandled(
 }
 
 ZoneVector<LiveRange*>::iterator LinearScanAllocator::ActiveToInactive(
-    const ZoneVector<LiveRange*>::iterator it) {
+    const ZoneVector<LiveRange*>::iterator it, LifetimePosition position) {
   LiveRange* range = *it;
   inactive_live_ranges().push_back(range);
   TRACE("Moving live range %d:%d from active to inactive\n",
         (range)->TopLevel()->vreg(), range->relative_id());
+  next_inactive_ranges_change_ =
+      std::min(next_inactive_ranges_change_, range->NextStartAfter(position));
   return active_live_ranges().erase(it);
 }
 
@@ -2876,12 +3513,51 @@ ZoneVector<LiveRange*>::iterator LinearScanAllocator::InactiveToHandled(
 }
 
 ZoneVector<LiveRange*>::iterator LinearScanAllocator::InactiveToActive(
-    ZoneVector<LiveRange*>::iterator it) {
+    ZoneVector<LiveRange*>::iterator it, LifetimePosition position) {
   LiveRange* range = *it;
   active_live_ranges().push_back(range);
   TRACE("Moving live range %d:%d from inactive to active\n",
         range->TopLevel()->vreg(), range->relative_id());
+  next_active_ranges_change_ =
+      std::min(next_active_ranges_change_, range->NextEndAfter(position));
   return inactive_live_ranges().erase(it);
+}
+
+void LinearScanAllocator::ForwardStateTo(LifetimePosition position) {
+  if (position >= next_active_ranges_change_) {
+    next_active_ranges_change_ = LifetimePosition::MaxPosition();
+    for (auto it = active_live_ranges().begin();
+         it != active_live_ranges().end();) {
+      LiveRange* cur_active = *it;
+      if (cur_active->End() <= position) {
+        it = ActiveToHandled(it);
+      } else if (!cur_active->Covers(position)) {
+        it = ActiveToInactive(it, position);
+      } else {
+        next_active_ranges_change_ = std::min(
+            next_active_ranges_change_, cur_active->NextEndAfter(position));
+        ++it;
+      }
+    }
+  }
+
+  if (position >= next_inactive_ranges_change_) {
+    next_inactive_ranges_change_ = LifetimePosition::MaxPosition();
+    for (auto it = inactive_live_ranges().begin();
+         it != inactive_live_ranges().end();) {
+      LiveRange* cur_inactive = *it;
+      if (cur_inactive->End() <= position) {
+        it = InactiveToHandled(it);
+      } else if (cur_inactive->Covers(position)) {
+        it = InactiveToActive(it, position);
+      } else {
+        next_inactive_ranges_change_ =
+            std::min(next_inactive_ranges_change_,
+                     cur_inactive->NextStartAfter(position));
+        ++it;
+      }
+    }
+  }
 }
 
 void LinearScanAllocator::GetFPRegisterSet(MachineRepresentation rep,
@@ -2920,8 +3596,10 @@ void LinearScanAllocator::FindFreeRegistersForRange(
     int cur_reg = cur_active->assigned_register();
     if (kSimpleFPAliasing || !check_fp_aliasing()) {
       positions[cur_reg] = LifetimePosition::GapFromInstructionIndex(0);
-      TRACE("Register %s is free until pos %d (1)\n", RegisterName(cur_reg),
-            LifetimePosition::GapFromInstructionIndex(0).value());
+      TRACE("Register %s is free until pos %d (1) due to %d\n",
+            RegisterName(cur_reg),
+            LifetimePosition::GapFromInstructionIndex(0).value(),
+            cur_active->TopLevel()->vreg());
     } else {
       int alias_base_index = -1;
       int aliases = data()->config()->GetAliases(
@@ -3020,7 +3698,8 @@ void LinearScanAllocator::ProcessCurrentRange(LiveRange* current) {
 bool LinearScanAllocator::TryAllocatePreferredReg(
     LiveRange* current, const Vector<LifetimePosition>& free_until_pos) {
   int hint_register;
-  if (current->FirstHintPosition(&hint_register) != nullptr) {
+  if (current->FirstHintPosition(&hint_register) != nullptr ||
+      current->RegisterFromBundle(&hint_register)) {
     TRACE(
         "Found reg hint %s (free until [%d) for live range %d:%d (end %d[).\n",
         RegisterName(hint_register), free_until_pos[hint_register].value(),
@@ -3125,6 +3804,7 @@ void LinearScanAllocator::AllocateBlockedReg(LiveRange* current) {
     use_pos[i] = block_pos[i] = LifetimePosition::MaxPosition();
   }
 
+  int preferred = kUnassignedRegister;
   for (LiveRange* range : active_live_ranges()) {
     int cur_reg = range->assigned_register();
     bool is_fixed_or_cant_spill =
@@ -3204,7 +3884,7 @@ void LinearScanAllocator::AllocateBlockedReg(LiveRange* current) {
     }
   }
 
-  int reg = codes[0];
+  int reg = preferred == kUnassignedRegister ? codes[0] : preferred;
   for (int i = 1; i < num_codes; ++i) {
     int code = codes[i];
     if (use_pos[code] > use_pos[reg]) {
@@ -3280,7 +3960,8 @@ void LinearScanAllocator::SplitAndSpillIntersecting(LiveRange* current) {
       // current live-range is larger than their end.
       DCHECK(LifetimePosition::ExistsGapPositionBetween(current->Start(),
                                                         next_pos->pos()));
-      SpillBetweenUntil(range, spill_pos, current->Start(), next_pos->pos());
+      SpillBetweenUntil(range, spill_pos, current->Start(),
+                        Min(current->End(), next_pos->pos()));
     }
     it = ActiveToHandled(it);
   }
@@ -3432,15 +4113,27 @@ void LinearScanAllocator::SpillBetweenUntil(LiveRange* range,
     // and put the rest to unhandled.
     LifetimePosition third_part_end = end.PrevStart().End();
     if (data()->IsBlockBoundary(end.Start())) {
+      // Avoid spilling in gap right after block boundary.
+      // TODO(herhut): Why oh why?
       third_part_end = end.Start();
     }
-    LiveRange* third_part = SplitBetween(
-        second_part, Max(second_part->Start().End(), until), third_part_end);
+    // TODO(herhut): No idea what this is about. Maybe to ensure will always
+    //               spill at least a tiny part. But why?
+    LifetimePosition split_start = Max(second_part->Start().End(), until);
+
+    // TODO(herhut): Remove
+    // if(split_start > third_part_end) {
+    //   std::cout << "Fail with s " << start << " u " << until << " e " << end
+    //   << " te " << third_part_end << " ss " << split_start << "\n";
+    // };
+    if (third_part_end < split_start) third_part_end = end;
+    LiveRange* third_part =
+        SplitBetween(second_part, split_start, third_part_end);
 
     DCHECK(third_part != second_part);
 
-    Spill(second_part);
     AddToUnhandled(third_part);
+    Spill(second_part);
   } else {
     // The split result does not intersect with [start, end[.
     // Nothing to spill. Just put it to unhandled as whole.
@@ -3474,6 +4167,11 @@ void SpillSlotLocator::LocateSpillSlots() {
 OperandAssigner::OperandAssigner(RegisterAllocationData* data) : data_(data) {}
 
 void OperandAssigner::AssignSpillSlots() {
+  for (auto range : data()->live_ranges()) {
+    if (range != nullptr && range->get_bundle() != nullptr) {
+      range->get_bundle()->MergeSpillRanges();
+    }
+  }
   ZoneVector<SpillRange*>& spill_ranges = data()->spill_ranges();
   // Merge disjoint spill ranges
   for (size_t i = 0; i < spill_ranges.size(); ++i) {
@@ -3706,8 +4404,14 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
         FindResult result;
         const InstructionBlock* pred_block = code()->InstructionBlockAt(pred);
         if (!array->FindConnectableSubranges(block, pred_block, &result)) {
+          // printf("No subrange for v%d from B%d to B%d\n", vreg, pred.ToInt(),
+          //        block->rpo_number().ToInt());
           continue;
         }
+        // printf("Connect v%d from B%d to B%d using %d and %d\n", vreg,
+        //        pred.ToInt(), block->rpo_number().ToInt(),
+        //        result.pred_cover_->relative_id(),
+        //        result.cur_cover_->relative_id());
         InstructionOperand pred_op = result.pred_cover_->GetAssignedOperand();
         InstructionOperand cur_op = result.cur_cover_->GetAssignedOperand();
         if (pred_op.Equals(cur_op)) continue;
@@ -3722,6 +4426,7 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
           LifetimePosition block_end =
               LifetimePosition::GapFromInstructionIndex(block->code_end());
           const LiveRange* current = result.cur_cover_;
+          // TODO(herhut): This is not the successor if we have control flow!
           const LiveRange* successor = current->next();
           if (current->End() < block_end &&
               (successor == nullptr || successor->spilled())) {
