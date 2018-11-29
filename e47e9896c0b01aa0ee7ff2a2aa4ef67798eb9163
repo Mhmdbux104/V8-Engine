@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fbf6edcb_2e60ada5",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-11-29T19:30:40Z",
+      "side": 1,
+      "message": "I tried it first but clang said me that it is not possible to use using for namespace - InstrumentationEnum is namespace. I will try to do something better here :)",
+      "parentUuid": "1a668697_fa1c1978",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d84768f_d54b9328",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 5
@@ -100,6 +118,24 @@
       "side": 1,
       "message": "I see. I agree that empty stack might confuse everyone. Let\u0027s go with \"on eval\". Let\u0027s rename ScriptParsed instrumentation name to BeforeScriptExecution/ScriptFirstStatement? Also, should we skip this for anonymous scripts without sourceURL and sourceMapURL (e.g. evals)? I don\u0027t see how that might be useful, but will definitely affect performance.\n\nDo you think we should use this for workers in DevTools? Will this be used for node debugging?",
       "parentUuid": "2c0194f6_f52ce772",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67a543e4_3ded48cf",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-11-29T19:30:40Z",
+      "side": 1,
+      "message": "We can start with BeforeScriptWithSourceMapExecution which is needed for breakpoints.\n\nBeforeScriptExecution is replacement for DOMDebugger first statement breakpoint but I actually believe that it can be emulated by using setBreakpointByUrl(regex: \u0027*\u0027, line: 0). We can add it later if needed.\n\neval with sourceMappingURL should trigger pause since we have the same problem with breakpoints in this case.\n\nDevTools most likely should use it at least for Workers with WASM code: crbug.com/887384\n\nI believe that it would be nice to use for all scripts with source map on DevTools side to provide reliable experience for files with source maps, it might help with strange hot reload react.js mechanism as well and allow to close crbug.com/459499 - 70 stars.\n\nVSCode will use this method for all scripts with source maps.\nFor node it would be nice to add BeforeAppStart instrumentation breakpoint and let client implement this breakpoint, node will use it to implement pause at first line but it can be done separately as well.",
+      "parentUuid": "5be16c38_564f1a11",
       "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
