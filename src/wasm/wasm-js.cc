@@ -1,8 +1,9 @@
 // Copyright 2015 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
 #include "src/wasm/wasm-js.h"
+
+#include <string>
 
 #include "src/api-inl.h"
 #include "src/api-natives.h"
@@ -410,6 +411,37 @@ class AsyncInstantiateCompileResultResolver
 };
 
 }  // namespace
+
+// Web IDL: '[EnforceRange] unsigned long'
+// Previously called ToNonWrappingUint32 in the draft WebAssembly JS spec.
+bool EnforceUint32(i::Handle<i::String> argument_name, Local<v8::Value> v,
+                   Local<Context> context, ErrorThrower* thrower,
+                   uint32_t* res) {
+  double double_number;
+
+  if (v->IsUndefined() || !v->NumberValue(context).To(&double_number)) {
+    thrower->TypeError("%s must be a number", argument_name->ToCString().get());
+    return false;
+  }
+  if (!std::isfinite(double_number)) {
+    thrower->TypeError("%s must be convertible to a valid number",
+                       argument_name->ToCString().get());
+    return false;
+  }
+  if (double_number < 0) {
+    thrower->TypeError("%s must be non-negative",
+                       argument_name->ToCString().get());
+    return false;
+  }
+  if (double_number > std::numeric_limits<uint32_t>::max()) {
+    thrower->TypeError("%s must be in the unsigned long range",
+                       argument_name->ToCString().get());
+    return false;
+  }
+
+  *res = static_cast<uint32_t>(double_number);
+  return true;
+}
 
 // WebAssembly.compile(bytes) -> Promise
 void WebAssemblyCompile(const v8::FunctionCallbackInfo<v8::Value>& args) {
@@ -854,25 +886,30 @@ bool GetIntegerProperty(v8::Isolate* isolate, ErrorThrower* thrower,
                         int64_t lower_bound, uint64_t upper_bound) {
   v8::MaybeLocal<v8::Value> maybe = object->Get(context, property);
   v8::Local<v8::Value> value;
-  if (maybe.ToLocal(&value)) {
-    int64_t number;
-    if (!value->IntegerValue(context).To(&number)) return false;
-    if (number < lower_bound) {
-      thrower->RangeError("Property value %" PRId64
-                          " is below the lower bound %" PRIx64,
-                          number, lower_bound);
-      return false;
-    }
-    if (number > static_cast<int64_t>(upper_bound)) {
-      thrower->RangeError("Property value %" PRId64
-                          " is above the upper bound %" PRIu64,
-                          number, upper_bound);
-      return false;
-    }
-    *result = static_cast<int>(number);
-    return true;
+  if (!maybe.ToLocal(&value)) {
+    return false;
   }
-  return false;
+
+  uint32_t number;
+  if (!EnforceUint32(v8::Utils::OpenHandle(*property), value, context, thrower,
+                     &number)) {
+    return false;
+  }
+  if (number < lower_bound) {
+    thrower->RangeError("Property value %" PRIu32
+                        " is below the lower bound %" PRIx64,
+                        number, lower_bound);
+    return false;
+  }
+  if (number > upper_bound) {
+    thrower->RangeError("Property value %" PRIu32
+                        " is above the upper bound %" PRIu64,
+                        number, upper_bound);
+    return false;
+  }
+
+  *result = static_cast<int>(number);
+  return true;
 }
 
 // new WebAssembly.Table(args) -> WebAssembly.Table
@@ -940,12 +977,15 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
     thrower.TypeError("WebAssembly.Memory must be invoked with 'new'");
     return;
   }
-  if (!args[0]->IsObject()) {
+  bool is_proxy = args[0]->IsProxy();
+
+  if (!is_proxy && !args[0]->IsObject()) {
     thrower.TypeError("Argument 0 must be a memory descriptor");
     return;
   }
   Local<Context> context = isolate->GetCurrentContext();
   Local<v8::Object> descriptor = Local<Object>::Cast(args[0]);
+
   // The descriptor's 'initial'.
   int64_t initial = 0;
   if (!GetIntegerProperty(isolate, &thrower, context, descriptor,
@@ -956,12 +996,24 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
   // The descriptor's 'maximum'.
   int64_t maximum = -1;
   Local<String> maximum_key = v8_str(isolate, "maximum");
-  Maybe<bool> has_maximum = descriptor->Has(context, maximum_key);
+  Maybe<bool> has_maximum = v8::Just(false);
+
+  // We want to avoid the call to [[HasProperty]] on a Proxy, we assume it's
+  // there.
+  if (is_proxy) {
+    has_maximum = v8::Just(true);
+  } else {
+    has_maximum = descriptor->Has(context, maximum_key);
+  }
 
   if (!has_maximum.IsNothing() && has_maximum.FromJust()) {
     if (!GetIntegerProperty(isolate, &thrower, context, descriptor, maximum_key,
-                            &maximum, initial,
-                            i::wasm::kSpecMaxWasmMemoryPages)) {
+                            &maximum, 0, i::wasm::kSpecMaxWasmMemoryPages)) {
+      return;
+    }
+
+    if (maximum < initial) {
+      thrower.RangeError("Initial value can not exceed maximum");
       return;
     }
   }
