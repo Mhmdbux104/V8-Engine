@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ea449d1_97264664",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-29T15:28:53Z",
+      "side": 1,
+      "message": "\u003e What if someone passes a non-BigInt?\n\u003e If that\u0027s guaranteed not to happen, then please change \"!value-\u003eIsUndefined\" to \"value-\u003eIsBigInt\".\n\u003e If it can happen, then you need to call i::BigInt::FromObject() (which isn\u0027t exposed on the external v8::BigInt yet). And please add a test that this case is handled correctly.\n\nJakob, what\u0027s the difference with \"value-\u003eIsBigInt\". I want to ensure that either it\u0027s undefined or a BigInt, as I did for the code at line 1423.",
+      "revId": "ebb11a56f432e3bfc62e5f9bb51f5411b65f7cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
