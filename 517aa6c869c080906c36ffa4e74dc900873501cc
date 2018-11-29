@@ -22,6 +22,30 @@
       "revId": "517aa6c869c080906c36ffa4e74dc900873501cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "053d26f7_0ab83182",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-29T15:15:01Z",
+      "side": 1,
+      "message": "I think it should be okay. Another option would be to land this separate if you want to be extra cautious.",
+      "parentUuid": "276b07f1_88773863",
+      "range": {
+        "startLine": 1380,
+        "startChar": 4,
+        "endLine": 1380,
+        "endChar": 36
+      },
+      "revId": "517aa6c869c080906c36ffa4e74dc900873501cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
