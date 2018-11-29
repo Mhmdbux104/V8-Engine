@@ -607,8 +607,8 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Code> GetCodeFromOptimizedCodeCache(
   Handle<SharedFunctionInfo> shared(function->shared(), function->GetIsolate());
   DisallowHeapAllocation no_gc;
   if (osr_offset.IsNone()) {
-    if (function->feedback_cell()->value()->IsFeedbackVector()) {
-      FeedbackVector* feedback_vector = function->feedback_vector();
+    if (function->HasFeedbackVector()) {
+      FeedbackVector* feedback_vector = function->GetFeedbackVector();
       feedback_vector->EvictOptimizedCodeMarkedForDeoptimization(
           function->shared(), "GetCodeFromOptimizedCodeCache");
       Code code = feedback_vector->optimized_code();
@@ -628,7 +628,7 @@ void ClearOptimizedCodeCache(OptimizedCompilationInfo* compilation_info) {
   Handle<JSFunction> function = compilation_info->closure();
   if (compilation_info->osr_offset().IsNone()) {
     Handle<FeedbackVector> vector =
-        handle(function->feedback_vector(), function->GetIsolate());
+        handle(function->GetFeedbackVector(), function->GetIsolate());
     vector->ClearOptimizationMarker();
   }
 }
@@ -654,7 +654,7 @@ void InsertCodeIntoOptimizedCodeCache(
                                  function->GetIsolate());
   if (compilation_info->osr_offset().IsNone()) {
     Handle<FeedbackVector> vector =
-        handle(function->feedback_vector(), function->GetIsolate());
+        handle(function->GetFeedbackVector(), function->GetIsolate());
     FeedbackVector::SetOptimizedCode(vector, code);
   }
 }
@@ -758,7 +758,7 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
 
   // Reset profiler ticks, function is no longer considered hot.
   DCHECK(shared->is_compiled());
-  function->feedback_vector()->set_profiler_ticks(0);
+  function->GetFeedbackVector()->set_profiler_ticks(0);
 
   VMState<COMPILER> state(isolate);
   DCHECK(!isolate->has_pending_exception());
@@ -821,7 +821,7 @@ MaybeHandle<Code> GetOptimizedCode(Handle<JSFunction> function,
       // Set the optimization marker and return a code object which checks it.
       function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
       DCHECK(function->IsInterpreted() ||
-             (!function->is_compiled() && function->shared()->IsInterpreted()));
+             (!function->IsCompiled() && function->shared()->IsInterpreted()));
       DCHECK(function->shared()->HasBytecodeArray());
       return BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
     }
@@ -1191,7 +1191,7 @@ bool Compiler::Compile(Handle<SharedFunctionInfo> shared_info,
 bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag,
                        IsCompiledScope* is_compiled_scope) {
   // We should never reach here if the function is already compiled or optimized
-  DCHECK(!function->is_compiled());
+  DCHECK(!function->IsCompiled());
   DCHECK(!function->IsOptimized());
   DCHECK(!function->HasOptimizationMarker());
   DCHECK(!function->HasOptimizedCode());
@@ -1231,7 +1231,7 @@ bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag,
   // Check postconditions on success.
   DCHECK(!isolate->has_pending_exception());
   DCHECK(function->shared()->is_compiled());
-  DCHECK(function->is_compiled());
+  DCHECK(function->IsCompiled());
   return true;
 }
 
@@ -1295,7 +1295,7 @@ bool Compiler::CompileOptimized(Handle<JSFunction> function,
   // Check postconditions on success.
   DCHECK(!isolate->has_pending_exception());
   DCHECK(function->shared()->is_compiled());
-  DCHECK(function->is_compiled());
+  DCHECK(function->IsCompiled());
   DCHECK_IMPLIES(function->HasOptimizationMarker(),
                  function->IsInOptimizationQueue());
   DCHECK_IMPLIES(function->HasOptimizationMarker(),
@@ -1988,7 +1988,7 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
   Handle<SharedFunctionInfo> shared = compilation_info->shared_info();
 
   // Reset profiler ticks, function is no longer considered hot.
-  compilation_info->closure()->feedback_vector()->set_profiler_ticks(0);
+  compilation_info->closure()->GetFeedbackVector()->set_profiler_ticks(0);
 
   DCHECK(!shared->HasBreakInfo());
 
@@ -2038,8 +2038,8 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
   if (is_compiled_scope.is_compiled() && shared->HasBytecodeArray()) {
     JSFunction::EnsureFeedbackVector(function);
 
-    Code code = function->has_feedback_vector()
-                    ? function->feedback_vector()->optimized_code()
+    Code code = function->HasFeedbackVector()
+                    ? function->GetFeedbackVector()->optimized_code()
                     : Code();
     if (!code.is_null()) {
       // Caching of optimized code enabled and optimized code found.

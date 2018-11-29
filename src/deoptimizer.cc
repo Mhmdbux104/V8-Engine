@@ -438,10 +438,10 @@ void Deoptimizer::DeoptimizeFunction(JSFunction* function, Code code) {
     code->set_marked_for_deoptimization(true);
     // The code in the function's optimized code feedback vector slot might
     // be different from the code on the function - evict it if necessary.
-    function->feedback_vector()->EvictOptimizedCodeMarkedForDeoptimization(
+    function->GetFeedbackVector()->EvictOptimizedCodeMarkedForDeoptimization(
         function->shared(), "unlinking code marked for deopt");
     if (!code->deopt_already_counted()) {
-      function->feedback_vector()->increment_deopt_count();
+      function->GetFeedbackVector()->increment_deopt_count();
       code->set_deopt_already_counted(true);
     }
     DeoptimizeMarkedCodeForContext(function->context()->native_context());
@@ -517,7 +517,7 @@ Deoptimizer::Deoptimizer(Isolate* isolate, JSFunction* function,
       // that can eventually lead to disabling optimization for a function.
       isolate->counters()->soft_deopts_executed()->Increment();
     } else if (function != nullptr) {
-      function->feedback_vector()->increment_deopt_count();
+      function->GetFeedbackVector()->increment_deopt_count();
     }
   }
   if (compiled_code_->kind() == Code::OPTIMIZED_FUNCTION) {

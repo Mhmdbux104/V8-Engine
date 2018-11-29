@@ -210,9 +210,9 @@ RUNTIME_FUNCTION(Runtime_DeclareGlobals) {
   CONVERT_ARG_HANDLE_CHECKED(JSFunction, closure, 2);
 
   Handle<FeedbackVector> feedback_vector = Handle<FeedbackVector>();
-  if (closure->has_feedback_vector()) {
+  if (closure->HasFeedbackVector()) {
     feedback_vector =
-        Handle<FeedbackVector>(closure->feedback_vector(), isolate);
+        Handle<FeedbackVector>(closure->GetFeedbackVector(), isolate);
   }
   return DeclareGlobals(isolate, declarations, flags, feedback_vector);
 }
