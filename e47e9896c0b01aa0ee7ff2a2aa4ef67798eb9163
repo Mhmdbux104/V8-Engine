@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a668697_fa1c1978",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-29T18:14:53Z",
+      "side": 1,
+      "message": "Feels ugly. Let\u0027s only use InstrumentationEnum.",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d84768f_d54b9328",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-29T18:14:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we set a debugger breakpoint for all existing scripts here?",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78131bfa_103c99f2",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-29T18:14:53Z",
+      "side": 1,
+      "message": "Let\u0027s move creating |data| under this if.",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a67fae78_a8bfd09e",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-29T18:14:53Z",
+      "side": 1,
+      "message": "Hmm... Why can\u0027t we run script twice? Is it a given?\n\nWe used to do that for snippets. Perhaps, modules in workers or some other strange usecase will have it as well?\n\nShould we pause on actual \"script parsed\" event instead? Why do we wait until it is run? Let\u0027s straighten up the usecase.",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d37bb462_9947ebc2",
+        "filename": "test/inspector/debugger/set-instrumentation-breakpoint-expected.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-29T18:14:53Z",
+      "side": 1,
+      "message": "Perhaps scriptId will be useful as well?",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
