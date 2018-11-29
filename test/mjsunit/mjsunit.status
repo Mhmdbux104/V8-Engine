@@ -918,4 +918,11 @@
   'wasm/asm-wasm-f64': [SKIP],
 }], # arch == x64
 
+##############################################################################
+['arch == ia32', {
+  # TODO(ssauleau): implement BigInt<>Wasm conversion for 32 bits arch -
+  # crbug.com/v8/7741
+  'wasm/bigint': [SKIP],
+}], # arch == ia32
+
 ]
