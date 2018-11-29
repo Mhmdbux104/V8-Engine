@@ -163,6 +163,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
  public:
   explicit Parser(ParseInfo* info);
   ~Parser() {
+    DCHECK_IMPLIES(!has_error(), scope_snapshot().IsCleared());
     delete reusable_preparser_;
     reusable_preparser_ = nullptr;
   }

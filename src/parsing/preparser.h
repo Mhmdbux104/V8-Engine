@@ -976,6 +976,8 @@ class PreParser : public ParserBase<PreParser> {
         use_counts_(nullptr),
         preparsed_scope_data_builder_(nullptr) {}
 
+  ~PreParser() { DCHECK_IMPLIES(!has_error(), scope_snapshot().IsCleared()); }
+
   static bool IsPreParser() { return true; }
 
   PreParserLogger* logger() { return &log_; }
