@@ -84,7 +84,10 @@ PreParser::PreParseResult PreParser::PreParseProgram() {
   PreParserScopedStatementList body(pointer_buffer());
   ParseStatementList(&body, Token::EOS);
   original_scope_ = nullptr;
-  if (stack_overflow()) return kPreParseStackOverflow;
+  if (stack_overflow()) {
+    scope_snapshot().Clear();
+    return kPreParseStackOverflow;
+  }
   if (is_strict(language_mode())) {
     CheckStrictOctalLiteral(start_position, scanner()->location().end_pos);
   }
@@ -181,6 +184,8 @@ PreParser::PreParseResult PreParser::PreParseFunction(
 
   use_counts_ = nullptr;
 
+  DCHECK_IMPLIES(!has_error(), scope_snapshot().IsCleared());
+  scope_snapshot().Clear();
   if (stack_overflow()) {
     return kPreParseStackOverflow;
   } else if (pending_error_handler()->has_error_unidentifiable_by_preparser()) {

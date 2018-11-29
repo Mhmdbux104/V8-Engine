@@ -263,6 +263,11 @@ class ParserBase {
     pointer_buffer_.reserve(128);
   }
 
+  ~ParserBase() {
+    DCHECK_IMPLIES(!has_error(), scope_snapshot_.IsCleared());
+    scope_snapshot_.Clear();
+  }
+
 #define ALLOW_ACCESSORS(name)                           \
   bool allow_##name() const { return allow_##name##_; } \
   void set_allow_##name(bool allow) { allow_##name##_ = allow; }
@@ -280,6 +285,7 @@ class ParserBase {
 #undef ALLOW_ACCESSORS
 
   V8_INLINE bool has_error() const { return scanner()->has_parser_error(); }
+  Scope::Snapshot& scope_snapshot() { return scope_snapshot_; }
   bool allow_harmony_numeric_separator() const {
     return scanner()->allow_harmony_numeric_separator();
   }
