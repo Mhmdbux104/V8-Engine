@@ -172,7 +172,7 @@ TEST(VectorCallICStates) {
   Handle<JSFunction> f = GetFunction("f");
   // There should be one IC.
   Handle<FeedbackVector> feedback_vector =
-      Handle<FeedbackVector>(f->feedback_vector(), isolate);
+      Handle<FeedbackVector>(f->GetFeedbackVector(), isolate);
   FeedbackSlot slot(0);
   FeedbackNexus nexus(feedback_vector, slot);
   CHECK_EQ(MONOMORPHIC, nexus.StateFromFeedback());
@@ -201,7 +201,7 @@ TEST(VectorCallFeedback) {
   Handle<JSFunction> foo = GetFunction("foo");
   // There should be one IC.
   Handle<FeedbackVector> feedback_vector =
-      Handle<FeedbackVector>(f->feedback_vector(), isolate);
+      Handle<FeedbackVector>(f->GetFeedbackVector(), isolate);
   FeedbackSlot slot(0);
   FeedbackNexus nexus(feedback_vector, slot);
 
@@ -228,7 +228,7 @@ TEST(VectorCallFeedbackForArray) {
   Handle<JSFunction> f = GetFunction("f");
   // There should be one IC.
   Handle<FeedbackVector> feedback_vector =
-      Handle<FeedbackVector>(f->feedback_vector(), isolate);
+      Handle<FeedbackVector>(f->GetFeedbackVector(), isolate);
   FeedbackSlot slot(0);
   FeedbackNexus nexus(feedback_vector, slot);
 
@@ -248,7 +248,7 @@ size_t GetFeedbackVectorLength(Isolate* isolate, const char* src,
   i::Handle<i::Object> i_object = v8::Utils::OpenHandle(*CompileRun(src));
   i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(i_object);
   Handle<FeedbackVector> feedback_vector =
-      Handle<FeedbackVector>(f->feedback_vector(), isolate);
+      Handle<FeedbackVector>(f->GetFeedbackVector(), isolate);
   return feedback_vector->length();
 }
 
@@ -322,7 +322,7 @@ TEST(VectorCallCounts) {
   Handle<JSFunction> f = GetFunction("f");
   // There should be one IC.
   Handle<FeedbackVector> feedback_vector =
-      Handle<FeedbackVector>(f->feedback_vector(), isolate);
+      Handle<FeedbackVector>(f->GetFeedbackVector(), isolate);
   FeedbackSlot slot(0);
   FeedbackNexus nexus(feedback_vector, slot);
   CHECK_EQ(MONOMORPHIC, nexus.StateFromFeedback());
@@ -352,7 +352,7 @@ TEST(VectorConstructCounts) {
       "function f(a) { new a(); } f(Foo);");
   Handle<JSFunction> f = GetFunction("f");
   Handle<FeedbackVector> feedback_vector =
-      Handle<FeedbackVector>(f->feedback_vector(), isolate);
+      Handle<FeedbackVector>(f->GetFeedbackVector(), isolate);
 
   FeedbackSlot slot(0);
   FeedbackNexus nexus(feedback_vector, slot);
@@ -385,7 +385,7 @@ TEST(VectorSpeculationMode) {
       "function f(a) { new a(); } f(Foo);");
   Handle<JSFunction> f = GetFunction("f");
   Handle<FeedbackVector> feedback_vector =
-      Handle<FeedbackVector>(f->feedback_vector(), isolate);
+      Handle<FeedbackVector>(f->GetFeedbackVector(), isolate);
 
   FeedbackSlot slot(0);
   FeedbackNexus nexus(feedback_vector, slot);
@@ -420,7 +420,7 @@ TEST(VectorLoadICStates) {
   Handle<JSFunction> f = GetFunction("f");
   // There should be one IC.
   Handle<FeedbackVector> feedback_vector =
-      Handle<FeedbackVector>(f->feedback_vector(), isolate);
+      Handle<FeedbackVector>(f->GetFeedbackVector(), isolate);
   FeedbackSlot slot(0);
   FeedbackNexus nexus(feedback_vector, slot);
   CHECK_EQ(PREMONOMORPHIC, nexus.StateFromFeedback());
@@ -482,7 +482,7 @@ TEST(VectorLoadGlobalICSlotSharing) {
   // There should be two IC slots for {o} references outside and inside
   // typeof operator respectively.
   Handle<FeedbackVector> feedback_vector =
-      Handle<FeedbackVector>(f->feedback_vector(), isolate);
+      Handle<FeedbackVector>(f->GetFeedbackVector(), isolate);
   FeedbackVectorHelper helper(feedback_vector);
   CHECK_EQ(2, helper.slot_count());
   CHECK_SLOT_KIND(helper, 0, FeedbackSlotKind::kLoadGlobalNotInsideTypeof);
@@ -513,7 +513,7 @@ TEST(VectorLoadICOnSmi) {
   Handle<JSFunction> f = GetFunction("f");
   // There should be one IC.
   Handle<FeedbackVector> feedback_vector =
-      Handle<FeedbackVector>(f->feedback_vector(), isolate);
+      Handle<FeedbackVector>(f->GetFeedbackVector(), isolate);
   FeedbackSlot slot(0);
   FeedbackNexus nexus(feedback_vector, slot);
   CHECK_EQ(PREMONOMORPHIC, nexus.StateFromFeedback());
@@ -579,7 +579,7 @@ TEST(ReferenceContextAllocatesNoSlots) {
 
     // There should be two LOAD_ICs, one for a and one for y at the end.
     Handle<FeedbackVector> feedback_vector =
-        handle(f->feedback_vector(), isolate);
+        handle(f->GetFeedbackVector(), isolate);
     FeedbackVectorHelper helper(feedback_vector);
     CHECK_EQ(3, helper.slot_count());
     CHECK_SLOT_KIND(helper, 0, FeedbackSlotKind::kStoreGlobalSloppy);
@@ -598,7 +598,7 @@ TEST(ReferenceContextAllocatesNoSlots) {
     Handle<JSFunction> f = GetFunction("testprop");
 
     // There should be one LOAD_IC, for the load of a.
-    Handle<FeedbackVector> feedback_vector(f->feedback_vector(), isolate);
+    Handle<FeedbackVector> feedback_vector(f->GetFeedbackVector(), isolate);
     FeedbackVectorHelper helper(feedback_vector);
     CHECK_EQ(2, helper.slot_count());
     CHECK_SLOT_KIND(helper, 0, FeedbackSlotKind::kLoadGlobalNotInsideTypeof);
@@ -618,7 +618,7 @@ TEST(ReferenceContextAllocatesNoSlots) {
 
     // There should be 1 LOAD_GLOBAL_IC to load x (in both cases), 2 CALL_ICs
     // to call x and a LOAD_IC to load blue.
-    Handle<FeedbackVector> feedback_vector(f->feedback_vector(), isolate);
+    Handle<FeedbackVector> feedback_vector(f->GetFeedbackVector(), isolate);
     FeedbackVectorHelper helper(feedback_vector);
     CHECK_EQ(5, helper.slot_count());
     CHECK_SLOT_KIND(helper, 0, FeedbackSlotKind::kCall);
@@ -640,7 +640,7 @@ TEST(ReferenceContextAllocatesNoSlots) {
 
     // There should be 1 LOAD_GLOBAL_ICs for the load of a, and one
     // KEYED_LOAD_IC for the load of x[0] in the return statement.
-    Handle<FeedbackVector> feedback_vector(f->feedback_vector(), isolate);
+    Handle<FeedbackVector> feedback_vector(f->GetFeedbackVector(), isolate);
     FeedbackVectorHelper helper(feedback_vector);
     CHECK_EQ(3, helper.slot_count());
     CHECK_SLOT_KIND(helper, 0, FeedbackSlotKind::kLoadGlobalNotInsideTypeof);
@@ -661,7 +661,7 @@ TEST(ReferenceContextAllocatesNoSlots) {
 
     // There should be 1 LOAD_GLOBAL_ICs for the load of a, and one
     // KEYED_LOAD_IC for the load of x[0] in the return statement.
-    Handle<FeedbackVector> feedback_vector(f->feedback_vector(), isolate);
+    Handle<FeedbackVector> feedback_vector(f->GetFeedbackVector(), isolate);
     FeedbackVectorHelper helper(feedback_vector);
     CHECK_EQ(3, helper.slot_count());
     CHECK_SLOT_KIND(helper, 0, FeedbackSlotKind::kLoadGlobalNotInsideTypeof);
@@ -682,7 +682,7 @@ TEST(ReferenceContextAllocatesNoSlots) {
 
     // There should be 1 LOAD_GLOBAL_IC for load of a and 2 LOAD_ICs, for load
     // of x.old and x.young.
-    Handle<FeedbackVector> feedback_vector(f->feedback_vector(), isolate);
+    Handle<FeedbackVector> feedback_vector(f->GetFeedbackVector(), isolate);
     FeedbackVectorHelper helper(feedback_vector);
     CHECK_EQ(7, helper.slot_count());
     CHECK_SLOT_KIND(helper, 0, FeedbackSlotKind::kLoadGlobalNotInsideTypeof);
@@ -714,7 +714,8 @@ TEST(VectorStoreICBasic) {
       "f(a);");
   Handle<JSFunction> f = GetFunction("f");
   // There should be one IC slot.
-  Handle<FeedbackVector> feedback_vector(f->feedback_vector(), f->GetIsolate());
+  Handle<FeedbackVector> feedback_vector(f->GetFeedbackVector(),
+                                         f->GetIsolate());
   FeedbackVectorHelper helper(feedback_vector);
   CHECK_EQ(1, helper.slot_count());
   FeedbackSlot slot(0);
@@ -739,7 +740,8 @@ TEST(StoreOwnIC) {
       "f(3);");
   Handle<JSFunction> f = GetFunction("f");
   // There should be one IC slot.
-  Handle<FeedbackVector> feedback_vector(f->feedback_vector(), f->GetIsolate());
+  Handle<FeedbackVector> feedback_vector(f->GetFeedbackVector(),
+                                         f->GetIsolate());
   FeedbackVectorHelper helper(feedback_vector);
   CHECK_EQ(2, helper.slot_count());
   CHECK_SLOT_KIND(helper, 0, FeedbackSlotKind::kLiteral);
