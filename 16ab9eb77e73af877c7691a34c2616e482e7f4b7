@@ -189,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "d68b58e0_06af19f8",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-29T10:39:56Z",
+      "side": 1,
+      "message": "Much nicer indeed!\nBut passing the pc pointer here is dangerous with streaming compilation. We store each section in a separate buffer, thus we cannot compute offsets any more from pointer differences. We should instead pass the offset as before.\nI uploaded a separate CL to refactor the errorf function to receive an offset instead. Please use this method here.\nhttps://crrev.com/c/1354463",
+      "parentUuid": "b3dfdf63_f5699b75",
+      "revId": "16ab9eb77e73af877c7691a34c2616e482e7f4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36293962_df3bdcb0",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 1
