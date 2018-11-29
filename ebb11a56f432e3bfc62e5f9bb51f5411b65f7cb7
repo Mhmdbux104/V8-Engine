@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78e11e0c_323b8191",
+        "filename": "src/builtins/builtins-bigint-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-29T20:21:05Z",
+      "side": 1,
+      "message": "I don\u0027t think this will work. The builtin are eagerly compiled/snapshoted, regardless of the platform. My understanding is that it will throw when V8 is compiled in 32 bits mode even if the builtin is not used.\n\nI couldn\u0027t find any usage like this in existing builtins.",
+      "parentUuid": "6316393c_b14b7127",
+      "revId": "ebb11a56f432e3bfc62e5f9bb51f5411b65f7cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b11d32ac_3f867c64",
         "filename": "src/builtins/builtins-bigint-gen.cc",
         "patchSetId": 1
@@ -56,6 +74,30 @@
       "revId": "ebb11a56f432e3bfc62e5f9bb51f5411b65f7cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a27d2221_9dd36070",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-29T20:21:05Z",
+      "side": 1,
+      "message": "There\u0027s no particular reasons, I would be in favor of anything more explicit too.\n\nI\u0027ll rename:\n- NewBigInt to I64ToBigInt and keep WasmI64ToBigInt for the trampoline. It\u0027s consistent with existing wasm trampolines to other builtins.\n- ToBigInt64 to BigIntToI64",
+      "parentUuid": "f6bb4cb2_359cab69",
+      "range": {
+        "startLine": 199,
+        "startChar": 6,
+        "endLine": 199,
+        "endChar": 16
+      },
+      "revId": "ebb11a56f432e3bfc62e5f9bb51f5411b65f7cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
