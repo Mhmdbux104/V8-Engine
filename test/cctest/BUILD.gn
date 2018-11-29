@@ -489,3 +489,10 @@ v8_executable("generate-bytecode-expectations") {
     "//build/win:default_exe_manifest",
   ]
 }
+
+#Target to generate all .cc files.
+group("generated_cc_files") {
+  deps = [
+    ":resources",
+  ]
+}
