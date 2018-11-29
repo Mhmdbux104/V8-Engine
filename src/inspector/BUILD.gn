@@ -137,3 +137,10 @@ v8_source_set("inspector") {
     "wasm-translation.h",
   ]
 }
+
+#Target to generate all .cc files.
+group("generated_cc_files") {
+  deps = [
+    ":protocol_generated_sources",
+  ]
+}
