@@ -178,6 +178,18 @@ TF_BUILTIN(WasmMemoryGrow, WasmBuiltinsAssembler) {
   ReturnRaw(Int32Constant(-1));
 }
 
+TF_BUILTIN(WasmI64ToBigInt, WasmBuiltinsAssembler) {
+  if (Is64()) {
+    TNode<Code> target = LoadBuiltinFromFrame(Builtins::kI64ToBigInt);
+    TNode<Object> argument = UncheckedParameter(Descriptor::kArgument);
+
+    TailCallStub(WasmI64ToBigIntDescriptor(), target, NoContextConstant(),
+                 argument);
+  } else {
+    Unreachable();
+  }
+}
+
 #define DECLARE_ENUM(name)                                                \
   TF_BUILTIN(ThrowWasm##name, WasmBuiltinsAssembler) {                    \
     TNode<Object> instance = LoadInstanceFromFrame();                     \
