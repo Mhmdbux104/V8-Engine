@@ -848,7 +848,7 @@ void ObjectStatsCollectorImpl::RecordVirtualSharedFunctionInfoDetails(
 void ObjectStatsCollectorImpl::RecordVirtualJSFunctionDetails(
     JSFunction* function) {
   // Uncompiled JSFunctions get their own category.
-  if (!function->is_compiled()) {
+  if (!function->IsCompiled()) {
     RecordSimpleVirtualObjectStats(nullptr, function,
                                    ObjectStats::UNCOMPILED_JS_FUNCTION_TYPE);
   }

@@ -12654,7 +12654,7 @@ void JSFunction::MarkForOptimization(ConcurrencyMode mode) {
     mode = ConcurrencyMode::kNotConcurrent;
   }
 
-  DCHECK(!is_compiled() || IsInterpreted());
+  DCHECK(!IsCompiled() || IsInterpreted());
   DCHECK(shared()->IsInterpreted());
   DCHECK(!IsOptimized());
   DCHECK(!HasOptimizedCode());
@@ -14692,8 +14692,8 @@ int AbstractCode::SourceStatementPosition(int offset) {
 }
 
 void JSFunction::ClearTypeFeedbackInfo() {
-  if (feedback_cell()->value()->IsFeedbackVector()) {
-    FeedbackVector* vector = feedback_vector();
+  if (HasFeedbackVector()) {
+    FeedbackVector* vector = GetFeedbackVector();
     Isolate* isolate = GetIsolate();
     if (vector->ClearSlots(isolate)) {
       IC::OnFeedbackChanged(isolate, vector, FeedbackSlot::Invalid(), this,

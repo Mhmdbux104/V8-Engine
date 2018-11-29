@@ -74,7 +74,7 @@ static void GetICCounts(JSFunction* function, int* ic_with_type_info_count,
                         int* ic_generic_count, int* ic_total_count,
                         int* type_info_percentage, int* generic_percentage) {
   // Harvest vector-ics.
-  FeedbackVector* vector = function->feedback_vector();
+  FeedbackVector* vector = function->GetFeedbackVector();
   vector->ComputeCounts(ic_with_type_info_count, ic_generic_count,
                         ic_total_count);
 
@@ -167,7 +167,7 @@ void RuntimeProfiler::MaybeOptimize(JSFunction* function,
 }
 
 bool RuntimeProfiler::MaybeOSR(JSFunction* function, InterpretedFrame* frame) {
-  int ticks = function->feedback_vector()->profiler_ticks();
+  int ticks = function->GetFeedbackVector()->profiler_ticks();
   // TODO(rmcilroy): Also ensure we only OSR top-level code if it is smaller
   // than kMaxToplevelSourceSize.
 
@@ -189,7 +189,7 @@ bool RuntimeProfiler::MaybeOSR(JSFunction* function, InterpretedFrame* frame) {
 
 OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction* function,
                                                    BytecodeArray bytecode) {
-  int ticks = function->feedback_vector()->profiler_ticks();
+  int ticks = function->GetFeedbackVector()->profiler_ticks();
   if (bytecode->length() > kMaxBytecodeSizeForOpt) {
     return OptimizationReason::kDoNotOptimize;
   }
@@ -240,16 +240,15 @@ void RuntimeProfiler::MarkCandidatesForOptimization() {
     JSFunction* function = frame->function();
     DCHECK(function->shared()->is_compiled());
     if (!function->shared()->IsInterpreted()) continue;
-
-    if (!function->has_feedback_vector()) continue;
+    if (!function->HasFeedbackVector()) continue;
 
     MaybeOptimize(function, InterpretedFrame::cast(frame));
 
     // TODO(leszeks): Move this increment to before the maybe optimize checks,
     // and update the tests to assume the increment has already happened.
-    int ticks = function->feedback_vector()->profiler_ticks();
+    int ticks = function->GetFeedbackVector()->profiler_ticks();
     if (ticks < Smi::kMaxValue) {
-      function->feedback_vector()->set_profiler_ticks(ticks + 1);
+      function->GetFeedbackVector()->set_profiler_ticks(ticks + 1);
     }
   }
   any_ic_changed_ = false;

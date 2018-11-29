@@ -1021,7 +1021,7 @@ struct GraphBuilderPhase {
     CallFrequency frequency = CallFrequency(1.0f);
     BytecodeGraphBuilder graph_builder(
         temp_zone, data->info()->bytecode_array(), data->info()->shared_info(),
-        handle(data->info()->closure()->feedback_vector(), data->isolate()),
+        handle(data->info()->closure()->GetFeedbackVector(), data->isolate()),
         data->info()->osr_offset(), data->jsgraph(), frequency,
         data->source_positions(), data->native_context(),
         SourcePosition::kNotInlined, flags, true,

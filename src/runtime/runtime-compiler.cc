@@ -31,7 +31,6 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
     PrintF("]\n");
   }
 #endif
-
   StackLimitCheck check(isolate);
   if (check.JsHasOverflowed(kStackSpaceRequiredForCompilation * KB)) {
     return isolate->StackOverflow();
@@ -41,7 +40,7 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
                          &is_compiled_scope)) {
     return ReadOnlyRoots(isolate).exception();
   }
-  DCHECK(function->is_compiled());
+  DCHECK(function->IsCompiled());
   return function->code();
 }
 
@@ -56,7 +55,7 @@ RUNTIME_FUNCTION(Runtime_CompileOptimized_Concurrent) {
   if (!Compiler::CompileOptimized(function, ConcurrencyMode::kConcurrent)) {
     return ReadOnlyRoots(isolate).exception();
   }
-  DCHECK(function->is_compiled());
+  DCHECK(function->IsCompiled());
   return function->code();
 }
 
@@ -66,14 +65,14 @@ RUNTIME_FUNCTION(Runtime_FunctionFirstExecution) {
   DCHECK_EQ(1, args.length());
 
   CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
-  DCHECK_EQ(function->feedback_vector()->optimization_marker(),
+  DCHECK_EQ(function->GetFeedbackVector()->optimization_marker(),
             OptimizationMarker::kLogFirstExecution);
   DCHECK(FLAG_log_function_events);
   Handle<SharedFunctionInfo> sfi(function->shared(), isolate);
   LOG(isolate, FunctionEvent(
                    "first-execution", Script::cast(sfi->script())->id(), 0,
                    sfi->StartPosition(), sfi->EndPosition(), sfi->DebugName()));
-  function->feedback_vector()->ClearOptimizationMarker();
+  function->GetFeedbackVector()->ClearOptimizationMarker();
   // Return the code to continue execution, we don't care at this point whether
   // this is for lazy compilation or has been eagerly complied.
   return function->code();
@@ -90,7 +89,7 @@ RUNTIME_FUNCTION(Runtime_CompileOptimized_NotConcurrent) {
   if (!Compiler::CompileOptimized(function, ConcurrencyMode::kNotConcurrent)) {
     return ReadOnlyRoots(isolate).exception();
   }
-  DCHECK(function->is_compiled());
+  DCHECK(function->IsCompiled());
   return function->code();
 }
 
@@ -101,7 +100,7 @@ RUNTIME_FUNCTION(Runtime_EvictOptimizedCodeSlot) {
 
   DCHECK(function->shared()->is_compiled());
 
-  function->feedback_vector()->EvictOptimizedCodeMarkedForDeoptimization(
+  function->GetFeedbackVector()->EvictOptimizedCodeMarkedForDeoptimization(
       function->shared(), "Runtime_EvictOptimizedCodeSlot");
   return function->code();
 }
