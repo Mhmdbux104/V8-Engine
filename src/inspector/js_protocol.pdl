@@ -319,6 +319,17 @@ domain Debugger
       # Location this breakpoint resolved into.
       Location actualLocation
 
+  # Sets instrumentation breakpoint.
+  command setInstrumentationBreakpoint
+    parameters
+      # Instrumentation name.
+      enum instrumentation
+        scriptParsed
+        scriptWithSourceMapParsed
+    returns
+      # Id of the created breakpoint for further reference.
+      BreakpointId breakpointId
+
   # Sets JavaScript breakpoint at given location specified either by URL or URL regex. Once this
   # command is issued, all existing parsed scripts will have breakpoints resolved and returned in
   # `locations` property. Further matching script parsing will result in subsequent
@@ -460,6 +471,7 @@ domain Debugger
         promiseRejection
         OOM
         other
+        instrumentation
         ambiguous
       # Object containing break-specific auxiliary properties.
       optional object data
