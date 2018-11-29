@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "43474937_90480b16",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-11-29T00:28:32Z",
+      "side": 1,
+      "message": "Before we would schedule stepOut in case when ids are different from handleProgramBreak that is called from breakProgram, it looks like a bug.",
+      "parentUuid": "44183cbd_5a389c50",
+      "revId": "ca2c08a856326e73110b2381dbef897774f75019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "016bbe98_7a5f0ce9",
         "filename": "test/inspector/debugger/pause-on-async-call-set-timeout.js",
         "patchSetId": 1
