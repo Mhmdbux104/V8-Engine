@@ -22,6 +22,30 @@
       "revId": "eee67af3e805eb2147bf4ad1c1253cf0f90d9205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "208baea2_403ed4d3",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-11-29T16:01:47Z",
+      "side": 0,
+      "message": "Please move this assert out to its own\n  #ifdef V8_COMPRESS_POINTERS\n  #endif\nblock.",
+      "parentUuid": "6f2acdad_8d5ba8ee",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 14
+      },
+      "revId": "eee67af3e805eb2147bf4ad1c1253cf0f90d9205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
