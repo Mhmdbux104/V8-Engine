@@ -429,8 +429,8 @@ ACCESSORS(JSGlobalObject, global_proxy, JSObject, kGlobalProxyOffset)
 
 ACCESSORS(JSGlobalProxy, native_context, Object, kNativeContextOffset)
 
-FeedbackVector* JSFunction::feedback_vector() const {
-  DCHECK(has_feedback_vector());
+FeedbackVector* JSFunction::GetFeedbackVector() {
+  DCHECK(HasFeedbackVector());
   return FeedbackVector::cast(feedback_cell()->value());
 }
 
@@ -441,28 +441,32 @@ FeedbackVector* JSFunction::feedback_vector() const {
 // TODO(jupvfranco): rename this function. Maybe RunOptimizedCode,
 // or IsValidOptimizedCode.
 bool JSFunction::IsOptimized() {
+  ResetIfBytecodeFlushed();
+  DCHECK_IMPLIES(code()->kind() == Code::OPTIMIZED_FUNCTION, IsCompiled());
   return code()->kind() == Code::OPTIMIZED_FUNCTION &&
          !code()->marked_for_deoptimization();
 }
 
 bool JSFunction::HasOptimizedCode() {
+  ResetIfBytecodeFlushed();
   return IsOptimized() ||
-         (has_feedback_vector() && feedback_vector()->has_optimized_code() &&
-          !feedback_vector()->optimized_code()->marked_for_deoptimization());
+         (HasFeedbackVector() && GetFeedbackVector()->has_optimized_code() &&
+          !GetFeedbackVector()->optimized_code()->marked_for_deoptimization());
 }
 
 bool JSFunction::HasOptimizationMarker() {
-  return has_feedback_vector() && feedback_vector()->has_optimization_marker();
+  return HasFeedbackVector() && GetFeedbackVector()->has_optimization_marker();
 }
 
 void JSFunction::ClearOptimizationMarker() {
-  DCHECK(has_feedback_vector());
-  feedback_vector()->ClearOptimizationMarker();
+  DCHECK(HasFeedbackVector());
+  GetFeedbackVector()->ClearOptimizationMarker();
 }
 
 // Optimized code marked for deoptimization will tier back down to running
 // interpreted on its next activation, and already doesn't count as IsOptimized.
 bool JSFunction::IsInterpreted() {
+  ResetIfBytecodeFlushed();
   return code()->is_interpreter_trampoline_builtin() ||
          (code()->kind() == Code::OPTIMIZED_FUNCTION &&
           code()->marked_for_deoptimization());
@@ -473,19 +477,19 @@ bool JSFunction::ChecksOptimizationMarker() {
 }
 
 bool JSFunction::IsMarkedForOptimization() {
-  return has_feedback_vector() && feedback_vector()->optimization_marker() ==
-                                      OptimizationMarker::kCompileOptimized;
+  return HasFeedbackVector() && GetFeedbackVector()->optimization_marker() ==
+                                    OptimizationMarker::kCompileOptimized;
 }
 
 bool JSFunction::IsMarkedForConcurrentOptimization() {
-  return has_feedback_vector() &&
-         feedback_vector()->optimization_marker() ==
+  return HasFeedbackVector() &&
+         GetFeedbackVector()->optimization_marker() ==
              OptimizationMarker::kCompileOptimizedConcurrent;
 }
 
 bool JSFunction::IsInOptimizationQueue() {
-  return has_feedback_vector() && feedback_vector()->optimization_marker() ==
-                                      OptimizationMarker::kInOptimizationQueue;
+  return HasFeedbackVector() && GetFeedbackVector()->optimization_marker() ==
+                                    OptimizationMarker::kInOptimizationQueue;
 }
 
 void JSFunction::CompleteInobjectSlackTrackingIfActive() {
@@ -517,26 +521,27 @@ void JSFunction::set_code_no_write_barrier(Code value) {
 }
 
 void JSFunction::ClearOptimizedCodeSlot(const char* reason) {
-  if (has_feedback_vector() && feedback_vector()->has_optimized_code()) {
+  if (HasFeedbackVector() && GetFeedbackVector()->has_optimized_code()) {
     if (FLAG_trace_opt) {
       PrintF("[evicting entry from optimizing code feedback slot (%s) for ",
              reason);
       ShortPrint();
       PrintF("]\n");
     }
-    feedback_vector()->ClearOptimizedCode();
+    GetFeedbackVector()->ClearOptimizedCode();
   }
 }
 
 void JSFunction::SetOptimizationMarker(OptimizationMarker marker) {
-  DCHECK(has_feedback_vector());
+  DCHECK(HasFeedbackVector());
   DCHECK(ChecksOptimizationMarker());
   DCHECK(!HasOptimizedCode());
 
-  feedback_vector()->SetOptimizationMarker(marker);
+  GetFeedbackVector()->SetOptimizationMarker(marker);
 }
 
-bool JSFunction::has_feedback_vector() const {
+bool JSFunction::HasFeedbackVector() {
+  ResetIfBytecodeFlushed();
   return !feedback_cell()->value()->IsUndefined();
 }
 
@@ -613,8 +618,22 @@ Object* JSFunction::prototype() {
   return instance_prototype();
 }
 
-bool JSFunction::is_compiled() {
+bool JSFunction::IsCompiled() {
+  ResetIfBytecodeFlushed();
+  DCHECK_IMPLIES(code()->builtin_index() != Builtins::kCompileLazy,
+                 shared()->is_compiled());
   return code()->builtin_index() != Builtins::kCompileLazy;
+}
+
+void JSFunction::ResetIfBytecodeFlushed() {
+  if (!shared()->is_compiled()) {
+    // Bytecode was flushed and function is now uncompiled, reset JSFunction
+    // by setting code to CompileLazy and clearing the feedback vector.
+    if (code()->builtin_index() != Builtins::kCompileLazy)
+      set_code(GetIsolate()->builtins()->builtin(i::Builtins::kCompileLazy));
+    if (feedback_cell()->value()->IsFeedbackVector())
+      feedback_cell()->set_value(ReadOnlyRoots(GetIsolate()).undefined_value());
+  }
 }
 
 ACCESSORS(JSValue, value, Object, kValueOffset)

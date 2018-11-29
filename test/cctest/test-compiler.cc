@@ -313,7 +313,8 @@ TEST(FeedbackVectorPreservedAcrossRecompiles) {
           CcTest::global()->Get(context, v8_str("f")).ToLocalChecked())));
 
   // Verify that we gathered feedback.
-  Handle<FeedbackVector> feedback_vector(f->feedback_vector(), f->GetIsolate());
+  Handle<FeedbackVector> feedback_vector(f->GetFeedbackVector(),
+                                         f->GetIsolate());
   CHECK(!feedback_vector->is_empty());
   FeedbackSlot slot_for_a(0);
   MaybeObject object = feedback_vector->Get(slot_for_a);
@@ -328,7 +329,7 @@ TEST(FeedbackVectorPreservedAcrossRecompiles) {
   // Verify that the feedback is still "gathered" despite a recompilation
   // of the full code.
   CHECK(f->IsOptimized());
-  object = f->feedback_vector()->Get(slot_for_a);
+  object = f->GetFeedbackVector()->Get(slot_for_a);
   {
     HeapObject* heap_object;
     CHECK(object->GetHeapObjectIfWeak(&heap_object));
@@ -370,7 +371,7 @@ TEST(FeedbackVectorUnaffectedByScopeChanges) {
 
   // Now a feedback vector is allocated.
   CHECK(f->shared()->is_compiled());
-  CHECK(!f->feedback_vector()->is_empty());
+  CHECK(!f->GetFeedbackVector()->is_empty());
 }
 
 // Test that optimized code for different closures is actually shared.
@@ -782,13 +783,13 @@ TEST(InvocationCount) {
       "function foo() { return bar(); };"
       "foo();");
   Handle<JSFunction> foo = Handle<JSFunction>::cast(GetGlobalProperty("foo"));
-  CHECK_EQ(1, foo->feedback_vector()->invocation_count());
+  CHECK_EQ(1, foo->GetFeedbackVector()->invocation_count());
   CompileRun("foo()");
-  CHECK_EQ(2, foo->feedback_vector()->invocation_count());
+  CHECK_EQ(2, foo->GetFeedbackVector()->invocation_count());
   CompileRun("bar()");
-  CHECK_EQ(2, foo->feedback_vector()->invocation_count());
+  CHECK_EQ(2, foo->GetFeedbackVector()->invocation_count());
   CompileRun("foo(); foo()");
-  CHECK_EQ(4, foo->feedback_vector()->invocation_count());
+  CHECK_EQ(4, foo->GetFeedbackVector()->invocation_count());
 }
 
 TEST(ShallowEagerCompilation) {

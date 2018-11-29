@@ -112,7 +112,7 @@ void CallOptimization::Initialize(
 
 void CallOptimization::Initialize(Isolate* isolate,
                                   Handle<JSFunction> function) {
-  if (function.is_null() || !function->is_compiled()) return;
+  if (function.is_null() || !function->IsCompiled()) return;
 
   constant_function_ = function;
   AnalyzePossibleApiFunction(isolate, function);

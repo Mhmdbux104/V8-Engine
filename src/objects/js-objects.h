@@ -989,9 +989,9 @@ class JSFunction : public JSObject {
   // eventually.
   DECL_ACCESSORS(feedback_cell, FeedbackCell)
 
-  // feedback_vector() can be used once the function is compiled.
-  inline FeedbackVector* feedback_vector() const;
-  inline bool has_feedback_vector() const;
+  // GetFeedbackVector() can be used once the function is compiled.
+  inline FeedbackVector* GetFeedbackVector();
+  inline bool HasFeedbackVector();
   static void EnsureFeedbackVector(Handle<JSFunction> function);
 
   // Unconditionally clear the type feedback vector.
@@ -1025,8 +1025,10 @@ class JSFunction : public JSObject {
   inline bool PrototypeRequiresRuntimeLookup();
   static void SetPrototype(Handle<JSFunction> function, Handle<Object> value);
 
-  // Returns if this function has been compiled to native code yet.
-  inline bool is_compiled();
+  // Returns if this function has been compiled. If the function was compiled,
+  // but has since been uncompiled by bytecode flushing, calling this function
+  // will modify the JSFunction to reset it, and then return false.
+  inline bool IsCompiled();
 
   static int GetHeaderSize(bool function_has_prototype_slot) {
     return function_has_prototype_slot ? JSFunction::kSizeWithPrototype
@@ -1095,6 +1097,9 @@ class JSFunction : public JSObject {
 #undef JS_FUNCTION_FIELDS
 
  private:
+  // Resets function after
+  inline void ResetIfBytecodeFlushed();
+
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSFunction);
 };
 

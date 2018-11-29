@@ -346,7 +346,7 @@ void JSInliner::DetermineCallContext(
 
     // The inlinee specializes to the context from the JSFunction object.
     context_out = jsgraph()->Constant(handle(function->context(), isolate()));
-    feedback_vector_out = handle(function->feedback_vector(), isolate());
+    feedback_vector_out = handle(function->GetFeedbackVector(), isolate());
     return;
   }
 
