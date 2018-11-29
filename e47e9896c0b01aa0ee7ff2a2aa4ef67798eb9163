@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "5be16c38_564f1a11",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-11-29T19:14:16Z",
+      "side": 1,
+      "message": "I see. I agree that empty stack might confuse everyone. Let\u0027s go with \"on eval\". Let\u0027s rename ScriptParsed instrumentation name to BeforeScriptExecution/ScriptFirstStatement? Also, should we skip this for anonymous scripts without sourceURL and sourceMapURL (e.g. evals)? I don\u0027t see how that might be useful, but will definitely affect performance.\n\nDo you think we should use this for workers in DevTools? Will this be used for node debugging?",
+      "parentUuid": "2c0194f6_f52ce772",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d37bb462_9947ebc2",
         "filename": "test/inspector/debugger/set-instrumentation-breakpoint-expected.txt",
         "patchSetId": 5
