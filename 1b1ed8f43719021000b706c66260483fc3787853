@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc322822_11588aae",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-29T00:01:02Z",
+      "side": 1,
+      "message": "Probably should DCHECK here that new_size is a multiple of kWasmPageSize",
+      "revId": "1b1ed8f43719021000b706c66260483fc3787853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561dcb82_3360d183",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-11-29T00:01:02Z",
+      "side": 1,
+      "message": "nit: periods at end of comment sentences.",
+      "revId": "1b1ed8f43719021000b706c66260483fc3787853",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
