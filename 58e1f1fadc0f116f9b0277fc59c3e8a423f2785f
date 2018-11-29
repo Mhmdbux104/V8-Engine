@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c19584c_ce7005b3",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 4165,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-29T09:52:45Z",
+      "side": 1,
+      "message": "nit: We seem to not do this systematically, but could you prefix all the new target names with v8_? They will be globally visible also when embedded in Chromium.",
+      "range": {
+        "startLine": 4165,
+        "startChar": 7,
+        "endLine": 4165,
+        "endChar": 25
+      },
+      "revId": "58e1f1fadc0f116f9b0277fc59c3e8a423f2785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85188ada_8a15c0e3",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 4166,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-11-29T09:52:45Z",
+      "side": 1,
+      "message": "Please also add\ntestonly \u003d true\nto all new targets since they also depend on testing files. I.e. this group target will never be shipped.",
+      "revId": "58e1f1fadc0f116f9b0277fc59c3e8a423f2785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
