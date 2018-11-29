@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "2c0194f6_f52ce772",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1125920
+      },
+      "writtenOn": "2018-11-29T19:02:27Z",
+      "side": 1,
+      "message": "Original issue: imagine you have script with source map, it is not possible to reliably set breakpoint in original source and get it triggered on first script run. DevTools workaround is provisional breakpoint - as soon as source map is loaded, we set breakpoint and next time when page is reloaded - we are well prepared and breakpoint will work.\n\nThere is some use cases where this solution does not work, e.g. worker\u0027s script.\n\nBreakpoint on scriptParsed will solve this problem, we can fetch source map before script is executed, prepare breakpoints and resume execution.\n\nThere are two possible places where we can emit pause:\n- with Debugger.scriptParsed event, it will be weird pause with empty stack most of the time, e.g. DevTools frontend is not ready for empty stack, so in multisession environment when VSCode will use this instrumentation breakpoint - DevTools will be confused.\n- right before script started, stack will contain one frame that points to start position.\n\nI prefer second option since it looks closer to regular pause.\n\nI believe that top level function can not be called more then once. With snippets we compile script every time when we need to run it, Runtime.runScript removes scriptId on call [1].\n\n[1] https://cs.chromium.org/chromium/src/v8/src/inspector/v8-runtime-agent-impl.cc?rcl\u003d6acd03c9b8a8232aee95f25fbf6ae822aaedae75\u0026l\u003d538",
+      "parentUuid": "a67fae78_a8bfd09e",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d37bb462_9947ebc2",
         "filename": "test/inspector/debugger/set-instrumentation-breakpoint-expected.txt",
         "patchSetId": 5
