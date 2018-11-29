@@ -115,6 +115,24 @@
       "revId": "ebb11a56f432e3bfc62e5f9bb51f5411b65f7cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d4b8899_cfbb58a4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-29T23:13:54Z",
+      "side": 1,
+      "message": "Object, arrays, booleans, strings and so forth are all neither undefined nor BigInts. Can they end up here? If yes, how do you want to handle those?\n\nBigInt::Cast(*value) is only legal if value-\u003eIsBigInt() \u003d\u003d true. If you *know* that the value is either a BigInt or undefined, then of course !IsUndefined \u003d\u003d IsBigInt. The existing cases (I32, F32, F64) all perform conversions though (\"ToInt32\", \"ToNumber\"), so my guess is that values of all types need to be handled here.",
+      "parentUuid": "8ea449d1_97264664",
+      "revId": "ebb11a56f432e3bfc62e5f9bb51f5411b65f7cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

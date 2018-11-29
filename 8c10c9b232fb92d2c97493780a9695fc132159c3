@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eea8f687_f961ad7d",
+        "filename": "src/builtins/builtins-bigint-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-29T23:13:54Z",
+      "side": 1,
+      "message": "You can drop this class and use CodeStubAssembler directly for the two builtins below.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f59efefb_6d25f095",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-29T23:13:54Z",
+      "side": 1,
+      "message": "IIUC this is an IntPtrT, not an Object.",
+      "range": {
+        "startLine": 184,
+        "startChar": 10,
+        "endLine": 184,
+        "endChar": 16
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00c29bfb_ab3ad22d",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-29T23:13:54Z",
+      "side": 1,
+      "message": "I still don\u0027t understand why the trampoline approach is needed. Can\u0027t you just drop line 183 and replace the tail call with:\n\n  Return(BigIntFromInt64(argument));",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 27
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17435588_3e2e4393",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5098,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-29T23:13:54Z",
+      "side": 1,
+      "message": "nit: snake_case",
+      "range": {
+        "startLine": 5098,
+        "startChar": 46,
+        "endLine": 5098,
+        "endChar": 62
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9656e185_8f65b9a2",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-29T23:13:54Z",
+      "side": 1,
+      "message": "Presumably this check will fail if you pass in an object {valueOf: function() { return 123n; }} ?",
+      "range": {
+        "startLine": 1105,
+        "startChar": 8,
+        "endLine": 1105,
+        "endChar": 34
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32706c80_645b655d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-29T23:13:54Z",
+      "side": 1,
+      "message": "I\u0027m confused; what are the intended semantics here?\n\nThe existing cases perform a full-blown ToNumber conversion, so e.g. you can pass them an object {valueOf: function() { return 42; }}. What is supposed to happen if someone uses an object {valueOf: function() { return 123n; }} to set an I64? Currently your code is throwing an exception. Is that correct behavior, or should it perform a ToBigInt conversion?",
+      "range": {
+        "startLine": 1423,
+        "startChar": 8,
+        "endLine": 1423,
+        "endChar": 35
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3adc1a33_fc8d1007",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-29T23:13:54Z",
+      "side": 1,
+      "message": "what about other 32-bit platforms? arm, android_arm, mips, mipsel, ppc, s390",
+      "range": {
+        "startLine": 922,
+        "startChar": 10,
+        "endLine": 922,
+        "endChar": 14
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
