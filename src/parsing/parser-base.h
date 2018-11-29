@@ -263,6 +263,11 @@ class ParserBase {
     pointer_buffer_.reserve(128);
   }
 
+  ~ParserBase() {
+    DCHECK_IMPLIES(!has_error(), scope_snapshot_.IsCleared());
+    scope_snapshot_.Clear();
+  }
+
 #define ALLOW_ACCESSORS(name)                           \
   bool allow_##name() const { return allow_##name##_; } \
   void set_allow_##name(bool allow) { allow_##name##_ = allow; }
