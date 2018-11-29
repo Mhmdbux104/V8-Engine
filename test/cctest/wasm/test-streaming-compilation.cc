@@ -1086,6 +1086,26 @@ STREAM_TEST(TestDeserializationFails) {
   CHECK(tester.IsPromiseFulfilled());
 }
 
+// Test that a non-empty DataCount section with a missing Data section will
+// fail.
+STREAM_TEST(TestDataCountSectionWithoutDataSection) {
+  StreamTester tester;
+
+  const uint8_t bytes[] = {
+      WASM_MODULE_HEADER,     // module header
+      kDataCountSectionCode,  // section code
+      U32V_1(1),              // section size
+      U32V_1(1),              // data segment count
+  };
+
+  tester.OnBytesReceived(bytes, arraysize(bytes));
+  tester.FinishStream();
+
+  tester.RunCompilerTasks();
+
+  CHECK(tester.IsPromiseRejected());
+}
+
 #undef STREAM_TEST
 
 }  // namespace wasm
