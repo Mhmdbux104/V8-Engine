@@ -16,6 +16,24 @@
       "revId": "51f75d3772f7fbf9a07d3454a11030cabda7a2fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dea9f0d_21d3d9da",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-29T15:39:32Z",
+      "side": 0,
+      "message": "Done. Included the \"\u003cunknown\u003e\" piece of your CL here as well.",
+      "parentUuid": "c46396d0_4c09664b",
+      "revId": "51f75d3772f7fbf9a07d3454a11030cabda7a2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

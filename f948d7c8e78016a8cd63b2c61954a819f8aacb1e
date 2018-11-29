@@ -16,6 +16,24 @@
       "revId": "f948d7c8e78016a8cd63b2c61954a819f8aacb1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffac7a80_00c51834",
+        "filename": "test/mjsunit/wasm/wasm-constants.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-29T15:39:32Z",
+      "side": 1,
+      "message": "Done. Yes, I\u0027ll do that in a separate CL, only the updated comment slipped into this one. I removed the comment change.",
+      "parentUuid": "6d450ad6_cdedb6ba",
+      "revId": "f948d7c8e78016a8cd63b2c61954a819f8aacb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
