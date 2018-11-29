@@ -22,6 +22,30 @@
       "revId": "60c6b2ade02454bf582703e1eabbb10d2dbf852c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4701730_7eac3690",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2784,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2018-11-29T12:36:41Z",
+      "side": 1,
+      "message": "At that point, the page header already was updated and new large objects are already regular large objects.\n\nWe could add a DCHECK.",
+      "parentUuid": "6f459d67_56e114d6",
+      "range": {
+        "startLine": 2784,
+        "startChar": 6,
+        "endLine": 2784,
+        "endChar": 44
+      },
+      "revId": "60c6b2ade02454bf582703e1eabbb10d2dbf852c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
