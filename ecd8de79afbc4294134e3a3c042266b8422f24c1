@@ -557,6 +557,24 @@
       "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3139fcb_a9934945",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-29T17:30:33Z",
+      "side": 1,
+      "message": "Special-casing Proxy doesn\u0027t make this any better, though. Passing the test in this way is just incorrect. Either you should continue calling Has() on all objects (including Proxies) or switch to just Get(). This Proxy-specific logic is not in any spec (moreover, it\u0027s just not useful, since approximately 0 real cases would ever use a proxy).",
+      "parentUuid": "4666c64f_8292d596",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
