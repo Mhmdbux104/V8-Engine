@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c46396d0_4c09664b",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-29T15:28:58Z",
+      "side": 0,
+      "message": "Whoops, I thought I sent this out already (https://crrev.com/c/1352304). Happy to include it in this CL though.",
+      "revId": "51f75d3772f7fbf9a07d3454a11030cabda7a2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
