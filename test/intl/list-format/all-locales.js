@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --harmony-intl-segmenter --harmony-intl-list-format --harmony-locale
+// Flags: --harmony-intl-list-format
 
 let locales = [
   "af-NA",
@@ -784,23 +784,9 @@ let locales = [
   "zu-ZA"
 ];
 
-var intlObjectNames = [
-  "DateTimeFormat",
-  "NumberFormat",
-  "Collator",
-  "v8BreakIterator",
-  "PluralRules",
-  "Locale",
-  "ListFormat",
-  "Segmenter",
-  "RelativeTimeFormat"
-];
-
 for (let loc of locales) {
-  for (let constructor of intlObjectNames) {
-    let msg = `new Intl.${constructor}(${loc})`;
-    print(msg);
-    let obj = new Intl[constructor](loc);
-    assertNotNull(obj, msg + ' should not be null');
-  }
+  let msg = `new Intl.ListFormat(${loc})`;
+  print(msg);
+  let obj = new Intl.ListFormat(loc);
+  assertNotNull(obj, msg + ' should not be null');
 }
