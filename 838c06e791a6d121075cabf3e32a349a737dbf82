@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4919ee89_4f5bb145",
+        "filename": "test/mjsunit/regress/wasm/regress-910223.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-11-30T15:09:48Z",
+      "side": 1,
+      "message": "Thanks for adding a test. A better place however would be in test-run-wasm.cc, maybe right after \"WASM_EXEC_TEST(F64Max)\". Can you please move it there?",
+      "revId": "838c06e791a6d121075cabf3e32a349a737dbf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
