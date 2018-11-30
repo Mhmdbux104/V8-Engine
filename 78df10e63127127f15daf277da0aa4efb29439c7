@@ -22,6 +22,30 @@
       "revId": "78df10e63127127f15daf277da0aa4efb29439c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee56f795_ba17c60c",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-11-30T20:18:02Z",
+      "side": 1,
+      "message": "Yes, I\u0027m just preserving behavior. Since we dispatch based on type before, the check of a checked cast wouldn\u0027t provide much value anyway; at best typo protection. OTOH it would feel a bit cleaner/safer to not explicitly do an unchecked cast.\n\nThe other thing on my mind here is that this method forces objects-inl.h to #include just about every other src/objects/*-inl.h header. I\u0027d like to look into what kind of refactoring/reorganization we\u0027d need to avoid that (trivial reshufflings wouldn\u0027t avoid it; not sure yet what the right answer is -- probably pick a good .cc file to move the whole thing to, or create a standalone -inl.h header?).",
+      "parentUuid": "74107c9f_94f7892e",
+      "range": {
+        "startLine": 1612,
+        "startChar": 28,
+        "endLine": 1612,
+        "endChar": 42
+      },
+      "revId": "78df10e63127127f15daf277da0aa4efb29439c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
