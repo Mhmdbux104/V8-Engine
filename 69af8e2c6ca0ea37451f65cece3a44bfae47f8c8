@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "8f97d6ae_56fdde79",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-11-30T14:20:56Z",
+      "side": 1,
+      "message": "If we wanted to be super strict about handlification boundaries, thes {SharedFunctionInfo::is_compiled_scope} would need to be handlified as well, as it returns a handle (hidden in the IsInlinedScope class). Currently both, this constructor as well as the {SharedFunctionInfo::is_compiled_scope} take raw arguments and return a handle. That being said, I understand the motivation behind the shortcuts taken here and am fine with landing this as is.",
+      "parentUuid": "188f1e08_99fc08dc",
+      "range": {
+        "startLine": 375,
+        "startChar": 39,
+        "endLine": 375,
+        "endChar": 65
+      },
+      "revId": "69af8e2c6ca0ea37451f65cece3a44bfae47f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09b1d13c_53d9d61e",
         "filename": "src/objects/shared-function-info.h",
         "patchSetId": 16
