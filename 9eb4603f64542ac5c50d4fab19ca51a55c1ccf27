@@ -16,6 +16,24 @@
       "revId": "9eb4603f64542ac5c50d4fab19ca51a55c1ccf27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9429c2d9_5eac7257",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29185,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-30T07:44:30Z",
+      "side": 1,
+      "message": "I agree. Having more tests is strictly better, even if they are currently redundant.",
+      "parentUuid": "5efe8dcc_54e37a45",
+      "revId": "9eb4603f64542ac5c50d4fab19ca51a55c1ccf27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
