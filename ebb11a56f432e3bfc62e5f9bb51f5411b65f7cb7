@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c69e74cc_a9788a41",
+        "filename": "src/builtins/builtins-bigint-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-30T10:29:11Z",
+      "side": 1,
+      "message": "I don\u0027t see the difference between\nif (!Is64()) Unreachable(); and\nCHECK(Is64());\n\nYou can just try a 32-bit build. Just run `./tools/dev/gm.py ia32.debug d8` to compile d8 in 32-bit mode.",
+      "parentUuid": "78e11e0c_323b8191",
+      "revId": "ebb11a56f432e3bfc62e5f9bb51f5411b65f7cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b11d32ac_3f867c64",
         "filename": "src/builtins/builtins-bigint-gen.cc",
         "patchSetId": 1

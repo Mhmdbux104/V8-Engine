@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "8592b927_6e22588c",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-30T10:29:11Z",
+      "side": 1,
+      "message": "This is not possible. The builtin here lives in the separate wasm code space and has to be isolate independent. This is achieved with the construction here. If it were just \"Return(BigIntFromInt64(argument));\", then it would be isolate-dependent.",
+      "parentUuid": "00c29bfb_ab3ad22d",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 27
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17435588_3e2e4393",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
@@ -328,6 +352,80 @@
       "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21c52339_b7ff0fd2",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-30T10:29:11Z",
+      "side": 1,
+      "message": "I wonder if you could use assertInstanceof here instead, maybe even instead of assertTypeOfBigInt.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cfbd461_22bdc720",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-30T10:29:11Z",
+      "side": 1,
+      "message": "Do you have a reason why you call this function as the start function instead of just calling it normally?",
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2243d6a_00f5b6ed",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-30T10:29:11Z",
+      "side": 1,
+      "message": "Please check if this function is actually called.",
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9859ad1_1a6560e4",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-11-30T10:29:11Z",
+      "side": 1,
+      "message": "I guess what you do here is that you test if the bit pattern you import is the same as the bit pattern you export. Is it possible that you explicitly pass in the bit pattern here, instead of passing in a positive number and expecting a negative number to come out?",
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
