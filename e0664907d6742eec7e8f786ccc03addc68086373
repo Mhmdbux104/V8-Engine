@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e03d4d4e_f57d02c3",
+        "filename": "BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "The condition here is actually \nv8_enable_fast_mksnapshot \u0026\u0026 v8_enable_debugging_features \u0026\u0026 v8_enable_slow_dchecks",
+      "parentUuid": "560c5210_9ea4d191",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f142919_95281604",
         "filename": "src/assembler.cc",
         "patchSetId": 16
@@ -33,6 +51,24 @@
       "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "931df5b8_ac97e73d",
+        "filename": "src/assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Yes, this way we can save a copy. Passing by value also makes it explicit that ownership changes.",
+      "parentUuid": "6f142919_95281604",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ee35a324_6f6bbf04",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9060973f_a681b764",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f3f42cd_ab74d5cb",
         "filename": "src/code-comments.cc",
         "patchSetId": 16
@@ -67,6 +121,24 @@
       "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b573453_bfe5c7b6",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f3f42cd_ab74d5cb",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e97d50f9_96aa8f42",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf62191_a02157af",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd49dbc2_a62b61d6",
         "filename": "src/code-comments.cc",
         "patchSetId": 16
@@ -101,6 +191,24 @@
       "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c3202f6_1cc9d6b3",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd49dbc2_a62b61d6",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "6fb13767_5afb6af6",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "168a660d_ed048490",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7016c6b6_dd0fa338",
         "filename": "src/code-comments.cc",
         "patchSetId": 16
@@ -135,6 +261,24 @@
       "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7cce747_29332684",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7016c6b6_dd0fa338",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "16f5fcc6_5c8a8b75",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Actually, my understanding is that the std::move version doesn\u0027t copy, as the ultimate argument is a temporary value produced by ostringstream::str.",
+      "parentUuid": "06b59172_38965f0f",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e02fc265_a50030e7",
         "filename": "src/code-comments.cc",
         "patchSetId": 16
@@ -169,6 +331,24 @@
       "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c66df1f4_04201706",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e02fc265_a50030e7",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "a8736416_b67a3258",
+        "filename": "src/code-comments.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "660ac6d1_5dd808e9",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccbe0ee3_8c9c23db",
         "filename": "src/code-comments.h",
         "patchSetId": 16
@@ -206,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "d09e0e19_08fbb15a",
+        "filename": "src/code-comments.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccbe0ee3_8c9c23db",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "714a38ac_faf05d6a",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 16
@@ -217,6 +433,24 @@
       "writtenOn": "2018-11-28T13:33:21Z",
       "side": 1,
       "message": "Nice.",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36ccd090_670eff40",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "714a38ac_faf05d6a",
       "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -240,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "9098c883_b0727cfa",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca9c24b5_5ff83d59",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41ce63fa_0d9073f7",
         "filename": "src/disassembler.cc",
         "patchSetId": 16
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "16fb4d00_21be9877",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41ce63fa_0d9073f7",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05ee3e1d_a3e8d7f1",
         "filename": "src/globals.h",
         "patchSetId": 16
@@ -271,6 +541,24 @@
       "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67dc62f8_5021ab59",
+        "filename": "src/globals.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05ee3e1d_a3e8d7f1",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -325,6 +613,24 @@
     },
     {
       "key": {
+        "uuid": "95e7d363_5637d5db",
+        "filename": "src/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 15127,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42ad89fa_8a8e0ac4",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8db624be_e9892fa2",
         "filename": "src/objects.cc",
         "patchSetId": 16
@@ -336,6 +642,24 @@
       "writtenOn": "2018-11-28T13:33:21Z",
       "side": 1,
       "message": "What about has_code_comments() to mirror has_unwinding_info() above?",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87519acc_a9e95338",
+        "filename": "src/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 15217,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "unwinding info uses a completely different system: Whether unwinding info is there or not is determined by a flag on the code. That is why has_unwinding_info() makes a lot of sense. All unwinding data is stored at the end of the code object, including its size field, and ONLY if the section is present.",
+      "parentUuid": "8db624be_e9892fa2",
       "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -359,6 +683,24 @@
     },
     {
       "key": {
+        "uuid": "8bf6f611_30c730f7",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf036b66_8710875d",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85fafee2_e937e93b",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 16
@@ -373,6 +715,24 @@
       "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d06b2fa5_e33c20b5",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-11-30T13:44:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85fafee2_e937e93b",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
