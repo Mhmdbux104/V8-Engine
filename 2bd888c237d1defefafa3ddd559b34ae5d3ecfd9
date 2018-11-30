@@ -22,6 +22,30 @@
       "revId": "2bd888c237d1defefafa3ddd559b34ae5d3ecfd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e7d4c7_a2eea365",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-30T09:42:29Z",
+      "side": 1,
+      "message": "Yes, that\u0027s right. Most of the js-api uses int64, It will be difficult to change now. Should I create a crbug or keep it in my notes?\n\nI\u0027ll change the int here.",
+      "parentUuid": "ae46b52f_e350c410",
+      "range": {
+        "startLine": 911,
+        "startChar": 24,
+        "endLine": 911,
+        "endChar": 27
+      },
+      "revId": "2bd888c237d1defefafa3ddd559b34ae5d3ecfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

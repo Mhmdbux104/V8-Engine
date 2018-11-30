@@ -611,6 +611,24 @@
       "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25881667_a25cc8ae",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-30T09:42:29Z",
+      "side": 1,
+      "message": "Yes, I agree. I shoudln\u0027t introduce it in the first place, at least I know now.",
+      "parentUuid": "8ed21ccb_215636cf",
+      "revId": "ecd8de79afbc4294134e3a3c042266b8422f24c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
