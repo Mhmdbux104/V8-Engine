@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "044accda_9f77e03a",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-30T12:55:25Z",
+      "side": 1,
+      "message": "Can we rename this to SetBreakpointOnScriptEntry?",
+      "range": {
+        "startLine": 136,
+        "startChar": 20,
+        "endLine": 136,
+        "endChar": 25
+      },
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a668697_fa1c1978",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 5
@@ -37,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "98d0d9c8_9e439046",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-30T12:55:25Z",
+      "side": 1,
+      "message": "What works is \n\nnamespace InstrumentationEnum \u003d protocol::Debugger::SetInstrumentationBreakpoint::InstrumentationEnum;",
+      "parentUuid": "fbf6edcb_2e60ada5",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d84768f_d54b9328",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 5
@@ -48,6 +89,24 @@
       "writtenOn": "2018-11-29T18:14:53Z",
       "side": 1,
       "message": "Shouldn\u0027t we set a debugger breakpoint for all existing scripts here?",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73ef58a1_26d7d1f3",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-30T12:55:25Z",
+      "side": 1,
+      "message": "I think the point of this is that for every newly parsed script, we break immediately upon executing it, to be able to give the embedder a chance to load source maps.\n\nThe assumption is that we would enable setInstrumentationBreakpoint very early on. I actually suggest rename this to \"enableBreakForScriptInstrumentation\"",
+      "parentUuid": "3d84768f_d54b9328",
       "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -153,6 +212,24 @@
       "writtenOn": "2018-11-29T18:14:53Z",
       "side": 1,
       "message": "Perhaps scriptId will be useful as well?",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d1461bd_581b324d",
+        "filename": "test/inspector/debugger/set-instrumentation-breakpoint-expected.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-11-30T12:55:25Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "d37bb462_9947ebc2",
       "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
