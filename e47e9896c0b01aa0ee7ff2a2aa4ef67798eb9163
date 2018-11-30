@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e67b63aa_2cc7aca9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-30T19:29:16Z",
+      "side": 1,
+      "message": "types",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "044accda_9f77e03a",
         "filename": "src/debug/debug-interface.h",
         "patchSetId": 5
@@ -19,6 +36,57 @@
         "endLine": 136,
         "endChar": 25
       },
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408ab432_09eca8ba",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-30T19:29:16Z",
+      "side": 1,
+      "message": "Why is it called *instrumentation* breakpoint? Sounds too generic.\nHow about setScriptBreakpoint. Or do you plan to add more \"instrumentation\" breakpoints later?",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10a7f7ac_e6dcc2e1",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-30T19:29:16Z",
+      "side": 1,
+      "message": "Why do you need types? Sounds like the client level problem. The client can determine if the script has source map once breakpoint is hit. Right?",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98dbcd9c_507b37cb",
+        "filename": "src/inspector/js_protocol.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-30T19:29:16Z",
+      "side": 1,
+      "message": "Should we have the list sorted?",
       "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -78,6 +146,23 @@
     },
     {
       "key": {
+        "uuid": "2ce99b59_4cac0e7a",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-30T19:29:16Z",
+      "side": 1,
+      "message": "is already enabled",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d84768f_d54b9328",
         "filename": "src/inspector/v8-debugger-agent-impl.cc",
         "patchSetId": 5
@@ -107,6 +192,57 @@
       "side": 1,
       "message": "I think the point of this is that for every newly parsed script, we break immediately upon executing it, to be able to give the embedder a chance to load source maps.\n\nThe assumption is that we would enable setInstrumentationBreakpoint very early on. I actually suggest rename this to \"enableBreakForScriptInstrumentation\"",
       "parentUuid": "3d84768f_d54b9328",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4e48a5_2b5cf202",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-30T19:29:16Z",
+      "side": 1,
+      "message": "This method is already quite large. Should you extract this code into a separate function?\nAlso having a bunch of returns inside it won\u0027t help when somebody will need to add another handled at the end of this method.",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f78b7c_c9f74fb7",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-30T19:29:16Z",
+      "side": 1,
+      "message": "Always true?",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ab2a54_d1080781",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-30T19:29:16Z",
+      "side": 1,
+      "message": "Move one line up.",
       "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -195,6 +331,23 @@
       "side": 1,
       "message": "We can start with BeforeScriptWithSourceMapExecution which is needed for breakpoints.\n\nBeforeScriptExecution is replacement for DOMDebugger first statement breakpoint but I actually believe that it can be emulated by using setBreakpointByUrl(regex: \u0027*\u0027, line: 0). We can add it later if needed.\n\neval with sourceMappingURL should trigger pause since we have the same problem with breakpoints in this case.\n\nDevTools most likely should use it at least for Workers with WASM code: crbug.com/887384\n\nI believe that it would be nice to use for all scripts with source map on DevTools side to provide reliable experience for files with source maps, it might help with strange hot reload react.js mechanism as well and allow to close crbug.com/459499 - 70 stars.\n\nVSCode will use this method for all scripts with source maps.\nFor node it would be nice to add BeforeAppStart instrumentation breakpoint and let client implement this breakpoint, node will use it to implement pause at first line but it can be done separately as well.",
       "parentUuid": "5be16c38_564f1a11",
+      "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30aa0410_ac021a02",
+        "filename": "src/inspector/v8-debugger-agent-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-11-30T19:29:16Z",
+      "side": 1,
+      "message": "Map to BreakReason?",
       "revId": "e47e9896c0b01aa0ee7ff2a2aa4ef67798eb9163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
