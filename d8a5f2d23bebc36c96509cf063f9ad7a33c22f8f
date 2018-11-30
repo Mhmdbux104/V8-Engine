@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1542d50c_7456eff1",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-30T15:12:01Z",
+      "side": 1,
+      "message": "Inline this too?",
+      "revId": "d8a5f2d23bebc36c96509cf063f9ad7a33c22f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e8386ef_8e36a702",
+        "filename": "src/objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 15148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-30T15:12:01Z",
+      "side": 1,
+      "message": "This is a bit scary, I think CommentsSize() / SafepointTableSize() / ConstantPoolSize() helpers would make future refactoring much less risky. Perhaps in a follow-up..",
+      "revId": "d8a5f2d23bebc36c96509cf063f9ad7a33c22f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

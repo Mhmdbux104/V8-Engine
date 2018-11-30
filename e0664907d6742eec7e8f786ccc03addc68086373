@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8a09b06d_5f6b9cdc",
+        "filename": "BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-30T15:12:01Z",
+      "side": 1,
+      "message": "Ah, right, missed that.",
+      "parentUuid": "e03d4d4e_f57d02c3",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f142919_95281604",
         "filename": "src/assembler.cc",
         "patchSetId": 16
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Yes, this way we can save a copy. Passing by value also makes it explicit that ownership changes.",
       "parentUuid": "6f142919_95281604",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd5ce8cc_4816784c",
+        "filename": "src/assembler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-30T15:12:01Z",
+      "side": 1,
+      "message": "Ack. No strong opinion. Personally I\u0027d tend towards the simpler signature with less cognitive load in this case. But I\u0027m also okay with the current solution.",
+      "parentUuid": "931df5b8_ac97e73d",
       "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -279,6 +315,24 @@
       "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d09278c_56e65155",
+        "filename": "src/code-comments.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-30T15:12:01Z",
+      "side": 1,
+      "message": "I meant that the condition could be \u0027code_comments_start !\u003d kNullAddress\u0027 instead of the implicit to-bool conversion of code_comments_start_. We should still return 0 instead of kNullAddress.",
+      "parentUuid": "e7cce747_29332684",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -663,6 +717,24 @@
       "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09433911_41195b77",
+        "filename": "src/objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 15217,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-30T15:12:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87519acc_a9e95338",
+      "revId": "e0664907d6742eec7e8f786ccc03addc68086373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
