@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "58fa5d6d_eee260c1",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-11-30T10:36:31Z",
+      "side": 1,
+      "message": "I\u0027ll try to shed some light on this:\n\nAs stated elsewhere previously, all builtins are now PIC, isolate- and process-independent.\n\nThe \u0027is a wasm runtime stub but needs relocation\u0027 error is because wasm runtime stubs are special - wasm currently doesn\u0027t use the on-heap Code object of a builtin, but makes its own copy (not located on the JS heap). When making such a copy of an off-heap builtin, it would need to relocate e.g. pc-relative calls to other builtins; but at that point in time, we don\u0027t have the necessary RelocInfo any more.\n\nThe proper mid-term fix is to clean up wasm builtin calling mechanisms to just use the embedded builtin code directly without any wrappers or copies. Until then, the approach as implemented here is needed.",
+      "parentUuid": "8592b927_6e22588c",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 27
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17435588_3e2e4393",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
