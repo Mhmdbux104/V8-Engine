@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "5529f760_80594476",
+        "filename": "src/builtins/builtins-bigint-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-30T13:32:44Z",
+      "side": 1,
+      "message": "Here\u0027s the crash:\n\n```\nninja: Entering directory `out.gn/x86.release\u0027\n[1/10] ACTION //:run_mksnapshot_default(//build/toolchain/linux:clang_x86)\nFAILED: gen/embedded.S snapshot_blob.bin\npython ../../tools/run.py ./mksnapshot --turbo_instruction_scheduling --embedded_src gen/embedded.S --embedded_variant Default --random-seed 314159265 --startup_blob snapshot_blob.bin\n#\n# Fatal error in ../../src/builtins/builtins-bigint-gen.cc, line 14\n# Check failed: Is64().\n#\n#\n#\n#FailureMessage Object: 0xffa38370\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n    /home/sven/Documents/v8/v8/out.gn/x86.release/./libv8_libbase.so(v8::base::debug::StackTrace::StackTrace()+0x1f) [0xf7f773ef]\n    /home/sven/Documents/v8/v8/out.gn/x86.release/./libv8_libplatform.so(+0xd425) [0xf7f4e425]\n    /home/sven/Documents/v8/v8/out.gn/x86.release/./libv8_libbase.so(V8_Fatal(char const*, int, char const*, ...)+0xcf) [0xf7f6d1cf]\n    ./mksnapshot(v8::internal::BigIntToI64Assembler::GenerateBigIntToI64Impl()+0x1ca) [0x577cae3a]\n    ./mksnapshot(v8::internal::Builtins::Generate_BigIntToI64(v8::internal::compiler::CodeAssemblerState*)+0x85) [0x577cac55]\n    ./mksnapshot(+0x12cb0c5) [0x578a70c5]\n    ./mksnapshot(v8::internal::SetupIsolateDelegate::SetupBuiltinsInternal(v8::internal::Isolate*)+0x1752) [0x57891572]\n    ./mksnapshot(v8::internal::SetupIsolateDelegate::SetupBuiltins(v8::internal::Isolate*)+0x26) [0x57707f96]\n    ./mksnapshot(v8::internal::Isolate::Init(v8::internal::StartupDeserializer*)+0xb6d) [0x5716a86d]\n    ./mksnapshot(v8::SnapshotCreator::SnapshotCreator(v8::Isolate*, int const*, v8::StartupData*)+0xf1) [0x56a1c5b1]\n    ./mksnapshot(main+0x16a) [0x56a05d2a]\n    /lib32/libc.so.6(__libc_start_main+0xf6) [0xf7529986]\n    ./mksnapshot(+0x4296d1) [0x56a056d1]\nninja: build stopped: subcommand failed.\n```\n\nSorry If my explanation wasn\u0027t clear, the difference is that `Unreachable()` generates a trap function, which is being compilied in 32 bits mode. I don\u0027t want that someone calls the stub in 32 bits mode, because it will produce an unexpected result.\n\nOn the other hand, CHECK is triggered when the builtin is compiled, in that case during the snapshoting.",
+      "parentUuid": "c69e74cc_a9788a41",
+      "revId": "ebb11a56f432e3bfc62e5f9bb51f5411b65f7cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b11d32ac_3f867c64",
         "filename": "src/builtins/builtins-bigint-gen.cc",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "revId": "ebb11a56f432e3bfc62e5f9bb51f5411b65f7cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c00b637d_905237bf",
+        "filename": "src/builtins/builtins-bigint-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-30T13:32:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b11d32ac_3f867c64",
+      "revId": "ebb11a56f432e3bfc62e5f9bb51f5411b65f7cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +187,24 @@
       "revId": "ebb11a56f432e3bfc62e5f9bb51f5411b65f7cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0ab176_11d1a8ac",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-30T13:32:44Z",
+      "side": 1,
+      "message": "Yes you are right, any type of value can end up here (I added a test already, which fails).\n\nI changed this to be consistent with the other types, please let me know if that\u0027s ok to you.",
+      "parentUuid": "7d4b8899_cfbb58a4",
+      "revId": "ebb11a56f432e3bfc62e5f9bb51f5411b65f7cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "dbdd1e4d_f5722001",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-30T13:32:44Z",
+      "side": 1,
+      "message": "Ok, thanks for the clarification.",
+      "parentUuid": "58fa5d6d_eee260c1",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 27
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17435588_3e2e4393",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
@@ -402,6 +426,30 @@
     },
     {
       "key": {
+        "uuid": "d6e68ab5_59800ad3",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-30T13:32:44Z",
+      "side": 1,
+      "message": "That doesn\u0027t work and I don\u0027t understand why.\n\nAn alternative test could be: \"typeof x \u003d\u003d\u003d \u0027bigint\u0027\".",
+      "parentUuid": "21c52339_b7ff0fd2",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5cfbd461_22bdc720",
         "filename": "test/mjsunit/wasm/bigint.js",
         "patchSetId": 3
@@ -413,6 +461,24 @@
       "writtenOn": "2018-11-30T10:29:11Z",
       "side": 1,
       "message": "Do you have a reason why you call this function as the start function instead of just calling it normally?",
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5bbf1fb_8bc47b5b",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-30T13:32:44Z",
+      "side": 1,
+      "message": "Not really, we already test against exported function so I guess it\u0027s for the coverage. Also, note that littledan initially wrote the tests, there are the same in the spec proposal.",
+      "parentUuid": "5cfbd461_22bdc720",
       "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -436,6 +502,24 @@
     },
     {
       "key": {
+        "uuid": "7b7e3f16_296bb12b",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-30T13:32:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2243d6a_00f5b6ed",
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9859ad1_1a6560e4",
         "filename": "test/mjsunit/wasm/bigint.js",
         "patchSetId": 3
@@ -447,6 +531,24 @@
       "writtenOn": "2018-11-30T10:29:11Z",
       "side": 1,
       "message": "I guess what you do here is that you test if the bit pattern you import is the same as the bit pattern you export. Is it possible that you explicitly pass in the bit pattern here, instead of passing in a positive number and expecting a negative number to come out?",
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd4c52c2_f67b92a0",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-11-30T13:32:44Z",
+      "side": 1,
+      "message": "Sorry could you send me an example of what you mean? In input 0x8000000000000000 \u003d\u003d\u003d in ouput 0x8000000000000000, is that what you mean?",
+      "parentUuid": "c9859ad1_1a6560e4",
       "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
