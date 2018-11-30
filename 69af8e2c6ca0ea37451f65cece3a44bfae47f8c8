@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "38fdcb9e_24984e34",
+        "filename": "src/compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-30T13:54:30Z",
+      "side": 1,
+      "message": "Sorry bad rebase, this should have been in the bytecode flushing CL. Removed.",
+      "parentUuid": "f1726e17_74b6d5f6",
+      "range": {
+        "startLine": 1162,
+        "startChar": 16,
+        "endLine": 1162,
+        "endChar": 24
+      },
+      "revId": "69af8e2c6ca0ea37451f65cece3a44bfae47f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "477512de_95845a86",
         "filename": "src/compiler.cc",
         "patchSetId": 16
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f091161f_35b63b86",
+        "filename": "src/compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2038,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-30T13:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "477512de_95845a86",
+      "range": {
+        "startLine": 2038,
+        "startChar": 41,
+        "endLine": 2038,
+        "endChar": 67
+      },
+      "revId": "69af8e2c6ca0ea37451f65cece3a44bfae47f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee256187_5189fa11",
         "filename": "src/compiler/js-inlining.cc",
         "patchSetId": 16
@@ -59,6 +107,30 @@
       "writtenOn": "2018-11-30T13:37:22Z",
       "side": 1,
       "message": "hint: This is where we will need to make sure the bytecode array will be kept alive until the compilation has fully finished. Not actionable for this CL, but just wanted to point this out for when we make bytecode arrays be strongly reachable from optimized code.",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 484,
+        "endChar": 79
+      },
+      "revId": "69af8e2c6ca0ea37451f65cece3a44bfae47f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7798714_b8bcd8ce",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-30T13:54:30Z",
+      "side": 1,
+      "message": "Right, with a previous CL I landed we already hold onto the bytecode array strongly for any inlining candidate (keeping it alive during optimized compilation) and then emit it in the DeoptData when generating code, so this should already be covered.",
+      "parentUuid": "ee256187_5189fa11",
       "range": {
         "startLine": 482,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ce4d62fd_b48fe2b6",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2154,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-30T13:54:30Z",
+      "side": 1,
+      "message": "I think the debugger only needs the SFI to be compiled, not the JSFunction, but changed back anyway.",
+      "parentUuid": "12c99fb4_cc30a7be",
+      "range": {
+        "startLine": 2154,
+        "startChar": 6,
+        "endLine": 2154,
+        "endChar": 38
+      },
+      "revId": "69af8e2c6ca0ea37451f65cece3a44bfae47f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db883946_28db2b93",
         "filename": "src/objects/shared-function-info-inl.h",
         "patchSetId": 16
@@ -105,6 +201,30 @@
       "writtenOn": "2018-11-30T13:37:22Z",
       "side": 1,
       "message": "nit: Since this whole class is handlified it would be ideal if the constructor took a Handle\u003cSharedFunctionInfo\u003e instead. Especially the use in InfoCellPair where it sits right by raw pointers looks dangerous. What is your take on this? Do you think we should try to handlify it now? I would also be fine with just leaving a TODO here.",
+      "range": {
+        "startLine": 375,
+        "startChar": 39,
+        "endLine": 375,
+        "endChar": 65
+      },
+      "revId": "69af8e2c6ca0ea37451f65cece3a44bfae47f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "188f1e08_99fc08dc",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-30T13:54:30Z",
+      "side": 1,
+      "message": "I don\u0027t think a Handle\u003cSFI\u003e is necessary here, since we don\u0027t retain the SFI and only access it during the constructor which is guaranteed not to cause a GC. I wanted to avoid using a handle here so that SharedFunctionInfo::is_compiled_scope() wouldn\u0027t have to create an unnecessary handle for the SFI (there are a number of places in the code where we access the SFI as function-\u003eshared(), where the function is handlified, but the SFI is never wrapped in a handle since it\u0027s only accessed transiently.",
+      "parentUuid": "db883946_28db2b93",
       "range": {
         "startLine": 375,
         "startChar": 39,
@@ -137,6 +257,30 @@
       "revId": "69af8e2c6ca0ea37451f65cece3a44bfae47f8c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cad8412_abac4061",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-11-30T13:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b1d13c_53d9d61e",
+      "range": {
+        "startLine": 703,
+        "startChar": 6,
+        "endLine": 703,
+        "endChar": 21
+      },
+      "revId": "69af8e2c6ca0ea37451f65cece3a44bfae47f8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
