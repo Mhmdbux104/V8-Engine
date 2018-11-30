@@ -395,7 +395,7 @@ std::string Intl::GetNumberingSystem(const icu::Locale& icu_locale) {
   UErrorCode status = U_ZERO_ERROR;
   std::unique_ptr<icu::NumberingSystem> numbering_system(
       icu::NumberingSystem::createInstance(icu_locale, status));
-  std::string value;
+  std::string value = "latn";
   if (U_SUCCESS(status)) {
     value = numbering_system->getName();
   }

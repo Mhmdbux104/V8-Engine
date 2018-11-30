@@ -19,6 +19,7 @@ var not_so_long_locales = [
 ];
 
 for (let locale  of not_so_long_locales) {
+  print("xx " + locale + " " + (new Intl.NumberFormat(locale)).resolvedOptions().numberingSystem)
   assertEquals((new Intl.NumberFormat(locale)).resolvedOptions().numberingSystem,
       "latn");
 }
