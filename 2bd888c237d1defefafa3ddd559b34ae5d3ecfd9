@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae46b52f_e350c410",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-11-30T00:40:57Z",
+      "side": 1,
+      "message": "While it doesn\u0027t matter in practice due to the upper_bound, this static_cast should int64_t, otherwise this will cause values \u003e 2^31 to end up as negative.\n\nIt would probably be good to make the rest of the code interacting with GetIntegerProperty use uint32_t where appropriate, but that can be left for the future.",
+      "range": {
+        "startLine": 911,
+        "startChar": 24,
+        "endLine": 911,
+        "endChar": 27
+      },
+      "revId": "2bd888c237d1defefafa3ddd559b34ae5d3ecfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
