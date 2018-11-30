@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7643bfb5_dae47b63",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-30T12:24:30Z",
+      "side": 1,
+      "message": "Maybe also assert in the IncrementalMarking::UpdateWeakReferencesAfterScavenge that bytecode_flushing_candidates are in old space.",
+      "range": {
+        "startLine": 682,
+        "startChar": 4,
+        "endLine": 682,
+        "endChar": 71
+      },
+      "revId": "c2c45574df013d7c034f57fba63354071f4310ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52519647_eac66dd0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-11-30T12:24:30Z",
+      "side": 1,
+      "message": "MemoryChunk since the BytecodeArray can be on a LargePage.",
+      "range": {
+        "startLine": 1970,
+        "startChar": 15,
+        "endLine": 1970,
+        "endChar": 19
+      },
+      "revId": "c2c45574df013d7c034f57fba63354071f4310ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
