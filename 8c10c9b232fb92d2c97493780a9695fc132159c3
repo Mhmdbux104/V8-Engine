@@ -551,6 +551,24 @@
     },
     {
       "key": {
+        "uuid": "8b72145a_a3e8081e",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-12-03T13:18:24Z",
+      "side": 1,
+      "message": "Yes that make sense. I\u0027ll change it.",
+      "parentUuid": "fb4cf361_aa286504",
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2243d6a_00f5b6ed",
         "filename": "test/mjsunit/wasm/bigint.js",
         "patchSetId": 3
@@ -633,6 +651,24 @@
       "side": 1,
       "message": "yes, something like this.\nconst expected \u003d 0xfedcba9876543210n;\n... b: expected, ...\nassertEquals(..., expected);",
       "parentUuid": "bd4c52c2_f67b92a0",
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb305ed3_0662ae39",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-12-03T13:18:24Z",
+      "side": 1,
+      "message": "I see what you mean now. The bit pattern is not preserved, we tested the overflow here, as specified here https://tc39.github.io/proposal-bigint/#sec-to-big-int64.",
+      "parentUuid": "1a7a407d_826b96c9",
       "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
