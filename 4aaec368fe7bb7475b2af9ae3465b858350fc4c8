@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54991b27_5327be75",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2842,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-03T08:25:59Z",
+      "side": 1,
+      "message": "Thanks, this fits very nicely here. Please rename \"Register\" to \"Value\", as these tests execute in different environments (Liftoff, TurboFan, Interpreter), and \"Register\" does not make sense for all of them.\n(Same below of course)",
+      "revId": "4aaec368fe7bb7475b2af9ae3465b858350fc4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
