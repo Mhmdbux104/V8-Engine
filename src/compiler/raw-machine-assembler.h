@@ -933,6 +933,7 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   void DebugAbort(Node* message);
   void DebugBreak();
   void Unreachable();
+  // {msg} is expected to be zone allocated.
   void Comment(const char* msg);
 
 #if DEBUG
