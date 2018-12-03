@@ -52,6 +52,24 @@
       "revId": "4a5d2f4c66cc90105a842ecf581ada0a9bc01339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c30f7f8d_68f2500f",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-03T23:03:15Z",
+      "side": 1,
+      "message": "I\u0027ve triggered the CQ dry run on this CL, which should be able to answer the question whether this breaks anything. OTH, I am still not sure this is a correct way to do this as my GN experience is rather limited. At the very least there should be a comment explaining why cctest.cc is duplicated here despite being in the cctest_sources below that is included via deps.",
+      "parentUuid": "bd91b965_39b5f9a3",
+      "revId": "4a5d2f4c66cc90105a842ecf581ada0a9bc01339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
