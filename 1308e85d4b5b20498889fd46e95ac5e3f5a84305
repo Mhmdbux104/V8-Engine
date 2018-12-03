@@ -70,6 +70,30 @@
       "revId": "1308e85d4b5b20498889fd46e95ac5e3f5a84305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9241b3e_f237261f",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-03T16:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3973752_83b084bd",
+      "range": {
+        "startLine": 635,
+        "startChar": 16,
+        "endLine": 635,
+        "endChar": 21
+      },
+      "revId": "1308e85d4b5b20498889fd46e95ac5e3f5a84305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
