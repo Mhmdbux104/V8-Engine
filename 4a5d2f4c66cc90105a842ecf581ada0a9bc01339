@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06682e1c_497afcd4",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-03T13:09:15Z",
+      "side": 1,
+      "message": "This is already included through cctest_sources below. Why add it here?",
+      "revId": "4a5d2f4c66cc90105a842ecf581ada0a9bc01339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
