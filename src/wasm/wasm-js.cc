@@ -4,6 +4,8 @@
 
 #include "src/wasm/wasm-js.h"
 
+#include <sstream>
+
 #include "src/api-inl.h"
 #include "src/api-natives.h"
 #include "src/assert-scope.h"
@@ -410,6 +412,46 @@ class AsyncInstantiateCompileResultResolver
 };
 
 }  // namespace
+
+// Web IDL: '[EnforceRange] unsigned long'
+// Previously called ToNonWrappingUint32 in the draft WebAssembly JS spec.
+bool EnforceUint32(const char* argument_name, Local<v8::Value> v,
+                   Local<Context> context, ErrorThrower* thrower,
+                   uint32_t* res) {
+  double double_number;
+
+  if (v->IsUndefined() || !v->NumberValue(context).To(&double_number)) {
+    thrower->TypeError("%s must be a number", argument_name);
+    return false;
+  }
+  if (!std::isfinite(double_number)) {
+    thrower->TypeError("%s must be convertible to a valid number", argument_name);
+    return false;
+  }
+  if (double_number < 0) {
+    thrower->TypeError("%s must be non-negative", argument_name);
+    return false;
+  }
+  if (double_number > std::numeric_limits<uint32_t>::max()) {
+    thrower->TypeError("%s must be in the unsigned long range", argument_name);
+    return false;
+  }
+
+  *res = static_cast<uint32_t>(double_number);
+  return true;
+}
+
+// EnforceUint32 for property access
+bool EnforceUint32(Local<String> property, Local<v8::Value> v,
+                   Local<Context> context, ErrorThrower* thrower,
+                   uint32_t* res) {
+  i::Handle<i::String> string = v8::Utils::OpenHandle(*property);
+
+  std::stringstream ss;
+  ss << "Property " << "'" << string->ToCString().get() << "'";
+
+  return EnforceUint32(ss.str().c_str(), v, context, thrower, res);
+}
 
 // WebAssembly.compile(bytes) -> Promise
 void WebAssemblyCompile(const v8::FunctionCallbackInfo<v8::Value>& args) {
@@ -854,25 +896,29 @@ bool GetIntegerProperty(v8::Isolate* isolate, ErrorThrower* thrower,
                         int64_t lower_bound, uint64_t upper_bound) {
   v8::MaybeLocal<v8::Value> maybe = object->Get(context, property);
   v8::Local<v8::Value> value;
-  if (maybe.ToLocal(&value)) {
-    int64_t number;
-    if (!value->IntegerValue(context).To(&number)) return false;
-    if (number < lower_bound) {
-      thrower->RangeError("Property value %" PRId64
-                          " is below the lower bound %" PRIx64,
-                          number, lower_bound);
-      return false;
-    }
-    if (number > static_cast<int64_t>(upper_bound)) {
-      thrower->RangeError("Property value %" PRId64
-                          " is above the upper bound %" PRIu64,
-                          number, upper_bound);
-      return false;
-    }
-    *result = static_cast<int>(number);
-    return true;
+  if (!maybe.ToLocal(&value)) {
+    return false;
   }
-  return false;
+
+  uint32_t number;
+  if (!EnforceUint32(property, value, context, thrower, &number)) {
+    return false;
+  }
+  if (number < lower_bound) {
+    thrower->RangeError("Property value %" PRIu32
+                        " is below the lower bound %" PRIx64,
+                        number, lower_bound);
+    return false;
+  }
+  if (number > upper_bound) {
+    thrower->RangeError("Property value %" PRIu32
+                        " is above the upper bound %" PRIu64,
+                        number, upper_bound);
+    return false;
+  }
+
+  *result = static_cast<int64_t>(number);
+  return true;
 }
 
 // new WebAssembly.Table(args) -> WebAssembly.Table
@@ -960,8 +1006,12 @@ void WebAssemblyMemory(const v8::FunctionCallbackInfo<v8::Value>& args) {
 
   if (!has_maximum.IsNothing() && has_maximum.FromJust()) {
     if (!GetIntegerProperty(isolate, &thrower, context, descriptor, maximum_key,
-                            &maximum, initial,
-                            i::wasm::kSpecMaxWasmMemoryPages)) {
+                            &maximum, 0, i::wasm::kSpecMaxWasmMemoryPages)) {
+      return;
+    }
+
+    if (maximum < initial) {
+      thrower.RangeError("Initial value can not exceed maximum");
       return;
     }
   }
