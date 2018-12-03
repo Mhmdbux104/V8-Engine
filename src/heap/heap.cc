@@ -965,7 +965,7 @@ void Heap::GarbageCollectionEpilogue() {
       // https://github.com/tc39/proposal-weakrefs/issues/38 .
       Handle<WeakFactoryCleanupJobTask> task =
           isolate()->factory()->NewWeakFactoryCleanupJobTask(weak_factory);
-      isolate()->EnqueueMicrotask(task);
+      isolate()->default_microtask_queue()->EnqueueMicrotask(*task);
     }
   }
 }
