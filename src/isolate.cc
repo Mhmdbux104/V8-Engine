@@ -4313,6 +4313,8 @@ void Isolate::RunMicrotasks() {
   // TODO(tzik): Move the suppression, |is_running_microtask_|, and the
   // completion callbacks into MicrotaskQueue.
 
+  CHECK(!is_running_microtasks_);
+
   // Increase call depth to prevent recursive callbacks.
   v8::Isolate::SuppressMicrotaskExecutionScope suppress(
       reinterpret_cast<v8::Isolate*>(this));
