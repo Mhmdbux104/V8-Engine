@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3349ae00_8eeeb729",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-03T12:03:26Z",
+      "side": 1,
+      "message": "It is somewhat non-intuitive that {GetFeedbackVector} does not perform the self-healing that {HasFeedbackVector} does. Also, the behavior here seems to diverge between release and debug mode. Because release mode will happily return a valid feedback vector whereas debug mode will first self-heal in the DCHECK and then might fail if the feedback vector does not exists. I think this getter should also {ResetIfBytecodeFlushed} in the beginning. WDYT?",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 30
+      },
+      "revId": "db8725b09463d394297c1afe1feff2bf1ea779c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "539610df_4c5e789f",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-03T12:03:26Z",
+      "side": 1,
+      "message": "nit: Would a DCHECK_IMPLIES(!feedback_cell()-\u003evalue()-\u003eIsUndefined(), shared()-\u003eis_compiled()) after the reset make sense here?",
+      "range": {
+        "startLine": 544,
+        "startChar": 2,
+        "endLine": 544,
+        "endChar": 27
+      },
+      "revId": "db8725b09463d394297c1afe1feff2bf1ea779c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "150c60f9_cce6a55b",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-03T12:03:26Z",
+      "side": 1,
+      "message": "nit: I think a similar sentence to the one above {IsCompiled} explaining the resetting would make sense here.",
+      "range": {
+        "startLine": 992,
+        "startChar": 2,
+        "endLine": 992,
+        "endChar": 67
+      },
+      "revId": "db8725b09463d394297c1afe1feff2bf1ea779c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f38da976_8e7efbbe",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-03T12:03:26Z",
+      "side": 1,
+      "message": "nit: Comment looks off/incomplete.",
+      "range": {
+        "startLine": 1100,
+        "startChar": 2,
+        "endLine": 1100,
+        "endChar": 26
+      },
+      "revId": "db8725b09463d394297c1afe1feff2bf1ea779c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
