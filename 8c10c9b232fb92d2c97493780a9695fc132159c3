@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "dd7563c3_4e3f43c4",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-03T23:45:33Z",
+      "side": 1,
+      "message": "Got it, thanks for explaining.",
+      "parentUuid": "dbdd1e4d_f5722001",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 27
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17435588_3e2e4393",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
@@ -486,6 +510,30 @@
       "side": 1,
       "message": "That doesn\u0027t work and I don\u0027t understand why.\n\nAn alternative test could be: \"typeof x \u003d\u003d\u003d \u0027bigint\u0027\".",
       "parentUuid": "21c52339_b7ff0fd2",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5cb9831_20e7a752",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-03T23:45:33Z",
+      "side": 1,
+      "message": "I like \"typeof x \u003d\u003d\u003d \u0027bigint\u0027\". And personally I would inline it, but you can keep it as a helper function if you prefer.",
+      "parentUuid": "d6e68ab5_59800ad3",
       "range": {
         "startLine": 11,
         "startChar": 2,
