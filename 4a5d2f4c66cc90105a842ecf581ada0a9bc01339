@@ -16,6 +16,24 @@
       "revId": "4a5d2f4c66cc90105a842ecf581ada0a9bc01339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "999e3577_af3a4c22",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-03T14:11:03Z",
+      "side": 1,
+      "message": "Read the CL description, which answers my question. Please add a comment here explaining why this is necessary despite including :cctest_sources below.",
+      "parentUuid": "06682e1c_497afcd4",
+      "revId": "4a5d2f4c66cc90105a842ecf581ada0a9bc01339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
