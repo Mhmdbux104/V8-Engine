@@ -34,6 +34,24 @@
       "revId": "4a5d2f4c66cc90105a842ecf581ada0a9bc01339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd91b965_39b5f9a3",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1315409
+      },
+      "writtenOn": "2018-12-03T17:22:47Z",
+      "side": 1,
+      "message": "Without the \u0027sources\u0027 entry later in the build process (at least when building static libraries on Windows) the linker will fail to find a valid entry point for the cctest executable. In the configuration I mentioned the entire :cctest_sources bundle is compiled to a library archive file.\n\nIn the comment I referenced in my commit message you can see an example of the linker output without this patch.\n\nI must confess I saw duplication in the set of calculated dependecies and researched both v8_executable and :cctest_sources through a text search of those terms. I\u0027m still trying to grasp both the build process and its tooling. Did you run into any issues?\n\nTechnically the \u0027source\u0027 artifact is dependent on the \u0027deps\u0027 artifacts. As minor a change as possible seemed logical to me. As for determining the impact on the multitude of configurations, I lack the resources to do so properly. I ran the prechecks as specified, I was hoping the common CI infrastructure could validate this patch.",
+      "parentUuid": "999e3577_af3a4c22",
+      "revId": "4a5d2f4c66cc90105a842ecf581ada0a9bc01339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
