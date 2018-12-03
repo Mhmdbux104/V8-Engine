@@ -46,6 +46,30 @@
       "revId": "1308e85d4b5b20498889fd46e95ac5e3f5a84305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3973752_83b084bd",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-12-03T10:43:10Z",
+      "side": 1,
+      "message": "It\u0027s straightforward to export unsigned comparisons to Torque.\nSee https://cs.chromium.org/chromium/src/v8/src/builtins/base.tq?q\u003dbase.tq\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d348 as a reference.",
+      "parentUuid": "73ab5ddf_3c4499a7",
+      "range": {
+        "startLine": 635,
+        "startChar": 16,
+        "endLine": 635,
+        "endChar": 21
+      },
+      "revId": "1308e85d4b5b20498889fd46e95ac5e3f5a84305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
