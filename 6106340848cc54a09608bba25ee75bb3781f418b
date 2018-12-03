@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0934f54_343f93be",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-03T09:48:14Z",
+      "side": 1,
+      "message": "For symmetry to `WasmI64ToBigInt` I would call it `BitIntToWasmI64`. Is there a reason why you don\u0027t call it that way?",
+      "revId": "6106340848cc54a09608bba25ee75bb3781f418b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55cd79c3_969ef63b",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-03T09:48:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it work for arm64 as well? I think it\u0027s better to just have an explicit list of all platforms which are not yet supported.",
+      "revId": "6106340848cc54a09608bba25ee75bb3781f418b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8366ebce_6f3ff1fc",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-03T09:48:14Z",
+      "side": 1,
+      "message": "Can you try to set these values as string as well, as you did it for parameters?",
+      "revId": "6106340848cc54a09608bba25ee75bb3781f418b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9d3098a_24930b6c",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-03T09:48:14Z",
+      "side": 1,
+      "message": "Can you add a test where you pass this value in as a string? It works for parameters, I guess it should also work here?",
+      "revId": "6106340848cc54a09608bba25ee75bb3781f418b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6a492f8_e77e150f",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-03T09:48:14Z",
+      "side": 1,
+      "message": "I don\u0027t know if it is allowed to use potentially protected names in our code base. I would use some other string, just to be on the safe side.",
+      "range": {
+        "startLine": 131,
+        "startChar": 29,
+        "endLine": 131,
+        "endChar": 39
+      },
+      "revId": "6106340848cc54a09608bba25ee75bb3781f418b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "794c0edf_3e418498",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-03T09:48:14Z",
+      "side": 1,
+      "message": "Can you add the expected error type to the assert, as you do below?",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 14
+      },
+      "revId": "6106340848cc54a09608bba25ee75bb3781f418b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

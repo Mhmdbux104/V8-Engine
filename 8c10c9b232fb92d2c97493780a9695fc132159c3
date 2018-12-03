@@ -533,6 +533,24 @@
     },
     {
       "key": {
+        "uuid": "fb4cf361_aa286504",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-03T09:48:14Z",
+      "side": 1,
+      "message": "I don\u0027t like it. I think the test should be focused, and should test what you want to test. If you want to test something with start functions, make an explicit test for it. The fuzzer can make combinations of tests much better than we can. For tests I think it\u0027s better if they are clear and focused and not surprising.\n\nI think also the spec tests should be clear and focused, and not sometimes doing calls with the start function and sometimes with a normal call.",
+      "parentUuid": "e5bbf1fb_8bc47b5b",
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a2243d6a_00f5b6ed",
         "filename": "test/mjsunit/wasm/bigint.js",
         "patchSetId": 3
@@ -597,6 +615,24 @@
       "side": 1,
       "message": "Sorry could you send me an example of what you mean? In input 0x8000000000000000 \u003d\u003d\u003d in ouput 0x8000000000000000, is that what you mean?",
       "parentUuid": "c9859ad1_1a6560e4",
+      "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a7a407d_826b96c9",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-03T09:48:14Z",
+      "side": 1,
+      "message": "yes, something like this.\nconst expected \u003d 0xfedcba9876543210n;\n... b: expected, ...\nassertEquals(..., expected);",
+      "parentUuid": "bd4c52c2_f67b92a0",
       "revId": "8c10c9b232fb92d2c97493780a9695fc132159c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
