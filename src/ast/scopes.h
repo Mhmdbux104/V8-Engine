@@ -419,9 +419,6 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   bool inner_scope_calls_eval() const { return inner_scope_calls_eval_; }
   bool IsAsmModule() const;
-  // Returns true if this scope or any inner scopes that might be eagerly
-  // compiled are asm modules.
-  bool ContainsAsmModule() const;
   // Does this scope have the potential to execute declarations non-linearly?
   bool is_nonlinear() const { return scope_nonlinear_; }
 
@@ -658,6 +655,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   // True if it holds 'var' declarations.
   bool is_declaration_scope_ : 1;
+  // True if this scope or any inner scopes that might be eagerly
+  // compiled are asm modules.
+  bool contains_eager_asm_module_ : 1;
 
   bool must_use_preparsed_scope_data_ : 1;
 
@@ -802,8 +802,9 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
     scope_info_ = scope_info;
   }
 
-  bool asm_module() const { return asm_module_; }
-  void set_asm_module();
+  bool is_asm_module() const { return is_asm_module_; }
+  void set_is_asm_module();
+  void SetIsAsmModule();
 
   bool should_ban_arguments() const {
     return IsClassMembersInitializerFunction(function_kind());
@@ -989,12 +990,12 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   // Make sure this closure and all outer closures are eagerly compiled.
   void ForceEagerCompilation() {
     DCHECK_EQ(this, GetClosureScope());
-    DeclarationScope* s;
-    for (s = this; !s->is_script_scope();
-         s = s->outer_scope()->GetClosureScope()) {
-      s->force_eager_compilation_ = true;
+    DeclarationScope* scope;
+    for (scope = this; !scope->is_script_scope();
+         scope = scope->outer_scope()->GetClosureScope()) {
+      scope->force_eager_compilation_ = true;
     }
-    s->force_eager_compilation_ = true;
+    scope->force_eager_compilation_ = true;
   }
 
 #ifdef DEBUG
@@ -1019,6 +1020,8 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
     DCHECK(is_function_scope());
     has_inferred_function_name_ = value;
   }
+
+  bool contains_eager_asm_module() const { return contains_eager_asm_module_; }
 
   // Save data describing the context allocation of the variables in this scope
   // and its subscopes (except scopes at the laziness boundary). The data is
@@ -1053,7 +1056,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
 
   bool has_simple_parameters_ : 1;
   // This scope contains an "use asm" annotation.
-  bool asm_module_ : 1;
+  bool is_asm_module_ : 1;
   bool force_eager_compilation_ : 1;
   // This function scope has a rest parameter.
   bool has_rest_ : 1;
@@ -1109,6 +1112,8 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
     }
     return rare_data_;
   }
+
+  void UpdateContainsAsmModule();
 
   V8_INLINE Variable* GetRareVariable(RareVariable id) const {
     if (rare_data_ == nullptr) return nullptr;

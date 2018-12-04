@@ -285,7 +285,7 @@ Scope::Scope(Zone* zone, const AstRawString* catch_variable_name,
 void DeclarationScope::SetDefaults() {
   is_declaration_scope_ = true;
   has_simple_parameters_ = true;
-  asm_module_ = false;
+  is_asm_module_ = false;
   force_eager_compilation_ = false;
   has_arguments_parameter_ = false;
   scope_uses_super_property_ = false;
@@ -339,6 +339,8 @@ void Scope::SetDefaults() {
   is_declaration_scope_ = false;
 
   must_use_preparsed_scope_data_ = false;
+
+  contains_eager_asm_module_ = false;
 }
 
 bool Scope::HasSimpleParameters() {
@@ -352,29 +354,26 @@ bool DeclarationScope::ShouldEagerCompile() const {
 
 void DeclarationScope::set_should_eager_compile() {
   should_eager_compile_ = !was_lazily_parsed_;
+  if (!contains_eager_asm_module_) UpdateContainsAsmModule();
 }
 
-void DeclarationScope::set_asm_module() {
-  asm_module_ = true;
+void DeclarationScope::set_is_asm_module() { SetIsAsmModule(); }
+void DeclarationScope::SetIsAsmModule() {
+  is_asm_module_ = true;
+  contains_eager_asm_module_ = true;
+  if (!ShouldEagerCompile()) UpdateContainsAsmModule();
+}
+
+void DeclarationScope::UpdateContainsAsmModule() {
+  for (Scope* scope = outer_scope_; scope != nullptr;
+       scope = scope->outer_scope_) {
+    if (scope->contains_eager_asm_module_) return;
+    scope->contains_eager_asm_module_ = true;
+  }
 }
 
 bool Scope::IsAsmModule() const {
-  return is_function_scope() && AsDeclarationScope()->asm_module();
-}
-
-bool Scope::ContainsAsmModule() const {
-  if (IsAsmModule()) return true;
-
-  // Check inner scopes recursively
-  for (Scope* scope = inner_scope_; scope != nullptr; scope = scope->sibling_) {
-    // Don't check inner functions which won't be eagerly compiled.
-    if (!scope->is_function_scope() ||
-        scope->AsDeclarationScope()->ShouldEagerCompile()) {
-      if (scope->ContainsAsmModule()) return true;
-    }
-  }
-
-  return false;
+  return is_function_scope() && AsDeclarationScope()->is_asm_module();
 }
 
 Scope* Scope::DeserializeScopeChain(Isolate* isolate, Zone* zone,
@@ -409,8 +408,9 @@ Scope* Scope::DeserializeScopeChain(Isolate* isolate, Zone* zone,
     } else if (scope_info->scope_type() == FUNCTION_SCOPE) {
       outer_scope = new (zone)
           DeclarationScope(zone, FUNCTION_SCOPE, handle(scope_info, isolate));
-      if (scope_info->IsAsmModule())
-        outer_scope->AsDeclarationScope()->set_asm_module();
+      if (scope_info->IsAsmModule()) {
+        outer_scope->AsDeclarationScope()->SetIsAsmModule();
+      }
     } else if (scope_info->scope_type() == EVAL_SCOPE) {
       outer_scope = new (zone)
           DeclarationScope(zone, EVAL_SCOPE, handle(scope_info, isolate));

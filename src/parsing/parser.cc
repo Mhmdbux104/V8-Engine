@@ -456,8 +456,8 @@ namespace {
 void MaybeResetCharacterStream(ParseInfo* info, FunctionLiteral* literal) {
   // Don't reset the character stream if there is an asm.js module since it will
   // be used again by the asm-parser.
-  if (!FLAG_stress_validate_asm &&
-      (literal == nullptr || !literal->scope()->ContainsAsmModule())) {
+  if (FLAG_stress_validate_asm) return;
+  if (literal == nullptr || !literal->scope()->contains_eager_asm_module()) {
     info->ResetCharacterStream();
   }
 }
@@ -3478,7 +3478,7 @@ void Parser::SetAsmModule() {
   // incremented after parsing is done.
   ++use_counts_[v8::Isolate::kUseAsm];
   DCHECK(scope()->is_declaration_scope());
-  scope()->AsDeclarationScope()->set_asm_module();
+  scope()->AsDeclarationScope()->SetIsAsmModule();
 }
 
 Expression* Parser::ExpressionListToExpression(
