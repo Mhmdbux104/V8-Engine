@@ -70,6 +70,7 @@ class DescriptorArray : public HeapObjectPtr {
 
   // Accessors for fetching instance descriptor at descriptor number.
   inline Name GetKey(int descriptor_number) const;
+  inline Name GetKeyFromIndex(int index) const;
   inline Object* GetStrongValue(int descriptor_number);
   inline void SetValue(int descriptor_number, Object* value);
   inline MaybeObject GetValue(int descriptor_number);
@@ -168,6 +169,7 @@ class DescriptorArray : public HeapObjectPtr {
 
   // Layout of descriptor.
   // Naming is consistent with Dictionary classes for easy templating.
+  static const int kFirstIndex = 0;
   static const int kEntryKeyIndex = 0;
   static const int kEntryDetailsIndex = 1;
   static const int kEntryValueIndex = 2;

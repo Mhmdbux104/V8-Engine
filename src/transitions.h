@@ -218,6 +218,7 @@ class TransitionArray : public WeakFixedArray {
   // Accessors for fetching instance transition at transition number.
   inline void SetKey(int transition_number, Name value);
   inline Name GetKey(int transition_number);
+  inline Name GetKeyFromIndex(int index);
   inline HeapObjectSlot GetKeySlot(int transition_number);
 
   inline Map GetTarget(int transition_number);
