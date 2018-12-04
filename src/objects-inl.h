@@ -1134,8 +1134,9 @@ int LinearSearch(T* array, Name name, int valid_entries,
   } else {
     DCHECK_LE(valid_entries, array->number_of_entries());
     DCHECK_NULL(out_insertion_index);  // Not supported here.
-    for (int number = 0; number < valid_entries; number++) {
-      if (array->GetKey(number) == name) return number;
+    for (int number = 0, index = T::kFirstIndex + T::kEntryKeyIndex;
+         number < valid_entries; ++number, index += T::kEntrySize) {
+      if (array->GetKeyFromIndex(index) == name) return number;
     }
     return T::kNotFound;
   }
@@ -1215,6 +1216,10 @@ Name DescriptorArray::GetKey(int descriptor_number) const {
   DCHECK(descriptor_number < number_of_descriptors());
   return Name::cast(
       get(ToKeyIndex(descriptor_number))->GetHeapObjectAssumeStrong());
+}
+
+Name DescriptorArray::GetKeyFromIndex(int index) const {
+  return Name::cast(get(index)->GetHeapObjectAssumeStrong());
 }
 
 int DescriptorArray::GetSortedKeyIndex(int descriptor_number) {
