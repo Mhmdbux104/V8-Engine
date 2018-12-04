@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a4b926ec_5131825a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-04T07:18:05Z",
+      "side": 1,
+      "message": "without this, test/intl/general/invalid-locale.js which has\nlocale as \n  \"bs-u-nu-bzcu-cab-cabs-avnlubs-avnihu-zcu-cab-cbs-avnllubs-avnihq-zcu-cab-cbs-ubs-avnihu-cabs-flus-xxd-vnluy\",\n  \"bs-u-nu-bzcu-cab-cabs-avnlubs-avnihu-zcu-cab-cbs-avnllubs-avnihq-zcu-cab-cbs-ubs-avnihu-cabs-flus-xxd\", or\n  \"bs-u-nu-bzcu-cab-cabs-avnlubs-avnihu-zcu\",\n\nwill have very long nu and fail and got \"\" as numberingSystem. The reality is in these locale the numbering system is Latn.\n\nor should I change test/intl/general/invalid-locale.js instead?",
+      "parentUuid": "c0f3d62d_55ea5b45",
+      "revId": "c925523b3d525579076ed52dbe10e6e85a06172a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2258ce43_014919c5",
         "filename": "src/objects/js-number-format.cc",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Thanks for the explanation. I\u0027m a bit sad that ICU decided to deprecate ULOC_REQUESTED_LOCALE as now this allocation is going to cause perf regression. \n\nI think it\u0027s ok to have the resolvedOptions() method be slow as it\u0027s only for advanced users. We can revisit this if developers complain about performance.",
       "parentUuid": "28c77583_c5efc4b3",
+      "revId": "c925523b3d525579076ed52dbe10e6e85a06172a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ad2071c_aa758fce",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-04T07:18:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45585f83_8f52d2cb",
       "revId": "c925523b3d525579076ed52dbe10e6e85a06172a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
