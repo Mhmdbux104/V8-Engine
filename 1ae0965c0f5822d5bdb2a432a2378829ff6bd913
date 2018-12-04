@@ -34,6 +34,24 @@
       "revId": "1ae0965c0f5822d5bdb2a432a2378829ff6bd913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019c3d61_6ac1f1d1",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-12-04T14:00:07Z",
+      "side": 1,
+      "message": "I still vote for either making it explicit (because this explanation is totally non obvious due to arithmetic on iterators), or using a regular indexing operation, which gives a reference into the middle.",
+      "parentUuid": "4d1b851b_e76be2c8",
+      "revId": "1ae0965c0f5822d5bdb2a432a2378829ff6bd913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
