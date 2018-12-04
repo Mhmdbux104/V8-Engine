@@ -70,6 +70,24 @@
       "revId": "4a5d2f4c66cc90105a842ecf581ada0a9bc01339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0293f02e_dd5f8422",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-04T09:05:59Z",
+      "side": 1,
+      "message": "If this passes in static library builds bot not otherwise, maybe you can put a condition around this?",
+      "parentUuid": "c30f7f8d_68f2500f",
+      "revId": "4a5d2f4c66cc90105a842ecf581ada0a9bc01339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
