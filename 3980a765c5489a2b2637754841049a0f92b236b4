@@ -16,6 +16,24 @@
       "revId": "3980a765c5489a2b2637754841049a0f92b236b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37befccd_75326b10",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-12-04T10:56:35Z",
+      "side": 1,
+      "message": "Yes, for this CL I\u0027m just going to revert this change so we can be ready to merge.",
+      "parentUuid": "c40cdea8_233ca181",
+      "revId": "3980a765c5489a2b2637754841049a0f92b236b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
