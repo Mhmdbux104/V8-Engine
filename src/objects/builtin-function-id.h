@@ -73,7 +73,6 @@ namespace internal {
   V(String.prototype, lastIndexOf, StringLastIndexOf)       \
   V(String.prototype, repeat, StringRepeat)                 \
   V(String.prototype, slice, StringSlice)                   \
-  V(String.prototype, startsWith, StringStartsWith)         \
   V(String.prototype, substr, StringSubstr)                 \
   V(String.prototype, substring, StringSubstring)           \
   V(String.prototype, toLowerCase, StringToLowerCase)       \
