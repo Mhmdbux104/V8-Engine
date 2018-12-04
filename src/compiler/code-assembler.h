@@ -350,7 +350,6 @@ class RawMachineAssembler;
 class RawMachineLabel;
 
 typedef ZoneVector<CodeAssemblerVariable*> CodeAssemblerVariableList;
-
 typedef std::function<void()> CodeAssemblerCallback;
 
 // TODO(3770): The HeapObject/HeapObjectPtr dance is temporary (while the
@@ -1680,6 +1679,15 @@ class CodeAssemblerScopedExceptionHandler {
 };
 
 }  // namespace compiler
+
+#if defined(V8_HOST_ARCH_32_BIT)
+typedef Smi* bint;
+typedef Smi BInt;
+#elif defined(V8_HOST_ARCH_64_BIT)
+typedef intptr_t bint;
+typedef IntPtrT BInt;
+#endif
+
 }  // namespace internal
 }  // namespace v8
 

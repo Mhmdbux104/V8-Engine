@@ -18,6 +18,7 @@ type uintptr generates 'TNode<UintPtrT>' constexpr 'uintptr_t';
 type float32 generates 'TNode<Float32T>' constexpr 'float';
 type float64 generates 'TNode<Float64T>' constexpr 'double';
 type bool generates 'TNode<BoolT>' constexpr 'bool';
+type bint generates 'TNode<BInt>' constexpr 'bint';
 type string constexpr 'const char*';
 
 type int31 extends int32
@@ -868,6 +869,17 @@ Convert<uintptr, RawPtr>(r: RawPtr): uintptr {
 }
 Convert<intptr, RawPtr>(r: RawPtr): intptr {
   return Signed(r);
+}
+Convert<bint, int32>(v: int32): bint {
+  return IntPtrToBInt(Convert<intptr>(v));
+}
+extern macro IntPtrToBInt(intptr): bint;
+Convert<bint, intptr>(v: intptr): bint {
+  return IntPtrToBInt(v);
+}
+extern macro SmiToBInt(Smi): bint;
+Convert<bint, Smi>(v: Smi): bint {
+  return SmiToBInt(v);
 }
 
 macro BranchIf<A: type, B: type>(implicit context: Context)(o: B): never
