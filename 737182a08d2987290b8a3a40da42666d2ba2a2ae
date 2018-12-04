@@ -22,6 +22,30 @@
       "revId": "737182a08d2987290b8a3a40da42666d2ba2a2ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "457d1448_d810d0b6",
+        "filename": "infra/config/cq.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-04T19:49:48Z",
+      "side": 1,
+      "message": "Addressed in https://crrev.com/c/1362042.",
+      "parentUuid": "5ac43e70_736ba6f7",
+      "range": {
+        "startLine": 82,
+        "startChar": 32,
+        "endLine": 82,
+        "endChar": 34
+      },
+      "revId": "737182a08d2987290b8a3a40da42666d2ba2a2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
