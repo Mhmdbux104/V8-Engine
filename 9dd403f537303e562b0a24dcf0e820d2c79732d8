@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "477471b7_1f66a671",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-04T10:42:44Z",
+      "side": 1,
+      "message": "Please only use this paragraph for a CL description that should be persisted as git commit message. Just use the standard messages (e.g. press Reply) for messages like this. To formally set the reviewer you can add a line:\nR\u003dmachenbach@chromium.org\nbut you can also just select the reviewer in the UI.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "9dd403f537303e562b0a24dcf0e820d2c79732d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ba6b4a5_961e4ca8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-04T10:42:44Z",
+      "side": 1,
+      "message": "When there\u0027s no bug associated to a change you can just leave it empty. Then the line is deleted on upload.\n\nIf there is a bug associated we usually prefix it with the project name and the number, e.g. for  https://crbug.com/v8/8537 (just an example) we\u0027d write:\nBug: v8:8537\n\nFYI: Note that all keys with colons like \"Bug: \" need to stay in the last paragraph (footer) to be recognized by the gerrit plugin.",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 6
+      },
+      "revId": "9dd403f537303e562b0a24dcf0e820d2c79732d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
