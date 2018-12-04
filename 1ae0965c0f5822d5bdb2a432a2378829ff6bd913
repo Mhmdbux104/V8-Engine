@@ -16,6 +16,24 @@
       "revId": "1ae0965c0f5822d5bdb2a432a2378829ff6bd913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d1b851b_e76be2c8",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-04T10:45:54Z",
+      "side": 1,
+      "message": "It\u0027s a ZoneVector\u003cValue\u003e::iterator, which is hard to write out explicitly (it also needs a \"typename\" prefix). Unfortunately, we cannot convert it to a Value* (which it conceptually is), because dereferencing the end iterator is undefined behaviour. Overall I feel like auto is the best compromise here.",
+      "parentUuid": "69f27314_252a6a27",
+      "revId": "1ae0965c0f5822d5bdb2a432a2378829ff6bd913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
