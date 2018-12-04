@@ -22,6 +22,30 @@
       "revId": "e6f383486b6fa13b440dcee74fe305a80f7a82a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba0b9504_6d85d4d2",
+        "filename": "infra/config/cq.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-04T19:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0447e0bb_fc0424d9",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 56
+      },
+      "revId": "e6f383486b6fa13b440dcee74fe305a80f7a82a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
