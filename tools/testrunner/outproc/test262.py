@@ -43,6 +43,11 @@ class NoExceptionOutProc(base.OutProc):
 NoExceptionOutProc._is_failure_output = _is_failure_output
 
 
+class NegativeNoExpectionOutProc(base.Negative, NoExceptionOutProc):
+  pass
+NegativeNoExpectionOutProc._is_failure_output = _is_failure_output
+
+
 class PassNoExceptionOutProc(base.PassOutProc):
   """
   Output processor optimized for tests expected to PASS without expected
