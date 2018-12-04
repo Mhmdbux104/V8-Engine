@@ -1,0 +1,69 @@
+// Copyright 2018 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace string {
+  macro RequireObjectCoercible(implicit context: Context)(argument: Object):
+      Object {
+    if (IsNullOrUndefined(argument)) {
+      ThrowTypeError(
+          context, kCalledOnNullOrUndefined, 'String.prototype.startsWith');
+    } else {
+      return argument;
+    }
+  }
+
+  // https://tc39.github.io/ecma262/#sec-string.prototype.startswith
+  transitioning javascript builtin StringPrototypeStartsWith(
+      context: Context, receiver: Object, ...arguments): Boolean {
+    const searchString: Object = arguments[0];
+    const position: Object = arguments[1];
+
+    // 1. Let O be ? RequireObjectCoercible(this value).
+    const object: Object = RequireObjectCoercible(receiver);
+
+    // 2. Let S be ? ToString(O).
+    const string: String = ToString_Inline(context, object);
+
+    // 3. Let isRegExp be ? IsRegExp(searchString).
+    const isRegExp: bool = IsJSRegExp(UnsafeCast<HeapObject>(searchString));
+
+    // 4. If isRegExp is true, throw a TypeError exception.
+    if (isRegExp)
+      ThrowTypeError(
+          context, kFirstArgumentNotRegExp, 'String.prototype.startsWith');
+
+    // 5. Let searchStr be ? ToString(searchString).
+    const searchStr: String = ToString_Inline(context, searchString);
+
+    // 6. Let pos be ? ToInteger(position).
+    const pos: Smi = UnsafeCast<Smi>(ToInteger_Inline(context, position));
+
+    // 7. Assert: If position is undefined, then pos is 0.
+    // 8. Let len be the length of S.
+    const len: Smi = Convert<Smi>(string.length);
+
+    // 9. Let start be min(max(pos, 0), len).
+    const start: Smi = SmiMin(SmiMax(pos, 0), len);
+
+    // 10. Let searchLength be the length of searchStr.
+    const searchLength: Smi = Convert<Smi>(searchStr.length);
+
+    // 11. If searchLength + start is greater than len, return false.
+    if (searchLength + start > len) return False;
+
+    // 12. If the sequence of code units of S starting at start of length
+    // searchLength is the same as the full code unit sequence of searchStr,
+    let i: Smi = 0;
+    while (i < searchLength) {
+      if (searchStr[Convert<intptr>(i)] != string[Convert<intptr>(start + i)]) {
+        // 13. Otherwise, return false.
+        return False;
+      }
+      i++;
+    }
+
+    // return true.
+    return True;
+  }
+}
