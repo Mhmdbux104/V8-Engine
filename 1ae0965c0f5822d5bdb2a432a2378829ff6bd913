@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69f27314_252a6a27",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-12-04T10:36:53Z",
+      "side": 1,
+      "message": "IMO an explicit type here would help readability, since I am not sure what the result type of this subtraction is.",
+      "revId": "1ae0965c0f5822d5bdb2a432a2378829ff6bd913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
