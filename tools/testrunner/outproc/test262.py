@@ -7,7 +7,19 @@ import re
 from . import base
 
 
-class ExceptionOutProc(base.OutProc):
+class Negatable(object):
+  def __init__(self, *args, **kwargs):
+    self._negative = False
+
+  def negate(self):
+    self._negative = not self._negative
+
+  @property
+  def negative(self):
+    return self._negative
+
+
+class ExceptionOutProc(Negatable, base.OutProc):
   """Output processor for tests with expected exception."""
   def __init__(self, expected_outcomes, expected_exception=None):
     super(ExceptionOutProc, self).__init__(expected_outcomes)
@@ -38,7 +50,7 @@ def _is_failure_output(self, output):
   )
 
 
-class NoExceptionOutProc(base.OutProc):
+class NoExceptionOutProc(Negatable, base.OutProc):
   """Output processor optimized for tests without expected exception."""
 NoExceptionOutProc._is_failure_output = _is_failure_output
 
