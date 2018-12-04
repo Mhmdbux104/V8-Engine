@@ -3303,11 +3303,16 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
     __ PopSafepointRegisters();
   }
 
-  // Native call returns to the DirectCEntry stub which redirects to the
-  // return address pushed on stack (could have moved after GC).
-  // DirectCEntry stub itself is generated early and never moves.
-  DirectCEntryStub stub(isolate);
-  stub.GenerateCall(masm, x3);
+  __ Mov(x10, x3);  // TODO(arm64): Load target into x10 directly.
+
+  // To let the GC traverse the return address of the exit frames, we need to
+  // know where the return address is. This builtin is immovable, so
+  // we can store the address on the stack (it will not change).
+  Label return_location;
+  __ Adr(x3, &return_location);
+  __ Poke(x3, 0);
+  __ Blr(x10);
+  __ Bind(&return_location);
 
   if (FLAG_log_timer_events) {
     FrameScope frame(masm, StackFrame::MANUAL);
@@ -3590,6 +3595,17 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   CallApiFunctionAndReturn(masm, api_function_address, thunk_ref,
                            kStackUnwindSpace, kUseStackSpaceConstant,
                            spill_offset, return_value_operand);
+}
+
+void Builtins::Generate_DirectCEntry(MacroAssembler* masm) {
+  // Put return address on the stack (accessible to GC through exit frame pc).
+  __ Poke(lr, 0);
+  // Call the C++ function.
+  __ Blr(x10);
+  // Return to calling code.
+  __ Peek(lr, 0);
+  __ AssertFPCRState();
+  __ Ret();
 }
 
 #undef __
