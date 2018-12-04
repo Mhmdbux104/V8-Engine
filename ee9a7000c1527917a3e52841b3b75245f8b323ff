@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cbf7f3d_5ca6882c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-12-04T16:20:53Z",
+      "side": 1,
+      "message": "I do not understand the motivation, and I could not find an example usage in the CL.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 57
+      },
+      "revId": "ee9a7000c1527917a3e52841b3b75245f8b323ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "804dabba_13f31dc0",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-12-04T16:20:53Z",
+      "side": 1,
+      "message": "This is dangerous. It means that as soon as someone uses FromConstexpr\u003cT\u003e(x) explicitly with a dubious type for x, the specialization will be available and trigger implicit conversions in subsequent code. Not only can this specialization be unsound, but it can also lead to ambiguities due to additional implicit conversions.\nInstead, I think we should refrain from giving a default implementation here. This makes the feature of explicit specializations without body unnecessary, since the only observable effect of such a declaration were implicit conversions.",
+      "range": {
+        "startLine": 743,
+        "startChar": 0,
+        "endLine": 745,
+        "endChar": 1
+      },
+      "revId": "ee9a7000c1527917a3e52841b3b75245f8b323ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
