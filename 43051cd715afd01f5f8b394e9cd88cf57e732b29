@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb2904e3_5452ac71",
+        "filename": "src/builtins/builtins-bigint-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T20:52:52Z",
+      "side": 1,
+      "message": "nit: is it possible to move this variable declaration right before the use?",
+      "revId": "43051cd715afd01f5f8b394e9cd88cf57e732b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8db598a9_6489bedd",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T20:52:52Z",
+      "side": 1,
+      "message": "nit: addImport returns the ID of the imported function. You can use the return value here instead of the constant \u00270\u0027.",
+      "range": {
+        "startLine": 36,
+        "startChar": 25,
+        "endLine": 36,
+        "endChar": 26
+      },
+      "revId": "43051cd715afd01f5f8b394e9cd88cf57e732b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
