@@ -86,15 +86,19 @@ class VariantsGenerator(testsuite.VariantsGenerator):
   def gen(self, test):
     flags_set = self._get_flags_set(test)
     test_record = test.test_record
-    for n, variant in enumerate(self._get_variants(test)):
-      flags = flags_set[variant][0]
-      if 'noStrict' in test_record:
-        yield (variant, flags, str(n))
-      elif 'onlyStrict' in test_record:
-        yield (variant, flags + ['--use-strict'], 'strict-%d' % n)
-      else:
-        yield (variant, flags, str(n))
-        yield (variant, flags + ['--use-strict'], 'strict-%d' % n)
+    phase_variants = ['']
+    if test.fail_phase_only:
+      phase_variants.append('-fail-phase-reverse')
+    for phase_var in phase_variants:
+      for n, variant in enumerate(self._get_variants(test)):
+        flags = flags_set[variant][0]
+        if 'noStrict' in test_record:
+          yield (variant, flags, str(n) + phase_var)
+        elif 'onlyStrict' in test_record:
+          yield (variant, flags + ['--use-strict'], 'strict-%d' % n + phase_var)
+        else:
+          yield (variant, flags, str(n))
+          yield (variant, flags + ['--use-strict'], 'strict-%d' % n + phase_var)
 
 
 class TestSuite(testsuite.TestSuite):
@@ -110,6 +114,15 @@ class TestSuite(testsuite.TestSuite):
     self.harness += [os.path.join(self.root, "harness-adapt.js")]
     self.localtestroot = os.path.join(self.root, *TEST_262_LOCAL_TESTS_PATH)
     self.parse_test_record = self._load_parse_test_record()
+    self.negative_outproc = False
+
+  def create_subtest(self, processor, subtest_id, **kwargs):
+    subtest = super(TestSuite, self).create_subtest(
+        processor, subtest_id, **kwargs)
+    if 'fail-phase-reverse' in subtest_id:
+      subtest.fail_phase_only = False
+      subtest.negative_outproc = True
+    return subtest
 
   def _load_parse_test_record(self):
     root = os.path.join(self.root, *TEST_262_TOOLS_PATH)
@@ -211,11 +224,16 @@ class TestCase(testcase.D8TestCase):
   @property
   def output_proc(self):
     if self._expected_exception is not None:
-      return test262.ExceptionOutProc(self.expected_outcomes,
-                                      self._expected_exception)
-    if self.expected_outcomes == outproc.OUTCOMES_PASS:
-      return test262.PASS_NO_EXCEPTION
-    return test262.NoExceptionOutProc(self.expected_outcomes)
+      outproc = test262.ExceptionOutProc(self.expected_outcomes,
+                                         self._expected_exception)
+    elif (self.expected_outcomes == outproc.OUTCOMES_PASS and
+          not self.negative_outproc):
+      return tests262.PASS_NO_EXCEPTION
+    else:
+      outproc = test262.NoExceptionOutProc(self.expected_outcomes)
+    if self.negative_outproc:
+      outproc.negate()
+    return outproc
 
 
 def GetSuite(*args, **kwargs):
