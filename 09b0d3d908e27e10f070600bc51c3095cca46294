@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27c95943_4d4208cc",
+        "filename": "src/simulator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-04T15:40:17Z",
+      "side": 1,
+      "message": "Let\u0027s also DCHECK that we pop the same kPlaceHolder value.",
+      "range": {
+        "startLine": 64,
+        "startChar": 33,
+        "endLine": 64,
+        "endChar": 45
+      },
+      "revId": "09b0d3d908e27e10f070600bc51c3095cca46294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
