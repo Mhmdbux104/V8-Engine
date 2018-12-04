@@ -250,16 +250,16 @@ Instruction* InstructionSelector::Emit(Instruction* instr) {
   return instr;
 }
 
-bool InstructionSelector::CanCover(Node* user, Node* node) const {
+bool InstructionSelector::CanCover(Node* user, Node* node,
+                                   bool requireOwns) const {
+  if (node->op()->HasProperty(Operator::kPure)) {
+    return !requireOwns || node->OwnedBy(user);
+  }
   // 1. Both {user} and {node} must be in the same basic block.
   if (schedule()->block(node) != schedule()->block(user)) {
     return false;
   }
-  // 2. Pure {node}s must be owned by the {user}.
-  if (node->op()->HasProperty(Operator::kPure)) {
-    return node->OwnedBy(user);
-  }
-  // 3. Impure {node}s must match the effect level of {user}.
+  // 2. Impure {node}s must match the effect level of {user}.
   if (GetEffectLevel(node) != GetEffectLevel(user)) {
     return false;
   }
