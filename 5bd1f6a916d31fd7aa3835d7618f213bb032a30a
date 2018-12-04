@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa92d2a0_d05b9d66",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-04T19:59:55Z",
+      "side": 1,
+      "message": "\"TODO\" is the way we spell this in V8/Chromium.",
+      "range": {
+        "startLine": 996,
+        "startChar": 5,
+        "endLine": 996,
+        "endChar": 10
+      },
+      "revId": "5bd1f6a916d31fd7aa3835d7618f213bb032a30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8c79065_d36f806f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-04T19:59:55Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t see this earlier, but is this change just to give a different error message? It seems like continuing to pass initial as the lower bound to GetIntegerProperty would still throw a RangeError, right?",
+      "revId": "5bd1f6a916d31fd7aa3835d7618f213bb032a30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
