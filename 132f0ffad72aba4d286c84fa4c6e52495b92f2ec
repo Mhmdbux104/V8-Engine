@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c05259bb_c2aea60d",
+        "filename": "src/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-04T16:04:11Z",
+      "side": 1,
+      "message": "Nit: please add brackets around the if-body.",
+      "range": {
+        "startLine": 1229,
+        "startChar": 4,
+        "endLine": 1229,
+        "endChar": 53
+      },
+      "revId": "132f0ffad72aba4d286c84fa4c6e52495b92f2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58a494b6_32b5379c",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3441,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-04T16:04:11Z",
+      "side": 1,
+      "message": "why don\u0027t we also test other frames?",
+      "range": {
+        "startLine": 3441,
+        "startChar": 59,
+        "endLine": 3441,
+        "endChar": 60
+      },
+      "revId": "132f0ffad72aba4d286c84fa4c6e52495b92f2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
