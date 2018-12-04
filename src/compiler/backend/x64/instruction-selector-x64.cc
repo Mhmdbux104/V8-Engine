@@ -1376,7 +1376,7 @@ void InstructionSelector::VisitTruncateFloat64ToWord32(Node* node) {
 void InstructionSelector::VisitTruncateInt64ToInt32(Node* node) {
   X64OperandGenerator g(this);
   Node* value = node->InputAt(0);
-  if (CanCover(node, value)) {
+  if (CanCover(node, value) && value->OwnedBy(node)) {
     switch (value->opcode()) {
       case IrOpcode::kWord64Sar:
       case IrOpcode::kWord64Shr: {
@@ -1704,12 +1704,12 @@ void VisitWordCompare(InstructionSelector* selector, Node* node,
   // values to Word32 range, no need to do that explicitly.
   if (opcode == kX64Cmp32 || opcode == kX64Test32) {
     if (left->opcode() == IrOpcode::kTruncateInt64ToInt32 &&
-        selector->CanCover(node, left)) {
+        selector->CanCover(node, left) && left->OwnedBy(node)) {
       left = left->InputAt(0);
     }
 
     if (right->opcode() == IrOpcode::kTruncateInt64ToInt32 &&
-        selector->CanCover(node, right)) {
+        selector->CanCover(node, right) && right->OwnedBy(node)) {
       right = right->InputAt(0);
     }
   }
@@ -1965,7 +1965,25 @@ void VisitAtomicExchange(InstructionSelector* selector, Node* node,
 void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
                                                FlagsContinuation* cont) {
   // Try to combine with comparisons against 0 by simply inverting the branch.
-  while (value->opcode() == IrOpcode::kWord32Equal && CanCover(user, value)) {
+  // This is only beneficial if we are the sole user of that computation, as
+  // otherwise it will remain anyway. Worse yet, we might produce wrong code.
+  // The general case at the bottom, checks whether it can move the value's
+  // computation to the current position by checking conflicting uses between
+  // value and user. For example
+  //
+  // a = Int32Add(a, b);
+  // c = Word32Compare(a, 0, cond)
+  // Branch(c, true_label, false_label)
+  //
+  // Here, if we took the Word32Compare as user and the add as value, we could
+  // generate
+  //
+  // c = Word32Compare(a, 0, cond);
+  // a = Int32Add(a, b) and Branch(true_label, false_label)
+  //
+  // which has a use before definition of a.
+  while (value->opcode() == IrOpcode::kWord32Equal && value->OwnedBy(user) &&
+         CanCover(user, value)) {
     Int32BinopMatcher m(value);
     if (!m.right().Is(0)) break;
 

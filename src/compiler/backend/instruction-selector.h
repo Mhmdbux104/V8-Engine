@@ -390,11 +390,12 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
 
   // Used in pattern matching during code generation.
   // Check if {node} can be covered while generating code for the current
-  // instruction. A node can be covered if the {user} of the node has the only
-  // edge and the two are in the same basic block.
+  // instruction. A node can be covered if the node is pure, or if the {user} of
+  // the node has the only edge, the two are in the same basic block and there
+  // is no conflicting effect in between the two.
   bool CanCover(Node* user, Node* node) const;
   // CanCover is not transitive.  The counter example are Nodes A,B,C such that
-  // CanCover(A, B) and CanCover(B,C) and B is pure: The the effect level of A
+  // CanCover(A, B) and CanCover(B,C) and B is pure: The effect level of A
   // and B might differ. CanCoverTransitively does the additional checks.
   bool CanCoverTransitively(Node* user, Node* node, Node* node_input) const;
 

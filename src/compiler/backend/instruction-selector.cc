@@ -251,19 +251,19 @@ Instruction* InstructionSelector::Emit(Instruction* instr) {
 }
 
 bool InstructionSelector::CanCover(Node* user, Node* node) const {
-  // 1. Both {user} and {node} must be in the same basic block.
+  // 1. For pure can always be covered by their users.
+  if (node->op()->HasProperty(Operator::kPure)) {
+    return true;
+  }
+  // 2. Both {user} and {node} must be in the same basic block.
   if (schedule()->block(node) != schedule()->block(user)) {
     return false;
-  }
-  // 2. Pure {node}s must be owned by the {user}.
-  if (node->op()->HasProperty(Operator::kPure)) {
-    return node->OwnedBy(user);
   }
   // 3. Impure {node}s must match the effect level of {user}.
   if (GetEffectLevel(node) != GetEffectLevel(user)) {
     return false;
   }
-  // 4. Only {node} must have value edges pointing to {user}.
+  // 2. Only {node} must have value edges pointing to {user}.
   for (Edge const edge : node->use_edges()) {
     if (edge.from() != user && NodeProperties::IsValueEdge(edge)) {
       return false;
