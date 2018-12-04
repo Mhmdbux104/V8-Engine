@@ -52,6 +52,24 @@
       "revId": "1ae0965c0f5822d5bdb2a432a2378829ff6bd913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b7276df_e4b1e230",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-04T14:08:10Z",
+      "side": 1,
+      "message": "Ok, made it explicit by storing it as a Value*, and exiting early if the arity is 0. This avoids dereferencing the end iterator.",
+      "parentUuid": "019c3d61_6ac1f1d1",
+      "revId": "1ae0965c0f5822d5bdb2a432a2378829ff6bd913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
