@@ -45,6 +45,29 @@
       "revId": "9dd403f537303e562b0a24dcf0e820d2c79732d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850c1484_10fa08a4",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-04T10:50:04Z",
+      "side": 1,
+      "message": "Since we just increase that, could you instead increase shards for this:\nhttps://ci.chromium.org/p/v8/builders/luci.v8.ci/V8%20Linux%20-%20arm%20-%20sim%20-%20debug/14438\n\nIt\u0027s also frequently timing out.",
+      "range": {
+        "startLine": 899,
+        "startChar": 67,
+        "endLine": 899,
+        "endChar": 68
+      },
+      "revId": "9dd403f537303e562b0a24dcf0e820d2c79732d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
