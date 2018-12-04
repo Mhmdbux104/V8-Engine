@@ -1,0 +1,282 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42c33903_88c7e64a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "Nit: Please stick to the Chromium guide on how to write CL descriptions: https://www.chromium.org/developers/contributing-code#TOC-Writing-commit-descriptions.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cae4e7b2_afee269a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2812,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "I think it would be better just to forward this method to {CallDirect}, i.e.\nreturn CallDirect(index, args, rets, position);\n\nAlso, please add a TODO that this still needs to be implemented.\n\nIs there a reason why you duplicate this code here? Maybe I missed something. If so, could you update the CL description to point clearly to the differences.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b149a5_9392b241",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2792dbb_30239a41",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "Can you call `unsupported(decoder, \"tailcall\" here);`? That way Liftoff will bail out to TurboFan.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ba9b833_bbebf8fb",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "Is ReturnCall the spec name for TailCall?",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eefa5d58_850d0f9a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "Is this debug code that was left behind?",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2a711e8_0411fcff",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "I think we should not call this function DoTailCall, in the middle of a chain of functions which are called \u0027ReturnCall...\u0027. The callers of this function are called ReturnCall..., and it calls BUILD(ReturnCall...). I think you should completely call the functions ...ReturnCall..., until some point in the call chain where you start calling it ...TailCall.... I don\u0027t care where you switch from ReturnCall to TailCall, but I think you should never switch back to calling functions ReturnCall after that.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f09d374_8caf76f2",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "I guess since the spec calls the instruction \"return_call\", maybe we should also call it return_call everywhere. In TurboFan the instruction may be implemented with a TailCall node, but aside from that we can have consistent naming.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fafbe3c9_df460d96",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "Same here with the naming.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "783fddcb_30d417df",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "The code in this function is not easy to understand. Could you add comments, and maybe share some code with DoCall and DoReturn? I guess this could also make the code in DoCall and DoReturn more understandable.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef4bf9c3_fbef1e38",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "I think it would be more readable here if you have to comment in a separate line. That way the code itself fits into a single line.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "832d94d6_d318ed85",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "Why do you not share the code with kExprCallFunction?",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "217c812f_135ce380",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "You could do\nif (result.type !\u003d ExternalCallResult::INTERNAL) break;\nand then continue without an else. Thereby you reduce indentation, and you also make to code more similar to the kExprCallFunction case again.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7541f3ad_9f05a581",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2434,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "Also here I guess you could share most of the code with kExprCallIndirect.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa54534_b03fb377",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "What is the reason why you embed the constant here in the code instead of using a parameter?",
+      "range": {
+        "startLine": 155,
+        "startChar": 58,
+        "endLine": 155,
+        "endChar": 70
+      },
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c656f8a0_92b61116",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-04T15:55:54Z",
+      "side": 1,
+      "message": "You can share this code with the other test functions.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
