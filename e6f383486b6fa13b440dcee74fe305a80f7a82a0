@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0447e0bb_fc0424d9",
+        "filename": "infra/config/cq.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-04T18:50:01Z",
+      "side": 1,
+      "message": "Can you remove the x86 version from CQ as well? I think one is enough and x64 is the more important platform. We have both in CI and they break quite infrequently.",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 56
+      },
+      "revId": "e6f383486b6fa13b440dcee74fe305a80f7a82a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
