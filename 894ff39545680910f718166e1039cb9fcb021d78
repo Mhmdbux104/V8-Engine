@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9f609465_1524eb84",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-05T17:07:19Z",
+      "side": 1,
+      "message": "Oops! Sorry I didn\u0027t spot that. Will fix ASAP.",
+      "parentUuid": "1efc04f5_3f21c0bb",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5f8ffc5_49210ef5",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2018-12-05T08:20:19Z",
       "side": 1,
       "message": "I\u0027m not so sure this is a good idea; StringCharCodeAt can be very expensive if not given a \u0027direct\u0027 one- or two-byte string. Having a \u0027[]\u0027 operator can easily hide that cost.",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91332473_67e4e350",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-05T17:07:19Z",
+      "side": 1,
+      "message": "IIRC, it was pretty much the only CSA method that helped pull this off. Do you have any alternatives in mind?",
+      "parentUuid": "a5f8ffc5_49210ef5",
       "revId": "894ff39545680910f718166e1039cb9fcb021d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "30b20c27_909ef699",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-05T17:07:19Z",
+      "side": 1,
+      "message": "Sounds good. Will do in a follow-up.",
+      "parentUuid": "9ffef2ed_fb97eea0",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed6f5619_93c15401",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2018-12-05T08:20:19Z",
       "side": 1,
       "message": "2 problems here: \n- it\u0027s not safe to case to HeapObject here (it could be a smi)\n- IsJSRegExp is not IsRegExp (it basically checks if the object has the internal slot, going by spec terms)",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5879a2cd_959f2d46",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-05T17:07:19Z",
+      "side": 1,
+      "message": "Hmm, true. But same as above, it was pretty much the only CSA helper I could find that was related to this task. Any alternatives you have in mind? I\u0027m open to writing new helpers.",
+      "parentUuid": "ed6f5619_93c15401",
       "revId": "894ff39545680910f718166e1039cb9fcb021d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4d288949_7011628b",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-05T17:07:19Z",
+      "side": 1,
+      "message": "Okay.",
+      "parentUuid": "9bb19e27_7b26f355",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e0fafad_a21cc526",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -98,6 +188,24 @@
       "writtenOn": "2018-12-05T08:20:19Z",
       "side": 1,
       "message": "Again, this isn\u0027t safe here. ToInteger could return a heap number. Is it possible to convert the returned Number into an intptr?",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ac76ced_8220dffa",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-05T17:07:19Z",
+      "side": 1,
+      "message": "I was stuck on this for the most time. There\u0027s no way to convert Numbers to Smis or intptrs safely, it seems. I\u0027ll try to replicate what `toValidIndex` was doing in the original implementation.",
+      "parentUuid": "8e0fafad_a21cc526",
       "revId": "894ff39545680910f718166e1039cb9fcb021d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "f948017a_4e79cf61",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-05T17:07:19Z",
+      "side": 1,
+      "message": "Sure! Will do.",
+      "parentUuid": "4010dba0_83380d4a",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea8e4081_e931588e",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -132,6 +258,24 @@
       "writtenOn": "2018-12-05T08:20:19Z",
       "side": 1,
       "message": "Also here",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67507285_4de80837",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-05T17:07:19Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "ea8e4081_e931588e",
       "revId": "894ff39545680910f718166e1039cb9fcb021d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "3f86102c_fa773fa9",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-05T17:07:19Z",
+      "side": 1,
+      "message": "Alright.",
+      "parentUuid": "bce6c350_ea221a50",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3fea8775_857b49c4",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "c98db165_bde61168",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-05T17:07:19Z",
+      "side": 1,
+      "message": "Makes sense. Dunno what I was thinking. 😅",
+      "parentUuid": "3fea8775_857b49c4",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74fff7fa_2d674d7c",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -183,6 +363,24 @@
       "writtenOn": "2018-12-05T08:20:19Z",
       "side": 1,
       "message": "This will be *slow* for multiple iterations. StringCharCodeAt does pretty complex dispatching on instance types and bails out to a runtime call in quite a few cases.\n\nThis may be fine for the generic baseline implementation, but we should be aware that it will be slower than the original C++ builtin for many cases.\n\nBenedikt, opinions?\n\nLet\u0027s at least leave a big comment..",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eba10c35_7a35d30c",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-05T17:07:19Z",
+      "side": 1,
+      "message": "Agreed. However, I couldn\u0027t think up what a faster solution might look like. I\u0027d be happy to implement it in any way you propose.",
+      "parentUuid": "74fff7fa_2d674d7c",
       "revId": "894ff39545680910f718166e1039cb9fcb021d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
