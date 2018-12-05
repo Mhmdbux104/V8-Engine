@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b861bfd_63f1deb1",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-05T13:37:54Z",
+      "side": 1,
+      "message": "nit: Avoid double negation for readability, e.g. rather use_cache\u003dTrue.",
+      "range": {
+        "startLine": 235,
+        "startChar": 21,
+        "endLine": 235,
+        "endChar": 35
+      },
+      "revId": "d686d63ead0eea6116ee9f54aacca2f5ae337042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3df01c_602ad9f9",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-05T13:37:54Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be the other way around?",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 22
+      },
+      "revId": "d686d63ead0eea6116ee9f54aacca2f5ae337042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5a23c6c_b3cde283",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-05T13:37:54Z",
+      "side": 1,
+      "message": "Lets make this also work for Torque. Maybe you can make a small refactoring first and pull up the caching logic into a new common super class (the code looks nearly equal)? Or maybe a decorator? So that we can control it in one place?\n\nIdeal would also be that, when we pass the no-cache flag, we won\u0027t load/store the cache file at all.",
+      "range": {
+        "startLine": 326,
+        "startChar": 4,
+        "endLine": 328,
+        "endChar": 56
+      },
+      "revId": "d686d63ead0eea6116ee9f54aacca2f5ae337042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
