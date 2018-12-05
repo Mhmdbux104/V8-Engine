@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1efc04f5_3f21c0bb",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T08:20:19Z",
+      "side": 1,
+      "message": "alpha-sort please.",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5f8ffc5_49210ef5",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T08:20:19Z",
+      "side": 1,
+      "message": "I\u0027m not so sure this is a good idea; StringCharCodeAt can be very expensive if not given a \u0027direct\u0027 one- or two-byte string. Having a \u0027[]\u0027 operator can easily hide that cost.",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ffef2ed_fb97eea0",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T08:20:19Z",
+      "side": 1,
+      "message": "Nit: This looks like an opportunity to unify related callsites in torque. RequireObjectCoercible could be added to base.tq, and all callsites updated (e.g. in array-foreach.tq). Perhaps in a follow-up.",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed6f5619_93c15401",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T08:20:19Z",
+      "side": 1,
+      "message": "2 problems here: \n- it\u0027s not safe to case to HeapObject here (it could be a smi)\n- IsJSRegExp is not IsRegExp (it basically checks if the object has the internal slot, going by spec terms)",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb19e27_7b26f355",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T08:20:19Z",
+      "side": 1,
+      "message": "Please add braces {}",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0fafad_a21cc526",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T08:20:19Z",
+      "side": 1,
+      "message": "Again, this isn\u0027t safe here. ToInteger could return a heap number. Is it possible to convert the returned Number into an intptr?",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4010dba0_83380d4a",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T08:20:19Z",
+      "side": 1,
+      "message": "Perhaps add a \u0027.length_smi\u0027 overload in base.tq? I\u0027d prefer having a central bottleneck for this kind of conversion because it\u0027s not clear otherwise that an intptr will always fit into a smi (it looks like it\u0027s okay in the case of a string).",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea8e4081_e931588e",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T08:20:19Z",
+      "side": 1,
+      "message": "Also here",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bce6c350_ea221a50",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T08:20:19Z",
+      "side": 1,
+      "message": "Nit: I\u0027d keep the \u0027return true, otherwise\u0027 part here, currently it\u0027s hard to read (esp. out of sequence)",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fea8775_857b49c4",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T08:20:19Z",
+      "side": 1,
+      "message": "Why not just make this an intptr in the first place, and make this a for loop instead of while?",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74fff7fa_2d674d7c",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T08:20:19Z",
+      "side": 1,
+      "message": "This will be *slow* for multiple iterations. StringCharCodeAt does pretty complex dispatching on instance types and bails out to a runtime call in quite a few cases.\n\nThis may be fine for the generic baseline implementation, but we should be aware that it will be slower than the original C++ builtin for many cases.\n\nBenedikt, opinions?\n\nLet\u0027s at least leave a big comment..",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
