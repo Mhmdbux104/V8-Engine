@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fba2bdf_6de118b6",
+        "filename": "src/external-reference.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-05T09:48:43Z",
+      "side": 1,
+      "message": "Since this method is called from generated code and takes a {Context} arguments, I think it would be better to go through a wrapper that makes it clear the {Address} arguments it converted into a {Context}. It would also ensure proper checks are in place in debug mode. I am thinking along the lines of what we do with {InvalidatePrototypeChainsWrapper} already ...\n\nstatic int CallEnterMicrotaskContextWrapper(HandleScopeImplementer* hsi, Address raw_context) {\n  Context context \u003d Context::cast(ObjectPtr(raw_context));\n  return HandleScopeImplementer::CallEnterMicrotaskContext(his, context);\n}",
+      "range": {
+        "startLine": 965,
+        "startChar": 45,
+        "endLine": 965,
+        "endChar": 70
+      },
+      "revId": "01d4d38f5c103594edbd9a7d9760f56dc257d512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
