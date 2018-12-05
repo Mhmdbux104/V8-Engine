@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df81acde_627c6c3c",
+        "filename": "src/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-05T17:45:37Z",
+      "side": 1,
+      "message": "Stale comment.",
+      "range": {
+        "startLine": 609,
+        "startChar": 3,
+        "endLine": 609,
+        "endChar": 48
+      },
+      "revId": "fac0f7bbe139bc4ee6a653d364259ad647c0c52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
