@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe350170_7d6baed1",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-05T14:28:23Z",
+      "side": 1,
+      "message": "nit: Lets use {ExternalReferenceTable::kSize} instead",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 58
+      },
+      "revId": "ac33a5480b7bc93ebb142bb6e087f1ca7c8f37c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e79bc4e4_dffb43f9",
+        "filename": "src/snapshot/serializer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-05T14:28:23Z",
+      "side": 1,
+      "message": "question: Does this really need to be declared in this compilation unit? My understanding was that constexpr\u0027s don\u0027t need that. Could we just drop this line?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 47
+      },
+      "revId": "ac33a5480b7bc93ebb142bb6e087f1ca7c8f37c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
