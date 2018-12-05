@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b5c559d_d0228d55",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-12-05T13:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa92d2a0_d05b9d66",
+      "range": {
+        "startLine": 996,
+        "startChar": 5,
+        "endLine": 996,
+        "endChar": 10
+      },
+      "revId": "5bd1f6a916d31fd7aa3835d7618f213bb032a30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8c79065_d36f806f",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 14
@@ -39,6 +63,24 @@
       "revId": "5bd1f6a916d31fd7aa3835d7618f213bb032a30a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b549f62_84470349",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-12-05T13:49:55Z",
+      "side": 1,
+      "message": "Good catch, that\u0027s not needed. Note that the error message in GetIntegerProperty is quite explicit (I added the property name in a new patch).",
+      "parentUuid": "d8c79065_d36f806f",
+      "revId": "5bd1f6a916d31fd7aa3835d7618f213bb032a30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
