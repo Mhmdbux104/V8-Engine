@@ -420,6 +420,51 @@ TEST(PCIsInV8_InJSEntryStubRange) {
   CHECK(v8::Unwinder::PCIsInV8(unwind_state, pc));
 }
 
+// Large code objects can be allocated in large object space instead of inside
+// the CodeRange.
+TEST(PCIsInV8_LargeCodeObject) {
+  FLAG_allow_natives_syntax = true;
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  HandleScope scope(i_isolate);
+
+  UnwindState unwind_state = isolate->GetUnwindState();
+
+  std::string code_source;
+  code_source += "function foo() {\n";
+  code_source += "var a = [];\n";
+  code_source += "var x0 = 10;\n";
+
+  for (int i = 1; i < 2400; i++) {
+    std::string i_as_string = std::to_string(i);
+    code_source += "x" + i_as_string + " = " + i_as_string + " * x" +
+                   std::to_string(i - 1) + ";\n";
+    code_source += "a.push(x" + i_as_string + ");\n";
+  }
+  code_source += "}\n foo(); foo(); %OptimizeFunctionOnNextCall(foo); foo();\n";
+
+  // Create an large code object. Make sure we run the function so that it is
+  // compiled and not just marked for lazy compilation. It should end up in code
+  // large-object-space.
+  CompileRun(code_source.c_str());
+  v8::Local<v8::Function> local_foo = v8::Local<v8::Function>::Cast(
+      env.local()->Global()->Get(env.local(), v8_str("foo")).ToLocalChecked());
+  Handle<JSFunction> foo =
+      Handle<JSFunction>::cast(v8::Utils::OpenHandle(*local_foo));
+
+  CHECK(foo->is_compiled());
+
+  Code foo_code = foo->code();
+  printf("foo code size: %d\n", foo_code->InstructionSize());
+  CHECK(i_isolate->heap()->InSpace(foo_code, CODE_LO_SPACE));
+  byte* start = reinterpret_cast<byte*>(foo_code->InstructionStart());
+  // size_t length = foo_code->InstructionSize();
+
+  void* pc = start;
+  CHECK(v8::Unwinder::PCIsInV8(unwind_state, pc));
+}
+
 }  // namespace test_unwinder
 }  // namespace internal
 }  // namespace v8
