@@ -435,6 +435,7 @@ class String : public Name {
   friend class Name;
   friend class StringTableInsertionKey;
   friend class InternalizedStringKey;
+  friend class Deserializer;
 
   static Handle<String> SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
                                     PretenureFlag tenure);

@@ -97,7 +97,14 @@ void Deserializer::Initialize(Isolate* isolate) {
 
 void Deserializer::Rehash() {
   DCHECK(can_rehash() || deserializing_user_code());
-  for (const auto& item : to_rehash_) item->RehashBasedOnMap(isolate());
+  for (const auto& item : to_rehash_) {
+    if (item->IsString()) {
+      String string = String::cast(item);
+      string->ComputeAndSetHash(isolate_);
+    } else {
+      item->RehashBasedOnMap(isolate());
+    }
+  }
 }
 
 Deserializer::~Deserializer() {
@@ -206,7 +213,7 @@ uint32_t StringTableInsertionKey::ComputeHashField(String string) {
 
 HeapObject* Deserializer::PostProcessNewObject(HeapObject* obj, int space) {
   if ((FLAG_rehash_snapshot && can_rehash_) || deserializing_user_code()) {
-    if (obj->IsString()) {
+    if (obj->IsString() && space != RO_SPACE) {
       // Uninitialize hash field as we need to recompute the hash.
       String string = String::cast(obj);
       string->set_hash_field(String::kEmptyHashField);
