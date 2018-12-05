@@ -232,6 +232,8 @@ class CppLintProcessor(SourceFileProcessor):
   """
   Lint files to check that they follow the google code style.
   """
+  def __init__(self, no_cache=False):
+    self._no_cache = no_cache
 
   def IsRelevant(self, name):
     return name.endswith('.cc') or name.endswith('.h')
@@ -263,7 +265,10 @@ class CppLintProcessor(SourceFileProcessor):
   def ProcessFiles(self, files):
     good_files_cache = FileContentsCache('.cpplint-cache')
     good_files_cache.Load()
-    files = good_files_cache.FilterUnchangedFiles(files)
+
+    if self._no_cache:
+      files = good_files_cache.FilterUnchangedFiles(files)
+
     if len(files) == 0:
       print 'No changes in C/C++ files detected. Skipping cpplint check.'
       return True
@@ -637,6 +642,9 @@ def GetOptions():
   result = optparse.OptionParser()
   result.add_option('--no-lint', help="Do not run cpplint", default=False,
                     action="store_true")
+  result.add_option('--no-cpplint-cache', help="Do not cache cpplint results", default=False,
+                    action="store_true")
+
   return result
 
 
@@ -649,7 +657,7 @@ def Main():
   success &= CheckDeps(workspace)
   if not options.no_lint:
     print "Running C++ lint check..."
-    success &= CppLintProcessor().RunOnPath(workspace)
+    success &= CppLintProcessor(no_cache=options.no_cpplint_cache).RunOnPath(workspace)
   print "Running Torque formatting check..."
   success &= TorqueFormatProcessor().RunOnPath(workspace)
   print "Running copyright header, trailing whitespaces and " \
