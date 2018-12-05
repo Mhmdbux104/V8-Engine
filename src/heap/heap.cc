@@ -571,6 +571,7 @@ void Heap::GarbageCollectionPrologue() {
 #endif  // DEBUG
 
   if (new_space_->IsAtMaximumCapacity()) {
+    printf("Increased maximum_size_scavenges_\n");
     maximum_size_scavenges_++;
   } else {
     maximum_size_scavenges_ = 0;
@@ -691,6 +692,7 @@ namespace {
 inline bool MakePretenureDecision(
     AllocationSite* site, AllocationSite::PretenureDecision current_decision,
     double ratio, bool maximum_size_scavenge) {
+  printf("MakePretenureDecision ratio: %lf\n", ratio);
   // Here we just allow state transitions from undecided or maybe tenure
   // to don't tenure, maybe tenure, or tenure.
   if ((current_decision == AllocationSite::kUndecided ||
@@ -718,6 +720,7 @@ inline bool DigestPretenuringFeedback(Isolate* isolate, AllocationSite* site,
   bool deopt = false;
   int create_count = site->memento_create_count();
   int found_count = site->memento_found_count();
+  printf("Memento counts: create - %d found - %d\n", create_count, found_count);
   bool minimum_mementos_created =
       create_count >= AllocationSite::kPretenureMinimumCreated;
   double ratio = minimum_mementos_created || FLAG_trace_pretenuring_statistics
@@ -783,6 +786,7 @@ void Heap::ProcessPretenuringFeedback() {
         allocation_mementos_found += found_count;
         if (DigestPretenuringFeedback(isolate_, site, maximum_size_scavenge)) {
           trigger_deoptimization = true;
+          printf("=== TRIGGER DEOPTIMIZATION ===\n");
         }
         if (site->GetPretenureMode() == TENURED) {
           tenure_decisions++;
@@ -790,6 +794,9 @@ void Heap::ProcessPretenuringFeedback() {
           dont_tenure_decisions++;
         }
       }
+    }
+    if (global_pretenuring_feedback_.empty()) {
+      printf("No feedback yet\n");
     }
 
     // Step 2: Deopt maybe tenured allocation sites if necessary.
@@ -842,6 +849,7 @@ void Heap::DeoptMarkedAllocationSites() {
     if (site->deopt_dependent_code()) {
       site->dependent_code()->MarkCodeForDeoptimization(
           isolate_, DependentCode::kAllocationSiteTenuringChangedGroup);
+      printf("MarkCodeForDeoptimization due to tenuring change\n");
       site->set_deopt_dependent_code(false);
     }
   });
