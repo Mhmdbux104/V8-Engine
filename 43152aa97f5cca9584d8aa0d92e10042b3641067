@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ded8da5_c5fbb864",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-05T09:21:33Z",
+      "side": 1,
+      "message": "I think we can drop this. I already increased it from 5 to 7 and the problem is gone (for now).",
+      "range": {
+        "startLine": 906,
+        "startChar": 67,
+        "endLine": 906,
+        "endChar": 68
+      },
+      "revId": "43152aa97f5cca9584d8aa0d92e10042b3641067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c745d8d_17f28325",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-05T09:21:33Z",
+      "side": 1,
+      "message": "Please also update this one to the same number as below. The testing should take roughly the same time.",
+      "range": {
+        "startLine": 1211,
+        "startChar": 38,
+        "endLine": 1211,
+        "endChar": 39
+      },
+      "revId": "43152aa97f5cca9584d8aa0d92e10042b3641067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af75c132_d2f67ebf",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-05T09:21:33Z",
+      "side": 1,
+      "message": "Lets go for one shard more only. I think the main reason for the timeouts might be an unbalanced shard anyways... so more shards might not even help much.",
+      "range": {
+        "startLine": 1228,
+        "startChar": 18,
+        "endLine": 1228,
+        "endChar": 20
+      },
+      "revId": "43152aa97f5cca9584d8aa0d92e10042b3641067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8723f71_a4c43279",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-05T09:21:33Z",
+      "side": 1,
+      "message": "Also this please.",
+      "range": {
+        "startLine": 1248,
+        "startChar": 17,
+        "endLine": 1248,
+        "endChar": 19
+      },
+      "revId": "43152aa97f5cca9584d8aa0d92e10042b3641067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
