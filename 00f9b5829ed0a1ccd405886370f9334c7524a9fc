@@ -16,6 +16,24 @@
       "revId": "00f9b5829ed0a1ccd405886370f9334c7524a9fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99de66b9_b97aa438",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-05T14:44:29Z",
+      "side": 1,
+      "message": "Oh, yes, it\u0027s SerializedData::kMagicNumber. Will fix that in the description. Thanks!",
+      "parentUuid": "6c4c18c8_bd531244",
+      "revId": "00f9b5829ed0a1ccd405886370f9334c7524a9fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
