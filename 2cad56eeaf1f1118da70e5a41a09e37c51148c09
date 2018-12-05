@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "274f997c_4df6db03",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3153,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-12-05T13:56:16Z",
+      "side": 1,
+      "message": "There is an s too much here. I just don\u0027t know which ones they are.",
+      "range": {
+        "startLine": 3153,
+        "startChar": 44,
+        "endLine": 3153,
+        "endChar": 45
+      },
+      "revId": "2cad56eeaf1f1118da70e5a41a09e37c51148c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
