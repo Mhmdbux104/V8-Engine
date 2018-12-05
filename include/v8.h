@@ -4253,24 +4253,63 @@ class V8_EXPORT Proxy : public Object {
   static void CheckCast(Value* obj);
 };
 
+/**
+ * A unowned reference to a byte buffer.
+ */
+struct BufferReference {
+  const uint8_t* start = nullptr;
+  size_t size = 0;
+  BufferReference(const uint8_t* start, size_t size)
+      : start(start), size(size) {}
+  BufferReference() = default;
+};
+
+/**
+ * An owned byte buffer with associated size.
+ */
+struct OwnedBuffer {
+  std::unique_ptr<const uint8_t[]> buffer;
+  size_t size = 0;
+  OwnedBuffer(std::unique_ptr<const uint8_t[]> buffer, size_t size)
+      : buffer(std::move(buffer)), size(size) {}
+  OwnedBuffer() = default;
+};
+
+// Wrapper around a NativeModule.
+class V8_EXPORT CompiledWasmModule {
+ public:
+  CompiledWasmModule(std::shared_ptr<internal::wasm::NativeModule>);
+
+  OwnedBuffer Serialize();
+
+  BufferReference GetWireBytesRef();
+
+ private:
+  const std::shared_ptr<internal::wasm::NativeModule> native_module_;
+};
+
 // An instance of WebAssembly.Module.
 class V8_EXPORT WasmModuleObject : public Object {
  public:
-  typedef std::pair<std::unique_ptr<const uint8_t[]>, size_t> SerializedModule;
+  // TODO(clemensh): Remove after M-73 branch.
+  V8_DEPRECATE_SOON("Use OwnedBuffer", typedef)
+  std::pair<std::unique_ptr<const uint8_t[]>, size_t> SerializedModule;
 
-  /**
-   * A unowned reference to a byte buffer.
-   */
-  struct BufferReference {
-    const uint8_t* start;
-    size_t size;
-    BufferReference(const uint8_t* start, size_t size)
-        : start(start), size(size) {}
-  };
+  // TODO(clemensh): Remove after M-73 branch; remove "v8::" prefix where
+  // possible.
+#ifdef V8_CC_MSVC
+  // MSVC does not understand deprecation of this "using" declaration.
+  using BufferReference = v8::BufferReference;
+#else
+  using V8_DEPRECATE_SOON("Use v8::BufferReference",
+                          BufferReference) = v8::BufferReference;
+#endif
 
   /**
    * An opaque, native heap object for transferring wasm modules. It
    * supports move semantics, and does not support copy semantics.
+   * TODO(wasm): Merge this with CompiledWasmModule once code sharing is always
+   * enabled.
    */
   class TransferrableModule final {
    public:
@@ -4282,7 +4321,6 @@ class V8_EXPORT WasmModuleObject : public Object {
 
    private:
     typedef std::shared_ptr<internal::wasm::NativeModule> SharedModule;
-    typedef std::pair<std::unique_ptr<const uint8_t[]>, size_t> OwnedBuffer;
     friend class WasmModuleObject;
     explicit TransferrableModule(SharedModule shared_module)
         : shared_module_(std::move(shared_module)) {}
@@ -4311,33 +4349,40 @@ class V8_EXPORT WasmModuleObject : public Object {
   /**
    * Get the wasm-encoded bytes that were used to compile this module.
    */
-  BufferReference GetWasmWireBytesRef();
+  V8_DEPRECATE_SOON("Use CompiledWasmModule::GetWireBytesRef()",
+                    BufferReference GetWasmWireBytesRef());
+
+  /**
+   * Get the compiled module for this module object. The compiled module can be
+   * shared by several module objects.
+   */
+  CompiledWasmModule GetCompiledModule();
 
   /**
    * Serialize the compiled module. The serialized data does not include the
    * uncompiled bytes.
    */
-  SerializedModule Serialize();
+  V8_DEPRECATE_SOON("Use CompiledWasmModule::Serialize()",
+                    SerializedModule Serialize());
 
   /**
    * If possible, deserialize the module, otherwise compile it from the provided
    * uncompiled bytes.
    */
   static MaybeLocal<WasmModuleObject> DeserializeOrCompile(
-      Isolate* isolate, BufferReference serialized_module,
-      BufferReference wire_bytes);
+      Isolate* isolate, v8::BufferReference serialized_module,
+      v8::BufferReference wire_bytes);
   V8_INLINE static WasmModuleObject* Cast(Value* obj);
 
  private:
   static MaybeLocal<WasmModuleObject> Deserialize(
-      Isolate* isolate, BufferReference serialized_module,
-      BufferReference wire_bytes);
+      Isolate* isolate, v8::BufferReference serialized_module,
+      v8::BufferReference wire_bytes);
   static MaybeLocal<WasmModuleObject> Compile(Isolate* isolate,
                                               const uint8_t* start,
                                               size_t length);
-  static BufferReference AsReference(
-      const TransferrableModule::OwnedBuffer& buff) {
-    return {buff.first.get(), buff.second};
+  static v8::BufferReference AsReference(const OwnedBuffer& buff) {
+    return {buff.buffer.get(), buff.size};
   }
 
   WasmModuleObject();
@@ -4385,8 +4430,8 @@ class V8_EXPORT WasmStreaming final {
    * Callback for module compiled notifications. |data| is the identifier
    * passed to {SetModuleCompiledCallback}, |compiled_module| is the result.
    */
-  typedef void (*ModuleCompiledCallback)(
-      intptr_t data, Local<WasmModuleObject> compiled_module);
+  typedef void (*ModuleCompiledCallback)(intptr_t data,
+                                         CompiledWasmModule compiled_module);
 
   /**
    * Sets a callback for when compilation of the Wasm module has been completed

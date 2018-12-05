@@ -159,18 +159,19 @@ class WasmSerializationTest {
           v8::Utils::ToLocal(Handle<JSObject>::cast(module_object));
       CHECK(v8_module_obj->IsWebAssemblyCompiledModule());
 
-      v8::Local<v8::WasmModuleObject> v8_compiled_module =
+      v8::Local<v8::WasmModuleObject> v8_module_object =
           v8_module_obj.As<v8::WasmModuleObject>();
-      v8::WasmModuleObject::BufferReference uncompiled_bytes =
-          v8_compiled_module->GetWasmWireBytesRef();
+      v8::CompiledWasmModule compiled_module =
+          v8_module_object->GetCompiledModule();
+      v8::BufferReference uncompiled_bytes = compiled_module.GetWireBytesRef();
       uint8_t* bytes_copy = zone()->NewArray<uint8_t>(uncompiled_bytes.size);
       memcpy(bytes_copy, uncompiled_bytes.start, uncompiled_bytes.size);
       wire_bytes_ = {bytes_copy, uncompiled_bytes.size};
       // keep alive data_ until the end
-      data_ = v8_compiled_module->Serialize();
+      data_ = compiled_module.Serialize();
     }
 
-    serialized_bytes_ = {data_.first.get(), data_.second};
+    serialized_bytes_ = {data_.buffer.get(), data_.size};
 
     v8::Isolate::CreateParams create_params;
     create_params.array_buffer_allocator =
@@ -191,9 +192,9 @@ class WasmSerializationTest {
 
   v8::internal::AccountingAllocator allocator_;
   Zone zone_;
-  v8::WasmModuleObject::SerializedModule data_;
-  v8::WasmModuleObject::BufferReference wire_bytes_ = {nullptr, 0};
-  v8::WasmModuleObject::BufferReference serialized_bytes_ = {nullptr, 0};
+  v8::OwnedBuffer data_;
+  v8::BufferReference wire_bytes_ = {nullptr, 0};
+  v8::BufferReference serialized_bytes_ = {nullptr, 0};
   v8::Isolate* current_isolate_v8_;
 };
 
