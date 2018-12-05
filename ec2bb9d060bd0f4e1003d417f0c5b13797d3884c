@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1f150a1_dbc12d56",
+        "filename": "test/cctest/test-factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-12-05T15:51:10Z",
+      "side": 1,
+      "message": "Not sure if this is the best place to put this test. I was surprised we didn\u0027t already have a test-factory.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "ec2bb9d060bd0f4e1003d417f0c5b13797d3884c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
