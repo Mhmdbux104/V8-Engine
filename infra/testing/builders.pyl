@@ -903,7 +903,7 @@
   },
   'V8 Linux64 TSAN - isolates': {
     'tests': [
-      {'name': 'v8testing', 'test_args': ['--isolates'], 'shards': 7},
+      {'name': 'v8testing', 'test_args': ['--isolates'], 'shards': 8},
     ],
   },
   'V8 Linux64 UBSan': {
@@ -1225,7 +1225,7 @@
         'name': 'v8testing',
         'suffix': 'armv8-a',
         'test_args': ['--extra-flags', '--enable-armv8'],
-        'shards': 7
+        'shards': 10
       },
       # Novfp3.
       {
