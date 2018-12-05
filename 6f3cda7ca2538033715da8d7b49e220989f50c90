@@ -45,6 +45,30 @@
       "revId": "6f3cda7ca2538033715da8d7b49e220989f50c90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5447f989_865d0980",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T09:06:31Z",
+      "side": 1,
+      "message": "Yeah TBH everything around C calls seems very opaque and almost undocumented.\n\nIn this case, the function expects that stack space for the return function has already been allocated, so on second thought \u0027PushReturnAddress\u0027 is not a great name. I\u0027ll try to improve it..\n\nReserving stack space happens in EnterExitFrame: https://cs.chromium.org/chromium/src/v8/src/arm/macro-assembler-arm.cc?l\u003d1273\u0026rcl\u003da6b60a5ee6c631357bbfad3ae2295aae71dbaea5",
+      "parentUuid": "91951484_2a0983f9",
+      "range": {
+        "startLine": 315,
+        "startChar": 10,
+        "endLine": 315,
+        "endChar": 24
+      },
+      "revId": "6f3cda7ca2538033715da8d7b49e220989f50c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
