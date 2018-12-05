@@ -16,6 +16,24 @@
       "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ac2d96_5c8c283b",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4259,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-05T21:19:54Z",
+      "side": 1,
+      "message": "This was just in order to be able to use it in CompiledWasmModule and in WasmModuleObject. The clumsy typedefs in WasmModuleObject will go away in the next milestone after deprecating them.",
+      "parentUuid": "a324f4be_c43737d9",
+      "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
