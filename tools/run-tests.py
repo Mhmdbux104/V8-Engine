@@ -9,6 +9,8 @@ import sys
 
 from testrunner import standard_runner
 
+print 'Start running tests...'
+sys.stdout.flush()
 
 if __name__ == "__main__":
   sys.exit(standard_runner.StandardTestRunner().execute())
