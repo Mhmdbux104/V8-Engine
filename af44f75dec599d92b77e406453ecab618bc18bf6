@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a324f4be_c43737d9",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4259,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-05T19:39:24Z",
+      "side": 1,
+      "message": "What\u0027s the rationale for making this no-longer an inner class? Or is it just required because of C++ declaration ordering stuff?",
+      "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
