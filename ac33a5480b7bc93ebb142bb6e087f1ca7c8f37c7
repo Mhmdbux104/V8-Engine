@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b2d6cc6_2df2e26a",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-05T14:33:22Z",
+      "side": 1,
+      "message": "Oops, sure. Sorry about that, was not intended :)",
+      "parentUuid": "fe350170_7d6baed1",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 58
+      },
+      "revId": "ac33a5480b7bc93ebb142bb6e087f1ca7c8f37c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e79bc4e4_dffb43f9",
         "filename": "src/snapshot/serializer-common.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "ac33a5480b7bc93ebb142bb6e087f1ca7c8f37c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98ea440_81b40261",
+        "filename": "src/snapshot/serializer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-05T14:33:22Z",
+      "side": 1,
+      "message": "Unfortunately we need this. The constexpr variable can still be referenced by reference, in which case the linker needs to find a single declaration of the static variable.\nWe are very inconsistent with when we define these static constants. I think we only do it if the linker complains otherwise (in this case it did complain).",
+      "parentUuid": "e79bc4e4_dffb43f9",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 47
+      },
+      "revId": "ac33a5480b7bc93ebb142bb6e087f1ca7c8f37c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
