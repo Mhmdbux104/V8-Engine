@@ -280,6 +280,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       jobs = options.j
 
       print '>>> Running with test processors'
+      sys.stdout.flush()
       loader = LoadProc()
       tests_counter = TestsCounter()
       results = self._create_result_tracker(options)
@@ -315,6 +316,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       loader.load_tests(tests)
 
       print '>>> Running %d base tests' % tests_counter.total
+      sys.stdout.flush()
       tests_counter.remove_from_chain()
 
       # This starts up worker processes and blocks until all tests are

@@ -264,6 +264,7 @@ class BaseTestRunner(object):
 
       print(">>> Running tests for %s.%s" % (self.build_config.arch,
                                             self.mode_name))
+      sys.stdout.flush()
       tests = [t for s in suites for t in s.tests]
       return self._do_execute(tests, args, options)
     except TestRunnerError:
@@ -386,9 +387,11 @@ class BaseTestRunner(object):
       raise TestRunnerError
 
     print 'Build found: %s' % self.outdir
+    sys.stdout.flush()
     if str(self.build_config):
       print '>>> Autodetected:'
       print self.build_config
+      sys.stdout.flush()
 
     # Represents the OS where tests are run on. Same as host OS except for
     # Android, which is determined by build output.
