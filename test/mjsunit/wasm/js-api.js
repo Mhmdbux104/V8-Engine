@@ -435,15 +435,15 @@ assertErrorMessage(
     () => new Memory({initial: {valueOf() { throw new Error('here') }}}), Error,
     'here');
 assertErrorMessage(
-    () => new Memory({initial: -1}), RangeError, /bad Memory initial size/);
+    () => new Memory({initial: -1}), TypeError, /bad Memory initial size/);
 assertErrorMessage(
-    () => new Memory({initial: Math.pow(2, 32)}), RangeError,
+    () => new Memory({initial: Math.pow(2, 32)}), TypeError,
     /bad Memory initial size/);
 assertErrorMessage(
     () => new Memory({initial: 1, maximum: Math.pow(2, 32) / Math.pow(2, 14)}),
     RangeError, /bad Memory maximum size/);
 assertErrorMessage(
-    () => new Memory({initial: 2, maximum: 1}), RangeError,
+    () => new Memory({initial: 2, maximum: 1}), TypeError,
     /bad Memory maximum size/);
 assertErrorMessage(
     () => new Memory({maximum: -1}), RangeError, /bad Memory maximum size/);

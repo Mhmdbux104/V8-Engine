@@ -32,7 +32,7 @@ function assertMemoryIsValid(memory) {
   assertThrows(() => new WebAssembly.Memory({initial: -1}), RangeError);
   assertThrows(() => new WebAssembly.Memory({initial: outOfUint32RangeValue}), RangeError);
 
-  assertThrows(() => new WebAssembly.Memory({initial: 10, maximum: -1}), RangeError);
+  assertThrows(() => new WebAssembly.Memory({initial: 10, maximum: -1}), TypeError);
   assertThrows(() => new WebAssembly.Memory({initial: 10, maximum: outOfUint32RangeValue}), RangeError);
   assertThrows(() => new WebAssembly.Memory({initial: 10, maximum: 9}), RangeError);
 
