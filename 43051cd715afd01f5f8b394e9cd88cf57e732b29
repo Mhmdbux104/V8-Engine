@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d5ac8766_2d96e013",
+        "filename": "src/builtins/builtins-bigint-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-12-05T14:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb2904e3_5452ac71",
+      "revId": "43051cd715afd01f5f8b394e9cd88cf57e732b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8db598a9_6489bedd",
         "filename": "test/mjsunit/wasm/bigint.js",
         "patchSetId": 7
@@ -39,6 +57,30 @@
       "revId": "43051cd715afd01f5f8b394e9cd88cf57e732b29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "049bc51e_293e85ce",
+        "filename": "test/mjsunit/wasm/bigint.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-12-05T14:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8db598a9_6489bedd",
+      "range": {
+        "startLine": 36,
+        "startChar": 25,
+        "endLine": 36,
+        "endChar": 26
+      },
+      "revId": "43051cd715afd01f5f8b394e9cd88cf57e732b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
