@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbac6576_0fd0325e",
+        "filename": "src/x64/code-stubs-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-05T16:04:10Z",
+      "side": 1,
+      "message": "Should be \u003d\u003d ofc.",
+      "revId": "04b9207a9b69448d0662e9befe302ce0b2215d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
