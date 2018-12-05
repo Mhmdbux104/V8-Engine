@@ -12,7 +12,7 @@ namespace internal {
 namespace compiler {
 
 CompilationDependencies::CompilationDependencies(Isolate* isolate, Zone* zone)
-    : zone_(zone), dependencies_(zone) {}
+    : zone_(zone), dependencies_(zone), isolate_(isolate) {}
 
 class CompilationDependencies::Dependency : public ZoneObject {
  public:
@@ -395,6 +395,7 @@ bool CompilationDependencies::AreValid() const {
 }
 
 bool CompilationDependencies::Commit(Handle<Code> code) {
+  printf("CompilationDependencies::Commit start\n");
   for (auto dep : dependencies_) {
     if (!dep->IsValid()) {
       dependencies_.clear();
@@ -416,9 +417,21 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
     }
     dep->Install(MaybeObjectHandle::Weak(code));
   }
-  SLOW_DCHECK(AreValid());
+
+  if (FLAG_pretenure_during_compilation) {
+    isolate_->heap()->PreciseCollectAllGarbage(
+        Heap::kNoGCFlags, GarbageCollectionReason::kTesting,
+        kGCCallbackFlagForced);
+    if (!AreValid()) {
+      FLAG_block_concurrent_recompilation = true;
+      dependencies_.clear();
+      printf("CompilationDependencies::Commit aborted\n");
+      return false;
+    }
+  }
 
   dependencies_.clear();
+  printf("CompilationDependencies::Commit end\n");
   return true;
 }
 
