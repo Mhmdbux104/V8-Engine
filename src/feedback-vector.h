@@ -572,11 +572,21 @@ class FeedbackMetadataIterator {
 class FeedbackNexus final {
  public:
   FeedbackNexus(Handle<FeedbackVector> vector, FeedbackSlot slot)
-      : vector_handle_(vector),
-        slot_(slot),
-        kind_(vector->GetKind(slot)) {}
+      : vector_handle_(vector), slot_(slot) {
+    if (!vector.is_null()) {
+      kind_ = vector->GetKind(slot);
+    } else {
+      kind_ = FeedbackSlotKind::kInvalid;
+    }
+  }
   FeedbackNexus(FeedbackVector vector, FeedbackSlot slot)
-      : vector_(vector), slot_(slot), kind_(vector->GetKind(slot)) {}
+      : vector_(vector), slot_(slot) {
+    if (!vector.is_null()) {
+      kind_ = vector->GetKind(slot);
+    } else {
+      kind_ = FeedbackSlotKind::kInvalid;
+    }
+  }
 
   Handle<FeedbackVector> vector_handle() const {
     DCHECK(vector_.is_null());

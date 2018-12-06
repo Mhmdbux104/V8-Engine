@@ -159,7 +159,7 @@ class IC {
     return state() == RECOMPUTE_HANDLER ? old_state_ : state();
   }
 
-  const FeedbackNexus* nexus() const { return &nexus_; }
+  // const FeedbackNexus* nexus() const { return &nexus_; }
   FeedbackNexus* nexus() { return &nexus_; }
 
  private:
