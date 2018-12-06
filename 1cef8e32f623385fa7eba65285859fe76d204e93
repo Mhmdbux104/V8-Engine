@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d99b1ae0_0262fd83",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-06T12:49:23Z",
+      "side": 1,
+      "message": "Without a feedback vectors and hence the allocation sites, I thought it won\u0027t be necessary to go to the construct_array where we call ArrayConstructorImpl. If there a benefit or is it necessary to go through ArrayConstructorImpl when we have no feedback?",
+      "revId": "1cef8e32f623385fa7eba65285859fe76d204e93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
