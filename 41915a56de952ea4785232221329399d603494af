@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b728644_b9cd6fe6",
+        "filename": "test/cctest/compiler/test-run-stubs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-06T22:41:39Z",
+      "side": 0,
+      "message": "Hm, AFAICS this tests correctness of a builtin. Wouldn\u0027t it make sense to keep that test coverage? Same for the other tests in this file.",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 74
+      },
+      "revId": "41915a56de952ea4785232221329399d603494af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
