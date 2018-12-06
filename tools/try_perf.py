@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 BOTS = {
-  '--arm32': 'v8_arm32_perf_try',
+  '--arm32': 'v8_odroid32_perf_try',
   '--linux32': 'v8_linux32_perf_try',
   '--linux64': 'v8_linux64_perf_try',
   '--linux64_atom': 'v8_linux64_atom_perf_try',
@@ -28,10 +28,11 @@ SWARMING_BOTS = [
   'v8_linux64_atom_perf_try',
   'v8_pixel2_perf_try',
   'v8_nokia1_perf_try',
+  'v8_odroid32_perf_try',
 ]
 
 DEFAULT_BOTS = [
-  'v8_arm32_perf_try',
+  'v8_odroid32_perf_try',
   'v8_linux32_perf_try',
   'v8_linux64_perf_try',
   'v8_nexus10_perf_try',
