@@ -8,7 +8,6 @@
 #include "src/assembler-inl.h"
 #include "src/base/bits.h"
 #include "src/bootstrapper.h"
-#include "src/code-stubs.h"
 #include "src/frame-constants.h"
 #include "src/frames.h"
 #include "src/ic/ic.h"

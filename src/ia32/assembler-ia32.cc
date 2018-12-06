@@ -50,7 +50,6 @@
 #include "src/assembler-inl.h"
 #include "src/base/bits.h"
 #include "src/base/cpu.h"
-#include "src/code-stubs.h"
 #include "src/conversions-inl.h"
 #include "src/deoptimizer.h"
 #include "src/disassembler.h"
