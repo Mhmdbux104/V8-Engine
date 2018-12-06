@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "e3809cc9_543f2d07",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-06T15:25:43Z",
+      "side": 1,
+      "message": "We could declare it as an extern macro and not make it an operator.",
+      "parentUuid": "91332473_67e4e350",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ffef2ed_fb97eea0",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -142,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "99ed94bb_86f0797b",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-06T15:25:43Z",
+      "side": 1,
+      "message": "Look for IsRegExp in builtins-regexp-gen.cc. And prior to the HeapObject cast you need to check TaggedIsSmi (cs.chromium.org is your friend).",
+      "parentUuid": "5879a2cd_959f2d46",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9bb19e27_7b26f355",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -206,6 +242,24 @@
       "side": 1,
       "message": "I was stuck on this for the most time. There\u0027s no way to convert Numbers to Smis or intptrs safely, it seems. I\u0027ll try to replicate what `toValidIndex` was doing in the original implementation.",
       "parentUuid": "8e0fafad_a21cc526",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05a56b5f_a29380a8",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-06T15:25:43Z",
+      "side": 1,
+      "message": "You\u0027ll probably need to handle Smi/HeapNumber cases separately. Look for HeapNumber in code-stub-assembler.h, there\u0027s a bunch of related helpers there.",
+      "parentUuid": "7ac76ced_8220dffa",
       "revId": "894ff39545680910f718166e1039cb9fcb021d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -381,6 +435,24 @@
       "side": 1,
       "message": "Agreed. However, I couldn\u0027t think up what a faster solution might look like. I\u0027d be happy to implement it in any way you propose.",
       "parentUuid": "74fff7fa_2d674d7c",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb98e333_37408e5a",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-06T15:25:43Z",
+      "side": 1,
+      "message": "I\u0027m not sure a decent solution exists.. What we could do is dispatch on the instance type:\n\n1. if both strings are suitable for access from CSA (i.e. ToDirectStringAssembler would succeed), stay on the fast path (either in the builtin or through a fast C call)\n2. otherwise bail into runtime.\n\nThat would keep many cases on the fast path, but introduce significant code complexity.",
+      "parentUuid": "eba10c35_7a35d30c",
       "revId": "894ff39545680910f718166e1039cb9fcb021d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
