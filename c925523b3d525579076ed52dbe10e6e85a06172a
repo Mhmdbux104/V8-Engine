@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "01c06d04_4ed9ba8c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-12-06T07:33:15Z",
+      "side": 1,
+      "message": "Does the spec say anything about an invalid numbering system value in \u0027u-nu-\u0027? \n\nWe may as well consider adding a provision about this if it\u0027s currently silent on this?\n\nFor now,  this seems fine except that I\u0027d write this way.\n\nif (U_SUCCESS(status))\n  return numbering_system-\u003egetName();\n\nreturn \"latn\"; \n\nOr, even\nreturn U_SUCCESS(status) ? numbering....  : \"latn\";",
+      "parentUuid": "051eb8c9_2416581c",
+      "revId": "c925523b3d525579076ed52dbe10e6e85a06172a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2258ce43_014919c5",
         "filename": "src/objects/js-number-format.cc",
         "patchSetId": 3
@@ -123,6 +141,23 @@
       "revId": "c925523b3d525579076ed52dbe10e6e85a06172a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64e657c4_1649fcff",
+        "filename": "test/intl/regress-8525.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-12-06T07:33:15Z",
+      "side": 1,
+      "message": "How about adding a test for \"ar-EG-u-nu-latn\" ?",
+      "revId": "c925523b3d525579076ed52dbe10e6e85a06172a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
