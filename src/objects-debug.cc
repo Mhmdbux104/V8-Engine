@@ -2334,15 +2334,6 @@ bool CanLeak(Object* obj, Isolate* isolate) {
   return CanLeak(HeapObject::cast(obj)->map(), isolate);
 }
 
-void Code::VerifyEmbeddedObjects(Isolate* isolate, VerifyMode mode) {
-  if (kind() == OPTIMIZED_FUNCTION) return;
-  int mask = RelocInfo::ModeMask(RelocInfo::EMBEDDED_OBJECT);
-  for (RelocIterator it(*this, mask); !it.done(); it.next()) {
-    Object* target = it.rinfo()->target_object();
-    DCHECK(!CanLeak(target, isolate));
-  }
-}
-
 #endif  // DEBUG
 
 }  // namespace internal

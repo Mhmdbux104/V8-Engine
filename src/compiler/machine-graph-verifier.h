@@ -20,6 +20,7 @@ class Schedule;
 // of the correct type.
 class MachineGraphVerifier {
  public:
+  // TODO(jgruber): Rename is_stub.
   static void Run(Graph* graph, Schedule const* const schedule,
                   Linkage* linkage, bool is_stub, const char* name,
                   Zone* temp_zone);
