@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3a8ac2c_a019ec99",
+        "filename": "src/regexp/ppc/regexp-macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-06T07:39:11Z",
+      "side": 1,
+      "message": "Are you sure this is safe? What happens if the irregexp Code object moves while in the C call?",
+      "revId": "46aa27d1cffe846be15d8c0fb5fcb177d9608fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
