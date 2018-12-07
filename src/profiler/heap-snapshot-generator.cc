@@ -699,6 +699,10 @@ class IndexedReferencesExtractor : public ObjectVisitor {
     }
   }
 
+  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
+    // Code target is not index-referenced, so nothing to do here.
+  }
+
  private:
   V8HeapExplorer* generator_;
   HeapObject* parent_obj_;
