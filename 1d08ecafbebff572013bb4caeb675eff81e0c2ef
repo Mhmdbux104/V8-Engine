@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "a0656585_dc9eb06e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-07T21:14:49Z",
+      "side": 0,
+      "message": "Did this DCHECK start to fail? I get the impression it was designed to make sure maximum was in-range despite the int64_t type (which again we should probably fix...).",
+      "revId": "1d08ecafbebff572013bb4caeb675eff81e0c2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09d9bb24_fdce677c",
         "filename": "test/mjsunit/regress/wasm/regress-680938.js",
         "patchSetId": 18

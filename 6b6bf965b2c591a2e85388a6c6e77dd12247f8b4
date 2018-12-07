@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "239abf65_80214961",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-07T21:14:49Z",
+      "side": 1,
+      "message": "Can you add more detail here? Specifically, what changes?",
+      "revId": "6b6bf965b2c591a2e85388a6c6e77dd12247f8b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae7a5130_3ddf0fcd",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-07T21:14:49Z",
+      "side": 1,
+      "message": "This message would be more accurate as\n\n\"Property \u0027%s\u0027 must be convertible to a number\"",
+      "revId": "6b6bf965b2c591a2e85388a6c6e77dd12247f8b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe38887f_cd02ea93",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-07T21:14:49Z",
+      "side": 1,
+      "message": "While you\u0027re refactoring this I think it\u0027d be clearer just to do:\n\nif (!object-\u003eGet(context, property).ToLocal(\u0026value)) {\n  ...\n}\n\nand avoid the extra local variable.",
+      "revId": "6b6bf965b2c591a2e85388a6c6e77dd12247f8b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cce3a5f5_ab074452",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-07T21:14:49Z",
+      "side": 1,
+      "message": "Same here as above.",
+      "revId": "6b6bf965b2c591a2e85388a6c6e77dd12247f8b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
