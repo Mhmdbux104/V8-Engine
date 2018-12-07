@@ -578,7 +578,8 @@ MaybeHandle<JSObject> ApiNatives::InstantiateRemoteObject(
   object_map->set_is_access_check_needed(true);
   object_map->set_may_have_interesting_symbols(true);
 
-  Handle<JSObject> object = isolate->factory()->NewJSObjectFromMap(object_map);
+  Handle<JSObject> object =
+      isolate->factory()->NewJSObjectFromMap(object_map, TENURED);
   JSObject::ForceSetPrototype(object, isolate->factory()->null_value());
 
   return object;
