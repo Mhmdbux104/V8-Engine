@@ -121,7 +121,7 @@ class VirtualObject : public Dependable {
   typedef ZoneVector<Variable>::const_iterator const_iterator;
   VirtualObject(VariableTracker* var_states, Id id, int size);
   Maybe<Variable> FieldAt(int offset) const {
-    CHECK_EQ(0, offset % kPointerSize);
+    CHECK(IsAligned(offset, kSystemPointerSize));
     CHECK(!HasEscaped());
     if (offset >= size()) {
       // TODO(tebbi): Reading out-of-bounds can only happen in unreachable
@@ -130,10 +130,12 @@ class VirtualObject : public Dependable {
       // once we can handle dead nodes everywhere.
       return Nothing<Variable>();
     }
-    return Just(fields_.at(offset / kPointerSize));
+    return Just(fields_.at(offset / kSystemPointerSize));
   }
   Id id() const { return id_; }
-  int size() const { return static_cast<int>(kPointerSize * fields_.size()); }
+  int size() const {
+    return static_cast<int>(kSystemPointerSize * fields_.size());
+  }
   // Escaped might mean that the object escaped to untracked memory or that it
   // is used in an operation that requires materialization.
   void SetEscaped() { escaped_ = true; }
