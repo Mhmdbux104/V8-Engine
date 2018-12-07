@@ -9,7 +9,9 @@
 #include <unordered_set>
 
 #include "src/base/macros.h"
+#include "src/debug/debug-interface.h"
 #include "src/inspector/string-16.h"
+#include "src/inspector/v8-debugger.h"
 
 #include "include/v8.h"
 
@@ -43,6 +45,10 @@ class InspectedContext {
   InjectedScript* createInjectedScript(int sessionId);
   void discardInjectedScript(int sessionId);
 
+  bool addInternalObject(v8::Local<v8::Object> object,
+                         V8InternalValueType type);
+  V8InternalValueType getInternalType(v8::Local<v8::Object> object);
+
  private:
   friend class V8InspectorImpl;
   InspectedContext(V8InspectorImpl*, const V8ContextInfo&, int contextId);
@@ -59,6 +65,7 @@ class InspectedContext {
   std::unordered_set<int> m_reportedSessionIds;
   std::unordered_map<int, std::unique_ptr<InjectedScript>> m_injectedScripts;
   WeakCallbackData* m_weakCallbackData;
+  v8::Global<v8::debug::WeakMap> m_internalObjects;
 
   DISALLOW_COPY_AND_ASSIGN(InspectedContext);
 };
