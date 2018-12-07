@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e08a62f_03e7936d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2587,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-07T14:24:05Z",
+      "side": 1,
+      "message": "could you say\nif (use_existing_foreground_task \u0026\u0026 pending_foreground_task_ !\u003d nullptr) return;\n?\n\nThat way we could avoid the negation of use_existing_foreground_task, which makes the code harder to read.",
+      "revId": "6d6c463b929e19169d12cbaf9a2590388f8da1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe9796f4_45caf75f",
+        "filename": "src/wasm/module-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-07T14:24:05Z",
+      "side": 1,
+      "message": "time",
+      "range": {
+        "startLine": 126,
+        "startChar": 29,
+        "endLine": 126,
+        "endChar": 33
+      },
+      "revId": "6d6c463b929e19169d12cbaf9a2590388f8da1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
