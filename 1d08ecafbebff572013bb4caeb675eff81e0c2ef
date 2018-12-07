@@ -51,6 +51,24 @@
       "revId": "1d08ecafbebff572013bb4caeb675eff81e0c2ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1d32108_9003fe7c",
+        "filename": "test/mjsunit/regress/wasm/regress-680938.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-07T12:54:24Z",
+      "side": 0,
+      "message": "Could you just add the \u0027initial\u0027 property to make it work again?",
+      "parentUuid": "09d9bb24_fdce677c",
+      "revId": "1d08ecafbebff572013bb4caeb675eff81e0c2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
