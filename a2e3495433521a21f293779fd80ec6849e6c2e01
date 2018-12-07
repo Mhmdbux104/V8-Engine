@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7a82775f_61538bcc",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-07T08:35:45Z",
+      "side": 1,
+      "message": "Thanks, I removed the Operand() wrapper for consistency with other callsites.",
+      "parentUuid": "ad5b5a6f_36095c5a",
+      "range": {
+        "startLine": 693,
+        "startChar": 11,
+        "endLine": 693,
+        "endChar": 18
+      },
+      "revId": "a2e3495433521a21f293779fd80ec6849e6c2e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72347ce4_530a5caa",
         "filename": "src/code-stubs.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-06T20:32:35Z",
       "side": 1,
       "message": "\\o/",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "a2e3495433521a21f293779fd80ec6849e6c2e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c73c1ddf_ad79b06e",
+        "filename": "src/code-stubs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-07T08:35:45Z",
+      "side": 1,
+      "message": "🎉",
+      "parentUuid": "72347ce4_530a5caa",
       "range": {
         "startLine": 25,
         "startChar": 0,
