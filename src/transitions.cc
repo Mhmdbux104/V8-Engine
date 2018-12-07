@@ -615,11 +615,14 @@ Map TransitionArray::SearchDetailsAndGetTarget(int transition,
     PropertyDetails target_details =
         TransitionsAccessor::GetTargetDetails(key, target);
 
-    int cmp = CompareDetails(kind, attributes, target_details.kind(),
-                             target_details.attributes());
-    if (cmp == 0) {
-      return target;
-    } else if (cmp < 0) {
+    if (kind == target_details.kind()) {
+      if (attributes == target_details.attributes()) {
+        return target;
+      }
+      if (attributes < target_details.attributes()) {
+        break;
+      }
+    } else if (kind < target_details.kind()) {
       break;
     }
   }
