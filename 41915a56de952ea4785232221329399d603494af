@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "9bf2ca22_7ba45738",
+        "filename": "src/builtins/builtins-constructor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-07T11:56:49Z",
+      "side": 0,
+      "message": "nit: This is used by test/mjsunit/regress/regress-5295-2.js, we should adapt the test case. Does the test still make sense now that this flag is gone?",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 57
+      },
+      "revId": "41915a56de952ea4785232221329399d603494af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a92f6ae_df43caf2",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-07T11:56:49Z",
+      "side": 0,
+      "message": "nit: Please adapt \"heap.h\" accordingly as well.",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 27
+      },
+      "revId": "41915a56de952ea4785232221329399d603494af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b728644_b9cd6fe6",
         "filename": "test/cctest/compiler/test-run-stubs.cc",
         "patchSetId": 2

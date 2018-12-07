@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62a6fda2_846f3bd4",
+        "filename": "src/arm64/macro-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-07T11:56:49Z",
+      "side": 1,
+      "message": "nit: Lets move it down a few lines to below the fields, so that the fields stay together.",
+      "range": {
+        "startLine": 1250,
+        "startChar": 7,
+        "endLine": 1250,
+        "endChar": 30
+      },
+      "revId": "009f4f0149ec6a570a3dbca97011ff43506a4577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4087fbc4_dd38cbfd",
+        "filename": "src/builtins/builtins-constructor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-07T11:56:49Z",
+      "side": 1,
+      "message": "nit: Seems to be unused now, lets remove it.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "009f4f0149ec6a570a3dbca97011ff43506a4577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e70f63e1_38c33a9f",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-07T11:56:49Z",
+      "side": 1,
+      "message": "nit: Why is this include needed now? Could we get by with a forward declaration of some kind?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "009f4f0149ec6a570a3dbca97011ff43506a4577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62617a82_9c226c75",
+        "filename": "src/compiler/machine-graph-verifier.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-07T11:56:49Z",
+      "side": 1,
+      "message": "nit: Why? I don\u0027t think this needs to be renamed.",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "009f4f0149ec6a570a3dbca97011ff43506a4577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4d6ec4_993f4a5e",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-07T11:56:49Z",
+      "side": 1,
+      "message": "nit: Seems this was only used below, can we remove it?",
+      "range": {
+        "startLine": 2317,
+        "startChar": 5,
+        "endLine": 2317,
+        "endChar": 12
+      },
+      "revId": "009f4f0149ec6a570a3dbca97011ff43506a4577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bce516ae_006057f0",
+        "filename": "src/objects/code.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-07T11:56:49Z",
+      "side": 1,
+      "message": "As discussed offline, I think it is fine to keep the {STUB} code kind for now as long as it is still useful.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "009f4f0149ec6a570a3dbca97011ff43506a4577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94c475f5_bf619783",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-07T11:56:49Z",
+      "side": 1,
+      "message": "nit: Seems to be the same as the {BUILTIN} and the default case below. Can we just make this a fall-thru as well?",
+      "range": {
+        "startLine": 143,
+        "startChar": 8,
+        "endLine": 143,
+        "endChar": 77
+      },
+      "revId": "009f4f0149ec6a570a3dbca97011ff43506a4577",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
