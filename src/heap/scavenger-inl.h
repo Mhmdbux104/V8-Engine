@@ -423,11 +423,11 @@ void ScavengeVisitor::VisitPointers(HeapObject* host, MaybeObjectSlot start,
   return VisitPointersImpl(host, start, end);
 }
 
-void ScavengeVisitor::VisitCodeTarget(Code host, RelocInfo* rinfo) {
-  Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
-  FullObjectSlot slot(&target);
-  VisitPointersImpl(host, slot, slot + 1);
-}
+// void ScavengeVisitor::VisitCodeTarget(Code host, RelocInfo* rinfo) {
+//   Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+//   FullObjectSlot slot(&target);
+//   VisitPointersImpl(host, slot, slot + 1);
+// }
 
 template <typename TSlot>
 void ScavengeVisitor::VisitPointersImpl(HeapObject* host, TSlot start,

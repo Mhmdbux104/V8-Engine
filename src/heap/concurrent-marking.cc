@@ -447,6 +447,12 @@ class ConcurrentMarkingVisitor final
       UNREACHABLE();
     }
 
+    void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
+      // This should never happen, because target code address is not actually
+      // a memory location cointaining target address.
+      UNREACHABLE();
+    }
+
     void VisitCustomWeakPointers(HeapObject* host, ObjectSlot start,
                                  ObjectSlot end) override {
       DCHECK(host->IsJSWeakCell());

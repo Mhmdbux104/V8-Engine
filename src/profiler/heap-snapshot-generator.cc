@@ -676,23 +676,19 @@ class IndexedReferencesExtractor : public ObjectVisitor {
   }
   void VisitPointers(HeapObject* host, MaybeObjectSlot start,
                      MaybeObjectSlot end) override {
+    // [start,end) must be a sub-region of [parent_start_, parent_end), i.e.
+    // all the slots must point inside the object.
+    CHECK_LE(parent_start_, start);
+    CHECK_LE(end, parent_end_);
     int next_index = 0;
     for (MaybeObjectSlot p = start; p < end; ++p) {
-      int index = -1;
-      // |p| could be outside of the object, e.g., while visiting RelocInfo of
-      // code objects.
-      if (parent_start_ <= p && p < parent_end_) {
-        index = static_cast<int>(p - parent_start_);
-        if (generator_->visited_fields_[index]) {
-          generator_->visited_fields_[index] = false;
-          continue;
-        }
+      int index = static_cast<int>(p - parent_start_);
+      if (generator_->visited_fields_[index]) {
+        generator_->visited_fields_[index] = false;
+        continue;
       }
       HeapObject* heap_object;
       if ((*p)->GetHeapObject(&heap_object)) {
-        // The last parameter {field_offset} is only used to check some
-        // well-known skipped references, so passing -1 * kPointerSize
-        // for out-of-object slots is fine.
         generator_->SetHiddenReference(parent_obj_, parent_, next_index++,
                                        heap_object, index * kPointerSize);
       }
@@ -702,6 +698,12 @@ class IndexedReferencesExtractor : public ObjectVisitor {
   void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
     Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
     HeapEntry* child_entry = generator_->GetEntry(target);
+    DCHECK_NOT_NULL(child_entry);
+    parent_->SetIndexedAutoIndexReference(HeapGraphEdge::kHidden, child_entry);
+  }
+
+  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+    HeapEntry* child_entry = generator_->GetEntry(rinfo->target_object());
     DCHECK_NOT_NULL(child_entry);
     parent_->SetIndexedAutoIndexReference(HeapGraphEdge::kHidden, child_entry);
   }

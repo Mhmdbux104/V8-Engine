@@ -82,6 +82,13 @@ void HeapVisitor<ResultType, ConcreteVisitor>::VisitCodeTarget(
 }
 
 template <typename ResultType, typename ConcreteVisitor>
+void HeapVisitor<ResultType, ConcreteVisitor>::VisitEmbeddedPointer(
+    Code host, RelocInfo* rinfo) {
+  HeapObject* heap_object = rinfo->target_object();
+  Visit(heap_object->map(), heap_object);
+}
+
+template <typename ResultType, typename ConcreteVisitor>
 void HeapVisitor<ResultType, ConcreteVisitor>::VisitMapPointer(
     HeapObject* host, MapWordSlot map_slot) {
   DCHECK(!host->map_word().IsForwardingAddress());
