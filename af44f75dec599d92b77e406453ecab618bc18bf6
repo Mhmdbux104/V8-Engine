@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "f76952c9_ce06d484",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4259,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-07T10:13:41Z",
+      "side": 1,
+      "message": "I like that. So you propose to replace BufferReference by MemorySpan?",
+      "parentUuid": "81d94897_66eda9b7",
+      "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f4ad513_e6048d39",
         "filename": "include/v8.h",
         "patchSetId": 4
@@ -66,6 +84,30 @@
       "writtenOn": "2018-12-06T20:58:08Z",
       "side": 1,
       "message": "I don\u0027t see much std::vector usage in v8.h. Is there a reason for that? It seems like it would be possible to use that instead of creating another such struct here.",
+      "range": {
+        "startLine": 4276,
+        "startChar": 0,
+        "endLine": 4276,
+        "endChar": 2
+      },
+      "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4917e9f_9fed63b2",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4276,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-07T10:13:41Z",
+      "side": 1,
+      "message": "An std::vector provides more than we need here, especially methods to modify it. The OwnedBuffer makes it very obvious that this is an opaque byte buffer that should not be modified by the caller.\nApart from that, The OwnedBuffer only allows to be moved, so we can guarantee that there are not accidental copies. It\u0027s also smaller in memory.",
+      "parentUuid": "1f4ad513_e6048d39",
       "range": {
         "startLine": 4276,
         "startChar": 0,
