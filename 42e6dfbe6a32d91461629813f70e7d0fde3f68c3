@@ -81,6 +81,24 @@
       "revId": "42e6dfbe6a32d91461629813f70e7d0fde3f68c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17cba449_281ebd97",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-12-07T23:34:16Z",
+      "side": 1,
+      "message": "I think the efficiency here depends on which architecture, and which particular version of the chip as well. For example if we were just looking at minimum latencies in clock cycles, on X64 Haswell chips -\n\nS128Zero(), I32x4ReplaceLane(0) \u003d\u003e pxor, pinsrd \u003d\u003e 1 + 2\nI32x4Splat() \u003d\u003e movd, pshufd \u003d\u003e 1 + 1\n\nBut these are also different for different versions of hardware. Skylake and newer I suspect these numbers would carry over, but latencies for movd xmm, reg(32/64) vary anywhere between 1-3 clock cycles on older hardware. I suspect they\u0027re equivalent, so either way lgtm.",
+      "parentUuid": "c6fac25e_0b4787e3",
+      "revId": "42e6dfbe6a32d91461629813f70e7d0fde3f68c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
