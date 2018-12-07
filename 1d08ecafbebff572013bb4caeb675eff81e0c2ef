@@ -69,6 +69,24 @@
       "revId": "1d08ecafbebff572013bb4caeb675eff81e0c2ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13297dac_8c2b7b55",
+        "filename": "test/mjsunit/regress/wasm/regress-680938.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-12-07T13:46:02Z",
+      "side": 0,
+      "message": "I would need to pass a number in grow. I don\u0027t know what is supposed to test, that\u0027s why I removed it. I\u0027ll add it again.",
+      "parentUuid": "a1d32108_9003fe7c",
+      "revId": "1d08ecafbebff572013bb4caeb675eff81e0c2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
