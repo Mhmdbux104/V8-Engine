@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "cb785038_b2054484",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-12-07T22:43:02Z",
+      "side": 0,
+      "message": "Yes, it started to fail. When int is 32 bits, maximum can be up to 32 bits unsigned and this check cast it to a signed int. Also maximum can be equal to -1.\n\nWhat would you suggest to do? I don\u0027t really see the point of switching the cast to a 64 bits int (`maximum \u003d\u003d int64_t(maximum)`), since it\u0027s the same type.",
+      "parentUuid": "a0656585_dc9eb06e",
+      "revId": "1d08ecafbebff572013bb4caeb675eff81e0c2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09d9bb24_fdce677c",
         "filename": "test/mjsunit/regress/wasm/regress-680938.js",
         "patchSetId": 18
