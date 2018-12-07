@@ -15,10 +15,7 @@ namespace internal {
 
 class ConstructorBuiltins {
  public:
-  static int MaximumFunctionContextSlots() {
-    return FLAG_test_small_max_function_context_stub_size ? kSmallMaximumSlots
-                                                          : kMaximumSlots;
-  }
+  static int MaximumFunctionContextSlots() { return kMaximumSlots; }
 
   // Maximum number of elements in copied array (chosen so that even an array
   // backed by a double backing store will fit into new-space).
