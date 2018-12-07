@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be44f154_621a7895",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-07T15:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7b680b5_4f1f6a44",
+      "range": {
+        "startLine": 200,
+        "startChar": 6,
+        "endLine": 200,
+        "endChar": 27
+      },
+      "revId": "4f5aecc95949539af9ffce500408a47ffa44fde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c121540_2274ac07",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f53e30b7_d32c7cfb",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-07T15:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c121540_2274ac07",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 2
+      },
+      "revId": "4f5aecc95949539af9ffce500408a47ffa44fde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba234db6_3a71b442",
         "filename": "src/wasm/wasm-serialization.cc",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "4f5aecc95949539af9ffce500408a47ffa44fde9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3568b740_6257574e",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-07T15:31:00Z",
+      "side": 1,
+      "message": "Interesting. I don\u0027t know why the presubmit check does not complain here. Added the \"explicit\" anyway.\nEdit: It\u0027s the V8_EXPORT_PRIVATE decorator. This cpplint fix will make it find this: https://github.com/google/styleguide/pull/422",
+      "parentUuid": "ba234db6_3a71b442",
+      "range": {
+        "startLine": 443,
+        "startChar": 2,
+        "endLine": 443,
+        "endChar": 26
+      },
+      "revId": "4f5aecc95949539af9ffce500408a47ffa44fde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
