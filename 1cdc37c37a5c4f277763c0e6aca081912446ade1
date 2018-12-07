@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56a599c9_425fb41f",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-07T11:25:01Z",
+      "side": 1,
+      "message": "Can we rename this (in another CL is fine) to MaybeLoadFeedbackVector or something?",
+      "revId": "1cdc37c37a5c4f277763c0e6aca081912446ade1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2421e4d6_1d631502",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2379,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-07T11:25:01Z",
+      "side": 1,
+      "message": "Again, as followup is fine, but how about making this something like:\n\nTNode\u003cFeedbackVector\u003e feedback_vector \u003d LoadFeedbackVectorIfExists(\u0026no_feedback);",
+      "revId": "1cdc37c37a5c4f277763c0e6aca081912446ade1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f63502_1f1a4915",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-07T11:25:01Z",
+      "side": 1,
+      "message": "maybe_vector (with MaybeHandle?).",
+      "revId": "1cdc37c37a5c4f277763c0e6aca081912446ade1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
