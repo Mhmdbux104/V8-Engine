@@ -2101,8 +2101,8 @@ uint32_t WasmGraphBuilder::GetExceptionEncodedSize(
         encoded_size += 4;
         break;
       case wasm::kWasmS128:
-        // TODO(mstarzinger): Implement and test this case.
-        UNIMPLEMENTED();
+        DCHECK_EQ(8, ComputeEncodedElementSize(sig->GetParam(i)));
+        encoded_size += 8;
         break;
       case wasm::kWasmAnyRef:
         encoded_size += 1;
@@ -2149,6 +2149,21 @@ Node* WasmGraphBuilder::Throw(uint32_t exception_index,
         BuildEncodeException32BitValue(values_array, &index, upper32);
         Node* lower32 = graph()->NewNode(m->TruncateInt64ToInt32(), value);
         BuildEncodeException32BitValue(values_array, &index, lower32);
+        break;
+      }
+      case wasm::kWasmS128: {
+        BuildEncodeException32BitValue(
+            values_array, &index,
+            graph()->NewNode(m->I32x4ExtractLane(0), value));
+        BuildEncodeException32BitValue(
+            values_array, &index,
+            graph()->NewNode(m->I32x4ExtractLane(1), value));
+        BuildEncodeException32BitValue(
+            values_array, &index,
+            graph()->NewNode(m->I32x4ExtractLane(2), value));
+        BuildEncodeException32BitValue(
+            values_array, &index,
+            graph()->NewNode(m->I32x4ExtractLane(3), value));
         break;
       }
       case wasm::kWasmAnyRef:
@@ -2267,6 +2282,22 @@ Node** WasmGraphBuilder::GetExceptionValues(
       case wasm::kWasmF64: {
         value = Unop(wasm::kExprF64ReinterpretI64,
                      BuildDecodeException64BitValue(values_array, &index));
+        break;
+      }
+      case wasm::kWasmS128: {
+        value = S128Zero();
+        value = graph()->NewNode(
+            mcgraph()->machine()->I32x4ReplaceLane(0), value,
+            BuildDecodeException32BitValue(values_array, &index));
+        value = graph()->NewNode(
+            mcgraph()->machine()->I32x4ReplaceLane(1), value,
+            BuildDecodeException32BitValue(values_array, &index));
+        value = graph()->NewNode(
+            mcgraph()->machine()->I32x4ReplaceLane(2), value,
+            BuildDecodeException32BitValue(values_array, &index));
+        value = graph()->NewNode(
+            mcgraph()->machine()->I32x4ReplaceLane(3), value,
+            BuildDecodeException32BitValue(values_array, &index));
         break;
       }
       case wasm::kWasmAnyRef:
