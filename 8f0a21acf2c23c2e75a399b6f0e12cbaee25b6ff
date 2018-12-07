@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f13e0eb_0b5ec6ab",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4567,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-12-07T14:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "379be7e5_c29e4a1c",
+      "range": {
+        "startLine": 4567,
+        "startChar": 29,
+        "endLine": 4567,
+        "endChar": 58
+      },
+      "revId": "8f0a21acf2c23c2e75a399b6f0e12cbaee25b6ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f467249_19147d3d",
         "filename": "test/message/fail/missing-brace-after-function-body.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "8f0a21acf2c23c2e75a399b6f0e12cbaee25b6ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aaff983_3095ef33",
+        "filename": "test/message/fail/missing-brace-after-function-body.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-12-07T14:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f467249_19147d3d",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 15
+      },
+      "revId": "8f0a21acf2c23c2e75a399b6f0e12cbaee25b6ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
