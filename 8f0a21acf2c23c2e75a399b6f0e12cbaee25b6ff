@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "379be7e5_c29e4a1c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4567,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-12-07T12:14:31Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think this part does anything, if we passed the first part of the if clause, the end_token is always Token::RBRACE. Not sure if we\u0027d like to make this a DCHECK inside the if. No strong opinions. (I was confused for a while, wondering how do we know that the } we\u0027re looking for is the end } of a function, but I think this function is only called in that case. E.g., we don\u0027t call ParseStatementList for parsing the body of an if statement.\n\n(See the suggestions for added tests, which will catch the error if we start using this function for those purposes.)",
+      "range": {
+        "startLine": 4567,
+        "startChar": 29,
+        "endLine": 4567,
+        "endChar": 58
+      },
+      "revId": "8f0a21acf2c23c2e75a399b6f0e12cbaee25b6ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f467249_19147d3d",
+        "filename": "test/message/fail/missing-brace-after-function-body.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-12-07T12:14:31Z",
+      "side": 1,
+      "message": "Can you also add tests for eager functions, arrow functions etc. and cases where you *don\u0027t* want this error message to occur, such as:\n\nif (true) {\n\nlet {a: b} \u003d {\n\nif (a \u003d\u003d 1\n\netc.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 15
+      },
+      "revId": "8f0a21acf2c23c2e75a399b6f0e12cbaee25b6ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
