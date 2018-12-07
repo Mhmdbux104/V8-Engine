@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b952a7c4_2667b65d",
+        "filename": "src/inspector/inspected-context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-12-07T21:01:40Z",
+      "side": 1,
+      "message": "Drop this one.",
+      "revId": "5d323e08ea2e729f6ec6de99ca679d5772e00b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78df0dd7_937c5d5b",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-12-07T21:01:40Z",
+      "side": 1,
+      "message": "Let\u0027s inline this one?",
+      "revId": "5d323e08ea2e729f6ec6de99ca679d5772e00b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2546bda_23cbf2ed",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-12-07T21:01:40Z",
+      "side": 1,
+      "message": "null-check getContext()?",
+      "revId": "5d323e08ea2e729f6ec6de99ca679d5772e00b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
