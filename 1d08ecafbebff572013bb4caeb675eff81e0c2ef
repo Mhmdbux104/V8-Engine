@@ -87,6 +87,24 @@
       "revId": "1d08ecafbebff572013bb4caeb675eff81e0c2ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e4a0439_4f01f762",
+        "filename": "test/mjsunit/regress/wasm/regress-680938.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-07T14:22:40Z",
+      "side": 0,
+      "message": "You should be able to access the bug: http://crbug.com/680938\n\nThere is this comment on the bug:\n\"This bug happens because WebAssembly.Memory.grow() doesn\u0027t handle the case where there is no instance associated with the memory.\"\n\nSo it should be enough to just create a small memory and grow it a bit.",
+      "parentUuid": "13297dac_8c2b7b55",
+      "revId": "1d08ecafbebff572013bb4caeb675eff81e0c2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
