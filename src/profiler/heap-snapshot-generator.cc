@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "src/api-inl.h"
+#include "src/assembler-inl.h"
 #include "src/conversions.h"
 #include "src/debug/debug.h"
 #include "src/global-handles.h"
@@ -696,6 +697,13 @@ class IndexedReferencesExtractor : public ObjectVisitor {
                                        heap_object, index * kPointerSize);
       }
     }
+  }
+
+  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
+    Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+    HeapEntry* child_entry = generator_->GetEntry(target);
+    DCHECK_NOT_NULL(child_entry);
+    parent_->SetIndexedAutoIndexReference(HeapGraphEdge::kHidden, child_entry);
   }
 
  private:

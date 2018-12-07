@@ -96,6 +96,11 @@ class HeapVisitor : public ObjectVisitor {
   V8_INLINE ResultType Visit(Map map, HeapObject* object);
 
  protected:
+  // Visitation of pointers embedded into code in general case can't be
+  // expressed via visitation of a slot. Therefore custom implementation is
+  // required.
+  V8_INLINE void VisitCodeTarget(Code host, RelocInfo* rinfo) override;
+
   // A guard predicate for visiting the object.
   // If it returns false then the default implementations of the Visit*
   // functions bailout from iterating the object pointers.
