@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6be9f9e6_23f1788e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2154,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-07T12:15:29Z",
+      "side": 1,
+      "message": "nit: no need for these braces.",
+      "range": {
+        "startLine": 2154,
+        "startChar": 27,
+        "endLine": 2154,
+        "endChar": 29
+      },
+      "revId": "42e6dfbe6a32d91461629813f70e7d0fde3f68c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd5035fa_b1436eaa",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-07T12:15:29Z",
+      "side": 1,
+      "message": "Is it more efficient to use I32x4Splat for the first value, instead of initializing with 0 and then filling the first lane?",
+      "revId": "42e6dfbe6a32d91461629813f70e7d0fde3f68c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
