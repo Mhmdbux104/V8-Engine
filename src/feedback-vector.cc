@@ -690,7 +690,6 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
       }
       return MONOMORPHIC;
     }
-
     case FeedbackSlotKind::kCloneObject: {
       if (feedback == MaybeObject::FromObject(
                           *FeedbackVector::UninitializedSentinel(isolate))) {
@@ -707,7 +706,6 @@ InlineCacheState FeedbackNexus::StateFromFeedback() const {
       DCHECK(feedback->GetHeapObjectAssumeStrong()->IsWeakFixedArray());
       return POLYMORPHIC;
     }
-
     case FeedbackSlotKind::kInvalid:
     case FeedbackSlotKind::kKindsNumber:
       UNREACHABLE();
