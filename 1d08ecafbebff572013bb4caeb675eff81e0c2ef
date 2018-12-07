@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "860a7086_9b109286",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-07T22:56:00Z",
+      "side": 0,
+      "message": "I think the right thing to do is to push the uint32_t into this function as well. {initial} is already a uint32_t, and it looks like there are only two callers of WasmTableObject::New so this should be pretty easy.\n\nThen we won\u0027t need the DCHECK at all.",
+      "parentUuid": "cb785038_b2054484",
+      "revId": "1d08ecafbebff572013bb4caeb675eff81e0c2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09d9bb24_fdce677c",
         "filename": "test/mjsunit/regress/wasm/regress-680938.js",
         "patchSetId": 18
