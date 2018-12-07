@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fa120d71_600a5bc4",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-07T13:17:06Z",
+      "side": 1,
+      "message": "I will do this in the follow up cl along with LoadFeedbackVectorIfExists. I think we may not need this at all once we have LoadFeedbackVectorIfExists.",
+      "parentUuid": "56a599c9_425fb41f",
+      "revId": "1cdc37c37a5c4f277763c0e6aca081912446ade1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2421e4d6_1d631502",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2018-12-07T11:25:01Z",
       "side": 1,
       "message": "Again, as followup is fine, but how about making this something like:\n\nTNode\u003cFeedbackVector\u003e feedback_vector \u003d LoadFeedbackVectorIfExists(\u0026no_feedback);",
+      "revId": "1cdc37c37a5c4f277763c0e6aca081912446ade1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f7cbe66_2bb0e772",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2379,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-07T13:17:06Z",
+      "side": 1,
+      "message": "I will do it in a followup cl across all the bytecode handlers.",
+      "parentUuid": "2421e4d6_1d631502",
       "revId": "1cdc37c37a5c4f277763c0e6aca081912446ade1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "1cdc37c37a5c4f277763c0e6aca081912446ade1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507d7aa8_307622b3",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-07T13:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10f63502_1f1a4915",
+      "revId": "1cdc37c37a5c4f277763c0e6aca081912446ade1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
