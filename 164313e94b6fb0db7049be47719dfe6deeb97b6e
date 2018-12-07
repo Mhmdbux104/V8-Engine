@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d4bf3ad_73cd5054",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29355,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-07T15:03:48Z",
+      "side": 1,
+      "message": "Test name says \"map\", the test tests set :)",
+      "range": {
+        "startLine": 29355,
+        "startChar": 12,
+        "endLine": 29355,
+        "endChar": 15
+      },
+      "revId": "164313e94b6fb0db7049be47719dfe6deeb97b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
