@@ -105,6 +105,24 @@
       "revId": "1d08ecafbebff572013bb4caeb675eff81e0c2ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec7e34c1_e7c34087",
+        "filename": "test/mjsunit/regress/wasm/regress-680938.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2018-12-07T14:54:01Z",
+      "side": 0,
+      "message": "Ok! thanks.",
+      "parentUuid": "0e4a0439_4f01f762",
+      "revId": "1d08ecafbebff572013bb4caeb675eff81e0c2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
