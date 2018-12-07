@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4c0dc9b_d7c0bdaf",
+        "filename": "src/builtins/builtins-constructor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-07T12:49:34Z",
+      "side": 0,
+      "message": "Did a bit of digging in git history and ended up adding the flag back as it still seems useful after all for this one test. Nice find, thanks. (A different q may be if it makes sense to support a runtime flag just for a single mjsunit test.)",
+      "parentUuid": "9bf2ca22_7ba45738",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 57
+      },
+      "revId": "41915a56de952ea4785232221329399d603494af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb8b7cbb_13f83b8c",
         "filename": "src/code-stubs.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "99f4d283_c10ecedb",
+        "filename": "src/code-stubs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-07T12:49:34Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "fb8b7cbb_13f83b8c",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "41915a56de952ea4785232221329399d603494af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a92f6ae_df43caf2",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "41915a56de952ea4785232221329399d603494af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb8767da_cce15701",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-07T12:49:34Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "4a92f6ae_df43caf2",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 27
+      },
+      "revId": "41915a56de952ea4785232221329399d603494af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
