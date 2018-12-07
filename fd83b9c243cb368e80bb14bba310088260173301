@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff368104_6ed33346",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-12-07T10:27:11Z",
+      "side": 1,
+      "message": "Randomg side-not: could you add a comment that me magic +1 is for the linking bucket chains together :) (or rename it to kChainEntrySize in a separate CL).",
+      "revId": "fd83b9c243cb368e80bb14bba310088260173301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
