@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7b680b5_4f1f6a44",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-07T12:35:06Z",
+      "side": 1,
+      "message": "nit: Lets add a brief comment here (or somewhere in this class) that it only deals with the isolate-independent external references. Just to make it double-clear what is going on. :)",
+      "range": {
+        "startLine": 200,
+        "startChar": 6,
+        "endLine": 200,
+        "endChar": 27
+      },
+      "revId": "4f5aecc95949539af9ffce500408a47ffa44fde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c121540_2274ac07",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-07T12:35:06Z",
+      "side": 1,
+      "message": "nit: Empty newline after class definition for readability.",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 2
+      },
+      "revId": "4f5aecc95949539af9ffce500408a47ffa44fde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba234db6_3a71b442",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-07T12:35:06Z",
+      "side": 1,
+      "message": "question: Shouldn\u0027t this be marked \"explicit\", I am surprised our presubmit check doesn\u0027t complain about this.",
+      "range": {
+        "startLine": 443,
+        "startChar": 2,
+        "endLine": 443,
+        "endChar": 26
+      },
+      "revId": "4f5aecc95949539af9ffce500408a47ffa44fde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
