@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2e7c569_131c1f1c",
+        "filename": "tools/try_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-07T14:18:56Z",
+      "side": 1,
+      "message": "As discussed, renamed this flat to --odroid32 to match how we name android devices below, which are also arm32.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "2d8d6d4f6343d96e3e0ec719668e976c835a8437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
