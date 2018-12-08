@@ -5190,11 +5190,11 @@ class V8_EXPORT RegExp : public Object {
   enum Flags {
     kNone = 0,
     kGlobal = 1 << 0,
-    kIgnoreCase = 1 << 1,
-    kMultiline = 1 << 2,
-    kSticky = 1 << 3,
-    kUnicode = 1 << 4,
-    kDotAll = 1 << 5,
+    kIgnoreCase = 1 << 2,
+    kMultiline = 1 << 6,
+    kSticky = 1 << 18,
+    kUnicode = 1 << 14,
+    kDotAll = 1 << 12,
   };
 
   /**
