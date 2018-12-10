@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "36bb2ce3_089e6470",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-10T15:41:26Z",
+      "side": 1,
+      "message": "I\u0027ll clean this up in a follow-up CL.",
+      "parentUuid": "f59d366d_cd546c05",
+      "range": {
+        "startLine": 2146,
+        "startChar": 25,
+        "endLine": 2146,
+        "endChar": 39
+      },
+      "revId": "db5ab07437061e5c36769c358286ac16cd04c270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26fd552f_1e165b7f",
         "filename": "src/heap/remembered-set.h",
         "patchSetId": 4
@@ -63,6 +87,24 @@
       "revId": "db5ab07437061e5c36769c358286ac16cd04c270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14cf5606_1b843f4e",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-10T15:41:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "26fd552f_1e165b7f",
+      "revId": "db5ab07437061e5c36769c358286ac16cd04c270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
