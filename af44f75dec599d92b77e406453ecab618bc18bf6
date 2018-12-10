@@ -163,6 +163,30 @@
       "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e7c1cc2_a4135411",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4281,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-10T10:46:13Z",
+      "side": 1,
+      "message": "Also, should this be marked \"explicit\"?",
+      "parentUuid": "93a8ebd3_58e3d622",
+      "range": {
+        "startLine": 4281,
+        "startChar": 21,
+        "endLine": 4281,
+        "endChar": 66
+      },
+      "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
