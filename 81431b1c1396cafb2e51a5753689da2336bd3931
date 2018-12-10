@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19d20fd3_8bea950e",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 11
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-12-10T15:15:13Z",
+      "side": 1,
+      "message": "This is a workaround for this failure: https://ci.chromium.org/p/v8/builders/luci.v8.try/v8_linux_arm_rel_ng_triggered/b8927525551960366128\n\nFor some reason, the test is successful on arm64, but fails on 32-bit arm. Is there some difference in our compilation decisions between those two architectures?",
+      "range": {
+        "startLine": 460,
+        "startChar": 42,
+        "endLine": 460,
+        "endChar": 53
+      },
+      "revId": "81431b1c1396cafb2e51a5753689da2336bd3931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
