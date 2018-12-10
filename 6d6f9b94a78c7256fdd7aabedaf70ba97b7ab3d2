@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43e4785f_47c1071d",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-12-10T15:01:30Z",
+      "side": 0,
+      "message": "Not sure how this is redundant. It is meant to copy the {values} over into {buffer}. Or did you mean to pass {values} to do BUILD(Return)?",
+      "revId": "6d6f9b94a78c7256fdd7aabedaf70ba97b7ab3d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
