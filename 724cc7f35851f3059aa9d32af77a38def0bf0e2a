@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8376419_7e985668",
+        "filename": "src/bailout-reason.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-10T12:33:32Z",
+      "side": 1,
+      "message": "I think one new error message is enough. like \"unexpected value of thread_in_wasm flag\".",
+      "revId": "724cc7f35851f3059aa9d32af77a38def0bf0e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb4db95a_1330eaf3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4567,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-10T12:33:32Z",
+      "side": 1,
+      "message": "The Runtime_Abort function never uses the context, so we can just pass NoContext() here (and avoid the js_context argument).",
+      "range": {
+        "startLine": 4567,
+        "startChar": 53,
+        "endLine": 4567,
+        "endChar": 63
+      },
+      "revId": "724cc7f35851f3059aa9d32af77a38def0bf0e2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
