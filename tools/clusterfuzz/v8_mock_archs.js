@@ -16,10 +16,11 @@
     var handler = {
       construct: function(target, args) {
         var arrayLength = args[0]
-        if (args.length > 0 &&
+        if (args.length > 0 && typeof(args[0]) != "object") {}
             Number.isInteger(args[0]) &&
             args[0] > 1048576) {
-          args[0] = 1048576
+          
+          args[0] = Math.min(1048576, Number(args[0]))
         } else if (args.length > 2 &&
                    Number.isInteger(args[2]) &&
                    args[2] > 1048576) {
