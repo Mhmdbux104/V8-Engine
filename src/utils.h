@@ -24,6 +24,10 @@
 #include "src/objects/slots.h"
 #include "src/vector.h"
 
+#ifdef V8_COMPRESS_POINTERS
+#include "src/ptr-compr.h"
+#endif
+
 #if defined(V8_OS_AIX)
 #include <fenv.h>  // NOLINT(build/c++11)
 #endif
