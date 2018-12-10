@@ -117,6 +117,52 @@
       "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da4ea829_69ecbaf9",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4278,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-10T10:43:53Z",
+      "side": 1,
+      "message": "nit: Since {NativeModule} is an internal concept, and embedder would not need to go dig into internal to find out what a {NativeModule} is. Can we phrase the comment somehow differently without referring to internal concepts?",
+      "range": {
+        "startLine": 4278,
+        "startChar": 20,
+        "endLine": 4278,
+        "endChar": 32
+      },
+      "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93a8ebd3_58e3d622",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4281,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-10T10:43:53Z",
+      "side": 1,
+      "message": "nit: This constructor is not usable by an embedder, since {NativeModule} is an internal structure. I\u0027d vote for making it a private constructor to make that crystal clear. The {WasmModuleObject} that constructs these can be made a friend.",
+      "range": {
+        "startLine": 4281,
+        "startChar": 21,
+        "endLine": 4281,
+        "endChar": 66
+      },
+      "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
