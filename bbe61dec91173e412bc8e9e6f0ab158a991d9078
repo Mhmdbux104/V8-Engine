@@ -113,6 +113,324 @@
       "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5395df26_5fd4833d",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c62c455_bca95f47",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: sort imports alphabetically",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78604ec0_f5c88c8d",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: 2 empty lines between imports and first top-level declaration.",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81c07cd5_e2201360",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "Use tempfile.mkstemp, mktemp is deprecated",
+      "range": {
+        "startLine": 14,
+        "startChar": 27,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2e4a84a_4da8b59d",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "467502bd_3451dae6",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6aaba1e_23f1727f",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "Ditto. Use tempfile.mkstemp.",
+      "range": {
+        "startLine": 21,
+        "startChar": 18,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "836610e5_d6be431a",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8cfaf35_a8e19380",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d891e923_62110380",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f641bb5f_b438c217",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c44888b3_d9f26bcd",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015fa945_9c4f14ea",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a07d9a1_9b486ada",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e43920f_d4e88ce4",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a83e3f7e_be4ebebc",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dddd6d18_48abe48e",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46d21344_8de7b110",
+        "filename": "tools/v8_presubmit_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:35:01Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
