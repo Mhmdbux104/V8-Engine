@@ -8,6 +8,7 @@
 #include "src/compiler/graph.h"
 #include "src/compiler/operation-typer.h"
 #include "src/globals.h"
+#include "src/zone/zone-containers.h"
 
 namespace v8 {
 namespace internal {
