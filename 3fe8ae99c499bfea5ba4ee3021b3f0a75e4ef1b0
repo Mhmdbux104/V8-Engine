@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0af2a7d_24ec5cdb",
+        "filename": "src/snapshot/natives-external.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-12-10T13:22:00Z",
+      "side": 1,
+      "message": "\u003d default?",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 19
+      },
+      "revId": "3fe8ae99c499bfea5ba4ee3021b3f0a75e4ef1b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
