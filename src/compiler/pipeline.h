@@ -72,8 +72,7 @@ class Pipeline : public AllStatic {
   static MaybeHandle<Code> GenerateCodeForCodeStub(
       Isolate* isolate, CallDescriptor* call_descriptor, Graph* graph,
       Schedule* schedule, Code::Kind kind, const char* debug_name,
-      int32_t builtin_index, JumpOptimizationInfo* jump_opt,
-      PoisoningMitigationLevel poisoning_level,
+      int32_t builtin_index, PoisoningMitigationLevel poisoning_level,
       const AssemblerOptions& options);
 
   // ---------------------------------------------------------------------------
