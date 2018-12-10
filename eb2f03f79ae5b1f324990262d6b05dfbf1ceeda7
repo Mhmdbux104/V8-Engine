@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b814641_6d9430c5",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4353,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-10T11:36:03Z",
+      "side": 1,
+      "message": "suggestion: We could preserve this comment on {CompiledWasmModule::GetWireBytesRef}.",
+      "range": {
+        "startLine": 4351,
+        "startChar": 0,
+        "endLine": 4353,
+        "endChar": 5
+      },
+      "revId": "eb2f03f79ae5b1f324990262d6b05dfbf1ceeda7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18bde779_7e616b91",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4366,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-10T11:36:03Z",
+      "side": 1,
+      "message": "suggestion: We could preserve this comment on {CompiledWasmModule::Serialize}.",
+      "range": {
+        "startLine": 4363,
+        "startChar": 0,
+        "endLine": 4366,
+        "endChar": 5
+      },
+      "revId": "eb2f03f79ae5b1f324990262d6b05dfbf1ceeda7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
