@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0072f18_550224f1",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-12-10T15:16:51Z",
+      "side": 1,
+      "message": "Resizing the stack shouldn\u0027t be necessary, as EndControl() resizes it anyway.",
+      "revId": "babddda953a69f130339676d686bd9a9a2dbdc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e0eedad_c8c7f53a",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-12-10T15:16:51Z",
+      "side": 1,
+      "message": "Error message should be s/merge/return/",
+      "revId": "babddda953a69f130339676d686bd9a9a2dbdc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
