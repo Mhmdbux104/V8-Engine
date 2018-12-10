@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a885b3eb_c05907f5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-10T14:50:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be also a MaybeObjectSlot because of the same reasons?",
+      "range": {
+        "startLine": 2146,
+        "startChar": 25,
+        "endLine": 2146,
+        "endChar": 39
+      },
+      "revId": "db5ab07437061e5c36769c358286ac16cd04c270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26fd552f_1e165b7f",
+        "filename": "src/heap/remembered-set.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-10T14:50:18Z",
+      "side": 1,
+      "message": "Just moved these three methods to private section and used FullMaybeObjectSlot because they refer to the stack locations.",
+      "revId": "db5ab07437061e5c36769c358286ac16cd04c270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
