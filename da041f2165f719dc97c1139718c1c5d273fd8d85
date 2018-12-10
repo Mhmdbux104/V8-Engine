@@ -22,6 +22,30 @@
       "revId": "da041f2165f719dc97c1139718c1c5d273fd8d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e14c5a4_c04e3661",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4192,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-10T12:02:09Z",
+      "side": 1,
+      "message": "I found a way to deprecate the implicit constructor. We can then remove it after the next branch.",
+      "parentUuid": "be28d792_3350925f",
+      "range": {
+        "startLine": 4192,
+        "startChar": 2,
+        "endLine": 4192,
+        "endChar": 49
+      },
+      "revId": "da041f2165f719dc97c1139718c1c5d273fd8d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
