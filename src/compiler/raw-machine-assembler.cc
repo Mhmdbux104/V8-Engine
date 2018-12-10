@@ -57,27 +57,7 @@ Node* RawMachineAssembler::RelocatableIntPtrConstant(intptr_t value,
              : RelocatableInt32Constant(static_cast<int>(value), rmode);
 }
 
-Schedule* RawMachineAssembler::Export() {
-  // Compute the correct codegen order.
-  DCHECK(schedule_->rpo_order()->empty());
-  if (FLAG_trace_turbo_scheduler) {
-    PrintF("--- RAW SCHEDULE -------------------------------------------\n");
-    StdoutStream{} << *schedule_;
-  }
-  schedule_->EnsureCFGWellFormedness();
-  Scheduler::ComputeSpecialRPO(zone(), schedule_);
-  schedule_->PropagateDeferredMark();
-  if (FLAG_trace_turbo_scheduler) {
-    PrintF("--- EDGE SPLIT AND PROPAGATED DEFERRED SCHEDULE ------------\n");
-    StdoutStream{} << *schedule_;
-  }
-  // Invalidate RawMachineAssembler.
-  Schedule* schedule = schedule_;
-  schedule_ = nullptr;
-  return schedule;
-}
-
-Graph* RawMachineAssembler::ExportForOptimization() {
+Graph* RawMachineAssembler::Export() {
   // Compute the correct codegen order.
   DCHECK(schedule_->rpo_order()->empty());
   if (FLAG_trace_turbo_scheduler) {

@@ -427,30 +427,6 @@ void Schedule::MovePhis(BasicBlock* from, BasicBlock* to) {
   }
 }
 
-void Schedule::PropagateDeferredMark() {
-  // Push forward the deferred block marks through newly inserted blocks and
-  // other improperly marked blocks until a fixed point is reached.
-  // TODO(danno): optimize the propagation
-  bool done = false;
-  while (!done) {
-    done = true;
-    for (auto block : all_blocks_) {
-      if (!block->deferred()) {
-        bool deferred = block->PredecessorCount() > 0;
-        for (auto pred : block->predecessors()) {
-          if (!pred->deferred() && (pred->rpo_number() < block->rpo_number())) {
-            deferred = false;
-          }
-        }
-        if (deferred) {
-          block->set_deferred(true);
-          done = false;
-        }
-      }
-    }
-  }
-}
-
 void Schedule::AddSuccessor(BasicBlock* block, BasicBlock* succ) {
   block->AddSuccessor(succ);
   succ->AddPredecessor(block);
