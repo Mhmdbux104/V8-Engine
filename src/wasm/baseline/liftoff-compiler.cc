@@ -1091,13 +1091,7 @@ class LiftoffCompiler {
         static_cast<uint32_t>(descriptor_->StackParameterCount()));
   }
 
-  void DoReturn(FullDecoder* decoder, Vector<Value> /*values*/, bool implicit) {
-    // Liftoff never breaks to the implicit return. It returns directly
-    // instead. So we only need to generate return code here if we actually fall
-    // thru from the function block.
-    DCHECK_IMPLIES(implicit, decoder->control_depth() == 1);
-    if (implicit && !decoder->control_at(0)->reachable()) return;
-
+  void DoReturn(FullDecoder* decoder, Vector<Value> /*values*/) {
     ReturnImpl(decoder);
   }
 
@@ -1260,15 +1254,15 @@ class LiftoffCompiler {
 
   void Br(FullDecoder* decoder, Control* target) { BrImpl(target); }
 
-  void BrIf(FullDecoder* decoder, const Value& cond, Control* target) {
+  void BrIf(FullDecoder* decoder, const Value& cond, uint32_t depth) {
     Label cont_false;
     Register value = __ PopToRegister().gp();
     __ emit_cond_jump(kEqual, &cont_false, kWasmI32, value);
 
-    if (is_outermost(target, decoder)) {
+    if (is_outermost(depth, decoder)) {
       ReturnImpl(decoder);
     } else {
-      BrImpl(target);
+      BrImpl(decoder->control_at(depth));
     }
     __ bind(&cont_false);
   }
@@ -1923,6 +1917,10 @@ class LiftoffCompiler {
 
   bool is_outermost(Control* c, FullDecoder* decoder) {
     return c == decoder->control_at(decoder->control_depth() - 1);
+  }
+
+  bool is_outermost(uint32_t depth, FullDecoder* decoder) {
+    return depth == decoder->control_depth() - 1;
   }
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(LiftoffCompiler);
