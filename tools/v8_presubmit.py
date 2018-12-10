@@ -181,6 +181,12 @@ def CacheUnchangedFiles(cache_file_name):
 
   def CacheDecorator(process_files_fn):
     def DecoratedFunction(self, files):
+      try:
+        if not self._use_cache:
+          return process_files_fn(self, changed_files)
+      except:
+        pass
+
       changed_files = cache.FilterUnchangedFiles(files)
 
       files_to_change = process_files_fn(self, changed_files)
@@ -253,6 +259,8 @@ class CppLintProcessor(SourceFileProcessor):
   """
   Lint files to check that they follow the google code style.
   """
+  def __init__(self, use_cache=True):
+    self._use_cache = use_cache
 
   def IsRelevant(self, name):
     return name.endswith('.cc') or name.endswith('.h')
@@ -323,6 +331,9 @@ class TorqueFormatProcessor(SourceFileProcessor):
   """
   Check .tq files to verify they follow the Torque style guide.
   """
+
+  def __init__(self, use_cache=True):
+    self._use_cache = use_cache
 
   def IsRelevant(self, name):
     return name.endswith('.tq')
@@ -665,6 +676,9 @@ def GetOptions():
   result = optparse.OptionParser()
   result.add_option('--no-lint', help="Do not run cpplint", default=False,
                     action="store_true")
+  result.add_option('--no-linter-cache', help="Do not cache linter results", default=False,
+                    action="store_true")
+
   return result
 
 
@@ -675,11 +689,16 @@ def Main():
   success = True
   print "Running checkdeps..."
   success &= CheckDeps(workspace)
+
+  use_linter_cache = not options.no_linter_cache
+
   if not options.no_lint:
     print "Running C++ lint check..."
-    success &= CppLintProcessor().RunOnPath(workspace)
+    success &= CppLintProcessor(use_cache=use_linter_cache).RunOnPath(workspace)
+
   print "Running Torque formatting check..."
-  success &= TorqueFormatProcessor().RunOnPath(workspace)
+  success &= TorqueFormatProcessor(use_cache=use_linter_cache).RunOnPath(workspace)
+
   print "Running copyright header, trailing whitespaces and " \
         "two empty lines between declarations check..."
   success &= SourceProcessor().RunOnPath(workspace)
