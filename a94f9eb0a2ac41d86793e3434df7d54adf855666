@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9a68491_17fac6de",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-10T04:05:18Z",
+      "side": 1,
+      "message": "I was really hoping to be able to get rid of InternalArray and InternalPackedArray, there appears to be alot of arch specific builtin code that could go away: https://cs.chromium.org/search/?q\u003dInternalArrayConstructor+package:%5Echromium$\u0026sq\u003dpackage:chromium\u0026type\u003dcs\n\nUnfortunately I discovered Chromium is using this... https://github.com/chromium/chromium/blob/2ca8c5037021c9d2ecc00b787d58a31ed8fc8bcb/third_party/blink/renderer/core/streams/SimpleQueue.js#L38\n... which got me a bit worried that these weren\u0027t so \"Internal\" and there maybe more consumers out there.",
+      "revId": "a94f9eb0a2ac41d86793e3434df7d54adf855666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98db7b35_ffb7ab49",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-10T04:05:18Z",
+      "side": 1,
+      "message": "I\u0027m inlining the remaining parts of array.js here because of this test failure I wasn\u0027t sure how to resolve: https://gist.github.com/peterwmwong/6b3948c45ed56d35c9b227f21b214020#file-test-debug-cc-L30-L32\n\nI was thinking this would be okay for now as all this JS will eventually go away, let me know if you think otherwise.",
+      "revId": "a94f9eb0a2ac41d86793e3434df7d54adf855666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
