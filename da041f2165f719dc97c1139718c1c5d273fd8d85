@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be28d792_3350925f",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4192,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-10T11:03:46Z",
+      "side": 1,
+      "message": "suggestion: This has the potential to break embedders. Should we mention this fix in the \"V8 API Changes\" doc (see https://v8.dev/docs/api for details)?",
+      "range": {
+        "startLine": 4192,
+        "startChar": 2,
+        "endLine": 4192,
+        "endChar": 49
+      },
+      "revId": "da041f2165f719dc97c1139718c1c5d273fd8d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
