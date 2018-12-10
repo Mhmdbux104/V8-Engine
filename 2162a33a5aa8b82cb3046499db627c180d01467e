@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0e2e57b_c5da2f83",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5193,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-10T08:01:01Z",
+      "side": 1,
+      "message": "Can we have a short comment on why these values are chosen?",
+      "range": {
+        "startLine": 5193,
+        "startChar": 23,
+        "endLine": 5193,
+        "endChar": 24
+      },
+      "revId": "2162a33a5aa8b82cb3046499db627c180d01467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80bb471d_d0c50fa2",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16583,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-10T08:01:01Z",
+      "side": 1,
+      "message": "Do we really need this fast path?",
+      "range": {
+        "startLine": 16583,
+        "startChar": 1,
+        "endLine": 16583,
+        "endChar": 36
+      },
+      "revId": "2162a33a5aa8b82cb3046499db627c180d01467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db10faea_b1e0d086",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16599,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-10T08:01:01Z",
+      "side": 1,
+      "message": "Or invalid flag, if CharToFlag returns 0xFFFFFFFF.",
+      "range": {
+        "startLine": 16599,
+        "startChar": 9,
+        "endLine": 16599,
+        "endChar": 23
+      },
+      "revId": "2162a33a5aa8b82cb3046499db627c180d01467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "853a2574_585e1a70",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16607,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-10T08:01:01Z",
+      "side": 1,
+      "message": "I don\u0027t think we really need this line. We can just DCHECK this?",
+      "range": {
+        "startLine": 16607,
+        "startChar": 2,
+        "endLine": 16607,
+        "endChar": 37
+      },
+      "revId": "2162a33a5aa8b82cb3046499db627c180d01467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7b32e97_d557192d",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-10T08:01:01Z",
+      "side": 1,
+      "message": "Let\u0027s also STATIC_ASSERT that these are the same values as in v8.h.",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "2162a33a5aa8b82cb3046499db627c180d01467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
