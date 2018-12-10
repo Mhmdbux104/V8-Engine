@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ee5a20f_d78cfc01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T17:05:31Z",
+      "side": 1,
+      "message": "nit: presubmit or pre-submit",
+      "range": {
+        "startLine": 7,
+        "startChar": 56,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebffc421_07a5dbe5",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T17:05:31Z",
+      "side": 1,
+      "message": "This is undefined at this point. Did you mean to use \"files\" here?",
+      "range": {
+        "startLine": 186,
+        "startChar": 40,
+        "endLine": 186,
+        "endChar": 53
+      },
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ba35093_6d1fcb2c",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T17:05:31Z",
+      "side": 1,
+      "message": "Usualy, it\u0027s a good practice to specific exceptions or at least Exception base class. Why do you need this try-catch?",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 13
+      },
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d0260f4_8a87bf0e",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T17:05:31Z",
+      "side": 1,
+      "message": "IMHO this property should be defined in base class SourceFileProcessor below. Then it will be available everywhere. This is especially important since someone can start using CacheUnchangedFiles decorator on a method in another subclass of SourceFileProcessor and it will fail to find this property.",
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ec7dbaf_dad7f569",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T17:05:31Z",
+      "side": 1,
+      "message": "nit: 80 chars",
+      "range": {
+        "startLine": 679,
+        "startChar": 77,
+        "endLine": 679,
+        "endChar": 91
+      },
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a677a1c_3816cc97",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T17:05:31Z",
+      "side": 1,
+      "message": "nit: 80 chars",
+      "range": {
+        "startLine": 700,
+        "startChar": 80,
+        "endLine": 700,
+        "endChar": 83
+      },
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cd5d671_3cf52ec8",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T17:05:31Z",
+      "side": 1,
+      "message": "Is this also a linter processor? The name does not suggest that. What about SourceProcessor and StatusFilesProcessor below. If we include Torque, then we probably also want to include them, shouldn\u0027t we?",
+      "range": {
+        "startLine": 700,
+        "startChar": 13,
+        "endLine": 700,
+        "endChar": 34
+      },
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
