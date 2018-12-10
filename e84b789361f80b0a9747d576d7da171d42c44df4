@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af798136_409aaec1",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-12-10T13:07:45Z",
+      "side": 1,
+      "message": "This is not necessary anymore. You can also just expose IsJSTypedArray to Torque and use %RawObjectCast to cast the type. See CastHeapObject\u003cContext\u003e for an example.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 3
+      },
+      "revId": "e84b789361f80b0a9747d576d7da171d42c44df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca89cd1a_8c35e904",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4299,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-12-10T13:07:45Z",
+      "side": 1,
+      "message": "native_prologue_script",
+      "range": {
+        "startLine": 4299,
+        "startChar": 25,
+        "endLine": 4299,
+        "endChar": 45
+      },
+      "revId": "e84b789361f80b0a9747d576d7da171d42c44df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
