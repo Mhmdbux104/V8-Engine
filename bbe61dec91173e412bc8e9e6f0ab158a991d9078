@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b75c92d9_e347b5cd",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:24:42Z",
+      "side": 1,
+      "message": "Typically, decorators and functions in infra code are using lower_case_naming, but I can see that here are already existing functions named using CamelCase. I\u0027d prefer to keep that for classes only though.\n\nMichael, WDYT?",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5103a4d5_d0f46d4b",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:24:42Z",
+      "side": 1,
+      "message": "Please add docstring explaining what cache_file_name is and expected parameters/return value in the decorated function.",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da78a480_45fec815",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:24:42Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f43718a_6b94fa7b",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:24:42Z",
+      "side": 1,
+      "message": "Ditto about naming. Also DecoratedFunction below.",
+      "range": {
+        "startLine": 182,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 20
+      },
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3709112d_8990d9ba",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:24:42Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e279c5_48b77827",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-10T20:24:42Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
