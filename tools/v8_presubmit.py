@@ -174,6 +174,27 @@ class FileContentsCache(object):
       self.sums.pop(file)
 
 
+def CacheUnchangedFiles(cache_file_name):
+  cache = FileContentsCache(cache_file_name)
+
+  cache.Load()
+
+  def CacheDecorator(process_files_fn):
+    def DecoratedFunction(self, files):
+      changed_files = cache.FilterUnchangedFiles(files)
+
+      files_to_change = process_files_fn(self, changed_files)
+
+      for file in files_to_change:
+        cache.RemoveFile(file)
+
+      cache.Save()
+
+      return files_to_change
+    return DecoratedFunction
+  return CacheDecorator
+
+
 class SourceFileProcessor(object):
   """
   Utility class that can run through a directory structure, find all relevant
@@ -260,13 +281,11 @@ class CppLintProcessor(SourceFileProcessor):
 
     return None
 
-  def ProcessFiles(self, files):
-    good_files_cache = FileContentsCache('.cpplint-cache')
-    good_files_cache.Load()
-    files = good_files_cache.FilterUnchangedFiles(files)
+  @CacheUnchangedFiles('.cpplint-cache')
+  def _ProcessFiles(self, files):
     if len(files) == 0:
       print 'No changes in C/C++ files detected. Skipping cpplint check.'
-      return True
+      return []
 
     filters = ",".join([n for n in LINT_RULES])
     cpplint = self.GetCpplintScript(TOOLS_PATH)
@@ -286,14 +305,19 @@ class CppLintProcessor(SourceFileProcessor):
       print "\nCaught KeyboardInterrupt, terminating workers."
       sys.exit(1)
 
-    for i in range(len(files)):
-      if results[i] > 0:
-        good_files_cache.RemoveFile(files[i])
+    unformatted_files = []
+    for index, errors in enumerate(results):
+      if errors > 0:
+        unformatted_files.append(files[index])
 
-    total_errors = sum(results)
-    print "Total C/C++ files found that require formatting: %d" % total_errors
-    good_files_cache.Save()
-    return total_errors == 0
+    print "Total C/C++ files found that require formatting: %d" % len(unformatted_files)
+
+    return unformatted_files
+
+  def ProcessFiles(self, files):
+    unchanged_files = self._ProcessFiles(files)
+
+    return unchanged_files == []
 
 class TorqueFormatProcessor(SourceFileProcessor):
   """
@@ -317,13 +341,11 @@ class TorqueFormatProcessor(SourceFileProcessor):
 
     return None
 
-  def ProcessFiles(self, files):
-    good_files_cache = FileContentsCache('.torquelint-cache')
-    good_files_cache.Load()
-    files = good_files_cache.FilterUnchangedFiles(files)
+  @CacheUnchangedFiles('.torquelint-cache')
+  def _ProcessFiles(self, files):
     if len(files) == 0:
       print 'No changes in Torque files detected. Skipping Torque lint check.'
-      return True
+      return []
 
     torquelint = self.GetTorquelintScript()
     if torquelint is None:
@@ -341,14 +363,20 @@ class TorqueFormatProcessor(SourceFileProcessor):
       print "\nCaught KeyboardInterrupt, terminating workers."
       sys.exit(1)
 
-    for i in range(len(files)):
-      if results[i] > 0:
-        good_files_cache.RemoveFile(files[i])
+    unformatted_files = []
+    for index, errors in enumerate(results):
+      if errors > 0:
+        unformatted_files.append(files[index])
 
-    total_errors = sum(results)
-    print "Total Torque files requiring formatting: %d" % total_errors
-    good_files_cache.Save()
-    return total_errors == 0
+    print "Total Torque files requiring formatting: %d" % len(unformatted_files)
+
+    return unformatted_files
+
+  def ProcessFiles(self, files):
+    unchanged_files = self._ProcessFiles(files)
+
+    return unchanged_files == []
+
 
 COPYRIGHT_HEADER_PATTERN = re.compile(
     r'Copyright [\d-]*20[0-1][0-9] the V8 project authors. All rights reserved.')
