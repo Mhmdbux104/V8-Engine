@@ -2371,7 +2371,7 @@ IGNITION_HANDLER(CreateRegExpLiteral, InterpreterAssembler) {
   Node* pattern = LoadConstantPoolEntryAtOperandIndex(0);
   Node* feedback_vector = LoadFeedbackVectorUnchecked();
   Node* slot_id = BytecodeOperandIdx(1);
-  Node* flags = SmiFromInt32(BytecodeOperandFlag(2));
+  Node* flags = SmiFromInt32(BytecodeOperandImm(2));
   Node* context = GetContext();
 
   VARIABLE(result, MachineRepresentation::kTagged);

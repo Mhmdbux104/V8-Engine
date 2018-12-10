@@ -16563,39 +16563,48 @@ Handle<Object> JSPromise::TriggerPromiseReactions(Isolate* isolate,
 
 namespace {
 
-JSRegExp::Flags RegExpFlagsFromString(Handle<String> flags, bool* success) {
+JSRegExp::Flags RegExpFlagsFromString(Isolate* isolate, Handle<String> flags,
+                                      bool* success) {
+  STATIC_ASSERT(JSRegExp::CharToFlag('g') == JSRegExp::kGlobal);
+  STATIC_ASSERT(JSRegExp::CharToFlag('i') == JSRegExp::kIgnoreCase);
+  STATIC_ASSERT(JSRegExp::CharToFlag('m') == JSRegExp::kMultiline);
+  STATIC_ASSERT(JSRegExp::CharToFlag('s') == JSRegExp::kDotAll);
+  STATIC_ASSERT(JSRegExp::CharToFlag('u') == JSRegExp::kUnicode);
+  STATIC_ASSERT(JSRegExp::CharToFlag('y') == JSRegExp::kSticky);
+
   JSRegExp::Flags value = JSRegExp::kNone;
   int length = flags->length();
+  if (length == 0) {
+    *success = true;
+    return value;
+  }
   // A longer flags string cannot be valid.
   if (length > JSRegExp::FlagCount()) return JSRegExp::Flags(0);
-  for (int i = 0; i < length; i++) {
-    JSRegExp::Flag flag = JSRegExp::kNone;
-    switch (flags->Get(i)) {
-      case 'g':
-        flag = JSRegExp::kGlobal;
-        break;
-      case 'i':
-        flag = JSRegExp::kIgnoreCase;
-        break;
-      case 'm':
-        flag = JSRegExp::kMultiline;
-        break;
-      case 's':
-        flag = JSRegExp::kDotAll;
-        break;
-      case 'u':
-        flag = JSRegExp::kUnicode;
-        break;
-      case 'y':
-        flag = JSRegExp::kSticky;
-        break;
-      default:
-        return JSRegExp::Flags(0);
+  if (flags->IsSeqOneByteString()) {
+    DisallowHeapAllocation no_gc;
+    SeqOneByteString seq_flags = SeqOneByteString::cast(*flags);
+    for (int i = 0; i < length; i++) {
+      JSRegExp::Flag flag =
+          JSRegExp::CharToFlag(seq_flags.SeqOneByteStringGet(i));
+      // Duplicate or invalid flag.
+      if (value & flag) return JSRegExp::Flags(0);
+      value |= flag;
     }
-    // Duplicate flag.
-    if (value & flag) return JSRegExp::Flags(0);
-    value |= flag;
+  } else {
+    flags = String::Flatten(isolate, flags);
+    DisallowHeapAllocation no_gc;
+    String::FlatContent flags_content = flags->GetFlatContent(no_gc);
+    for (int i = 0; i < length; i++) {
+      JSRegExp::Flag flag = JSRegExp::CharToFlag(flags_content.Get(i));
+      // Duplicate or invalid flag.
+      if (value & flag) return JSRegExp::Flags(0);
+      value |= flag;
+    }
   }
+  static const int kValidFlags = JSRegExp::kGlobal | JSRegExp::kIgnoreCase |
+                                 JSRegExp::kMultiline | JSRegExp::kDotAll |
+                                 JSRegExp::kUnicode | JSRegExp::kSticky;
+  if ((value & kValidFlags) != value) return JSRegExp::Flags(0);
   *success = true;
   return value;
 }
@@ -16694,7 +16703,7 @@ MaybeHandle<JSRegExp> JSRegExp::Initialize(Handle<JSRegExp> regexp,
                                            Handle<String> flags_string) {
   Isolate* isolate = regexp->GetIsolate();
   bool success = false;
-  Flags flags = RegExpFlagsFromString(flags_string, &success);
+  Flags flags = RegExpFlagsFromString(isolate, flags_string, &success);
   if (!success) {
     THROW_NEW_ERROR(
         isolate,
