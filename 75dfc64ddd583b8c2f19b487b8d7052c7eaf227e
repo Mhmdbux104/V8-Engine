@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "608f619b_15f61f11",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-10T16:27:15Z",
+      "side": 1,
+      "message": "I think this can just be SKIP, and could be moved down to debug-only below",
+      "range": {
+        "startLine": 157,
+        "startChar": 32,
+        "endLine": 158,
+        "endChar": 38
+      },
+      "revId": "75dfc64ddd583b8c2f19b487b8d7052c7eaf227e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
