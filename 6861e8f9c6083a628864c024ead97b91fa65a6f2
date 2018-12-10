@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e878d3ba_23439b04",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-12-10T12:24:41Z",
+      "side": 1,
+      "message": "It\u0027s important that we are strict with the expected outcomes:\n\n- run the test once with the original $DONOTEVALUATE, with FAIL as the only expected outcome\n- run the test once with $DONOTEVALUATE patched out, with PASS as the only expected outcome\n\nAny different outcome in either of those scenarios means one of these things:\n\n- we fixed a V8 spec bug, and have to update our test262.status file accordingly to mark the relevant tests as PASS\n- we detected (in the case of a new test) or introduced a new early error bug, and need to update test262.status to mark the test as FAIL_PHASE_ONLY\n\nBy making sure the test runner reports an error whenever these situations occur, we get notified of such work items.",
+      "parentUuid": "43b54da2_d25bfbb7",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 235,
+        "endChar": 19
+      },
+      "revId": "6861e8f9c6083a628864c024ead97b91fa65a6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbf758c7_4ad734b7",
         "filename": "tools/testrunner/outproc/test262.py",
         "patchSetId": 12
