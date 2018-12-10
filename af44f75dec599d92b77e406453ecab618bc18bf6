@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "7cd91532_3c88ff11",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4278,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-10T11:17:20Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "da4ea829_69ecbaf9",
+      "range": {
+        "startLine": 4278,
+        "startChar": 20,
+        "endLine": 4278,
+        "endChar": 32
+      },
+      "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93a8ebd3_58e3d622",
         "filename": "include/v8.h",
         "patchSetId": 4
@@ -187,6 +211,30 @@
       "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "458fcb0c_9dac1cab",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4281,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-10T11:17:20Z",
+      "side": 1,
+      "message": "Ack. Constructor is private now and explicit, conversion happens via Utils::Convert.",
+      "parentUuid": "2e7c1cc2_a4135411",
+      "range": {
+        "startLine": 4281,
+        "startChar": 21,
+        "endLine": 4281,
+        "endChar": 66
+      },
+      "revId": "af44f75dec599d92b77e406453ecab618bc18bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
