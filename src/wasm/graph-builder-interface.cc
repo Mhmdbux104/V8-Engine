@@ -250,9 +250,6 @@ class WasmGraphBuildingInterface {
     }
     size_t num_values = values.size();
     TFNode** buffer = GetNodes(values);
-    for (size_t i = 0; i < num_values; ++i) {
-      buffer[i] = values[i].node;
-    }
     BUILD(Return, static_cast<uint32_t>(values.size()), buffer);
   }
 
