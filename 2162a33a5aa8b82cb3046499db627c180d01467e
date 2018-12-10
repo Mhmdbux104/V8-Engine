@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bbc951e2_bebff7f3",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5193,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-10T23:09:44Z",
+      "side": 1,
+      "message": "Done. (There\u0027s already a comment in js-regexp.h; I\u0027ve put another one here.)",
+      "parentUuid": "c0e2e57b_c5da2f83",
+      "range": {
+        "startLine": 5193,
+        "startChar": 23,
+        "endLine": 5193,
+        "endChar": 24
+      },
+      "revId": "2162a33a5aa8b82cb3046499db627c180d01467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80bb471d_d0c50fa2",
         "filename": "src/objects.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "2162a33a5aa8b82cb3046499db627c180d01467e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad731e1_98db5a46",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16583,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-10T23:09:44Z",
+      "side": 1,
+      "message": "For correctness we don\u0027t need it. It is quite a bit faster than the generic path with all its instance type dispatching though, and I would expect most real-world usages to be taking this path (because most JS call sites probably use short string literals), so I\u0027d suggest to keep it if you don\u0027t mind.",
+      "parentUuid": "80bb471d_d0c50fa2",
+      "range": {
+        "startLine": 16583,
+        "startChar": 1,
+        "endLine": 16583,
+        "endChar": 36
+      },
+      "revId": "2162a33a5aa8b82cb3046499db627c180d01467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "87cd50ff_7e345a81",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16599,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-10T23:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db10faea_b1e0d086",
+      "range": {
+        "startLine": 16599,
+        "startChar": 9,
+        "endLine": 16599,
+        "endChar": 23
+      },
+      "revId": "2162a33a5aa8b82cb3046499db627c180d01467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "853a2574_585e1a70",
         "filename": "src/objects.cc",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "762dfbc9_c62d0c67",
+        "filename": "src/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16607,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-10T23:09:44Z",
+      "side": 1,
+      "message": "If there is only a single invalid-flag character in {flags}, then \"if (value \u0026 flag)\" above won\u0027t catch it, so we do need this check.",
+      "parentUuid": "853a2574_585e1a70",
+      "range": {
+        "startLine": 16607,
+        "startChar": 2,
+        "endLine": 16607,
+        "endChar": 37
+      },
+      "revId": "2162a33a5aa8b82cb3046499db627c180d01467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7b32e97_d557192d",
         "filename": "src/objects/js-regexp.h",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "2162a33a5aa8b82cb3046499db627c180d01467e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a516f2d7_ac601072",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-10T23:09:44Z",
+      "side": 1,
+      "message": "Such a STATIC_ASSERT already exists in api.cc:6912ff (\"REGEXP_FLAG_ASSERT_EQ\"). I know it works because that\u0027s how I noticed that I had to update v8.h ;-)",
+      "parentUuid": "c7b32e97_d557192d",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "2162a33a5aa8b82cb3046499db627c180d01467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
