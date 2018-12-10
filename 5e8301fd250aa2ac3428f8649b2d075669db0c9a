@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b62c7b9d_dd9d01d0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2364,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-10T15:15:33Z",
+      "side": 0,
+      "message": "Thanks!",
+      "range": {
+        "startLine": 2363,
+        "startChar": 2,
+        "endLine": 2364,
+        "endChar": 30
+      },
+      "revId": "5e8301fd250aa2ac3428f8649b2d075669db0c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
