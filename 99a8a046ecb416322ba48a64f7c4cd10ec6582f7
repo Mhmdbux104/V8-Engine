@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1697f6d_15cddfcc",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-10T11:35:53Z",
+      "side": 1,
+      "message": "As discussed offline let\u0027s keep this unimplemented.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 1
+      },
+      "revId": "99a8a046ecb416322ba48a64f7c4cd10ec6582f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a810c0_285f34f8",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-10T11:35:53Z",
+      "side": 1,
+      "message": "Letf over?",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 4
+      },
+      "revId": "99a8a046ecb416322ba48a64f7c4cd10ec6582f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
