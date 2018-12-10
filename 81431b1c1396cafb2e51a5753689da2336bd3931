@@ -22,6 +22,30 @@
       "revId": "81431b1c1396cafb2e51a5753689da2336bd3931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16c45561_35b81c5b",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 11
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2018-12-10T15:26:49Z",
+      "side": 1,
+      "message": "The only thing that occurred to me is that foo() might be inlined in bar() and therefore calling bar() wouldn\u0027t kick off the hoped-for compile of foo().",
+      "parentUuid": "19d20fd3_8bea950e",
+      "range": {
+        "startLine": 460,
+        "startChar": 42,
+        "endLine": 460,
+        "endChar": 53
+      },
+      "revId": "81431b1c1396cafb2e51a5753689da2336bd3931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
