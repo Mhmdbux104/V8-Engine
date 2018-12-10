@@ -571,7 +571,9 @@ void Heap::UpdateAllocationSite(Map map, HeapObject* object,
     return;
   AllocationMemento* memento_candidate =
       FindAllocationMemento<kForGC>(map, object);
-  if (memento_candidate == nullptr) return;
+  if (memento_candidate == nullptr) {
+    return;
+  }
 
   // Entering cached feedback is used in the parallel case. We are not allowed
   // to dereference the allocation site and rather have to postpone all checks
