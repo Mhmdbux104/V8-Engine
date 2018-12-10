@@ -16,6 +16,24 @@
       "revId": "6d6f9b94a78c7256fdd7aabedaf70ba97b7ab3d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00eb009c_9b37f3b7",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-10T15:04:40Z",
+      "side": 0,
+      "message": "GetNodes does exactly this: It allocates a buffer and copies the nodes into that buffer.",
+      "parentUuid": "43e4785f_47c1071d",
+      "revId": "6d6f9b94a78c7256fdd7aabedaf70ba97b7ab3d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
