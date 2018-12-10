@@ -155,6 +155,7 @@
   # Pass but take too long with the simulator.
   'test-api/ExternalArrays': [PASS, SLOW],
   'test-api/Threading*': [SKIP],
+  'test-api/Uint8Array': [SKIP, SLOW],
 }],  # 'arch == arm64 and simulator_run'
 
 ['arch == arm64 and (mode == debug or dcheck_always_on) and simulator_run', {
