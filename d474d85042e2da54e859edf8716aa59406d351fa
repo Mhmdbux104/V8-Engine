@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bef8441_f13d5cf1",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T14:20:05Z",
+      "side": 1,
+      "message": "Should we CHECK(!IsDetachedBuffer) here?",
+      "revId": "d474d85042e2da54e859edf8716aa59406d351fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "963b5db9_6557b847",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T14:20:05Z",
+      "side": 1,
+      "message": "Are you planning to move all this to bootstrapper.cc in a follow-up?",
+      "revId": "d474d85042e2da54e859edf8716aa59406d351fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "304374ca_643d403f",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T14:20:05Z",
+      "side": 1,
+      "message": "This is now unused, right? So looking forward to removing this and related code :)",
+      "revId": "d474d85042e2da54e859edf8716aa59406d351fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
