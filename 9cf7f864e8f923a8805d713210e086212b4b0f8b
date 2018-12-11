@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6d6a3fc8_52b285de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-11T14:56:31Z",
+      "side": 1,
+      "message": "nit: I usually use \"test\" for everything around testing. Also test tools.",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "9cf7f864e8f923a8805d713210e086212b4b0f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e03c203a_1f7fba9d",
         "filename": "tools/testrunner/base_runner.py",
         "patchSetId": 2
