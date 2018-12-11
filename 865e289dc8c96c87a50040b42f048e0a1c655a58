@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e3f1549_54916223",
+        "filename": "tools/clusterfuzz/v8_mock_archs.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-12-11T09:07:26Z",
+      "side": 1,
+      "message": "Nit: typeof is an operator (not a function), so no need for the parens here.\n\n    if (typeof args[i] !\u003d \"object\") {",
+      "revId": "865e289dc8c96c87a50040b42f048e0a1c655a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45c028ef_1b0b3ccf",
+        "filename": "tools/clusterfuzz/v8_mock_archs.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-12-11T09:07:26Z",
+      "side": 1,
+      "message": "Nit: missing semicolon for consistency",
+      "revId": "865e289dc8c96c87a50040b42f048e0a1c655a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
