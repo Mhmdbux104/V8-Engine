@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9f7d609_6a23892e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-12-11T09:37:15Z",
+      "side": 1,
+      "message": "What about moving the decision whether this is a break or return into the decoder itself, so that implementations of the interface don\u0027t have to check?",
+      "revId": "b8b468f04581f5b193694b7b75a90508c798e87a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
