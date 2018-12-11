@@ -5186,15 +5186,17 @@ class V8_EXPORT RegExp : public Object {
   /**
    * Regular expression flag bits. They can be or'ed to enable a set
    * of flags.
+   * The values are chosen to make character-to-flag conversions more
+   * efficient, see implementation in js-regexp.h.
    */
   enum Flags {
     kNone = 0,
     kGlobal = 1 << 0,
-    kIgnoreCase = 1 << 1,
-    kMultiline = 1 << 2,
-    kSticky = 1 << 3,
-    kUnicode = 1 << 4,
-    kDotAll = 1 << 5,
+    kIgnoreCase = 1 << 2,
+    kMultiline = 1 << 6,
+    kSticky = 1 << 18,
+    kUnicode = 1 << 14,
+    kDotAll = 1 << 12,
   };
 
   /**
