@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "313b2e5e_27d43fea",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3288,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-11T08:28:09Z",
+      "side": 1,
+      "message": "Is there a reason why this is called \"index\" here and \"start\" below?",
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd700ff_420fe2ab",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4269,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-11T08:28:09Z",
+      "side": 1,
+      "message": "At this point, we should STATIC_ASSERT that kV8MaxWasmDataSegments is \u003c\u003d kMaxUint32 \u003e\u003e 2.",
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "858aeccd_2064e8ad",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4283,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-11T08:28:09Z",
+      "side": 1,
+      "message": "Similar to above, with kPointerSizeLog2 instead of 2.",
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af80e80_0a2110db",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-11T08:28:09Z",
+      "side": 1,
+      "message": "Maybe also mention that this traps if the data segment has been dropped.",
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "745438cb_b4e13bb3",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-11T08:28:09Z",
+      "side": 1,
+      "message": "typo: \"the a\"",
+      "range": {
+        "startLine": 352,
+        "startChar": 13,
+        "endLine": 352,
+        "endChar": 26
+      },
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80532ee6_5c3e2de4",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-11T08:28:09Z",
+      "side": 1,
+      "message": "Why \u003c\u003d? Shouldn\u0027t this be equal?",
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0d7bc7b_9174929a",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-11T08:28:09Z",
+      "side": 1,
+      "message": "I am wondering if if would be nicer to merge these three into one field, and have a little struct somewhere which holds {Address, uint32_t, byte*}. In the generated code, we could then use the size of this struct and the offset of the individual fields for generating the right offsets. WDYT?",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 0
+      },
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
