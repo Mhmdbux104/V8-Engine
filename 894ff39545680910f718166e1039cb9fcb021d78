@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "168c8265_cfd9cb9a",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-11T20:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f609465_1524eb84",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5f8ffc5_49210ef5",
         "filename": "src/builtins/base.tq",
         "patchSetId": 7
@@ -90,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "f9308ed6_5f91821a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-11T20:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3809cc9_543f2d07",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ffef2ed_fb97eea0",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "Sounds good. Will do in a follow-up.",
       "parentUuid": "9ffef2ed_fb97eea0",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d4476c3_55f68266",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-11T20:53:12Z",
+      "side": 1,
+      "message": "Do you want me to file a bug or something to track this, or can I set this to resolved?",
+      "parentUuid": "30b20c27_909ef699",
       "revId": "894ff39545680910f718166e1039cb9fcb021d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -213,6 +267,24 @@
     },
     {
       "key": {
+        "uuid": "8129d51a_5cb599d0",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-11T20:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d288949_7011628b",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e0fafad_a21cc526",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -266,6 +338,24 @@
     },
     {
       "key": {
+        "uuid": "045bbf54_d5d9ccd5",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-11T20:53:12Z",
+      "side": 1,
+      "message": "Adding a call to TryHeapNumberToSmi. In case it cannot be converted at all, what then? Should I get the value as float64, lose precision and change it to an int32?",
+      "parentUuid": "05a56b5f_a29380a8",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4010dba0_83380d4a",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -298,6 +388,24 @@
       "revId": "894ff39545680910f718166e1039cb9fcb021d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a173f997_7be5e255",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-11T20:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f948017a_4e79cf61",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -336,6 +444,24 @@
     },
     {
       "key": {
+        "uuid": "14a76748_6d3f8f29",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-11T20:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67507285_4de80837",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bce6c350_ea221a50",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -371,6 +497,24 @@
     },
     {
       "key": {
+        "uuid": "48d1962c_e8a9a7bb",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-11T20:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f86102c_fa773fa9",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fea8775_857b49c4",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -403,6 +547,24 @@
       "revId": "894ff39545680910f718166e1039cb9fcb021d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8976a859_338e457a",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2018-12-11T20:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c98db165_bde61168",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
