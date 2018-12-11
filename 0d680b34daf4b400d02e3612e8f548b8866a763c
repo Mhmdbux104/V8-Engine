@@ -22,6 +22,30 @@
       "revId": "0d680b34daf4b400d02e3612e8f548b8866a763c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd30959_894c0ef6",
+        "filename": "src/reloc-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T13:02:29Z",
+      "side": 1,
+      "message": "Ah, cool. I\u0027ll add a corresponding DCHECK there to make the connection more explicit.",
+      "parentUuid": "58383088_2e0f941e",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 63
+      },
+      "revId": "0d680b34daf4b400d02e3612e8f548b8866a763c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
