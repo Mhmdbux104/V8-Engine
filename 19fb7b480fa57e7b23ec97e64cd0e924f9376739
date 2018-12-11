@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cfb3ae2_51c66a50",
+        "filename": "src/builtins/builtins-string-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T13:32:16Z",
+      "side": 1,
+      "message": "Nit: this is already part of CAST above.",
+      "revId": "19fb7b480fa57e7b23ec97e64cd0e924f9376739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85b7ec94_85e393de",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T13:32:16Z",
+      "side": 1,
+      "message": "I guess you\u0027re tracking this somehow \u0026 will reenable once test262 is updated? Perhaps a dedicated crbug with NextAction would help :)",
+      "revId": "19fb7b480fa57e7b23ec97e64cd0e924f9376739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
