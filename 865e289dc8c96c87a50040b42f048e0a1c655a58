@@ -33,6 +33,29 @@
       "revId": "865e289dc8c96c87a50040b42f048e0a1c655a58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "901d409f_0828d0ac",
+        "filename": "tools/clusterfuzz/v8_mock_archs.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-12-11T09:11:02Z",
+      "side": 1,
+      "message": "Math.min will call ToNumber on each arg so you can remove the call to Number()",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "865e289dc8c96c87a50040b42f048e0a1c655a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
