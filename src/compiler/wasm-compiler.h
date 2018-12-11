@@ -349,6 +349,13 @@ class WasmGraphBuilder {
                  uint32_t alignment, uint32_t offset,
                  wasm::WasmCodePosition position);
 
+  // Returns the a pointer to the dropped_data_segments array.
+  Node* CheckDataSegmentIsPassiveAndNotDropped(uint32_t data_segment_index,
+                                               wasm::WasmCodePosition position);
+  Node* MemoryInit(uint32_t data_segment_index, Node* dst, Node* src,
+                   Node* size, wasm::WasmCodePosition position);
+  Node* MemoryDrop(uint32_t data_segment_index,
+                   wasm::WasmCodePosition position);
   Node* MemoryCopy(Node* dst, Node* src, Node* size,
                    wasm::WasmCodePosition position);
   Node* MemoryFill(Node* dst, Node* fill, Node* size,
@@ -406,6 +413,9 @@ class WasmGraphBuilder {
   // BoundsCheckMem receives a uint32 {index} node and returns a ptrsize index.
   Node* BoundsCheckMem(uint8_t access_size, Node* index, uint32_t offset,
                        wasm::WasmCodePosition, EnforceBoundsCheck);
+  // Check that the range [index, index + size) is in the range [0, max).
+  void BoundsCheckRange(Node* index, Node* size, Node* max,
+                        wasm::WasmCodePosition);
   // BoundsCheckMemRange receives a uint32 {index} and {size} and returns
   // a pointer into memory at that index, if it is in bounds.
   Node* BoundsCheckMemRange(Node* index, Node* size, wasm::WasmCodePosition);
