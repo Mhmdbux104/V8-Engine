@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2b1b3936_7a3f8e9f",
+        "filename": "tools/clusterfuzz/v8_mock_archs.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-11T09:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e3f1549_54916223",
+      "revId": "865e289dc8c96c87a50040b42f048e0a1c655a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45c028ef_1b0b3ccf",
         "filename": "tools/clusterfuzz/v8_mock_archs.js",
         "patchSetId": 4
@@ -56,6 +74,48 @@
       "revId": "865e289dc8c96c87a50040b42f048e0a1c655a58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e53d4e32_ba051de8",
+        "filename": "tools/clusterfuzz/v8_mock_archs.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-11T09:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45c028ef_1b0b3ccf",
+      "revId": "865e289dc8c96c87a50040b42f048e0a1c655a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2c3d9e8_a818c904",
+        "filename": "tools/clusterfuzz/v8_mock_archs.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-11T09:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "901d409f_0828d0ac",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "865e289dc8c96c87a50040b42f048e0a1c655a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
