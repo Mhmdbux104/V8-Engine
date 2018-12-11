@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee72ee9f_efa15439",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T08:33:12Z",
+      "side": 1,
+      "message": "This #ifdef block doesn\u0027t do anything anymore, does it?",
+      "revId": "bc86e2b91859c05ea99ea5f908d2771c49d75f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c9e849_34230c7f",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T08:33:12Z",
+      "side": 1,
+      "message": "What about external references for runtime functions?",
+      "revId": "bc86e2b91859c05ea99ea5f908d2771c49d75f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
