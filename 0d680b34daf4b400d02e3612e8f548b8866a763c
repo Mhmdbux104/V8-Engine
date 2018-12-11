@@ -93,6 +93,30 @@
       "revId": "0d680b34daf4b400d02e3612e8f548b8866a763c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7799935_f6d87598",
+        "filename": "src/reloc-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-11T14:20:34Z",
+      "side": 1,
+      "message": "Ack. Makes perfect sense. Thanks!",
+      "parentUuid": "0e2ba150_ec6c2f5c",
+      "range": {
+        "startLine": 393,
+        "startChar": 32,
+        "endLine": 393,
+        "endChar": 51
+      },
+      "revId": "0d680b34daf4b400d02e3612e8f548b8866a763c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
