@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b17711ff_9aa28b88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-11T16:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9075ab69_b70e0cb2",
+      "revId": "d474d85042e2da54e859edf8716aa59406d351fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bef8441_f13d5cf1",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "d474d85042e2da54e859edf8716aa59406d351fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f29f8c88_4ad6602a",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-11T16:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bef8441_f13d5cf1",
+      "revId": "d474d85042e2da54e859edf8716aa59406d351fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "eb6d0e5f_db0102ef",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-11T16:28:56Z",
+      "side": 1,
+      "message": "Yup will do in a follow-up.",
+      "parentUuid": "963b5db9_6557b847",
+      "revId": "d474d85042e2da54e859edf8716aa59406d351fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "304374ca_643d403f",
         "filename": "src/js/prologue.js",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "d474d85042e2da54e859edf8716aa59406d351fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db116b17_110eb478",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-11T16:28:56Z",
+      "side": 1,
+      "message": "Yup as discussed, a follow-up CL will remove InternalArray (but leave InternalPackedArray)",
+      "parentUuid": "304374ca_643d403f",
+      "revId": "d474d85042e2da54e859edf8716aa59406d351fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
