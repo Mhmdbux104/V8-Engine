@@ -59,7 +59,11 @@ namespace {
 enum class CompilationEvent : uint8_t {
   kFinishedBaselineCompilation,
   kFinishedTopTierCompilation,
-  kFailedCompilation
+  kFailedCompilation,
+
+  // Marker:
+  // After an event >= kFirstFinalEvent, no further events are generated.
+  kFirstFinalEvent = kFinishedTopTierCompilation
 };
 
 enum class CompileMode : uint8_t { kRegular, kTiering };
@@ -3210,6 +3214,8 @@ void CompilationStateImpl::Abort() {
     }
   }
   background_task_manager_.CancelAndWait();
+  // No more callbacks after abort.
+  callbacks_.clear();
 }
 
 void CompilationStateImpl::SetError(uint32_t func_index,
@@ -3233,6 +3239,9 @@ void CompilationStateImpl::NotifyOnEvent(CompilationEvent event,
                                          const VoidResult* error_result) {
   HandleScope scope(isolate_);
   for (auto& callback : callbacks_) callback(event, error_result);
+  // If no more events are expected after this one, clear the callbacks to free
+  // memory.
+  if (event >= CompilationEvent::kFirstFinalEvent) callbacks_.clear();
 }
 
 void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module,
