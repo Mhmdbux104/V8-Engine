@@ -69,6 +69,30 @@
       "revId": "0d680b34daf4b400d02e3612e8f548b8866a763c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2ba150_ec6c2f5c",
+        "filename": "src/reloc-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T13:12:22Z",
+      "side": 1,
+      "message": "Will add a TODO for future investigation, I don\u0027t want to muck with internals too much in this CL.",
+      "parentUuid": "00ed25cb_5a8ae0ac",
+      "range": {
+        "startLine": 393,
+        "startChar": 32,
+        "endLine": 393,
+        "endChar": 51
+      },
+      "revId": "0d680b34daf4b400d02e3612e8f548b8866a763c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
