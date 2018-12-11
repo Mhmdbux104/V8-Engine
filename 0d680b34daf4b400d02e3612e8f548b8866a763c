@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58383088_2e0f941e",
+        "filename": "src/reloc-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-11T13:00:31Z",
+      "side": 1,
+      "message": "Yes, I think this special casing is accurate. This comes from the corresponding special casing we do in the Wasm serializer. See here:\n\nhttps://cs.chromium.org/chromium/src/v8/src/wasm/wasm-serialization.cc?rcl\u003dff281cc41581a8fef2aa62cd542bc3049eb13159\u0026l\u003d134",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 63
+      },
+      "revId": "0d680b34daf4b400d02e3612e8f548b8866a763c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
