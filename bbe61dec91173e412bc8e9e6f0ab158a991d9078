@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "28e6e7ea_9f9fdd1e",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-11T09:04:17Z",
+      "side": 1,
+      "message": "No strong opinion. That\u0027s the V8 legacy. I usually lean to consistency, hence, just keep it like existing methods in the file. We could clean up these things in separate CLs, one file at a time.\n\nIn new files we try to follow Chrome-Infra\u0027s conventions.",
+      "parentUuid": "b75c92d9_e347b5cd",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "bbe61dec91173e412bc8e9e6f0ab158a991d9078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5103a4d5_d0f46d4b",
         "filename": "tools/v8_presubmit.py",
         "patchSetId": 5
