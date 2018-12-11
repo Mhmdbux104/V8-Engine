@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "570472f7_a62248b9",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-11T14:35:01Z",
+      "side": 1,
+      "message": "It should be the other way around. When self.build_config.dcheck_always_on is set, then this mode should be debug. Then we can use just debug in all places in the status file.\n\nWe still want to use dcheck_always_on to skip things just on CQ.",
+      "range": {
+        "startLine": 654,
+        "startChar": 14,
+        "endLine": 654,
+        "endChar": 44
+      },
+      "revId": "f9d7506babd81267df3323a225c87a03d16226b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
