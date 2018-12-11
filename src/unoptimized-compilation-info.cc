@@ -51,8 +51,12 @@ int UnoptimizedCompilationInfo::num_parameters_including_this() const {
 
 SourcePositionTableBuilder::RecordingMode
 UnoptimizedCompilationInfo::SourcePositionRecordingMode() const {
+#if 1
+  return SourcePositionTableBuilder::OMIT_SOURCE_POSITIONS;
+#else
   return is_native() ? SourcePositionTableBuilder::OMIT_SOURCE_POSITIONS
                      : SourcePositionTableBuilder::RECORD_SOURCE_POSITIONS;
+#endif
 }
 
 }  // namespace internal
