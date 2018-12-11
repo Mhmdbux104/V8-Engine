@@ -69,6 +69,24 @@
       "revId": "19fb7b480fa57e7b23ec97e64cd0e924f9376739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da21df10_e39fd206",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-12-11T14:39:22Z",
+      "side": 1,
+      "message": "Once the upstream PR is merged and we do a Test262 roll, we\u0027ll have to update/remove this entry anyhow to make the test runner happy. We could just take care of this as part of the Test262 rolls.",
+      "parentUuid": "85b7ec94_85e393de",
+      "revId": "19fb7b480fa57e7b23ec97e64cd0e924f9376739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
