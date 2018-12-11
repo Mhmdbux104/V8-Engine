@@ -9,6 +9,7 @@
 #include <memory>
 
 #include "src/base/bits.h"
+#include "src/base/stack-container.h"
 #include "src/frames.h"
 #include "src/macro-assembler.h"
 #include "src/wasm/baseline/liftoff-assembler-defs.h"
@@ -706,9 +707,9 @@ class LiftoffStackSlots {
 
   void Add(const LiftoffAssembler::VarState& src, uint32_t src_index,
            RegPairHalf half) {
-    slots_.emplace_back(src, src_index, half);
+    slots_->emplace_back(src, src_index, half);
   }
-  void Add(const LiftoffAssembler::VarState& src) { slots_.emplace_back(src); }
+  void Add(const LiftoffAssembler::VarState& src) { slots_->emplace_back(src); }
 
   inline void Construct();
 
@@ -727,8 +728,10 @@ class LiftoffStackSlots {
     RegPairHalf half_;
   };
 
-  std::vector<Slot> slots_;
+  base::StackVector<Slot, 8> slots_;
   LiftoffAssembler* const asm_;
+
+  DISALLOW_COPY_AND_ASSIGN(LiftoffStackSlots);
 };
 
 }  // namespace wasm

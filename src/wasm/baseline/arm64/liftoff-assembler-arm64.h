@@ -992,7 +992,7 @@ void LiftoffAssembler::DeallocateStackSlot(uint32_t size) {
 }
 
 void LiftoffStackSlots::Construct() {
-  size_t slot_count = slots_.size();
+  size_t slot_count = slots_->size();
   // The stack pointer is required to be quadword aligned.
   asm_->Claim(RoundUp(slot_count, 2));
   size_t slot_index = 0;
