@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77690cca_0ef53c87",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-11T16:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d76ce88a_837fef3a",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "6861e8f9c6083a628864c024ead97b91fa65a6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43b54da2_d25bfbb7",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 12
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "fc508350_3d13f9b4",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-11T16:36:54Z",
+      "side": 1,
+      "message": "There are 4 possible outcomes that can be specified in the statusfile for a given test and they can be combined in many various ways, e.g. [PASS, FAIL_PHASE_ONLY], [FAIL_PHASE_ONLY, CRASH, TIMEOUT], [FAIL_PHASE_ONLY, FAIL]. I\u0027ve tried to modify this function in a way that would continue to support all combinations that we\u0027ve supported before. This is posible thanks to the negative property implemented in the BaseOutProc class.\n\nHowever, based on your comments it seems we want to support specific combinations only, e.g. [FAIL], [FAIL_PHASE_ONLY, [PASS] and []. What about special outcomes such as FAIL_OK, FAIL_SLOPPY? Do we want to support them too? In which combinations?\n\nThere can also be modifiers such as SKIP, NO_VARIANTS, SLOW, ALWAYS, but I suspect they do not need to be considered here as they are implemented/handled in earlier stages, i.e. before we have finished running the tests and got outcomes.",
+      "parentUuid": "e878d3ba_23439b04",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 235,
+        "endChar": 19
+      },
+      "revId": "6861e8f9c6083a628864c024ead97b91fa65a6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbf758c7_4ad734b7",
         "filename": "tools/testrunner/outproc/test262.py",
         "patchSetId": 12
@@ -92,6 +140,30 @@
       "revId": "6861e8f9c6083a628864c024ead97b91fa65a6f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe3fa75f_3faf55dc",
+        "filename": "tools/testrunner/outproc/test262.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-11T16:36:54Z",
+      "side": 1,
+      "message": "Ack. Made this a constructor parameter instead.",
+      "parentUuid": "fbf758c7_4ad734b7",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "6861e8f9c6083a628864c024ead97b91fa65a6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
