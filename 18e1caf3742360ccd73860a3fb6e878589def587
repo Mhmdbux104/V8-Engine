@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec3d1602_646069df",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T14:41:38Z",
+      "side": 1,
+      "message": "Uh.. :)",
+      "revId": "18e1caf3742360ccd73860a3fb6e878589def587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dea3f774_334ca8dc",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15131,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T14:41:38Z",
+      "side": 1,
+      "message": "Suggestion for later: a constant_pool_size() or has_constant_pool() helper would make this and related sites more readable.",
+      "revId": "18e1caf3742360ccd73860a3fb6e878589def587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b7c725_d888f4b3",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T14:41:38Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "18e1caf3742360ccd73860a3fb6e878589def587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "913bd432_623c2eba",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T14:41:38Z",
+      "side": 1,
+      "message": "Nit: this should remain READ_INT_FIELD.",
+      "revId": "18e1caf3742360ccd73860a3fb6e878589def587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdffe648_ca638480",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T14:41:38Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "18e1caf3742360ccd73860a3fb6e878589def587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
