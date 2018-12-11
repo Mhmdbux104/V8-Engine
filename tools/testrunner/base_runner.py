@@ -643,7 +643,7 @@ class BaseTestRunner(object):
       "arch": self.build_config.arch,
       "asan": self.build_config.asan,
       "byteorder": sys.byteorder,
-      "dcheck_always_on": self.build_config.dcheck_always_on,
+      "dcheck_always_on": self.build_config.dcheck_always_on or self.build_config.is_debug,
       "deopt_fuzzer": False,
       "endurance_fuzzer": False,
       "gc_fuzzer": False,
