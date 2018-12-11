@@ -15,6 +15,8 @@ vars = {
 }
 
 deps = {
+  'v8/third_party/binutils':
+    Var('chromium_url') + '/chromium/src/third_party/binutils.git' + '@' + '2be73f7fbf783d7a0b288e174a5773b67c7656bc',
   'v8/build':
     Var('chromium_url') + '/chromium/src/build.git' + '@' + '510ff4cfe905f5e51a4257cb79b723eec8a9a8d5',
   'v8/third_party/depot_tools':
