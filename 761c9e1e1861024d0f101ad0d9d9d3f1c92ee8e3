@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf4fc416_a7df4e28",
+        "filename": "test/mjsunit/wasm/anyref.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1265497
+      },
+      "writtenOn": "2018-12-11T15:18:03Z",
+      "side": 1,
+      "message": "I assume this is to ensure that the locals actually end up spilled on the stack? Maybe worth a comment. Also, is this actually guaranteed?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 68
+      },
+      "revId": "761c9e1e1861024d0f101ad0d9d9d3f1c92ee8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
