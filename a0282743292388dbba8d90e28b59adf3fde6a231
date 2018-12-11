@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d87bf4f_730889b8",
+        "filename": "src/ptr-compr-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-11T14:34:52Z",
+      "side": 1,
+      "message": "Please add a comment describing what it is supposed to do.",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "a0282743292388dbba8d90e28b59adf3fde6a231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4fbc7b9_3608a91b",
+        "filename": "src/ptr-compr-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-11T14:34:52Z",
+      "side": 1,
+      "message": "What is the location and full_value?",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "a0282743292388dbba8d90e28b59adf3fde6a231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4424b36_98774150",
+        "filename": "src/ptr-compr-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-11T14:34:52Z",
+      "side": 1,
+      "message": "Do you plan to remove this later on? If so please add TODO.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "a0282743292388dbba8d90e28b59adf3fde6a231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
