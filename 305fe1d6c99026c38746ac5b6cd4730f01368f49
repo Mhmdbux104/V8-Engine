@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dda663f_d8b11fd2",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-11T14:19:54Z",
+      "side": 1,
+      "message": "The base class of body descriptors should not assume that the object is JSObject.",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "305fe1d6c99026c38746ac5b6cd4730f01368f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d4ceea9_879ea74b",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-11T14:19:54Z",
+      "side": 1,
+      "message": "There is a possible data race here if this field mutates.",
+      "range": {
+        "startLine": 36,
+        "startChar": 36,
+        "endLine": 36,
+        "endChar": 61
+      },
+      "revId": "305fe1d6c99026c38746ac5b6cd4730f01368f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
