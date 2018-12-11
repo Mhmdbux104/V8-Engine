@@ -16,6 +16,24 @@
       "revId": "b8b468f04581f5b193694b7b75a90508c798e87a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03cd479e_5f0b3013",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-11T11:31:06Z",
+      "side": 1,
+      "message": "As discussed offline, this is hard to do with BrIf and BrTable. We could encode this special target via a sentinel value (kMaxUint32) or via an additional flag (in both BreakDepthImmediate and BranchTableIterator), but I am not sure if that\u0027s nicer than this solution.",
+      "parentUuid": "b9f7d609_6a23892e",
+      "revId": "b8b468f04581f5b193694b7b75a90508c798e87a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
