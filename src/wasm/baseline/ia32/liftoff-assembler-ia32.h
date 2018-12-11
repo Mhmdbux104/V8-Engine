@@ -846,7 +846,7 @@ inline void Emit64BitShiftOperation(
   // Temporary registers cannot overlap with {dst}.
   pinned.set(dst);
 
-  std::vector<LiftoffAssembler::ParallelRegisterMoveTuple> reg_moves;
+  base::StackVector<LiftoffAssembler::ParallelRegisterMoveTuple, 3> reg_moves;
 
   // If {dst} contains {ecx}, replace it by an unused register, which is then
   // moved to {ecx} in the end.
@@ -861,12 +861,12 @@ inline void Emit64BitShiftOperation(
              (assm->cache_state()->is_used(LiftoffRegister(ecx)) ||
               pinned.has(LiftoffRegister(ecx)))) {
     ecx_replace = assm->GetUnusedRegister(kGpReg, pinned).gp();
-    reg_moves.emplace_back(ecx_replace, ecx, kWasmI32);
+    reg_moves->emplace_back(ecx_replace, ecx, kWasmI32);
   }
 
-  reg_moves.emplace_back(dst, src, kWasmI64);
-  reg_moves.emplace_back(ecx, amount, kWasmI32);
-  assm->ParallelRegisterMove({reg_moves.data(), reg_moves.size()});
+  reg_moves->emplace_back(dst, src, kWasmI64);
+  reg_moves->emplace_back(ecx, amount, kWasmI32);
+  assm->ParallelRegisterMove(VectorOf(reg_moves.container()));
 
   // Do the actual shift.
   (assm->*emit_shift)(dst.high_gp(), dst.low_gp());

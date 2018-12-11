@@ -7,6 +7,7 @@
 #include <sstream>
 
 #include "src/assembler-inl.h"
+#include "src/base/stack-container.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/macro-assembler-inl.h"
@@ -88,7 +89,7 @@ class StackTransferRecipe {
       for (RegisterMove& rm : register_moves_) {
         asm_->Move(rm.dst, rm.src, rm.type);
       }
-      register_moves_.clear();
+      register_moves_->clear();
     } else {
       // Keep use counters of src registers.
       uint32_t src_reg_use_count[kAfterMaxLiftoffRegCode] = {0};
@@ -102,7 +103,7 @@ class StackTransferRecipe {
       // register to the stack, add a RegisterLoad to reload it later, and
       // continue.
       uint32_t next_spill_slot = asm_->cache_state()->stack_height();
-      while (!register_moves_.empty()) {
+      while (!register_moves_->empty()) {
         int executed_moves = 0;
         for (auto& rm : register_moves_) {
           if (src_reg_use_count[rm.dst.liftoff_code()] == 0) {
@@ -118,18 +119,18 @@ class StackTransferRecipe {
         if (executed_moves == 0) {
           // There is a cycle. Spill one register, then continue.
           // TODO(clemensh): Use an unused register if available.
-          RegisterMove& rm = register_moves_.back();
+          RegisterMove& rm = register_moves_->back();
           LiftoffRegister spill_reg = rm.src;
           asm_->Spill(next_spill_slot, spill_reg, rm.type);
           // Remember to reload into the destination register later.
-          LoadStackSlot(register_moves_.back().dst, next_spill_slot, rm.type);
+          LoadStackSlot(register_moves_->back().dst, next_spill_slot, rm.type);
           DCHECK_EQ(1, src_reg_use_count[spill_reg.liftoff_code()]);
           src_reg_use_count[spill_reg.liftoff_code()] = 0;
           ++next_spill_slot;
           executed_moves = 1;
         }
-        register_moves_.erase(register_moves_.end() - executed_moves,
-                              register_moves_.end());
+        register_moves_->erase(register_moves_->end() - executed_moves,
+                               register_moves_->end());
       }
     }
 
@@ -149,7 +150,7 @@ class StackTransferRecipe {
           break;
       }
     }
-    register_loads_.clear();
+    register_loads_->clear();
   }
 
   void TransferStackSlot(const LiftoffAssembler::CacheState& dst_state,
@@ -238,29 +239,30 @@ class StackTransferRecipe {
     DCHECK(!move_dst_regs_.has(dst));
     move_dst_regs_.set(dst);
     move_src_regs_.set(src);
-    register_moves_.emplace_back(dst, src, type);
+    register_moves_->emplace_back(dst, src, type);
   }
 
   void LoadConstant(LiftoffRegister dst, WasmValue value) {
-    register_loads_.push_back(RegisterLoad::Const(dst, value));
+    register_loads_->push_back(RegisterLoad::Const(dst, value));
   }
 
   void LoadStackSlot(LiftoffRegister dst, uint32_t stack_index,
                      ValueType type) {
-    register_loads_.push_back(RegisterLoad::Stack(dst, stack_index, type));
+    register_loads_->push_back(RegisterLoad::Stack(dst, stack_index, type));
   }
 
   void LoadI64HalfStackSlot(LiftoffRegister dst, uint32_t half_stack_index) {
-    register_loads_.push_back(RegisterLoad::HalfStack(dst, half_stack_index));
+    register_loads_->push_back(RegisterLoad::HalfStack(dst, half_stack_index));
   }
 
  private:
-  // TODO(clemensh): Avoid unconditionally allocating on the heap.
-  std::vector<RegisterMove> register_moves_;
-  std::vector<RegisterLoad> register_loads_;
+  base::StackVector<RegisterMove, 8> register_moves_;
+  base::StackVector<RegisterLoad, 8> register_loads_;
   LiftoffRegList move_dst_regs_;
   LiftoffRegList move_src_regs_;
   LiftoffAssembler* const asm_;
+
+  DISALLOW_COPY_AND_ASSIGN(StackTransferRecipe);
 };
 
 }  // namespace
