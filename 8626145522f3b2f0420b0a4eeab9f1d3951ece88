@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3acc026d_b993459a",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-11T17:34:52Z",
+      "side": 1,
+      "message": "Since mostly wasm uses GlobalHandles::Create, maybe we can add a helper CreateStrongHandle() that combines these two calls?",
+      "range": {
+        "startLine": 239,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 66
+      },
+      "revId": "8626145522f3b2f0420b0a4eeab9f1d3951ece88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
