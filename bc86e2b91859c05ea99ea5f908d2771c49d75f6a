@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "10a35914_b5c2ea88",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-11T14:53:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee72ee9f_efa15439",
+      "revId": "bc86e2b91859c05ea99ea5f908d2771c49d75f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54c9e849_34230c7f",
         "filename": "src/debug/debug-evaluate.cc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-12-11T08:33:12Z",
       "side": 1,
       "message": "What about external references for runtime functions?",
+      "revId": "bc86e2b91859c05ea99ea5f908d2771c49d75f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d372c5b_6bde08c5",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-11T14:53:49Z",
+      "side": 1,
+      "message": "They don\u0027t work. In the disassembler we only manage to print external references because we pattern match move from the isolate register with fixed offsets. We don\u0027t actually get external reference reloc info here.",
+      "parentUuid": "54c9e849_34230c7f",
       "revId": "bc86e2b91859c05ea99ea5f908d2771c49d75f6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
