@@ -28,6 +28,7 @@
 #include "src/log-inl.h"
 #include "src/message-template.h"
 #include "src/objects/map.h"
+#include "src/objects/struct-inl.h"
 #include "src/optimized-compilation-info.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/parser.h"

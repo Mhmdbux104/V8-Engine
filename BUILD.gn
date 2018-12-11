@@ -935,6 +935,8 @@ action("postmortem-metadata") {
     "src/objects/shared-function-info-inl.h",
     "src/objects/string.h",
     "src/objects/string-inl.h",
+    "src/objects/struct.h",
+    "src/objects/struct-inl.h",
   ]
 
   outputs = [
@@ -2399,6 +2401,8 @@ v8_source_set("v8_base") {
     "src/objects/string-table-inl.h",
     "src/objects/string-table.h",
     "src/objects/string.h",
+    "src/objects/struct-inl.h",
+    "src/objects/struct.h",
     "src/objects/template-objects.cc",
     "src/objects/template-objects.h",
     "src/objects/templates-inl.h",

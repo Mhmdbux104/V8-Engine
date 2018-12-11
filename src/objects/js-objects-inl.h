@@ -16,6 +16,7 @@
 #include "src/objects/shared-function-info.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi-inl.h"
+#include "src/objects/struct-inl.h"
 #include "src/prototype.h"
 
 // Has to be the last include (doesn't have include guards):
