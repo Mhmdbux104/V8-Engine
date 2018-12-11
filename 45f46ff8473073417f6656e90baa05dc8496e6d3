@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "bf290e59_32617fea",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-11T09:02:13Z",
+      "side": 1,
+      "message": "How about a new common super class in between SourceFileProcessor and this? SourceFileProcessor is used for two more cases that don\u0027t require caching.\n\nI wonder if we need the decorator concept here? The new common super class could just implement the decorator\u0027s logic. The decorator also has now this hidden condition that it needs a _use_cache field. Like that it\u0027s not universally usable anyways.",
+      "parentUuid": "5d0260f4_8a87bf0e",
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ec7dbaf_dad7f569",
         "filename": "tools/v8_presubmit.py",
         "patchSetId": 2
