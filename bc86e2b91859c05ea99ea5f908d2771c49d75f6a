@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5d2ad30e_ec85456a",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T14:59:27Z",
+      "side": 1,
+      "message": "So should we remove it? :)",
+      "parentUuid": "10a35914_b5c2ea88",
+      "revId": "bc86e2b91859c05ea99ea5f908d2771c49d75f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54c9e849_34230c7f",
         "filename": "src/debug/debug-evaluate.cc",
         "patchSetId": 2
@@ -69,6 +87,24 @@
       "revId": "bc86e2b91859c05ea99ea5f908d2771c49d75f6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "035b4f15_a373cef3",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-11T14:59:27Z",
+      "side": 1,
+      "message": "Ooh right I forgot we don\u0027t generate them any more since embedded builtins.",
+      "parentUuid": "2d372c5b_6bde08c5",
+      "revId": "bc86e2b91859c05ea99ea5f908d2771c49d75f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
