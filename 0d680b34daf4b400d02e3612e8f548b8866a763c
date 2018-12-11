@@ -46,6 +46,29 @@
       "revId": "0d680b34daf4b400d02e3612e8f548b8866a763c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00ed25cb_5a8ae0ac",
+        "filename": "src/reloc-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-11T13:06:17Z",
+      "side": 1,
+      "message": "nit: I think it should be possible to also remove ModeMask(WASM_CALL) from the non-Intel platforms by now, because Wasm code is no longer on the heap.",
+      "range": {
+        "startLine": 393,
+        "startChar": 32,
+        "endLine": 393,
+        "endChar": 51
+      },
+      "revId": "0d680b34daf4b400d02e3612e8f548b8866a763c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
