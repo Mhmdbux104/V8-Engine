@@ -22,6 +22,30 @@
       "revId": "92383151bc70eb8a32143c9abe7a5364790bc8db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8683ffca_54689df6",
+        "filename": "src/objects/struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-12T22:04:20Z",
+      "side": 1,
+      "message": "Hm... I can do that if you want, but to me it seems that from a \"keep includes as lightweight as possible\" point of view, a separate file would be better: while all the Feedback* stuff is of course conceptually related insofar as it pertains to feedback collection, I don\u0027t see a lot of overlap of compilation units needing FeedbackVector and FeedbackCell. The existing feedback-vector.h would get by with a forward declaration of class FeedbackCell, as it only has a single mention of it: \"Handle\u003cFeedbackCell\u003e GetFeedbackCell()\". WDYT? Do you still prefer to have this in src/feedback-vector.h, or rather a new src/objects/feedback-cell.h?",
+      "parentUuid": "12e426d4_a5660dda",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "92383151bc70eb8a32143c9abe7a5364790bc8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
