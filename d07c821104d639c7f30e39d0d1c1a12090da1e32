@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3897b77d_b8dfe1bf",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-12T08:56:50Z",
+      "side": 1,
+      "message": "I get an idea why this comma was removed ;)",
+      "revId": "d07c821104d639c7f30e39d0d1c1a12090da1e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
