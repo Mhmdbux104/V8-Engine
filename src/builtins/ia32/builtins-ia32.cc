@@ -371,8 +371,8 @@ namespace {
 // signature is:
 //
 //  using JSEntryFunction = GeneratedCode<Object*(
-//      Object * new_target, Object * target, Object * receiver, int argc,
-//      Object*** args, Address root_register_value)>;
+//      Address root_register_value, Object * new_target, Object * target,
+//      Object * receiver, int argc, Object*** args)>;
 void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
                              Builtins::Name entry_trampoline) {
   Label invoke, handler_entry, exit;
