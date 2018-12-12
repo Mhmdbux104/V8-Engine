@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5da07b3e_3e3be5e3",
+        "filename": "src/base/stack-container.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-12-12T13:57:38Z",
+      "side": 1,
+      "message": "This seems like a lot of complication just to have stack-allocated vectors, which would be yet another data structure in V8. I think it\u0027d be better to just use a ZoneVector, as that is no additional data structure and probably performs just as well, especially if we can recycle the same Zone (i.e. the backing memory) across compilations, since those cache lines will already be hot.",
+      "revId": "f992e355a117f8795c0c32b4b759c2a7c90dc995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
