@@ -530,22 +530,17 @@ namespace {
 // signature is:
 //
 //  using JSEntryFunction = GeneratedCode<Object*(
-//      Object * new_target, Object * target, Object * receiver, int argc,
-//      Object*** args, Address root_register_value)>;
+//      Address root_register_value, Object * new_target, Object * target,
+//      Object * receiver, int argc, Object*** args)>;
 void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
                              Builtins::Name entry_trampoline) {
-  // r0:                            code entry
-  // r1:                            function
-  // r2:                            receiver
-  // r3:                            argc
-  // [sp + 0 * kSystemPointerSize]: argv
-  // [sp + 1 * kSystemPointerSize]: root register value
-
+  // r0:                            root_register_value
+  // r1:                            code entry
+  // r2:                            function
+  // r3:                            receiver
+  // [sp + 0 * kSystemPointerSize]: argc
+  // [sp + 1 * kSystemPointerSize]: argv
   Label invoke, handler_entry, exit;
-
-  static constexpr int kPushedStackSpace =
-      (kNumCalleeSaved + 1) * kPointerSize +
-      kNumDoubleCalleeSaved * kDoubleSize;
 
   {
     NoRootArrayScope no_root_array(masm);
@@ -561,29 +556,15 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
     __ vmov(kDoubleRegZero, Double(0.0));
 
     // Initialize the root register.
-    // C calling convention. The sixth argument is passed on the stack.
-    static constexpr int kOffsetToRootRegisterValue =
-        kPushedStackSpace + EntryFrameConstants::kRootRegisterValueOffset;
-    __ ldr(kRootRegister, MemOperand(sp, kOffsetToRootRegisterValue));
+    // C calling convention. The first argument is passed in r0.
+    __ mov(kRootRegister, r0);
   }
 
-  // Get address of argv, see stm above.
-  // r0: code entry
-  // r1: function
-  // r2: receiver
-  // r3: argc
-
-  // Set up argv in r4.
-  static constexpr int kOffsetToArgv =
-      kPushedStackSpace + EntryFrameConstants::kArgvOffset;
-  __ ldr(r4, MemOperand(sp, kOffsetToArgv));
-
   // Push a frame with special values setup to mark it as an entry frame.
-  // r0: code entry
-  // r1: function
-  // r2: receiver
-  // r3: argc
-  // r4: argv
+  // r0: root_register_value
+  // r1: code entry
+  // r2: function
+  // r3: receiver
   __ mov(r7, Operand(StackFrame::TypeToMarker(type)));
   __ mov(r6, Operand(StackFrame::TypeToMarker(type)));
   __ Move(r5, ExternalReference::Create(IsolateAddressId::kCEntryFPAddress,
@@ -724,12 +705,32 @@ void Builtins::Generate_JSRunMicrotasksEntry(MacroAssembler* masm) {
 static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
                                              bool is_construct) {
   // Called from Generate_JS_Entry
+  // r0:                            root_register_value
+  // r1:                            new.target
+  // r2:                            function
+  // r3:                            receiver
+  // [sp + 0 * kSystemPointerSize]: argc
+  // [sp + 1 * kSystemPointerSize]: argv
+  // r5-r6, r8 and cp may be clobbered
+
+  static constexpr int kPushedStackSpace =
+      kNumCalleeSaved * kPointerSize + kPointerSize /* LR */ +
+      kNumDoubleCalleeSaved * kDoubleSize +
+      4 * kPointerSize /* r5, r6, r7, scratch */ +
+      EntryFrameConstants::kCallerFPOffset;
+
+  __ mov(r0, r1);
+  __ mov(r1, r2);
+  __ mov(r2, r3);
+  __ ldr(r3,
+         MemOperand(fp, kPushedStackSpace + EntryFrameConstants::kArgcOffset));
+  __ ldr(r4,
+         MemOperand(fp, kPushedStackSpace + EntryFrameConstants::kArgvOffset));
   // r0: new.target
   // r1: function
   // r2: receiver
   // r3: argc
   // r4: argv
-  // r5-r6, r8 and cp may be clobbered
 
   // Enter an internal frame.
   {
