@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93812b37_f186913f",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2801,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-12T08:35:44Z",
+      "side": 1,
+      "message": "Nit: All of this could also go into FLAG_debug_code (and merge the blocks above and below).",
+      "revId": "97cfddbf716b46d6b5e5abca1b8d8ec505897055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07e6aa4_3a02160a",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-12T08:35:44Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s just inline the implementation here, the \u0027Case\u0027 name doesn\u0027t make too much sense any more.",
+      "revId": "97cfddbf716b46d6b5e5abca1b8d8ec505897055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7331a25a_90d6fd3c",
+        "filename": "src/code-factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-12T08:35:44Z",
+      "side": 1,
+      "message": "Nit: We could remove this and just use Builtins::CallableFor at callsites (if a Callable is needed).",
+      "revId": "97cfddbf716b46d6b5e5abca1b8d8ec505897055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
