@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b04e9a00_2c1f9fbe",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-12T13:53:10Z",
+      "side": 1,
+      "message": "Note: This whole switch is less indented now because the {if} is gone. Apart from that, it is unchanged.",
+      "revId": "e071ac7a5b4899d738eee2c6d488fce15234ec6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abdf3e3f_1f4edb1d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2808,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-12T13:53:10Z",
+      "side": 1,
+      "message": "Note: Here, new code starts again.",
+      "revId": "e071ac7a5b4899d738eee2c6d488fce15234ec6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
