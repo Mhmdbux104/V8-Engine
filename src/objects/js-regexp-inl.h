@@ -66,7 +66,7 @@ Object* JSRegExp::CaptureNameMap() {
   return value;
 }
 
-Object* JSRegExp::DataAt(int index) {
+Object* JSRegExp::DataAt(int index) const {
   DCHECK(TypeTag() != NOT_COMPILED);
   return FixedArray::cast(data())->get(index);
 }
@@ -76,6 +76,17 @@ void JSRegExp::SetDataAt(int index, Object* value) {
   DCHECK_GE(index,
             kDataIndex);  // Only implementation data can be set this way.
   FixedArray::cast(data())->set(index, value);
+}
+
+bool JSRegExp::HasCompiledCode() const {
+  return DataAt(kIrregexpLatin1CodeIndex)->IsCode() ||
+         DataAt(kIrregexpUC16CodeIndex)->IsCode();
+}
+
+void JSRegExp::DiscardCompiledCodeForSerialization() {
+  DCHECK(HasCompiledCode());
+  SetDataAt(kIrregexpLatin1CodeIndex, Smi::FromInt(kUninitializedValue));
+  SetDataAt(kIrregexpUC16CodeIndex, Smi::FromInt(kUninitializedValue));
 }
 
 }  // namespace internal

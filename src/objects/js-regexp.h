@@ -98,7 +98,7 @@ class JSRegExp : public JSObject {
   inline Flags GetFlags();
   inline String Pattern();
   inline Object* CaptureNameMap();
-  inline Object* DataAt(int index);
+  inline Object* DataAt(int index) const;
   // Set implementation data after the object has been prepared.
   inline void SetDataAt(int index, Object* value);
 
@@ -109,6 +109,9 @@ class JSRegExp : public JSObject {
       return kIrregexpUC16CodeIndex;
     }
   }
+
+  inline bool HasCompiledCode() const;
+  inline void DiscardCompiledCodeForSerialization();
 
   DECL_CAST2(JSRegExp)
 
