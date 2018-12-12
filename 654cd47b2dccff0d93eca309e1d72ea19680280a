@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00cfb749_5917380f",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2804,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-12T14:42:14Z",
+      "side": 1,
+      "message": "Final nit, since we don\u0027t need the Callable a BUILTIN_CODE(isolate, InternalArrayNoArgumentConstructor_Packed) would be fine and a bit simpler. Not important though :)",
+      "revId": "654cd47b2dccff0d93eca309e1d72ea19680280a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
