@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5f650034_af1f40f9",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-12-12T11:02:30Z",
+      "side": 1,
+      "message": "Thanks, will rename it.",
+      "parentUuid": "0189db43_eedcc0da",
+      "range": {
+        "startLine": 420,
+        "startChar": 11,
+        "endLine": 420,
+        "endChar": 39
+      },
+      "revId": "13f42835a0a47cfdef034badc8e55085b3fafa97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4ec15c6_396db5b7",
         "filename": "test/cctest/test-compiler.cc",
         "patchSetId": 16
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4cd9745b_94fdfd52",
+        "filename": "test/cctest/test-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-12-12T11:02:30Z",
+      "side": 1,
+      "message": "The log message is precisely \"Bailed out due to dependency change\", will modify the comment accordingly. Thanks!",
+      "parentUuid": "f4ec15c6_396db5b7",
+      "range": {
+        "startLine": 997,
+        "startChar": 0,
+        "endLine": 999,
+        "endChar": 0
+      },
+      "revId": "13f42835a0a47cfdef034badc8e55085b3fafa97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0ed1124_8d1d318c",
         "filename": "test/cctest/test-compiler.cc",
         "patchSetId": 16
@@ -68,6 +116,30 @@
       "revId": "13f42835a0a47cfdef034badc8e55085b3fafa97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1bc0a38_f4e9759a",
+        "filename": "test/cctest/test-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-12-12T11:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0ed1124_8d1d318c",
+      "range": {
+        "startLine": 1002,
+        "startChar": 0,
+        "endLine": 1003,
+        "endChar": 27
+      },
+      "revId": "13f42835a0a47cfdef034badc8e55085b3fafa97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
