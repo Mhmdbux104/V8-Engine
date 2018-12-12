@@ -179,6 +179,24 @@
     },
     {
       "key": {
+        "uuid": "177a9ed5_37efa20e",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-12T09:26:49Z",
+      "side": 1,
+      "message": "Let\u0027s add a TODO in the code and mark this as resolved.",
+      "parentUuid": "0d4476c3_55f68266",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed6f5619_93c15401",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 7
@@ -350,6 +368,24 @@
       "side": 1,
       "message": "Adding a call to TryHeapNumberToSmi. In case it cannot be converted at all, what then? Should I get the value as float64, lose precision and change it to an int32?",
       "parentUuid": "05a56b5f_a29380a8",
+      "revId": "894ff39545680910f718166e1039cb9fcb021d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bbb35ef_9248d19b",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-12T09:26:49Z",
+      "side": 1,
+      "message": "We could simplify and just use NumberMin/NumberMax below, which works on both heap numbers and smis. Then you could remove the Smi case here and just store pos as Number.\n\nsearchLength below could probably remain a Number as well.",
+      "parentUuid": "045bbf54_d5d9ccd5",
       "revId": "894ff39545680910f718166e1039cb9fcb021d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
