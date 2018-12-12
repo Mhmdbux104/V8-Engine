@@ -104,10 +104,7 @@ class V8_EXPORT_PRIVATE CodeFactory final {
       Isolate* isolate, ElementsKind kind,
       AllocationSiteOverrideMode override_mode);
 
-  static Callable InternalArrayNoArgumentConstructor(Isolate* isolate,
-                                                     ElementsKind kind);
-  static Callable InternalArraySingleArgumentConstructor(Isolate* isolate,
-                                                         ElementsKind kind);
+  static Callable InternalArrayNoArgumentConstructor_Packed(Isolate* isolate);
 };
 
 }  // namespace internal
