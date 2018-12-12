@@ -232,6 +232,30 @@
       "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac10267d_bd8a822c",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-12T12:00:07Z",
+      "side": 1,
+      "message": "I think it would be nicer, also for the indirect function table, but I don\u0027t insist on including this in this CL. I will keep it on my TODO list, maybe it eventually makes it to the top :)",
+      "parentUuid": "a1411612_e8d984de",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 0
+      },
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
