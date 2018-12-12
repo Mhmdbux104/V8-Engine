@@ -25,6 +25,40 @@
     },
     {
       "key": {
+        "uuid": "adfee286_14362b27",
+        "filename": "src/ptr-compr-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-12T12:44:08Z",
+      "side": 1,
+      "message": "Perhaps reference rather than location?",
+      "revId": "a0282743292388dbba8d90e28b59adf3fde6a231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5983f59c_f4f4ef52",
+        "filename": "src/ptr-compr-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-12T12:44:08Z",
+      "side": 1,
+      "message": "Can\u0027t we also just use -1 here like you do below?",
+      "revId": "a0282743292388dbba8d90e28b59adf3fde6a231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4fbc7b9_3608a91b",
         "filename": "src/ptr-compr-inl.h",
         "patchSetId": 4
@@ -65,6 +99,47 @@
         "endLine": 35,
         "endChar": 12
       },
+      "revId": "a0282743292388dbba8d90e28b59adf3fde6a231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b94bc1c_2ccb457f",
+        "filename": "src/ptr-compr-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-12T12:44:08Z",
+      "side": 1,
+      "message": "Is the entire function disappearing? ...",
+      "parentUuid": "e4424b36_98774150",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "a0282743292388dbba8d90e28b59adf3fde6a231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6de842e_786c06f0",
+        "filename": "src/ptr-compr-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-12T12:44:08Z",
+      "side": 1,
+      "message": "A small comment would be helpful here to explain what you\u0027re doing.",
       "revId": "a0282743292388dbba8d90e28b59adf3fde6a231",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
