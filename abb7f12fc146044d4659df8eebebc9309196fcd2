@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "478811d4_50d129de",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-12-12T17:25:32Z",
+      "side": 1,
+      "message": "TBH I\u0027m not sure what value this const annotation adds, because the concept of a const decoder doesn\u0027t really make sense, but it\u0027s up to you.",
+      "revId": "abb7f12fc146044d4659df8eebebc9309196fcd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
