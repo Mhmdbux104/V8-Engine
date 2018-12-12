@@ -3324,8 +3324,7 @@ void Builtins::Generate_MathPowInternal(MacroAssembler* masm) {
 
 namespace {
 
-void GenerateInternalArrayConstructorCase(MacroAssembler* masm,
-                                          ElementsKind kind) {
+void GenerateInternalArrayConstructorCase(MacroAssembler* masm) {
   Label zero_case, n_case;
   Register argc = x0;
 
@@ -3333,29 +3332,28 @@ void GenerateInternalArrayConstructorCase(MacroAssembler* masm,
   __ CompareAndBranch(argc, 1, ne, &n_case);
 
   // One argument.
-  if (IsFastPackedElementsKind(kind)) {
-    Label packed_case;
+  Label packed_case;
 
-    // We might need to create a holey array; look at the first argument.
-    __ Peek(x10, 0);
-    __ Cbz(x10, &packed_case);
+  // We might need to create a holey array; look at the first argument.
+  __ Peek(x10, 0);
+  __ Cbz(x10, &packed_case);
 
-    __ Jump(CodeFactory::InternalArraySingleArgumentConstructor(
-                masm->isolate(), GetHoleyElementsKind(kind))
-                .code(),
-            RelocInfo::CODE_TARGET);
+  __ Jump(CodeFactory::InternalArraySingleArgumentConstructor(
+              masm->isolate(), GetHoleyElementsKind(PACKED_ELEMENTS))
+              .code(),
+          RelocInfo::CODE_TARGET);
 
-    __ Bind(&packed_case);
-  }
+  __ Bind(&packed_case);
 
-  __ Jump(
-      CodeFactory::InternalArraySingleArgumentConstructor(masm->isolate(), kind)
-          .code(),
-      RelocInfo::CODE_TARGET);
+  __ Jump(CodeFactory::InternalArraySingleArgumentConstructor(masm->isolate(),
+                                                              PACKED_ELEMENTS)
+              .code(),
+          RelocInfo::CODE_TARGET);
 
   __ Bind(&zero_case);
   // No arguments.
-  __ Jump(CodeFactory::InternalArrayNoArgumentConstructor(masm->isolate(), kind)
+  __ Jump(CodeFactory::InternalArrayNoArgumentConstructor(masm->isolate(),
+                                                          PACKED_ELEMENTS)
               .code(),
           RelocInfo::CODE_TARGET);
 
@@ -3413,12 +3411,7 @@ void Builtins::Generate_InternalArrayConstructorImpl(MacroAssembler* masm) {
         AbortReason::kInvalidElementsKindForInternalArrayOrInternalPackedArray);
   }
 
-  Label fast_elements_case;
-  __ CompareAndBranch(kind, PACKED_ELEMENTS, eq, &fast_elements_case);
-  GenerateInternalArrayConstructorCase(masm, HOLEY_ELEMENTS);
-
-  __ Bind(&fast_elements_case);
-  GenerateInternalArrayConstructorCase(masm, PACKED_ELEMENTS);
+  GenerateInternalArrayConstructorCase(masm);
 }
 
 namespace {
