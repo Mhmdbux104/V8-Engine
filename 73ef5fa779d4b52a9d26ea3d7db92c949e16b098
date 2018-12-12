@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16026e86_9e06cc70",
+        "filename": "test/mjsunit/regress/regress-913844.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-12T10:54:00Z",
+      "side": 1,
+      "message": "nit: missing space before \"Flags\".",
+      "revId": "73ef5fa779d4b52a9d26ea3d7db92c949e16b098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
