@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "efbcc04a_8883f4a2",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-12-12T09:52:05Z",
+      "side": 1,
+      "message": "I agree; most (if not all) combinations just don’t make sense for FAIL_PHASE_ONLY.\n\n\u003e E.g. if we combine FAIL_PHASE_ONLY and FAIL, it\u0027d mean we expect each of the FAIL_PHASE_ONLY tests to FAIL.\n\nCombining FAIL_PHASE_ONLY + FAIL would be weird; FAIL_PHASE_ONLY already says we expect the tests to fail as-is. If they fail even at the wrong phase (i.e. with $DONOTEVALUATE patched out) then we would just mark them as FAIL, without combining.\n\nI also don’t think there are situations where strict/sloppy mode makes a difference w.r.t. early errors.\n\nTL;DR I don’t anticipate combining FAIL_PHASE_ONLY with any other outcomes.",
+      "parentUuid": "8a152112_e6ed026a",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 235,
+        "endChar": 19
+      },
+      "revId": "6861e8f9c6083a628864c024ead97b91fa65a6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbf758c7_4ad734b7",
         "filename": "tools/testrunner/outproc/test262.py",
         "patchSetId": 12
