@@ -127,9 +127,10 @@ void CodeEntry::AddInlineStack(
 
 const std::vector<std::unique_ptr<CodeEntry>>* CodeEntry::GetInlineStack(
     int pc_offset) const {
-  if (!rare_data_) return nullptr;
-  auto it = rare_data_->inline_locations_.find(pc_offset);
-  return it != rare_data_->inline_locations_.end() ? &it->second : nullptr;
+  if (!rare_data_ || rare_data_->inline_locations_.empty()) return nullptr;
+  auto it = rare_data_->inline_locations_.lower_bound(pc_offset);
+  if (it != rare_data_->inline_locations_.begin()) it--;
+  return &it->second;
 }
 
 void CodeEntry::set_deopt_info(
@@ -763,10 +764,10 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
             entry->GetInlineStack(pc_offset);
         if (inline_stack) {
           std::transform(
-              inline_stack->rbegin(), inline_stack->rend(),
+              inline_stack->begin(), inline_stack->end(),
               std::back_inserter(stack_trace),
               [=](const std::unique_ptr<CodeEntry>& ptr) {
-                return CodeEntryAndLineNumber{ptr.get(), no_line_info};
+                return CodeEntryAndLineNumber{ptr.get(), ptr->line_number()};
               });
         }
         // Skip unresolved frames (e.g. internal frame) and get source line of
