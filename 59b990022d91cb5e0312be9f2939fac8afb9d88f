@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56886528_845ba19f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-12T11:42:36Z",
+      "side": 1,
+      "message": "Since we are not unconditionally assuming that the schedule does not exist yet, I think it would make sense to remove the argument from the declaration of {GenerateCodeForCodeStub} as well.",
+      "range": {
+        "startLine": 2071,
+        "startChar": 14,
+        "endLine": 2071,
+        "endChar": 29
+      },
+      "revId": "59b990022d91cb5e0312be9f2939fac8afb9d88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ae1a03_f161cd19",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-12T11:42:36Z",
+      "side": 1,
+      "message": "nit: Froward declaration no longer needed I think.",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "59b990022d91cb5e0312be9f2939fac8afb9d88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
