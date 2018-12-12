@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12e426d4_a5660dda",
+        "filename": "src/objects/struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-12-12T11:55:43Z",
+      "side": 1,
+      "message": "This should go to feedback-vector.h instead.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "92383151bc70eb8a32143c9abe7a5364790bc8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
