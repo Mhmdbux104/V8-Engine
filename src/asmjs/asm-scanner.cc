@@ -109,7 +109,9 @@ void AsmJsScanner::Next() {
       case '/':
         ch = stream_->Advance();
         if (ch == '/') {
-          ConsumeCPPComment();
+          if (ConsumeCPPComment()) {
+            preceded_by_newline_ = true;
+          }
         } else if (ch == '*') {
           if (!ConsumeCComment()) {
             token_ = kParseError;
@@ -355,11 +357,14 @@ bool AsmJsScanner::ConsumeCComment() {
   }
 }
 
-void AsmJsScanner::ConsumeCPPComment() {
+bool AsmJsScanner::ConsumeCPPComment() {
   for (;;) {
     uc32 ch = stream_->Advance();
-    if (ch == '\n' || ch == kEndOfInput) {
-      return;
+    if (ch == '\n') {
+      return true;
+    }
+    if (ch == kEndOfInput) {
+      return false;
     }
   }
 }

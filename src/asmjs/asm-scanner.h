@@ -158,7 +158,7 @@ class V8_EXPORT_PRIVATE AsmJsScanner {
   void ConsumeIdentifier(uc32 ch);
   void ConsumeNumber(uc32 ch);
   bool ConsumeCComment();
-  void ConsumeCPPComment();
+  bool ConsumeCPPComment();
   void ConsumeString(uc32 quote);
   void ConsumeCompareOrShift(uc32 ch);
 
