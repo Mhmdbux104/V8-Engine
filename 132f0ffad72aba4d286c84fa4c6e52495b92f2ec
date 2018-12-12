@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bb234c37_203633e2",
+        "filename": "src/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-12-12T21:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c05259bb_c2aea60d",
+      "range": {
+        "startLine": 1229,
+        "startChar": 4,
+        "endLine": 1229,
+        "endChar": 53
+      },
+      "revId": "132f0ffad72aba4d286c84fa4c6e52495b92f2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58a494b6_32b5379c",
         "filename": "test/cctest/heap/test-heap.cc",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "132f0ffad72aba4d286c84fa4c6e52495b92f2ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28ba5089_659c8baf",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3441,
+      "author": {
+        "id": 1240175
+      },
+      "writtenOn": "2018-12-12T21:37:20Z",
+      "side": 1,
+      "message": "Only DetailedErrorStackTraceInline was testing more than one frame. I changed these tests a little bit to test all frames. I also added a mix of argument types to increase coverage of this test.",
+      "parentUuid": "58a494b6_32b5379c",
+      "range": {
+        "startLine": 3441,
+        "startChar": 59,
+        "endLine": 3441,
+        "endChar": 60
+      },
+      "revId": "132f0ffad72aba4d286c84fa4c6e52495b92f2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
