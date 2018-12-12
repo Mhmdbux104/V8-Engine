@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec92d9a6_ac558f23",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-12T08:53:46Z",
+      "side": 0,
+      "message": "Note: The removal of this comma broke layout tests: https://crrev.com/c/1372232\n\nWill upload a separate CL to add back this comma (\"oxford comma\", Andreas is actually a fan of this, wondering that he did not complain ;) ).",
+      "revId": "3f3e2993ec91668a43e7a7d8581285c175c3dcea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
