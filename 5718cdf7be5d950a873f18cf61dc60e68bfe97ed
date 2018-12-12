@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "654bc12d_725a2dbc",
+        "filename": "src/safepoint-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-12T10:18:20Z",
+      "side": 1,
+      "message": "nit: Is the NOLINT really necessary here?",
+      "range": {
+        "startLine": 47,
+        "startChar": 68,
+        "endLine": 47,
+        "endChar": 74
+      },
+      "revId": "5718cdf7be5d950a873f18cf61dc60e68bfe97ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9722c6a_71877401",
+        "filename": "src/safepoint-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-12T10:18:20Z",
+      "side": 1,
+      "message": "Could you use kNoDeoptimizationIndex here instead?",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 56
+      },
+      "revId": "5718cdf7be5d950a873f18cf61dc60e68bfe97ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74811def_0cb1b88c",
+        "filename": "src/safepoint-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-12T10:18:20Z",
+      "side": 1,
+      "message": "Could you define this value with DeoptimizationIndexOrArgumentsField::kMax?",
+      "range": {
+        "startLine": 193,
+        "startChar": 19,
+        "endLine": 193,
+        "endChar": 41
+      },
+      "revId": "5718cdf7be5d950a873f18cf61dc60e68bfe97ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
