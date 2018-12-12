@@ -489,37 +489,11 @@ Callable CodeFactory::ArraySingleArgumentConstructor(
 }
 
 // static
-Callable CodeFactory::InternalArrayNoArgumentConstructor(Isolate* isolate,
-                                                         ElementsKind kind) {
-  switch (kind) {
-    case PACKED_ELEMENTS:
-      return Callable(
-          BUILTIN_CODE(isolate, InternalArrayNoArgumentConstructor_Packed),
-          ArrayNoArgumentConstructorDescriptor{});
-    case HOLEY_ELEMENTS:
-      return Callable(
-          BUILTIN_CODE(isolate, InternalArrayNoArgumentConstructor_Holey),
-          ArrayNoArgumentConstructorDescriptor{});
-    default:
-      UNREACHABLE();
-  }
-}
-
-// static
-Callable CodeFactory::InternalArraySingleArgumentConstructor(
-    Isolate* isolate, ElementsKind kind) {
-  switch (kind) {
-    case PACKED_ELEMENTS:
-      return Callable(
-          BUILTIN_CODE(isolate, InternalArraySingleArgumentConstructor_Packed),
-          ArraySingleArgumentConstructorDescriptor{});
-    case HOLEY_ELEMENTS:
-      return Callable(
-          BUILTIN_CODE(isolate, InternalArraySingleArgumentConstructor_Holey),
-          ArraySingleArgumentConstructorDescriptor{});
-    default:
-      UNREACHABLE();
-  }
+Callable CodeFactory::InternalArrayNoArgumentConstructor_Packed(
+    Isolate* isolate) {
+  return Callable(
+      BUILTIN_CODE(isolate, InternalArrayNoArgumentConstructor_Packed),
+      ArrayNoArgumentConstructorDescriptor{});
 }
 
 }  // namespace internal
