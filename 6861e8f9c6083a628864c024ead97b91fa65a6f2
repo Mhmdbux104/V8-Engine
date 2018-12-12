@@ -216,6 +216,30 @@
     },
     {
       "key": {
+        "uuid": "1986d573_44769f30",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-12T15:27:46Z",
+      "side": 1,
+      "message": "As discussed with Mathias offline, we assume all test using FAIL_PHASE_ONLY must have an expected exception. Added an assert for that too.",
+      "parentUuid": "6df6a5a4_1c9afb3e",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 235,
+        "endChar": 19
+      },
+      "revId": "6861e8f9c6083a628864c024ead97b91fa65a6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbf758c7_4ad734b7",
         "filename": "tools/testrunner/outproc/test262.py",
         "patchSetId": 12
