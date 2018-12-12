@@ -22,6 +22,30 @@
       "revId": "1ff10bf2367615b1d7cca92e433409020145a2ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c55ba951_b2ceddde",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 16605,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-12-12T10:21:01Z",
+      "side": 1,
+      "message": "It was first old_natives_flag, then I thought adding \"sentry\" might make its purpose more clear. Not sure both \"old\" and \"sentry\" go well anymore, so will update it in the follow-up CL.",
+      "parentUuid": "9c2470d1_a53eac45",
+      "range": {
+        "startLine": 16605,
+        "startChar": 7,
+        "endLine": 16605,
+        "endChar": 30
+      },
+      "revId": "1ff10bf2367615b1d7cca92e433409020145a2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
