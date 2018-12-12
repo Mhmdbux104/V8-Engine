@@ -1,0 +1,6 @@
+*%(basename)s:9: TypeError: Access of missing private field #x
+  eq(o) { return this.x === o.#x; }
+                              ^
+TypeError: Access of missing private field #x
+    at X.eq (*%(basename)s:9:31)
+    at *%(basename)s:12:9

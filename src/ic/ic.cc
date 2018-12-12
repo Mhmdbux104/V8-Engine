@@ -449,8 +449,10 @@ MaybeHandle<Object> LoadIC::Load(Handle<Object> object, Handle<Name> name) {
 
   if (name->IsPrivate()) {
     if (name->IsPrivateName() && !it.IsFound()) {
+      Handle<Object> name_string(Symbol::cast(*name)->name(), isolate());
+      DCHECK(name_string->IsString());
       return TypeError(MessageTemplate::kInvalidPrivateFieldAccess, object,
-                       name);
+                       name_string);
     }
 
     // IC handling of private symbols/fields lookup on JSProxy is not
@@ -1416,8 +1418,10 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
 
   if (name->IsPrivate()) {
     if (name->IsPrivateName() && !it.IsFound()) {
+      Handle<Object> name_string(Symbol::cast(*name)->name(), isolate());
+      DCHECK(name_string->IsString());
       return TypeError(MessageTemplate::kInvalidPrivateFieldAccess, object,
-                       name);
+                       name_string);
     }
 
     // IC handling of private fields/symbols stores on JSProxy is not

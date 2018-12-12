@@ -1,0 +1,4 @@
+*%(basename)s:9: SyntaxError: Access of missing private field #x
+    this.#x = 1;
+        ^
+SyntaxError: Access of missing private field #x

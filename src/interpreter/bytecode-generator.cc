@@ -1843,6 +1843,7 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
 
   {
     RegisterAllocationScope register_scope(this);
+
     RegisterList args = register_allocator()->NewGrowableRegisterList();
 
     Register class_boilerplate = register_allocator()->GrowRegisterList(&args);
@@ -1901,7 +1902,11 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
 
       if (property->kind() == ClassLiteral::Property::FIELD) {
         if (property->is_private()) {
-          builder()->CallRuntime(Runtime::kCreatePrivateNameSymbol);
+          RegisterAllocationScope private_name_register_scope(this);
+          Register private_name = register_allocator()->NewRegister();
+          VisitForRegisterValue(property->key(), private_name);
+          builder()->CallRuntime(Runtime::kCreatePrivateNameSymbol,
+                                 private_name);
           DCHECK_NOT_NULL(property->private_name_var());
           BuildVariableAssignment(property->private_name_var(), Token::INIT,
                                   HoleCheckMode::kElided);
