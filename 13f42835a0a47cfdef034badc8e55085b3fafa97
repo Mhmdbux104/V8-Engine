@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0189db43_eedcc0da",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-12-12T08:25:07Z",
+      "side": 1,
+      "message": "This does not actually pretenure, right?\n\nPerhaps the name should be stress_gc_during_compilation or some such?",
+      "range": {
+        "startLine": 420,
+        "startChar": 11,
+        "endLine": 420,
+        "endChar": 39
+      },
+      "revId": "13f42835a0a47cfdef034badc8e55085b3fafa97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ec15c6_396db5b7",
+        "filename": "test/cctest/test-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-12-12T08:25:07Z",
+      "side": 1,
+      "message": "Is this really what\u0027s happening? I think the last call should have caused recompilation, but not real deoptimization.",
+      "range": {
+        "startLine": 997,
+        "startChar": 0,
+        "endLine": 999,
+        "endChar": 0
+      },
+      "revId": "13f42835a0a47cfdef034badc8e55085b3fafa97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ed1124_8d1d318c",
+        "filename": "test/cctest/test-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-12-12T08:25:07Z",
+      "side": 1,
+      "message": "Is there any reason why we do not test bar here? Is it because it could get deoptimized because of other reasons?\n\nIt would be still nice to check that the next optimization of bar does not crash.",
+      "range": {
+        "startLine": 1002,
+        "startChar": 0,
+        "endLine": 1003,
+        "endChar": 27
+      },
+      "revId": "13f42835a0a47cfdef034badc8e55085b3fafa97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
