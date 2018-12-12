@@ -34,6 +34,24 @@
       "revId": "d07c821104d639c7f30e39d0d1c1a12090da1e32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df95ae1e_dad1e3a8",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2018-12-12T10:17:38Z",
+      "side": 1,
+      "message": "Hey, thanks for fixing this. If you want to get the grammar corrected (not sure myself which version is better), please feel free to remove the comma again, but make sure to update the test expectations - a rebaseline might be enough. We just wanted to fix the rolling into Chromium asap.",
+      "parentUuid": "113c9c81_4b5966b7",
+      "revId": "d07c821104d639c7f30e39d0d1c1a12090da1e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
