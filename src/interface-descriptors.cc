@@ -128,6 +128,10 @@ const char* CallInterfaceDescriptor::DebugName() const {
   return "";
 }
 
+void DummyDescriptor::InitializePlatformSpecific(
+    CallInterfaceDescriptorData* data) {
+  data->InitializePlatformSpecific(0, nullptr);
+}
 
 void VoidDescriptor::InitializePlatformSpecific(
     CallInterfaceDescriptorData* data) {
