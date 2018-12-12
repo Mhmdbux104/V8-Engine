@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "6e1e3e43_461fa4c0",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-12T15:05:36Z",
+      "side": 1,
+      "message": "We\u0027ve agreed that we\u0027ll disallow combining FAIL_PHASE_ONLY with any other outcomes (FAIL, PASS, CRASH, TIMEOUT, FAIL_OK, FAIL_SLOPPY), but will allow combining it with modifiers (SKIP, SLOW, NO_VARIANTS). The ALWAYS is actually not a test modifier, but a always-true condition for a section of the status file. I\u0027ve added an assert for this.\n\nWhat we still need to decide is whether we want to allow FAIL_PHASE_ONLY for tests that do not specify an expected exception in test record. Mathias, do we have such tests? Do we want to support that?",
+      "parentUuid": "efbcc04a_8883f4a2",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 235,
+        "endChar": 19
+      },
+      "revId": "6861e8f9c6083a628864c024ead97b91fa65a6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbf758c7_4ad734b7",
         "filename": "tools/testrunner/outproc/test262.py",
         "patchSetId": 12
