@@ -43,6 +43,7 @@
 #include "src/objects-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
+#include "src/objects/js-regexp-inl.h"
 #include "src/runtime/runtime.h"
 #include "src/snapshot/code-serializer.h"
 #include "src/snapshot/natives.h"
@@ -163,7 +164,9 @@ bool RunExtraCode(v8::Isolate* isolate, v8::Local<v8::Context> context,
   return true;
 }
 
-v8::StartupData CreateSnapshotDataBlob(const char* embedded_source = nullptr) {
+v8::StartupData CreateSnapshotDataBlob(
+    v8::SnapshotCreator::FunctionCodeHandling function_code_handling,
+    const char* embedded_source) {
   // Create a new isolate and a new context from scratch, optionally run
   // a script to embed, and serialize to create a snapshot blob.
   DisableEmbeddedBlobRefcounting();
@@ -180,10 +183,14 @@ v8::StartupData CreateSnapshotDataBlob(const char* embedded_source = nullptr) {
       }
       snapshot_creator.SetDefaultContext(context);
     }
-    result = snapshot_creator.CreateBlob(
-        v8::SnapshotCreator::FunctionCodeHandling::kClear);
+    result = snapshot_creator.CreateBlob(function_code_handling);
   }
   return result;
+}
+
+v8::StartupData CreateSnapshotDataBlob(const char* embedded_source = nullptr) {
+  return CreateSnapshotDataBlob(
+      v8::SnapshotCreator::FunctionCodeHandling::kClear, embedded_source);
 }
 
 v8::StartupData WarmUpSnapshotDataBlob(v8::StartupData cold_snapshot_blob,
@@ -827,7 +834,8 @@ UNINITIALIZED_TEST(CustomSnapshotDataBlobWithIrregexpCode) {
       "function h() { return '// this is a comment'.search(re); }\n"
       "f(); f(); g(); g();";
 
-  v8::StartupData data1 = CreateSnapshotDataBlob(source);
+  v8::StartupData data1 = CreateSnapshotDataBlob(
+      v8::SnapshotCreator::FunctionCodeHandling::kKeep, source);
 
   v8::Isolate::CreateParams params1;
   params1.snapshot_blob = &data1;
@@ -854,6 +862,40 @@ UNINITIALIZED_TEST(CustomSnapshotDataBlobWithIrregexpCode) {
       v8::Maybe<int32_t> result =
           CompileRun("h()")->Int32Value(isolate1->GetCurrentContext());
       CHECK_EQ(-1, result.FromJust());
+    }
+  }
+  isolate1->Dispose();
+  delete[] data1.data;  // We can dispose of the snapshot blob now.
+  FreeCurrentEmbeddedBlob();
+}
+
+UNINITIALIZED_TEST(CustomSnapshotDataBlobWithIrregexpCodeIsFlushed) {
+  DisableAlwaysOpt();
+  const char* source =
+      "var re = /\\/\\*[^*]*\\*+([^/*][^*]*\\*+)*\\//;\n"
+      "function f() { return '/* a comment */'.search(re); }\n"
+      "function g() { return 'not a comment'.search(re); }\n"
+      "function h() { return '// this is a comment'.search(re); }\n"
+      "f(); f(); g(); g();";
+
+  v8::StartupData data1 = CreateSnapshotDataBlob(
+      v8::SnapshotCreator::FunctionCodeHandling::kClear, source);
+
+  v8::Isolate::CreateParams params1;
+  params1.snapshot_blob = &data1;
+  params1.array_buffer_allocator = CcTest::array_buffer_allocator();
+
+  // Test-appropriate equivalent of v8::Isolate::New.
+  v8::Isolate* isolate1 = TestSerializer::NewIsolate(params1);
+  {
+    v8::Isolate::Scope i_scope(isolate1);
+    v8::HandleScope h_scope(isolate1);
+    v8::Local<v8::Context> context = v8::Context::New(isolate1);
+    v8::Context::Scope c_scope(context);
+    {
+      i::Handle<i::JSRegExp> re =
+          Utils::OpenHandle(*CompileRun("re").As<v8::RegExp>());
+      CHECK(!re->HasCompiledCode());
     }
   }
   isolate1->Dispose();
