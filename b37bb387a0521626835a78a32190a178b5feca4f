@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8a8c73d6_1c28817d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3288,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-12-12T00:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "313b2e5e_27d43fea",
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cd700ff_420fe2ab",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -93,6 +111,48 @@
     },
     {
       "key": {
+        "uuid": "5d2fb964_63cda99e",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-12-12T00:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7af80e80_0a2110db",
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "198181eb_08e265da",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-12-12T00:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "745438cb_b4e13bb3",
+      "range": {
+        "startLine": 352,
+        "startChar": 13,
+        "endLine": 352,
+        "endChar": 26
+      },
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80532ee6_5c3e2de4",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 1
@@ -110,6 +170,24 @@
     },
     {
       "key": {
+        "uuid": "ab4b07c2_06e2931f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-12-12T00:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80532ee6_5c3e2de4",
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0d7bc7b_9174929a",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 1
@@ -121,6 +199,30 @@
       "writtenOn": "2018-12-11T08:28:09Z",
       "side": 1,
       "message": "I am wondering if if would be nicer to merge these three into one field, and have a little struct somewhere which holds {Address, uint32_t, byte*}. In the generated code, we could then use the size of this struct and the offset of the individual fields for generating the right offsets. WDYT?",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 0
+      },
+      "revId": "b37bb387a0521626835a78a32190a178b5feca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1411612_e8d984de",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2018-12-12T00:43:11Z",
+      "side": 1,
+      "message": "We could, but it seems like it would be a bit more complex (I found https://cs.chromium.org/chromium/src/v8/src/wasm/memory-tracing.h and https://cs.chromium.org/chromium/src/v8/src/compiler/wasm-compiler.cc?q\u003dwasm-compiler\u0026l\u003d3338 which seems to take this approach).\n\nThe SoA-style here also matches the indirect_function_table* fields above.\n\nI can take a look at implementing this way if you feel strongly, however.",
+      "parentUuid": "c0d7bc7b_9174929a",
       "range": {
         "startLine": 420,
         "startChar": 0,
