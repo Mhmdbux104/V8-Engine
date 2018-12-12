@@ -35,6 +35,16 @@ class TypeOracle : public ContextualClass<TypeOracle> {
     return result;
   }
 
+  static const ClassType* GetClassType(const Type* parent,
+                                       const std::string& name,
+                                       const std::string& generates,
+                                       const std::vector<NameAndType>& fields) {
+    ClassType* result =
+        new ClassType(parent, CurrentNamespace(), name, generates, fields);
+    Get().struct_types_.push_back(std::unique_ptr<ClassType>(result));
+    return result;
+  }
+
   static const FunctionPointerType* GetFunctionPointerType(
       TypeVector argument_types, const Type* return_type) {
     TypeOracle& self = Get();

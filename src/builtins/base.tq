@@ -68,7 +68,14 @@ transient type FastJSArrayWithNoCustomIteration extends FastJSArray
 type SharedFunctionInfo extends HeapObject
     generates 'TNode<SharedFunctionInfo>';
 
-type JSFunction extends JSObject generates 'TNode<JSFunction>';
+class JSFunction extends JSObject generates 'TNode<JSFunction>' {
+  shared_function_info: SharedFunctionInfo;
+  context: Context;
+  feedback_cell_offset: Smi;
+  code_offset: Smi;
+  prototype_or_initial_map: Object;
+}
+
 extern operator '.shared_function_info'
     macro LoadJSFunctionSharedFunctionInfo(JSFunction): SharedFunctionInfo;
 extern operator '.formal_parameter_count'

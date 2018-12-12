@@ -237,6 +237,26 @@ void DeclarationVisitor::Visit(StructDeclaration* decl) {
   Declarations::DeclareStruct(decl->name, fields);
 }
 
+void DeclarationVisitor::Visit(ClassDeclaration* decl) {
+  std::vector<NameAndType> fields;
+  for (auto& field : decl->fields) {
+    const Type* field_type = Declarations::GetType(field.type);
+    fields.push_back({field.name, field_type});
+  }
+  std::string generates = decl->generates ? *decl->generates : std::string("");
+  if (decl->generates) {
+    if (generates.length() < 7 || generates.substr(0, 6) != "TNode<" ||
+        generates.substr(generates.length() - 1, 1) != ">") {
+      ReportError("generated type \"", generates,
+                  "\" should be of the form \"TNode<...>\"");
+    }
+    generates = generates.substr(6, generates.length() - 7);
+  }
+  auto new_class =
+      Declarations::DeclareClass(decl->name, decl->extends, generates, fields);
+  GlobalContext::Get().RegisterClass(decl->name, new_class);
+}
+
 void DeclarationVisitor::Visit(CppIncludeDeclaration* decl) {
   GlobalContext::AddCppInclude(decl->include_path);
 }

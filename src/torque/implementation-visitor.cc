@@ -2116,6 +2116,30 @@ void ImplementationVisitor::GenerateBuiltinDefinitions(std::string& file_name) {
   ReplaceFileContentsIfDifferent(file_name, new_contents);
 }
 
+void ImplementationVisitor::GenerateClassDefinitions(std::string& file_name) {
+  std::stringstream new_contents_stream;
+  new_contents_stream << "#ifndef V8_CLASS_BUILTIN_DEFINITIONS_FROM_DSL_H_\n"
+                         "#define V8_CLASS_BUILTIN_DEFINITIONS_FROM_DSL_H_\n"
+                         "\n\n";
+
+  for (auto i : GlobalContext::Get().GetClasses()) {
+    new_contents_stream << "#define ";
+    new_contents_stream << CapifyString(i.first) << "_FIELDS(V) \\\n";
+    const ClassType* type = i.second;
+    for (auto f : type->fields()) {
+      new_contents_stream << "V(k" << CamelifyString(f.name)
+                          << ", kTaggedSize) \\\n";
+    }
+    new_contents_stream << "\n";
+  }
+
+  new_contents_stream
+      << "\n#endif  // V8_CLASS_BUILTIN_DEFINITIONS_FROM_DSL_H_\n";
+
+  std::string new_contents(new_contents_stream.str());
+  ReplaceFileContentsIfDifferent(file_name, new_contents);
+}
+
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8

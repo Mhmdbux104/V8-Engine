@@ -78,6 +78,8 @@ std::string AbstractType::GetGeneratedTNodeTypeName() const {
   return generated_type_;
 }
 
+std::string ClassType::GetGeneratedTNodeTypeName() const { return generates_; }
+
 std::string FunctionPointerType::ToExplicitString() const {
   std::stringstream result;
   result << "builtin (";
@@ -182,7 +184,7 @@ const Type* SubtractType(const Type* a, const Type* b) {
   return TypeOracle::GetUnionType(result);
 }
 
-std::string StructType::ToExplicitString() const {
+std::string NameAndTypeListType::ToExplicitString() const {
   std::stringstream result;
   result << "{";
   PrintCommaSeparatedList(result, fields_);
@@ -190,8 +192,8 @@ std::string StructType::ToExplicitString() const {
   return result.str();
 }
 
-std::string StructType::GetGeneratedTypeName() const {
-  return namespace_->ExternalName() + "::" + GetStructName();
+std::string NameAndTypeListType::GetGeneratedTypeName() const {
+  return namespace_->ExternalName() + "::" + name();
 }
 
 void PrintSignature(std::ostream& os, const Signature& sig, bool with_names) {

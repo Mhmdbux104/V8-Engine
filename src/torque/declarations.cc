@@ -173,6 +173,19 @@ void Declarations::DeclareStruct(const std::string& name,
   DeclareType(name, new_type, false);
 }
 
+const ClassType* Declarations::DeclareClass(
+    const std::string& name, base::Optional<std::string> parent,
+    const std::string& generates, const std::vector<NameAndType>& fields) {
+  const Type* parent_type = nullptr;
+  if (parent) {
+    parent_type = LookupType(QualifiedName{*parent});
+  }
+  const ClassType* new_type =
+      TypeOracle::GetClassType(parent_type, name, generates, fields);
+  DeclareType(name, new_type, false);
+  return new_type;
+}
+
 Macro* Declarations::CreateMacro(
     std::string external_name, std::string readable_name,
     base::Optional<std::string> external_assembler_name, Signature signature,

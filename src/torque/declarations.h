@@ -86,6 +86,11 @@ class Declarations {
   static void DeclareStruct(const std::string& name,
                             const std::vector<NameAndType>& fields);
 
+  static const ClassType* DeclareClass(const std::string& name,
+                                       base::Optional<std::string> parent,
+                                       const std::string& generates,
+                                       const std::vector<NameAndType>& fields);
+
   static Macro* CreateMacro(std::string external_name,
                             std::string readable_name,
                             base::Optional<std::string> external_assembler_name,

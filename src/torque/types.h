@@ -50,7 +50,8 @@ class TypeBase {
     kAbstractType,
     kFunctionPointerType,
     kUnionType,
-    kStructType
+    kStructType,
+    kClassType
   };
   virtual ~TypeBase() = default;
   bool IsTopType() const { return kind() == Kind::kTopType; }
@@ -60,6 +61,7 @@ class TypeBase {
   }
   bool IsUnionType() const { return kind() == Kind::kUnionType; }
   bool IsStructType() const { return kind() == Kind::kStructType; }
+  bool IsClassType() const { return kind() == Kind::kClassType; }
 
  protected:
   explicit TypeBase(Kind kind) : kind_(kind) {}
@@ -367,9 +369,8 @@ class UnionType final : public Type {
 
 const Type* SubtractType(const Type* a, const Type* b);
 
-class StructType final : public Type {
+class NameAndTypeListType : public Type {
  public:
-  DECLARE_TYPE_BOILERPLATE(StructType);
   std::string ToExplicitString() const override;
   std::string MangledName() const override { return name_; }
   std::string GetGeneratedTypeName() const override;
@@ -384,27 +385,53 @@ class StructType final : public Type {
       if (field.name == fieldname) return field.type;
     }
     std::stringstream s;
-    s << "\"" << fieldname << "\" is not a field of struct type \"" << name()
-      << "\"";
+    s << "\"" << fieldname << "\" is not a field of \"" << name() << "\"";
     ReportError(s.str());
   }
   const std::string& name() const { return name_; }
   Namespace* nspace() const { return namespace_; }
 
+ protected:
+  NameAndTypeListType(Kind kind, const Type* parent, Namespace* nspace,
+                      const std::string& name,
+                      const std::vector<NameAndType>& fields)
+      : Type(kind, parent), namespace_(nspace), name_(name), fields_(fields) {}
+
+ private:
+  Namespace* namespace_;
+  std::string name_;
+  std::vector<NameAndType> fields_;
+};
+
+class StructType final : public NameAndTypeListType {
+ public:
+  DECLARE_TYPE_BOILERPLATE(StructType);
+
  private:
   friend class TypeOracle;
   StructType(Namespace* nspace, const std::string& name,
              const std::vector<NameAndType>& fields)
-      : Type(Kind::kStructType, nullptr),
-        namespace_(nspace),
-        name_(name),
-        fields_(fields) {}
+      : NameAndTypeListType(Kind::kStructType, nullptr, nspace, name, fields) {}
 
-  const std::string& GetStructName() const { return name_; }
+  const std::string& GetStructName() const { return name(); }
+};
 
-  Namespace* namespace_;
-  std::string name_;
-  std::vector<NameAndType> fields_;
+class ClassType final : public NameAndTypeListType {
+ public:
+  DECLARE_TYPE_BOILERPLATE(ClassType);
+  std::string GetGeneratedTNodeTypeName() const override;
+
+ private:
+  friend class TypeOracle;
+  ClassType(const Type* parent, Namespace* nspace, const std::string& name,
+            const std::string& generates,
+            const std::vector<NameAndType>& fields)
+      : NameAndTypeListType(Kind::kClassType, parent, nspace, name, fields),
+        generates_(generates) {}
+
+  const std::string& GetClassName() const { return name(); }
+
+  const std::string generates_;
 };
 
 inline std::ostream& operator<<(std::ostream& os, const Type& t) {
