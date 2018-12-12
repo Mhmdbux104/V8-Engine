@@ -16,6 +16,24 @@
       "revId": "abb7f12fc146044d4659df8eebebc9309196fcd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70f34913_27ff41c1",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-12T17:50:04Z",
+      "side": 1,
+      "message": "I like it for documentation purposes. Also: style guide :/",
+      "parentUuid": "478811d4_50d129de",
+      "revId": "abb7f12fc146044d4659df8eebebc9309196fcd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
