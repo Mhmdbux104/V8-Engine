@@ -87,7 +87,7 @@ class WasmGraphBuildingInterface {
   void StartFunction(FullDecoder* decoder) {
     SsaEnv* ssa_env =
         reinterpret_cast<SsaEnv*>(decoder->zone()->New(sizeof(SsaEnv)));
-    uint32_t num_locals = decoder->NumLocals();
+    uint32_t num_locals = decoder->num_locals();
     uint32_t env_count = num_locals;
     size_t size = sizeof(TFNode*) * env_count;
     ssa_env->state = SsaEnv::kReached;
@@ -701,7 +701,7 @@ class WasmGraphBuildingInterface {
           to->effect = builder_->EffectPhi(2, effects, merge);
         }
         // Merge SSA values.
-        for (int i = decoder->NumLocals() - 1; i >= 0; i--) {
+        for (int i = decoder->num_locals() - 1; i >= 0; i--) {
           TFNode* a = to->locals[i];
           TFNode* b = from->locals[i];
           if (a != b) {
@@ -723,7 +723,7 @@ class WasmGraphBuildingInterface {
         to->effect = builder_->CreateOrMergeIntoEffectPhi(merge, to->effect,
                                                           from->effect);
         // Merge locals.
-        for (int i = decoder->NumLocals() - 1; i >= 0; i--) {
+        for (int i = decoder->num_locals() - 1; i >= 0; i--) {
           to->locals[i] = builder_->CreateOrMergeIntoPhi(
               ValueTypes::MachineRepresentationFor(decoder->GetLocalType(i)),
               merge, to->locals[i], from->locals[i]);
@@ -753,7 +753,7 @@ class WasmGraphBuildingInterface {
     if (assigned != nullptr) {
       // Only introduce phis for variables assigned in this loop.
       int instance_cache_index = decoder->total_locals();
-      for (int i = decoder->NumLocals() - 1; i >= 0; i--) {
+      for (int i = decoder->num_locals() - 1; i >= 0; i--) {
         if (!assigned->Contains(i)) continue;
         env->locals[i] = builder_->Phi(decoder->GetLocalType(i), 1,
                                        &env->locals[i], env->control);
@@ -771,7 +771,7 @@ class WasmGraphBuildingInterface {
     }
 
     // Conservatively introduce phis for all local variables.
-    for (int i = decoder->NumLocals() - 1; i >= 0; i--) {
+    for (int i = decoder->num_locals() - 1; i >= 0; i--) {
       env->locals[i] = builder_->Phi(decoder->GetLocalType(i), 1,
                                      &env->locals[i], env->control);
     }
@@ -790,7 +790,7 @@ class WasmGraphBuildingInterface {
     DCHECK_NOT_NULL(from);
     SsaEnv* result =
         reinterpret_cast<SsaEnv*>(decoder->zone()->New(sizeof(SsaEnv)));
-    size_t size = sizeof(TFNode*) * decoder->NumLocals();
+    size_t size = sizeof(TFNode*) * decoder->num_locals();
     result->control = from->control;
     result->effect = from->effect;
 
