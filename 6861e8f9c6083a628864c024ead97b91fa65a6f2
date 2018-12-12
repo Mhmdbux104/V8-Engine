@@ -192,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "6df6a5a4_1c9afb3e",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-12T15:10:55Z",
+      "side": 1,
+      "message": "P.S. Looks like we don\u0027t have any tests that use DONOTEVALUATE and have no specified exception based on running\n\n  grep -L \u0027type: \\(ReferenceError\\|SyntaxError\\)\u0027 $(git grep -l DONOTEVALUATE\\(\\))\n\nwhich finds no files when run inside test/test262/data/test.",
+      "parentUuid": "6e1e3e43_461fa4c0",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 235,
+        "endChar": 19
+      },
+      "revId": "6861e8f9c6083a628864c024ead97b91fa65a6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbf758c7_4ad734b7",
         "filename": "tools/testrunner/outproc/test262.py",
         "patchSetId": 12
