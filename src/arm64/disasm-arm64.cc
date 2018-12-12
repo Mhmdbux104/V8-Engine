@@ -538,18 +538,66 @@ void DisassemblingDecoder::VisitConditionalBranch(Instruction* instr) {
 void DisassemblingDecoder::VisitUnconditionalBranchToRegister(
     Instruction* instr) {
   const char *mnemonic = "unimplemented";
-  const char *form = "'Xn";
+  const char* form;
 
   switch (instr->Mask(UnconditionalBranchToRegisterMask)) {
-    case BR: mnemonic = "br"; break;
-    case BLR: mnemonic = "blr"; break;
+    case BR:
+      mnemonic = "br";
+      form = "'Xn";
+      break;
+    case BLR:
+      mnemonic = "blr";
+      form = "'Xn";
+      break;
     case RET: {
       mnemonic = "ret";
       if (instr->Rn() == kLinkRegCode) {
         form = nullptr;
+      } else {
+        form = "'Xn";
       }
       break;
     }
+    case BRAAZ:
+      mnemonic = "braaz";
+      form = "'Xn";
+      break;
+    case BRABZ:
+      mnemonic = "brabz";
+      form = "'Xn";
+      break;
+    case BLRAAZ:
+      mnemonic = "blraaz";
+      form = "'Xn";
+      break;
+    case BLRABZ:
+      mnemonic = "blrabz";
+      form = "'Xn";
+      break;
+    case RETAA:
+      mnemonic = "retaa";
+      form = NULL;
+      break;
+    case RETAB:
+      mnemonic = "retab";
+      form = NULL;
+      break;
+    case BRAA:
+      mnemonic = "braa";
+      form = "'Xn, 'Xds";
+      break;
+    case BRAB:
+      mnemonic = "brab";
+      form = "'Xn, 'Xds";
+      break;
+    case BLRAA:
+      mnemonic = "blraa";
+      form = "'Xn, 'Xds";
+      break;
+    case BLRAB:
+      mnemonic = "blrab";
+      form = "'Xn, 'Xds";
+      break;
     default: form = "(UnconditionalBranchToRegister)";
   }
   Format(instr, mnemonic, form);
@@ -583,6 +631,41 @@ void DisassemblingDecoder::VisitDataProcessing1Source(Instruction* instr) {
     FORMAT(CLZ, "clz");
     FORMAT(CLS, "cls");
     #undef FORMAT
+
+#define PAUTH_VARIATIONS(V) \
+  V(PACI, "paci")           \
+  V(PACD, "pacd")           \
+  V(AUTI, "auti")           \
+  V(AUTD, "autd")
+#define PAUTH_CASE(NAME, MN) \
+  case NAME##A:              \
+    mnemonic = MN "a";       \
+    form = "'Xd, 'Xns";      \
+    break;                   \
+  case NAME##ZA:             \
+    mnemonic = MN "za";      \
+    form = "'Xd";            \
+    break;                   \
+  case NAME##B:              \
+    mnemonic = MN "b";       \
+    form = "'Xd, 'Xns";      \
+    break;                   \
+  case NAME##ZB:             \
+    mnemonic = MN "zb";      \
+    form = "'Xd";            \
+    break;
+
+    PAUTH_VARIATIONS(PAUTH_CASE)
+#undef PAUTH_CASE
+
+    case XPACI:
+      mnemonic = "xpaci";
+      form = "'Xd";
+      break;
+    case XPACD:
+      mnemonic = "xpacd";
+      form = "'Xd";
+      break;
     case REV32_x: mnemonic = "rev32"; break;
     default: UNREACHABLE();
   }
@@ -604,7 +687,11 @@ void DisassemblingDecoder::VisitDataProcessing2Source(Instruction* instr) {
     FORMAT(LSRV, "lsr");
     FORMAT(ASRV, "asr");
     FORMAT(RORV, "ror");
-    #undef FORMAT
+    case PACGA:
+      mnemonic = "pacga";
+      form = "'Xd, 'Xn, 'Xms";
+      break;
+#undef FORMAT
     default: form = "(DataProcessing2Source)";
   }
   Format(instr, mnemonic, form);
@@ -1209,6 +1296,21 @@ void DisassemblingDecoder::VisitFPFixedPointConvert(Instruction* instr) {
   Format(instr, mnemonic, form);
 }
 
+// clang-format off
+#define PAUTH_SYSTEM_MNEMONICS(V) \
+  V(PACIA1716, "pacia1716")       \
+  V(PACIB1716, "pacib1716")       \
+  V(AUTIA1716, "autia1716")       \
+  V(AUTIB1716, "autib1716")       \
+  V(PACIAZ,    "paciaz")          \
+  V(PACIASP,   "paciasp")         \
+  V(PACIBZ,    "pacibz")          \
+  V(PACIBSP,   "pacibsp")         \
+  V(AUTIAZ,    "autiaz")          \
+  V(AUTIASP,   "autiasp")         \
+  V(AUTIBZ,    "autibz")          \
+  V(AUTIBSP,   "autibsp")
+// clang-format on
 
 void DisassemblingDecoder::VisitSystem(Instruction* instr) {
   // Some system instructions hijack their Op and Cp fields to represent a
@@ -1216,8 +1318,21 @@ void DisassemblingDecoder::VisitSystem(Instruction* instr) {
   // makes the decoding tricky.
   const char *mnemonic = "unimplemented";
   const char *form = "(System)";
+  if (instr->InstructionBits() == XPACLRI) {
+    mnemonic = "xpaclri";
+    form = NULL;
+  } else if (instr->Mask(SystemPAuthFMask) == SystemPAuthFixed) {
+    switch (instr->Mask(SystemPAuthMask)) {
+#define PAUTH_CASE(NAME, MN) \
+  case NAME:                 \
+    mnemonic = MN;           \
+    form = NULL;             \
+    break;
 
-  if (instr->Mask(SystemSysRegFMask) == SystemSysRegFixed) {
+      PAUTH_SYSTEM_MNEMONICS(PAUTH_CASE)
+#undef PAUTH_CASE
+    }
+  } else if (instr->Mask(SystemSysRegFMask) == SystemSysRegFixed) {
     switch (instr->Mask(SystemSysRegMask)) {
       case MRS: {
         mnemonic = "mrs";

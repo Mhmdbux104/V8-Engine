@@ -1277,6 +1277,42 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
   static inline const char* VRegNameForCode(unsigned code);
   static inline int CodeFromName(const char* name);
 
+  enum PointerType { kDataPointer, kInstructionPointer };
+
+  struct PACKey {
+    uint64_t high;
+    uint64_t low;
+    int number;
+  };
+
+  // Current implementation is that all pointers are tagged.
+  bool HasTBI(uint64_t ptr, PointerType type) {
+    USE(ptr, type);
+    return true;
+  }
+
+  // Current implementation uses 48-bit virtual addresses.
+  int GetBottomPACBit(uint64_t ptr, int ttbr) {
+    USE(ptr, ttbr);
+    DCHECK((ttbr == 0) || (ttbr == 1));
+    return 48;
+  }
+
+  // The top PAC bit is 55 for the purposes of relative bit fields with TBI,
+  // however bit 55 is the TTBR bit regardless of TBI so isn't part of the PAC
+  // codes in pointers.
+  int GetTopPACBit(uint64_t ptr, PointerType type) {
+    return HasTBI(ptr, type) ? 55 : 63;
+  }
+
+  // Armv8.3 Pointer authentication helpers.
+  uint64_t CalculatePACMask(uint64_t ptr, PointerType type, int ext_bit);
+  uint64_t ComputePAC(uint64_t data, uint64_t context, PACKey key);
+  uint64_t AuthPAC(uint64_t ptr, uint64_t context, PACKey key,
+                   PointerType type);
+  uint64_t AddPAC(uint64_t ptr, uint64_t context, PACKey key, PointerType type);
+  uint64_t StripPAC(uint64_t ptr, PointerType type);
+
  protected:
   // Simulation helpers ------------------------------------
   bool ConditionPassed(Condition cond) {
@@ -2277,6 +2313,12 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
   static base::LazyInstance<GlobalMonitor>::type global_monitor_;
 
  private:
+  static const PACKey kPACKeyIA;
+  static const PACKey kPACKeyIB;
+  static const PACKey kPACKeyDA;
+  static const PACKey kPACKeyDB;
+  static const PACKey kPACKeyGA;
+
   void Init(FILE* stream);
 
   V8_EXPORT_PRIVATE void CallImpl(Address entry, CallArgument* args);

@@ -2891,6 +2891,7 @@ v8_source_set("v8_base") {
       "src/arm64/macro-assembler-arm64-inl.h",
       "src/arm64/macro-assembler-arm64.cc",
       "src/arm64/macro-assembler-arm64.h",
+      "src/arm64/pointer-auth-arm64.cc",
       "src/arm64/simulator-arm64.cc",
       "src/arm64/simulator-arm64.h",
       "src/arm64/simulator-logic-arm64.cc",

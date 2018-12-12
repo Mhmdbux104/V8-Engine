@@ -1517,10 +1517,15 @@ void Simulator::VisitConditionalBranch(Instruction* instr) {
 
 
 void Simulator::VisitUnconditionalBranchToRegister(Instruction* instr) {
-  Instruction* target = reg<Instruction*>(instr->Rn());
+  bool authenticate = false;
+  bool link = false;
+  uint64_t addr = 0;
+  uint64_t context = 0;
+  Instruction* target;
+
   switch (instr->Mask(UnconditionalBranchToRegisterMask)) {
     case BLR: {
-      set_lr(instr->following());
+      link = true;
       if (instr->Rn() == 31) {
         // BLR XZR is used as a guard for the constant pool. We should never hit
         // this, but if we do trap to allow debugging.
@@ -1529,9 +1534,57 @@ void Simulator::VisitUnconditionalBranchToRegister(Instruction* instr) {
       V8_FALLTHROUGH;
     }
     case BR:
-    case RET: set_pc(target); break;
+    case RET:
+      addr = xreg(instr->Rn());
+      break;
+
+    case BLRAAZ:
+    case BLRABZ:
+      link = true;
+      V8_FALLTHROUGH;
+    case BRAAZ:
+    case BRABZ:
+      authenticate = true;
+      addr = xreg(instr->Rn());
+      break;
+
+    case BLRAA:
+    case BLRAB:
+      link = true;
+      V8_FALLTHROUGH;
+    case BRAA:
+    case BRAB:
+      authenticate = true;
+      addr = xreg(instr->Rn());
+      context = xreg(instr->Rd());
+      break;
+
+    case RETAA:
+    case RETAB:
+      authenticate = true;
+      addr = xreg(kLinkRegCode);
+      context = xreg(31, Reg31IsStackPointer);
+      break;
+
     default: UNIMPLEMENTED();
   }
+
+  if (link) {
+    set_lr(instr->following());
+  }
+
+  if (authenticate) {
+    PACKey key = (instr->Bit(10) == 0) ? kPACKeyIA : kPACKeyIB;
+    addr = AuthPAC(addr, context, key, kInstructionPointer);
+
+    int error_lsb = GetTopPACBit(addr, kInstructionPointer) - 2;
+    if (((addr >> error_lsb) & 0x3) != 0x0) {
+      FATAL("Failed to authenticate pointer.");
+    }
+  }
+
+  target = Instruction::Cast(addr);
+  set_pc(target);
 }
 
 
@@ -2327,12 +2380,44 @@ void Simulator::VisitConditionalSelect(Instruction* instr) {
   }
 }
 
+// clang-format off
+#define PAUTH_MODES(V)                                       \
+  V(IA,  xreg(src), kPACKeyIA, kInstructionPointer) \
+  V(IB,  xreg(src), kPACKeyIB, kInstructionPointer) \
+  V(IZA, 0x00000000,         kPACKeyIA, kInstructionPointer) \
+  V(IZB, 0x00000000,         kPACKeyIB, kInstructionPointer) \
+  V(DA,  xreg(src), kPACKeyDA, kDataPointer)        \
+  V(DB,  xreg(src), kPACKeyDB, kDataPointer)        \
+  V(DZA, 0x00000000,         kPACKeyDA, kDataPointer)        \
+  V(DZB, 0x00000000,         kPACKeyDB, kDataPointer)
+// clang-format on
 
 void Simulator::VisitDataProcessing1Source(Instruction* instr) {
   unsigned dst = instr->Rd();
   unsigned src = instr->Rn();
 
   switch (instr->Mask(DataProcessing1SourceMask)) {
+#define DEFINE_PAUTH_FUNCS(SUFFIX, MOD, KEY, D) \
+  case PAC##SUFFIX: {                           \
+    uint64_t ptr = xreg(dst);                   \
+    set_xreg(dst, AddPAC(ptr, MOD, KEY, D));    \
+    break;                                      \
+  }                                             \
+  case AUT##SUFFIX: {                           \
+    uint64_t ptr = xreg(dst);                   \
+    set_xreg(dst, AuthPAC(ptr, MOD, KEY, D));   \
+    break;                                      \
+  }
+
+    PAUTH_MODES(DEFINE_PAUTH_FUNCS)
+#undef DEFINE_PAUTH_FUNCS
+
+    case XPACI:
+      set_xreg(dst, StripPAC(xreg(dst), kInstructionPointer));
+      break;
+    case XPACD:
+      set_xreg(dst, StripPAC(xreg(dst), kDataPointer));
+      break;
     case RBIT_w:
       set_wreg(dst, base::bits::ReverseBits(wreg(src)));
       break;
@@ -2411,6 +2496,15 @@ void Simulator::DataProcessing2Source(Instruction* instr) {
     case ASRV_x: shift_op = ASR; break;
     case RORV_w:
     case RORV_x: shift_op = ROR; break;
+    case PACGA: {
+      typedef typename std::make_unsigned<T>::type unsignedT;
+      unsignedT dst = static_cast<unsignedT>(reg<T>(instr->Rn()));
+      unsignedT src =
+          static_cast<unsignedT>(reg<T>(instr->Rm(), Reg31IsStackPointer));
+      unsignedT code = static_cast<unsignedT>(ComputePAC(dst, src, kPACKeyGA));
+      result = code & 0xffffffff00000000;
+      break;
+    }
     default: UNIMPLEMENTED();
   }
 
@@ -2983,12 +3077,37 @@ bool Simulator::FPProcessNaNs(Instruction* instr) {
   return done;
 }
 
+// clang-format off
+#define PAUTH_SYSTEM_MODES(V)                                     \
+  V(A1716, 17, xreg(16),                      kPACKeyIA) \
+  V(B1716, 17, xreg(16),                      kPACKeyIB) \
+  V(AZ,    30, 0x00000000,                             kPACKeyIA) \
+  V(BZ,    30, 0x00000000,                             kPACKeyIB) \
+  V(ASP,   30, xreg(31, Reg31IsStackPointer), kPACKeyIA) \
+  V(BSP,   30, xreg(31, Reg31IsStackPointer), kPACKeyIB)
+// clang-format on
 
 void Simulator::VisitSystem(Instruction* instr) {
   // Some system instructions hijack their Op and Cp fields to represent a
   // range of immediates instead of indicating a different instruction. This
   // makes the decoding tricky.
-  if (instr->Mask(SystemSysRegFMask) == SystemSysRegFixed) {
+  if (instr->InstructionBits() == XPACLRI) {
+    set_xreg(30, StripPAC(xreg(30), kInstructionPointer));
+  } else if (instr->Mask(SystemPAuthFMask) == SystemPAuthFixed) {
+    switch (instr->Mask(SystemPAuthMask)) {
+#define DEFINE_PAUTH_FUNCS(SUFFIX, DST, MOD, KEY)                     \
+  case PACI##SUFFIX:                                                  \
+    set_xreg(DST, AddPAC(xreg(DST), MOD, KEY, kInstructionPointer));  \
+    break;                                                            \
+  case AUTI##SUFFIX:                                                  \
+    set_xreg(DST, AuthPAC(xreg(DST), MOD, KEY, kInstructionPointer)); \
+    break;
+
+      PAUTH_SYSTEM_MODES(DEFINE_PAUTH_FUNCS)
+#undef DEFINE_PAUTH_FUNCS
+#undef PAUTH_SYSTEM_MODES
+    }
+  } else if (instr->Mask(SystemSysRegFMask) == SystemSysRegFixed) {
     switch (instr->Mask(SystemSysRegMask)) {
       case MRS: {
         switch (instr->ImmSystemRegister()) {

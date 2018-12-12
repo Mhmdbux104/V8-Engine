@@ -1018,6 +1018,50 @@ void Assembler::ret(const Register& xn) {
   Emit(RET | Rn(xn));
 }
 
+void Assembler::braaz(const Register& xn) {
+  DCHECK(xn.Is64Bits());
+  Emit(BRAAZ | Rn(xn) | Rd_mask);
+}
+
+void Assembler::brabz(const Register& xn) {
+  DCHECK(xn.Is64Bits());
+  Emit(BRABZ | Rn(xn) | Rd_mask);
+}
+
+void Assembler::blraaz(const Register& xn) {
+  DCHECK(xn.Is64Bits());
+  Emit(BLRAAZ | Rn(xn) | Rd_mask);
+}
+
+void Assembler::blrabz(const Register& xn) {
+  DCHECK(xn.Is64Bits());
+  Emit(BLRABZ | Rn(xn) | Rd_mask);
+}
+
+void Assembler::retaa() { Emit(RETAA | Rn_mask | Rd_mask); }
+
+void Assembler::retab() { Emit(RETAB | Rn_mask | Rd_mask); }
+
+// The Arm ARM names the register Xm but encodes it in the Xd bitfield.
+void Assembler::braa(const Register& xn, const Register& xm) {
+  DCHECK(xn.Is64Bits() && xm.Is64Bits());
+  Emit(BRAA | Rn(xn) | RdSP(xm));
+}
+
+void Assembler::brab(const Register& xn, const Register& xm) {
+  DCHECK(xn.Is64Bits() && xm.Is64Bits());
+  Emit(BRAB | Rn(xn) | RdSP(xm));
+}
+
+void Assembler::blraa(const Register& xn, const Register& xm) {
+  DCHECK(xn.Is64Bits() && xm.Is64Bits());
+  Emit(BLRAA | Rn(xn) | RdSP(xm));
+}
+
+void Assembler::blrab(const Register& xn, const Register& xm) {
+  DCHECK(xn.Is64Bits() && xm.Is64Bits());
+  Emit(BLRAB | Rn(xn) | RdSP(xm));
+}
 
 void Assembler::b(int imm26) {
   Emit(B | ImmUncondBranch(imm26));
@@ -1597,6 +1641,65 @@ void Assembler::cls(const Register& rd,
   DataProcessing1Source(rd, rn, CLS);
 }
 
+#define PAUTH_VARIATIONS(V) \
+  V(paci, PACI)             \
+  V(pacd, PACD)             \
+  V(auti, AUTI)             \
+  V(autd, AUTD)
+
+#define DEFINE_ASM_FUNCS(PRE, OP)                                  \
+  void Assembler::PRE##a(const Register& xd, const Register& xn) { \
+    DCHECK(xd.Is64Bits() && xn.Is64Bits());                        \
+    Emit(SF(xd) | OP##A | Rd(xd) | RnSP(xn));                      \
+  }                                                                \
+                                                                   \
+  void Assembler::PRE##za(const Register& xd) {                    \
+    DCHECK(xd.Is64Bits());                                         \
+    Emit(SF(xd) | OP##ZA | Rd(xd));                                \
+  }                                                                \
+                                                                   \
+  void Assembler::PRE##b(const Register& xd, const Register& xn) { \
+    DCHECK(xd.Is64Bits() && xn.Is64Bits());                        \
+    Emit(SF(xd) | OP##B | Rd(xd) | RnSP(xn));                      \
+  }                                                                \
+                                                                   \
+  void Assembler::PRE##zb(const Register& xd) {                    \
+    DCHECK(xd.Is64Bits());                                         \
+    Emit(SF(xd) | OP##ZB | Rd(xd));                                \
+  }
+
+PAUTH_VARIATIONS(DEFINE_ASM_FUNCS)
+#undef DEFINE_ASM_FUNCS
+
+void Assembler::pacga(const Register& xd, const Register& xn,
+                      const Register& xm) {
+  DCHECK(xd.Is64Bits() && xn.Is64Bits() && xm.Is64Bits());
+  Emit(SF(xd) | PACGA | Rd(xd) | Rn(xn) | RmSP(xm));
+}
+
+void Assembler::xpaci(const Register& xd) {
+  DCHECK(xd.Is64Bits());
+  Emit(SF(xd) | XPACI | Rd(xd));
+}
+
+void Assembler::xpacd(const Register& xd) {
+  DCHECK(xd.Is64Bits());
+  Emit(SF(xd) | XPACD | Rd(xd));
+}
+
+void Assembler::xpaclri() { Emit(XPACLRI); }
+void Assembler::pacia1716() { Emit(PACIA1716); }
+void Assembler::pacib1716() { Emit(PACIB1716); }
+void Assembler::autia1716() { Emit(AUTIA1716); }
+void Assembler::autib1716() { Emit(AUTIB1716); }
+void Assembler::paciaz() { Emit(PACIAZ); }
+void Assembler::pacibz() { Emit(PACIBZ); }
+void Assembler::autiaz() { Emit(AUTIAZ); }
+void Assembler::autibz() { Emit(AUTIBZ); }
+void Assembler::paciasp() { Emit(PACIASP); }
+void Assembler::pacibsp() { Emit(PACIBSP); }
+void Assembler::autiasp() { Emit(AUTIASP); }
+void Assembler::autibsp() { Emit(AUTIBSP); }
 
 void Assembler::ldp(const CPURegister& rt,
                     const CPURegister& rt2,

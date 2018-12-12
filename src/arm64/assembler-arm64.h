@@ -1128,6 +1128,42 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Branch to register with return hint.
   void ret(const Register& xn = lr);
 
+  // Branch to register, with pointer authentication. Using key A and a modifier
+  // of zero [Armv8.3].
+  void braaz(const Register& xn);
+
+  // Branch to register, with pointer authentication. Using key B and a modifier
+  // of zero [Armv8.3].
+  void brabz(const Register& xn);
+
+  // Branch with link to register, with pointer authentication. Using key A and
+  // a modifier of zero [Armv8.3].
+  void blraaz(const Register& xn);
+
+  // Branch with link to register, with pointer authentication. Using key B and
+  // a modifier of zero [Armv8.3].
+  void blrabz(const Register& xn);
+
+  // Return from subroutine, with pointer authentication. Using key A [Armv8.3].
+  void retaa();
+
+  // Return from subroutine, with pointer authentication. Using key B [Armv8.3].
+  void retab();
+
+  // Branch to register, with pointer authentication. Using key A [Armv8.3].
+  void braa(const Register& xn, const Register& xm);
+
+  // Branch to register, with pointer authentication. Using key B [Armv8.3].
+  void brab(const Register& xn, const Register& xm);
+
+  // Branch with link to register, with pointer authentication. Using key A
+  // [Armv8.3].
+  void blraa(const Register& xn, const Register& xm);
+
+  // Branch with link to register, with pointer authentication. Using key B
+  // [Armv8.3].
+  void blrab(const Register& xn, const Register& xm);
+
   // Unconditional branch to label.
   void b(Label* label);
 
@@ -1596,6 +1632,168 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void rev(const Register& rd, const Register& rn);
   void clz(const Register& rd, const Register& rn);
   void cls(const Register& rd, const Register& rn);
+
+  // Pointer Authentication Code for Instruction address, using key A [Armv8.3].
+  void pacia(const Register& xd, const Register& rn);
+
+  // Pointer Authentication Code for Instruction address, using key A and a
+  // modifier of zero [Armv8.3].
+  void paciza(const Register& xd);
+
+  // Pointer Authentication Code for Instruction address, using key A, with
+  // address in x17 and modifier in x16 [Armv8.3].
+  void pacia1716();
+
+  // Pointer Authentication Code for Instruction address, using key A, with
+  // address in LR and modifier in SP [Armv8.3].
+  void paciasp();
+
+  // Pointer Authentication Code for Instruction address, using key A, with
+  // address in LR and a modifier of zero [Armv8.3].
+  void paciaz();
+
+  // Pointer Authentication Code for Instruction address, using key B [Armv8.3].
+  void pacib(const Register& xd, const Register& xn);
+
+  // Pointer Authentication Code for Instruction address, using key B and a
+  // modifier of zero [Armv8.3].
+  void pacizb(const Register& xd);
+
+  // Pointer Authentication Code for Instruction address, using key B, with
+  // address in x17 and modifier in x16 [Armv8.3].
+  void pacib1716();
+
+  // Pointer Authentication Code for Instruction address, using key B, with
+  // address in LR and modifier in SP [Armv8.3].
+  void pacibsp();
+
+  // Pointer Authentication Code for Instruction address, using key B, with
+  // address in LR and a modifier of zero [Armv8.3].
+  void pacibz();
+
+  // Pointer Authentication Code for Data address, using key A [Armv8.3].
+  void pacda(const Register& xd, const Register& xn);
+
+  // Pointer Authentication Code for Data address, using key A and a modifier of
+  // zero [Armv8.3].
+  void pacdza(const Register& xd);
+
+  // Pointer Authentication Code for Data address, using key A, with address in
+  // x17 and modifier in x16 [Armv8.3].
+  void pacda1716();
+
+  // Pointer Authentication Code for Data address, using key A, with address in
+  // LR and modifier in SP [Armv8.3].
+  void pacdasp();
+
+  // Pointer Authentication Code for Data address, using key A, with address in
+  // LR and a modifier of zero [Armv8.3].
+  void pacdaz();
+
+  // Pointer Authentication Code for Data address, using key B [Armv8.3].
+  void pacdb(const Register& xd, const Register& xn);
+
+  // Pointer Authentication Code for Data address, using key B and a modifier of
+  // zero [Armv8.3].
+  void pacdzb(const Register& xd);
+
+  // Pointer Authentication Code for Data address, using key B, with address in
+  // x17 and modifier in x16 [Armv8.3].
+  void pacdb1716();
+
+  // Pointer Authentication Code for Data address, using key B, with address in
+  // LR and modifier in SP [Armv8.3].
+  void pacdbsp();
+
+  // Pointer Authentication Code for Data address, using key B, with address in
+  // LR and a modifier of zero [Armv8.3].
+  void pacdbz();
+
+  // Pointer Authentication Code, using Generic key [Armv8.3].
+  void pacga(const Register& xd, const Register& xn, const Register& xm);
+
+  // Authenticate Instruction address, using key A [Armv8.3].
+  void autia(const Register& xd, const Register& xn);
+
+  // Authenticate Instruction address, using key A and a modifier of zero
+  // [Armv8.3].
+  void autiza(const Register& xd);
+
+  // Authenticate Instruction address, using key A, with address in x17 and
+  // modifier in x16 [Armv8.3].
+  void autia1716();
+
+  // Authenticate Instruction address, using key A, with address in LR and
+  // modifier in SP [Armv8.3].
+  void autiasp();
+
+  // Authenticate Instruction address, using key A, with address in LR and a
+  // modifier of zero [Armv8.3].
+  void autiaz();
+
+  // Authenticate Instruction address, using key B [Armv8.3].
+  void autib(const Register& xd, const Register& xn);
+
+  // Authenticate Instruction address, using key B and a modifier of zero
+  // [Armv8.3].
+  void autizb(const Register& xd);
+
+  // Authenticate Instruction address, using key B, with address in x17 and
+  // modifier in x16 [Armv8.3].
+  void autib1716();
+
+  // Authenticate Instruction address, using key B, with address in LR and
+  // modifier in SP [Armv8.3].
+  void autibsp();
+
+  // Authenticate Instruction address, using key B, with address in LR and a
+  // modifier of zero [Armv8.3].
+  void autibz();
+
+  // Authenticate Data address, using key A [Armv8.3].
+  void autda(const Register& xd, const Register& xn);
+
+  // Authenticate Data address, using key A and a modifier of zero [Armv8.3].
+  void autdza(const Register& xd);
+
+  // Authenticate Data address, using key A, with address in x17 and modifier in
+  // x16 [Armv8.3].
+  void autda1716();
+
+  // Authenticate Data address, using key A, with address in LR and modifier in
+  // SP [Armv8.3].
+  void autdasp();
+
+  // Authenticate Data address, using key A, with address in LR and a modifier
+  // of zero [Armv8.3].
+  void autdaz();
+
+  // Authenticate Data address, using key B [Armv8.3].
+  void autdb(const Register& xd, const Register& xn);
+
+  // Authenticate Data address, using key B and a modifier of zero [Armv8.3].
+  void autdzb(const Register& xd);
+
+  // Authenticate Data address, using key B, with address in x17 and modifier in
+  // x16 [Armv8.3].
+  void autdb1716();
+
+  // Authenticate Data address, using key B, with address in LR and modifier in
+  // SP [Armv8.3].
+  void autdbsp();
+
+  // Authenticate Data address, using key B, with address in LR and a modifier
+  // of zero [Armv8.3].
+  void autdbz();
+
+  // Strip Pointer Authentication Code of Data address [Armv8.3].
+  void xpacd(const Register& xd);
+
+  // Strip Pointer Authentication Code of Instruction address [Armv8.3].
+  void xpaci(const Register& xd);
+
+  // Strip Pointer Authentication Code of Instruction address in LR [Armv8.3].
+  void xpaclri();
 
   // Memory instructions.
 
@@ -2935,6 +3133,11 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   static Instr RnSP(Register rn) {
     DCHECK(!rn.IsZero());
     return (rn.code() & kRegCodeMask) << Rn_offset;
+  }
+
+  static Instr RmSP(Register rm) {
+    DCHECK(!rm.IsZero());
+    return (rm.code() & kRegCodeMask) << Rm_offset;
   }
 
   // Flags encoding.

@@ -228,6 +228,15 @@ static void InitializeVM() {
 #define CHECK_EQUAL_64(expected, result)                                      \
   CHECK(Equal64(expected, &core, result))
 
+#define CHECK_NOT_ZERO_AND_NOT_EQUAL_64(reg0, reg1) \
+  {                                                 \
+    int64_t value0 = core.xreg(reg0.code());        \
+    int64_t value1 = core.xreg(reg1.code());        \
+    CHECK_NE(0, value0);                            \
+    CHECK_NE(0, value1);                            \
+    CHECK_NE(value0, value1);                       \
+  }
+
 #define CHECK_EQUAL_FP64(expected, result)                                    \
   CHECK(EqualFP64(expected, &core, result))
 
@@ -1590,6 +1599,288 @@ TEST(clz_cls) {
   TEARDOWN();
 }
 
+TEST(pacia_pacib_autia_autib) {
+  SETUP();
+
+  START();
+
+  Register pointer = x24;
+  Register modifier = x25;
+
+  __ Mov(pointer, 0x0000000012345678);
+  __ Mov(modifier, 0x477d469dec0b8760);
+
+  // Generate PACs using keys A and B.
+  __ Mov(x0, pointer);
+  __ Pacia(x0, modifier);
+
+  __ Mov(x1, pointer);
+  __ Pacib(x1, modifier);
+
+  // Authenticate the pointers above.
+  __ Mov(x2, x0);
+  __ Autia(x2, modifier);
+
+  __ Mov(x3, x1);
+  __ Autib(x3, modifier);
+
+  // Attempt to authenticate incorrect pointers.
+  __ Mov(x4, x1);
+  __ Autia(x4, modifier);
+
+  __ Mov(x5, x0);
+  __ Autib(x5, modifier);
+
+  // Mask out just the PAC code bits.
+  // TODO(all): use Simulator::CalculatePACMask in a nice way.
+  __ And(x0, x0, 0x007f000000000000);
+  __ And(x1, x1, 0x007f000000000000);
+
+  END();
+
+// TODO(all): test on real hardware when available
+#ifdef USE_SIMULATOR
+  RUN();
+
+  // Check PAC codes have been generated and aren't equal.
+  // NOTE: with a different ComputePAC implementation, there may be a collision.
+  CHECK_NOT_ZERO_AND_NOT_EQUAL_64(x0, x1);
+
+  // Pointers correctly authenticated.
+  CHECK_EQUAL_64(pointer, x2);
+  CHECK_EQUAL_64(pointer, x3);
+
+  // Pointers corrupted after failing to authenticate.
+  CHECK_EQUAL_64(0x0020000012345678, x4);
+  CHECK_EQUAL_64(0x0040000012345678, x5);
+#endif
+
+  TEARDOWN();
+}
+
+TEST(paciza_pacizb_autiza_autizb) {
+  SETUP();
+
+  START();
+
+  Register pointer = x24;
+
+  __ Mov(pointer, 0x0000000012345678);
+
+  // Generate PACs using keys A and B.
+  __ Mov(x0, pointer);
+  __ Paciza(x0);
+
+  __ Mov(x1, pointer);
+  __ Pacizb(x1);
+
+  // Authenticate the pointers above.
+  __ Mov(x2, x0);
+  __ Autiza(x2);
+
+  __ Mov(x3, x1);
+  __ Autizb(x3);
+
+  // Attempt to authenticate incorrect pointers.
+  __ Mov(x4, x1);
+  __ Autiza(x4);
+
+  __ Mov(x5, x0);
+  __ Autizb(x5);
+
+  // Mask out just the PAC code bits.
+  // TODO(all): use Simulator::CalculatePACMask in a nice way.
+  __ And(x0, x0, 0x007f000000000000);
+  __ And(x1, x1, 0x007f000000000000);
+
+  END();
+
+// TODO(all): test on real hardware when available
+#ifdef USE_SIMULATOR
+  RUN();
+
+  // Check PAC codes have been generated and aren't equal.
+  // NOTE: with a different ComputePAC implementation, there may be a collision.
+  CHECK_NOT_ZERO_AND_NOT_EQUAL_64(x0, x1);
+
+  // Pointers correctly authenticated.
+  CHECK_EQUAL_64(pointer, x2);
+  CHECK_EQUAL_64(pointer, x3);
+
+  // Pointers corrupted after failing to authenticate.
+  CHECK_EQUAL_64(0x0020000012345678, x4);
+  CHECK_EQUAL_64(0x0040000012345678, x5);
+#endif
+
+  TEARDOWN();
+}
+
+TEST(pacda_pacdb_autda_autdb) {
+  SETUP();
+
+  START();
+
+  Register pointer = x24;
+  Register modifier = x25;
+
+  __ Mov(pointer, 0x0000000012345678);
+  __ Mov(modifier, 0x477d469dec0b8760);
+
+  // Generate PACs using keys A and B.
+  __ Mov(x0, pointer);
+  __ Pacda(x0, modifier);
+
+  __ Mov(x1, pointer);
+  __ Pacdb(x1, modifier);
+
+  // Authenticate the pointers above.
+  __ Mov(x2, x0);
+  __ Autda(x2, modifier);
+
+  __ Mov(x3, x1);
+  __ Autdb(x3, modifier);
+
+  // Attempt to authenticate incorrect pointers.
+  __ Mov(x4, x1);
+  __ Autda(x4, modifier);
+
+  __ Mov(x5, x0);
+  __ Autdb(x5, modifier);
+
+  // Mask out just the PAC code bits.
+  // TODO(all): use Simulator::CalculatePACMask in a nice way.
+  __ And(x0, x0, 0x007f000000000000);
+  __ And(x1, x1, 0x007f000000000000);
+
+  END();
+
+// TODO(all): test on real hardware when available
+#ifdef USE_SIMULATOR
+  RUN();
+
+  // Check PAC codes have been generated and aren't equal.
+  // NOTE: with a different ComputePAC implementation, there may be a collision.
+  CHECK_NOT_ZERO_AND_NOT_EQUAL_64(x0, x1);
+
+  // Pointers correctly authenticated.
+  CHECK_EQUAL_64(pointer, x2);
+  CHECK_EQUAL_64(pointer, x3);
+
+  // Pointers corrupted after failing to authenticate.
+  CHECK_EQUAL_64(0x0020000012345678, x4);
+  CHECK_EQUAL_64(0x0040000012345678, x5);
+#endif
+
+  TEARDOWN();
+}
+
+TEST(pacdza_pacdzb_autdza_autdzb) {
+  SETUP();
+
+  START();
+
+  Register pointer = x24;
+
+  __ Mov(pointer, 0x0000000012345678);
+
+  // Generate PACs using keys A and B.
+  __ Mov(x0, pointer);
+  __ Pacdza(x0);
+
+  __ Mov(x1, pointer);
+  __ Pacdzb(x1);
+
+  // Authenticate the pointers above.
+  __ Mov(x2, x0);
+  __ Autdza(x2);
+
+  __ Mov(x3, x1);
+  __ Autdzb(x3);
+
+  // Attempt to authenticate incorrect pointers.
+  __ Mov(x4, x1);
+  __ Autdza(x4);
+
+  __ Mov(x5, x0);
+  __ Autdzb(x5);
+
+  // Mask out just the PAC code bits.
+  // TODO(all): use Simulator::CalculatePACMask in a nice way.
+  __ And(x0, x0, 0x007f000000000000);
+  __ And(x1, x1, 0x007f000000000000);
+
+  END();
+
+// TODO(all): test on real hardware when available
+#ifdef USE_SIMULATOR
+  RUN();
+
+  // Check PAC codes have been generated and aren't equal.
+  // NOTE: with a different ComputePAC implementation, there may be a collision.
+  CHECK_NOT_ZERO_AND_NOT_EQUAL_64(x0, x1);
+
+  // Pointers correctly authenticated.
+  CHECK_EQUAL_64(pointer, x2);
+  CHECK_EQUAL_64(pointer, x3);
+
+  // Pointers corrupted after failing to authenticate.
+  CHECK_EQUAL_64(0x0020000012345678, x4);
+  CHECK_EQUAL_64(0x0040000012345678, x5);
+#endif
+
+  TEARDOWN();
+}
+
+TEST(pacga_xpaci_xpacd) {
+  SETUP();
+
+  START();
+
+  Register pointer = x24;
+  Register modifier = x25;
+
+  __ Mov(pointer, 0x0000000012345678);
+  __ Mov(modifier, 0x477d469dec0b8760);
+
+  // Generate generic PAC.
+  __ Pacga(x0, pointer, modifier);
+
+  // Generate PACs using key A.
+  __ Mov(x1, pointer);
+  __ Mov(x2, pointer);
+  __ Pacia(x1, modifier);
+  __ Pacda(x2, modifier);
+
+  // Strip PACs.
+  __ Mov(x3, x1);
+  __ Mov(x4, x2);
+  __ Xpaci(x3);
+  __ Xpacd(x4);
+
+  // Mask out just the PAC code bits.
+  // TODO(all): use Simulator::CalculatePACMask in a nice way.
+  __ And(x0, x0, 0xffffffff00000000);
+  __ And(x1, x1, 0x007f000000000000);
+  __ And(x2, x2, 0x007f000000000000);
+
+  END();
+
+// TODO(all): test on real hardware when available
+#ifdef USE_SIMULATOR
+  RUN();
+
+  // Check PAC codes have been generated and aren't equal.
+  // NOTE: with a different ComputePAC implementation, there may be a collision.
+  CHECK_NE(0, core.xreg(0));
+
+  CHECK_NOT_ZERO_AND_NOT_EQUAL_64(x1, x2);
+
+  CHECK_EQUAL_64(pointer, x3);
+  CHECK_EQUAL_64(pointer, x4);
+#endif
+
+  TEARDOWN();
+}
 
 TEST(label) {
   INIT_V8();
@@ -1885,7 +2176,7 @@ TEST(branch_to_reg) {
   __ Bl(&fn1);
 
   // Test blr.
-  Label fn2, after_fn2;
+  Label fn2, after_fn2, after_bl2;
 
   __ Mov(x2, 0);
   __ B(&after_fn2);
@@ -1897,20 +2188,186 @@ TEST(branch_to_reg) {
 
   __ Bind(&after_fn2);
   __ Bl(&fn2);
+  __ Bind(&after_bl2);
   __ Mov(x3, lr);
+  __ Adr(x4, &after_bl2);
+  __ Adr(x5, &after_fn2);
 
   __ Mov(lr, x29);
   END();
 
   RUN();
 
-  CHECK_EQUAL_64(core.xreg(3) + kInstrSize, x0);
+  CHECK_EQUAL_64(x4, x0);
+  CHECK_EQUAL_64(x5, x3);
   CHECK_EQUAL_64(42, x1);
   CHECK_EQUAL_64(84, x2);
 
   TEARDOWN();
 }
 
+TEST(branch_to_reg_auth_a) {
+  SETUP();
+
+  START();
+
+  Label fn1, after_fn1;
+
+  __ Mov(x28, 0x477d469dec0b8760);
+  __ Mov(x29, lr);
+
+  __ Mov(x1, 0);
+  __ B(&after_fn1);
+
+  __ Bind(&fn1);
+  __ Mov(x0, lr);
+  __ Mov(x1, 42);
+  __ Pacia(x0, x28);
+  __ Braa(x0, x28);
+
+  __ Bind(&after_fn1);
+  __ Bl(&fn1);
+
+  Label fn2, after_fn2, after_bl2;
+
+  __ Mov(x2, 0);
+  __ B(&after_fn2);
+
+  __ Bind(&fn2);
+  __ Mov(x0, lr);
+  __ Mov(x2, 84);
+  __ Pacia(x0, x28);
+  __ Blraa(x0, x28);
+
+  __ Bind(&after_fn2);
+  __ Bl(&fn2);
+  __ Bind(&after_bl2);
+  __ Mov(x3, lr);
+  __ Adr(x4, &after_bl2);
+  __ Adr(x5, &after_fn2);
+
+  __ Xpaci(x0);
+  __ Mov(lr, x29);
+  END();
+
+// TODO(all): test on real hardware when available
+#ifdef USE_SIMULATOR
+  RUN();
+
+  CHECK_EQUAL_64(x4, x0);
+  CHECK_EQUAL_64(x5, x3);
+  CHECK_EQUAL_64(42, x1);
+  CHECK_EQUAL_64(84, x2);
+#endif
+
+  TEARDOWN();
+}
+
+TEST(return_to_reg_auth) {
+  SETUP();
+
+  START();
+
+  Label fn1, after_fn1;
+
+  __ Mov(x28, sp);
+  __ Mov(x29, lr);
+  __ Mov(sp, 0x477d469dec0b8760);
+
+  __ Mov(x0, 0);
+  __ B(&after_fn1);
+
+  __ Bind(&fn1);
+  __ Mov(x0, 42);
+  __ Paciasp();
+  __ Retaa();
+
+  __ Bind(&after_fn1);
+  __ Bl(&fn1);
+
+  Label fn2, after_fn2;
+
+  __ Mov(x1, 0);
+  __ B(&after_fn2);
+
+  __ Bind(&fn2);
+  __ Mov(x1, 84);
+  __ Pacibsp();
+  __ Retab();
+
+  __ Bind(&after_fn2);
+  __ Bl(&fn2);
+
+  __ Mov(sp, x28);
+  __ Mov(lr, x29);
+  END();
+
+// TODO(all): test on real hardware when available
+#ifdef USE_SIMULATOR
+  RUN();
+
+  CHECK_EQUAL_64(42, x0);
+  CHECK_EQUAL_64(84, x1);
+#endif
+
+  TEARDOWN();
+}
+
+TEST(branch_to_reg_auth_a_zero) {
+  SETUP();
+
+  START();
+
+  Label fn1, after_fn1;
+
+  __ Mov(x29, lr);
+
+  __ Mov(x1, 0);
+  __ B(&after_fn1);
+
+  __ Bind(&fn1);
+  __ Mov(x0, lr);
+  __ Mov(x1, 42);
+  __ Paciza(x0);
+  __ Braaz(x0);
+
+  __ Bind(&after_fn1);
+  __ Bl(&fn1);
+
+  Label fn2, after_fn2, after_bl2;
+
+  __ Mov(x2, 0);
+  __ B(&after_fn2);
+
+  __ Bind(&fn2);
+  __ Mov(x0, lr);
+  __ Mov(x2, 84);
+  __ Paciza(x0);
+  __ Blraaz(x0);
+
+  __ Bind(&after_fn2);
+  __ Bl(&fn2);
+  __ Bind(&after_bl2);
+  __ Mov(x3, lr);
+  __ Adr(x4, &after_bl2);
+  __ Adr(x5, &after_fn2);
+
+  __ Xpaci(x0);
+  __ Mov(lr, x29);
+  END();
+
+// TODO(all): test on real hardware when available
+#ifdef USE_SIMULATOR
+  RUN();
+
+  CHECK_EQUAL_64(x4, x0);
+  CHECK_EQUAL_64(x5, x3);
+  CHECK_EQUAL_64(42, x1);
+  CHECK_EQUAL_64(84, x2);
+#endif
+
+  TEARDOWN();
+}
 
 TEST(compare_branch) {
   INIT_V8();
@@ -11855,6 +12312,204 @@ TEST(system_msr) {
   TEARDOWN();
 }
 
+TEST(system_pauth_a) {
+  SETUP();
+  START();
+
+  // Exclude x16 and x17 from the scratch register list so we can use
+  // Pac/Autia1716 safely.
+  UseScratchRegisterScope temps(&masm);
+  temps.Exclude(x16, x17);
+  temps.Include(x10, x11);
+
+  // Backup stack pointer.
+  __ Mov(x20, sp);
+
+  // Modifiers
+  __ Mov(x16, 0x477d469dec0b8760);
+  __ Mov(sp, 0x477d469dec0b8760);
+
+  // Generate PACs using the 3 system instructions.
+  __ Mov(x17, 0x0000000012345678);
+  __ Pacia1716();
+  __ Mov(x0, x17);
+
+  __ Mov(lr, 0x0000000012345678);
+  __ Paciaz();
+  __ Mov(x1, lr);
+
+  __ Mov(lr, 0x0000000012345678);
+  __ Paciasp();
+  __ Mov(x2, lr);
+
+  // Authenticate the pointers above.
+  __ Mov(x17, x0);
+  __ Autia1716();
+  __ Mov(x3, x17);
+
+  __ Mov(lr, x1);
+  __ Autiaz();
+  __ Mov(x4, lr);
+
+  __ Mov(lr, x2);
+  __ Autiasp();
+  __ Mov(x5, lr);
+
+  // Attempt to authenticate incorrect pointers.
+  __ Mov(x17, x1);
+  __ Autia1716();
+  __ Mov(x6, x17);
+
+  __ Mov(lr, x0);
+  __ Autiaz();
+  __ Mov(x7, lr);
+
+  __ Mov(lr, x1);
+  __ Autiasp();
+  __ Mov(x8, lr);
+
+  // Strip the pac code from the pointer in x0.
+  __ Mov(lr, x0);
+  __ Xpaclri();
+  __ Mov(x9, lr);
+
+  // Restore stack pointer.
+  __ Mov(sp, x20);
+
+  // Mask out just the PAC code bits.
+  // TODO(all): use Simulator::CalculatePACMask in a nice way.
+  __ And(x0, x0, 0x007f000000000000);
+  __ And(x1, x1, 0x007f000000000000);
+  __ And(x2, x2, 0x007f000000000000);
+
+  END();
+
+// TODO(all): test on real hardware when available
+#ifdef USE_SIMULATOR
+  RUN();
+
+  // Check PAC codes have been generated and aren't equal.
+  // NOTE: with a different ComputePAC implementation, there may be a collision.
+  CHECK_NE(0, core.xreg(2));
+  CHECK_NOT_ZERO_AND_NOT_EQUAL_64(x0, x1);
+  CHECK_EQUAL_64(x0, x2);
+
+  // Pointers correctly authenticated.
+  CHECK_EQUAL_64(0x0000000012345678, x3);
+  CHECK_EQUAL_64(0x0000000012345678, x4);
+  CHECK_EQUAL_64(0x0000000012345678, x5);
+
+  // Pointers corrupted after failing to authenticate.
+  CHECK_EQUAL_64(0x0020000012345678, x6);
+  CHECK_EQUAL_64(0x0020000012345678, x7);
+  CHECK_EQUAL_64(0x0020000012345678, x8);
+
+  // Pointer with code stripped.
+  CHECK_EQUAL_64(0x0000000012345678, x9);
+#endif  // USE_SIMULATOR
+
+  TEARDOWN();
+}
+
+TEST(system_pauth_b) {
+  SETUP();
+  START();
+
+  // Exclude x16 and x17 from the scratch register list so we can use
+  // Pac/Autia1716 safely.
+  UseScratchRegisterScope temps(&masm);
+  temps.Exclude(x16, x17);
+  temps.Include(x10, x11);
+
+  // Backup stack pointer.
+  __ Mov(x20, sp);
+
+  // Modifiers
+  __ Mov(x16, 0x477d469dec0b8760);
+  __ Mov(sp, 0x477d469dec0b8760);
+
+  // Generate PACs using the 3 system instructions.
+  __ Mov(x17, 0x0000000012345678);
+  __ Pacib1716();
+  __ Mov(x0, x17);
+
+  __ Mov(lr, 0x0000000012345678);
+  __ Pacibz();
+  __ Mov(x1, lr);
+
+  __ Mov(lr, 0x0000000012345678);
+  __ Pacibsp();
+  __ Mov(x2, lr);
+
+  // Authenticate the pointers above.
+  __ Mov(x17, x0);
+  __ Autib1716();
+  __ Mov(x3, x17);
+
+  __ Mov(lr, x1);
+  __ Autibz();
+  __ Mov(x4, lr);
+
+  __ Mov(lr, x2);
+  __ Autibsp();
+  __ Mov(x5, lr);
+
+  // Attempt to authenticate incorrect pointers.
+  __ Mov(x17, x1);
+  __ Autib1716();
+  __ Mov(x6, x17);
+
+  __ Mov(lr, x0);
+  __ Autibz();
+  __ Mov(x7, lr);
+
+  __ Mov(lr, x1);
+  __ Autibsp();
+  __ Mov(x8, lr);
+
+  // Strip the pac code from the pointer in x0.
+  __ Mov(lr, x0);
+  __ Xpaclri();
+  __ Mov(x9, lr);
+
+  // Restore stack pointer.
+  __ Mov(sp, x20);
+
+  // Mask out just the PAC code bits.
+  // TODO(all): use Simulator::CalculatePACMask in a nice way.
+  __ And(x0, x0, 0x007f000000000000);
+  __ And(x1, x1, 0x007f000000000000);
+  __ And(x2, x2, 0x007f000000000000);
+
+  END();
+
+// TODO(all): test on real hardware when available
+#ifdef USE_SIMULATOR
+  RUN();
+
+  // Check PAC codes have been generated and aren't equal.
+  // NOTE: with a different ComputePAC implementation, there may be a collision.
+  CHECK_NE(0, core.xreg(2));
+  CHECK_NOT_ZERO_AND_NOT_EQUAL_64(x0, x1);
+  CHECK_EQUAL_64(x0, x2);
+
+  // Pointers correctly authenticated.
+  CHECK_EQUAL_64(0x0000000012345678, x3);
+  CHECK_EQUAL_64(0x0000000012345678, x4);
+  CHECK_EQUAL_64(0x0000000012345678, x5);
+
+  // Pointers corrupted after failing to authenticate.
+  CHECK_EQUAL_64(0x0040000012345678, x6);
+  CHECK_EQUAL_64(0x0040000012345678, x7);
+  CHECK_EQUAL_64(0x0040000012345678, x8);
+
+  // Pointer with code stripped.
+  CHECK_EQUAL_64(0x0000000012345678, x9);
+#endif  // USE_SIMULATOR
+
+  TEARDOWN();
+}
+
 TEST(system) {
   INIT_V8();
   SETUP();
@@ -15304,7 +15959,7 @@ TEST(jump_tables_forward) {
   Label done;
 
   const Register& index = x0;
-  STATIC_ASSERT(sizeof(results[0]) == 4);
+  static_assert(sizeof(results[0]) == 4, "Results array has the wrong type");
   const Register& value = w1;
   const Register& target = x2;
 
@@ -15368,7 +16023,7 @@ TEST(jump_tables_backward) {
   Label done;
 
   const Register& index = x0;
-  STATIC_ASSERT(sizeof(results[0]) == 4);
+  static_assert(sizeof(results[0]) == 4, "Results array has the wrong type");
   const Register& value = w1;
   const Register& target = x2;
 
@@ -15452,6 +16107,66 @@ TEST(internal_reference_linked) {
   CHECK_EQUAL_64(0x1, x0);
 
   TEARDOWN();
+}
+
+TEST(compute_pac) {
+  Decoder<DispatchingDecoderVisitor>* decoder =
+      new Decoder<DispatchingDecoderVisitor>();
+  Simulator simulator(decoder);
+
+  uint64_t data1 = 0xfb623599da6e8127;
+  uint64_t data2 = 0x27979fadf7d53cb7;
+  uint64_t context = 0x477d469dec0b8762;
+  Simulator::PACKey key = {0x84be85ce9804e94b, 0xec2802d4e0a488e9, -1};
+
+  uint64_t pac1 = simulator.ComputePAC(data1, context, key);
+  uint64_t pac2 = simulator.ComputePAC(data2, context, key);
+
+  // NOTE: If the PAC implementation is changed, this may fail due to a hash
+  // collision.
+  CHECK(pac1 != pac2);
+}
+
+TEST(add_and_auth_pac) {
+  Decoder<DispatchingDecoderVisitor>* decoder =
+      new Decoder<DispatchingDecoderVisitor>();
+  Simulator simulator(decoder);
+
+  uint64_t ptr = 0x0000000012345678;
+  uint64_t context = 0x477d469dec0b8762;
+  Simulator::PACKey key_a = {0x84be85ce9804e94b, 0xec2802d4e0a488e9, 0};
+  Simulator::PACKey key_b = {0xec1119e288704d13, 0xd7f6b76e1cea585e, 1};
+
+  uint64_t ptr_a =
+      simulator.AddPAC(ptr, context, key_a, Simulator::kInstructionPointer);
+
+  // Attempt to authenticate the pointer with PAC using different keys.
+  uint64_t success =
+      simulator.AuthPAC(ptr_a, context, key_a, Simulator::kInstructionPointer);
+  uint64_t fail =
+      simulator.AuthPAC(ptr_a, context, key_b, Simulator::kInstructionPointer);
+
+  uint64_t pac_mask =
+      simulator.CalculatePACMask(ptr, Simulator::kInstructionPointer, 0);
+
+  // NOTE: If the PAC implementation is changed, this may fail due to a hash
+  // collision.
+  CHECK_NE((ptr_a & pac_mask), 0);
+  CHECK(success == ptr);
+  CHECK(fail != ptr);
+}
+
+TEST(add_and_strip_pac) {
+  Decoder<DispatchingDecoderVisitor>* decoder =
+      new Decoder<DispatchingDecoderVisitor>();
+  Simulator simulator(decoder);
+
+  uint64_t ptr = 0xff00000012345678;
+  uint64_t pac_mask =
+      simulator.CalculatePACMask(ptr, Simulator::kInstructionPointer, 0);
+  uint64_t ptr_a = ptr | pac_mask;
+
+  CHECK(simulator.StripPAC(ptr_a, Simulator::kInstructionPointer) == ptr);
 }
 
 }  // namespace internal

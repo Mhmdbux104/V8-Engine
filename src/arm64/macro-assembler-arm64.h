@@ -550,6 +550,73 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void Cbnz(const Register& rt, Label* label);
   void Cbz(const Register& rt, Label* label);
 
+#define PAUTH_SYSTEM_MODES(V) \
+  V(az)                       \
+  V(bz)                       \
+  V(asp)                      \
+  V(bsp)
+
+#define DEFINE_MACRO_ASM_FUNCS(SUFFIX) \
+  void Paci##SUFFIX() {                \
+    DCHECK(allow_macro_instructions_); \
+    paci##SUFFIX();                    \
+  }                                    \
+  void Auti##SUFFIX() {                \
+    DCHECK(allow_macro_instructions_); \
+    auti##SUFFIX();                    \
+  }
+
+  PAUTH_SYSTEM_MODES(DEFINE_MACRO_ASM_FUNCS)
+#undef DEFINE_MACRO_ASM_FUNCS
+#undef PAUTH_SYSTEM_MODES
+
+  // The 1716 pac and aut instructions encourage people to use x16 and x17
+  // directly, perhaps without realising that this is forbidden. For example:
+  //
+  //     UseScratchRegisterScope temps(&masm);
+  //     Register temp = temps.AcquireX();  // temp will be x16
+  //     __ Mov(x17, ptr);
+  //     __ Mov(x16, modifier);  // Will override temp!
+  //     __ Pacia1716();
+  //
+  // To work around this issue, you must exclude x16 and x17 from the scratch
+  // register list. You may need to replace them with other registers:
+  //
+  //     UseScratchRegisterScope temps(&masm);
+  //     temps.Exclude(x16, x17);
+  //     temps.Include(x10, x11);
+  //     __ Mov(x17, ptr);
+  //     __ Mov(x16, modifier);
+  //     __ Pacia1716();
+  void Pacia1716() {
+    DCHECK(allow_macro_instructions_);
+    DCHECK(!TmpList()->IncludesAliasOf(x16));
+    DCHECK(!TmpList()->IncludesAliasOf(x17));
+    pacia1716();
+  }
+  void Pacib1716() {
+    DCHECK(allow_macro_instructions_);
+    DCHECK(!TmpList()->IncludesAliasOf(x16));
+    DCHECK(!TmpList()->IncludesAliasOf(x17));
+    pacib1716();
+  }
+  void Autia1716() {
+    DCHECK(allow_macro_instructions_);
+    DCHECK(!TmpList()->IncludesAliasOf(x16));
+    DCHECK(!TmpList()->IncludesAliasOf(x17));
+    autia1716();
+  }
+  void Autib1716() {
+    DCHECK(allow_macro_instructions_);
+    DCHECK(!TmpList()->IncludesAliasOf(x16));
+    DCHECK(!TmpList()->IncludesAliasOf(x17));
+    autib1716();
+  }
+  void Xpaclri() {
+    DCHECK(allow_macro_instructions_);
+    xpaclri();
+  }
+
   inline void Dmb(BarrierDomain domain, BarrierType type);
   inline void Dsb(BarrierDomain domain, BarrierType type);
   inline void Isb();
@@ -1037,6 +1104,46 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   inline void Bl(Label* label);
   inline void Br(const Register& xn);
+  void Braaz(const Register& xn) {
+    DCHECK(allow_macro_instructions_);
+    braaz(xn);
+  }
+  void Brabz(const Register& xn) {
+    DCHECK(allow_macro_instructions_);
+    brabz(xn);
+  }
+  void Blraaz(const Register& xn) {
+    DCHECK(allow_macro_instructions_);
+    blraaz(xn);
+  }
+  void Blrabz(const Register& xn) {
+    DCHECK(allow_macro_instructions_);
+    blrabz(xn);
+  }
+  void Retaa() {
+    DCHECK(allow_macro_instructions_);
+    retaa();
+  }
+  void Retab() {
+    DCHECK(allow_macro_instructions_);
+    retab();
+  }
+  void Braa(const Register& xn, const Register& xm) {
+    DCHECK(allow_macro_instructions_);
+    braa(xn, xm);
+  }
+  void Brab(const Register& xn, const Register& xm) {
+    DCHECK(allow_macro_instructions_);
+    brab(xn, xm);
+  }
+  void Blraa(const Register& xn, const Register& xm) {
+    DCHECK(allow_macro_instructions_);
+    blraa(xn, xm);
+  }
+  void Blrab(const Register& xn, const Register& xm) {
+    DCHECK(allow_macro_instructions_);
+    blrab(xn, xm);
+  }
 
   inline void Uxtb(const Register& rd, const Register& rn);
   inline void Uxth(const Register& rd, const Register& rn);
@@ -1146,6 +1253,48 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
   void LoadRoot(Register destination, RootIndex index) override;
 
   inline void Ret(const Register& xn = lr);
+
+#define PAUTH_MASM_VARIATIONS(V) \
+  V(Paci, paci)                  \
+  V(Pacd, pacd)                  \
+  V(Auti, auti)                  \
+  V(Autd, autd)
+
+#define DEFINE_MACRO_ASM_FUNCS(MASM_PRE, ASM_PRE)            \
+  void MASM_PRE##a(const Register& xd, const Register& xn) { \
+    DCHECK(allow_macro_instructions_);                       \
+    ASM_PRE##a(xd, xn);                                      \
+  }                                                          \
+  void MASM_PRE##za(const Register& xd) {                    \
+    DCHECK(allow_macro_instructions_);                       \
+    ASM_PRE##za(xd);                                         \
+  }                                                          \
+  void MASM_PRE##b(const Register& xd, const Register& xn) { \
+    DCHECK(allow_macro_instructions_);                       \
+    ASM_PRE##b(xd, xn);                                      \
+  }                                                          \
+  void MASM_PRE##zb(const Register& xd) {                    \
+    DCHECK(allow_macro_instructions_);                       \
+    ASM_PRE##zb(xd);                                         \
+  }
+
+  PAUTH_MASM_VARIATIONS(DEFINE_MACRO_ASM_FUNCS)
+#undef DEFINE_MACRO_ASM_FUNCS
+
+  void Pacga(const Register& xd, const Register& xn, const Register& xm) {
+    DCHECK(allow_macro_instructions_);
+    pacga(xd, xn, xm);
+  }
+
+  void Xpaci(const Register& xd) {
+    DCHECK(allow_macro_instructions_);
+    xpaci(xd);
+  }
+
+  void Xpacd(const Register& xd) {
+    DCHECK(allow_macro_instructions_);
+    xpacd(xd);
+  }
 
   // Perform a conversion from a double to a signed int64. If the input fits in
   // range of the 64-bit result, execution branches to done. Otherwise,
@@ -2121,6 +2270,17 @@ class UseScratchRegisterScope {
 
   Register AcquireSameSizeAs(const Register& reg);
   VRegister AcquireSameSizeAs(const VRegister& reg);
+
+  void Include(const CPURegList& list) { available_->Combine(list); }
+  void Exclude(const CPURegList& list) { available_->Remove(list); }
+  void Include(const Register& reg1, const Register& reg2) {
+    CPURegList list(reg1, reg2);
+    Include(list);
+  }
+  void Exclude(const Register& reg1, const Register& reg2) {
+    CPURegList list(reg1, reg2);
+    Exclude(list);
+  }
 
  private:
   static CPURegister AcquireNextAvailable(CPURegList* available);

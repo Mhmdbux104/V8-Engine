@@ -846,7 +846,22 @@ TEST_(branch) {
   COMPARE(br(x0), "br x0");
   COMPARE(blr(x1), "blr x1");
   COMPARE(ret(x2), "ret x2");
-  COMPARE(ret(lr), "ret")
+  COMPARE(ret(lr), "ret");
+
+  COMPARE(braaz(x0), "braaz x0");
+  COMPARE(brabz(x1), "brabz x1");
+  COMPARE(blraaz(x2), "blraaz x2");
+  COMPARE(blrabz(x3), "blrabz x3");
+  COMPARE(retaa(), "retaa");
+  COMPARE(retab(), "retab");
+  COMPARE(braa(x4, x5), "braa x4, x5");
+  COMPARE(braa(x6, sp), "braa x6, sp");
+  COMPARE(brab(x7, x8), "brab x7, x8");
+  COMPARE(brab(x9, sp), "brab x9, sp");
+  COMPARE(blraa(x10, x11), "blraa x10, x11");
+  COMPARE(blraa(x12, sp), "blraa x12, sp");
+  COMPARE(blrab(x13, x14), "blrab x13, x14");
+  COMPARE(blrab(x15, sp), "blrab x15, sp");
 
   CLEANUP();
 }
@@ -1667,6 +1682,29 @@ TEST_(fp_dp1) {
   COMPARE(fcvt(d4, h5), "fcvt d4, h5");
   COMPARE(fcvt(h6, s7), "fcvt h6, s7");
   COMPARE(fcvt(h8, d9), "fcvt h8, d9");
+  COMPARE(pacia(x24, x25), "pacia x24, x25");
+  COMPARE(pacia(x26, sp), "pacia x26, sp");
+  COMPARE(pacib(x27, x28), "pacib cp, x28");
+  COMPARE(pacib(x29, sp), "pacib fp, sp");
+  COMPARE(pacda(x30, x0), "pacda lr, x0");
+  COMPARE(pacda(x1, sp), "pacda x1, sp");
+  COMPARE(pacdb(x2, x3), "pacdb x2, x3");
+  COMPARE(pacdb(x4, sp), "pacdb x4, sp");
+  COMPARE(paciza(x5), "paciza x5");
+  COMPARE(pacizb(x6), "pacizb x6");
+  COMPARE(pacdza(x7), "pacdza x7");
+  COMPARE(pacdzb(x8), "pacdzb x8");
+  COMPARE(autia(x9, x10), "autia x9, x10");
+  COMPARE(autia(x11, sp), "autia x11, sp");
+  COMPARE(autib(x12, x13), "autib x12, x13");
+  COMPARE(autib(x14, sp), "autib x14, sp");
+  COMPARE(autda(x15, x16), "autda x15, x16");
+  COMPARE(autda(x17, sp), "autda x17, sp");
+  COMPARE(autdb(x18, x19), "autdb x18, x19");
+  COMPARE(autdb(x20, sp), "autdb x20, sp");
+  COMPARE(autiza(x21), "autiza x21");
+  COMPARE(autizb(x22), "autizb x22");
+  COMPARE(autdza(x23), "autdza x23");
 
   CLEANUP();
 }
@@ -1693,6 +1731,8 @@ TEST_(fp_dp2) {
   COMPARE(fmaxnm(d2, d3, d4), "fmaxnm d2, d3, d4");
   COMPARE(fminnm(s5, s6, s7), "fminnm s5, s6, s7");
   COMPARE(fminnm(d8, d9, d10), "fminnm d8, d9, d10");
+  COMPARE(pacga(x24, x25, x26), "pacga x24, x25, x26");
+  COMPARE(pacga(x27, x28, sp), "pacga cp, x28, sp");
 
   CLEANUP();
 }
@@ -1873,6 +1913,23 @@ TEST_(system_nop) {
   CLEANUP();
 }
 
+TEST(system_pauth) {
+  SET_UP_ASM();
+
+  COMPARE(pacia1716(), "pacia1716");
+  COMPARE(pacib1716(), "pacib1716");
+  COMPARE(paciaz(), "paciaz");
+  COMPARE(pacibz(), "pacibz");
+  COMPARE(paciasp(), "paciasp");
+  COMPARE(pacibsp(), "pacibsp");
+  COMPARE(autia1716(), "autia1716");
+  COMPARE(autib1716(), "autib1716");
+  COMPARE(autiaz(), "autiaz");
+  COMPARE(autibz(), "autibz");
+  COMPARE(autiasp(), "autiasp");
+  COMPARE(autibsp(), "autibsp");
+  COMPARE(xpaclri(), "xpaclri");
+}
 
 TEST_(debug) {
   InitializeVM();

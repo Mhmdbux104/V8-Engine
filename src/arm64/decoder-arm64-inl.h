@@ -176,11 +176,9 @@ void Decoder<V>::DecodeBranchSystemException(Instruction* instr) {
           }
         }
       } else {
-        if ((instr->Bit(24) == 0x1) ||
-            (instr->Bits(20, 16) != 0x1F) ||
-            (instr->Bits(15, 10) != 0) ||
-            (instr->Bits(4, 0) != 0) ||
-            (instr->Bits(24, 21) == 0x3) ||
+        if (((instr->Bit(24) == 0x1) && (instr->Bits(23, 21) > 0x1)) ||
+            (instr->Bits(20, 16) != 0x1F) || (instr->Bits(15, 10) == 0x1) ||
+            (instr->Bits(15, 10) > 0x3) || (instr->Bits(24, 21) == 0x3) ||
             (instr->Bits(24, 22) == 0x3)) {
           V::VisitUnallocated(instr);
         } else {
@@ -431,10 +429,9 @@ void Decoder<V>::DecodeDataProcessing(Instruction* instr) {
             V::VisitUnallocated(instr);
           } else {
             if (instr->Bit(30) == 0) {
-              if ((instr->Bit(15) == 0x1) ||
-                  (instr->Bits(15, 11) == 0) ||
+              if ((instr->Bit(15) == 0x1) || (instr->Bits(15, 11) == 0) ||
                   (instr->Bits(15, 12) == 0x1) ||
-                  (instr->Bits(15, 12) == 0x3) ||
+                  ((instr->Bits(15, 12) == 0x3) && (instr->Bit(31) == 0)) ||
                   (instr->Bits(15, 13) == 0x3) ||
                   (instr->Mask(0x8000EC00) == 0x00004C00) ||
                   (instr->Mask(0x8000E800) == 0x80004000) ||
@@ -444,11 +441,13 @@ void Decoder<V>::DecodeDataProcessing(Instruction* instr) {
                 V::VisitDataProcessing2Source(instr);
               }
             } else {
-              if ((instr->Bit(13) == 1) ||
-                  (instr->Bits(20, 16) != 0) ||
-                  (instr->Bits(15, 14) != 0) ||
-                  (instr->Mask(0xA01FFC00) == 0x00000C00) ||
-                  (instr->Mask(0x201FF800) == 0x00001800)) {
+              if ((instr->Bits(20, 17) != 0) || (instr->Bit(15) == 1) ||
+                  ((instr->Bit(16) == 1) &&
+                   ((instr->Bits(14, 10) > 17) || (instr->Bit(31) == 0))) ||
+                  ((instr->Bit(16) == 0) &&
+                   ((instr->Bits(14, 13) != 0) ||
+                    (instr->Mask(0xA01FFC00) == 0x00000C00) ||
+                    (instr->Mask(0x201FF800) == 0x00001800)))) {
                 V::VisitUnallocated(instr);
               } else {
                 V::VisitDataProcessing1Source(instr);

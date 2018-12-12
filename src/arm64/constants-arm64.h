@@ -134,6 +134,8 @@ const uint64_t kAddressTagMask = ((UINT64_C(1) << kAddressTagWidth) - 1)
 static_assert(kAddressTagMask == UINT64_C(0xff00000000000000),
               "AddressTagMask must represent most-significant eight bits.");
 
+const uint64_t kTTBRMask = UINT64_C(1) << 55;
+
 // AArch64 floating-point specifics. These match IEEE-754.
 const unsigned kDoubleMantissaBits = 52;
 const unsigned kDoubleExponentBits = 11;
@@ -691,10 +693,21 @@ enum UnconditionalBranchOp : uint32_t {
 enum UnconditionalBranchToRegisterOp : uint32_t {
   UnconditionalBranchToRegisterFixed = 0xD6000000,
   UnconditionalBranchToRegisterFMask = 0xFE000000,
-  UnconditionalBranchToRegisterMask  = 0xFFFFFC1F,
-  BR      = UnconditionalBranchToRegisterFixed | 0x001F0000,
-  BLR     = UnconditionalBranchToRegisterFixed | 0x003F0000,
-  RET     = UnconditionalBranchToRegisterFixed | 0x005F0000
+  UnconditionalBranchToRegisterMask = 0xFFFFFC00,
+  BR = UnconditionalBranchToRegisterFixed | 0x001F0000,
+  BLR = UnconditionalBranchToRegisterFixed | 0x003F0000,
+  RET = UnconditionalBranchToRegisterFixed | 0x005F0000,
+
+  BRAAZ = UnconditionalBranchToRegisterFixed | 0x001F0800,
+  BRABZ = UnconditionalBranchToRegisterFixed | 0x001F0C00,
+  BLRAAZ = UnconditionalBranchToRegisterFixed | 0x003F0800,
+  BLRABZ = UnconditionalBranchToRegisterFixed | 0x003F0C00,
+  RETAA = UnconditionalBranchToRegisterFixed | 0x005F0800,
+  RETAB = UnconditionalBranchToRegisterFixed | 0x005F0C00,
+  BRAA = UnconditionalBranchToRegisterFixed | 0x011F0800,
+  BRAB = UnconditionalBranchToRegisterFixed | 0x011F0C00,
+  BLRAA = UnconditionalBranchToRegisterFixed | 0x013F0800,
+  BLRAB = UnconditionalBranchToRegisterFixed | 0x013F0C00
 };
 
 // Compare and branch.
@@ -776,6 +789,28 @@ enum MemBarrierOp : uint32_t {
   DSB             = MemBarrierFixed | 0x00000000,
   DMB             = MemBarrierFixed | 0x00000020,
   ISB             = MemBarrierFixed | 0x00000040
+};
+
+enum SystemPAuthOp {
+  SystemPAuthFixed = 0xD503211F,
+  SystemPAuthFMask = 0xFFFFFD1F,
+  SystemPAuthMask = 0xFFFFFFFF,
+  PACIA1716 = SystemPAuthFixed | 0x00000100,
+  PACIB1716 = SystemPAuthFixed | 0x00000140,
+  AUTIA1716 = SystemPAuthFixed | 0x00000180,
+  AUTIB1716 = SystemPAuthFixed | 0x000001C0,
+  PACIAZ = SystemPAuthFixed | 0x00000300,
+  PACIASP = SystemPAuthFixed | 0x00000320,
+  PACIBZ = SystemPAuthFixed | 0x00000340,
+  PACIBSP = SystemPAuthFixed | 0x00000360,
+  AUTIAZ = SystemPAuthFixed | 0x00000380,
+  AUTIASP = SystemPAuthFixed | 0x000003A0,
+  AUTIBZ = SystemPAuthFixed | 0x000003C0,
+  AUTIBSP = SystemPAuthFixed | 0x000003E0,
+
+  // XPACLRI has the same fixed mask as System Hints and needs to be handled
+  // differently.
+  XPACLRI = 0xD50320FF
 };
 
 // Any load or store (including pair).
@@ -1020,52 +1055,73 @@ enum ConditionalSelectOp : uint32_t {
 enum DataProcessing1SourceOp : uint32_t {
   DataProcessing1SourceFixed = 0x5AC00000,
   DataProcessing1SourceFMask = 0x5FE00000,
-  DataProcessing1SourceMask  = 0xFFFFFC00,
-  RBIT    = DataProcessing1SourceFixed | 0x00000000,
-  RBIT_w  = RBIT,
-  RBIT_x  = RBIT | SixtyFourBits,
-  REV16   = DataProcessing1SourceFixed | 0x00000400,
+  DataProcessing1SourceMask = 0xFFFFFC00,
+  RBIT = DataProcessing1SourceFixed | 0x00000000,
+  RBIT_w = RBIT,
+  RBIT_x = RBIT | SixtyFourBits,
+  REV16 = DataProcessing1SourceFixed | 0x00000400,
   REV16_w = REV16,
   REV16_x = REV16 | SixtyFourBits,
-  REV     = DataProcessing1SourceFixed | 0x00000800,
-  REV_w   = REV,
+  REV = DataProcessing1SourceFixed | 0x00000800,
+  REV_w = REV,
   REV32_x = REV | SixtyFourBits,
-  REV_x   = DataProcessing1SourceFixed | SixtyFourBits | 0x00000C00,
-  CLZ     = DataProcessing1SourceFixed | 0x00001000,
-  CLZ_w   = CLZ,
-  CLZ_x   = CLZ | SixtyFourBits,
-  CLS     = DataProcessing1SourceFixed | 0x00001400,
-  CLS_w   = CLS,
-  CLS_x   = CLS | SixtyFourBits
+  REV_x = DataProcessing1SourceFixed | SixtyFourBits | 0x00000C00,
+  CLZ = DataProcessing1SourceFixed | 0x00001000,
+  CLZ_w = CLZ,
+  CLZ_x = CLZ | SixtyFourBits,
+  CLS = DataProcessing1SourceFixed | 0x00001400,
+  CLS_w = CLS,
+  CLS_x = CLS | SixtyFourBits,
+
+  // Pointer authentication instructions in Armv8.3.
+  PACIA = DataProcessing1SourceFixed | 0x80010000,
+  PACIB = DataProcessing1SourceFixed | 0x80010400,
+  PACDA = DataProcessing1SourceFixed | 0x80010800,
+  PACDB = DataProcessing1SourceFixed | 0x80010C00,
+  AUTIA = DataProcessing1SourceFixed | 0x80011000,
+  AUTIB = DataProcessing1SourceFixed | 0x80011400,
+  AUTDA = DataProcessing1SourceFixed | 0x80011800,
+  AUTDB = DataProcessing1SourceFixed | 0x80011C00,
+  PACIZA = DataProcessing1SourceFixed | 0x80012000,
+  PACIZB = DataProcessing1SourceFixed | 0x80012400,
+  PACDZA = DataProcessing1SourceFixed | 0x80012800,
+  PACDZB = DataProcessing1SourceFixed | 0x80012C00,
+  AUTIZA = DataProcessing1SourceFixed | 0x80013000,
+  AUTIZB = DataProcessing1SourceFixed | 0x80013400,
+  AUTDZA = DataProcessing1SourceFixed | 0x80013800,
+  AUTDZB = DataProcessing1SourceFixed | 0x80013C00,
+  XPACI = DataProcessing1SourceFixed | 0x80014000,
+  XPACD = DataProcessing1SourceFixed | 0x80014400
 };
 
 // Data processing 2 source.
 enum DataProcessing2SourceOp : uint32_t {
   DataProcessing2SourceFixed = 0x1AC00000,
   DataProcessing2SourceFMask = 0x5FE00000,
-  DataProcessing2SourceMask  = 0xFFE0FC00,
-  UDIV_w  = DataProcessing2SourceFixed | 0x00000800,
-  UDIV_x  = DataProcessing2SourceFixed | 0x80000800,
-  UDIV    = UDIV_w,
-  SDIV_w  = DataProcessing2SourceFixed | 0x00000C00,
-  SDIV_x  = DataProcessing2SourceFixed | 0x80000C00,
-  SDIV    = SDIV_w,
-  LSLV_w  = DataProcessing2SourceFixed | 0x00002000,
-  LSLV_x  = DataProcessing2SourceFixed | 0x80002000,
-  LSLV    = LSLV_w,
-  LSRV_w  = DataProcessing2SourceFixed | 0x00002400,
-  LSRV_x  = DataProcessing2SourceFixed | 0x80002400,
-  LSRV    = LSRV_w,
-  ASRV_w  = DataProcessing2SourceFixed | 0x00002800,
-  ASRV_x  = DataProcessing2SourceFixed | 0x80002800,
-  ASRV    = ASRV_w,
-  RORV_w  = DataProcessing2SourceFixed | 0x00002C00,
-  RORV_x  = DataProcessing2SourceFixed | 0x80002C00,
-  RORV    = RORV_w,
-  CRC32B  = DataProcessing2SourceFixed | 0x00004000,
-  CRC32H  = DataProcessing2SourceFixed | 0x00004400,
-  CRC32W  = DataProcessing2SourceFixed | 0x00004800,
-  CRC32X  = DataProcessing2SourceFixed | SixtyFourBits | 0x00004C00,
+  DataProcessing2SourceMask = 0xFFE0FC00,
+  UDIV_w = DataProcessing2SourceFixed | 0x00000800,
+  UDIV_x = DataProcessing2SourceFixed | 0x80000800,
+  UDIV = UDIV_w,
+  SDIV_w = DataProcessing2SourceFixed | 0x00000C00,
+  SDIV_x = DataProcessing2SourceFixed | 0x80000C00,
+  SDIV = SDIV_w,
+  LSLV_w = DataProcessing2SourceFixed | 0x00002000,
+  LSLV_x = DataProcessing2SourceFixed | 0x80002000,
+  LSLV = LSLV_w,
+  LSRV_w = DataProcessing2SourceFixed | 0x00002400,
+  LSRV_x = DataProcessing2SourceFixed | 0x80002400,
+  LSRV = LSRV_w,
+  ASRV_w = DataProcessing2SourceFixed | 0x00002800,
+  ASRV_x = DataProcessing2SourceFixed | 0x80002800,
+  ASRV = ASRV_w,
+  RORV_w = DataProcessing2SourceFixed | 0x00002C00,
+  RORV_x = DataProcessing2SourceFixed | 0x80002C00,
+  RORV = RORV_w,
+  PACGA = DataProcessing2SourceFixed | SixtyFourBits | 0x00003000,
+  CRC32B = DataProcessing2SourceFixed | 0x00004000,
+  CRC32H = DataProcessing2SourceFixed | 0x00004400,
+  CRC32W = DataProcessing2SourceFixed | 0x00004800,
+  CRC32X = DataProcessing2SourceFixed | SixtyFourBits | 0x00004C00,
   CRC32CB = DataProcessing2SourceFixed | 0x00005000,
   CRC32CH = DataProcessing2SourceFixed | 0x00005400,
   CRC32CW = DataProcessing2SourceFixed | 0x00005800,
