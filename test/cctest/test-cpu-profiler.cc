@@ -1701,6 +1701,75 @@ TEST(Inlining) {
   profile->Delete();
 }
 
+static const char* inlining_test_source2 = R"(
+    %NeverOptimizeFunction(action);
+    %NeverOptimizeFunction(start);
+    level1();
+    level1();
+    %OptimizeFunctionOnNextCall(level1);
+    %OptimizeFunctionOnNextCall(level2);
+    %OptimizeFunctionOnNextCall(level3);
+    %OptimizeFunctionOnNextCall(level4);
+    level1();
+    function action(n) {
+      var s = 0;
+      for (var i = 0; i < n; ++i) s += i*i*i;
+      return s;
+    }
+    function level4() { return action(100); }
+    function level3() {
+      const a = level4();
+      const b = level4();
+      return a + b * 1.1;
+    }
+    function level2() { return level3() * 2; }
+    function level1() { return level2(); }
+    function start() {
+      var n = 50000;
+      while (--n)
+        level1();
+      level1();
+    };
+  )";
+
+TEST(Inlining2) {
+  i::FLAG_allow_natives_syntax = true;
+  v8::HandleScope scope(CcTest::isolate());
+  v8::Local<v8::Context> env = CcTest::NewContext(PROFILER_EXTENSION);
+  v8::Context::Scope context_scope(env);
+
+  CompileRun(inlining_test_source2);
+  v8::Local<v8::Function> function = GetFunction(env, "start");
+
+  v8::CpuProfiler* profiler = v8::CpuProfiler::New(CcTest::isolate());
+  v8::Local<v8::String> profile_name = v8_str("inlining");
+  profiler->StartProfiling(profile_name,
+                           v8::CpuProfilingMode::kCallerLineNumbers);
+
+  function->Call(env, env->Global(), 0, nullptr).ToLocalChecked();
+  v8::CpuProfile* profile = profiler->StopProfiling(profile_name);
+  CHECK(profile);
+
+  // Dump collected profile to have a better diagnostic in case of failure.
+  reinterpret_cast<i::CpuProfile*>(profile)->Print();
+
+  const v8::CpuProfileNode* root = profile->GetTopDownRoot();
+  const v8::CpuProfileNode* start_node = GetChild(env, root, "start");
+  const v8::CpuProfileNode* level1_node = GetChild(env, start_node, "level1");
+  const v8::CpuProfileNode* level2_node = GetChild(env, level1_node, "level2");
+  const v8::CpuProfileNode* level3_node = GetChild(env, level2_node, "level3");
+  const v8::CpuProfileNode* level4_node = GetChild(env, level3_node, "level4");
+  GetChild(env, level4_node, "action");
+
+  CHECK_NE(0, level1_node->GetLineNumber());
+  CHECK_EQ(23, level2_node->GetLineNumber());
+  CHECK_EQ(22, level3_node->GetLineNumber());
+  CHECK_NE(0, level4_node->GetLineNumber());
+
+  profile->Delete();
+  profiler->Dispose();
+}
+
 // [Top down]:
 //     0   (root) #0 1
 //     2    (program) #0 2
@@ -1884,6 +1953,7 @@ TEST(FunctionDetailsInlining) {
                        script_a->GetUnboundScript()->GetId(), 1, 15);
   const v8::CpuProfileNode* beta = FindChild(env, alpha, "beta");
   if (!beta) return;
+  printf("Beta line num: %d\n", beta->GetLineNumber());
   CheckFunctionDetails(env->GetIsolate(), beta, "beta", "script_b",
                        script_b->GetUnboundScript()->GetId(), 0, 0);
 }
