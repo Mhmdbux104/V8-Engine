@@ -4,6 +4,8 @@
 
 #include "src/inspector/v8-console-message.h"
 
+#include <cmath>
+
 #include "src/debug/debug-interface.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/protocol/Protocol.h"
@@ -67,11 +69,13 @@ const unsigned maxStackDepthLimit = 32;
 
 class V8ValueStringBuilder {
  public:
-  static String16 toString(v8::Local<v8::Value> value,
+  static String16 toString(const std::vector<v8::Local<v8::Value>>& values,
                            v8::Local<v8::Context> context) {
     V8ValueStringBuilder builder(context);
-    if (!builder.append(value)) return String16();
-    return builder.toString();
+    if (!builder.append(values))
+      return String16();
+    else
+      return builder.toString();
   }
 
  private:
@@ -86,6 +90,153 @@ class V8ValueStringBuilder {
         m_tryCatch(context->GetIsolate()),
         m_context(context) {}
 
+  bool append(const std::vector<v8::Local<v8::Value>>& values) {
+    if (!values.size()) return false;
+
+    size_t valueIndex = 0;
+    const auto& firstValue = values[valueIndex++];
+
+    if (!append(firstValue)) return false;
+    if (values.size() == 1) return true;
+
+    if (firstValue->IsString() || firstValue->IsStringObject()) {
+      const String16 format = m_builder.toString();
+
+      m_builder = String16Builder();  // empty out for the formatted string
+
+      for (size_t i = 0; i < format.length(); /*_*/) {
+        UChar ch = format[i++];
+        if (ch != '%') {
+          m_builder.append(ch);  // fast copy if there are no %
+        } else {
+          String16Builder removed;  // put back buffer
+          removed.append(ch);
+
+          bool doneParsing =
+              false;             // true when we did a replacement or gave up
+          bool putBack = false;  // true if we need to put back characters
+
+          while (!doneParsing && i < format.length()) {
+            ch = format[i++];
+            if (ch == '%') {  // handle % escape
+              putBack = true;
+              break;
+            }
+            removed.append(ch);
+
+            if (valueIndex >= values.size()) {  // no args left, done
+              putBack = true;
+              break;
+            }
+
+            switch (ch) {
+              case 'd':
+              case 'i':
+                // width is variable and non-numbers give NaN
+                // large numbers output == %f
+                if (!appendInteger(values[valueIndex++])) return false;
+                doneParsing = true;
+                break;
+              case 'f':
+                // precision is fixed, with trailing zeroes, non-numbers give
+                // NaN
+                if (!appendFloat(values[valueIndex++], 10)) return false;
+                doneParsing = true;
+                break;
+              case 's':
+              case 'o':
+              case 'O':
+                // default formatting
+                if (!append(values[valueIndex++])) return false;
+                doneParsing = true;
+                break;
+              case 'c':
+                // ignore CSS
+                valueIndex++;
+                doneParsing = true;
+                break;
+              case '.':
+              case '0':
+              case '1':
+              case '2':
+              case '3':
+              case '4':
+              case '5':
+              case '6':
+              case '7':
+              case '8':
+              case '9':
+                // ignore precision formatting as in DevTools
+                break;
+              default:
+                // illegal conversion
+                doneParsing = putBack = true;
+            }
+          }
+
+          if (putBack) m_builder.append(removed.toString());
+        }
+      }
+    }
+
+    // append unconsumed args
+    while (valueIndex < values.size()) {
+      m_builder.append(' ');
+      if (!append(values[valueIndex++])) return false;
+    }
+
+    return true;
+  }
+
+  bool appendFloat(double doubleValue, int precision = 0) {
+    // precision fromDouble() gives junk values for specials
+    // see DoubleToCStringPrecision
+    if (!std::isfinite(doubleValue) || precision < 1)
+      m_builder.append(String16::fromDouble(doubleValue));
+    else
+      m_builder.append(String16::fromDouble(doubleValue, precision));
+    return true;
+  }
+
+  bool appendFloat(v8::Local<v8::Value> value, int precision = 0) {
+    if (value->IsBigInt()) return append(v8::Local<v8::BigInt>::Cast(value));
+    if (value->IsBigIntObject())
+      return append(v8::Local<v8::BigIntObject>::Cast(value)->ValueOf());
+    if (value->IsNumber())
+      return appendFloat(v8::Local<v8::Number>::Cast(value)->Value(),
+                         precision);
+    if (value->IsNumberObject())
+      return appendFloat(v8::Local<v8::NumberObject>::Cast(value)->ValueOf(),
+                         precision);
+    m_builder.append("NaN");
+    return true;
+  }
+
+  bool appendInteger(double doubleValue) {
+    // note: DevTools will display something wider than this, up to 10^20-1
+    if (!std::isfinite(doubleValue)) return appendFloat(doubleValue);
+    if (doubleValue < 0) {
+      m_builder.append('-');
+      doubleValue = -doubleValue;
+    }
+    if (doubleValue > SIZE_MAX) return appendFloat(doubleValue, 10);
+    size_t intValue = doubleValue;
+    m_builder.append(String16::fromInteger(intValue));
+    return true;
+  }
+
+  bool appendInteger(v8::Local<v8::Value> value) {
+    if (value->IsBigInt()) return append(v8::Local<v8::BigInt>::Cast(value));
+    if (value->IsBigIntObject())
+      return append(v8::Local<v8::BigIntObject>::Cast(value)->ValueOf());
+    if (value->IsNumber())
+      return appendInteger(v8::Local<v8::Number>::Cast(value)->Value());
+    if (value->IsNumberObject())
+      return appendInteger(v8::Local<v8::NumberObject>::Cast(value)->ValueOf());
+    m_builder.append("NaN");
+    return true;
+  }
+
   bool append(v8::Local<v8::Value> value, unsigned ignoreOptions = 0) {
     if (value.IsEmpty()) return true;
     if ((ignoreOptions & IgnoreNull) && value->IsNull()) return true;
@@ -99,11 +250,8 @@ class V8ValueStringBuilder {
     if (value->IsSymbol()) return append(v8::Local<v8::Symbol>::Cast(value));
     if (value->IsSymbolObject())
       return append(v8::Local<v8::SymbolObject>::Cast(value)->ValueOf());
-    if (value->IsNumberObject()) {
-      m_builder.append(String16::fromDouble(
-          v8::Local<v8::NumberObject>::Cast(value)->ValueOf(), 6));
-      return true;
-    }
+    if (value->IsNumberObject())
+      return appendFloat(v8::Local<v8::NumberObject>::Cast(value)->ValueOf());
     if (value->IsBooleanObject()) {
       m_builder.append(v8::Local<v8::BooleanObject>::Cast(value)->ValueOf()
                            ? "true"
@@ -415,8 +563,7 @@ std::unique_ptr<V8ConsoleMessage> V8ConsoleMessage::createForConsoleAPI(
         v8::debug::EstimatedValueSize(isolate, arguments.at(i));
   }
   if (arguments.size())
-    message->m_message =
-        V8ValueStringBuilder::toString(arguments[0], v8Context);
+    message->m_message = V8ValueStringBuilder::toString(arguments, v8Context);
 
   v8::Isolate::MessageErrorLevel clientLevel = v8::Isolate::kMessageInfo;
   if (type == ConsoleAPIType::kDebug || type == ConsoleAPIType::kCount ||
