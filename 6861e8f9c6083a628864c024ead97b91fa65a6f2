@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "8a152112_e6ed026a",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-12T09:43:55Z",
+      "side": 1,
+      "message": "Ack to the last part.\n\nThe rest: I think combinations are tricky and we don\u0027t necessarily need to support them all. In particular, FAIL_PHASE_ONLY is also a modifier that creats two tests. All other outcomes would affect both. E.g. if we combine FAIL_PHASE_ONLY and FAIL, it\u0027d mean we expect each of the FAIL_PHASE_ONLY tests to FAIL.\n\nWe couldn\u0027t make a statement about only one of them. For e.g. sloppy we invented a special FAIL_SLOPPY to be able to do so, but I wouldn\u0027t do that here. This starts getting harder to overview and soon calls for a re-design.",
+      "parentUuid": "fc508350_3d13f9b4",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 235,
+        "endChar": 19
+      },
+      "revId": "6861e8f9c6083a628864c024ead97b91fa65a6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbf758c7_4ad734b7",
         "filename": "tools/testrunner/outproc/test262.py",
         "patchSetId": 12
