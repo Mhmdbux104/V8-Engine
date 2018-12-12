@@ -16,6 +16,24 @@
       "revId": "aabe53166943526862130b6039679b4c65964462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5719a177_b55649bc",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-12T16:32:37Z",
+      "side": 1,
+      "message": "Yes, this is a test-only runtime function. It is not expected to fail.",
+      "parentUuid": "2de805ae_0e73f714",
+      "revId": "aabe53166943526862130b6039679b4c65964462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
