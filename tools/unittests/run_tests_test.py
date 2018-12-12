@@ -668,7 +668,7 @@ class SystemTest(unittest.TestCase):
       else:
         self.assertIn('Running 2 base tests', result.stdout, result)
         self.assertIn('2 tests ran', result.stdout, result)
-      self.assertIn('F.', result.stdout, result)
+      self.assertIn('.F', result.stdout, result)
       self.assertEqual(1, result.returncode, result)
 
   def testMonoProgressProc(self):
