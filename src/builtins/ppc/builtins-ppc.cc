@@ -2720,37 +2720,35 @@ void Builtins::Generate_MathPowInternal(MacroAssembler* masm) {
 
 namespace {
 
-void GenerateInternalArrayConstructorCase(MacroAssembler* masm,
-                                          ElementsKind kind) {
+void GenerateInternalArrayConstructorCase(MacroAssembler* masm) {
   // Load undefined into the allocation site parameter as required by
   // ArrayNArgumentsConstructor.
   __ LoadRoot(kJavaScriptCallExtraArg1Register, RootIndex::kUndefinedValue);
 
   __ cmpli(r3, Operand(1));
 
-  __ Jump(CodeFactory::InternalArrayNoArgumentConstructor(masm->isolate(), kind)
+  __ Jump(CodeFactory::InternalArrayNoArgumentConstructor(masm->isolate(),
+                                                          PACKED_ELEMENTS)
               .code(),
           RelocInfo::CODE_TARGET, lt);
 
   __ Jump(BUILTIN_CODE(masm->isolate(), ArrayNArgumentsConstructor),
           RelocInfo::CODE_TARGET, gt);
 
-  if (IsFastPackedElementsKind(kind)) {
-    // We might need to create a holey array
-    // look at the first argument
-    __ LoadP(r6, MemOperand(sp, 0));
-    __ cmpi(r6, Operand::Zero());
+  // We might need to create a holey array
+  // look at the first argument
+  __ LoadP(r6, MemOperand(sp, 0));
+  __ cmpi(r6, Operand::Zero());
 
-    __ Jump(CodeFactory::InternalArraySingleArgumentConstructor(
-                masm->isolate(), GetHoleyElementsKind(kind))
-                .code(),
-            RelocInfo::CODE_TARGET, ne);
-  }
+  __ Jump(CodeFactory::InternalArraySingleArgumentConstructor(
+              masm->isolate(), GetHoleyElementsKind(PACKED_ELEMENTS))
+              .code(),
+          RelocInfo::CODE_TARGET, ne);
 
-  __ Jump(
-      CodeFactory::InternalArraySingleArgumentConstructor(masm->isolate(), kind)
-          .code(),
-      RelocInfo::CODE_TARGET);
+  __ Jump(CodeFactory::InternalArraySingleArgumentConstructor(masm->isolate(),
+                                                              PACKED_ELEMENTS)
+              .code(),
+          RelocInfo::CODE_TARGET);
 }
 
 }  // namespace
@@ -2794,13 +2792,7 @@ void Builtins::Generate_InternalArrayConstructorImpl(MacroAssembler* masm) {
     __ bind(&done);
   }
 
-  Label fast_elements_case;
-  __ cmpi(r6, Operand(PACKED_ELEMENTS));
-  __ beq(&fast_elements_case);
-  GenerateInternalArrayConstructorCase(masm, HOLEY_ELEMENTS);
-
-  __ bind(&fast_elements_case);
-  GenerateInternalArrayConstructorCase(masm, PACKED_ELEMENTS);
+  GenerateInternalArrayConstructorCase(masm);
 }
 
 namespace {
