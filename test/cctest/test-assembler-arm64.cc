@@ -16109,6 +16109,7 @@ TEST(internal_reference_linked) {
   TEARDOWN();
 }
 
+#ifdef USE_SIMULATOR
 TEST(compute_pac) {
   Decoder<DispatchingDecoderVisitor>* decoder =
       new Decoder<DispatchingDecoderVisitor>();
@@ -16168,6 +16169,7 @@ TEST(add_and_strip_pac) {
 
   CHECK(simulator.StripPAC(ptr_a, Simulator::kInstructionPointer) == ptr);
 }
+#endif
 
 }  // namespace internal
 }  // namespace v8

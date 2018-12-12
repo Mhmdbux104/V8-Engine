@@ -1551,12 +1551,17 @@ void RegExpMacroAssemblerARM64::CallIf(Label* to, Condition condition) {
 
 void RegExpMacroAssemblerARM64::RestoreLinkRegister() {
   __ Pop(lr, xzr);
-  __ Add(lr, lr, Operand(masm_->CodeObject()));
+  UseScratchRegisterScope temps(masm_);
+  Register temp = temps.AcquireX();
+  __ Mov(temp, Operand(masm_->CodeObject()));
+  __ Autiasp();
+  __ Add(lr, lr, temp);
 }
 
 
 void RegExpMacroAssemblerARM64::SaveLinkRegister() {
   __ Sub(lr, lr, Operand(masm_->CodeObject()));
+  __ Paciasp();
   __ Push(xzr, lr);
 }
 

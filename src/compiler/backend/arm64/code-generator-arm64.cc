@@ -467,6 +467,7 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
 void CodeGenerator::AssembleDeconstructFrame() {
   __ Mov(sp, fp);
   __ Pop(fp, lr);
+  __ Autiasp();
 
   unwinding_info_writer_.MarkFrameDeconstructed(__ pc_offset());
 }
@@ -474,6 +475,7 @@ void CodeGenerator::AssembleDeconstructFrame() {
 void CodeGenerator::AssemblePrepareTailCall() {
   if (frame_access_state()->has_frame()) {
     __ Ldr(lr, MemOperand(fp, StandardFrameConstants::kCallerPCOffset));
+    __ AuthenticateReturnAddress();
     __ Ldr(fp, MemOperand(fp, StandardFrameConstants::kCallerFPOffset));
   }
   frame_access_state()->SetFrameAccessToSP();
@@ -2400,6 +2402,7 @@ void CodeGenerator::AssembleConstructFrame() {
     if (call_descriptor->IsJSFunctionCall()) {
       __ Prologue();
     } else {
+      __ Paciasp();
       __ Push(lr, fp);
       __ Mov(fp, sp);
     }

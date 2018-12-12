@@ -22,6 +22,10 @@
 #include "src/tracing/trace-event.h"
 #include "src/v8.h"
 
+#if V8_TARGET_ARCH_ARM64
+#include "src/arm64/pointer-auth-utils-arm64.h"
+#endif
+
 // Has to be the last include (doesn't have include guards)
 #include "src/objects/object-macros.h"
 
@@ -58,6 +62,9 @@ class FrameWriter {
   }
 
   void PushCallerPc(intptr_t pc) {
+#if V8_TARGET_ARCH_ARM64
+    pc = SignPCWithSP(pc, output_address(top_offset_));
+#endif
     top_offset_ -= kPCOnStackSize;
     frame_->SetCallerPc(top_offset_, pc);
     DebugPrintOutputValue(pc, "caller's pc\n");
@@ -260,7 +267,14 @@ class ActivationsFinder : public ThreadVisitor {
           int trampoline_pc = safepoint.trampoline_pc();
           DCHECK_IMPLIES(code == topmost_, safe_to_deopt_);
           // Replace the current pc on the stack with the trampoline.
-          it.frame()->set_pc(code->raw_instruction_start() + trampoline_pc);
+          Address pc = code->raw_instruction_start() + trampoline_pc;
+#if V8_TARGET_ARCH_ARM64
+          uint64_t stack_ptr =
+              reinterpret_cast<uint64_t>(it.frame()->pc_address()) +
+              kPointerSize;
+          pc = SignPCWithSP(pc, stack_ptr);
+#endif
+          it.frame()->set_pc(pc);
         }
       }
     }
@@ -697,6 +711,11 @@ void Deoptimizer::DoComputeOutputFrames() {
     caller_fp_ = Memory<intptr_t>(fp_address);
     caller_pc_ =
         Memory<intptr_t>(fp_address + CommonFrameConstants::kCallerPCOffset);
+#if V8_TARGET_ARCH_ARM64
+    Address sp = stack_fp_ + 2 * kPointerSize;
+    caller_pc_ = AuthenticatePCwithSP(static_cast<uint64_t>(caller_pc_),
+                                      reinterpret_cast<uint64_t>(sp));
+#endif
     input_frame_context_ = Memory<intptr_t>(
         fp_address + CommonFrameConstants::kContextOrFrameTypeOffset);
 

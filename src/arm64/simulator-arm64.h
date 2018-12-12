@@ -1286,13 +1286,13 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
   };
 
   // Current implementation is that all pointers are tagged.
-  bool HasTBI(uint64_t ptr, PointerType type) {
+  static bool HasTBI(uint64_t ptr, PointerType type) {
     USE(ptr, type);
     return true;
   }
 
   // Current implementation uses 48-bit virtual addresses.
-  int GetBottomPACBit(uint64_t ptr, int ttbr) {
+  static int GetBottomPACBit(uint64_t ptr, int ttbr) {
     USE(ptr, ttbr);
     DCHECK((ttbr == 0) || (ttbr == 1));
     return 48;
@@ -1301,17 +1301,18 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
   // The top PAC bit is 55 for the purposes of relative bit fields with TBI,
   // however bit 55 is the TTBR bit regardless of TBI so isn't part of the PAC
   // codes in pointers.
-  int GetTopPACBit(uint64_t ptr, PointerType type) {
+  static int GetTopPACBit(uint64_t ptr, PointerType type) {
     return HasTBI(ptr, type) ? 55 : 63;
   }
 
   // Armv8.3 Pointer authentication helpers.
-  uint64_t CalculatePACMask(uint64_t ptr, PointerType type, int ext_bit);
-  uint64_t ComputePAC(uint64_t data, uint64_t context, PACKey key);
-  uint64_t AuthPAC(uint64_t ptr, uint64_t context, PACKey key,
-                   PointerType type);
-  uint64_t AddPAC(uint64_t ptr, uint64_t context, PACKey key, PointerType type);
-  uint64_t StripPAC(uint64_t ptr, PointerType type);
+  static uint64_t CalculatePACMask(uint64_t ptr, PointerType type, int ext_bit);
+  static uint64_t ComputePAC(uint64_t data, uint64_t context, PACKey key);
+  static uint64_t AuthPAC(uint64_t ptr, uint64_t context, PACKey key,
+                          PointerType type);
+  static uint64_t AddPAC(uint64_t ptr, uint64_t context, PACKey key,
+                         PointerType type);
+  static uint64_t StripPAC(uint64_t ptr, PointerType type);
 
  protected:
   // Simulation helpers ------------------------------------
@@ -2312,13 +2313,14 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
   GlobalMonitor::Processor global_monitor_processor_;
   static base::LazyInstance<GlobalMonitor>::type global_monitor_;
 
- private:
+ public:
   static const PACKey kPACKeyIA;
   static const PACKey kPACKeyIB;
   static const PACKey kPACKeyDA;
   static const PACKey kPACKeyDB;
   static const PACKey kPACKeyGA;
 
+ private:
   void Init(FILE* stream);
 
   V8_EXPORT_PRIVATE void CallImpl(Address entry, CallArgument* args);

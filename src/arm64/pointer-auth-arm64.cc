@@ -7,6 +7,7 @@
 namespace v8 {
 namespace internal {
 
+#ifdef USE_SIMULATOR
 // Randomly generated example keys for simulating only.
 const Simulator::PACKey Simulator::kPACKeyIA = {0xc31718727de20f71,
                                                 0xab9fd4e14b2fec51, 0};
@@ -155,5 +156,6 @@ uint64_t Simulator::StripPAC(uint64_t ptr, PointerType type) {
   uint64_t pac_mask = CalculatePACMask(ptr, type, (ptr >> 55) & 1);
   return ((ptr & kTTBRMask) == 0) ? (ptr & ~pac_mask) : (ptr | pac_mask);
 }
+#endif
 }  // namespace internal
 }  // namespace v8

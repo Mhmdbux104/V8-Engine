@@ -422,8 +422,10 @@ Code StackFrame::LookupCode() const {
 }
 
 void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
-                           Address* constant_pool_address, Code holder) {
-  Address pc = *pc_address;
+                           Address* constant_pool_address, Code holder,
+                           PcMode pc_mode) const {
+  Address pc =
+      (pc_mode == PC_SIGNED) ? AuthenticatePC(pc_address) : *pc_address;
   DCHECK(holder->GetHeap()->GcSafeCodeContains(holder, pc));
   unsigned pc_offset = static_cast<unsigned>(pc - holder->InstructionStart());
   ObjectPtr code = holder;
@@ -431,12 +433,16 @@ void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
   if (code == holder) return;
   holder = Code::unchecked_cast(code);
   pc = holder->InstructionStart() + pc_offset;
+
+#if V8_TARGET_ARCH_ARM64
+  uint64_t stack_ptr = reinterpret_cast<uint64_t>(pc_address) + kPointerSize;
+  pc = SignPCWithSP(pc, stack_ptr);
+#endif
   *pc_address = pc;
   if (FLAG_enable_embedded_constant_pool && constant_pool_address) {
     *constant_pool_address = holder->constant_pool();
   }
 }
-
 
 void StackFrame::SetReturnAddressLocationResolver(
     ReturnAddressLocationResolver resolver) {
@@ -453,6 +459,7 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
       kPointerSize);
   intptr_t marker = Memory<intptr_t>(
       state->fp + CommonFrameConstants::kContextOrFrameTypeOffset);
+  Address pc = StackFrame::AuthenticatePC(state->pc_address);
   if (!iterator->can_access_heap_objects_) {
     // TODO(titzer): "can_access_heap_objects" is kind of bogus. It really
     // means that we are being called from the profiler, which can interrupt
@@ -466,15 +473,13 @@ StackFrame::Type StackFrame::ComputeType(const StackFrameIteratorBase* iterator,
     if (!StackFrame::IsTypeMarker(marker)) {
       if (maybe_function->IsSmi()) {
         return NATIVE;
-      } else if (IsInterpreterFramePc(iterator->isolate(), *(state->pc_address),
-                                      state)) {
+      } else if (IsInterpreterFramePc(iterator->isolate(), pc, state)) {
         return INTERPRETED;
       } else {
         return OPTIMIZED;
       }
     }
   } else {
-    Address pc = *(state->pc_address);
     // If the {pc} does not point into WebAssembly code we can rely on the
     // returned {wasm_code} to be null and fall back to {GetContainingCode}.
     wasm::WasmCode* wasm_code =
@@ -638,7 +643,8 @@ void ExitFrame::ComputeCallerState(State* state) const {
 void ExitFrame::Iterate(RootVisitor* v) const {
   // The arguments are traversed as part of the expression stack of
   // the calling frame.
-  IteratePc(v, pc_address(), constant_pool_address(), LookupCode());
+  IteratePc(v, pc_address(), constant_pool_address(), LookupCode(),
+            PC_NOT_SIGNED);
   v->VisitRootPointer(Root::kTop, nullptr, ObjectSlot(&code_slot()));
 }
 

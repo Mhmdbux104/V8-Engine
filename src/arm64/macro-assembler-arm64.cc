@@ -2147,6 +2147,7 @@ void TurboAssembler::PrepareForTailCall(const ParameterCount& callee_args_count,
   // Restore caller's frame pointer and return address now as they will be
   // overwritten by the copying loop.
   Ldr(lr, MemOperand(fp, StandardFrameConstants::kCallerPCOffset));
+  AuthenticateReturnAddress();
   Ldr(fp, MemOperand(fp, StandardFrameConstants::kCallerFPOffset));
 
   // Now copy callee arguments to the caller frame going backwards to avoid
@@ -2416,6 +2417,7 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
 }
 
 void TurboAssembler::Prologue() {
+  Paciasp();
   Push(lr, fp, cp, x1);
   Add(fp, sp, StandardFrameConstants::kFixedFrameSizeFromFp);
 }
@@ -2426,6 +2428,7 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
   if (type == StackFrame::INTERNAL) {
     Register type_reg = temps.AcquireX();
     Mov(type_reg, StackFrame::TypeToMarker(type));
+    Paciasp();
     // type_reg pushed twice for alignment.
     Push(lr, fp, type_reg, type_reg);
     const int kFrameSize =
@@ -2439,6 +2442,7 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
              type == StackFrame::WASM_COMPILE_LAZY) {
     Register type_reg = temps.AcquireX();
     Mov(type_reg, StackFrame::TypeToMarker(type));
+    Paciasp();
     Push(lr, fp);
     Mov(fp, sp);
     Push(type_reg, padreg);
@@ -2453,6 +2457,7 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
 
     // Users of this frame type push a context pointer after the type field,
     // so do it here to keep the stack pointer aligned.
+    Paciasp();
     Push(lr, fp, type_reg, cp);
 
     // The context pointer isn't part of the fixed frame, so add an extra slot
@@ -2470,6 +2475,7 @@ void TurboAssembler::LeaveFrame(StackFrame::Type type) {
   // the caller frame pointer and return address.
   Mov(sp, fp);
   Pop(fp, lr);
+  Autiasp();
 }
 
 
@@ -2501,6 +2507,7 @@ void MacroAssembler::EnterExitFrame(bool save_doubles, const Register& scratch,
          frame_type == StackFrame::BUILTIN_EXIT);
 
   // Set up the new stack frame.
+  Paciasp();
   Push(lr, fp);
   Mov(fp, sp);
   Mov(scratch, StackFrame::TypeToMarker(frame_type));
@@ -2589,6 +2596,7 @@ void MacroAssembler::LeaveExitFrame(bool restore_doubles,
   //         fp[...]: The rest of the frame.
   Mov(sp, fp);
   Pop(fp, lr);
+  Autiasp();
 }
 
 void MacroAssembler::LoadGlobalProxy(Register dst) {
@@ -3372,6 +3380,19 @@ void TurboAssembler::ComputeCodeStartAddress(const Register& rd) {
 
 void TurboAssembler::ResetSpeculationPoisonRegister() {
   Mov(kSpeculationPoisonRegister, -1);
+}
+
+void TurboAssembler::AuthenticateReturnAddress() {
+  // Make sure we can use x16 and x17.
+  UseScratchRegisterScope temps(this);
+  Register r16 = temps.AcquireX();
+  Register r17 = temps.AcquireX();
+  DCHECK_EQ(r16, x16);
+  DCHECK_EQ(r17, x17);
+  Mov(r17, lr);
+  Add(r16, fp, 16);
+  Autia1716();
+  Mov(lr, r17);
 }
 
 #undef __

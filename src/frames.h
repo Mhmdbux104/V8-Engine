@@ -10,6 +10,10 @@
 #include "src/objects/code.h"
 #include "src/safepoint-table.h"
 
+#if V8_TARGET_ARCH_ARM64
+#include "src/arm64/pointer-auth-utils-arm64.h"
+#endif
+
 namespace v8 {
 namespace internal {
 namespace wasm {
@@ -208,7 +212,8 @@ class StackFrame {
   Address sp() const { return state_.sp; }
   Address fp() const { return state_.fp; }
   Address callee_pc() const {
-    return state_.callee_pc_address ? *state_.callee_pc_address : kNullAddress;
+    return state_.callee_pc_address ? AuthenticatePC(state_.callee_pc_address)
+                                    : kNullAddress;
   }
   Address caller_sp() const { return GetCallerStackPointer(); }
 
@@ -217,7 +222,7 @@ class StackFrame {
   // up one word and become unaligned.
   Address UnpaddedFP() const;
 
-  Address pc() const { return *pc_address(); }
+  virtual Address pc() const { return AuthenticatePC(pc_address()); }
   void set_pc(Address pc) { *pc_address() = pc; }
 
   Address constant_pool() const { return *constant_pool_address(); }
@@ -248,8 +253,10 @@ class StackFrame {
   Code LookupCode() const;
 
   virtual void Iterate(RootVisitor* v) const = 0;
-  static void IteratePc(RootVisitor* v, Address* pc_address,
-                        Address* constant_pool_address, Code holder);
+  enum PcMode { PC_SIGNED, PC_NOT_SIGNED };
+  void IteratePc(RootVisitor* v, Address* pc_address,
+                 Address* constant_pool_address, Code holder,
+                 PcMode pc_mode = PC_SIGNED) const;
 
   // Sets a callback function for return-address rewriting profilers
   // to resolve the location of a return address to the location of the
@@ -257,6 +264,16 @@ class StackFrame {
   static void SetReturnAddressLocationResolver(
       ReturnAddressLocationResolver resolver);
 
+  static inline Address AuthenticatePC(Address* pc_address) {
+#if V8_TARGET_ARCH_ARM64
+    Address sp = reinterpret_cast<Address>(pc_address) + kPointerSize;
+    Address pc = *pc_address;
+    uint64_t ret = AuthenticatePCwithSP(reinterpret_cast<uint64_t>(pc),
+                                        reinterpret_cast<uint64_t>(sp));
+    return reinterpret_cast<Address>(ret);
+#endif
+    return *pc_address;
+  }
   // Resolves pc_address through the resolution address function if one is set.
   static inline Address* ResolveReturnAddressLocation(Address* pc_address);
 
@@ -397,6 +414,8 @@ class ExitFrame: public StackFrame {
   static Address ComputeStackPointer(Address fp);
   static StackFrame::Type ComputeFrameType(Address fp);
   static void FillState(Address fp, Address sp, State* state);
+
+  Address pc() const override { return *(pc_address()); }
 
  protected:
   inline explicit ExitFrame(StackFrameIteratorBase* iterator);

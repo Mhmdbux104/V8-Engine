@@ -1356,6 +1356,10 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   void ResetSpeculationPoisonRegister();
 
+  // Authenticate the lr, using the frame pointer to recreate the stack pointer
+  // value right before the lr was pushed on the stack.
+  void AuthenticateReturnAddress();
+
  protected:
   // The actual Push and Pop implementations. These don't generate any code
   // other than that required for the push or pop. This allows
