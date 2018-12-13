@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86c68d20_b3fbbfa8",
+        "filename": "test/cctest/test-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-12-13T14:13:07Z",
+      "side": 1,
+      "message": ".\n  std::unique_ptr\u003cchar[]\u003e buffer(new char[4 * size]);\n\nAlso this buffer is pretty big. Might cause timeouts on some platforms?",
+      "range": {
+        "startLine": 974,
+        "startChar": 2,
+        "endLine": 974,
+        "endChar": 36
+      },
+      "revId": "3fb6d83ad10b5f66dfb11c29b48e80c1eaba0c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
