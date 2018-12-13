@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "435e21b6_523412d7",
+        "filename": "src/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-13T15:53:06Z",
+      "side": 1,
+      "message": "We could actually do this during the heap iteration, right?\n\nAlso, could we add a scope to avoid the AllowHeapAllocation scope? Like this:\n\n{\n  HeapIterator...\n  [iterate heap and do not allow allocation]\n}\n[discard code]",
+      "range": {
+        "startLine": 780,
+        "startChar": 6,
+        "endLine": 781,
+        "endChar": 5
+      },
+      "revId": "dbf31d60582dda99956f4591e6ecbaa4b499ba96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59077779_0baf9f93",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-13T15:53:06Z",
+      "side": 1,
+      "message": "If this is the only difference, we could also factor this out into a helper function and call it from both tests.",
+      "range": {
+        "startLine": 838,
+        "startChar": 49,
+        "endLine": 838,
+        "endChar": 54
+      },
+      "revId": "dbf31d60582dda99956f4591e6ecbaa4b499ba96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
