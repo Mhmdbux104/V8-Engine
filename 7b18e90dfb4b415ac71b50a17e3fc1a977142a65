@@ -22,6 +22,30 @@
       "revId": "7b18e90dfb4b415ac71b50a17e3fc1a977142a65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00138fe3_df35aef9",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2018-12-13T07:43:19Z",
+      "side": 1,
+      "message": "We could point to go/v8-test262-early or https://crbug.com/v8/8467. The latter is probably better as it’s publicly accessible.",
+      "parentUuid": "133b9059_91987268",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 36
+      },
+      "revId": "7b18e90dfb4b415ac71b50a17e3fc1a977142a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
