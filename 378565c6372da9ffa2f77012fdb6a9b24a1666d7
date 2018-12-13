@@ -16,6 +16,24 @@
       "revId": "378565c6372da9ffa2f77012fdb6a9b24a1666d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7e3ee4d_4da5fb23",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-13T14:11:59Z",
+      "side": 1,
+      "message": "Did you try \n\n      Map::SetShouldBeFastPrototypeMap(prototype_map, true, isolate_);\n\nSee other uses of it in bootstrapper.cc.",
+      "parentUuid": "87d70976_c0e6241c",
+      "revId": "378565c6372da9ffa2f77012fdb6a9b24a1666d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
