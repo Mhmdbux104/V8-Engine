@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8d7cab5_93f7a81c",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-13T12:44:50Z",
+      "side": 1,
+      "message": "To be consistent with other ICs I check  if feedback vector is valid here. Though, if we move this check to the CloneObjectIC Builtins we can avoid calling into runtime in some cases. I thought we could take it up along with the Load/StoreICs. Happy to move this check to the builtin if it is better that way.",
+      "revId": "7578d4b9de4f5ac59ad1a3986a6a94a077aaca76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
