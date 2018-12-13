@@ -46,6 +46,30 @@
       "revId": "92383151bc70eb8a32143c9abe7a5364790bc8db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a6881b_15f1a6c6",
+        "filename": "src/objects/struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-13T09:26:14Z",
+      "side": 1,
+      "message": "+1 for \"feedback-cell.h\", but only slight preference, would be fine with any other outcome as well.",
+      "parentUuid": "8683ffca_54689df6",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "92383151bc70eb8a32143c9abe7a5364790bc8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
