@@ -54,8 +54,12 @@ class JSSegmentIterator : public JSObject {
 
   Handle<String> GranularityAsString() const;
 
+  enum class Type { UNDEFINED, NONE, WORD, SOFT, HARD, TERM, SEP, COUNT };
+
   // ecma402 #sec-segment-iterator-prototype-breakType
   Handle<Object> BreakType() const;
+
+  void UpdateBreakType();
 
   V8_WARN_UNUSED_RESULT MaybeHandle<String> GetSegment(Isolate* isolate,
                                                        int32_t start,
@@ -73,9 +77,13 @@ class JSSegmentIterator : public JSObject {
   inline void set_granularity(JSSegmenter::Granularity granularity);
   inline JSSegmenter::Granularity granularity() const;
 
+  inline void set_break_type(Type type);
+  inline Type break_type() const;
+
 // Bit positions in |flags|.
-#define FLAGS_BIT_FIELDS(V, _) \
-  V(GranularityBits, JSSegmenter::Granularity, 3, _)
+#define FLAGS_BIT_FIELDS(V, _)                       \
+  V(GranularityBits, JSSegmenter::Granularity, 3, _) \
+  V(BreakTypeBits, JSSegmentIterator::Type, 3, _)
   DEFINE_BIT_FIELDS(FLAGS_BIT_FIELDS)
 #undef FLAGS_BIT_FIELDS
 
@@ -83,6 +91,14 @@ class JSSegmentIterator : public JSObject {
   STATIC_ASSERT(JSSegmenter::Granularity::WORD <= GranularityBits::kMax);
   STATIC_ASSERT(JSSegmenter::Granularity::SENTENCE <= GranularityBits::kMax);
   STATIC_ASSERT(JSSegmenter::Granularity::LINE <= GranularityBits::kMax);
+
+  STATIC_ASSERT(Type::UNDEFINED <= BreakTypeBits::kMax);
+  STATIC_ASSERT(Type::NONE <= BreakTypeBits::kMax);
+  STATIC_ASSERT(Type::WORD <= BreakTypeBits::kMax);
+  STATIC_ASSERT(Type::SOFT <= BreakTypeBits::kMax);
+  STATIC_ASSERT(Type::HARD <= BreakTypeBits::kMax);
+  STATIC_ASSERT(Type::TERM <= BreakTypeBits::kMax);
+  STATIC_ASSERT(Type::SEP <= BreakTypeBits::kMax);
 
   // [flags] Bit field containing various flags about the function.
   DECL_INT_ACCESSORS(flags)

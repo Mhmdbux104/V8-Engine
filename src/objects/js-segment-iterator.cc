@@ -69,25 +69,49 @@ MaybeHandle<JSSegmentIterator> JSSegmentIterator::Create(
   segment_iterator->set_unicode_string(unicode_string);
 
   // 4. Let iterator.[[SegmentIteratorPosition]] be 0.
-  // 5. Let iterator.[[SegmentIteratorBreakType]] be an implementation-dependent
-  // string representing a break at the edge of a string.
-  // step 4 and 5 are stored inside break_iterator.
+  // step 4 is stored inside break_iterator.
+
+  // 5. Let iterator.[[SegmentIteratorBreakType]] be undefined.
+  segment_iterator->set_break_type(Type::UNDEFINED);
 
   return segment_iterator;
 }
 
 // ecma402 #sec-segment-iterator-prototype-breakType
 Handle<Object> JSSegmentIterator::BreakType() const {
+  switch (break_type()) {
+    case Type::UNDEFINED:
+      return GetReadOnlyRoots().undefined_value_handle();
+    case Type::NONE:
+      return GetReadOnlyRoots().none_string_handle();
+    case Type::WORD:
+      return GetReadOnlyRoots().word_string_handle();
+    case Type::SOFT:
+      return GetReadOnlyRoots().soft_string_handle();
+    case Type::HARD:
+      return GetReadOnlyRoots().hard_string_handle();
+    case Type::TERM:
+      return GetReadOnlyRoots().term_string_handle();
+    case Type::SEP:
+      return GetReadOnlyRoots().sep_string_handle();
+    case Type::COUNT:
+      UNREACHABLE();
+  }
+}
+
+void JSSegmentIterator::UpdateBreakType() {
   icu::BreakIterator* break_iterator = icu_break_iterator()->raw();
   int32_t rule_status = break_iterator->getRuleStatus();
   switch (granularity()) {
     case JSSegmenter::Granularity::GRAPHEME:
-      return GetReadOnlyRoots().undefined_value_handle();
+      set_break_type(Type::UNDEFINED);
+      return;
     case JSSegmenter::Granularity::WORD:
       if (rule_status >= UBRK_WORD_NONE && rule_status < UBRK_WORD_NONE_LIMIT) {
         // "words" that do not fit into any of other categories. Includes spaces
         // and most punctuation.
-        return GetReadOnlyRoots().none_string_handle();
+        set_break_type(Type::NONE);
+        return;
       }
       if ((rule_status >= UBRK_WORD_NUMBER &&
            rule_status < UBRK_WORD_NUMBER_LIMIT) ||
@@ -99,36 +123,44 @@ Handle<Object> JSSegmentIterator::BreakType() const {
            rule_status < UBRK_WORD_IDEO_LIMIT)) {
         // words that appear to be numbers, letters, kana characters,
         // ideographic characters, etc
-        return GetReadOnlyRoots().word_string_handle();
+        set_break_type(Type::WORD);
+        return;
       }
-      return GetReadOnlyRoots().undefined_value_handle();
+      set_break_type(Type::UNDEFINED);
+      return;
     case JSSegmenter::Granularity::LINE:
       if (rule_status >= UBRK_LINE_SOFT && rule_status < UBRK_LINE_SOFT_LIMIT) {
         // soft line breaks, positions at which a line break is acceptable but
         // not required
-        return GetReadOnlyRoots().soft_string_handle();
+        set_break_type(Type::SOFT);
+        return;
       }
       if ((rule_status >= UBRK_LINE_HARD &&
            rule_status < UBRK_LINE_HARD_LIMIT)) {
         // hard, or mandatory line breaks
-        return GetReadOnlyRoots().hard_string_handle();
+        set_break_type(Type::HARD);
+        return;
       }
-      return GetReadOnlyRoots().undefined_value_handle();
+      set_break_type(Type::UNDEFINED);
+      return;
     case JSSegmenter::Granularity::SENTENCE:
       if (rule_status >= UBRK_SENTENCE_TERM &&
           rule_status < UBRK_SENTENCE_TERM_LIMIT) {
         // sentences ending with a sentence terminator ('.', '?', '!', etc.)
         // character, possibly followed by a hard separator (CR, LF, PS, etc.)
-        return GetReadOnlyRoots().term_string_handle();
+        set_break_type(Type::TERM);
+        return;
       }
       if ((rule_status >= UBRK_SENTENCE_SEP &&
            rule_status < UBRK_SENTENCE_SEP_LIMIT)) {
         // sentences that do not contain an ending sentence terminator ('.',
         // '?', '!', etc.) character, but are ended only by a hard separator
         // (CR, LF, PS, etc.) hard, or mandatory line breaks
-        return GetReadOnlyRoots().sep_string_handle();
+        set_break_type(Type::SEP);
+        return;
       }
-      return GetReadOnlyRoots().undefined_value_handle();
+      set_break_type(Type::UNDEFINED);
+      return;
     case JSSegmenter::Granularity::COUNT:
       UNREACHABLE();
   }
@@ -153,6 +185,7 @@ MaybeHandle<JSReceiver> JSSegmentIterator::Next(
   int32_t prev = icu_break_iterator->current();
   // 4. Let done be AdvanceSegmentIterator(iterator, forwards).
   int32_t position = icu_break_iterator->next();
+  segment_iterator->UpdateBreakType();
   if (position == icu::BreakIterator::DONE) {
     // 5. If done is true, return CreateIterResultObject(undefined, true).
     return factory->NewJSIteratorResult(isolate->factory()->undefined_value(),
@@ -206,7 +239,25 @@ Maybe<bool> JSSegmentIterator::Following(
   if (!from_obj->IsUndefined()) {
     // a. Let from be ? ToIndex(from).
     uint32_t from;
-    if (!from_obj->ToArrayIndex(&from)) {
+    Handle<Object> index;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, index,
+        Object::ToIndex(isolate, from_obj, MessageTemplate::kInvalidIndex),
+        Nothing<bool>());
+    if (!index->ToArrayIndex(&from)) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(MessageTemplate::kParameterOfFunctionOutOfRange,
+                        factory->NewStringFromStaticChars("from"),
+                        factory->NewStringFromStaticChars("following"), index),
+          Nothing<bool>());
+    }
+    // b. Let length be the length of iterator.[[SegmentIteratorString]].
+    uint32_t length =
+        static_cast<uint32_t>(icu_break_iterator->getText().getLength());
+
+    // c. If from ≥ length, throw a RangeError exception.
+    if (from >= length) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate,
           NewRangeError(MessageTemplate::kParameterOfFunctionOutOfRange,
@@ -215,25 +266,19 @@ Maybe<bool> JSSegmentIterator::Following(
                         from_obj),
           Nothing<bool>());
     }
-    // b. If from ≥ iterator.[[SegmentIteratorString]], throw a RangeError
-    // exception.
-    // c. Let iterator.[[SegmentIteratorPosition]] be from.
-    if (icu_break_iterator->following(from) == icu::BreakIterator::DONE) {
-      THROW_NEW_ERROR_RETURN_VALUE(
-          isolate,
-          NewRangeError(MessageTemplate::kParameterOfFunctionOutOfRange,
-                        factory->NewStringFromStaticChars("from"),
-                        factory->NewStringFromStaticChars("following"),
-                        from_obj),
-          Nothing<bool>());
-    }
-    return Just(false);
+
+    // d. Let iterator.[[SegmentIteratorPosition]] be from.
+    auto ret = icu_break_iterator->following(from);
+    segment_iterator->UpdateBreakType();
+    return Just(ret == icu::BreakIterator::DONE);
   }
   // 4. return AdvanceSegmentIterator(iterator, forward).
   // 4. .... or if direction is backwards and position is 0, return true.
   // 4. If direction is forwards and position is the length of string ... return
   // true.
-  return Just(icu_break_iterator->next() == icu::BreakIterator::DONE);
+  auto ret = icu_break_iterator->next();
+  segment_iterator->UpdateBreakType();
+  return Just(ret == icu::BreakIterator::DONE);
 }
 
 // ecma402 #sec-segment-iterator-prototype-preceding
@@ -247,22 +292,25 @@ Maybe<bool> JSSegmentIterator::Preceding(
   if (!from_obj->IsUndefined()) {
     // a. Let from be ? ToIndex(from).
     uint32_t from;
-    if (!from_obj->ToArrayIndex(&from)) {
+    Handle<Object> index;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, index,
+        Object::ToIndex(isolate, from_obj, MessageTemplate::kInvalidIndex),
+        Nothing<bool>());
+
+    if (!index->ToArrayIndex(&from)) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate,
           NewRangeError(MessageTemplate::kParameterOfFunctionOutOfRange,
                         factory->NewStringFromStaticChars("from"),
-                        factory->NewStringFromStaticChars("following"),
-                        from_obj),
+                        factory->NewStringFromStaticChars("preceding"), index),
           Nothing<bool>());
     }
-    // b. If from > iterator.[[SegmentIteratorString]] or from = 0, throw a
-    // RangeError exception.
-    // c. Let iterator.[[SegmentIteratorPosition]] be from.
-    uint32_t text_len =
+    // b. Let length be the length of iterator.[[SegmentIteratorString]].
+    uint32_t length =
         static_cast<uint32_t>(icu_break_iterator->getText().getLength());
-    if (from > text_len ||
-        icu_break_iterator->preceding(from) == icu::BreakIterator::DONE) {
+    // c. If from > length or from = 0, throw a RangeError exception.
+    if (from > length || from == 0) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate,
           NewRangeError(MessageTemplate::kParameterOfFunctionOutOfRange,
@@ -271,11 +319,16 @@ Maybe<bool> JSSegmentIterator::Preceding(
                         from_obj),
           Nothing<bool>());
     }
-    return Just(false);
+    // d. Let iterator.[[SegmentIteratorIndex]] be from.
+    auto ret = icu_break_iterator->preceding(from);
+    segment_iterator->UpdateBreakType();
+    return Just(ret == icu::BreakIterator::DONE);
   }
   // 4. return AdvanceSegmentIterator(iterator, backwards).
   // 4. .... or if direction is backwards and position is 0, return true.
-  return Just(icu_break_iterator->previous() == icu::BreakIterator::DONE);
+  auto ret = icu_break_iterator->previous();
+  segment_iterator->UpdateBreakType();
+  return Just(ret == icu::BreakIterator::DONE);
 }
 
 }  // namespace internal

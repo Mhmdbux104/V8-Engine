@@ -42,6 +42,18 @@ inline JSSegmenter::Granularity JSSegmentIterator::granularity() const {
   return GranularityBits::decode(flags());
 }
 
+inline void JSSegmentIterator::set_break_type(
+    JSSegmentIterator::Type break_type) {
+  DCHECK_GT(JSSegmentIterator::Type::COUNT, break_type);
+  int hints = flags();
+  hints = BreakTypeBits::update(hints, break_type);
+  set_flags(hints);
+}
+
+inline JSSegmentIterator::Type JSSegmentIterator::break_type() const {
+  return BreakTypeBits::decode(flags());
+}
+
 }  // namespace internal
 }  // namespace v8
 
