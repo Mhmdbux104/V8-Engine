@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87d70976_c0e6241c",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-13T14:05:28Z",
+      "side": 1,
+      "message": "Jakob,\n\nSo... this took me an embarrassing amount of time to narrowing this down (still don\u0027t know what is best).  Without this hack the following test fails:\nhttps://cs.chromium.org/chromium/src/v8/test/mjsunit/regress/regress-crbug-605060.js .  I tried some of the obvious bootstrapper methods (ex MigrateSlowToFastProperties) on Array.prototyoe, but it didn\u0027t work.\n\nFrom my understanding, how this used to work (by sheer luck), the SetUpLockedPrototype would access the `length` property on Array.p twice (for the loop breaking condition i \u003c methods.length) and trigger some reoptimization of the prototype (unfortunately lost my notes on vacation!).\n\nI was going to re-dig into what\u0027s going on, and find a bootstrapper solution to, but wanted to first check if you knew off the top of your head.\n\nThanks!",
+      "revId": "378565c6372da9ffa2f77012fdb6a9b24a1666d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
