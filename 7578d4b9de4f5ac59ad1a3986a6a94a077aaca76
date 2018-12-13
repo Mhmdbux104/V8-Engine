@@ -16,6 +16,23 @@
       "revId": "7578d4b9de4f5ac59ad1a3986a6a94a077aaca76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5396defe_02541a36",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2018-12-13T12:51:01Z",
+      "side": 1,
+      "message": "We potentially do a better job with Builtins::kCloneObjectIC_Slow, rather than the miss path",
+      "revId": "7578d4b9de4f5ac59ad1a3986a6a94a077aaca76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
