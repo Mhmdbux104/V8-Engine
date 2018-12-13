@@ -34,6 +34,24 @@
       "revId": "f992e355a117f8795c0c32b4b759c2a7c90dc995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28beeda4_5b3ca96d",
+        "filename": "src/base/stack-container.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-12-13T17:42:26Z",
+      "side": 1,
+      "message": "I\u0027d rather not add another really complex data structure to V8 for this narrow use case, so I recommend either using a good-ole C array, a ScopedVector, or ZoneVector.",
+      "parentUuid": "cfd27dae_43ffb4f0",
+      "revId": "f992e355a117f8795c0c32b4b759c2a7c90dc995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
