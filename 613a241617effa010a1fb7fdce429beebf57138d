@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a000d88_7dca3eab",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-12-13T13:15:44Z",
+      "side": 1,
+      "message": "I tried to use base::make_unique here but the linker then couldn\u0027t find `CpuProfileNode::kNoLineNumberInfo` and I gave up...",
+      "range": {
+        "startLine": 233,
+        "startChar": 10,
+        "endLine": 233,
+        "endChar": 23
+      },
+      "revId": "613a241617effa010a1fb7fdce429beebf57138d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
