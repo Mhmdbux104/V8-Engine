@@ -16,6 +16,24 @@
       "revId": "690a70b868bec69bb80674ddd05f1f6fc5a7c336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e98e70_9a75d15d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-13T13:50:25Z",
+      "side": 1,
+      "message": "Sure, will do. Just wanted to save the heap allocation, but this is only the error case anyway :)",
+      "parentUuid": "d1ed10f2_32514d53",
+      "revId": "690a70b868bec69bb80674ddd05f1f6fc5a7c336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
