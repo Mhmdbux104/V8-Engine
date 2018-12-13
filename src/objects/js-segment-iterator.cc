@@ -68,7 +68,7 @@ MaybeHandle<JSSegmentIterator> JSSegmentIterator::Create(
       Intl::SetTextToBreakIterator(isolate, text, break_iterator);
   segment_iterator->set_unicode_string(unicode_string);
 
-  // 4. Let iterator.[[SegmentIteratorPosition]] be 0.
+  // 4. Let iterator.[[SegmentIteratorIndex]] be 0.
   // 5. Let iterator.[[SegmentIteratorBreakType]] be an implementation-dependent
   // string representing a break at the edge of a string.
   // step 4 and 5 are stored inside break_iterator.
@@ -104,7 +104,7 @@ Handle<Object> JSSegmentIterator::BreakType() const {
       return GetReadOnlyRoots().undefined_value_handle();
     case JSSegmenter::Granularity::LINE:
       if (rule_status >= UBRK_LINE_SOFT && rule_status < UBRK_LINE_SOFT_LIMIT) {
-        // soft line breaks, positions at which a line break is acceptable but
+        // soft line breaks, index at which a line break is acceptable but
         // not required
         return GetReadOnlyRoots().soft_string_handle();
       }
@@ -134,8 +134,8 @@ Handle<Object> JSSegmentIterator::BreakType() const {
   }
 }
 
-// ecma402 #sec-segment-iterator-prototype-position
-Handle<Object> JSSegmentIterator::Position(
+// ecma402 #sec-segment-iterator-prototype-index
+Handle<Object> JSSegmentIterator::Index(
     Isolate* isolate, Handle<JSSegmentIterator> segment_iterator) {
   icu::BreakIterator* icu_break_iterator =
       segment_iterator->icu_break_iterator()->raw();
@@ -149,24 +149,24 @@ MaybeHandle<JSReceiver> JSSegmentIterator::Next(
   Factory* factory = isolate->factory();
   icu::BreakIterator* icu_break_iterator =
       segment_iterator->icu_break_iterator()->raw();
-  // 3. Let _previousPosition be iterator.[[SegmentIteratorPosition]].
+  // 3. Let _previousIndex be iterator.[[SegmentIteratorIndex]].
   int32_t prev = icu_break_iterator->current();
   // 4. Let done be AdvanceSegmentIterator(iterator, forwards).
-  int32_t position = icu_break_iterator->next();
-  if (position == icu::BreakIterator::DONE) {
+  int32_t index = icu_break_iterator->next();
+  if (index == icu::BreakIterator::DONE) {
     // 5. If done is true, return CreateIterResultObject(undefined, true).
     return factory->NewJSIteratorResult(isolate->factory()->undefined_value(),
                                         true);
   }
-  // 6. Let newPosition be iterator.[[SegmentIteratorPosition]].
-  Handle<Object> new_position = factory->NewNumberFromInt(position);
+  // 6. Let newIndex be iterator.[[SegmentIteratorIndex]].
+  Handle<Object> new_index = factory->NewNumberFromInt(index);
 
-  // 8. Let segment be the substring of string from previousPosition to
-  // newPosition, inclusive of previousPosition and exclusive of newPosition.
+  // 8. Let segment be the substring of string from previousIndex to
+  // newIndex, inclusive of previousIndex and exclusive of newIndex.
   Handle<String> segment;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, segment, segment_iterator->GetSegment(isolate, prev, position),
-      JSReceiver);
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, segment,
+                             segment_iterator->GetSegment(isolate, prev, index),
+                             JSReceiver);
 
   // 9. Let breakType be iterator.[[SegmentIteratorBreakType]].
   Handle<Object> break_type = segment_iterator->BreakType();
@@ -185,10 +185,9 @@ MaybeHandle<JSReceiver> JSSegmentIterator::Next(
                                        kDontThrow)
             .FromJust());
 
-  // 13. Perform ! CreateDataProperty(result, "position", newPosition).
-  CHECK(JSReceiver::CreateDataProperty(isolate, result,
-                                       factory->position_string(), new_position,
-                                       kDontThrow)
+  // 13. Perform ! CreateDataProperty(result, "index", newIndex).
+  CHECK(JSReceiver::CreateDataProperty(isolate, result, factory->index_string(),
+                                       new_index, kDontThrow)
             .FromJust());
 
   // 14. Return CreateIterResultObject(result, false).
@@ -217,7 +216,7 @@ Maybe<bool> JSSegmentIterator::Following(
     }
     // b. If from ≥ iterator.[[SegmentIteratorString]], throw a RangeError
     // exception.
-    // c. Let iterator.[[SegmentIteratorPosition]] be from.
+    // c. Let iterator.[[SegmentIteratorIndex]] be from.
     if (icu_break_iterator->following(from) == icu::BreakIterator::DONE) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate,
@@ -258,7 +257,7 @@ Maybe<bool> JSSegmentIterator::Preceding(
     }
     // b. If from > iterator.[[SegmentIteratorString]] or from = 0, throw a
     // RangeError exception.
-    // c. Let iterator.[[SegmentIteratorPosition]] be from.
+    // c. Let iterator.[[SegmentIteratorIndex]] be from.
     uint32_t text_len =
         static_cast<uint32_t>(icu_break_iterator->getText().getLength());
     if (from > text_len ||
@@ -274,7 +273,7 @@ Maybe<bool> JSSegmentIterator::Preceding(
     return Just(false);
   }
   // 4. return AdvanceSegmentIterator(iterator, backwards).
-  // 4. .... or if direction is backwards and position is 0, return true.
+  // 4. .... or if direction is backwards and index is 0, return true.
   return Just(icu_break_iterator->previous() == icu::BreakIterator::DONE);
 }
 
