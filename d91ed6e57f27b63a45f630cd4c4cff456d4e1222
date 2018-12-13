@@ -22,6 +22,30 @@
       "revId": "d91ed6e57f27b63a45f630cd4c4cff456d4e1222",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e036a772_43ad98f1",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-12-13T12:36:19Z",
+      "side": 1,
+      "message": "This if-cascade implements a \u0027min\u0027, hence we can compare against the \u0027currently known\u0027 {instruction_size}. If any of the offsets is larger, it should not be used, as the smallest offset delimits the instruction_size. In some way, this makes sure that the order of the checks does not matter.",
+      "parentUuid": "ccc3a5b6_c7bcc2af",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 3
+      },
+      "revId": "d91ed6e57f27b63a45f630cd4c4cff456d4e1222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
