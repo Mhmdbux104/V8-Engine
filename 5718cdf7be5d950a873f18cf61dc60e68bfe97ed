@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cdde3f16_fc9d9f78",
+        "filename": "src/safepoint-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-13T14:16:37Z",
+      "side": 1,
+      "message": "Done. Not sure, I\u0027ll try to remove them.",
+      "parentUuid": "654bc12d_725a2dbc",
+      "range": {
+        "startLine": 47,
+        "startChar": 68,
+        "endLine": 47,
+        "endChar": 74
+      },
+      "revId": "5718cdf7be5d950a873f18cf61dc60e68bfe97ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9722c6a_71877401",
         "filename": "src/safepoint-table.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-12T10:18:20Z",
       "side": 1,
       "message": "Could you use kNoDeoptimizationIndex here instead?",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 56
+      },
+      "revId": "5718cdf7be5d950a873f18cf61dc60e68bfe97ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8308f0b7_4e4a1046",
+        "filename": "src/safepoint-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-13T14:16:37Z",
+      "side": 1,
+      "message": "Unfortunately not because it is defined below in a different class. But I followed your comment below to define {kNoDeoptimizationIndex} below in terms of the value being used here.",
+      "parentUuid": "b9722c6a_71877401",
       "range": {
         "startLine": 64,
         "startChar": 15,
@@ -68,6 +116,30 @@
       "revId": "5718cdf7be5d950a873f18cf61dc60e68bfe97ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e86ddef0_f390cce8",
+        "filename": "src/safepoint-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-13T14:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74811def_0cb1b88c",
+      "range": {
+        "startLine": 193,
+        "startChar": 19,
+        "endLine": 193,
+        "endChar": 41
+      },
+      "revId": "5718cdf7be5d950a873f18cf61dc60e68bfe97ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
