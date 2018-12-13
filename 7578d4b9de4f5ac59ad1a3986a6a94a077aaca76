@@ -33,6 +33,24 @@
       "revId": "7578d4b9de4f5ac59ad1a3986a6a94a077aaca76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef2d4169_f60cf9c4",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-13T12:54:39Z",
+      "side": 1,
+      "message": "Yes, that\u0027s right. Though we would need additional check for deprecated source map and miss into runtime if it is deprecated or call the slow builtin. I think, maybe builtins handling no feedback check might be better if we can uniformly do it for all buitins. So didn\u0027t try optimizing this further.",
+      "parentUuid": "5396defe_02541a36",
+      "revId": "7578d4b9de4f5ac59ad1a3986a6a94a077aaca76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
