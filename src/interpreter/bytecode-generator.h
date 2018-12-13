@@ -69,6 +69,105 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   enum class TestFallthrough { kThen, kElse, kNone };
   enum class TypeHint { kAny, kBoolean, kString };
+  enum class PrepareLhsMode { kNoKeyToName, kEarlyKeyToName };
+
+  // An assignment has to evaluate its LHS before its RHS, but has to assign to
+  // the LHS after both evaluations are done. This class stores the data
+  // computed in the LHR evaulation that has to live across the RHS evaluation,
+  // and is used in the actual LHS assignment.
+  class AssignmentLhsData {
+   public:
+    static AssignmentLhsData NonProperty(Expression* expr) {
+      Data data = {};
+      data.expr_ = expr;
+      return AssignmentLhsData(NON_PROPERTY, data);
+    }
+    static AssignmentLhsData NamedProperty(Expression* object_expr,
+                                           Register object,
+                                           const AstRawString* name) {
+      Data data = {};
+      data.object_expr_ = object_expr;
+      data.object_ = object;
+      data.name_ = name;
+      return AssignmentLhsData(NAMED_PROPERTY, data);
+    }
+    static AssignmentLhsData KeyedProperty(Register object, Register key) {
+      Data data = {};
+      data.object_ = object;
+      data.key_ = key;
+      return AssignmentLhsData(KEYED_PROPERTY, data);
+    }
+    static AssignmentLhsData NamedSuperProperty(
+        RegisterList super_property_args) {
+      Data data = {};
+      data.super_property_args_ = super_property_args;
+      return AssignmentLhsData(NAMED_SUPER_PROPERTY, data);
+    }
+    static AssignmentLhsData KeyedSuperProperty(
+        RegisterList super_property_args) {
+      Data data = {};
+      data.super_property_args_ = super_property_args;
+      return AssignmentLhsData(KEYED_SUPER_PROPERTY, data);
+    }
+
+    LhsKind assign_type() const { return assign_type_; }
+    Expression* expr() const {
+      DCHECK_EQ(assign_type_, NON_PROPERTY);
+      return data_.expr_;
+    }
+    Expression* object_expr() const {
+      DCHECK_EQ(assign_type_, NAMED_PROPERTY);
+      return data_.object_expr_;
+    }
+    Register object() const {
+      DCHECK(assign_type_ == NAMED_PROPERTY || assign_type_ == KEYED_PROPERTY);
+      return data_.object_;
+    }
+    Register key() const {
+      DCHECK_EQ(assign_type_, KEYED_PROPERTY);
+      return data_.key_;
+    }
+    const AstRawString* name() const {
+      DCHECK_EQ(assign_type_, NAMED_PROPERTY);
+      return data_.name_;
+    }
+    RegisterList super_property_args() const {
+      DCHECK(assign_type_ == NAMED_SUPER_PROPERTY ||
+             assign_type_ == KEYED_SUPER_PROPERTY);
+      return data_.super_property_args_;
+    }
+
+   private:
+    // Different assignment types use different fields:
+    //
+    // NON_PROPERTY: expr
+    // NAMED_PROPERTY: object_expr, object, name
+    // KEYED_PROPERTY: object, key
+    // NAMED_SUPER_PROPERTY: super_property_args
+    // KEYED_SUPER_PROPERT:  super_property_args
+    //
+    // Save some space on this overlap with anonymous unions/structs.
+    union Data {
+      Expression* expr_;
+      RegisterList super_property_args_;
+      struct {
+        Register object_;
+        union {
+          Register key_;
+          struct {
+            Expression* object_expr_;
+            const AstRawString* name_;
+          };
+        };
+      };
+    };
+
+    AssignmentLhsData(LhsKind assign_type, Data data)
+        : assign_type_(assign_type), data_(data) {}
+
+    LhsKind assign_type_;
+    Data data_;
+  };
 
   void GenerateBytecodeBody();
   void AllocateDeferredConstants(Isolate* isolate, Handle<Script> script);
@@ -122,9 +221,15 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitPropertyLoadForRegister(Register obj, Property* expr,
                                     Register destination);
 
-  void BuildLoadNamedProperty(Property* property, Register object,
+  AssignmentLhsData PrepareAssignmentLhs(Expression* lhs);
+  void BuildAssignment(AssignmentLhsData data, Token::Value op,
+                       LookupHoistingMode lookup_hoisting_mode);
+  void BuildDestructuringArrayAssignment(ArrayLiteral* pattern);
+  void BuildDestructuringObjectAssignment(ObjectLiteral* pattern);
+
+  void BuildLoadNamedProperty(const Expression* object_expr, Register object,
                               const AstRawString* name);
-  void BuildStoreNamedProperty(Property* property, Register object,
+  void BuildStoreNamedProperty(const Expression* object_expr, Register object,
                                const AstRawString* name);
 
   void BuildVariableLoad(Variable* variable, HoleCheckMode hole_check_mode,
@@ -160,19 +265,17 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
 
   void BuildAwait(Expression* await_expr);
 
-  void BuildGetIterator(Expression* iterable, IteratorType hint);
+  void BuildGetIterator(IteratorType hint);
 
   // Create an IteratorRecord with pre-allocated registers holding the next
   // method and iterator object.
-  IteratorRecord BuildGetIteratorRecord(Expression* iterable,
-                                        Register iterator_next,
+  IteratorRecord BuildGetIteratorRecord(Register iterator_next,
                                         Register iterator_object,
                                         IteratorType hint);
 
   // Create an IteratorRecord allocating new registers to hold the next method
   // and iterator object.
-  IteratorRecord BuildGetIteratorRecord(Expression* iterable,
-                                        IteratorType hint);
+  IteratorRecord BuildGetIteratorRecord(IteratorType hint);
   void BuildIteratorNext(const IteratorRecord& iterator, Register next_result);
   void BuildIteratorClose(const IteratorRecord& iterator,
                           Expression* expr = nullptr);
