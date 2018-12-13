@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1ed10f2_32514d53",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2018-12-13T13:47:24Z",
+      "side": 1,
+      "message": "Would it be ok to just unconditionally call SetError()? (since it will not overwrite an existing error).",
+      "revId": "690a70b868bec69bb80674ddd05f1f6fc5a7c336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
