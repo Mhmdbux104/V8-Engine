@@ -87,7 +87,7 @@ class CompilationStateImpl {
 
   bool HasCompilationUnitToFinish();
 
-  void OnFinishedUnit();
+  void OnFinishedUnit(ExecutionTier);
   void ScheduleUnitForFinishing(std::unique_ptr<WasmCompilationUnit> unit,
                                 ExecutionTier tier);
   void ScheduleCodeLogging(WasmCode*);
@@ -664,7 +664,7 @@ bool FetchAndExecuteCompilationUnit(CompilationEnv* env,
   if (WasmCode* result = unit->result()) {
     compilation_state->ScheduleCodeLogging(result);
   }
-  compilation_state->ScheduleUnitForFinishing(std::move(unit), tier);
+  compilation_state->OnFinishedUnit(tier);
 
   return true;
 }
@@ -688,9 +688,6 @@ void FinishCompilationUnits(CompilationStateImpl* compilation_state) {
     std::unique_ptr<WasmCompilationUnit> unit =
         compilation_state->GetNextExecutedUnit();
     if (unit == nullptr) break;
-
-    // Update the compilation state.
-    compilation_state->OnFinishedUnit();
   }
 }
 
@@ -918,10 +915,6 @@ class FinishCompileTask : public CancelableTask {
       }
 
       if (compilation_state_->failed()) break;
-
-      // Update the compilation state, and possibly notify
-      // threads waiting for events.
-      compilation_state_->OnFinishedUnit();
 
       if (deadline < MonotonicallyIncreasingTimeInMs()) {
         // We reached the deadline. We reschedule this task and return
@@ -3093,35 +3086,58 @@ bool CompilationStateImpl::HasCompilationUnitToFinish() {
   return !finish_units().empty();
 }
 
-void CompilationStateImpl::OnFinishedUnit() {
+void CompilationStateImpl::OnFinishedUnit(ExecutionTier tier) {
+  // This mutex guarantees that events happen in the right order.
+  base::MutexGuard guard(&mutex_);
+
+  if (failed()) return;
+
   // If we are *not* compiling in tiering mode, then all units are counted as
   // baseline units.
   bool is_tiering_mode = compile_mode_ == CompileMode::kTiering;
-  bool is_tiering_unit = is_tiering_mode && outstanding_baseline_units_ == 0;
+  bool is_tiering_unit = is_tiering_mode && tier == ExecutionTier::kOptimized;
 
   // Sanity check: If we are not in tiering mode, there cannot be outstanding
   // tiering units.
   DCHECK_IMPLIES(!is_tiering_mode, outstanding_tiering_units_ == 0);
 
+  // Bitset of events to deliver.
+  EnumSet<CompilationEvent> events;
+
   if (is_tiering_unit) {
     DCHECK_LT(0, outstanding_tiering_units_);
     --outstanding_tiering_units_;
     if (outstanding_tiering_units_ == 0) {
-      // We currently finish all baseline units before finishing tiering units.
-      DCHECK_EQ(0, outstanding_baseline_units_);
-      NotifyOnEvent(CompilationEvent::kFinishedTopTierCompilation, nullptr);
+      // If baseline compilation has not finished yet, then also trigger
+      // {kFinishedBaselineCompilation}.
+      if (outstanding_baseline_units_ > 0) {
+        events.Add(CompilationEvent::kFinishedBaselineCompilation);
+      }
+      events.Add(CompilationEvent::kFinishedTopTierCompilation);
     }
   } else {
     DCHECK_LT(0, outstanding_baseline_units_);
     --outstanding_baseline_units_;
     if (outstanding_baseline_units_ == 0) {
-      NotifyOnEvent(CompilationEvent::kFinishedBaselineCompilation, nullptr);
+      events.Add(CompilationEvent::kFinishedBaselineCompilation);
       // If we are not tiering, then we also trigger the "top tier finished"
       // event when baseline compilation is finished.
       if (!is_tiering_mode) {
-        NotifyOnEvent(CompilationEvent::kFinishedTopTierCompilation, nullptr);
+        events.Add(CompilationEvent::kFinishedTopTierCompilation);
       }
     }
+  }
+
+  if (!events.IsEmpty()) {
+    auto notify_events = [this, events] {
+      for (auto event : {CompilationEvent::kFinishedBaselineCompilation,
+                         CompilationEvent::kFinishedTopTierCompilation}) {
+        if (!events.Contains(event)) continue;
+        NotifyOnEvent(event, nullptr);
+      }
+    };
+    foreground_task_runner_->PostTask(
+        MakeCancelableTask(&foreground_task_manager_, notify_events));
   }
 }
 
