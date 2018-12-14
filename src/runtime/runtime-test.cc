@@ -205,6 +205,11 @@ RUNTIME_FUNCTION(Runtime_IsConcurrentRecompilationSupported) {
 RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
   HandleScope scope(isolate);
 
+  // We don't optimize in lite mode.
+  if (FLAG_lite_mode) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
   // This function is used by fuzzers, ignore calls with bogus arguments count.
   if (args.length() != 1 && args.length() != 2) {
     return ReadOnlyRoots(isolate).undefined_value();
@@ -281,6 +286,11 @@ RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
 RUNTIME_FUNCTION(Runtime_OptimizeOsr) {
   HandleScope scope(isolate);
   DCHECK(args.length() == 0 || args.length() == 1);
+
+  // We don't optimize in lite mode.
+  if (FLAG_lite_mode) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
 
   Handle<JSFunction> function;
 

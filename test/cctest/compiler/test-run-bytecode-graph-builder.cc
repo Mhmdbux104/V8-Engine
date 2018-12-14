@@ -20,6 +20,7 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#ifndef V8_LITE_MODE
 #define SHARD_TEST_BY_2(x)    \
   TEST(x##_0) { Test##x(0); } \
   TEST(x##_1) { Test##x(1); }
@@ -2966,6 +2967,7 @@ TEST(BytecodeGraphBuilderDebuggerStatement) {
   CHECK(return_value.is_identical_to(snippet.return_value()));
   CHECK_EQ(2, delegate.debug_break_count);
 }
+#endif
 
 #undef SHARD_TEST_BY_2
 #undef SHARD_TEST_BY_4
