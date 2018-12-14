@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11f725ae_9babf253",
+        "filename": "test/cctest/compiler/test-run-bytecode-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-14T15:09:43Z",
+      "side": 1,
+      "message": "These are bytecode graph builder tests and all of them crash without feedback vectors",
+      "revId": "652ce051d574ebfd6fc129c830899f50c36e2d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f17f7723_3ab66c9c",
+        "filename": "test/cctest/compiler/test-run-deopt.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-14T15:09:43Z",
+      "side": 1,
+      "message": "Most of the tests here work, apart from two of them which use the value of IsOptimized to compute the result value. None of these tests are useful in lite mode though.",
+      "revId": "652ce051d574ebfd6fc129c830899f50c36e2d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
