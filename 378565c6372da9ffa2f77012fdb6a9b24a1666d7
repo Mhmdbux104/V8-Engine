@@ -34,6 +34,24 @@
       "revId": "378565c6372da9ffa2f77012fdb6a9b24a1666d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "027cc668_94ab9ac4",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-14T01:49:42Z",
+      "side": 1,
+      "message": "Done. That was it... I feel so dumb. :)",
+      "parentUuid": "c7e3ee4d_4da5fb23",
+      "revId": "378565c6372da9ffa2f77012fdb6a9b24a1666d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
