@@ -132,6 +132,10 @@ class Builtins {
   // area.
   static bool IsWasmRuntimeStub(int index);
 
+  // Updates the table of builtin entry points based on the current contents of
+  // the builtins table.
+  static void UpdateBuiltinEntryTable(Isolate* isolate);
+
   bool is_initialized() const { return initialized_; }
 
   // Used by SetupIsolateDelegate and Deserializer.
