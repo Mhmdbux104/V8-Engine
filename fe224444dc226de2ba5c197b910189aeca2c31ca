@@ -16,6 +16,24 @@
       "revId": "fe224444dc226de2ba5c197b910189aeca2c31ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08a9d10b_a6bb7cf2",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-14T13:27:43Z",
+      "side": 1,
+      "message": "Ultimately, to remove me this whole file. I was thinking my next CLs would be:\n- Move GlobalArray initialization into bootstrapper\n- Port Extra Utils functions to C++ and move initialization to bootstrapper\n\nDoes this sound right to you?\nI was following along the doc: https://docs.google.com/document/d/10FU7W-pptBMwa9RjHg3CdwISKuIug1ilDBQd4QTk-vQ/edit?usp\u003ddrivesdk",
+      "parentUuid": "f2e685d8_e9cece5c",
+      "revId": "fe224444dc226de2ba5c197b910189aeca2c31ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
