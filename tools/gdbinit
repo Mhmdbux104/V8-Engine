@@ -136,12 +136,17 @@ set disable-randomization off
 # stack looking for V8_Dcheck and moves the frame to the one above it so it's
 # immediately at the line of code that triggered the DCHECK.
 python
+def print_message_param(frame):
+  block = frame.block()
+  message = gdb.lookup_symbol('message', block)[0]
+  value = message.value(frame)
+  print('DCHECK error: {}'.format(value.string()))
 def dcheck_stop_handler(event):
-  orig_frame = gdb.selected_frame()
-  frame = orig_frame
+  frame = gdb.selected_frame()
   select_frame = None
   while frame is not None:
     if frame.name() in ('V8_Dcheck', 'V8_Fatal'):
+      print_message_param(frame)
       select_frame = frame.older()
     frame = frame.older()
 
