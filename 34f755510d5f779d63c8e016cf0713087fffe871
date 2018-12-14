@@ -49,6 +49,29 @@
     },
     {
       "key": {
+        "uuid": "8927c673_5ef579a9",
+        "filename": "src/builtins/arguments.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-12-14T16:41:19Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 13,
+        "startChar": 28,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3ee606a_ef558233",
         "filename": "src/builtins/arguments.tq",
         "patchSetId": 4
@@ -128,6 +151,29 @@
       "writtenOn": "2018-12-14T09:29:13Z",
       "side": 1,
       "message": "Should this compare against argument_count? (Although that doesn\u0027t seem to make sense given the two GotoIf\u0027s just below)",
+      "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b69c8b7e_8756884c",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-12-14T16:41:19Z",
+      "side": 1,
+      "message": "Why both capitalizations? Couldn\u0027t we use just one on the C++ side?",
+      "range": {
+        "startLine": 1685,
+        "startChar": 0,
+        "endLine": 1686,
+        "endChar": 17
+      },
       "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
