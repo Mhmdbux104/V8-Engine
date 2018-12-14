@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "34610c03_d71fe9a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-14T14:06:24Z",
+      "side": 1,
+      "message": "JSValue\u0027s value",
+      "range": {
+        "startLine": 10,
+        "startChar": 28,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "f8ecf6a275c4c96318525b74ef6ac60630497c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b230de7_83ee28e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-14T14:06:24Z",
+      "side": 1,
+      "message": "JSValue\u0027s prototype chain which may be non-trivial if subclassing is involved.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "f8ecf6a275c4c96318525b74ef6ac60630497c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4389aa0b_fd3a3839",
         "filename": "src/builtins/builtins-object-gen.cc",
         "patchSetId": 2
@@ -13,6 +59,24 @@
       "writtenOn": "2018-12-14T13:37:20Z",
       "side": 1,
       "message": "Igor, is this the correct starting point for checking string tags?",
+      "revId": "f8ecf6a275c4c96318525b74ef6ac60630497c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a532a4_1ad59d23",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-14T14:06:24Z",
+      "side": 1,
+      "message": "I think it\u0027s fine although JSValues can\u0027t have properties, so lookup on it will just do one more additional loop cycle. Or we can set the holder to LoadMapPrototype(LoadMap(receiver)).",
+      "parentUuid": "4389aa0b_fd3a3839",
       "revId": "f8ecf6a275c4c96318525b74ef6ac60630497c92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
