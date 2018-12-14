@@ -9,6 +9,8 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#ifndef V8_LITE_MODE
+
 TEST(Throw) {
   FunctionTester T("(function(a,b) { if (a) { throw b; } else { return b; }})");
 
@@ -270,6 +272,8 @@ TEST(DeoptFinallyReThrow) {
 
   T.CheckThrows(T.NewObject("new Error"), T.Val(1));
 }
+
+#endif
 
 }  // namespace compiler
 }  // namespace internal

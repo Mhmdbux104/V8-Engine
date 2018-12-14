@@ -1217,7 +1217,8 @@ bool Compiler::Compile(Handle<JSFunction> function, ClearExceptionFlag flag,
   JSFunction::EnsureFeedbackVector(function);
 
   // Optimize now if --always-opt is enabled.
-  if (FLAG_always_opt && !function->shared()->HasAsmWasmData()) {
+  if (FLAG_always_opt && !FLAG_lite_mode &&
+      !function->shared()->HasAsmWasmData()) {
     if (FLAG_trace_opt) {
       PrintF("[optimizing ");
       function->ShortPrint();
@@ -2057,9 +2058,9 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
       function->set_code(code);
     }
 
-    if (FLAG_always_opt && shared->allows_lazy_compilation() &&
-        !shared->optimization_disabled() && !function->IsOptimized() &&
-        !function->HasOptimizedCode()) {
+    if (FLAG_always_opt && !FLAG_lite_mode &&
+        shared->allows_lazy_compilation() && !shared->optimization_disabled() &&
+        !function->IsOptimized() && !function->HasOptimizedCode()) {
       function->MarkForOptimization(ConcurrencyMode::kNotConcurrent);
     }
   }
