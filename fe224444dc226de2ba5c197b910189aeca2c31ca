@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2e685d8_e9cece5c",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-14T08:46:14Z",
+      "side": 1,
+      "message": "IIUC your final goal is to remove this line (and all mentions of Array in prologue.js), right?",
+      "revId": "fe224444dc226de2ba5c197b910189aeca2c31ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
