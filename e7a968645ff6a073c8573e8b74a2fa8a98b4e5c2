@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e19ae4_6d54fe57",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-14T14:02:06Z",
+      "side": 1,
+      "message": "nit: Lets use \"compilation_state_\" instead, full name is best name. :)",
+      "range": {
+        "startLine": 217,
+        "startChar": 32,
+        "endLine": 217,
+        "endChar": 43
+      },
+      "revId": "e7a968645ff6a073c8573e8b74a2fa8a98b4e5c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463ffdfc_f82ddbe8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-14T14:02:06Z",
+      "side": 1,
+      "message": "As discussed offline: The notion of \"afterwards\" here is somewhat unclear, because this only hold if calls to {Abort} and {NotifyOnEvent} in itself are serialized (i.e. both come from the main threads). The only reason this field is \"atomic\" is so that the {Abort} code can be shared between foreground and background threads IIUC. I think we should clarify this in the comment somehow. How about phrasing the comment similar to the following ...\n\n// Remember whether {Abort()} was called. When set from the foreground this ensures no more\n// callbacks will be called afterwards. No guarantees when set from the background. Only needs\n// to be atomic so that it can be set from foreground and background.",
+      "range": {
+        "startLine": 280,
+        "startChar": 5,
+        "endLine": 280,
+        "endChar": 15
+      },
+      "revId": "e7a968645ff6a073c8573e8b74a2fa8a98b4e5c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
