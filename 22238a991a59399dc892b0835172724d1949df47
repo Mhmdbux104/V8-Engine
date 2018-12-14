@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b18198f9_f6fdc4fc",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-14T23:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c23fc424_0f641759",
+      "revId": "22238a991a59399dc892b0835172724d1949df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98cfd0cb_292c605a",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2018-12-14T20:09:45Z",
       "side": 1,
       "message": "const ref?",
+      "range": {
+        "startLine": 315,
+        "startChar": 45,
+        "endLine": 315,
+        "endChar": 51
+      },
+      "revId": "22238a991a59399dc892b0835172724d1949df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2252e281_05e99847",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-14T23:48:41Z",
+      "side": 1,
+      "message": "String::ToCString() is not const. I cannot use const String\u0026 here because of that.",
+      "parentUuid": "98cfd0cb_292c605a",
       "range": {
         "startLine": 315,
         "startChar": 45,
@@ -62,6 +104,30 @@
       "revId": "22238a991a59399dc892b0835172724d1949df47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1333836_e8c5c5b9",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-14T23:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4fdcf3b_f22876c0",
+      "range": {
+        "startLine": 316,
+        "startChar": 46,
+        "endLine": 316,
+        "endChar": 58
+      },
+      "revId": "22238a991a59399dc892b0835172724d1949df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
