@@ -22,6 +22,30 @@
       "revId": "431e461bac59bd85aa7c52848df738359a067eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1340e769_0df3545c",
+        "filename": "AUTHORS",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1315032
+      },
+      "writtenOn": "2018-12-14T08:37:28Z",
+      "side": 1,
+      "message": "I would prefer to use the company email if possible. You are right that no CLA was signed for that email, this should now be fixed as I have added it to our Corporate CLA google group. I am not sure if the presubmit check will be able to validate the email with this setup though.\n\nI have also changed the \u0027preferred\u0027 email addresses on the Gerrit settings, although I am not sure if this will also have any effect.\n\nI apologize for this back and forth and thank you for your help.",
+      "parentUuid": "89f907c5_f4f18f00",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 47
+      },
+      "revId": "431e461bac59bd85aa7c52848df738359a067eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
