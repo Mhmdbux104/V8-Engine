@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4b4fabea_465b3fee",
+        "filename": "src/builtins/arguments.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-12-14T19:33:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8927c673_5ef579a9",
+      "range": {
+        "startLine": 13,
+        "startChar": 28,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3ee606a_ef558233",
         "filename": "src/builtins/arguments.tq",
         "patchSetId": 4
@@ -83,6 +107,24 @@
       "writtenOn": "2018-12-14T09:29:13Z",
       "side": 1,
       "message": "q: For TFJ builtins without argument adaption (e.g. all? most? Torque builtins), this doesn\u0027t return the real argumentCount, does it?",
+      "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c9fa08_2e243f66",
+        "filename": "src/builtins/arguments.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-12-14T19:33:34Z",
+      "side": 1,
+      "message": "This is a good point, although the ported old code didn\u0027t do this right either. I will add a TODO to figure out what the right thing to do is, apparently this functionality isn\u0027t required currently.\n\nAh, I found what\u0027s going on. This macro is only used in stubs that can be called from interpreted or JITted code, not from CSA/Torque builtins. That\u0027s the good news, but the bad news is it seems difficult to actually check this, since interpreted or JITted frames are StandardFrames, but so are hand-written builtins. Doing that more refined check would be prohibitively expensive. I\u0027ll add a TODO to this effect, because it definitely seems dangerous to not have some sort of protection, but I am not sure how to do this for now.",
+      "parentUuid": "d3ee606a_ef558233",
       "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -106,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "df67becc_bda37a98",
+        "filename": "src/builtins/arguments.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-12-14T19:33:34Z",
+      "side": 1,
+      "message": "I actually found a way to use Cast\u003c\u003e that makes the code more compact.",
+      "parentUuid": "70942986_3ee0582a",
+      "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19e86c2f_c0b8e234",
         "filename": "src/builtins/arguments.tq",
         "patchSetId": 4
@@ -117,6 +177,24 @@
       "writtenOn": "2018-12-14T09:29:13Z",
       "side": 1,
       "message": "Nit: I only noticed this now, there\u0027s a naming discrepancy here. In the old V8 world, it\u0027s \u0027ArgumentsAdaptor\u0027, and in Torque \u0027ArgumentsAdapter\u0027. AFAICT the old spelling is correct (fine as a separate cleanup).",
+      "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d338a12_ec429919",
+        "filename": "src/builtins/arguments.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-12-14T19:33:34Z",
+      "side": 1,
+      "message": "Oh, sorry, nice catch! Fixed.",
+      "parentUuid": "19e86c2f_c0b8e234",
       "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -140,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "79c3b517_cc496862",
+        "filename": "src/builtins/builtins-arguments-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-12-14T19:33:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d962f4a7_1a7c3da3",
+      "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1685e5cd_1ce5e9d0",
         "filename": "src/builtins/builtins-arguments-gen.cc",
         "patchSetId": 4
@@ -154,6 +250,24 @@
       "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac6df15e_4e383abf",
+        "filename": "src/builtins/builtins-arguments-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-12-14T19:33:34Z",
+      "side": 1,
+      "message": "Ah this is just old debugging code that should just be removed.",
+      "parentUuid": "1685e5cd_1ce5e9d0",
+      "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
