@@ -16,6 +16,24 @@
       "revId": "3fb6e14019cf27e05e1ad62a0746050ee3bca0dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a709e135_1d0ff14d",
+        "filename": "src/builtins/arguments.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-12-14T19:39:23Z",
+      "side": 1,
+      "message": "Yes! Any non-returning statement works. That includes break, continue, goto with labeled parameters, return, and unreachable. :-)",
+      "parentUuid": "1ed1605d_62f0088b",
+      "revId": "3fb6e14019cf27e05e1ad62a0746050ee3bca0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
