@@ -28,24 +28,28 @@ Code InstructionStream::TryLookupCode(Isolate* isolate, Address address) {
   if (!PcIsOffHeap(isolate, address)) return Code();
 
   EmbeddedData d = EmbeddedData::FromBlob();
-  if (address < d.InstructionStartOfBuiltin(0)) return Code();
+  if (address <
+      d.InstructionStartOfBuiltin(MapEmbeddedIndexToBuiltinIndex(0))) {
+    return Code();
+  }
 
   // Note: Addresses within the padding section between builtins (i.e. within
   // start + size <= address < start + padded_size) are interpreted as belonging
   // to the preceding builtin.
 
-  int l = 0, r = Builtins::builtin_count;
+  int l = 0, r = EmbeddedData::kBuiltinCount;
   while (l < r) {
     const int mid = (l + r) / 2;
-    Address start = d.InstructionStartOfBuiltin(mid);
-    Address end = start + d.PaddedInstructionSizeOfBuiltin(mid);
+    const int builtin_index = MapEmbeddedIndexToBuiltinIndex(mid);
+    Address start = d.InstructionStartOfBuiltin(builtin_index);
+    Address end = start + d.PaddedInstructionSizeOfBuiltin(builtin_index);
 
     if (address < start) {
       r = mid;
     } else if (address >= end) {
       l = mid + 1;
     } else {
-      return isolate->builtins()->builtin(mid);
+      return isolate->builtins()->builtin(builtin_index);
     }
   }
 
@@ -129,7 +133,7 @@ void FinalizeEmbeddedCodeTargets(Isolate* isolate, EmbeddedData* blob) {
       RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
       RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET);
 
-  for (int i = 0; i < Builtins::builtin_count; i++) {
+  for (int i = 0; i < EmbeddedData::kBuiltinCount; i++) {
     if (!Builtins::IsIsolateIndependent(i)) continue;
 
     Code code = isolate->builtins()->builtin(i);
@@ -181,17 +185,20 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
 
   bool saw_unsafe_builtin = false;
   uint32_t raw_data_size = 0;
-  for (int i = 0; i < Builtins::builtin_count; i++) {
-    Code code = builtins->builtin(i);
+  for (int i = 0; i < EmbeddedData::kBuiltinCount; i++) {
+    const int builtin_index = MapEmbeddedIndexToBuiltinIndex(i);
 
-    if (Builtins::IsIsolateIndependent(i)) {
+    Code code = builtins->builtin(builtin_index);
+
+    if (Builtins::IsIsolateIndependent(builtin_index)) {
       // Sanity-check that the given builtin is isolate-independent and does not
       // use the trampoline register in its calling convention.
       if (!code->IsIsolateIndependent(isolate)) {
         saw_unsafe_builtin = true;
-        fprintf(stderr, "%s is not isolate-independent.\n", Builtins::name(i));
+        fprintf(stderr, "%s is not isolate-independent.\n",
+                Builtins::name(builtin_index));
       }
-      if (Builtins::IsWasmRuntimeStub(i) &&
+      if (Builtins::IsWasmRuntimeStub(builtin_index) &&
           RelocInfo::RequiresRelocation(code)) {
         // Wasm additionally requires that its runtime stubs must be
         // individually PIC (i.e. we must be able to copy each stub outside the
@@ -199,12 +206,12 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
         // pc-relative calls to other builtins are disallowed.
         saw_unsafe_builtin = true;
         fprintf(stderr, "%s is a wasm runtime stub but needs relocation.\n",
-                Builtins::name(i));
+                Builtins::name(builtin_index));
       }
       if (BuiltinAliasesOffHeapTrampolineRegister(isolate, code)) {
         saw_unsafe_builtin = true;
         fprintf(stderr, "%s aliases the off-heap trampoline register.\n",
-                Builtins::name(i));
+                Builtins::name(builtin_index));
       }
 
       uint32_t length = static_cast<uint32_t>(code->raw_instruction_size());
@@ -238,9 +245,11 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
   std::memcpy(blob + MetadataOffset(), metadata.data(), MetadataSize());
 
   // Write the raw data section.
-  for (int i = 0; i < Builtins::builtin_count; i++) {
-    if (!Builtins::IsIsolateIndependent(i)) continue;
-    Code code = builtins->builtin(i);
+  for (int i = 0; i < EmbeddedData::kBuiltinCount; i++) {
+    const int builtin_index = MapEmbeddedIndexToBuiltinIndex(i);
+
+    if (!Builtins::IsIsolateIndependent(builtin_index)) continue;
+    Code code = builtins->builtin(builtin_index);
     uint32_t offset = metadata[i].instructions_offset;
     uint8_t* dst = raw_data_start + offset;
     DCHECK_LE(RawDataOffset() + offset + code->raw_instruction_size(),
@@ -269,8 +278,10 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
 
 Address EmbeddedData::InstructionStartOfBuiltin(int i) const {
   DCHECK(Builtins::IsBuiltinId(i));
+  const int embedded_index = MapBuiltinIndexToEmbeddedIndex(i);
   const struct Metadata* metadata = Metadata();
-  const uint8_t* result = RawData() + metadata[i].instructions_offset;
+  const uint8_t* result =
+      RawData() + metadata[embedded_index].instructions_offset;
   DCHECK_LE(result, data_ + size_);
   DCHECK_IMPLIES(result == data_ + size_, InstructionSizeOfBuiltin(i) == 0);
   return reinterpret_cast<Address>(result);
@@ -278,8 +289,9 @@ Address EmbeddedData::InstructionStartOfBuiltin(int i) const {
 
 uint32_t EmbeddedData::InstructionSizeOfBuiltin(int i) const {
   DCHECK(Builtins::IsBuiltinId(i));
+  const int embedded_index = MapBuiltinIndexToEmbeddedIndex(i);
   const struct Metadata* metadata = Metadata();
-  return metadata[i].instructions_length;
+  return metadata[embedded_index].instructions_length;
 }
 
 size_t EmbeddedData::CreateHash() const {
@@ -291,7 +303,7 @@ size_t EmbeddedData::CreateHash() const {
 void EmbeddedData::PrintStatistics() const {
   DCHECK(FLAG_serialization_statistics);
 
-  constexpr int kCount = Builtins::builtin_count;
+  constexpr int kCount = EmbeddedData::kBuiltinCount;
 
   int embedded_count = 0;
   int instruction_size = 0;
