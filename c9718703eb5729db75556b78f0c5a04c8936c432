@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da287bdd_bf8f14e9",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4493,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-14T19:12:01Z",
+      "side": 1,
+      "message": "Clemens, why do you think we need a Vector\u003cconst uint8_t\u003e here? Afaict we would need a KURL here (https://cs.chromium.org/chromium/src/third_party/blink/renderer/platform/weborigin/kurl.h?q\u003dKURL\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d74), which corresponds to this string.",
+      "parentUuid": "5b2d67d0_2b6b9246",
+      "revId": "c9718703eb5729db75556b78f0c5a04c8936c432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc7694f1_5f1ceacc",
         "filename": "src/wasm/streaming-decoder.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-12-14T12:20:08Z",
       "side": 1,
       "message": "The context we pass here is owned by the AsyncCompileJob, but this callback is owned by the CompilationStateImpl, which might live longer than the AsyncCompileJob. Hence we need to wrap this in another deferred handle scope, or in a global handle (which is easier if it\u0027s just this one handle).",
+      "revId": "c9718703eb5729db75556b78f0c5a04c8936c432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62d9e762_05428206",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-14T19:12:01Z",
+      "side": 1,
+      "message": "The code here changed a lot recently, so I may not be up-to-date.\n\nI wonder if it is good that we store a handle to the context here. This could mean that we keep the context alive even though it could die already for a long time. If we really need the context, and really cannot get the context from somewhere else, then I think we should only store a weak handle here.",
+      "parentUuid": "dc7694f1_5f1ceacc",
       "revId": "c9718703eb5729db75556b78f0c5a04c8936c432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
