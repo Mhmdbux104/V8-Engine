@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c23fc424_0f641759",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-14T20:09:45Z",
+      "side": 1,
+      "message": "Let\u0027s split this deref out into separate lines. The C++ compiler could change the ordering of the deref with respect to the allocation causing the GC to move the deref\u0027d pointer elsewhere, setting an incorrect pointer here.",
+      "revId": "22238a991a59399dc892b0835172724d1949df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98cfd0cb_292c605a",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-14T20:09:45Z",
+      "side": 1,
+      "message": "const ref?",
+      "range": {
+        "startLine": 315,
+        "startChar": 45,
+        "endLine": 315,
+        "endChar": 51
+      },
+      "revId": "22238a991a59399dc892b0835172724d1949df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4fdcf3b_f22876c0",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-14T20:09:45Z",
+      "side": 1,
+      "message": "Please pass by pointer as this can be modified, pass by refs should be consts always: https://google.github.io/styleguide/cppguide.html#Reference_Arguments",
+      "range": {
+        "startLine": 316,
+        "startChar": 46,
+        "endLine": 316,
+        "endChar": 58
+      },
+      "revId": "22238a991a59399dc892b0835172724d1949df47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
