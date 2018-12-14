@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29540d59_37965ba5",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-14T20:32:17Z",
+      "side": 1,
+      "message": "Hmm, how does it work? If there\u0027s no inline stack associated with the pc_offset, won\u0027t it find an unrelated one?",
+      "revId": "4ed81c568d92aab157b9a9ed806344d9ab52e67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e96e2499_0d74e2c0",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-14T20:32:17Z",
+      "side": 1,
+      "message": "[\u003d] \u003d\u003e []",
+      "range": {
+        "startLine": 767,
+        "startChar": 25,
+        "endLine": 767,
+        "endChar": 28
+      },
+      "revId": "4ed81c568d92aab157b9a9ed806344d9ab52e67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d614dec9_3359c170",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-14T20:32:17Z",
+      "side": 1,
+      "message": "Not sure how heavy it is. Is it worth moving it out of the loop?",
+      "revId": "4ed81c568d92aab157b9a9ed806344d9ab52e67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4969e72_692d7a69",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-14T20:32:17Z",
+      "side": 1,
+      "message": "nit: base::make_unique",
+      "revId": "4ed81c568d92aab157b9a9ed806344d9ab52e67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
