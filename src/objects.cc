@@ -12704,6 +12704,7 @@ void JSFunction::MarkForOptimization(ConcurrencyMode mode) {
 // static
 void JSFunction::EnsureFeedbackVector(Handle<JSFunction> function) {
   Isolate* const isolate = function->GetIsolate();
+  if (FLAG_lite_mode) return;
   DCHECK(function->shared()->is_compiled());
   if (!function->has_feedback_vector()) {
     Handle<SharedFunctionInfo> shared(function->shared(), isolate);
