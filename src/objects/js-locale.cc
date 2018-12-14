@@ -238,62 +238,10 @@ MaybeHandle<JSLocale> JSLocale::Initialize(Isolate* isolate,
                       locale_holder),
         JSLocale);
   }
-
-  // Extract language, script and region parts.
-  char icu_language[ULOC_LANG_CAPACITY];
-  uloc_getLanguage(icu_result, icu_language, ULOC_LANG_CAPACITY, &status);
-
-  char icu_script[ULOC_SCRIPT_CAPACITY];
-  uloc_getScript(icu_result, icu_script, ULOC_SCRIPT_CAPACITY, &status);
-
-  char icu_region[ULOC_COUNTRY_CAPACITY];
-  uloc_getCountry(icu_result, icu_region, ULOC_COUNTRY_CAPACITY, &status);
-
-  if (U_FAILURE(status) || status == U_STRING_NOT_TERMINATED_WARNING) {
-    THROW_NEW_ERROR(
-        isolate,
-        NewRangeError(MessageTemplate::kLocaleBadParameters,
-                      isolate->factory()->NewStringFromAsciiChecked(kMethod),
-                      locale_holder),
-        JSLocale);
-  }
-
-  Factory* factory = isolate->factory();
-
-  // NOTE: One shouldn't use temporary handles, because they can go out of
-  // scope and be garbage collected before properly assigned.
-  // DON'T DO THIS: locale_holder->set_language(*f->NewStringAscii...);
-  Handle<String> language = factory->NewStringFromAsciiChecked(icu_language);
-  locale_holder->set_language(*language);
-
-  if (strlen(icu_script) != 0) {
-    Handle<String> script = factory->NewStringFromAsciiChecked(icu_script);
-    locale_holder->set_script(*script);
-  }
-
-  if (strlen(icu_region) != 0) {
-    Handle<String> region = factory->NewStringFromAsciiChecked(icu_region);
-    locale_holder->set_region(*region);
-  }
-
-  char icu_base_name[ULOC_FULLNAME_CAPACITY];
-  uloc_getBaseName(icu_result, icu_base_name, ULOC_FULLNAME_CAPACITY, &status);
-  // We need to convert it back to BCP47.
   char bcp47_result[ULOC_FULLNAME_CAPACITY];
-  uloc_toLanguageTag(icu_base_name, bcp47_result, ULOC_FULLNAME_CAPACITY, true,
-                     &status);
-  if (U_FAILURE(status) || status == U_STRING_NOT_TERMINATED_WARNING) {
-    THROW_NEW_ERROR(
-        isolate,
-        NewRangeError(MessageTemplate::kLocaleBadParameters,
-                      isolate->factory()->NewStringFromAsciiChecked(kMethod),
-                      locale_holder),
-        JSLocale);
-  }
-  Handle<String> base_name = factory->NewStringFromAsciiChecked(bcp47_result);
-  locale_holder->set_base_name(*base_name);
-
-  // Produce final representation of the locale string, for toString().
+  // icu::Locale::toLanguageTag won't return U_STRING_NOT_TERMINATED_WARNING for
+  // incorrect locale yet. So we still need the following uloc_toLanguageTag
+  // call to throw the exception.
   uloc_toLanguageTag(icu_result, bcp47_result, ULOC_FULLNAME_CAPACITY, true,
                      &status);
   if (U_FAILURE(status) || status == U_STRING_NOT_TERMINATED_WARNING) {
@@ -304,56 +252,69 @@ MaybeHandle<JSLocale> JSLocale::Initialize(Isolate* isolate,
                       locale_holder),
         JSLocale);
   }
-  Handle<String> locale_handle =
-      factory->NewStringFromAsciiChecked(bcp47_result);
+
+  icu::Locale icu_locale = icu::Locale(icu_result);
+  Factory* factory = isolate->factory();
+
+  // NOTE: One shouldn't use temporary handles, because they can go out of
+  // scope and be garbage collected before properly assigned.
+  // DON'T DO THIS: locale_holder->set_language(*f->NewStringAscii...);
+  Handle<String> language =
+      factory->NewStringFromAsciiChecked(icu_locale.getLanguage());
+  locale_holder->set_language(*language);
+
+  if (strlen(icu_locale.getScript()) != 0) {
+    Handle<String> script =
+        factory->NewStringFromAsciiChecked(icu_locale.getScript());
+    locale_holder->set_script(*script);
+  }
+
+  if (strlen(icu_locale.getCountry()) != 0) {
+    Handle<String> region =
+        factory->NewStringFromAsciiChecked(icu_locale.getCountry());
+    locale_holder->set_region(*region);
+  }
+
+  Handle<String> base_name = factory->NewStringFromAsciiChecked(
+      Intl::ToLanguageTag(icu::Locale(icu_locale.getBaseName())).c_str());
+  locale_holder->set_base_name(*base_name);
+
+  Handle<String> locale_handle = factory->NewStringFromAsciiChecked(
+      Intl::ToLanguageTag(icu_locale).c_str());
   locale_holder->set_locale(*locale_handle);
 
   return locale_holder;
 }
 
 namespace {
-
-Handle<String> MorphLocale(Isolate* isolate, String language_tag,
-                           int32_t (*morph_func)(const char*, char*, int32_t,
-                                                 UErrorCode*)) {
-  Factory* factory = isolate->factory();
-  char localeBuffer[ULOC_FULLNAME_CAPACITY];
-  char morphBuffer[ULOC_FULLNAME_CAPACITY];
-
+Handle<String> MorphLocale(Isolate* isolate, String locale,
+                           void (*morph_func)(icu::Locale& l,
+                                              UErrorCode& status)) {
   UErrorCode status = U_ZERO_ERROR;
-  // Convert from language id to locale.
-  int32_t parsed_length;
-  int32_t length =
-      uloc_forLanguageTag(language_tag->ToCString().get(), localeBuffer,
-                          ULOC_FULLNAME_CAPACITY, &parsed_length, &status);
-  CHECK(parsed_length == language_tag->length());
-  DCHECK(U_SUCCESS(status));
-  DCHECK_GT(length, 0);
-  DCHECK_NOT_NULL(morph_func);
-  // Add the likely subtags or Minimize the subtags on the locale id
-  length =
-      (*morph_func)(localeBuffer, morphBuffer, ULOC_FULLNAME_CAPACITY, &status);
-  DCHECK(U_SUCCESS(status));
-  DCHECK_GT(length, 0);
-  // Returns a well-formed language tag
-  length = uloc_toLanguageTag(morphBuffer, localeBuffer, ULOC_FULLNAME_CAPACITY,
-                              false, &status);
-  DCHECK(U_SUCCESS(status));
-  DCHECK_GT(length, 0);
-  std::string lang(localeBuffer, length);
-  std::replace(lang.begin(), lang.end(), '_', '-');
-
-  return factory->NewStringFromAsciiChecked(lang.c_str());
+  icu::Locale icu_locale =
+      icu::Locale::forLanguageTag(locale->ToCString().get(), status);
+  CHECK(U_SUCCESS(status));
+  CHECK(!icu_locale.isBogus());
+  (*morph_func)(icu_locale, status);
+  CHECK(U_SUCCESS(status));
+  CHECK(!icu_locale.isBogus());
+  return isolate->factory()->NewStringFromAsciiChecked(
+      Intl::ToLanguageTag(icu_locale).c_str());
 }
-
 }  // namespace
 
 Handle<String> JSLocale::Maximize(Isolate* isolate, String locale) {
-  return MorphLocale(isolate, locale, uloc_addLikelySubtags);
+  return MorphLocale(isolate, locale,
+                     [](icu::Locale& icu_locale, UErrorCode& status) {
+                       icu_locale.addLikelySubtags(status);
+                     });
 }
 
 Handle<String> JSLocale::Minimize(Isolate* isolate, String locale) {
-  return MorphLocale(isolate, locale, uloc_minimizeSubtags);
+  return MorphLocale(isolate, locale,
+                     [](icu::Locale& icu_locale, UErrorCode& status) {
+                       icu_locale.minimizeSubtags(status);
+                     });
 }
 
 Handle<String> JSLocale::CaseFirstAsString() const {
