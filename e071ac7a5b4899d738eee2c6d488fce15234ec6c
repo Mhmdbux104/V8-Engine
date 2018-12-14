@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ecde9f81_36b819d0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-14T12:34:22Z",
+      "side": 1,
+      "message": "Ack. I ignored this chunk.",
+      "parentUuid": "b04e9a00_2c1f9fbe",
+      "revId": "e071ac7a5b4899d738eee2c6d488fce15234ec6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abdf3e3f_1f4edb1d",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 2
@@ -33,6 +51,29 @@
       "revId": "e071ac7a5b4899d738eee2c6d488fce15234ec6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a6b1fee_1620be5f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2815,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2018-12-14T12:34:22Z",
+      "side": 1,
+      "message": "As discussed offline: Would it be possible to get by without making the argument types template parameters? AFAICT it should be possible to have two functions that take the types as regular arguments. If the performance gain of that approach is comparable, then I\u0027d vote for that, as it will generate less code in the binary.",
+      "range": {
+        "startLine": 2815,
+        "startChar": 12,
+        "endLine": 2815,
+        "endChar": 72
+      },
+      "revId": "e071ac7a5b4899d738eee2c6d488fce15234ec6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
