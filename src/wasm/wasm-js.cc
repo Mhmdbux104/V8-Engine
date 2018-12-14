@@ -60,13 +60,14 @@ class WasmStreaming::WasmStreamingImpl {
   }
 
   void SetModuleCompiledCallback(ModuleCompiledCallback callback,
-                                 intptr_t data) {
+                                 const std::string& url) {
     // Wrap the embedder callback here so we can also wrap the result as a
     // Local<WasmModuleObject> here.
     streaming_decoder_->SetModuleCompiledCallback(
-        [callback,
-         data](const std::shared_ptr<i::wasm::NativeModule>& native_module) {
-          callback(data, Utils::Convert(native_module));
+        [callback, url](
+            i::Handle<i::Context> context,
+            const std::shared_ptr<i::wasm::NativeModule>& native_module) {
+          callback(url, Utils::ToLocal(context), Utils::Convert(native_module));
         });
   }
 
@@ -99,8 +100,8 @@ void WasmStreaming::Abort(MaybeLocal<Value> exception) {
 }
 
 void WasmStreaming::SetModuleCompiledCallback(ModuleCompiledCallback callback,
-                                              intptr_t data) {
-  impl_->SetModuleCompiledCallback(callback, data);
+                                              const std::string& url) {
+  impl_->SetModuleCompiledCallback(callback, url);
 }
 
 bool WasmStreaming::SetCompiledModuleBytes(const uint8_t* bytes, size_t size) {
