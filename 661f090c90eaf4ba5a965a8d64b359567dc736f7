@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad10174b_fee1e8dc",
+        "filename": "src/isolate.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-14T00:50:20Z",
+      "side": 1,
+      "message": "I\u0027m curious, why does it still make sense to have this method here?",
+      "revId": "661f090c90eaf4ba5a965a8d64b359567dc736f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5eaf5a8_93e5d726",
+        "filename": "src/microtask-queue.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-14T00:50:20Z",
+      "side": 1,
+      "message": "Seems like this should be a class, with flag_ being private.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 6
+      },
+      "revId": "661f090c90eaf4ba5a965a8d64b359567dc736f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
