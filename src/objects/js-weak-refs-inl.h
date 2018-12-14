@@ -33,6 +33,7 @@ ACCESSORS(JSWeakCell, prev, Object, kPrevOffset)
 CAST_ACCESSOR(JSWeakCell)
 
 CAST_ACCESSOR(JSWeakRef)
+ACCESSORS(JSWeakRef, target, Object, kTargetOffset)
 
 ACCESSORS(JSWeakFactoryCleanupIterator, factory, JSWeakFactory, kFactoryOffset)
 CAST_ACCESSOR(JSWeakFactoryCleanupIterator)
