@@ -464,7 +464,8 @@ void CSAGenerator::EmitInstruction(
     out_ << "    compiler::TNode<" << generated_type << "> " << stack->Top()
          << " = ";
     if (generated_type != "Object") out_ << "TORQUE_CAST(";
-    out_ << "CodeStubAssembler(state_).CallStub(Builtins::CallableFor(ca_."
+    out_ << "CodeStubAssembler(state_).CallBuiltinPointer(Builtins::"
+            "CallableFor(ca_."
             "isolate(),"
             "ExampleBuiltinForTorqueFunctionPointerType("
          << instruction.type->function_pointer_type_id() << ")).descriptor(), ";
