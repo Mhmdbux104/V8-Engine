@@ -2648,8 +2648,8 @@ IGNITION_HANDLER(CloneObject, InterpreterAssembler) {
   Goto(&end);
 
   BIND(&no_feedback);
-  var_result.Bind(CallRuntime(Runtime::kCloneObjectIC_Miss, source, smi_flags,
-                              smi_slot, maybe_feedback_vector));
+  var_result.Bind(CallRuntime(Runtime::kCloneObjectIC_Miss, context, source,
+                              smi_flags, smi_slot, maybe_feedback_vector));
   Goto(&end);
 
   BIND(&end);

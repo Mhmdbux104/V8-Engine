@@ -34,7 +34,11 @@
 
   # This test is so detailed in it's look at the literals array, I can't
   # maintain it until the CL is done.
-  'test-heap-profiler/AllocationSitesAreVisible': [FAIL],
+  'test-heap-profiler/AllocationSitesAreVisible': [FAIL, ['lite_mode == True', SKIP]],
+
+  # TODO(8394): First execution events don't work in lite_mode. Enable this once
+  # we fix the lite mode to track this.
+  'test-log/LogFunctionEvents': ['lite_mode == True', SKIP],
 
   # These tests always fail.  They are here to test test.py.  If
   # they don't fail then test.py has failed.

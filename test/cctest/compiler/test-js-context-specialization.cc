@@ -19,6 +19,8 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#ifndef V8_LITE_MODE
+
 class ContextSpecializationTester : public HandleAndZoneScope {
  public:
   explicit ContextSpecializationTester(Maybe<OuterContext> context)
@@ -679,6 +681,8 @@ TEST(SpecializeJSFunction_ToConstant_uninit) {
     CHECK(T.Call(T.Val(-2.1), T.Val(0.0)).ToHandleChecked()->IsNaN());
   }
 }
+
+#endif
 
 }  // namespace compiler
 }  // namespace internal

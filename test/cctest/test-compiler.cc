@@ -772,6 +772,7 @@ TEST(CompileFunctionInContextFunctionToString) {
 }
 
 TEST(InvocationCount) {
+  if (FLAG_lite_mode) return;
   FLAG_allow_natives_syntax = true;
   FLAG_always_opt = false;
   CcTest::InitializeVM();

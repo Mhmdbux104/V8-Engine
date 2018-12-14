@@ -12,6 +12,8 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#ifndef V8_LITE_MODE
+
 TEST(SimpleCall) {
   FunctionTester T("(function(foo,a) { return foo(a); })");
   Handle<JSFunction> foo = T.NewFunction("(function(a) { return a; })");
@@ -206,6 +208,7 @@ TEST(CallEval) {
 
   T.CheckCall(T.Val(42), T.Val("x"), T.undefined());
 }
+#endif
 
 }  // namespace compiler
 }  // namespace internal
