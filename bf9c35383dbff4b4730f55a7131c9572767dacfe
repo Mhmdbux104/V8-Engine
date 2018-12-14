@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dbee389_5332ba6a",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-14T15:45:27Z",
+      "side": 1,
+      "message": "Tobias, wdyt about removing tail-call support for builtin pointers? We can always add it back if needed.",
+      "revId": "bf9c35383dbff4b4730f55a7131c9572767dacfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
