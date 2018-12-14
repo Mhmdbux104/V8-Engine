@@ -85,6 +85,8 @@ class EmbeddedData final {
   STATIC_ASSERT(offsetof(Metadata, instructions_length) == kUInt32Size);
   STATIC_ASSERT(sizeof(Metadata) == kUInt32Size + kUInt32Size);
 
+  static constexpr int kBuiltinCount = Builtins::builtin_count;
+
   // The layout of the blob is as follows:
   //
   // [0] hash of the remaining blob
@@ -92,7 +94,7 @@ class EmbeddedData final {
   // ... metadata
   // ... instruction streams
 
-  static constexpr uint32_t kTableSize = Builtins::builtin_count;
+  static constexpr uint32_t kTableSize = static_cast<uint32_t>(kBuiltinCount);
   static constexpr uint32_t HashOffset() { return 0; }
   static constexpr uint32_t HashSize() { return kSizetSize; }
   static constexpr uint32_t MetadataOffset() {
@@ -127,6 +129,26 @@ class EmbeddedData final {
   const uint8_t* data_;
   uint32_t size_;
 };
+
+// clang-format off
+// TODO: Fill this for quick-and-dirty remapping.
+//       Note that the list must be exhaustive.
+constexpr int kIndexMap[] = { Builtins::kIllegal};
+
+constexpr int MapEmbeddedIndexToBuiltinIndex(int embedded_index) {
+  // TODO: Use kIndexMap to remap.
+  // STATIC_ASSERT(arraysize(kIndexMap) == EmbeddedData::kBuiltinCount);
+  // return kIndexMap[embedded_index];
+  return EmbeddedData::kBuiltinCount - embedded_index - 1;
+}
+
+// TODO: Fill this for quick-and-dirty remapping.
+//       Note that the list must be exhaustive.
+constexpr int MapBuiltinIndexToEmbeddedIndex(int builtin_index) {
+  // TODO: This must be the inverse of MapEmbeddedIndexToBuiltinIndex above.
+  return EmbeddedData::kBuiltinCount - builtin_index - 1;
+}
+// clang-format on
 
 }  // namespace internal
 }  // namespace v8
