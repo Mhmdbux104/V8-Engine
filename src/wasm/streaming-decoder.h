@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "src/base/macros.h"
+#include "src/maybe-handles.h"
 #include "src/vector.h"
 #include "src/wasm/compilation-environment.h"
 #include "src/wasm/wasm-constants.h"
@@ -84,13 +85,13 @@ class V8_EXPORT_PRIVATE StreamingDecoder {
 
   // Caching support.
   // Sets the callback that is called after the module is fully compiled.
-  using ModuleCompiledCallback =
-      std::function<void(const std::shared_ptr<NativeModule>&)>;
+  using ModuleCompiledCallback = std::function<void(
+      MaybeObjectHandle, const std::shared_ptr<NativeModule>&)>;
   void SetModuleCompiledCallback(ModuleCompiledCallback callback);
   // Passes previously compiled module bytes from the embedder's cache.
   bool SetCompiledModuleBytes(Vector<const uint8_t> compiled_module_bytes);
 
-  void NotifyRuntimeObjectsCreated(Handle<WasmModuleObject>);
+  void NotifyRuntimeObjectsCreated(Handle<Context>, Handle<WasmModuleObject>);
 
  private:
   // TODO(ahaas): Put the whole private state of the StreamingDecoder into the

@@ -4478,18 +4478,17 @@ class V8_EXPORT WasmStreaming final {
   void Abort(MaybeLocal<Value> exception);
 
   /**
-   * Callback for module compiled notifications. |data| is the identifier
-   * passed to {SetModuleCompiledCallback}, |compiled_module| is the result.
+   * Callback for module compiled notifications. |context| is the context that
+   * contains the module, |compiled_module| is the module.
    */
-  typedef void (*ModuleCompiledCallback)(intptr_t data,
-                                         CompiledWasmModule compiled_module);
+  using ModuleCompiledCallback = std::function<void(
+      Local<Context> context, CompiledWasmModule compiled_module)>;
 
   /**
    * Sets a callback for when compilation of the Wasm module has been completed
-   * to the highest tier. |data| will be passed as the first callback parameter.
+   * to the highest tier.
    */
-  void SetModuleCompiledCallback(ModuleCompiledCallback callback,
-                                 intptr_t data);
+  void SetModuleCompiledCallback(ModuleCompiledCallback callback);
 
   /**
    * Passes previously compiled module bytes. This must be called before calling

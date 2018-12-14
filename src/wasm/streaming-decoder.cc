@@ -123,16 +123,18 @@ namespace {
 
 class TopTierCompiledCallback {
  public:
-  TopTierCompiledCallback(std::shared_ptr<NativeModule> native_module,
+  TopTierCompiledCallback(MaybeObjectHandle context,
+                          std::shared_ptr<NativeModule> native_module,
                           StreamingDecoder::ModuleCompiledCallback callback)
-      : native_module_(std::move(native_module)),
+      : context_(context),
+        native_module_(std::move(native_module)),
         callback_(std::move(callback)) {}
 
   void operator()(CompilationEvent event,
                   const ResultBase* error_result) const {
     if (event != CompilationEvent::kFinishedTopTierCompilation) return;
     DCHECK_NULL(error_result);
-    callback_(native_module_);
+    callback_(context_, native_module_);
 #ifdef DEBUG
     DCHECK(!called_);
     called_ = true;
@@ -140,6 +142,8 @@ class TopTierCompiledCallback {
   }
 
  private:
+  // Retain a weak reference to the context.
+  MaybeObjectHandle context_;
   const std::shared_ptr<NativeModule> native_module_;
   const StreamingDecoder::ModuleCompiledCallback callback_;
 #ifdef DEBUG
@@ -150,13 +154,14 @@ class TopTierCompiledCallback {
 }  // namespace
 
 void StreamingDecoder::NotifyRuntimeObjectsCreated(
-    Handle<WasmModuleObject> module_object) {
+    Handle<Context> context, Handle<WasmModuleObject> module_object) {
   if (!module_compiled_callback_) return;
   std::shared_ptr<NativeModule> native_module =
       module_object->shared_native_module();
   auto* comp_state = module_object->native_module()->compilation_state();
   comp_state->AddCallback(TopTierCompiledCallback{
-      std::move(native_module), std::move(module_compiled_callback_)});
+      MaybeObjectHandle::Weak(context), std::move(native_module),
+      std::move(module_compiled_callback_)});
   // The callback took ownership of the callback:
   DCHECK_NULL(module_compiled_callback_);
 }
