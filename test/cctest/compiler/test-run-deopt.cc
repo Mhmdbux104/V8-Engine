@@ -9,6 +9,7 @@
 namespace v8 {
 namespace internal {
 namespace compiler {
+#ifndef V8_LITE_MODE
 
 static void IsOptimized(const v8::FunctionCallbackInfo<v8::Value>& args) {
   JavaScriptFrameIterator it(CcTest::i_isolate());
@@ -112,6 +113,8 @@ TEST(DeoptTrivial) {
 
   T.CheckCall(T.Val(1));
 }
+
+#endif
 
 }  // namespace compiler
 }  // namespace internal

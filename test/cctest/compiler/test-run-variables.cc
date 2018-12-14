@@ -10,6 +10,8 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#ifndef V8_LITE_MODE
+
 static const char* throws = nullptr;
 
 static const char* load_tests[] = {"var x = a; r = x",
@@ -114,6 +116,8 @@ TEST(SelfReferenceVariable) {
   CompileRun("var self = 'not a function'");
   T.CheckCall(T.function);
 }
+
+#endif
 
 }  // namespace compiler
 }  // namespace internal
