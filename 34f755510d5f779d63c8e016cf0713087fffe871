@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "077a1923_a86e06c2",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-12-14T02:22:06Z",
+      "side": 1,
+      "message": "This re-ordering of frames.tq is needed because arguments.tq needs the definitions in frames.tq, and Torque compiles the .tq files in the order they are listed here.",
+      "range": {
+        "startLine": 950,
+        "startChar": 16,
+        "endLine": 950,
+        "endChar": 22
+      },
+      "revId": "34f755510d5f779d63c8e016cf0713087fffe871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
