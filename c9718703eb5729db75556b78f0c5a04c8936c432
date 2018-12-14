@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b2d67d0_2b6b9246",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4493,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-14T12:20:08Z",
+      "side": 1,
+      "message": "I would prefer to not use std::string here. All we require is a \"byte buffer view\", which would be {Vector\u003cconst uint8_t\u003e} internally and {MemorySpan\u003cconst uint8_t\u003e} in this API. WDYT about using MemorySpan here and in the callback?",
+      "revId": "c9718703eb5729db75556b78f0c5a04c8936c432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc7694f1_5f1ceacc",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-14T12:20:08Z",
+      "side": 1,
+      "message": "The context we pass here is owned by the AsyncCompileJob, but this callback is owned by the CompilationStateImpl, which might live longer than the AsyncCompileJob. Hence we need to wrap this in another deferred handle scope, or in a global handle (which is easier if it\u0027s just this one handle).",
+      "revId": "c9718703eb5729db75556b78f0c5a04c8936c432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f23510f8_29813ee8",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-14T12:20:08Z",
+      "side": 1,
+      "message": "Maybe note (in a comment) that the callback will hold a copy of the passed url.",
+      "revId": "c9718703eb5729db75556b78f0c5a04c8936c432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
