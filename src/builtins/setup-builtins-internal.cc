@@ -8,6 +8,7 @@
 #include "src/builtins/builtins.h"
 #include "src/code-events.h"
 #include "src/compiler/code-assembler.h"
+#include "src/debug/debug-evaluate.h"
 #include "src/handles-inl.h"
 #include "src/interface-descriptors.h"
 #include "src/interpreter/bytecodes.h"
@@ -368,6 +369,10 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
 #undef SET_EXCEPTION_CAUGHT_PREDICTION
 
   builtins->MarkInitialized();
+
+#ifdef DEBUG
+  DebugEvaluate::VerifyTransitiveBuiltins(isolate);
+#endif  // DEBUG
 }
 
 }  // namespace internal
