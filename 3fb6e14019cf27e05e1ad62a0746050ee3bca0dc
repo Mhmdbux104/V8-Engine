@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ed1605d_62f0088b",
+        "filename": "src/builtins/arguments.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-14T19:37:43Z",
+      "side": 1,
+      "message": "Whoa, very cool. I didn\u0027t know you could `return` from an `otherwise`.",
+      "revId": "3fb6e14019cf27e05e1ad62a0746050ee3bca0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
