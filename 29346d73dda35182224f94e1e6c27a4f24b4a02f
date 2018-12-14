@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7230951_9b46f0f8",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-14T17:07:17Z",
+      "side": 1,
+      "message": "I\u0027m wondering why these changes are needed in pipeline.cc? Why do we ever end up in the compiler pipeline in lite mode?",
+      "range": {
+        "startLine": 888,
+        "startChar": 22,
+        "endLine": 888,
+        "endChar": 40
+      },
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a8627fd_083b2876",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 12707,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-14T17:07:17Z",
+      "side": 1,
+      "message": "Hmm, not sure on having EnsureFeedbackVector no longer ensuring that there is a feedback vector. Could we do this check at the callers and do a DCHECK(!FLAG_lite_mode) here instead?",
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5e0c482_6434ad42",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-14T17:07:17Z",
+      "side": 1,
+      "message": "Could we avoid a number of these checks by just forcing all SFIs to have optimization disabled with a specific bailout ID in lite mode?",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 3
+      },
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa99b0c_579b8e4e",
+        "filename": "test/cctest/compiler/function-tester.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-14T17:07:17Z",
+      "side": 1,
+      "message": "Do we need this if we are disabling the compiler tests?",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 38
+      },
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e4eee2c_a6833b1f",
+        "filename": "test/cctest/compiler/test-run-bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-14T17:07:17Z",
+      "side": 1,
+      "message": "nit newline below",
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43997bc3_51baadc6",
+        "filename": "test/cctest/compiler/test-run-bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2970,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-14T17:07:17Z",
+      "side": 1,
+      "message": "newline above. Also move this to be below the undef\u0027s (since the defines are also within the ifndef)",
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71ccbd63_6a3823ca",
+        "filename": "test/cctest/compiler/test-run-deopt.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-14T17:07:17Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
