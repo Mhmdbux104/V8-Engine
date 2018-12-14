@@ -74,6 +74,30 @@
       "revId": "e071ac7a5b4899d738eee2c6d488fce15234ec6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "079a39a4_a4120caa",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2815,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-14T13:17:35Z",
+      "side": 1,
+      "message": "Ack, I could not measure any difference between templates and functions (specialized for \"unop\" and \"binop\" generally). Switched to functions.",
+      "parentUuid": "3a6b1fee_1620be5f",
+      "range": {
+        "startLine": 2815,
+        "startChar": 12,
+        "endLine": 2815,
+        "endChar": 72
+      },
+      "revId": "e071ac7a5b4899d738eee2c6d488fce15234ec6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "c355f6c5d5502c07bc2024a63dcdc2d8cb647346",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5061d90a_d2ad934e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-14T13:17:35Z",
+      "side": 0,
+      "message": "Oh, yes, removed.",
+      "parentUuid": "291872ca_82397dec",
+      "range": {
+        "startLine": 1616,
+        "startChar": 50,
+        "endLine": 1616,
+        "endChar": 67
+      },
+      "revId": "c355f6c5d5502c07bc2024a63dcdc2d8cb647346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
