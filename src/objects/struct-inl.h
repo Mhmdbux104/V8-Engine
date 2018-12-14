@@ -15,29 +15,17 @@
 namespace v8 {
 namespace internal {
 
-bool StructPtr::IsStructPtr() const {
-  return reinterpret_cast<Struct*>(ptr())->IsStruct();
-}
-
-OBJECT_CONSTRUCTORS_IMPL(StructPtr, HeapObjectPtr)
-OBJECT_CONSTRUCTORS_IMPL(Tuple2, StructPtr)
+OBJECT_CONSTRUCTORS_IMPL(Struct, HeapObjectPtr)
+OBJECT_CONSTRUCTORS_IMPL(Tuple2, Struct)
 OBJECT_CONSTRUCTORS_IMPL(Tuple3, Tuple2)
-OBJECT_CONSTRUCTORS_IMPL(AccessorPair, StructPtr)
+OBJECT_CONSTRUCTORS_IMPL(AccessorPair, Struct)
 
 CAST_ACCESSOR2(AccessorPair)
-CAST_ACCESSOR(Struct)
-CAST_ACCESSOR2(StructPtr)
+CAST_ACCESSOR2(Struct)
 CAST_ACCESSOR2(Tuple2)
 CAST_ACCESSOR2(Tuple3)
 
 void Struct::InitializeBody(int object_size) {
-  Object* value = GetReadOnlyRoots().undefined_value();
-  for (int offset = kHeaderSize; offset < object_size; offset += kPointerSize) {
-    WRITE_FIELD(this, offset, value);
-  }
-}
-
-void StructPtr::InitializeBody(int object_size) {
   Object* value = GetReadOnlyRoots().undefined_value();
   for (int offset = kHeaderSize; offset < object_size; offset += kPointerSize) {
     WRITE_FIELD(this, offset, value);
