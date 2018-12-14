@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/torque/declaration-visitor.h"
+#include "src/torque/torque-parser.h"
 
 namespace v8 {
 namespace internal {
@@ -229,12 +230,89 @@ void DeclarationVisitor::Visit(ExternConstDeclaration* decl) {
 }
 
 void DeclarationVisitor::Visit(StructDeclaration* decl) {
-  std::vector<NameAndType> fields;
+  std::vector<Field> fields;
   for (auto& field : decl->fields) {
     const Type* field_type = Declarations::GetType(field.type);
-    fields.push_back({field.name, field_type});
+    fields.push_back({{field.name, field_type}, 0, false});
   }
   Declarations::DeclareStruct(decl->name, fields);
+}
+
+template <class T, class... Args>
+T* MakeNode(Args... args) {
+  return CurrentAst::Get().AddNode(std::unique_ptr<T>(
+      new T(CurrentSourcePosition::Get(), std::move(args)...)));
+}
+
+void DeclarationVisitor::Visit(ClassDeclaration* decl) {
+  size_t first_field_offset = 0;
+  if (decl->extends) {
+    const Type* extends_type = Declarations::LookupType(*decl->extends);
+    if (*decl->extends != "Tagged") {
+      if (!extends_type->IsClassType()) {
+        ReportError("class \"", decl->name, "\" must extend a class or Tagged");
+      }
+      first_field_offset = ClassType::DynamicCast(extends_type)->size();
+    }
+  }
+
+  std::string generates = decl->generates ? *decl->generates : std::string("");
+  if (decl->generates) {
+    if (generates.length() < 7 || generates.substr(0, 6) != "TNode<" ||
+        generates.substr(generates.length() - 1, 1) != ">") {
+      ReportError("generated type \"", generates,
+                  "\" should be of the form \"TNode<...>\"");
+    }
+    generates = generates.substr(6, generates.length() - 7);
+  }
+  std::vector<Field> fields;
+  bool weak = false;
+  size_t offset = first_field_offset;
+  for (auto& field : decl->fields) {
+    if (field.type == nullptr) {
+      if (field.name == "strong") {
+        weak = false;
+      } else if (field.name == "weak") {
+        weak = true;
+      } else {
+        UNREACHABLE();
+      }
+      continue;
+    }
+    const Type* field_type = Declarations::GetType(field.type);
+    fields.push_back({{field.name, field_type}, offset, weak});
+    offset += kTaggedSize;
+  }
+  auto new_class = Declarations::DeclareClass(decl->name, decl->extends,
+                                              generates, fields, offset);
+
+  for (auto& field : fields) {
+    std::string macro_name =
+        "Load" + decl->name + CamelifyString(field.name_and_type.name);
+    std::string operator_name = "." + field.name_and_type.name;
+    Signature signature;
+    signature.parameter_names.push_back("o");
+    signature.parameter_types.types.push_back(new_class);
+    signature.parameter_types.var_args = false;
+    signature.return_type = field.name_and_type.type;
+
+    CurrentSourcePosition::Scope source_position(decl->pos);
+    IdentifierExpression* parameter = MakeNode<IdentifierExpression>(
+        std::vector<std::string>{}, std::string{"o"});
+
+    TypeExpression* result_type = MakeNode<BasicTypeExpression>(
+        std::vector<std::string>{}, false,
+        field.name_and_type.type->GetGeneratedTNodeTypeName());
+
+    Statement* body =
+        MakeNode<ReturnStatement>(MakeNode<LoadObjectFieldExpression>(
+            parameter, result_type, field.offset));
+
+    Declarations::DeclareMacro(macro_name, base::nullopt, signature, false,
+                               body, operator_name);
+  }
+
+  GlobalContext::Get().RegisterClass(decl->name, new_class);
 }
 
 void DeclarationVisitor::Visit(CppIncludeDeclaration* decl) {

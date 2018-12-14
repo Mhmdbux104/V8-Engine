@@ -19,6 +19,7 @@ namespace torque {
 
 #define AST_EXPRESSION_NODE_KIND_LIST(V) \
   V(CallExpression)                      \
+  V(LoadObjectFieldExpression)           \
   V(IntrinsicCallExpression)             \
   V(StructExpression)                    \
   V(LogicalOrExpression)                 \
@@ -58,12 +59,13 @@ namespace torque {
 
 #define AST_DECLARATION_NODE_KIND_LIST(V) \
   V(TypeDeclaration)                      \
+  V(ClassDeclaration)                     \
+  V(StructDeclaration)                    \
   V(TypeAliasDeclaration)                 \
   V(StandardDeclaration)                  \
   V(GenericDeclaration)                   \
   V(SpecializationDeclaration)            \
   V(ExternConstDeclaration)               \
-  V(StructDeclaration)                    \
   V(NamespaceDeclaration)                 \
   V(ConstDeclaration)                     \
   V(CppIncludeDeclaration)
@@ -202,6 +204,19 @@ struct IdentifierExpression : LocationExpression {
   std::vector<std::string> namespace_qualification;
   std::string name;
   std::vector<TypeExpression*> generic_arguments;
+};
+
+struct LoadObjectFieldExpression : Expression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(LoadObjectFieldExpression)
+  LoadObjectFieldExpression(SourcePosition pos, Expression* base,
+                            TypeExpression* result_type, size_t offset)
+      : Expression(kKind, pos),
+        base(std::move(base)),
+        result_type(std::move(result_type)),
+        offset(std::move(offset)) {}
+  Expression* base;
+  TypeExpression* result_type;
+  size_t offset;
 };
 
 struct IntrinsicCallExpression : Expression {
@@ -823,6 +838,25 @@ struct StructDeclaration : Declaration {
         name(std::move(name)),
         fields(std::move(fields)) {}
   std::string name;
+  std::vector<NameAndTypeExpression> fields;
+};
+
+struct ClassDeclaration : Declaration {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(ClassDeclaration)
+  ClassDeclaration(SourcePosition pos, std::string name, bool transient,
+                   base::Optional<std::string> extends,
+                   base::Optional<std::string> generates,
+                   std::vector<NameAndTypeExpression> fields)
+      : Declaration(kKind, pos),
+        name(std::move(name)),
+        transient(transient),
+        extends(std::move(extends)),
+        generates(std::move(generates)),
+        fields(std::move(fields)) {}
+  std::string name;
+  bool transient;
+  base::Optional<std::string> extends;
+  base::Optional<std::string> generates;
   std::vector<NameAndTypeExpression> fields;
 };
 

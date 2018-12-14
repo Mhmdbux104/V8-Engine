@@ -161,14 +161,21 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
   Stack<std::string> pre_call_stack = *stack;
   const Type* return_type = instruction.intrinsic->signature().return_type;
   std::vector<std::string> results;
-  for (const Type* type : LowerType(return_type)) {
+  if (return_type->IsConstexpr()) {
     results.push_back(FreshNodeName());
-    stack->Push(results.back());
-    out_ << "    compiler::TNode<" << type->GetGeneratedTNodeTypeName() << "> "
-         << stack->Top() << ";\n";
-    out_ << "    USE(" << stack->Top() << ");\n";
+    out_ << "    " << return_type->GetGeneratedTypeName() << " "
+         << results.back() << ";\n";
+    out_ << "    USE(" << results.back() << ");\n";
+  } else {
+    for (const Type* type : LowerType(return_type)) {
+      results.push_back(FreshNodeName());
+      stack->Push(results.back());
+      out_ << "    compiler::TNode<" << type->GetGeneratedTNodeTypeName()
+           << "> " << stack->Top() << ";\n";
+      out_ << "    USE(" << stack->Top() << ");\n";
+    }
+    out_ << "    ";
   }
-  out_ << "    ";
 
   if (return_type->IsStructType()) {
     out_ << "std::tie(";
@@ -663,6 +670,20 @@ void CSAGenerator::EmitInstruction(const UnsafeCastInstruction& instruction,
                   ">(" + stack->Top() + ")");
 }
 
+void CSAGenerator::EmitInstruction(
+    const LoadObjectFieldInstruction& instruction, Stack<std::string>* stack) {
+  std::string type_string =
+      instruction.result_type->IsSubtypeOf(TypeOracle::GetSmiType())
+          ? "MachineType::TaggedSigned()"
+          : "MachineType::AnyTagged()";
+  stack->Poke(stack->AboveTop() - 1,
+              "ca_.UncheckedCast<" +
+                  instruction.result_type->GetGeneratedTNodeTypeName() +
+                  ">(CodeStubAssembler(state_).LoadObjectField(" +
+                  stack->Top() + ", " + std::to_string(instruction.offset) +
+                  ", " + type_string + "))");
+}
+
 // static
 void CSAGenerator::EmitCSAValue(VisitResult result,
                                 const Stack<std::string>& values,
@@ -677,7 +698,8 @@ void CSAGenerator::EmitCSAValue(VisitResult result,
         out << ", ";
       }
       first = false;
-      EmitCSAValue(ProjectStructField(result, field.name), values, out);
+      EmitCSAValue(ProjectStructField(result, field.name_and_type.name), values,
+                   out);
     }
     out << "}";
   } else {

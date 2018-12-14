@@ -17,7 +17,9 @@ type never;
 
 type Tagged generates 'TNode<Object>' constexpr 'ObjectPtr';
 type Smi extends Tagged generates 'TNode<Smi>' constexpr 'Smi';
-type HeapObject extends Tagged generates 'TNode<HeapObject>';
+class HeapObject extends Tagged generates 'TNode<HeapObject>' {
+  map_untyped: Tagged;
+}
 type Object = Smi | HeapObject;
 type int32 generates 'TNode<Int32T>' constexpr 'int32_t';
 type uint32 generates 'TNode<Uint32T>' constexpr 'uint32_t';
@@ -35,8 +37,6 @@ type int31 extends int32
 type RawPtr generates 'TNode<RawPtrT>' constexpr 'void*';
 type AbstractCode extends HeapObject generates 'TNode<AbstractCode>';
 type Code extends AbstractCode generates 'TNode<Code>';
-type JSReceiver extends HeapObject generates 'TNode<JSReceiver>';
-type Constructor extends JSReceiver generates 'TNode<JSReceiver>';
 type Context extends HeapObject generates 'TNode<Context>';
 type NativeContext extends Context generates 'TNode<Context>';
 type String extends HeapObject generates 'TNode<String>';
@@ -45,8 +45,23 @@ type HeapNumber extends HeapObject generates 'TNode<HeapNumber>';
 type Number = Smi | HeapNumber;
 type BigInt extends HeapObject generates 'TNode<BigInt>';
 type Numeric = Number | BigInt;
+
+type Map extends HeapObject generates 'TNode<Map>';
+extern operator '.map' macro LoadMap(HeapObject): Map;
+extern transitioning operator '.map=' macro StoreMap(HeapObject, Map);
+
+type FixedArrayBase extends HeapObject generates 'TNode<FixedArrayBase>';
+type FixedArray extends FixedArrayBase generates 'TNode<FixedArray>';
+type FixedDoubleArray extends FixedArrayBase
+    generates 'TNode<FixedDoubleArray>';
+
+class JSReceiver extends HeapObject generates 'TNode<JSReceiver>' {}
+type Constructor extends JSReceiver generates 'TNode<JSReceiver>';
 type JSProxy extends JSReceiver generates 'TNode<JSProxy>';
-type JSObject extends JSReceiver generates 'TNode<JSObject>';
+class JSObject extends JSReceiver generates 'TNode<JSObject>' {
+  properties: FixedArrayBase;
+  elements: FixedArrayBase;
+}
 type JSArgumentsObjectWithLength extends JSObject
     generates 'TNode<JSArgumentsObjectWithLength>';
 type JSArray extends JSArgumentsObjectWithLength
@@ -68,19 +83,21 @@ transient type FastJSArrayWithNoCustomIteration extends FastJSArray
 type SharedFunctionInfo extends HeapObject
     generates 'TNode<SharedFunctionInfo>';
 
-type JSFunction extends JSObject generates 'TNode<JSFunction>';
-extern operator '.shared_function_info'
-    macro LoadJSFunctionSharedFunctionInfo(JSFunction): SharedFunctionInfo;
+class JSFunction extends JSObject generates 'TNode<JSFunction>' {
+ strong:
+  shared_function_info: SharedFunctionInfo;
+  context: Context;
+  feedback_cell: Smi;
+ weak:
+  code: Code;
+  prototype_or_initial_map: Object;
+}
+
 extern operator '.formal_parameter_count'
     macro LoadSharedFunctionInfoFormalParameterCount(SharedFunctionInfo): int32;
 
 type JSBoundFunction extends JSObject generates 'TNode<JSBoundFunction>';
 type Callable = JSFunction | JSBoundFunction | JSProxy;
-type Map extends HeapObject generates 'TNode<Map>';
-type FixedArrayBase extends HeapObject generates 'TNode<FixedArrayBase>';
-type FixedArray extends FixedArrayBase generates 'TNode<FixedArray>';
-type FixedDoubleArray extends FixedArrayBase
-    generates 'TNode<FixedDoubleArray>';
 type FixedTypedArrayBase extends FixedArrayBase
     generates 'TNode<FixedTypedArrayBase>';
 type FixedTypedArray extends FixedTypedArrayBase
@@ -517,8 +534,6 @@ extern operator '!' macro ConstexprBoolNot(constexpr bool): constexpr bool;
 extern operator '!' macro Word32BinaryNot(bool): bool;
 extern operator '!' macro IsFalse(Boolean): bool;
 
-extern operator '.map' macro LoadMap(HeapObject): Map;
-extern transitioning operator '.map=' macro StoreMap(HeapObject, Map);
 extern operator '.instanceType' macro LoadInstanceType(HeapObject):
     InstanceType;
 
@@ -985,7 +1000,6 @@ extern operator '.elements_kind' macro LoadMapElementsKind(Map): ElementsKind;
 extern operator '.elements_kind' macro LoadElementsKind(JSTypedArray):
     ElementsKind;
 
-extern operator '.elements' macro LoadElements(JSObject): FixedArrayBase;
 extern operator '.elements=' macro StoreElements(JSObject, FixedArrayBase);
 
 extern operator '.length' macro LoadJSTypedArrayLength(JSTypedArray): Smi;
@@ -1021,9 +1035,6 @@ extern macro StoreFixedArrayElementSmi(
     FixedArray, Smi, Object, constexpr WriteBarrierMode): void;
 
 extern operator '.instance_type' macro LoadMapInstanceType(Map): int32;
-
-extern operator '.prototype_or_initial_map' macro
-LoadJSFunctionPrototypeOrInitialMap(JSFunction): Object;
 
 extern macro LoadFixedDoubleArrayElement(FixedDoubleArray, Smi): float64;
 extern macro Float64SilenceNaN(float64): float64;

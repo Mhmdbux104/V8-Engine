@@ -1149,17 +1149,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BytecodeArray> LoadSharedFunctionInfoBytecodeArray(
       SloppyTNode<SharedFunctionInfo> shared);
 
-  TNode<Object> LoadJSFunctionPrototypeOrInitialMap(
-      TNode<JSFunction> function) {
-    return LoadObjectField(function, JSFunction::kPrototypeOrInitialMapOffset);
-  }
-
-  TNode<SharedFunctionInfo> LoadJSFunctionSharedFunctionInfo(
-      TNode<JSFunction> function) {
-    return CAST(
-        LoadObjectField(function, JSFunction::kSharedFunctionInfoOffset));
-  }
-
   TNode<Int32T> LoadSharedFunctionInfoFormalParameterCount(
       TNode<SharedFunctionInfo> function) {
     return TNode<Int32T>::UncheckedCast(LoadObjectField(

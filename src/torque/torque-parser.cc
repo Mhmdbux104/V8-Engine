@@ -309,6 +309,7 @@ base::Optional<ParseResult> MakeParameterListFromTypes(
   }
   return ParseResult{std::move(result)};
 }
+
 template <bool has_varargs>
 base::Optional<ParseResult> MakeParameterListFromNameAndTypeList(
     ParseResultIterator* child_results) {
@@ -513,6 +514,22 @@ base::Optional<ParseResult> MakeTypeDeclaration(
   Declaration* result = MakeNode<TypeDeclaration>(
       std::move(name), transient, std::move(extends), std::move(generates),
       std::move(constexpr_generates));
+  return ParseResult{result};
+}
+
+base::Optional<ParseResult> MakeClassDeclaration(
+    ParseResultIterator* child_results) {
+  auto transient = child_results->NextAs<bool>();
+  auto name = child_results->NextAs<std::string>();
+  if (!IsValidTypeName(name)) {
+    NamingConventionError("Type", name, "UpperCamelCase");
+  }
+  auto extends = child_results->NextAs<base::Optional<std::string>>();
+  auto generates = child_results->NextAs<base::Optional<std::string>>();
+  auto fields = child_results->NextAs<std::vector<NameAndTypeExpression>>();
+  Declaration* result =
+      MakeNode<ClassDeclaration>(std::move(name), transient, std::move(extends),
+                                 std::move(generates), fields);
   return ParseResult{result};
 }
 
@@ -1036,6 +1053,14 @@ base::Optional<ParseResult> MakeNameAndType(
   return ParseResult{NameAndTypeExpression{std::move(name), type}};
 }
 
+base::Optional<ParseResult> MakeStrong(ParseResultIterator* child_results) {
+  return ParseResult{NameAndTypeExpression{"strong", nullptr}};
+}
+
+base::Optional<ParseResult> MakeWeak(ParseResultIterator* child_results) {
+  return ParseResult{NameAndTypeExpression{"weak", nullptr}};
+}
+
 base::Optional<ParseResult> ExtractAssignmentOperator(
     ParseResultIterator* child_results) {
   auto op = child_results->NextAs<std::string>();
@@ -1221,6 +1246,11 @@ struct TorqueGrammar : Grammar {
   // Result: NameAndTypeExpression
   Symbol nameAndType = {
       Rule({&identifier, Token(":"), &type}, MakeNameAndType)};
+
+  Symbol classField = {
+      Rule({&identifier, Token(":"), &type, Token(";")}, MakeNameAndType),
+      Rule({Token("strong"), Token(":")}, MakeStrong),
+      Rule({Token("weak"), Token(":")}, MakeWeak)};
 
   // Result: ParameterList
   Symbol parameterListNoVararg = {
@@ -1480,6 +1510,12 @@ struct TorqueGrammar : Grammar {
       Rule({Token("const"), &identifier, Token(":"), &type, Token("generates"),
             &externalString, Token(";")},
            MakeExternConstDeclaration),
+      Rule({CheckIf(Token("transient")), Token("class"), &identifier,
+            Optional<std::string>(Sequence({Token("extends"), &identifier})),
+            Optional<std::string>(
+                Sequence({Token("generates"), &externalString})),
+            Token("{"), List<NameAndTypeExpression>(&classField), Token("}")},
+           MakeClassDeclaration),
       Rule({CheckIf(Token("transient")), Token("type"), &identifier,
             Optional<std::string>(Sequence({Token("extends"), &identifier})),
             Optional<std::string>(

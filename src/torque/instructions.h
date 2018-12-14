@@ -30,6 +30,7 @@ class RuntimeFunction;
   V(DeleteRangeInstruction)           \
   V(PushUninitializedInstruction)     \
   V(PushCodePointerInstruction)       \
+  V(LoadObjectFieldInstruction)       \
   V(CallCsaMacroInstruction)          \
   V(CallIntrinsicInstruction)         \
   V(NamespaceConstantInstruction)     \
@@ -187,6 +188,14 @@ struct NamespaceConstantInstruction : InstructionBase {
       : constant(constant) {}
 
   NamespaceConstant* constant;
+};
+
+struct LoadObjectFieldInstruction : InstructionBase {
+  TORQUE_INSTRUCTION_BOILERPLATE()
+  LoadObjectFieldInstruction(const Type* result_type, size_t offset)
+      : result_type(result_type), offset(offset) {}
+  const Type* result_type;
+  size_t offset;
 };
 
 struct CallIntrinsicInstruction : InstructionBase {
