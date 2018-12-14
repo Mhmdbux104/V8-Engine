@@ -34,6 +34,24 @@
       "revId": "fe224444dc226de2ba5c197b910189aeca2c31ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1edb1e7c_3e5ac34b",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-14T13:30:20Z",
+      "side": 1,
+      "message": "Yup that sounds great :)",
+      "parentUuid": "08a9d10b_a6bb7cf2",
+      "revId": "fe224444dc226de2ba5c197b910189aeca2c31ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
