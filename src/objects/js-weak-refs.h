@@ -105,9 +105,19 @@ class JSWeakCell : public JSObject {
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSWeakCell);
 };
 
-class JSWeakRef : public JSWeakCell {
+class JSWeakRef : public JSObject {
  public:
+  DECL_PRINTER(JSWeakRef)
+  DECL_VERIFIER(JSWeakRef)
   DECL_CAST(JSWeakRef)
+
+  DECL_ACCESSORS(target, Object)
+
+  static const int kTargetOffset = JSObject::kHeaderSize;
+  static const int kSize = kTargetOffset + kPointerSize;
+
+  class BodyDescriptor;
+
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(JSWeakRef);
 };
