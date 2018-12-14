@@ -46,6 +46,30 @@
       "revId": "431e461bac59bd85aa7c52848df738359a067eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "704b5de5_9f4ebe14",
+        "filename": "AUTHORS",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-14T08:59:55Z",
+      "side": 1,
+      "message": "Thank you for your contribution. Sorry that the process is a bit painful",
+      "parentUuid": "1340e769_0df3545c",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 47
+      },
+      "revId": "431e461bac59bd85aa7c52848df738359a067eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
