@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a3c8cdd_bb6d996c",
+        "filename": "src/compiler/escape-analysis-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-12-14T14:51:56Z",
+      "side": 1,
+      "message": "Why is this not tagged?",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 28
+      },
+      "revId": "3463ffa28f6007f3eb32f8a268ea4b2708ca5bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cc97d5d_2d364f83",
+        "filename": "src/compiler/escape-analysis.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-12-14T14:51:56Z",
+      "side": 1,
+      "message": "I think this is Tagged size (here and below).",
+      "range": {
+        "startLine": 124,
+        "startChar": 29,
+        "endLine": 124,
+        "endChar": 35
+      },
+      "revId": "3463ffa28f6007f3eb32f8a268ea4b2708ca5bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b33203c_9bb2b8b6",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2018-12-14T14:51:56Z",
+      "side": 1,
+      "message": "Tagged?",
+      "range": {
+        "startLine": 1239,
+        "startChar": 26,
+        "endLine": 1239,
+        "endChar": 32
+      },
+      "revId": "3463ffa28f6007f3eb32f8a268ea4b2708ca5bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
