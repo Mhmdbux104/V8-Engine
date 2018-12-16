@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bff7bd6d_f2ab12e4",
+        "filename": "src/cpu-features.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-12-16T09:51:31Z",
+      "side": 1,
+      "message": "-\u003e 2018",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f92f6aa86a0b058368da0e75ca9aa2d82bc48257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7809ab60_306dda4b",
+        "filename": "src/mips/cpu-mips.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-12-16T09:51:31Z",
+      "side": 1,
+      "message": "leftover?",
+      "revId": "f92f6aa86a0b058368da0e75ca9aa2d82bc48257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "283b7c63_c30833f1",
+        "filename": "src/mips64/cpu-mips64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-12-16T09:51:31Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "f92f6aa86a0b058368da0e75ca9aa2d82bc48257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
