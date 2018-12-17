@@ -12703,6 +12703,7 @@ void JSFunction::MarkForOptimization(ConcurrencyMode mode) {
 
 // static
 void JSFunction::EnsureFeedbackVector(Handle<JSFunction> function) {
+  DCHECK(!FLAG_lite_mode);
   Isolate* const isolate = function->GetIsolate();
   DCHECK(function->shared()->is_compiled());
   if (!function->has_feedback_vector()) {

@@ -20,6 +20,8 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#ifndef V8_LITE_MODE
+
 #define SHARD_TEST_BY_2(x)    \
   TEST(x##_0) { Test##x(0); } \
   TEST(x##_1) { Test##x(1); }
@@ -2979,6 +2981,8 @@ TEST(BytecodeGraphBuilderDebuggerStatement) {
 #undef REPEAT_128
 #undef REPEAT_256
 #undef REPEAT_127
+
+#endif
 
 }  // namespace compiler
 }  // namespace internal

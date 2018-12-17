@@ -233,6 +233,12 @@ RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
     return ReadOnlyRoots(isolate).undefined_value();
   }
 
+  if (function->shared()->optimization_disabled() &&
+      function->shared()->disable_optimization_reason() ==
+          BailoutReason::kOptimizationDisabledForLiteMode) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
   // If the function is already optimized, just return.
   if (function->IsOptimized() || function->shared()->HasAsmWasmData()) {
     return ReadOnlyRoots(isolate).undefined_value();
@@ -296,6 +302,12 @@ RUNTIME_FUNCTION(Runtime_OptimizeOsr) {
   // If the function is already optimized, just return.
   if (function->IsOptimized()) return ReadOnlyRoots(isolate).undefined_value();
 
+  if (function->shared()->optimization_disabled() &&
+      function->shared()->disable_optimization_reason() ==
+          BailoutReason::kOptimizationDisabledForLiteMode) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
   // Ensure that the function is marked for non-concurrent optimization, so that
   // subsequent runs don't also optimize.
   if (!function->HasOptimizedCode()) {
@@ -328,6 +340,12 @@ RUNTIME_FUNCTION(Runtime_NeverOptimizeFunction) {
     return ReadOnlyRoots(isolate).undefined_value();
   }
   Handle<JSFunction> function = Handle<JSFunction>::cast(function_object);
+  // Return if the optimization is already disabled for lite mode. Lite mode
+  // bails out earlier without resetting profiler ticks on feedback vector.
+  if (function->shared()->disable_optimization_reason() ==
+      BailoutReason::kOptimizationDisabledForLiteMode) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
   function->shared()->DisableOptimization(
       BailoutReason::kOptimizationDisabledForTest);
   return ReadOnlyRoots(isolate).undefined_value();
