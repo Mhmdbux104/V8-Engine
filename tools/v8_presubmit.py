@@ -227,11 +227,36 @@ class SourceFileProcessor(object):
           result.append(join(root, file))
     return result
 
+class CacheableSourceFileProcessor(SourceFileProcessor):
+  """
+  Utility class that allows caching ProcessFiles() method calls.
 
-class CppLintProcessor(SourceFileProcessor):
+  In order to use it, create a ProcessFilesWithoutCaching method that returns
+  the files requiring intervention after processing the source files.
+
+  Also expects the children classes to have .use_cache and cache_file_path
+  attributes.
+  """
+
+  def ProcessFiles(self, files):
+    cache = FileContentsCache(self.cache_file_path)
+    cache.Load()
+    files = cache.FilterUnchangedFiles(files)
+    files_requiring_changes = self.ProcessFilesWithoutCaching(files)
+    for file in files_requiring_changes:
+      cache.RemoveFile(file)
+
+    cache.Save()
+    return files_requiring_changes == []
+
+
+class CppLintProcessor(CacheableSourceFileProcessor):
   """
   Lint files to check that they follow the google code style.
   """
+
+  def __init__(self, cache_file_path='.cpplint-cache'):
+    self.cache_file_path = cache_file_path
 
   def IsRelevant(self, name):
     return name.endswith('.cc') or name.endswith('.h')
@@ -260,13 +285,10 @@ class CppLintProcessor(SourceFileProcessor):
 
     return None
 
-  def ProcessFiles(self, files):
-    good_files_cache = FileContentsCache('.cpplint-cache')
-    good_files_cache.Load()
-    files = good_files_cache.FilterUnchangedFiles(files)
+  def ProcessFilesWithoutCaching(self, files):
     if len(files) == 0:
       print 'No changes in C/C++ files detected. Skipping cpplint check.'
-      return True
+      return []
 
     filters = ",".join([n for n in LINT_RULES])
     cpplint = self.GetCpplintScript(TOOLS_PATH)
@@ -286,19 +308,23 @@ class CppLintProcessor(SourceFileProcessor):
       print "\nCaught KeyboardInterrupt, terminating workers."
       sys.exit(1)
 
-    for i in range(len(files)):
-      if results[i] > 0:
-        good_files_cache.RemoveFile(files[i])
+    unformatted_files = []
+    for index, errors in enumerate(results):
+      if errors > 0:
+        unformatted_files.append(files[index])
 
-    total_errors = sum(results)
-    print "Total C/C++ files found that require formatting: %d" % total_errors
-    good_files_cache.Save()
-    return total_errors == 0
+    print "Total C/C++ files found that require formatting: %d" \
+      % len(unformatted_files)
+    return unformatted_files
 
-class TorqueFormatProcessor(SourceFileProcessor):
+
+class TorqueFormatProcessor(CacheableSourceFileProcessor):
   """
   Check .tq files to verify they follow the Torque style guide.
   """
+
+  def __init__(self, cache_file_path='.torquelint-cache'):
+    self.cache_file_path = cache_file_path
 
   def IsRelevant(self, name):
     return name.endswith('.tq')
@@ -317,13 +343,10 @@ class TorqueFormatProcessor(SourceFileProcessor):
 
     return None
 
-  def ProcessFiles(self, files):
-    good_files_cache = FileContentsCache('.torquelint-cache')
-    good_files_cache.Load()
-    files = good_files_cache.FilterUnchangedFiles(files)
+  def ProcessFilesWithoutCaching(self, files):
     if len(files) == 0:
       print 'No changes in Torque files detected. Skipping Torque lint check.'
-      return True
+      return []
 
     torquelint = self.GetTorquelintScript()
     if torquelint is None:
@@ -341,14 +364,15 @@ class TorqueFormatProcessor(SourceFileProcessor):
       print "\nCaught KeyboardInterrupt, terminating workers."
       sys.exit(1)
 
-    for i in range(len(files)):
-      if results[i] > 0:
-        good_files_cache.RemoveFile(files[i])
+    unformatted_files = []
+    for index, errors in enumerate(results):
+      if errors > 0:
+        unformatted_files.append(files[index])
 
-    total_errors = sum(results)
-    print "Total Torque files requiring formatting: %d" % total_errors
-    good_files_cache.Save()
-    return total_errors == 0
+    print "Total Torque files requiring formatting: %d" \
+      % len(unformatted_files)
+    return unformatted_files
+
 
 COPYRIGHT_HEADER_PATTERN = re.compile(
     r'Copyright [\d-]*20[0-1][0-9] the V8 project authors. All rights reserved.')
@@ -622,14 +646,21 @@ def CheckDeps(workspace):
 
 
 def PyTests(workspace):
+  # Configuring the testrunner to find modules for the unittests
+  module_path = join(workspace, 'tools')
   result = True
   for script in [
       join(workspace, 'tools', 'release', 'test_scripts.py'),
       join(workspace, 'tools', 'unittests', 'run_tests_test.py'),
-    ]:
+      join(workspace, 'tools', 'unittests', 'v8_presubmit_test.py'),
+  ]:
     print 'Running ' + script
     result &= subprocess.call(
-        [sys.executable, script], stdout=subprocess.PIPE) == 0
+      [sys.executable, script],
+      stdout=subprocess.PIPE,
+      env={"PYTHONPATH": module_path},
+    ) == 0
+
   return result
 
 
