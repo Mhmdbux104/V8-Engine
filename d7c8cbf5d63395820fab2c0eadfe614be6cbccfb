@@ -186,6 +186,30 @@
     },
     {
       "key": {
+        "uuid": "bb1f7e35_cbf988fe",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2018-12-17T14:35:09Z",
+      "side": 1,
+      "message": "I thought we were not interested in stdout? maybe I misunderstood that part. I\u0027ll change this to use head in stderr and tail in stdout.",
+      "parentUuid": "19527959_ab704670",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1bdf23a9_908f8cbe",
         "filename": "tools/jsfunfuzz/fuzz-harness.sh",
         "patchSetId": 7
