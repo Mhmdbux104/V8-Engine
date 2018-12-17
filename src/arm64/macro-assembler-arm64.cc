@@ -2423,7 +2423,7 @@ void TurboAssembler::TruncateDoubleToI(Isolate* isolate, Zone* zone,
   Push(lr, double_input);
 
   // DoubleToI preserves any registers it needs to clobber.
-  if (stub_mode == StubCallMode::kCallWasmRuntimeStub) {
+  if (stub_mode == StubCallMode::kCallWasmFunction) {
     Call(wasm::WasmCode::kDoubleToI, RelocInfo::WASM_STUB_CALL);
   } else {
     Call(BUILTIN_CODE(isolate, DoubleToI), RelocInfo::CODE_TARGET);
