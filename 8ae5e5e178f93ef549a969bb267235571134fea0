@@ -16,6 +16,24 @@
       "revId": "8ae5e5e178f93ef549a969bb267235571134fea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82bb6f70_a5672eca",
+        "filename": "test/mjsunit/harmony/weakrefs/basics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-12-17T08:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f342ccb4_b2a0ee78",
+      "revId": "8ae5e5e178f93ef549a969bb267235571134fea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
