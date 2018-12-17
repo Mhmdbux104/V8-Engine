@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db9fa81f_340a2e86",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-17T16:58:28Z",
+      "side": 1,
+      "message": "I wonder if it would be worth to have a dummy element in front of the array so that accessing -1 never results in an out-of-bounds read.",
+      "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19241a1f_773c99aa",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-17T16:58:28Z",
+      "side": 1,
+      "message": "I think this is misleading terminology. As you use the term below in \"Enlarge\", capacity typically means the size of the buffer (i.e. of type size_t), and not a pointer to the end of the buffer. Also \"end_\" is misleading, because there are two types of end here, the end of the internal storage, and the end of the contained data. I think you should be more explicit, e.g. buffer_end_ and content_end_, or something similar.",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 14
+      },
+      "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b02a88e_6b67e83e",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-17T16:58:28Z",
+      "side": 1,
+      "message": "why is this a char array and not a T array?",
+      "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f56e9f8f_7c277976",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-17T16:58:28Z",
+      "side": 1,
+      "message": "Is \"Enlarge\" a canonical name? In WebAssembly it\u0027s called \"Grow\". We could reuse the term here.",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8d106c0_b89faa27",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-17T16:58:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t in_use and old_capacity always be the same?",
+      "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d44b1a0_13e5f095",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-17T16:58:28Z",
+      "side": 1,
+      "message": "I think it would be nice to store this memory in a unique_ptr to avoid potential lifetime issues.",
+      "range": {
+        "startLine": 82,
+        "startChar": 42,
+        "endLine": 82,
+        "endChar": 48
+      },
+      "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
