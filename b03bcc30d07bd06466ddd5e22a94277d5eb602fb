@@ -22,6 +22,30 @@
       "revId": "b03bcc30d07bd06466ddd5e22a94277d5eb602fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "919dd6c8_bbd2032a",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-17T13:40:56Z",
+      "side": 1,
+      "message": "Yup good point - I\u0027ll rename in a followup.",
+      "parentUuid": "ecd792b3_1eaef86b",
+      "range": {
+        "startLine": 1254,
+        "startChar": 33,
+        "endLine": 1254,
+        "endChar": 51
+      },
+      "revId": "b03bcc30d07bd06466ddd5e22a94277d5eb602fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
