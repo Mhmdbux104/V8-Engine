@@ -3490,6 +3490,14 @@ if (v8_use_snapshot && current_toolchain == v8_snapshot_toolchain) {
       ":v8_nosnapshot",
       "//build/win:default_exe_manifest",
     ]
+
+    if (target_os == "mac") {
+      defines = [ "V8_TARGET_OS_MACOSX" ]
+    } else if (target_os == "aix") {
+      defines = [ "V8_TARGET_OS_AIX" ]
+    } else if (target_os == "win") {
+      defines = [ "V8_TARGET_OS_WIN" ]
+    }
   }
 }
 
