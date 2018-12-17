@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a5f0f14_a1a34326",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-17T22:53:44Z",
+      "side": 1,
+      "message": "This isn\u0027t idiomatic. Please do this:\n  icu::Locale* icu_locale \u003d date_time_format-\u003eicu_locale()-\u003eraw();\n  std::string \u003d Intl::ToLanguageTag(*icu_locale);\n  Handle\u003cString\u003e locale \u003d factory-\u003eNewStringFromAsciiChecked(locale_str.c_str());",
+      "revId": "1ca6d105cefcc062b15871e9412a1cce4c60acc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
