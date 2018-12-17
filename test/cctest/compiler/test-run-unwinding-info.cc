@@ -16,6 +16,7 @@ namespace internal {
 namespace compiler {
 
 TEST(RunUnwindingInfo) {
+  if (FLAG_lite_mode) return;
   FLAG_always_opt = true;
   FLAG_perf_prof_unwinding_info = true;
 
