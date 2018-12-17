@@ -51,8 +51,16 @@ if [ "$3" == "--download" ]; then
     cat << EOF | patch -s -p0 -d "$v8_root"
 --- tools/jsfunfuzz/jsfunfuzz/multi_timed_run.py~
 +++ tools/jsfunfuzz/jsfunfuzz/multi_timed_run.py
-@@ -125,7 +125,7 @@
- 
+@@ -118,14 +118,14 @@
+def showtail(logfilename):
+-   cmd = "tail -n 20 %s" % logfilename
++   cmd = "head -n 40 %s" % logfilename
+    print cmd
+    print ""
+    os.system(cmd)
+    print ""
+    print ""
+
  def many_timed_runs():
      iteration = 0
 -    while True:
