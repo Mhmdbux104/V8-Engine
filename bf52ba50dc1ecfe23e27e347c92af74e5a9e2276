@@ -1,0 +1,273 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58e47be8_06266b93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "Please use a footer for this flag:\n\n  No-Try: true\n\nand move it to other footers below. Both are supported, but AFAIK the older format is deprecated and discouraged.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5349bb5e_2370a825",
+        "filename": "tools/unittests/v8_presubmit_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "Please make sure to delete this fire in tearDown. According to https://www.logilab.org/blogentry/17873, you\u0027ll need to keep the file descriptor returned as the first return value by tempfile.mkstemp for this to work correctly.",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "799a95ce_e58e60f6",
+        "filename": "tools/unittests/v8_presubmit_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "Please use methods provided by unittest.TestCase:\n\n  self.assertEqual(len(unchanged_files), 2)\n\nhere and self.assertListEqual() method for asserts below. They generate a nicer error message.",
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de2695c9_512f0362",
+        "filename": "tools/unittests/v8_presubmit_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "Please use CamelCase (starting with upper case letter) for all class names including ones defined inside functions for testing purposes.",
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b12aba1_7b8cd71e",
+        "filename": "tools/unittests/v8_presubmit_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "Maybe call this \u0027inner_self\u0027 to allow calling self.assertListEqual in assert below. Alternatively you can add this line just before class definition:\n\n  assertListEqual \u003d self.assertListEqual\n\nand then use it without self. prefix:\n\n  assertListEqual(files, [])",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90d583c5_908fa1d2",
+        "filename": "tools/unittests/v8_presubmit_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "nit: This should fit on a single line.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "917a8dbf_fb4ffacc",
+        "filename": "tools/unittests/v8_presubmit_test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "Same comments for this test as for the one above.",
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f66234_b4a70ed5",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "Please make this a static method in the CacheableSourceFileProcessor class:\n\n  @staticmethod\n  def DetectUnformattedFiles(command, worker):\n\nbecause its used in subclasses and nowhere else.",
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d9b8e2b_512631f7",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "I think you forgot to pass this too.",
+      "range": {
+        "startLine": 255,
+        "startChar": 43,
+        "endLine": 255,
+        "endChar": 48
+      },
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baaede37_9ae43679",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we be terminating workers before exiting as we say above? Or is this handled on the worker-side somehow?",
+      "range": {
+        "startLine": 262,
+        "startChar": 4,
+        "endLine": 262,
+        "endChar": 15
+      },
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c2e5c5_560cbd71",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "nit: we do not use backslash in infra code, please just add parentheses like this to keep it under 80 chars:\n\n    print (\n        \u0027Total C/C++ files found that require formatting: %d\u0027 %\n        len(unformatted_files))\n\nAlso please note that I\u0027ve changed string to use single quotes. Although Python supports either, in infra code we mostly use single quotes for string constants.",
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18f5aefe_78a00c9e",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "Where is this coming from? Shouldn\u0027t this be torquelint from above?",
+      "range": {
+        "startLine": 363,
+        "startChar": 31,
+        "endLine": 363,
+        "endChar": 47
+      },
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42eb071d_aa6f9764",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T18:57:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this method return a list rather than bool? That\u0027s what ProcessFiles in parent class seems to expect.",
+      "range": {
+        "startLine": 369,
+        "startChar": 4,
+        "endLine": 369,
+        "endChar": 34
+      },
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
