@@ -16,6 +16,24 @@
       "revId": "83e991865341408608d619fc3c04bbecc6cab3b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8d42a2f_51f77485",
+        "filename": "src/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-17T14:36:33Z",
+      "side": 1,
+      "message": "Ack, thanks - I\u0027ll revert the wasm part.",
+      "parentUuid": "55c0fa27_285798eb",
+      "revId": "83e991865341408608d619fc3c04bbecc6cab3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
