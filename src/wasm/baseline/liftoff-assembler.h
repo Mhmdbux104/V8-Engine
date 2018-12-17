@@ -40,8 +40,40 @@ class SmallVector {
 
  public:
   SmallVector() = default;
+  SmallVector(const SmallVector& other) { *this = other; }
+  SmallVector(SmallVector&& other) { *this = std::move(other); }
+
   ~SmallVector() {
-    if (begin_ != reinterpret_cast<T*>(inline_storage_)) free(begin_);
+    if (is_big()) free(begin_);
+  }
+
+  SmallVector& operator=(const SmallVector& other) {
+    size_t other_size = other.size();
+    if (capacity() < other_size) {
+      // Create large-enough heap-allocated storage.
+      if (is_big()) free(begin_);
+      size_t capacity = base::bits::RoundUpToPowerOfTwo(other_size * 3 / 2);
+      begin_ = reinterpret_cast<T*>(malloc(sizeof(T) * capacity));
+      capacity_ = begin_ + capacity;
+    }
+    memcpy(begin_, other.begin_, sizeof(T) * other_size);
+    end_ = begin_ + other_size;
+    return *this;
+  }
+
+  SmallVector& operator=(SmallVector&& other) {
+    if (other.is_big()) {
+      if (is_big()) free(begin_);
+      begin_ = other.begin_;
+      end_ = other.end_;
+      capacity_ = other.capacity_;
+      other.reset();
+    } else {
+      size_t other_size = other.size();
+      memcpy(begin_, other.begin_, sizeof(T) * other_size);
+      end_ = begin_ + other_size;
+    }
+    return *this;
   }
 
   T* data() const { return begin_; }
@@ -55,9 +87,19 @@ class SmallVector {
     return end_[-1];
   }
 
+  T& operator[](size_t index) {
+    DCHECK_GT(size(), index);
+    return begin_[index];
+  }
+
+  const T& operator[](size_t index) const {
+    DCHECK_GT(size(), index);
+    return begin_[index];
+  }
+
   template <typename... Args>
   void emplace_back(Args&&... args) {
-    if (V8_UNLIKELY(end_ == capacity_)) Enlarge();
+    if (V8_UNLIKELY(end_ == capacity_)) Enlarge(0);
     new (end_) T(std::forward<Args>(args)...);
     ++end_;
   }
@@ -67,27 +109,44 @@ class SmallVector {
     end_ -= count;
   }
 
+  void resize_no_init(size_t new_size) {
+    if (new_size > capacity()) Enlarge(new_size);
+    end_ = begin_ + new_size;
+  }
+
   void clear() { end_ = begin_; }
 
  private:
   T* begin_ = reinterpret_cast<T*>(inline_storage_);
-  T* end_ = reinterpret_cast<T*>(inline_storage_);
-  T* capacity_ = reinterpret_cast<T*>(inline_storage_) + kInlineSize;
-  char inline_storage_[sizeof(T) * kInlineSize];
+  T* end_ = begin_;
+  T* capacity_ = begin_ + kInlineSize;
+  typename std::aligned_storage<sizeof(T), alignof(T)>::type
+      inline_storage_[kInlineSize];
 
-  void Enlarge() {
-    size_t old_capacity = capacity_ - begin_;
+  void Enlarge(size_t min_capacity) {
+    size_t old_capacity = capacity();
     size_t in_use = end_ - begin_;
-    size_t new_capacity = base::bits::RoundUpToPowerOfTwo(2 * old_capacity);
+    size_t new_capacity = base::bits::RoundUpToPowerOfTwo(
+        std::max(min_capacity, 2 * old_capacity));
     T* new_storage = reinterpret_cast<T*>(malloc(sizeof(T) * new_capacity));
     memcpy(new_storage, begin_, sizeof(T) * in_use);
-    if (begin_ != reinterpret_cast<T*>(inline_storage_)) free(begin_);
+    if (is_big()) free(begin_);
     begin_ = new_storage;
     end_ = new_storage + in_use;
     capacity_ = new_storage + new_capacity;
   }
 
-  DISALLOW_COPY_AND_ASSIGN(SmallVector);
+  bool is_big() const {
+    return begin_ != reinterpret_cast<const T*>(inline_storage_);
+  }
+
+  size_t capacity() const { return capacity_ - begin_; }
+
+  void reset() {
+    begin_ = reinterpret_cast<T*>(inline_storage_);
+    end_ = begin_;
+    capacity_ = begin_ + kInlineSize;
+  }
 };
 
 class LiftoffAssembler : public TurboAssembler {
@@ -177,8 +236,7 @@ class LiftoffAssembler : public TurboAssembler {
     CacheState(CacheState&&) = default;
     CacheState& operator=(CacheState&&) = default;
 
-    // TODO(clemensh): Improve memory management here; avoid std::vector.
-    std::vector<VarState> stack_state;
+    SmallVector<VarState, 8> stack_state;
     LiftoffRegList used_registers;
     uint32_t register_use_count[kAfterMaxLiftoffRegCode] = {0};
     LiftoffRegList last_spilled_regs;
