@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61ea53d6_33d4bb01",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2945,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-17T12:48:40Z",
+      "side": 1,
+      "message": "FullObjectSlot(...).load()",
+      "range": {
+        "startLine": 2945,
+        "startChar": 26,
+        "endLine": 2945,
+        "endChar": 64
+      },
+      "revId": "5b6c2eff85d7647cc84495c697d38a65a599008c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2722545_b7ee8cb4",
+        "filename": "src/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3006,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-17T12:48:40Z",
+      "side": 1,
+      "message": "FullObjectSlot(argument_slot).load()",
+      "revId": "5b6c2eff85d7647cc84495c697d38a65a599008c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "455202bd_375813ba",
+        "filename": "src/handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-17T12:48:40Z",
+      "side": 1,
+      "message": "Ditto. Maybe even the location_ should be a FullObjectSlot.",
+      "revId": "5b6c2eff85d7647cc84495c697d38a65a599008c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
