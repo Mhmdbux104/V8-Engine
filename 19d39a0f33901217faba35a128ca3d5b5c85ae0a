@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07e9e559_d72b8c79",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-17T05:04:23Z",
+      "side": 0,
+      "message": "so happy this is no longer required :)",
+      "revId": "19d39a0f33901217faba35a128ca3d5b5c85ae0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

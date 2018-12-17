@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f342ccb4_b2a0ee78",
+        "filename": "test/mjsunit/harmony/weakrefs/basics.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-17T05:04:23Z",
+      "side": 1,
+      "message": "Please add a test that calls the the WeakRef constructor without the new keyword",
+      "revId": "8ae5e5e178f93ef549a969bb267235571134fea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
