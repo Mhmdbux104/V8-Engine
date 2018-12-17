@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "782288ae_7346c3b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-17T12:12:28Z",
+      "side": 1,
+      "message": "You can add here:\nNOTRY\u003dtrue\n\nso that not all trybots are run on this change. Presubmit will still run.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "b07f04de39475b02657d43cec0313ff4924bc076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d96b0a_14cd2920",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-17T12:12:28Z",
+      "side": 1,
+      "message": "Maybe rather add an init method here and let the subclasses call super.",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 13
+      },
+      "revId": "b07f04de39475b02657d43cec0313ff4924bc076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f72754a_f8fe9284",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-17T12:12:28Z",
+      "side": 1,
+      "message": "Is it feasible to share more code in the new superclass? E.g. this whole piece seems very similar between torque and lint. We could also just generalize the error message...",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 318,
+        "endChar": 28
+      },
+      "revId": "b07f04de39475b02657d43cec0313ff4924bc076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
