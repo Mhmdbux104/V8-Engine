@@ -239,14 +239,19 @@ class CacheableSourceFileProcessor(SourceFileProcessor):
   """
 
   def ProcessFiles(self, files):
-    cache = FileContentsCache(self.cache_file_path)
-    cache.Load()
-    files = cache.FilterUnchangedFiles(files)
-    files_requiring_changes = self.ProcessFilesWithoutCaching(files)
-    for file in files_requiring_changes:
-      cache.RemoveFile(file)
+    if self.use_cache:
+      cache = FileContentsCache(self.cache_file_path)
+      cache.Load()
+      files = cache.FilterUnchangedFiles(files)
 
-    cache.Save()
+    files_requiring_changes = self.ProcessFilesWithoutCaching(files)
+
+    if self.use_cache:
+      for file in files_requiring_changes:
+        cache.RemoveFile(file)
+
+      cache.Save()
+
     return files_requiring_changes == []
 
 
@@ -255,7 +260,8 @@ class CppLintProcessor(CacheableSourceFileProcessor):
   Lint files to check that they follow the google code style.
   """
 
-  def __init__(self, cache_file_path='.cpplint-cache'):
+  def __init__(self, use_cache=True, cache_file_path='.cpplint-cache'):
+    self.use_cache = use_cache
     self.cache_file_path = cache_file_path
 
   def IsRelevant(self, name):
@@ -323,7 +329,8 @@ class TorqueFormatProcessor(CacheableSourceFileProcessor):
   Check .tq files to verify they follow the Torque style guide.
   """
 
-  def __init__(self, cache_file_path='.torquelint-cache'):
+  def __init__(self, use_cache=True, cache_file_path='.torquelint-cache'):
+    self.use_cache = use_cache
     self.cache_file_path = cache_file_path
 
   def IsRelevant(self, name):
@@ -669,6 +676,9 @@ def GetOptions():
   result = optparse.OptionParser()
   result.add_option('--no-lint', help="Do not run cpplint", default=False,
                     action="store_true")
+  result.add_option('--no-linter-cache', help="Do not cache linter results", default=False,
+                    action="store_true")
+
   return result
 
 
@@ -679,11 +689,13 @@ def Main():
   success = True
   print "Running checkdeps..."
   success &= CheckDeps(workspace)
+  use_linter_cache = not options.no_linter_cache
   if not options.no_lint:
     print "Running C++ lint check..."
-    success &= CppLintProcessor().RunOnPath(workspace)
+    success &= CppLintProcessor(use_cache=use_linter_cache).RunOnPath(workspace)
+
   print "Running Torque formatting check..."
-  success &= TorqueFormatProcessor().RunOnPath(workspace)
+  success &= TorqueFormatProcessor(use_cache=use_linter_cache).RunOnPath(workspace)
   print "Running copyright header, trailing whitespaces and " \
         "two empty lines between declarations check..."
   success &= SourceProcessor().RunOnPath(workspace)
