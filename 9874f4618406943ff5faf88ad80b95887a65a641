@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85ac3c59_a32a1c04",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-17T08:49:13Z",
+      "side": 1,
+      "message": "A MaybeObjectHandle internally stores a handle to the heap object, so this has two problems:\n1) It keeps the context alive (like a strong reference); see documentation: https://cs.chromium.org/chromium/src/v8/src/maybe-handles.h?l\u003d91\n2) It needs a HandleScope in which the handle lives.\n\nI think we cannot use MaybeObjectHandle here. We should use an ordinary weak global handle, see e.g. here: https://cs.chromium.org/chromium/src/v8/src/wasm/wasm-interpreter.cc?l\u003d3106\nNote that you cannot access the global handle any more after the finalizer has executed (because of GlobalHandles::Destroy), so the finalizer should also clear the handle in this callback. Since it will be stored as Handle\u003cContext\u003e, you can just assign an empty handle to it.\nAlso, don\u0027t forget to destroy the GlobalHandle when the callback is deleted, otherwise we leak GlobalHandles, at least as long as the context stays alive.",
+      "revId": "9874f4618406943ff5faf88ad80b95887a65a641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

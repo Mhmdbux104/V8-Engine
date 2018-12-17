@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "bca0245d_7263fbda",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4493,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-17T08:49:13Z",
+      "side": 1,
+      "message": "Ack, thanks. @Andreas: I was asking for a more general type for the parameter, to avoid forcing the caller to store the URL in a std::string. I don\u0027t know the KURL type, but it\u0027s probably similar to std::string. All we need (or needed) here is something that points to byte data. The caller can still store this in a std::string or KURL if he likes, but this API should not care.\nNow that the argument is gone, this is irrelevant anyway.",
+      "parentUuid": "b0858c77_ebd7b3ab",
+      "revId": "c9718703eb5729db75556b78f0c5a04c8936c432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc7694f1_5f1ceacc",
         "filename": "src/wasm/streaming-decoder.cc",
         "patchSetId": 3
