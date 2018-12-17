@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73c1c970_51fab245",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 3494,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-17T08:31:36Z",
+      "side": 1,
+      "message": "This feels a bit strange to me - we introduce V8_TARGET_OS macros only for a subset of OS\u0027s, and only within the mksnapshot target? The remaining code doesn\u0027t know about target os\u0027s at all? \n\nI also don\u0027t understand how cross compilation works in general without using similar defines in codegen. E.g. for x64 Windows we\u0027d have to generate builtins with a different calling convention than x64 Linux.\n\nIs there a design doc or previous discussion for this somewhere?",
+      "revId": "5ff2ab1ae2d181d7dac7e68e3fc3f55e4f141094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe294a10_4eaff9a7",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-17T08:31:36Z",
+      "side": 1,
+      "message": "There\u0027s another one here.",
+      "revId": "5ff2ab1ae2d181d7dac7e68e3fc3f55e4f141094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f00c2722_54b1d43f",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-17T08:31:36Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "5ff2ab1ae2d181d7dac7e68e3fc3f55e4f141094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
