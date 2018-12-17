@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9d3f7756_1a31bdd6",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 3494,
+      "author": {
+        "id": 1116524
+      },
+      "writtenOn": "2018-12-17T19:30:10Z",
+      "side": 1,
+      "message": "afaict, this is the only V8 host binary whose behavior should depend on the target system/architecture rather than the host system/architecture. There already are a bunch of V8_TARGET_ARCH_* macros defined above in this file. Would you like me to move this logic there? I only included the targets that has some specific effect in this file, I could add the others too if you feel strongly about it.\nI did not write a design doc, I was simply testing the Fuchsia build on Mac, which had become broken and came up with this fix.",
+      "parentUuid": "73c1c970_51fab245",
+      "revId": "5ff2ab1ae2d181d7dac7e68e3fc3f55e4f141094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe294a10_4eaff9a7",
         "filename": "src/snapshot/embedded-file-writer.cc",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "dd800843_679e7a00",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1116524
+      },
+      "writtenOn": "2018-12-17T19:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe294a10_4eaff9a7",
+      "revId": "5ff2ab1ae2d181d7dac7e68e3fc3f55e4f141094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f00c2722_54b1d43f",
         "filename": "src/snapshot/embedded-file-writer.cc",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "5ff2ab1ae2d181d7dac7e68e3fc3f55e4f141094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d69e282_2dcdcd0f",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1116524
+      },
+      "writtenOn": "2018-12-17T19:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f00c2722_54b1d43f",
+      "revId": "5ff2ab1ae2d181d7dac7e68e3fc3f55e4f141094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
