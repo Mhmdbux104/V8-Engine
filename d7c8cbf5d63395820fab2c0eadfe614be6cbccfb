@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8435d144_f9198aa9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-17T12:22:15Z",
+      "side": 1,
+      "message": "Why should we stop collecting this? I see in the log from link below:\ntail -n 20 w72\n(for the stdout, which is good and should stay like that)\ntail -n 20 err-w72\n(for the stderr, which should be turned into using head instead)\n\nThe full log archive should also not be changed and should continue to contain all stdout and err logs.",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 76
+      },
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19527959_ab704670",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-17T12:22:15Z",
+      "side": 1,
+      "message": "Will this not also use tail on the stdout? For stdout we are happy with the tail, while for stderr we\u0027d like to see the head.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
