@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55c0fa27_285798eb",
+        "filename": "src/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-17T14:29:16Z",
+      "side": 1,
+      "message": "Nah, this renaming is confusing. We already have CallDescriptor::kCallWasmFunction. Note that StubCallMode::kCallWasmRuntimeStub never calls actual wasm functions, but special stubs (trampolines) that have been created in the wasm code space to call the actual runtime functions.\nThose can be removed once we don\u0027t need to be able to switch back to on-heap builtins, but for now we need those stubs. And we should differentiate them from actual wasm functions.",
+      "revId": "83e991865341408608d619fc3c04bbecc6cab3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
