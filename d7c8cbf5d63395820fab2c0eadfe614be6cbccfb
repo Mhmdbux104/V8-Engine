@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "03564881_c666f083",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T19:15:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "61cd4b85_bd231376",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 68
+      },
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "332a1fd0_ecf2869a",
         "filename": "tools/jsfunfuzz/fuzz-harness.sh",
         "patchSetId": 7
