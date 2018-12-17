@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "86e8b43f_a4d5f0d7",
+        "filename": "src/cpu-features.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-12-17T08:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff7bd6d_f2ab12e4",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f92f6aa86a0b058368da0e75ca9aa2d82bc48257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7809ab60_306dda4b",
         "filename": "src/mips/cpu-mips.cc",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "f92f6aa86a0b058368da0e75ca9aa2d82bc48257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "259c25b6_a6decacf",
+        "filename": "src/mips/cpu-mips.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-12-17T08:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7809ab60_306dda4b",
+      "revId": "f92f6aa86a0b058368da0e75ca9aa2d82bc48257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "f92f6aa86a0b058368da0e75ca9aa2d82bc48257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3e64255_eb117a92",
+        "filename": "src/mips64/cpu-mips64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-12-17T08:53:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "283b7c63_c30833f1",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "f92f6aa86a0b058368da0e75ca9aa2d82bc48257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
