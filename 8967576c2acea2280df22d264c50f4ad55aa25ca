@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13e04264_6ef51474",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-17T09:20:55Z",
+      "side": 1,
+      "message": "Nit: Weird reformatting or so I presume.",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92938cf4_e3228c5b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-17T09:20:55Z",
+      "side": 1,
+      "message": "You can\u0027t assign to a call. Also, shouldn\u0027t that be c[tmp]?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

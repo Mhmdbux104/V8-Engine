@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0deded4b_3838894f",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-17T09:20:55Z",
+      "side": 1,
+      "message": "LHS",
+      "revId": "095a72c1fcfb97f40c840f969b7788fd6369ae73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
