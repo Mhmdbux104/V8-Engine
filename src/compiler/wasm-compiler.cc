@@ -318,12 +318,12 @@ void WasmGraphBuilder::StackCheck(wasm::WasmCodePosition position,
     // Build and cache the stack check call operator and the constant
     // representing the stack check code.
     auto call_descriptor = Linkage::GetStubCallDescriptor(
-        mcgraph()->zone(),                    // zone
-        NoContextDescriptor{},                // descriptor
-        0,                                    // stack parameter count
-        CallDescriptor::kNoFlags,             // flags
-        Operator::kNoProperties,              // properties
-        StubCallMode::kCallWasmRuntimeStub);  // stub call mode
+        mcgraph()->zone(),                 // zone
+        NoContextDescriptor{},             // descriptor
+        0,                                 // stack parameter count
+        CallDescriptor::kNoFlags,          // flags
+        Operator::kNoProperties,           // properties
+        StubCallMode::kCallWasmFunction);  // stub call mode
     // A direct call to a wasm runtime stub defined in this module.
     // Just encode the stub index. This will be patched at relocation.
     stack_check_code_node_.set(mcgraph()->RelocatableIntPtrConstant(
@@ -2057,7 +2057,7 @@ Node* WasmGraphBuilder::MemoryGrow(Node* input) {
       interface_descriptor.GetStackParameterCount(),  // stack parameter count
       CallDescriptor::kNoFlags,                       // flags
       Operator::kNoProperties,                        // properties
-      StubCallMode::kCallWasmRuntimeStub);            // stub call mode
+      StubCallMode::kCallWasmFunction);               // stub call mode
   // A direct call to a wasm runtime stub defined in this module.
   // Just encode the stub index. This will be patched at relocation.
   Node* call_target = mcgraph()->RelocatableIntPtrConstant(
@@ -2179,7 +2179,7 @@ Node* WasmGraphBuilder::Throw(uint32_t exception_index,
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       mcgraph()->zone(), interface_descriptor,
       interface_descriptor.GetStackParameterCount(), CallDescriptor::kNoFlags,
-      Operator::kNoProperties, StubCallMode::kCallWasmRuntimeStub);
+      Operator::kNoProperties, StubCallMode::kCallWasmFunction);
   Node* call_target = mcgraph()->RelocatableIntPtrConstant(
       wasm::WasmCode::kWasmThrow, RelocInfo::WASM_STUB_CALL);
   return SetEffect(SetControl(
@@ -2232,7 +2232,7 @@ Node* WasmGraphBuilder::Rethrow(Node* except_obj) {
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       mcgraph()->zone(), interface_descriptor,
       interface_descriptor.GetStackParameterCount(), CallDescriptor::kNoFlags,
-      Operator::kNoProperties, StubCallMode::kCallWasmRuntimeStub);
+      Operator::kNoProperties, StubCallMode::kCallWasmFunction);
   Node* call_target = mcgraph()->RelocatableIntPtrConstant(
       wasm::WasmCode::kWasmThrow, RelocInfo::WASM_STUB_CALL);
   return SetEffect(SetControl(
@@ -4156,7 +4156,7 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
           mcgraph()->zone(), interface_descriptor,
           interface_descriptor.GetStackParameterCount(),
           CallDescriptor::kNoFlags, Operator::kNoProperties,
-          StubCallMode::kCallWasmRuntimeStub);
+          StubCallMode::kCallWasmFunction);
       Node* call_target = mcgraph()->RelocatableIntPtrConstant(
           wasm::WasmCode::kWasmAtomicWake, RelocInfo::WASM_STUB_CALL);
       node = graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
@@ -4184,7 +4184,7 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
           mcgraph()->zone(), interface_descriptor,
           interface_descriptor.GetStackParameterCount(),
           CallDescriptor::kNoFlags, Operator::kNoProperties,
-          StubCallMode::kCallWasmRuntimeStub);
+          StubCallMode::kCallWasmFunction);
       Node* call_target = mcgraph()->RelocatableIntPtrConstant(
           wasm::WasmCode::kWasmI32AtomicWait, RelocInfo::WASM_STUB_CALL);
       node = graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
@@ -4218,7 +4218,7 @@ Node* WasmGraphBuilder::AtomicOp(wasm::WasmOpcode opcode, Node* const* inputs,
           mcgraph()->zone(), interface_descriptor,
           interface_descriptor.GetStackParameterCount(),
           CallDescriptor::kNoFlags, Operator::kNoProperties,
-          StubCallMode::kCallWasmRuntimeStub);
+          StubCallMode::kCallWasmFunction);
       Node* call_target = mcgraph()->RelocatableIntPtrConstant(
           wasm::WasmCode::kWasmI64AtomicWait, RelocInfo::WASM_STUB_CALL);
       node = graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
@@ -4402,7 +4402,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   Node* BuildAllocateHeapNumberWithValue(Node* value, Node* control) {
     MachineOperatorBuilder* machine = mcgraph()->machine();
     CommonOperatorBuilder* common = mcgraph()->common();
-    Node* target = (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
+    Node* target = (stub_mode_ == StubCallMode::kCallWasmFunction)
                        ? mcgraph()->RelocatableIntPtrConstant(
                              wasm::WasmCode::kWasmAllocateHeapNumber,
                              RelocInfo::WASM_STUB_CALL)
@@ -4581,7 +4581,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         mcgraph()->zone(), TypeConversionDescriptor{}, 0,
         CallDescriptor::kNoFlags, Operator::kNoProperties, stub_mode_);
     Node* stub_code =
-        (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
+        (stub_mode_ == StubCallMode::kCallWasmFunction)
             ? mcgraph()->RelocatableIntPtrConstant(
                   wasm::WasmCode::kWasmToNumber, RelocInfo::WASM_STUB_CALL)
             : jsgraph()->HeapConstant(BUILTIN_CODE(isolate_, ToNumber));
@@ -4679,7 +4679,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         stub_mode_);                                    // stub call mode
 
     Node* target =
-        (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
+        (stub_mode_ == StubCallMode::kCallWasmFunction)
             ? mcgraph()->RelocatableIntPtrConstant(
                   wasm::WasmCode::kBigIntToWasmI64, RelocInfo::WASM_STUB_CALL)
             : jsgraph()->HeapConstant(BUILTIN_CODE(isolate_, I64ToBigInt));
@@ -4690,7 +4690,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   }
 
   Node* BuildChangeBigIntToInt64(Node* input, Node* context) {
-    DCHECK_EQ(stub_mode_, StubCallMode::kCallOnHeapBuiltin);
+    DCHECK_EQ(stub_mode_, StubCallMode::kCallCodeObject);
 
     BigIntToI64Descriptor interface_descriptor;
 
@@ -4700,7 +4700,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         interface_descriptor.GetStackParameterCount(),  // stack parameter count
         CallDescriptor::kNoFlags,                       // flags
         Operator::kNoProperties,                        // properties
-        StubCallMode::kCallOnHeapBuiltin);              // stub call mode
+        StubCallMode::kCallCodeObject);                 // stub call mode
 
     Node* target = jsgraph()->HeapConstant(BUILTIN_CODE(isolate_, BigIntToI64));
 
@@ -5074,7 +5074,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         auto call_descriptor = Linkage::GetStubCallDescriptor(
             graph()->zone(), CallTrampolineDescriptor{}, wasm_count + 1,
             CallDescriptor::kNoFlags, Operator::kNoProperties,
-            StubCallMode::kCallWasmRuntimeStub);
+            StubCallMode::kCallWasmFunction);
 
         // Convert wasm numbers to JS values.
         pos = AddArgumentNodes(args, pos, wasm_count, sig_);
@@ -5292,7 +5292,7 @@ MaybeHandle<Code> CompileJSToWasmWrapper(Isolate* isolate,
   Node* effect = nullptr;
 
   WasmWrapperGraphBuilder builder(&zone, &jsgraph, sig, nullptr,
-                                  StubCallMode::kCallOnHeapBuiltin);
+                                  StubCallMode::kCallCodeObject);
   builder.set_control_ptr(&control);
   builder.set_effect_ptr(&effect);
   builder.BuildJSToWasmWrapper(is_import);
@@ -5569,7 +5569,7 @@ wasm::WasmCode* CompileWasmImportCallWrapper(Isolate* isolate,
       source_positions ? new (&zone) SourcePositionTable(&graph) : nullptr;
 
   WasmWrapperGraphBuilder builder(&zone, &jsgraph, sig, source_position_table,
-                                  StubCallMode::kCallWasmRuntimeStub);
+                                  StubCallMode::kCallWasmFunction);
   builder.set_control_ptr(&control);
   builder.set_effect_ptr(&effect);
   builder.BuildWasmImportCallWrapper(kind);
@@ -5612,7 +5612,7 @@ wasm::WasmCode* CompileWasmInterpreterEntry(Isolate* isolate,
   Node* effect = nullptr;
 
   WasmWrapperGraphBuilder builder(&zone, &jsgraph, sig, nullptr,
-                                  StubCallMode::kCallWasmRuntimeStub);
+                                  StubCallMode::kCallWasmFunction);
   builder.set_control_ptr(&control);
   builder.set_effect_ptr(&effect);
   builder.BuildWasmInterpreterEntry(func_index);
@@ -5650,7 +5650,7 @@ MaybeHandle<Code> CompileCWasmEntry(Isolate* isolate, wasm::FunctionSig* sig) {
   Node* effect = nullptr;
 
   WasmWrapperGraphBuilder builder(&zone, &jsgraph, sig, nullptr,
-                                  StubCallMode::kCallOnHeapBuiltin);
+                                  StubCallMode::kCallCodeObject);
   builder.set_control_ptr(&control);
   builder.set_effect_ptr(&effect);
   builder.BuildCWasmEntry();

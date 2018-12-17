@@ -204,7 +204,7 @@ class OutOfLineTruncateDoubleToI final : public OutOfLineCode {
     unwinding_info_writer_->MaybeIncreaseBaseOffsetAt(__ pc_offset(),
                                                       kDoubleSize);
     __ Movsd(MemOperand(rsp, 0), input_);
-    if (stub_mode_ == StubCallMode::kCallWasmRuntimeStub) {
+    if (stub_mode_ == StubCallMode::kCallWasmFunction) {
       // A direct call to a wasm runtime stub defined in this module.
       // Just encode the stub index. This will be patched when the code
       // is added to the native module and copied into wasm code space.
@@ -257,7 +257,7 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
     SaveFPRegsMode const save_fp_mode =
         frame()->DidAllocateDoubleRegisters() ? kSaveFPRegs : kDontSaveFPRegs;
 
-    if (stub_mode_ == StubCallMode::kCallWasmRuntimeStub) {
+    if (stub_mode_ == StubCallMode::kCallWasmFunction) {
       // A direct call to a wasm runtime stub defined in this module.
       // Just encode the stub index. This will be patched when the code
       // is added to the native module and copied into wasm code space.
@@ -718,7 +718,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       if (HasImmediateInput(instr, 0)) {
         Constant constant = i.ToConstant(instr->InputAt(0));
         Address wasm_code = static_cast<Address>(constant.ToInt64());
-        if (DetermineStubCallMode() == StubCallMode::kCallWasmRuntimeStub) {
+        if (DetermineStubCallMode() == StubCallMode::kCallWasmFunction) {
           __ near_call(wasm_code, constant.rmode());
         } else {
           if (HasCallDescriptorFlag(instr, CallDescriptor::kRetpoline)) {
@@ -770,7 +770,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       if (HasImmediateInput(instr, 0)) {
         Constant constant = i.ToConstant(instr->InputAt(0));
         Address wasm_code = static_cast<Address>(constant.ToInt64());
-        if (DetermineStubCallMode() == StubCallMode::kCallWasmRuntimeStub) {
+        if (DetermineStubCallMode() == StubCallMode::kCallWasmFunction) {
           __ near_jmp(wasm_code, constant.rmode());
         } else {
           __ Move(kScratchRegister, wasm_code, constant.rmode());
