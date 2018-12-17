@@ -51,8 +51,30 @@ if [ "$3" == "--download" ]; then
     cat << EOF | patch -s -p0 -d "$v8_root"
 --- tools/jsfunfuzz/jsfunfuzz/multi_timed_run.py~
 +++ tools/jsfunfuzz/jsfunfuzz/multi_timed_run.py
-@@ -125,7 +125,7 @@
- 
+@@ -43,11 +43,11 @@
+        if pid == 0:  # Child
+            # redirect stderr too (to a separate file, for now)
+-           so = file(stdoutfn, 'w')
++           # SEE(v8:8493) so = file(stdoutfn, 'w')
+-           os.dup2(so.fileno(), sys.stdout.fileno())
++           # SEE(v8:8493) os.dup2(so.fileno(), sys.stdout.fileno())
+
+            # redirect stderr too (to a separate file, for now)
+            so = file("err-" + stdoutfn, 'w')
+            os.dup2(so.fileno(), sys.stderr.fileno())
+
+            # transfer control of the child to the target program
+            os.execvp(command, args)
+@@ -118,14 +118,14 @@
+def showtail(logfilename):
+-   cmd = "tail -n 20 %s" % logfilename
++   cmd = "head -n 40 %s" % logfilename
+    print cmd
+    print ""
+    os.system(cmd)
+    print ""
+    print ""
+
  def many_timed_runs():
      iteration = 0
 -    while True:
