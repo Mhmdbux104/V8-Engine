@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "414c6f3d_47d77b25",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-12-17T16:28:45Z",
+      "side": 1,
+      "message": "Hmm yeah I\u0027m not sure this is a good idea anymore. I\u0027ll talk to Tobias about what exactly the inline locations mean.",
+      "parentUuid": "29540d59_37965ba5",
+      "revId": "4ed81c568d92aab157b9a9ed806344d9ab52e67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e96e2499_0d74e2c0",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 10
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "b17b8bda_a1f8abb5",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-12-17T16:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e96e2499_0d74e2c0",
+      "range": {
+        "startLine": 767,
+        "startChar": 25,
+        "endLine": 767,
+        "endChar": 28
+      },
+      "revId": "4ed81c568d92aab157b9a9ed806344d9ab52e67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d614dec9_3359c170",
         "filename": "src/profiler/profiler-listener.cc",
         "patchSetId": 10
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "878b26af_eb471b0d",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-12-17T16:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d614dec9_3359c170",
+      "revId": "4ed81c568d92aab157b9a9ed806344d9ab52e67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4969e72_692d7a69",
         "filename": "src/profiler/profiler-listener.cc",
         "patchSetId": 10
@@ -73,6 +133,24 @@
       "revId": "4ed81c568d92aab157b9a9ed806344d9ab52e67e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad97d49_f2ee6e18",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-12-17T16:28:45Z",
+      "side": 1,
+      "message": "I tried that original but the linker then couldn\u0027t find `CpuProfileNode::kNoLineNumberInfo` and I gave up...\nBut now that I\u0027ve added the position here instead of NoLineNumberInfo, it is happy again",
+      "parentUuid": "d4969e72_692d7a69",
+      "revId": "4ed81c568d92aab157b9a9ed806344d9ab52e67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
