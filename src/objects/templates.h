@@ -219,7 +219,7 @@ class FunctionTemplateInfo : public TemplateInfo {
   bool IsTemplateFor(Map map);
   inline bool instantiated();
 
-  inline bool BreakAtEntry();
+  bool BreakAtEntry();
 
   // Helper function for cached accessors.
   static MaybeHandle<Name> TryGetCachedPropertyName(Isolate* isolate,
