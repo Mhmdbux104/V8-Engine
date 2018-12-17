@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad96a0d9_5d4af910",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-17T14:10:45Z",
+      "side": 1,
+      "message": "This was a lie, because objects-inl.h #includes heap-inl.h. So I\u0027ve dropped that #include and made the actual dependencies explicit below. Now it\u0027s possible to just #include this file (heap-write-barrier-inl.h) from src/objects/*-inl.h to get the write barriers required by the ACCESSORS macros.",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "3f6f97f01e7b4e5410490b5dfbb690c413e5ef90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
