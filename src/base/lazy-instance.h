@@ -93,7 +93,7 @@ struct LeakyInstanceTrait {
 template <typename T>
 struct StaticallyAllocatedInstanceTrait {
   // 16-byte alignment fallback to be on the safe side here.
-  struct V8_ALIGNAS(T, 16) StorageType {
+  struct alignas(T) StorageType {
     char x[sizeof(T)];
   };
 
