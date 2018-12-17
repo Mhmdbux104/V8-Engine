@@ -106,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "82a8a8f1_fdb2c010",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T17:00:21Z",
+      "side": 1,
+      "message": "If we do store in Google Storage, then I\u0027d why not just patch it directly there than having to update the logic below. IMHO, this is just adding unnecessary complexity.",
+      "parentUuid": "e6168d98_8702cf14",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 68
+      },
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "332a1fd0_ecf2869a",
         "filename": "tools/jsfunfuzz/fuzz-harness.sh",
         "patchSetId": 7
@@ -123,6 +147,24 @@
     },
     {
       "key": {
+        "uuid": "1bfd5daa_450f59bc",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T17:00:21Z",
+      "side": 1,
+      "message": "This is original (unchanged) code from the archive.",
+      "parentUuid": "332a1fd0_ecf2869a",
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6192172_4d9573ec",
         "filename": "tools/jsfunfuzz/fuzz-harness.sh",
         "patchSetId": 7
@@ -134,6 +176,24 @@
       "writtenOn": "2018-12-17T12:33:40Z",
       "side": 1,
       "message": "A few points here:\n* What\u0027s the purpose of this and below comment on line 60? It seems to just copy the code line from above and the referenced bug does not add much detail either.\n* I haven\u0027t seen SEE(...) in comments before, we mostly just add \"See \u003curl\u003e for more details\" in the end of the comment, but the comment itself should provide at least some explanation.\n* IMHO it\u0027s better to use https://crbug.com/v8/8493 or crbug.com/v8/8493 instead of simply v8:8493 to allow clicking on the links directly.",
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "725a5b3f_86614ad6",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T17:00:21Z",
+      "side": 1,
+      "message": "I got confused by patch format and what Gerrit has showed me. This is just commenting lines out. Please comment them and add explanation like this;\n\n  # We only keep stderr to avoid spammy logs. See crbug.com/v8/8493 for more details.\n  #so \u003d file(stdoutfn, \u0027w\u0027)\n  #os.dup2(so.fileno(), sys.stdout.fileno())",
+      "parentUuid": "d6192172_4d9573ec",
       "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -160,6 +220,30 @@
       "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "609e7448_83c679da",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T17:00:21Z",
+      "side": 1,
+      "message": "This is original (unchanged) code from the archive.",
+      "parentUuid": "cf84fcad_f15d5e1c",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -230,6 +314,30 @@
       "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0157fdc_8cffae8e",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T17:00:21Z",
+      "side": 1,
+      "message": "This is original (unchanged) code from the archive.",
+      "parentUuid": "1bdf23a9_908f8cbe",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 18
+      },
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
