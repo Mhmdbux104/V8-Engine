@@ -25,6 +25,120 @@
     },
     {
       "key": {
+        "uuid": "b3f41568_49048fc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T12:33:40Z",
+      "side": 1,
+      "message": "you can probably just leave this line and remove \u0027gclient sync\u0027 and \u0027cd v8\u0027 above",
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18798204_da88f11f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T12:33:40Z",
+      "side": 1,
+      "message": "nit: leave an empty line between commit message and footers",
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11d170af_3e4ed61c",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T12:33:40Z",
+      "side": 1,
+      "message": "How does downloading this work? When I try to open this link in browser, I get access denied and a prompt to login.",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 68
+      },
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "332a1fd0_ecf2869a",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T12:33:40Z",
+      "side": 1,
+      "message": "nit: comments on separate lines should start with an upper-case letter and end with a period; only trailing comments start with lower-case letter and have no trailing punctuation\n\nsame for comment on lines 62 and 66",
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6192172_4d9573ec",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T12:33:40Z",
+      "side": 1,
+      "message": "A few points here:\n* What\u0027s the purpose of this and below comment on line 60? It seems to just copy the code line from above and the referenced bug does not add much detail either.\n* I haven\u0027t seen SEE(...) in comments before, we mostly just add \"See \u003curl\u003e for more details\" in the end of the comment, but the comment itself should provide at least some explanation.\n* IMHO it\u0027s better to use https://crbug.com/v8/8493 or crbug.com/v8/8493 instead of simply v8:8493 to allow clicking on the links directly.",
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf84fcad_f15d5e1c",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T12:33:40Z",
+      "side": 1,
+      "message": "Where is this function used?",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19527959_ab704670",
         "filename": "tools/jsfunfuzz/fuzz-harness.sh",
         "patchSetId": 7
@@ -41,6 +155,29 @@
         "startChar": 0,
         "endLine": 71,
         "endChar": 39
+      },
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bdf23a9_908f8cbe",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2018-12-17T12:33:40Z",
+      "side": 1,
+      "message": "We typically used subprocess.check_call for invoking commands. To run it in shell, pass shell\u003dTrue keyword argument. Or is there some specific reason that we must use os.system here?",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 18
       },
       "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
