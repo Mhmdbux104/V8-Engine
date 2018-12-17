@@ -130,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "61cd4b85_bd231376",
+        "filename": "tools/jsfunfuzz/fuzz-harness.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-17T18:10:03Z",
+      "side": 1,
+      "message": "Yea, we probably should. But lets still first land this and then look into updating the archive as a separate exercise.",
+      "parentUuid": "82a8a8f1_fdb2c010",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 68
+      },
+      "revId": "d7c8cbf5d63395820fab2c0eadfe614be6cbccfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "332a1fd0_ecf2869a",
         "filename": "tools/jsfunfuzz/fuzz-harness.sh",
         "patchSetId": 7
