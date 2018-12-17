@@ -147,6 +147,7 @@ Handle<JSFunction> FunctionTester::Compile(Handle<JSFunction> function) {
         Compiler::Compile(function, Compiler::CLEAR_EXCEPTION,
                           &is_compiled_scope));
 
+  if (FLAG_lite_mode) return function;
   Zone zone(isolate->allocator(), ZONE_NAME);
   OptimizedCompilationInfo info(&zone, isolate, shared, function);
 
