@@ -284,12 +284,9 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
 
   CHECK(!date_time_format->icu_locale().is_null());
   CHECK_NOT_NULL(date_time_format->icu_locale()->raw());
-  UErrorCode status = U_ZERO_ERROR;
-  char language[ULOC_FULLNAME_CAPACITY];
-  uloc_toLanguageTag(date_time_format->icu_locale()->raw()->getName(), language,
-                     ULOC_FULLNAME_CAPACITY, FALSE, &status);
-  CHECK(U_SUCCESS(status));
-  Handle<String> locale = factory->NewStringFromAsciiChecked(language);
+  icu::Locale icu_locale = *(date_time_format->icu_locale()->raw());
+  Handle<String> locale = factory->NewStringFromAsciiChecked(
+      Intl::ToLanguageTag(icu_locale).c_str());
 
   icu::SimpleDateFormat* icu_simple_date_format =
       date_time_format->icu_simple_date_format()->raw();
@@ -313,7 +310,7 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
   const icu::TimeZone& tz = calendar->getTimeZone();
   icu::UnicodeString time_zone;
   tz.getID(time_zone);
-  status = U_ZERO_ERROR;
+  UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString canonical_time_zone;
   icu::TimeZone::getCanonicalID(time_zone, canonical_time_zone, status);
   Handle<Object> timezone_value;
@@ -341,8 +338,7 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
   // to assume that for given locale NumberingSystem constructor produces the
   // same digits as NumberFormat/Calendar would.
   // Tracked by https://unicode-org.atlassian.net/browse/ICU-13431
-  std::string numbering_system =
-      Intl::GetNumberingSystem(*(date_time_format->icu_locale()->raw()));
+  std::string numbering_system = Intl::GetNumberingSystem(icu_locale);
 
   icu::UnicodeString pattern_unicode;
   icu_simple_date_format->toPattern(pattern_unicode);
