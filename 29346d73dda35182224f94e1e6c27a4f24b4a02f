@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2c95239e_b3540e2e",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-17T14:56:33Z",
+      "side": 1,
+      "message": "That was my mistake. We don\u0027t need this. I blindly added this flag when I saw FLAG_always_opt :)",
+      "parentUuid": "d7230951_9b46f0f8",
+      "range": {
+        "startLine": 888,
+        "startChar": 22,
+        "endLine": 888,
+        "endChar": 40
+      },
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a8627fd_083b2876",
         "filename": "src/objects.cc",
         "patchSetId": 6
@@ -39,6 +63,24 @@
       "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22bce18a_4dea752a",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 12707,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-17T14:56:33Z",
+      "side": 1,
+      "message": "Done. I added lite_mode check for only those callers that need it. There are a couple of calls in live edit and Turbofan (when inlining functions). I did not add a check there because we are never supposed to reach there.",
+      "parentUuid": "8a8627fd_083b2876",
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "901bd466_0d8359d2",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-17T14:56:33Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d5e0c482_6434ad42",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 3
+      },
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fa99b0c_579b8e4e",
         "filename": "test/cctest/compiler/function-tester.cc",
         "patchSetId": 6
@@ -76,6 +142,30 @@
       "writtenOn": "2018-12-14T17:07:17Z",
       "side": 1,
       "message": "Do we need this if we are disabling the compiler tests?",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 38
+      },
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cada79b_a958cada",
+        "filename": "test/cctest/compiler/function-tester.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-17T14:56:33Z",
+      "side": 1,
+      "message": "Yes, there are several tests for the compilers. I only disabled those that are failing (the tests that call into bytecode graph builder and the ones that rely on the optimization status being correct). I can disable all the tests and remove this check if that is better. The following tests (they check everything works in the optimized code) should be disabled to remove this check:\n\ntest-run-intrinsics.cc\ntest-run-jsbranches.cc\ntest-run-jscalls.cc\ntest-run-jsexceptions.cc\ntest-run-jsobjects.cc\ntest-run-jsops.cc\ntest-run-load-store.cc\ntest-run-machops.cc\ntest-run-native-calls.cc\ntest-run-retpoline.cc\ntest-run-stackcheck.cc\ntest-run-tail-calls.cc\ntest-run-unwinding-info.cc\ntest-run-variables.cc",
+      "parentUuid": "2fa99b0c_579b8e4e",
       "range": {
         "startLine": 150,
         "startChar": 2,
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "98580a6d_924a8d84",
+        "filename": "test/cctest/compiler/test-run-bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-17T14:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e4eee2c_a6833b1f",
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43997bc3_51baadc6",
         "filename": "test/cctest/compiler/test-run-bytecode-graph-builder.cc",
         "patchSetId": 6
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "f49e0632_6280d743",
+        "filename": "test/cctest/compiler/test-run-bytecode-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2970,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-17T14:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43997bc3_51baadc6",
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71ccbd63_6a3823ca",
         "filename": "test/cctest/compiler/test-run-deopt.cc",
         "patchSetId": 6
@@ -136,6 +262,24 @@
       "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdc584d9_4156ac23",
+        "filename": "test/cctest/compiler/test-run-deopt.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-17T14:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71ccbd63_6a3823ca",
+      "revId": "29346d73dda35182224f94e1e6c27a4f24b4a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
