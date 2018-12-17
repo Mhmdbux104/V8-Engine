@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecd792b3_1eaef86b",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-17T13:36:57Z",
+      "side": 1,
+      "message": "Not going to block on this, but this needs renaming, since these builtins are actually off heap.",
+      "range": {
+        "startLine": 1254,
+        "startChar": 33,
+        "endLine": 1254,
+        "endChar": 51
+      },
+      "revId": "b03bcc30d07bd06466ddd5e22a94277d5eb602fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
