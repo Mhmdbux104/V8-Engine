@@ -39,6 +39,10 @@ class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
   void set_has_frame(bool v) { has_frame_ = v; }
   bool has_frame() const { return has_frame_; }
 
+  // Calls the given builtin. If builtins are embedded, the trampoline Code
+  // object on the heap is not used.
+  virtual void CallBuiltinPointer(Register builtin_pointer) = 0;
+
   // Loads the given constant or external reference without embedding its direct
   // pointer. The produced code is isolate-independent.
   void IndirectLoadConstant(Register destination, Handle<HeapObject> object);
@@ -123,12 +127,6 @@ class HardAbortScope {
   TurboAssemblerBase* assembler_;
   bool old_value_;
 };
-
-// Helper stubs can be called in different ways depending on where the target
-// code is located and how the call sequence is expected to look like:
-//  - JavaScript: Call on-heap {Code} object via {RelocInfo::CODE_TARGET}.
-//  - WebAssembly: Call native {WasmCode} stub via {RelocInfo::WASM_STUB_CALL}.
-enum class StubCallMode { kCallOnHeapBuiltin, kCallWasmRuntimeStub };
 
 #ifdef DEBUG
 struct CountIfValidRegisterFunctor {
