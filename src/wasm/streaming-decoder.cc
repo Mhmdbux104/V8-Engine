@@ -140,6 +140,8 @@ class TopTierCompiledCallback {
   }
 
  private:
+  // Retain a weak reference to the context.
+  MaybeObjectHandle context_;
   const std::shared_ptr<NativeModule> native_module_;
   const StreamingDecoder::ModuleCompiledCallback callback_;
 #ifdef DEBUG
