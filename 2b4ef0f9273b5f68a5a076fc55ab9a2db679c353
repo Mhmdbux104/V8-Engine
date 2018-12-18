@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22728c45_82b7ef3e",
+        "filename": "include/v8.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4482,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T08:40:37Z",
+      "side": 1,
+      "message": "This comment is misleading. There is no context that \"contains the module\", the module is isolate-independent and context-independent. It would be the context in which the initial compilation of the module was triggered (i.e. the context that triggered streaming compilation).",
+      "revId": "2b4ef0f9273b5f68a5a076fc55ab9a2db679c353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f07062_fd5743ee",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T08:40:37Z",
+      "side": 1,
+      "message": "This should not happen, or did you see it happen? If not, maybe make this a DCHECK.",
+      "revId": "2b4ef0f9273b5f68a5a076fc55ab9a2db679c353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
