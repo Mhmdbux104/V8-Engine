@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "9a527841_6de013a2",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "drop else",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d824896_1ecb84b6",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "I would still prefer to see the type here instead of auto. See details https://google.github.io/styleguide/cppguide.html#auto",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5d106e5_bbbf8eb2",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 2
@@ -36,6 +70,131 @@
     },
     {
       "key": {
+        "uuid": "8b2be69d_63c8b04f",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "Use \"continue\" to avoid extra nesting.",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "338da50c_4c5b09e2",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "Better name the variable put_back_buffer, rather than add such comments.",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1929843a_5a2bd018",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "Please make them separate assignments.",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31f56492_2fa3ad76",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "Move if body to a separate line.",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa5de57_001d6b50",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "Is is ever called without precision, or with precision other than 10?",
+      "range": {
+        "startLine": 200,
+        "startChar": 61,
+        "endLine": 200,
+        "endChar": 64
+      },
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4510aaf2_ed045c46",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "Add {}",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0f619f9_54e1d7c5",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "532a0680_d001b3f3",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 2
@@ -47,6 +206,74 @@
       "writtenOn": "2018-12-18T19:08:17Z",
       "side": 1,
       "message": "Hmm... This and SIZE_MAX handling could be surprising. Should we instead ignore this substitution or append NaN?",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b5f97ae_9c551d8a",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "Use const whenever possible",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da85ecb3_29266b77",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "padding of 5 is unusual.",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c93351cb_1cae9e31",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "remove ;",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0688c292_7a055086",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-18T19:57:47Z",
+      "side": 1,
+      "message": "Don\u0027t introduce commented code.",
       "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
