@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18a1c490_c014492b",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-18T03:49:13Z",
+      "side": 1,
+      "message": "Adam -- what\u0027s the correct c++ style here?",
+      "revId": "82ef69b70e4c55f369c08e2e1fe93f673b3c9daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09343a9f_47e8e45c",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-18T03:49:13Z",
+      "side": 1,
+      "message": "CHECK(!locale.isBogus())?",
+      "revId": "82ef69b70e4c55f369c08e2e1fe93f673b3c9daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b83a2d56_dca05381",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-18T03:49:13Z",
+      "side": 1,
+      "message": "Why not just use this? http://icu-project.org/apiref/icu4c/classicu_1_1Locale.html#a53e5d9671297618029b3118ec1c0d08a",
+      "range": {
+        "startLine": 152,
+        "startChar": 23,
+        "endLine": 152,
+        "endChar": 38
+      },
+      "revId": "82ef69b70e4c55f369c08e2e1fe93f673b3c9daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e107baa_cf9c37e3",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-18T03:49:13Z",
+      "side": 1,
+      "message": "I wonder if the more idiomatic check is language[0] \u003d `\\0\u0027 or strlen(language) \u003d\u003d 0? Adam?",
+      "revId": "82ef69b70e4c55f369c08e2e1fe93f673b3c9daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aed0331f_8a50ab76",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-18T03:49:13Z",
+      "side": 1,
+      "message": "This is creating a temporary icu::Locale for no reason -- this is just extra memory and performance overhead. Can you reafactor Intl::ToLanguageTag to create another version that accepts a std::string?",
+      "range": {
+        "startLine": 279,
+        "startChar": 10,
+        "endLine": 279,
+        "endChar": 21
+      },
+      "revId": "82ef69b70e4c55f369c08e2e1fe93f673b3c9daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
