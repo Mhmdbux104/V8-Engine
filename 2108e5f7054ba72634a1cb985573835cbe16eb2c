@@ -33,6 +33,24 @@
       "revId": "2108e5f7054ba72634a1cb985573835cbe16eb2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d70b12_91e5e291",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-18T23:11:41Z",
+      "side": 1,
+      "message": "I think I figured out what I\u0027m missing: the assignment expression parsing, itself, marks the VariableProxy as assigned.\n\nI still have a tickle at the back of my mind that something\u0027s missing here, but can\u0027t put my finger on it. If you have a more general explanation for why this code is sufficient, it would set my mind at ease :)",
+      "parentUuid": "aa2b26e1_ee16184e",
+      "revId": "2108e5f7054ba72634a1cb985573835cbe16eb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
