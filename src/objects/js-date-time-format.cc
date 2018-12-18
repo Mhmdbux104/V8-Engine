@@ -338,8 +338,7 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
   // to assume that for given locale NumberingSystem constructor produces the
   // same digits as NumberFormat/Calendar would.
   // Tracked by https://unicode-org.atlassian.net/browse/ICU-13431
-  std::string numbering_system =
-      Intl::GetNumberingSystem(*(date_time_format->icu_locale()->raw()));
+  std::string numbering_system = Intl::GetNumberingSystem(icu_locale);
 
   icu::UnicodeString pattern_unicode;
   icu_simple_date_format->toPattern(pattern_unicode);
