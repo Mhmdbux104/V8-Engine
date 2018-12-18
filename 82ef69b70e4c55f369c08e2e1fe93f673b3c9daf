@@ -190,6 +190,24 @@
     },
     {
       "key": {
+        "uuid": "cc987ac4_ec799956",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-18T23:26:50Z",
+      "side": 1,
+      "message": "no, it won\u0027t return nullptr https://cs.chromium.org/chromium/src/third_party/icu/source/common/unicode/locid.h?type\u003dcs\u0026q\u003dgetLanguage+third_party/icu/source/common\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1095",
+      "parentUuid": "a7df12ca_ccd5ddfa",
+      "revId": "82ef69b70e4c55f369c08e2e1fe93f673b3c9daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aed0331f_8a50ab76",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 12

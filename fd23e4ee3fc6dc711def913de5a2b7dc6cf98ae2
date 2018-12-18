@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "64d77cfc_34b0f2d3",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-18T23:26:50Z",
+      "side": 1,
+      "message": "I am not 100% sure. \nPrior to this change, we allocate/store language, script, region, basename, locale, calendar, collation, numberingsystem 8 string during the construction of JSLocale. In this cl, I change it to not to do so during the construction but do so only when the caller ask for it.\nI don\u0027t believe most of the callers will always ask for these 8 strings. My intuition is this cl will save us some space and may not hurt performance. But if we have doubt, I suggest we take the approach of this cl, and ALSO add UsageCount for each of these method before we launch it, then, we can measure how many of these calls were made and figure out the ratio and decide which one are frequently used and better be crated during construction and which one are seldom used and could be just created by demand as in this cl.",
+      "parentUuid": "4962252c_e407c4f1",
+      "revId": "fd23e4ee3fc6dc711def913de5a2b7dc6cf98ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12c1df10_40043642",
         "filename": "src/objects/js-locale.h",
         "patchSetId": 15
