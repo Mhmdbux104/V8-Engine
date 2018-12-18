@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "350f1c86_31573b95",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T15:32:06Z",
+      "side": 1,
+      "message": "A helper function that mutates the target variable?",
+      "parentUuid": "7fea4d50_62c5002a",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0a6361b_9a25f6e6",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -152,6 +170,30 @@
       "writtenOn": "2018-12-18T15:12:25Z",
       "side": 1,
       "message": "Could you make PrepareAsignmentLhs deal with the hole literal rather than doing this dance?",
+      "range": {
+        "startLine": 3110,
+        "startChar": 11,
+        "endLine": 3110,
+        "endChar": 17
+      },
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ed27c83_d18f48cc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T15:32:06Z",
+      "side": 1,
+      "message": "The reason I was doing this dance was to make sure PrepareAssignmentLhs is paired with BuildAssignment -- since both you and Toon (offline) were confused by it, I\u0027ll do it in PrepareAssignmentLhs instead.",
+      "parentUuid": "ad3c6e86_ada82f25",
       "range": {
         "startLine": 3110,
         "startChar": 11,
@@ -477,6 +519,24 @@
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66739aea_14e845fd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T15:32:06Z",
+      "side": 1,
+      "message": "\u0026nbsp;",
+      "parentUuid": "7ae0c1a8_8fe816be",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -912,6 +972,24 @@
       "writtenOn": "2018-12-18T15:12:25Z",
       "side": 1,
       "message": "Why do we only set the position if target isn\u0027t an object or array literal?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471efc2a_fad75866",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3481,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T15:32:06Z",
+      "side": 1,
+      "message": "To avoid a breakpoint on 1, and only having breakpoints in 2 and 3, in\n\n    1  ({\n    2    a,\n    3    b,\n    4  } \u003d foo)\n\nThat said, the followup does this more cleanly by removing (!) positions when we hit a destructuring.",
+      "parentUuid": "6e99e8a4_ce14dc8a",
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
