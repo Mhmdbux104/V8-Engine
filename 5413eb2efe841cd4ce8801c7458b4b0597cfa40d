@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6cba0c7_7014770e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-12-18T19:08:17Z",
+      "side": 1,
+      "message": "Why not use 6 everywhere instead of 10? I don\u0027t think we should change existing behavior - there might be clients out there relying on it.",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d106e5_bbbf8eb2",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-12-18T19:08:17Z",
+      "side": 1,
+      "message": "Why don\u0027t we make this explicit instead of calling append(firstValue) in this case?\n\nString16 format \u003d toProtocolString(m_isolate, v8::Local\u003cv8::String\u003e::Cast(firstValue))",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "532a0680_d001b3f3",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-12-18T19:08:17Z",
+      "side": 1,
+      "message": "Hmm... This and SIZE_MAX handling could be surprising. Should we instead ignore this substitution or append NaN?",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
