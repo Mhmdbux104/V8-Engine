@@ -2418,7 +2418,9 @@ void AsyncCompileJob::PrepareRuntimeObjects(
     deferred_handles_.push_back(deferred.Detach());
   }
 
-  if (stream_) stream_->NotifyRuntimeObjectsCreated(module_object_);
+  if (stream_)
+    stream_->NotifyRuntimeObjectsCreated(isolate_, native_context_,
+                                         module_object_);
 }
 
 // This function assumes that it is executed in a HandleScope, and that a

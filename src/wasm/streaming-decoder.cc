@@ -5,6 +5,7 @@
 #include "src/wasm/streaming-decoder.h"
 
 #include "src/base/template-utils.h"
+#include "src/global-handles.h"
 #include "src/handles.h"
 #include "src/objects-inl.h"
 #include "src/objects/descriptor-array.h"
@@ -123,16 +124,25 @@ namespace {
 
 class TopTierCompiledCallback {
  public:
-  TopTierCompiledCallback(std::shared_ptr<NativeModule> native_module,
+  TopTierCompiledCallback(Isolate* isolate, Handle<Context> context,
+                          std::shared_ptr<NativeModule> native_module,
                           StreamingDecoder::ModuleCompiledCallback callback)
       : native_module_(std::move(native_module)),
-        callback_(std::move(callback)) {}
+        callback_(std::move(callback)) {
+    // Create a weak reference to the context.
+    context_ = isolate->global_handles()->Create<Context>(*context);
+    Address* global_handle_location = context_.location();
+    GlobalHandles::MakeWeak(global_handle_location, this, &FinalizeCallback,
+                            v8::WeakCallbackType::kParameter);
+  }
+
+  ~TopTierCompiledCallback() { Finalize(); }
 
   void operator()(CompilationEvent event,
                   const ResultBase* error_result) const {
     if (event != CompilationEvent::kFinishedTopTierCompilation) return;
     DCHECK_NULL(error_result);
-    callback_(native_module_);
+    callback_(context_, native_module_);
 #ifdef DEBUG
     DCHECK(!called_);
     called_ = true;
@@ -140,6 +150,19 @@ class TopTierCompiledCallback {
   }
 
  private:
+  void Finalize() {
+    if (context_.is_null()) return;
+    Address* global_handle_location = context_.location();
+    context_ = Handle<Context>();
+    GlobalHandles::Destroy(global_handle_location);
+  }
+  static void FinalizeCallback(const v8::WeakCallbackInfo<void>& data) {
+    TopTierCompiledCallback* cb =
+        reinterpret_cast<TopTierCompiledCallback*>(data.GetParameter());
+    cb->Finalize();
+  }
+  // We only hold a weak reference to the context.
+  Handle<Context> context_;
   const std::shared_ptr<NativeModule> native_module_;
   const StreamingDecoder::ModuleCompiledCallback callback_;
 #ifdef DEBUG
@@ -150,13 +173,15 @@ class TopTierCompiledCallback {
 }  // namespace
 
 void StreamingDecoder::NotifyRuntimeObjectsCreated(
+    Isolate* isolate, Handle<Context> context,
     Handle<WasmModuleObject> module_object) {
   if (!module_compiled_callback_) return;
   std::shared_ptr<NativeModule> native_module =
       module_object->shared_native_module();
   auto* comp_state = module_object->native_module()->compilation_state();
-  comp_state->AddCallback(TopTierCompiledCallback{
-      std::move(native_module), std::move(module_compiled_callback_)});
+  comp_state->AddCallback(
+      TopTierCompiledCallback{isolate, context, std::move(native_module),
+                              std::move(module_compiled_callback_)});
   // The callback took ownership of the callback:
   DCHECK_NULL(module_compiled_callback_);
 }
