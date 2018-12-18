@@ -82,6 +82,9 @@ namespace internal {
   V(WasmI64AtomicWait)                \
   V(WasmMemoryGrow)                   \
   V(WasmThrow)                        \
+  V(BigIntToWasmI64)                  \
+  V(BigIntToWasmI6432)                \
+  V(BigIntToI64)                      \
   BUILTIN_LIST_TFS(V)
 
 class V8_EXPORT_PRIVATE CallInterfaceDescriptorData {
@@ -1163,6 +1166,15 @@ class BigIntToWasmI64Descriptor final : public CallInterfaceDescriptor {
   DEFINE_PARAMETERS_NO_CONTEXT(kArgument)
   DEFINE_PARAMETER_TYPES(MachineType::Int64())  // kArgument
   DECLARE_DESCRIPTOR(BigIntToWasmI64Descriptor, CallInterfaceDescriptor)
+};
+
+// 32 bits version of the BigIntToWasmI64 call interface descriptor
+class BigIntToWasmI6432Descriptor final : public CallInterfaceDescriptor {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kLow, kHigh)
+  DEFINE_PARAMETER_TYPES(MachineType::Int32(),  // kLow
+                         MachineType::Int32())  // kHigh
+  DECLARE_DESCRIPTOR(BigIntToWasmI6432Descriptor, CallInterfaceDescriptor)
 };
 
 class BigIntToI64Descriptor final : public CallInterfaceDescriptor {

@@ -248,6 +248,20 @@ TF_BUILTIN(WasmBigIntToI64, WasmBuiltinsAssembler) {
   TailCallStub(BigIntToI64Descriptor(), target, context, argument);
 }
 
+TF_BUILTIN(BigIntToWasmI6432, WasmBuiltinsAssembler) {
+    if (Is64()) {
+        Unreachable();
+        return;
+    }
+
+    TNode<Code> target = LoadBuiltinFromFrame(Builtins::kI64ToBigInt32);
+    TNode<IntPtrT> low = UncheckedCast<IntPtrT>(Parameter(Descriptor::kLow));
+    TNode<IntPtrT> high = UncheckedCast<IntPtrT>(Parameter(Descriptor::kHigh));
+
+    TailCallStub(BigIntToWasmI6432Descriptor(), target, NoContextConstant(), low,
+            high);
+}
+
 #define DECLARE_ENUM(name)                                                \
   TF_BUILTIN(ThrowWasm##name, WasmBuiltinsAssembler) {                    \
     TNode<Object> instance = LoadInstanceFromFrame();                     \
