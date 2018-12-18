@@ -22,6 +22,30 @@
       "revId": "dc3aef9253a4078cc8225905605f0b137102d7df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07c21632_adf18947",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2018-12-18T12:51:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "88b0a918_313ff50b",
+      "range": {
+        "startLine": 310,
+        "startChar": 53,
+        "endLine": 310,
+        "endChar": 72
+      },
+      "revId": "dc3aef9253a4078cc8225905605f0b137102d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
