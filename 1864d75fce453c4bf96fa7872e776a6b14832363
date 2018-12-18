@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2dd232c1_921d08e8",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T13:32:11Z",
+      "side": 1,
+      "message": "Oops, sure. Done.",
+      "parentUuid": "9a5c8cd0_8e5b8a4f",
+      "revId": "1864d75fce453c4bf96fa7872e776a6b14832363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90f09599_0a0e8e8e",
         "filename": "src/base/small-vector.h",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "1864d75fce453c4bf96fa7872e776a6b14832363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b41c927_4ae6331c",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T13:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f09599_0a0e8e8e",
+      "revId": "1864d75fce453c4bf96fa7872e776a6b14832363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "1864d75fce453c4bf96fa7872e776a6b14832363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9165a6cb_b2adabeb",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T13:32:11Z",
+      "side": 1,
+      "message": "No, it\u0027s really the maximum here. As you can see below, we add either 2 or 3 elements. So in this case we could really just use a plain C array of three elements, but that makes the code more complex for negligible benefit.",
+      "parentUuid": "099e8a4f_1691a32e",
+      "range": {
+        "startLine": 849,
+        "startChar": 19,
+        "endLine": 849,
+        "endChar": 31
+      },
+      "revId": "1864d75fce453c4bf96fa7872e776a6b14832363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
