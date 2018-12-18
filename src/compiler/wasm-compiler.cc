@@ -3591,7 +3591,8 @@ void WasmGraphBuilder::LowerInt64() {
   if (mcgraph()->machine()->Is64()) return;
   Int64Lowering r(mcgraph()->graph(), mcgraph()->machine(), mcgraph()->common(),
                   mcgraph()->zone(),
-                  CreateMachineSignature(mcgraph()->zone(), sig_));
+                  CreateMachineSignature(mcgraph()->zone(), sig_),
+                  cache_new_bigint_call_descriptor_);
   r.LowerGraph();
 }
 
@@ -4316,7 +4317,21 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         isolate_(jsgraph->isolate()),
         jsgraph_(jsgraph),
         stub_mode_(stub_mode),
-        enabled_features_(wasm::WasmFeaturesFromIsolate(isolate_)) {}
+        enabled_features_(wasm::WasmFeaturesFromIsolate(isolate_)) {
+    cache_new_bigint_call_descriptor_ = BuildWasmToJavaScriptCallDescriptor();
+  }
+
+  CallDescriptor* BuildWasmToJavaScriptCallDescriptor() {
+    BigIntToWasmI64Descriptor interface_descriptor;
+
+    return Linkage::GetStubCallDescriptor(
+        mcgraph()->zone(),                              // zone
+        interface_descriptor,                           // descriptor
+        interface_descriptor.GetStackParameterCount(),  // stack parameter count
+        CallDescriptor::kNoFlags,                       // flags
+        Operator::kNoProperties,                        // properties
+        stub_mode_);                                    // stub call mode
+  }
 
   Node* BuildAllocateHeapNumberWithValue(Node* value, Node* control) {
     MachineOperatorBuilder* machine = mcgraph()->machine();
@@ -4587,25 +4602,28 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   }
 
   Node* BuildChangeInt64ToBigInt(Node* input) {
-    BigIntToWasmI64Descriptor interface_descriptor;
+    Node* target;
 
-    auto call_descriptor = Linkage::GetStubCallDescriptor(
-        mcgraph()->zone(),                              // zone
-        interface_descriptor,                           // descriptor
-        interface_descriptor.GetStackParameterCount(),  // stack parameter count
-        CallDescriptor::kNoFlags,                       // flags
-        Operator::kNoProperties,                        // properties
-        stub_mode_);                                    // stub call mode
+    if (mcgraph()->machine()->Is64()) {
+      target =
+          (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
+              ? mcgraph()->RelocatableIntPtrConstant(
+                    wasm::WasmCode::kBigIntToWasmI64, RelocInfo::WASM_STUB_CALL)
+              : jsgraph()->HeapConstant(BUILTIN_CODE(isolate_, I64ToBigInt));
+    } else {
+      target =
+          (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
+              ? mcgraph()->RelocatableIntPtrConstant(
+                    wasm::WasmCode::kBigIntToWasmI6432,
+                    RelocInfo::WASM_STUB_CALL)
+              : jsgraph()->HeapConstant(BUILTIN_CODE(isolate_, I64ToBigInt32));
+    }
 
-    Node* target =
-        (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
-            ? mcgraph()->RelocatableIntPtrConstant(
-                  wasm::WasmCode::kBigIntToWasmI64, RelocInfo::WASM_STUB_CALL)
-            : jsgraph()->HeapConstant(BUILTIN_CODE(isolate_, I64ToBigInt));
+    const Operator* call =
+        mcgraph()->common()->Call(cache_new_bigint_call_descriptor_);
 
     return SetEffect(
-        SetControl(graph()->NewNode(mcgraph()->common()->Call(call_descriptor),
-                                    target, input, Effect(), Control())));
+        SetControl(graph()->NewNode(call, target, input, Effect(), Control())));
   }
 
   Node* BuildChangeBigIntToInt64(Node* input, Node* context) {
@@ -4831,6 +4849,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     Node* jsval = sig_->return_count() == 0 ? jsgraph()->UndefinedConstant()
                                             : ToJS(rets[0], sig_->GetReturn());
     Return(jsval);
+
+    if (ContainsInt64(sig_)) LowerInt64();
   }
 
   bool BuildWasmImportCallWrapper(WasmImportCallKind kind) {
@@ -5157,7 +5177,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       };
       Signature<MachineRepresentation> c_entry_sig(1, 2, sig_reps);
       Int64Lowering r(mcgraph()->graph(), mcgraph()->machine(),
-                      mcgraph()->common(), mcgraph()->zone(), &c_entry_sig);
+                      mcgraph()->common(), mcgraph()->zone(), &c_entry_sig,
+                      cache_new_bigint_call_descriptor_);
       r.LowerGraph();
     }
   }
@@ -5947,6 +5968,24 @@ CallDescriptor* GetI32WasmCallDescriptorForSimd(
   return ReplaceTypeInCallDescriptorWith(zone, call_descriptor, 4,
                                          MachineType::Simd128(),
                                          MachineRepresentation::kWord32);
+}
+
+CallDescriptor* GetBigIntToWasmI6432Descriptor(
+    Zone* zone, CallDescriptor* call_descriptor) {
+  BigIntToWasmI6432Descriptor new_call_descriptor;
+
+  StubCallMode stub_mode =
+      call_descriptor->kind() == CallDescriptor::kCallWasmFunction
+          ? StubCallMode::kCallWasmRuntimeStub
+          : StubCallMode::kCallOnHeapBuiltin;
+
+  return Linkage::GetStubCallDescriptor(
+      zone,                                          // zone
+      new_call_descriptor,                           // descriptor
+      new_call_descriptor.GetStackParameterCount(),  // stack parameter count
+      CallDescriptor::kNoFlags,                      // flags
+      Operator::kNoProperties,                       // properties
+      stub_mode);                                    // stub call mode
 }
 
 AssemblerOptions WasmAssemblerOptions() {

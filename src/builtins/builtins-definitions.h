@@ -203,6 +203,7 @@ namespace internal {
   TFC(GetSuperConstructor, Typeof, 1)                                          \
   TFC(BigIntToI64, BigIntToI64, 1)                                             \
   TFC(I64ToBigInt, BigIntToWasmI64, 1)                                         \
+  TFC(I64ToBigInt32, BigIntToWasmI6432, 1)                                     \
                                                                                \
   /* Type conversions continuations */                                         \
   TFC(ToBooleanLazyDeoptContinuation, TypeConversionStackParameter, 1)         \
@@ -1263,6 +1264,7 @@ namespace internal {
   TFS(ThrowWasmTrapFuncInvalid)                                                \
   TFS(ThrowWasmTrapFuncSigMismatch)                                            \
   TFC(BigIntToWasmI64, BigIntToWasmI64, 1)                                     \
+  TFC(BigIntToWasmI6432, BigIntToWasmI6432, 1)                                 \
                                                                                \
   /* WeakMap */                                                                \
   TFJ(WeakMapConstructor, SharedFunctionInfo::kDontAdaptArgumentsSentinel)     \
@@ -1554,7 +1556,8 @@ namespace internal {
   V(WasmToNumber)                        \
   V(WasmThrow)                           \
   V(DoubleToI)                           \
-  V(BigIntToWasmI64)
+  V(BigIntToWasmI64)                     \
+  V(BigIntToWasmI6432)
 
 // The exception thrown in the following builtins are caught internally and will
 // not be propagated further or re-thrown
