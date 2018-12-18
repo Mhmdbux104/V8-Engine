@@ -376,6 +376,13 @@ void SharedFunctionInfo::set_feedback_metadata(FeedbackMetadata value,
   set_raw_outer_scope_info_or_feedback_metadata(value, mode);
 }
 
+void SharedFunctionInfo::set_feedback_metadata_to_undefined() {
+  DCHECK(!HasFeedbackMetadata());
+  set_raw_outer_scope_info_or_feedback_metadata(
+      HeapObjectPtr::cast(GetReadOnlyRoots().undefined_value()),
+      WriteBarrierMode::SKIP_WRITE_BARRIER);
+}
+
 bool SharedFunctionInfo::is_compiled() const {
   Object* data = function_data();
   return data != Smi::FromEnum(Builtins::kCompileLazy) &&
