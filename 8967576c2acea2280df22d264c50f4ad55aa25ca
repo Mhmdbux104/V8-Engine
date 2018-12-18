@@ -107,6 +107,80 @@
     },
     {
       "key": {
+        "uuid": "7fea4d50_62c5002a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T15:12:25Z",
+      "side": 1,
+      "message": "Same code as ObjectLiteral, could we make a helper function to get the default value if it exists",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a6361b_9a25f6e6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3105,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T15:12:25Z",
+      "side": 1,
+      "message": "Same comment as ObjectLiteral",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad3c6e86_ada82f25",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T15:12:25Z",
+      "side": 1,
+      "message": "Could you make PrepareAsignmentLhs deal with the hole literal rather than doing this dance?",
+      "range": {
+        "startLine": 3110,
+        "startChar": 11,
+        "endLine": 3110,
+        "endChar": 17
+      },
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de706577_7dc042e0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T15:12:25Z",
+      "side": 1,
+      "message": "nit - can you do builder()-\u003eJumpIfTrue(...) to avoid clang format moving this to the line above?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38396a8f_7245bf69",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -171,6 +245,24 @@
       "side": 1,
       "message": "Ah, I used to be setting `done` to True in just_got_done, but got rid of that when I realised it was already true along that path. I still need multiple labels (or a labels list) since there are multiple jumps though, do you think the list is cleaner?",
       "parentUuid": "afb00dad_2668ff06",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6383e2de_fbdc97b0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3168,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T15:12:25Z",
+      "side": 1,
+      "message": "Just use BytecodeLabels?",
+      "parentUuid": "2a838c4e_d37a1973",
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -317,6 +409,24 @@
     },
     {
       "key": {
+        "uuid": "403d5fd8_37d45ca5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3237,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T15:12:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b658e36_411f6b1e",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc6fcba0_45345532",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -346,6 +456,24 @@
       "side": 1,
       "message": "unfortunately not, this misses the kReturn case (for wonderful expressions like `[x\u003dyield] \u003d foo`)",
       "parentUuid": "fc6fcba0_45345532",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae0c1a8_8fe816be",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T15:12:25Z",
+      "side": 1,
+      "message": "Ahh wonderful... Ack.",
+      "parentUuid": "2a89d74c_71a46dad",
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -486,6 +614,24 @@
       "side": 1,
       "message": "Based on Sathya\u0027s comments below, it should probably be somewhere else entirely, so I\u0027ll leave it here for now pending that refactoring, if you\u0027re ok with that.",
       "parentUuid": "d420231b_9c8c2c89",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf9ff54b_29287801",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T15:12:25Z",
+      "side": 1,
+      "message": "Ack, please add a TODO though.",
+      "parentUuid": "7277b5c3_12061818",
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -702,6 +848,24 @@
     },
     {
       "key": {
+        "uuid": "b24fe9e8_4bc88aae",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3445,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T15:12:25Z",
+      "side": 1,
+      "message": "How about restructuring a bit, i.e. something like:\n\nif (pattern_key-\u003eIsPropertyName()) \n  value_name \u003d pattern_key-\u003eAsLiteral()-\u003eAsRawPropertyName();\n\nif (pattern-\u003ehas_rest_property() || !value_name) {\n  if (pattern-\u003ehas_rest_property()) {\n    // Alias the key register and the call args register list entry.\n    value_key \u003d rest_runtime_callargs[i + 1];\n  } else {\n    value_key \u003d register_allocator()-\u003eNewRegister();\n  }\n  \n  if (pattern_property-\u003eis_computed_name()) {\n     VisitForAccumulatorValue(pattern_key);\n     builder()-\u003eToName(value_key);\n  } else {\n     DCHECK(pattern_key-\u003eIsPropertyName() || pattern_key-\u003eIsNumberLiteral());\n     Literal* key_literal \u003d pattern_key-\u003eAsLiteral();\n     VisitForRegisterValue(pattern_key, value_key);\n  }\n}",
+      "parentUuid": "46a41271_d42b7da5",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2263977b_8408e42d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -734,6 +898,23 @@
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e99e8a4_ce14dc8a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3481,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T15:12:25Z",
+      "side": 1,
+      "message": "Why do we only set the position if target isn\u0027t an object or array literal?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
