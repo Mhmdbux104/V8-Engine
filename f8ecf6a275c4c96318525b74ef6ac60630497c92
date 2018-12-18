@@ -146,6 +146,24 @@
       "revId": "f8ecf6a275c4c96318525b74ef6ac60630497c92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b570359d_ff01d27f",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-18T12:59:26Z",
+      "side": 1,
+      "message": "Ok, let\u0027s keep it simple.",
+      "parentUuid": "47f7dd6b_e1c6bf69",
+      "revId": "f8ecf6a275c4c96318525b74ef6ac60630497c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
