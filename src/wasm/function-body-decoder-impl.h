@@ -512,24 +512,43 @@ struct TableDropImmediate {
   }
 };
 
-// An entry on the value stack.
+// Information common to all values.
 struct ValueBase {
-  const byte* pc;
-  ValueType type;
+  const byte* pc = nullptr;
+  ValueType type = kWasmStmt;
 
-  // Named constructors.
-  static ValueBase Unreachable(const byte* pc) { return {pc, kWasmVar}; }
+  ValueBase() = default;
+  ValueBase(const byte* pc, ValueType type) : pc(pc), type(type) {}
+};
 
-  static ValueBase New(const byte* pc, ValueType type) { return {pc, type}; }
+// Template used to construct a subtype of ValueBase from this basic
+// information. Must not be a supertype of ValueImpl such that it's not chosen
+// as copy constructor.
+struct ValueTemplate : public ValueBase {
+  template <typename... Args>
+  ValueTemplate(Args&&... args) : ValueBase(std::forward<Args>(args)...) {}
+
+  // Named constructor.
+  static ValueTemplate Unreachable(const byte* pc) { return {pc, kWasmVar}; }
+};
+
+// An entry on the value stack.
+// Can be extended by the decoder interface.
+struct ValueImpl : public ValueBase {
+  // Default constructor.
+  ValueImpl() = default;
+
+  // Construct value from template.
+  ValueImpl(const ValueTemplate& templ) : ValueBase(templ) {}
 };
 
 template <typename Value>
 struct Merge {
-  uint32_t arity;
-  union {
+  uint32_t arity = 0;
+  union {  // Either multiple values or a single value.
     Value* array;
     Value first;
-  } vals;  // Either multiple values or a single value.
+  } vals = {.array = nullptr};
 
   // Tracks whether this merge was ever reached. Uses precise reachability, like
   // Reachability::kReachable.
@@ -562,21 +581,42 @@ enum Reachability : uint8_t {
   kUnreachable
 };
 
-// An entry on the control stack (i.e. if, block, loop, or try).
-template <typename Value>
+// Information common to all controls.
 struct ControlBase {
-  ControlKind kind;
-  uint32_t stack_depth;  // stack height at the beginning of the construct.
-  const byte* pc;
+  ControlKind kind = kControlBlock;
+  uint32_t stack_depth = 0;  // stack height at the beginning of the construct.
+  const uint8_t* pc = nullptr;
   Reachability reachability = kReachable;
 
+  ControlBase(ControlKind kind, uint32_t stack_depth, const uint8_t* pc,
+              Reachability reachability)
+      : kind(kind),
+        stack_depth(stack_depth),
+        pc(pc),
+        reachability(reachability) {}
+};
+
+// Template used to construct a subtype of ControlBase from this basic
+// information. Must not be a supertype of ControlImpl such that it's not chosen
+// as copy constructor.
+struct ControlTemplate : public ControlBase {
+  template <typename... Args>
+  ControlTemplate(Args&&... args) : ControlBase(std::forward<Args>(args)...) {}
+};
+
+// An entry on the control stack (i.e. if, block, loop, or try).
+// Can be extended by the decoder interface.
+template <typename Value>
+struct ControlImpl : public ControlBase {
   // Values merged into the start or end of this control construct.
   Merge<Value> start_merge;
   Merge<Value> end_merge;
 
-  ControlBase() = default;
-  ControlBase(ControlKind kind, uint32_t stack_depth, const byte* pc)
-      : kind(kind), stack_depth(stack_depth), pc(pc) {}
+  MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(ControlImpl);
+
+  // Construct ControlImpl from template.
+  ControlImpl(const ControlTemplate& templ)
+      : ControlBase(templ), start_merge(templ.reachability == kReachable) {}
 
   // Check whether the current block is reachable.
   bool reachable() const { return reachability == kReachable; }
@@ -607,59 +647,6 @@ struct ControlBase {
   inline Merge<Value>* br_merge() {
     return is_loop() ? &this->start_merge : &this->end_merge;
   }
-
-  // Named constructors.
-  static ControlBase Block(const byte* pc, uint32_t stack_depth) {
-    return {kControlBlock, stack_depth, pc};
-  }
-
-  static ControlBase If(const byte* pc, uint32_t stack_depth) {
-    return {kControlIf, stack_depth, pc};
-  }
-
-  static ControlBase Loop(const byte* pc, uint32_t stack_depth) {
-    return {kControlLoop, stack_depth, pc};
-  }
-
-  static ControlBase Try(const byte* pc, uint32_t stack_depth) {
-    return {kControlTry, stack_depth, pc};
-  }
-};
-
-#define CONCRETE_NAMED_CONSTRUCTOR(concrete_type, abstract_type, name) \
-  template <typename... Args>                                          \
-  static concrete_type name(Args&&... args) {                          \
-    concrete_type val;                                                 \
-    static_cast<abstract_type&>(val) =                                 \
-        abstract_type::name(std::forward<Args>(args)...);              \
-    return val;                                                        \
-  }
-
-// Provide the default named constructors, which default-initialize the
-// ConcreteType and the initialize the fields of ValueBase correctly.
-// Use like this:
-// struct Value : public ValueWithNamedConstructors<Value> { int new_field; };
-template <typename ConcreteType>
-struct ValueWithNamedConstructors : public ValueBase {
-  // Named constructors.
-  CONCRETE_NAMED_CONSTRUCTOR(ConcreteType, ValueBase, Unreachable)
-  CONCRETE_NAMED_CONSTRUCTOR(ConcreteType, ValueBase, New)
-};
-
-// Provide the default named constructors, which default-initialize the
-// ConcreteType and the initialize the fields of ControlBase correctly.
-// Use like this:
-// struct Control : public ControlWithNamedConstructors<Control, Value> {
-//   int my_uninitialized_field;
-//   char* other_field = nullptr;
-// };
-template <typename ConcreteType, typename Value>
-struct ControlWithNamedConstructors : public ControlBase<Value> {
-  // Named constructors.
-  CONCRETE_NAMED_CONSTRUCTOR(ConcreteType, ControlBase<Value>, Block)
-  CONCRETE_NAMED_CONSTRUCTOR(ConcreteType, ControlBase<Value>, If)
-  CONCRETE_NAMED_CONSTRUCTOR(ConcreteType, ControlBase<Value>, Loop)
-  CONCRETE_NAMED_CONSTRUCTOR(ConcreteType, ControlBase<Value>, Try)
 };
 
 // This is the list of callback functions that an interface for the
@@ -1578,12 +1565,13 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
     // Set up initial function block.
     {
-      auto* c = PushBlock();
+      auto* c = PushControl(kControlBlock);
       InitMerge(&c->start_merge, 0, [](uint32_t) -> Value { UNREACHABLE(); });
-      InitMerge(&c->end_merge,
-                static_cast<uint32_t>(this->sig_->return_count()),
-                [&] (uint32_t i) {
-                    return Value::New(this->pc_, this->sig_->GetReturn(i)); });
+      InitMerge(
+          &c->end_merge, static_cast<uint32_t>(this->sig_->return_count()),
+          [&](uint32_t i) {
+            return Value{ValueTemplate{this->pc_, this->sig_->GetReturn(i)}};
+          });
       CALL_INTERFACE(StartFunctionBody, c);
     }
 
@@ -1617,7 +1605,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           BlockTypeImmediate<validate> imm(this->enabled_, this, this->pc_);
           if (!this->Validate(imm)) break;
           PopArgs(imm.sig);
-          auto* block = PushBlock();
+          auto* block = PushControl(kControlBlock);
           SetBlockType(block, imm);
           CALL_INTERFACE_IF_REACHABLE(Block, block);
           PushMergeValues(block, &block->start_merge);
@@ -1653,7 +1641,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           BlockTypeImmediate<validate> imm(this->enabled_, this, this->pc_);
           if (!this->Validate(imm)) break;
           PopArgs(imm.sig);
-          auto* try_block = PushTry();
+          auto* try_block = PushControl(kControlTry);
           SetBlockType(try_block, imm);
           len = 1 + imm.length;
           CALL_INTERFACE_IF_REACHABLE(Try, try_block);
@@ -1717,7 +1705,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           BlockTypeImmediate<validate> imm(this->enabled_, this, this->pc_);
           if (!this->Validate(imm)) break;
           PopArgs(imm.sig);
-          auto* block = PushLoop();
+          auto* block = PushControl(kControlLoop);
           SetBlockType(&control_.back(), imm);
           len = 1 + imm.length;
           CALL_INTERFACE_IF_REACHABLE(Loop, block);
@@ -1730,7 +1718,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           auto cond = Pop(0, kWasmI32);
           PopArgs(imm.sig);
           if (!VALIDATE(this->ok())) break;
-          auto* if_block = PushIf();
+          auto* if_block = PushControl(kControlIf);
           SetBlockType(if_block, imm);
           CALL_INTERFACE_IF_REACHABLE(If, cond, if_block);
           len = 1 + imm.length;
@@ -2256,7 +2244,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     const byte* pc = this->pc_;
     Value* args = this->args_.data();
     InitMerge(&c->end_merge, imm.out_arity(), [pc, &imm](uint32_t i) {
-      return Value::New(pc, imm.out_type(i));
+      return Value{ValueTemplate{pc, imm.out_type(i)}};
     });
     InitMerge(&c->start_merge, imm.in_arity(),
               [args](uint32_t i) { return args[i]; });
@@ -2276,28 +2264,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     return sig->return_count() == 0 ? kWasmStmt : sig->GetReturn();
   }
 
-  Control* PushControl(Control&& new_control) {
+  Control* PushControl(ControlKind kind) {
     Reachability reachability =
         control_.empty() ? kReachable : control_.back().innerReachability();
-    control_.emplace_back(std::move(new_control));
-    Control* c = &control_.back();
-    c->reachability = reachability;
-    c->start_merge.reached = c->reachable();
-    return c;
-  }
-
-  Control* PushBlock() {
-    return PushControl(Control::Block(this->pc_, stack_size()));
-  }
-  Control* PushLoop() {
-    return PushControl(Control::Loop(this->pc_, stack_size()));
-  }
-  Control* PushIf() {
-    return PushControl(Control::If(this->pc_, stack_size()));
-  }
-  Control* PushTry() {
-    // current_catch_ = static_cast<int32_t>(control_.size() - 1);
-    return PushControl(Control::Try(this->pc_, stack_size()));
+    control_.emplace_back(
+        ControlTemplate(kind, stack_size(), this->pc_, reachability));
+    return &control_.back();
   }
 
   void PopControl(Control* c) {
@@ -2578,7 +2550,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
 
   inline Value* Push(ValueType type) {
     DCHECK_NE(kWasmStmt, type);
-    stack_.push_back(Value::New(this->pc_, type));
+    stack_.emplace_back(ValueTemplate{this->pc_, type});
     return &stack_.back();
   }
 
@@ -2627,7 +2599,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         this->errorf(this->pc_, "%s found empty stack",
                      SafeOpcodeNameAt(this->pc_));
       }
-      return Value::Unreachable(this->pc_);
+      return Value{ValueTemplate::Unreachable(this->pc_)};
     }
     auto val = stack_.back();
     stack_.pop_back();
@@ -2754,7 +2726,8 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     // unreachable, insert unreachable values below the actual values.
     // This simplifies {TypeCheckMergeValues}.
     auto pos = stack_.begin() + (stack_.size() - actual);
-    stack_.insert(pos, (expected - actual), Value::Unreachable(this->pc_));
+    stack_.insert(pos, expected - actual,
+                  Value{ValueTemplate::Unreachable(this->pc_)});
     return true;
   }
 
@@ -2828,7 +2801,7 @@ class EmptyInterface {
  public:
   static constexpr Decoder::ValidateFlag validate = Decoder::kValidate;
   using Value = ValueBase;
-  using Control = ControlBase<Value>;
+  using Control = ControlImpl<Value>;
   using FullDecoder = WasmFullDecoder<validate, EmptyInterface>;
 
 #define DEFINE_EMPTY_CALLBACK(name, ...) \
