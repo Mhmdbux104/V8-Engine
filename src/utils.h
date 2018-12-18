@@ -22,6 +22,7 @@
 #include "src/base/v8-fallthrough.h"
 #include "src/globals.h"
 #include "src/vector.h"
+#include "third_party/siphash/halfsiphash.h"
 
 #if defined(V8_OS_AIX)
 #include <fenv.h>  // NOLINT(build/c++11)
@@ -505,7 +506,15 @@ inline uint32_t ComputeLongHash(uint64_t key) {
 }
 
 inline uint32_t ComputeSeededHash(uint32_t key, uint64_t seed) {
-  return ComputeLongHash(static_cast<uint64_t>(key) ^ seed);
+  uint8_t key8[sizeof(key)];
+  memcpy(key8, &key, sizeof(key));
+  uint8_t seed8[sizeof(seed)];
+  memcpy(seed8, &seed, sizeof(seed));
+  uint32_t result;
+  uint8_t result8[sizeof(result)];
+  halfsiphash(key8, sizeof(key), seed8, result8, sizeof(result));
+  memcpy(&result, result8, sizeof(result));
+  return result;
 }
 
 inline uint32_t ComputePointerHash(void* ptr) {
