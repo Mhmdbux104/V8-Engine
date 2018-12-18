@@ -16,6 +16,24 @@
       "revId": "4c4f2b237379f85828bcad5f51a8959e94b69ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d85d1e_092dd789",
+        "filename": "test/cctest/test-js-weak-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2018-12-18T07:54:23Z",
+      "side": 1,
+      "message": "Because we need CloseAndEscape below, and I didn\u0027t want to reuse the same variable (to better catch the error when I forget to CloseAndEscape), i.e., I didn\u0027t want to write weak_ref \u003d inner_scope.CloseAndEscape(weak_ref);",
+      "parentUuid": "9bcaa32a_2fe4a35e",
+      "revId": "4c4f2b237379f85828bcad5f51a8959e94b69ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
