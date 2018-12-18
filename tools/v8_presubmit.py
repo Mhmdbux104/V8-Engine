@@ -228,10 +228,65 @@ class SourceFileProcessor(object):
     return result
 
 
-class CppLintProcessor(SourceFileProcessor):
+class CacheableSourceFileProcessor(SourceFileProcessor):
+  """
+  Utility class that allows caching ProcessFiles() method calls.
+
+  In order to use it, create a ProcessFilesWithoutCaching method that returns
+  the files requiring intervention after processing the source files.
+  """
+
+  def __init__(self, cache_file_path):
+    self.cache_file_path = cache_file_path
+
+  def ProcessFiles(self, files):
+    cache = FileContentsCache(self.cache_file_path)
+    cache.Load()
+    files = cache.FilterUnchangedFiles(files)
+
+    if len(files) == 0:
+      print 'No changes in %s files detected. Skipping check' % self.file_type
+      return True
+
+    files_requiring_changes = self.ProcessFilesWithoutCaching(files)
+    print (
+      'Total %s files found that require formatting: %d' %
+      (self.file_type, len(files_requiring_changes)))
+    for file in files_requiring_changes:
+      cache.RemoveFile(file)
+
+    cache.Save()
+    return files_requiring_changes == []
+
+  @staticmethod
+  def DetectUnformattedFiles(command, worker, files):
+    commands = [command + [file] for file in files]
+    count = multiprocessing.cpu_count()
+    pool = multiprocessing.Pool(count)
+    try:
+      results = pool.map_async(worker, commands).get(timeout=240)
+    except KeyboardInterrupt:
+      print "\nCaught KeyboardInterrupt, terminating workers."
+      pool.terminate()
+      pool.join()
+      sys.exit(1)
+
+    unformatted_files = []
+    for index, errors in enumerate(results):
+      if errors > 0:
+        unformatted_files.append(files[index])
+
+    return unformatted_files
+
+
+class CppLintProcessor(CacheableSourceFileProcessor):
   """
   Lint files to check that they follow the google code style.
   """
+
+  def __init__(self, cache_file_path='.cpplint-cache'):
+    super(CppLintProcessor, self).__init__(cache_file_path)
+    self.file_type = 'C/C++'
 
   def IsRelevant(self, name):
     return name.endswith('.cc') or name.endswith('.h')
@@ -254,21 +309,14 @@ class CppLintProcessor(SourceFileProcessor):
   def GetCpplintScript(self, prio_path):
     for path in [prio_path] + os.environ["PATH"].split(os.pathsep):
       path = path.strip('"')
-      cpplint = os.path.join(path, "cpplint.py")
+      cpplint = os.path.join(path, 'cpplint.py')
       if os.path.isfile(cpplint):
         return cpplint
 
     return None
 
-  def ProcessFiles(self, files):
-    good_files_cache = FileContentsCache('.cpplint-cache')
-    good_files_cache.Load()
-    files = good_files_cache.FilterUnchangedFiles(files)
-    if len(files) == 0:
-      print 'No changes in C/C++ files detected. Skipping cpplint check.'
-      return True
-
-    filters = ",".join([n for n in LINT_RULES])
+  def ProcessFilesWithoutCaching(self, files):
+    filters = ','.join([n for n in LINT_RULES])
     cpplint = self.GetCpplintScript(TOOLS_PATH)
     if cpplint is None:
       print('Could not find cpplint.py. Make sure '
@@ -277,28 +325,19 @@ class CppLintProcessor(SourceFileProcessor):
 
     command = [sys.executable, cpplint, '--filter', filters]
 
-    commands = [command + [file] for file in files]
-    count = multiprocessing.cpu_count()
-    pool = multiprocessing.Pool(count)
-    try:
-      results = pool.map_async(CppLintWorker, commands).get(999999)
-    except KeyboardInterrupt:
-      print "\nCaught KeyboardInterrupt, terminating workers."
-      sys.exit(1)
+    unformatted_files = CacheableSourceFileProcessor.DetectUnformattedFiles(
+        command, CppLintWorker, files)
+    return unformatted_files
 
-    for i in range(len(files)):
-      if results[i] > 0:
-        good_files_cache.RemoveFile(files[i])
 
-    total_errors = sum(results)
-    print "Total C/C++ files found that require formatting: %d" % total_errors
-    good_files_cache.Save()
-    return total_errors == 0
-
-class TorqueFormatProcessor(SourceFileProcessor):
+class TorqueFormatProcessor(CacheableSourceFileProcessor):
   """
   Check .tq files to verify they follow the Torque style guide.
   """
+
+  def __init__(self, cache_file_path='.torquelint-cache'):
+    super(TorqueFormatProcessor, self).__init__(cache_file_path)
+    self.file_type = 'Torque'
 
   def IsRelevant(self, name):
     return name.endswith('.tq')
@@ -317,14 +356,7 @@ class TorqueFormatProcessor(SourceFileProcessor):
 
     return None
 
-  def ProcessFiles(self, files):
-    good_files_cache = FileContentsCache('.torquelint-cache')
-    good_files_cache.Load()
-    files = good_files_cache.FilterUnchangedFiles(files)
-    if len(files) == 0:
-      print 'No changes in Torque files detected. Skipping Torque lint check.'
-      return True
-
+  def ProcessFilesWithoutCaching(self, files):
     torquelint = self.GetTorquelintScript()
     if torquelint is None:
       print('Could not find format-torque.')
@@ -332,23 +364,10 @@ class TorqueFormatProcessor(SourceFileProcessor):
 
     command = [sys.executable, torquelint, '-l']
 
-    commands = [command + [file] for file in files]
-    count = multiprocessing.cpu_count()
-    pool = multiprocessing.Pool(count)
-    try:
-      results = pool.map_async(TorqueLintWorker, commands).get()
-    except KeyboardInterrupt:
-      print "\nCaught KeyboardInterrupt, terminating workers."
-      sys.exit(1)
+    unformatted_files = CacheableSourceFileProcessor.DetectUnformattedFiles(
+        command, TorqueLintWorker, files)
+    return unformatted_files
 
-    for i in range(len(files)):
-      if results[i] > 0:
-        good_files_cache.RemoveFile(files[i])
-
-    total_errors = sum(results)
-    print "Total Torque files requiring formatting: %d" % total_errors
-    good_files_cache.Save()
-    return total_errors == 0
 
 COPYRIGHT_HEADER_PATTERN = re.compile(
     r'Copyright [\d-]*20[0-1][0-9] the V8 project authors. All rights reserved.')
@@ -630,6 +649,7 @@ def PyTests(workspace):
     print 'Running ' + script
     result &= subprocess.call(
         [sys.executable, script], stdout=subprocess.PIPE) == 0
+
   return result
 
 
