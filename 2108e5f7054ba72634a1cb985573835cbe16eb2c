@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b19533a3_b0a7f1d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-18T23:02:25Z",
+      "side": 1,
+      "message": "\"object\" is too specific for what this does now, right?",
+      "revId": "2108e5f7054ba72634a1cb985573835cbe16eb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa2b26e1_ee16184e",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-18T23:02:25Z",
+      "side": 1,
+      "message": "Does this work in general? I\u0027m worried that it doesn\u0027t handle, at least, the case of defaults, e.g.:\n\n[x \u003d y] \u003d [];\n\nI think what will happen is that it\u0027ll look through the ArrayLiteral\u0027s values, and pass the Assignment to MarkVariablesWritten(), which, having no case for Assignment, will do nothing (instead of marking \"x\" as written). Am I missing something?",
+      "revId": "2108e5f7054ba72634a1cb985573835cbe16eb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
