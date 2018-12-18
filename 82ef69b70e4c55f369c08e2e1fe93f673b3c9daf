@@ -172,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "a7df12ca_ccd5ddfa",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-18T22:44:30Z",
+      "side": 1,
+      "message": "Could language actually be a nullptr? I don\u0027t believe strlen accepts nullptr as a valid input, so that transformation isn\u0027t necessarily valid.",
+      "parentUuid": "0baa5b8f_092ea752",
+      "revId": "82ef69b70e4c55f369c08e2e1fe93f673b3c9daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aed0331f_8a50ab76",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 12

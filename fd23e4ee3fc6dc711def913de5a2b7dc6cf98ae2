@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cc9e913_b85d7e0a",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-18T22:44:30Z",
+      "side": 1,
+      "message": "I\u0027d like to better understand the intended design here. It now seems like we allocate a new string every time one of these methods is called. If they\u0027re called many times, this could get expensive.",
+      "revId": "fd23e4ee3fc6dc711def913de5a2b7dc6cf98ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12c1df10_40043642",
+        "filename": "src/objects/js-locale.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-18T22:44:30Z",
+      "side": 1,
+      "message": "Style: non-trivial getters like this should have \"Get\" prepended to their names. But see my question below, I\u0027d like to understand why we now have all these new allocations.",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "fd23e4ee3fc6dc711def913de5a2b7dc6cf98ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
