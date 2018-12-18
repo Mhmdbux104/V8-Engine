@@ -7427,6 +7427,17 @@ class V8_EXPORT Isolate {
     kOptimizedFunctionWithOneShotBytecode = 71,
     kRegExpMatchIsTrueishOnNonJSRegExp = 72,
     kRegExpMatchIsFalseishOnJSRegExp = 73,
+    kLocaleGetLanguage = 74,
+    kLocaleGetScript = 75,
+    kLocaleGetRegion = 76,
+    kLocaleGetBaseName = 77,
+    kLocaleGetCalendar = 78,
+    kLocaleGetCaseFirst = 79,
+    kLocaleGetCollation = 80,
+    kLocaleGetHourCycle = 81,
+    kLocaleGetNumeric = 82,
+    kLocaleGetNumberingSystem = 83,
+    kLocaleToString = 84,
 
     // If you add new values here, you'll also need to update Chromium's:
     // web_feature.mojom, UseCounterCallback.cpp, and enums.xml. V8 changes to

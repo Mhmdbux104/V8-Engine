@@ -656,6 +656,7 @@ BUILTIN(RelativeTimeFormatPrototypeFormatToParts) {
 // Locale getters.
 BUILTIN(LocalePrototypeLanguage) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocaleGetLanguage);
   // CHECK_RECEIVER will case locale_holder to JSLocale.
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.language");
 
@@ -664,6 +665,7 @@ BUILTIN(LocalePrototypeLanguage) {
 
 BUILTIN(LocalePrototypeScript) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocaleGetScript);
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.script");
 
   return *JSLocale::GetScript(isolate, locale);
@@ -671,6 +673,7 @@ BUILTIN(LocalePrototypeScript) {
 
 BUILTIN(LocalePrototypeRegion) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocaleGetRegion);
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.region");
 
   return *JSLocale::GetRegion(isolate, locale);
@@ -678,6 +681,7 @@ BUILTIN(LocalePrototypeRegion) {
 
 BUILTIN(LocalePrototypeBaseName) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocaleGetBaseName);
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.baseName");
 
   return *JSLocale::GetBaseName(isolate, locale);
@@ -685,6 +689,7 @@ BUILTIN(LocalePrototypeBaseName) {
 
 BUILTIN(LocalePrototypeCalendar) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocaleGetCalendar);
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.calendar");
 
   return *JSLocale::GetCalendar(isolate, locale);
@@ -692,6 +697,7 @@ BUILTIN(LocalePrototypeCalendar) {
 
 BUILTIN(LocalePrototypeCaseFirst) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocaleGetCaseFirst);
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.caseFirst");
 
   return *JSLocale::GetCaseFirst(isolate, locale);
@@ -699,6 +705,7 @@ BUILTIN(LocalePrototypeCaseFirst) {
 
 BUILTIN(LocalePrototypeCollation) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocaleGetCollation);
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.collation");
 
   return *JSLocale::GetCollation(isolate, locale);
@@ -706,6 +713,7 @@ BUILTIN(LocalePrototypeCollation) {
 
 BUILTIN(LocalePrototypeHourCycle) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocaleGetHourCycle);
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.hourCycle");
 
   return *JSLocale::GetHourCycle(isolate, locale);
@@ -713,6 +721,7 @@ BUILTIN(LocalePrototypeHourCycle) {
 
 BUILTIN(LocalePrototypeNumeric) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocaleGetNumeric);
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.numeric");
 
   return *JSLocale::GetNumeric(isolate, locale);
@@ -720,6 +729,8 @@ BUILTIN(LocalePrototypeNumeric) {
 
 BUILTIN(LocalePrototypeNumberingSystem) {
   HandleScope scope(isolate);
+  isolate->CountUsage(
+      v8::Isolate::UseCounterFeature::kLocaleGetNumberingSystem);
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.numberingSystem");
 
   return *JSLocale::GetNumberingSystem(isolate, locale);
@@ -727,6 +738,7 @@ BUILTIN(LocalePrototypeNumberingSystem) {
 
 BUILTIN(LocalePrototypeToString) {
   HandleScope scope(isolate);
+  isolate->CountUsage(v8::Isolate::UseCounterFeature::kLocaleToString);
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.toString");
 
   return *JSLocale::ToString(isolate, locale);
