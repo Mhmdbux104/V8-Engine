@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d78c596_fb57f6a2",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-18T10:26:07Z",
+      "side": 1,
+      "message": "#if defined(V8_COMPRESS_POINTERS) || defined(V8_31BIT_SMIS_ON_64BIT_ARCH)",
+      "revId": "1ef34ef5a0a174aa0ddf84df19295b2ef50f2647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb776899_25be4c79",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1662,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-18T10:26:07Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "1ef34ef5a0a174aa0ddf84df19295b2ef50f2647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
