@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a5c8cd0_8e5b8a4f",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-18T13:25:59Z",
+      "side": 1,
+      "message": "Do you want to use the `is_big` function here?",
+      "revId": "1864d75fce453c4bf96fa7872e776a6b14832363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f09599_0a0e8e8e",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-18T13:25:59Z",
+      "side": 1,
+      "message": "Do you want to use the `is_big` function here?",
+      "revId": "1864d75fce453c4bf96fa7872e776a6b14832363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "099e8a4f_1691a32e",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2018-12-18T13:25:59Z",
+      "side": 1,
+      "message": "Is this really the maximum size, or just the expected size?",
+      "range": {
+        "startLine": 849,
+        "startChar": 19,
+        "endLine": 849,
+        "endChar": 31
+      },
+      "revId": "1864d75fce453c4bf96fa7872e776a6b14832363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
