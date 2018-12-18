@@ -51,6 +51,24 @@
       "revId": "2108e5f7054ba72634a1cb985573835cbe16eb2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6233efb7_724eb0af",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-18T23:22:39Z",
+      "side": 1,
+      "message": "Okay, last try for today. How is the following handled:\n\n[[x] \u003d [42]] \u003d []",
+      "parentUuid": "51d70b12_91e5e291",
+      "revId": "2108e5f7054ba72634a1cb985573835cbe16eb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
