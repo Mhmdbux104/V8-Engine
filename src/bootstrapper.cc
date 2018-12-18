@@ -1721,17 +1721,30 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           1, false);
     SimpleInstallFunction(isolate_, proto, "join",
                           Builtins::kArrayPrototypeJoin, 1, false);
-    InstallFunctionWithBuiltinId(isolate_, proto, "keys",
-                                 Builtins::kArrayPrototypeKeys, 0, true,
-                                 BuiltinFunctionId::kArrayKeys);
-    InstallFunctionWithBuiltinId(isolate_, proto, "entries",
-                                 Builtins::kArrayPrototypeEntries, 0, true,
-                                 BuiltinFunctionId::kArrayEntries);
-    InstallFunctionAtSymbol(isolate_, proto, factory->iterator_symbol(),
-                            "values", Builtins::kArrayPrototypeValues, 0, true,
-                            DONT_ENUM, BuiltinFunctionId::kArrayValues);
-    SimpleInstallFunction(isolate_, proto, "forEach", Builtins::kArrayForEach,
-                          1, false);
+    {
+      Handle<JSFunction> func = InstallFunctionWithBuiltinId(
+          isolate_, proto, "keys", Builtins::kArrayPrototypeKeys, 0, true,
+          BuiltinFunctionId::kArrayKeys);
+      native_context()->set_array_keys_iterator(*func);
+    }
+    {
+      Handle<JSFunction> func = InstallFunctionWithBuiltinId(
+          isolate_, proto, "entries", Builtins::kArrayPrototypeEntries, 0, true,
+          BuiltinFunctionId::kArrayEntries);
+      native_context()->set_array_entries_iterator(*func);
+    }
+    {
+      Handle<JSFunction> func = InstallFunctionAtSymbol(
+          isolate_, proto, factory->iterator_symbol(), "values",
+          Builtins::kArrayPrototypeValues, 0, true, DONT_ENUM,
+          BuiltinFunctionId::kArrayValues);
+      native_context()->set_array_values_iterator(*func);
+    }
+    {
+      Handle<JSFunction> func = SimpleInstallFunction(
+          isolate_, proto, "forEach", Builtins::kArrayForEach, 1, false);
+      native_context()->set_array_for_each_iterator(*func);
+    }
     SimpleInstallFunction(isolate_, proto, "filter", Builtins::kArrayFilter, 1,
                           false);
     SimpleInstallFunction(isolate_, proto, "map", Builtins::kArrayMap, 1,
@@ -1749,7 +1762,35 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     array_prototype_to_string_fun =
         SimpleInstallFunction(isolate_, proto, "toString",
                               Builtins::kArrayPrototypeToString, 0, false);
+    {
+      Handle<JSObject> unscopables = factory->NewJSObjectWithNullProto(TENURED);
+      JSObject::AddProperty(
+          isolate_, unscopables, factory->InternalizeUtf8String("copyWithin"),
+          factory->true_value(), static_cast<PropertyAttributes>(NONE));
+      JSObject::AddProperty(
+          isolate_, unscopables, factory->InternalizeUtf8String("entries"),
+          factory->true_value(), static_cast<PropertyAttributes>(NONE));
+      JSObject::AddProperty(
+          isolate_, unscopables, factory->InternalizeUtf8String("fill"),
+          factory->true_value(), static_cast<PropertyAttributes>(NONE));
+      JSObject::AddProperty(
+          isolate_, unscopables, factory->InternalizeUtf8String("find"),
+          factory->true_value(), static_cast<PropertyAttributes>(NONE));
+      JSObject::AddProperty(
+          isolate_, unscopables, factory->InternalizeUtf8String("findIndex"),
+          factory->true_value(), static_cast<PropertyAttributes>(NONE));
+      JSObject::AddProperty(
+          isolate_, unscopables, factory->InternalizeUtf8String("includes"),
+          factory->true_value(), static_cast<PropertyAttributes>(NONE));
+      JSObject::AddProperty(
+          isolate_, unscopables, factory->InternalizeUtf8String("keys"),
+          factory->true_value(), static_cast<PropertyAttributes>(NONE));
+      JSObject::MigrateSlowToFast(unscopables, 0, "Bootstrapping");
 
+      JSObject::AddProperty(
+          isolate_, proto, factory->unscopables_symbol(), unscopables,
+          static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
+    }
     Handle<Map> map(proto->map(), isolate_);
     Map::SetShouldBeFastPrototypeMap(map, true, isolate_);
   }
@@ -4080,40 +4121,17 @@ void Bootstrapper::ExportFromRuntime(Isolate* isolate,
   Factory* factory = isolate->factory();
   HandleScope scope(isolate);
   Handle<NativeContext> native_context = isolate->native_context();
-#define EXPORT_PRIVATE_SYMBOL(_, NAME)                                \
-  Handle<String> NAME##_name = factory->InternalizeUtf8String(#NAME); \
-  JSObject::AddProperty(isolate, container, NAME##_name, factory->NAME(), NONE);
-  PRIVATE_SYMBOL_LIST_GENERATOR(EXPORT_PRIVATE_SYMBOL, /* not used */)
-#undef EXPORT_PRIVATE_SYMBOL
-
-#define EXPORT_PUBLIC_SYMBOL(_, NAME, DESCRIPTION)                    \
-  Handle<String> NAME##_name = factory->InternalizeUtf8String(#NAME); \
-  JSObject::AddProperty(isolate, container, NAME##_name, factory->NAME(), NONE);
-  PUBLIC_SYMBOL_LIST_GENERATOR(EXPORT_PUBLIC_SYMBOL, /* not used */)
-  WELL_KNOWN_SYMBOL_LIST_GENERATOR(EXPORT_PUBLIC_SYMBOL, /* not used */)
-#undef EXPORT_PUBLIC_SYMBOL
-
   Handle<JSObject> iterator_prototype(
       native_context->initial_iterator_prototype(), isolate);
 
-  JSObject::AddProperty(isolate, container,
-                        factory->InternalizeUtf8String("IteratorPrototype"),
-                        iterator_prototype, NONE);
-
-  {
+  {  // -- G e n e r a t o r
     PrototypeIterator iter(isolate, native_context->generator_function_map());
     Handle<JSObject> generator_function_prototype(iter.GetCurrent<JSObject>(),
                                                   isolate);
-
-    JSObject::AddProperty(
-        isolate, container,
-        factory->InternalizeUtf8String("GeneratorFunctionPrototype"),
-        generator_function_prototype, NONE);
-
-    Handle<JSFunction> generator_function_function = InstallFunction(
-        isolate, container, "GeneratorFunction", JS_FUNCTION_TYPE,
-        JSFunction::kSizeWithPrototype, 0, generator_function_prototype,
-        Builtins::kGeneratorFunctionConstructor);
+    Handle<JSFunction> generator_function_function = CreateFunction(
+        isolate, factory->InternalizeUtf8String("GeneratorFunction"),
+        JS_FUNCTION_TYPE, JSFunction::kSizeWithPrototype, 0,
+        generator_function_prototype, Builtins::kGeneratorFunctionConstructor);
     generator_function_function->set_prototype_or_initial_map(
         native_context->generator_function_map());
     generator_function_function->shared()->DontAdaptArguments();
@@ -4133,15 +4151,16 @@ void Bootstrapper::ExportFromRuntime(Isolate* isolate,
         *generator_function_function);
   }
 
-  {
+  {  // -- A s y n c G e n e r a t o r
     PrototypeIterator iter(isolate,
                            native_context->async_generator_function_map());
     Handle<JSObject> async_generator_function_prototype(
         iter.GetCurrent<JSObject>(), isolate);
 
-    Handle<JSFunction> async_generator_function_function = InstallFunction(
-        isolate, container, "AsyncGeneratorFunction", JS_FUNCTION_TYPE,
-        JSFunction::kSizeWithPrototype, 0, async_generator_function_prototype,
+    Handle<JSFunction> async_generator_function_function = CreateFunction(
+        isolate, factory->InternalizeUtf8String("AsyncGeneratorFunction"),
+        JS_FUNCTION_TYPE, JSFunction::kSizeWithPrototype, 0,
+        async_generator_function_prototype,
         Builtins::kAsyncGeneratorFunctionConstructor);
     async_generator_function_function->set_prototype_or_initial_map(
         native_context->async_generator_function_map());
@@ -4183,9 +4202,10 @@ void Bootstrapper::ExportFromRuntime(Isolate* isolate,
     native_context->set_initial_set_iterator_prototype(*prototype);
 
     // Setup SetIterator constructor.
-    Handle<JSFunction> set_iterator_function = InstallFunction(
-        isolate, container, "SetIterator", JS_SET_VALUE_ITERATOR_TYPE,
-        JSSetIterator::kSize, 0, prototype, Builtins::kIllegal);
+    Handle<JSFunction> set_iterator_function =
+        CreateFunction(isolate, factory->InternalizeUtf8String("SetIterator"),
+                       JS_SET_VALUE_ITERATOR_TYPE, JSSetIterator::kSize, 0,
+                       prototype, Builtins::kIllegal);
     set_iterator_function->shared()->set_native(false);
 
     Handle<Map> set_value_iterator_map(set_iterator_function->initial_map(),
@@ -4219,9 +4239,10 @@ void Bootstrapper::ExportFromRuntime(Isolate* isolate,
     native_context->set_initial_map_iterator_prototype(*prototype);
 
     // Setup MapIterator constructor.
-    Handle<JSFunction> map_iterator_function = InstallFunction(
-        isolate, container, "MapIterator", JS_MAP_KEY_ITERATOR_TYPE,
-        JSMapIterator::kSize, 0, prototype, Builtins::kIllegal);
+    Handle<JSFunction> map_iterator_function =
+        CreateFunction(isolate, factory->InternalizeUtf8String("MapIterator"),
+                       JS_MAP_KEY_ITERATOR_TYPE, JSMapIterator::kSize, 0,
+                       prototype, Builtins::kIllegal);
     map_iterator_function->shared()->set_native(false);
 
     Handle<Map> map_key_iterator_map(map_iterator_function->initial_map(),
@@ -4246,10 +4267,10 @@ void Bootstrapper::ExportFromRuntime(Isolate* isolate,
     Handle<JSObject> async_function_prototype(iter.GetCurrent<JSObject>(),
                                               isolate);
 
-    Handle<JSFunction> async_function_constructor = InstallFunction(
-        isolate, container, "AsyncFunction", JS_FUNCTION_TYPE,
-        JSFunction::kSizeWithPrototype, 0, async_function_prototype,
-        Builtins::kAsyncFunctionConstructor);
+    Handle<JSFunction> async_function_constructor = CreateFunction(
+        isolate, factory->InternalizeUtf8String("AsyncFunction"),
+        JS_FUNCTION_TYPE, JSFunction::kSizeWithPrototype, 0,
+        async_function_prototype, Builtins::kAsyncFunctionConstructor);
     async_function_constructor->set_prototype_or_initial_map(
         native_context->async_function_map());
     async_function_constructor->shared()->DontAdaptArguments();
@@ -4298,9 +4319,10 @@ void Bootstrapper::ExportFromRuntime(Isolate* isolate,
     // only, therefore we set it up as a builtin that throws. Internally, we use
     // CallSiteUtils::Construct to create CallSite objects.
 
-    Handle<JSFunction> callsite_fun = InstallFunction(
-        isolate, container, "CallSite", JS_OBJECT_TYPE, JSObject::kHeaderSize,
-        0, factory->the_hole_value(), Builtins::kUnsupportedThrower);
+    Handle<JSFunction> callsite_fun = CreateFunction(
+        isolate, factory->InternalizeUtf8String("CallSite"), JS_OBJECT_TYPE,
+        JSObject::kHeaderSize, 0, factory->the_hole_value(),
+        Builtins::kUnsupportedThrower);
     callsite_fun->shared()->DontAdaptArguments();
     isolate->native_context()->set_callsite_function(*callsite_fun);
 
@@ -4996,8 +5018,6 @@ bool Genesis::InstallNatives() {
 
   // Set up the utils object as shared container between native scripts.
   Handle<JSObject> utils = factory()->NewJSObject(isolate()->object_function());
-  JSObject::NormalizeProperties(utils, CLEAR_INOBJECT_PROPERTIES, 16,
-                                "utils container for native scripts");
   native_context()->set_natives_utils_object(*utils);
 
   // Set up the extras utils object as a shared container between native
@@ -5061,7 +5081,6 @@ bool Genesis::InstallNatives() {
     if (!Bootstrapper::CompileBuiltin(isolate(), builtin_index++)) return false;
   }
 
-  if (!CallUtilsFunction(isolate(), "PostNatives")) return false;
   auto fast_template_instantiations_cache = isolate()->factory()->NewFixedArray(
       TemplateInfo::kFastTemplateInstantiationsCacheSize);
   native_context()->set_fast_template_instantiations_cache(
