@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ecab9dd5_b26f14fc",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-18T18:21:21Z",
+      "side": 1,
+      "message": "What\u0027s the particular question? The only C++-specific thing I see on this line is passing the locale by const reference, which is indeed the proper C++ style.",
+      "parentUuid": "18a1c490_c014492b",
+      "revId": "82ef69b70e4c55f369c08e2e1fe93f673b3c9daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09343a9f_47e8e45c",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 12
