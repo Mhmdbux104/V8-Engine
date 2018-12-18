@@ -22,6 +22,30 @@
       "revId": "1703cf39c444766aeb39dfd47cd192f88e66c2ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e4fed5_b38db21d",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2018-12-18T12:58:33Z",
+      "side": 1,
+      "message": "I kept the file_type variable to keep it readable, otherwise the meaning is ambiguous (see \u0027Torque\u0027)",
+      "parentUuid": "f8b29263_af75e7c0",
+      "range": {
+        "startLine": 310,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 70
+      },
+      "revId": "1703cf39c444766aeb39dfd47cd192f88e66c2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
