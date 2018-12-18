@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46c9f3bc_eebb98fd",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T16:47:55Z",
+      "side": 1,
+      "message": "stray space",
+      "range": {
+        "startLine": 1679,
+        "startChar": 27,
+        "endLine": 1679,
+        "endChar": 28
+      },
+      "revId": "9b44cd428690d37a68f609890c07cd079ae0ac5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
