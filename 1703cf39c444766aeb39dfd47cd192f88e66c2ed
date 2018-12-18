@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8b29263_af75e7c0",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T12:56:23Z",
+      "side": 1,
+      "message": "With inline I meant to have no local variable i.e.:\ndef __init__(self, cache_file_path\u003d\u0027.cpplint-cache\u0027):\n    super(CppLintProcessor, self).__init__(cache_file_path, \u0027C/C++\u0027)\n\nAnd optionally:\n\ndef __init__(self):\n    super(CppLintProcessor, self).__init__(\u0027.cpplint-cache\u0027, \u0027C/C++\u0027)",
+      "range": {
+        "startLine": 310,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 70
+      },
+      "revId": "1703cf39c444766aeb39dfd47cd192f88e66c2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
