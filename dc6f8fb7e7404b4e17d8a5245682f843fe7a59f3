@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01ae00a2_4552998f",
+        "filename": "src/compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T16:31:02Z",
+      "side": 1,
+      "message": "How about just using set_raw_outer_scope_info_or_feedback_metadata directly and add a comment that this is clearing the feedback metadata?",
+      "range": {
+        "startLine": 361,
+        "startChar": 19,
+        "endLine": 361,
+        "endChar": 53
+      },
+      "revId": "dc6f8fb7e7404b4e17d8a5245682f843fe7a59f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "997347a6_96065a7d",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T16:31:02Z",
+      "side": 1,
+      "message": "maybe just SKIP ?",
+      "range": {
+        "startLine": 37,
+        "startChar": 79,
+        "endLine": 37,
+        "endChar": 83
+      },
+      "revId": "dc6f8fb7e7404b4e17d8a5245682f843fe7a59f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "833332cc_b4332a5e",
+        "filename": "test/cctest/interpreter/interpreter-tester.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T16:31:02Z",
+      "side": 1,
+      "message": "Is this the wrong way around, looks like we are passing feedback_metadata only for lite mode?",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "dc6f8fb7e7404b4e17d8a5245682f843fe7a59f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0593b65_8a6f4606",
+        "filename": "test/cctest/interpreter/interpreter-tester.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T16:31:02Z",
+      "side": 1,
+      "message": "Do we need this now, or is feedback_metadata_ not null here for lite mode?",
+      "range": {
+        "startLine": 92,
+        "startChar": 12,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "dc6f8fb7e7404b4e17d8a5245682f843fe7a59f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
