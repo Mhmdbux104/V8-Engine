@@ -622,9 +622,9 @@ namespace internal {
 // The list of all inline intrinsics only.
 #define FOR_EACH_INLINE_INTRINSIC(I) FOR_EACH_INTRINSIC_IMPL(NOTHING, I)
 
-#define F(name, nargs, ressize)                                 \
-  Object* Runtime_##name(int args_length, Address* args_object, \
-                         Isolate* isolate);
+#define F(name, nargs, ressize)                                  \
+  Tagged_t Runtime_##name(int args_length, Address* args_object, \
+                          Isolate* isolate);
 FOR_EACH_INTRINSIC_RETURN_OBJECT(F)
 #undef F
 
