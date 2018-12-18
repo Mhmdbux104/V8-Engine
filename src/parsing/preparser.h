@@ -1132,20 +1132,21 @@ class PreParser : public ParserBase<PreParser> {
   }
 
   V8_INLINE void RewriteCatchPattern(CatchInfo* catch_info) {
-    const AstRawString* catch_name = catch_info->name.string_;
-    if (catch_name == nullptr) {
-      catch_name = ast_value_factory()->dot_catch_string();
-    }
-    catch_info->scope->DeclareCatchVariableName(catch_name);
-
     if (catch_info->pattern.variables_ != nullptr) {
       for (auto variable : *catch_info->pattern.variables_) {
+        printf("%s\n", variable->raw_name()->raw_data());
         scope()->DeclareVariableName(variable->raw_name(), VariableMode::kLet);
       }
     }
   }
 
-  V8_INLINE void ValidateCatchBlock(const CatchInfo& catch_info) {}
+  V8_INLINE void ValidateCatchBlock(const CatchInfo& catch_info) {
+    // Check for `catch(e) { let e; }` and similar errors.
+    const AstRawString* name = catch_info.variable->raw_name();
+    if (scope()->LookupLocal(name) == nullptr) return;
+    ReportUnidentifiableError();
+  }
+
   V8_INLINE PreParserStatement RewriteTryStatement(
       PreParserStatement try_block, PreParserStatement catch_block,
       const SourceRange& catch_range, PreParserStatement finally_block,
@@ -1630,6 +1631,11 @@ class PreParser : public ParserBase<PreParser> {
   PreParserExpression ExpressionFromIdentifier(
       const PreParserIdentifier& name, int start_position,
       InferName infer = InferName::kYes);
+
+  V8_INLINE Variable* DeclareCatchVariableName(
+      Scope* scope, const PreParserIdentifier& identifier) {
+    return scope->DeclareCatchVariableName(identifier.string_);
+  }
 
   V8_INLINE PreParserPropertyList NewClassPropertyList(int size) const {
     return PreParserPropertyList();
