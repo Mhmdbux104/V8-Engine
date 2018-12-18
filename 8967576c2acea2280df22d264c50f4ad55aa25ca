@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "f5fe38f2_d78e2e9e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3383,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-18T04:49:21Z",
+      "side": 1,
+      "message": "Do we need to loop over all? Can we just check the first one and be done because that\u0027s the one that\u0027s going to throw right?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "346bf6eb_137f8201",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3400,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-18T04:49:21Z",
+      "side": 1,
+      "message": "I wonder if we can save bytecodes if we do all this work to find the property name in a runtime function using the CallPrinter?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92938cf4_e3228c5b",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
