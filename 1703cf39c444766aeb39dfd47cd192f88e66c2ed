@@ -46,6 +46,30 @@
       "revId": "1703cf39c444766aeb39dfd47cd192f88e66c2ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb5510b_500cfd20",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T13:30:31Z",
+      "side": 1,
+      "message": "Don\u0027t fully understand. But how about this?\nsuper(CppLintProcessor, self).__init__(\n    cache_file_path\u003d\u0027.cpplint-cache\u0027, file_type\u003d\u0027C/C++\u0027)",
+      "parentUuid": "a9e4fed5_b38db21d",
+      "range": {
+        "startLine": 310,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 70
+      },
+      "revId": "1703cf39c444766aeb39dfd47cd192f88e66c2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
