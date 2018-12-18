@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "6585522e_0dca1722",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-18T23:41:32Z",
+      "side": 1,
+      "message": "Use count won\u0027t actually tell us that much about what the right approach is here: even if each of these is often used, use counters only tell us \"was this used on this page\", so it can\u0027t distinguish between repeated calls and single calls.\n\nThat said, if your and Sathya\u0027s intuition is that it\u0027s unlikely to call these in a loop, it\u0027s probably fine (and I\u0027m OK with the change). The main reason I asked is that my initial reading of the CL description didn\u0027t make it clear to me that this change in allocation was the intention. Re-reading it now, I do see that it implies this change in allocation behavior.\n\nThanks for explaining.",
+      "parentUuid": "64d77cfc_34b0f2d3",
+      "revId": "fd23e4ee3fc6dc711def913de5a2b7dc6cf98ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12c1df10_40043642",
         "filename": "src/objects/js-locale.h",
         "patchSetId": 15
@@ -66,6 +84,30 @@
       "writtenOn": "2018-12-18T22:44:30Z",
       "side": 1,
       "message": "Style: non-trivial getters like this should have \"Get\" prepended to their names. But see my question below, I\u0027d like to understand why we now have all these new allocations.",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "fd23e4ee3fc6dc711def913de5a2b7dc6cf98ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f252c65_d5c3771c",
+        "filename": "src/objects/js-locale.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-18T23:41:32Z",
+      "side": 1,
+      "message": "Looking at the spec, I see that these basically match the names in there, which makes me more comfortable with the fact that this naming doesn\u0027t match C++ style.",
+      "parentUuid": "12c1df10_40043642",
       "range": {
         "startLine": 39,
         "startChar": 24,
