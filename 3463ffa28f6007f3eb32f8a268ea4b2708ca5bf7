@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6e91e98_43ca7406",
+        "filename": "src/compiler/escape-analysis-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-18T11:18:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3c8cdd_bb6d996c",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 28
+      },
+      "revId": "3463ffa28f6007f3eb32f8a268ea4b2708ca5bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cc97d5d_2d364f83",
         "filename": "src/compiler/escape-analysis.h",
         "patchSetId": 2
@@ -42,6 +66,47 @@
         "endLine": 124,
         "endChar": 35
       },
+      "revId": "3463ffa28f6007f3eb32f8a268ea4b2708ca5bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c2affa9_b5b97641",
+        "filename": "src/compiler/escape-analysis.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-18T11:18:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cc97d5d_2d364f83",
+      "range": {
+        "startLine": 124,
+        "startChar": 29,
+        "endLine": 124,
+        "endChar": 35
+      },
+      "revId": "3463ffa28f6007f3eb32f8a268ea4b2708ca5bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "531f5eef_e0b485d5",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-18T11:18:37Z",
+      "side": 1,
+      "message": "What about this guy here?\nShould we also return -1 if \"sizeof rep !\u003d kTaggedSize\"?",
       "revId": "3463ffa28f6007f3eb32f8a268ea4b2708ca5bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -68,6 +133,30 @@
       "revId": "3463ffa28f6007f3eb32f8a268ea4b2708ca5bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6459ed6f_0847b0b0",
+        "filename": "src/compiler/load-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-18T11:18:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b33203c_9bb2b8b6",
+      "range": {
+        "startLine": 1239,
+        "startChar": 26,
+        "endLine": 1239,
+        "endChar": 32
+      },
+      "revId": "3463ffa28f6007f3eb32f8a268ea4b2708ca5bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
