@@ -261,6 +261,7 @@ class SharedFunctionInfo : public HeapObjectPtr {
   // this function.
   inline bool HasFeedbackMetadata() const;
   DECL_ACCESSORS2(feedback_metadata, FeedbackMetadata)
+  inline void set_feedback_metadata_to_undefined();
 
   // Returns if this function has been compiled yet. Note: with bytecode
   // flushing, any GC after this call is made could cause the function
