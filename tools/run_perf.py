@@ -753,10 +753,10 @@ class AndroidPlatform(Platform):  # pragma: no cover
       self.driver.push_executable(
           self.shell_dir_secondary, "bin_secondary", node.binary)
 
+    files_to_push = node.resources[:]
     if isinstance(node, RunnableConfig):
-      self.driver.push_file(bench_abs, node.main, bench_rel)
-    for resource in node.resources:
-      self.driver.push_file(bench_abs, resource, bench_rel)
+      files_to_push.append(node.main))
+    self.driver.push_files(bench_abs, bench_rel, files_to_push)
 
   def _Run(self, runnable, count, secondary=False):
     suffix = ' - secondary' if secondary else ''
