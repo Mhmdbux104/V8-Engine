@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de02fa7b_2e094c95",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T09:34:17Z",
+      "side": 1,
+      "message": "Could you pull this into the superclass too? You can make the message generic, e.g.:\nprint \u0027No relevant changes detected. Skipping further processing.\u0027\n\nOr maybe even better: Require a name or type field in the constructor and set it to either \u0027C/C++\u0027 or \u0027Torque\u0027. Then use that in this error message and in the message below.",
+      "range": {
+        "startLine": 310,
+        "startChar": 4,
+        "endLine": 312,
+        "endChar": 15
+      },
+      "revId": "a523bbbd4fa630326c9ec765fca84bb92798fdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c003844_26bdabd1",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T09:34:17Z",
+      "side": 1,
+      "message": "Also this can be pulled up. The method here would just return the command. Also the worker type, here CppLintWorker could be required in the constructor.",
+      "range": {
+        "startLine": 323,
+        "startChar": 4,
+        "endLine": 329,
+        "endChar": 28
+      },
+      "revId": "a523bbbd4fa630326c9ec765fca84bb92798fdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
