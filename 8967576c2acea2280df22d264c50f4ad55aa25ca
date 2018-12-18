@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ba37d3ff_71f27031",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3383,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T09:23:38Z",
+      "side": 1,
+      "message": "Not necessarily, if it\u0027s e.g. a computed property name.",
+      "parentUuid": "f5fe38f2_d78e2e9e",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "346bf6eb_137f8201",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -47,6 +65,24 @@
       "writtenOn": "2018-12-18T04:49:21Z",
       "side": 1,
       "message": "I wonder if we can save bytecodes if we do all this work to find the property name in a runtime function using the CallPrinter?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ef5bde_81f178eb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3400,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T09:23:38Z",
+      "side": 1,
+      "message": "That would make sense, but I\u0027d rather do it in a followup (refactor vs. improve).",
+      "parentUuid": "346bf6eb_137f8201",
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
