@@ -117,6 +117,30 @@
       "revId": "fd23e4ee3fc6dc711def913de5a2b7dc6cf98ae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d4502e_ae25a1c6",
+        "filename": "src/objects/js-locale.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-18T23:46:04Z",
+      "side": 1,
+      "message": "Adam- I am now total confused. Do you prefer me to name these function as Language or GetLanguage? Not sure which way your last comments mean.",
+      "parentUuid": "9f252c65_d5c3771c",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "fd23e4ee3fc6dc711def913de5a2b7dc6cf98ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
