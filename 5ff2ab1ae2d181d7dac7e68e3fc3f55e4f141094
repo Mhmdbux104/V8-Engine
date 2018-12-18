@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "d3ff6e5a_c87fa817",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 3494,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T08:13:24Z",
+      "side": 1,
+      "message": "I\u0027m fine with either way.",
+      "parentUuid": "c70a14e2_c3ec9c30",
+      "revId": "5ff2ab1ae2d181d7dac7e68e3fc3f55e4f141094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe294a10_4eaff9a7",
         "filename": "src/snapshot/embedded-file-writer.cc",
         "patchSetId": 1
