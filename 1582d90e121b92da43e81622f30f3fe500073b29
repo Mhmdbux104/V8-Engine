@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "331a3412_4e744669",
+        "filename": "tools/unittests/v8_presubmit_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "nit: Move this up to other python imports.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38d10c70_cae150ff",
+        "filename": "tools/unittests/v8_presubmit_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "This is actually executed right? There are folks running presubmit on windows. For them this might fail. Maybe mock this out differently? Not very important though...",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c184ea84_d367bc07",
+        "filename": "tools/unittests/v8_presubmit_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "To make the test stronger you could assert before the modification that calling FilterUnchangedFiles results in an empty list.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81b054d5_036da11d",
+        "filename": "tools/unittests/v8_presubmit_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "nit: Please keep close to setUp method.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d946f805_8998bdbf",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "nit: I think first line in our doc comments should start after \"\"\" without newline.",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 64
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dc9db3e_80baafb6",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "nit: Skip that comment, also below. That\u0027s implicit.\n\nYou can phrase the above as:\n\"Expected to return the worker function to run the formatter.\"",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 246,
+        "endChar": 44
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be87ac5f_6788718a",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "nit: Maybe phrase:\n\"Expected to return a tuple (path to the format processor script, list of arguments)\"",
+      "range": {
+        "startLine": 252,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 0
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4926a141_69d217c4",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "nit: Usually we use the more pythonic:\nif not format_processor:",
+      "range": {
+        "startLine": 261,
+        "startChar": 4,
+        "endLine": 261,
+        "endChar": 32
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d1a18d4_c9f0a1c5",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "Move this into DetectUnformattedFiles.",
+      "range": {
+        "startLine": 279,
+        "startChar": 3,
+        "endLine": 280,
+        "endChar": 38
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53a2cbd_196be84c",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "nit: Maybe use a more general name? This is not limited to lint formatting. That\u0027s only how it\u0027s used in subclasses. Maybe DetectFilesToChange?",
+      "range": {
+        "startLine": 293,
+        "startChar": 12,
+        "endLine": 293,
+        "endChar": 28
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8a66c8d_c18cfbf6",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "Did you test this manually (might need a few attempts)?",
+      "range": {
+        "startLine": 300,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 17
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "287e26c7_0d547516",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "Please make file_type an argument of CacheableSourceFileProcessor\u0027s init method and then just pass the value in the super init call. Like that it\u0027s enforced to set it. Otherwise somebody adding a new subclass might forget setting it.\n\nOptionally make it an overridable method... but that requires a bit more boiler plate.",
+      "range": {
+        "startLine": 320,
+        "startChar": 9,
+        "endLine": 320,
+        "endChar": 18
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4eb803e_0a2c5928",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T11:48:58Z",
+      "side": 1,
+      "message": "You could just replace this with\nelse:\nPerfect use case for for-else.\n\nBut I\u0027d prefer you used the old structure and just return directly in line 350. I.e. instead of \"break\" use \"return cpplint, arguments\". And below return None, arguments.",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 35
+      },
+      "revId": "1582d90e121b92da43e81622f30f3fe500073b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
