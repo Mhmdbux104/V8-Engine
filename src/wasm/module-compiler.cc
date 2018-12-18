@@ -409,6 +409,8 @@ class InstanceBuilder {
   void WriteGlobalValue(const WasmGlobal& global,
                         Handle<WasmGlobalObject> value);
 
+  void WriteGlobalAnyRef(const WasmGlobal& global, Handle<Object> value);
+
   void SanitizeImports();
 
   // Find the imported memory buffer if there is one. This is used to see if we
@@ -1521,6 +1523,11 @@ void InstanceBuilder::WriteGlobalValue(const WasmGlobal& global,
         ValueTypes::TypeName(global.type));
 }
 
+void InstanceBuilder::WriteGlobalAnyRef(const WasmGlobal& global,
+                                        Handle<Object> value) {
+  tagged_globals_->set(global.offset, *value, UPDATE_WRITE_BARRIER);
+}
+
 void InstanceBuilder::SanitizeImports() {
   Vector<const uint8_t> wire_bytes =
       module_object_->native_module()->wire_bytes();
@@ -1839,15 +1846,27 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
             } else {
               WriteGlobalValue(global, global_object);
             }
-          } else if (value->IsNumber()) {
+            break;
+          } else {
             if (global.mutability) {
               ReportLinkError(
                   "imported mutable global must be a WebAssembly.Global object",
                   index, module_name, import_name);
               return -1;
             }
+          }
+
+          if (global.type == ValueType::kWasmAnyRef) {
+            WriteGlobalAnyRef(global, value);
+            break;
+          }
+
+          if (value->IsNumber()) {
             WriteGlobalValue(global, value->Number());
-          } else if (enabled_.bigint && global.type == kWasmI64) {
+            break;
+          }
+
+          if (enabled_.bigint && global.type == kWasmI64) {
             if (global.mutability) {
               ReportLinkError(
                   "imported mutable global must be a WebAssembly.Global object",
@@ -1860,13 +1879,19 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
               return -1;
             }
             WriteGlobalValue(global, bigint->AsInt64());
-          } else {
-            ReportLinkError(
-                "global import must be a number or WebAssembly.Global object",
-                index, module_name, import_name);
-            return -1;
+            break;
           }
+
+          ReportLinkError(
+              "global import must be a number or WebAssembly.Global object",
+              index, module_name, import_name);
+          return -1;
         } else {
+          if (global.type == ValueType::kWasmAnyRef) {
+            WriteGlobalAnyRef(global, value);
+            break;
+          }
+
           if (value->IsNumber()) {
             WriteGlobalValue(global, value->Number());
           } else if (enabled_.bigint && global.type == kWasmI64) {
