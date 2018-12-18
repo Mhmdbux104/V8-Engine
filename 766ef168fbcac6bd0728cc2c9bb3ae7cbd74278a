@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e359716f_784b09c9",
+        "filename": "src/objects/module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2018-12-18T10:57:17Z",
+      "side": 0,
+      "message": "Thanks for also resolving multiple inheritance here.",
+      "range": {
+        "startLine": 30,
+        "startChar": 37,
+        "endLine": 30,
+        "endChar": 61
+      },
+      "revId": "766ef168fbcac6bd0728cc2c9bb3ae7cbd74278a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
