@@ -385,7 +385,7 @@ PreParser::LazyParsingResult PreParser::ParseStatementListAndLogFunction(
   return kLazyParsingComplete;
 }
 
-PreParserStatement PreParser::BuildParameterInitializationBlock(
+PreParserBlock PreParser::BuildParameterInitializationBlock(
     const PreParserFormalParameters& parameters) {
   DCHECK(!parameters.is_simple);
   DCHECK(scope()->is_function_scope());
@@ -406,7 +406,7 @@ PreParserStatement PreParser::BuildParameterInitializationBlock(
     }
   }
 
-  return PreParserStatement::Default();
+  return PreParserBlock::Default();
 }
 
 bool PreParser::IdentifierEquals(const PreParserIdentifier& identifier,
@@ -434,6 +434,10 @@ void PreParser::DeclareAndInitializeVariables(
       declaration_descriptor->scope->DeleteUnresolved(variable);
       Variable* var = scope()->DeclareVariableName(
           variable->raw_name(), declaration_descriptor->mode);
+      if (var == nullptr) {
+        ReportUnidentifiableError();
+        return;
+      }
       MarkLoopVariableAsAssigned(declaration_descriptor->scope, var,
                                  declaration_descriptor->declaration_kind);
       // This is only necessary if there is an initializer, but we don't have
