@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00fdd619_379b126f",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-18T19:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "159e9c6a_30e3a5f3",
+      "range": {
+        "startLine": 731,
+        "startChar": 17,
+        "endLine": 731,
+        "endChar": 18
+      },
+      "revId": "100f2dcac42938f44786b5eeb565a8bf6fe1eede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ec1074d_8280e2a3",
         "filename": "src/objects/descriptor-array-inl.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "100f2dcac42938f44786b5eeb565a8bf6fe1eede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f231f3d0_9d247c73",
+        "filename": "src/objects/descriptor-array-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-18T19:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ec1074d_8280e2a3",
+      "range": {
+        "startLine": 49,
+        "startChar": 32,
+        "endLine": 49,
+        "endChar": 68
+      },
+      "revId": "100f2dcac42938f44786b5eeb565a8bf6fe1eede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
