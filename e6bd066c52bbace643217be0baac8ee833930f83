@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc14946a_87c17288",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1547,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-18T14:28:44Z",
+      "side": 1,
+      "message": "A bit hard to read, but this just removes the first block and DCHECKs it was indeed dead code. The second block remains unchanged.",
+      "revId": "e6bd066c52bbace643217be0baac8ee833930f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "798f3294_ec7997b8",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-18T14:28:44Z",
+      "side": 1,
+      "message": "Fyi we could now generate an indirect call instead. The instruction sequence is 12 bytes instead of 13, so not much benefit memory-wise.",
+      "revId": "e6bd066c52bbace643217be0baac8ee833930f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
