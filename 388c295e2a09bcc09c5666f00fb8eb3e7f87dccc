@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc450f83_7bc87031",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2873,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-18T10:43:08Z",
+      "side": 1,
+      "message": "Drive-by cleanup.",
+      "range": {
+        "startLine": 2873,
+        "startChar": 4,
+        "endLine": 2873,
+        "endChar": 44
+      },
+      "revId": "388c295e2a09bcc09c5666f00fb8eb3e7f87dccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
