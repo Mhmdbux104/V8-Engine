@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddc1ccf8_68306f38",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T14:17:50Z",
+      "side": 1,
+      "message": "This code is very hard to read already. I have no idea where this break will jump to. It\u0027s also unclear *why* we break here (I think a comment might help). The kExternalGlobal case had 110 lines before, now it grows to 128. Can you refactor this into helper methods somehow?\n\nAlso: I guess \"else after break\" is the same as \"else after return\", thus disallowed.",
+      "revId": "1d8c2d9f009fb452414bc7b1435aa1cc2369d144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c30dccd_ccd9f2b9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T14:17:50Z",
+      "side": 1,
+      "message": "Another else after return.",
+      "revId": "1d8c2d9f009fb452414bc7b1435aa1cc2369d144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
