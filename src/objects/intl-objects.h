@@ -51,6 +51,7 @@ class Intl {
   static std::set<std::string> BuildLocaleSet(
       const icu::Locale* icu_available_locales, int32_t count);
 
+  static std::string ToLanguageTag(const char* tag);
   static std::string ToLanguageTag(const icu::Locale& locale);
 
   // Get the name of the numbering system from locale.
