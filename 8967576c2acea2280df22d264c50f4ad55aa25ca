@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cf996d24_a5912b33",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3044,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "This is needed for nested destructuring, otherwise [[a],[b]] would have a larger frame.",
+      "parentUuid": "5d207cca_7a8e26f6",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ba59c62_c59fb0fc",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd04069f_7a3e7abc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3081,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Thanks, removed.",
+      "parentUuid": "7ba59c62_c59fb0fc",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a39a6812_34ae070a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038c2c30_e2af3c05",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38396a8f_7245bf69",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "46a8c050_2173f140",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3131,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Two reasons:\n 1. Originally I was using kAlreadyBoolean, but that had TurboFan typing problems so I had to change it to kConvertToBoolean. Ideally I would fix that typing issue (it was a generator register suspension issue) and change these comparisons back to kAlreadyBoolean.\n 2. I need to wait for the .value LdaNamedProperty to complete before setting done back to false, so that `done` stays true if .value throws.",
+      "parentUuid": "38396a8f_7245bf69",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afb00dad_2668ff06",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -81,6 +153,24 @@
       "writtenOn": "2018-12-18T11:13:48Z",
       "side": 1,
       "message": "Why two labels that always seem to be bound together?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a838c4e_d37a1973",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3168,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Ah, I used to be setting `done` to True in just_got_done, but got rid of that when I realised it was already true along that path. I still need multiple labels (or a labels list) since there are multiple jumps though, do you think the list is cleaner?",
+      "parentUuid": "afb00dad_2668ff06",
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "7b7b8bf6_4289eb52",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3172,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "After sharing logic with array literal spreads, I think this is short enough to not need splitting. WDYT?",
+      "parentUuid": "25518b43_943a02d3",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d12cdaf_0871df91",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -118,6 +226,24 @@
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c939cf69_d838f6d6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3173,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d12cdaf_0871df91",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "30e51d75_beee989f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13e04264_6ef51474",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a6d5727_7d028c99",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -149,6 +293,24 @@
       "writtenOn": "2018-12-18T11:13:48Z",
       "side": 1,
       "message": "A lot of this code seems very similar to BuildArrayLiteralSpread - any way to share the code?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b658e36_411f6b1e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3237,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Good point, the only difference is in setting the done register and that could be abstracted away (for some reason, spread in an array literal doesn\u0027t close the iterator).",
+      "parentUuid": "8a6d5727_7d028c99",
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "2a89d74c_71a46dad",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "unfortunately not, this misses the kReturn case (for wonderful expressions like `[x\u003dyield] \u003d foo`)",
+      "parentUuid": "fc6fcba0_45345532",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12d182d3_f049d5e9",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -183,6 +363,24 @@
       "writtenOn": "2018-12-18T11:13:48Z",
       "side": 1,
       "message": "There is a lot of code copy / pasted from VisitTryCatch/Finally. Can we abstract some of it out into helpers?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57ab4f81_cbeb3737",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3290,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "I tried that at first, but there were enough use-case specific branches (e.g. keep exception? has finally block? try expression position?) that it ended up being very messy. I\u0027ll probably end up extracting all of this into a helper if we move for-of desugaring into bytecode, but I think the TryCatch/TryFinally paths are sufficiently different that it\u0027s not worth de-duplicating. Tricky balance though, I might revisit it.",
+      "parentUuid": "12d182d3_f049d5e9",
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -206,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "4e472281_4e256146",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3322,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Good point, and then I can even rely on the deferred command mechanism to do the iteration exception rethrow for me if the close exception is suppressed. Done.",
+      "parentUuid": "f685d8f9_7cc0d6df",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49b2d0d6_0d4b3324",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "13dcadcc_05965202",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3370,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b2d0d6_0d4b3324",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d420231b_9c8c2c89",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -234,6 +468,24 @@
       "writtenOn": "2018-12-18T11:13:48Z",
       "side": 1,
       "message": "Can we wrap the kNonCoercibleWithProperty / kNonCoercible selection logic in a helper function of ObjectLiteralProperties or somewhere?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7277b5c3_12061818",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Based on Sathya\u0027s comments below, it should probably be somewhere else entirely, so I\u0027ll leave it here for now pending that refactoring, if you\u0027re ok with that.",
+      "parentUuid": "d420231b_9c8c2c89",
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -327,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "017185f5_d75a779e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3416,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ce358a40_1e713eca",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84ff565a_7cc982fc",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -341,6 +611,24 @@
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa17c44_6164c46c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84ff565a_7cc982fc",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -361,6 +649,24 @@
     },
     {
       "key": {
+        "uuid": "e687ee28_1b851efd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92938cf4_e3228c5b",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f901348_d62540fd",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -372,6 +678,24 @@
       "writtenOn": "2018-12-18T11:13:48Z",
       "side": 1,
       "message": "Could you do this once outside the if at line 3431 and rely on value_name for the check.",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46a41271_d42b7da5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3445,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "I\u0027ll rely on value_name for the check, but I wanted to avoid hoisting the value_key init because that results in an unnecessary register for the (common) named property with no rest properties case. WDYT?",
+      "parentUuid": "9f901348_d62540fd",
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -395,6 +719,24 @@
     },
     {
       "key": {
+        "uuid": "cef75cb8_3a0048b6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3479,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Yes, I think I do this in the followup to get statement positions right. Let me merge that back.",
+      "parentUuid": "2263977b_8408e42d",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da62f86f_46e68bf5",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -412,6 +754,24 @@
     },
     {
       "key": {
+        "uuid": "eb4ca14a_8a04d50d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3494,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da62f86f_46e68bf5",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39c41bc0_d8ae0d29",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -426,6 +786,24 @@
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f48046_2e6924ac",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3495,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c41bc0_d8ae0d29",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
