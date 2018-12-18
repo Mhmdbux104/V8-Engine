@@ -225,6 +225,24 @@
     },
     {
       "key": {
+        "uuid": "efefdf09_aab37e5d",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T08:18:45Z",
+      "side": 1,
+      "message": "Re single-quotes: Yes for all new files. If the whole file uses double-quotes we keep that for consistency. This file however is a mess :/",
+      "parentUuid": "a0c2e5c5_560cbd71",
+      "revId": "bf52ba50dc1ecfe23e27e347c92af74e5a9e2276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18f5aefe_78a00c9e",
         "filename": "tools/v8_presubmit.py",
         "patchSetId": 15
