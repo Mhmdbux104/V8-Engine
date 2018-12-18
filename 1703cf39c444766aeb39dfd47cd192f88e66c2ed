@@ -70,6 +70,30 @@
       "revId": "1703cf39c444766aeb39dfd47cd192f88e66c2ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7663fbb4_0f550adf",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2018-12-18T13:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deb5510b_500cfd20",
+      "range": {
+        "startLine": 310,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 70
+      },
+      "revId": "1703cf39c444766aeb39dfd47cd192f88e66c2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
