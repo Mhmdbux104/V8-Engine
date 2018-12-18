@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b4bdab6_535adca6",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T10:38:08Z",
+      "side": 1,
+      "message": "I don\u0027t know of any data structure that does that. For protecting against that, we already have the DCHECK and ASan bots. I think it\u0027s fine as it is.",
+      "parentUuid": "db9fa81f_340a2e86",
+      "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19241a1f_773c99aa",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "4bb01401_d323b938",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T10:38:08Z",
+      "side": 1,
+      "message": "Ack. Renamed it to \"end_of_storage_\". I think \"begin_\" and \"end_\" are ok, as that it standard terms on any data structure.",
+      "parentUuid": "19241a1f_773c99aa",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 14
+      },
+      "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b02a88e_6b67e83e",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e802c064_9e32a325",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T10:38:08Z",
+      "side": 1,
+      "message": "Because it should be uninitialized storage. To make this more clear, and to make sure that this is always aligned correctly, I switched this to std::aligned_storage.",
+      "parentUuid": "7b02a88e_6b67e83e",
+      "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "45538a19_dae2fcf1",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T10:38:08Z",
+      "side": 1,
+      "message": "Ack, renamed to Grow.",
+      "parentUuid": "f56e9f8f_7c277976",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8d106c0_b89faa27",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 3
@@ -96,6 +180,24 @@
       "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "523bb131_2f92d339",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T10:38:08Z",
+      "side": 1,
+      "message": "In this CL yes, in the follow-up CL not any more. I removed old_capacity for now and use in_use instead.",
+      "parentUuid": "c8d106c0_b89faa27",
+      "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +221,30 @@
       "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f82cd560_1c70c13d",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T10:38:08Z",
+      "side": 1,
+      "message": "We cannot really do that since we need to assign (and transfer ownership) to begin_ below. But begin_ does not always own the buffer, as it points to the inline_storage_ initially. We have to handle ownership manually here.",
+      "parentUuid": "1d44b1a0_13e5f095",
+      "range": {
+        "startLine": 82,
+        "startChar": 42,
+        "endLine": 82,
+        "endChar": 48
+      },
+      "revId": "a9fb0525a97924321c332873bb6d2fd4565be2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
