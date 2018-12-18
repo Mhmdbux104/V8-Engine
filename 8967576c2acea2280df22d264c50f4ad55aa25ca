@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "6d4c36ba_5fc8a4af",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T15:46:52Z",
+      "side": 1,
+      "message": "Something like: \n\nfor (Expression value : *pattern-\u003evalues()) {\n  Expression* default_value \u003d nullptr;\n  Expression* target \u003d GetDestructuringTarget(value, \u0026default_value);\n  ...\n\n?",
+      "parentUuid": "350f1c86_31573b95",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0a6361b_9a25f6e6",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
