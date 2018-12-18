@@ -374,8 +374,8 @@ namespace {
 // signature is:
 //
 //  using JSEntryFunction = GeneratedCode<Object*(
-//      Object * new_target, Object * target, Object * receiver, int argc,
-//      Object*** args, Address root_register_value)>;
+//      Address root_register_value, Object * new_target, Object * target,
+//      Object * receiver, int argc, Object*** args)>;
 void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
                              Builtins::Name entry_trampoline) {
   Label invoke, handler_entry, exit;
@@ -399,7 +399,7 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
     __ push(ebx);
 
     // Initialize the root register based on the given Isolate* argument.
-    // C calling convention. The sixth argument is passed on the stack.
+    // C calling convention. The first argument is passed on the stack.
     __ mov(kRootRegister,
            Operand(ebp, EntryFrameConstants::kRootRegisterValueOffset));
   }
