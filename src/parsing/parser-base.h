@@ -519,18 +519,14 @@ class ParserBase {
   struct CatchInfo {
    public:
     explicit CatchInfo(ParserBase* parser)
-        : name(parser->impl()->NullIdentifier()),
-          pattern(parser->impl()->NullExpression()),
+        : pattern(parser->impl()->NullExpression()),
+          variable(nullptr),
           scope(nullptr),
-          init_block(parser->impl()->NullStatement()),
-          inner_block(parser->impl()->NullStatement()),
-          bound_names(1, parser->zone()) {}
-    IdentifierT name;
+          init_block(parser->impl()->NullStatement()) {}
     ExpressionT pattern;
+    Variable* variable;
     Scope* scope;
     BlockT init_block;
-    BlockT inner_block;
-    ZonePtrList<const AstRawString> bound_names;
   };
 
   struct ForInfo {
@@ -1120,6 +1116,7 @@ class ParserBase {
   StatementT ParseStatement(ZonePtrList<const AstRawString>* labels,
                             ZonePtrList<const AstRawString>* own_labels,
                             AllowLabelledFunctionStatement allow_function);
+  void ParseBlockBody(StatementListT* statements);
   BlockT ParseBlock(ZonePtrList<const AstRawString>* labels);
 
   // Parse a SubStatement in strict mode, or with an extra block scope in
@@ -4732,32 +4729,38 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStatement(
 }
 
 template <typename Impl>
+void ParserBase<Impl>::ParseBlockBody(StatementListT* body) {
+  Expect(Token::LBRACE);
+
+  while (peek() != Token::RBRACE) {
+    StatementT stat = ParseStatementListItem();
+    if (impl()->IsNull(stat)) return;
+    if (stat->IsEmptyStatement()) continue;
+    body->Add(stat);
+  }
+
+  Expect(Token::RBRACE);
+}
+
+template <typename Impl>
 typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
     ZonePtrList<const AstRawString>* labels) {
   // Block ::
   //   '{' StatementList '}'
 
+  // Parse the statements and collect escaping labels.
   BlockT body = factory()->NewBlock(false, labels);
   StatementListT statements(pointer_buffer());
-
-  // Parse the statements and collect escaping labels.
-  Expect(Token::LBRACE);
 
   CheckStackOverflow();
 
   {
     BlockState block_state(zone(), &scope_);
-    scope()->set_start_position(scanner()->location().beg_pos);
+    scope()->set_start_position(peek_position());
     TargetT target(this, body);
 
-    while (peek() != Token::RBRACE) {
-      StatementT stat = ParseStatementListItem();
-      if (impl()->IsNull(stat)) return body;
-      if (stat->IsEmptyStatement()) continue;
-      statements.Add(stat);
-    }
+    ParseBlockBody(&statements);
 
-    Expect(Token::RBRACE);
     int end_pos = end_position();
     scope()->set_end_position(end_pos);
 
@@ -5275,30 +5278,31 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseTryStatement() {
           // as part of destructuring the catch parameter.
           {
             BlockState catch_variable_block_state(zone(), &scope_);
-            scope()->set_start_position(scanner()->location().beg_pos);
+            scope()->set_start_position(position());
 
-            // This does not simply call ParsePrimaryExpression to avoid
-            // ExpressionFromIdentifier from being called in the first
-            // branch, which would introduce an unresolved symbol and mess
-            // with arrow function names.
             if (peek_any_identifier()) {
-              catch_info.name = ParseNonRestrictedIdentifier();
+              IdentifierT identifier = ParseNonRestrictedIdentifier();
+              RETURN_IF_PARSE_ERROR;
+              catch_info.variable = impl()->DeclareCatchVariableName(
+                  catch_info.scope, identifier);
             } else {
-              DeclarationParsingScope declaration(
-                  impl(), ExpressionScope::kVarDeclaration);
+              catch_info.variable = catch_info.scope->DeclareCatchVariableName(
+                  ast_value_factory()->dot_catch_string());
+              DeclarationParsingScope destructuring(
+                  impl(), ExpressionScope::kLexicalDeclaration);
               catch_info.pattern = ParseBindingPattern();
+              RETURN_IF_PARSE_ERROR;
+              impl()->RewriteCatchPattern(&catch_info);
             }
 
             Expect(Token::RPAREN);
-            RETURN_IF_PARSE_ERROR;
-            impl()->RewriteCatchPattern(&catch_info);
+
             if (!impl()->IsNull(catch_info.init_block)) {
               catch_statements.Add(catch_info.init_block);
             }
 
-            catch_info.inner_block = ParseBlock(nullptr);
-            catch_statements.Add(catch_info.inner_block);
-            RETURN_IF_PARSE_ERROR;
+            ParseBlockBody(&catch_statements);
+
             impl()->ValidateCatchBlock(catch_info);
             scope()->set_end_position(end_position());
             catch_block = factory()->NewBlock(false, catch_statements);
