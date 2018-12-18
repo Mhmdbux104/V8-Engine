@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1184ea75_1b5df896",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-18T06:17:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09343a9f_47e8e45c",
+      "revId": "82ef69b70e4c55f369c08e2e1fe93f673b3c9daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b83a2d56_dca05381",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 12
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "e860276d_51e42b65",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-18T06:17:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b83a2d56_dca05381",
+      "range": {
+        "startLine": 152,
+        "startChar": 23,
+        "endLine": 152,
+        "endChar": 38
+      },
+      "revId": "82ef69b70e4c55f369c08e2e1fe93f673b3c9daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e107baa_cf9c37e3",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 12
@@ -76,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "0baa5b8f_092ea752",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-18T06:17:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e107baa_cf9c37e3",
+      "revId": "82ef69b70e4c55f369c08e2e1fe93f673b3c9daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aed0331f_8a50ab76",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 12
@@ -87,6 +147,30 @@
       "writtenOn": "2018-12-18T03:49:13Z",
       "side": 1,
       "message": "This is creating a temporary icu::Locale for no reason -- this is just extra memory and performance overhead. Can you reafactor Intl::ToLanguageTag to create another version that accepts a std::string?",
+      "range": {
+        "startLine": 279,
+        "startChar": 10,
+        "endLine": 279,
+        "endChar": 21
+      },
+      "revId": "82ef69b70e4c55f369c08e2e1fe93f673b3c9daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfa92875_7560566a",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-18T06:17:56Z",
+      "side": 1,
+      "message": "not sure this will help. We need to create a icu::Locale somewhere.",
+      "parentUuid": "aed0331f_8a50ab76",
       "range": {
         "startLine": 279,
         "startChar": 10,
