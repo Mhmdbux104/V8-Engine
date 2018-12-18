@@ -115,19 +115,22 @@ class LiftoffCompiler {
   // TODO(clemensh): Make this a template parameter.
   static constexpr Decoder::ValidateFlag validate = Decoder::kValidate;
 
-  using Value = ValueBase;
+  using Value = ValueImpl;
 
   struct ElseState {
     MovableLabel label;
     LiftoffAssembler::CacheState state;
   };
 
-  struct Control : public ControlWithNamedConstructors<Control, Value> {
-    MOVE_ONLY_WITH_DEFAULT_CONSTRUCTORS(Control);
-
+  struct Control : public ControlImpl<Value> {
     std::unique_ptr<ElseState> else_state;
     LiftoffAssembler::CacheState label_state;
     MovableLabel label;
+
+    MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(Control);
+
+    // Controls can be initialized from the template type.
+    explicit Control(const ControlTemplate& templ) : ControlImpl(templ) {}
   };
 
   using FullDecoder = WasmFullDecoder<validate, LiftoffCompiler>;
