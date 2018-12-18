@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bcaa32a_2fe4a35e",
+        "filename": "test/cctest/test-js-weak-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-18T03:32:50Z",
+      "side": 1,
+      "message": "Why does this need to be an inner_weak_ref? Instead of `weak_ref \u003d ConstructJSWeakRef(isolate, js_object)`?",
+      "revId": "4c4f2b237379f85828bcad5f51a8959e94b69ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
