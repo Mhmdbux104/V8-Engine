@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4962252c_e407c4f1",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-18T22:50:35Z",
+      "side": 1,
+      "message": "Both approaches have trade offs, I don\u0027t think there\u0027s a best solution here. Either we can create all the strings and store them in the object (wasting memory and perf) or create them on demand here. We could move the tradeoffs needle by caching them on the object after these are first created. But you\u0027re still wasting memory on the object by just reserving space for storing them. \n\nFrank -- do you have any intuition on how devs will use this feature?",
+      "parentUuid": "7cc9e913_b85d7e0a",
+      "revId": "fd23e4ee3fc6dc711def913de5a2b7dc6cf98ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12c1df10_40043642",
         "filename": "src/objects/js-locale.h",
         "patchSetId": 15
