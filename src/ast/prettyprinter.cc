@@ -286,6 +286,17 @@ void CallPrinter::VisitVariableProxy(VariableProxy* node) {
 void CallPrinter::VisitAssignment(Assignment* node) {
   Find(node->target());
   Find(node->value());
+  if (node->target()->IsArrayLiteral()) {
+    // Special case the visit for destructuring array assignment. Visit the
+    // value first (to find any calls), then check if this is also an iterator
+    // error.
+    if (node->value()->position() == position_) {
+      is_iterator_error_ = true;
+      if (!found_) {
+        done_ = true;
+      }
+    }
+  }
 }
 
 void CallPrinter::VisitCompoundAssignment(CompoundAssignment* node) {
@@ -465,7 +476,7 @@ void CallPrinter::VisitGetIterator(GetIterator* node) {
       found_ = true;
     }
   }
-  Find(node->iterable_for_call_printer(), true);
+  Find(node->iterable(), true);
   if (was_found) {
     done_ = true;
     found_ = false;
