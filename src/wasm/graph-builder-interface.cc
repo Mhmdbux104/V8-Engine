@@ -63,22 +63,38 @@ class WasmGraphBuildingInterface {
   static constexpr Decoder::ValidateFlag validate = Decoder::kValidate;
   using FullDecoder = WasmFullDecoder<validate, WasmGraphBuildingInterface>;
 
-  struct Value : public ValueWithNamedConstructors<Value> {
-    TFNode* node;
+  struct Value : public ValueImpl {
+    TFNode* node = nullptr;
+
+    // Default constructor.
+    Value() = default;
+    // Values can be initialized from the template type.
+    explicit Value(const ValueTemplate& templ) : ValueImpl(templ) {}
   };
 
   struct TryInfo : public ZoneObject {
-    SsaEnv* catch_env;
+    SsaEnv* catch_env = nullptr;
     TFNode* exception = nullptr;
+
+    MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(TryInfo);
 
     explicit TryInfo(SsaEnv* c) : catch_env(c) {}
   };
 
-  struct Control : public ControlWithNamedConstructors<Control, Value> {
-    SsaEnv* end_env;         // end environment for the construct.
-    SsaEnv* false_env;       // false environment (only for if).
-    TryInfo* try_info;       // information used for compiling try statements.
-    int32_t previous_catch;  // previous Control (on the stack) with a catch.
+  struct Control : public ControlImpl<Value> {
+    // end environment for the construct.
+    SsaEnv* end_env = nullptr;
+    // false environment (only for if).
+    SsaEnv* false_env = nullptr;
+    // information used for compiling try statements.
+    TryInfo* try_info = nullptr;
+    // previous Control (on the stack) with a catch.
+    int32_t previous_catch = 0;
+
+    MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(Control);
+
+    // Controls can be initialized from the template type.
+    explicit Control(const ControlTemplate& templ) : ControlImpl(templ) {}
   };
 
   explicit WasmGraphBuildingInterface(compiler::WasmGraphBuilder* builder)
