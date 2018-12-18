@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb4884ea_fc9266f3",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T17:16:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be just DCHECK?",
+      "revId": "bc792c44809f89eec9c34d88e5f2bbe6a1c2305c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c94368f_dc83403a",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T17:16:34Z",
+      "side": 1,
+      "message": "Can we add a STATIC_ASSERT that kFirstUntaggedOffset is aligned to kSystemPointerSize? And while we do this, please add the same STATIC_ASSERT for kSize.\nAnd I guess we also need to do this for all other objects...",
+      "revId": "bc792c44809f89eec9c34d88e5f2bbe6a1c2305c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
