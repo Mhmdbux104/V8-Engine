@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88b0a918_313ff50b",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-18T12:35:25Z",
+      "side": 1,
+      "message": "nit: Just inline this below. No need to add unused arguments. Maybe also the other argument if it\u0027s not ever overwritten.",
+      "range": {
+        "startLine": 310,
+        "startChar": 53,
+        "endLine": 310,
+        "endChar": 72
+      },
+      "revId": "dc3aef9253a4078cc8225905605f0b137102d7df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
