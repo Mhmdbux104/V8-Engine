@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "afa3a748_168a3d42",
+        "filename": "src/isolate.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-12-18T02:43:30Z",
+      "side": 1,
+      "message": "This is still needed to have the access to SetTerminationOnExternalTryCatch() or private members of TryCatchHandler. I\u0027ll remove this after adjusting them.",
+      "parentUuid": "ad10174b_fee1e8dc",
+      "revId": "661f090c90eaf4ba5a965a8d64b359567dc736f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5eaf5a8_93e5d726",
         "filename": "src/microtask-queue.cc",
         "patchSetId": 16
@@ -39,6 +57,30 @@
       "revId": "661f090c90eaf4ba5a965a8d64b359567dc736f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882871e6_1f1f3969",
+        "filename": "src/microtask-queue.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1211094
+      },
+      "writtenOn": "2018-12-18T02:43:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5eaf5a8_93e5d726",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 6
+      },
+      "revId": "661f090c90eaf4ba5a965a8d64b359567dc736f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
