@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "155fdf12_f7339862",
+        "filename": "src/objects/ordered-hash-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-18T03:27:36Z",
+      "side": 1,
+      "message": "All of these operate on a HeapObject, do you think it\u0027s worthwhile to add an empty OrderedNameDictionaryBase that OrderedNameDictionary and SmallOrderedNameDictionary subclass from? And then use this OrderedNameDictionaryBase here instead of HeapObject? It\u0027ll get us better type checking but not sure if it\u0027s worth it to add an empty class for type checking.",
+      "range": {
+        "startLine": 708,
+        "startChar": 57,
+        "endLine": 708,
+        "endChar": 67
+      },
+      "revId": "505848f00070a72d8d4754b01fce0d63dc3a3196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
