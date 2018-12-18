@@ -23,7 +23,11 @@ namespace compiler {
 
 Int64Lowering::Int64Lowering(Graph* graph, MachineOperatorBuilder* machine,
                              CommonOperatorBuilder* common, Zone* zone,
-                             Signature<MachineRepresentation>* signature)
+                             Signature<MachineRepresentation>* signature,
+                             CallDescriptor* bigint_to_i64_call_descriptor,
+                             Node* bigint_to_i64_call_descriptor_new_target,
+                             CallDescriptor* i64_to_bigint_call_descriptor,
+                             Node* i64_to_bigint_call_descriptor_new_target)
     : zone_(zone),
       graph_(graph),
       machine_(machine),
@@ -32,8 +36,14 @@ Int64Lowering::Int64Lowering(Graph* graph, MachineOperatorBuilder* machine,
       stack_(zone),
       replacements_(nullptr),
       signature_(signature),
-      placeholder_(graph->NewNode(common->Parameter(-2, "placeholder"),
-                                  graph->start())) {
+      placeholder_(
+          graph->NewNode(common->Parameter(-2, "placeholder"), graph->start())),
+      bigint_to_i64_call_descriptor_(bigint_to_i64_call_descriptor),
+      bigint_to_i64_call_descriptor_new_target_(
+          bigint_to_i64_call_descriptor_new_target),
+      i64_to_bigint_call_descriptor_(i64_to_bigint_call_descriptor),
+      i64_to_bigint_call_descriptor_new_target_(
+          i64_to_bigint_call_descriptor_new_target) {
   DCHECK_NOT_NULL(graph);
   DCHECK_NOT_NULL(graph->end());
   replacements_ = zone->NewArray<Replacement>(graph->NodeCount());
@@ -59,7 +69,7 @@ void Int64Lowering::LowerGraph() {
       Node* input = top.node->InputAt(top.input_index++);
       if (state_.Get(input) == State::kUnvisited) {
         if (input->opcode() == IrOpcode::kPhi) {
-          // To break cycles with phi nodes we push phis on a separate stack so
+          // To break cycles with phi nodes we push phis on a separate stack
           // that they are processed after all other nodes.
           PreparePhiReplacement(input);
           stack_.push_front({input, 0});
@@ -94,8 +104,8 @@ int GetReturnCountAfterLowering(CallDescriptor* call_descriptor) {
       call_descriptor, static_cast<int>(call_descriptor->ReturnCount()));
 }
 
-int GetParameterIndexAfterLowering(
-    Signature<MachineRepresentation>* signature, int old_index) {
+int GetParameterIndexAfterLowering(Signature<MachineRepresentation>* signature,
+                                   int old_index) {
   int result = old_index;
   for (int i = 0; i < old_index; i++) {
     if (signature->GetParam(i) == MachineRepresentation::kWord64) {
@@ -285,16 +295,16 @@ void Int64Lowering::LowerNode(Node* node) {
     }
     case IrOpcode::kParameter: {
       DCHECK_EQ(1, node->InputCount());
+      int paramCount = static_cast<int>(signature()->parameter_count());
       // Only exchange the node if the parameter count actually changed. We do
       // not even have to do the default lowering because the the start node,
       // the only input of a parameter node, only changes if the parameter count
       // changes.
-      if (GetParameterCountAfterLowering(signature()) !=
-          static_cast<int>(signature()->parameter_count())) {
+      if (GetParameterCountAfterLowering(signature()) != paramCount) {
         int old_index = ParameterIndexOf(node->op());
-        // TODO(wasm): Make this part not wasm specific.
-        // Prevent special lowering of the instance parameter.
-        if (old_index == wasm::kWasmInstanceParameterIndex) {
+        // Prevent special lowering of wasm's instance or JS
+        // context/closure parameters.
+        if (old_index <= 0 || old_index > paramCount) {
           DefaultLowering(node);
           break;
         }
@@ -346,9 +356,39 @@ void Int64Lowering::LowerNode(Node* node) {
           GetReturnCountAfterLowering(call_descriptor) !=
           static_cast<int>(call_descriptor->ReturnCount());
       if (DefaultLowering(node) || returns_require_lowering) {
-        // We have to adjust the call descriptor.
-        NodeProperties::ChangeOp(node, common()->Call(GetI32WasmCallDescriptor(
-                                           zone(), call_descriptor)));
+        // Special case for BigInt builtins in Wasm
+        // TODO(ssauleau): a few solutions were previously considered here:
+        //  - Matching on the description debug_name; however, relying on debug
+        //    logic is not a good idea.
+        //  - Create a placeholder Call node (in wasm-compiler.cc) with a
+        //    special target. How such a placeholder could fit nicely into the
+        //    existing system?
+        //  - Current implementation; cache the node in the wasm-compiler and
+        //    match its pointer against the current node here.
+        //
+        //  We should clean this up eventually.
+        if (call_descriptor == bigint_to_i64_call_descriptor_) {
+          // change call target
+          node->ReplaceInput(0, bigint_to_i64_call_descriptor_new_target_);
+          node->RemoveInput(1);
+
+          NodeProperties::ChangeOp(
+              node, common()->Call(
+                        GetBigIntToI6432Descriptor(zone(), call_descriptor)));
+        } else if (call_descriptor == i64_to_bigint_call_descriptor_) {
+          // change call target
+          node->ReplaceInput(0, i64_to_bigint_call_descriptor_new_target_);
+          /* node->RemoveInput(1); */
+
+          NodeProperties::ChangeOp(
+              node, common()->Call(
+                        GetI64ToBigInt32Descriptor(zone(), call_descriptor)));
+        } else {
+          // We have to adjust the call descriptor.
+          NodeProperties::ChangeOp(
+              node, common()->Call(
+                        GetI32WasmCallDescriptor(zone(), call_descriptor)));
+        }
       }
       if (returns_require_lowering) {
         size_t return_arity = call_descriptor->ReturnCount();
@@ -1005,7 +1045,7 @@ bool Int64Lowering::HasReplacementLow(Node* node) {
 
 Node* Int64Lowering::GetReplacementLow(Node* node) {
   Node* result = replacements_[node->id()].low;
-  DCHECK(result);
+  DCHECK_NOT_NULL(result);
   return result;
 }
 
@@ -1015,7 +1055,7 @@ bool Int64Lowering::HasReplacementHigh(Node* node) {
 
 Node* Int64Lowering::GetReplacementHigh(Node* node) {
   Node* result = replacements_[node->id()].high;
-  DCHECK(result);
+  DCHECK_NOT_NULL(result);
   return result;
 }
 

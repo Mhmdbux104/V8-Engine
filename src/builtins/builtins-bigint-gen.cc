@@ -26,7 +26,35 @@ TF_BUILTIN(BigIntToI64, CodeStubAssembler) {
   // 2. Let int64bit be n modulo 2^64.
   // 3. If int64bit ≥ 2^63, return int64bit - 2^64;
   BigIntToRawBytes(bigint, &var_low, &var_high);
+
   ReturnRaw(var_low.value());
+}
+
+// https://tc39.github.io/proposal-bigint/#sec-to-big-int64
+//
+// TODO(ssauleau): the BigIntToI64 and BigIntToI6432 code stubs are very
+// similar. However, during the snapshoting the inputs/ouputs are verified
+// against the code stub interface descriptor. We need to have two of them.
+TF_BUILTIN(BigIntToI6432, CodeStubAssembler) {
+  if (!Is32()) {
+    Unreachable();
+    return;
+  }
+
+  DebugBreak();
+
+  TNode<Object> value = CAST(Parameter(Descriptor::kArgument));
+  TNode<Context> context = CAST(Parameter(Descriptor::kContext));
+  TNode<BigInt> bigint = ToBigInt(context, value);
+
+  TVARIABLE(UintPtrT, var_low);
+  TVARIABLE(UintPtrT, var_high);
+
+  // 2. Let int64bit be n modulo 2^64.
+  // 3. If int64bit ≥ 2^63, return int64bit - 2^64;
+  BigIntToRawBytes(bigint, &var_low, &var_high);
+
+  ReturnPair(var_low.value(), var_high.value());
 }
 
 // https://tc39.github.io/proposal-bigint/#sec-bigint-constructor-number-value
@@ -40,6 +68,21 @@ TF_BUILTIN(I64ToBigInt, CodeStubAssembler) {
       UncheckedCast<IntPtrT>(Parameter(Descriptor::kArgument));
 
   Return(BigIntFromInt64(argument));
+}
+
+// https://tc39.github.io/proposal-bigint/#sec-bigint-constructor-number-value
+TF_BUILTIN(I64ToBigInt32, CodeStubAssembler) {
+  if (!Is32()) {
+    Unreachable();
+    return;
+  }
+
+  DebugBreak();
+
+  TNode<IntPtrT> low = UncheckedCast<IntPtrT>(Parameter(Descriptor::kLow));
+  TNode<IntPtrT> high = UncheckedCast<IntPtrT>(Parameter(Descriptor::kHigh));
+
+  Return(BigIntFromInt32Pair(low, high));
 }
 
 }  // namespace internal
