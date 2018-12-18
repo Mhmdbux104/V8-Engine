@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "637c704f_57be9791",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-12-18T15:04:15Z",
+      "side": 1,
+      "message": "Is this (JSReceiver | Map)?",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "a3e74d5fa823f9732b305e18c11ac7d88a0bfed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb25fc86_11514f2f",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-12-18T15:04:15Z",
+      "side": 1,
+      "message": "There is no need for this type expression, it can be inferred in the ImplementationVisitor.",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 30
+      },
+      "revId": "a3e74d5fa823f9732b305e18c11ac7d88a0bfed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0ad941c_99ff990f",
+        "filename": "src/torque/instructions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-12-18T15:04:15Z",
+      "side": 1,
+      "message": "This could check that the top-of-stack is a class type and get the field type from there.",
+      "range": {
+        "startLine": 286,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 50
+      },
+      "revId": "a3e74d5fa823f9732b305e18c11ac7d88a0bfed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71dd5395_52ab429e",
+        "filename": "src/torque/instructions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2018-12-18T15:04:15Z",
+      "side": 1,
+      "message": "There is no need for this type. It can be inferred from the stack type.",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 26
+      },
+      "revId": "a3e74d5fa823f9732b305e18c11ac7d88a0bfed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
