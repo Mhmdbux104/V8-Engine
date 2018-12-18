@@ -2,6 +2,125 @@
   "comments": [
     {
       "key": {
+        "uuid": "5d207cca_7a8e26f6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3044,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Not needed I don\u0027t think, since this should always be within an VisitExpression that allocates a new scope.",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ba59c62_c59fb0fc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3081,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "What is this for, I don\u0027t see it getting used.",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038c2c30_e2af3c05",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "I think this comment should live where you generate the code to set the default value (ditto for object literal).",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38396a8f_7245bf69",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3131,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Is there any reason we can\u0027t just store the result of .done in this register when we get it rather than setting true / false at various places?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afb00dad_2668ff06",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3168,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Why two labels that always seem to be bound together?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25518b43_943a02d3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3172,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Could the spread logic be moved to a separate helper function (also splitting up the top comment describing this restructuring into an example with and without spread)?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d12cdaf_0871df91",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3173,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Add RegisterAllocationScope to allow reuse of registers after spread is done.",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13e04264_6ef51474",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -13,6 +132,108 @@
       "writtenOn": "2018-12-17T09:20:55Z",
       "side": 1,
       "message": "Nit: Weird reformatting or so I presume.",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a6d5727_7d028c99",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3237,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "A lot of this code seems very similar to BuildArrayLiteralSpread - any way to share the code?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6fcba0_45345532",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3252,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Could we allocate iteration_exception here and assign the hole here (and exception in the handler block as below)?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d182d3_f049d5e9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3290,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "There is a lot of code copy / pasted from VisitTryCatch/Finally. Can we abstract some of it out into helpers?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f685d8f9_7cc0d6df",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3322,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Please don\u0027t use context for the exception here. Also, would it be simpler to do the check based on the token for the original try/finally rather than the value in iteration_exception (maybe allowing us to avoid storing the hole in it in the fall through case)?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49b2d0d6_0d4b3324",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3370,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Strange indentation.",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d420231b_9c8c2c89",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3382,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Can we wrap the kNonCoercibleWithProperty / kNonCoercible selection logic in a helper function of ObjectLiteralProperties or somewhere?",
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -89,6 +310,40 @@
     },
     {
       "key": {
+        "uuid": "ce358a40_1e713eca",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3416,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Add a RegisterAllocationScope so that temp registers allocated during the loop can be reallocated.",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84ff565a_7cc982fc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Nit - could you swap this comment around: if value_name is valid, LoadNamedProperty, otherwise LoadKeyedProperty using value_key.",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92938cf4_e3228c5b",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -100,6 +355,74 @@
       "writtenOn": "2018-12-17T09:20:55Z",
       "side": 1,
       "message": "You can\u0027t assign to a call. Also, shouldn\u0027t that be c[tmp]?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f901348_d62540fd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3445,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Could you do this once outside the if at line 3431 and rely on value_name for the check.",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2263977b_8408e42d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3479,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Can this logic be moved to the top of the loop to avoid reassigning target half way down?",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da62f86f_46e68bf5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3494,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "nit - else if",
+      "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39c41bc0_d8ae0d29",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3495,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-18T11:13:48Z",
+      "side": 1,
+      "message": "Ditto, please swap the branches around and check value_name.",
       "revId": "8967576c2acea2280df22d264c50f4ad55aa25ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
