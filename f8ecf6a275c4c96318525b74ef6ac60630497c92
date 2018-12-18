@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "822d95ab_6282a31a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-18T11:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34610c03_d71fe9a6",
+      "range": {
+        "startLine": 10,
+        "startChar": 28,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "f8ecf6a275c4c96318525b74ef6ac60630497c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b230de7_83ee28e1",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "f8ecf6a275c4c96318525b74ef6ac60630497c92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e621ca30_636d33cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-18T11:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b230de7_83ee28e1",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "f8ecf6a275c4c96318525b74ef6ac60630497c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -77,6 +125,24 @@
       "side": 1,
       "message": "I think it\u0027s fine although JSValues can\u0027t have properties, so lookup on it will just do one more additional loop cycle. Or we can set the holder to LoadMapPrototype(LoadMap(receiver)).",
       "parentUuid": "4389aa0b_fd3a3839",
+      "revId": "f8ecf6a275c4c96318525b74ef6ac60630497c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47f7dd6b_e1c6bf69",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-18T11:04:49Z",
+      "side": 1,
+      "message": "I left it as is since we do this check anyway, so thought we can save some bytes :). I have no preference either way. I am happy to change it to LoadMapPrototype(LoadMap(receiver)) if it\u0027s better that way.",
+      "parentUuid": "14a532a4_1ad59d23",
       "revId": "f8ecf6a275c4c96318525b74ef6ac60630497c92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
