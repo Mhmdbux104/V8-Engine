@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c70a14e2_c3ec9c30",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 3494,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-18T07:32:45Z",
+      "side": 1,
+      "message": "Yeah I think these should be at global scope \u0026 exhaustive. Defining them in\n \n config(\"toolchain\")\n\n(next to the V8_TARGET_ARCH_* defines) sounds good to me, although someone more familiar with BUILD.gn should also have a look. machenbach, sergiyb, wdyt?",
+      "parentUuid": "9d3f7756_1a31bdd6",
+      "revId": "5ff2ab1ae2d181d7dac7e68e3fc3f55e4f141094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe294a10_4eaff9a7",
         "filename": "src/snapshot/embedded-file-writer.cc",
         "patchSetId": 1
