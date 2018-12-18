@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "82afe918_a3933f22",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T13:01:18Z",
+      "side": 1,
+      "message": "Done (had it in the follow-up version already, named {is_big}; moved this into this CL now).",
+      "parentUuid": "63c9bb78_6fdccf69",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "a333e3fc8e6d2d079797fbafd8df14fe0b3c462c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8df686d2_21d4ac7b",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "a333e3fc8e6d2d079797fbafd8df14fe0b3c462c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21a3a65d_1476b16c",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T13:01:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8df686d2_21d4ac7b",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 52
+      },
+      "revId": "a333e3fc8e6d2d079797fbafd8df14fe0b3c462c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "eb231fce_974bc387",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T13:01:18Z",
+      "side": 1,
+      "message": "Just grepped the source code: We use static_cast 4 times and reinterpret_cast 21 times. I don\u0027t see a particular advantage or either of them, but if we want to fix this, this should happen in a separate cleanup CL (after more discussion potentially).",
+      "parentUuid": "1f3055d6_873bbd1d",
+      "range": {
+        "startLine": 82,
+        "startChar": 21,
+        "endLine": 82,
+        "endChar": 37
+      },
+      "revId": "a333e3fc8e6d2d079797fbafd8df14fe0b3c462c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "132a33fa_53275222",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "daec589a_b7461941",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T13:01:18Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "132a33fa_53275222",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 40
+      },
+      "revId": "a333e3fc8e6d2d079797fbafd8df14fe0b3c462c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c270254_726f9fa8",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "a333e3fc8e6d2d079797fbafd8df14fe0b3c462c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90603a7e_2c8efe15",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-18T13:01:18Z",
+      "side": 1,
+      "message": "Ack, but I like to have this explicitly documented on this type.",
+      "parentUuid": "6c270254_726f9fa8",
+      "range": {
+        "startLine": 792,
+        "startChar": 2,
+        "endLine": 792,
+        "endChar": 46
+      },
+      "revId": "a333e3fc8e6d2d079797fbafd8df14fe0b3c462c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
