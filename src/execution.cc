@@ -271,8 +271,8 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
     SealHandleScope shs(isolate);
     // clang-format off
     using JSEntryFunction = GeneratedCode<Object*(
-        Object* new_target, Object* target, Object* receiver, int argc,
-        Object*** argv, Address root_register_value)>;
+        Address root_register_value, Object* new_target, Object* target,
+        Object* receiver, int argc, Object*** argv)>;
     // clang-format on
     JSEntryFunction stub_entry =
         JSEntryFunction::FromAddress(isolate, code->entry());
@@ -288,8 +288,8 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
       PrintDeserializedCodeInfo(Handle<JSFunction>::cast(params.target));
     }
     RuntimeCallTimerScope timer(isolate, RuntimeCallCounterId::kJS_Execution);
-    value = stub_entry.Call(orig_func, func, recv, params.argc, argv,
-                            isolate->isolate_data()->isolate_root());
+    value = stub_entry.Call(isolate->isolate_data()->isolate_root(), orig_func,
+                            func, recv, params.argc, argv);
   }
 
 #ifdef VERIFY_HEAP
