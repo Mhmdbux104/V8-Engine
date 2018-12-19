@@ -1824,9 +1824,9 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           } else if (control_.back().reachable()) {
             CALL_INTERFACE(Br, c);
             c->br_merge()->reached = true;
+            EndControl();
           }
           len = 1 + imm.length;
-          EndControl();
           break;
         }
         case kExprBrIf: {
