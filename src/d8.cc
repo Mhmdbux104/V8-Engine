@@ -3117,6 +3117,7 @@ class Serializer : public ValueSerializer::Delegate {
     shared_array_buffers_.emplace_back(isolate_, shared_array_buffer);
     data_->shared_array_buffer_contents_.push_back(
         MaybeExternalize(shared_array_buffer));
+
     return Just<uint32_t>(static_cast<uint32_t>(index));
   }
 
@@ -3259,7 +3260,8 @@ class Deserializer : public ValueDeserializer::Delegate {
       SharedArrayBuffer::Contents contents =
           data_->shared_array_buffer_contents().at(clone_id);
       return SharedArrayBuffer::New(isolate_, contents.Data(),
-                                    contents.ByteLength());
+                                    contents.ByteLength(),
+                                    contents.IsGrowable());
     }
     return MaybeLocal<SharedArrayBuffer>();
   }
