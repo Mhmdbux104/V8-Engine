@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da0851db_05b70628",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-19T00:31:34Z",
+      "side": 1,
+      "message": "nit: locale_holder is no longer consistent naming with our codebase; we don\u0027t use \u0027holder\u0027 anymore.\n\nUse locale for JSLocale, locale_str for String",
+      "range": {
+        "startLine": 594,
+        "startChar": 54,
+        "endLine": 594,
+        "endChar": 67
+      },
+      "revId": "341429d5e2fedecd77b79f17838f25919296beac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41977a80_acb265d3",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-19T00:31:34Z",
+      "side": 1,
+      "message": "I was thinking of the opposite here\n\n  std::string Intl::ToLanaugeTag(std::string locale) {\n    // Hack to remove -true from unicode extensions\n    // Address https://crbug.com/v8/8565\n    // TODO(ftang): Move the following \"remove true\" logic into ICU toLanguageTag\n    // by fixing ICU-20310.\n    const char* kSepTrue \u003d \"-true\";\n    size_t u_ext_start \u003d locale.find(\"-u-\");\n    if (u_ext_start !\u003d std::string::npos) {\n      for (size_t sep_true \u003d\n               locale.find(kSepTrue, u_ext_start + 5 /* strlen(\"-u-xx\") \u003d\u003d 5 */);\n           sep_true !\u003d std::string::npos; sep_true \u003d locale.find(kSepTrue)) {\n        locale.erase(sep_true, 5 /* strlen(kSepTrue) \u003d\u003d 5 */);\n      }\n    }\n    return locale;\n  }\n\n  std::string Intl::ToLanguageTag(const icu::Locale\u0026 icu_locale) {\n    UErrorCode status \u003d U_ZERO_ERROR;\n    std::string locale_str \u003d icu_locale.toLanguageTag\u003cstd::string\u003e(status);\n    CHECK(U_SUCCESS(status));\n    return Intl::ToLangaugeTag(locale_str);\n  } \n\nIn this case we don\u0027t need to create the icu::Locale object when we already have the locale.",
+      "revId": "341429d5e2fedecd77b79f17838f25919296beac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
