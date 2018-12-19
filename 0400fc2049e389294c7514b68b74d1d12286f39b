@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6da0bb04_279c63c6",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2018-12-19T17:03:37Z",
+      "side": 1,
+      "message": "Can we, just to be sure, also add a CHECK in the code serializer that we don\u0027t encounter a descriptor array there? Here: https://cs.chromium.org/chromium/src/v8/src/snapshot/code-serializer.cc?q\u003dcode-serializer.cc\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d219",
+      "range": {
+        "startLine": 569,
+        "startChar": 24,
+        "endLine": 569,
+        "endChar": 41
+      },
+      "revId": "0400fc2049e389294c7514b68b74d1d12286f39b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
