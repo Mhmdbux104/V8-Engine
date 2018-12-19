@@ -22,6 +22,30 @@
       "revId": "0400fc2049e389294c7514b68b74d1d12286f39b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e407cbd7_257f1463",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-19T17:08:50Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll add in the next CL",
+      "parentUuid": "6da0bb04_279c63c6",
+      "range": {
+        "startLine": 569,
+        "startChar": 24,
+        "endLine": 569,
+        "endChar": 41
+      },
+      "revId": "0400fc2049e389294c7514b68b74d1d12286f39b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
