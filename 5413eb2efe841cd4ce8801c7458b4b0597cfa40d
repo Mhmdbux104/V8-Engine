@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d023825_78bcab6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6cba0c7_7014770e",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a527841_6de013a2",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d35cc601_eed41e25",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a527841_6de013a2",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "da10111b_cd0b3d9b",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d824896_1ecb84b6",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5d106e5_bbbf8eb2",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c238df0_8880a442",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d106e5_bbbf8eb2",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "59f5032c_7fd16c5a",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b2be69d_63c8b04f",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "338da50c_4c5b09e2",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 2
@@ -101,6 +191,24 @@
       "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7098d514_99834e4d",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "338da50c_4c5b09e2",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "9d5aae4a_e8e22445",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1929843a_5a2bd018",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31f56492_2fa3ad76",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 2
@@ -135,6 +261,24 @@
       "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f15c9aff_ffb03214",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f56492_2fa3ad76",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +305,30 @@
     },
     {
       "key": {
+        "uuid": "08080c50_f5acfca4",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Without, in appendInteger(double), where it wants to format a denormal float, and precision means nothing in this case.\n\nAlso without in:\nbool append(v8::Local\u003cv8::Value\u003e value, unsigned ignoreOptions \u003d 0);\n\nHere, the idea is to format Number Object the same as Number; however, this could break clients that rely on this quirk as noted by Dimitry.\n\nTherefore I\u0027m going to put back the old behavior, and we can drop the precision argument. appendFloat(double) will use precision 6.",
+      "parentUuid": "2fa5de57_001d6b50",
+      "range": {
+        "startLine": 200,
+        "startChar": 61,
+        "endLine": 200,
+        "endChar": 64
+      },
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4510aaf2_ed045c46",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 2
@@ -175,6 +343,24 @@
       "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60ab59e_36f13f7d",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4510aaf2_ed045c46",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -195,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "bf76f739_588526ed",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f619f9_54e1d7c5",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "532a0680_d001b3f3",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 2
@@ -206,6 +410,24 @@
       "writtenOn": "2018-12-18T19:08:17Z",
       "side": 1,
       "message": "Hmm... This and SIZE_MAX handling could be surprising. Should we instead ignore this substitution or append NaN?",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8e168e_fc407c5d",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "This is the DevTools behavior, and I feel it\u0027s the right choice. Perhaps surprising, but useful information. For example, Infinity/-Infinity could indicate division by zero. The exp notation shows the number is larger than expected.",
+      "parentUuid": "532a0680_d001b3f3",
       "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -229,6 +451,24 @@
     },
     {
       "key": {
+        "uuid": "694a909b_d9b5f85d",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b5f97ae_9c551d8a",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da85ecb3_29266b77",
         "filename": "test/inspector/runtime/client-console-api-message.js",
         "patchSetId": 2
@@ -243,6 +483,24 @@
       "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "473b46f8_5c2a85ae",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da85ecb3_29266b77",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -263,6 +521,24 @@
     },
     {
       "key": {
+        "uuid": "1144983b_086c8b3a",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c93351cb_1cae9e31",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0688c292_7a055086",
         "filename": "test/inspector/runtime/client-console-api-message.js",
         "patchSetId": 2
@@ -277,6 +553,24 @@
       "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f017800f_fff17f67",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-19T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0688c292_7a055086",
+      "revId": "5413eb2efe841cd4ce8801c7458b4b0597cfa40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
