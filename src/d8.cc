@@ -3259,7 +3259,8 @@ class Deserializer : public ValueDeserializer::Delegate {
       SharedArrayBuffer::Contents contents =
           data_->shared_array_buffer_contents().at(clone_id);
       return SharedArrayBuffer::New(isolate_, contents.Data(),
-                                    contents.ByteLength());
+                                    contents.ByteLength(),
+                                    contents.IsGrowable());
     }
     return MaybeLocal<SharedArrayBuffer>();
   }
