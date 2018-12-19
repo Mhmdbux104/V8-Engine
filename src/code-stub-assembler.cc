@@ -17,6 +17,8 @@
 #include "src/objects/property-cell.h"
 #include "src/wasm/wasm-objects.h"
 
+#include "torque-generated/builtins-utils-from-dsl-gen.h"
+
 namespace v8 {
 namespace internal {
 
@@ -269,6 +271,15 @@ HEAP_IMMUTABLE_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_ACCESSOR);
   }
 HEAP_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_TEST);
 #undef HEAP_CONSTANT_TEST
+
+TNode<Uint32T> CodeStubAssembler::HashSeed(int offset) {
+  DCHECK(offset == 0 || offset == 1);
+  TNode<HeapObject> hash_seed_root =
+      TNode<HeapObject>::UncheckedCast(LoadRoot(RootIndex::kHashSeed));
+  return TNode<Uint32T>::UncheckedCast(LoadObjectField(
+      hash_seed_root, ByteArray::kHeaderSize + offset * kUInt32Size,
+      MachineType::Uint32()));
+}
 
 Node* CodeStubAssembler::IntPtrOrSmiConstant(int value, ParameterMode mode) {
   if (mode == SMI_PARAMETERS) {
@@ -8410,19 +8421,9 @@ Node* CodeStubAssembler::ComputeUnseededHash(Node* key) {
   return Word32And(hash, Int32Constant(0x3FFFFFFF));
 }
 
-Node* CodeStubAssembler::ComputeSeededHash(Node* key) {
-  Node* const function_addr =
-      ExternalConstant(ExternalReference::compute_integer_hash());
-  Node* const isolate_ptr =
-      ExternalConstant(ExternalReference::isolate_address(isolate()));
-
-  MachineType type_ptr = MachineType::Pointer();
-  MachineType type_uint32 = MachineType::Uint32();
-
-  Node* const result =
-      CallCFunction2(type_uint32, type_ptr, type_uint32, function_addr,
-                     isolate_ptr, TruncateIntPtrToInt32(key));
-  return result;
+TNode<Uint32T> CodeStubAssembler::ComputeSeededHash(TNode<IntPtrT> key) {
+  TNode<Uint32T> uint32key = Unsigned(TruncateIntPtrToInt32(key));
+  return UtilsBuiltinsFromDSLAssembler(state()).HalfSiphash(uint32key);
 }
 
 void CodeStubAssembler::NumberDictionaryLookup(

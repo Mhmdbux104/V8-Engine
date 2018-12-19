@@ -1,0 +1,90 @@
+// This Torque implementation is derived from the reference C implementation.
+//
+// Copyright (c) 2016 Jean-Philippe Aumasson <jeanphilippe.aumasson@gmail.com>
+//
+// To the extent possible under law, the author(s) have dedicated all
+// copyright and related and neighboring rights to this software to the public
+// domain worldwide. This software is distributed without any warranty.
+//
+// You should have received a copy of the CC0 Public Domain Dedication along
+// with this software. If not, see
+// <http://creativecommons.org/publicdomain/zero/1.0/>.
+//
+
+namespace utils {
+
+  macro Word32Rol(v: uint32, bits: constexpr int32): uint32 {
+    const rorBits: constexpr int32 = 32 - bits;
+    return Word32Ror(v, Unsigned(Int32Constant(rorBits)));
+  }
+
+  struct SipInternal {
+    v0: uint32;
+    v1: uint32;
+    v2: uint32;
+    v3: uint32;
+  }
+
+  macro SipRound(v: SipInternal): SipInternal {
+    let v0: uint32 = v.v0;
+    let v1: uint32 = v.v1;
+    let v2: uint32 = v.v2;
+    let v3: uint32 = v.v3;
+    v0 += v1;
+    v1 = Word32Rol(v1, 5);
+    v1 ^= v0;
+    v0 = Word32Rol(v0, 16);
+    v2 += v3;
+    v3 = Word32Rol(v3, 8);
+    v3 ^= v2;
+    v0 += v3;
+    v3 = Word32Rol(v3, 7);
+    v3 ^= v0;
+    v2 += v1;
+    v1 = Word32Rol(v1, 13);
+    v1 ^= v2;
+    v2 = Word32Rol(v2, 16);
+    return SipInternal { v0, v1, v2, v3 };
+  }
+
+  macro HalfSiphash(key: uint32): uint32 {
+    const k0: uint32 = HashSeed(0);
+    const k1: uint32 = HashSeed(1);
+    const b: uint32 = Uint32Constant(0x4000000);
+
+    let v: SipInternal = SipInternal {
+      Uint32Constant(0),
+      Uint32Constant(0),
+      Uint32Constant(0x6c796765),
+      Uint32Constant(0x74656462)
+    };
+
+    v.v3 ^= k1;
+    v.v2 ^= k0;
+    v.v1 ^= k1;
+    v.v0 ^= k0;
+    v.v3 ^= key;
+
+    // 2 c-rounds
+    v = SipRound(v);
+    v = SipRound(v);
+
+    v.v0 ^= key;
+    v.v3 ^= b;
+
+    // 2 c-rounds
+    v = SipRound(v);
+    v = SipRound(v);
+
+    v.v0 ^= b;
+    v.v2 ^= Uint32Constant(0xff);
+
+    // 4 d-rounds
+    v = SipRound(v);
+    v = SipRound(v);
+    v = SipRound(v);
+    v = SipRound(v);
+
+    return v.v1 ^ v.v3;
+  }
+}

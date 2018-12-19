@@ -1344,7 +1344,7 @@ struct TorqueGrammar : Grammar {
 
   // Result: Expression*
   Symbol* bitwiseExpression =
-      BinaryOperator(equalityExpression, OneOf({"&", "|"}));
+      BinaryOperator(equalityExpression, OneOf({"&", "|", "^"}));
 
   // Result: Expression*
   Symbol logicalAndExpression = {

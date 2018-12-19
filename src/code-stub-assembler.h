@@ -396,6 +396,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   HEAP_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_TEST)
 #undef HEAP_CONSTANT_TEST
 
+  TNode<Uint32T> HashSeed(int offset);
+
   Node* IntPtrOrSmiConstant(int value, ParameterMode mode);
 
   bool IsIntPtrOrSmiConstantZero(Node* test, ParameterMode mode);
@@ -2518,7 +2520,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                             LookupMode mode = kFindExisting);
 
   Node* ComputeUnseededHash(Node* key);
-  Node* ComputeSeededHash(Node* key);
+  TNode<Uint32T> ComputeSeededHash(TNode<IntPtrT> key);
 
   void NumberDictionaryLookup(TNode<NumberDictionary> dictionary,
                               TNode<IntPtrT> intptr_index, Label* if_found,
@@ -3071,7 +3073,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   bool ConstexprBoolNot(bool value) { return !value; }
 
   bool ConstexprInt31Equal(int31_t a, int31_t b) { return a == b; }
-  uint32_t ConstexprUint32Add(uint32_t a, uint32_t b) { return a + b; }
+  uint32_t ConstexprUint32Add(uint32_t a, int32_t b) { return a + b; }
+  int32_t ConstexprInt32Sub(int32_t a, int32_t b) { return a - b; }
 
   void PerformStackCheck(TNode<Context> context);
 
