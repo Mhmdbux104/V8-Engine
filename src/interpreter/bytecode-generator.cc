@@ -942,6 +942,11 @@ Handle<BytecodeArray> BytecodeGenerator::FinalizeBytecode(
 
   if (HasStackOverflow()) return Handle<BytecodeArray>();
   Handle<BytecodeArray> bytecode_array = builder()->ToBytecodeArray(isolate);
+  if (info_->SourcePositionRecordingMode() ==
+      SourcePositionTableBuilder::RECORD_SOURCE_POSITIONS) {
+    bytecode_array->set_source_position_table(
+        *builder()->ToSourcePositionTable(isolate));
+  }
 
   if (incoming_new_target_or_generator_.is_valid()) {
     bytecode_array->set_incoming_new_target_or_generator_register(
