@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20209e11_7d8c7ac7",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5138,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-19T00:46:52Z",
+      "side": 1,
+      "message": "Would it be possible (and/or would it make sense) to re-use the creation mode instead of adding a new bool argument? Can growable SABs be both internalized and externalized?",
+      "revId": "6393705f52d1a6bf694c843264b0cbf79f343209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
