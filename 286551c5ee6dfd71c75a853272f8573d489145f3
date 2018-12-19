@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e4abd0b_ef688736",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-19T09:52:13Z",
+      "side": 1,
+      "message": "Would it make sense to do this during serialization? That way we push addtl work into mksnapshot instead of Isolate startup. E.g. here might work: https://cs.chromium.org/chromium/src/v8/src/snapshot/serializer.cc?l\u003d560\u0026rcl\u003d414f4dc3f8876dbe57ffaff5e861bbc25589b5bb",
+      "revId": "286551c5ee6dfd71c75a853272f8573d489145f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
