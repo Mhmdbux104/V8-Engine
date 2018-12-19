@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "f5fadb2f_6f8ad020",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T10:09:15Z",
+      "side": 1,
+      "message": "+1 this should be the other way around. Also, does this need to be a build flag, it looks like most of the code could be controlled by a runtime flag in flags_defines (except maybe the builtins-internal-gen change).",
+      "parentUuid": "5cb0ae5f_35f0e8cb",
+      "revId": "404dae136d9444842336c34e7ed9cfb1a6f07c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b6138e3_35231a77",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T10:09:15Z",
+      "side": 1,
+      "message": "Maybe you could do a typecheck here to allow the code to work either way depending on the flag?",
+      "revId": "404dae136d9444842336c34e7ed9cfb1a6f07c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fabe1679_cf890f6b",
         "filename": "src/lookup.cc",
         "patchSetId": 1
