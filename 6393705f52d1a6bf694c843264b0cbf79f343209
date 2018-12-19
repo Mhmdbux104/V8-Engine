@@ -16,6 +16,24 @@
       "revId": "6393705f52d1a6bf694c843264b0cbf79f343209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8498f39_f266a070",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5138,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-12-19T00:51:11Z",
+      "side": 1,
+      "message": "I have another fix that I\u0027m testing for this, that will need creation mode as well. Currently on PostMessage they are externalized by default, but they can be both internal as well as extrenal buffers. Alternatively I could also have a more general api that uses the SharedArrayBuffer::Contents instead of extracting pieces of information from it.",
+      "parentUuid": "20209e11_7d8c7ac7",
+      "revId": "6393705f52d1a6bf694c843264b0cbf79f343209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
