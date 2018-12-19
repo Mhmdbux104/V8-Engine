@@ -28,8 +28,8 @@ class EntryFrameConstants : public AllStatic {
       -3 * kPointerSize + -7 * kRegisterSize - kXMMRegistersBlockSize;
 
   // Stack offsets for arguments passed to JSEntry.
-  static constexpr int kArgvOffset = 6 * kPointerSize;
-  static constexpr int kRootRegisterValueOffset = 7 * kPointerSize;
+  static constexpr int kArgcOffset = 6 * kPointerSize;
+  static constexpr int kArgvOffset = 7 * kPointerSize;
 #else
   // This is the offset to where JSEntry pushes the current value of
   // Isolate::c_entry_fp onto the stack.
