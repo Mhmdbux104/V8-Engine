@@ -202,7 +202,7 @@ void TurboAssembler::CompareRoot(Register with, RootIndex index) {
     cmp_tagged(with,
                Operand(kRootRegister, RootRegisterOffsetForRootIndex(index)));
   } else {
-    // Some smi roots contain system pointer size values like stack limits.
+    // Smi roots contain system pointer size values.
     cmpp(with, Operand(kRootRegister, RootRegisterOffsetForRootIndex(index)));
   }
 }
@@ -211,13 +211,7 @@ void TurboAssembler::CompareRoot(Operand with, RootIndex index) {
   DCHECK(root_array_available_);
   DCHECK(!with.AddressUsesRegister(kScratchRegister));
   LoadRoot(kScratchRegister, index);
-  if (IsInRange(index, RootIndex::kFirstStrongOrReadOnlyRoot,
-                RootIndex::kLastStrongOrReadOnlyRoot)) {
-    cmp_tagged(with, kScratchRegister);
-  } else {
-    // Some smi roots contain system pointer size values like stack limits.
-    cmpp(with, kScratchRegister);
-  }
+  cmp_tagged(with, kScratchRegister);
 }
 
 void TurboAssembler::LoadTaggedPointerField(Register destination,
