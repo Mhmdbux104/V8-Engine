@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7ada151_d8ea5ca6",
+        "filename": "include/v8.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 4492,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-19T19:34:29Z",
+      "side": 0,
+      "message": "This is okay if you are sure that only Chrome uses this API.\nIn general, breaking API changes should go through the deprecation process:\nhttps://v8.dev/docs/api",
+      "range": {
+        "startLine": 4491,
+        "startChar": 1,
+        "endLine": 4492,
+        "endChar": 48
+      },
+      "revId": "9005da4b1483f40f8c5a613ed324c73c61d9f338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
