@@ -16,7 +16,7 @@ vars = {
 
 deps = {
   'v8/build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '9945d79ca1c730c75cc7460cda6d4d7990af4514',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '13c1368a253efe5af14a4dd8775ab84883b206a3',
   'v8/third_party/depot_tools':
     Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'c6a8d114b060f5f68637e8897712a24252402377',
   'v8/third_party/icu':
