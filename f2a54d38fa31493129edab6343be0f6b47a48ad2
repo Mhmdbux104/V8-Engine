@@ -16,6 +16,24 @@
       "revId": "f2a54d38fa31493129edab6343be0f6b47a48ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872feb03_f9982e47",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-19T10:53:14Z",
+      "side": 1,
+      "message": "Once kTaggesSize becomes 4 this part would not require index multiplication by 2 while the other part still would. This was just a one small step towards the new world.",
+      "parentUuid": "d29c424d_510c5860",
+      "revId": "f2a54d38fa31493129edab6343be0f6b47a48ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
