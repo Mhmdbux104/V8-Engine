@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b6ea6928_34ece622",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4977,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-12-19T10:42:23Z",
+      "side": 1,
+      "message": "computed property names are your friend :P",
+      "parentUuid": "3fa5ae43_feee1058",
+      "range": {
+        "startLine": 4977,
+        "startChar": 4,
+        "endLine": 4977,
+        "endChar": 46
+      },
+      "revId": "93f65d14b82485a6eea23c8fb0161111bb34ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73bd718b_040965b5",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-19T09:49:13Z",
       "side": 1,
       "message": "Interesting, do you think we should macro-fy overloads for all expressions, to skip the general visitor switch?",
+      "range": {
+        "startLine": 5019,
+        "startChar": 4,
+        "endLine": 5019,
+        "endChar": 19
+      },
+      "revId": "93f65d14b82485a6eea23c8fb0161111bb34ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30a5669d_fc8cc06c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5019,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-12-19T10:42:23Z",
+      "side": 1,
+      "message": "I was careful and added only this one since it\u0027s the only one that consistently was used in my local top25 files. Hence, I think at this point a macro is not beneficial.\n\nWe could spend some time checking in Visit call-sites if there is one or two AST node dominating and directly adding shortcuts for those. Once there are more I\u0027ll add a macro.",
+      "parentUuid": "73bd718b_040965b5",
       "range": {
         "startLine": 5019,
         "startChar": 4,
