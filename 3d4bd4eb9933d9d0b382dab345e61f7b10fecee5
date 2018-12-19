@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "512f1a98_6cb363b2",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-19T05:28:00Z",
+      "side": 1,
+      "message": "Is this the right way to cast a Handle\u003cHeapObject\u003e to a HeapObjectPtr? Can you please add a FAQ here with the correct answer: https://docs.google.com/document/d/1_w49sakC1XM1OptjTurBDqO86NE16FH8LwbeUAtrbCo/edit#heading\u003dh.4whvp3fvb547 ?",
+      "revId": "3d4bd4eb9933d9d0b382dab345e61f7b10fecee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
