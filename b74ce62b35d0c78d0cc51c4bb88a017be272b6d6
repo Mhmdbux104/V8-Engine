@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d56c29b2_636a6042",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-19T01:37:11Z",
+      "side": 1,
+      "message": "nit: Please fix this too",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 15
+      },
+      "revId": "b74ce62b35d0c78d0cc51c4bb88a017be272b6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

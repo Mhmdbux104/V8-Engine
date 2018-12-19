@@ -81,6 +81,24 @@
       "revId": "341429d5e2fedecd77b79f17838f25919296beac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5a0bf2_ff6d963b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-19T01:37:11Z",
+      "side": 1,
+      "message": "I see. Thanks for the explanation! It\u0027s sad that we need all this allocation :(\n\nIn this case, let\u0027s remove this method as it\u0027s just one caller using this. Can we use this http://icu-project.org/apiref/icu4c/classicu_1_1Locale.html#a11f078bd549698d012be82654925614a to create the locale? Is this better?",
+      "parentUuid": "8353b748_7bfc8c03",
+      "revId": "341429d5e2fedecd77b79f17838f25919296beac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
