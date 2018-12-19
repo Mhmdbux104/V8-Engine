@@ -22,6 +22,30 @@
       "revId": "a8005a3358720d468bd0aa19b0a5023157052b65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83fc1430_8f95bb85",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-19T15:15:36Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "3f37764a_c9f0e156",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "a8005a3358720d468bd0aa19b0a5023157052b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
