@@ -1589,8 +1589,7 @@ Block* Parser::RewriteCatchPattern(CatchInfo* catch_info) {
   return init_block;
 }
 
-void Parser::ReportConflictingDeclarationInCatch(const AstRawString* name,
-                                                 Scope* scope) {
+void Parser::ReportVarRedeclarationIn(const AstRawString* name, Scope* scope) {
   for (Declaration* decl : *scope->declarations()) {
     if (decl->proxy()->raw_name() == name) {
       int position = decl->proxy()->position();
@@ -2655,7 +2654,7 @@ bool Parser::SkipFunction(
   DCHECK_NE(kNoSourcePosition, function_scope->start_position());
   DCHECK_EQ(kNoSourcePosition, parameters_end_pos_);
 
-  DCHECK_IMPLIES(IsArrowFunction(kind),
+  DCHECK_IMPLIES(!has_error() && IsArrowFunction(kind),
                  scanner()->current_token() == Token::ARROW);
 
   // FIXME(marja): There are 2 ways to skip functions now. Unify them.
@@ -2869,9 +2868,6 @@ Block* Parser::BuildParameterInitializationBlock(
 
     if (param_block != init_block) {
       param_scope = param_scope->FinalizeBlockScope();
-      if (param_scope != nullptr) {
-        CheckConflictingVarDeclarations(param_scope);
-      }
       init_block->statements()->Add(param_block, zone());
     }
     ++index;
