@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "660d4660_88447912",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-19T09:55:04Z",
+      "side": 1,
+      "message": "In enums we usually define ranges inclusive way: [first, last] and the open-ended way of range definition also confuses other team members :)",
+      "parentUuid": "e57bcebe_620292c8",
+      "revId": "44f896dfd318d1094ac15d16c1c2227f9f002803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43c6c57d_e50f4e8c",
         "filename": "src/x64/macro-assembler-x64.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "44f896dfd318d1094ac15d16c1c2227f9f002803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6154acc6_ccdc1892",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-19T09:55:04Z",
+      "side": 1,
+      "message": "Yes. kStackLimit and kRealStackLimit.",
+      "parentUuid": "43c6c57d_e50f4e8c",
+      "revId": "44f896dfd318d1094ac15d16c1c2227f9f002803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d115562c_9c71ba63",
+        "filename": "src/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-19T09:55:04Z",
+      "side": 1,
+      "message": "Ah, true. Thanks!",
+      "parentUuid": "7897405b_9629a75a",
+      "revId": "44f896dfd318d1094ac15d16c1c2227f9f002803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "760ae0f1_85d7c21a",
         "filename": "src/x64/macro-assembler-x64.h",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "44f896dfd318d1094ac15d16c1c2227f9f002803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3a72b19_130f317d",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-19T09:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "760ae0f1_85d7c21a",
+      "revId": "44f896dfd318d1094ac15d16c1c2227f9f002803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "444f6f14_66b3213f",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-19T09:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d97fde17_0281c316",
+      "revId": "44f896dfd318d1094ac15d16c1c2227f9f002803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f334b6b1_f7e1bd93",
         "filename": "src/x64/macro-assembler-x64.h",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "44f896dfd318d1094ac15d16c1c2227f9f002803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b322dc0_faf294c7",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-19T09:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f334b6b1_f7e1bd93",
+      "revId": "44f896dfd318d1094ac15d16c1c2227f9f002803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "1d96cfe0_7ce2aef7",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-19T09:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b81cf90_7820c713",
+      "revId": "44f896dfd318d1094ac15d16c1c2227f9f002803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cdb9430_a690819b",
         "filename": "src/x64/macro-assembler-x64.h",
         "patchSetId": 1
@@ -135,6 +261,24 @@
       "revId": "44f896dfd318d1094ac15d16c1c2227f9f002803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b4b868c_3859e376",
+        "filename": "src/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-19T09:55:04Z",
+      "side": 1,
+      "message": "Sometimes we SmiUntag values on stack which are already full pointers and don\u0027t require decompression.",
+      "parentUuid": "1cdb9430_a690819b",
+      "revId": "44f896dfd318d1094ac15d16c1c2227f9f002803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
