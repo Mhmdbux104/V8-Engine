@@ -141,6 +141,30 @@
       "revId": "fd23e4ee3fc6dc711def913de5a2b7dc6cf98ae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3235cce_fcf36a8c",
+        "filename": "src/objects/js-locale.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-19T00:03:41Z",
+      "side": 1,
+      "message": "\"Language\" is okay with me (from my last reply, \"[I am] more comfortable with the fact that this naming doesn\u0027t match C++ style\"). So you can ignore my first comment.",
+      "parentUuid": "f1d4502e_ae25a1c6",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "fd23e4ee3fc6dc711def913de5a2b7dc6cf98ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
