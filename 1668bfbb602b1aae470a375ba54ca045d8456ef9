@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccfc1c33_a2397006",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-12-19T12:07:29Z",
+      "side": 1,
+      "message": "This needs to be cleaned-up in a later CL.",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "1668bfbb602b1aae470a375ba54ca045d8456ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39858bfa_faab6fc4",
+        "filename": "src/register-arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-12-19T12:07:29Z",
+      "side": 1,
+      "message": "This is a drive-by.",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "1668bfbb602b1aae470a375ba54ca045d8456ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44bb48c1_291e1a67",
+        "filename": "src/s390/assembler-s390.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-12-19T12:07:29Z",
+      "side": 1,
+      "message": "This is a drive-by.",
+      "range": {
+        "startLine": 58,
+        "startChar": 9,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "1668bfbb602b1aae470a375ba54ca045d8456ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
