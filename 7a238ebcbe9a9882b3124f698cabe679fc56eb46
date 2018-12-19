@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01651e51_ee9d5fdb",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-19T23:55:02Z",
+      "side": 1,
+      "message": "Seems like the return value of this, along with all the other things that just delegate to UnicodeKeywordValue(), could be Handle\u003cString\u003e.",
+      "range": {
+        "startLine": 263,
+        "startChar": 7,
+        "endLine": 263,
+        "endChar": 13
+      },
+      "revId": "7a238ebcbe9a9882b3124f698cabe679fc56eb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
