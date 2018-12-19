@@ -22,6 +22,30 @@
       "revId": "b9254cb87bda5637cf3e1b6bfaed6cc5138a518f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f6e4a66_b3db154e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-19T10:17:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc40666b_86fc7572",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 59
+      },
+      "revId": "b9254cb87bda5637cf3e1b6bfaed6cc5138a518f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
