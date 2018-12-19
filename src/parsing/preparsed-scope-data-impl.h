@@ -38,15 +38,10 @@ class PreParsedScopeDataBuilder::ByteData
       public PreParsedScopeByteDataConstants {
  public:
   explicit ByteData(Zone* zone)
-      : free_quarters_in_last_byte_(0), backing_store_(zone) {}
+      : backing_store_(zone), free_quarters_in_last_byte_(0) {}
   void WriteUint32(uint32_t data);
   void WriteUint8(uint8_t data);
   void WriteQuarter(uint8_t data);
-
-#ifdef DEBUG
-  // For overwriting previously written data at position 0.
-  void OverwriteFirstUint32(uint32_t data);
-#endif
 
   Handle<PodArray<uint8_t>> Serialize(Isolate* isolate);
 
@@ -56,9 +51,17 @@ class PreParsedScopeDataBuilder::ByteData
 
   ZoneChunkList<uint8_t>::iterator end() { return backing_store_.end(); }
 
+#ifdef DEBUG
+  void MarkScopeDataStart() { scope_data_start_ = size(); }
+  size_t scope_data_start() { return scope_data_start_; }
+#endif
+
  private:
-  uint8_t free_quarters_in_last_byte_;
   ZoneChunkList<uint8_t> backing_store_;
+  uint8_t free_quarters_in_last_byte_;
+#ifdef DEBUG
+  size_t scope_data_start_ = 0;
+#endif
 };
 
 template <class Data>
@@ -216,8 +219,7 @@ class ZoneVectorWrapper {
 class ZonePreParsedScopeData : public ZoneObject {
  public:
   ZonePreParsedScopeData(Zone* zone,
-                         ZoneChunkList<uint8_t>::iterator byte_data_begin,
-                         ZoneChunkList<uint8_t>::iterator byte_data_end,
+                         PreParsedScopeDataBuilder::ByteData* byte_data,
                          int child_length);
 
   Handle<PreParsedScopeData> Serialize(Isolate* isolate);
@@ -235,6 +237,9 @@ class ZonePreParsedScopeData : public ZoneObject {
  private:
   ZoneVector<uint8_t> byte_data_;
   ZoneVector<ZonePreParsedScopeData*> children_;
+#ifdef DEBUG
+  size_t scope_data_start_ = 0;
+#endif
 
   DISALLOW_COPY_AND_ASSIGN(ZonePreParsedScopeData);
 };
