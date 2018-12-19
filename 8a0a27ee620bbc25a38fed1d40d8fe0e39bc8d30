@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f60abb7f_93fc1cd1",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2018-12-19T09:33:08Z",
+      "side": 1,
+      "message": "nit: \nDCHECK_IMPLIES(entrysize \u003d\u003d 1, table-\u003eIsOrderedHashSet());\nDCHECK_IMPLIES(entrysize \u003d\u003d 2, table-\u003eIsOrderedHashMap());",
+      "revId": "8a0a27ee620bbc25a38fed1d40d8fe0e39bc8d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
