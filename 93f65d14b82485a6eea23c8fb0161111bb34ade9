@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b2ab6db7_dee98a81",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4977,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-19T10:46:11Z",
+      "side": 1,
+      "message": "Bleh. Could fast path those too though ;)",
+      "parentUuid": "b6ea6928_34ece622",
+      "range": {
+        "startLine": 4977,
+        "startChar": 4,
+        "endLine": 4977,
+        "endChar": 46
+      },
+      "revId": "93f65d14b82485a6eea23c8fb0161111bb34ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73bd718b_040965b5",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I was careful and added only this one since it\u0027s the only one that consistently was used in my local top25 files. Hence, I think at this point a macro is not beneficial.\n\nWe could spend some time checking in Visit call-sites if there is one or two AST node dominating and directly adding shortcuts for those. Once there are more I\u0027ll add a macro.",
       "parentUuid": "73bd718b_040965b5",
+      "range": {
+        "startLine": 5019,
+        "startChar": 4,
+        "endLine": 5019,
+        "endChar": 19
+      },
+      "revId": "93f65d14b82485a6eea23c8fb0161111bb34ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f368b2d_ebf8de63",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5019,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-19T10:46:11Z",
+      "side": 1,
+      "message": "I was just thinking of reusing the general ASTVisitor function generating macro, worst case we exercise clang\u0027s dead code removal a bit more. I\u0027m not sure I\u0027m keen on having just one exceptional case like this, it\u0027s unclear why it\u0027s useful.",
+      "parentUuid": "30a5669d_fc8cc06c",
       "range": {
         "startLine": 5019,
         "startChar": 4,
