@@ -7,7 +7,7 @@
 #include <cstdarg>
 #include <type_traits>
 
-#if V8_TARGET_ARCH_ARM64
+#if defined(USE_SIMULATOR)
 
 #include "src/arm64/decoder-arm64-inl.h"
 #include "src/arm64/simulator-arm64.h"
@@ -21,8 +21,6 @@
 
 namespace v8 {
 namespace internal {
-
-#if defined(USE_SIMULATOR)
 
 
 // This macro provides a platform independent use of sscanf. The reason for
@@ -5932,9 +5930,7 @@ void Simulator::GlobalMonitor::RemoveProcessor(Processor* processor) {
   processor->next_ = nullptr;
 }
 
-#endif  // USE_SIMULATOR
-
 }  // namespace internal
 }  // namespace v8
 
-#endif  // V8_TARGET_ARCH_ARM64
+#endif  // USE_SIMULATOR

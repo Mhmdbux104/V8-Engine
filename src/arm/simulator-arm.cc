@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include <cmath>
 
-#if V8_TARGET_ARCH_ARM
+#if defined(USE_SIMULATOR)
 
 #include "src/arm/constants-arm.h"
 #include "src/arm/simulator-arm.h"
@@ -17,8 +17,6 @@
 #include "src/macro-assembler.h"
 #include "src/objects-inl.h"
 #include "src/runtime/runtime-utils.h"
-
-#if defined(USE_SIMULATOR)
 
 // Only build the simulator if not compiling for real ARM hardware.
 namespace v8 {
@@ -6089,5 +6087,3 @@ void Simulator::GlobalMonitor::RemoveProcessor(Processor* processor) {
 }  // namespace v8
 
 #endif  // USE_SIMULATOR
-
-#endif  // V8_TARGET_ARCH_ARM
