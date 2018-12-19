@@ -2872,6 +2872,8 @@ class AstVisitor {
  public:
   void Visit(AstNode* node) { impl()->Visit(node); }
 
+  void VisitExpression(Expression* node) { Visit(node); }
+
   void VisitDeclarations(Declaration::List* declarations) {
     for (Declaration* decl : *declarations) Visit(decl);
   }

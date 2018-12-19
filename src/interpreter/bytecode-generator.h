@@ -253,10 +253,16 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   // Visitors for obtaining expression result in the accumulator, in a
   // register, or just getting the effect. Some visitors return a TypeHint which
   // specifies the type of the result of the visited expression.
-  TypeHint VisitForAccumulatorValue(Expression* expr);
+#define DECLARE_VISIT(type) TypeHint VisitForAccumulatorValue(type* node);
+  AST_NODE_LIST(DECLARE_VISIT)
+  DECLARE_VISIT(Expression)
+#undef DECLARE_VISIT
+
   void VisitForAccumulatorValueOrTheHole(Expression* expr);
+
   V8_WARN_UNUSED_RESULT Register VisitForRegisterValue(Expression* expr);
   V8_INLINE void VisitForRegisterValue(Expression* expr, Register destination);
+
   void VisitAndPushIntoRegisterList(Expression* expr, RegisterList* reg_list);
   void VisitForEffect(Expression* expr);
   void VisitForTest(Expression* expr, BytecodeLabels* then_labels,
