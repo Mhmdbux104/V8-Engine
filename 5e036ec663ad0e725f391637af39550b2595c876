@@ -2,6 +2,218 @@
   "comments": [
     {
       "key": {
+        "uuid": "c1c43e84_d30ce35b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T23:33:04Z",
+      "side": 1,
+      "message": "not really much change in the parser - [interpreter] I think :)",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "5e036ec663ad0e725f391637af39550b2595c876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21212b7b_fdbd9819",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2610,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T23:33:04Z",
+      "side": 1,
+      "message": "Register::invalid_value() for clarity.",
+      "range": {
+        "startLine": 2610,
+        "startChar": 64,
+        "endLine": 2610,
+        "endChar": 72
+      },
+      "revId": "5e036ec663ad0e725f391637af39550b2595c876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afe0049e_b568506e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3031,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T23:33:04Z",
+      "side": 1,
+      "message": "Please just make GetDestructuringDefaultValue a private BytecodeGenerator function rather than in an annonymous namespace",
+      "revId": "5e036ec663ad0e725f391637af39550b2595c876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "257d20a3_545ee3f9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3113,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T23:33:04Z",
+      "side": 1,
+      "message": "Unused",
+      "range": {
+        "startLine": 3111,
+        "startChar": 2,
+        "endLine": 3113,
+        "endChar": 61
+      },
+      "revId": "5e036ec663ad0e725f391637af39550b2595c876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac04740_e4af3851",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T23:33:04Z",
+      "side": 1,
+      "message": "nit - move up one line.",
+      "revId": "5e036ec663ad0e725f391637af39550b2595c876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da7c80f4_1d1a1214",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3331,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T23:33:04Z",
+      "side": 1,
+      "message": "Can this logic be put in a seperate helper function - we will want to have the same code for closing the iterator in for..of if we do the desugaring in the bytecode generator, and might even want to replace it with a dedicated bytecode if we add iterator bytecodes.",
+      "range": {
+        "startLine": 3266,
+        "startChar": 2,
+        "endLine": 3331,
+        "endChar": 35
+      },
+      "revId": "5e036ec663ad0e725f391637af39550b2595c876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c05d68f6_b7b98378",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5722,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T23:33:04Z",
+      "side": 1,
+      "message": "why is this necessary now?",
+      "range": {
+        "startLine": 5722,
+        "startChar": 6,
+        "endLine": 5722,
+        "endChar": 15
+      },
+      "revId": "5e036ec663ad0e725f391637af39550b2595c876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be247aa3_32c57ef0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5744,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T23:33:04Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 5744,
+        "startChar": 6,
+        "endLine": 5744,
+        "endChar": 15
+      },
+      "revId": "5e036ec663ad0e725f391637af39550b2595c876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "773dbd18_aebd6a18",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T23:33:04Z",
+      "side": 1,
+      "message": "Could declaration all be moved to bytecode-generator.cc (particularly with const ref suggestion below)?",
+      "revId": "5e036ec663ad0e725f391637af39550b2595c876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b7a82f_7cb82057",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T23:33:04Z",
+      "side": 1,
+      "message": "const ref to avoid copying semi-large struct?",
+      "range": {
+        "startLine": 217,
+        "startChar": 23,
+        "endLine": 217,
+        "endChar": 40
+      },
+      "revId": "5e036ec663ad0e725f391637af39550b2595c876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32ae0e35_1cde3fbb",
         "filename": "src/parsing/pattern-rewriter.cc",
         "patchSetId": 15
