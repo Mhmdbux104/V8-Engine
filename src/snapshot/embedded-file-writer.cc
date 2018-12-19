@@ -83,7 +83,7 @@ const char* DirectiveAsString(DataDirective directive) {
 // V8_OS_MACOSX
 // -----------------------------------------------------------------------------
 
-#if defined(V8_OS_MACOSX)
+#if defined(V8_OS_MACOSX) && !defined(V8_TARGET_OS_FUCHSIA)
 
 void PlatformDependentEmbeddedFileWriter::SectionText() {
   fprintf(fp_, ".text\n");
