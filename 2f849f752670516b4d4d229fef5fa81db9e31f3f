@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b37366f_e4954480",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T14:50:16Z",
+      "side": 1,
+      "message": "Let\u0027s not do this unless we have confidence that it definitely improves performance and doesn\u0027t regress binary size. As mentioned in Leszek\u0027s comments, it seems like we very seldom know what we are visiting, so I don\u0027t think it is worth adding this expansion.",
+      "revId": "2f849f752670516b4d4d229fef5fa81db9e31f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
