@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cb0ae5f_35f0e8cb",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-19T08:36:13Z",
+      "side": 1,
+      "message": "Why does this also enable V8_LITE? At most I\u0027d expect the opposite: v8_enable_lite_mode enabling V8_ORDERED_NAME_DICTIONARY.",
+      "revId": "404dae136d9444842336c34e7ed9cfb1a6f07c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fabe1679_cf890f6b",
+        "filename": "src/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-19T08:36:13Z",
+      "side": 1,
+      "message": "We don\u0027t need to keep track of the enumeration index in the PropertyDetails anymore if the dictionary is sorted by insertion order anyway. Currently it\u0027s only stored there because it\u0027s not tracked automatically. That also means we won\u0027t need to recompute enumeration indices anymore. Yay!",
+      "revId": "404dae136d9444842336c34e7ed9cfb1a6f07c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ee4cb4_6b6c4e6b",
+        "filename": "src/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-19T08:36:13Z",
+      "side": 1,
+      "message": "{...} if multiline.",
+      "revId": "404dae136d9444842336c34e7ed9cfb1a6f07c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d61347e6_7217e933",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-19T08:36:13Z",
+      "side": 1,
+      "message": "Having this as HeapObject is a little ugly. What about having an OrderedNameDictionary (or whatever name) that deals with all types of OrderedNameDictionaries internally?",
+      "revId": "404dae136d9444842336c34e7ed9cfb1a6f07c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
