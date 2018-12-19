@@ -141,6 +141,30 @@
       "revId": "93f65d14b82485a6eea23c8fb0161111bb34ade9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2011965_ef2f9084",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5019,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-19T11:00:40Z",
+      "side": 1,
+      "message": "I\u0027m not super keen on this special casing. I\u0027d prefer we do it univerally (e.g., macro-fy) however I think that would regress binary size / icache more than it would save on dispatch (particularly on mobile). Could we pull this out into a seperate change and do some analysis on the different options and what perf benifit they would give on mobile and desktop?",
+      "parentUuid": "73bd718b_040965b5",
+      "range": {
+        "startLine": 5019,
+        "startChar": 4,
+        "endLine": 5019,
+        "endChar": 19
+      },
+      "revId": "93f65d14b82485a6eea23c8fb0161111bb34ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
