@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f1a212b6_579df5c4",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-19T01:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0851db_05b70628",
+      "range": {
+        "startLine": 594,
+        "startChar": 54,
+        "endLine": 594,
+        "endChar": 67
+      },
+      "revId": "341429d5e2fedecd77b79f17838f25919296beac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41977a80_acb265d3",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 17
@@ -36,6 +60,24 @@
       "writtenOn": "2018-12-19T00:31:34Z",
       "side": 1,
       "message": "I was thinking of the opposite here\n\n  std::string Intl::ToLanaugeTag(std::string locale) {\n    // Hack to remove -true from unicode extensions\n    // Address https://crbug.com/v8/8565\n    // TODO(ftang): Move the following \"remove true\" logic into ICU toLanguageTag\n    // by fixing ICU-20310.\n    const char* kSepTrue \u003d \"-true\";\n    size_t u_ext_start \u003d locale.find(\"-u-\");\n    if (u_ext_start !\u003d std::string::npos) {\n      for (size_t sep_true \u003d\n               locale.find(kSepTrue, u_ext_start + 5 /* strlen(\"-u-xx\") \u003d\u003d 5 */);\n           sep_true !\u003d std::string::npos; sep_true \u003d locale.find(kSepTrue)) {\n        locale.erase(sep_true, 5 /* strlen(kSepTrue) \u003d\u003d 5 */);\n      }\n    }\n    return locale;\n  }\n\n  std::string Intl::ToLanguageTag(const icu::Locale\u0026 icu_locale) {\n    UErrorCode status \u003d U_ZERO_ERROR;\n    std::string locale_str \u003d icu_locale.toLanguageTag\u003cstd::string\u003e(status);\n    CHECK(U_SUCCESS(status));\n    return Intl::ToLangaugeTag(locale_str);\n  } \n\nIn this case we don\u0027t need to create the icu::Locale object when we already have the locale.",
+      "revId": "341429d5e2fedecd77b79f17838f25919296beac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8353b748_7bfc8c03",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-19T01:02:02Z",
+      "side": 1,
+      "message": "This won\u0027t work because where I need it is the place that I got a the return char* from icu::Locale::getBaseName(). What icu::Locale::getBaseName() returned is an icu locale string, something like \"de__1901\" not a language tag such as \"de-1901\" (notice 1901 is \"variant\"). We need to pass the return value of getBaseName() to icu::Locale() and call toLangageTag to convert to language tag. I tempted to just replace \"_\" with \"-\" but it will break the test case of \"de-1901\" as in test/test262/data/test/intl402/Locale/getters-missing.js\n\nNotice icu::Locale(\"de-1901\").getBaseName() will return \"de__1901\" \nbut std::string res \u003d icu::Locale(\"de__1901\").toLanguageTag\u003cstd::string\u003e(status);\nwill get \"de-1901\" as res.\n\ntest/test262/data/test/intl402/Locale/getters-missing.js\n...\n// \u0027variant\u0027 subtag present.\nvar loc \u003d new Intl.Locale(\"de-1901\");\nassert.sameValue(loc.baseName, \"de-1901\");\nassert.sameValue(loc.language, \"de\");\nassert.sameValue(loc.script, undefined);\nassert.sameValue(loc.region, undefined);",
+      "parentUuid": "41977a80_acb265d3",
       "revId": "341429d5e2fedecd77b79f17838f25919296beac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
