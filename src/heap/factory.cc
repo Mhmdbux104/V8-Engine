@@ -2074,9 +2074,20 @@ Handle<JSObject> Factory::CopyJSObjectWithAllocationSite(
       clone->set_raw_properties_or_hash(*prop);
     }
   } else {
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    Handle<HeapObject> properties(source->property_dictionary(), isolate());
+    if (properties->IsSmallOrderedNameDictionary()) {
+      // TODO(gsathya): Support cloning of SmallOrderedNameDictionary
+    } else {
+      DCHECK(property->IsOrderedNameDictionary());
+      Handle<FixedArray> prop =
+          CopyFixedArray(Handle<FixedArray>::cast(properties));
+    }
+#else
     Handle<FixedArray> properties(
         FixedArray::cast(source->property_dictionary()), isolate());
     Handle<FixedArray> prop = CopyFixedArray(properties);
+#endif
     clone->set_raw_properties_or_hash(*prop);
   }
   return clone;

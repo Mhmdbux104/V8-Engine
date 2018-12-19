@@ -2153,10 +2153,18 @@ void JSObject::IncrementSpillStatistics(Isolate* isolate,
     info->number_of_slow_unused_properties_ +=
         dict->Capacity() - dict->NumberOfElements();
   } else {
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    HeapObjectPtr dict = property_dictionary();
+    int nof = OrderedNameDictionaryHandler::NumberOfElements(dict);
+    int capacity = OrderedNameDictionaryHandler::Capacity(dict);
+    info->number_of_slow_used_properties_ += nof;
+    info->number_of_slow_unused_properties_ += capacity - nof;
+#else
     NameDictionary dict = property_dictionary();
     info->number_of_slow_used_properties_ += dict->NumberOfElements();
     info->number_of_slow_unused_properties_ +=
         dict->Capacity() - dict->NumberOfElements();
+#endif
   }
   // Indexed properties
   switch (GetElementsKind()) {

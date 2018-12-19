@@ -2154,14 +2154,24 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object,
       cell->set_value(*value);
     }
   } else {
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    Handle<HeapObject> dictionary(object->property_dictionary(), isolate);
+    int entry =
+        OrderedNameDictionaryHandler::FindEntry(isolate, *dictionary, *name);
+    if (entry == OrderedNameDictionaryHandler::kNotFound) {
+      DCHECK_IMPLIES(object->map()->is_prototype_map(),
+                     Map::IsPrototypeChainInvalidated(object->map()));
+      dictionary = OrderedNameDictionaryHandler::Add(isolate, dictionary, name,
+                                                     value, details);
+#else
     Handle<NameDictionary> dictionary(object->property_dictionary(), isolate);
-
     int entry = dictionary->FindEntry(isolate, name);
     if (entry == NameDictionary::kNotFound) {
       DCHECK_IMPLIES(object->map()->is_prototype_map(),
                      Map::IsPrototypeChainInvalidated(object->map()));
       dictionary =
           NameDictionary::Add(isolate, dictionary, name, value, details);
+#endif
       object->SetProperties(*dictionary);
     } else {
       PropertyDetails original_details = dictionary->DetailsAt(entry);
@@ -6659,15 +6669,31 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
   DCHECK(!object->IsJSGlobalObject());
   Isolate* isolate = object->GetIsolate();
   Factory* factory = isolate->factory();
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+  Handle<HeapObject> dictionary(object->property_dictionary(), isolate);
+#else
   Handle<NameDictionary> dictionary(object->property_dictionary(), isolate);
+#endif
 
   // Make sure we preserve dictionary representation if there are too many
   // descriptors.
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+  int number_of_elements =
+      OrderedNameDictionaryHandler::NumberOfElements(dictionary);
+#else
   int number_of_elements = dictionary->NumberOfElements();
+#endif
+
   if (number_of_elements > kMaxNumberOfDescriptors) return;
 
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+  // TODO(gsathya): Implement this
+  Handle<FixedArray> iteration_order =
+      OrderedNameDictionaryHandler::IterationIndices(isolate, dictionary);
+#else
   Handle<FixedArray> iteration_order =
       NameDictionary::IterationIndices(isolate, dictionary);
+#endif
 
   int instance_descriptor_length = iteration_order->length();
   int number_of_fields = 0;
@@ -6676,14 +6702,33 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
   ReadOnlyRoots roots(isolate);
   for (int i = 0; i < instance_descriptor_length; i++) {
     int index = Smi::ToInt(iteration_order->get(i));
-    DCHECK(dictionary->IsKey(roots, dictionary->KeyAt(index)));
 
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+#ifdef DEBUG
+    Object* k = dictionary->KeyAt(index);
+    CHECK_NE(roots.the_hole_value(), k);
+    CHECK_NE(roots.undefined_value(), k);
+#endif
+#else
+    DCHECK(dictionary->IsKey(roots, dictionary->KeyAt(index)));
+#endif
+
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    PropertyKind kind =
+        OrderedNameDictionaryHandler::DetailsAt(*table, index).kind();
+#else
     PropertyKind kind = dictionary->DetailsAt(index).kind();
+#endif
     if (kind == kData) {
       if (FLAG_track_constant_fields) {
         number_of_fields += 1;
       } else {
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+        Object* value =
+            OrderedNameDictionaryHandler::ValueAt(*dictionary, index);
+#else
         Object* value = dictionary->ValueAt(index);
+#endif
         if (!value->IsJSFunction()) {
           number_of_fields += 1;
         }
@@ -6745,7 +6790,18 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
   int current_offset = 0;
   for (int i = 0; i < instance_descriptor_length; i++) {
     int index = Smi::ToInt(iteration_order->get(i));
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    // TODO(gsathya): These three separate lookup should be optimized
+    // into one lookup.
+    Name k = OrderedNameDictionaryHandler::KeyAt(*dictionary, index);
+    Object* value = OrderedNameDictionaryHandler::ValueAt(*dictionary, index);
+    PropertyDetails details =
+        OrderedNameDictionaryHandler::DetailsAt(*dictionary, index);
+#else
     Name k = dictionary->NameAt(index);
+    Object* value = dictionary->ValueAt(index);
+    PropertyDetails details = dictionary->DetailsAt(index);
+#endif
     // Dictionary keys are internalized upon insertion.
     // TODO(jkummerow): Turn this into a DCHECK if it's not hit in the wild.
     CHECK(k->IsUniqueName());
@@ -6756,9 +6812,6 @@ void JSObject::MigrateSlowToFast(Handle<JSObject> object,
       new_map->set_may_have_interesting_symbols(true);
     }
 
-    Object* value = dictionary->ValueAt(index);
-
-    PropertyDetails details = dictionary->DetailsAt(index);
     DCHECK_EQ(kField, details.location());
     DCHECK_EQ(PropertyConstness::kMutable, details.constness());
 
@@ -7063,10 +7116,19 @@ void JSReceiver::DeleteNormalizedProperty(Handle<JSReceiver> object,
     cell->set_property_details(
         PropertyDetails::Empty(PropertyCellType::kUninitialized));
   } else {
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    Handle<HeapObject> dictionary(object->property_dictionary(), isolate);
+    DCHECK_NE(OrderedNameDictionaryHandler::kNotFound, entry);
+
+    // TODO(gsathya): Implement this.
+    dictionary =
+        OrderedNameDictionaryHandler::DeleteEntry(isolate, *dictionary, entry);
+#else
     Handle<NameDictionary> dictionary(object->property_dictionary(), isolate);
     DCHECK_NE(NameDictionary::kNotFound, entry);
 
     dictionary = NameDictionary::DeleteEntry(isolate, dictionary, entry);
+#endif
     object->SetProperties(*dictionary);
   }
   if (object->map()->is_prototype_map()) {
@@ -8054,10 +8116,16 @@ Maybe<bool> JSProxy::SetPrivateSymbol(Isolate* isolate, Handle<JSProxy> proxy,
     return Just(true);
   }
 
-  Handle<NameDictionary> dict(proxy->property_dictionary(), isolate);
   PropertyDetails details(kData, DONT_ENUM, PropertyCellType::kNoCell);
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+  Handle<HeapObject> dict(proxy->property_dictionary(), isolate);
+  Handle<HeapObject> result = OrderedNameDictionaryHandler::Add(
+      isolate, dict, private_name, value, details);
+#else
+  Handle<NameDictionary> dict(proxy->property_dictionary(), isolate);
   Handle<NameDictionary> result =
       NameDictionary::Add(isolate, dict, private_name, value, details);
+#endif
   if (!dict.is_identical_to(result)) proxy->SetProperties(*result);
   return Just(true);
 }
@@ -8430,8 +8498,22 @@ bool TestPropertiesIntegrityLevel(JSObject object, PropertyAttributes level) {
     return TestFastPropertiesIntegrityLevel(object->map(), level);
   }
 
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+  HeapObjectPtr dictionary = object->property_dictionary();
+  if (dictionary->IsSmallOrderedNameDictionary()) {
+    return TestDictionaryPropertiesIntegrityLevel(
+        SmallOrderedNameDictionary::cast(dictionary),
+        object->GetReadOnlyRoots(), level);
+  } else {
+    return TestDictionaryPropertiesIntegrityLevel(
+        OrderedNameDictionary::cast(dictionary), object->GetReadOnlyRoots(),
+        level);
+  }
+#else
+  NameDictionary dictionary = object->property_dictionary();
   return TestDictionaryPropertiesIntegrityLevel(
-      object->property_dictionary(), object->GetReadOnlyRoots(), level);
+      dictionary, object->GetReadOnlyRoots(), level);
+#endif
 }
 
 bool TestElementsIntegrityLevel(JSObject object, PropertyAttributes level) {
@@ -8826,9 +8908,22 @@ Maybe<bool> JSObject::PreventExtensionsWithTransition(
             JSGlobalObject::cast(*object)->global_dictionary(), isolate);
         ApplyAttributesToDictionary(isolate, roots, dictionary, attrs);
       } else {
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+        Handle<HeapObject> dictionary(object->property_dictionary(), isolate);
+        if (dictionary->IsSmallOrderedNameDictionary()) {
+          ApplyAttributesToDictionary(
+              isolate, roots,
+              Handle<SmallOrderedNameDictionary>::cast(dictionary), attrs);
+        } else {
+          ApplyAttributesToDictionary(
+              isolate, roots, Handle<OrderedNameDictionary>::cast(dictionary),
+              attrs);
+        }
+#else
         Handle<NameDictionary> dictionary(object->property_dictionary(),
                                           isolate);
         ApplyAttributesToDictionary(isolate, roots, dictionary, attrs);
+#endif
       }
     }
   }
@@ -9362,7 +9457,12 @@ Object* JSObject::SlowReverseLookup(Object* value) {
     return JSGlobalObject::cast(*this)->global_dictionary()->SlowReverseLookup(
         value);
   } else {
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    // TODO(gsathya): Implement this.
+    return OrderedNameDictionaryHandler::SlowReverseLookup(dictionary, value);
+#else
     return property_dictionary()->SlowReverseLookup(value);
+#endif
   }
 }
 

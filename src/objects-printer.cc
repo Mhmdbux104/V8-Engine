@@ -514,7 +514,10 @@ bool JSObject::PrintProperties(std::ostream& os) {  // NOLINT
   } else if (IsJSGlobalObject()) {
     JSGlobalObject::cast(*this)->global_dictionary()->Print(os);
   } else {
+// TODO(gsathya): Add SmallOrderedHashTable::Print
+#ifndef V8_SMALL_ORDERED_DICTIONARY
     property_dictionary()->Print(os);
+#endif
   }
   return true;
 }

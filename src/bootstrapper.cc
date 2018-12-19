@@ -5724,10 +5724,17 @@ void Genesis::TransferNamedProperties(Handle<JSObject> from,
     }
   } else {
     // Copy all keys and values in enumeration order.
+
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    Handle<HeapObject> properties(from->property_dictionary(), isolate());
+    Handle<FixedArray> key_indices =
+        OrderedNameDictionaryHandler::IterationIndices(isolate(), properties);
+#else
     Handle<NameDictionary> properties =
         Handle<NameDictionary>(from->property_dictionary(), isolate());
     Handle<FixedArray> key_indices =
         NameDictionary::IterationIndices(isolate(), properties);
+#endif
     ReadOnlyRoots roots(isolate());
     for (int i = 0; i < key_indices->length(); i++) {
       int key_index = Smi::ToInt(key_indices->get(i));

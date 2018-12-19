@@ -34,7 +34,11 @@ class JSReceiver : public HeapObjectPtr {
   inline PropertyArray property_array() const;
 
   // Gets slow properties for non-global objects.
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+  inline HeapObjectPtr property_dictionary() const;
+#else
   inline NameDictionary property_dictionary() const;
+#endif
 
   // Sets the properties backing store and makes sure any existing hash is moved
   // to the new properties store. To clear out the properties store, pass in the
@@ -51,7 +55,8 @@ class JSReceiver : public HeapObjectPtr {
   // the hash code of the object in its length field. This is a fast
   // backing store.
   //
-  // 4) NameDictionary - This is the dictionary-mode backing store.
+  // 4) {Small,}OrderedNameDictionary - This is the dictionary-mode
+  // backing store.
   //
   // 4) GlobalDictionary - This is the backing store for the
   // GlobalObject.

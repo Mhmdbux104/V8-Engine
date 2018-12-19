@@ -560,15 +560,28 @@ void LookupIterator::ReconfigureDataProperty(Handle<Object> value,
       cell->set_value(*value);
       property_details_ = cell->property_details();
     } else {
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+      Handle<HeapObject> dictionary(holder_obj->property_dictionary(),
+                                    isolate());
+#else
       Handle<NameDictionary> dictionary(holder_obj->property_dictionary(),
                                         isolate());
+#endif
+
       PropertyDetails original_details =
           dictionary->DetailsAt(dictionary_entry());
       int enumeration_index = original_details.dictionary_index();
       DCHECK_GT(enumeration_index, 0);
       details = details.set_index(enumeration_index);
+
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+      OrderedNameDictionaryHandler::SetEntry(isolate(), dictionary_entry(),
+                                             *name(), *value, details);
+#else
       dictionary->SetEntry(isolate(), dictionary_entry(), *name(), *value,
                            details);
+#endif
+
       property_details_ = details;
     }
     state_ = DATA;
@@ -688,15 +701,28 @@ void LookupIterator::ApplyTransitionToDataProperty(
     property_details_ = transition->GetLastDescriptorDetails();
     state_ = DATA;
   } else if (receiver->map()->is_dictionary_map()) {
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    Handle<HeapObject> dictionary(receiver->property_dictionary(), isolate_);
+#else
     Handle<NameDictionary> dictionary(receiver->property_dictionary(),
                                       isolate_);
+#endif
+
     int entry;
     if (receiver->map()->is_prototype_map() && receiver->IsJSObject()) {
       JSObject::InvalidatePrototypeChains(receiver->map());
     }
+
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    dictionary = OrderedNameDictionaryHandler::Add(
+        isolate(), dictionary, name(),
+        isolate_->factory()->uninitialized_value(), property_details_, &entry);
+#else
     dictionary = NameDictionary::Add(isolate(), dictionary, name(),
                                      isolate_->factory()->uninitialized_value(),
                                      property_details_, &entry);
+#endif
+
     receiver->SetProperties(*dictionary);
     // Reload details containing proper enumeration index value.
     property_details_ = dictionary->DetailsAt(entry);
@@ -894,7 +920,12 @@ Handle<Object> LookupIterator::FetchValue() const {
     Handle<JSGlobalObject> holder = GetHolder<JSGlobalObject>();
     result = holder->global_dictionary()->ValueAt(number_);
   } else if (!holder_->HasFastProperties()) {
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    result = OrderedNameDictionaryHandler::ValueAt(
+        holder_->property_dictionary(), number_);
+#else
     result = holder_->property_dictionary()->ValueAt(number_);
+#endif
   } else if (property_details_.location() == kField) {
     DCHECK_EQ(kData, property_details_.kind());
     Handle<JSObject> holder = GetHolder<JSObject>();
@@ -1042,8 +1073,13 @@ void LookupIterator::WriteDataValue(Handle<Object> value,
     dictionary->CellAt(dictionary_entry())->set_value(*value);
   } else {
     DCHECK_IMPLIES(holder->IsJSProxy(), name()->IsPrivate());
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    OrderedNameDictionaryHandler::ValueAtPut(holder->property_dictionary(),
+                                             dictionary_entry(), *value);
+#else
     NameDictionary dictionary = holder->property_dictionary();
     dictionary->ValueAtPut(dictionary_entry(), *value);
+#endif
   }
 }
 
@@ -1173,9 +1209,17 @@ LookupIterator::State LookupIterator::LookupInRegularHolder(
     property_details_ = descriptors->GetDetails(number_);
   } else {
     DCHECK_IMPLIES(holder->IsJSProxy(), name()->IsPrivate());
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+    HeapObjectPtr dict = holder->property_dictionary();
+    int number =
+        OrderedNameDictionaryHandler::FindEntry(isolate(), dict, name_);
+    if (number == OrderedNameDictionaryHandler::kNotFound)
+      return NotFound(holder);
+#else
     NameDictionary dict = holder->property_dictionary();
     int number = dict->FindEntry(isolate(), name_);
     if (number == NameDictionary::kNotFound) return NotFound(holder);
+#endif
     number_ = static_cast<uint32_t>(number);
     property_details_ = dict->DetailsAt(number_);
   }

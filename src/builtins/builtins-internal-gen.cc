@@ -538,12 +538,17 @@ TF_BUILTIN(DeleteProperty, DeletePropertyBaseAssembler) {
 
     BIND(&dictionary);
     {
+#ifdef V8_ORDERED_NAME_DICTIONARY
+      // TODO(gsathya): Support OrderedNameDictionary deletion in CSA.
+      Goto(&slow);
+#else
       InvalidateValidityCellIfPrototype(receiver_map);
 
       TNode<NameDictionary> properties =
           CAST(LoadSlowProperties(CAST(receiver)));
       DeleteDictionaryProperty(receiver, properties, unique, context,
                                &dont_delete, &if_notfound);
+#endif
     }
 
     BIND(&dont_delete);

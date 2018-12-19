@@ -135,6 +135,18 @@ MaybeHandle<JSObject> JSObjectWalkVisitor<ContextObject>::StructureWalk(
         }
       }
     } else {
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+      Handle<HeapObject> dict(copy->property_dictionary(), isolate);
+      for (int i = 0; i < OrderedNameDictionaryHandler::Capacity(dict); i++) {
+        Object* raw = OrderedNameDictionaryHandler::ValueAt(dict, i);
+        if (!raw->IsJSObject()) continue;
+        DCHECK(OrderedNameDictionaryHandler::KeyAt(dict, i)->IsName());
+        Handle<JSObject> value(JSObject::cast(raw), isolate);
+        ASSIGN_RETURN_ON_EXCEPTION(
+            isolate, value, VisitElementOrProperty(copy, value), JSObject);
+        if (copying) OrderedNameDictionaryHandler::ValueAtPut(*dict, i, *value);
+      }
+#else
       Handle<NameDictionary> dict(copy->property_dictionary(), isolate);
       for (int i = 0; i < dict->Capacity(); i++) {
         Object* raw = dict->ValueAt(i);
@@ -145,6 +157,7 @@ MaybeHandle<JSObject> JSObjectWalkVisitor<ContextObject>::StructureWalk(
             isolate, value, VisitElementOrProperty(copy, value), JSObject);
         if (copying) dict->ValueAtPut(i, *value);
       }
+#endif
     }
 
     // Assume non-arrays don't end up having elements.

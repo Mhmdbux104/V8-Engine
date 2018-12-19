@@ -46,6 +46,11 @@ declare_args() {
   # Sets --DV8_LITE_MODE.
   v8_enable_lite_mode = false
 
+  # Switches the existing backing store (NameDictionary) of JSObjects to use
+  # ordered hash tables.
+  # Sets --DV8_USE_ORDERED_NAME_DICTIONARY.
+  v8_enable_ordered_name_dictionary = false
+
   # Sets -DVERIFY_HEAP.
   v8_enable_verify_heap = ""
 
@@ -334,6 +339,12 @@ config("features") {
   }
   if (v8_enable_lite_mode) {
     defines += [ "V8_LITE_MODE" ]
+  }
+  if (v8_enable_ordered_name_dictionary) {
+    defines += [
+      "V8_LITE_MODE",
+      "V8_ORDERED_NAME_DICTIONARY",
+    ]
   }
   if (v8_enable_gdbjit) {
     defines += [ "ENABLE_GDB_JIT_INTERFACE" ]
@@ -1231,6 +1242,7 @@ action("v8_dump_build_config") {
     "v8_enable_jitless_mode=$v8_enable_jitless_mode",
     "v8_enable_verify_csa=$v8_enable_verify_csa",
     "v8_enable_lite_mode=$v8_enable_lite_mode",
+    "v8_enable_ordered_name_dictionary=$v8_enable_ordered_name_dictionary",
   ]
 
   if (v8_current_cpu == "mips" || v8_current_cpu == "mipsel" ||

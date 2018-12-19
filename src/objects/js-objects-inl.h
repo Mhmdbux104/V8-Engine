@@ -838,7 +838,11 @@ bool JSReceiver::HasFastProperties() const {
   return !map()->is_dictionary_map();
 }
 
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+HeapObjectPtr JSReceiver::property_dictionary() const {
+#else
 NameDictionary JSReceiver::property_dictionary() const {
+#endif
   DCHECK(!IsJSGlobalObject());
   DCHECK(!HasFastProperties());
 
@@ -847,7 +851,11 @@ NameDictionary JSReceiver::property_dictionary() const {
     return GetReadOnlyRoots().empty_property_dictionary();
   }
 
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+  return HeapObject::cast(prop);
+#else
   return NameDictionary::cast(prop);
+#endif
 }
 
 // TODO(gsathya): Pass isolate directly to this function and access

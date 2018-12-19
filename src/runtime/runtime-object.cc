@@ -303,10 +303,16 @@ RUNTIME_FUNCTION(Runtime_AddDictionaryProperty) {
 
   DCHECK(name->IsUniqueName());
 
-  Handle<NameDictionary> dictionary(receiver->property_dictionary(), isolate);
   PropertyDetails property_details(kData, NONE, PropertyCellType::kNoCell);
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+  Handle<HeapObject> dictionary(receiver->property_dictionary(), isolate);
+  dictionary = OrderedNameDictionaryHandler::Add(isolate, dictionary, name,
+                                                 value, property_details);
+#else
+  Handle<NameDictionary> dictionary(receiver->property_dictionary(), isolate);
   dictionary =
       NameDictionary::Add(isolate, dictionary, name, value, property_details);
+#endif
   receiver->SetProperties(*dictionary);
   return *value;
 }
@@ -500,8 +506,14 @@ RUNTIME_FUNCTION(Runtime_GetProperty) {
         }
       } else if (!receiver->HasFastProperties()) {
         // Attempt dictionary lookup.
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+        HeapObjectPtr dictionary = receiver->property_dictionary();
+        int entry =
+            OrderedNameDictionaryHandler::FindEntry(isolate, dictionary, *key);
+#else
         NameDictionary dictionary = receiver->property_dictionary();
         int entry = dictionary->FindEntry(isolate, key);
+#endif
         if ((entry != NameDictionary::kNotFound) &&
             (dictionary->DetailsAt(entry).kind() == kData)) {
           return dictionary->ValueAt(entry);
@@ -680,9 +692,18 @@ RUNTIME_FUNCTION(Runtime_ShrinkPropertyDictionary) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSReceiver, receiver, 0);
+
+#ifdef V8_SMALL_ORDERED_DICTIONARY
+  Handle<HeapObject> dictionary(receiver->property_dictionary(), isolate);
+  // TODO(gsathya): Implement this.
+  Handle<HeapObject> new_properties =
+      OrderedNameDictionaryHandler::Shrink(isolate, dictionary);
+#else
   Handle<NameDictionary> dictionary(receiver->property_dictionary(), isolate);
   Handle<NameDictionary> new_properties =
       NameDictionary::Shrink(isolate, dictionary);
+#endif
+
   receiver->SetProperties(*new_properties);
   return Smi::kZero;
 }
