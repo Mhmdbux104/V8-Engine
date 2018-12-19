@@ -514,6 +514,10 @@ std::set<std::string> Intl::BuildLocaleSet(
   return locales;
 }
 
+std::string Intl::ToLanguageTag(const char* tag) {
+  return Intl::ToLanguageTag(icu::Locale(tag));
+}
+
 std::string Intl::ToLanguageTag(const icu::Locale& locale) {
   UErrorCode status = U_ZERO_ERROR;
   std::string res = locale.toLanguageTag<std::string>(status);
