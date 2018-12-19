@@ -76,9 +76,9 @@ TF_BUILTIN(AsyncFunctionEnter, AsyncFunctionBuiltinsAssembler) {
       LoadSharedFunctionInfoBytecodeArray(shared);
   TNode<IntPtrT> frame_size = ChangeInt32ToIntPtr(LoadObjectField(
       bytecode_array, BytecodeArray::kFrameSizeOffset, MachineType::Int32()));
-  TNode<IntPtrT> parameters_and_register_length =
-      Signed(IntPtrAdd(WordSar(frame_size, IntPtrConstant(kPointerSizeLog2)),
-                       formal_parameter_count));
+  TNode<IntPtrT> parameters_and_register_length = Signed(
+      IntPtrAdd(WordSar(frame_size, IntPtrConstant(kSystemPointerSizeLog2)),
+                formal_parameter_count));
 
   // Allocate space for the promise, the async function object
   // and the register file.
@@ -86,7 +86,7 @@ TF_BUILTIN(AsyncFunctionEnter, AsyncFunctionBuiltinsAssembler) {
       IntPtrConstant(JSPromise::kSizeWithEmbedderFields +
                      JSAsyncFunctionObject::kSize + FixedArray::kHeaderSize),
       Signed(WordShl(parameters_and_register_length,
-                     IntPtrConstant(kPointerSizeLog2))));
+                     IntPtrConstant(kSystemPointerSizeLog2))));
   TNode<HeapObject> base = AllocateInNewSpace(size);
 
   // Initialize the register file.
