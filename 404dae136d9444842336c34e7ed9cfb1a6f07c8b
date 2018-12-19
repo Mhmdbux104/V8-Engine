@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1062c77d_d25c2200",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-19T23:51:23Z",
+      "side": 1,
+      "message": "For more context -- I definitely agree that it should be the other way around but there are still a couple of methods unimplemented here which means the lite_mode build would break if I swapped it now. I was hoping to land this and incrementally work towards making this build work and then swap the ordering. \n\nAfter offline discussion with Ross, it seems better to just implement the missing pieces first and then land this after swapping the flags.",
+      "parentUuid": "f5fadb2f_6f8ad020",
+      "revId": "404dae136d9444842336c34e7ed9cfb1a6f07c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b6138e3_35231a77",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 1
@@ -99,6 +117,24 @@
       "writtenOn": "2018-12-19T08:36:13Z",
       "side": 1,
       "message": "Having this as HeapObject is a little ugly. What about having an OrderedNameDictionary (or whatever name) that deals with all types of OrderedNameDictionaries internally?",
+      "revId": "404dae136d9444842336c34e7ed9cfb1a6f07c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "290c62c4_856798db",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-19T23:51:23Z",
+      "side": 1,
+      "message": "Yeah, I feel the same way but camillo felt differently here:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/1381758/1/src/objects/ordered-hash-table.h#708",
+      "parentUuid": "d61347e6_7217e933",
       "revId": "404dae136d9444842336c34e7ed9cfb1a6f07c8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
