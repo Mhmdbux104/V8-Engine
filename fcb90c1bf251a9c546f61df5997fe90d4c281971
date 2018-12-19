@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3bd4561_c67d6c13",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2018-12-19T13:01:18Z",
+      "side": 1,
+      "message": "I gave up trying to make both presubmit checker and \"git cl format\" happy, so I decided to get rid of this union which avoided the need to have #ifdef V8_TARGET_BIG_ENDIAN below.",
+      "revId": "fcb90c1bf251a9c546f61df5997fe90d4c281971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
