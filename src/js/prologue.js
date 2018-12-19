@@ -38,53 +38,11 @@ function ImportNow(name) {
 }
 
 
-var GlobalArray = global.Array;
-
 // -----------------------------------------------------------------------
 // To be called by bootstrapper
 
 function PostNatives(utils) {
   %CheckIsBootstrapping();
-
-  // -------------------------------------------------------------------
-  // Array
-
-  var iteratorSymbol = ImportNow("iterator_symbol");
-  var unscopablesSymbol = ImportNow("unscopables_symbol");
-
-  // Set up unscopable properties on the Array.prototype object.
-  var unscopables = {
-    __proto__: null,
-    copyWithin: true,
-    entries: true,
-    fill: true,
-    find: true,
-    findIndex: true,
-    includes: true,
-    keys: true,
-    values: true,
-  };
-
-  %ToFastProperties(unscopables);
-
-  %AddNamedProperty(GlobalArray.prototype, unscopablesSymbol, unscopables,
-                    DONT_ENUM | READ_ONLY);
-
-  // Array prototype functions that return iterators. They are exposed to the
-  // public API via Template::SetIntrinsicDataProperty().
-  var ArrayEntries = GlobalArray.prototype.entries;
-  var ArrayForEach = GlobalArray.prototype.forEach;
-  var ArrayKeys = GlobalArray.prototype.keys;
-  var ArrayValues = GlobalArray.prototype[iteratorSymbol];
-
-  %InstallToContext([
-    "array_entries_iterator", ArrayEntries,
-    "array_for_each_iterator", ArrayForEach,
-    "array_keys_iterator", ArrayKeys,
-    "array_values_iterator", ArrayValues,
-  ]);
-
-  // -------------------------------------------------------------------
 
   for ( ; !IS_UNDEFINED(imports); imports = imports.next) {
     imports(exports_container);
