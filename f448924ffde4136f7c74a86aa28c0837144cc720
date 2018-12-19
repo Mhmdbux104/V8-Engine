@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "998ee4f2_49447f29",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-19T19:08:11Z",
+      "side": 1,
+      "message": "My reading is that this class is now responsible for:\n\n- Declaring variables (including in destructuring declarations)\n- Marking destructuring assignment VariableProxies as assigned\n- Rewriting parameter scopes\n\nIs that correct? I think it would be good to add a class comment to that effect (and you have my sincere apologies for never adding a class comment to this before...).\n\nAlso, \"PatternRewriter\" probably isn\u0027t the right name for such a class anymore :). But with the disparate things it does, it\u0027s tricky for me to think of a good name. Would be fine with a TODO as part of the comment.",
+      "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62d80a21_0de13c00",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-19T19:08:11Z",
+      "side": 1,
+      "message": "This can be deleted.",
+      "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ef20cb_59e3d325",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-19T19:08:11Z",
+      "side": 1,
+      "message": "My mind is a bit boggled; for the var case, doesn\u0027t this delete the unresolved variable you just created?",
+      "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
