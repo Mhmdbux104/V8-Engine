@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88c6822a_e29bc10f",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-20T17:44:21Z",
+      "side": 1,
+      "message": "I\u0027m having trouble proving to myself that this succeeds in removing the VariableProxy from the right place (that is, that declaration_scope will always be the same as the scope in which the identifier was parsed).\n\nNor is it intuitive, to me, that for the var case in the if-clause, there won\u0027t be some stale VariableProxy sitting around in the wrong scope.\n\nWas it necessary to change how the DeleteUnresolved logic works for this change? Leaving stale VariableProxies around can have some weird side-effects. Maybe this isn\u0027t super-important if Toon is going to very quickly move this code again, but I\u0027d feel more comfortable if this changed as little as needed about the existing, fairly brittle code.",
+      "revId": "ff6b9521f4187bfb8c0e6cfbff4cdc1a5728ba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
