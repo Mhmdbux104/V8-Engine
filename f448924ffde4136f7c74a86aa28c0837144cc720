@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "bc923101_5606fa8f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-20T15:25:13Z",
+      "side": 1,
+      "message": "I\u0027d be fine with more source positions here if it\u0027s fine for debugger owners.",
+      "parentUuid": "66ce5148_6e1f5151",
+      "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "998ee4f2_49447f29",
         "filename": "src/parsing/pattern-rewriter.cc",
         "patchSetId": 7
