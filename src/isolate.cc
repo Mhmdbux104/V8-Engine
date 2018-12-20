@@ -3218,6 +3218,7 @@ bool Isolate::Init(StartupDeserializer* des) {
   heap_profiler_ = new HeapProfiler(heap());
   interpreter_ = new interpreter::Interpreter(this);
 
+  PrintF("FLUSHING %d\n", FLAG_flush_bytecode);
   compiler_dispatcher_ =
       new CompilerDispatcher(this, V8::GetCurrentPlatform(), FLAG_stack_size);
 
