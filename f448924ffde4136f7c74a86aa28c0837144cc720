@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "77a10701_49ae467b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-20T15:16:40Z",
+      "side": 1,
+      "message": "Why not keep the root source position and avoid setting new ones for the nested destructurings?",
+      "parentUuid": "5325a1ae_ffaac1c5",
+      "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "998ee4f2_49447f29",
         "filename": "src/parsing/pattern-rewriter.cc",
         "patchSetId": 7
