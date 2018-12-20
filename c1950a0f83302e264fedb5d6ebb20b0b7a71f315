@@ -16,6 +16,24 @@
       "revId": "c1950a0f83302e264fedb5d6ebb20b0b7a71f315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ea04d48_453c8f00",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-20T00:48:03Z",
+      "side": 1,
+      "message": "Nvm I don\u0027t see any reason to keep the two checks. I kept the one below as it\u0027s more localized",
+      "parentUuid": "e8bf9756_a1549158",
+      "revId": "c1950a0f83302e264fedb5d6ebb20b0b7a71f315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
