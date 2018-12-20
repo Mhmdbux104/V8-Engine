@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ee8c0bf_5ecbb45d",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000244
+      },
+      "writtenOn": "2018-12-20T17:55:07Z",
+      "side": 1,
+      "message": "I still don\u0027t understand this comment. Why would U_STRING_NOT_TERMINATED_WARNING be returned for  an \"incorrect\" locale?   That warning is for a buffer length issue and does have little to do with the correctness.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 73
+      },
+      "revId": "12f04d8179574ea7c60d3465a73bfad8ec09f348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
