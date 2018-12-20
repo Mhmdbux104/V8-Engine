@@ -59,26 +59,26 @@ class WasmStreaming::WasmStreamingImpl {
         Utils::OpenHandle(*exception.ToLocalChecked()));
   }
 
-  void SetModuleCompiledCallback(ModuleCompiledCallback callback,
-                                 intptr_t data) {
-    // Wrap the embedder callback here so we can also wrap the result as a
-    // Local<WasmModuleObject> here.
-    streaming_decoder_->SetModuleCompiledCallback(
-        [callback,
-         data](const std::shared_ptr<i::wasm::NativeModule>& native_module) {
-          callback(data, Utils::Convert(native_module));
-        });
-  }
-
   bool SetCompiledModuleBytes(const uint8_t* bytes, size_t size) {
     if (!i::wasm::IsSupportedVersion({bytes, size})) return false;
     return streaming_decoder_->SetCompiledModuleBytes({bytes, size});
+  }
+
+  void SetClient(std::unique_ptr<Client> client) {
+    DCHECK_NULL(client_);
+    client_ = std::move(client);
+    // Wrap the client with a callback here so we can also wrap the result.
+    streaming_decoder_->SetModuleCompiledCallback(
+        [this](const std::shared_ptr<i::wasm::NativeModule>& native_module) {
+          client_->OnModuleCompiled(Utils::Convert(native_module));
+        });
   }
 
  private:
   Isolate* isolate_ = nullptr;
   std::shared_ptr<internal::wasm::StreamingDecoder> streaming_decoder_;
   std::shared_ptr<internal::wasm::CompilationResultResolver> resolver_;
+  std::unique_ptr<Client> client_;
 };
 
 WasmStreaming::WasmStreaming(std::unique_ptr<WasmStreamingImpl> impl)
@@ -98,13 +98,12 @@ void WasmStreaming::Abort(MaybeLocal<Value> exception) {
   impl_->Abort(exception);
 }
 
-void WasmStreaming::SetModuleCompiledCallback(ModuleCompiledCallback callback,
-                                              intptr_t data) {
-  impl_->SetModuleCompiledCallback(callback, data);
-}
-
 bool WasmStreaming::SetCompiledModuleBytes(const uint8_t* bytes, size_t size) {
   return impl_->SetCompiledModuleBytes(bytes, size);
+}
+
+void WasmStreaming::SetClient(std::unique_ptr<Client> client) {
+  impl_->SetClient(std::move(client));
 }
 
 // static
