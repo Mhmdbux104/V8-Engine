@@ -22,6 +22,30 @@
       "revId": "2763bd585e07b0b5dab7963548aeeda11d7aead2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b878dfb9_8049c8f8",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-20T13:48:46Z",
+      "side": 1,
+      "message": "Ack. If this regexp turns out to work reliably, and we fixed all violations in the code base, I want to make this a v8_presubmit failure.",
+      "parentUuid": "e941dcb4_602d6b05",
+      "range": {
+        "startLine": 456,
+        "startChar": 2,
+        "endLine": 457,
+        "endChar": 49
+      },
+      "revId": "2763bd585e07b0b5dab7963548aeeda11d7aead2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
