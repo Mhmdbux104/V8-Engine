@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5237eb1c_21051bf6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-20T15:04:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this, it seems strange to clear the previous source position after just adding it in the caller. What was wrong with the previous approach of just not setting the statement position?",
+      "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "998ee4f2_49447f29",
         "filename": "src/parsing/pattern-rewriter.cc",
         "patchSetId": 7
