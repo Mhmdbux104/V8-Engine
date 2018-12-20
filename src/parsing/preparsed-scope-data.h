@@ -126,15 +126,14 @@ class PreParsedScopeDataBuilder : public ZoneObject {
  private:
   friend class BuilderProducedPreParsedScopeData;
 
-  virtual MaybeHandle<PreParsedScopeData> Serialize(Isolate* isolate);
-  virtual ZonePreParsedScopeData* Serialize(Zone* zone);
+  MaybeHandle<PreParsedScopeData> Serialize(Isolate* isolate);
+  ZonePreParsedScopeData* Serialize(Zone* zone);
 
   void SaveDataForScope(Scope* scope);
   void SaveDataForVariable(Variable* var);
   void SaveDataForInnerScopes(Scope* scope);
 
   PreParsedScopeDataBuilder* parent_;
-
   ByteData* byte_data_;
   ZoneChunkList<PreParsedScopeDataBuilder*> data_for_inner_functions_;
 

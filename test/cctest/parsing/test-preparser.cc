@@ -813,14 +813,15 @@ TEST(ProducingAndConsumingByteData) {
   i::Zone zone(isolate->allocator(), ZONE_NAME);
   i::PreParsedScopeDataBuilder::ByteData bytes(&zone);
   // Write some data.
-  bytes.WriteUint32(1983);  // This will be overwritten.
+  bytes.WriteUint32(1983);
   bytes.WriteUint32(2147483647);
   bytes.WriteUint8(4);
   bytes.WriteUint8(255);
   bytes.WriteUint32(0);
   bytes.WriteUint8(0);
-#ifdef DEBUG
-  bytes.OverwriteFirstUint32(2017);
+#if DEBUG
+  bytes.MarkScopeDataStart();
+  size_t marker_position = bytes.size();
 #endif
   bytes.WriteUint8(100);
   // Write quarter bytes between uint8s and uint32s to verify they're stored
@@ -840,18 +841,13 @@ TEST(ProducingAndConsumingByteData) {
 
   {
     // Serialize as a ZoneConsumedPreParsedScopeData, and read back data.
-    i::ZonePreParsedScopeData zone_serialized(&zone, bytes.begin(), bytes.end(),
-                                              0);
+    i::ZonePreParsedScopeData zone_serialized(&zone, &bytes, 0);
     i::ZoneConsumedPreParsedScopeData::ByteData bytes_for_reading;
     i::ZoneVectorWrapper wrapper(zone_serialized.byte_data());
     i::ZoneConsumedPreParsedScopeData::ByteData::ReadingScope reading_scope(
         &bytes_for_reading, wrapper);
 
-#ifdef DEBUG
-    CHECK_EQ(bytes_for_reading.ReadUint32(), 2017);
-#else
     CHECK_EQ(bytes_for_reading.ReadUint32(), 1983);
-#endif
     CHECK_EQ(bytes_for_reading.ReadUint32(), 2147483647);
     CHECK_EQ(bytes_for_reading.ReadUint8(), 4);
     CHECK_EQ(bytes_for_reading.ReadUint8(), 255);
@@ -879,10 +875,11 @@ TEST(ProducingAndConsumingByteData) {
         &bytes_for_reading, *data_on_heap);
 
 #ifdef DEBUG
-    CHECK_EQ(bytes_for_reading.ReadUint32(), 2017);
-#else
-    CHECK_EQ(bytes_for_reading.ReadUint32(), 1983);
+    // data_start_size_ is only stored upon serialization in debug mode.
+    CHECK_EQ(bytes_for_reading.ReadUint32(),
+             marker_position + i::PreParsedScopeByteDataConstants::kUint32Size);
 #endif
+    CHECK_EQ(bytes_for_reading.ReadUint32(), 1983);
     CHECK_EQ(bytes_for_reading.ReadUint32(), 2147483647);
     CHECK_EQ(bytes_for_reading.ReadUint8(), 4);
     CHECK_EQ(bytes_for_reading.ReadUint8(), 255);
