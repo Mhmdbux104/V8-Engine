@@ -85,7 +85,7 @@ class UncompiledData : public HeapObjectPtr {
           gc_notify_updated_slot = [](HeapObjectPtr object, ObjectSlot slot,
                                       HeapObjectPtr target) {});
 
-// Layout description.
+  // Layout description.
 
 #define UNCOMPILED_DATA_FIELDS(V)                                         \
   V(kStartOfPointerFieldsOffset, 0)                                       \
@@ -148,7 +148,7 @@ class UncompiledDataWithPreParsedScope : public UncompiledData {
           gc_notify_updated_slot = [](HeapObjectPtr object, ObjectSlot slot,
                                       HeapObjectPtr target) {});
 
-// Layout description.
+  // Layout description.
 
 #define UNCOMPILED_DATA_WITH_PRE_PARSED_SCOPE_FIELDS(V) \
   V(kStartOfPointerFieldsOffset, 0)                     \

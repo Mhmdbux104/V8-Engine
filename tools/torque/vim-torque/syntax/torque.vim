@@ -37,7 +37,7 @@ syn keyword torqueOperator operator
 syn keyword torqueRel extends generates labels
 syn keyword torqueRepeat while for of
 syn keyword torqueStatement return tail
-syn keyword torqueStructure module struct type
+syn keyword torqueStructure module struct type class
 syn keyword torqueVariable const let
 
 syn match torqueType /\v(\<)@<=([A-Za-z][0-9A-Za-z_]*)(>)@=/
