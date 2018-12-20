@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1622955_c0d95c43",
+        "filename": "src/parsing/preparsed-scope-data.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-20T12:14:29Z",
+      "side": 1,
+      "message": "This seems unnecessary; as long as we always write/read as the same type.",
+      "revId": "a51b9c1f39b54156c5551de967ce3042efb35608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
