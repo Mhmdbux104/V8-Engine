@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "96e59243_b3ee8378",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-20T17:00:57Z",
+      "side": 1,
+      "message": "Agree that PatternRewriter isn\u0027t the best name, but since it sounds like we can remove it soon anyway, the class comment + TODO sounds like a good idea. Done.\n\nI also renamed a few of the \"Rewrite\" methods into \"Visit\" because that made more sense.",
+      "parentUuid": "d71db6bf_362203fa",
+      "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62d80a21_0de13c00",
         "filename": "src/parsing/pattern-rewriter.cc",
         "patchSetId": 7
@@ -161,6 +179,24 @@
     },
     {
       "key": {
+        "uuid": "85c09134_8f1a705f",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-20T17:00:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62d80a21_0de13c00",
+      "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18ef20cb_59e3d325",
         "filename": "src/parsing/pattern-rewriter.cc",
         "patchSetId": 7
@@ -175,6 +211,24 @@
       "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4cf10ff_bc968ca6",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-20T17:00:57Z",
+      "side": 1,
+      "message": "Yes, and you\u0027re right, this is confusing. Changed to directly create a variable proxy and moved the delete to the else.",
+      "parentUuid": "18ef20cb_59e3d325",
+      "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
