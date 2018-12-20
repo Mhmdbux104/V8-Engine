@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cbd4afc_0b41dc40",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-20T09:59:07Z",
+      "side": 1,
+      "message": "Please add a comment explaining the V8_TARGET_OS_FUCHSIA part.",
+      "revId": "f0343e53fe1b93799bf335eb759f1ace35a02f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
