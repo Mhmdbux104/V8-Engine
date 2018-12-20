@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dc802e3c_26f489e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-20T14:53:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b19533a3_b0a7f1d6",
+      "revId": "2108e5f7054ba72634a1cb985573835cbe16eb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa2b26e1_ee16184e",
         "filename": "src/parsing/pattern-rewriter.cc",
         "patchSetId": 13
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "You have to make sure that you\u0027re not testing global variables (dynamic variables are always \"assigned\") nor the preparser. Once a variable is marked as assigned by the preparser, the parser will inherit it.\n\nTry either an eagerly compiled function or simply a block on the toplevel scope assigning to lexical variables.",
       "parentUuid": "5c1c42fa_7bc4c37a",
+      "revId": "2108e5f7054ba72634a1cb985573835cbe16eb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fef2bef7_38994610",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-20T14:53:25Z",
+      "side": 1,
+      "message": "Yeah, I tested \u0027var foo; [[foo] \u003d [42]] \u003d []\u0027 in a wrapped function (see added tests) that is manually fully parsed (I think), still no failure though. I\u0027m frankly not too interested in investigating this black hole too far, since this visitor is going away one CL later.",
+      "parentUuid": "0ce4372f_60b1a193",
       "revId": "2108e5f7054ba72634a1cb985573835cbe16eb2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
