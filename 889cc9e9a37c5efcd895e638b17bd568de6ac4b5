@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f2ddad3_17531eab",
+        "filename": "src/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-20T13:01:08Z",
+      "side": 1,
+      "message": "I take it this means, in general, moving HeapObject::IsFoo to foo-inl.h? Sounds reasonable.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 51
+      },
+      "revId": "889cc9e9a37c5efcd895e638b17bd568de6ac4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
