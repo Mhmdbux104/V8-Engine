@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de8e23fe_2c96a650",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-20T19:45:53Z",
+      "side": 0,
+      "message": "I\u0027ll get rid of ImportNow in this CL (since I\u0027m removing the last use), but I\u0027m going to leave the bootstrapper code to avoid conflicting unnecessarily with Peter\u0027s changes.",
+      "parentUuid": "223e3052_daf406d3",
+      "range": {
+        "startLine": 52,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "6776944f8f9eafe1fee6ea299fd540ecdb798f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "287acc6a_7e08b91e",
         "filename": "src/js/prologue.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "6776944f8f9eafe1fee6ea299fd540ecdb798f59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce016fa_c59e5fca",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-20T19:45:53Z",
+      "side": 0,
+      "message": "It\u0027s still used on extrasUtils, so I\u0027m going to leave it for Peter to take care of.",
+      "parentUuid": "287acc6a_7e08b91e",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "6776944f8f9eafe1fee6ea299fd540ecdb798f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "7146c3ac_2f5997a7",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-20T19:45:53Z",
+      "side": 0,
+      "message": "This is still used in a bunch of tests. I suspect it\u0027s not the only runtime function in such a state, so +1 to jgruber\u0027s suggestion of handling this in a separate cleanup effort.",
+      "parentUuid": "32453376_54e2b793",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "6776944f8f9eafe1fee6ea299fd540ecdb798f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53410b5c_2b54d323",
         "filename": "src/js/prologue.js",
         "patchSetId": 1
@@ -115,6 +187,30 @@
       "revId": "6776944f8f9eafe1fee6ea299fd540ecdb798f59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b756565_1479fc11",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2018-12-20T19:45:53Z",
+      "side": 0,
+      "message": "Removed, and added a TODO to contexts.h to merge the IMPORTED fields into the regular field list (not doing it in this CL to reduce the line count, and in case there\u0027s more dead slots in there).",
+      "parentUuid": "53410b5c_2b54d323",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "6776944f8f9eafe1fee6ea299fd540ecdb798f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
