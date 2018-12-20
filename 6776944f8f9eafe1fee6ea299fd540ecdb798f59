@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "32453376_54e2b793",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-20T09:48:45Z",
+      "side": 0,
+      "message": "Somewhat off-topic: it\u0027d be nice in general to do another pass of removing unused runtime functions (and unused messages, builtins, context slots, roots, macros.py) in a separate cleanup effort.",
+      "parentUuid": "6ca0f7b0_82196d0e",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "6776944f8f9eafe1fee6ea299fd540ecdb798f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53410b5c_2b54d323",
         "filename": "src/js/prologue.js",
         "patchSetId": 1

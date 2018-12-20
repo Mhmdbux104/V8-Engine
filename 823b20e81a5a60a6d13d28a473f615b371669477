@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4536c02f_4c5ee031",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-20T09:48:45Z",
+      "side": 1,
+      "message": "nit: Please keep this as the final part of array setup (after unscopables).",
+      "revId": "823b20e81a5a60a6d13d28a473f615b371669477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
