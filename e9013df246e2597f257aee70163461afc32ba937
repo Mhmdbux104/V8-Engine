@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c5490d3_6cfcc8bc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3090,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-20T15:14:55Z",
+      "side": 1,
+      "message": "Not keen on passing this through, could you instead pass a Register with a boolean that is true / false depending on whether we want to supress the rethrow. That would seem to be more similar to what we want if we implement this as a bytecode.",
+      "range": {
+        "startLine": 3090,
+        "startChar": 4,
+        "endLine": 3090,
+        "endChar": 49
+      },
+      "revId": "e9013df246e2597f257aee70163461afc32ba937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb402b9_edf0adc2",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-20T15:14:55Z",
+      "side": 1,
+      "message": "Unused, please remove",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 62
+      },
+      "revId": "e9013df246e2597f257aee70163461afc32ba937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
