@@ -1078,7 +1078,7 @@ class LiftoffCompiler {
     auto& slot = __ cache_state()->stack_state.back();
     // If the dropped slot contains a register, decrement it's use count.
     if (slot.is_reg()) __ cache_state()->dec_used(slot.reg());
-    __ cache_state()->stack_state.pop_back();
+    __ cache_state()->stack_state.pop(1);
   }
 
   void ReturnImpl(FullDecoder* decoder) {
@@ -1154,7 +1154,7 @@ class LiftoffCompiler {
         SetLocalFromStackSlot(target_slot, local_index);
         break;
     }
-    if (!is_tee) __ cache_state()->stack_state.pop_back();
+    if (!is_tee) __ cache_state()->stack_state.pop(1);
   }
 
   void SetLocal(FullDecoder* decoder, const Value& value,
