@@ -117,6 +117,7 @@ class Heap;
 class HeapObject;
 class Isolate;
 class LocalEmbedderHeapTracer;
+class MicrotaskQueue;
 class NeverReadOnlySpaceObject;
 struct ScriptStreamingData;
 template<typename T> class CustomArguments;
@@ -8949,6 +8950,7 @@ class V8_EXPORT TryCatch {
   bool has_terminated_ : 1;
 
   friend class internal::Isolate;
+  friend class internal::MicrotaskQueue;
 };
 
 
