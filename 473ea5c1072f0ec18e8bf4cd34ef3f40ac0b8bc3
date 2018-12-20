@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82ceee48_701556da",
+        "filename": "include/v8.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 4501,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-12-20T20:06:56Z",
+      "side": 1,
+      "message": "It\u0027s tempting to add this to the Client class as a GetCompiledModuleBytes method. That simplifies the WasmStreaming API, and makes it easier for the embedder as V8 can call it at the right time. However, it\u0027s a bit awkward, requiring an out boolean {is_valid} parameter to signal that V8 finds the bytes \"stale\". I\u0027ve left this method here for now.",
+      "range": {
+        "startLine": 4501,
+        "startChar": 0,
+        "endLine": 4501,
+        "endChar": 65
+      },
+      "revId": "473ea5c1072f0ec18e8bf4cd34ef3f40ac0b8bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
