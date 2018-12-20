@@ -75,6 +75,8 @@ def postprocess(output):
       r"\n\1otherwise", output)
   output = re.sub(r'_OtheSaLi',
       r"otherwise", output)
+  output = re.sub(r'\n(\s+) strong\:', r'\n\1strong:\n ', output)
+  output = re.sub(r'\n(\s+) weak\:', r'\n\1weak:\n ', output)
 
   while True:
     old = output
