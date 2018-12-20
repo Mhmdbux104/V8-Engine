@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a909e14b_cc6a0bb7",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-20T05:39:04Z",
+      "side": 1,
+      "message": "It was changed as a negation of old code \n\"parsed_length \u003c static_cast\u003cint\u003e(bcp47_locale.length())\"",
+      "parentUuid": "d44834ea_7092b924",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "7a238ebcbe9a9882b3124f698cabe679fc56eb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01651e51_ee9d5fdb",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 21
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-19T23:55:02Z",
       "side": 1,
       "message": "Seems like the return value of this, along with all the other things that just delegate to UnicodeKeywordValue(), could be Handle\u003cString\u003e.",
+      "range": {
+        "startLine": 263,
+        "startChar": 7,
+        "endLine": 263,
+        "endChar": 13
+      },
+      "revId": "7a238ebcbe9a9882b3124f698cabe679fc56eb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee7704ca_2f821967",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-20T05:39:04Z",
+      "side": 1,
+      "message": "hum... I think I was wrong in UnicodeKeywordValue(), I think I need to change the type to Handle\u003cObject\u003e and return undefined if string is 0 length.",
+      "parentUuid": "01651e51_ee9d5fdb",
       "range": {
         "startLine": 263,
         "startChar": 7,
