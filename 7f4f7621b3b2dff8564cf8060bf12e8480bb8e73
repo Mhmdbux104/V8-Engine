@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb272d62_2a51a2c5",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-20T13:52:28Z",
+      "side": 0,
+      "message": "I\u0027ll stop passing this property. All those builders don\u0027t require it.",
+      "range": {
+        "startLine": 1161,
+        "startChar": 14,
+        "endLine": 1161,
+        "endChar": 36
+      },
+      "revId": "7f4f7621b3b2dff8564cf8060bf12e8480bb8e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
