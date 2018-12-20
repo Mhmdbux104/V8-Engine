@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5325a1ae_ffaac1c5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-20T15:06:29Z",
+      "side": 1,
+      "message": "The problem was for the root destructuring assignment, which would get its source position set by the ExpressionStatement visitor rather than by the destructuring recursion. Since we\u0027re splitting the assignment into multiple assignments, it made sense to clear the position set by the statement visitor.",
+      "parentUuid": "5237eb1c_21051bf6",
+      "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "998ee4f2_49447f29",
         "filename": "src/parsing/pattern-rewriter.cc",
         "patchSetId": 7
