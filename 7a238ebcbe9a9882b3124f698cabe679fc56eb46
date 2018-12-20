@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d44834ea_7092b924",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-12-20T00:28:13Z",
+      "side": 1,
+      "message": "Why do you need \u0027\u003e\u003d\u0027 here instead of \u0027\u003d\u003d\u0027?  \n\nMoreover, why do you think icu::Locale::forLanguageTag need to worry about U_STRING_NOT_TERMINATED_WARNING?  It does not need to worry about it because it uses ICU\u0027s CharString, no?",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "7a238ebcbe9a9882b3124f698cabe679fc56eb46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01651e51_ee9d5fdb",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 21
