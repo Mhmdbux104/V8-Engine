@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8bf9756_a1549158",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-20T00:37:12Z",
+      "side": 1,
+      "message": "It\u0027s a bit redundant to have this and the one below right? Happy to remove one or leave them both in, let me know what you\u0027d prefer.",
+      "revId": "c1950a0f83302e264fedb5d6ebb20b0b7a71f315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
