@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f953fffd_384afc3e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3090,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-20T15:26:19Z",
+      "side": 1,
+      "message": "SGTM. Could we make the rethrow token just a fixed value to avoid having to pass it through?",
+      "parentUuid": "574cd568_ef03e854",
+      "range": {
+        "startLine": 3090,
+        "startChar": 4,
+        "endLine": 3090,
+        "endChar": 49
+      },
+      "revId": "e9013df246e2597f257aee70163461afc32ba937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcb402b9_edf0adc2",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 18
