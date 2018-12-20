@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b4610a74_7e23337e",
+        "filename": "src/address-map.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-20T15:49:06Z",
+      "side": 1,
+      "message": "No. FromAddress takes an aligned address and adds the kHeapObjectTag, whereas here we have a tagged Address and just need to construct a HeapObject instance from it. Maybe we should consider renaming FromAddress to FromAlignedAddress; but at least it\u0027s consistently named with HeapObject::address().",
+      "parentUuid": "e5efcb14_1ae8c63e",
+      "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae5f2e56_7f77e1f0",
         "filename": "src/heap/heap.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fc6ce33_be5af76d",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-20T15:49:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5f2e56_7f77e1f0",
+      "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "386333dc_a06a1063",
+        "filename": "src/mips/assembler-mips-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-20T15:49:06Z",
+      "side": 1,
+      "message": "You mean FromAddress? Same answer, it\u0027s not the same.",
+      "parentUuid": "5a056bb3_98adc23a",
+      "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06585996_b9cb28d1",
         "filename": "src/mips/simulator-mips.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd539243_03a8fb33",
+        "filename": "src/mips/simulator-mips.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-20T15:49:06Z",
+      "side": 1,
+      "message": "This is for debugging, so presumably it can contain anything. Let\u0027s not let GDB run into more DCHECKs than necessary :-)",
+      "parentUuid": "06585996_b9cb28d1",
+      "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e910c91d_86c67f94",
+        "filename": "src/objects/maybe-object-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-20T15:49:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "98c1f69e_2a8ba57b",
+      "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac02b4e9_650c6897",
         "filename": "src/objects/slots-inl.h",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f12534e1_5d25ed36",
+        "filename": "src/objects/slots-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-20T15:49:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac02b4e9_650c6897",
+      "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "d5e4b2c3_e46f1fd9",
+        "filename": "src/ppc/assembler-ppc-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-20T15:49:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a26c862d_34bf1170",
+      "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "853f045c_9d05f38b",
         "filename": "src/ptr-compr-inl.h",
         "patchSetId": 3
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "ee4f7ea8_ce4f389f",
+        "filename": "src/ptr-compr-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-20T15:49:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "853f045c_9d05f38b",
+      "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddc03865_ed42b399",
         "filename": "src/x64/assembler-x64-inl.h",
         "patchSetId": 3
@@ -152,6 +296,24 @@
       "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3b6340d_7ba44a1c",
+        "filename": "src/x64/assembler-x64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-20T15:49:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ddc03865_ed42b399",
+      "revId": "cf6b10e6dfa3a4164576ab4e75baeae4d96cc7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
