@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b91fbe5_3c05ca15",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-20T23:13:37Z",
+      "side": 1,
+      "message": "This \u0027if\u0027 is redundant.",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03265981_5d0170d5",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-20T23:13:37Z",
+      "side": 1,
+      "message": "If you invert this condition, and move line 181 here, you\u0027d not need a comment there.",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed8281e_b48e897e",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-20T23:13:37Z",
+      "side": 1,
+      "message": "Chromium general policy about comments is that we use them in complicated code to explain *why* the code is needed,\nrather than *what* it does. What the code does should be clear from the code itself in 99% cases.\n\nPlease consider dropping some of the comments.",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6524eca8_cb5e61d3",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-20T23:13:37Z",
+      "side": 1,
+      "message": "You can drop this comment too.",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7932ea8e_38ea541b",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-20T23:13:37Z",
+      "side": 1,
+      "message": "and this",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e52b71_34d7ef85",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-20T23:13:37Z",
+      "side": 1,
+      "message": "In general please format comments as sentences whenever possible, i.e. start with capital letter and end with dot.",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e03b21_05a1c54a",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-20T23:13:37Z",
+      "side": 1,
+      "message": "drop it.",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d098a42_24a4bfe9",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-20T23:13:37Z",
+      "side": 1,
+      "message": "Can you please add tests for:\nconsole.log(\u0027%123\u0027, \u0027arg\u0027);\nconsole.log(\u0027%45%\u0027, \u0027arg\u0027);\nconsole.log(\u0027%\u0027, \u0027arg\u0027);",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
