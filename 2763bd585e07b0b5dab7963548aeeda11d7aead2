@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e941dcb4_602d6b05",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2018-12-20T13:28:27Z",
+      "side": 1,
+      "message": "As long as this is only a warning, this is fine. If it were an error it should be implemented in v8_presubmit to not block others on unrelated changes.",
+      "range": {
+        "startLine": 456,
+        "startChar": 2,
+        "endLine": 457,
+        "endChar": 49
+      },
+      "revId": "2763bd585e07b0b5dab7963548aeeda11d7aead2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
