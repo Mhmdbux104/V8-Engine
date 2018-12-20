@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "ffa2b2ea_4adee9bc",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-20T15:26:32Z",
+      "side": 1,
+      "message": "I can see that they aren\u0027t worse, but it would still be nice to be able to find the code on cs.chromium.org for example.",
+      "parentUuid": "3f10227c_1a44495f",
+      "revId": "a3e74d5fa823f9732b305e18c11ac7d88a0bfed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb25fc86_11514f2f",
         "filename": "src/torque/ast.h",
         "patchSetId": 2
