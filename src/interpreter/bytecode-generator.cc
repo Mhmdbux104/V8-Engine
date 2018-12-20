@@ -1890,8 +1890,8 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
               .Bind(&done);
         }
 
-        if (property->kind() == ClassLiteral::Property::FIELD &&
-            !property->is_private()) {
+        if (property->kind() == ClassLiteral::Property::FIELD) {
+          DCHECK(!property->is_private());
           // Initialize field's name variable with the computed name.
           DCHECK_NOT_NULL(property->computed_name_var());
           builder()->LoadAccumulatorWithRegister(key);
