@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "574cd568_ef03e854",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3090,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-20T15:25:06Z",
+      "side": 1,
+      "message": "I was imagining a bytecode would take the token register and I guess an immediate for the rethrow token value -- I could pass those two through? Otherwise it\u0027s yet another register in an already heavy protocol...",
+      "parentUuid": "6c5490d3_6cfcc8bc",
+      "range": {
+        "startLine": 3090,
+        "startChar": 4,
+        "endLine": 3090,
+        "endChar": 49
+      },
+      "revId": "e9013df246e2597f257aee70163461afc32ba937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcb402b9_edf0adc2",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 18
