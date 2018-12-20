@@ -83,26 +83,12 @@ void PreParsedScopeDataBuilder::ByteData::WriteUint32(uint32_t data) {
   // Save expected item size in debug mode.
   backing_store_.push_back(kUint32Size);
 #endif
-  const uint8_t* d = reinterpret_cast<uint8_t*>(&data);
-  for (int i = 0; i < 4; ++i) {
-    backing_store_.push_back(*d++);
-  }
+  backing_store_.push_back(data & 0xFF);
+  backing_store_.push_back((data >> 8) & 0xFF);
+  backing_store_.push_back((data >> 16) & 0xFF);
+  backing_store_.push_back((data >> 24) & 0xFF);
   free_quarters_in_last_byte_ = 0;
 }
-
-#ifdef DEBUG
-void PreParsedScopeDataBuilder::ByteData::OverwriteFirstUint32(uint32_t data) {
-  auto it = backing_store_.begin();
-  // Check that that position already holds an item of the expected size.
-  DCHECK_GE(backing_store_.size(), kUint32Size);
-  DCHECK_EQ(*it, kUint32Size);
-  ++it;
-  const uint8_t* d = reinterpret_cast<uint8_t*>(&data);
-  for (size_t i = 0; i < 4; ++i) {
-    *it++ = *d++;
-  }
-}
-#endif
 
 void PreParsedScopeDataBuilder::ByteData::WriteUint8(uint8_t data) {
 #ifdef DEBUG
@@ -131,18 +117,48 @@ void PreParsedScopeDataBuilder::ByteData::WriteQuarter(uint8_t data) {
   backing_store_.back() |= (data << shift_amount);
 }
 
+namespace {
+Handle<PodArray<uint8_t>> CreateScopeDataArray(Isolate* isolate,
+                                               size_t raw_size,
+                                               size_t scope_data_start) {
+  int size = static_cast<int>(raw_size) +
+             PreParsedScopeByteDataConstants::kPlaceholderSize;
+  Handle<PodArray<uint8_t>> array =
+      PodArray<uint8_t>::New(isolate, size, TENURED);
+
+#ifdef DEBUG
+  DisallowHeapAllocation no_gc;
+  PodArray<uint8_t> raw_array = *array;
+  int i = 0;
+  // Write scope_data_start as first element.
+  raw_array->set(i++, PreParsedScopeByteDataConstants::kUint32Size);
+  scope_data_start += PreParsedScopeByteDataConstants::kUint32Size;
+  raw_array->set(i++, scope_data_start & 0xFF);
+  raw_array->set(i++, (scope_data_start >> 8) & 0xFF);
+  raw_array->set(i++, (scope_data_start >> 16) & 0xFF);
+  raw_array->set(i++, (scope_data_start >> 24) & 0xFF);
+#endif
+
+  return array;
+}
+}  // namespace
+
 Handle<PodArray<uint8_t>> PreParsedScopeDataBuilder::ByteData::Serialize(
     Isolate* isolate) {
-  Handle<PodArray<uint8_t>> array = PodArray<uint8_t>::New(
-      isolate, static_cast<int>(backing_store_.size()), TENURED);
+  size_t scope_data_start = 0;
+#ifdef DEBUG
+  scope_data_start = scope_data_start_;
+#endif
+  Handle<PodArray<uint8_t>> array =
+      CreateScopeDataArray(isolate, backing_store_.size(), scope_data_start);
 
   DisallowHeapAllocation no_gc;
   PodArray<uint8_t> raw_array = *array;
-
-  int i = 0;
+  int i = kPlaceholderSize;
   for (uint8_t item : backing_store_) {
     raw_array->set(i++, item);
   }
+  DCHECK_EQ(i, raw_array->length());
   return array;
 }
 
@@ -152,13 +168,7 @@ PreParsedScopeDataBuilder::PreParsedScopeDataBuilder(
       byte_data_(new (zone) ByteData(zone)),
       data_for_inner_functions_(zone),
       bailed_out_(false) {
-  if (parent != nullptr) {
-    parent->data_for_inner_functions_.push_back(this);
-  }
-#ifdef DEBUG
-  // Reserve space for scope_data_start, written later:
-  byte_data_->WriteUint32(0);
-#endif
+  if (parent != nullptr) parent->data_for_inner_functions_.push_back(this);
 }
 
 void PreParsedScopeDataBuilder::DataGatheringScope::Start(
@@ -202,23 +212,16 @@ void PreParsedScopeDataBuilder::SaveScopeAllocationData(
     DeclarationScope* scope) {
   // The data contains a uint32 (reserved space for scope_data_start) and
   // function data items, kSkippableFunctionDataSize each.
-  DCHECK_GE(byte_data_->size(), ByteData::kPlaceholderSize);
   DCHECK_LE(byte_data_->size(), std::numeric_limits<uint32_t>::max());
-  DCHECK_EQ(byte_data_->size() % ByteData::kSkippableFunctionDataSize,
-            ByteData::kPlaceholderSize);
+  DCHECK_EQ(byte_data_->size() % ByteData::kSkippableFunctionDataSize, 0);
 
   if (bailed_out_) return;
 
-  uint32_t scope_data_start = static_cast<uint32_t>(byte_data_->size());
-
   // If there are no skippable inner functions, we don't need to save anything.
-  if (scope_data_start == ByteData::kPlaceholderSize) {
-    return;
-  }
+  if (!ContainsInnerFunctions()) return;
 
 #ifdef DEBUG
-  byte_data_->OverwriteFirstUint32(scope_data_start);
-
+  byte_data_->MarkScopeDataStart();
   // For a data integrity check, write a value between data about skipped inner
   // funcs and data about variables.
   byte_data_->WriteUint32(ByteData::kMagicValue);
@@ -230,7 +233,7 @@ void PreParsedScopeDataBuilder::SaveScopeAllocationData(
 }
 
 bool PreParsedScopeDataBuilder::ContainsInnerFunctions() const {
-  return byte_data_->size() > ByteData::kPlaceholderSize;
+  return byte_data_->size() > 0;
 }
 
 MaybeHandle<PreParsedScopeData> PreParsedScopeDataBuilder::Serialize(
@@ -239,10 +242,7 @@ MaybeHandle<PreParsedScopeData> PreParsedScopeDataBuilder::Serialize(
 
   DCHECK(!ThisOrParentBailedOut());
 
-  if (byte_data_->size() <= ByteData::kPlaceholderSize) {
-    // The data contains only the placeholder.
-    return MaybeHandle<PreParsedScopeData>();
-  }
+  if (!ContainsInnerFunctions()) return MaybeHandle<PreParsedScopeData>();
 
   int child_data_length = static_cast<int>(data_for_inner_functions_.size());
   Handle<PreParsedScopeData> data =
@@ -270,14 +270,11 @@ ZonePreParsedScopeData* PreParsedScopeDataBuilder::Serialize(Zone* zone) {
 
   DCHECK(!ThisOrParentBailedOut());
 
-  if (byte_data_->size() <= ByteData::kPlaceholderSize) {
-    // The data contains only the placeholder.
-    return nullptr;
-  }
+  if (!ContainsInnerFunctions()) return nullptr;
 
   int child_length = static_cast<int>(data_for_inner_functions_.size());
-  ZonePreParsedScopeData* result = new (zone) ZonePreParsedScopeData(
-      zone, byte_data_->begin(), byte_data_->end(), child_length);
+  ZonePreParsedScopeData* result =
+      new (zone) ZonePreParsedScopeData(zone, byte_data_, child_length);
 
   int i = 0;
   for (const auto& item : data_for_inner_functions_) {
@@ -336,15 +333,11 @@ void PreParsedScopeDataBuilder::SaveDataForScope(Scope* scope) {
 
   if (scope->scope_type() == ScopeType::FUNCTION_SCOPE) {
     Variable* function = scope->AsDeclarationScope()->function_var();
-    if (function != nullptr) {
-      SaveDataForVariable(function);
-    }
+    if (function != nullptr) SaveDataForVariable(function);
   }
 
   for (Variable* var : *scope->locals()) {
-    if (IsDeclaredVariableMode(var->mode())) {
-      SaveDataForVariable(var);
-    }
+    if (IsDeclaredVariableMode(var->mode())) SaveDataForVariable(var);
   }
 
   SaveDataForInnerScopes(scope);
@@ -628,28 +621,36 @@ OnHeapConsumedPreParsedScopeData::OnHeapConsumedPreParsedScopeData(
 }
 
 ZonePreParsedScopeData::ZonePreParsedScopeData(
-    Zone* zone, ZoneChunkList<uint8_t>::iterator byte_data_begin,
-    ZoneChunkList<uint8_t>::iterator byte_data_end, int child_length)
-    : byte_data_(byte_data_begin, byte_data_end, zone),
-      children_(child_length, zone) {}
+    Zone* zone, PreParsedScopeDataBuilder::ByteData* byte_data,
+    int child_length)
+    : byte_data_(byte_data->begin(), byte_data->end(), zone),
+      children_(child_length, zone) {
+#ifdef DEBUG
+  scope_data_start_ = byte_data->scope_data_start();
+#endif
+}
 
 Handle<PreParsedScopeData> ZonePreParsedScopeData::Serialize(Isolate* isolate) {
   int child_data_length = child_length();
   Handle<PreParsedScopeData> result =
       isolate->factory()->NewPreParsedScopeData(child_data_length);
 
-  Handle<PodArray<uint8_t>> scope_data_array = PodArray<uint8_t>::New(
-      isolate, static_cast<int>(byte_data()->size()), TENURED);
-  scope_data_array->copy_in(0, byte_data()->data(),
-                            static_cast<int>(byte_data()->size()));
+  int size = static_cast<int>(byte_data()->size());
+  size_t scope_data_start = 0;
+#ifdef DEBUG
+  scope_data_start = scope_data_start_;
+#endif
+  Handle<PodArray<uint8_t>> scope_data_array =
+      CreateScopeDataArray(isolate, size, scope_data_start);
+  scope_data_array->copy_in(PreParsedScopeByteDataConstants::kPlaceholderSize,
+                            byte_data()->data(), size);
   result->set_scope_data(*scope_data_array);
 
   for (int i = 0; i < child_data_length; i++) {
     ZonePreParsedScopeData* child = get_child(i);
-    if (child) {
-      Handle<PreParsedScopeData> child_data = child->Serialize(isolate);
-      result->set_child_data(i, *child_data);
-    }
+    if (child == nullptr) continue;
+    Handle<PreParsedScopeData> child_data = child->Serialize(isolate);
+    result->set_child_data(i, *child_data);
   }
   return result;
 }
