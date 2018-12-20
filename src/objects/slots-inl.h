@@ -118,6 +118,15 @@ void FullHeapObjectSlot::store(HeapObjectReference value) const {
   *location() = value.ptr();
 }
 
+HeapObject FullHeapObjectSlot::ToHeapObject() const {
+  DCHECK((*location() & kHeapObjectTagMask) == kHeapObjectTag);
+  return HeapObject::cast(ObjectPtr(*location()));
+}
+
+void FullHeapObjectSlot::StoreHeapObject(HeapObject value) const {
+  *location() = value->ptr();
+}
+
 //
 // Utils.
 //
