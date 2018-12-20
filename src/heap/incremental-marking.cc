@@ -783,11 +783,16 @@ void IncrementalMarking::RevisitObject(HeapObject obj) {
   visitor.Visit(map, obj);
 }
 
-void IncrementalMarking::VisitDescriptors(DescriptorArray descriptor_array,
+void IncrementalMarking::VisitDescriptors(HeapObject host,
+                                          DescriptorArray descriptors,
                                           int number_of_own_descriptors) {
   IncrementalMarkingMarkingVisitor visitor(heap()->mark_compact_collector(),
                                            marking_state());
-  visitor.VisitDescriptors(descriptor_array, number_of_own_descriptors);
+  // This is necessary because the Scavenger records slots only for the
+  // promoted black objects and the marking visitor of DescriptorArray skips
+  // the descriptors marked by the visitor.VisitDescriptors() below.
+  visitor.MarkDescriptorArrayBlack(host, descriptors);
+  visitor.VisitDescriptors(descriptors, number_of_own_descriptors);
 }
 
 template <WorklistToProcess worklist_to_process>
