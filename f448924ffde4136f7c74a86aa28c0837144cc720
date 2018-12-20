@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "4e91a510_6d7edc71",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2018-12-20T15:26:09Z",
+      "side": 1,
+      "message": "Me too, deferring to Yang (and Sathya?)",
+      "parentUuid": "bc923101_5606fa8f",
+      "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "998ee4f2_49447f29",
         "filename": "src/parsing/pattern-rewriter.cc",
         "patchSetId": 7
