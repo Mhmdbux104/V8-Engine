@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d71db6bf_362203fa",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-20T09:35:15Z",
+      "side": 1,
+      "message": "Note that this will change pretty soon again, since I\u0027m moving all of that except for the last part to ExpressionScope. It\u0027ll mostly disappear; except that I\u0027m not yet sure how to deal with sloppy eval in arrow params :)",
+      "parentUuid": "998ee4f2_49447f29",
+      "revId": "f448924ffde4136f7c74a86aa28c0837144cc720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62d80a21_0de13c00",
         "filename": "src/parsing/pattern-rewriter.cc",
         "patchSetId": 7
