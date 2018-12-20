@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "829104f4_74c55a52",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2018-12-20T15:30:01Z",
+      "side": 1,
+      "message": "You can. All the generated files are indexed. Look for builtin-definitions-from-dsl.h on cs (that\u0027s a Torque-generated file).",
+      "parentUuid": "ffa2b2ea_4adee9bc",
+      "revId": "a3e74d5fa823f9732b305e18c11ac7d88a0bfed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb25fc86_11514f2f",
         "filename": "src/torque/ast.h",
         "patchSetId": 2
