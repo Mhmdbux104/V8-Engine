@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "f9c8b54c_9b6210c0",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2018-12-20T14:04:12Z",
+      "side": 1,
+      "message": "I talked through this with Tobias. The problem you point out is indeed an issue. I\u0027ve fixed this by adding empty inline stacks for source positions that have InliningId() \u003d\u003d SourcePosition::kNotInlined. Previously we would always return an inlining stack, now we can also have no inlining stack (e.g. in the case where we call into a non-inlined function).\n\nTo test this I added a call to action() directly in level1(). This is not inlined and so has no inlining stack - before this fix it would incorrectly show up in the final profile tree underneath level3() - now it works correctly.\n\nSide note - the inlining stack format uses a lot of space at the moment because we create duplicate CodeEntry objects a lot of the time when creating the inline stack. Tobias and I have a plan to only create one CodeEntry per Code/InliningId combo, and attach them all to the CodeEntry for the corresponding Code object. When creating inlining stacks, we can just store the pointer to these canonical CodeEntry objects for inline stack. I\u0027ll work on that as a follow-up.",
+      "parentUuid": "f0a092fc_620c4226",
+      "revId": "4ed81c568d92aab157b9a9ed806344d9ab52e67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e96e2499_0d74e2c0",
         "filename": "src/profiler/profile-generator.cc",
         "patchSetId": 10
