@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a57ad7f_4f378b2c",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-21T18:39:19Z",
+      "side": 1,
+      "message": "IIRC MSVC emits a warning when it sees unary-minus on unsigned values (even though that\u0027s perfectly legal and well-defined C++), so you might have to find another solution here in order to support pointer compression on MSVC builds.",
+      "range": {
+        "startLine": 303,
+        "startChar": 8,
+        "endLine": 303,
+        "endChar": 61
+      },
+      "revId": "7ac7a1ff06193e44871af269e896b284b441a64b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
