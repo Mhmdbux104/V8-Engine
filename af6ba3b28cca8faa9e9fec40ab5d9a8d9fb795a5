@@ -22,6 +22,30 @@
       "revId": "af6ba3b28cca8faa9e9fec40ab5d9a8d9fb795a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d896e556_2ce00b93",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-21T14:03:58Z",
+      "side": 0,
+      "message": "Wouldn\u0027t that be a perf issue for code caching?\nIn any case, I am landing this as a quick fix and will try that in separate cl",
+      "parentUuid": "5bb2617a_46f905f9",
+      "range": {
+        "startLine": 570,
+        "startChar": 6,
+        "endLine": 570,
+        "endChar": 72
+      },
+      "revId": "af6ba3b28cca8faa9e9fec40ab5d9a8d9fb795a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
