@@ -16,6 +16,24 @@
       "revId": "a963b55e8784e757ed250026fde4ca3591ebdc0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a57ea0_3aca0a0c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2018-12-21T03:53:42Z",
+      "side": 1,
+      "message": "It is not due to ECMA402, but http://www.unicode.org/reports/tr35/tr35.html#u_Extension\n\"Type value \"true\" is removed.\"\n\"yes\" is an alias of \"true\" as defined in https://www.unicode.org/repos/cldr/tags/latest/common/bcp47/collation.xml\n\nIn longer, it should be addressed inside ICU by fixing ICU-20310",
+      "parentUuid": "337d2c71_5b65710b",
+      "revId": "a963b55e8784e757ed250026fde4ca3591ebdc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
