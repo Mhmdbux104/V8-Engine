@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "337d2c71_5b65710b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2018-12-21T02:16:35Z",
+      "side": 1,
+      "message": "Do you know why the ES402 spec requires that \u0027true\u0027 or \u0027yes\u0027 to be not valid? Can we change the spec? \n\nThis is a terrible hack that just keeps growing :/",
+      "revId": "a963b55e8784e757ed250026fde4ca3591ebdc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
