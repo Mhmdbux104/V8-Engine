@@ -147,7 +147,7 @@ TF_BUILTIN(NewArgumentsElements, CodeStubAssembler) {
         // Load the parameter at the given {index}.
         TNode<Object> value =
             CAST(Load(MachineType::AnyTagged(), frame,
-                      TimesPointerSize(IntPtrSub(offset, index))));
+                      TimesTaggedSize(IntPtrSub(offset, index))));
 
         // Store the {value} into the {result}.
         StoreFixedArrayElement(result, index, value, SKIP_WRITE_BARRIER);
