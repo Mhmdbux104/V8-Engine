@@ -13,13 +13,9 @@
 namespace v8 {
 namespace internal {
 
-namespace {
-base::LazyInstance<BasicBlockProfiler>::type kBasicBlockProfiler =
-    LAZY_INSTANCE_INITIALIZER;
-}
-
 BasicBlockProfiler* BasicBlockProfiler::Get() {
-  return kBasicBlockProfiler.Pointer();
+  static base::LeakyObject<BasicBlockProfiler> kBasicBlockProfiler;
+  return kBasicBlockProfiler.get();
 }
 
 BasicBlockProfiler::Data::Data(size_t n_blocks)
