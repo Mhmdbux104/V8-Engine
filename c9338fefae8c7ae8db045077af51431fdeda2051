@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d35925b6_3efbb773",
+        "filename": "test/benchmarks/csuite/benchmark.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-21T11:03:32Z",
+      "side": 1,
+      "message": "If you don\u0027t need this any more, please drop it, and line 64 too. I think it was used for suite names like \"Kraken-Once\" or \"Octane-2.1\". run-kraken.js still generates test names with the pattern \"*-orig(RunTime)\", but for those I guess this logic isn\u0027t relevant.",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "c9338fefae8c7ae8db045077af51431fdeda2051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "392327b7_1ac78e7f",
+        "filename": "test/benchmarks/csuite/benchmark.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-21T11:03:32Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 81,
+        "startChar": 78,
+        "endLine": 81,
+        "endChar": 86
+      },
+      "revId": "c9338fefae8c7ae8db045077af51431fdeda2051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e20490e4_a1b49a48",
+        "filename": "test/benchmarks/csuite/benchmark.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-21T11:03:32Z",
+      "side": 1,
+      "message": "use it or drop it (along with line 178)",
+      "range": {
+        "startLine": 181,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 39
+      },
+      "revId": "c9338fefae8c7ae8db045077af51431fdeda2051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12603fb_e0d7b60c",
+        "filename": "test/benchmarks/csuite/benchmark.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-21T11:03:32Z",
+      "side": 1,
+      "message": "That\u0027s the feature you dropped, right?",
+      "range": {
+        "startLine": 199,
+        "startChar": 40,
+        "endLine": 199,
+        "endChar": 62
+      },
+      "revId": "c9338fefae8c7ae8db045077af51431fdeda2051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e3368a9_263c7877",
+        "filename": "test/benchmarks/csuite/csuite.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-21T11:03:32Z",
+      "side": 1,
+      "message": "update this please",
+      "range": {
+        "startLine": 16,
+        "startChar": 50,
+        "endLine": 17,
+        "endChar": 53
+      },
+      "revId": "c9338fefae8c7ae8db045077af51431fdeda2051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c3e0663_a61a398b",
+        "filename": "test/benchmarks/csuite/csuite.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-21T11:03:32Z",
+      "side": 1,
+      "message": "nit: more elegant:\n\n  if suite not in [\u0027octane\u0027, \u0027sunspider\u0027, \u0027kraken\u0027]:",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 70
+      },
+      "revId": "c9338fefae8c7ae8db045077af51431fdeda2051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14374987_96cc49d9",
+        "filename": "test/benchmarks/csuite/csuite.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-21T11:03:32Z",
+      "side": 1,
+      "message": "I can\u0027t see a command line option to specify it with?",
+      "range": {
+        "startLine": 89,
+        "startChar": 44,
+        "endLine": 90,
+        "endChar": 17
+      },
+      "revId": "c9338fefae8c7ae8db045077af51431fdeda2051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151c5e79_6860ea7c",
+        "filename": "test/benchmarks/csuite/csuite.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2018-12-21T11:03:32Z",
+      "side": 1,
+      "message": "nit: more elegant:\n\n  \"Normally, %s requires %d runs to get stable results\" % (suite, runs)\n\nAgain several times below.",
+      "range": {
+        "startLine": 116,
+        "startChar": 12,
+        "endLine": 117,
+        "endChar": 42
+      },
+      "revId": "c9338fefae8c7ae8db045077af51431fdeda2051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
