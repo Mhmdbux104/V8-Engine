@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c8acea0_7ff4d716",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-21T11:42:38Z",
+      "side": 1,
+      "message": "Can we just make lite mode also jitless and have one build time config instead of two?",
+      "range": {
+        "startLine": 344,
+        "startChar": 7,
+        "endLine": 344,
+        "endChar": 29
+      },
+      "revId": "3ffeef2b6b0f4ef8e8e0d5d4a52552638371cd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
