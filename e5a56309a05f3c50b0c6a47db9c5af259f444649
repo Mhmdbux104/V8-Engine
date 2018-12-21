@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca6390a1_0da39210",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-21T17:31:33Z",
+      "side": 1,
+      "message": "This bool could be a template argument instead. Each call side passes either {dst.low_gp()} or {dst.high_gp()}, so this is statically known. You would safe the {safe_amount_reg} argument instead.",
+      "revId": "e5a56309a05f3c50b0c6a47db9c5af259f444649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "228912b7_7f333ed4",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-21T17:31:33Z",
+      "side": 1,
+      "message": "You are repeating the same code pattern three times (two times here, once below). This looks very ad hoc, and can probably be simplified.\n\nIt seems that the logic to select a safe register could be extracted to a helper function like this:\nRegister GetNonAliasingRegister(Register src, Register alternative,\n                                Register src_cannot_alias,\n                                Register alternative_cannot_alias) {\n  if (!AreAliased(src_cannot_alias, src)) return src;\n  Register result \u003d AreAliased(alternative_cannot_alias, alternative)\n                        ? temps.Acquire()\n                        : alternative;\n  assm-\u003eTurboAssembler::Move(result, src);\n  return result;\n}\n\nNot sure if that\u0027s 100% correct, since the original code is hard to parse. But I think from there you can construct a more readable version of this CL.",
+      "revId": "e5a56309a05f3c50b0c6a47db9c5af259f444649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
