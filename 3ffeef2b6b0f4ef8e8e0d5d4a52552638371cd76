@@ -22,6 +22,30 @@
       "revId": "3ffeef2b6b0f4ef8e8e0d5d4a52552638371cd76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a207ec6_60e0ed47",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-21T11:46:37Z",
+      "side": 1,
+      "message": "From looking the code, it looks like enable_jitless_mode and --jitless don\u0027t currently do anything, I\u0027d prefer we just put any of the changes behind the lite_mode flags (or implied by the lite_mode flag) to avoid untested configurations.",
+      "parentUuid": "0c8acea0_7ff4d716",
+      "range": {
+        "startLine": 344,
+        "startChar": 7,
+        "endLine": 344,
+        "endChar": 29
+      },
+      "revId": "3ffeef2b6b0f4ef8e8e0d5d4a52552638371cd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
