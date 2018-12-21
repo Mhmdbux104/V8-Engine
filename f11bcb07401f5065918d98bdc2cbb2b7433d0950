@@ -22,6 +22,30 @@
       "revId": "f11bcb07401f5065918d98bdc2cbb2b7433d0950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a1f9d6_dc820ab3",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-12-21T00:35:45Z",
+      "side": 1,
+      "message": "I\u0027ve added a TODO, previously this wasn\u0027t explicit because is_growable would be set to false on PostMessage. This is needed to land this standalone, till the instances are updated correctly on grow.",
+      "parentUuid": "fc4b2cd2_774c524d",
+      "range": {
+        "startLine": 1053,
+        "startChar": 32,
+        "endLine": 1053,
+        "endChar": 59
+      },
+      "revId": "f11bcb07401f5065918d98bdc2cbb2b7433d0950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
