@@ -22,6 +22,23 @@
       "revId": "9005da4b1483f40f8c5a613ed324c73c61d9f338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af6ce396_c59fc8fc",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-12-21T00:08:52Z",
+      "side": 0,
+      "message": "The lambda in wasm.js has copy semantics, since I\u0027d like the decoder to own the Client object in case we add more events. I couldn\u0027t find a way to make this assert happy with such lambdas.",
+      "revId": "9005da4b1483f40f8c5a613ed324c73c61d9f338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
