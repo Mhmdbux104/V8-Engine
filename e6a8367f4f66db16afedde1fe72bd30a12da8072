@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "75a46e0c_b96918bd",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-21T12:41:36Z",
+      "side": 1,
+      "message": "Oh, yes, makes sense. I think I did not have {target_height} when I added this variable :)",
+      "parentUuid": "70cc84ac_db15c2d5",
+      "range": {
+        "startLine": 318,
+        "startChar": 47,
+        "endLine": 318,
+        "endChar": 66
+      },
+      "revId": "e6a8367f4f66db16afedde1fe72bd30a12da8072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3de392bd_d3ff6d52",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-21T12:28:54Z",
       "side": 1,
       "message": "This generates extra register pressure for the locals region. Maybe this is intentional, but switching the two might cause fewer spills.",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 51
+      },
+      "revId": "e6a8367f4f66db16afedde1fe72bd30a12da8072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7740880_7d24507b",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-21T12:41:36Z",
+      "side": 1,
+      "message": "The idea was that the \"merge\" region is hotter than the locals, so we want to use free registers for that region first. I just tried swapping the two, and that increased code size on epic by 12.3kB, which is 0.007% ;)",
+      "parentUuid": "3de392bd_d3ff6d52",
       "range": {
         "startLine": 339,
         "startChar": 0,
