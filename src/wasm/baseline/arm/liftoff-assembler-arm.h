@@ -154,15 +154,48 @@ inline void I64Shiftop(LiftoffAssembler* assm, LiftoffRegister dst,
                        LiftoffRegister src, Register amount,
                        Register safe_amount_reg, LiftoffRegList pinned) {
   DCHECK(safe_amount_reg == dst.low_gp() || safe_amount_reg == dst.high_gp());
+  bool safe_amount_reg_is_low_dst_reg = safe_amount_reg == dst.low_gp();
   Register other_reg =
-      (safe_amount_reg == dst.low_gp()) ? dst.high_gp() : dst.low_gp();
+      safe_amount_reg_is_low_dst_reg ? dst.high_gp() : dst.low_gp();
   pinned.set(other_reg);
   pinned.set(src.low_gp());
   pinned.set(src.high_gp());
   Register scratch = assm->GetUnusedRegister(kGpReg, pinned).gp();
   assm->and_(scratch, amount, Operand(0x3F));
-  (assm->*op)(dst.low_gp(), dst.high_gp(), src.low_gp(), src.high_gp(),
-              scratch);
+
+  UseScratchRegisterScope temps(assm);
+  // safe_src_reg is the register which can overlap with either destination
+  // registers. The safe_src_reg is the opposite register in low/high terms to
+  // the safe destination register.
+  if (safe_amount_reg_is_low_dst_reg) {
+    Register safe_src_reg = src.high_gp();
+    Register other_src_reg = src.low_gp();
+    // other_reg cannot overlap with other_src_reg for the shift operations.
+    if (AreAliased(other_reg, other_src_reg)) {
+      if (AreAliased(safe_amount_reg, safe_src_reg)) {
+        other_src_reg = temps.Acquire();
+      } else {
+        other_src_reg = safe_amount_reg;
+      }
+      assm->TurboAssembler::Move(other_src_reg, src.low_gp());
+    }
+    (assm->*op)(dst.low_gp(), dst.high_gp(), other_src_reg, safe_src_reg,
+                scratch);
+  } else {
+    Register safe_src_reg = src.low_gp();
+    Register other_src_reg = src.high_gp();
+    // other_reg cannot overlap with other_src_reg for the shift operations.
+    if (AreAliased(other_reg, other_src_reg)) {
+      if (AreAliased(safe_amount_reg, safe_src_reg)) {
+        other_src_reg = temps.Acquire();
+      } else {
+        other_src_reg = safe_amount_reg;
+      }
+      assm->TurboAssembler::Move(other_src_reg, src.high_gp());
+    }
+    (assm->*op)(dst.low_gp(), dst.high_gp(), safe_src_reg, other_src_reg,
+                scratch);
+  }
 }
 
 inline FloatRegister GetFloatRegister(DoubleRegister reg) {
@@ -861,7 +894,17 @@ void LiftoffAssembler::emit_i64_shr(LiftoffRegister dst, LiftoffRegister src,
 void LiftoffAssembler::emit_i64_shr(LiftoffRegister dst, LiftoffRegister src,
                                     int amount) {
   DCHECK(is_uint6(amount));
-  LsrPair(dst.low_gp(), dst.high_gp(), src.low_gp(), src.high_gp(), amount);
+  UseScratchRegisterScope temps(this);
+  Register src_high = src.high_gp();
+  if (AreAliased(dst.low_gp(), src_high)) {
+    if (AreAliased(dst.high_gp(), src.low_gp())) {
+      src_high = temps.Acquire();
+    } else {
+      src_high = dst.high_gp();
+    }
+    TurboAssembler::Move(src_high, src.high_gp());
+  }
+  LsrPair(dst.low_gp(), dst.high_gp(), src.low_gp(), src_high, amount);
 }
 
 bool LiftoffAssembler::emit_f32_ceil(DoubleRegister dst, DoubleRegister src) {
