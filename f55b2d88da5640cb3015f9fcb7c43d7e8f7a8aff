@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff856255_f913b6af",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2018-12-21T10:17:30Z",
+      "side": 0,
+      "message": "Apparently this scope() was wrong since scope isn\u0027t always target_scope currently... Uncovered by adding this DCHECK to verify that var-\u003escope() worked.",
+      "revId": "f55b2d88da5640cb3015f9fcb7c43d7e8f7a8aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
