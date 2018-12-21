@@ -72,6 +72,14 @@ inline MemOperand GetInstanceOperand() {
   return MemOperand(fp, -kInstanceOffset);
 }
 
+inline LiftoffRegister GetRegister(LiftoffAssembler* assm, RegClass rc,
+                                   LiftoffRegList pinned = {}) {
+  // GetUnusedRegister may require a scratch in order to spill the register.
+  UseScratchRegisterScope temps(assm);
+  DCHECK(temps.CanAcquire());
+  return assm->GetUnusedRegister(rc, pinned);
+}
+
 inline MemOperand GetMemOp(LiftoffAssembler* assm,
                            UseScratchRegisterScope* temps, Register addr,
                            Register offset, int32_t offset_imm) {
@@ -159,7 +167,7 @@ inline void I64Shiftop(LiftoffAssembler* assm, LiftoffRegister dst,
   pinned.set(other_reg);
   pinned.set(src.low_gp());
   pinned.set(src.high_gp());
-  Register scratch = assm->GetUnusedRegister(kGpReg, pinned).gp();
+  Register scratch = liftoff::GetRegister(assm, kGpReg, pinned).gp();
   assm->and_(scratch, amount, Operand(0x3F));
   (assm->*op)(dst.low_gp(), dst.high_gp(), src.low_gp(), src.high_gp(),
               scratch);
@@ -253,7 +261,7 @@ void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value,
       vmov(liftoff::GetFloatRegister(reg.fp()), value.to_f32_boxed());
       break;
     case kWasmF64: {
-      Register extra_scratch = GetUnusedRegister(kGpReg).gp();
+      Register extra_scratch = liftoff::GetRegister(this, kGpReg).gp();
       vmov(reg.fp(), Double(value.to_f64_boxed().get_scalar()), extra_scratch);
       break;
     }
@@ -316,12 +324,8 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
     } else {
       // TODO(arm): Use vld1 for f32 when implemented in simulator as used for
       // f64. It supports unaligned access.
-      Register scratch = no_reg;
-      if (temps.CanAcquire()) {
-        scratch = temps.Acquire();
-      } else {
-        scratch = GetUnusedRegister(kGpReg, pinned).gp();
-      }
+      Register scratch =
+          (actual_src_addr == src_addr) ? temps.Acquire() : actual_src_addr;
       ldr(scratch, MemOperand(actual_src_addr));
       vmov(liftoff::GetFloatRegister(dst.fp()), scratch);
     }
@@ -402,21 +406,23 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
   UseScratchRegisterScope temps(this);
   if (type.value() == StoreType::kF64Store ||
       type.value() == StoreType::kF32Store) {
-    Register actual_dst_addr = liftoff::CalculateActualAddress(
-        this, &temps, dst_addr, offset_reg, offset_imm);
     if (type.value() == StoreType::kF64Store) {
+      Register actual_dst_addr = liftoff::CalculateActualAddress(
+          this, &temps, dst_addr, offset_reg, offset_imm);
       // Armv6 is not supported so Neon can be used to avoid alignment issues.
       CpuFeatureScope scope(this, NEON);
       vst1(Neon64, NeonListOperand(src.fp()), NeonMemOperand(actual_dst_addr));
     } else {
       // TODO(arm): Use vst1 for f32 when implemented in simulator as used for
       // f64. It supports unaligned access.
-      Register scratch = no_reg;
-      if (temps.CanAcquire()) {
-        scratch = temps.Acquire();
-      } else {
-        scratch = GetUnusedRegister(kGpReg, pinned).gp();
-      }
+      // CalculateActualAddress will only not use a scratch register if the
+      // following condition holds, otherwise another register must be
+      // retrieved.
+      Register scratch = (offset_reg == no_reg && offset_imm == 0)
+                             ? temps.Acquire()
+                             : liftoff::GetRegister(this, kGpReg, pinned).gp();
+      Register actual_dst_addr = liftoff::CalculateActualAddress(
+          this, &temps, dst_addr, offset_reg, offset_imm);
       vmov(scratch, liftoff::GetFloatRegister(src.fp()));
       str(scratch, MemOperand(actual_dst_addr));
     }
@@ -489,7 +495,7 @@ void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
 void LiftoffAssembler::MoveStackValue(uint32_t dst_index, uint32_t src_index,
                                       ValueType type) {
   DCHECK_NE(dst_index, src_index);
-  LiftoffRegister reg = GetUnusedRegister(kGpReg);
+  LiftoffRegister reg = liftoff::GetRegister(this, kGpReg);
   Fill(reg, src_index, type);
   Spill(dst_index, reg, type);
 }
@@ -542,7 +548,7 @@ void LiftoffAssembler::Spill(uint32_t index, WasmValue value) {
   // The scratch register will be required by str if multiple instructions
   // are required to encode the offset, and so we cannot use it in that case.
   if (!ImmediateFitsAddrMode2Instruction(dst.offset())) {
-    src = GetUnusedRegister(kGpReg).gp();
+    src = liftoff::GetRegister(this, kGpReg).gp();
   } else {
     src = temps.Acquire();
   }
@@ -671,13 +677,13 @@ bool LiftoffAssembler::emit_i32_ctz(Register dst, Register src) {
 bool LiftoffAssembler::emit_i32_popcnt(Register dst, Register src) {
   {
     UseScratchRegisterScope temps(this);
-    Register scratch = temps.Acquire();
+    LiftoffRegList pinned;
+    pinned.set(dst);
+    Register scratch = liftoff::GetRegister(this, kGpReg, pinned).gp();
+    Register scratch_2 = temps.Acquire();
     // x = x - ((x & (0x55555555 << 1)) >> 1)
     and_(scratch, src, Operand(0xaaaaaaaa));
     sub(dst, src, Operand(scratch, LSR, 1));
-    LiftoffRegList pinned;
-    pinned.set(dst);
-    Register scratch_2 = GetUnusedRegister(kGpReg, pinned).gp();
     // x = (x & 0x33333333) + ((x & (0x33333333 << 2)) >> 2)
     mov(scratch, Operand(0x33333333));
     and_(scratch_2, dst, Operand(scratch, LSL, 2));
@@ -970,8 +976,8 @@ void LiftoffAssembler::emit_f32_copysign(DoubleRegister dst, DoubleRegister lhs,
                                          DoubleRegister rhs) {
   constexpr uint32_t kF32SignBit = uint32_t{1} << 31;
   UseScratchRegisterScope temps(this);
-  Register scratch = temps.Acquire();
-  Register scratch2 = GetUnusedRegister(kGpReg).gp();
+  Register scratch = liftoff::GetRegister(this, kGpReg).gp();
+  Register scratch2 = temps.Acquire();
   VmovLow(scratch, lhs);
   // Clear sign bit in {scratch}.
   bic(scratch, scratch, Operand(kF32SignBit));
@@ -989,8 +995,8 @@ void LiftoffAssembler::emit_f64_copysign(DoubleRegister dst, DoubleRegister lhs,
   // On arm, we cannot hold the whole f64 value in a gp register, so we just
   // operate on the upper half (UH).
   UseScratchRegisterScope temps(this);
-  Register scratch = temps.Acquire();
-  Register scratch2 = GetUnusedRegister(kGpReg).gp();
+  Register scratch = liftoff::GetRegister(this, kGpReg).gp();
+  Register scratch2 = temps.Acquire();
   VmovHigh(scratch, lhs);
   // Clear sign bit in {scratch}.
   bic(scratch, scratch, Operand(kF64SignBitHighWord));
