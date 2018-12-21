@@ -39,6 +39,24 @@
       "revId": "9005da4b1483f40f8c5a613ed324c73c61d9f338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e35f0903_40741ef0",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2018-12-21T08:19:25Z",
+      "side": 0,
+      "message": "Ack. I thought the std::move above (on std::function) guarantees that the function is empty afterwards. But in fact it\u0027s in \"a valid but unspecified state after the call\". So LGTM for this change.",
+      "parentUuid": "af6ce396_c59fc8fc",
+      "revId": "9005da4b1483f40f8c5a613ed324c73c61d9f338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
