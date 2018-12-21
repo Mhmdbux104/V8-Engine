@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab19bc9a_42e3352a",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-12-21T22:59:10Z",
+      "side": 1,
+      "message": "I\u0027m not sure I like the argument order here. It\u0027s up to you. If I were you, I\u0027d have \u0027value, start, end\u0027 instead of \u0027start, value, end\u0027.",
+      "range": {
+        "startLine": 158,
+        "startChar": 5,
+        "endLine": 158,
+        "endChar": 75
+      },
+      "revId": "c990f5b7840c47b4504c55cef070d6b5f0a2c3a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4592b968_57e42726",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2018-12-21T22:59:10Z",
+      "side": 1,
+      "message": "Hmm... \n\nIn ICU\u0027s locale code, \u0027tag\u0027 or \u0027language tag\u0027 is used to refer to BCP 47-like language tags with \u0027-\u0027 and Unicode extensions, etc instead of \u0027_\u0027 and \u0027@\u0027. \n\nWhat you\u0027re building here is an ICU locale id with \u0027@\u0027 for extension and \u0027_\u0027 as a separator before it\u0027s converted to a language tag at the very end.\n\nMaybe, add a comment to that effect before building up new_tag by applying options. That way, readers in the future would be less confused as to why \"_\u0027 instead of \u0027-\u0027 is used and where \u0027@\u0027 comes from, etc. \n\nAlternatively, use new_locale_id instead of new_tag with a comment on the relation between the two.",
+      "range": {
+        "startLine": 290,
+        "startChar": 2,
+        "endLine": 290,
+        "endChar": 22
+      },
+      "revId": "c990f5b7840c47b4504c55cef070d6b5f0a2c3a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
