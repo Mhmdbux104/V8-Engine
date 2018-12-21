@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21d3c2c4_460bd7ac",
+        "filename": "src/arm/macro-assembler-arm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2018-12-21T11:34:05Z",
+      "side": 1,
+      "message": "Can we use RootRegisterOffsetForBuiltinIndex to compute this offset? Or IsolateData::builtin_slot_offset?",
+      "range": {
+        "startLine": 204,
+        "startChar": 43,
+        "endLine": 204,
+        "endChar": 49
+      },
+      "revId": "946bd88ce9da3709a000f750d76f00101b641d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
