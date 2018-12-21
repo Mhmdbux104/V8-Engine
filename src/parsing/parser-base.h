@@ -4014,7 +4014,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
   bool is_lazy_top_level_function =
       can_preparse && impl()->AllowsLazyParsingWithoutUnresolvedVariables();
   bool has_braces = true;
-  ProducedPreParsedScopeData* produced_preparsed_scope_data = nullptr;
+  ProducedPreparseData* produced_preparsed_scope_data = nullptr;
   StatementListT body(pointer_buffer());
   {
     FunctionState function_state(&function_state_, &scope_,

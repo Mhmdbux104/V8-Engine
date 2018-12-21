@@ -3640,7 +3640,7 @@ void LargeObjectSpace::Verify(Isolate* isolate) {
           object->IsFeedbackVector() || object->IsBigInt() ||
           object->IsFreeSpace() || object->IsFeedbackMetadata() ||
           object->IsContext() ||
-          object->IsUncompiledDataWithoutPreParsedScope());
+          object->IsUncompiledDataWithoutPreparseScope());
 
     // The object itself should look OK.
     object->ObjectVerify(isolate);
