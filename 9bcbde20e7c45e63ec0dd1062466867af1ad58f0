@@ -16,6 +16,24 @@
       "revId": "9bcbde20e7c45e63ec0dd1062466867af1ad58f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ff1029_f9281664",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2018-12-21T18:26:50Z",
+      "side": 1,
+      "message": "Thanks for catching this. I\u0027ve changed to a shared_ptr in the API even though we just need one copy right now. I wasn\u0027t able to get move-capture working for the lambda very easily. This will also allow us to use the client in wasm-js in the future.",
+      "parentUuid": "b3fadd33_4b55705c",
+      "revId": "9bcbde20e7c45e63ec0dd1062466867af1ad58f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
