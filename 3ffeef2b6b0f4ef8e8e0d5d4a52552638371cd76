@@ -70,6 +70,30 @@
       "revId": "3ffeef2b6b0f4ef8e8e0d5d4a52552638371cd76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acfaa193_7e3067ba",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-21T11:49:13Z",
+      "side": 1,
+      "message": "I\u0027d prefer we didn\u0027t have the v8_enable_jitless_mode in declare_args since it\u0027s not easy to infer one gn argument from another. I\u0027m fine with having a seperate V8_JITLESS_MODE define and flag which can be implied from lite_mode though.",
+      "parentUuid": "4553bbbd_71dabab6",
+      "range": {
+        "startLine": 344,
+        "startChar": 7,
+        "endLine": 344,
+        "endChar": 29
+      },
+      "revId": "3ffeef2b6b0f4ef8e8e0d5d4a52552638371cd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
