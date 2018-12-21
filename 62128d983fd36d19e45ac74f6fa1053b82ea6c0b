@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a292ff6d_0da67b7f",
+        "filename": "src/interpreter/bytecode-array-writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-21T13:56:54Z",
+      "side": 1,
+      "message": "Are tagged pointers not compressed on the stack? All our registers on the stack frame are tagged values.",
+      "range": {
+        "startLine": 45,
+        "startChar": 36,
+        "endLine": 45,
+        "endChar": 54
+      },
+      "revId": "62128d983fd36d19e45ac74f6fa1053b82ea6c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
