@@ -340,7 +340,7 @@
     'debug_simulate_arm_asan_edge': [
       'debug_bot', 'simulate_arm', 'asan', 'edge'],
     'debug_simulate_arm_lite': [
-      'debug_bot', 'simulate_arm', 'v8_enable_lite_mode'],
+      'debug_bot', 'simulate_arm', 'v8_enable_lite_mode', 'v8_enable_jitless_mode'],
     'debug_simulate_arm64': [
       'debug_bot', 'simulate_arm64'],
     'debug_simulate_arm64_asan_edge': [
@@ -353,11 +353,11 @@
     'release_simulate_arm': [
       'release_bot', 'simulate_arm'],
     'release_simulate_arm_lite': [
-      'release_bot', 'simulate_arm', 'v8_enable_lite_mode'],
+      'release_bot', 'simulate_arm', 'v8_enable_lite_mode', 'v8_enable_jitless_mode'],
     'release_simulate_arm_trybot': [
       'release_trybot', 'simulate_arm'],
     'release_simulate_arm_lite_trybot': [
-      'release_trybot', 'simulate_arm', 'v8_enable_lite_mode'],
+      'release_trybot', 'simulate_arm', 'v8_enable_lite_mode', 'v8_enable_jitless_mode'],
     'release_simulate_arm64': [
       'release_bot', 'simulate_arm64'],
     'release_simulate_arm64_pointer_compression': [
@@ -790,6 +790,10 @@
 
     'v8_no_enable_embedded_builtins': {
       'gn_args': 'v8_enable_embedded_builtins=false',
+    },
+
+    'v8_enable_jitless_mode': {
+      'gn_args': 'v8_enable_jitless_mode=true',
     },
 
     'v8_enable_lite_mode': {
