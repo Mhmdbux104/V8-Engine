@@ -491,10 +491,10 @@ bool Heap::CreateInitialMaps() {
 
     ALLOCATE_VARSIZE_MAP(PRE_PARSED_SCOPE_DATA_TYPE, pre_parsed_scope_data)
     ALLOCATE_MAP(UNCOMPILED_DATA_WITHOUT_PRE_PARSED_SCOPE_TYPE,
-                 UncompiledDataWithoutPreParsedScope::kSize,
+                 UncompiledDataWithoutPreparse::kSize,
                  uncompiled_data_without_pre_parsed_scope)
     ALLOCATE_MAP(UNCOMPILED_DATA_WITH_PRE_PARSED_SCOPE_TYPE,
-                 UncompiledDataWithPreParsedScope::kSize,
+                 UncompiledDataWithPreparse::kSize,
                  uncompiled_data_with_pre_parsed_scope)
     ALLOCATE_MAP(SHARED_FUNCTION_INFO_TYPE, SharedFunctionInfo::kAlignedSize,
                  shared_function_info)
