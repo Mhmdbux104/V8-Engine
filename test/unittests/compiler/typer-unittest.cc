@@ -4,7 +4,6 @@
 
 #include <functional>
 
-#include "src/codegen.h"
 #include "src/compiler/js-operator.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/operator-properties.h"
