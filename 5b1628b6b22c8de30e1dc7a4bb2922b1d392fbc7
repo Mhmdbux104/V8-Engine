@@ -16,6 +16,69 @@
       "revId": "5b1628b6b22c8de30e1dc7a4bb2922b1d392fbc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fba85c3_f8bab93f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-21T11:22:55Z",
+      "side": 1,
+      "message": "Is this worth optimizing for empty destructuring? If not could you remove the TODO",
+      "range": {
+        "startLine": 3103,
+        "startChar": 4,
+        "endLine": 3104,
+        "endChar": 16
+      },
+      "revId": "5b1628b6b22c8de30e1dc7a4bb2922b1d392fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1e1326_0f883dda",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-21T11:22:55Z",
+      "side": 1,
+      "message": "Can we move this to BuildFillArrayWithIterator please to keep all the logic for setting done there.",
+      "range": {
+        "startLine": 3332,
+        "startChar": 6,
+        "endLine": 3339,
+        "endChar": 5
+      },
+      "revId": "5b1628b6b22c8de30e1dc7a4bb2922b1d392fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de9e84d7_f5ecb6c0",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2018-12-21T11:22:55Z",
+      "side": 1,
+      "message": "remove please",
+      "revId": "5b1628b6b22c8de30e1dc7a4bb2922b1d392fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
