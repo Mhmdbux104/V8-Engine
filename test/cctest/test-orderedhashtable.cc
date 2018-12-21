@@ -1783,6 +1783,89 @@ TEST(OrderedNameDictionaryHandlerInsertion) {
   CHECK(table->IsOrderedNameDictionary());
 }
 
+TEST(OrderedNameDictionarySetEntry) {
+  LocalContext context;
+  Isolate* isolate = GetIsolateFrom(&context);
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  Handle<OrderedNameDictionary> dict = factory->NewOrderedNameDictionary();
+  Verify(isolate, dict);
+  CHECK_EQ(2, dict->NumberOfBuckets());
+  CHECK_EQ(0, dict->NumberOfElements());
+
+  Handle<String> key = isolate->factory()->InternalizeUtf8String("foo");
+  Handle<String> value = isolate->factory()->InternalizeUtf8String("bar");
+  CHECK_EQ(OrderedNameDictionary::kNotFound, dict->FindEntry(isolate, *key));
+  PropertyDetails details = PropertyDetails::Empty();
+  dict = OrderedNameDictionary::Add(isolate, dict, key, value, details);
+  Verify(isolate, dict);
+  CHECK_EQ(2, dict->NumberOfBuckets());
+  CHECK_EQ(1, dict->NumberOfElements());
+
+  int entry = dict->FindEntry(isolate, *key);
+  CHECK_EQ(0, entry);
+
+  // Change the value
+  Handle<String> other_value = isolate->factory()->InternalizeUtf8String("baz");
+  PropertyDetails other_details =
+      PropertyDetails(kAccessor, READ_ONLY, PropertyCellType::kNoCell);
+  dict->SetEntry(isolate, entry, *key, *other_value, other_details);
+
+  entry = dict->FindEntry(isolate, *key);
+  CHECK_EQ(0, entry);
+  Handle<Object> found = handle(dict->ValueAt(entry), isolate);
+  CHECK_EQ(*found, *other_value);
+  found = handle(dict->KeyAt(entry), isolate);
+  CHECK_EQ(*found, *key);
+  PropertyDetails found_details = dict->DetailsAt(entry);
+  CHECK_EQ(found_details.AsSmi(), other_details.AsSmi());
+}
+
+TEST(SmallOrderedNameDictionarySetEntry) {
+  LocalContext context;
+  Isolate* isolate = GetIsolateFrom(&context);
+  Factory* factory = isolate->factory();
+  HandleScope scope(isolate);
+
+  Handle<SmallOrderedNameDictionary> dict =
+      factory->NewSmallOrderedNameDictionary();
+  Verify(isolate, dict);
+  CHECK_EQ(2, dict->NumberOfBuckets());
+  CHECK_EQ(0, dict->NumberOfElements());
+
+  Handle<String> key = isolate->factory()->InternalizeUtf8String("foo");
+  Handle<String> value = isolate->factory()->InternalizeUtf8String("bar");
+  CHECK_EQ(SmallOrderedNameDictionary::kNotFound,
+           dict->FindEntry(isolate, *key));
+  PropertyDetails details = PropertyDetails::Empty();
+  dict = SmallOrderedNameDictionary::Add(isolate, dict, key, value, details)
+             .ToHandleChecked();
+  Verify(isolate, dict);
+  CHECK_EQ(2, dict->NumberOfBuckets());
+  CHECK_EQ(1, dict->NumberOfElements());
+  CHECK_EQ(0, dict->FindEntry(isolate, *key));
+
+  int entry = dict->FindEntry(isolate, *key);
+  Handle<Object> found = handle(dict->ValueAt(entry), isolate);
+  CHECK_EQ(*found, *value);
+
+  // Change the value
+  Handle<String> other_value = isolate->factory()->InternalizeUtf8String("baz");
+  PropertyDetails other_details =
+      PropertyDetails(kAccessor, READ_ONLY, PropertyCellType::kNoCell);
+  dict->SetEntry(isolate, entry, *key, *other_value, other_details);
+
+  entry = dict->FindEntry(isolate, *key);
+  CHECK_EQ(0, entry);
+  found = handle(dict->ValueAt(entry), isolate);
+  CHECK_EQ(*found, *other_value);
+  found = handle(dict->KeyAt(entry), isolate);
+  CHECK_EQ(*found, *key);
+  PropertyDetails found_details = dict->DetailsAt(entry);
+  CHECK_EQ(found_details.AsSmi(), other_details.AsSmi());
+}
+
 }  // namespace test_orderedhashtable
 }  // namespace internal
 }  // namespace v8
