@@ -94,6 +94,30 @@
       "revId": "3ffeef2b6b0f4ef8e8e0d5d4a52552638371cd76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f1df46_2a230dca",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-21T12:21:45Z",
+      "side": 1,
+      "message": "Removed the jitless build config as discussed offline.",
+      "parentUuid": "acfaa193_7e3067ba",
+      "range": {
+        "startLine": 344,
+        "startChar": 7,
+        "endLine": 344,
+        "endChar": 29
+      },
+      "revId": "3ffeef2b6b0f4ef8e8e0d5d4a52552638371cd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
