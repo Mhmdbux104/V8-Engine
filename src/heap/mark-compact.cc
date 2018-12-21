@@ -2004,7 +2004,7 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
   // The size of the bytecode array should always be larger than an
   // UncompiledData object.
   STATIC_ASSERT(BytecodeArray::SizeFor(0) >=
-                UncompiledDataWithoutPreParsedScope::kSize);
+                UncompiledDataWithoutPreparse::kSize);
 
   // Replace bytecode array with an uncompiled data array.
   HeapObject compiled_data = shared_info->GetBytecodeArray();
@@ -2029,8 +2029,8 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
   // Create a filler object for any left over space in the bytecode array.
   if (!heap()->IsLargeObject(compiled_data)) {
     heap()->CreateFillerObjectAt(
-        compiled_data->address() + UncompiledDataWithoutPreParsedScope::kSize,
-        compiled_data_size - UncompiledDataWithoutPreParsedScope::kSize,
+        compiled_data->address() + UncompiledDataWithoutPreparse::kSize,
+        compiled_data_size - UncompiledDataWithoutPreparse::kSize,
         ClearRecordedSlots::kNo);
   }
 
