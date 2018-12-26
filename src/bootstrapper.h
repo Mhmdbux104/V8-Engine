@@ -95,8 +95,6 @@ class Bootstrapper final {
   static bool CompileExtraBuiltin(Isolate* isolate, int index);
   static bool CompileExperimentalExtraBuiltin(Isolate* isolate, int index);
 
-  static void ExportFromRuntime(Isolate* isolate, Handle<JSObject> container);
-
  private:
   // Log newly created Map objects if no snapshot was used.
   void LogAllMaps();
