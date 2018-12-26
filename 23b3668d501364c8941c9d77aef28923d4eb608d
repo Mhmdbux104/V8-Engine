@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b091615f_427f88ce",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-26T18:33:41Z",
+      "side": 1,
+      "message": "Nit: You only care about % if it\u0027s the very first char, so you can move it outside the loop. Then there will be no need for |previous|.",
+      "revId": "23b3668d501364c8941c9d77aef28923d4eb608d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ade52263_5d61d0cc",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2018-12-26T18:33:41Z",
+      "side": 1,
+      "message": "Nit: you can instead do putBackBuffer.Reset() and get rid of putBack variable.",
+      "revId": "23b3668d501364c8941c9d77aef28923d4eb608d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
