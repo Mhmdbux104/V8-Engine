@@ -33,6 +33,46 @@
       "revId": "23b3668d501364c8941c9d77aef28923d4eb608d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a895bfe8_0c3a2424",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-12-26T18:58:53Z",
+      "side": 1,
+      "message": "This should be 8, 26 as it was before.",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 8
+      },
+      "revId": "23b3668d501364c8941c9d77aef28923d4eb608d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df64f749_36e6cb41",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2018-12-26T18:58:53Z",
+      "side": 1,
+      "message": "- Let\u0027s make a separate test/inspector/runtime/console-api-formatting.js test file.\n- This line waits for a _single_ console api call. With your many calls, you can just not await for these, but instead await for \"evaluate\" call.\n- Let\u0027s not dump the stack trace in this new test.",
+      "revId": "23b3668d501364c8941c9d77aef28923d4eb608d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
