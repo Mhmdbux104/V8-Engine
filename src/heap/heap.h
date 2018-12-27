@@ -1689,9 +1689,11 @@ class Heap {
   // triggered and the allocation is retried. This is performed multiple times.
   // If after that retry procedure the allocation still fails nullptr is
   // returned.
-  HeapObject AllocateRawWithLightRetry(
-      int size, AllocationSpace space,
-      AllocationAlignment alignment = kWordAligned);
+  // Marking this as V8_FASTCALL gives ~3% on microbenchmarks like
+  // js-perf-tests/RegExp/Replace on ia32.
+  HeapObject V8_FASTCALL
+  AllocateRawWithLightRetry(int size, AllocationSpace space,
+                            AllocationAlignment alignment = kWordAligned);
 
   // This method will try to perform an allocation of a given size in a given
   // space. If the allocation fails, a regular full garbage collection is
@@ -1699,9 +1701,11 @@ class Heap {
   // If after that retry procedure the allocation still fails a "hammer"
   // garbage collection is triggered which tries to significantly reduce memory.
   // If the allocation still fails after that a fatal error is thrown.
-  HeapObject AllocateRawWithRetryOrFail(
-      int size, AllocationSpace space,
-      AllocationAlignment alignment = kWordAligned);
+  // Marking this as V8_FASTCALL gives ~3% on microbenchmarks like
+  // js-perf-tests/RegExp/Replace on ia32.
+  HeapObject V8_FASTCALL
+  AllocateRawWithRetryOrFail(int size, AllocationSpace space,
+                             AllocationAlignment alignment = kWordAligned);
   HeapObject AllocateRawCodeInLargeObjectSpace(int size);
 
   // Allocates a heap object based on the map.
