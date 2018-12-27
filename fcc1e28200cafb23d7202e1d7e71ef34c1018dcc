@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6cf52d97_009189e2",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-27T19:11:56Z",
+      "side": 1,
+      "message": "I don\u0027t see a cleaner way, maybe I\u0027m missing it. On 93, it must check for empty array before firstValue is set. On 98, return needed in the \u003d\u003d1 case since it cannot fall through to the argument append loop at the end, because it appends a space first.",
+      "parentUuid": "5b91fbe5_3c05ca15",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03265981_5d0170d5",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff9e4c73_a064ac1b",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-27T19:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03265981_5d0170d5",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "88347531_17d38c09",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-27T19:11:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ed8281e_b48e897e",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6524eca8_cb5e61d3",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96bf73e4_d385598e",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-27T19:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6524eca8_cb5e61d3",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "89c08273_62cc1a71",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-27T19:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7932ea8e_38ea541b",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89e52b71_34d7ef85",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6e5ca4d_04f779aa",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-27T19:11:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89e52b71_34d7ef85",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "2e82b118_22d492e4",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-27T19:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50e03b21_05a1c54a",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d098a42_24a4bfe9",
         "filename": "test/inspector/runtime/client-console-api-message.js",
         "patchSetId": 3
@@ -135,6 +261,24 @@
       "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d30b03_80bb36d8",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-27T19:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d098a42_24a4bfe9",
+      "revId": "fcc1e28200cafb23d7202e1d7e71ef34c1018dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

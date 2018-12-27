@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8dd18b17_5b43dd04",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-27T19:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b091615f_427f88ce",
+      "revId": "23b3668d501364c8941c9d77aef28923d4eb608d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ade52263_5d61d0cc",
         "filename": "src/inspector/v8-console-message.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-12-26T18:33:41Z",
       "side": 1,
       "message": "Nit: you can instead do putBackBuffer.Reset() and get rid of putBack variable.",
+      "revId": "23b3668d501364c8941c9d77aef28923d4eb608d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fb65eaa_7080c98f",
+        "filename": "src/inspector/v8-console-message.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-27T19:11:56Z",
+      "side": 1,
+      "message": "True, but String16Builder doesn\u0027t yet have a reset(), should it?",
+      "parentUuid": "ade52263_5d61d0cc",
       "revId": "23b3668d501364c8941c9d77aef28923d4eb608d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -73,6 +109,24 @@
       "revId": "23b3668d501364c8941c9d77aef28923d4eb608d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94c7dd82_4606e80e",
+        "filename": "test/inspector/runtime/client-console-api-message.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1317689
+      },
+      "writtenOn": "2018-12-27T19:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df64f749_36e6cb41",
+      "revId": "23b3668d501364c8941c9d77aef28923d4eb608d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
