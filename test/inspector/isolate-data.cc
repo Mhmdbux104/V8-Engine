@@ -422,7 +422,8 @@ void IsolateData::consoleAPIMessage(int contextGroupId,
   fprintf(stdout, " (");
   Print(isolate_.get(), url);
   fprintf(stdout, ":%d:%d)", lineNumber, columnNumber);
-  Print(isolate_.get(), stack->toString()->string());
+  if (stack)
+    Print(isolate_.get(), stack->toString()->string());
   fprintf(stdout, "\n");
 }
 
