@@ -1,0 +1,24 @@
+// Copyright 2018 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace extra_utils {
+  extern runtime CreatePrivateSymbol(Context, Object): HeapObject;
+  extern runtime PromiseMarkAsHandled(Context, Object): Undefined;
+  extern runtime PromiseStatus(Context, Object): Smi;
+
+  javascript builtin ExtraUtilsCreatePrivateSymbol(
+      context: Context, receiver: Object, ...arguments): HeapObject {
+    return CreatePrivateSymbol(context, arguments[0]);
+  }
+
+  javascript builtin ExtraUtilsMarkPromiseAsHandled(
+      context: Context, receiver: Object, ...arguments): Undefined {
+    return PromiseMarkAsHandled(context, arguments[0]);
+  }
+
+  javascript builtin ExtraUtilsPromiseState(
+      context: Context, receiver: Object, ...arguments): Smi {
+    return PromiseStatus(context, arguments[0]);
+  }
+}

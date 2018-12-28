@@ -602,6 +602,10 @@ namespace internal {
   CPP(MakeTypeError)                                                           \
   CPP(MakeURIError)                                                            \
                                                                                \
+  /* ExtraUtils */                                                             \
+  CPP(ExtraUtilsUncurryThis)                                                   \
+  CPP(ExtraUtilsCallReflectApply)                                              \
+                                                                               \
   /* Function */                                                               \
   CPP(FunctionConstructor)                                                     \
   ASM(FunctionPrototypeApply, Dummy)                                           \
