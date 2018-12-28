@@ -201,6 +201,22 @@
 #define V8_TARGET_ARCH_STORES_RETURN_ADDRESS_ON_STACK false
 #endif
 
+#if defined(V8_TARGET_ARCH_IA32)
+// A macro to tell the compiler to use the "fastcall" calling convention
+// for a particular function (passing the first two arguments in registers).
+// This is not available on non-ia32 architectures.
+// Use like:
+//   int V8_FASTCALL GetValue(int i) { return i; }
+#if defined(V8_HAS_ATTRIBUTE_FASTCALL)
+#define V8_FASTCALL __attribute__((fastcall))
+#elif defined(V8_HAS___FASTCALL)
+#define V8_FASTCALL __fastcall
+#else
+#define V8_FASTCALL /* NOT SUPPORTED */
+#endif
+#else               // defined(V8_TARGET_ARCH_IA32)
+#define V8_FASTCALL /* NOT SUPPORTED */
+#endif
 // Number of bits to represent the page size for paged spaces. The value of 19
 // gives 512Kb bytes per page.
 const int kPageSizeBits = 19;
