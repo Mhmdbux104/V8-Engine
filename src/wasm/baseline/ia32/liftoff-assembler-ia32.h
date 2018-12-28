@@ -400,13 +400,19 @@ void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
 void LiftoffAssembler::MoveStackValue(uint32_t dst_index, uint32_t src_index,
                                       ValueType type) {
   DCHECK_NE(dst_index, src_index);
-  if (cache_state_.has_unused_register(kGpReg)) {
-    LiftoffRegister reg = GetUnusedRegister(kGpReg);
-    Fill(reg, src_index, type);
-    Spill(dst_index, reg, type);
-  } else {
-    push(liftoff::GetStackSlot(src_index));
-    pop(liftoff::GetStackSlot(dst_index));
+  for (bool upper_half = false;; upper_half = true) {
+    Operand src = liftoff::GetHalfStackSlot(src_index * 2 + upper_half);
+    Operand dst = liftoff::GetHalfStackSlot(dst_index * 2 + upper_half);
+    if (cache_state_.has_unused_register(kGpReg)) {
+      Register tmp = cache_state_.unused_register(kGpReg).gp();
+      mov(tmp, src);
+      mov(dst, tmp);
+    } else {
+      // No free register, move via the stack.
+      push(src);
+      pop(dst);
+    }
+    if (!needs_reg_pair(type) || upper_half) break;
   }
 }
 
