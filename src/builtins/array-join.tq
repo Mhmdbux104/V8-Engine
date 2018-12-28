@@ -58,6 +58,7 @@ namespace array {
   builtin LoadJoinTypedElement<T: type>(
       context: Context, receiver: JSReceiver, k: Number): Object {
     const typedArray: JSTypedArray = UnsafeCast<JSTypedArray>(receiver);
+    assert(!IsDetachedBuffer(typedArray.buffer));
     return typed_array::LoadFixedTypedArrayElementAsTagged(
         typedArray.data_ptr, UnsafeCast<Smi>(k),
         typed_array::KindForArrayType<T>(), SMI_PARAMETERS);
@@ -117,7 +118,6 @@ namespace array {
     if constexpr (useToLocaleString) {
       if (IsDetachedBuffer(typedArray.buffer)) goto Cannot;
     }
-    assert(!IsDetachedBuffer(typedArray.buffer));
     goto Can;
   }
 
@@ -395,9 +395,13 @@ namespace array {
       lenNumber: Number, locales: Object, options: Object): Object {
     const map: Map = receiver.map;
     const kind: ElementsKind = map.elements_kind;
+    const typedArray: JSTypedArray = UnsafeCast<JSTypedArray>(receiver);
     let loadFn: LoadJoinElementFn;
 
-    if (IsElementsKindGreaterThan(kind, UINT32_ELEMENTS)) {
+    if (IsDetachedBuffer(typedArray.buffer)) deferred {
+        loadFn = LoadJoinElement<GenericElementsAccessor>;
+      }
+    else if (IsElementsKindGreaterThan(kind, UINT32_ELEMENTS)) {
       if (kind == INT32_ELEMENTS) {
         loadFn = LoadJoinTypedElement<FixedInt32Array>;
       } else if (kind == FLOAT32_ELEMENTS) {
