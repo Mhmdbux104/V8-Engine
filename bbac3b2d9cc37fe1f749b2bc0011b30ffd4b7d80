@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9743322_cdb2d706",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-28T15:44:37Z",
+      "side": 1,
+      "message": "Drive-by: Move this check here, right before we\u0027re about to load data (instead of when we\u0027re deciding to change accessors).",
+      "revId": "bbac3b2d9cc37fe1f749b2bc0011b30ffd4b7d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
