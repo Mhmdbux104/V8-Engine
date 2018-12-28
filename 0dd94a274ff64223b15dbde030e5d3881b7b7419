@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ea0c337_8098a1b5",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2018-12-28T08:31:28Z",
+      "side": 0,
+      "message": "Now we mark the array black even if the concurrent marking flag is off. This makes the code much simpler. Before we used to keep the array grey and re-push it to the marking worklist if the flag was off.",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 29
+      },
+      "revId": "0dd94a274ff64223b15dbde030e5d3881b7b7419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
