@@ -22,6 +22,30 @@
       "revId": "61f296cd59f93d1a7037a9c6d98dfb79b44e36e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb8dad54_9bad1e6a",
+        "filename": "test/mjsunit/regress/wasm/regress-905815.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2018-12-28T06:30:27Z",
+      "side": 1,
+      "message": "Thanks for catching, it was a generated test that I minified, so comment is not relevant - removed now.",
+      "parentUuid": "31247e60_3cf6ae0c",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "61f296cd59f93d1a7037a9c6d98dfb79b44e36e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
