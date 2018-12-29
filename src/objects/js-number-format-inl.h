@@ -21,10 +21,27 @@ namespace internal {
 OBJECT_CONSTRUCTORS_IMPL(JSNumberFormat, JSObject)
 
 ACCESSORS2(JSNumberFormat, locale, String, kLocaleOffset)
-ACCESSORS2(JSNumberFormat, icu_number_format, Managed<icu::NumberFormat>,
-           kICUNumberFormatOffset)
+ACCESSORS2(JSNumberFormat, icu_number_formatter,
+           Managed<icu::number::LocalizedNumberFormatter>,
+           kICUNumberFormatterOffset)
 ACCESSORS(JSNumberFormat, bound_format, Object, kBoundFormatOffset)
+ACCESSORS2(JSNumberFormat, currency, String, kCurrencyOffset)
 SMI_ACCESSORS(JSNumberFormat, flags, kFlagsOffset)
+SMI_ACCESSORS(JSNumberFormat, digits_settings, kDigitsSettingsOffset)
+
+BIT_FIELD_ACCESSORS(JSNumberFormat, flags, use_grouping,
+                    JSNumberFormat::UseGroupingBits)
+
+BIT_FIELD_ACCESSORS(JSNumberFormat, digits_settings, minimum_integer_digits,
+                    JSNumberFormat::MinimumIntegerDigitsBits)
+BIT_FIELD_ACCESSORS(JSNumberFormat, digits_settings, minimum_fraction_digits,
+                    JSNumberFormat::MinimumFractionDigitsBits)
+BIT_FIELD_ACCESSORS(JSNumberFormat, digits_settings, maximum_fraction_digits,
+                    JSNumberFormat::MaximumFractionDigitsBits)
+BIT_FIELD_ACCESSORS(JSNumberFormat, digits_settings, minimum_significant_digits,
+                    JSNumberFormat::MinimumSignificantDigitsBits)
+BIT_FIELD_ACCESSORS(JSNumberFormat, digits_settings, maximum_significant_digits,
+                    JSNumberFormat::MaximumSignificantDigitsBits)
 
 inline void JSNumberFormat::set_style(Style style) {
   DCHECK_LT(style, Style::COUNT);

@@ -17,6 +17,7 @@
 #include "src/objects.h"
 #include "src/objects/intl-objects.h"
 #include "src/objects/managed.h"
+#include "unicode/numberformatter.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -46,8 +47,7 @@ class JSNumberFormat : public JSObject {
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSArray> FormatToParts(
       Isolate* isolate, Handle<JSNumberFormat> number_format, double number);
 
-  // A utility function used by the above JSNumberFormat::FormatToParts()
-  // and JSRelativeTimeFormat::FormatToParts().
+  // A utility function used by JSRelativeTimeFormat::FormatToParts().
   // Format the number by using the icu::NumberFormat to get the field
   // information. It add an object into the result array, starting from the
   // start_index and return the total number of elements in the result array.
@@ -59,12 +59,16 @@ class JSNumberFormat : public JSObject {
       const icu::NumberFormat& fmt, double number, Handle<String> unit);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> FormatNumber(
-      Isolate* isolate, const icu::NumberFormat& number_format, double number);
+      Isolate* isolate,
+      const icu::number::LocalizedNumberFormatter& number_format,
+      double number);
 
   static std::set<std::string> GetAvailableLocales();
 
   Handle<String> StyleAsString() const;
   Handle<String> CurrencyDisplayAsString() const;
+
+  DECL_BOOLEAN_ACCESSORS(use_grouping)
 
   DECL_CAST2(JSNumberFormat)
   DECL_PRINTER(JSNumberFormat)
@@ -95,21 +99,24 @@ class JSNumberFormat : public JSObject {
   inline CurrencyDisplay currency_display() const;
 
 // Layout description.
-#define JS_NUMBER_FORMAT_FIELDS(V)       \
-  V(kLocaleOffset, kTaggedSize)          \
-  V(kICUNumberFormatOffset, kTaggedSize) \
-  V(kBoundFormatOffset, kTaggedSize)     \
-  V(kFlagsOffset, kTaggedSize)           \
-  /* Total size. */                      \
+#define JS_NUMBER_FORMAT_FIELDS(V)          \
+  V(kLocaleOffset, kTaggedSize)             \
+  V(kICUNumberFormatterOffset, kTaggedSize) \
+  V(kBoundFormatOffset, kTaggedSize)        \
+  V(kCurrencyOffset, kTaggedSize)           \
+  V(kFlagsOffset, kTaggedSize)              \
+  V(kDigitsSettingsOffset, kTaggedSize)     \
+  /* Total size. */                         \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize, JS_NUMBER_FORMAT_FIELDS)
 #undef JS_NUMBER_FORMAT_FIELDS
 
 // Bit positions in |flags|.
-#define FLAGS_BIT_FIELDS(V, _) \
-  V(StyleBits, Style, 2, _)    \
-  V(CurrencyDisplayBits, CurrencyDisplay, 2, _)
+#define FLAGS_BIT_FIELDS(V, _)                  \
+  V(StyleBits, Style, 2, _)                     \
+  V(CurrencyDisplayBits, CurrencyDisplay, 2, _) \
+  V(UseGroupingBits, bool, 1, _)
 
   DEFINE_BIT_FIELDS(FLAGS_BIT_FIELDS)
 #undef FLAGS_BIT_FIELDS
@@ -122,10 +129,30 @@ class JSNumberFormat : public JSObject {
   STATIC_ASSERT(CurrencyDisplay::SYMBOL <= CurrencyDisplayBits::kMax);
   STATIC_ASSERT(CurrencyDisplay::NAME <= CurrencyDisplayBits::kMax);
 
+// Bit positions in |digits_settings|.
+#define DIGITS_SETTINGS_BIT_FIELDS(V, _)     \
+  V(MinimumIntegerDigitsBits, int, 5, _)     \
+  V(MinimumFractionDigitsBits, int, 5, _)    \
+  V(MaximumFractionDigitsBits, int, 5, _)    \
+  V(MinimumSignificantDigitsBits, int, 5, _) \
+  V(MaximumSignificantDigitsBits, int, 5, _)
+
+  DEFINE_BIT_FIELDS(DIGITS_SETTINGS_BIT_FIELDS)
+#undef DIGITS_SETTINGS_BIT_FIELDS
+
+  DECL_INT_ACCESSORS(minimum_integer_digits);
+  DECL_INT_ACCESSORS(minimum_fraction_digits);
+  DECL_INT_ACCESSORS(maximum_fraction_digits);
+  DECL_INT_ACCESSORS(minimum_significant_digits);
+  DECL_INT_ACCESSORS(maximum_significant_digits);
+
   DECL_ACCESSORS2(locale, String)
-  DECL_ACCESSORS2(icu_number_format, Managed<icu::NumberFormat>)
+  DECL_ACCESSORS2(icu_number_formatter,
+                  Managed<icu::number::LocalizedNumberFormatter>)
   DECL_ACCESSORS(bound_format, Object)
   DECL_INT_ACCESSORS(flags)
+  DECL_ACCESSORS2(currency, String)
+  DECL_INT_ACCESSORS(digits_settings)
 
   OBJECT_CONSTRUCTORS(JSNumberFormat, JSObject);
 };
