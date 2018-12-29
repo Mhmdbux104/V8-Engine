@@ -191,6 +191,11 @@ struct NamespaceConstantInstruction : InstructionBase {
   NamespaceConstant* constant;
 };
 
+struct AllocateInstruction : InstructionBase {
+  TORQUE_INSTRUCTION_BOILERPLATE()
+  AllocateInstruction() {}
+};
+
 struct LoadObjectFieldInstruction : InstructionBase {
   TORQUE_INSTRUCTION_BOILERPLATE()
   LoadObjectFieldInstruction(const ClassType* class_type,

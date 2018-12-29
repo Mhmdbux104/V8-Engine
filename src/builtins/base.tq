@@ -21,6 +21,7 @@ class HeapObject extends Tagged {
   map_untyped: Tagged;
 }
 type Object = Smi | HeapObject;
+
 type int32 generates 'TNode<Int32T>' constexpr 'int32_t';
 type uint32 generates 'TNode<Uint32T>' constexpr 'uint32_t';
 type int64 generates 'TNode<Int64T>' constexpr 'int64_t';
@@ -53,6 +54,8 @@ type Map extends HeapObject generates 'TNode<Map>';
 extern operator '.map' macro LoadMap(HeapObject): Map;
 extern transitioning operator '.map=' macro StoreMap(HeapObject, Map);
 
+intrinsic %Allocate<Class: type>(size: intptr): Class;
+
 type FixedArrayBase extends HeapObject generates 'TNode<FixedArrayBase>';
 type FixedArray extends FixedArrayBase generates 'TNode<FixedArray>';
 type FixedDoubleArray extends FixedArrayBase
@@ -70,6 +73,10 @@ class JSArgumentsObjectWithLength extends JSObject {
   length: Object;
 }
 class JSArray extends JSObject {
+  JSArray(implicit context: Context)() {
+    super(GetFastHoleyElementsJSArrayMap(), kEmptyFixedArray, kEmptyFixedArray);
+    this.length = 0;
+  }
   length: Number;
 }
 
@@ -129,6 +136,8 @@ const OBJECT_FUNCTION_INDEX: constexpr NativeContextSlot
     generates 'Context::OBJECT_FUNCTION_INDEX';
 const ITERATOR_RESULT_MAP_INDEX: constexpr NativeContextSlot
     generates 'Context::ITERATOR_RESULT_MAP_INDEX';
+const JS_ARRAY_HOLEY_ELEMENTS_MAP_INDEX: constexpr NativeContextSlot
+    generates 'Context::JS_ARRAY_HOLEY_ELEMENTS_MAP_INDEX';
 extern operator '[]' macro LoadContextElement(
     NativeContext, NativeContextSlot): Object;
 extern operator '[]=' macro StoreContextElement(
@@ -1126,6 +1135,11 @@ extern macro StoreFixedDoubleArrayHoleSmi(FixedDoubleArray, Smi): void;
 macro GetObjectFunction(implicit context: Context)(): JSFunction {
   return UnsafeCast<JSFunction>(
       LoadNativeContext(context)[OBJECT_FUNCTION_INDEX]);
+}
+
+macro GetFastHoleyElementsJSArrayMap(implicit context: Context)(): Map {
+  return UnsafeCast<Map>(
+      LoadNativeContext(context)[JS_ARRAY_HOLEY_ELEMENTS_MAP_INDEX]);
 }
 
 extern transitioning macro Call(Context, Callable, Object): Object;

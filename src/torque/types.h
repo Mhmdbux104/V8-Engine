@@ -40,6 +40,8 @@ static const char* const CONST_INT31_TYPE_STRING = "constexpr int31";
 static const char* const CONST_INT32_TYPE_STRING = "constexpr int32";
 static const char* const CONST_FLOAT64_TYPE_STRING = "constexpr float64";
 
+class Macro;
+class Method;
 class Value;
 class Namespace;
 
@@ -400,6 +402,15 @@ class NameAndTypeListType : public Type {
   const std::string& name() const { return name_; }
   Namespace* nspace() const { return namespace_; }
 
+  std::string GetConstructorName() const { return std::string("_construct"); }
+  std::string GetGeneratedMethodName(const std::string& name) const {
+    return "_method_" + name_ + "_" + name;
+  }
+
+  void RegisterMethod(Method* method) { methods_.push_back(method); }
+  std::vector<Method*> Constructors() const;
+  std::vector<Method*> Methods(const std::string& name) const;
+
  protected:
   NameAndTypeListType(Kind kind, const Type* parent, Namespace* nspace,
                       const std::string& name, const std::vector<Field>& fields)
@@ -408,6 +419,7 @@ class NameAndTypeListType : public Type {
  private:
   Namespace* namespace_;
   std::string name_;
+  std::vector<Method*> methods_;
   std::vector<Field> fields_;
 };
 
@@ -435,6 +447,9 @@ class ClassType final : public NameAndTypeListType {
   std::string GetGeneratedTNodeTypeName() const override;
   bool IsTransient() const override { return transient_; }
   size_t size() const { return size_; }
+  const ClassType* GetSuperClass() const {
+    return parent()->IsClassType() ? ClassType::DynamicCast(parent()) : nullptr;
+  }
 
  private:
   friend class TypeOracle;
@@ -524,6 +539,7 @@ typedef std::vector<LabelDeclaration> LabelDeclarationVector;
 struct ParameterTypes {
   TypeVector types;
   bool var_args;
+  bool has_this;
 };
 
 std::ostream& operator<<(std::ostream& os, const ParameterTypes& parameters);

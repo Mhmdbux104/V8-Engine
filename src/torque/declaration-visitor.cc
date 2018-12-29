@@ -235,7 +235,120 @@ void DeclarationVisitor::Visit(StructDeclaration* decl) {
     const Type* field_type = Declarations::GetType(field.type);
     fields.push_back({{field.name, field_type}, 0, false});
   }
-  Declarations::DeclareStruct(decl->name, fields);
+  StructType* struct_type = Declarations::DeclareStruct(decl->name, fields);
+  Visit(struct_type, decl->methods);
+}
+
+void DeclarationVisitor::Visit(NameAndTypeListType* container_type,
+                               const std::vector<Declaration*>& methods) {
+  // Declare the class' methods
+  IdentifierExpression* constructor_this =
+      MakeNode<IdentifierExpression>(std::vector<std::string>{}, "this");
+  std::string constructor_name = container_type->GetConstructorName();
+  for (auto declaration : methods) {
+    StandardDeclaration* standard_declaration =
+        StandardDeclaration::DynamicCast(declaration);
+    DCHECK(standard_declaration);
+    TorqueMacroDeclaration* method =
+        TorqueMacroDeclaration::DynamicCast(standard_declaration->callable);
+    Signature signature = MakeSignature(method->signature.get());
+    signature.parameter_names.insert(
+        signature.parameter_names.begin() + signature.implicit_count, "this");
+    signature.parameter_types.types.insert(
+        signature.parameter_types.types.begin() + signature.implicit_count,
+        container_type);
+    signature.parameter_types.has_this = true;
+    Statement* body = *(standard_declaration->body);
+    if (method->name == container_type->name()) {
+      // Constructor
+      if (!signature.return_type->IsVoid()) {
+        ReportError("constructors musn't have a return type");
+      }
+      if (signature.labels.size() != 0) {
+        ReportError("constructors musn't have labels");
+      }
+      Declarations::CreateMethod(container_type, constructor_name, signature,
+                                 false, body);
+    } else {
+      Declarations::CreateMethod(container_type, method->name, signature, false,
+                                 body);
+    }
+  }
+
+  if (Declarations::TryLookup(
+          QualifiedName{{}, container_type->GetConstructorName()})
+          .size() == 0) {
+    // Generate default constructor.
+    Signature constructor_signature;
+    constructor_signature.parameter_types.var_args = false;
+    constructor_signature.parameter_types.has_this = true;
+    constructor_signature.return_type = TypeOracle::GetVoidType();
+    const NameAndTypeListType* current_container_type = container_type;
+    std::vector<const NameAndTypeListType*> hierarchy;
+    while (current_container_type != nullptr) {
+      hierarchy.push_back(current_container_type);
+      current_container_type =
+          current_container_type->IsClassType()
+              ? ClassType::cast(current_container_type)->GetSuperClass()
+              : nullptr;
+    }
+    std::reverse(hierarchy.begin(), hierarchy.end());
+
+    std::vector<Statement*> statements;
+    std::vector<Statement*> initializer_statements;
+
+    size_t parameter_number = 0;
+    constructor_signature.parameter_names.push_back("this");
+    constructor_signature.parameter_types.types.push_back(container_type);
+
+    std::vector<Expression*> super_arguments;
+    for (auto current_type : hierarchy) {
+      for (auto& f : current_type->fields()) {
+        std::string parameter_name("p" + std::to_string(parameter_number++));
+        constructor_signature.parameter_names.push_back(parameter_name);
+        constructor_signature.parameter_types.types.push_back(
+            f.name_and_type.type);
+        IdentifierExpression* value = MakeNode<IdentifierExpression>(
+            std::vector<std::string>{}, parameter_name);
+        if (container_type != current_type) {
+          super_arguments.push_back(MakeNode<IdentifierExpression>(
+              std::vector<std::string>{}, parameter_name));
+        } else if (container_type->IsClassType()) {
+          Statement* statement = MakeNode<ExpressionStatement>(
+              MakeNode<StoreObjectFieldExpression>(
+                  constructor_this, f.name_and_type.name, value));
+          initializer_statements.push_back(statement);
+        } else {
+          DCHECK(container_type->IsStructType());
+          Statement* statement =
+              MakeNode<ExpressionStatement>(MakeNode<AssignmentExpression>(
+                  MakeNode<FieldAccessExpression>(constructor_this,
+                                                  f.name_and_type.name),
+                  base::nullopt, value));
+
+          initializer_statements.push_back(statement);
+        }
+      }
+    }
+
+    if (hierarchy.size() > 1) {
+      IdentifierExpression* super_identifier =
+          MakeNode<IdentifierExpression>(std::vector<std::string>{}, "_super");
+      super_arguments.insert(super_arguments.begin(), constructor_this);
+      Statement* super_call_statement =
+          MakeNode<ExpressionStatement>(MakeNode<CallMethodExpression>(
+              super_identifier, super_arguments, std::vector<std::string>{}));
+      statements.push_back(super_call_statement);
+    }
+
+    for (auto s : initializer_statements) {
+      statements.push_back(s);
+    }
+    Statement* constructor_body = MakeNode<BlockStatement>(false, statements);
+
+    Declarations::CreateMethod(container_type, constructor_name,
+                               constructor_signature, false, constructor_body);
+  }
 }
 
 void DeclarationVisitor::Visit(ClassDeclaration* decl) {
@@ -243,14 +356,15 @@ void DeclarationVisitor::Visit(ClassDeclaration* decl) {
   // another class, it's the size of the extended class, otherwise zero.
   size_t first_field_offset = 0;
   if (decl->extends) {
-    const Type* extends_type = Declarations::LookupType(*decl->extends);
+    const ClassType* super_class =
+        ClassType::DynamicCast(Declarations::LookupType(*decl->extends));
     if (*decl->extends != "Tagged") {
-      if (!extends_type->IsClassType()) {
+      if (super_class == nullptr) {
         ReportError(
             "class \"", decl->name,
             "\" must extend either Tagged or an already declared class");
       }
-      first_field_offset = ClassType::DynamicCast(extends_type)->size();
+      first_field_offset = ClassType::DynamicCast(super_class)->size();
     }
   }
 
@@ -317,6 +431,7 @@ void DeclarationVisitor::Visit(ClassDeclaration* decl) {
     load_signature.parameter_names.push_back("o");
     load_signature.parameter_types.types.push_back(new_class);
     load_signature.parameter_types.var_args = false;
+    load_signature.parameter_types.has_this = false;
     load_signature.return_type = field.name_and_type.type;
     Statement* load_body =
         MakeNode<ReturnStatement>(MakeNode<LoadObjectFieldExpression>(
@@ -336,6 +451,7 @@ void DeclarationVisitor::Visit(ClassDeclaration* decl) {
     store_signature.parameter_types.types.push_back(new_class);
     store_signature.parameter_types.types.push_back(field.name_and_type.type);
     store_signature.parameter_types.var_args = false;
+    store_signature.parameter_types.has_this = false;
     store_signature.return_type = TypeOracle::GetVoidType();
     Statement* store_body =
         MakeNode<ExpressionStatement>(MakeNode<StoreObjectFieldExpression>(
@@ -343,6 +459,8 @@ void DeclarationVisitor::Visit(ClassDeclaration* decl) {
     Declarations::DeclareMacro(store_macro_name, base::nullopt, store_signature,
                                false, store_body, store_operator_name);
   }
+
+  Visit(new_class, decl->methods);
 
   GlobalContext::Get().RegisterClass(decl->name, new_class);
 }

@@ -22,7 +22,7 @@ Signature FileVisitor::MakeSignature(const CallableNodeSignature* signature) {
   Signature result{signature->parameters.names,
                    arguments_variable,
                    {GetTypeVector(signature->parameters.types),
-                    signature->parameters.has_varargs},
+                    signature->parameters.has_varargs, false},
                    signature->parameters.implicit_count,
                    Declarations::GetType(signature->return_type),
                    definition_vector};
