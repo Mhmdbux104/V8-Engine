@@ -17,6 +17,7 @@
 #include "src/objects.h"
 #include "src/objects/intl-objects.h"
 #include "src/objects/managed.h"
+#include "unicode/numberformatter.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -59,7 +60,9 @@ class JSNumberFormat : public JSObject {
       const icu::NumberFormat& fmt, double number, Handle<String> unit);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> FormatNumber(
-      Isolate* isolate, const icu::NumberFormat& number_format, double number);
+      Isolate* isolate,
+      const icu::number::LocalizedNumberFormatter& number_format,
+      double number);
 
   static std::set<std::string> GetAvailableLocales();
 
@@ -95,12 +98,13 @@ class JSNumberFormat : public JSObject {
   inline CurrencyDisplay currency_display() const;
 
 // Layout description.
-#define JS_NUMBER_FORMAT_FIELDS(V)       \
-  V(kLocaleOffset, kTaggedSize)          \
-  V(kICUNumberFormatOffset, kTaggedSize) \
-  V(kBoundFormatOffset, kTaggedSize)     \
-  V(kFlagsOffset, kTaggedSize)           \
-  /* Total size. */                      \
+#define JS_NUMBER_FORMAT_FIELDS(V)                   \
+  V(kLocaleOffset, kTaggedSize)                      \
+  V(kICUNumberFormatOffset, kTaggedSize)             \
+  V(kICULocalizedNumberFormatterOffset, kTaggedSize) \
+  V(kBoundFormatOffset, kTaggedSize)                 \
+  V(kFlagsOffset, kTaggedSize)                       \
+  /* Total size. */                                  \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize, JS_NUMBER_FORMAT_FIELDS)
@@ -124,6 +128,8 @@ class JSNumberFormat : public JSObject {
 
   DECL_ACCESSORS2(locale, String)
   DECL_ACCESSORS2(icu_number_format, Managed<icu::NumberFormat>)
+  DECL_ACCESSORS2(icu_localized_number_formatter,
+                  Managed<icu::number::LocalizedNumberFormatter>)
   DECL_ACCESSORS(bound_format, Object)
   DECL_INT_ACCESSORS(flags)
 

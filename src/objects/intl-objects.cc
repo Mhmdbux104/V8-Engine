@@ -926,7 +926,7 @@ MaybeHandle<Object> Intl::StringLocaleCompare(Isolate* isolate,
   if (can_cache) {
     isolate->set_icu_object_in_cache(
         Isolate::ICUObjectCacheType::kDefaultCollator,
-        std::static_pointer_cast<icu::UObject>(
+        std::static_pointer_cast<icu::UMemory>(
             collator->icu_collator()->get()));
   }
   icu::Collator* icu_collator = collator->icu_collator()->raw();
@@ -971,9 +971,10 @@ MaybeHandle<String> Intl::NumberToLocaleString(Isolate* isolate,
   bool can_cache =
       locales->IsUndefined(isolate) && options->IsUndefined(isolate);
   if (can_cache) {
-    icu::NumberFormat* cached_number_format =
-        static_cast<icu::NumberFormat*>(isolate->get_cached_icu_object(
-            Isolate::ICUObjectCacheType::kDefaultNumberFormat));
+    icu::number::LocalizedNumberFormatter* cached_number_format =
+        static_cast<icu::number::LocalizedNumberFormatter*>(
+            isolate->get_cached_icu_object(
+                Isolate::ICUObjectCacheType::kDefaultNumberFormat));
     // We may use the cached icu::NumberFormat for a fast path.
     if (cached_number_format != nullptr) {
       return JSNumberFormat::FormatNumber(isolate, *cached_number_format,
@@ -994,13 +995,13 @@ MaybeHandle<String> Intl::NumberToLocaleString(Isolate* isolate,
   if (can_cache) {
     isolate->set_icu_object_in_cache(
         Isolate::ICUObjectCacheType::kDefaultNumberFormat,
-        std::static_pointer_cast<icu::UObject>(
-            number_format->icu_number_format()->get()));
+        std::static_pointer_cast<icu::UMemory>(
+            number_format->icu_localized_number_formatter()->get()));
   }
 
   // Return FormatNumber(numberFormat, x).
-  icu::NumberFormat* icu_number_format =
-      number_format->icu_number_format()->raw();
+  icu::number::LocalizedNumberFormatter* icu_number_format =
+      number_format->icu_localized_number_formatter()->raw();
   return JSNumberFormat::FormatNumber(isolate, *icu_number_format, number);
 }
 
@@ -1061,11 +1062,10 @@ Maybe<int> GetNumberOption(Isolate* isolate, Handle<JSReceiver> options,
 
 }  // namespace
 
-Maybe<bool> Intl::SetNumberFormatDigitOptions(Isolate* isolate,
-                                              icu::DecimalFormat* number_format,
-                                              Handle<JSReceiver> options,
-                                              int mnfd_default,
-                                              int mxfd_default) {
+Maybe<bool> Intl::SetNumberFormatDigitOptions(
+    Isolate* isolate, icu::DecimalFormat* number_format,
+    icu::number::Precision* precision, icu::number::IntegerWidth* integerWidth,
+    Handle<JSReceiver> options, int mnfd_default, int mxfd_default) {
   CHECK_NOT_NULL(number_format);
 
   // 5. Let mnid be ? GetNumberOption(options, "minimumIntegerDigits,", 1, 21,
@@ -1115,12 +1115,14 @@ Maybe<bool> Intl::SetNumberFormatDigitOptions(Isolate* isolate,
 
   // 11. Set intlObj.[[MinimumIntegerDigits]] to mnid.
   number_format->setMinimumIntegerDigits(mnid);
+  if (integerWidth) *integerWidth = icu::number::IntegerWidth::zeroFillTo(mnid);
 
   // 12. Set intlObj.[[MinimumFractionDigits]] to mnfd.
   number_format->setMinimumFractionDigits(mnfd);
 
   // 13. Set intlObj.[[MaximumFractionDigits]] to mxfd.
   number_format->setMaximumFractionDigits(mxfd);
+  if (precision) *precision = precision->minMaxFraction(mnfd, mxfd);
 
   bool significant_digits_used = false;
   // 14. If mnsd is not undefined or mxsd is not undefined, then
@@ -1145,10 +1147,12 @@ Maybe<bool> Intl::SetNumberFormatDigitOptions(Isolate* isolate,
 
     // 14. d. Set intlObj.[[MaximumSignificantDigits]] to mxsd.
     number_format->setMaximumSignificantDigits(mxsd);
+    if (precision) *precision = precision->minMaxSignificantDigits(mnsd, mxsd);
   }
 
   number_format->setSignificantDigitsUsed(significant_digits_used);
   number_format->setRoundingMode(icu::DecimalFormat::kRoundHalfUp);
+
   return Just(true);
 }
 

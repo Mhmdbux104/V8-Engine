@@ -165,7 +165,7 @@ MaybeHandle<JSPluralRules> JSPluralRules::Initialize(
 
   // 9. Perform ? SetNumberFormatDigitOptions(pluralRules, options, 0, 3).
   Maybe<bool> done = Intl::SetNumberFormatDigitOptions(
-      isolate, icu_decimal_format.get(), options, 0, 3);
+      isolate, icu_decimal_format.get(), nullptr, nullptr, options, 0, 3);
   MAYBE_RETURN(done, MaybeHandle<JSPluralRules>());
 
   Handle<Managed<icu::PluralRules>> managed_plural_rules =

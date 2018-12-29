@@ -28,7 +28,13 @@ class Collator;
 class DecimalFormat;
 class SimpleDateFormat;
 class UnicodeString;
-}
+
+namespace number {
+class Precision;
+class IntegerWidth;
+}  // namespace number
+
+}  // namespace U_ICU_NAMESPACE
 
 namespace v8 {
 namespace internal {
@@ -170,7 +176,9 @@ class Intl {
   // ecma402/#sec-setnfdigitoptions
   V8_WARN_UNUSED_RESULT static Maybe<bool> SetNumberFormatDigitOptions(
       Isolate* isolate, icu::DecimalFormat* number_format,
-      Handle<JSReceiver> options, int mnfd_default, int mxfd_default);
+      icu::number::Precision* precision,
+      icu::number::IntegerWidth* integerWidth, Handle<JSReceiver> options,
+      int mnfd_default, int mxfd_default);
 
   static icu::Locale CreateICULocale(const std::string& bcp47_locale);
 

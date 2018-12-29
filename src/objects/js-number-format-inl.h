@@ -23,6 +23,9 @@ OBJECT_CONSTRUCTORS_IMPL(JSNumberFormat, JSObject)
 ACCESSORS2(JSNumberFormat, locale, String, kLocaleOffset)
 ACCESSORS2(JSNumberFormat, icu_number_format, Managed<icu::NumberFormat>,
            kICUNumberFormatOffset)
+ACCESSORS2(JSNumberFormat, icu_localized_number_formatter,
+           Managed<icu::number::LocalizedNumberFormatter>,
+           kICULocalizedNumberFormatterOffset)
 ACCESSORS(JSNumberFormat, bound_format, Object, kBoundFormatOffset)
 SMI_ACCESSORS(JSNumberFormat, flags, kFlagsOffset)
 
