@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a6bcaa7_7a07572f",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-30T17:18:01Z",
+      "side": 1,
+      "message": "It would be great to remove this flag, as the natives object isn\u0027t really useful. I noticed Node was unnecessarily using this flag in a test (Node Dry Run failure, see PS7 dry run), so I left it in but \"deprecated\" it. I\u0027ve opened a PR on Node to remove this flag (https://github.com/nodejs/node/pull/25275).\n\nOutside of Chrome and Node, and I\u0027m not sure about usage.\nHow should I proceed?\n1) Deprecate and add an empty object to global (Base..PS9)\n  - Most backwards compatible. Minimal impact on users specifying this flag AND (for whatever reason) relying on this object on global.\n2) Deprecate and do NOT add anything to global. (Current PS, PS12)\n  - Users unnecessarily specifying flag won\u0027t be broke (avoids flag doesn\u0027t exist error)\n  - Breaks users specifying the flag and relying on this object on global.\n3) Remove flag and behavior completely (Base..PS7)\n  - Breaks both users (unnecessarily using flag, using flag for the object on global)\n\nThanks!",
+      "revId": "83aed919d5d630d58c38e13c43fb01e0995d92a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

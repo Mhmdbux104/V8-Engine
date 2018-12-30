@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecf2ec3f_c9d801b3",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-30T17:18:01Z",
+      "side": 0,
+      "message": "I REMOVED this functions. The only usage I could see were in comments in Chrome: https://cs.chromium.org/chromium/src/third_party/blink/renderer/core/streams/CommonOperations.js?l\u003d45-60\u0026rcl\u003d7669b049636b679e8f5a98e752de3aed1a83ea9b\n\nIs this okay to remove `log` and `logStackTrace`?",
+      "revId": "97628eeeb9134a4b44b8854f4d0fde0115467dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
