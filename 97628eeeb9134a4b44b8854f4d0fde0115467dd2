@@ -16,6 +16,41 @@
       "revId": "97628eeeb9134a4b44b8854f4d0fde0115467dd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4adb6404_4fa77960",
+        "filename": "src/js/prologue.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T09:43:27Z",
+      "side": 0,
+      "message": "sgtm if they\u0027re unused. I didn\u0027t find anything else either.",
+      "parentUuid": "ecf2ec3f_c9d801b3",
+      "revId": "97628eeeb9134a4b44b8854f4d0fde0115467dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "869c4dd8_09092b69",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4299,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T09:43:27Z",
+      "side": 0,
+      "message": "Should this be 0 now? We could check that",
+      "revId": "97628eeeb9134a4b44b8854f4d0fde0115467dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

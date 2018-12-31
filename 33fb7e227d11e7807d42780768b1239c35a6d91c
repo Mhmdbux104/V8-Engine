@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16d27e7f_01fbf745",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T09:43:27Z",
+      "side": 1,
+      "message": "nit: Adding an \u0027isolate\u0027 var here would make the diff easier to read.",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97a523f7_c08a68f3",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4074,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T09:43:27Z",
+      "side": 1,
+      "message": "nit: add a helper that takes a const char* name, to stay somewhat consistent with Adam\u0027s recent cleanups.",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eadeb53_c626f75d",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4796,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T09:43:27Z",
+      "side": 1,
+      "message": "Is it extras_ or extra_? Let\u0027s keep that consistent.",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e3f889_a2f3e589",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T09:43:27Z",
+      "side": 1,
+      "message": "Extras",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80a95492_077c42d4",
+        "filename": "src/builtins/extra-utils.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T09:43:27Z",
+      "side": 1,
+      "message": "extras (also in the filename)",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ca811c6_b4ad2b3f",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T09:43:27Z",
+      "side": 1,
+      "message": "Let\u0027s add a TODO + a linked bug if we need to revisit later.",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7041acc6_7d67781c",
+        "filename": "src/snapshot/natives-external.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T09:43:27Z",
+      "side": 1,
+      "message": "nit: the name could be improved (it\u0027s unclear whether \u0027read\u0027 is past tense or not and what the variable means). I\u0027d also be okay with just switching the test to NativesHodler\u003cEXTRAS\u003e below.",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

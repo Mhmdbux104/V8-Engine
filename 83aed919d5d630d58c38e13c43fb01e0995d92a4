@@ -16,6 +16,24 @@
       "revId": "83aed919d5d630d58c38e13c43fb01e0995d92a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "236f7ba7_6652e321",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T09:43:27Z",
+      "side": 1,
+      "message": "Updating node + then removing the flag (option 3) seems like a good idea if we\u0027re confident the flag is unused.",
+      "parentUuid": "2a6bcaa7_7a07572f",
+      "revId": "83aed919d5d630d58c38e13c43fb01e0995d92a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
