@@ -16,6 +16,41 @@
       "revId": "bbac3b2d9cc37fe1f749b2bc0011b30ffd4b7d80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02adddc1_6ddd51d1",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T08:53:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9743322_cdb2d706",
+      "revId": "bbac3b2d9cc37fe1f749b2bc0011b30ffd4b7d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f42d35d8_8bc22abc",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T08:53:23Z",
+      "side": 1,
+      "message": "Would it be a more natural fix to move the CannotUseSameArrayAccessor call here outside the \u0027if (k \u003e 0)\u0027, wdyt?",
+      "revId": "bbac3b2d9cc37fe1f749b2bc0011b30ffd4b7d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
