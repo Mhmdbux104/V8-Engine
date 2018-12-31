@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4e0c58c8_d570fe78",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-31T18:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d27e7f_01fbf745",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97a523f7_c08a68f3",
         "filename": "src/bootstrapper.cc",
         "patchSetId": 13
@@ -33,6 +51,24 @@
       "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1017721_e6aa5088",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4074,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-31T18:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a523f7_c08a68f3",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "545cd166_ef6b56a1",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4796,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-31T18:44:34Z",
+      "side": 1,
+      "message": "Done, good catch!",
+      "parentUuid": "9eadeb53_c626f75d",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89e3f889_a2f3e589",
         "filename": "src/builtins/builtins-definitions.h",
         "patchSetId": 13
@@ -67,6 +121,24 @@
       "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d218bfd_98d03d46",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-31T18:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89e3f889_a2f3e589",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "dc127757_25610720",
+        "filename": "src/builtins/extra-utils.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-31T18:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80a95492_077c42d4",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ca811c6_b4ad2b3f",
         "filename": "src/flag-definitions.h",
         "patchSetId": 13
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "08f3c9c4_8c976940",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-31T18:44:34Z",
+      "side": 1,
+      "message": "Latest PS is going with option 3 (Removal of flag).",
+      "parentUuid": "7ca811c6_b4ad2b3f",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7041acc6_7d67781c",
         "filename": "src/snapshot/natives-external.cc",
         "patchSetId": 13
@@ -118,6 +226,24 @@
       "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92976b3c_f44c7cd2",
+        "filename": "src/snapshot/natives-external.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-31T18:44:34Z",
+      "side": 1,
+      "message": "Done, switched the test to NativesHodler\u003cEXTRAS\u003e.",
+      "parentUuid": "7041acc6_7d67781c",
+      "revId": "33fb7e227d11e7807d42780768b1239c35a6d91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

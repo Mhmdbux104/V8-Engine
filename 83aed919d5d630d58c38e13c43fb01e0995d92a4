@@ -34,6 +34,24 @@
       "revId": "83aed919d5d630d58c38e13c43fb01e0995d92a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2743a5cd_f2976d6d",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-31T18:44:34Z",
+      "side": 1,
+      "message": "Done, going with option 3. I\u0027ll wait for my Node PR to be merged.",
+      "parentUuid": "236f7ba7_6652e321",
+      "revId": "83aed919d5d630d58c38e13c43fb01e0995d92a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
