@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be8ef9e0_e42e3b76",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T10:44:54Z",
+      "side": 1,
+      "message": "alpha-sort please if possible. Not sure if there\u0027s any ordering constraints here for namespaces.",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf2dd77_93828614",
+        "filename": "benchmarks/micro/startsWith-perf.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T10:44:54Z",
+      "side": 1,
+      "message": "Benchmarks in this directory aren\u0027t tracked anywhere afaik. Things in test/js-perf-test/Strings/ are, that seems like a better spot to me.",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "116cc108_6b311e9c",
+        "filename": "benchmarks/micro/startsWith-perf.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T10:44:54Z",
+      "side": 1,
+      "message": "fyi, this won\u0027t test all combinations of str and start.",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8594adbf_6804f565",
+        "filename": "benchmarks/micro/startsWith-perf.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T10:44:54Z",
+      "side": 1,
+      "message": "Not sure this measures what we want; the first startsWith call will probably flatten the strings.",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "714a440d_b372041b",
+        "filename": "benchmarks/micro/startsWith-perf.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T10:44:54Z",
+      "side": 1,
+      "message": "Likewise here (also the concated starts will never match, startsWith always iterates the entire subject, and the behavior will be very different from the other benchmarks.",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2a989f9_70436f41",
+        "filename": "benchmarks/micro/startsWith-perf.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T10:44:54Z",
+      "side": 1,
+      "message": "And here, at this point all strings have probably been flattened.",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ae9a692_903f351d",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T10:44:54Z",
+      "side": 1,
+      "message": "nit: we could just inline this call in the condition below",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f27caa7d_a1b83353",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T10:44:54Z",
+      "side": 1,
+      "message": "nit: not too important but imo this is easier to read with a bit of restructuring:\n\n let i \u003d 0;\n let j \u003d start;\n while (i \u003c searchlength) {\n   ...\n   i++;\n   j++;\n }",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b372c70_cf43c36e",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T10:44:54Z",
+      "side": 1,
+      "message": "I don\u0027t think this can happen, see https://cs.chromium.org/chromium/src/v8/src/objects/string.h?l\u003d352\u0026rcl\u003dc49505f1389190661532a9305ba0c20546292768\n\nIt should be okay to make this branch unreachable or assert(IsSmi) for both this and strIndex.",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffcd7a0c_23896ec1",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T10:44:54Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99744020_a606eee5",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2018-12-31T10:44:54Z",
+      "side": 1,
+      "message": "Please add DCHECKs here verifying that start and start + searchLength is in bounds.",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
