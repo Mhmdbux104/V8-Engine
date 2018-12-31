@@ -58,6 +58,7 @@ namespace array {
   builtin LoadJoinTypedElement<T: type>(
       context: Context, receiver: JSReceiver, k: Number): Object {
     const typedArray: JSTypedArray = UnsafeCast<JSTypedArray>(receiver);
+    assert(!IsDetachedBuffer(typedArray.buffer));
     return typed_array::LoadFixedTypedArrayElementAsTagged(
         typedArray.data_ptr, UnsafeCast<Smi>(k),
         typed_array::KindForArrayType<T>(), SMI_PARAMETERS);
@@ -117,7 +118,6 @@ namespace array {
     if constexpr (useToLocaleString) {
       if (IsDetachedBuffer(typedArray.buffer)) goto Cannot;
     }
-    assert(!IsDetachedBuffer(typedArray.buffer));
     goto Can;
   }
 
@@ -292,14 +292,14 @@ namespace array {
 
     // 7. Repeat, while k < len
     while (k < len) {
+      if (CannotUseSameArrayAccessor<T>(
+              useToLocaleString, loadFn, receiver, initialMap, lengthNumber))
+        deferred {
+          loadFn = LoadJoinElement<GenericElementsAccessor>;
+        }
       if (k > 0) {
         // a. If k > 0, let R be the string-concatenation of R and sep.
         nofSeparators = nofSeparators + 1;
-        if (CannotUseSameArrayAccessor<T>(
-                useToLocaleString, loadFn, receiver, initialMap, lengthNumber))
-          deferred {
-            loadFn = LoadJoinElement<GenericElementsAccessor>;
-          }
       }
 
       // b. Let element be ? Get(O, ! ToString(k)).
