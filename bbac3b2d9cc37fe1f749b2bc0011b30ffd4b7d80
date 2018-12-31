@@ -51,6 +51,24 @@
       "revId": "bbac3b2d9cc37fe1f749b2bc0011b30ffd4b7d80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2ce5487_0dab0d40",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2018-12-31T15:34:54Z",
+      "side": 1,
+      "message": "Done. Much simpler, thanks!",
+      "parentUuid": "f42d35d8_8bc22abc",
+      "revId": "bbac3b2d9cc37fe1f749b2bc0011b30ffd4b7d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
