@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f0c5e38_85860058",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2845,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2018-12-31T16:17:59Z",
+      "side": 1,
+      "message": "In my understanding class literals are the only ones that are allowed in parameter initializers that have their own scope, but not totally sure.",
+      "revId": "3beaa72983333ac467eda2f4e7475f816c6aae1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
