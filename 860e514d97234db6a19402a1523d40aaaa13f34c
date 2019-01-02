@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "260816c7_28c3c54a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-02T16:12:23Z",
+      "side": 1,
+      "message": "Why do we need this extra scope?",
+      "range": {
+        "startLine": 138,
+        "startChar": 25,
+        "endLine": 138,
+        "endChar": 57
+      },
+      "revId": "860e514d97234db6a19402a1523d40aaaa13f34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
