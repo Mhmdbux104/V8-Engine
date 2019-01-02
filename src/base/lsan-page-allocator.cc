@@ -7,6 +7,7 @@
 #include "src/base/logging.h"
 
 #if defined(LEAK_SANITIZER)
+#error I think this is dead code.
 #include <sanitizer/lsan_interface.h>
 #endif
 
