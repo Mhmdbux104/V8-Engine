@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d6cbc58_359d86c4",
+        "filename": "src/trap-handler/handler-outside-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2019-01-02T17:06:23Z",
+      "side": 1,
+      "message": "I don’t love the same-line style particularly for control flow, but if it’s permitted in the v8 codebase, I’m not in a position to complain.",
+      "revId": "d2c6c8779c6eb6ebfb96d9827fd767624145f942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
