@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "80d8a5bd_ac85f87a",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-02T10:18:00Z",
+      "side": 1,
+      "message": "Fixed it in the merged version",
+      "parentUuid": "ebffc421_07a5dbe5",
+      "range": {
+        "startLine": 186,
+        "startChar": 40,
+        "endLine": 186,
+        "endChar": 53
+      },
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ba35093_6d1fcb2c",
         "filename": "tools/v8_presubmit.py",
         "patchSetId": 2
@@ -68,6 +92,30 @@
       "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f491339_06e34f20",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-02T10:18:00Z",
+      "side": 1,
+      "message": "The latest implementation uses superclasses rather than decorators, no more empty try-catch statements",
+      "parentUuid": "1ba35093_6d1fcb2c",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 13
+      },
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "b652d5f7_c6d85a38",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-02T10:18:00Z",
+      "side": 1,
+      "message": "@sergiyb, the latest version had a new superclass, which makes the variable available everywhere",
+      "parentUuid": "bf290e59_32617fea",
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ec7dbaf_dad7f569",
         "filename": "tools/v8_presubmit.py",
         "patchSetId": 2
@@ -126,6 +192,30 @@
       "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c209878d_d1baf383",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-02T10:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec7dbaf_dad7f569",
+      "range": {
+        "startLine": 679,
+        "startChar": 77,
+        "endLine": 679,
+        "endChar": 91
+      },
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +262,54 @@
       "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "271f4f1f_13d25a84",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-02T10:18:00Z",
+      "side": 1,
+      "message": "Pydocs for TorqueFormatProcessor: \"Check .tq files to verify they follow the Torque style guide.\"\n\nSounds like linting to me, I\u0027ll change it to TorqueLintProcessor, just like CppLintProcessor.",
+      "parentUuid": "9cd5d671_3cf52ec8",
+      "range": {
+        "startLine": 700,
+        "startChar": 13,
+        "endLine": 700,
+        "endChar": 34
+      },
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b4b381a_71aebb7d",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-02T10:18:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a677a1c_3816cc97",
+      "range": {
+        "startLine": 700,
+        "startChar": 80,
+        "endLine": 700,
+        "endChar": 83
+      },
+      "revId": "45f46ff8473073417f6656e90baa05dc8496e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
