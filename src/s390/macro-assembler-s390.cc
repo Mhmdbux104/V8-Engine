@@ -3515,13 +3515,8 @@ void TurboAssembler::LoadIntLiteral(Register dst, int value) {
 
 void TurboAssembler::LoadSmiLiteral(Register dst, Smi smi) {
   intptr_t value = static_cast<intptr_t>(smi.ptr());
-#if V8_TARGET_ARCH_S390X
-  DCHECK_EQ(value & 0xFFFFFFFF, 0);
-  // The smi value is loaded in upper 32-bits.  Lower 32-bit are zeros.
-  llihf(dst, Operand(value >> 32));
-#else
+  DCHECK(is_int32(value));
   llilf(dst, Operand(value));
-#endif
 }
 
 void TurboAssembler::LoadDoubleLiteral(DoubleRegister result, uint64_t value,
@@ -3556,17 +3551,8 @@ void TurboAssembler::LoadFloat32Literal(DoubleRegister result, float value,
 }
 
 void TurboAssembler::CmpSmiLiteral(Register src1, Smi smi, Register scratch) {
-#if V8_TARGET_ARCH_S390X
-  if (CpuFeatures::IsSupported(DISTINCT_OPS)) {
-    cih(src1, Operand(static_cast<intptr_t>(smi.ptr()) >> 32));
-  } else {
-    LoadSmiLiteral(scratch, smi);
-    cgr(src1, scratch);
-  }
-#else
   // CFI takes 32-bit immediate.
   cfi(src1, Operand(smi));
-#endif
 }
 
 // Load a "pointer" sized value from the memory location
