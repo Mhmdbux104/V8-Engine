@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fef9a245_f335797d",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-02T16:24:13Z",
+      "side": 1,
+      "message": "Updated, including a name change for the enum.",
+      "parentUuid": "f3522bc8_0f811faa",
+      "revId": "5b1628b6b22c8de30e1dc7a4bb2922b1d392fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fba85c3_f8bab93f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 19
@@ -39,6 +57,30 @@
       "revId": "5b1628b6b22c8de30e1dc7a4bb2922b1d392fbc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61bda1d_61dbaa6a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3104,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-02T16:24:13Z",
+      "side": 1,
+      "message": "Probably not, done.",
+      "parentUuid": "6fba85c3_f8bab93f",
+      "range": {
+        "startLine": 3103,
+        "startChar": 4,
+        "endLine": 3104,
+        "endChar": 16
+      },
+      "revId": "5b1628b6b22c8de30e1dc7a4bb2922b1d392fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "71eacf7c_3de92e22",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3339,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-02T16:24:13Z",
+      "side": 1,
+      "message": "Done (except for the BuildAssignment).",
+      "parentUuid": "4e1e1326_0f883dda",
+      "range": {
+        "startLine": 3332,
+        "startChar": 6,
+        "endLine": 3339,
+        "endChar": 5
+      },
+      "revId": "5b1628b6b22c8de30e1dc7a4bb2922b1d392fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de9e84d7_f5ecb6c0",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 19
@@ -79,6 +145,24 @@
       "revId": "5b1628b6b22c8de30e1dc7a4bb2922b1d392fbc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f655e3d9_66b2398f",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-02T16:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de9e84d7_f5ecb6c0",
+      "revId": "5b1628b6b22c8de30e1dc7a4bb2922b1d392fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
