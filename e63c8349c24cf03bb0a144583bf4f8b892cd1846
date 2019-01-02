@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aca28df8_4e9efd2b",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-02T17:27:50Z",
+      "side": 1,
+      "message": "I don\u0027t think you should do this change here. We should increase the number of `int` uses in V8, not decrease it.\n\nIf you really insist, then you can delete the DCHECK_LE(0, code). I guess that\u0027s the reason why you want to do the change in the first place.",
+      "revId": "e63c8349c24cf03bb0a144583bf4f8b892cd1846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
