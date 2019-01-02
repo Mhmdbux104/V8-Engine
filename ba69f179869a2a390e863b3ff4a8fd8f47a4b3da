@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6707f3a_ced82965",
+        "filename": "test/mjsunit/regress/regress-917988.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-02T12:10:07Z",
+      "side": 1,
+      "message": "hey, sorry, what I meant was destructuring assignment from a class into an object pattern, e.g.\n\nfunction f({p,q} \u003d class c { ... }) {}",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "ba69f179869a2a390e863b3ff4a8fd8f47a4b3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
