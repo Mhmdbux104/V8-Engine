@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab076922_7f65d4b1",
+        "filename": "src/wasm/baseline/mips/liftoff-assembler-mips.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-02T10:01:42Z",
+      "side": 0,
+      "message": "Note: This looks like a bug in the existing code. In all other place, the index of stack slot for the high word is one above that for the low word.",
+      "revId": "b0052f7ef20aaab53d8fc62c14e2c9b4c30b8a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
