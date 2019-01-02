@@ -1055,6 +1055,7 @@ class JSFunction : public JSObject {
   void ClearTypeFeedbackInfo();
 
   // Resets function to clear compiled data after bytecode has been flushed.
+  inline bool NeedsResetDueToFlushedBytecode();
   inline void ResetIfBytecodeFlushed();
 
   inline bool has_prototype_slot() const;
