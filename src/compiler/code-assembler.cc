@@ -176,14 +176,18 @@ Handle<Code> CodeAssembler::GenerateCode(CodeAssemblerState* state,
   Handle<Code> code;
   Graph* graph = rasm->ExportForOptimization();
 
-  code =
-      Pipeline::GenerateCodeForCodeStub(
-          rasm->isolate(), rasm->call_descriptor(), graph, state->kind_,
-          state->name_, state->builtin_index_, rasm->poisoning_level(), options)
-          .ToHandleChecked();
+  code = Pipeline::GenerateCodeForCodeStub(
+             rasm->isolate(), rasm->call_descriptor(), graph,
+             rasm->source_positions(), state->kind_, state->name_,
+             state->builtin_index_, rasm->poisoning_level(), options)
+             .ToHandleChecked();
 
   state->code_generated_ = true;
   return code;
+}
+
+SourcePositionTable* CodeAssembler::source_positions() {
+  return raw_assembler()->source_positions();
 }
 
 bool CodeAssembler::Is64() const { return raw_assembler()->machine()->Is64(); }
@@ -424,10 +428,20 @@ void CodeAssembler::Comment(std::string str) {
   raw_assembler()->Comment(str);
 }
 
+void CodeAssembler::SetSourcePosition(const char* file, int line, int column) {
+  int inlining_id =
+      raw_assembler()->isolate()->AddExternallyCompiledFilename(file);
+  SourcePosition p(line, column, inlining_id);
+  DCHECK(p.ExternalLine() == line);
+  raw_assembler()->SetCurrentPosition(
+      SourcePosition(line, column, inlining_id));
+}
+
 void CodeAssembler::Bind(Label* label) { return label->Bind(); }
 
 #if DEBUG
 void CodeAssembler::Bind(Label* label, AssemblerDebugInfo debug_info) {
+  SetSourcePosition(debug_info.file, debug_info.line, 0);
   return label->Bind(debug_info);
 }
 #endif  // DEBUG
