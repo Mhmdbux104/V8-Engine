@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46d5f814_d6d0c3b5",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1906,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-02T11:57:31Z",
+      "side": 1,
+      "message": "Can we convert a few more and have a block of unique_ptr and a block of raw pointers?",
+      "range": {
+        "startLine": 1906,
+        "startChar": 7,
+        "endLine": 1906,
+        "endChar": 17
+      },
+      "revId": "054f32b4babea8e6c4354aee17fd8c0db4e97d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
