@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8be75fbc_46789611",
+        "filename": "test/inspector/runtime/console-api-formatting.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-01-02T23:34:47Z",
+      "side": 1,
+      "message": "If you replace this line the following end, stack trace will be nicer:\n//# sourceURL\u003dtest.js`, 8, 26);",
+      "revId": "948dbe373bf36b01b7c1f39108ebad9b4e3b5bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa272f53_9244a837",
+        "filename": "test/inspector/runtime/console-api-formatting.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-01-02T23:34:47Z",
+      "side": 1,
+      "message": "Perhaps, we can pass \"1\" to setMaxCallStackSizeToCapture and just print the top frame? That should not be verbose, but will also have line numbers. WDYT?",
+      "revId": "948dbe373bf36b01b7c1f39108ebad9b4e3b5bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
