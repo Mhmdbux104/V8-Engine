@@ -628,7 +628,7 @@ class Heap {
 
   GCTracer* tracer() { return tracer_; }
 
-  MemoryAllocator* memory_allocator() { return memory_allocator_; }
+  MemoryAllocator* memory_allocator() { return memory_allocator_.get(); }
 
   inline Isolate* isolate();
 
@@ -1903,7 +1903,7 @@ class Heap {
   MinorMarkCompactCollector* minor_mark_compact_collector_ = nullptr;
   ScavengerCollector* scavenger_collector_ = nullptr;
   ArrayBufferCollector* array_buffer_collector_ = nullptr;
-  MemoryAllocator* memory_allocator_ = nullptr;
+  std::unique_ptr<MemoryAllocator> memory_allocator_;
   StoreBuffer* store_buffer_ = nullptr;
   HeapController* heap_controller_ = nullptr;
   IncrementalMarking* incremental_marking_ = nullptr;

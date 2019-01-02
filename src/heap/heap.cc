@@ -4363,8 +4363,8 @@ void Heap::SetUp() {
       ~kMmapRegionMask;
 
   // Set up memory allocator.
-  memory_allocator_ =
-      new MemoryAllocator(isolate_, MaxReserved(), code_range_size_);
+  memory_allocator_.reset(
+      new MemoryAllocator(isolate_, MaxReserved(), code_range_size_));
 
   store_buffer_ = new StoreBuffer(this);
 
@@ -4698,8 +4698,7 @@ void Heap::TearDown() {
   delete store_buffer_;
   store_buffer_ = nullptr;
 
-  delete memory_allocator_;
-  memory_allocator_ = nullptr;
+  memory_allocator_.reset();
 }
 
 void Heap::AddGCPrologueCallback(v8::Isolate::GCCallbackWithData callback,
