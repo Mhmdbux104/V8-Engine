@@ -128,7 +128,7 @@ Handle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
 
   status = U_ZERO_ERROR;
 
-  Handle<String> locale = Handle<String>(collator->locale(), isolate);
+  // Handle<String> locale = Handle<String>(collator->locale(), isolate);
 
   icu::Locale icu_locale(icu_collator->getLocale(ULOC_VALID_LOCALE, status));
   CHECK(U_SUCCESS(status));
@@ -155,6 +155,31 @@ Handle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
     }
   }
 
+  std::string tag;
+  if (length > 0 && U_SUCCESS(status)) {
+    const char* collation_value =
+        uloc_toUnicodeLocaleType(collation_key, legacy_collation_value);
+    CHECK_NOT_NULL(collation_value);
+
+    if (strcmp(collation_value, "search") == 0) {
+      // We clone the icu::Locale because we don't want the
+      // icu_collator to be affected when we remove the collation key
+      // below.
+      icu::Locale new_icu_locale = icu_locale;
+
+      // The spec forbids the search as a collation value in the
+      // locale tag, so let's filter it out.
+      status = U_ZERO_ERROR;
+      new_icu_locale.setKeywordValue(legacy_collation_key, nullptr, status);
+      CHECK(U_SUCCESS(status));
+      tag = Intl::ToLanguageTag(new_icu_locale);
+    } else {
+      tag = Intl::ToLanguageTag(icu_locale);
+    }
+  } else {
+    tag = Intl::ToLanguageTag(icu_locale);
+  }
+
   // 5. For each row of Table 2, except the header row, in table order, do
   //    ...
   // Table 2: Resolved Options of Collator Instances
@@ -166,10 +191,14 @@ Handle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
   //    [[Collation]]            "collation"
   //    [[Numeric]]              "numeric"              kn
   //    [[CaseFirst]]            "caseFirst"            kf
+  CreateDataPropertyForOptions(
+      isolate, options, isolate->factory()->locale_string(), tag.c_str());
+  /*
   CHECK(JSReceiver::CreateDataProperty(isolate, options,
                                        isolate->factory()->locale_string(),
                                        locale, kDontThrow)
             .FromJust());
+  */
 
   CreateDataPropertyForOptions(isolate, options,
                                isolate->factory()->usage_string(), usage);
@@ -306,9 +335,9 @@ MaybeHandle<JSCollator> JSCollator::Initialize(Isolate* isolate,
                           requested_locales, matcher, relevant_extension_keys);
 
   // 18. Set collator.[[Locale]] to r.[[locale]].
-  Handle<String> locale_str =
-      isolate->factory()->NewStringFromAsciiChecked(r.locale.c_str());
-  collator->set_locale(*locale_str);
+  //  Handle<String> locale_str =
+  //      isolate->factory()->NewStringFromAsciiChecked(r.locale.c_str());
+  //  collator->set_locale(*locale_str);
 
   icu::Locale icu_locale = r.icu_locale;
   DCHECK(!icu_locale.isBogus());
