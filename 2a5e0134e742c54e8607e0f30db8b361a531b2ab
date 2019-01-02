@@ -16,6 +16,24 @@
       "revId": "2a5e0134e742c54e8607e0f30db8b361a531b2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cfacdb4_92a497ad",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-02T17:24:53Z",
+      "side": 1,
+      "message": "What do you think about this alternative style:\n\nint halves \u003d needs_reg_pair(type) ? 2 : 1;\nfor (int i \u003d 0; i \u003c halves; ++i) {\n  RegPairHalf half \u003d i \u003d\u003d 0 ? kLowWord : kHighWord;\n  ...\n}\n\nI am not sure if another method which is called once or twice is more readable than a loop with 1-2 iterations.",
+      "parentUuid": "37513d4b_f7553c07",
+      "revId": "2a5e0134e742c54e8607e0f30db8b361a531b2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
