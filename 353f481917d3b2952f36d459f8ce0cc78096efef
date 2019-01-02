@@ -22,6 +22,30 @@
       "revId": "353f481917d3b2952f36d459f8ce0cc78096efef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9817dd2e_e6fde731",
+        "filename": "src/vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-02T13:44:08Z",
+      "side": 1,
+      "message": "Inside the reinterpret_cast? Yes, makes sense. Even though it\u0027s two lines longer now ;)\nDone.",
+      "parentUuid": "19e9239a_344c0cad",
+      "range": {
+        "startLine": 261,
+        "startChar": 58,
+        "endLine": 261,
+        "endChar": 59
+      },
+      "revId": "353f481917d3b2952f36d459f8ce0cc78096efef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
