@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37513d4b_f7553c07",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-02T17:05:22Z",
+      "side": 1,
+      "message": "I think you should avoid this for loop here. I think it\u0027s complicated, unusual, and unnecessary. Either duplicate the code or extract it into a function.",
+      "revId": "2a5e0134e742c54e8607e0f30db8b361a531b2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
