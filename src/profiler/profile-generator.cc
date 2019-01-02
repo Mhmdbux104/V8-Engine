@@ -18,7 +18,8 @@
 namespace v8 {
 namespace internal {
 
-void SourcePositionTable::SetPosition(int pc_offset, int line) {
+void SourcePositionTable::SetPosition(int pc_offset, int line,
+                                      int inlining_id) {
   DCHECK_GE(pc_offset, 0);
   DCHECK_GT(line, 0);  // The 1-based number of the source line.
   // Check that we are inserting in ascending order, so that the vector remains
@@ -26,8 +27,9 @@ void SourcePositionTable::SetPosition(int pc_offset, int line) {
   DCHECK(pc_offsets_to_lines_.empty() ||
          pc_offsets_to_lines_.back().pc_offset < pc_offset);
   if (pc_offsets_to_lines_.empty() ||
-      pc_offsets_to_lines_.back().line_number != line) {
-    pc_offsets_to_lines_.push_back({pc_offset, line});
+      pc_offsets_to_lines_.back().line_number != line ||
+      pc_offsets_to_lines_.back().inlining_id != inlining_id) {
+    pc_offsets_to_lines_.push_back({pc_offset, line, inlining_id});
   }
 }
 
@@ -37,9 +39,20 @@ int SourcePositionTable::GetSourceLineNumber(int pc_offset) const {
   }
   auto it =
       std::lower_bound(pc_offsets_to_lines_.begin(), pc_offsets_to_lines_.end(),
-                       PCOffsetAndLineNumber{pc_offset, 0});
+                       PCOffsetAndLineNumber{pc_offset, 0, -1});
   if (it != pc_offsets_to_lines_.begin()) --it;
   return it->line_number;
+}
+
+int SourcePositionTable::GetInliningId(int pc_offset) const {
+  if (pc_offsets_to_lines_.empty()) {
+    return SourcePosition::kNotInlined;
+  }
+  auto it =
+      std::lower_bound(pc_offsets_to_lines_.begin(), pc_offsets_to_lines_.end(),
+                       PCOffsetAndLineNumber{pc_offset, 0, -1});
+  if (it != pc_offsets_to_lines_.begin()) --it;
+  return it->inlining_id;
 }
 
 const char* const CodeEntry::kWasmResourceNamePrefix = "wasm ";
@@ -119,17 +132,20 @@ int CodeEntry::GetSourceLine(int pc_offset) const {
   return v8::CpuProfileNode::kNoLineNumberInfo;
 }
 
-void CodeEntry::AddInlineStack(int pc_offset,
+void CodeEntry::AddInlineStack(int inlining_id,
                                std::vector<InlineEntry> inline_stack) {
   EnsureRareData()->inline_locations_.insert(
-      std::make_pair(pc_offset, std::move(inline_stack)));
+      std::make_pair(inlining_id, std::move(inline_stack)));
 }
 
 const std::vector<InlineEntry>* CodeEntry::GetInlineStack(int pc_offset) const {
-  if (!rare_data_ || rare_data_->inline_locations_.empty()) return nullptr;
-  auto it = rare_data_->inline_locations_.lower_bound(pc_offset);
-  if (it != rare_data_->inline_locations_.begin()) it--;
-  return it->second.empty() ? nullptr : &it->second;
+  if (!line_info_) return nullptr;
+
+  int inlining_id = line_info_->GetInliningId(pc_offset);
+  if (inlining_id == SourcePosition::kNotInlined || !rare_data_) return nullptr;
+
+  auto it = rare_data_->inline_locations_.find(inlining_id);
+  return it != rare_data_->inline_locations_.end() ? &it->second : nullptr;
 }
 
 void CodeEntry::set_deopt_info(
