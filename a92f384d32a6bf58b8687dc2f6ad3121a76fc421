@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9062dbae_d6137cb5",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-02T10:12:12Z",
+      "side": 1,
+      "message": "Could you make `big_endian` a constexpr? It is a compile time constant anyways. Please then also change the name to kBigEndian.\n\nAlso, I think it would be nicer to turn around the logic here. Thereby you can avoid the negation here:\n\n#if (V8_TARGET_ARCH_MIPS || V8_TARGET_ARCH_MIPS64) \u0026\u0026 V8_TARGET_BIG_ENDIAN\n    constexpr bool kBigEndian \u003d true;\n#else\n    constexpr bool kBigEndian \u003d false;\n#endif\n\nAlso, wouldn\u0027t `#if V8_TARGET_BIG_ENDIAN` be enough? Maybe it is best practice to check for both the endianess and the architecture, but intuitively I don\u0027t see a reason to do the architecture check here.",
+      "range": {
+        "startLine": 1527,
+        "startChar": 4,
+        "endLine": 1527,
+        "endChar": 5
+      },
+      "revId": "a92f384d32a6bf58b8687dc2f6ad3121a76fc421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e082b085_3e119648",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-02T10:12:12Z",
+      "side": 1,
+      "message": "Please extract the `big_endian` case into a separate function. This macro is already very long, we should try to keep it simple. You could let the function accept `op` as a function pointer, which you provide as a lambda.",
+      "revId": "a92f384d32a6bf58b8687dc2f6ad3121a76fc421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e750a1d_2a820aa4",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-02T10:12:12Z",
+      "side": 1,
+      "message": "Here you rotate the byte order, just to rotate it back some lines below in `old_curr_val \u003d ByteReverse(old_curr_val);`. I wonder if you should just read the value directly here, and then rotate it twice when you calculate the new value.\n\nAlso, if you don\u0027t rotate the bytes here, you could read curr_value before the loop, and then let atomic_compare_exchange_strong read the new value in every loop iteration.\n\nAlso, I think it would be better to just read `curr_value` once, and then calculate `new_value` once. It would be nice to just have two variables, `old_value` and `new_value`.",
+      "range": {
+        "startLine": 1548,
+        "startChar": 12,
+        "endLine": 1548,
+        "endChar": 33
+      },
+      "revId": "a92f384d32a6bf58b8687dc2f6ad3121a76fc421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b6df0fd_b2c70057",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-02T10:12:12Z",
+      "side": 1,
+      "message": "There is no need to assign `result` within the loop. Just assign it the value of `curr_val` after the loop. For that, you should not re-assign the value to curr_val.",
+      "range": {
+        "startLine": 1550,
+        "startChar": 8,
+        "endLine": 1550,
+        "endChar": 14
+      },
+      "revId": "a92f384d32a6bf58b8687dc2f6ad3121a76fc421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6355918_f296fc5d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-02T10:12:12Z",
+      "side": 1,
+      "message": "Re-assigning `curr_val` is misleading I think. Just create a new variable called `new_value` which stores the new value we want to assign. `curr_val` could then be called `old_value`.",
+      "range": {
+        "startLine": 1552,
+        "startChar": 8,
+        "endLine": 1552,
+        "endChar": 16
+      },
+      "revId": "a92f384d32a6bf58b8687dc2f6ad3121a76fc421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61e1267f_63362c48",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-02T10:12:12Z",
+      "side": 1,
+      "message": "Why do you not use this condition here for the do-while directly?",
+      "range": {
+        "startLine": 1553,
+        "startChar": 12,
+        "endLine": 1555,
+        "endChar": 25
+      },
+      "revId": "a92f384d32a6bf58b8687dc2f6ad3121a76fc421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41c959fe_2866dde3",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-02T10:12:12Z",
+      "side": 1,
+      "message": "Please use `true` here.",
+      "range": {
+        "startLine": 1557,
+        "startChar": 15,
+        "endLine": 1557,
+        "endChar": 16
+      },
+      "revId": "a92f384d32a6bf58b8687dc2f6ad3121a76fc421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c7f3901_469f9cc7",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1629,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-02T10:12:12Z",
+      "side": 1,
+      "message": "As a drive-by change, could you please rename the variables here from val -\u003e old_val and val2 -\u003e new_val? Thanks!",
+      "range": {
+        "startLine": 1629,
+        "startChar": 9,
+        "endLine": 1629,
+        "endChar": 12
+      },
+      "revId": "a92f384d32a6bf58b8687dc2f6ad3121a76fc421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
