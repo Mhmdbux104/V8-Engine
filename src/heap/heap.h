@@ -1119,6 +1119,10 @@ class Heap {
 
   int gc_count() const { return gc_count_; }
 
+  bool is_current_gc_forced() const {
+    return current_gc_callback_flags_ & v8::kGCCallbackFlagForced;
+  }
+
   // Returns the size of objects residing in non-new spaces.
   // Excludes external memory held by those objects.
   size_t OldGenerationSizeOfObjects();
@@ -1428,9 +1432,7 @@ class Heap {
   // Performs garbage collection
   // Returns whether there is a chance another major GC could
   // collect more garbage.
-  bool PerformGarbageCollection(
-      GarbageCollector collector,
-      const GCCallbackFlags gc_callback_flags = kNoGCCallbackFlags);
+  bool PerformGarbageCollection(GarbageCollector collector);
 
   inline void UpdateOldSpaceLimits();
 

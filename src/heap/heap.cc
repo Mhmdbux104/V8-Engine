@@ -1263,6 +1263,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
                           const v8::GCCallbackFlags gc_callback_flags) {
   const char* collector_reason = nullptr;
   GarbageCollector collector = SelectGarbageCollector(space, &collector_reason);
+  current_gc_callback_flags_ = gc_callback_flags;
 
   if (!CanExpandOldGeneration(new_space()->Capacity())) {
     InvokeNearHeapLimitCallback();
@@ -1320,8 +1321,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
       OptionalTimedHistogramScope histogram_timer_priority_scope(
           gc_type_priority_timer, isolate_, mode);
 
-      next_gc_likely_to_collect_more =
-          PerformGarbageCollection(collector, gc_callback_flags);
+      next_gc_likely_to_collect_more = PerformGarbageCollection(collector);
       if (collector == MARK_COMPACTOR || collector == SCAVENGER) {
         tracer()->RecordGCPhasesHistograms(gc_type_timer);
       }
@@ -1629,8 +1629,7 @@ void Heap::UpdateSurvivalStatistics(int start_new_space_size) {
   tracer()->AddSurvivalRatio(survival_rate);
 }
 
-bool Heap::PerformGarbageCollection(
-    GarbageCollector collector, const v8::GCCallbackFlags gc_callback_flags) {
+bool Heap::PerformGarbageCollection(GarbageCollector collector) {
   int freed_global_handles = 0;
 
   if (!IsYoungGenerationCollector(collector)) {
@@ -1744,7 +1743,7 @@ bool Heap::PerformGarbageCollection(
       AllowHeapAllocation allow_allocation;
       freed_global_handles +=
           isolate_->global_handles()->PostGarbageCollectionProcessing(
-              collector, gc_callback_flags);
+              collector, current_gc_callback_flags_);
     }
     gc_post_processing_depth_--;
   }
@@ -1794,7 +1793,7 @@ bool Heap::PerformGarbageCollection(
       TRACE_GC(tracer(), GCTracer::Scope::HEAP_EXTERNAL_EPILOGUE);
       VMState<EXTERNAL> state(isolate_);
       HandleScope handle_scope(isolate_);
-      CallGCEpilogueCallbacks(gc_type, gc_callback_flags);
+      CallGCEpilogueCallbacks(gc_type, current_gc_callback_flags_);
     }
   }
 
