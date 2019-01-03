@@ -52,6 +52,24 @@
       "revId": "2a5e0134e742c54e8607e0f30db8b361a531b2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "883944e6_92cf7fb2",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-03T11:45:34Z",
+      "side": 1,
+      "message": "Please take another look at the latest version (patchset 9). I turned the loop into function calls, and split the code for either needs_reg_pair or not.\nI am still not convinced that this is nicer. I would like to land this soon though, so I am happy to take whatever version you prefer.",
+      "parentUuid": "f8fd2438_daee3473",
+      "revId": "2a5e0134e742c54e8607e0f30db8b361a531b2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
