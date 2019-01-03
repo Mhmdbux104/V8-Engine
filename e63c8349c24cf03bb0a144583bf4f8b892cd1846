@@ -16,6 +16,24 @@
       "revId": "e63c8349c24cf03bb0a144583bf4f8b892cd1846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "125c1bc4_bcb2b294",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-03T14:36:33Z",
+      "side": 1,
+      "message": "Addressing this in a follow-up CL: https://crrev.com/c/1394548",
+      "parentUuid": "aca28df8_4e9efd2b",
+      "revId": "e63c8349c24cf03bb0a144583bf4f8b892cd1846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
