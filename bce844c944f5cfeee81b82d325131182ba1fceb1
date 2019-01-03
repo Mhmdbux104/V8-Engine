@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e061dee7_ddb425f1",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-03T12:10:58Z",
+      "side": 1,
+      "message": "Unfortunately, std::pair is not trivially constructible, at least not in all standard library implementations (it\u0027s not required by the standard). Thus I am storing LiftoffRegisters directly in the SmallVector.",
+      "parentUuid": "604be82b_3a81cb7c",
+      "revId": "bce844c944f5cfeee81b82d325131182ba1fceb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cd7a6c4_0fd3c323",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "bce844c944f5cfeee81b82d325131182ba1fceb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4277d853_0e08ca47",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-03T12:10:58Z",
+      "side": 1,
+      "message": "Ack, I refactored this to pass another enum (kReuseRegisters or kNoReuseRegisters), and allocate the RegisterReuseMap insode InitMergeRegion.",
+      "parentUuid": "7cd7a6c4_0fd3c323",
+      "range": {
+        "startLine": 393,
+        "startChar": 51,
+        "endLine": 393,
+        "endChar": 58
+      },
+      "revId": "bce844c944f5cfeee81b82d325131182ba1fceb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
