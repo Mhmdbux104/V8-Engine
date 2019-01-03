@@ -689,4 +689,7 @@ namespace test {
     }
   }
 
+  macro TestNew(implicit context: Context)() {
+    const f: JSArray = new JSArray{};
+  }
 }

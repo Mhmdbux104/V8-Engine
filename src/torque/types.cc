@@ -200,6 +200,18 @@ std::string NameAndTypeListType::GetGeneratedTypeName() const {
   return namespace_->ExternalName() + "::" + name();
 }
 
+std::vector<Method*> NameAndTypeListType::Methods(
+    const std::string& name) const {
+  std::vector<Method*> result;
+  std::copy_if(methods_.begin(), methods_.end(), std::back_inserter(result),
+               [&](Macro* macro) { return macro->ReadableName() == name; });
+  return result;
+}
+
+std::vector<Method*> NameAndTypeListType::Constructors() const {
+  return Methods(kConstructMethodName);
+}
+
 std::string StructType::ToExplicitString() const {
   std::stringstream result;
   result << "struct " << name() << "{";
