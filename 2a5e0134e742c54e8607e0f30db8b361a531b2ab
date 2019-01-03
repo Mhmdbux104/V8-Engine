@@ -34,6 +34,24 @@
       "revId": "2a5e0134e742c54e8607e0f30db8b361a531b2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8fd2438_daee3473",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-03T09:09:46Z",
+      "side": 1,
+      "message": "Low word and high word are not a range, in the C++ sense. Looping over these two values is therefore unconventional and surprising here. If you want to share code between non-range values, you typically use functions.\n\nAlso, with a helper function the code would be more readable.\n\nMoveStackHalfWord(dst_index, src_index, kLowWord);\nif (needs_reg_pair(type) {\n  MoveStackHalfWord(dst_index, src_index, kHighWord);\n}\n\nThe loop is not readable because the loop header is weird and unconventional and therefore needs more cognitive effort.\nMoreover, the loop condition is at the end of the loop, which is also unexpected for a for loop. The loop header gives the impression that the loop will be executed for 2 values, but actually in most cases it is only executed for a single value.",
+      "parentUuid": "8cfacdb4_92a497ad",
+      "revId": "2a5e0134e742c54e8607e0f30db8b361a531b2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
