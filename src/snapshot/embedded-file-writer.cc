@@ -17,6 +17,19 @@ namespace internal {
 #define V8_COMPILER_IS_MSVC
 #endif
 
+// MSVC uses MASM for x86 and x64, while it has a ARMASM for ARM32 and
+// ARMASM64 for ARM64. Since ARMASM and ARMASM64 accept a slightly tweaked
+// version of ARM assembly language, they are referred to together as MARMASM.
+#if defined(V8_COMPILER_IS_MSVC)
+#if defined(V8_TARGET_ARCH_ARM64) || defined(V8_TARGET_ARCH_ARM)
+#define V8_ASSEMBLER_IS_MARMASM
+#elif defined(V8_TARGET_ARCH_IA32) || defined(V8_TARGET_ARCH_X64)
+#define V8_ASSEMBLER_IS_MASM
+#else
+#error Unknown Windows assembler target architecture.
+#endif
+#endif
+
 // Name mangling.
 // Symbols are prefixed with an underscore on 32-bit architectures.
 #if defined(V8_OS_WIN) && !defined(V8_TARGET_ARCH_X64) && \
@@ -44,6 +57,7 @@ DataDirective PointerSizeDirective() {
 
 const char* DirectiveAsString(DataDirective directive) {
 #if defined(V8_OS_WIN) && defined(V8_COMPILER_IS_MSVC)
+#if defined(V8_ASSEMBLER_IS_MASM)
   switch (directive) {
     case kByte:
       return "BYTE";
@@ -54,6 +68,18 @@ const char* DirectiveAsString(DataDirective directive) {
     default:
       UNREACHABLE();
   }
+#elif defined(V8_ASSEMBLER_IS_MARMASM)
+  switch (directive) {
+    case kByte:
+      return "DCB";
+    case kLong:
+      return "DCDU";
+    case kQuad:
+      return "DCQU";
+    default:
+      UNREACHABLE();
+  }
+#endif
 #elif defined(V8_OS_AIX)
   switch (directive) {
     case kByte:
@@ -249,6 +275,8 @@ int PlatformDependentEmbeddedFileWriter::IndentedDataDirective(
 
 #elif defined(V8_OS_WIN) && defined(V8_COMPILER_IS_MSVC)
 
+#if defined(V8_ASSEMBLER_IS_MASM)
+
 // For MSVC builds we emit assembly in MASM syntax.
 // See https://docs.microsoft.com/en-us/cpp/assembler/masm/directives-reference.
 
@@ -327,6 +355,82 @@ int PlatformDependentEmbeddedFileWriter::IndentedDataDirective(
     DataDirective directive) {
   return fprintf(fp_, "  %s ", DirectiveAsString(directive));
 }
+
+#elif defined(V8_ASSEMBLER_IS_MARMASM)
+
+void PlatformDependentEmbeddedFileWriter::SectionText() {
+  fprintf(fp_, "  AREA |.text|, CODE, READONLY\n");
+}
+
+void PlatformDependentEmbeddedFileWriter::SectionData() {
+  fprintf(fp_, "  AREA |.data|, DATA, READWRITE\n");
+}
+
+void PlatformDependentEmbeddedFileWriter::SectionRoData() {
+  fprintf(fp_, "  AREA |.rodata|, DATA, READONLY\n");
+}
+
+void PlatformDependentEmbeddedFileWriter::DeclareUint32(const char* name,
+                                                        uint32_t value) {
+  DeclareSymbolGlobal(name);
+  fprintf(fp_, "%s%s %s %d\n", SYMBOL_PREFIX, name, DirectiveAsString(kLong),
+          value);
+}
+
+void PlatformDependentEmbeddedFileWriter::DeclarePointerToSymbol(
+    const char* name, const char* target) {
+  DeclareSymbolGlobal(name);
+  fprintf(fp_, "%s%s %s %s%s\n", SYMBOL_PREFIX, name,
+          DirectiveAsString(PointerSizeDirective()), SYMBOL_PREFIX, target);
+}
+
+void PlatformDependentEmbeddedFileWriter::DeclareSymbolGlobal(
+    const char* name) {
+  fprintf(fp_, "  EXPORT %s%s\n", SYMBOL_PREFIX, name);
+}
+
+void PlatformDependentEmbeddedFileWriter::AlignToCodeAlignment() {
+  fprintf(fp_, "  ALIGN 32\n");
+}
+
+void PlatformDependentEmbeddedFileWriter::AlignToDataAlignment() {
+  fprintf(fp_, "  ALIGN 8\n");
+}
+
+void PlatformDependentEmbeddedFileWriter::Comment(const char* string) {
+  fprintf(fp_, "; %s\n", string);
+}
+
+// notetoself: was LABEL
+void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
+  fprintf(fp_, "%s%s\n", SYMBOL_PREFIX, name);
+}
+
+void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
+    const char* name) {
+  fprintf(fp_, "%s%s FUNCTION\n", SYMBOL_PREFIX, name);
+}
+
+void PlatformDependentEmbeddedFileWriter::DeclareFunctionEnd(const char* name) {
+  fprintf(fp_, "  ENDP\n");
+}
+
+int PlatformDependentEmbeddedFileWriter::HexLiteral(uint64_t value) {
+  return fprintf(fp_, "0x%" PRIx64, value);
+}
+
+void PlatformDependentEmbeddedFileWriter::FilePrologue() {}
+
+void PlatformDependentEmbeddedFileWriter::FileEpilogue() {
+  fprintf(fp_, "  END\n");
+}
+
+int PlatformDependentEmbeddedFileWriter::IndentedDataDirective(
+    DataDirective directive) {
+  return fprintf(fp_, "  %s ", DirectiveAsString(directive));
+}
+
+#endif  // MASM vs MARMASM
 
 // Everything but AIX, Windows with MSVC, or OSX.
 // -----------------------------------------------------------------------------
@@ -442,6 +546,8 @@ int PlatformDependentEmbeddedFileWriter::IndentedDataDirective(
 
 #undef SYMBOL_PREFIX
 #undef V8_COMPILER_IS_MSVC
+#undef V8_ASSEMBLER_IS_MASM
+#undef V8_ASSEMBLER_IS_MARMASM
 
 }  // namespace internal
 }  // namespace v8
