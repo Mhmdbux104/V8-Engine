@@ -40,6 +40,7 @@
 #include "unicode/uversion.h"  // Define U_ICU_NAMESPACE.
 namespace U_ICU_NAMESPACE {
 class UMemory;
+class MeasureUnit;
 }  // namespace U_ICU_NAMESPACE
 #endif  // V8_INTL_SUPPORT
 
@@ -1222,6 +1223,10 @@ class Isolate final : private HiddenFactory {
                                std::shared_ptr<icu::UMemory> obj);
   void clear_cached_icu_object(ICUObjectCacheType cache_type);
 
+  void set_icu_units(const std::vector<icu::MeasureUnit>* sorted_units);
+
+  const std::vector<icu::MeasureUnit>* get_icu_units();
+
 #endif  // V8_INTL_SUPPORT
 
   static const int kProtectorValid = 1;
@@ -1760,6 +1765,8 @@ class Isolate final : private HiddenFactory {
   std::unordered_map<ICUObjectCacheType, std::shared_ptr<icu::UMemory>,
                      ICUObjectCacheTypeHash>
       icu_object_cache_;
+
+  const std::vector<icu::MeasureUnit>* icu_units_;
 
 #endif  // V8_INTL_SUPPORT
 
