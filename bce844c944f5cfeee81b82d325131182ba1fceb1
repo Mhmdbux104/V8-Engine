@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "604be82b_3a81cb7c",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-03T10:13:55Z",
+      "side": 1,
+      "message": "Could you use std::pair here? I think it  would document the invariants of your data structure more nicely.",
+      "revId": "bce844c944f5cfeee81b82d325131182ba1fceb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cd7a6c4_0fd3c323",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-03T10:13:55Z",
+      "side": 1,
+      "message": "The use of nullptr here instead of a RegisterReuseMap is essential for correctness, it\u0027s not a performance optimization. As discussed offline, we should make this more obvious in the code. One way we came up with was to define a constant kNoRegisterReuse which is set to nullptr.",
+      "range": {
+        "startLine": 393,
+        "startChar": 51,
+        "endLine": 393,
+        "endChar": 58
+      },
+      "revId": "bce844c944f5cfeee81b82d325131182ba1fceb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
