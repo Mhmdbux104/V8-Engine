@@ -145,6 +145,15 @@ class DefaultGlobalMapTraits : public StdMapTraits<K, V> {
   };
 };
 
+namespace internal {
+
+template <typename Traits, typename U = int>
+struct IsTraced : std::false_type {};
+
+template <typename Traits>
+struct IsTraced<Traits, decltype((void)Traits::A, 0)> : std::true_type {};
+
+}  // namespace internal
 
 /**
  * A map wrapper that allows using Global as a mapped value.
@@ -355,7 +364,6 @@ class PersistentValueMapBase {
   const char* label_;
 };
 
-
 template <typename K, typename V, typename Traits>
 class PersistentValueMap : public PersistentValueMapBase<K, V, Traits> {
  public:
@@ -397,10 +405,11 @@ class PersistentValueMap : public PersistentValueMapBase<K, V, Traits> {
           Traits::kCallbackType == kWeakWithInternalFields
               ? WeakCallbackType::kInternalFields
               : WeakCallbackType::kParameter;
+      bool is_traced = internal::IsTraced<Traits>();
       Local<V> value(Local<V>::New(this->isolate(), *persistent));
       persistent->template SetWeak<typename Traits::WeakCallbackDataType>(
           Traits::WeakCallbackParameter(this, key, value), WeakCallback,
-          callback_type);
+          callback_type, is_traced);
     }
     PersistentContainerValue old_value =
         Traits::Set(this->impl(), key, this->ClearAndLeak(persistent));
@@ -473,10 +482,11 @@ class GlobalValueMap : public PersistentValueMapBase<K, V, Traits> {
           Traits::kCallbackType == kWeakWithInternalFields
               ? WeakCallbackType::kInternalFields
               : WeakCallbackType::kParameter;
+      bool is_traced = internal::IsTraced<Traits>();
       Local<V> value(Local<V>::New(this->isolate(), *persistent));
       persistent->template SetWeak<typename Traits::WeakCallbackDataType>(
           Traits::WeakCallbackParameter(this, key, value), OnWeakCallback,
-          callback_type);
+          callback_type, is_traced);
     }
     PersistentContainerValue old_value =
         Traits::Set(this->impl(), key, this->ClearAndLeak(persistent));

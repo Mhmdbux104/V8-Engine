@@ -503,31 +503,45 @@ template <class T> class PersistentBase {
   }
 
   /**
-   *  Install a finalization callback on this object.
-   *  NOTE: There is no guarantee as to *when* or even *if* the callback is
-   *  invoked. The invocation is performed solely on a best effort basis.
-   *  As always, GC-based finalization should *not* be relied upon for any
-   *  critical form of resource management!
+   * Turns this handle into a weak handle meaning that it will not retain the
+   * underlying object on garbage collections.
+   *
+   * The handle will be reset automatically when the garbage collector detects
+   * that the object is no longer reachable.
+   *
+   * \param is_traced Sets whether this handle is actually traced, meaning that
+   * it is not truly weak but treated as regular traced handle by the
+   * |EmbedderHeapTracer|. (default: false)
+   *
+   * \note A related function
+   * |Isolate::NumberOfPhantomHandleResetsSinceLastCall| returns how many
+   * phantom handles were reset by the garbage collector.
+   */
+  V8_INLINE void SetWeak(bool is_traced = false);
+
+  /**
+   * Same as |SetWeak| but additionally installs a finalization callback on
+   * this object.
+   *
+   * \param parameter Parameter for the provided callback function.
+   * \param callback Callback function.
+   * \param type Weakness type.
+   * \param is_traced Sets whether this handle is actually traced, meaning that
+   * it is not truly weak but treated as regular traced handle by the
+   * |EmbedderHeapTracer|. (default: false)
+   *
+   * \note There is no guarantee as to *when* or even *if* the callback is
+   * invoked. The invocation is performed solely on a best effort basis. As
+   * always, GC-based finalization should *not* be relied upon for any critical
+   * form of resource management!
    */
   template <typename P>
   V8_INLINE void SetWeak(P* parameter,
                          typename WeakCallbackInfo<P>::Callback callback,
-                         WeakCallbackType type);
-
-  /**
-   * Turns this handle into a weak phantom handle without finalization callback.
-   * The handle will be reset automatically when the garbage collector detects
-   * that the object is no longer reachable.
-   * A related function Isolate::NumberOfPhantomHandleResetsSinceLastCall
-   * returns how many phantom handles were reset by the garbage collector.
-   */
-  V8_INLINE void SetWeak();
+                         WeakCallbackType type, bool is_traced = false);
 
   template<typename P>
   V8_INLINE P* ClearWeak();
-
-  // TODO(dcarney): remove this.
-  V8_INLINE void ClearWeak() { ClearWeak<void>(); }
 
   /**
    * Annotates the strong handle with the given label, which is then used by the
@@ -9552,19 +9566,18 @@ void PersistentBase<T>::Reset(Isolate* isolate,
   this->val_ = New(isolate, other.val_);
 }
 
-
 template <class T>
 template <typename P>
 V8_INLINE void PersistentBase<T>::SetWeak(
     P* parameter, typename WeakCallbackInfo<P>::Callback callback,
-    WeakCallbackType type) {
+    WeakCallbackType type, bool is_traced) {
   typedef typename WeakCallbackInfo<void>::Callback Callback;
   V8::MakeWeak(reinterpret_cast<internal::Address*>(this->val_), parameter,
                reinterpret_cast<Callback>(callback), type);
 }
 
 template <class T>
-void PersistentBase<T>::SetWeak() {
+void PersistentBase<T>::SetWeak(bool is_traced) {
   V8::MakeWeak(reinterpret_cast<internal::Address**>(&this->val_));
 }
 
