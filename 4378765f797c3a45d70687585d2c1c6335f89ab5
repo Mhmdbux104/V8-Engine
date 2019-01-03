@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af48096a_4e7b59da",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-03T16:03:29Z",
+      "side": 1,
+      "message": "Can we come up with a different name, just to make sure variable shadowing doesn\u0027t reappear?",
+      "range": {
+        "startLine": 1384,
+        "startChar": 14,
+        "endLine": 1384,
+        "endChar": 19
+      },
+      "revId": "4378765f797c3a45d70687585d2c1c6335f89ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
