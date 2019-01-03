@@ -16,6 +16,24 @@
       "revId": "f0343e53fe1b93799bf335eb759f1ace35a02f77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2e923e_5373346e",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1116524
+      },
+      "writtenOn": "2019-01-03T01:14:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cbd4afc_0b41dc40",
+      "revId": "f0343e53fe1b93799bf335eb759f1ace35a02f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
