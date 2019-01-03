@@ -16,6 +16,24 @@
       "revId": "ff6b9521f4187bfb8c0e6cfbff4cdc1a5728ba81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba5cbdc3_4108d22c",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-03T13:34:16Z",
+      "side": 1,
+      "message": "That\u0027s a good question, and I\u0027m not sure I have a sufficiently deep understanding of scoping and the differences between the three scopes listed here to answer it from a purely semantic point of view.\n\nWhat I do know, is that empirically, I can reasonably safely assume the else branch works because DeleteUnresolved has a DCHECK checking that the variable is there, and that never broke. Also, historically, the old code used to add a new (unresolved) variable under the same condition as this one adds a (resolved) one, so the if branch should be right too (assuming the previous code was correct).\n\nAside from that sort of reasoning, as I understand it, this only really has two interesting cases: parameters with a sloppy eval default param (which are \u0027let\u0027), and var inside a block or a with. I feel reasonably safe assuming that this code works in those cases, and everything else should (?) have declaration_scope \u003d var_init_scope \u003d \"where the identifier was parsed\" \u003d scope(), and outer_function_scope \u003d nullptr.\n\nThat said, this code had to change quite a bit after Toon\u0027s recent changes, so you may want to take another look -- in particular, I don\u0027t use the declaration scope here, but rather the \"target scope\". I\u0027ve also taken the opportunity to add a few DCHECKs comparing the declaration scope against the other scopes.",
+      "parentUuid": "88c6822a_e29bc10f",
+      "revId": "ff6b9521f4187bfb8c0e6cfbff4cdc1a5728ba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
