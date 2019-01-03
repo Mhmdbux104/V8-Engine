@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26947919_88e769cd",
+        "filename": "include/v8-util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-03T11:21:03Z",
+      "side": 1,
+      "message": "In the case this is not a parameter we would duplicate a little bit more.",
+      "range": {
+        "startLine": 412,
+        "startChar": 25,
+        "endLine": 412,
+        "endChar": 34
+      },
+      "revId": "b5bc480a8124f70c51bac82afa827730347ece46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbd5edcf_cd8d88f7",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-03T11:21:03Z",
+      "side": 1,
+      "message": "I am torn on this one. The options are:\n 1. parameter\n 2. duplicate SetWeak x2 ; make ClearWeak something like ClearWeakOrTraced?\n\nThere\u0027s also a problem in GlobalValueMap which is used as regular weak map but also as a traced map. See v8-util.h\n\nThoughts?",
+      "range": {
+        "startLine": 520,
+        "startChar": 30,
+        "endLine": 520,
+        "endChar": 39
+      },
+      "revId": "b5bc480a8124f70c51bac82afa827730347ece46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
