@@ -163,6 +163,14 @@ bool IsValidTypeName(const std::string& s) {
   return IsUpperCamelCase(s);
 }
 
+std::string CapifyString(const std::string& name) {
+  std::string result;
+  for (auto current : name) {
+    result += toupper(current);
+  }
+  return result;
+}
+
 std::string CamelifyString(const std::string& underscore_string) {
   std::string result;
   bool word_beginning = true;
