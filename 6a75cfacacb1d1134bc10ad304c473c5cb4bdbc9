@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f9dabbc_033e703b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-04T10:37:15Z",
+      "side": 1,
+      "message": "What are you protecting here by the mutex? Neither `outstanding_baseline_units_` nor `compile_mode_` are in the list of fields protected by `mutex_`. https://cs.chromium.org/chromium/src/v8/src/wasm/module-compiler.cc?q\u003doutstanding_baseline_units_\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d248",
+      "revId": "6a75cfacacb1d1134bc10ad304c473c5cb4bdbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
