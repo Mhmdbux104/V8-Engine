@@ -190,7 +190,7 @@ export class GraphView extends View implements PhaseView {
     return 50;
   }
 
-  getEdgeFrontier(nodes, inEdges, edgeFilter) {
+  getEdgeFrontier(nodes, inEdges: boolean, edgeFilter: (e: Edge, i: number) => boolean) {
     let frontier = new Set();
     for (const n of nodes) {
       const edges = inEdges ? n.inputs : n.outputs;
@@ -456,8 +456,8 @@ export class GraphView extends View implements PhaseView {
     // Don't handle key press repetition
     if (state.lastKeyDown !== -1) return;
 
-    var showSelectionFrontierNodes = function (inEdges, filter, select) {
-      var frontier = view.getNodeFrontier(state.selection, inEdges, filter);
+    const showSelectionFrontierNodes = (inEdges: boolean, filter: (e: Edge, i: number) => boolean, select: boolean) => {
+      const frontier = view.getNodeFrontier(state.selection, inEdges, filter);
       if (frontier != undefined && frontier.size) {
         if (select) {
           if (!d3.event.shiftKey) {
@@ -484,7 +484,7 @@ export class GraphView extends View implements PhaseView {
       case 57:
         // '1'-'9'
         showSelectionFrontierNodes(true,
-          (edge, index) => { return index == (d3.event.keyCode - 49); },
+          (edge: Edge, index: number) => { return index == (d3.event.keyCode - 49); },
           false);
         break;
       case 97:
@@ -823,10 +823,10 @@ export class GraphView extends View implements PhaseView {
   }
 
   minScale() {
-    const graph = this;
+    const view = this;
     const dimensions = this.getSvgViewDimensions();
-    const minXScale = dimensions[0] / (2 * graph.width);
-    const minYScale = dimensions[1] / (2 * graph.height);
+    const minXScale = dimensions[0] / (2 * view.width);
+    const minYScale = dimensions[1] / (2 * view.height);
     const minScale = Math.min(minXScale, minYScale);
     this.panZoom.scaleExtent([minScale, 40]);
     return minScale;
@@ -839,11 +839,11 @@ export class GraphView extends View implements PhaseView {
   }
 
   toggleTypes() {
-    var graph = this;
-    graph.state.showTypes = !graph.state.showTypes;
+    var view = this;
+    view.state.showTypes = !view.state.showTypes;
     var element = document.getElementById('toggle-types');
-    element.classList.toggle('button-input-toggled', graph.state.showTypes);
-    graph.updateGraphVisibility();
+    element.classList.toggle('button-input-toggled', view.state.showTypes);
+    view.updateGraphVisibility();
   }
 
   viewSelection() {
