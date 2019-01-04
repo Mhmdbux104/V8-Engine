@@ -16,6 +16,24 @@
       "revId": "6a75cfacacb1d1134bc10ad304c473c5cb4bdbc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bacc4f94_eec7d4f9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-04T11:45:43Z",
+      "side": 1,
+      "message": "Ack, the documentation needs to be updated. outstanding_baseline_units_ and outstanding_tiering_units_ are now protected by the mutex, since they are updated from background threads.\nDone.",
+      "parentUuid": "8f9dabbc_033e703b",
+      "revId": "6a75cfacacb1d1134bc10ad304c473c5cb4bdbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
