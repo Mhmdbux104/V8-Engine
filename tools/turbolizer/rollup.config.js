@@ -20,7 +20,7 @@ const onwarn = warning => {
 
 export default {
   input: "src/turbo-visualizer.ts",
-  plugins: [node(), typescript({abortOnError:false})],
+  plugins: [node(), typescript({abortOnError:false, clean: true})],
   output: {file: "build/turbolizer.js", format: "iife", sourcemap: true},
   onwarn: onwarn
 };
