@@ -55,8 +55,13 @@ void GraphReducer::ReduceNode(Node* node) {
       // popping the node off the stack.
       ReduceTop();
     } else if (!revisit_.empty()) {
+      initial_dfs_done = true;
       // If the stack becomes empty, revisit any nodes in the revisit queue.
       Node* const node = revisit_.front();
+      if (FLAG_trace_turbo_graph_reducer) {
+        AllowHandleDereference allow;
+        std::cout << "Revisit" << *node << std::endl;
+      }
       revisit_.pop();
       if (state_.Get(node) == State::kRevisit) {
         // state can change while in queue.
@@ -74,9 +79,11 @@ void GraphReducer::ReduceNode(Node* node) {
   DCHECK(stack_.empty());
 }
 
-
-void GraphReducer::ReduceGraph() { ReduceNode(graph()->end()); }
-
+void GraphReducer::ReduceGraph() {
+  if (FLAG_trace_turbo_graph_reducer) printf(">>> GraphReducer::ReduceGraph\n");
+  ReduceNode(graph()->end());
+  if (FLAG_trace_turbo_graph_reducer) printf("<<< GraphReducer::ReduceGraph\n");
+}
 
 Reduction GraphReducer::Reduce(Node* const node) {
   auto skip = reducers_.end();
@@ -116,9 +123,25 @@ Reduction GraphReducer::Reduce(Node* const node) {
   return Reducer::Changed(node);
 }
 
+constexpr int UNVISITED_LOOP_CLOSING_NODE_SENTINEL = -1;
+constexpr int PREPARED_LOOP_CLOSING_NODE_SENTINEL = -2;
+
+namespace {
+bool IsLoopClosingNode(Node* node, bool allow_dead = false) {
+  if (node->opcode() == IrOpcode::kLoop) return true;
+  if (node->opcode() == IrOpcode::kPhi ||
+      node->opcode() == IrOpcode::kEffectPhi ||
+      node->opcode() == IrOpcode::kInductionVariablePhi) {
+    Node* control = NodeProperties::GetControlInput(node);
+    if (control->opcode() == IrOpcode::kLoop) return true;
+    return allow_dead && control->opcode() == IrOpcode::kDead;
+  }
+  return false;
+}
+}  // namespace
 
 void GraphReducer::ReduceTop() {
-  NodeState& entry = stack_.top();
+  NodeState& entry = stack_.back();
   Node* node = entry.node;
   DCHECK_EQ(State::kOnStack, state_.Get(node));
 
@@ -126,8 +149,56 @@ void GraphReducer::ReduceTop() {
 
   Node::Inputs node_inputs = node->inputs();
 
+  // Remember the max node id before reduction.
+  NodeId const max_id = static_cast<NodeId>(graph()->NodeCount() - 1);
+
+  if (FLAG_trace_turbo_graph_reducer) {
+    AllowHandleDereference allow;
+    std::cout << "ReduceTop(" << *node << ", input_index=" << entry.input_index
+              << ")\n";
+  }
+
+  if (entry.input_index == UNVISITED_LOOP_CLOSING_NODE_SENTINEL) {
+    Node* input = node_inputs[0];
+    entry.input_index = PREPARED_LOOP_CLOSING_NODE_SENTINEL;
+    if (input != node && Recurse(input)) {
+      return;
+    }
+  }
+  if (entry.input_index == PREPARED_LOOP_CLOSING_NODE_SENTINEL) {
+    // We already visited the non-recursive index of a loop closing node, lets
+    // apply the reducer to the loop closing node.
+    Reduction reduction = Reduce(node);
+    if (FLAG_trace_turbo_graph_reducer) {
+      printf("Reduced loop closing node #%d", node->id());
+    }
+    Node* const replacement = reduction.replacement();
+    if (replacement == node) {
+      // Node has changed, redo.
+      if (FLAG_trace_turbo_graph_reducer) printf(", node has changed.\n");
+      entry.input_index = UNVISITED_LOOP_CLOSING_NODE_SENTINEL;
+      return;
+    }
+    if (FLAG_trace_turbo_graph_reducer) printf("\n");
+    Pop();
+
+    // Check if we have a new replacement.
+    if (replacement != node && replacement != nullptr) {
+      Replace(node, replacement, max_id);
+    } else {
+      // Revisit all uses of the node.
+      for (Node* const user : node->uses()) {
+        // Don't revisit this node if it refers to itself.
+        if (user != node) Revisit(user);
+      }
+      QueueForDFS(node);
+    }
+    return;
+  }
+
   // Recurse on an input if necessary.
   int start = entry.input_index < node_inputs.count() ? entry.input_index : 0;
+
   for (int i = start; i < node_inputs.count(); ++i) {
     Node* input = node_inputs[i];
     if (input != node && Recurse(input)) {
@@ -143,10 +214,23 @@ void GraphReducer::ReduceTop() {
     }
   }
 
-  // Remember the max node id before reduction.
-  NodeId const max_id = static_cast<NodeId>(graph()->NodeCount() - 1);
+  // All inputs should be visited for non loop-closing nodes.
+#if defined(DEBUG)
+  if (!initial_dfs_done && !IsLoopClosingNode(node, true)) {
+    for (int i = 0; i < node_inputs.count(); ++i) {
+      Node* input = node_inputs[i];
+      if (state_.Get(input) != State::kVisited &&
+          !IsLoopClosingNode(input, true)) {
+        AllowHandleDereference allow;
+        printf("Unvisited input found: #%d\n", input->id());
+        node->Print();
+        UNREACHABLE();
+      }
+    }
+  }
+#endif
 
-  // All inputs should be visited or on stack. Apply reductions to node.
+  // Apply reductions to node.
   Reduction reduction = Reduce(node);
 
   // If there was no reduction, pop {node} and continue.
@@ -260,18 +344,33 @@ void GraphReducer::ReplaceWithValue(Node* node, Node* value, Node* effect,
 
 
 void GraphReducer::Pop() {
-  Node* node = stack_.top().node;
+  Node* node = stack_.back().node;
   state_.Set(node, State::kVisited);
-  stack_.pop();
+  stack_.pop_back();
+  if (FLAG_trace_turbo_graph_reducer) printf("Pop(#%d)\n", node->id());
 }
 
 
 void GraphReducer::Push(Node* const node) {
   DCHECK_NE(State::kOnStack, state_.Get(node));
+  if (state_.Get(node) == State::kUnvisited && IsLoopClosingNode(node, true)) {
+    stack_.push_back({node, UNVISITED_LOOP_CLOSING_NODE_SENTINEL});
+    if (FLAG_trace_turbo_graph_reducer) {
+      printf("Push(#%d) (first visit of loop closing node)\n", node->id());
+    }
+  } else {
+    stack_.push_back({node, 0});
+    if (FLAG_trace_turbo_graph_reducer) printf("Push(#%d)\n", node->id());
+  }
   state_.Set(node, State::kOnStack);
-  stack_.push({node, 0});
 }
 
+void GraphReducer::QueueForDFS(Node* const node) {
+  DCHECK_NE(State::kOnStack, state_.Get(node));
+  state_.Set(node, State::kOnStack);
+  stack_.push_front({node, 1});
+  if (FLAG_trace_turbo_graph_reducer) printf("QueueForDFS(#%d)\n", node->id());
+}
 
 bool GraphReducer::Recurse(Node* node) {
   if (state_.Get(node) > State::kRevisit) return false;

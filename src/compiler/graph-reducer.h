@@ -170,6 +170,7 @@ class V8_EXPORT_PRIVATE GraphReducer
   // Node stack operations.
   void Pop();
   void Push(Node* node);
+  void QueueForDFS(Node* node);
 
   // Revisit queue operations.
   bool Recurse(Node* node);
@@ -180,7 +181,8 @@ class V8_EXPORT_PRIVATE GraphReducer
   NodeMarker<State> state_;
   ZoneVector<Reducer*> reducers_;
   ZoneQueue<Node*> revisit_;
-  ZoneStack<NodeState> stack_;
+  ZoneDeque<NodeState> stack_;
+  bool initial_dfs_done = false;
 
   DISALLOW_COPY_AND_ASSIGN(GraphReducer);
 };
