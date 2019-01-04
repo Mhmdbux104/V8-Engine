@@ -273,6 +273,7 @@
   # Tests taking too long
   'packed-elements': [SKIP],
   'regress/regress-1122': [SKIP],
+  'regress/regress-6989': [SKIP],
   'regress/regress-331444': [SKIP],
   'regress/regress-353551': [SKIP],
   'regress/regress-crbug-119926': [SKIP],
