@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02061dcc_bcb21107",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-04T23:14:49Z",
+      "side": 1,
+      "message": "How about DesugarMethods()?",
+      "range": {
+        "startLine": 242,
+        "startChar": 25,
+        "endLine": 242,
+        "endChar": 30
+      },
+      "revId": "40d771eaccbcb60ec6a7da8d0eb3b24a1f42ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6250e281_c8e43683",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-04T23:14:49Z",
+      "side": 1,
+      "message": "This argument can be dropped.",
+      "range": {
+        "startLine": 246,
+        "startChar": 37,
+        "endLine": 246,
+        "endChar": 64
+      },
+      "revId": "40d771eaccbcb60ec6a7da8d0eb3b24a1f42ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53494c5b_1d7ff410",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-04T23:14:49Z",
+      "side": 1,
+      "message": "I wonder if we should follow C++ or JavaScript/TypeScript here. I.e., if constructors should be called \"constructor\" instead of the class/struct name.",
+      "range": {
+        "startLine": 262,
+        "startChar": 8,
+        "endLine": 262,
+        "endChar": 46
+      },
+      "revId": "40d771eaccbcb60ec6a7da8d0eb3b24a1f42ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad492f96_ba446bb1",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-04T23:14:49Z",
+      "side": 1,
+      "message": "I\u0027m confused: It seems that methods are not added to any scope, then how can we look it up with TryLookup()?",
+      "range": {
+        "startLine": 281,
+        "startChar": 6,
+        "endLine": 281,
+        "endChar": 29
+      },
+      "revId": "40d771eaccbcb60ec6a7da8d0eb3b24a1f42ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e059269_4fbbb88d",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-04T23:14:49Z",
+      "side": 1,
+      "message": "The Visit() functions for StructExpression and NewExpression are missing a StackScope. So far (I think) we had the invariant that Visit(Expression*) will push its result on the stack and nothing else. The easiest way to fix this is to just add a StackScope here:\n\nVisitResult ImplementationVisitor::Visit(Expression* expr) {\n  CurrentSourcePosition::Scope current_source_position(expr-\u003epos);\n  StackScope stack_scope(this);\n  switch (expr-\u003ekind) {\n#define ENUM_ITEM(name)        \\\n  case AstNode::Kind::k##name: \\\n    return stack_scope.Yield(Visit(name::cast(expr)));\n    AST_EXPRESSION_NODE_KIND_LIST(ENUM_ITEM)\n#undef ENUM_ITEM\n    default:\n      UNREACHABLE();\n  }\n}\n\nThis would also enable a later cleanup to remove such StackScopes from other Visit functions.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "40d771eaccbcb60ec6a7da8d0eb3b24a1f42ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0db0c59_d6a1f11c",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-04T23:14:49Z",
+      "side": 1,
+      "message": "I think at the moment we can mutate const bindings in the caller, since the VisitResult is just marked mutable here. But we should probably allow calling methods on const bindings if they don\u0027t mutate the struct. We could achieve this by making the const-ness of the binding here dependent on the value of the this parameter. One way would be to pass through a LocationReference until here. And we should make sure the LocationReference::Temporary or LocationReference::VariableAccess. LocationReference::ArrayAccess and LocationReference::FieldAccess won\u0027t work properly. (In principle, there is nothing preventing us from offering getters and setters that work with struct values, but calling a method on that is just crazy...)",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 72
+      },
+      "revId": "40d771eaccbcb60ec6a7da8d0eb3b24a1f42ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f2fa9ff_74c4b64d",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-04T23:14:49Z",
+      "side": 1,
+      "message": "It seems the receiver is always the first argument in a CallMethodExpression. I think it would be easier to follow if it was an explicit member of CallMethodExpression.",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 71
+      },
+      "revId": "40d771eaccbcb60ec6a7da8d0eb3b24a1f42ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e93b3d1_4f54fcc4",
+        "filename": "src/torque/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-04T23:14:49Z",
+      "side": 1,
+      "message": "How about AggregateType?",
+      "range": {
+        "startLine": 382,
+        "startChar": 6,
+        "endLine": 382,
+        "endChar": 25
+      },
+      "revId": "40d771eaccbcb60ec6a7da8d0eb3b24a1f42ecc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
