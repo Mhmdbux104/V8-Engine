@@ -346,7 +346,7 @@ void PlatformDependentEmbeddedFileWriter::SectionData() {
 }
 
 void PlatformDependentEmbeddedFileWriter::SectionRoData() {
-  fprintf(fp_, ".section .rodata\n");
+  fprintf(fp_, ".section .rodata,\\\"r\\\"\n");
 }
 
 void PlatformDependentEmbeddedFileWriter::DeclareUint32(const char* name,
