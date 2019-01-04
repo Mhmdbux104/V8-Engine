@@ -265,6 +265,11 @@ class WasmGraphBuilder {
   Node* CallIndirect(uint32_t index, Node** args, Node*** rets,
                      wasm::WasmCodePosition position);
 
+  Node* ReturnCall(uint32_t index, Node** args, Node*** rets,
+                   wasm::WasmCodePosition position);
+  Node* ReturnCallIndirect(uint32_t index, Node** args, Node*** rets,
+                           wasm::WasmCodePosition position);
+
   Node* Invert(Node* node);
 
   //-----------------------------------------------------------------------
