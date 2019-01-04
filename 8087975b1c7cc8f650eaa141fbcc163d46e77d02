@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6245693f_7d2ec287",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-04T16:54:26Z",
+      "side": 1,
+      "message": "nit: Please only state what\u0027s needed to understand the CL.\n\nBtw: Is the test run now? I guess still not. Could you check how we could add running those to PRESUBMIT? E.g. similar to: https://cs.chromium.org/chromium/src/v8/tools/PRESUBMIT.py?l\u003d6",
+      "range": {
+        "startLine": 9,
+        "startChar": 24,
+        "endLine": 9,
+        "endChar": 62
+      },
+      "revId": "8087975b1c7cc8f650eaa141fbcc163d46e77d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e570644c_072890c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-04T16:54:26Z",
+      "side": 1,
+      "message": "You could set NOTRY\u003dtrue here since you touch test-only code here. Ideally that\u0027d be tested as part of presubmit.\n\nYou could also add the Bug: entry here, since this is preparation work for the bug you currently work on.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "8087975b1c7cc8f650eaa141fbcc163d46e77d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b54fc8_4cb8da45",
+        "filename": "tools/testrunner/local/fake_test_suite/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-04T16:54:26Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "8087975b1c7cc8f650eaa141fbcc163d46e77d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38991ed0_d16d408e",
+        "filename": "tools/testrunner/local/testsuite_unittest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-04T16:54:26Z",
+      "side": 1,
+      "message": "nit: please nest this under a testdata dir like here https://cs.chromium.org/chromium/src/v8/tools/unittests/testdata/",
+      "range": {
+        "startLine": 24,
+        "startChar": 45,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "8087975b1c7cc8f650eaa141fbcc163d46e77d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bf58267_2f602f80",
+        "filename": "tools/testrunner/local/testsuite_unittest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-04T16:54:26Z",
+      "side": 1,
+      "message": "If this is not relevant to the test, rather keep it empty.",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 69
+      },
+      "revId": "8087975b1c7cc8f650eaa141fbcc163d46e77d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "903b367e_b03043d4",
+        "filename": "tools/testrunner/local/testsuite_unittest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-04T16:54:26Z",
+      "side": 1,
+      "message": "nit: Rather, that no tests are loaded yet.",
+      "range": {
+        "startLine": 46,
+        "startChar": 27,
+        "endLine": 46,
+        "endChar": 37
+      },
+      "revId": "8087975b1c7cc8f650eaa141fbcc163d46e77d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
