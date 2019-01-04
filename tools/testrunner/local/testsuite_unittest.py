@@ -18,6 +18,7 @@ from testrunner.objects.testcase import TestCase
 
 class TestSuiteTest(unittest.TestCase):
   def test_fail_ok_outcome(self):
+    assert False
     suite = TestSuite('foo', 'bar')
     suite.rules = {
       '': {
