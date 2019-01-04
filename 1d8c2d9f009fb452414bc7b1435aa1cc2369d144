@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "312df2aa_e4c011a3",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-04T11:52:57Z",
+      "side": 1,
+      "message": "I completely refactored the CL now. It\u0027s much more readable now.",
+      "parentUuid": "ddc1ccf8_68306f38",
+      "revId": "1d8c2d9f009fb452414bc7b1435aa1cc2369d144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c30dccd_ccd9f2b9",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "1d8c2d9f009fb452414bc7b1435aa1cc2369d144",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d08a45_0e58a837",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-04T11:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c30dccd_ccd9f2b9",
+      "revId": "1d8c2d9f009fb452414bc7b1435aa1cc2369d144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
