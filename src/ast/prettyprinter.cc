@@ -51,7 +51,6 @@ Handle<String> CallPrinter::Print(FunctionLiteral* program, int position) {
   return builder_->Finish().ToHandleChecked();
 }
 
-
 void CallPrinter::Find(AstNode* node, bool print) {
   if (found_) {
     if (print) {
@@ -247,6 +246,7 @@ void CallPrinter::VisitRegExpLiteral(RegExpLiteral* node) {
 void CallPrinter::VisitObjectLiteral(ObjectLiteral* node) {
   Print("{");
   for (int i = 0; i < node->properties()->length(); i++) {
+    Find(node->properties()->at(i)->key());
     Find(node->properties()->at(i)->value());
   }
   Print("}");
