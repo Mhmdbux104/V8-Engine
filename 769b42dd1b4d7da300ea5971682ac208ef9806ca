@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01cac2cb_a3568898",
+        "filename": "test/webkit/resources/JSON-stringify.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-01-04T10:20:24Z",
+      "side": 1,
+      "message": "The correct expectation is `true` regardless of the change on this line. However, setting another *boolean* value (instead of a number) results in a better test; it makes the test analogous to the above tests.",
+      "revId": "769b42dd1b4d7da300ea5971682ac208ef9806ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda51d38_752c8237",
+        "filename": "test/webkit/resources/JSON-stringify.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-01-04T10:20:24Z",
+      "side": 1,
+      "message": "eshost -x \u0027var cyclicArray \u003d [{ toJSON: function(key, value) { cycleTracker +\u003d key + \"(\" + typeof key + \"):\" + this; cycleTracker +\u003d \"first,\"; return this; } }, cyclicArray, { toJSON: function(key, value) { cycleTracker +\u003d key + \"(\" + typeof key + \"):\" + this; cycleTracker +\u003d \"second,\"; return this; } }]; cyclicArray[1] \u003d cyclicArray; var cycleTracker \u003d \"\"; try { JSON.stringify(cyclicArray); } catch { cycleTracker +\u003d \" -\u003e exception\"; } print(cycleTracker)\u0027",
+      "revId": "769b42dd1b4d7da300ea5971682ac208ef9806ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
