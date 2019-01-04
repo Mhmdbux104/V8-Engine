@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c241d246_1ffa6fd4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1925,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-04T14:58:31Z",
+      "side": 1,
+      "message": "I am not sure if separating this out to another method helps readability. I vote for just keeping the code here. This method is just handling one case after the other, and separating out handling of complex individual cases is fine, but this split seems arbitrary. After handling some cases, we call another method to handle some more cases.",
+      "revId": "b8fb86feebe68a5043e6d9ec6545f17360c4d4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
