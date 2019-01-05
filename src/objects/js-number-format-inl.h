@@ -165,7 +165,7 @@ inline JSNumberFormat::CompactDisplay JSNumberFormat::compact_display() const {
 inline void JSNumberFormat::set_compact_display(
     CompactDisplay compact_display) {
   DCHECK_LT(compact_display, CompactDisplay::COUNT);
-  int hints = flags1();
+  int hints = flags2();
   hints = CompactDisplayBits::update(hints, compact_display);
   set_flags2(hints);
 }
@@ -209,6 +209,7 @@ inline int JSNumberFormat::currency_index() const {
 }
 
 inline void JSNumberFormat::set_currency_index(int currency_index) {
+  DCHECK_LE(currency_index, CurrencyIndexBits::kMax);
   int hints = flags2();
   hints = CurrencyIndexBits::update(hints, currency_index);
   set_flags2(hints);
