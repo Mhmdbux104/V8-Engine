@@ -4,6 +4,7 @@
 
 #include "src/code-stub-assembler.h"
 
+#include "src/builtins/builtins-regexp-gen.h"
 #include "src/code-factory.h"
 #include "src/counters.h"
 #include "src/frames-inl.h"
@@ -6471,6 +6472,12 @@ TNode<BoolT> CodeStubAssembler::IsFixedTypedArray(
 
 TNode<BoolT> CodeStubAssembler::IsJSRegExp(SloppyTNode<HeapObject> object) {
   return HasInstanceType(object, JS_REGEXP_TYPE);
+}
+
+TNode<BoolT> CodeStubAssembler::IsRegExp(SloppyTNode<Context> context,
+                                         SloppyTNode<Object> object) {
+  RegExpBuiltinsAssembler assembler(state());
+  return assembler.IsRegExp(context, object);
 }
 
 TNode<BoolT> CodeStubAssembler::IsNumber(SloppyTNode<Object> object) {
@@ -13716,6 +13723,15 @@ void CodeStubAssembler::GotoIfInitialPrototypePropertiesModified(
                     Int32Constant(static_cast<int>(PropertyConstness::kConst))),
         if_modified);
   }
+}
+
+void CodeStubAssembler::BranchIfDirectString(TNode<String> string,
+                                             Label* if_direct,
+                                             Label* if_not_direct) {
+  ToDirectStringAssembler to_direct(state(), string);
+  to_direct.TryToDirect(if_not_direct);
+  to_direct.PointerToData(if_not_direct);
+  Goto(if_direct);
 }
 
 }  // namespace internal

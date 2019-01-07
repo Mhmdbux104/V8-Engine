@@ -2037,6 +2037,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                                 SloppyTNode<Map> map);
   TNode<BoolT> IsPrototypeTypedArrayPrototype(SloppyTNode<Context> context,
                                               SloppyTNode<Map> map);
+  TNode<BoolT> IsRegExp(SloppyTNode<Context>, SloppyTNode<Object> object);
 
   TNode<BoolT> IsFastAliasedArgumentsMap(TNode<Context> context,
                                          TNode<Map> map);
@@ -2165,6 +2166,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                  Label* did_something);
   Node* DerefIndirectString(TNode<String> string, TNode<Int32T> instance_type,
                             Label* cannot_deref);
+
+  void BranchIfDirectString(TNode<String> string, Label* if_direct,
+                            Label* if_not_direct);
 
   TNode<String> StringFromSingleCodePoint(TNode<Int32T> codepoint,
                                           UnicodeEncoding encoding);
