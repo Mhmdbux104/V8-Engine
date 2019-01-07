@@ -22,6 +22,40 @@
       "revId": "dd7b1b6154dd19a42b7393ecb32d078ce5b871f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26cfcc4d_696af1bf",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-01-07T18:12:44Z",
+      "side": 1,
+      "message": "Let\u0027s make it a pointer as it\u0027s an in-out parameter",
+      "revId": "dd7b1b6154dd19a42b7393ecb32d078ce5b871f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3845c191_8377fec9",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115861
+      },
+      "writtenOn": "2019-01-07T18:12:44Z",
+      "side": 1,
+      "message": "It is going to be O(n^2) on number of inlined entries. Can you make it unordered_set instead of vector?",
+      "revId": "dd7b1b6154dd19a42b7393ecb32d078ce5b871f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
