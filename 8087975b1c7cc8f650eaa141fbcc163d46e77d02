@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "9773f59c_aa0c2e8d",
+        "filename": "tools/testrunner/local/testsuite_unittest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-07T14:20:27Z",
+      "side": 1,
+      "message": "Nested is still together IMO. But OK, as long as there is only one fake test suite, this is fine. As soon as you need a different one, they should be nested under a different dir.",
+      "parentUuid": "6dfa9b18_2207d36a",
+      "range": {
+        "startLine": 24,
+        "startChar": 45,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "8087975b1c7cc8f650eaa141fbcc163d46e77d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bf58267_2f602f80",
         "filename": "tools/testrunner/local/testsuite_unittest.py",
         "patchSetId": 4
