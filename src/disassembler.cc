@@ -369,25 +369,26 @@ static int DecodeIt(Isolate* isolate, ExternalReferenceEncoder* ref_encoder,
     // If this is a constant pool load and we haven't found any RelocInfo
     // already, check if we can find some RelocInfo for the target address in
     // the constant pool.
-    if (pcs.empty() && !code.is_null()) {
-      RelocInfo dummy_rinfo(reinterpret_cast<Address>(prev_pc), RelocInfo::NONE,
-                            0, Code());
-      if (dummy_rinfo.IsInConstantPool()) {
-        Address constant_pool_entry_address =
-            dummy_rinfo.constant_pool_entry_address();
-        RelocIterator reloc_it(code);
-        while (!reloc_it.done()) {
-          if (reloc_it.rinfo()->IsInConstantPool() &&
-              (reloc_it.rinfo()->constant_pool_entry_address() ==
-               constant_pool_entry_address)) {
-            PrintRelocInfo(&out, isolate, ref_encoder, os, code,
-                           reloc_it.rinfo());
-            break;
-          }
-          reloc_it.next();
-        }
-      }
-    }
+    // if (pcs.empty() && !code.is_null()) {
+    //   RelocInfo dummy_rinfo(reinterpret_cast<Address>(prev_pc),
+    //   RelocInfo::NONE,
+    //                         0, Code());
+    //   if (dummy_rinfo.IsInConstantPool()) {
+    //     Address constant_pool_entry_address =
+    //         dummy_rinfo.constant_pool_entry_address();
+    //     RelocIterator reloc_it(code);
+    //     while (!reloc_it.done()) {
+    //       if (reloc_it.rinfo()->IsInConstantPool() &&
+    //           (reloc_it.rinfo()->constant_pool_entry_address() ==
+    //            constant_pool_entry_address)) {
+    //         PrintRelocInfo(&out, isolate, ref_encoder, os, code,
+    //                        reloc_it.rinfo());
+    //         break;
+    //       }
+    //       reloc_it.next();
+    //     }
+    //   }
+    // }
 
     if (FLAG_log_colour && reinterpret_cast<Address>(prev_pc) == current_pc) {
       out.AddFormatted("\033[m");
