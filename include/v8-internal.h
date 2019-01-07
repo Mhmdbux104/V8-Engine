@@ -361,6 +361,10 @@ V8_INLINE void PerformCastCheck(T* data) {
   CastCheck<std::is_base_of<Data, T>::value>::Perform(data);
 }
 
+// {obj} must be the raw tagged pointer representation of a HeapObject
+// that's guaranteed to never be in ReadOnlySpace.
+Isolate* IsolateFromNeverReadOnlySpaceObject(Address obj);
+
 }  // namespace internal
 }  // namespace v8
 
