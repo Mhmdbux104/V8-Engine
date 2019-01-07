@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1faa93f0_d8b6ebf2",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9136,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T14:34:48Z",
+      "side": 1,
+      "message": "Please create a shared helper with the same code in keys.cc.\nYou eagerly allocate the enum_cache_indices, which is not necessary.",
+      "revId": "54b9e71c28298e179ce75888bdeae8dccf9b0b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c92a52_55390cca",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9146,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T14:34:48Z",
+      "side": 1,
+      "message": "empty_descriptor_array() implies enum_cache_count \u003d\u003d 0.",
+      "revId": "54b9e71c28298e179ce75888bdeae8dccf9b0b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20b88ccd_d355267e",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9157,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T14:34:48Z",
+      "side": 1,
+      "message": "Also this code should be shared with the code in keys.cc I think.",
+      "revId": "54b9e71c28298e179ce75888bdeae8dccf9b0b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
