@@ -201,8 +201,10 @@ class ParserBase {
   typedef typename v8::internal::AccumulationScope<Types> AccumulationScope;
   typedef typename v8::internal::ArrowHeadParsingScope<Types>
       ArrowHeadParsingScope;
-  typedef typename v8::internal::DeclarationParsingScope<Types>
-      DeclarationParsingScope;
+  typedef typename v8::internal::VariableDeclarationParsingScope<Types>
+      VariableDeclarationParsingScope;
+  typedef typename v8::internal::ParameterDeclarationParsingScope<Types>
+      ParameterDeclarationParsingScope;
 
   // Return types for traversing functions.
   typedef typename Types::Block BlockT;
@@ -268,7 +270,8 @@ class ParserBase {
         allow_harmony_private_fields_(false),
         allow_harmony_private_methods_(false),
         allow_eval_cache_(true) {
-    pointer_buffer_.reserve(128);
+    pointer_buffer_.reserve(32);
+    variable_buffer_.reserve(32);
   }
 
 #define ALLOW_ACCESSORS(name)                           \
@@ -710,6 +713,11 @@ class ParserBase {
     return scope()->GetClosureScope();
   }
 
+  VariableProxy* NewRawVariable(const AstRawString* name, int pos) {
+    return factory()->ast_node_factory()->NewVariableProxy(
+        name, NORMAL_VARIABLE, pos);
+  }
+
   Scanner* scanner() const { return scanner_; }
   AstValueFactory* ast_value_factory() const { return ast_value_factory_; }
   int position() const { return scanner_->location().beg_pos; }
@@ -1054,9 +1062,8 @@ class ParserBase {
                               bool has_rest, int formals_start_pos,
                               int formals_end_pos);
 
-  BlockT ParseVariableDeclarations(VariableDeclarationContext var_context,
-                                   DeclarationParsingResult* parsing_result,
-                                   ZonePtrList<const AstRawString>* names);
+  void ParseVariableDeclarations(VariableDeclarationContext var_context,
+                                 DeclarationParsingResult* parsing_result);
   StatementT ParseAsyncFunctionDeclaration(
       ZonePtrList<const AstRawString>* names, bool default_export);
   StatementT ParseFunctionDeclaration();
@@ -1328,6 +1335,7 @@ class ParserBase {
   };
 
   std::vector<void*>* pointer_buffer() { return &pointer_buffer_; }
+  std::vector<void*>* variable_buffer() { return &variable_buffer_; }
 
   // Parser base's protected field members.
 
@@ -1352,6 +1360,7 @@ class ParserBase {
   ExpressionScope* expression_scope_;
 
   std::vector<void*> pointer_buffer_;
+  std::vector<void*> variable_buffer_;
 
   Scanner* scanner_;
 
@@ -1655,16 +1664,12 @@ ParserBase<Impl>::ParsePrimaryExpression() {
     }
 
     if (V8_UNLIKELY(peek() == Token::ARROW)) {
-      next_arrow_function_info_.scope = NewFunctionScope(kind);
-      ArrowHeadParsingScope parsing_scope(
-          impl(), kind == FunctionKind::kArrowFunction
-                      ? ExpressionScope::kMaybeArrowParameterDeclaration
-                      : ExpressionScope::kMaybeAsyncArrowParameterDeclaration);
+      ArrowHeadParsingScope parsing_scope(impl(), kind);
       next_arrow_function_info_.rewritable_length = static_cast<int>(
           function_state_->destructuring_assignments_to_rewrite().size());
       IdentifierT name = ParseAndClassifyIdentifier(token);
       ClassifyParameter(name, beg_pos, end_position());
-      parsing_scope.ValidateDeclaration();
+      next_arrow_function_info_.scope = parsing_scope.ValidateAndCreateScope();
       FunctionState function_state(&function_state_, &scope_,
                                    next_arrow_function_info_.scope);
       InferName infer = kind == FunctionKind::kArrowFunction ? InferName::kYes
@@ -1710,8 +1715,7 @@ ParserBase<Impl>::ParsePrimaryExpression() {
         return factory()->NewEmptyParentheses(beg_pos);
       }
       Scope::Snapshot scope_snapshot(scope());
-      ArrowHeadParsingScope maybe_arrow(
-          impl(), ExpressionScope::kMaybeArrowParameterDeclaration);
+      ArrowHeadParsingScope maybe_arrow(impl(), FunctionKind::kArrowFunction);
       // Heuristically try to detect immediately called functions before
       // seeing the call parentheses.
       if (peek() == Token::FUNCTION ||
@@ -1724,14 +1728,9 @@ ParserBase<Impl>::ParsePrimaryExpression() {
       Expect(Token::RPAREN);
 
       if (peek() == Token::ARROW) {
-        next_arrow_function_info_.scope =
-            NewFunctionScope(FunctionKind::kArrowFunction);
+        next_arrow_function_info_.scope = maybe_arrow.ValidateAndCreateScope();
         scope_snapshot.Reparent(next_arrow_function_info_.scope);
-        if (!maybe_arrow.has_simple_parameter_list()) {
-          next_arrow_function_info_.scope->SetHasNonSimpleParameters();
-        }
         next_arrow_function_info_.rewritable_length = rewritable_length;
-        maybe_arrow.ValidateDeclaration();
       } else {
         maybe_arrow.ValidateExpression();
       }
@@ -2262,12 +2261,6 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseMemberInitializer(
 
     AcceptINScope scope(this, true);
     initializer = ParseAssignmentExpression();
-
-    // TODO(gsathya): In the future, this could be changed to be
-    // called once for all the class field initializers, instead of
-    // rewriting after each class field initializer, improving
-    // performance.
-    impl()->RewriteDestructuringAssignments();
   } else {
     initializer = factory()->NewUndefinedLiteral(kNoSourcePosition);
   }
@@ -2631,8 +2624,6 @@ ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
     expression_scope()->ValidateAsPattern(expression, lhs_beg_pos,
                                           end_position());
 
-    impl()->MarkPatternAsAssigned(expression);
-
     Consume(op);
     int pos = position();
 
@@ -2652,9 +2643,9 @@ ParserBase<Impl>::ParseAssignmentExpressionCoverGrammar() {
     expression_scope()->RecordDeclarationError(
         Scanner::Location(lhs_beg_pos, end_position()),
         MessageTemplate::kInvalidPropertyBindingPattern);
+  } else {
+    expression_scope()->MarkAssigned();
   }
-
-  impl()->MarkExpressionAsAssigned(expression);
 
   Consume(op);
   int op_position = position();
@@ -2900,7 +2891,7 @@ ParserBase<Impl>::ParseUnaryOrPrefixExpression() {
   DCHECK(Token::IsCountOp(op));
 
   if (V8_LIKELY(IsValidReferenceExpression(expression))) {
-    if (peek() != Token::ARROW) impl()->MarkExpressionAsAssigned(expression);
+    if (impl()->IsIdentifier(expression)) expression_scope()->MarkAssigned();
   } else {
     expression = RewriteInvalidReferenceExpression(
         expression, expression_position, end_position(),
@@ -2968,7 +2959,7 @@ ParserBase<Impl>::ParsePostfixExpression() {
           expression, lhs_beg_pos, end_position(),
           MessageTemplate::kInvalidLhsInPostfixOp);
     }
-    impl()->MarkExpressionAsAssigned(expression);
+    if (impl()->IsIdentifier(expression)) expression_scope()->MarkAssigned();
 
     Token::Value next = Next();
     expression =
@@ -3002,8 +2993,8 @@ ParserBase<Impl>::ParseLeftHandSideContinuation(ExpressionT result) {
     DCHECK(impl()->IsAsync(impl()->AsIdentifier(result)));
     int pos = position();
 
-    ArrowHeadParsingScope maybe_arrow(
-        impl(), ExpressionScope::kMaybeAsyncArrowParameterDeclaration);
+    ArrowHeadParsingScope maybe_arrow(impl(),
+                                      FunctionKind::kAsyncArrowFunction);
     Scope::Snapshot scope_snapshot(scope());
     int rewritable_length = static_cast<int>(
         function_state_->destructuring_assignments_to_rewrite().size());
@@ -3012,19 +3003,14 @@ ParserBase<Impl>::ParseLeftHandSideContinuation(ExpressionT result) {
     bool has_spread;
     ParseArguments(&args, &has_spread, kMaybeArrowHead);
     if (V8_LIKELY(peek() == Token::ARROW)) {
-      maybe_arrow.ValidateDeclaration();
       fni_.RemoveAsyncKeywordFromEnd();
-      next_arrow_function_info_.scope =
-          NewFunctionScope(FunctionKind::kAsyncArrowFunction);
+      next_arrow_function_info_.scope = maybe_arrow.ValidateAndCreateScope();
       scope_snapshot.Reparent(next_arrow_function_info_.scope);
       next_arrow_function_info_.rewritable_length = rewritable_length;
       // async () => ...
       if (!args.length()) return factory()->NewEmptyParentheses(pos);
       // async ( Arguments ) => ...
       ExpressionT result = impl()->ExpressionListToExpression(args);
-      if (!maybe_arrow.has_simple_parameter_list()) {
-        next_arrow_function_info_.scope->SetHasNonSimpleParameters();
-      }
       result->mark_parenthesized();
       return result;
     }
@@ -3468,10 +3454,9 @@ void ParserBase<Impl>::ParseFormalParameterList(FormalParametersT* parameters) {
 }
 
 template <typename Impl>
-typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
+void ParserBase<Impl>::ParseVariableDeclarations(
     VariableDeclarationContext var_context,
-    DeclarationParsingResult* parsing_result,
-    ZonePtrList<const AstRawString>* names) {
+    DeclarationParsingResult* parsing_result) {
   // VariableDeclarations ::
   //   ('var' | 'const' | 'let') (Identifier ('=' AssignmentExpression)?)+[',']
   //
@@ -3483,11 +3468,6 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
   parsing_result->descriptor.declaration_kind = DeclarationDescriptor::NORMAL;
   parsing_result->descriptor.declaration_pos = peek_position();
   parsing_result->descriptor.initialization_pos = peek_position();
-
-  BlockT init_block = impl()->NullBlock();
-  if (var_context != kForStatement) {
-    init_block = factory()->NewBlock(1, true);
-  }
 
   switch (peek()) {
     case Token::VAR:
@@ -3517,10 +3497,8 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
     ExpressionT pattern = impl()->NullExpression();
     int decl_pos = peek_position();
     {
-      DeclarationParsingScope declaration(
-          impl(), IsLexicalVariableMode(parsing_result->descriptor.mode)
-                      ? ExpressionScope::kLexicalDeclaration
-                      : ExpressionScope::kVarDeclaration);
+      VariableDeclarationParsingScope declaration(
+          impl(), parsing_result->descriptor.mode);
       pattern = ParseBindingPattern();
 
       if (IsLexicalVariableMode(parsing_result->descriptor.mode)) {
@@ -3534,11 +3512,6 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
       }
     }
     Scanner::Location variable_loc = scanner()->location();
-
-    bool single_name = impl()->IsIdentifier(pattern);
-    if (single_name) {
-      impl()->PushVariableName(impl()->AsIdentifier(pattern));
-    }
 
     ExpressionT value = impl()->NullExpression();
     int initializer_position = kNoSourcePosition;
@@ -3557,7 +3530,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
       }
 
       // Don't infer if it is "a = function(){...}();"-like expression.
-      if (single_name) {
+      if (impl()->IsIdentifier(pattern)) {
         if (!value->IsCall() && !value->IsCallNew()) {
           fni_.Infer();
         } else {
@@ -3578,7 +3551,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
               Scanner::Location(decl_pos, end_position()),
               MessageTemplate::kDeclarationMissingInitializer,
               !impl()->IsIdentifier(pattern) ? "destructuring" : "const");
-          return impl()->NullBlock();
+          return;
         }
         // 'let x' initializes 'x' to undefined.
         if (parsing_result->descriptor.mode == VariableMode::kLet) {
@@ -3593,23 +3566,11 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseVariableDeclarations(
     typename DeclarationParsingResult::Declaration decl(
         pattern, initializer_position, value);
     decl.value_beg_position = value_beg_position;
-    if (var_context == kForStatement) {
-      // Save the declaration for further handling in ParseForStatement.
-      parsing_result->declarations.push_back(decl);
-    } else {
-      // Immediately declare the variable otherwise. This avoids O(N^2)
-      // behavior (where N is the number of variables in a single
-      // declaration) in the PatternRewriter having to do with removing
-      // and adding VariableProxies to the Scope (see bug 4699).
-      impl()->DeclareAndInitializeVariables(
-          init_block, &parsing_result->descriptor, &decl, names);
-    }
+    parsing_result->declarations.push_back(decl);
   } while (Check(Token::COMMA));
 
   parsing_result->bindings_loc =
       Scanner::Location(bindings_start, end_position());
-
-  return init_block;
 }
 
 template <typename Impl>
@@ -4106,7 +4067,6 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
     }
     impl()->CheckConflictingVarDeclarations(formal_parameters.scope);
 
-    impl()->RewriteDestructuringAssignments();
     suspend_count = function_state.suspend_count();
   }
 
@@ -4169,7 +4129,9 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
   scope()->set_start_position(end_position());
   if (Check(Token::EXTENDS)) {
     FuncNameInferrerState fni_state(&fni_);
+    ExpressionParsingScope scope(impl());
     class_info.extends = ParseLeftHandSideExpression();
+    scope.ValidateExpression();
   }
 
   Expect(Token::LBRACE);
@@ -4768,10 +4730,9 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseVariableStatement(
   // is inside an initializer block, it is ignored.
 
   DeclarationParsingResult parsing_result;
-  StatementT result =
-      ParseVariableDeclarations(var_context, &parsing_result, names);
+  ParseVariableDeclarations(var_context, &parsing_result);
   ExpectSemicolon();
-  return result;
+  return impl()->BuildInitializationBlock(&parsing_result, names);
 }
 
 template <typename Impl>
@@ -5245,8 +5206,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseTryStatement() {
             } else {
               catch_info.variable = catch_info.scope->DeclareCatchVariableName(
                   ast_value_factory()->dot_catch_string());
-              DeclarationParsingScope destructuring(
-                  impl(), ExpressionScope::kLexicalDeclaration);
+              VariableDeclarationParsingScope destructuring(impl(),
+                                                            VariableMode::kLet);
               catch_info.pattern = ParseBindingPattern();
               RETURN_IF_PARSE_ERROR;
               catch_statements.Add(impl()->RewriteCatchPattern(&catch_info));
@@ -5337,8 +5298,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     Scope* inner_block_scope = NewScope(BLOCK_SCOPE);
     {
       BlockState inner_state(&scope_, inner_block_scope);
-      ParseVariableDeclarations(kForStatement, &for_info.parsing_result,
-                                nullptr);
+      ParseVariableDeclarations(kForStatement, &for_info.parsing_result);
     }
     DCHECK(IsLexicalVariableMode(for_info.parsing_result.descriptor.mode));
     for_info.position = position();
@@ -5372,7 +5332,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
 
   StatementT init = impl()->NullStatement();
   if (peek() == Token::VAR) {
-    ParseVariableDeclarations(kForStatement, &for_info.parsing_result, nullptr);
+    ParseVariableDeclarations(kForStatement, &for_info.parsing_result);
     DCHECK_EQ(for_info.parsing_result.descriptor.mode, VariableMode::kVar);
     for_info.position = scanner()->location().beg_pos;
 
@@ -5687,8 +5647,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
 
     {
       BlockState inner_state(&scope_, inner_block_scope);
-      ParseVariableDeclarations(kForStatement, &for_info.parsing_result,
-                                nullptr);
+      ParseVariableDeclarations(kForStatement, &for_info.parsing_result);
     }
     for_info.position = scanner()->location().beg_pos;
 

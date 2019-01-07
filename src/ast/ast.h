@@ -2968,6 +2968,7 @@ class AstNodeFactory final {
         empty_statement_(new (zone) class EmptyStatement()),
         failure_expression_(new (zone) class FailureExpression()) {}
 
+  AstNodeFactory* ast_node_factory() { return this; }
   AstValueFactory* ast_value_factory() const { return ast_value_factory_; }
 
   VariableDeclaration* NewVariableDeclaration(VariableProxy* proxy, int pos) {
