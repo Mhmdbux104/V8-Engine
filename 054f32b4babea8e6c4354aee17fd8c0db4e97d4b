@@ -22,6 +22,30 @@
       "revId": "054f32b4babea8e6c4354aee17fd8c0db4e97d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb02c7ad_4abd2f9a",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1906,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-07T10:02:19Z",
+      "side": 1,
+      "message": "OK I\u0027ve converted all of them except StrongRootsList which is a bit more complicated because it\u0027s a linked list.",
+      "parentUuid": "46d5f814_d6d0c3b5",
+      "range": {
+        "startLine": 1906,
+        "startChar": 7,
+        "endLine": 1906,
+        "endChar": 17
+      },
+      "revId": "054f32b4babea8e6c4354aee17fd8c0db4e97d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "490d2395_2d26aecd",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-07T10:02:19Z",
+      "side": 0,
+      "message": "Was only used for the destructor and MarkExternallyReferencedObject so just moved both of them to public and removed friendship (friendship terminated :( )",
+      "range": {
+        "startLine": 935,
+        "startChar": 15,
+        "endLine": 935,
+        "endChar": 19
+      },
+      "revId": "40eb442783bad2a5bae12b72f689773ec27b2395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
