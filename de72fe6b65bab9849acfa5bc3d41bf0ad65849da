@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a993d4c_86dc0e35",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "{\n  DisallowHeapAllocation no_gc;",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd41b444_9061d834",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "}",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c131323_f88cb50d",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "We should have a clang plugin that automatically warns about missing DisallowHeapAllocation scopes when raw object pointers are around :P.\n\n  DisallowHeapAllocation no_gc;",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1897be_3a768d8a",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "{\n  DisallowHeapAllocation no_gc:",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fc7795c_3f50ad3c",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "nit: could you push this down to where it\u0027s used?",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2af888c8_32b32a4d",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "}",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c7dba36_217d7aa9",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "DisallowHeapAllocation no_gc;",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a823e469_3af68487",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "DisallowHeapAllocation no_gc;",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87b13c5c_dd85bec1",
+        "filename": "src/objects/ordered-hash-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "This one seems complex enough:\n\nDisallowHeapAllocation no_gc;",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2141c2d_06f6d208",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "nit: isolate-\u003efactory()-\u003e \u003d\u003e factory-\u003e",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dea088c_e67a2e7d",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "nit: maybe duplicate this section to check that we first get the old {value} (same for the other dict types below).",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88c7902e_e6d4db20",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "nit: isolate-\u003efactory()-\u003e \u003d\u003e factory-\u003e",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7467c653_cc0b26c8",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1880,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "nit: isolate-\u003efactory()-\u003e \u003d\u003e factory-\u003e",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43d34d2f_8d20e620",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1886,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "CHECK_EQ(0, dict-\u003eNumberOfDeletedElements());",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6890b84b_b3f8ccdb",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "CHECK_EQ(0, dict-\u003eNumberOfElements());\nCHECK_EQ(1, dict-\u003eNumberOfDeletedElements());",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6fd701_a9268cd3",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "// Make sure we grow at least once.\nCHECK_LT(dict-\u003eCapacity(), 100);",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8741766c_e8194c83",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "CHECK_EQ(100, dict-\u003eNumberOfElements());\n// Initial dictionary has grown.\nCHECK_EQ(0, dict-\u003eNumberOfDeletedElements());",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c16cf45a_5e57edff",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "CHECK_EQ(0, dict-\u003eNumberOfElements());\n// Dictionary shrunk again.\nCHECK_EQ(0, dict-\u003eNumberOfDeletedElements());",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6d653a_eb81e518",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "CHECK_EQ(0, dict-\u003eNumberOfDeletedElements());",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31e39c5e_0cdb5a91",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "nit: isolate-\u003efactory()-\u003e \u003d\u003e factory-\u003e",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a013f3_95065d41",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "CHECK_EQ(0, dict-\u003eNumberOfDeletedElements());",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "009cd6fa_0643df4e",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1943,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "CHECK_EQ(1, dict-\u003eNumberOfDeletedElements());",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deda576e_e7cb6bb0",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "// Make sure we grow at least once.\nCHECK_LT(dict-\u003eCapacity(), SmallOrderedNameDictionary::kMaxCapacity);",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2259ba95_0bbe2554",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "CHECK_EQ(SmallOrderedNameDictionary::kMaxCapacity, dict-\u003eNumberOfElements());\n// Dictionary has grown.\nCHECK_EQ(0, dict-\u003eNumberOfDeletedElements());",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33adfe97_b44e8c1b",
+        "filename": "test/cctest/test-orderedhashtable.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-07T10:33:14Z",
+      "side": 1,
+      "message": "CHECK_EQ(0, dict-\u003eNumberOfElements());\n// Dictionary shrunk.\nCHECK_EQ(0, dict-\u003eNumberOfDeletedElements());",
+      "revId": "de72fe6b65bab9849acfa5bc3d41bf0ad65849da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
