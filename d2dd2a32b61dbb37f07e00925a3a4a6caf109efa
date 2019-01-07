@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c1a9156_c722e471",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-07T12:44:24Z",
+      "side": 1,
+      "message": "Maybe you should not remember here that you executed a move, but whether the move changed the src_reg_use_count to 0. Afaict, only in that case it is possible that the next loop will result in another move.",
+      "range": {
+        "startLine": 286,
+        "startChar": 8,
+        "endLine": 286,
+        "endChar": 21
+      },
+      "revId": "d2dd2a32b61dbb37f07e00925a3a4a6caf109efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0214aa8_8a8169e5",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-07T12:44:24Z",
+      "side": 1,
+      "message": "Are you sure it\u0027s worth sharing the case for RegisterLoad::kLowHalfStack and RegisterLoad::kHighHalfStack? In essence they are sharing a single line of code, which in the end still needs to be adjusted.",
+      "revId": "d2dd2a32b61dbb37f07e00925a3a4a6caf109efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deda1b34_624dc77b",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-07T12:44:24Z",
+      "side": 1,
+      "message": "Please don\u0027t use the * operator here. I think it is misleading.\n\nWouldn\u0027t `remaining_.clear(remaining_.GetFirstRegSet());` be easier to understand?",
+      "range": {
+        "startLine": 328,
+        "startChar": 22,
+        "endLine": 328,
+        "endChar": 23
+      },
+      "revId": "d2dd2a32b61dbb37f07e00925a3a4a6caf109efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
