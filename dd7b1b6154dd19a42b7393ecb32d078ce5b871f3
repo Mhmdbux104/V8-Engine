@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab68f3e6_3aed4206",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-07T15:53:46Z",
+      "side": 1,
+      "message": "nit: I guess the \"get\" part should be capitalized.",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "revId": "dd7b1b6154dd19a42b7393ecb32d078ce5b871f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
