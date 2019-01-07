@@ -208,7 +208,12 @@ bool RelocInfo::IsInConstantPool() {
 
 int RelocInfo::GetDeoptimizationId(Isolate* isolate, DeoptimizeKind kind) {
   DCHECK(IsRuntimeEntry(rmode_));
-  return Deoptimizer::GetDeoptimizationId(isolate, target_address(), kind);
+  // Should refer to a call immediate instruction.
+  DCHECK_EQ(Memory<uint8_t>(pc_ - 1), 0xE8);
+  // Which should be preeceded by a mov ebx <immed> instruction.
+  DCHECK_EQ(Memory<uint8_t>(pc_ - kUInt32Size - 2), 0xB8 | ebx.code());
+  // Return the value of <immed>.
+  return Memory<uint32_t>(pc_ - kUInt32Size - 1);
 }
 
 uint32_t RelocInfo::wasm_call_tag() const {

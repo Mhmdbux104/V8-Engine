@@ -340,7 +340,21 @@ bool RelocInfo::IsInConstantPool() {
 
 int RelocInfo::GetDeoptimizationId(Isolate* isolate, DeoptimizeKind kind) {
   DCHECK(IsRuntimeEntry(rmode_));
-  return Deoptimizer::GetDeoptimizationId(isolate, target_address(), kind);
+
+  if (CpuFeatures::IsSupported(ARMv7)) {
+    DCHECK(Assembler::IsMovW(Memory<int32_t>(pc_ - kInstrSize)));
+    return Instruction::At(pc_ - kInstrSize)->ImmedMovwMovtValue();
+  } else {
+    Address pc = pc_ - kInstrSize;
+    int immed = 0;
+    if (Assembler::IsOrrImmed(Memory<int32_t>(pc))) {
+      immed |= Assembler::DecodeShiftImm(Memory<int32_t>(pc));
+      pc -= kInstrSize;
+    }
+    DCHECK(Assembler::IsMovImmed(Memory<int32_t>(pc)));
+    immed |= Assembler::DecodeShiftImm(Memory<int32_t>(pc));
+    return immed;
+  }
 }
 
 uint32_t RelocInfo::wasm_call_tag() const {
