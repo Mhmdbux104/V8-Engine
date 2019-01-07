@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c13f0f30_1d380905",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-07T14:18:50Z",
+      "side": 1,
+      "message": "Yeah, I saw that there\u0027s no apparent order here and decided to just add it at the end. Alpha-sort-ing the entire list.",
+      "parentUuid": "be8ef9e0_e42e3b76",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cf2dd77_93828614",
         "filename": "benchmarks/micro/startsWith-perf.js",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76798da0_ad0085cd",
+        "filename": "benchmarks/micro/startsWith-perf.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-07T14:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf2dd77_93828614",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "32bac203_74c50373",
+        "filename": "benchmarks/micro/startsWith-perf.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-07T14:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "116cc108_6b311e9c",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8594adbf_6804f565",
         "filename": "benchmarks/micro/startsWith-perf.js",
         "patchSetId": 11
@@ -67,6 +121,24 @@
       "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0f3a851_7d452f46",
+        "filename": "benchmarks/micro/startsWith-perf.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-07T14:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8594adbf_6804f565",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "947d966d_f678091c",
+        "filename": "benchmarks/micro/startsWith-perf.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-07T14:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "714a440d_b372041b",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2a989f9_70436f41",
         "filename": "benchmarks/micro/startsWith-perf.js",
         "patchSetId": 11
@@ -101,6 +191,24 @@
       "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1157cccb_9ec2545e",
+        "filename": "benchmarks/micro/startsWith-perf.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-07T14:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2a989f9_70436f41",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "897c7af8_c35aa8dc",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-07T14:18:50Z",
+      "side": 1,
+      "message": "Yeah, I did it this way to decouple each step, but sounds fair.",
+      "parentUuid": "3ae9a692_903f351d",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f27caa7d_a1b83353",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 11
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "ebe6af28_2dddc745",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-07T14:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f27caa7d_a1b83353",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b372c70_cf43c36e",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 11
@@ -149,6 +293,24 @@
       "writtenOn": "2018-12-31T10:44:54Z",
       "side": 1,
       "message": "I don\u0027t think this can happen, see https://cs.chromium.org/chromium/src/v8/src/objects/string.h?l\u003d352\u0026rcl\u003dc49505f1389190661532a9305ba0c20546292768\n\nIt should be okay to make this branch unreachable or assert(IsSmi) for both this and strIndex.",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3717f531_6edf2653",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-07T14:18:50Z",
+      "side": 1,
+      "message": "If we\u0027re sure this is the case, I guess I could replace the whole typeswitch with an assert and an unsafe cast?",
+      "parentUuid": "5b372c70_cf43c36e",
       "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "617e2638_88712546",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-07T14:18:50Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "ffcd7a0c_23896ec1",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99744020_a606eee5",
         "filename": "src/runtime/runtime-strings.cc",
         "patchSetId": 11
@@ -186,6 +366,24 @@
       "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2394e4ea_9056b81a",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-07T14:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99744020_a606eee5",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
