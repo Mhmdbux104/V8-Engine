@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "98e35f29_d96855f7",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-07T13:04:02Z",
+      "side": 1,
+      "message": "That\u0027s true. I renamed the variable to \"freed_src_reg\" and only update it if any source count drops to zero.\nNote that this code will be refactored with the next CL anyway.",
+      "parentUuid": "2c1a9156_c722e471",
+      "range": {
+        "startLine": 286,
+        "startChar": 8,
+        "endLine": 286,
+        "endChar": 21
+      },
+      "revId": "d2dd2a32b61dbb37f07e00925a3a4a6caf109efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0214aa8_8a8169e5",
         "filename": "src/wasm/baseline/liftoff-assembler.cc",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "d2dd2a32b61dbb37f07e00925a3a4a6caf109efa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c9e7d6_49c94e88",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-07T13:04:02Z",
+      "side": 1,
+      "message": "True. This is old code, which only got refactored here. As I don\u0027t care much, I changed it now.",
+      "parentUuid": "d0214aa8_8a8169e5",
+      "revId": "d2dd2a32b61dbb37f07e00925a3a4a6caf109efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "d2dd2a32b61dbb37f07e00925a3a4a6caf109efa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b27a48bb_2b5599f3",
+        "filename": "src/wasm/baseline/liftoff-register.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-07T13:04:02Z",
+      "side": 1,
+      "message": "Ack, using \"remaining_.GetFirstRegSet()\" now.",
+      "parentUuid": "deda1b34_624dc77b",
+      "range": {
+        "startLine": 328,
+        "startChar": 22,
+        "endLine": 328,
+        "endChar": 23
+      },
+      "revId": "d2dd2a32b61dbb37f07e00925a3a4a6caf109efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
