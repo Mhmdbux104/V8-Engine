@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0e111d9_9ee5aeb7",
+        "filename": "BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-07T06:51:43Z",
+      "side": 1,
+      "message": "We discourage usage of extras JS nowadays. Let\u0027s remove experimental extras :)",
+      "range": {
+        "startLine": 813,
+        "startChar": 8,
+        "endLine": 813,
+        "endChar": 32
+      },
+      "revId": "01a699926861594295485754f3b2e371419f0905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
