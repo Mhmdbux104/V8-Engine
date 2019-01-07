@@ -3089,7 +3089,9 @@ void Parser::DeclareClassProperty(const AstRawString* class_name,
     class_info->properties->Add(property, zone());
   }
 
-  if (kind == ClassLiteralProperty::FIELD && is_private) {
+  if (is_private) {
+    DCHECK_EQ(kind, ClassLiteralProperty::FIELD);
+    DCHECK(!is_computed_name);
     Variable* private_name_var = CreateSyntheticContextVariable(property_name);
     property->set_private_name_var(private_name_var);
     class_info->properties->Add(property, zone());
