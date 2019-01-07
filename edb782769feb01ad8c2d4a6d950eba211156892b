@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e531a318_ea22c747",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-07T15:12:08Z",
+      "side": 1,
+      "message": "Ack, now that we reset callbacks after calling them, it should be ok to keep the shared_ptr to the StreamingDecoder. I changed this back.",
+      "parentUuid": "6eb06437_41d12504",
+      "revId": "edb782769feb01ad8c2d4a6d950eba211156892b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc6faf89_8d08473b",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "edb782769feb01ad8c2d4a6d950eba211156892b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba36fca_788ceb2c",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-07T15:12:08Z",
+      "side": 1,
+      "message": "We still need to be able to remove elements when they get deleted. If there would be a std::weak_list or std::weak_ptr_list, this would do the job. Unfortunately, a weak_ptr does not get notified when it is cleared, so the AsyncCompileJob destructor has to remove this weak_ptr from the engine explicitly. That\u0027s where we need this map (in {RemoveCompileJob}).\nWithout removing, we would leak cleared std::weak_ptr objects.",
+      "parentUuid": "dc6faf89_8d08473b",
+      "revId": "edb782769feb01ad8c2d4a6d950eba211156892b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
