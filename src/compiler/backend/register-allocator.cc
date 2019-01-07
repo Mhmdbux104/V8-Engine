@@ -3122,7 +3122,11 @@ bool LinearScanAllocator::TryAllocateFreeReg(
   }
   for (int i = 0; i < num_codes; ++i) {
     int code = codes[i];
-    if (free_until_pos[code].ToInstructionIndex() >
+    // Prefer higher up registers, as those are not used in calls, so
+    // assignments that have them as preferred register and come later can
+    // still benefit.
+    // TODO(herhut): A better heursitics would take upcoming hints into account.
+    if (free_until_pos[code].ToInstructionIndex() >=
         free_until_pos[reg].ToInstructionIndex()) {
       reg = code;
     }
