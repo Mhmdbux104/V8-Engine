@@ -2065,10 +2065,23 @@ void JSLocale::JSLocalePrint(std::ostream& os) {  // NOLINT
 void JSNumberFormat::JSNumberFormatPrint(std::ostream& os) {  // NOLINT
   JSObjectPrintHeader(os, *this, "JSNumberFormat");
   os << "\n - locale: " << Brief(locale());
-  os << "\n - icu_number_format: " << Brief(icu_number_format());
+  os << "\n - icu_number_formatter: " << Brief(icu_number_formatter());
   os << "\n - bound_format: " << Brief(bound_format());
   os << "\n - style: " << StyleAsString();
+  os << "\n - currency: " << currency();
   os << "\n - currency_display: " << CurrencyDisplayAsString();
+  os << "\n - minimum_integer_digits: " << minimum_integer_digits();
+  os << "\n - minimum_fraction_digits: " << minimum_fraction_digits();
+  os << "\n - maximum_fraction_digits: " << maximum_fraction_digits();
+  os << "\n - minimum_significant_digits: " << minimum_significant_digits();
+  os << "\n - maximum_significant_digits: " << maximum_significant_digits();
+  if (use_grouping()) os << "\n - use_grouping";
+  os << "\n - currency_sign: " << CurrencySignAsString();
+  os << "\n - unit_index: " << unit_index();
+  os << "\n - unit_display: " << UnitDisplayAsString();
+  os << "\n - notation: " << NotationAsString();
+  os << "\n - compact_display: " << CompactDisplayAsString();
+  os << "\n - sign_display: " << SignDisplayAsString();
   JSObjectPrintBody(os, *this);
 }
 
