@@ -56,6 +56,24 @@
       "revId": "dd7b1b6154dd19a42b7393ecb32d078ce5b871f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b06fa0da_dc40a9d2",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T10:40:24Z",
+      "side": 1,
+      "message": "We don\u0027t inline more than a total of 5000 bytecodes, so even in contrived examples, it shouldn\u0027t be more than 1000 entries.",
+      "parentUuid": "3845c191_8377fec9",
+      "revId": "dd7b1b6154dd19a42b7393ecb32d078ce5b871f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
