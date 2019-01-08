@@ -812,14 +812,21 @@ TEST(ProducingAndConsumingByteData) {
   i::Zone zone(isolate->allocator(), ZONE_NAME);
   i::PreparseDataBuilder::ByteData bytes(&zone);
   // Write some data.
-  bytes.WriteUint32(1983);  // This will be overwritten.
-  bytes.WriteUint32(2147483647);
+#ifdef DEBUG
+  bytes.WriteUint32(1983);
+#else
+  bytes.WriteVarint(1983);
+#endif
+  bytes.WriteVarint(2147483647);
+  bytes.WriteVarint(1);
+  bytes.WriteVarint(0xff);
   bytes.WriteUint8(4);
   bytes.WriteUint8(255);
-  bytes.WriteUint32(0);
+  bytes.WriteVarint(0);
   bytes.WriteUint8(0);
 #ifdef DEBUG
-  bytes.OverwriteFirstUint32(2017);
+  int kFirstUint32Marker = 0x1234;
+  bytes.OverwriteFirstUint32(kFirstUint32Marker);
 #endif
   bytes.WriteUint8(100);
   // Write quarter bytes between uint8s and uint32s to verify they're stored
@@ -830,10 +837,17 @@ TEST(ProducingAndConsumingByteData) {
   bytes.WriteQuarter(1);
   bytes.WriteQuarter(0);
   bytes.WriteUint8(50);
+
   bytes.WriteQuarter(0);
   bytes.WriteQuarter(1);
   bytes.WriteQuarter(2);
-  bytes.WriteUint32(50);
+  bytes.WriteVarint(50);
+
+  bytes.WriteQuarter(0);
+  bytes.WriteQuarter(1);
+  bytes.WriteQuarter(2);
+  bytes.WriteVarint(0xff);
+
   // End with a lonely quarter.
   bytes.WriteQuarter(2);
 
@@ -844,29 +858,40 @@ TEST(ProducingAndConsumingByteData) {
     i::ZoneVectorWrapper wrapper(zone_serialized.byte_data());
     i::ZoneConsumedPreparseData::ByteData::ReadingScope reading_scope(
         &bytes_for_reading, wrapper);
-
+    if (false) {
 #ifdef DEBUG
-    CHECK_EQ(bytes_for_reading.ReadUint32(), 2017);
+      CHECK_EQ(bytes_for_reading.ReadUint32(), kFirstUint32Marker);
 #else
     CHECK_EQ(bytes_for_reading.ReadUint32(), 1983);
 #endif
-    CHECK_EQ(bytes_for_reading.ReadUint32(), 2147483647);
-    CHECK_EQ(bytes_for_reading.ReadUint8(), 4);
-    CHECK_EQ(bytes_for_reading.ReadUint8(), 255);
-    CHECK_EQ(bytes_for_reading.ReadUint32(), 0);
-    CHECK_EQ(bytes_for_reading.ReadUint8(), 0);
-    CHECK_EQ(bytes_for_reading.ReadUint8(), 100);
-    CHECK_EQ(bytes_for_reading.ReadQuarter(), 3);
-    CHECK_EQ(bytes_for_reading.ReadQuarter(), 0);
-    CHECK_EQ(bytes_for_reading.ReadQuarter(), 2);
-    CHECK_EQ(bytes_for_reading.ReadQuarter(), 1);
-    CHECK_EQ(bytes_for_reading.ReadQuarter(), 0);
-    CHECK_EQ(bytes_for_reading.ReadUint8(), 50);
-    CHECK_EQ(bytes_for_reading.ReadQuarter(), 0);
-    CHECK_EQ(bytes_for_reading.ReadQuarter(), 1);
-    CHECK_EQ(bytes_for_reading.ReadQuarter(), 2);
-    CHECK_EQ(bytes_for_reading.ReadUint32(), 50);
-    CHECK_EQ(bytes_for_reading.ReadQuarter(), 2);
+      CHECK_EQ(bytes_for_reading.ReadVarint(), 2147483647);
+      CHECK_EQ(bytes_for_reading.ReadVarint(), 1);
+      CHECK_EQ(bytes_for_reading.ReadVarint(), 0xff);
+      CHECK_EQ(bytes_for_reading.ReadUint8(), 4);
+      CHECK_EQ(bytes_for_reading.ReadUint8(), 255);
+      CHECK_EQ(bytes_for_reading.ReadVarint(), 0);
+      CHECK_EQ(bytes_for_reading.ReadUint8(), 0);
+      CHECK_EQ(bytes_for_reading.ReadUint8(), 100);
+
+      CHECK_EQ(bytes_for_reading.ReadQuarter(), 3);
+      CHECK_EQ(bytes_for_reading.ReadQuarter(), 0);
+      CHECK_EQ(bytes_for_reading.ReadQuarter(), 2);
+      CHECK_EQ(bytes_for_reading.ReadQuarter(), 1);
+      CHECK_EQ(bytes_for_reading.ReadQuarter(), 0);
+      CHECK_EQ(bytes_for_reading.ReadUint8(), 50);
+
+      CHECK_EQ(bytes_for_reading.ReadQuarter(), 0);
+      CHECK_EQ(bytes_for_reading.ReadQuarter(), 1);
+      CHECK_EQ(bytes_for_reading.ReadQuarter(), 2);
+      CHECK_EQ(bytes_for_reading.ReadVarint(), 50);
+
+      CHECK_EQ(bytes_for_reading.ReadQuarter(), 0);
+      CHECK_EQ(bytes_for_reading.ReadQuarter(), 1);
+      CHECK_EQ(bytes_for_reading.ReadQuarter(), 2);
+      CHECK_EQ(bytes_for_reading.ReadVarint(), 0xff);
+
+      CHECK_EQ(bytes_for_reading.ReadQuarter(), 2);
+    }
   }
 
   {
@@ -877,26 +902,36 @@ TEST(ProducingAndConsumingByteData) {
         &bytes_for_reading, *data_on_heap);
 
 #ifdef DEBUG
-    CHECK_EQ(bytes_for_reading.ReadUint32(), 2017);
+    CHECK_EQ(bytes_for_reading.ReadUint32(), kFirstUint32Marker);
 #else
-    CHECK_EQ(bytes_for_reading.ReadUint32(), 1983);
+    CHECK_EQ(bytes_for_reading.ReadVarint(), 1983);
 #endif
-    CHECK_EQ(bytes_for_reading.ReadUint32(), 2147483647);
+    CHECK_EQ(bytes_for_reading.ReadVarint(), 2147483647);
+    CHECK_EQ(bytes_for_reading.ReadVarint(), 1);
+    CHECK_EQ(bytes_for_reading.ReadVarint(), 0xff);
     CHECK_EQ(bytes_for_reading.ReadUint8(), 4);
     CHECK_EQ(bytes_for_reading.ReadUint8(), 255);
-    CHECK_EQ(bytes_for_reading.ReadUint32(), 0);
+    CHECK_EQ(bytes_for_reading.ReadVarint(), 0);
     CHECK_EQ(bytes_for_reading.ReadUint8(), 0);
     CHECK_EQ(bytes_for_reading.ReadUint8(), 100);
+
     CHECK_EQ(bytes_for_reading.ReadQuarter(), 3);
     CHECK_EQ(bytes_for_reading.ReadQuarter(), 0);
     CHECK_EQ(bytes_for_reading.ReadQuarter(), 2);
     CHECK_EQ(bytes_for_reading.ReadQuarter(), 1);
     CHECK_EQ(bytes_for_reading.ReadQuarter(), 0);
     CHECK_EQ(bytes_for_reading.ReadUint8(), 50);
+
     CHECK_EQ(bytes_for_reading.ReadQuarter(), 0);
     CHECK_EQ(bytes_for_reading.ReadQuarter(), 1);
     CHECK_EQ(bytes_for_reading.ReadQuarter(), 2);
-    CHECK_EQ(bytes_for_reading.ReadUint32(), 50);
+    CHECK_EQ(bytes_for_reading.ReadVarint(), 50);
+
+    CHECK_EQ(bytes_for_reading.ReadQuarter(), 0);
+    CHECK_EQ(bytes_for_reading.ReadQuarter(), 1);
+    CHECK_EQ(bytes_for_reading.ReadQuarter(), 2);
+    CHECK_EQ(bytes_for_reading.ReadVarint(), 0xff);
+
     CHECK_EQ(bytes_for_reading.ReadQuarter(), 2);
   }
 }

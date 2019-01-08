@@ -78,11 +78,30 @@ STATIC_ASSERT(LanguageModeSize <= LanguageField::kNumValues);
 
  */
 
-void PreparseDataBuilder::ByteData::WriteUint32(uint32_t data) {
+void PreparseDataBuilder::ByteData::WriteVarint(uint32_t data) {
 #ifdef DEBUG
   // Save expected item size in debug mode.
-  backing_store_.push_back(kUint32Size);
+  backing_store_.push_back(kVarintMinSize);
 #endif
+  // See ValueSerializer::WriteVarint.
+  do {
+    uint8_t next_byte = (data & 0x7F);
+    data >>= 7;
+    // Add continue bit.
+    if (data) next_byte |= 0x80;
+    backing_store_.push_back(next_byte & 0xFF);
+  } while (data);
+#ifdef DEBUG
+  // Save a varint marker in debug mode.
+  backing_store_.push_back(kVarintEndMarker);
+#endif
+  free_quarters_in_last_byte_ = 0;
+}
+
+#ifdef DEBUG
+void PreparseDataBuilder::ByteData::WriteUint32(uint32_t data) {
+  // Save expected item size in debug mode.
+  backing_store_.push_back(kUint32Size);
   backing_store_.push_back(data & 0xFF);
   backing_store_.push_back((data >> 8) & 0xFF);
   backing_store_.push_back((data >> 16) & 0xFF);
@@ -90,7 +109,6 @@ void PreparseDataBuilder::ByteData::WriteUint32(uint32_t data) {
   free_quarters_in_last_byte_ = 0;
 }
 
-#ifdef DEBUG
 void PreparseDataBuilder::ByteData::OverwriteFirstUint32(uint32_t data) {
   auto it = backing_store_.begin();
   // Check that that position already holds an item of the expected size.
@@ -102,7 +120,7 @@ void PreparseDataBuilder::ByteData::OverwriteFirstUint32(uint32_t data) {
   *it++ = (data >> 16) & 0xFF;
   *it++ = (data >> 24) & 0xFF;
 }
-#endif
+#endif  // DEBUG
 
 void PreparseDataBuilder::ByteData::WriteUint8(uint8_t data) {
 #ifdef DEBUG
@@ -184,10 +202,10 @@ void PreparseDataBuilder::AddSkippableFunction(int start_position,
   // Start position is used for a sanity check when consuming the data, we could
   // remove it in the future if we're very pressed for space but it's been good
   // at catching bugs in the wild so far.
-  byte_data_->WriteUint32(start_position);
-  byte_data_->WriteUint32(end_position);
-  byte_data_->WriteUint32(num_parameters);
-  byte_data_->WriteUint32(num_inner_functions);
+  byte_data_->WriteVarint(start_position);
+  byte_data_->WriteVarint(end_position - start_position);
+  byte_data_->WriteVarint(num_parameters);
+  byte_data_->WriteVarint(num_inner_functions);
 
   uint8_t language_and_super = LanguageField::encode(language_mode) |
                                UsesSuperField::encode(uses_super_property);
@@ -197,11 +215,9 @@ void PreparseDataBuilder::AddSkippableFunction(int start_position,
 
 void PreparseDataBuilder::SaveScopeAllocationData(DeclarationScope* scope) {
   // The data contains a uint32 (reserved space for scope_data_start) and
-  // function data items, kSkippableFunctionDataSize each.
+  // function data items.
   DCHECK_GE(byte_data_->size(), ByteData::kPlaceholderSize);
   DCHECK_LE(byte_data_->size(), std::numeric_limits<uint32_t>::max());
-  DCHECK_EQ(byte_data_->size() % ByteData::kSkippableFunctionDataSize,
-            ByteData::kPlaceholderSize);
 
   if (bailed_out_) return;
   // If there are no skippable inner functions, we don't need to save anything.
@@ -434,14 +450,15 @@ BaseConsumedPreparseData<Data>::GetDataForSkippableFunction(
   // The skippable function *must* be the next function in the data. Use the
   // start position as a sanity check.
   typename ByteData::ReadingScope reading_scope(this);
-  CHECK(scope_data_->HasRemainingBytes(ByteData::kSkippableFunctionDataSize));
-  int start_position_from_data = scope_data_->ReadUint32();
+  CHECK(
+      scope_data_->HasRemainingBytes(ByteData::kSkippableFunctionMinDataSize));
+  int start_position_from_data = scope_data_->ReadVarint();
   CHECK_EQ(start_position, start_position_from_data);
-
-  *end_position = scope_data_->ReadUint32();
+  int length = scope_data_->ReadVarint();
+  *end_position = start_position + length;
   DCHECK_GT(*end_position, start_position);
-  *num_parameters = scope_data_->ReadUint32();
-  *num_inner_functions = scope_data_->ReadUint32();
+  *num_parameters = scope_data_->ReadVarint();
+  *num_inner_functions = scope_data_->ReadVarint();
 
   uint8_t language_and_super = scope_data_->ReadQuarter();
   *language_mode = LanguageMode(LanguageField::decode(language_and_super));
