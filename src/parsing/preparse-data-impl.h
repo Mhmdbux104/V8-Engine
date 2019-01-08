@@ -20,17 +20,20 @@ struct PreparseByteDataConstants {
   static constexpr int kMagicValue = 0xC0DE0DE;
 
   static constexpr size_t kUint32Size = 5;
+  static constexpr size_t kVarintMinSize = 3;
+  static constexpr size_t kVarintEndMarker = 0xFF;
   static constexpr size_t kUint8Size = 2;
   static constexpr size_t kQuarterMarker = 0;
   static constexpr size_t kPlaceholderSize = kUint32Size;
 #else
   static constexpr size_t kUint32Size = 4;
+  static constexpr size_t kVarintMinSize = 1;
   static constexpr size_t kUint8Size = 1;
   static constexpr size_t kPlaceholderSize = 0;
 #endif
 
-  static const size_t kSkippableFunctionDataSize =
-      4 * kUint32Size + 1 * kUint8Size;
+  static const size_t kSkippableFunctionMinDataSize =
+      4 * kVarintMinSize + 1 * kUint8Size;
 };
 
 class PreparseDataBuilder::ByteData : public ZoneObject,
@@ -38,11 +41,12 @@ class PreparseDataBuilder::ByteData : public ZoneObject,
  public:
   explicit ByteData(Zone* zone)
       : free_quarters_in_last_byte_(0), backing_store_(zone) {}
-  void WriteUint32(uint32_t data);
+  void WriteVarint(uint32_t data);
   void WriteUint8(uint8_t data);
   void WriteQuarter(uint8_t data);
 
 #ifdef DEBUG
+  void WriteUint32(uint32_t data);
   // For overwriting previously written data at position 0.
   void OverwriteFirstUint32(uint32_t data);
 #endif
@@ -118,6 +122,22 @@ class BaseConsumedPreparseData : public ConsumedPreparseData {
       index_ += 4;
       stored_quarters_ = 0;
       return result;
+    }
+
+    int32_t ReadVarint() {
+      DCHECK(HasRemainingBytes(kVarintMinSize));
+      DCHECK_EQ(data_.get(index_++), kVarintMinSize);
+      int32_t value = 0;
+      bool has_another_byte;
+      unsigned shift = 0;
+      do {
+        uint8_t byte = data_.get(index_++);
+        value |= static_cast<int32_t>(byte & 0x7F) << shift;
+        shift += 7;
+        has_another_byte = byte & 0x80;
+      } while (has_another_byte);
+      DCHECK_EQ(data_.get(index_++), kVarintEndMarker);
+      return value;
     }
 
     uint8_t ReadUint8() {
