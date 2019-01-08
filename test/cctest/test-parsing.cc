@@ -6010,6 +6010,9 @@ TEST(PrivateStaticClassFieldsErrors) {
     "#a = f(arguments)",
     "#a = () => () => arguments",
 
+    "static #a; #a",
+    "#a; static #a",
+
     // TODO(joyee): support static private methods
     "static #a() { }",
     "static get #a() { }",
