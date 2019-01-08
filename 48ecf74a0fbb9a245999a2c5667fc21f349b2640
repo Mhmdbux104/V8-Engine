@@ -22,6 +22,30 @@
       "revId": "48ecf74a0fbb9a245999a2c5667fc21f349b2640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3797b0b6_1aca298a",
+        "filename": "src/arm/assembler-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-08T13:32:24Z",
+      "side": 1,
+      "message": "I\u0027m fine with this, done.",
+      "parentUuid": "11eece7f_994582e8",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 3
+      },
+      "revId": "48ecf74a0fbb9a245999a2c5667fc21f349b2640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
