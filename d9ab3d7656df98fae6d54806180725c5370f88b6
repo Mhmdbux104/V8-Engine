@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "abb74019_e92af376",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 6480,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-08T16:39:07Z",
+      "side": 1,
+      "message": "Thanks for the example. That said, unlike the example, IsRegExp is a non-static method so that seems to be an issue.",
+      "parentUuid": "4d00a880_d0fa9288",
+      "revId": "d9ab3d7656df98fae6d54806180725c5370f88b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d40c70b9_3b16d8dc",
         "filename": "test/js-perf-test/Strings/string-startsWith.js",
         "patchSetId": 13
