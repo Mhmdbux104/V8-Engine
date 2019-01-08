@@ -1509,10 +1509,7 @@ ParserBase<Impl>::ParsePropertyOrPrivatePropertyName() {
     key = factory()->NewStringLiteral(name, pos);
   } else if (allow_harmony_private_fields() && next == Token::PRIVATE_NAME) {
     name = impl()->GetSymbol();
-    auto key_proxy =
-        impl()->ExpressionFromIdentifier(name, pos, InferName::kNo);
-    key_proxy->set_is_private_name();
-    key = key_proxy;
+    key = impl()->ExpressionFromIdentifier(name, pos, next, InferName::kNo);
   } else {
     ReportUnexpectedToken(next);
     return impl()->FailureExpression();
@@ -1561,7 +1558,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseBindingPattern() {
                               MessageTemplate::kStrictEvalArguments);
       return impl()->FailureExpression();
     }
-    return impl()->ExpressionFromIdentifier(name, beg_pos);
+    return impl()->ExpressionFromIdentifier(name, beg_pos, token);
   }
 
   CheckStackOverflow();
@@ -1628,11 +1625,12 @@ ParserBase<Impl>::ParsePrimaryExpression() {
       next_arrow_function_info_.scope = parsing_scope.ValidateAndCreateScope();
       FunctionState function_state(&function_state_, &scope_,
                                    next_arrow_function_info_.scope);
-      return impl()->ExpressionFromIdentifier(name, beg_pos, InferName::kNo);
+      return impl()->ExpressionFromIdentifier(name, beg_pos, token,
+                                              InferName::kNo);
     }
 
     IdentifierT name = ParseAndClassifyIdentifier(token);
-    return impl()->ExpressionFromIdentifier(name, beg_pos);
+    return impl()->ExpressionFromIdentifier(name, beg_pos, token);
   }
 
   if (Token::IsLiteral(token)) {
@@ -2304,7 +2302,7 @@ ParserBase<Impl>::ParseObjectPropertyDefinition(ParsePropertyInfo* prop_info,
             next_loc, MessageTemplate::kAwaitBindingIdentifier);
       }
       ExpressionT lhs =
-          impl()->ExpressionFromIdentifier(name, next_loc.beg_pos);
+          impl()->ExpressionFromIdentifier(name, next_loc.beg_pos, name_token);
       if (!IsAssignableIdentifier(lhs)) {
         expression_scope()->RecordPatternError(
             next_loc, MessageTemplate::kStrictEvalArguments);

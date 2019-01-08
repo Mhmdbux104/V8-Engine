@@ -2943,8 +2943,9 @@ void Parser::ParseFunction(
       int arguments_length = arguments_for_wrapped_function->length();
       for (int i = 0; i < arguments_length; i++) {
         const bool is_rest = false;
-        Expression* argument = ExpressionFromIdentifier(
-            arguments_for_wrapped_function->at(i), kNoSourcePosition);
+        Expression* argument =
+            ExpressionFromIdentifier(arguments_for_wrapped_function->at(i),
+                                     kNoSourcePosition, Token::IDENTIFIER);
         AddFormalParameter(&formals, argument, NullExpression(),
                            kNoSourcePosition, is_rest);
       }

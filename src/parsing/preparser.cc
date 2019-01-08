@@ -407,11 +407,13 @@ bool PreParser::IdentifierEquals(const PreParserIdentifier& identifier,
 }
 
 PreParserExpression PreParser::ExpressionFromIdentifier(
-    const PreParserIdentifier& name, int start_position, InferName infer) {
+    const PreParserIdentifier& name, int start_position, Token::Value token,
+    InferName infer) {
   DCHECK_IMPLIES(name.string_ == nullptr, has_error());
   if (name.string_ == nullptr) return PreParserExpression::Default();
   VariableProxy* proxy =
       expression_scope()->NewVariable(name.string_, start_position);
+  if (token == Token::PRIVATE_NAME) proxy->set_is_private_name();
   return PreParserExpression::FromIdentifier(name, proxy, zone());
 }
 

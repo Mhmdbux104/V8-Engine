@@ -852,12 +852,15 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   Expression* ExpressionFromLiteral(Token::Value token, int pos);
 
   V8_INLINE VariableProxy* ExpressionFromIdentifier(
-      const AstRawString* name, int start_position,
+      const AstRawString* name, int start_position, Token::Value token,
       InferName infer = InferName::kYes) {
     if (infer == InferName::kYes) {
       fni_.PushVariableName(name);
     }
-    return expression_scope()->NewVariable(name, start_position);
+    VariableProxy* result =
+        expression_scope()->NewVariable(name, start_position);
+    if (token == Token::PRIVATE_NAME) result->set_is_private_name();
+    return result;
   }
 
   V8_INLINE Variable* DeclareCatchVariableName(Scope* scope,
