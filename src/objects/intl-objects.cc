@@ -523,17 +523,32 @@ Maybe<std::string> Intl::ToLanguageTag(const icu::Locale& locale) {
   }
   CHECK(U_SUCCESS(status));
 
-  // Hack to remove -true from unicode extensions
+  // Hack to remove -true and -yes from unicode extensions
   // Address https://crbug.com/v8/8565
   // TODO(ftang): Move the following "remove true" logic into ICU toLanguageTag
   // by fixing ICU-20310.
-  const char* kSepTrue = "-true";
   size_t u_ext_start = res.find("-u-");
   if (u_ext_start != std::string::npos) {
+    const char* kSepTrue = "-true";
+    const size_t kSepTrueLength = strlen(kSepTrue);
     for (size_t sep_true =
              res.find(kSepTrue, u_ext_start + 5 /* strlen("-u-xx") == 5 */);
          sep_true != std::string::npos; sep_true = res.find(kSepTrue)) {
-      res.erase(sep_true, 5 /* strlen(kSepTrue) == 5 */);
+      size_t end_of_sep_true = sep_true + kSepTrueLength;
+      if (res.length() == end_of_sep_true || res.at(end_of_sep_true) == '-') {
+        res.erase(sep_true, kSepTrueLength);
+      }
+    }
+    // We also need to change "en-u-co-yes" to "en-u-co".
+    const char* kSepYes = "-yes";
+    const size_t kSepYesLength = strlen(kSepYes);
+    for (size_t sep_yes =
+             res.find(kSepYes, u_ext_start + 5 /* strlen("-u-xx") == 5 */);
+         sep_yes != std::string::npos; sep_yes = res.find(kSepYes)) {
+      size_t end_of_sep_yes = sep_yes + kSepYesLength;
+      if (res.length() == end_of_sep_yes || res.at(end_of_sep_yes) == '-') {
+        res.erase(sep_yes, kSepYesLength);
+      }
     }
   }
   return Just(res);
