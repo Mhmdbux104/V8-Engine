@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18f25f07_88419ceb",
+        "filename": "tools/js2c.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-08T06:28:24Z",
+      "side": 1,
+      "message": "We should be able to remove this too. This is to expand inline definitions such as \"define TWO \u003d 2\".",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 25
+      },
+      "revId": "3e1df73bb8ce5dd083c33022094b75d6d719eeb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
