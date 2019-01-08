@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2c7a798a_5a551953",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-08T20:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc89b155_29027871",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86a3b367_e04102d5",
         "filename": "src/snapshot/embedded-file-writer.cc",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-08T15:33:12Z",
       "side": 1,
       "message": "nit: i\u0027d restructure as \n\n #if defined(V8_OS_WIN) \u0026\u0026 defined(V8_ASSEMBLER_IS_MASM)\n #elif defined(V8_OS_WIN) \u0026\u0026 defined(V8_ASSEMBLER_IS_MARMASM)\n\nor even just _IS_ASM / _IS_MARMASM.",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e862464_b94752f4",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-08T20:13:39Z",
+      "side": 1,
+      "message": "This is much tidier and easier to read; consider the restructure done.\n\nAs for the V8_ASSEMBLER_IS_* name, what would you prefer? I was simply trying to match V8_COMPILER_IS_MSVC.",
+      "parentUuid": "86a3b367_e04102d5",
       "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "50869779_a5f8b876",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-08T20:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a15185ec_93aacb16",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42a17e96_9b1ddd9b",
         "filename": "src/snapshot/embedded-file-writer.cc",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b0064aa_a2ab0b0f",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-08T20:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42a17e96_9b1ddd9b",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c366577e_0ebab8dc",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-08T20:13:39Z",
+      "side": 1,
+      "message": "Yup, leftover.",
+      "parentUuid": "0bba18af_61b16f15",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "900cf705_b8656c09",
         "filename": "src/snapshot/embedded-file-writer.cc",
         "patchSetId": 4
@@ -101,6 +191,24 @@
       "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d31ff79_62b6ac47",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-08T20:13:39Z",
+      "side": 1,
+      "message": "It can be. ARM\u0027s asm\u0027s ENDP and ENDFUNC are synonymous, as are PROC and FUNCTION. I picked what I saw most frequently in Windows ASM files, but there is not technical requirement for using either.\n\nAnd, in the absence of technical requirements, I\u0027ll change this to FUNCTION/ENDFUNC so they match.",
+      "parentUuid": "900cf705_b8656c09",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
