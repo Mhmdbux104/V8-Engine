@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "687b8da3_445534a4",
+        "filename": "src/builtins/array-foreach.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-08T17:23:07Z",
+      "side": 1,
+      "message": "use (implicit context: Context)(...",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "f5eb0e4488f2aa7e84ce0fdd7b02c368edbf60b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f27875dc_1b63d2e1",
+        "filename": "src/builtins/array-foreach.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-08T17:23:07Z",
+      "side": 1,
+      "message": "A nice trick here.... \n\nremove the try/label, and just write \"otherwise continue;\" \n\nNeat, huh?",
+      "range": {
+        "startLine": 88,
+        "startChar": 66,
+        "endLine": 88,
+        "endChar": 75
+      },
+      "revId": "f5eb0e4488f2aa7e84ce0fdd7b02c368edbf60b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3edcc3_f9d3564b",
+        "filename": "src/builtins/array-foreach.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-08T17:23:07Z",
+      "side": 1,
+      "message": "I wonder if this might be a good alternative that doesn\u0027t require reading the elements_kind:\n\ntypeswitch (fastO.elements) {\n  case (a: FastArray): {\n     VisitAllElements\u003cFixedDoubleArray\u003e(...);\n  }\n  case (a: FixedDoubleArray) {\n     VisitAllElements\u003cFixedArray\u003e(...)\n  }\n}\n\nI guess my version is longer, let\u0027s keep the elements_kind check ;-)",
+      "range": {
+        "startLine": 100,
+        "startChar": 28,
+        "endLine": 100,
+        "endChar": 29
+      },
+      "revId": "f5eb0e4488f2aa7e84ce0fdd7b02c368edbf60b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
