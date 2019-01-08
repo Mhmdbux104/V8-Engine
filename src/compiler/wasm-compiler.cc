@@ -2693,6 +2693,42 @@ Node* WasmGraphBuilder::BuildWasmCall(wasm::FunctionSig* sig, Node** args,
   return call;
 }
 
+Node* WasmGraphBuilder::BuildWasmReturnCall(wasm::FunctionSig* sig, Node** args,
+                                            wasm::WasmCodePosition position,
+                                            Node* instance_node,
+                                            UseRetpoline use_retpoline) {
+  if (instance_node == nullptr) {
+    DCHECK_NOT_NULL(instance_node_);
+    instance_node = instance_node_.get();
+  }
+  needs_stack_check_ = true;
+  const size_t params = sig->parameter_count();
+  const size_t extra = 3;  // instance_node, effect, and control.
+  const size_t count = 1 + params + extra;
+
+  // Reallocate the buffer to make space for extra inputs.
+  args = Realloc(args, 1 + params, count);
+
+  // Make room for the instance_node parameter at index 1, just after code.
+  memmove(&args[2], &args[1], params * sizeof(Node*));
+  args[1] = instance_node;
+
+  // Add effect and control inputs.
+  args[params + 2] = Effect();
+  args[params + 3] = Control();
+
+  auto call_descriptor =
+      GetWasmCallDescriptor(mcgraph()->zone(), sig, use_retpoline);
+  const Operator* op = mcgraph()->common()->TailCall(call_descriptor);
+  Node* call = SetEffect(graph()->NewNode(op, static_cast<int>(count), args));
+  DCHECK(position == wasm::kNoCodePosition || position > 0);
+  if (position > 0) SetSourcePosition(call, position);
+
+  MergeControlToEnd(mcgraph(), call);
+
+  return call;
+}
+
 Node* WasmGraphBuilder::BuildImportCall(wasm::FunctionSig* sig, Node** args,
                                         Node*** rets,
                                         wasm::WasmCodePosition position,
@@ -2840,6 +2876,96 @@ Node* WasmGraphBuilder::CallIndirect(uint32_t sig_index, Node** args,
 
   return BuildWasmCall(sig, args, rets, position, target_instance,
                        untrusted_code_mitigations_ ? kRetpoline : kNoRetpoline);
+}
+
+Node* WasmGraphBuilder::ReturnCall(uint32_t index, Node** args,
+                                   wasm::WasmCodePosition position) {
+  DCHECK_NULL(args[0]);
+  wasm::FunctionSig* sig = env_->module->functions[index].sig;
+
+  if (env_ && index < env_->module->num_imported_functions) {
+    // Call to an imported function.
+    return BuildImportCall(sig, args, nullptr, position, index);
+  }
+
+  // A direct call to a wasm function defined in this module.
+  // Just encode the function index. This will be patched at instantiation.
+  Address code = static_cast<Address>(index);
+  args[0] = mcgraph()->RelocatableIntPtrConstant(code, RelocInfo::WASM_CALL);
+
+  return BuildWasmReturnCall(sig, args, position, nullptr, kNoRetpoline);
+}
+
+Node* WasmGraphBuilder::ReturnCallIndirect(uint32_t sig_index, Node** args,
+                                           wasm::WasmCodePosition position) {
+  DCHECK_NOT_NULL(args[0]);
+  DCHECK_NOT_NULL(env_);
+
+  // Assume only one table for now.
+  wasm::FunctionSig* sig = env_->module->signatures[sig_index];
+
+  Node* ift_size =
+      LOAD_INSTANCE_FIELD(IndirectFunctionTableSize, MachineType::Uint32());
+
+  MachineOperatorBuilder* machine = mcgraph()->machine();
+  Node* key = args[0];
+
+  // Bounds check against the table size.
+  Node* in_bounds = graph()->NewNode(machine->Uint32LessThan(), key, ift_size);
+  TrapIfFalse(wasm::kTrapFuncInvalid, in_bounds, position);
+
+  // Mask the key to prevent SSCA.
+  if (untrusted_code_mitigations_) {
+    // mask = ((key - size) & ~key) >> 31
+    Node* neg_key =
+        graph()->NewNode(machine->Word32Xor(), key, Int32Constant(-1));
+    Node* masked_diff = graph()->NewNode(
+        machine->Word32And(),
+        graph()->NewNode(machine->Int32Sub(), key, ift_size), neg_key);
+    Node* mask =
+        graph()->NewNode(machine->Word32Sar(), masked_diff, Int32Constant(31));
+    key = graph()->NewNode(machine->Word32And(), key, mask);
+  }
+
+  // Load signature from the table and check.
+  Node* ift_sig_ids =
+      LOAD_INSTANCE_FIELD(IndirectFunctionTableSigIds, MachineType::Pointer());
+
+  int32_t expected_sig_id = env_->module->signature_ids[sig_index];
+  Node* scaled_key = Uint32ToUintptr(
+      graph()->NewNode(machine->Word32Shl(), key, Int32Constant(2)));
+
+  Node* loaded_sig =
+      SetEffect(graph()->NewNode(machine->Load(MachineType::Int32()),
+                                 ift_sig_ids, scaled_key, Effect(), Control()));
+  Node* sig_match = graph()->NewNode(machine->WordEqual(), loaded_sig,
+                                     Int32Constant(expected_sig_id));
+
+  TrapIfFalse(wasm::kTrapFuncSigMismatch, sig_match, position);
+
+  Node* ift_targets =
+      LOAD_INSTANCE_FIELD(IndirectFunctionTableTargets, MachineType::Pointer());
+  Node* ift_instances = LOAD_INSTANCE_FIELD(IndirectFunctionTableRefs,
+                                            MachineType::TaggedPointer());
+
+  scaled_key = graph()->NewNode(machine->Word32Shl(), key,
+                                Int32Constant(kPointerSizeLog2));
+
+  Node* target =
+      SetEffect(graph()->NewNode(machine->Load(MachineType::Pointer()),
+                                 ift_targets, scaled_key, Effect(), Control()));
+
+  Node* target_instance = SetEffect(graph()->NewNode(
+      machine->Load(MachineType::TaggedPointer()),
+      graph()->NewNode(machine->IntAdd(), ift_instances, scaled_key),
+      Int32Constant(wasm::ObjectAccess::ElementOffsetInTaggedFixedArray(0)),
+      Effect(), Control()));
+
+  args[0] = target;
+
+  return BuildWasmReturnCall(
+      sig, args, position, target_instance,
+      untrusted_code_mitigations_ ? kRetpoline : kNoRetpoline);
 }
 
 Node* WasmGraphBuilder::BuildI32Rol(Node* left, Node* right) {
