@@ -1,0 +1,441 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "130657a2_1daee0db",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "I think we should support that eventually, but only for class types, since other types don\u0027t allow cycles. One possibility to do that would be to pre-process all class declarations and create bindings for them with an uninitialized class type, and then process them later properly.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6115c66a_62aad20a",
+        "filename": "src/objects/arguments.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "This is a bit hard to read. Generating these underscores would be better I think.",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 66
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98298289_13e07547",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "The technique of putting a string with the C++ operation on the stack is only appropriate for pure operations without runtime overhead, since it can lead to the operation being delayed or repeated, if the stack slot is used later or several times.\n\nThe right way to do it is like for the call operations: Using FreshNodeName(), pushing the node name on the stack and creating a C++ TNode binding holding the result.\n\nActually, I think we should also do this for UncheckedCast, to avoid repeating the check in debug mode.",
+      "range": {
+        "startLine": 669,
+        "startChar": 14,
+        "endLine": 673,
+        "endChar": 36
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae48964a_7eb32e34",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "nit: It\u0027s a bit cleaner to write\nextends_type !\u003d TypeOracle::GetTaggedType();",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 247,
+        "endChar": 34
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60da0ae2_08518336",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also look into the superclasses for this?",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 25
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fba4017_82bfa5fc",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "nit: ClassFieldExpression\u0026 would be more readable I think.",
+      "range": {
+        "startLine": 272,
+        "startChar": 7,
+        "endLine": 272,
+        "endChar": 11
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b38b0a6_bc3383d6",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "\".\" + field.name_and_type.name + \"\u003d\"",
+      "range": {
+        "startLine": 332,
+        "startChar": 38,
+        "endLine": 332,
+        "endChar": 69
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f6bdddd_82cab394",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "Should we return the assigned value?",
+      "range": {
+        "startLine": 339,
+        "startChar": 34,
+        "endLine": 339,
+        "endChar": 59
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f0e8a00_c29caf95",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "GlobalContext::RegisterClass",
+      "range": {
+        "startLine": 347,
+        "startChar": 2,
+        "endLine": 347,
+        "endChar": 36
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09456d18_966aac22",
+        "filename": "src/torque/global-context.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "static void RegisterClass(const std::string\u0026 name, const ClassType* new_class) {\n    Get().classes_[name] \u003d new_class;\n  }\n\nwould be consistent with the rest of the class. Also in GetClasses(). The reason that RegisterDeclarable deviates from that is that it\u0027s called from the constructor...",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a808ca83_1957911a",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "GlobalContext::GetClasses()",
+      "range": {
+        "startLine": 2209,
+        "startChar": 16,
+        "endLine": 2209,
+        "endChar": 49
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73bcd37e_a29e479b",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "This is wrong for class types.",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 1
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff7662d5_f2832596",
+        "filename": "src/torque/types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure if sharing code between StructType and ClassType is a good idea. NameAndTypeListType supports offsets, weakness and supertypes, all of which don\u0027t make sense for structs. In addition, structs map to C++ structs inside of generated assemblers, while classes live in v8::internal.",
+      "range": {
+        "startLine": 379,
+        "startChar": 6,
+        "endLine": 379,
+        "endChar": 26
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7bd9005_2ebc510d",
+        "filename": "src/torque/types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "An example of how this is confusing: GetFieldType does not check the superclass, while LookupField does.",
+      "range": {
+        "startLine": 390,
+        "startChar": 14,
+        "endLine": 390,
+        "endChar": 26
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "025878f9_742c5a73",
+        "filename": "src/torque/types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "This seems unused.",
+      "range": {
+        "startLine": 449,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 60
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03ac9a1c_efb3cd20",
+        "filename": "src/torque/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "As mentioned before, I think we should insert an \u0027_\u0027 here between a lowercase and an uppercase letter.",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289e62dd_64b819a2",
+        "filename": "src/torque/utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "I think this is actually called on camelified strings.",
+      "range": {
+        "startLine": 56,
+        "startChar": 44,
+        "endLine": 56,
+        "endChar": 61
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcbe97ee_8a70f9c0",
+        "filename": "tools/torque/format-torque.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "I think this no longer fits the grammar.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 61
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2c6e729_da2dddcf",
+        "filename": "tools/torque/vscode-torque/syntaxes/torque.tmLanguage.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-08T15:09:06Z",
+      "side": 1,
+      "message": "I think we no longer have \u0027strong\u0027.",
+      "range": {
+        "startLine": 68,
+        "startChar": 139,
+        "endLine": 68,
+        "endChar": 145
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
