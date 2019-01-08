@@ -2326,6 +2326,245 @@ WASM_EXEC_TEST(Call_Float64Sub) {
   }
 }
 
+static int32_t factorial(int32_t v) {
+  int32_t expected = 1;
+  for (int32_t i = v; i > 1; i--) {
+    expected *= i;
+  }
+  return expected;
+}
+
+static int32_t sum(int32_t v) { return v * (v + 1) / 2; }
+
+WASM_EXEC_TEST(Regular_Factorial) {
+  WasmRunner<int32_t, int32_t> r(execution_tier);
+
+  WasmFunctionCompiler& fact_fn = r.NewFunction<int32_t, int32_t>("fact");
+  WasmFunctionCompiler& fact_aux_fn =
+      r.NewFunction<int32_t, int32_t, int32_t>("fact_aux");
+  BUILD(r, WASM_CALL_FUNCTION(fact_fn.function_index(), WASM_GET_LOCAL(0)));
+
+  BUILD(fact_fn, WASM_CALL_FUNCTION(fact_aux_fn.function_index(),
+                                    WASM_GET_LOCAL(0), WASM_I32V(1)));
+
+  BUILD(fact_aux_fn,
+        WASM_IF_ELSE_I(
+            WASM_I32_LES(WASM_GET_LOCAL(0), WASM_I32V(1)), WASM_GET_LOCAL(1),
+            WASM_CALL_FUNCTION(
+                fact_aux_fn.function_index(),
+                WASM_I32_SUB(WASM_GET_LOCAL(0), WASM_I32V(1)),
+                WASM_I32_MUL(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)))));
+
+  FOR_SMALL_INT32_INPUTS(i) {
+    int32_t ex = static_cast<int32_t>(factorial(static_cast<int32_t>(*i)));
+    CHECK_EQ(ex, r.Call(*i));
+  }
+}
+
+// Tail-recursive variation on factorial:
+// fact(N) => f(N,1).
+//
+// f(N,X) where N=<0 => X
+// f(N,X) => f(N-1,X*N).
+
+WASM_EXEC_TEST(ReturnCall_Factorial) {
+  WasmRunner<int32_t, int32_t> r(execution_tier);
+
+  WasmFunctionCompiler& fact_fn = r.NewFunction<int32_t, int32_t>("fact");
+  WasmFunctionCompiler& fact_aux_fn =
+      r.NewFunction<int32_t, int32_t, int32_t>("fact_aux");
+  BUILD(r, WASM_CALL_FUNCTION(fact_fn.function_index(), WASM_GET_LOCAL(0)));
+
+  BUILD(fact_fn, WASM_RETURN_CALL_FUNCTION(fact_aux_fn.function_index(),
+                                           WASM_GET_LOCAL(0), WASM_I32V(1)));
+
+  BUILD(fact_aux_fn,
+        WASM_IF_ELSE_I(
+            WASM_I32_LES(WASM_GET_LOCAL(0), WASM_I32V(1)), WASM_GET_LOCAL(1),
+            WASM_RETURN_CALL_FUNCTION(
+                fact_aux_fn.function_index(),
+                WASM_I32_SUB(WASM_GET_LOCAL(0), WASM_I32V(1)),
+                WASM_I32_MUL(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)))));
+
+  FOR_SMALL_INT32_INPUTS(i) {
+    int32_t ex = static_cast<int32_t>(factorial(static_cast<int32_t>(*i)));
+    CHECK_EQ(ex, r.Call(*i));
+  }
+}
+
+// Mutually recursive factorial mixing it up
+// f(0,X)=>X
+// f(N,X) => g(X*N,N-1)
+// g(X,0) => X.
+// g(X,N) => f(N-1,X*N).
+
+WASM_EXEC_TEST(ReturnCall_MutualFactorial) {
+  WasmRunner<int32_t, int32_t> r(execution_tier);
+
+  WasmFunctionCompiler& fact_fn = r.NewFunction<int32_t, int32_t>("fact");
+  WasmFunctionCompiler& f_fn = r.NewFunction<int32_t, int32_t, int32_t>("f");
+  WasmFunctionCompiler& g_fn = r.NewFunction<int32_t, int32_t, int32_t>("g");
+
+  BUILD(r, WASM_CALL_FUNCTION(fact_fn.function_index(), WASM_GET_LOCAL(0)));
+
+  BUILD(fact_fn, WASM_RETURN_CALL_FUNCTION(f_fn.function_index(),
+                                           WASM_GET_LOCAL(0), WASM_I32V(1)));
+
+  BUILD(f_fn,
+        WASM_IF_ELSE_I(WASM_I32_LES(WASM_GET_LOCAL(0), WASM_I32V(1)),
+                       WASM_GET_LOCAL(1),
+                       WASM_RETURN_CALL_FUNCTION(
+                           g_fn.function_index(),
+                           WASM_I32_MUL(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
+                           WASM_I32_SUB(WASM_GET_LOCAL(0), WASM_I32V(1)))));
+
+  BUILD(g_fn,
+        WASM_IF_ELSE_I(
+            WASM_I32_LES(WASM_GET_LOCAL(1), WASM_I32V(1)), WASM_GET_LOCAL(0),
+            WASM_RETURN_CALL_FUNCTION(
+                f_fn.function_index(),
+                WASM_I32_SUB(WASM_GET_LOCAL(1), WASM_I32V(1)),
+                WASM_I32_MUL(WASM_GET_LOCAL(1), WASM_GET_LOCAL(0)))));
+
+  FOR_SMALL_INT32_INPUTS(i) {
+    int32_t ex = static_cast<int32_t>(factorial(static_cast<int32_t>(*i)));
+    CHECK_EQ(ex, r.Call(*i));
+  }
+}
+
+// Indirect variant of factorial. Pass the function ID as an argument:
+// fact(N) => f(N,1,f).
+//
+// f(N,X,_) where N=<1 => X
+// f(N,X,F) => F(N-1,X*N,F).
+
+WASM_EXEC_TEST(ReturnCall_IndirectFactorial) {
+  WasmRunner<int32_t, int32_t> r(execution_tier);
+
+  TestSignatures sigs;
+
+  WasmFunctionCompiler& fact_fn = r.NewFunction(sigs.i_i(), "fact");
+
+  WasmFunctionCompiler& f_ind_fn = r.NewFunction(sigs.i_iii(), "f_ind");
+  r.builder().AddSignature(sigs.i_iii());
+  f_ind_fn.SetSigIndex(0);
+
+  // Function table.
+  uint16_t indirect_function_table[] = {
+      static_cast<uint16_t>(f_ind_fn.function_index())};
+
+  r.builder().AddIndirectFunctionTable(indirect_function_table,
+                                       arraysize(indirect_function_table));
+  r.builder().PopulateIndirectFunctionTable();
+
+  BUILD(r, WASM_CALL_FUNCTION(fact_fn.function_index(), WASM_GET_LOCAL(0)));
+
+  BUILD(fact_fn,
+        WASM_RETURN_CALL_FUNCTION(f_ind_fn.function_index(), WASM_GET_LOCAL(0),
+                                  WASM_I32V(1), WASM_I32V(0)));
+
+  BUILD(f_ind_fn,
+        WASM_IF_ELSE_I(WASM_I32_LES(WASM_GET_LOCAL(0), WASM_I32V(1)),
+                       WASM_GET_LOCAL(1),
+                       WASM_RETURN_CALL_INDIRECT(
+                           0, WASM_GET_LOCAL(2),
+                           WASM_I32_SUB(WASM_GET_LOCAL(0), WASM_I32V(1)),
+                           WASM_I32_MUL(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)),
+                           WASM_GET_LOCAL(2))));
+
+  FOR_SMALL_INT32_INPUTS(i) {
+    int32_t ex = static_cast<int32_t>(factorial(static_cast<int32_t>(*i)));
+    CHECK_EQ(ex, r.Call(*i));
+  }
+}
+
+// This is 'more stable' (does not degenerate so quickly) than factorial
+// sum(N,k) where N<1 =>k.
+// sum(N,k) => sum(N-1,k+n).
+
+WASM_EXEC_TEST(ReturnCall_Sum) {
+  WasmRunner<int32_t, int32_t> r(execution_tier);
+  TestSignatures sigs;
+
+  WasmFunctionCompiler& sum_fn = r.NewFunction(sigs.i_i(), "sum");
+  WasmFunctionCompiler& sum_aux_fn = r.NewFunction(sigs.i_ii(), "sum_aux");
+  BUILD(r, WASM_CALL_FUNCTION(sum_fn.function_index(), WASM_GET_LOCAL(0)));
+
+  BUILD(sum_fn, WASM_RETURN_CALL_FUNCTION(sum_aux_fn.function_index(),
+                                          WASM_GET_LOCAL(0), WASM_I32V(0)));
+
+  BUILD(sum_aux_fn,
+        WASM_IF_ELSE_I(
+            WASM_I32_LTS(WASM_GET_LOCAL(0), WASM_I32V(1)), WASM_GET_LOCAL(1),
+            WASM_RETURN_CALL_FUNCTION(
+                sum_aux_fn.function_index(),
+                WASM_I32_SUB(WASM_GET_LOCAL(0), WASM_I32V(1)),
+                WASM_I32_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)))));
+
+  FOR_SMALL_INT32_INPUTS(i) {
+    int32_t ex = static_cast<int32_t>(sum(static_cast<int32_t>(*i)));
+    CHECK_EQ(ex, r.Call(*i));
+  }
+}
+
+// 'Bouncing' mutual recursive sum with different #s of arguments
+// b1(N,k) where N<1 =>k.
+// b1(N,k) => b2(N-1,N,k+N).
+
+// b2(N,_,k) where N<1 =>k.
+// b2(N,l,k) => b3(N-1,N,l,k+N).
+
+// b3(N,_,_,k) where N<1 =>k.
+// b3(N,_,_,k) => b1(N-1,k+N).
+
+WASM_EXEC_TEST(ReturnCall_Bounce_Sum) {
+  WasmRunner<int32_t, int32_t> r(execution_tier);
+  TestSignatures sigs;
+
+  WasmFunctionCompiler& sum_fn = r.NewFunction(sigs.i_i(), "sum");
+  WasmFunctionCompiler& b1_fn = r.NewFunction(sigs.i_ii(), "b1");
+  WasmFunctionCompiler& b2_fn = r.NewFunction(sigs.i_iii(), "b2");
+  WasmFunctionCompiler& b3_fn =
+      r.NewFunction<int32_t, int32_t, int32_t, int32_t, int32_t>("b3");
+
+  BUILD(r, WASM_CALL_FUNCTION(sum_fn.function_index(), WASM_GET_LOCAL(0)));
+
+  BUILD(sum_fn, WASM_RETURN_CALL_FUNCTION(b1_fn.function_index(),
+                                          WASM_GET_LOCAL(0), WASM_I32V(0)));
+
+  BUILD(
+      b1_fn,
+      WASM_IF_ELSE_I(
+          WASM_I32_LTS(WASM_GET_LOCAL(0), WASM_I32V(1)), WASM_GET_LOCAL(1),
+          WASM_RETURN_CALL_FUNCTION(
+              b2_fn.function_index(),
+              WASM_I32_SUB(WASM_GET_LOCAL(0), WASM_I32V(1)), WASM_GET_LOCAL(0),
+              WASM_I32_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)))));
+
+  BUILD(b2_fn,
+        WASM_IF_ELSE_I(
+            WASM_I32_LTS(WASM_GET_LOCAL(0), WASM_I32V(1)), WASM_GET_LOCAL(2),
+            WASM_RETURN_CALL_FUNCTION(
+                b3_fn.function_index(),
+                WASM_I32_SUB(WASM_GET_LOCAL(0), WASM_I32V(1)),
+                WASM_GET_LOCAL(0), WASM_GET_LOCAL(1),
+                WASM_I32_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(2)))));
+
+  BUILD(b3_fn,
+        WASM_IF_ELSE_I(
+            WASM_I32_LTS(WASM_GET_LOCAL(0), WASM_I32V(1)), WASM_GET_LOCAL(3),
+            WASM_RETURN_CALL_FUNCTION(
+                b1_fn.function_index(),
+                WASM_I32_SUB(WASM_GET_LOCAL(0), WASM_I32V(1)),
+                WASM_I32_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(3)))));
+
+  FOR_SMALL_INT32_INPUTS(i) {
+    int32_t ex = static_cast<int32_t>(sum(static_cast<int32_t>(*i)));
+    int32_t rslt = r.Call(*i);
+    CHECK_EQ(ex, rslt);
+  }
+}
+
 #define ADD_CODE(vec, ...)                                              \
   do {                                                                  \
     byte __buf[] = {__VA_ARGS__};                                       \
