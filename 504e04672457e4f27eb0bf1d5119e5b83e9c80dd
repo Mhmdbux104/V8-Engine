@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10921608_7873b45c",
+        "filename": "src/parsing/pattern-rewriter.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-08T23:28:40Z",
+      "side": 1,
+      "message": "Instead of passing this in, it seems like this should be derivable from `initializer_position !\u003d kNoSourcePosition`. From my quick read of the callers in the parser it seems like that ought to work; you could add a DCHECK where the PatternRewriter is constructored to verify that.",
+      "range": {
+        "startLine": 49,
+        "startChar": 57,
+        "endLine": 49,
+        "endChar": 78
+      },
+      "revId": "504e04672457e4f27eb0bf1d5119e5b83e9c80dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

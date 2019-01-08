@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfeac539_240b9779",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2987,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-08T23:28:40Z",
+      "side": 0,
+      "message": "Stray change here? Maybe just revert this to leave parser.cc untouched.",
+      "revId": "ec162bdcf72671ad61be957aa1fc52793f0ff7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
