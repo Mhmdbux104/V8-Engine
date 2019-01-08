@@ -184,7 +184,7 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
       Builtins::IsIsolateIndependent(builtin_index);
 
   if (options().inline_offheap_trampolines &&
-             target_is_isolate_independent_builtin) {
+      target_is_isolate_independent_builtin) {
     Label skip;
     if (cond != al) {
       b(NegateCondition(cond), &skip, Label::kNear);
@@ -245,7 +245,7 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
       Builtins::IsIsolateIndependent(builtin_index);
 
   if (options().inline_offheap_trampolines &&
-             target_is_isolate_independent_builtin) {
+      target_is_isolate_independent_builtin) {
     // Inline the trampoline.
     RecordCommentForOffHeapTrampoline(builtin_index);
     CHECK_NE(builtin_index, Builtins::kNoBuiltinId);
@@ -4440,7 +4440,7 @@ void TurboAssembler::LoadCodeObjectEntry(Register destination,
     ShiftLeftP(destination, scratch, Operand(kSystemPointerSizeLog2));
     AddP(destination, destination, kRootRegister);
     LoadP(destination,
-        MemOperand(destination, IsolateData::builtin_entry_table_offset()));
+          MemOperand(destination, IsolateData::builtin_entry_table_offset()));
 
     bind(&out);
   } else {
