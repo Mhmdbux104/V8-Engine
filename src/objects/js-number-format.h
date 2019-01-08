@@ -126,6 +126,8 @@ class JSNumberFormat : public JSObject {
 
   // The following are newly added in proposal-unified-intl-numberformat
 
+  Handle<String> unit(Isolate* isolate) const;
+
   Handle<String> CurrencySignAsString() const;
   Handle<String> UnitDisplayAsString() const;
   Handle<String> CompactDisplayAsString() const;
