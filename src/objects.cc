@@ -9047,16 +9047,22 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastGetOwnValuesOrEntries(
       object->GetElementsAccessor()->GetCapacity(*object, object->elements());
   Handle<FixedArray> values_or_entries = isolate->factory()->NewFixedArray(
       number_of_own_descriptors + number_of_own_elements);
-  int count = 0;
+  int entry_count = 0;
 
   if (object->elements() != ReadOnlyRoots(isolate).empty_fixed_array()) {
     MAYBE_RETURN(object->GetElementsAccessor()->CollectValuesOrEntries(
-                     isolate, object, values_or_entries, get_entries, &count,
-                     ENUMERABLE_STRINGS),
+                     isolate, object, values_or_entries, get_entries,
+                     &entry_count, ENUMERABLE_STRINGS),
                  Nothing<bool>());
   }
 
   bool stable = object->map() == *map;
+  bool fields_only = true;
+  // We use enum cache specific counter.
+  // Because count variables may be incremented by above CollectValuesOrEntries.
+  int enum_cache_count = 0;
+  Handle<FixedArray> enum_cache_keys =
+      isolate->factory()->NewFixedArray(number_of_own_descriptors);
 
   for (int index = 0; index < number_of_own_descriptors; index++) {
     Handle<Name> next_key(descriptors->GetKey(index), isolate);
@@ -9070,9 +9076,11 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastGetOwnValuesOrEntries(
       if (details.kind() == kData) {
         if (details.location() == kDescriptor) {
           prop_value = handle(descriptors->GetStrongValue(index), isolate);
+          fields_only = false;
         } else {
-          Representation representation = details.representation();
+          DCHECK_EQ(details.location(), kField);
           FieldIndex field_index = FieldIndex::ForDescriptor(*map, index);
+          Representation representation = details.representation();
           prop_value =
               JSObject::FastPropertyAt(object, representation, field_index);
         }
@@ -9081,6 +9089,7 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastGetOwnValuesOrEntries(
             isolate, prop_value,
             JSReceiver::GetProperty(isolate, object, next_key),
             Nothing<bool>());
+        fields_only = false;
         stable = object->map() == *map;
       }
     } else {
@@ -9094,18 +9103,30 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastGetOwnValuesOrEntries(
       if (!it.IsEnumerable()) continue;
       ASSIGN_RETURN_ON_EXCEPTION_VALUE(
           isolate, prop_value, Object::GetProperty(&it), Nothing<bool>());
+      fields_only = it.location() == kField;
     }
+
+    enum_cache_keys->set(enum_cache_count, *next_key);
+    enum_cache_count++;
 
     if (get_entries) {
       prop_value = MakeEntryPair(isolate, next_key, prop_value);
     }
 
-    values_or_entries->set(count, *prop_value);
-    count++;
+    values_or_entries->set(entry_count, *prop_value);
+    entry_count++;
   }
 
-  DCHECK_LE(count, values_or_entries->length());
-  *result = FixedArray::ShrinkOrEmpty(isolate, values_or_entries, count);
+  // If map is stable and all properties are exists in object field, create
+  // indices.
+  bool initialize_enum_cache_indices = stable && fields_only;
+  KeyAccumulator::SetEnumCache(
+      isolate, map,
+      FixedArray::ShrinkOrEmpty(isolate, enum_cache_keys, enum_cache_count),
+      enum_cache_count, initialize_enum_cache_indices);
+
+  DCHECK_LE(entry_count, values_or_entries->length());
+  *result = FixedArray::ShrinkOrEmpty(isolate, values_or_entries, entry_count);
   return Just(true);
 }
 
@@ -9163,6 +9184,13 @@ MaybeHandle<FixedArray> GetOwnValuesOrEntries(Isolate* isolate,
     values_or_entries->set(length, *value);
     length++;
   }
+
+  // Transform dictionary_map to fast object map.
+  if (object->IsJSObject() && !object->IsJSGlobalObject()) {
+    JSObject::MigrateSlowToFast(Handle<JSObject>::cast(object), 0,
+                                "GetOwnValuesOrEntries");
+  }
+
   DCHECK_LE(length, values_or_entries->length());
   return FixedArray::ShrinkOrEmpty(isolate, values_or_entries, length);
 }
