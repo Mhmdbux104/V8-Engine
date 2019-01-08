@@ -22,6 +22,30 @@
       "revId": "3e1df73bb8ce5dd083c33022094b75d6d719eeb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c3748bb_0d331cc7",
+        "filename": "tools/js2c.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-01-08T12:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18f25f07_88419ceb",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 25
+      },
+      "revId": "3e1df73bb8ce5dd083c33022094b75d6d719eeb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
