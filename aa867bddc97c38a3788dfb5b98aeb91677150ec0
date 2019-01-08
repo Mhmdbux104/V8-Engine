@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b718e05_cb9ee831",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-08T20:26:45Z",
+      "side": 1,
+      "message": "I could move this inside the previous ifdef.",
+      "revId": "aa867bddc97c38a3788dfb5b98aeb91677150ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b27774_38366a2e",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-08T20:26:45Z",
+      "side": 1,
+      "message": "This value is too large and produces a warning.",
+      "revId": "aa867bddc97c38a3788dfb5b98aeb91677150ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
