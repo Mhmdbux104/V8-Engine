@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac79e806_12d7d476",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-08T14:16:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab68f3e6_3aed4206",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 33
+      },
+      "revId": "dd7b1b6154dd19a42b7393ecb32d078ce5b871f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26cfcc4d_696af1bf",
         "filename": "src/profiler/profiler-listener.cc",
         "patchSetId": 6
@@ -39,6 +63,24 @@
       "revId": "dd7b1b6154dd19a42b7393ecb32d078ce5b871f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94b7141_b9db679b",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-08T14:16:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26cfcc4d_696af1bf",
+      "revId": "dd7b1b6154dd19a42b7393ecb32d078ce5b871f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -74,6 +116,24 @@
       "revId": "dd7b1b6154dd19a42b7393ecb32d078ce5b871f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8014b82_c2acfdf5",
+        "filename": "src/profiler/profiler-listener.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-08T14:16:18Z",
+      "side": 1,
+      "message": "True, I don\u0027t think this will cost much in practice but I changed it anyway, makes more sense",
+      "parentUuid": "b06fa0da_dc40a9d2",
+      "revId": "dd7b1b6154dd19a42b7393ecb32d078ce5b871f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
