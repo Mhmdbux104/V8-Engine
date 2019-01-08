@@ -188,8 +188,9 @@ void Builtins::PrintBuiltinSize() {
     const char* builtin_name = name(i);
     const char* kind = KindNameOf(i);
     Code code = builtin(i);
-    PrintF(stdout, "%s Builtin, %s, %d\n", kind, builtin_name,
-           code->InstructionSize());
+    PrintF(stdout, "%s Builtin, %s, %d, (source position size) %d\n", kind,
+           builtin_name, code->InstructionSize(),
+           code->SourcePositionTable()->Size());
   }
 }
 

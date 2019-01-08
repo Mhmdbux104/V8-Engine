@@ -136,6 +136,8 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
   fprintf(fp_, "_%s:\n", name);
 }
 
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {}
+
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
   DeclareLabel(name);
@@ -214,6 +216,8 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
   DeclareSymbolGlobal(name);
   fprintf(fp_, "%s:\n", name);
 }
+
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {}
 
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
@@ -297,6 +301,8 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
   fprintf(fp_, "%s%s LABEL %s\n", SYMBOL_PREFIX, name,
           DirectiveAsString(kByte));
 }
+
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {}
 
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
@@ -391,6 +397,10 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
   fprintf(fp_, "%s%s:\n", SYMBOL_PREFIX, name);
 }
 
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {
+  fprintf(fp_, ".loc %d %d\n", fileid, line);
+}
+
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
   DeclareLabel(name);
@@ -417,6 +427,7 @@ void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
   // Other ELF Format binaries use ".type <function name>, @function"
   // to create a DWARF subprogram entry.
   fprintf(fp_, ".type %s, @function\n", name);
+  fprintf(fp_, ".globl %s\n", name);
 #endif
 }
 
@@ -427,7 +438,15 @@ int PlatformDependentEmbeddedFileWriter::HexLiteral(uint64_t value) {
   return fprintf(fp_, "0x%" PRIx64, value);
 }
 
-void PlatformDependentEmbeddedFileWriter::FilePrologue() {}
+void PlatformDependentEmbeddedFileWriter::FilePrologue() {
+  // Write out the filenames for builtin debugging.
+  if (external_filenames_ != nullptr) {
+    for (size_t i = 0; i < external_filenames_->size(); i++) {
+      fprintf(fp_, ".file %d \"%s\"\n", static_cast<int>(i + 1),
+              (*external_filenames_)[i]);
+    }
+  }
+}
 
 void PlatformDependentEmbeddedFileWriter::FileEpilogue() {}
 

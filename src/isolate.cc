@@ -3280,6 +3280,7 @@ bool Isolate::Init(StartupDeserializer* des) {
     heap_.SetInterpreterEntryTrampolineForProfiling(*code);
   }
   if (FLAG_embedded_builtins && create_heap_objects) {
+    PrepareBuiltinSourcePositionMap();
     builtins_constants_table_builder_->Finalize();
     delete builtins_constants_table_builder_;
     builtins_constants_table_builder_ = nullptr;
@@ -4136,6 +4137,44 @@ MaybeHandle<Object> Isolate::RunPrepareStackTraceCallback(
                                     Utils::ToLocal(sites)),
       MaybeHandle<Object>());
   return Utils::OpenHandle(*stack);
+}
+
+int Isolate::AddExternallyCompiledFilename(const char* filename) {
+  for (size_t i = 0; i < external_compile_filenames_.size(); i++) {
+    if (strcmp(filename, external_compile_filenames_[i]) == 0) {
+      return static_cast<int>(i);
+    }
+  }
+  external_compile_filenames_.push_back(filename);
+  return static_cast<int>(external_compile_filenames_.size()) - 1;
+}
+
+const char* Isolate::GetExternallyCompiledFilename(int index) const {
+  DCHECK_GE(index, 0);
+  size_t i = static_cast<size_t>(index);
+  DCHECK(i < external_compile_filenames_.size());
+  return external_compile_filenames_[i];
+}
+
+int Isolate::GetExternallyCompiledFilenameCount() const {
+  return static_cast<int>(external_compile_filenames_.size());
+}
+
+std::map<int, std::vector<unsigned char>>&
+Isolate::GetBuiltinSourcePositionMap() {
+  return builtin_source_position_map_;
+}
+
+void Isolate::PrepareBuiltinSourcePositionMap() {
+  Builtins* builtins = this->builtins();
+  for (int i = 0; i < Builtins::builtin_count; i++) {
+    // Retrieve the SourcePositionTable and copy it.
+    Code code = builtins->builtin(i);
+    std::vector<byte> data(code->SourcePositionTable()->GetDataStartAddress(),
+                           code->SourcePositionTable()->GetDataEndAddress());
+    builtin_source_position_map_.insert(
+        std::pair<int, std::vector<byte>>(i, std::move(data)));
+  }
 }
 
 void Isolate::SetPrepareStackTraceCallback(PrepareStackTraceCallback callback) {
