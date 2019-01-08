@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "926083fd_a7a5ce3d",
+        "filename": "src/builtins/array-foreach.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-08T20:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "687b8da3_445534a4",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "f5eb0e4488f2aa7e84ce0fdd7b02c368edbf60b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f27875dc_1b63d2e1",
         "filename": "src/builtins/array-foreach.tq",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-08T17:23:07Z",
       "side": 1,
       "message": "A nice trick here.... \n\nremove the try/label, and just write \"otherwise continue;\" \n\nNeat, huh?",
+      "range": {
+        "startLine": 88,
+        "startChar": 66,
+        "endLine": 88,
+        "endChar": 75
+      },
+      "revId": "f5eb0e4488f2aa7e84ce0fdd7b02c368edbf60b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f7afa2d_8a52ac45",
+        "filename": "src/builtins/array-foreach.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-08T20:11:27Z",
+      "side": 1,
+      "message": "Holey heck, I like that, but I get a Torque compiler error.\n# Fatal error in ../../src/torque/utils.h, line 149\n# Debug check failed: begin_ \u003c\u003d end_ (BottomOffset{9} vs. BottomOffset{8}).\n\nLet\u0027s chat about it on the \u0027morrow.",
+      "parentUuid": "f27875dc_1b63d2e1",
       "range": {
         "startLine": 88,
         "startChar": 66,
@@ -68,6 +116,30 @@
       "revId": "f5eb0e4488f2aa7e84ce0fdd7b02c368edbf60b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c34269e2_e4bd579c",
+        "filename": "src/builtins/array-foreach.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-08T20:11:27Z",
+      "side": 1,
+      "message": "Hmm, I *am* eager to use the typeswitch statement...but I\u0027ll save this for a few days/CLs hence.",
+      "parentUuid": "fc3edcc3_f9d3564b",
+      "range": {
+        "startLine": 100,
+        "startChar": 28,
+        "endLine": 100,
+        "endChar": 29
+      },
+      "revId": "f5eb0e4488f2aa7e84ce0fdd7b02c368edbf60b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
