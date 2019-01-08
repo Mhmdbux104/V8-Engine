@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc89b155_29027871",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-08T15:33:12Z",
+      "side": 1,
+      "message": "Please link that bug below: \n\n Bug: chromium:893460,v8:8645",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86a3b367_e04102d5",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-08T15:33:12Z",
+      "side": 1,
+      "message": "nit: i\u0027d restructure as \n\n #if defined(V8_OS_WIN) \u0026\u0026 defined(V8_ASSEMBLER_IS_MASM)\n #elif defined(V8_OS_WIN) \u0026\u0026 defined(V8_ASSEMBLER_IS_MARMASM)\n\nor even just _IS_ASM / _IS_MARMASM.",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a15185ec_93aacb16",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-08T15:33:12Z",
+      "side": 1,
+      "message": "Please add a link to marmasm documentation somewhere",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42a17e96_9b1ddd9b",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-08T15:33:12Z",
+      "side": 1,
+      "message": "Likewise here, we could avoid the nested #if.",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bba18af_61b16f15",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-08T15:33:12Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "900cf705_b8656c09",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-08T15:33:12Z",
+      "side": 1,
+      "message": "Interesting, it\u0027s really a {FUNCTION, ENDP} pair?",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
