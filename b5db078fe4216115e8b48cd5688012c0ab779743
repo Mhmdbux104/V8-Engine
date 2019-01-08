@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bedcd8b_1b399f4d",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-08T13:29:14Z",
+      "side": 1,
+      "message": "At some point this could change to ENUMS.",
+      "range": {
+        "startLine": 1779,
+        "startChar": 65,
+        "endLine": 1779,
+        "endChar": 77
+      },
+      "revId": "b5db078fe4216115e8b48cd5688012c0ab779743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
