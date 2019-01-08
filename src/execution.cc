@@ -269,13 +269,11 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
     // allocation of handles without explicit handle scopes.
     SaveContext save(isolate);
     SealHandleScope shs(isolate);
-    // clang-format off
     // {new_target}, {target}, {receiver}, return value: tagged pointers
     // {argv}: pointer to array of tagged pointers
     using JSEntryFunction = GeneratedCode<Address(
-        Address new_target, Address target, Address receiver, int argc,
-        Address** argv, Address root_register_value)>;
-    // clang-format on
+        Address root_register_value, Address new_target, Address target,
+        Address receiver, intptr_t argc, Address * *argv)>;
     JSEntryFunction stub_entry =
         JSEntryFunction::FromAddress(isolate, code->InstructionStart());
 
@@ -290,8 +288,9 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
       PrintDeserializedCodeInfo(Handle<JSFunction>::cast(params.target));
     }
     RuntimeCallTimerScope timer(isolate, RuntimeCallCounterId::kJS_Execution);
-    value = ObjectPtr(stub_entry.Call(orig_func, func, recv, params.argc, argv,
-                                      isolate->isolate_data()->isolate_root()));
+    value =
+        ObjectPtr(stub_entry.Call(isolate->isolate_data()->isolate_root(),
+                                  orig_func, func, recv, params.argc, argv));
   }
 
 #ifdef VERIFY_HEAP
