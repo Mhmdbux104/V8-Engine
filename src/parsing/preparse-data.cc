@@ -160,21 +160,29 @@ PreparseDataBuilder::PreparseDataBuilder(Zone* zone,
 
 void PreparseDataBuilder::DataGatheringScope::Start(
     DeclarationScope* function_scope) {
-  PreparseDataBuilder* parent = preparser_->preparsed_scope_data_builder();
+  PreparseDataBuilder* parent = preparser_->preparse_data_builder();
   Zone* main_zone = preparser_->main_zone();
   builder_ = new (main_zone) PreparseDataBuilder(main_zone, parent);
-  preparser_->set_preparsed_scope_data_builder(builder_);
-  function_scope->set_preparsed_scope_data_builder(builder_);
+  preparser_->set_preparse_data_builder(builder_);
+  function_scope->set_preparse_data_builder(builder_);
 }
 
 PreparseDataBuilder::DataGatheringScope::~DataGatheringScope() {
   if (builder_ == nullptr) return;
   PreparseDataBuilder* parent = builder_->parent_;
-  if (parent != nullptr) {
-    parent->data_for_inner_functions_.push_back(builder_->HasData() ? builder_
-                                                                    : nullptr);
+  if (parent != nullptr && builder_->HasData()) {
+    parent->data_for_inner_functions_.push_back(builder_);
   }
-  preparser_->set_preparsed_scope_data_builder(parent);
+  preparser_->set_preparse_data_builder(parent);
+}
+
+void PreparseDataBuilder::DataGatheringScope::AddSkippableFunction(
+    DeclarationScope* function_scope, int end_position,
+    int num_inner_functions) {
+  builder_->parent_->AddSkippableFunction(
+      function_scope->start_position(), end_position,
+      function_scope->num_parameters(), num_inner_functions,
+      function_scope->language_mode(), function_scope->NeedsHomeObject());
 }
 
 void PreparseDataBuilder::AddSkippableFunction(int start_position,
@@ -191,7 +199,7 @@ void PreparseDataBuilder::AddSkippableFunction(int start_position,
   byte_data_->WriteUint32(start_position);
   byte_data_->WriteUint32(end_position);
   byte_data_->WriteUint32(num_parameters);
-  byte_data_->WriteUint32(num_inner_functions);
+  byte_data_->WriteUint32(num_inner_functions * (HasData() ? 1 : -1));
 
   uint8_t language_and_super = LanguageField::encode(language_mode) |
                                UsesSuperField::encode(uses_super_property);
@@ -246,13 +254,9 @@ Handle<PreparseData> PreparseDataBuilder::Serialize(Isolate* isolate) {
 
   int i = 0;
   for (const auto& item : data_for_inner_functions_) {
-    if (item != nullptr) {
-      Handle<PreparseData> child_data = item->Serialize(isolate);
-      data->set_child_data(i, *child_data);
-    } else {
-      DCHECK(data->child_data(i)->IsNull());
-    }
-    i++;
+    DCHECK_NOT_NULL(item);
+    Handle<PreparseData> child_data = item->Serialize(isolate);
+    data->set_child_data(i++, *child_data);
   }
 
   return data;
@@ -268,10 +272,9 @@ ZonePreparseData* PreparseDataBuilder::Serialize(Zone* zone) {
 
   int i = 0;
   for (const auto& item : data_for_inner_functions_) {
-    if (item != nullptr) {
-      ZonePreparseData* child = item->Serialize(zone);
-      result->set_child(i, child);
-    }
+    DCHECK_NOT_NULL(item);
+    ZonePreparseData* child = item->Serialize(zone);
+    result->set_child(i, child);
     i++;
   }
 
@@ -305,7 +308,7 @@ bool PreparseDataBuilder::ScopeIsSkippableFunctionScope(Scope* scope) {
   if (scope->scope_type() != ScopeType::FUNCTION_SCOPE) return false;
   DeclarationScope* declaration_scope = scope->AsDeclarationScope();
   return !declaration_scope->is_arrow_scope() &&
-         declaration_scope->preparsed_scope_data_builder() != nullptr;
+         declaration_scope->preparse_data_builder() != nullptr;
 }
 
 void PreparseDataBuilder::SaveDataForScope(Scope* scope) {
@@ -362,8 +365,7 @@ void PreparseDataBuilder::SaveDataForInnerScopes(Scope* scope) {
     if (ScopeIsSkippableFunctionScope(inner)) {
       // Don't save data about function scopes, since they'll have their own
       // PreparseDataBuilder where their data is saved.
-      DCHECK_NOT_NULL(
-          inner->AsDeclarationScope()->preparsed_scope_data_builder());
+      DCHECK_NOT_NULL(inner->AsDeclarationScope()->preparse_data_builder());
       continue;
     }
     if (!ScopeNeedsData(inner)) continue;
@@ -454,11 +456,15 @@ BaseConsumedPreparseData<Data>::GetDataForSkippableFunction(
   *end_position = scope_data_->ReadUint32();
   DCHECK_GT(*end_position, start_position);
   *num_parameters = scope_data_->ReadUint32();
-  *num_inner_functions = scope_data_->ReadUint32();
+  int num = scope_data_->ReadUint32();
+  bool has_data = num < 0;
+  *num_inner_functions = num * (has_data ? 1 : -1);
 
   uint8_t language_and_super = scope_data_->ReadQuarter();
   *language_mode = LanguageMode(LanguageField::decode(language_and_super));
   *uses_super_property = UsesSuperField::decode(language_and_super);
+
+  if (!has_data) return nullptr;
 
   // Retrieve the corresponding PreparseData and associate it to the
   // skipped function. If the skipped functions contains inner functions, those

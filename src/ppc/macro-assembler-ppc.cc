@@ -3083,7 +3083,8 @@ void TurboAssembler::LoadCodeObjectEntry(Register destination,
     ShiftLeftImm(destination, scratch, Operand(kSystemPointerSizeLog2));
     add(destination, destination, kRootRegister);
     LoadP(destination,
-        MemOperand(destination, IsolateData::builtin_entry_table_offset()), r0);
+          MemOperand(destination, IsolateData::builtin_entry_table_offset()),
+          r0);
 
     bind(&out);
   } else {
