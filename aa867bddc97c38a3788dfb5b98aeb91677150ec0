@@ -33,6 +33,24 @@
       "revId": "aa867bddc97c38a3788dfb5b98aeb91677150ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27112b8_bd4399d1",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-01-08T20:51:42Z",
+      "side": 1,
+      "message": "Seems this ALIGN is for following label/variable, not for the AREA, and it should not exceed the alignment of AREA. So we\u0027ll need define AREA like \"AREA |.text|,ALIGN\u003d5\" to make this this work.",
+      "parentUuid": "84b27774_38366a2e",
+      "revId": "aa867bddc97c38a3788dfb5b98aeb91677150ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
