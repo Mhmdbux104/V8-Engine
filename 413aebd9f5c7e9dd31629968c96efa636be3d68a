@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8a51b48_431d296c",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-09T16:02:22Z",
+      "side": 1,
+      "message": "Can you add debug code here which checks that it is really the same value there?",
+      "revId": "413aebd9f5c7e9dd31629968c96efa636be3d68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
