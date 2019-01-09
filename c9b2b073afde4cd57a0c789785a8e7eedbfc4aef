@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "762f9d7b_7ad3c554",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-01-09T21:52:03Z",
+      "side": 1,
+      "message": "Also add an link to the assembler warning message for A4228?",
+      "revId": "c9b2b073afde4cd57a0c789785a8e7eedbfc4aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "130d33eb_1657ae93",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1307249
+      },
+      "writtenOn": "2019-01-09T21:52:03Z",
+      "side": 1,
+      "message": "These undef happens for all code path which may not define the macro. Could we undef them only if they are defined?",
+      "range": {
+        "startLine": 565,
+        "startChar": 7,
+        "endLine": 565,
+        "endChar": 33
+      },
+      "revId": "c9b2b073afde4cd57a0c789785a8e7eedbfc4aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
