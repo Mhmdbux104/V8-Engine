@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9999fb6_07bf9892",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-09T11:53:48Z",
+      "side": 1,
+      "message": "Can you DCHECK IsPrivateName here, and !IsPrivateName above?",
+      "range": {
+        "startLine": 1512,
+        "startChar": 4,
+        "endLine": 1512,
+        "endChar": 7
+      },
+      "revId": "d7e170136be604e7ab3c1c8611b4f9eeba55d246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
