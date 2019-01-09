@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "706f2bf8_c3960b8f",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-01-09T23:37:33Z",
+      "side": 1,
+      "message": "nit: flip the check to be consistent with the rest of the codebase\n\n  if ( status \u003d\u003d U_ILLEGAL.... || ... )",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 151,
+        "endChar": 40
+      },
+      "revId": "8aa59bc74410c165e2c0030da3bae722176a8b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
