@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ceacbdce_159c620f",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2601,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-09T09:03:28Z",
+      "side": 1,
+      "message": "// Uses are disjoint, merging is possible.",
+      "range": {
+        "startLine": 2601,
+        "startChar": 2,
+        "endLine": 2601,
+        "endChar": 18
+      },
+      "revId": "39fcefc50cc963bcce329c33b75784d0f637d711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eb20c3d_5231331b",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-09T09:03:28Z",
+      "side": 1,
+      "message": "Could you add a comment that live ranges in a bundle must not overlap?",
+      "range": {
+        "startLine": 489,
+        "startChar": 4,
+        "endLine": 489,
+        "endChar": 59
+      },
+      "revId": "39fcefc50cc963bcce329c33b75784d0f637d711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "678b7de0_a80403af",
+        "filename": "src/compiler/backend/register-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-09T09:03:28Z",
+      "side": 1,
+      "message": "This is really {TryMerge}, right?",
+      "range": {
+        "startLine": 496,
+        "startChar": 2,
+        "endLine": 496,
+        "endChar": 37
+      },
+      "revId": "39fcefc50cc963bcce329c33b75784d0f637d711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
