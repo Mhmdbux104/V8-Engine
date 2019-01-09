@@ -689,4 +689,9 @@ namespace test {
     }
   }
 
+  macro TestNew(implicit context: Context)() {
+    const f: JSArray = new JSArray{};
+    assert(f.IsEmpty());
+    f.length = 0;
+  }
 }

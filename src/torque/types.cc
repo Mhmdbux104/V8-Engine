@@ -184,7 +184,7 @@ const Type* SubtractType(const Type* a, const Type* b) {
   return TypeOracle::GetUnionType(result);
 }
 
-const Field& NameAndTypeListType::LookupField(const std::string& name) const {
+const Field& AggregateType::LookupField(const std::string& name) const {
   for (auto& field : fields_) {
     if (field.name_and_type.name == name) return field;
   }
@@ -196,8 +196,19 @@ const Field& NameAndTypeListType::LookupField(const std::string& name) const {
   ReportError("no field ", name, "found");
 }
 
-std::string NameAndTypeListType::GetGeneratedTypeName() const {
+std::string AggregateType::GetGeneratedTypeName() const {
   return namespace_->ExternalName() + "::" + name();
+}
+
+std::vector<Method*> AggregateType::Methods(const std::string& name) const {
+  std::vector<Method*> result;
+  std::copy_if(methods_.begin(), methods_.end(), std::back_inserter(result),
+               [&](Macro* macro) { return macro->ReadableName() == name; });
+  return result;
+}
+
+std::vector<Method*> AggregateType::Constructors() const {
+  return Methods(kConstructMethodName);
 }
 
 std::string StructType::ToExplicitString() const {
