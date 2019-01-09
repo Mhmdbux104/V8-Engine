@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "fba0a0e0_291d9ed2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3086,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-09T18:41:12Z",
+      "side": 1,
+      "message": "!done",
+      "range": {
+        "startLine": 3086,
+        "startChar": 7,
+        "endLine": 3086,
+        "endChar": 11
+      },
+      "revId": "becbe1a2a0bd39a8ae1fe72f568d5cda8a541741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c21339de_841d960b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3106,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-09T18:41:12Z",
+      "side": 1,
+      "message": "!done",
+      "range": {
+        "startLine": 3106,
+        "startChar": 9,
+        "endLine": 3106,
+        "endChar": 13
+      },
+      "revId": "becbe1a2a0bd39a8ae1fe72f568d5cda8a541741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e317979a_2696255c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3142,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-09T18:41:12Z",
+      "side": 1,
+      "message": "Please expand or use dots to indicate that we build more than that.",
+      "revId": "becbe1a2a0bd39a8ae1fe72f568d5cda8a541741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d9b32f_e10417e7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3147,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-09T18:41:12Z",
+      "side": 1,
+      "message": "Why did this change from DESUGARING?",
+      "range": {
+        "startLine": 3147,
+        "startChar": 54,
+        "endLine": 3147,
+        "endChar": 62
+      },
+      "revId": "becbe1a2a0bd39a8ae1fe72f568d5cda8a541741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3709926_6347a951",
         "filename": "test/mjsunit/es6/destructuring-assignment.js",
         "patchSetId": 7
