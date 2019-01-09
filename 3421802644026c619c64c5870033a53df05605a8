@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d91f63ec_b2789515",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-09T12:34:14Z",
+      "side": 1,
+      "message": "This is not necessary. It fit 80 chars before.",
+      "revId": "3421802644026c619c64c5870033a53df05605a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
