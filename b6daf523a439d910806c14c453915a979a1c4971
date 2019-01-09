@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00760930_bb5b34a8",
+        "filename": "src/base/bits.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-09T21:09:08Z",
+      "side": 1,
+      "message": "Funny that the comment for this was correct but the code was not.\n\nIt doesn\u0027t look like this is tested anywhere, should it be?",
+      "revId": "b6daf523a439d910806c14c453915a979a1c4971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f828cf_418ad3be",
+        "filename": "src/base/utils/random-number-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-09T21:09:08Z",
+      "side": 1,
+      "message": "Why not use numeric_limits here?",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "b6daf523a439d910806c14c453915a979a1c4971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
