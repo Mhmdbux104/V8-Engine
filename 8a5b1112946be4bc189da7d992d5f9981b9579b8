@@ -22,6 +22,30 @@
       "revId": "8a5b1112946be4bc189da7d992d5f9981b9579b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254918b5_4178cef6",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-09T14:32:25Z",
+      "side": 1,
+      "message": "It definitely another way we could do this change. I did it this way for the following reasons:\n* There already exist two functions for different priorities, so I just added a third one.\n* Using an enum would mean that we change the existing API: Introducing a new API, deprecating\n  the old one, replacing all uses, ... Introducing a new API is easier. Introduce a new API which uses an enum without removing the old API would not be clean, IMO.\n* I don\u0027t think we can expect any more priorities to be introduced for now. Also Chrome only\n  supports the three priorities we have now.",
+      "parentUuid": "b77483a5_27220f0c",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 48
+      },
+      "revId": "8a5b1112946be4bc189da7d992d5f9981b9579b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
