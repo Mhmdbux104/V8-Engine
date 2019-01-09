@@ -16,6 +16,24 @@
       "revId": "7b276c8db8b8adb56c1e4325c0faecb5a4cd7ba3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6acbd70a_33dc5be9",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-09T21:07:15Z",
+      "side": 1,
+      "message": "I\u0027ve added some comments. I\u0027m hoping Tom will chime in as to whether what I said is correct; the ARM64 ASM header in the SDK seems to only need 4-byte alignment for code.",
+      "parentUuid": "8c4e4530_2697b5eb",
+      "revId": "7b276c8db8b8adb56c1e4325c0faecb5a4cd7ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
