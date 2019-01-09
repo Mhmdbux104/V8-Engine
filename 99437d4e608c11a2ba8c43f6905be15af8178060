@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0705e1a_3cfb4050",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T14:29:14Z",
+      "side": 1,
+      "message": "You can verify this works by running\n\ntools/run_perf.py --arch x64 --binary-override-path out/release-with-dchecks/d8 test/js-perf-test/JSTests.json --filter\u003dJSTests/Strings",
+      "revId": "99437d4e608c11a2ba8c43f6905be15af8178060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45cb934e_8dd9a1ca",
+        "filename": "test/js-perf-test/JSTests.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T14:29:14Z",
+      "side": 1,
+      "message": "nit: please camel-case to match current conventions",
+      "revId": "99437d4e608c11a2ba8c43f6905be15af8178060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b82ba56_a81c540b",
+        "filename": "test/js-perf-test/Strings/string-startswith.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T14:29:14Z",
+      "side": 1,
+      "message": "Since we\u0027re still here, let\u0027s also add one long (e.g. at least 1024+ chars), one 1-char string and one empty string to this list.",
+      "revId": "99437d4e608c11a2ba8c43f6905be15af8178060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
