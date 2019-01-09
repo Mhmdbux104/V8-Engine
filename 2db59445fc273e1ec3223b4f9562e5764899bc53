@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "675ba88d_05de1737",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2501,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-09T10:57:54Z",
+      "side": 1,
+      "message": "Is there value in setting the wire_bytes here? For streaming compilation they are not available yet.",
+      "revId": "2db59445fc273e1ec3223b4f9562e5764899bc53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
