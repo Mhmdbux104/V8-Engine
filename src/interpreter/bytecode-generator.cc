@@ -1551,76 +1551,6 @@ void BytecodeGenerator::VisitForStatement(ForStatement* stmt) {
   loop_builder.JumpToHeader(loop_depth_);
 }
 
-void BytecodeGenerator::VisitForInAssignment(Expression* expr) {
-  DCHECK(expr->IsValidReferenceExpression());
-
-  // Evaluate assignment starting with the value to be stored in the
-  // accumulator.
-  Property* property = expr->AsProperty();
-  AssignType assign_type = Property::GetAssignType(property);
-  switch (assign_type) {
-    case NON_PROPERTY: {
-      VariableProxy* proxy = expr->AsVariableProxy();
-      BuildVariableAssignment(proxy->var(), Token::ASSIGN,
-                              proxy->hole_check_mode());
-      break;
-    }
-    case NAMED_PROPERTY: {
-      RegisterAllocationScope register_scope(this);
-      Register value = register_allocator()->NewRegister();
-      builder()->StoreAccumulatorInRegister(value);
-      Register object = VisitForRegisterValue(property->obj());
-      const AstRawString* name =
-          property->key()->AsLiteral()->AsRawPropertyName();
-      builder()->LoadAccumulatorWithRegister(value);
-      FeedbackSlot slot = GetCachedStoreICSlot(property->obj(), name);
-      builder()->StoreNamedProperty(object, name, feedback_index(slot),
-                                    language_mode());
-      builder()->LoadAccumulatorWithRegister(value);
-      break;
-    }
-    case KEYED_PROPERTY: {
-      RegisterAllocationScope register_scope(this);
-      Register value = register_allocator()->NewRegister();
-      builder()->StoreAccumulatorInRegister(value);
-      Register object = VisitForRegisterValue(property->obj());
-      Register key = VisitForRegisterValue(property->key());
-      builder()->LoadAccumulatorWithRegister(value);
-      FeedbackSlot slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
-      builder()->StoreKeyedProperty(object, key, feedback_index(slot),
-                                    language_mode());
-      builder()->LoadAccumulatorWithRegister(value);
-      break;
-    }
-    case NAMED_SUPER_PROPERTY: {
-      RegisterAllocationScope register_scope(this);
-      RegisterList args = register_allocator()->NewRegisterList(4);
-      builder()->StoreAccumulatorInRegister(args[3]);
-      SuperPropertyReference* super_property =
-          property->obj()->AsSuperPropertyReference();
-      VisitForRegisterValue(super_property->this_var(), args[0]);
-      VisitForRegisterValue(super_property->home_object(), args[1]);
-      builder()
-          ->LoadLiteral(property->key()->AsLiteral()->AsRawPropertyName())
-          .StoreAccumulatorInRegister(args[2])
-          .CallRuntime(StoreToSuperRuntimeId(), args);
-      break;
-    }
-    case KEYED_SUPER_PROPERTY: {
-      RegisterAllocationScope register_scope(this);
-      RegisterList args = register_allocator()->NewRegisterList(4);
-      builder()->StoreAccumulatorInRegister(args[3]);
-      SuperPropertyReference* super_property =
-          property->obj()->AsSuperPropertyReference();
-      VisitForRegisterValue(super_property->this_var(), args[0]);
-      VisitForRegisterValue(super_property->home_object(), args[1]);
-      VisitForRegisterValue(property->key(), args[2]);
-      builder()->CallRuntime(StoreKeyedToSuperRuntimeId(), args);
-      break;
-    }
-  }
-}
-
 void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
   if (stmt->subject()->IsNullLiteral() ||
       stmt->subject()->IsUndefinedLiteral()) {
@@ -1652,6 +1582,7 @@ void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
 
   // The loop
   {
+    RegisterAllocationScope scope(this);
     LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt);
     loop_builder.LoopHeader();
     builder()->SetExpressionAsStatementPosition(stmt->each());
@@ -1660,7 +1591,26 @@ void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
     builder()->ForInNext(receiver, index, triple.Truncate(2),
                          feedback_index(slot));
     loop_builder.ContinueIfUndefined();
-    VisitForInAssignment(stmt->each());
+
+    // Assign value to the 'each' target.
+    {
+      EffectResultScope scope(this);
+      Register value;
+      // For properties, we have to store the accumulator into a register so
+      // that we can prepare the LHS.
+      // TODO(leszeks): Move this saving logic into PrepareAssignmentLhs.
+      if (stmt->each()->IsProperty()) {
+        value = register_allocator()->NewRegister();
+        builder()->StoreAccumulatorInRegister(value);
+      }
+      AssignmentLhsData lhs_data = PrepareAssignmentLhs(stmt->each());
+      if (stmt->each()->IsProperty()) {
+        builder()->LoadAccumulatorWithRegister(value);
+      }
+      builder()->SetExpressionPosition(stmt->each());
+      BuildAssignment(lhs_data, Token::ASSIGN, LookupHoistingMode::kNormal);
+    }
+
     VisitIterationBody(stmt, &loop_builder);
     builder()->ForInStep(index);
     builder()->StoreAccumulatorInRegister(index);
@@ -1670,22 +1620,140 @@ void BytecodeGenerator::VisitForInStatement(ForInStatement* stmt) {
   builder()->Bind(&subject_undefined_label);
 }
 
+// Desugar a for-of statement into an application of the iteration protocol.
+//
+// for (EACH of SUBJECT) BODY
+//
+//   becomes
+//
+// iterator = %GetIterator(SUBJECT)
+// try {
+//
+//   loop {
+//     // Make sure we are considered 'done' if .next(), .done or .value fail.
+//     done = true
+//     value = iterator.next()
+//     if (value.done) break;
+//     value = value.value
+//     done = false
+//
+//     EACH = value
+//     BODY
+//   }
+//   done = true
+//
+// } catch(e) {
+//   iteration_continuation = RETHROW
+// } finally {
+//   %FinalizeIteration(iterator, done, iteration_continuation)
+// }
 void BytecodeGenerator::VisitForOfStatement(ForOfStatement* stmt) {
-  LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt);
+  RegisterAllocationScope scope(this);
+  EffectResultScope effect_scope(this);
 
-  builder()->SetExpressionAsStatementPosition(stmt->assign_iterator());
-  VisitForEffect(stmt->assign_iterator());
-  VisitForEffect(stmt->assign_next());
+  builder()->SetExpressionAsStatementPosition(stmt->subject());
+  VisitForAccumulatorValue(stmt->subject());
 
-  loop_builder.LoopHeader();
-  builder()->SetExpressionAsStatementPosition(stmt->next_result());
-  VisitForEffect(stmt->next_result());
-  TypeHint type_hint = VisitForAccumulatorValue(stmt->result_done());
-  loop_builder.BreakIfTrue(ToBooleanModeFromTypeHint(type_hint));
+  // Store the iterator in a dedicated register so that it can be closed on
+  // exit, and the 'done' value in a dedicated register so that it can be
+  // changed and accessed independently of the iteration result.
+  IteratorRecord iterator = BuildGetIteratorRecord(stmt->type());
+  Register done = register_allocator()->NewRegister();
+  builder()->LoadFalse();
+  builder()->StoreAccumulatorInRegister(done);
+  TryFinallyBuilder try_control_builder(builder(), nullptr, nullptr,
+                                        HandlerTable::UNCAUGHT);
 
-  VisitForEffect(stmt->assign_each());
-  VisitIterationBody(stmt, &loop_builder);
-  loop_builder.JumpToHeader(loop_depth_);
+  // Keep a continuation token and result for exceptions and returns in the loop
+  // body, so that we can close the iterator on abrupt completions. Same general
+  // approach as when visiting a TryFinallyStatement.
+  Register token = register_allocator()->NewRegister();
+  Register result = register_allocator()->NewRegister();
+  ControlScope::DeferredCommands commands(this, token, result);
+
+  // Preserve the context in a dedicated register, so that it can be restored
+  // when the handler is entered by the stack-unwinding machinery.
+  // TODO(mstarzinger): Be smarter about register allocation.
+  Register context = register_allocator()->NewRegister();
+  builder()->MoveRegister(Register::current_context(), context);
+
+  // Evaluate the loop logic inside a control scope. This simulates a handler
+  // that is intercepting all control commands.
+  try_control_builder.BeginTry(context);
+  {
+    RegisterAllocationScope register_scope(this);
+    ControlScopeForTryFinally scope(this, &try_control_builder, &commands);
+
+    Register next_result = register_allocator()->NewRegister();
+
+    LoopBuilder loop_builder(builder(), block_coverage_builder_, stmt);
+    loop_builder.LoopHeader();
+
+    builder()->LoadTrue().StoreAccumulatorInRegister(done);
+
+    // Call the iterator's .next() method. Break from the loop if the `done`
+    // property is truthy, otherwise load the value from the iterator result and
+    // append the argument.
+    if (!stmt->each()->IsPattern()) {
+      builder()->SetExpressionAsStatementPosition(stmt->each());
+    }
+    BuildIteratorNext(iterator, next_result);
+    builder()->LoadNamedProperty(
+        next_result, ast_string_constants()->done_string(),
+        feedback_index(feedback_spec()->AddLoadICSlot()));
+    loop_builder.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
+
+    builder()
+        // value = value.value
+        ->LoadNamedProperty(next_result, ast_string_constants()->value_string(),
+                            feedback_index(feedback_spec()->AddLoadICSlot()));
+    // done = false
+    builder()
+        ->StoreAccumulatorInRegister(next_result)
+        .LoadFalse()
+        .StoreAccumulatorInRegister(done);
+
+    // Assign to the 'each' target.
+    AssignmentLhsData lhs_data = PrepareAssignmentLhs(stmt->each());
+    builder()->LoadAccumulatorWithRegister(next_result);
+    BuildAssignment(lhs_data, Token::ASSIGN, LookupHoistingMode::kNormal);
+
+    VisitIterationBody(stmt, &loop_builder);
+
+    loop_builder.JumpToHeader(loop_depth_);
+
+    if (done.is_valid()) {
+      // Reaching here means that the loop was exited because of
+      // next_result.done being true, so set 'done' to true.
+      builder()->LoadTrue().StoreAccumulatorInRegister(done);
+    }
+  }
+  try_control_builder.EndTry();
+
+  // Record fall-through and exception cases.
+  commands.RecordFallThroughPath();
+  try_control_builder.LeaveTry();
+  try_control_builder.BeginHandler();
+  commands.RecordHandlerReThrowPath();
+
+  // Pending message object is saved on entry.
+  try_control_builder.BeginFinally();
+  Register message = context;  // Reuse register.
+
+  // Clear message object as we enter the finally block.
+  builder()->LoadTheHole().SetPendingMessage().StoreAccumulatorInRegister(
+      message);
+
+  // Finish the iteration in the finally block.
+  BuildFinalizeIteration(iterator, done, token);
+
+  try_control_builder.EndFinally();
+
+  // Pending message object is restored on exit.
+  builder()->LoadAccumulatorWithRegister(message).SetPendingMessage();
+
+  // Dynamic dispatch after the finally-block.
+  commands.ApplyDeferredCommands();
 }
 
 void BytecodeGenerator::VisitTryCatchStatement(TryCatchStatement* stmt) {
@@ -3073,6 +3141,8 @@ BytecodeGenerator::AssignmentLhsData BytecodeGenerator::PrepareAssignmentLhs(
 //     }
 //   }
 // }
+//
+// For async iterators, iterator.close() becomes await iterator.close().
 void BytecodeGenerator::BuildFinalizeIteration(
     IteratorRecord iterator, Register done,
     Register iteration_continuation_token) {
@@ -3137,6 +3207,9 @@ void BytecodeGenerator::BuildFinalizeIteration(
       RegisterList args(iterator.object());
       builder()->CallProperty(method, args,
                               feedback_index(feedback_spec()->AddCallICSlot()));
+      if (iterator.type() == IteratorType::kAsync) {
+        BuildAwait();
+      }
       builder()->JumpIfJSReceiver(iterator_is_done.New());
       {
         // Throw this exception inside the try block so that it is suppressed by
@@ -3706,14 +3779,14 @@ void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
 // Suspends the generator to resume at the next suspend_id, with output stored
 // in the accumulator. When the generator is resumed, the sent value is loaded
 // in the accumulator.
-void BytecodeGenerator::BuildSuspendPoint(Expression* suspend_expr) {
+void BytecodeGenerator::BuildSuspendPoint(int position) {
   const int suspend_id = suspend_count_++;
 
   RegisterList registers = register_allocator()->AllLiveRegisters();
 
   // Save context, registers, and state. This bytecode then returns the value
   // in the accumulator.
-  builder()->SetExpressionPosition(suspend_expr);
+  builder()->SetExpressionPosition(position);
   builder()->SuspendGenerator(generator_object(), registers, suspend_id);
 
   // Upon resume, we continue here.
@@ -3755,7 +3828,7 @@ void BytecodeGenerator::VisitYield(Yield* expr) {
     }
   }
 
-  BuildSuspendPoint(expr);
+  BuildSuspendPoint(expr->position());
   // At this point, the generator has been resumed, with the received value in
   // the accumulator.
 
@@ -4006,7 +4079,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
             .CallRuntime(Runtime::kInlineAsyncGeneratorYield, args);
       }
 
-      BuildSuspendPoint(expr);
+      BuildSuspendPoint(expr->position());
       builder()->StoreAccumulatorInRegister(input);
       builder()
           ->CallRuntime(Runtime::kInlineGeneratorGetResumeMode,
@@ -4072,7 +4145,7 @@ void BytecodeGenerator::BuildAwait(Expression* await_expr) {
         .CallRuntime(await_intrinsic_id, args);
   }
 
-  BuildSuspendPoint(await_expr);
+  BuildSuspendPoint(await_expr ? await_expr->position() : kNoSourcePosition);
 
   Register input = register_allocator()->NewRegister();
   Register resume_mode = register_allocator()->NewRegister();
@@ -5014,7 +5087,9 @@ void BytecodeGenerator::BuildIteratorNext(const IteratorRecord& iterator,
   builder()->CallProperty(iterator.next(), RegisterList(iterator.object()),
                           feedback_index(feedback_spec()->AddCallICSlot()));
 
-  // TODO(caitp): support async IteratorNext here.
+  if (iterator.type() == IteratorType::kAsync) {
+    BuildAwait();
+  }
 
   BytecodeLabel is_object;
   builder()
@@ -5069,12 +5144,6 @@ void BytecodeGenerator::BuildIteratorClose(const IteratorRecord& iterator,
   }
 
   done.Bind(builder());
-}
-
-void BytecodeGenerator::VisitGetIterator(GetIterator* expr) {
-  builder()->SetExpressionPosition(expr);
-  VisitForAccumulatorValue(expr->iterable());
-  BuildGetIterator(expr->hint());
 }
 
 void BytecodeGenerator::VisitGetTemplateObject(GetTemplateObject* expr) {

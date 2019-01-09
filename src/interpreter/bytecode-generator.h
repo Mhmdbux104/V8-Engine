@@ -241,9 +241,9 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void BuildNewLocalWithContext(Scope* scope);
 
   void BuildGeneratorPrologue();
-  void BuildSuspendPoint(Expression* suspend_expr);
+  void BuildSuspendPoint(int position);
 
-  void BuildAwait(Expression* await_expr);
+  void BuildAwait(Expression* await_expr = nullptr);
 
   void BuildFinalizeIteration(IteratorRecord iterator, Register done,
                               Register iteration_continuation_token);
