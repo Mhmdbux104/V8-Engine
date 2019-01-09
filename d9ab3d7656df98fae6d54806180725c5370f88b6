@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "e52094a4_b9ee732a",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 6480,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-09T10:20:42Z",
+      "side": 1,
+      "message": "It was designed to work for non-static methods. If you\u0027re having issues, you can upload the patchset and I can have a look.",
+      "parentUuid": "88d8d385_0cdf62d0",
+      "revId": "d9ab3d7656df98fae6d54806180725c5370f88b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1fb2bdc_54f60f53",
         "filename": "src/runtime/runtime-strings.cc",
         "patchSetId": 13
