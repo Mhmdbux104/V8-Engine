@@ -529,6 +529,20 @@
           ]
         },
         {
+          "name": "StringStartsWith",
+          "main": "run.js",
+          "resources": [ "string-startswith.js" ],
+          "test_flags": [ "string-startswith" ],
+          "results_regexp": "^%s\\-Strings\\(Score\\): (.+)$",
+          "run_count": 1,
+          "tests": [
+            {"name": "direct strings and direct search"},
+            {"name": "cons strings and direct search"},
+            {"name": "direct strings and cons search"},
+            {"name": "cons strings and cons search"}
+          ]
+        },
+        {
           "name": "StringSubstring",
           "main": "run.js",
           "resources": [ "string-substring.js" ],
