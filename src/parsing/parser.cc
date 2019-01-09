@@ -1481,6 +1481,9 @@ void Parser::DeclareLabel(ZonePtrList<const AstRawString>** labels,
     *labels = new (zone()) ZonePtrList<const AstRawString>(1, zone());
     *own_labels = new (zone()) ZonePtrList<const AstRawString>(1, zone());
   } else {
+    // Make a copy of the existing {labels}, to avoid polluting sibling
+    // statements with this label.
+    *labels = new (zone()) ZonePtrList<const AstRawString>(**labels, zone());
     if (*own_labels == nullptr) {
       *own_labels = new (zone()) ZonePtrList<const AstRawString>(1, zone());
     }
