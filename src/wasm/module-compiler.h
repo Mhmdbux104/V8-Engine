@@ -92,8 +92,6 @@ class AsyncCompileJob {
   class DecodeModule;            // Step 1  (async)
   class DecodeFail;              // Step 1b (sync)
   class PrepareAndStartCompile;  // Step 2  (sync)
-  class CompileWrappers;         // Step 5  (sync)
-  class FinishModule;            // Step 6  (sync)
 
   friend class AsyncStreamingProcessor;
 
@@ -112,6 +110,10 @@ class AsyncCompileJob {
   void CompileFailed(Handle<Object> error_reason);
 
   void AsyncCompileSucceeded(Handle<WasmModuleObject> result);
+
+  void CompileWrappers();
+
+  void FinishModule();
 
   void StartForegroundTask();
   void ExecuteForegroundTaskImmediately();
