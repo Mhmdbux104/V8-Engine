@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "314f12de_6d6969f6",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T07:43:28Z",
+      "side": 1,
+      "message": "Thanks - for the macro names, I was just being s/lazy/efficient/ and not typing out the first part of the name. What I meant was that another option may have been to just test for V8_ASSEMBLER_IS_MASM (and omit V8_OS_WIN), but I actually like the way it is now.",
+      "parentUuid": "2e862464_b94752f4",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a15185ec_93aacb16",
         "filename": "src/snapshot/embedded-file-writer.cc",
         "patchSetId": 4
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "It can be. ARM\u0027s asm\u0027s ENDP and ENDFUNC are synonymous, as are PROC and FUNCTION. I picked what I saw most frequently in Windows ASM files, but there is not technical requirement for using either.\n\nAnd, in the absence of technical requirements, I\u0027ll change this to FUNCTION/ENDFUNC so they match.",
       "parentUuid": "900cf705_b8656c09",
+      "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0f5e9bc_c345eaf0",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T07:43:28Z",
+      "side": 1,
+      "message": "Ack, thanks.",
+      "parentUuid": "7d31ff79_62b6ac47",
       "revId": "336bb79d07fdbde9ecb4c65fcc078d9da63e0043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

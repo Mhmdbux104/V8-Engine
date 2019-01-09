@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c4e4530_2697b5eb",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T07:43:28Z",
+      "side": 1,
+      "message": "Saw some discussion fly by on ALIGN, could you elaborate a bit in comments where the 3 and 5 come from and how they relate to below?",
+      "revId": "7b276c8db8b8adb56c1e4325c0faecb5a4cd7ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
