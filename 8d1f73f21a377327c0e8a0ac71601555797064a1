@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b75bfe6_934d4b65",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-01-09T23:44:31Z",
+      "side": 1,
+      "message": "Would it be better to still have the icu_length check and then a follow up check for \u0027und\u0027? instead of making this check loose?\n\n  int icu_length \u003d uloc_forLanguageTag(tag, ....);\n  if (U_SUCCESS(status) \u0026\u0026 parsed_length \u003d\u003d length) return true;\n  if (icu_length \u003d\u003d 0) {\n     return (strcmp(tag, \u0027und\u0027) \u003d\u003d 0);\n  } \n  return false;\n\ncan icu_length be 0 for anything that is not \u0027und\u0027? if not, we can do this too:\n\n  if (icu_length \u003d\u003d 0) {\n    CHECK_EQ(0, strcmp(tag, \u0027und\u0027));\n    return true;\n  }\n  return false;",
+      "revId": "8d1f73f21a377327c0e8a0ac71601555797064a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
