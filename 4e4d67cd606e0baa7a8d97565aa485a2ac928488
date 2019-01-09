@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8f719e2_7f3d825d",
+        "filename": "test/js-perf-test/Strings/string-startswith.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T13:16:13Z",
+      "side": 1,
+      "message": "nit, not too important: for-of seems like the natural way to construct these loops.",
+      "revId": "4e4d67cd606e0baa7a8d97565aa485a2ac928488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
