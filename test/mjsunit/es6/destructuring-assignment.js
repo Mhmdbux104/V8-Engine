@@ -574,3 +574,34 @@ assertEquals(oz, [1, 2, 3, 4, 5]);
   assertEquals(1, ext("let x; ({x} = { x: super() })").x);
   assertEquals(1, ext("let x, y; ({ x: y } = { x } = { x: super() })").x);
 })();
+
+(function testInvalidReturn() {
+  function* g() { yield 1; }
+
+  var a = {
+    set x(val) {
+      throw 3;
+    }
+  };
+
+  // The exception from the execution of g().return() should be suppressed by
+  // the setter error.
+  g.prototype.return = function() {
+    throw 4;
+  };
+  assertThrowsEquals("[a.x] = g()", 3);
+
+  // The TypeError from g().return not being a method should suppress the setter
+  // error.
+  g.prototype.return = "not a method";
+  assertThrows("[a.x] = g()", TypeError);
+
+  // The exception from the access of g().return should suppress the setter
+  // error.
+  Object.setPrototypeOf(g.prototype, {
+    get return() {
+      throw 4;
+    }
+  });
+  assertThrowsEquals("[a.x] = g()", 4);
+})
