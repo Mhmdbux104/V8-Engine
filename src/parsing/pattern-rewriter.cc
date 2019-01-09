@@ -46,13 +46,14 @@ class PatternRewriter final : public AstVisitor<PatternRewriter> {
 
  private:
   PatternRewriter(Parser* parser, const DeclarationDescriptor* descriptor,
-                  ZonePtrList<const AstRawString>* names,
+                  ZonePtrList<const AstRawString>* names, bool has_initializer,
                   int initializer_position = kNoSourcePosition,
                   bool declares_parameter_containing_sloppy_eval = false)
       : parser_(parser),
         descriptor_(descriptor),
         names_(names),
         initializer_position_(initializer_position),
+        has_initializer_(has_initializer),
         declares_parameter_containing_sloppy_eval_(
             declares_parameter_containing_sloppy_eval) {}
 
@@ -89,14 +90,11 @@ class PatternRewriter final : public AstVisitor<PatternRewriter> {
   Zone* zone() const { return parser_->zone(); }
   Scope* scope() const { return parser_->scope(); }
 
-  bool has_initializer() const {
-    return initializer_position_ != kNoSourcePosition;
-  }
-
   Parser* const parser_;
   const DeclarationDescriptor* descriptor_;
   ZonePtrList<const AstRawString>* names_;
   const int initializer_position_;
+  const bool has_initializer_;
   const bool declares_parameter_containing_sloppy_eval_;
 
   DEFINE_AST_VISITOR_MEMBERS_WITHOUT_STACKOVERFLOW()
@@ -128,10 +126,9 @@ void PatternRewriter::InitializeVariables(
     const Parser::DeclarationParsingResult::Declaration* declaration,
     ZonePtrList<const AstRawString>* names) {
   DCHECK(block->ignore_completion_value());
-  DCHECK_EQ(declaration->initializer == nullptr,
-            declaration->initializer_position == kNoSourcePosition);
 
   PatternRewriter rewriter(parser, declaration_descriptor, names,
+                           declaration->initializer != nullptr,
                            declaration->initializer_position,
                            declaration_descriptor->declaration_kind ==
                                    DeclarationDescriptor::PARAMETER &&
@@ -189,7 +186,7 @@ void PatternRewriter::VisitVariableProxy(VariableProxy* proxy) {
   // to the declared variable. But for var initializations that are declared in
   // a different scope we need to do a new lookup, so clone the variable for the
   // declaration and don't consider the original variable resolved.
-  if (has_initializer() && descriptor_->mode == VariableMode::kVar &&
+  if (has_initializer_ && descriptor_->mode == VariableMode::kVar &&
       !var_init_scope->is_declaration_scope()) {
     DCHECK_EQ(target_scope->GetDeclarationScope(), expected_declaration_scope);
     // The cloned variable is not added to the unresolved list of the target
@@ -222,7 +219,7 @@ void PatternRewriter::VisitVariableProxy(VariableProxy* proxy) {
   }
 
   // If there's no initializer, we're done.
-  if (!has_initializer()) return;
+  if (!has_initializer_) return;
 
   Parser::MarkLoopVariableAsAssigned(var_init_scope, proxy->var(),
                                      descriptor_->declaration_kind);
