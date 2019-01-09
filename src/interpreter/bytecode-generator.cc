@@ -3077,58 +3077,125 @@ BytecodeGenerator::AssignmentLhsData BytecodeGenerator::PrepareAssignmentLhs(
 //
 // In pseudo-code, this builds:
 //
-// try {
-//   if (!done) iterator.close()
-// } catch (e) {
-//   if (iteration_continuation != RETHROW)
-//     rethrow e
+// if (done) {
+//   let method = iterator.return
+//   let return_val;
+//   if (method !== null && method !== undefined) {
+//     if (typeof(method) !== "function") throw TypeError
+//     try {
+//       return_val = method.call(iterator)
+//     } catch (e) {
+//       if (iteration_continuation != RETHROW)
+//         rethrow e
+//     }
+//     if (!%IsObject(return_val)) throw TypeError
+//   }
 // }
+//
+// For async iterators, iterator.close() becomes await iterator.close().
 void BytecodeGenerator::BuildFinalizeIteration(
     IteratorRecord iterator, Register done,
     Register iteration_continuation_token) {
-  RegisterAllocationScope scope(this);
-  TryCatchBuilder try_control_builder(builder(), nullptr, nullptr,
-                                      HandlerTable::DESUGARING);
+  RegisterAllocationScope register_scope(this);
+  BytecodeLabels iterator_is_done(zone());
 
-  // Preserve the context in a dedicated register, so that it can be restored
-  // when the handler is entered by the stack-unwinding machinery.
-  // TODO(mstarzinger): Be smarter about register allocation.
-  Register context = register_allocator()->NewRegister();
-  builder()->MoveRegister(Register::current_context(), context);
+  // if (done) {
+  builder()->LoadAccumulatorWithRegister(done).JumpIfTrue(
+      ToBooleanMode::kConvertToBoolean, iterator_is_done.New());
 
-  // Evaluate the try-block inside a control scope. This simulates a handler
-  // that is intercepting 'throw' control commands.
-  try_control_builder.BeginTry(context);
-  {
-    ControlScopeForTryCatch scope(this, &try_control_builder);
-
-    // if (!done) iterator.close()
-    BytecodeLabel iterator_is_done;
-    builder()->LoadAccumulatorWithRegister(done).JumpIfTrue(
-        ToBooleanMode::kConvertToBoolean, &iterator_is_done);
-    BuildIteratorClose(iterator);
-    builder()->Bind(&iterator_is_done);
-  }
-  try_control_builder.EndTry();
-
-  // catch (e) {
-  //   if (iteration_continuation != RETHROW)
-  //     rethrow e
-  // }
-
-  // Reuse context register to store the exception.
-  Register close_exception = context;
-  builder()->StoreAccumulatorInRegister(close_exception);
-
-  BytecodeLabel suppress_close_exception;
+  //   method = iterator.return
+  //   if (method !== null && method !== undefined) {
+  Register method = register_allocator()->NewRegister();
   builder()
-      ->LoadLiteral(Smi::FromInt(ControlScope::DeferredCommands::kRethrowToken))
-      .CompareReference(iteration_continuation_token)
-      .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &suppress_close_exception)
-      .LoadAccumulatorWithRegister(close_exception)
-      .ReThrow()
-      .Bind(&suppress_close_exception);
-  try_control_builder.EndCatch();
+      ->LoadNamedProperty(iterator.object(),
+                          ast_string_constants()->return_string(),
+                          feedback_index(feedback_spec()->AddLoadICSlot()))
+      .StoreAccumulatorInRegister(method)
+      .JumpIfUndefined(iterator_is_done.New())
+      .JumpIfNull(iterator_is_done.New());
+
+  //     if (typeof(method) !== "function") throw TypeError
+  BytecodeLabel if_callable;
+  builder()
+      ->CompareTypeOf(TestTypeOfFlags::LiteralFlag::kFunction)
+      .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &if_callable);
+  {
+    // throw %NewTypeError(kReturnMethodNotCallable)
+    RegisterAllocationScope register_scope(this);
+    RegisterList new_type_error_args = register_allocator()->NewRegisterList(2);
+    builder()
+        ->LoadLiteral(Smi::FromEnum(MessageTemplate::kReturnMethodNotCallable))
+        .StoreAccumulatorInRegister(new_type_error_args[0])
+        .LoadLiteral(ast_string_constants()->empty_string())
+        .StoreAccumulatorInRegister(new_type_error_args[1])
+        .CallRuntime(Runtime::kNewTypeError, new_type_error_args)
+        .Throw();
+  }
+  builder()->Bind(&if_callable);
+
+  //     try {
+  //       method.call(iterator)
+  //     }
+
+  {
+    RegisterAllocationScope register_scope(this);
+    TryCatchBuilder try_control_builder(builder(), nullptr, nullptr,
+                                        HandlerTable::UNCAUGHT);
+
+    // Preserve the context in a dedicated register, so that it can be restored
+    // when the handler is entered by the stack-unwinding machinery.
+    // TODO(mstarzinger): Be smarter about register allocation.
+    Register context = register_allocator()->NewRegister();
+    builder()->MoveRegister(Register::current_context(), context);
+
+    // Evaluate the try-block inside a control scope. This simulates a handler
+    // that is intercepting 'throw' control commands.
+    try_control_builder.BeginTry(context);
+    {
+      ControlScopeForTryCatch scope(this, &try_control_builder);
+
+      RegisterList args(iterator.object());
+      builder()->CallProperty(method, args,
+                              feedback_index(feedback_spec()->AddCallICSlot()));
+      if (iterator.type() == IteratorType::kAsync) {
+        BuildAwait();
+      }
+    }
+    try_control_builder.EndTry();
+
+    //     catch (e) {
+    //       if (iteration_continuation != RETHROW)
+    //         rethrow e
+    //     }
+
+    // Reuse context register to store the exception.
+    Register close_exception = context;
+    builder()->StoreAccumulatorInRegister(close_exception);
+
+    BytecodeLabel suppress_close_exception;
+    builder()
+        ->LoadLiteral(
+            Smi::FromInt(ControlScope::DeferredCommands::kRethrowToken))
+        .CompareReference(iteration_continuation_token)
+        .JumpIfTrue(ToBooleanMode::kAlreadyBoolean, &suppress_close_exception)
+        .LoadAccumulatorWithRegister(close_exception)
+        .ReThrow()
+        .Bind(&suppress_close_exception);
+    try_control_builder.EndCatch();
+  }
+
+  // This is the fallthrough path, so the result of iterator.return() should be
+  // in the accumulator.
+  builder()->JumpIfJSReceiver(iterator_is_done.New());
+  {
+    RegisterAllocationScope register_scope(this);
+    Register return_result = register_allocator()->NewRegister();
+    builder()
+        ->StoreAccumulatorInRegister(return_result)
+        .CallRuntime(Runtime::kThrowIteratorResultNotAnObject, return_result);
+  }
+
+  iterator_is_done.Bind(builder());
 }
 
 // Get the default value of a destructuring target. Will mutate the
@@ -3206,7 +3273,7 @@ void BytecodeGenerator::BuildDestructuringArrayAssignment(
   builder()->LoadFalse();
   builder()->StoreAccumulatorInRegister(done);
   TryFinallyBuilder try_control_builder(builder(), nullptr, nullptr,
-                                        HandlerTable::DESUGARING);
+                                        HandlerTable::UNCAUGHT);
 
   // Keep a continuation token and result for exceptions and returns in the
   // destructuring body, so that we can close the iterator on abrupt
@@ -3658,14 +3725,14 @@ void BytecodeGenerator::VisitCompoundAssignment(CompoundAssignment* expr) {
 // Suspends the generator to resume at the next suspend_id, with output stored
 // in the accumulator. When the generator is resumed, the sent value is loaded
 // in the accumulator.
-void BytecodeGenerator::BuildSuspendPoint(Expression* suspend_expr) {
+void BytecodeGenerator::BuildSuspendPoint(int position) {
   const int suspend_id = suspend_count_++;
 
   RegisterList registers = register_allocator()->AllLiveRegisters();
 
   // Save context, registers, and state. This bytecode then returns the value
   // in the accumulator.
-  builder()->SetExpressionPosition(suspend_expr);
+  builder()->SetExpressionPosition(position);
   builder()->SuspendGenerator(generator_object(), registers, suspend_id);
 
   // Upon resume, we continue here.
@@ -3707,7 +3774,7 @@ void BytecodeGenerator::VisitYield(Yield* expr) {
     }
   }
 
-  BuildSuspendPoint(expr);
+  BuildSuspendPoint(expr->position());
   // At this point, the generator has been resumed, with the received value in
   // the accumulator.
 
@@ -3958,7 +4025,7 @@ void BytecodeGenerator::VisitYieldStar(YieldStar* expr) {
             .CallRuntime(Runtime::kInlineAsyncGeneratorYield, args);
       }
 
-      BuildSuspendPoint(expr);
+      BuildSuspendPoint(expr->position());
       builder()->StoreAccumulatorInRegister(input);
       builder()
           ->CallRuntime(Runtime::kInlineGeneratorGetResumeMode,
@@ -4024,7 +4091,7 @@ void BytecodeGenerator::BuildAwait(Expression* await_expr) {
         .CallRuntime(await_intrinsic_id, args);
   }
 
-  BuildSuspendPoint(await_expr);
+  BuildSuspendPoint(await_expr ? await_expr->position() : kNoSourcePosition);
 
   Register input = register_allocator()->NewRegister();
   Register resume_mode = register_allocator()->NewRegister();
