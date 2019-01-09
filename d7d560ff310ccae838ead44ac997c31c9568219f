@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51a46cca_4039f763",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T10:23:21Z",
+      "side": 1,
+      "message": "\u0027fp\u0027 and \u0027+ kPushedStackSpace\u0027",
+      "revId": "d7d560ff310ccae838ead44ac997c31c9568219f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600b1fd3_355f9e23",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T10:23:21Z",
+      "side": 1,
+      "message": "The connection to related code is lost if we move the constant here :/ What about a constant in an anonymous namespace, and next to relevant code in Generate_JSEntryVariant we STATIC_ASSERT that the constant equals the expected value?",
+      "revId": "d7d560ff310ccae838ead44ac997c31c9568219f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9010040_ee534056",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T10:23:21Z",
+      "side": 1,
+      "message": "Nit: empty line above this please",
+      "revId": "d7d560ff310ccae838ead44ac997c31c9568219f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c737629_b6ca2a13",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T10:23:21Z",
+      "side": 1,
+      "message": "nit: this is old code, but it\u0027d be nice to either consistently use mov(reg, reg) or mov(reg, Operand(reg)).",
+      "revId": "d7d560ff310ccae838ead44ac997c31c9568219f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26ae0d9c_59ffd44a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T10:23:21Z",
+      "side": 1,
+      "message": "New target?",
+      "revId": "d7d560ff310ccae838ead44ac997c31c9568219f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bdca2aa_7076fbe3",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T10:23:21Z",
+      "side": 1,
+      "message": "nit: target",
+      "revId": "d7d560ff310ccae838ead44ac997c31c9568219f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8323d664_23142539",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T10:23:21Z",
+      "side": 1,
+      "message": "new_target/target",
+      "revId": "d7d560ff310ccae838ead44ac997c31c9568219f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1963799_55d4f13f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T10:23:21Z",
+      "side": 1,
+      "message": "rsi is overwritten just below, why are we clearing it here? Please copy the comment from below.",
+      "revId": "d7d560ff310ccae838ead44ac997c31c9568219f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3d83610_c733b5c8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T10:23:21Z",
+      "side": 1,
+      "message": "Looks like this could be simplified a bit to only ifdef these final two moves. For the rest we could rely on register variables, arg_reg_X, and Move(reg, reg) to avoid useless moves, right?\n\nAs you like, doesn\u0027t have to be part of this CL but might be a nice simplification.",
+      "revId": "d7d560ff310ccae838ead44ac997c31c9568219f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd5bb758_25df7206",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T10:23:21Z",
+      "side": 1,
+      "message": "rdx",
+      "revId": "d7d560ff310ccae838ead44ac997c31c9568219f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
