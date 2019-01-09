@@ -125,6 +125,17 @@ class Instruction {
   }
 
   InstructionKind kind() const { return kind_; }
+  const char* Mnemonic() const {
+    switch (kind()) {
+#define ENUM_ITEM(name)          \
+  case InstructionKind::k##name: \
+    return #name;
+      TORQUE_INSTRUCTION_LIST(ENUM_ITEM)
+#undef ENUM_ITEM
+      default:
+        UNREACHABLE();
+    }
+  }
   void TypeInstruction(Stack<const Type*>* stack, ControlFlowGraph* cfg) const {
     return instruction_->TypeInstruction(stack, cfg);
   }
@@ -206,13 +217,13 @@ struct LoadObjectFieldInstruction : InstructionBase {
 
 struct StoreObjectFieldInstruction : InstructionBase {
   TORQUE_INSTRUCTION_BOILERPLATE()
-  StoreObjectFieldInstruction(const ClassType* class_type,
+  StoreObjectFieldInstruction(const AggregateType* container_type,
                               std::string field_name)
-      : class_type(class_type) {
+      : container_type(container_type) {
     // The normal way to write this triggers a bug in Clang on Windows.
     this->field_name = std::move(field_name);
   }
-  const ClassType* class_type;
+  const AggregateType* container_type;
   std::string field_name;
 };
 
