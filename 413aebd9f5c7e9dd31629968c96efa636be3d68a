@@ -16,6 +16,24 @@
       "revId": "413aebd9f5c7e9dd31629968c96efa636be3d68a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e8e0163_c2a3f0c9",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-09T16:04:09Z",
+      "side": 1,
+      "message": "Uh, would be nice, but that\u0027s not so easy unfortunately. We do not generate code here, we just remember which registers to load. So we would have to remember separately which debug code to emit. I would say that\u0027s too much hassle.",
+      "parentUuid": "b8a51b48_431d296c",
+      "revId": "413aebd9f5c7e9dd31629968c96efa636be3d68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
