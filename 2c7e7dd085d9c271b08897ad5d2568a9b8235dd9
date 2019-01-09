@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18df67cd_5d583b65",
+        "filename": "src/keys.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-09T12:46:30Z",
+      "side": 1,
+      "message": "Please add a couple of sanity checks:\n\n  DCHECK(map-\u003eIsJSObjectMap());\n  DCHECK(!map-\u003eis_dictionary_map());",
+      "revId": "2c7e7dd085d9c271b08897ad5d2568a9b8235dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bfb1d68_bfba3691",
+        "filename": "src/keys.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-09T12:46:30Z",
+      "side": 1,
+      "message": "This check is not necessary if you don\u0027t try setting the enum cache on dict-mode objects.",
+      "revId": "2c7e7dd085d9c271b08897ad5d2568a9b8235dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38c1adac_429c03fa",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9192,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-09T12:46:30Z",
+      "side": 1,
+      "message": "There are two things that seem a bit strange here:\n- You only make the object fast after trying to set the enum cache. The enum cache is only supported on fast-mode objects in the first place. This means that you can only benefit from the enum cache only the second time around.\n\n- We have very few instances of migrating object properties from slow to fast in our code base and yield to unexpected runtime behavior.\n\nAll in all, I\u0027d remove this code and let dictionary mode objects as they are.",
+      "revId": "2c7e7dd085d9c271b08897ad5d2568a9b8235dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
