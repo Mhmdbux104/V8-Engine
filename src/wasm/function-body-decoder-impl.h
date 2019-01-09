@@ -665,6 +665,10 @@ struct ControlBase {
   F(CallIndirect, const Value& index,                                         \
     const CallIndirectImmediate<validate>& imm, const Value args[],           \
     Value returns[])                                                          \
+  F(ReturnCall, const CallFunctionImmediate<validate>& imm,                   \
+    const Value args[])                                                       \
+  F(ReturnCallIndirect, const Value& index,                                   \
+    const CallIndirectImmediate<validate>& imm, const Value args[])           \
   F(SimdOp, WasmOpcode opcode, Vector<Value> args, Value* result)             \
   F(SimdLaneOp, WasmOpcode opcode, const SimdLaneImmediate<validate>& imm,    \
     const Vector<Value> inputs, Value* result)                                \
@@ -823,6 +827,8 @@ class WasmDecoder : public Decoder {
         case kExprMemoryGrow:
         case kExprCallFunction:
         case kExprCallIndirect:
+        case kExprReturnCall:
+        case kExprReturnCallIndirect:
           // Add instance cache nodes to the assigned set.
           // TODO(titzer): make this more clear.
           assigned->Add(locals_count - 1);
@@ -867,6 +873,16 @@ class WasmDecoder : public Decoder {
     }
     imm.global = &module_->globals[imm.index];
     imm.type = imm.global->type;
+    return true;
+  }
+
+  inline bool CanTailCall(CallFunctionImmediate<validate>& operand) {
+    if (operand.sig == nullptr) return false;
+    size_t num_returns = sig_->return_count();
+    if (num_returns != operand.sig->return_count()) return false;
+    for (size_t i = 0; i < num_returns; ++i) {
+      if (sig_->GetReturn(i) != operand.sig->GetReturn(i)) return false;
+    }
     return true;
   }
 
@@ -1099,11 +1115,13 @@ class WasmDecoder : public Decoder {
         return 1 + imm.length;
       }
 
-      case kExprCallFunction: {
+      case kExprCallFunction:
+      case kExprReturnCall: {
         CallFunctionImmediate<validate> imm(decoder, pc);
         return 1 + imm.length;
       }
-      case kExprCallIndirect: {
+      case kExprCallIndirect:
+      case kExprReturnCallIndirect: {
         CallIndirectImmediate<validate> imm(decoder, pc);
         return 1 + imm.length;
       }
@@ -1290,12 +1308,24 @@ class WasmDecoder : public Decoder {
         CHECK(Complete(pc, imm));
         return {imm.sig->parameter_count(), imm.sig->return_count()};
       }
+      case kExprReturnCall: {
+        CallFunctionImmediate<validate> imm(this, pc);
+        CHECK(Complete(pc, imm));
+        // Acts like a return after call.
+        return {0, 0};
+      }
       case kExprCallIndirect: {
         CallIndirectImmediate<validate> imm(this, pc);
         CHECK(Complete(pc, imm));
         // Indirect calls pop an additional argument for the table index.
         return {imm.sig->parameter_count() + 1,
                 imm.sig->return_count()};
+      }
+      case kExprReturnCallIndirect: {
+        CallIndirectImmediate<validate> imm(this, pc);
+        CHECK(Complete(pc, imm));
+        // Acts like a return after call.
+        return {0, 0};
       }
       case kExprBr:
       case kExprBlock:
@@ -1834,6 +1864,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
             }
             if (!TypeCheckBranch(c)) break;
           }
+
           if (this->failed()) break;
 
           if (control_.back().reachable()) {
@@ -1849,6 +1880,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           EndControl();
           break;
         }
+
         case kExprReturn: {
           if (!TypeCheckReturn()) break;
           DoReturn();
@@ -2056,6 +2088,34 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           auto* returns = PushReturns(imm.sig);
           CALL_INTERFACE_IF_REACHABLE(CallIndirect, index, imm, args_.data(),
                                       returns);
+          break;
+        }
+        case kExprReturnCall: {
+          CHECK_PROTOTYPE_OPCODE(return_call);
+
+          CallFunctionImmediate<validate> imm(this, this->pc_);
+          len = 1 + imm.length;
+          if (!this->Validate(this->pc_, imm)) break;
+          if (!this->CanTailCall(imm))
+            OPCODE_ERROR(opcode, "tail call return types mismatch");
+
+          // TODO(clemensh): Better memory management.
+          PopArgs(imm.sig);
+
+          CALL_INTERFACE_IF_REACHABLE(ReturnCall, imm, args_.data());
+          EndControl();
+          break;
+        }
+        case kExprReturnCallIndirect: {
+          CHECK_PROTOTYPE_OPCODE(return_call);
+          CallIndirectImmediate<validate> imm(this, this->pc_);
+          len = 1 + imm.length;
+          if (!this->Validate(this->pc_, imm)) break;
+          auto index = Pop(0, kWasmI32);
+          PopArgs(imm.sig);
+          CALL_INTERFACE_IF_REACHABLE(ReturnCallIndirect, index, imm,
+                                      args_.data());
+          EndControl();
           break;
         }
         case kNumericPrefix: {

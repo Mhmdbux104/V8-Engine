@@ -740,6 +740,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           __ jmp(reg);
         }
       }
+      RecordCallPosition(instr);  // Otherwise code management explodes
       frame_access_state()->ClearSPDelta();
       frame_access_state()->SetFrameAccessToDefault();
       break;
