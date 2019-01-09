@@ -189,6 +189,7 @@ void SamplingEventsProcessor::Run() {
     // Keep processing existing events until we need to do next sample
     // or the ticks buffer is empty.
     do {
+      PrintF("SamplingEventsProcessor::Run: calling ProcessOneSample()\n");
       result = ProcessOneSample();
       if (result == FoundSampleForNextCodeEvent) {
         // All ticks of the current last_processed_code_event_id_ are
