@@ -41,10 +41,9 @@ bool IsValidLanguageTag(const char* tag, int length) {
   char result[ULOC_FULLNAME_CAPACITY];
   UErrorCode status = U_ZERO_ERROR;
   int parsed_length = 0;
-  int icu_length = uloc_forLanguageTag(tag, result, ULOC_FULLNAME_CAPACITY,
-                                       &parsed_length, &status);
-  return U_SUCCESS(status) && parsed_length == length &&
-         status != U_STRING_NOT_TERMINATED_WARNING && icu_length != 0;
+  uloc_forLanguageTag(tag, result, ULOC_FULLNAME_CAPACITY, &parsed_length,
+                      &status);
+  return U_SUCCESS(status) && parsed_length == length;
 }
 
 // Helper function to check a locale is valid. It will return false if
