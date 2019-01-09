@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6942e8bc_6604cf67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-09T23:59:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42c33903_88c7e64a",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cae4e7b2_afee269a",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-12-04T15:55:54Z",
       "side": 1,
       "message": "I think it would be better just to forward this method to {CallDirect}, i.e.\nreturn CallDirect(index, args, rets, position);\n\nAlso, please add a TODO that this still needs to be implemented.\n\nIs there a reason why you duplicate this code here? Maybe I missed something. If so, could you update the CL description to point clearly to the differences.",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e75b268_41763a9e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2812,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-09T23:59:14Z",
+      "side": 1,
+      "message": "The two functions are v. similar, until the last statement: BuildWasmCall (for CallDirect) and BuildWasmReturnCall (for ReturnCall). These latter two functions are also similar, except that they treat the stack differently. The later functions are not easily mergeable; without compromising clarity.\n\nOverall, I am strongly echoing existing structure here. However, I also think that there is a trade-off: making functions that are similar more strongly share code (with conditional code) or having separate functions (which may be individually easier to read).\nI don\u0027t believe that there is a single approach that works in all cases. \nIn summary, I still feel that having separate functions can make the code easier to read but I am not going to cause a \u0027shutdown\u0027 over it.",
+      "parentUuid": "cae4e7b2_afee269a",
       "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "df0dfdeb_400405e2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-09T23:59:14Z",
+      "side": 1,
+      "message": "See above",
+      "parentUuid": "a8b149a5_9392b241",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2792dbb_30239a41",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "fdd7664e_830e044a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-09T23:59:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2792dbb_30239a41",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ba9b833_bbebf8fb",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd104644_6ad30b6c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-09T23:59:14Z",
+      "side": 1,
+      "message": "Yes, within the wasm spec",
+      "parentUuid": "1ba9b833_bbebf8fb",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +208,24 @@
       "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad71e89_ee014e63",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-09T23:59:14Z",
+      "side": 1,
+      "message": "Will do.\nI think that a reasonable split here is\n1. Code that is WASM-centric uses WASM terminology\n2. Code that is Turbofan-centric uses Turbofan terminology.\n\nThere will be a transition in terminology; not here",
+      "parentUuid": "b2a711e8_0411fcff",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -172,6 +280,24 @@
     },
     {
       "key": {
+        "uuid": "925cd093_dae70dd4",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-09T23:59:14Z",
+      "side": 1,
+      "message": "I agree that it is not completely obvious.\nI have split off more of the checking code.\nHowever, the munging code is kind of unique to this function (it\u0027s a variation of a theme of other instructions).\nWill look to see if I can do more.",
+      "parentUuid": "783fddcb_30d417df",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef4bf9c3_fbef1e38",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 3
@@ -186,6 +312,24 @@
       "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe4947f_909fbfc7",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-09T23:59:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef4bf9c3_fbef1e38",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +367,24 @@
     },
     {
       "key": {
+        "uuid": "d6818b34_4b42e6d8",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-09T23:59:14Z",
+      "side": 1,
+      "message": "I have refactored my code (fixing a potential bug at the same time!)\n\nInstead of a break, we have to implement a return when return-calling an imported function. \n\n(Liftoff code is actually different here: imported functions will be tail-callable in liftoff)\n\nOn the whole this code feels \u0027difficult\u0027.",
+      "parentUuid": "217c812f_135ce380",
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7541f3ad_9f05a581",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 3
@@ -251,6 +413,30 @@
       "writtenOn": "2018-12-04T15:55:54Z",
       "side": 1,
       "message": "What is the reason why you embed the constant here in the code instead of using a parameter?",
+      "range": {
+        "startLine": 155,
+        "startChar": 58,
+        "endLine": 155,
+        "endChar": 70
+      },
+      "revId": "8ff46b1f866d12f46fc37386e7eb9ca8e3b958c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "746e6608_621d11aa",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-09T23:59:14Z",
+      "side": 1,
+      "message": "This code follows the style of an existing test. I have changed it for other tests.",
+      "parentUuid": "6fa54534_b03fb377",
       "range": {
         "startLine": 155,
         "startChar": 58,
