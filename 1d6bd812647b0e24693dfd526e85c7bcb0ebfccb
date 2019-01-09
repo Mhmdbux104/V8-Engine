@@ -317,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "85730c5e_d7b562f4",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T09:16:21Z",
+      "side": 1,
+      "message": "Yes just an unsafe cast and then Convert\u003cintptr\u003e() sounds good (that already contains a typecheck).",
+      "parentUuid": "3717f531_6edf2653",
+      "revId": "1d6bd812647b0e24693dfd526e85c7bcb0ebfccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffcd7a0c_23896ec1",
         "filename": "src/builtins/string-startswith.tq",
         "patchSetId": 11

@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "07f86d6b_dbbef91e",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T09:16:21Z",
+      "side": 1,
+      "message": "Like below, replace i by searchIndex: intptr, skip the conversion below, and compare against searchLength_intptr in the loop condition. Wdyt?",
+      "revId": "d9ab3d7656df98fae6d54806180725c5370f88b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b3cde2_a58c159f",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T09:16:21Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like the Number strIndex is needed at all, is it? If so let\u0027s replace it with stringIndex: intptr.",
+      "revId": "d9ab3d7656df98fae6d54806180725c5370f88b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39dd1b2b_1f946e3a",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 13
@@ -49,6 +83,41 @@
       "side": 1,
       "message": "Thanks for the example. That said, unlike the example, IsRegExp is a non-static method so that seems to be an issue.",
       "parentUuid": "4d00a880_d0fa9288",
+      "revId": "d9ab3d7656df98fae6d54806180725c5370f88b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88d8d385_0cdf62d0",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 6480,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T09:16:21Z",
+      "side": 1,
+      "message": "CallJSArrayArrayJoinConcatToSequentialString is also non-static, no?",
+      "parentUuid": "abb74019_e92af376",
+      "revId": "d9ab3d7656df98fae6d54806180725c5370f88b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1fb2bdc_54f60f53",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-09T09:16:21Z",
+      "side": 1,
+      "message": "Should this be DCHECK_LE? Please add a test for that case in test/mjsunit/es6/string-startswith.js",
       "revId": "d9ab3d7656df98fae6d54806180725c5370f88b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
