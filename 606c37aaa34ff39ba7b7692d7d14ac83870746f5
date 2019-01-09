@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7f21317_d93d1a4e",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-01-09T01:40:47Z",
+      "side": 1,
+      "message": "Isn\u0027t this locale already canoncalized when it\u0027s stored in JSLocale? Can we just return the string instead of calling CanonicalizeLanguageTag?",
+      "revId": "606c37aaa34ff39ba7b7692d7d14ac83870746f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
