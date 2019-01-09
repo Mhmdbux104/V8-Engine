@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d2e7ba5_b0640f28",
+        "filename": "src/base/overflowing-math.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-09T18:51:24Z",
+      "side": 1,
+      "message": "WITH_WRAPAROUND might be a better name, which is closer to the semantics.",
+      "revId": "443e410d190f4567cb5019a98cfed48e6a027277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ccd634e_207154fa",
+        "filename": "src/base/overflowing-math.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-09T18:51:24Z",
+      "side": 1,
+      "message": "Is it possible to factor out the static assert to another templated thing (perhaps a struct?)?",
+      "revId": "443e410d190f4567cb5019a98cfed48e6a027277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
