@@ -19,6 +19,7 @@ namespace torque {
 
 #define AST_EXPRESSION_NODE_KIND_LIST(V) \
   V(CallExpression)                      \
+  V(CallMethodExpression)                \
   V(LoadObjectFieldExpression)           \
   V(StoreObjectFieldExpression)          \
   V(IntrinsicCallExpression)             \
@@ -33,6 +34,7 @@ namespace torque {
   V(ElementAccessExpression)             \
   V(AssignmentExpression)                \
   V(IncrementDecrementExpression)        \
+  V(NewExpression)                       \
   V(AssumeTypeImpossibleExpression)      \
   V(StatementExpression)                 \
   V(TryLabelExpression)
@@ -246,6 +248,23 @@ struct IntrinsicCallExpression : Expression {
   std::vector<Expression*> arguments;
 };
 
+struct CallMethodExpression : Expression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(CallMethodExpression)
+  CallMethodExpression(SourcePosition pos, Expression* target,
+                       IdentifierExpression* method,
+                       std::vector<Expression*> arguments,
+                       std::vector<std::string> labels)
+      : Expression(kKind, pos),
+        target(target),
+        method(method),
+        arguments(std::move(arguments)),
+        labels(std::move(labels)) {}
+  Expression* target;
+  IdentifierExpression* method;
+  std::vector<Expression*> arguments;
+  std::vector<std::string> labels;
+};
+
 struct CallExpression : Expression {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(CallExpression)
   CallExpression(SourcePosition pos, IdentifierExpression* callee,
@@ -376,6 +395,15 @@ struct AssumeTypeImpossibleExpression : Expression {
         expression(expression) {}
   TypeExpression* excluded_type;
   Expression* expression;
+};
+
+struct NewExpression : Expression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(NewExpression)
+  NewExpression(SourcePosition pos, TypeExpression* type,
+                std::vector<Expression*> parameters)
+      : Expression(kKind, pos), type(type), parameters(parameters) {}
+  TypeExpression* type;
+  std::vector<Expression*> parameters;
 };
 
 struct ParameterList {
@@ -851,11 +879,14 @@ struct ExternConstDeclaration : Declaration {
 struct StructDeclaration : Declaration {
   DEFINE_AST_NODE_LEAF_BOILERPLATE(StructDeclaration)
   StructDeclaration(SourcePosition pos, std::string name,
+                    std::vector<Declaration*> methods,
                     std::vector<NameAndTypeExpression> fields)
       : Declaration(kKind, pos),
         name(std::move(name)),
+        methods(std::move(methods)),
         fields(std::move(fields)) {}
   std::string name;
+  std::vector<Declaration*> methods;
   std::vector<NameAndTypeExpression> fields;
 };
 
@@ -864,17 +895,20 @@ struct ClassDeclaration : Declaration {
   ClassDeclaration(SourcePosition pos, std::string name, bool transient,
                    base::Optional<std::string> extends,
                    base::Optional<std::string> generates,
+                   std::vector<Declaration*> methods,
                    std::vector<ClassFieldExpression> fields)
       : Declaration(kKind, pos),
         name(std::move(name)),
         transient(transient),
         extends(std::move(extends)),
         generates(std::move(generates)),
+        methods(std::move(methods)),
         fields(std::move(fields)) {}
   std::string name;
   bool transient;
   base::Optional<std::string> extends;
   base::Optional<std::string> generates;
+  std::vector<Declaration*> methods;
   std::vector<ClassFieldExpression> fields;
 };
 

@@ -163,6 +163,13 @@ void DeclarationVisitor::Visit(GenericDeclaration* decl) {
   Declarations::DeclareGeneric(decl->callable->name, decl);
 }
 
+static Statement* WrapBodyWithNoThrow(Statement* body, std::string reason) {
+  return MakeNode<ExpressionStatement>(MakeNode<TryLabelExpression>(
+      true, MakeNode<StatementExpression>(body),
+      MakeNode<LabelBlock>("_catch", ParameterList{},
+                           MakeNode<DebugStatement>(reason, true))));
+}
+
 void DeclarationVisitor::Visit(SpecializationDeclaration* decl) {
   if ((decl->body != nullptr) == decl->external) {
     std::stringstream stream;
@@ -231,11 +238,179 @@ void DeclarationVisitor::Visit(ExternConstDeclaration* decl) {
 
 void DeclarationVisitor::Visit(StructDeclaration* decl) {
   std::vector<Field> fields;
+  size_t offset = 0;
   for (auto& field : decl->fields) {
     const Type* field_type = Declarations::GetType(field.type);
-    fields.push_back({{field.name, field_type}, 0, false});
+    fields.push_back({{field.name, field_type}, offset, false});
+    offset += LoweredSlotCount(field_type);
   }
-  Declarations::DeclareStruct(decl->name, fields);
+  CurrentSourcePosition::Scope source_position(decl->pos);
+  StructType* struct_type = Declarations::DeclareStruct(decl->name, fields);
+  Visit(struct_type, decl->methods);
+}
+
+void DeclarationVisitor::Visit(AggregateType* container_type,
+                               const std::vector<Declaration*>& methods) {
+  // For each field, construct AST snippits that implement a CSA accessor
+  // function and define a corresponding '.field' operator. The
+  // implementation iterator will turn the snippits into code.
+  for (auto& field : container_type->fields()) {
+    IdentifierExpression* parameter = MakeNode<IdentifierExpression>(
+        std::vector<std::string>{}, std::string{"this"});
+
+    // Load accessor
+    std::string camel_field_name = CamelifyString(field.name_and_type.name);
+    std::string load_macro_name =
+        "Load" + container_type->name() + camel_field_name;
+    std::string get_operator_name = "." + field.name_and_type.name;
+    Signature load_signature;
+    load_signature.parameter_names.push_back("this");
+    load_signature.parameter_types.types.push_back(container_type);
+    load_signature.parameter_types.var_args = false;
+    load_signature.return_type = field.name_and_type.type;
+    Statement* load_body =
+        MakeNode<ReturnStatement>(MakeNode<LoadObjectFieldExpression>(
+            parameter, field.name_and_type.name));
+    Declarations::CreateMethod(container_type, "Get" + camel_field_name,
+                               load_signature, false, load_body,
+                               get_operator_name);
+    if (container_type->IsClassType()) {
+      Declarations::DeclareMacro(load_macro_name, base::nullopt, load_signature,
+                                 false, load_body, base::nullopt);
+    }
+
+    // Store accessor
+    IdentifierExpression* value = MakeNode<IdentifierExpression>(
+        std::vector<std::string>{}, std::string{"v"});
+    std::string store_macro_name =
+        "Store" + container_type->name() + camel_field_name;
+    std::string store_operator_name = "." + field.name_and_type.name + "=";
+    Signature store_signature;
+    store_signature.parameter_names.push_back("this");
+    store_signature.parameter_names.push_back("v");
+    store_signature.parameter_types.types.push_back(container_type);
+    store_signature.parameter_types.types.push_back(field.name_and_type.type);
+    store_signature.parameter_types.var_args = false;
+    store_signature.return_type = TypeOracle::GetVoidType();
+    Statement* store_body =
+        MakeNode<ExpressionStatement>(MakeNode<StoreObjectFieldExpression>(
+            parameter, field.name_and_type.name, value));
+    Declarations::CreateMethod(container_type, "Set" + camel_field_name,
+                               store_signature, false, store_body,
+                               store_operator_name);
+    if (container_type->IsClassType()) {
+      Declarations::DeclareMacro(store_macro_name, base::nullopt,
+                                 store_signature, false, store_body,
+                                 base::nullopt);
+    }
+  }
+
+  // Declare the class' methods
+  IdentifierExpression* constructor_this =
+      MakeNode<IdentifierExpression>(std::vector<std::string>{}, "this");
+  for (auto declaration : methods) {
+    StandardDeclaration* standard_declaration =
+        StandardDeclaration::DynamicCast(declaration);
+    DCHECK(standard_declaration);
+    TorqueMacroDeclaration* method =
+        TorqueMacroDeclaration::DynamicCast(standard_declaration->callable);
+    Signature signature = MakeSignature(method->signature.get());
+    signature.parameter_names.insert(signature.parameter_names.begin(), "this");
+    signature.parameter_types.types.insert(
+        signature.parameter_types.types.begin(), container_type);
+    signature.implicit_count++;
+    Statement* body = *(standard_declaration->body);
+    std::string method_name(method->name);
+    if (method->name == container_type->name()) {
+      // Constructor
+      if (!signature.return_type->IsVoid()) {
+        ReportError("constructors musn't have a return type");
+      }
+      if (signature.labels.size() != 0) {
+        ReportError("constructors musn't have labels");
+      }
+      method_name = kConstructMethodName;
+      signature.return_type = container_type;
+      ReturnStatement* return_statement = MakeNode<ReturnStatement>(
+          MakeNode<IdentifierExpression>(std::vector<std::string>{}, "this"));
+      body = MakeNode<BlockStatement>(
+          false, std::vector<Statement*>{body, return_statement});
+      body = WrapBodyWithNoThrow(body, "exception thrown from constructor");
+    }
+    Declarations::CreateMethod(container_type, method_name, signature, false,
+                               body, base::nullopt);
+  }
+
+  if (container_type->Constructors().size() == 0) {
+    // Generate default constructor.
+    Signature constructor_signature;
+    constructor_signature.parameter_types.var_args = false;
+    constructor_signature.return_type = container_type;
+    const AggregateType* current_container_type = container_type;
+    std::vector<const AggregateType*> hierarchy;
+    while (current_container_type != nullptr) {
+      hierarchy.push_back(current_container_type);
+      current_container_type =
+          current_container_type->IsClassType()
+              ? ClassType::cast(current_container_type)->GetSuperClass()
+              : nullptr;
+    }
+    std::reverse(hierarchy.begin(), hierarchy.end());
+
+    std::vector<Statement*> statements;
+    std::vector<Statement*> initializer_statements;
+
+    size_t parameter_number = 0;
+    constructor_signature.parameter_names.push_back("this");
+    constructor_signature.parameter_types.types.push_back(container_type);
+    ++constructor_signature.implicit_count;
+    std::vector<Expression*> super_arguments;
+    for (auto current_type : hierarchy) {
+      for (auto& f : current_type->fields()) {
+        std::string parameter_name("p" + std::to_string(parameter_number++));
+        constructor_signature.parameter_names.push_back(parameter_name);
+        constructor_signature.parameter_types.types.push_back(
+            f.name_and_type.type);
+        IdentifierExpression* value = MakeNode<IdentifierExpression>(
+            std::vector<std::string>{}, parameter_name);
+        if (container_type != current_type) {
+          super_arguments.push_back(MakeNode<IdentifierExpression>(
+              std::vector<std::string>{}, parameter_name));
+        } else {
+          Statement* statement = MakeNode<ExpressionStatement>(
+              MakeNode<StoreObjectFieldExpression>(
+                  constructor_this, f.name_and_type.name, value));
+          initializer_statements.push_back(statement);
+        }
+      }
+    }
+
+    if (hierarchy.size() > 1) {
+      IdentifierExpression* super_identifier =
+          MakeNode<IdentifierExpression>(std::vector<std::string>{}, "_super");
+      Statement* super_call_statement =
+          MakeNode<ExpressionStatement>(MakeNode<CallMethodExpression>(
+              constructor_this, super_identifier, super_arguments,
+              std::vector<std::string>{}));
+      statements.push_back(super_call_statement);
+    }
+
+    for (auto s : initializer_statements) {
+      statements.push_back(s);
+    }
+
+    statements.push_back(MakeNode<ReturnStatement>(
+        MakeNode<IdentifierExpression>(std::vector<std::string>{}, "this")));
+
+    Statement* constructor_body = MakeNode<BlockStatement>(false, statements);
+
+    constructor_body = WrapBodyWithNoThrow(constructor_body,
+                                           "exception thrown from constructor");
+
+    Declarations::CreateMethod(container_type, kConstructMethodName,
+                               constructor_signature, false, constructor_body,
+                               base::nullopt);
+  }
 }
 
 void DeclarationVisitor::Visit(ClassDeclaration* decl) {
@@ -243,14 +418,15 @@ void DeclarationVisitor::Visit(ClassDeclaration* decl) {
   // another class, it's the size of the extended class, otherwise zero.
   size_t first_field_offset = 0;
   if (decl->extends) {
-    const Type* extends_type = Declarations::LookupType(*decl->extends);
+    const ClassType* super_class =
+        ClassType::DynamicCast(Declarations::LookupType(*decl->extends));
     if (*decl->extends != "Tagged") {
-      if (!extends_type->IsClassType()) {
+      if (super_class == nullptr) {
         ReportError(
             "class \"", decl->name,
             "\" must extend either Tagged or an already declared class");
       }
-      first_field_offset = ClassType::DynamicCast(extends_type)->size();
+      first_field_offset = ClassType::DynamicCast(super_class)->size();
     }
   }
 
@@ -301,48 +477,8 @@ void DeclarationVisitor::Visit(ClassDeclaration* decl) {
   auto new_class = Declarations::DeclareClass(
       decl->extends, decl->name, decl->transient, generates, fields, offset);
 
-  // For each field, construct AST snippits that implement a CSA accessor
-  // function and define a corresponding '.field' operator. The
-  // implementation iterator will turn the snippits into code.
-  for (auto& field : fields) {
-    CurrentSourcePosition::Scope source_position(decl->pos);
-    IdentifierExpression* parameter = MakeNode<IdentifierExpression>(
-        std::vector<std::string>{}, std::string{"o"});
-
-    // Load accessor
-    std::string load_macro_name =
-        "Load" + decl->name + CamelifyString(field.name_and_type.name);
-    std::string get_operator_name = "." + field.name_and_type.name;
-    Signature load_signature;
-    load_signature.parameter_names.push_back("o");
-    load_signature.parameter_types.types.push_back(new_class);
-    load_signature.parameter_types.var_args = false;
-    load_signature.return_type = field.name_and_type.type;
-    Statement* load_body =
-        MakeNode<ReturnStatement>(MakeNode<LoadObjectFieldExpression>(
-            parameter, field.name_and_type.name));
-    Declarations::DeclareMacro(load_macro_name, base::nullopt, load_signature,
-                               false, load_body, get_operator_name);
-
-    // Store accessor
-    IdentifierExpression* value = MakeNode<IdentifierExpression>(
-        std::vector<std::string>{}, std::string{"v"});
-    std::string store_macro_name =
-        "Store" + decl->name + CamelifyString(field.name_and_type.name);
-    std::string store_operator_name = ".=" + field.name_and_type.name;
-    Signature store_signature;
-    store_signature.parameter_names.push_back("o");
-    store_signature.parameter_names.push_back("v");
-    store_signature.parameter_types.types.push_back(new_class);
-    store_signature.parameter_types.types.push_back(field.name_and_type.type);
-    store_signature.parameter_types.var_args = false;
-    store_signature.return_type = TypeOracle::GetVoidType();
-    Statement* store_body =
-        MakeNode<ExpressionStatement>(MakeNode<StoreObjectFieldExpression>(
-            parameter, field.name_and_type.name, value));
-    Declarations::DeclareMacro(store_macro_name, base::nullopt, store_signature,
-                               false, store_body, store_operator_name);
-  }
+  CurrentSourcePosition::Scope source_position(decl->pos);
+  Visit(new_class, decl->methods);
 
   GlobalContext::Get().RegisterClass(decl->name, new_class);
 }
