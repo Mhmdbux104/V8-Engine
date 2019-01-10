@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fc5dda1_974bd8b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-10T16:04:46Z",
+      "side": 1,
+      "message": "[heap]",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "2d05f48e01e6810ec327578beace82887983fd49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96e09132_d41517bd",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-10T16:04:46Z",
+      "side": 1,
+      "message": "This takes the forced flag from the previous GC cycle if  ConcurrentMarking::ScheduleTasks is invoked outside Heap::CollectGarbage (i.e. outside the final atomic pause).",
+      "range": {
+        "startLine": 901,
+        "startChar": 43,
+        "endLine": 901,
+        "endChar": 63
+      },
+      "revId": "2d05f48e01e6810ec327578beace82887983fd49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63e2ad9c_4443958a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-10T16:04:46Z",
+      "side": 1,
+      "message": "Heap::CollectGarbage is reentrant (GarbageCollectionEpilogue can trigger GC), so this changes the existing behavior.\n\nIt would be more robust to have is_forced_ state flag and clear it before the GarbageCollectionEpilogue.",
+      "range": {
+        "startLine": 1266,
+        "startChar": 2,
+        "endLine": 1266,
+        "endChar": 28
+      },
+      "revId": "2d05f48e01e6810ec327578beace82887983fd49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
