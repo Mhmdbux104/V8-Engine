@@ -43,8 +43,14 @@ bool IsValidLanguageTag(const char* tag, int length) {
   int parsed_length = 0;
   int icu_length = uloc_forLanguageTag(tag, result, ULOC_FULLNAME_CAPACITY,
                                        &parsed_length, &status);
-  return U_SUCCESS(status) && parsed_length == length &&
-         status != U_STRING_NOT_TERMINATED_WARNING && icu_length != 0;
+  if (U_SUCCESS(status) && parsed_length == length &&
+      status != U_STRING_NOT_TERMINATED_WARNING)
+    return true;
+  if (icu_length == 0) {
+    // Somehow ICU return 0 for "und"
+    return (std::strcmp(tag, "und") == 0);
+  }
+  return false;
 }
 
 // Helper function to check a locale is valid. It will return false if
