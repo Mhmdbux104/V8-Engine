@@ -22,6 +22,12 @@ OBJECT_CONSTRUCTORS_IMPL(JSCollator, JSObject)
 
 ACCESSORS2(JSCollator, icu_collator, Managed<icu::Collator>, kICUCollatorOffset)
 ACCESSORS(JSCollator, bound_compare, Object, kBoundCompareOffset);
+SMI_ACCESSORS(JSCollator, flags, kFlagsOffset)
+
+BIT_FIELD_ACCESSORS(JSCollator, flags, is_kf_in_locale,
+                    JSCollator::KfInLocaleBits)
+BIT_FIELD_ACCESSORS(JSCollator, flags, is_kn_in_locale,
+                    JSCollator::KnInLocaleBits)
 
 CAST_ACCESSOR2(JSCollator);
 

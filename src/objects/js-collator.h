@@ -50,14 +50,27 @@ class JSCollator : public JSObject {
 #define JS_COLLATOR_FIELDS(V)         \
   V(kICUCollatorOffset, kTaggedSize)  \
   V(kBoundCompareOffset, kTaggedSize) \
+  V(kFlagsOffset, kTaggedSize)        \
   /* Total size. */                   \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize, JS_COLLATOR_FIELDS)
 #undef JS_COLLATOR_FIELDS
 
+// Bit positions in |flags|.
+#define FLAGS_BIT_FIELDS(V, _)  \
+  V(KfInLocaleBits, bool, 1, _) \
+  V(KnInLocaleBits, bool, 1, _)
+
+  DEFINE_BIT_FIELDS(FLAGS_BIT_FIELDS)
+#undef FLAGS_BIT_FIELDS
+
+  DECL_BOOLEAN_ACCESSORS(is_kf_in_locale)
+  DECL_BOOLEAN_ACCESSORS(is_kn_in_locale)
+
   DECL_ACCESSORS2(icu_collator, Managed<icu::Collator>)
   DECL_ACCESSORS(bound_compare, Object);
+  DECL_INT_ACCESSORS(flags)
 
   OBJECT_CONSTRUCTORS(JSCollator, JSObject);
 };
