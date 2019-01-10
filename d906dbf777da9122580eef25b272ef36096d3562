@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7847a3de_b8fd08a1",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-10T17:05:51Z",
+      "side": 1,
+      "message": "Calling it for offsets below kHeaderSentinelOffset would potentially access unmapped memory in line 205.\n\nThe precise check would be \"slot_addr \u003c base + kHeaderSentinelOffset\", but we can extend it to all header slots.",
+      "parentUuid": "982f6d84_7e9a3f09",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 15
+      },
+      "revId": "d906dbf777da9122580eef25b272ef36096d3562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0d85091_7d740431",
         "filename": "src/heap/spaces.h",
         "patchSetId": 3
