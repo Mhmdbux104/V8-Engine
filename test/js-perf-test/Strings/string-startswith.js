@@ -1,4 +1,4 @@
-// Copyright 2017 the V8 project authors. All rights reserved.
+// Copyright 2019 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -20,8 +20,8 @@ const firsts = ['I', 'Integer', 'Lorem', 'risus', 'hello'];
 
 function simpleHelper() {
   let sum = 0;
-  for (input of inputs) {
-    for (first of firsts) {
+  for (let input of inputs) {
+    for (let first of firsts) {
       sum += input.startsWith(first);
     }
   }
@@ -30,9 +30,9 @@ function simpleHelper() {
 
 function consInputHelper() {
   let sum = 0;
-  for (inputOne of inputs) {
-    for (inputTwo of inputs) {
-      for (first of firsts) {
+  for (let inputOne of inputs) {
+    for (let inputTwo of inputs) {
+      for (let first of firsts) {
         sum += %ConstructConsString(inputOne, inputTwo).startsWith(first);
       }
     }
@@ -42,9 +42,9 @@ function consInputHelper() {
 
 function consFirstHelper() {
   let sum = 0;
-  for (input of inputs) {
-    for (firstOne of firsts) {
-      for (firstTwo of firsts) {
+  for (let input of inputs) {
+    for (let firstOne of firsts) {
+      for (let firstTwo of firsts) {
         sum += input.startsWith(%ConstructConsString(firstOne, firstTwo));
       }
     }
@@ -54,10 +54,10 @@ function consFirstHelper() {
 
 function doubleConsHelper() {
   let sum = 0;
-  for (inputOne of inputs) {
-    for (inputTwo of inputs) {
-      for (firstOne of firsts) {
-        for (firstTwo of firsts) {
+  for (let inputOne of inputs) {
+    for (let inputTwo of inputs) {
+      for (let firstOne of firsts) {
+        for (let firstTwo of firsts) {
           sum += %ConstructConsString(inputOne, inputTwo).startsWith(
             %ConstructConsString(firstOne, firstTwo)
           );
