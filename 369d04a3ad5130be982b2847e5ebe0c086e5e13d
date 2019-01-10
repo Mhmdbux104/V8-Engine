@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24999932_321b6a71",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-10T10:53:42Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand this change. It\u0027s also not necessary to copy the list every time we add a label. Can\u0027t we simply change ParseIfStatement such that it creates a copy before parsing its two branches?\n\nI think if-statements are the only problematic case. switch-statements are fine because we store the current labels there and parse each case with an empty (nullptr) list.",
+      "revId": "369d04a3ad5130be982b2847e5ebe0c086e5e13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a49ee6bc_170b8da6",
+        "filename": "test/mjsunit/regress/regress-917215.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-10T10:53:42Z",
+      "side": 1,
+      "message": "This second if-statement doesn\u0027t seem relevant.",
+      "range": {
+        "startLine": 6,
+        "startChar": 5,
+        "endLine": 6,
+        "endChar": 14
+      },
+      "revId": "369d04a3ad5130be982b2847e5ebe0c086e5e13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
