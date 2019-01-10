@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "332c9a77_d3b60f49",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-10T09:47:17Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this: an Array\u0027s length is writable and non-configurable by default anyway. You can drop the variable {subset} and simply do:\n\n  return CreateArrayFromList(isolate, supported_locales, attr);\n\nJust like the spec text in the comment says :-)",
+      "range": {
+        "startLine": 1372,
+        "startChar": 2,
+        "endLine": 1375,
+        "endChar": 77
+      },
+      "revId": "0c2327552e1cb95c76e823f7fb5df7be26bf1dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
