@@ -463,6 +463,11 @@ class CpuProfilesCollection {
 class ProfileGenerator {
  public:
   explicit ProfileGenerator(CpuProfilesCollection* profiles);
+  ~ProfileGenerator() {
+    if (FLAG_cpu_profiler_logging) {
+      PrintF("~ProfileGenerator: samples = %d\n", samples_);
+    }
+  }
 
   void RecordTickSample(const TickSample& sample);
 
@@ -474,6 +479,7 @@ class ProfileGenerator {
 
   CpuProfilesCollection* profiles_;
   CodeMap code_map_;
+  int samples_ = 0;
 
   DISALLOW_COPY_AND_ASSIGN(ProfileGenerator);
 };
