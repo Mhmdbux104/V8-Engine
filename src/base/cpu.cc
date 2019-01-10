@@ -75,9 +75,30 @@ static V8_INLINE void __cpuid(int cpu_info[4], int info_type) {
 
 #endif  // !V8_LIBC_MSVCRT
 
-#elif V8_HOST_ARCH_ARM || V8_HOST_ARCH_MIPS || V8_HOST_ARCH_MIPS64
+#elif V8_HOST_ARCH_ARM || V8_HOST_ARCH_ARM64 || V8_HOST_ARCH_MIPS || \
+    V8_HOST_ARCH_MIPS64
 
 #if V8_OS_LINUX
+
+#if V8_HOST_ARCH_ARM64
+
+// see <arch/arm64/include/uapi/asm/hwcap.h> kernel header.
+/*
+ * HWCAP flags - for elf_hwcap (in kernel) and AT_HWCAP
+ */
+#define HWCAP_FP (1 << 0)
+#define HWCAP_ASIMD (1 << 1)
+#define HWCAP_EVTSTRM (1 << 2)
+#define HWCAP_AES (1 << 3)
+#define HWCAP_PMULL (1 << 4)
+#define HWCAP_SHA1 (1 << 5)
+#define HWCAP_SHA2 (1 << 6)
+#define HWCAP_CRC32 (1 << 7)
+#define HWCAP_ATOMICS (1 << 8)
+#define HWCAP_FPHP (1 << 9)
+#define HWCAP_ASIMDHP (1 << 10)
+
+#endif  // V8_HOST_ARCH_ARM64
 
 #if V8_HOST_ARCH_ARM
 
@@ -108,9 +129,13 @@ static V8_INLINE void __cpuid(int cpu_info[4], int info_type) {
 #define HWCAP_IDIV  (HWCAP_IDIVA | HWCAP_IDIVT)
 #define HWCAP_LPAE  (1 << 20)
 
+#endif
+
+#if V8_HOST_ARCH_ARM || V8_HOST_ARCH_ARM64
+
 static uint32_t ReadELFHWCaps() {
   uint32_t result = 0;
-#if V8_GLIBC_PREREQ(2, 16)
+#if V8_HOST_ARCH_ARM && V8_GLIBC_PREREQ(2, 16)
   result = static_cast<uint32_t>(getauxval(AT_HWCAP));
 #else
   // Read the ELF HWCAP flags by parsing /proc/self/auxv.
@@ -133,7 +158,7 @@ static uint32_t ReadELFHWCaps() {
   return result;
 }
 
-#endif  // V8_HOST_ARCH_ARM
+#endif  // V8_HOST_ARCH_ARM || V8_HOST_ARCH_ARM64
 
 #if V8_HOST_ARCH_MIPS
 int __detect_fp64_mode(void) {
@@ -336,7 +361,8 @@ CPU::CPU()
       has_vfp3_d32_(false),
       is_fp64_mode_(false),
       has_non_stop_time_stamp_counter_(false),
-      has_msa_(false) {
+      has_msa_(false),
+      has_crc32_(false) {
   memcpy(vendor_, "Unknown", 8);
 #if V8_HOST_ARCH_IA32 || V8_HOST_ARCH_X64
   int cpu_info[4];
@@ -420,17 +446,19 @@ CPU::CPU()
     has_non_stop_time_stamp_counter_ = (cpu_info[3] & (1 << 8)) != 0;
   }
 
-#elif V8_HOST_ARCH_ARM
+#elif V8_HOST_ARCH_ARM || V8_HOST_ARCH_ARM64
 
 #if V8_OS_LINUX
 
   CPUInfo cpu_info;
 
   // Extract implementor from the "CPU implementer" field.
+  // todo: This section needs to rewritten for ARM64 as most
+  // ARM64 implementations have BigLittle, and even BigMediumLittle
   char* implementer = cpu_info.ExtractField("CPU implementer");
   if (implementer != nullptr) {
     char* end;
-    implementer_ = strtol(implementer, &end, 0);
+    implementer_ = static_cast<int>(strtol(implementer, &end, 0));
     if (end == implementer) {
       implementer_ = 0;
     }
@@ -440,7 +468,7 @@ CPU::CPU()
   char* variant = cpu_info.ExtractField("CPU variant");
   if (variant != nullptr) {
     char* end;
-    variant_ = strtol(variant, &end, 0);
+    variant_ = static_cast<int>(strtol(variant, &end, 0));
     if (end == variant) {
       variant_ = -1;
     }
@@ -451,7 +479,7 @@ CPU::CPU()
   char* part = cpu_info.ExtractField("CPU part");
   if (part != nullptr) {
     char* end;
-    part_ = strtol(part, &end, 0);
+    part_ = static_cast<int>(strtol(part, &end, 0));
     if (end == part) {
       part_ = 0;
     }
@@ -467,7 +495,7 @@ CPU::CPU()
   char* architecture = cpu_info.ExtractField("CPU architecture");
   if (architecture != nullptr) {
     char* end;
-    architecture_ = strtol(architecture, &end, 10);
+    architecture_ = static_cast<int>(strtol(architecture, &end, 10));
     if (end == architecture) {
       // Kernels older than 3.18 report "CPU architecture: AArch64" on ARMv8.
       if (strcmp(architecture, "AArch64") == 0) {
@@ -509,12 +537,16 @@ CPU::CPU()
   // Try to extract the list of CPU features from ELF hwcaps.
   uint32_t hwcaps = ReadELFHWCaps();
   if (hwcaps != 0) {
+#if V8_HOST_ARCH_ARM
     has_idiva_ = (hwcaps & HWCAP_IDIVA) != 0;
     has_neon_ = (hwcaps & HWCAP_NEON) != 0;
     has_vfp_ = (hwcaps & HWCAP_VFP) != 0;
     has_vfp3_ = (hwcaps & (HWCAP_VFPv3 | HWCAP_VFPv3D16 | HWCAP_VFPv4)) != 0;
     has_vfp3_d32_ = (has_vfp3_ && ((hwcaps & HWCAP_VFPv3D16) == 0 ||
                                    (hwcaps & HWCAP_VFPD32) != 0));
+#elif V8_HOST_ARCH_ARM64
+    has_crc32_ = (hwcaps & HWCAP_CRC32) != 0;
+#endif
   } else {
     // Try to fallback to "Features" CPUInfo field.
     char* features = cpu_info.ExtractField("Features");
@@ -528,6 +560,7 @@ CPU::CPU()
       has_vfp3_ = true;
       has_vfp3_d32_ = true;
     }
+    has_crc32_ = HasListItem(features, "crc32");
     delete[] features;
   }
 
@@ -681,5 +714,48 @@ CPU::CPU()
 #endif  // V8_HOST_ARCH_PPC
 }
 
+#if V8_OS_AIX
+#undef POWER_8
+#undef POWER_9
+#endif
+
+#if V8_HOST_ARCH_ARM64
+#undef HWCAP_FP
+#undef HWCAP_ASIMD
+#undef HWCAP_EVTSTRM
+#undef HWCAP_AES
+#undef HWCAP_PMULL
+#undef HWCAP_SHA1
+#undef HWCAP_SHA2
+#undef HWCAP_CRC32
+#undef HWCAP_ATOMICS
+#undef HWCAP_FPHP
+#undef HWCAP_ASIMDHP
+#endif
+
+#if V8_HOST_ARCH_ARM
+#undef HWCAP_SWP
+#undef HWCAP_HALF
+#undef HWCAP_THUMB
+#undef HWCAP_26BIT
+#undef HWCAP_FAST_MULT
+#undef HWCAP_FPA
+#undef HWCAP_VFP
+#undef HWCAP_EDSP
+#undef HWCAP_JAVA
+#undef HWCAP_IWMMXT
+#undef HWCAP_CRUNCH
+#undef HWCAP_THUMBEE
+#undef HWCAP_NEON
+#undef HWCAP_VFPv3
+#undef HWCAP_VFPv3D16
+#undef HWCAP_TLS
+#undef HWCAP_VFPv4
+#undef HWCAP_IDIVA
+#undef HWCAP_IDIVT
+#undef HWCAP_VFPD32
+#undef HWCAP_IDIV
+#undef HWCAP_LPAE
+#endif
 }  // namespace base
 }  // namespace v8

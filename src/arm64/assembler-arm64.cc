@@ -44,11 +44,14 @@ namespace internal {
 // CpuFeatures implementation.
 
 void CpuFeatures::ProbeImpl(bool cross_compile) {
-  // AArch64 has no configuration options, no further probing is required.
   supported_ = 0;
 
   // Only use statically determined features for cross compile (snapshot).
   if (cross_compile) return;
+
+  // Runtime checks for certain CPU features of ARM64.
+  base::CPU cpu;
+  if (cpu.has_crc32()) supported_ |= 1u << CRC32;
 
   // We used to probe for coherent cache support, but on older CPUs it
   // causes crashes (crbug.com/524337), and newer CPUs don't even have
@@ -56,8 +59,9 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
 }
 
 void CpuFeatures::PrintTarget() { }
-void CpuFeatures::PrintFeatures() {}
-
+void CpuFeatures::PrintFeatures() {
+  printf("CRC32=%d\n", CpuFeatures::IsSupported(CRC32));
+}
 // -----------------------------------------------------------------------------
 // CPURegList utilities.
 

@@ -3,5 +3,6 @@ include_rules = [
   "+include/v8config.h",
   "+include/v8-platform.h",
   "-src",
+  "+src/cpu-features.h",
   "+src/base",
 ]

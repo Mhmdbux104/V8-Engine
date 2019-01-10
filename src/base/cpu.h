@@ -47,6 +47,7 @@ class V8_BASE_EXPORT CPU final {
   static const int ARM = 0x41;
   static const int NVIDIA = 0x4e;
   static const int QUALCOMM = 0x51;
+  static const int SAMSUNG = 0x53;
   int architecture() const { return architecture_; }
   int variant() const { return variant_; }
   static const int NVIDIA_DENVER = 0x0;
@@ -111,6 +112,9 @@ class V8_BASE_EXPORT CPU final {
   bool has_vfp3() const { return has_vfp3_; }
   bool has_vfp3_d32() const { return has_vfp3_d32_; }
 
+  // arm64 features
+  bool has_crc32() const { return has_crc32_; }
+
   // mips features
   bool is_fp64_mode() const { return is_fp64_mode_; }
   bool has_msa() const { return has_msa_; }
@@ -156,6 +160,7 @@ class V8_BASE_EXPORT CPU final {
   bool is_fp64_mode_;
   bool has_non_stop_time_stamp_counter_;
   bool has_msa_;
+  bool has_crc32_;
 };
 
 }  // namespace base
