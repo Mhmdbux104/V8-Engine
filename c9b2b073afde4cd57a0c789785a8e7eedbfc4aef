@@ -81,6 +81,30 @@
       "revId": "c9b2b073afde4cd57a0c789785a8e7eedbfc4aef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3235f97b_363a56f0",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-10T08:06:02Z",
+      "side": 1,
+      "message": "I agree it\u0027d be slightly nicer to undef within the \n\n #elif defined(V8_OS_WIN) \u0026\u0026 defined(V8_ASSEMBLER_IS_MARMASM)\n\nblock where they are used.",
+      "parentUuid": "91491f7d_dfa9450d",
+      "range": {
+        "startLine": 565,
+        "startChar": 7,
+        "endLine": 565,
+        "endChar": 33
+      },
+      "revId": "c9b2b073afde4cd57a0c789785a8e7eedbfc4aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
