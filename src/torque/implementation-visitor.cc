@@ -184,7 +184,8 @@ void ImplementationVisitor::Visit(TypeAlias* alias) {
 }
 
 VisitResult ImplementationVisitor::InlineMacro(
-    Macro* macro, const std::vector<VisitResult>& arguments,
+    Macro* macro, base::Optional<LocationReference> this_reference,
+    const std::vector<VisitResult>& arguments,
     const std::vector<Block*> label_blocks) {
   CurrentScope::Scope current_scope(macro);
   BindingsManagersScope bindings_managers_scope;
@@ -195,10 +196,31 @@ VisitResult ImplementationVisitor::InlineMacro(
   bool can_return = return_type != TypeOracle::GetNeverType();
 
   BlockBindings<LocalValue> parameter_bindings(&ValueBindingsManager::Get());
-  DCHECK_EQ(macro->signature().parameter_names.size(), arguments.size());
-  for (size_t i = 0; i < macro->signature().parameter_names.size(); ++i) {
-    const std::string& name = macro->parameter_names()[i];
-    parameter_bindings.Add(name, LocalValue{true, arguments[i]});
+  DCHECK_EQ(macro->signature().parameter_names.size(),
+            arguments.size() + (this_reference ? 1 : 0));
+  DCHECK_EQ(this_reference.has_value(), macro->IsMethod());
+
+  size_t i = 0;
+  // Bind the this for methods. Methods that modify a struct-type "this" must
+  // can only be called if the this is in a variable, in which case the
+  // LocalValue is non-const. Otherwise, the LocalValue used for the parameter
+  // binding is const, and thus read-only, which will cause errors if modified,
+  // e.g. when called by a struct method that sets the structs fields. This
+  // prevents using temporary struct values for anything other than read
+  // operations.
+  if (this_reference) {
+    DCHECK(macro->IsMethod());
+    LocalValue this_value =
+        this_reference->IsVariableAccess()
+            ? LocalValue{false, this_reference->variable()}
+            : LocalValue{true, GenerateFetchFromLocation(*this_reference)};
+    parameter_bindings.Add(kThisParameterName, this_value);
+    i++;
+  }
+
+  for (auto arg : arguments) {
+    const std::string& name = macro->parameter_names()[i++];
+    parameter_bindings.Add(name, LocalValue{true, arg});
   }
 
   BlockBindings<LocalLabel> label_bindings(&LabelBindingsManager::Get());
@@ -260,14 +282,18 @@ VisitResult ImplementationVisitor::InlineMacro(
   return GetAndClearReturnValue();
 }
 
-void ImplementationVisitor::Visit(Macro* macro) {
-  if (macro->IsExternal()) return;
-  CurrentScope::Scope current_scope(macro);
+void ImplementationVisitor::VisitMacroCommon(Macro* macro) {
   const Signature& signature = macro->signature();
   const Type* return_type = macro->signature().return_type;
   bool can_return = return_type != TypeOracle::GetNeverType();
   bool has_return_value =
       can_return && return_type != TypeOracle::GetVoidType();
+
+  ConstructorInfo info{0, false};
+  CurrentConstructorInfo::Scope current_constructor(
+      macro->IsConstructor() ? base::Optional<ConstructorInfo>(info)
+                             : base::nullopt);
+  CurrentCallable::Scope current_callable(macro);
 
   header_out() << "  ";
   GenerateMacroFunctionDeclaration(header_out(), "", macro);
@@ -282,9 +308,21 @@ void ImplementationVisitor::Visit(Macro* macro) {
 
   std::vector<VisitResult> arguments;
 
-  for (size_t i = 0; i < macro->signature().parameter_names.size(); ++i) {
+  size_t i = 0;
+  base::Optional<LocationReference> this_reference;
+  if (Method* method = Method::DynamicCast(macro)) {
+    const Type* this_type = method->aggregate_type();
+    LowerParameter(this_type, ExternalParameterName(kThisParameterName),
+                   &lowered_parameters);
+    StackRange range = lowered_parameter_types.PushMany(LowerType(this_type));
+    this_reference =
+        LocationReference::VariableAccess(VisitResult(this_type, range));
+    ++i;
+  }
+
+  for (; i < macro->signature().parameter_names.size(); ++i) {
     const std::string& name = macro->parameter_names()[i];
-    std::string external_name = GetParameterVariableFromName(name);
+    std::string external_name = ExternalParameterName(name);
     const Type* type = macro->signature().types()[i];
 
     if (type->IsConstexpr()) {
@@ -309,7 +347,8 @@ void ImplementationVisitor::Visit(Macro* macro) {
     label_blocks.push_back(block);
   }
 
-  VisitResult return_value = InlineMacro(macro, arguments, label_blocks);
+  VisitResult return_value =
+      InlineMacro(macro, this_reference, arguments, label_blocks);
   Block* end = assembler().NewBlock();
   if (return_type != TypeOracle::GetNeverType()) {
     assembler().Goto(end);
@@ -344,6 +383,16 @@ void ImplementationVisitor::Visit(Macro* macro) {
     source_out() << ";\n";
   }
   source_out() << "}\n\n";
+}
+
+void ImplementationVisitor::Visit(Macro* macro) {
+  if (macro->IsExternal()) return;
+  VisitMacroCommon(macro);
+}
+
+void ImplementationVisitor::Visit(Method* method) {
+  DCHECK(!method->IsExternal());
+  VisitMacroCommon(method);
 }
 
 namespace {
@@ -946,7 +995,8 @@ const Type* ImplementationVisitor::Visit(ReturnStatement* stmt) {
         << *current_callable->signature().return_type;
       ReportError(s.str());
     }
-    VisitResult expression_result = Visit(*stmt->value);
+    LocationReference ref = GetLocationReference(*stmt->value);
+    VisitResult expression_result = GenerateFetchFromLocation(ref);
     VisitResult return_result = GenerateImplicitConvert(
         current_callable->signature().return_type, expression_result);
     if (current_callable->IsMacro()) {
@@ -1129,6 +1179,34 @@ VisitResult ImplementationVisitor::Visit(StatementExpression* expr) {
   return VisitResult{Visit(expr->statement), assembler().TopRange(0)};
 }
 
+VisitResult ImplementationVisitor::Visit(NewExpression* expr) {
+  StackScope stack_scope(this);
+  const Type* type = Declarations::GetType(expr->type);
+  const ClassType* class_type = ClassType::DynamicCast(type);
+  if (class_type == nullptr) {
+    ReportError("type for new expression must be a class, \"", *type,
+                "\" is not");
+  }
+  Arguments allocate_arguments;
+  allocate_arguments.parameters.push_back(VisitResult(
+      TypeOracle::GetConstInt31Type(), std::to_string(class_type->size())));
+  VisitResult allocate_result =
+      GenerateCall("%Allocate", allocate_arguments, {class_type}, false);
+  Arguments constructor_arguments;
+  //  constructor_arguments.parameters.push_back(allocate_result);
+  for (auto p : expr->parameters) {
+    constructor_arguments.parameters.push_back(Visit(p));
+  }
+  Callable* callable =
+      LookupCall({{}, kConstructMethodName}, class_type->Constructors(),
+                 constructor_arguments, {});
+  return stack_scope.Yield(
+      GenerateCall(callable,
+                   LocationReference::Temporary(allocate_result,
+                                                "unitialized object from new"),
+                   constructor_arguments, {class_type}, false));
+}
+
 const Type* ImplementationVisitor::Visit(BreakStatement* stmt) {
   base::Optional<Binding<LocalLabel>*> break_label = TryLookupLabel("_break");
   if (!break_label) {
@@ -1271,17 +1349,15 @@ void ImplementationVisitor::GenerateFunctionDeclaration(
 namespace {
 
 void FailCallableLookup(const std::string& reason, const QualifiedName& name,
-                        const Arguments& arguments,
+                        const TypeVector& parameter_types,
+                        const std::vector<Binding<LocalLabel>*>& labels,
                         const std::vector<Signature>& candidates) {
   std::stringstream stream;
-  stream << "\n"
-         << reason << ": \n  " << name << "("
-         << arguments.parameters.GetTypeVector() << ")";
-  if (arguments.labels.size() != 0) {
+  stream << "\n" << reason << ": \n  " << name << "(" << parameter_types << ")";
+  if (labels.size() != 0) {
     stream << " labels ";
-    for (size_t i = 0; i < arguments.labels.size(); ++i) {
-      stream << arguments.labels[i]->name() << "("
-             << arguments.labels[i]->parameter_types << ")";
+    for (size_t i = 0; i < labels.size(); ++i) {
+      stream << labels[i]->name() << "(" << labels[i]->parameter_types << ")";
     }
   }
   stream << "\ncandidates are:";
@@ -1329,15 +1405,17 @@ Block* ImplementationVisitor::LookupSimpleLabel(const std::string& name) {
   return label->block;
 }
 
+template <class Container>
 Callable* ImplementationVisitor::LookupCall(
-    const QualifiedName& name, const Arguments& arguments,
+    const QualifiedName& name, const Container& declaration_container,
+    const TypeVector& parameter_types,
+    const std::vector<Binding<LocalLabel>*>& labels,
     const TypeVector& specialization_types) {
   Callable* result = nullptr;
-  TypeVector parameter_types(arguments.parameters.GetTypeVector());
 
   std::vector<Declarable*> overloads;
   std::vector<Signature> overload_signatures;
-  for (Declarable* declarable : Declarations::Lookup(name)) {
+  for (auto declarable : declaration_container) {
     if (Generic* generic = Generic::DynamicCast(declarable)) {
       base::Optional<TypeVector> inferred_specialization_types =
           generic->InferSpecializationTypes(specialization_types,
@@ -1356,7 +1434,7 @@ Callable* ImplementationVisitor::LookupCall(
   std::vector<size_t> candidates;
   for (size_t i = 0; i < overloads.size(); ++i) {
     const Signature& signature = overload_signatures[i];
-    bool try_bool_context = arguments.labels.size() == 0 &&
+    bool try_bool_context = labels.size() == 0 &&
                             signature.return_type == TypeOracle::GetNeverType();
     base::Optional<Binding<LocalLabel>*> true_label;
     base::Optional<Binding<LocalLabel>*> false_label;
@@ -1364,7 +1442,7 @@ Callable* ImplementationVisitor::LookupCall(
       true_label = TryLookupLabel(kTrueLabelName);
       false_label = TryLookupLabel(kFalseLabelName);
     }
-    if (IsCompatibleSignature(signature, parameter_types, arguments.labels) ||
+    if (IsCompatibleSignature(signature, parameter_types, labels) ||
         (true_label && false_label &&
          IsCompatibleSignature(signature, parameter_types,
                                {*true_label, *false_label}))) {
@@ -1378,7 +1456,7 @@ Callable* ImplementationVisitor::LookupCall(
     ReportError(stream.str());
   } else if (candidates.empty()) {
     FailCallableLookup("cannot find suitable callable with name", name,
-                       arguments, overload_signatures);
+                       parameter_types, labels, overload_signatures);
   }
 
   auto is_better_candidate = [&](size_t a, size_t b) {
@@ -1398,7 +1476,7 @@ Callable* ImplementationVisitor::LookupCall(
       for (size_t i : candidates) {
         candidate_signatures.push_back(overload_signatures[i]);
       }
-      FailCallableLookup("ambiguous callable", name, arguments,
+      FailCallableLookup("ambiguous callable", name, parameter_types, labels,
                          candidate_signatures);
     }
   }
@@ -1426,6 +1504,15 @@ Callable* ImplementationVisitor::LookupCall(
   return result;
 }
 
+template <class Container>
+Callable* ImplementationVisitor::LookupCall(
+    const QualifiedName& name, const Container& declaration_container,
+    const Arguments& arguments, const TypeVector& specialization_types) {
+  return LookupCall(name, declaration_container,
+                    arguments.parameters.GetTypeVector(), arguments.labels,
+                    specialization_types);
+}
+
 const Type* ImplementationVisitor::GetCommonType(const Type* left,
                                                  const Type* right) {
   const Type* common_type;
@@ -1449,6 +1536,7 @@ VisitResult ImplementationVisitor::GenerateCopy(const VisitResult& to_copy) {
 }
 
 VisitResult ImplementationVisitor::Visit(StructExpression* decl) {
+  StackScope stack_scope(this);
   const Type* raw_type = Declarations::LookupType(
       QualifiedName(decl->namespace_qualification, decl->name));
   if (!raw_type->IsStructType()) {
@@ -1464,15 +1552,25 @@ VisitResult ImplementationVisitor::Visit(StructExpression* decl) {
       << ")";
     ReportError(s.str());
   }
-  StackRange stack_range = assembler().TopRange(0);
-  for (size_t i = 0; i < struct_type->fields().size(); ++i) {
-    const Field& field = struct_type->fields()[i];
-    StackScope scope(this);
-    VisitResult value = Visit(decl->expressions[i]);
-    value = GenerateImplicitConvert(field.name_and_type.type, value);
-    stack_range.Extend(scope.Yield(value).stack_range());
+  // Push unitialized 'this'
+  TypeVector lowered_types = LowerType(struct_type);
+  for (const Type* type : lowered_types) {
+    assembler().Emit(PushUninitializedInstruction{TypeOracle::GetTopType(
+        "unitialized struct field at " + PositionAsString(decl->pos), type)});
   }
-  return VisitResult(struct_type, stack_range);
+  VisitResult unitialized_struct =
+      VisitResult(struct_type, assembler().TopRange(lowered_types.size()));
+  Arguments constructor_arguments;
+  // constructor_arguments.parameters.push_back(unitialized_struct);
+  for (auto p : decl->expressions) {
+    constructor_arguments.parameters.push_back(Visit(p));
+  }
+  Callable* callable =
+      LookupCall({{}, kConstructMethodName}, struct_type->Constructors(),
+                 constructor_arguments, {});
+  return stack_scope.Yield(GenerateCall(
+      callable, LocationReference::VariableAccess(unitialized_struct),
+      constructor_arguments, {struct_type}, false));
 }
 
 LocationReference ImplementationVisitor::GetLocationReference(
@@ -1518,6 +1616,11 @@ LocationReference ImplementationVisitor::GetLocationReference(
 LocationReference ImplementationVisitor::GetLocationReference(
     IdentifierExpression* expr) {
   if (expr->namespace_qualification.empty()) {
+    if (expr->IsThis()) {
+      if (CurrentConstructorInfo::Get()) {
+        CurrentConstructorInfo::Get()->accessed_this = true;
+      }
+    }
     if (base::Optional<Binding<LocalValue>*> value =
             TryLookupLocalValue(expr->name)) {
       if (expr->generic_arguments.size() != 0) {
@@ -1530,8 +1633,11 @@ LocationReference ImplementationVisitor::GetLocationReference(
       }
       return LocationReference::VariableAccess((*value)->value);
     }
+    //  ReportError("internal error: this is not defined");
   }
-
+  if (expr->IsThis()) {
+    ReportError("\"this\" cannot be qualified");
+  }
   QualifiedName name = QualifiedName(expr->namespace_qualification, expr->name);
   if (base::Optional<Builtin*> builtin = Declarations::TryLookupBuiltin(name)) {
     return LocationReference::Temporary(GetBuiltinCode(*builtin),
@@ -1655,12 +1761,25 @@ VisitResult ImplementationVisitor::GeneratePointerCall(
   return scope.Yield(VisitResult(type->return_type(), assembler().TopRange(1)));
 }
 
-VisitResult ImplementationVisitor::GenerateCall(
-    const QualifiedName& callable_name, Arguments arguments,
-    const TypeVector& specialization_types, bool is_tailcall) {
-  Callable* callable =
-      LookupCall(callable_name, arguments, specialization_types);
+void ImplementationVisitor::AddCallParameter(
+    Callable* callable, VisitResult parameter, const Type* parameter_type,
+    std::vector<VisitResult>* converted_arguments, StackRange* argument_range,
+    std::vector<std::string>* constexpr_arguments) {
+  VisitResult converted = GenerateImplicitConvert(parameter_type, parameter);
+  converted_arguments->push_back(converted);
+  if (converted.IsOnStack()) {
+    if (!callable->ShouldBeInlined()) {
+      argument_range->Extend(converted.stack_range());
+    }
+  } else {
+    constexpr_arguments->push_back(converted.constexpr_value());
+  }
+}
 
+VisitResult ImplementationVisitor::GenerateCall(
+    Callable* callable, base::Optional<LocationReference> this_reference,
+    Arguments arguments, const TypeVector& specialization_types,
+    bool is_tailcall) {
   // Operators used in a branching context can also be function calls that never
   // return but have a True and False label
   if (arguments.labels.size() == 0 &&
@@ -1677,45 +1796,57 @@ VisitResult ImplementationVisitor::GenerateCall(
   StackRange argument_range = assembler().TopRange(0);
   std::vector<std::string> constexpr_arguments;
 
-  for (size_t current = 0; current < callable->signature().implicit_count;
-       ++current) {
+  size_t current = 0;
+  if (this_reference) {
+    DCHECK(callable->IsMethod());
+    Method* method = Method::cast(callable);
+    if (method->ShouldBeInlined()) {
+      if (this_reference->IsVariableAccess()) {
+        VisitResult var = this_reference->variable();
+        if (!var.type()->IsSubtypeOf(method->aggregate_type())) {
+          ReportError("this parameter must be a subtype of ",
+                      *method->aggregate_type());
+        }
+      } else {
+        ReportError("only variables are supported as this");
+      }
+    } else {
+      VisitResult this_value = GenerateFetchFromLocation(*this_reference);
+      argument_range = assembler().TopRange(0);
+      AddCallParameter(callable, this_value, method->aggregate_type(),
+                       &converted_arguments, &argument_range,
+                       &constexpr_arguments);
+    }
+    ++current;
+  }
+
+  for (; current < callable->signature().implicit_count; ++current) {
     std::string implicit_name = callable->signature().parameter_names[current];
     base::Optional<Binding<LocalValue>*> val =
         TryLookupLocalValue(implicit_name);
     if (!val) {
       ReportError("implicit parameter '", implicit_name,
-                  "' required for call to '", callable_name,
+                  "' required for call to '", callable->ReadableName(),
                   "' is not defined");
     }
-    VisitResult converted = GenerateImplicitConvert(
-        callable->signature().parameter_types.types[current], (*val)->value);
-    converted_arguments.push_back(converted);
-    if (converted.IsOnStack()) {
-      argument_range.Extend(converted.stack_range());
-    } else {
-      constexpr_arguments.push_back(converted.constexpr_value());
-    }
+    AddCallParameter(callable, (*val)->value,
+                     callable->signature().parameter_types.types[current],
+                     &converted_arguments, &argument_range,
+                     &constexpr_arguments);
   }
 
-  for (size_t current = 0; current < arguments.parameters.size(); ++current) {
-    size_t current_after_implicit =
-        current + callable->signature().implicit_count;
-    const Type* to_type =
-        (current_after_implicit >= callable->signature().types().size())
-            ? TypeOracle::GetObjectType()
-            : callable->signature().types()[current_after_implicit];
-    VisitResult converted =
-        GenerateImplicitConvert(to_type, arguments.parameters[current]);
-    converted_arguments.push_back(converted);
-    if (converted.IsOnStack()) {
-      argument_range.Extend(converted.stack_range());
-    } else {
-      constexpr_arguments.push_back(converted.constexpr_value());
-    }
+  for (auto arg : arguments.parameters) {
+    const Type* to_type = (current >= callable->signature().types().size())
+                              ? TypeOracle::GetObjectType()
+                              : callable->signature().types()[current];
+    AddCallParameter(callable, arg, to_type, &converted_arguments,
+                     &argument_range, &constexpr_arguments);
+    ++current;
   }
 
   if (GlobalContext::verbose()) {
-    std::cout << "generating code for call to " << callable_name << "\n";
+    std::cout << "generating code for call to " << callable->ReadableName()
+              << "\n";
   }
 
   size_t label_count = callable->signature().labels.size();
@@ -1777,7 +1908,8 @@ VisitResult ImplementationVisitor::GenerateCall(
       for (Binding<LocalLabel>* label : arguments.labels) {
         label_blocks.push_back(label->block);
       }
-      return InlineMacro(macro, converted_arguments, label_blocks);
+      return InlineMacro(macro, this_reference, converted_arguments,
+                         label_blocks);
     } else if (arguments.labels.empty() &&
                return_type != TypeOracle::GetNeverType()) {
       base::Optional<Block*> catch_block = GetCatchBlock();
@@ -1885,19 +2017,29 @@ VisitResult ImplementationVisitor::GenerateCall(
   }
 }
 
+VisitResult ImplementationVisitor::GenerateCall(
+    const QualifiedName& callable_name, Arguments arguments,
+    const TypeVector& specialization_types, bool is_tailcall) {
+  Callable* callable =
+      LookupCall(callable_name, Declarations::Lookup(callable_name), arguments,
+                 specialization_types);
+  return GenerateCall(callable, base::nullopt, arguments, specialization_types,
+                      is_tailcall);
+}
+
 VisitResult ImplementationVisitor::Visit(CallExpression* expr,
                                          bool is_tailcall) {
   StackScope scope(this);
   Arguments arguments;
+  std::string callee_name = expr->callee->name;
   QualifiedName name =
-      QualifiedName(expr->callee->namespace_qualification, expr->callee->name);
+      QualifiedName(expr->callee->namespace_qualification, callee_name);
   TypeVector specialization_types =
       GetTypeVector(expr->callee->generic_arguments);
   bool has_template_arguments = !specialization_types.empty();
   for (Expression* arg : expr->arguments)
     arguments.parameters.push_back(Visit(arg));
   arguments.labels = LabelsFromIdentifiers(expr->labels);
-  VisitResult result;
   if (!has_template_arguments && name.namespace_qualification.empty() &&
       TryLookupLocalValue(name.name)) {
     return scope.Yield(
@@ -1908,32 +2050,133 @@ VisitResult ImplementationVisitor::Visit(CallExpression* expr,
   }
 }
 
-VisitResult ImplementationVisitor::Visit(LoadObjectFieldExpression* expr) {
-  VisitResult result = Visit(expr->base);
-  auto class_type = ClassType::DynamicCast(result.type());
-  if (!class_type) {
-    ReportError(
-        "base expression for a LoadObjectFieldExpression is not a class type "
-        "but instead ",
-        *result.type());
+VisitResult ImplementationVisitor::Visit(CallMethodExpression* expr) {
+  StackScope scope(this);
+  Arguments arguments;
+  std::string method_name = expr->method->name;
+  QualifiedName qualified_name =
+      QualifiedName(expr->method->namespace_qualification, method_name);
+  TypeVector specialization_types =
+      GetTypeVector(expr->method->generic_arguments);
+  if (method_name == kConstructMethodName || method_name == "_super") {
+    if (CurrentConstructorInfo::Get()) {
+      ConstructorInfo& info = *CurrentConstructorInfo::Get();
+      if (method_name == "_super") {
+        if (info.accessed_this) {
+          ReportError("cannot call super after accessing \"this\"");
+        }
+        if (info.super_calls != 0) {
+          ReportError("\"super\" can only be called once from a constructor");
+        }
+        ++info.super_calls;
+      }
+    } else {
+      ReportError(
+          "cannot call a constructor or \"super\" from a non-constructor");
+    }
   }
-  assembler().Emit(LoadObjectFieldInstruction{class_type, expr->field_name});
-  const Field& field = class_type->LookupField(expr->field_name);
-  result.SetType(field.name_and_type.type);
-  return result;
+  const AggregateType* target_type;
+  LocationReference target = GetLocationReference(expr->target);
+  if (target.IsVariableAccess()) {
+    target_type = AggregateType::DynamicCast(target.variable().type());
+  } else {
+    VisitResult result = GenerateFetchFromLocation(target);
+    target = LocationReference::Temporary(result, "method target result");
+    target_type = AggregateType::DynamicCast(result.type());
+  }
+  if (!target_type) {
+    ReportError("target of method call not a struct or class type");
+  }
+  for (Expression* arg : expr->arguments)
+    arguments.parameters.push_back(Visit(arg));
+  arguments.labels = LabelsFromIdentifiers(expr->labels);
+  TypeVector argument_types = arguments.parameters.GetTypeVector();
+  Callable* callable = nullptr;
+  if (method_name == kConstructMethodName) {
+    if (expr->method->namespace_qualification.size() != 0) {
+      ReportError("the constructor ", qualified_name,
+                  " cannot use namespace qualifiers");
+    }
+    callable = LookupCall(qualified_name, target_type->Constructors(),
+                          argument_types, arguments.labels, {});
+  } else if (method_name == "_super") {
+    if (!CurrentConstructorInfo::Get()) {
+      ReportError(
+          "cannot call a constructor or \"super\" from a non-constructor");
+    }
+    if (expr->method->namespace_qualification.size() != 0) {
+      ReportError("the constructor ", qualified_name,
+                  " cannot use namespace qualifiers");
+    }
+    if (!target_type->IsClassType()) {
+      ReportError("cannot call super in struct constructor");
+    }
+    target_type = ClassType::cast(target_type)->GetSuperClass();
+    if (!target_type) {
+      ReportError("cannot call \"super\" on a class with no superclass");
+    }
+    callable = LookupCall(qualified_name, target_type->Constructors(),
+                          argument_types, arguments.labels, {});
+  } else {
+    // General method calls are not supported yet.
+    callable = LookupCall(qualified_name, target_type->Methods(method_name),
+                          argument_types, arguments.labels, {});
+  }
+  return scope.Yield(GenerateCall(callable, target, arguments, {}, false));
+}  // namespace torque
+
+VisitResult ImplementationVisitor::Visit(LoadObjectFieldExpression* expr) {
+  VisitResult base = Visit(expr->base);
+  if (auto class_type = ClassType::DynamicCast(base.type())) {
+    VisitResult result = base;
+    assembler().Emit(LoadObjectFieldInstruction{class_type, expr->field_name});
+    const Field& field = class_type->LookupField(expr->field_name);
+    result.SetType(field.name_and_type.type);
+    return result;
+  } else if (auto struct_type = StructType::DynamicCast(base.type())) {
+    const Field& field = struct_type->LookupField(expr->field_name);
+    size_t slot_count = LoweredSlotCount(field.name_and_type.type);
+    size_t field_offset = field.offset;
+    StackRange struct_range = base.stack_range();
+    BottomOffset field_bottom_offset = struct_range.begin() + field_offset;
+    StackRange field_range{field_bottom_offset,
+                           field_bottom_offset + slot_count};
+    return VisitResult(field.name_and_type.type,
+                       assembler().Peek(field_range, field.name_and_type.type));
+  } else {
+    ReportError("trying to access of a field of a non-struct/class");
+  }
 }
 
 VisitResult ImplementationVisitor::Visit(StoreObjectFieldExpression* expr) {
-  VisitResult base_result = Visit(expr->base);
-  auto class_type = ClassType::DynamicCast(base_result.type());
-  if (!class_type) {
-    ReportError(
-        "base expression for a StoreObjectFieldExpression is not a class type "
-        "but instead ",
-        *base_result.type());
+  LocationReference location_ref = GetLocationReference(expr->base);
+  if (location_ref.IsVariableAccess()) {
+    VisitResult variable = location_ref.variable();
+    if (auto struct_type = StructType::DynamicCast(variable.type())) {
+      const Field& field = struct_type->LookupField(expr->field_name);
+      size_t slot_count = LoweredSlotCount(field.name_and_type.type);
+      size_t field_offset = field.offset;
+      StackRange struct_range = variable.stack_range();
+      BottomOffset field_bottom_offset = struct_range.begin() + field_offset;
+      StackRange field_range{field_bottom_offset,
+                             field_bottom_offset + slot_count};
+      VisitResult value = Visit(expr->value);
+      assembler().Poke(field_range, value.stack_range(),
+                       field.name_and_type.type);
+      DCHECK(!value.type()->IsTopType());
+      return VisitResult(
+          field.name_and_type.type,
+          assembler().Peek(field_range, field.name_and_type.type));
+    }
   }
+  VisitResult base = GenerateFetchFromLocation(location_ref);
   VisitResult value = Visit(expr->value);
-  assembler().Emit(StoreObjectFieldInstruction{class_type, expr->field_name});
+  DCHECK(value.IsOnStack());
+  const AggregateType* type = AggregateType::DynamicCast(base.type());
+  if (!type) {
+    ReportError("store field to a non-class and non-struct type");
+  }
+  assembler().Emit(StoreObjectFieldInstruction{type, expr->field_name});
   return VisitResult(value.type(), assembler().TopRange(0));
 }
 
@@ -2056,6 +2299,7 @@ DEFINE_CONTEXTUAL_VARIABLE(ImplementationVisitor::ValueBindingsManager);
 DEFINE_CONTEXTUAL_VARIABLE(ImplementationVisitor::LabelBindingsManager);
 DEFINE_CONTEXTUAL_VARIABLE(ImplementationVisitor::CurrentCallable);
 DEFINE_CONTEXTUAL_VARIABLE(ImplementationVisitor::CurrentReturnValue);
+DEFINE_CONTEXTUAL_VARIABLE(ImplementationVisitor::CurrentConstructorInfo);
 
 bool IsCompatibleSignature(const Signature& sig, const TypeVector& types,
                            const std::vector<Binding<LocalLabel>*>& labels) {
@@ -2113,11 +2357,14 @@ void ImplementationVisitor::VisitAllDeclarables() {
 }
 
 void ImplementationVisitor::Visit(Declarable* declarable) {
+  CurrentConstructorInfo::Scope current_constructor(base::nullopt);
   CurrentScope::Scope current_scope(declarable->ParentScope());
   CurrentSourcePosition::Scope current_source_position(declarable->pos());
   switch (declarable->kind()) {
     case Declarable::kMacro:
       return Visit(Macro::cast(declarable));
+    case Declarable::kMethod:
+      return Visit(Method::cast(declarable));
     case Declarable::kBuiltin:
       return Visit(Builtin::cast(declarable));
     case Declarable::kTypeAlias:
