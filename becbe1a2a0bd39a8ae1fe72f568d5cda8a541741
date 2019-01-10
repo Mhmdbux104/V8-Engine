@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8f2e4b78_a9fd8c3d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3086,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-10T10:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fba0a0e0_291d9ed2",
+      "range": {
+        "startLine": 3086,
+        "startChar": 7,
+        "endLine": 3086,
+        "endChar": 11
+      },
+      "revId": "becbe1a2a0bd39a8ae1fe72f568d5cda8a541741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c21339de_841d960b",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "05fbedbc_13cad54a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3106,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-10T10:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c21339de_841d960b",
+      "range": {
+        "startLine": 3106,
+        "startChar": 9,
+        "endLine": 3106,
+        "endChar": 13
+      },
+      "revId": "becbe1a2a0bd39a8ae1fe72f568d5cda8a541741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e317979a_2696255c",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 7
@@ -62,6 +110,24 @@
       "revId": "becbe1a2a0bd39a8ae1fe72f568d5cda8a541741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5cd418e_1fc7acce",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3142,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-10T10:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e317979a_2696255c",
+      "revId": "becbe1a2a0bd39a8ae1fe72f568d5cda8a541741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "af4897b3_f8e1b320",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3147,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-10T10:34:23Z",
+      "side": 1,
+      "message": "Ah, that was my misunderstanding of what UNCAUGHT vs. DESUGARING means: DESUGARING is used for try-catch blocks where both the handler *and* the exception are part of the desugaring, and the exception should never be observed by the debugger. That isn\u0027t the case here, and the code was failing  for-of tests in a subsequent CL.",
+      "parentUuid": "b5d9b32f_e10417e7",
+      "range": {
+        "startLine": 3147,
+        "startChar": 54,
+        "endLine": 3147,
+        "endChar": 62
+      },
+      "revId": "becbe1a2a0bd39a8ae1fe72f568d5cda8a541741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3709926_6347a951",
         "filename": "test/mjsunit/es6/destructuring-assignment.js",
         "patchSetId": 7
@@ -102,6 +192,24 @@
       "revId": "becbe1a2a0bd39a8ae1fe72f568d5cda8a541741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84474671_fc7324b5",
+        "filename": "test/mjsunit/es6/destructuring-assignment.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-10T10:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3709926_6347a951",
+      "revId": "becbe1a2a0bd39a8ae1fe72f568d5cda8a541741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
