@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9153de2_3898e41f",
+        "filename": "src/builtins/array-filter.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-10T15:33:24Z",
+      "side": 1,
+      "message": "question: Just to double-check because I am unfamiliar with Torque syntax. This label behaves similar to a catch-block, and not like a finally-block, correct? What I mean by that is, if the above {Bailout} is entered we will _not_ fall into this block and call the species constructor a second time.",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 29
+      },
+      "revId": "d89f870f523c7bc46f4130de3160c9df4e281974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
