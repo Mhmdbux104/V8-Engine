@@ -37,6 +37,10 @@ class NativeModule;
 class WasmCode;
 struct WasmModule;
 
+bool FetchAndExecuteCompilationUnit(CompilationEnv* env,
+                                    CompilationState* compilation_state,
+                                    WasmFeatures* detected, Counters* counters);
+
 std::unique_ptr<NativeModule> CompileToNativeModule(
     Isolate* isolate, const WasmFeatures& enabled, ErrorThrower* thrower,
     std::shared_ptr<const WasmModule> module, const ModuleWireBytes& wire_bytes,

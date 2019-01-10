@@ -31,6 +31,12 @@ WasmFeatures WasmFeaturesFromIsolate(Isolate* isolate) {
   return features;
 }
 
+void UpdateFeatureUseCounts(Isolate* isolate, const WasmFeatures& detected) {
+  if (detected.threads) {
+    isolate->CountUsage(v8::Isolate::UseCounterFeature::kWasmThreadOpcodes);
+  }
+}
+
 #undef DO_UNION
 #undef FLAG_REF
 #undef SPACE

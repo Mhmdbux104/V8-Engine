@@ -60,6 +60,8 @@ V8_EXPORT_PRIVATE WasmFeatures WasmFeaturesFromIsolate(Isolate* isolate);
 V8_EXPORT_PRIVATE void UnionFeaturesInto(WasmFeatures* dst,
                                          const WasmFeatures& src);
 
+void UpdateFeatureUseCounts(Isolate* isolate, const WasmFeatures& detected);
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
