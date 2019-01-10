@@ -15,6 +15,8 @@ namespace wasm {
 class NativeModule;
 class ResultBase;
 
+enum class CompileMode : uint8_t { kRegular, kTiering };
+
 enum RuntimeExceptionSupport : bool {
   kRuntimeExceptionSupport = true,
   kNoRuntimeExceptionSupport = false

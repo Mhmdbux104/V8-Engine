@@ -15,6 +15,7 @@
 #include "src/task-utils.h"
 #include "src/tracing/trace-event.h"
 #include "src/trap-handler/trap-handler.h"
+#include "src/wasm/compilation-state-impl.h"
 #include "src/wasm/module-decoder.h"
 #include "src/wasm/streaming-decoder.h"
 #include "src/wasm/wasm-code-manager.h"
@@ -52,246 +53,6 @@ namespace internal {
 namespace wasm {
 
 namespace {
-
-enum class CompileMode : uint8_t { kRegular, kTiering };
-
-// The {CompilationStateImpl} keeps track of the compilation state of the
-// owning NativeModule, i.e. which functions are left to be compiled.
-// It contains a task manager to allow parallel and asynchronous background
-// compilation of functions.
-// It's public interface {CompilationState} lives in compilation-environment.h.
-class CompilationStateImpl {
- public:
-  CompilationStateImpl(internal::Isolate*, NativeModule*);
-  ~CompilationStateImpl();
-
-  // Cancel all background compilation and wait for all tasks to finish. Call
-  // this before destructing this object.
-  void CancelAndWait();
-
-  // Set the number of compilations unit expected to be executed. Needs to be
-  // set before {AddCompilationUnits} is run, which triggers background
-  // compilation.
-  void SetNumberOfFunctionsToCompile(size_t num_functions);
-
-  // Add the callback function to be called on compilation events. Needs to be
-  // set before {AddCompilationUnits} is run.
-  void AddCallback(CompilationState::callback_t);
-
-  // Inserts new functions to compile and kicks off compilation.
-  void AddCompilationUnits(
-      std::vector<std::unique_ptr<WasmCompilationUnit>>& baseline_units,
-      std::vector<std::unique_ptr<WasmCompilationUnit>>& tiering_units);
-  std::unique_ptr<WasmCompilationUnit> GetNextCompilationUnit();
-  std::unique_ptr<WasmCompilationUnit> GetNextExecutedUnit();
-
-  bool HasCompilationUnitToFinish();
-
-  void OnFinishedUnit(ExecutionTier);
-  void ScheduleCodeLogging(WasmCode*);
-
-  void OnBackgroundTaskStopped(const WasmFeatures& detected);
-  void PublishDetectedFeatures(Isolate* isolate, const WasmFeatures& detected);
-  void RestartBackgroundTasks(size_t max = std::numeric_limits<size_t>::max());
-  // Only one foreground thread (finisher) is allowed to run at a time.
-  // {SetFinisherIsRunning} returns whether the flag changed its state.
-  bool SetFinisherIsRunning(bool value);
-  void ScheduleFinisherTask();
-
-  void Abort();
-
-  void SetError(uint32_t func_index, const ResultBase& error_result);
-
-  Isolate* isolate() const { return isolate_; }
-
-  bool failed() const {
-    return compile_error_.load(std::memory_order_relaxed) != nullptr;
-  }
-
-  bool baseline_compilation_finished() const {
-    base::MutexGuard guard(&mutex_);
-    return outstanding_baseline_units_ == 0 ||
-           (compile_mode_ == CompileMode::kTiering &&
-            outstanding_tiering_units_ == 0);
-  }
-
-  CompileMode compile_mode() const { return compile_mode_; }
-  WasmFeatures* detected_features() { return &detected_features_; }
-
-  // Call {GetCompileError} from foreground threads only, since we access
-  // NativeModule::wire_bytes, which is set from the foreground thread once the
-  // stream has finished.
-  VoidResult GetCompileError() {
-    CompilationError* error = compile_error_.load(std::memory_order_acquire);
-    DCHECK_NOT_NULL(error);
-    std::ostringstream error_msg;
-    error_msg << "Compiling wasm function \"";
-    wasm::ModuleWireBytes wire_bytes(native_module_->wire_bytes());
-    wasm::WireBytesRef name_ref = native_module_->module()->LookupFunctionName(
-        wire_bytes, error->func_index);
-    if (name_ref.is_set()) {
-      wasm::WasmName name = wire_bytes.GetNameOrNull(name_ref);
-      error_msg.write(name.start(), name.length());
-    } else {
-      error_msg << "wasm-function[" << error->func_index << "]";
-    }
-    error_msg << "\" failed: " << error->result.error_msg();
-    return VoidResult::Error(error->result.error_offset(), error_msg.str());
-  }
-
-  std::shared_ptr<WireBytesStorage> GetSharedWireBytesStorage() const {
-    base::MutexGuard guard(&mutex_);
-    DCHECK_NOT_NULL(wire_bytes_storage_);
-    return wire_bytes_storage_;
-  }
-
-  void SetWireBytesStorage(
-      std::shared_ptr<WireBytesStorage> wire_bytes_storage) {
-    base::MutexGuard guard(&mutex_);
-    wire_bytes_storage_ = wire_bytes_storage;
-  }
-
-  std::shared_ptr<WireBytesStorage> GetWireBytesStorage() const {
-    base::MutexGuard guard(&mutex_);
-    return wire_bytes_storage_;
-  }
-
- private:
-  struct CompilationError {
-    uint32_t const func_index;
-    VoidResult const result;
-    CompilationError(uint32_t func_index, const ResultBase& compile_result)
-        : func_index(func_index),
-          result(VoidResult::ErrorFrom(compile_result)) {}
-  };
-
-  class LogCodesTask : public CancelableTask {
-   public:
-    LogCodesTask(CancelableTaskManager* manager,
-                 CompilationStateImpl* compilation_state, Isolate* isolate)
-        : CancelableTask(manager),
-          compilation_state_(compilation_state),
-          isolate_(isolate) {
-      // This task should only be created if we should actually log code.
-      DCHECK(WasmCode::ShouldBeLogged(isolate));
-    }
-
-    // Hold the compilation state {mutex_} when calling this method.
-    void AddCode(WasmCode* code) { code_to_log_.push_back(code); }
-
-    void RunInternal() override {
-      // Remove this task from the {CompilationStateImpl}. The next compilation
-      // that finishes will allocate and schedule a new task.
-      {
-        base::MutexGuard guard(&compilation_state_->mutex_);
-        DCHECK_EQ(this, compilation_state_->log_codes_task_);
-        compilation_state_->log_codes_task_ = nullptr;
-      }
-      // If by now we shouldn't log code any more, don't log it.
-      if (!WasmCode::ShouldBeLogged(isolate_)) return;
-      for (WasmCode* code : code_to_log_) {
-        code->LogCode(isolate_);
-      }
-    }
-
-   private:
-    CompilationStateImpl* const compilation_state_;
-    Isolate* const isolate_;
-    std::vector<WasmCode*> code_to_log_;
-  };
-
-  class FreeCallbacksTask : public CancelableTask {
-   public:
-    explicit FreeCallbacksTask(CompilationStateImpl* comp_state)
-        : CancelableTask(&comp_state->foreground_task_manager_),
-          compilation_state_(comp_state) {}
-
-    void RunInternal() override { compilation_state_->callbacks_.clear(); }
-
-   private:
-    CompilationStateImpl* const compilation_state_;
-  };
-
-  void NotifyOnEvent(CompilationEvent event, const VoidResult* error_result);
-
-  std::vector<std::unique_ptr<WasmCompilationUnit>>& finish_units() {
-    return baseline_compilation_finished() ? tiering_finish_units_
-                                           : baseline_finish_units_;
-  }
-
-  // TODO(mstarzinger): Get rid of the Isolate field to make sure the
-  // {CompilationStateImpl} can be shared across multiple Isolates.
-  Isolate* const isolate_;
-  NativeModule* const native_module_;
-  const CompileMode compile_mode_;
-  // Store the value of {WasmCode::ShouldBeLogged()} at creation time of the
-  // compilation state.
-  // TODO(wasm): We might lose log events if logging is enabled while
-  // compilation is running.
-  bool const should_log_code_;
-
-  // Compilation error, atomically updated, but at most once (nullptr -> error).
-  // Uses acquire-release semantics (acquire on load, release on update).
-  // For checking whether an error is set, relaxed semantics can be used.
-  std::atomic<CompilationError*> compile_error_{nullptr};
-
-  // This mutex protects all information of this {CompilationStateImpl} which is
-  // being accessed concurrently.
-  mutable base::Mutex mutex_;
-
-  //////////////////////////////////////////////////////////////////////////////
-  // Protected by {mutex_}:
-
-  std::vector<std::unique_ptr<WasmCompilationUnit>> baseline_compilation_units_;
-  std::vector<std::unique_ptr<WasmCompilationUnit>> tiering_compilation_units_;
-
-  bool finisher_is_running_ = false;
-  size_t num_background_tasks_ = 0;
-
-  std::vector<std::unique_ptr<WasmCompilationUnit>> baseline_finish_units_;
-  std::vector<std::unique_ptr<WasmCompilationUnit>> tiering_finish_units_;
-
-  // Features detected to be used in this module. Features can be detected
-  // as a module is being compiled.
-  WasmFeatures detected_features_ = kNoWasmFeatures;
-
-  // The foreground task to log finished wasm code. Is {nullptr} if no such task
-  // is currently scheduled.
-  LogCodesTask* log_codes_task_ = nullptr;
-
-  // Abstraction over the storage of the wire bytes. Held in a shared_ptr so
-  // that background compilation jobs can keep the storage alive while
-  // compiling.
-  std::shared_ptr<WireBytesStorage> wire_bytes_storage_;
-
-  size_t outstanding_baseline_units_ = 0;
-  size_t outstanding_tiering_units_ = 0;
-
-  // End of fields protected by {mutex_}.
-  //////////////////////////////////////////////////////////////////////////////
-
-  // Callback functions to be called on compilation events. Only accessible from
-  // the foreground thread.
-  std::vector<CompilationState::callback_t> callbacks_;
-
-  // Remember whether {Abort()} was called. When set from the foreground this
-  // ensures no more callbacks will be called afterwards. No guarantees when set
-  // from the background. Only needs to be atomic so that it can be set from
-  // foreground and background.
-  std::atomic<bool> aborted_{false};
-
-  CancelableTaskManager background_task_manager_;
-  CancelableTaskManager foreground_task_manager_;
-  std::shared_ptr<v8::TaskRunner> foreground_task_runner_;
-
-  const size_t max_background_tasks_ = 0;
-};
-
-void UpdateFeatureUseCounts(Isolate* isolate, const WasmFeatures& detected) {
-  if (detected.threads) {
-    isolate->CountUsage(v8::Isolate::UseCounterFeature::kWasmThreadOpcodes);
-  }
-}
 
 class JSToWasmWrapperCache {
  public:
@@ -475,52 +236,7 @@ class InstanceBuilder {
   void InitializeExceptions(Handle<WasmInstanceObject> instance);
 };
 
-CompilationStateImpl* Impl(CompilationState* compilation_state) {
-  return reinterpret_cast<CompilationStateImpl*>(compilation_state);
-}
-const CompilationStateImpl* Impl(const CompilationState* compilation_state) {
-  return reinterpret_cast<const CompilationStateImpl*>(compilation_state);
-}
-
 }  // namespace
-
-//////////////////////////////////////////////////////
-// PIMPL implementation of {CompilationState}.
-
-CompilationState::~CompilationState() { Impl(this)->~CompilationStateImpl(); }
-
-void CompilationState::CancelAndWait() { Impl(this)->CancelAndWait(); }
-
-void CompilationState::SetError(uint32_t func_index,
-                                const ResultBase& error_result) {
-  Impl(this)->SetError(func_index, error_result);
-}
-
-void CompilationState::SetWireBytesStorage(
-    std::shared_ptr<WireBytesStorage> wire_bytes_storage) {
-  Impl(this)->SetWireBytesStorage(std::move(wire_bytes_storage));
-}
-
-std::shared_ptr<WireBytesStorage> CompilationState::GetWireBytesStorage()
-    const {
-  return Impl(this)->GetWireBytesStorage();
-}
-
-void CompilationState::AddCallback(CompilationState::callback_t callback) {
-  return Impl(this)->AddCallback(std::move(callback));
-}
-
-bool CompilationState::failed() const { return Impl(this)->failed(); }
-
-// static
-std::unique_ptr<CompilationState> CompilationState::New(
-    Isolate* isolate, NativeModule* native_module) {
-  return std::unique_ptr<CompilationState>(reinterpret_cast<CompilationState*>(
-      new CompilationStateImpl(isolate, native_module)));
-}
-
-// End of PIMPL implementation of {CompilationState}.
-//////////////////////////////////////////////////////
 
 MaybeHandle<WasmInstanceObject> InstantiateToInstanceObject(
     Isolate* isolate, ErrorThrower* thrower,
@@ -676,38 +392,6 @@ bool in_bounds(uint32_t offset, size_t size, size_t upper) {
 using WasmInstanceMap =
     IdentityMap<Handle<WasmInstanceObject>, FreeStoreAllocationPolicy>;
 
-double MonotonicallyIncreasingTimeInMs() {
-  return V8::GetCurrentPlatform()->MonotonicallyIncreasingTime() *
-         base::Time::kMillisecondsPerSecond;
-}
-
-// Run by each compilation task and by the main thread (i.e. in both
-// foreground and background threads). The no_finisher_callback is called
-// within the result_mutex_ lock when no finishing task is running, i.e. when
-// the finisher_is_running_ flag is not set.
-bool FetchAndExecuteCompilationUnit(CompilationEnv* env,
-                                    CompilationStateImpl* compilation_state,
-                                    WasmFeatures* detected,
-                                    Counters* counters) {
-  DisallowHeapAccess no_heap_access;
-
-  std::unique_ptr<WasmCompilationUnit> unit =
-      compilation_state->GetNextCompilationUnit();
-  if (unit == nullptr) return false;
-
-  // Get the tier before starting compilation, as compilation can switch tiers
-  // if baseline bails out.
-  ExecutionTier tier = unit->tier();
-  unit->ExecuteCompilation(env, compilation_state->GetSharedWireBytesStorage(),
-                           counters, detected);
-  if (WasmCode* result = unit->result()) {
-    compilation_state->ScheduleCodeLogging(result);
-  }
-  compilation_state->OnFinishedUnit(tier);
-
-  return true;
-}
-
 void InitializeCompilationUnits(NativeModule* native_module,
                                 WasmEngine* wasm_engine) {
   ModuleWireBytes wire_bytes(native_module->wire_bytes());
@@ -774,10 +458,10 @@ void CompileInParallel(Isolate* isolate, NativeModule* native_module) {
   //    a time and execute the parallel phase of the compilation unit.
   WasmFeatures detected_features;
   CompilationEnv env = native_module->CreateCompilationEnv();
-  while (FetchAndExecuteCompilationUnit(&env, compilation_state,
-                                        &detected_features,
-                                        isolate->counters()) &&
-         !compilation_state->baseline_compilation_finished()) {
+  while (
+      FetchAndExecuteCompilationUnit(&env, native_module->compilation_state(),
+                                     &detected_features, isolate->counters()) &&
+      !compilation_state->baseline_compilation_finished()) {
     // TODO(clemensh): Refactor ownership of the AsyncCompileJob and remove
     // this.
     FinishCompilationUnits(compilation_state);
@@ -903,96 +587,35 @@ void CompileNativeModule(Isolate* isolate, ErrorThrower* thrower,
   }
 }
 
-// The runnable task that finishes compilation in foreground (e.g. updating
-// the NativeModule, the code table, etc.).
-class FinishCompileTask : public CancelableTask {
- public:
-  explicit FinishCompileTask(CompilationStateImpl* compilation_state,
-                             CancelableTaskManager* task_manager)
-      : CancelableTask(task_manager), compilation_state_(compilation_state) {}
-
-  void RunInternal() override {
-    Isolate* isolate = compilation_state_->isolate();
-    HandleScope scope(isolate);
-    SaveContext saved_context(isolate);
-    isolate->set_context(Context());
-
-    TRACE_COMPILE("(4a) Finishing compilation units...\n");
-    if (compilation_state_->failed()) {
-      compilation_state_->SetFinisherIsRunning(false);
-      return;
-    }
-
-    // We execute for 1 ms and then reschedule the task, same as the GC.
-    double deadline = MonotonicallyIncreasingTimeInMs() + 1.0;
-    while (true) {
-      compilation_state_->RestartBackgroundTasks();
-
-      std::unique_ptr<WasmCompilationUnit> unit =
-          compilation_state_->GetNextExecutedUnit();
-
-      if (unit == nullptr) {
-        // It might happen that a background task just scheduled a unit to be
-        // finished, but did not start a finisher task since the flag was still
-        // set. Check for this case, and continue if there is more work.
-        compilation_state_->SetFinisherIsRunning(false);
-        if (compilation_state_->HasCompilationUnitToFinish() &&
-            compilation_state_->SetFinisherIsRunning(true)) {
-          continue;
-        }
-        break;
-      }
-
-      if (compilation_state_->failed()) break;
-
-      if (deadline < MonotonicallyIncreasingTimeInMs()) {
-        // We reached the deadline. We reschedule this task and return
-        // immediately. Since we rescheduled this task already, we do not set
-        // the FinisherIsRunning flag to false.
-        compilation_state_->ScheduleFinisherTask();
-        return;
-      }
-    }
-  }
-
- private:
-  CompilationStateImpl* compilation_state_;
-};
-
-// The runnable task that performs compilations in the background.
-class BackgroundCompileTask : public CancelableTask {
- public:
-  explicit BackgroundCompileTask(CancelableTaskManager* task_manager,
-                                 NativeModule* native_module,
-                                 Counters* counters)
-      : CancelableTask(task_manager),
-        native_module_(native_module),
-        counters_(counters) {}
-
-  void RunInternal() override {
-    TRACE_COMPILE("(3b) Compiling...\n");
-    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm"),
-                 "BackgroundCompileTask::RunInternal");
-    // The number of currently running background tasks is reduced in
-    // {OnBackgroundTaskStopped}.
-    CompilationEnv env = native_module_->CreateCompilationEnv();
-    auto* compilation_state = Impl(native_module_->compilation_state());
-    WasmFeatures detected_features = kNoWasmFeatures;
-    while (!compilation_state->failed()) {
-      if (!FetchAndExecuteCompilationUnit(&env, compilation_state,
-                                          &detected_features, counters_)) {
-        break;
-      }
-    }
-    compilation_state->OnBackgroundTaskStopped(detected_features);
-  }
-
- private:
-  NativeModule* const native_module_;
-  Counters* const counters_;
-};
-
 }  // namespace
+
+// Run by each compilation task and by the main thread (i.e. in both
+// foreground and background threads). The no_finisher_callback is called
+// within the result_mutex_ lock when no finishing task is running, i.e. when
+// the finisher_is_running_ flag is not set.
+bool FetchAndExecuteCompilationUnit(CompilationEnv* env,
+                                    CompilationState* compilation_state0,
+                                    WasmFeatures* detected,
+                                    Counters* counters) {
+  CompilationStateImpl* compilation_state = Impl(compilation_state0);
+  DisallowHeapAccess no_heap_access;
+
+  std::unique_ptr<WasmCompilationUnit> unit =
+      compilation_state->GetNextCompilationUnit();
+  if (unit == nullptr) return false;
+
+  // Get the tier before starting compilation, as compilation can switch tiers
+  // if baseline bails out.
+  ExecutionTier tier = unit->tier();
+  unit->ExecuteCompilation(env, compilation_state->GetSharedWireBytesStorage(),
+                           counters, detected);
+  if (WasmCode* result = unit->result()) {
+    compilation_state->ScheduleCodeLogging(result);
+  }
+  compilation_state->OnFinishedUnit(tier);
+
+  return true;
+}
 
 std::unique_ptr<NativeModule> CompileToNativeModule(
     Isolate* isolate, const WasmFeatures& enabled, ErrorThrower* thrower,
@@ -3096,279 +2719,6 @@ bool AsyncStreamingProcessor::Deserialize(Vector<const uint8_t> module_bytes,
   job_->native_module_->SetWireBytes(std::move(owned_wire_bytes));
   job_->FinishCompile();
   return true;
-}
-
-CompilationStateImpl::CompilationStateImpl(internal::Isolate* isolate,
-                                           NativeModule* native_module)
-    : isolate_(isolate),
-      native_module_(native_module),
-      compile_mode_(FLAG_wasm_tier_up &&
-                            native_module->module()->origin == kWasmOrigin
-                        ? CompileMode::kTiering
-                        : CompileMode::kRegular),
-      should_log_code_(WasmCode::ShouldBeLogged(isolate)),
-      max_background_tasks_(std::max(
-          1, std::min(FLAG_wasm_num_compilation_tasks,
-                      V8::GetCurrentPlatform()->NumberOfWorkerThreads()))) {
-  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
-  v8::Platform* platform = V8::GetCurrentPlatform();
-  foreground_task_runner_ = platform->GetForegroundTaskRunner(v8_isolate);
-}
-
-CompilationStateImpl::~CompilationStateImpl() {
-  DCHECK(background_task_manager_.canceled());
-  DCHECK(foreground_task_manager_.canceled());
-  CompilationError* error = compile_error_.load(std::memory_order_acquire);
-  if (error != nullptr) delete error;
-}
-
-void CompilationStateImpl::CancelAndWait() {
-  background_task_manager_.CancelAndWait();
-  foreground_task_manager_.CancelAndWait();
-}
-
-void CompilationStateImpl::SetNumberOfFunctionsToCompile(size_t num_functions) {
-  DCHECK(!failed());
-  base::MutexGuard guard(&mutex_);
-  outstanding_baseline_units_ = num_functions;
-
-  if (compile_mode_ == CompileMode::kTiering) {
-    outstanding_tiering_units_ = num_functions;
-  }
-}
-
-void CompilationStateImpl::AddCallback(CompilationState::callback_t callback) {
-  callbacks_.emplace_back(std::move(callback));
-}
-
-void CompilationStateImpl::AddCompilationUnits(
-    std::vector<std::unique_ptr<WasmCompilationUnit>>& baseline_units,
-    std::vector<std::unique_ptr<WasmCompilationUnit>>& tiering_units) {
-  {
-    base::MutexGuard guard(&mutex_);
-
-    if (compile_mode_ == CompileMode::kTiering) {
-      DCHECK_EQ(baseline_units.size(), tiering_units.size());
-      DCHECK_EQ(tiering_units.back()->tier(), ExecutionTier::kOptimized);
-      tiering_compilation_units_.insert(
-          tiering_compilation_units_.end(),
-          std::make_move_iterator(tiering_units.begin()),
-          std::make_move_iterator(tiering_units.end()));
-    } else {
-      DCHECK(tiering_compilation_units_.empty());
-    }
-
-    baseline_compilation_units_.insert(
-        baseline_compilation_units_.end(),
-        std::make_move_iterator(baseline_units.begin()),
-        std::make_move_iterator(baseline_units.end()));
-  }
-
-  RestartBackgroundTasks();
-}
-
-std::unique_ptr<WasmCompilationUnit>
-CompilationStateImpl::GetNextCompilationUnit() {
-  base::MutexGuard guard(&mutex_);
-
-  std::vector<std::unique_ptr<WasmCompilationUnit>>& units =
-      baseline_compilation_units_.empty() ? tiering_compilation_units_
-                                          : baseline_compilation_units_;
-
-  if (!units.empty()) {
-    std::unique_ptr<WasmCompilationUnit> unit = std::move(units.back());
-    units.pop_back();
-    return unit;
-  }
-
-  return std::unique_ptr<WasmCompilationUnit>();
-}
-
-std::unique_ptr<WasmCompilationUnit>
-CompilationStateImpl::GetNextExecutedUnit() {
-  std::vector<std::unique_ptr<WasmCompilationUnit>>& units = finish_units();
-  base::MutexGuard guard(&mutex_);
-  if (units.empty()) return {};
-  std::unique_ptr<WasmCompilationUnit> ret = std::move(units.back());
-  units.pop_back();
-  return ret;
-}
-
-bool CompilationStateImpl::HasCompilationUnitToFinish() {
-  return !finish_units().empty();
-}
-
-void CompilationStateImpl::OnFinishedUnit(ExecutionTier tier) {
-  // This mutex guarantees that events happen in the right order.
-  base::MutexGuard guard(&mutex_);
-
-  if (failed()) return;
-
-  // If we are *not* compiling in tiering mode, then all units are counted as
-  // baseline units.
-  bool is_tiering_mode = compile_mode_ == CompileMode::kTiering;
-  bool is_tiering_unit = is_tiering_mode && tier == ExecutionTier::kOptimized;
-
-  // Sanity check: If we are not in tiering mode, there cannot be outstanding
-  // tiering units.
-  DCHECK_IMPLIES(!is_tiering_mode, outstanding_tiering_units_ == 0);
-
-  // Bitset of events to deliver.
-  EnumSet<CompilationEvent> events;
-
-  if (is_tiering_unit) {
-    DCHECK_LT(0, outstanding_tiering_units_);
-    --outstanding_tiering_units_;
-    if (outstanding_tiering_units_ == 0) {
-      // If baseline compilation has not finished yet, then also trigger
-      // {kFinishedBaselineCompilation}.
-      if (outstanding_baseline_units_ > 0) {
-        events.Add(CompilationEvent::kFinishedBaselineCompilation);
-      }
-      events.Add(CompilationEvent::kFinishedTopTierCompilation);
-    }
-  } else {
-    DCHECK_LT(0, outstanding_baseline_units_);
-    --outstanding_baseline_units_;
-    if (outstanding_baseline_units_ == 0) {
-      events.Add(CompilationEvent::kFinishedBaselineCompilation);
-      // If we are not tiering, then we also trigger the "top tier finished"
-      // event when baseline compilation is finished.
-      if (!is_tiering_mode) {
-        events.Add(CompilationEvent::kFinishedTopTierCompilation);
-      }
-    }
-  }
-
-  if (!events.IsEmpty()) {
-    auto notify_events = [this, events] {
-      for (auto event : {CompilationEvent::kFinishedBaselineCompilation,
-                         CompilationEvent::kFinishedTopTierCompilation}) {
-        if (!events.Contains(event)) continue;
-        NotifyOnEvent(event, nullptr);
-      }
-    };
-    foreground_task_runner_->PostTask(
-        MakeCancelableTask(&foreground_task_manager_, notify_events));
-  }
-}
-
-void CompilationStateImpl::ScheduleCodeLogging(WasmCode* code) {
-  if (!should_log_code_) return;
-  base::MutexGuard guard(&mutex_);
-  if (log_codes_task_ == nullptr) {
-    auto new_task = base::make_unique<LogCodesTask>(&foreground_task_manager_,
-                                                    this, isolate_);
-    log_codes_task_ = new_task.get();
-    foreground_task_runner_->PostTask(std::move(new_task));
-  }
-  log_codes_task_->AddCode(code);
-}
-
-void CompilationStateImpl::OnBackgroundTaskStopped(
-    const WasmFeatures& detected) {
-  base::MutexGuard guard(&mutex_);
-  DCHECK_LE(1, num_background_tasks_);
-  --num_background_tasks_;
-  UnionFeaturesInto(&detected_features_, detected);
-}
-
-void CompilationStateImpl::PublishDetectedFeatures(
-    Isolate* isolate, const WasmFeatures& detected) {
-  // Notifying the isolate of the feature counts must take place under
-  // the mutex, because even if we have finished baseline compilation,
-  // tiering compilations may still occur in the background.
-  base::MutexGuard guard(&mutex_);
-  UnionFeaturesInto(&detected_features_, detected);
-  UpdateFeatureUseCounts(isolate, detected_features_);
-}
-
-void CompilationStateImpl::RestartBackgroundTasks(size_t max) {
-  size_t num_restart;
-  {
-    base::MutexGuard guard(&mutex_);
-    // No need to restart tasks if compilation already failed.
-    if (failed()) return;
-
-    DCHECK_LE(num_background_tasks_, max_background_tasks_);
-    if (num_background_tasks_ == max_background_tasks_) return;
-    size_t num_compilation_units =
-        baseline_compilation_units_.size() + tiering_compilation_units_.size();
-    size_t stopped_tasks = max_background_tasks_ - num_background_tasks_;
-    num_restart = std::min(max, std::min(num_compilation_units, stopped_tasks));
-    num_background_tasks_ += num_restart;
-  }
-
-  for (; num_restart > 0; --num_restart) {
-    auto task = base::make_unique<BackgroundCompileTask>(
-        &background_task_manager_, native_module_, isolate_->counters());
-
-    // If --wasm-num-compilation-tasks=0 is passed, do only spawn foreground
-    // tasks. This is used to make timing deterministic.
-    if (FLAG_wasm_num_compilation_tasks > 0) {
-      V8::GetCurrentPlatform()->CallOnWorkerThread(std::move(task));
-    } else {
-      foreground_task_runner_->PostTask(std::move(task));
-    }
-  }
-}
-
-bool CompilationStateImpl::SetFinisherIsRunning(bool value) {
-  base::MutexGuard guard(&mutex_);
-  if (finisher_is_running_ == value) return false;
-  finisher_is_running_ = value;
-  return true;
-}
-
-void CompilationStateImpl::ScheduleFinisherTask() {
-  foreground_task_runner_->PostTask(
-      base::make_unique<FinishCompileTask>(this, &foreground_task_manager_));
-}
-
-void CompilationStateImpl::Abort() {
-  SetError(0, VoidResult::Error(0, "Compilation aborted"));
-  background_task_manager_.CancelAndWait();
-  // No more callbacks after abort. Don't free the std::function objects here,
-  // since this might clear references in the embedder, which is only allowed on
-  // the main thread.
-  aborted_.store(true);
-  if (!callbacks_.empty()) {
-    foreground_task_runner_->PostTask(
-        base::make_unique<FreeCallbacksTask>(this));
-  }
-}
-
-void CompilationStateImpl::SetError(uint32_t func_index,
-                                    const ResultBase& error_result) {
-  DCHECK(error_result.failed());
-  std::unique_ptr<CompilationError> error =
-      base::make_unique<CompilationError>(func_index, error_result);
-  CompilationError* expected = nullptr;
-  bool set = compile_error_.compare_exchange_strong(expected, error.get(),
-                                                    std::memory_order_acq_rel);
-  // Ignore all but the first error. If the previous value is not nullptr, just
-  // return (and free the allocated error).
-  if (!set) return;
-  // If set successfully, give up ownership.
-  error.release();
-  // Schedule a foreground task to call the callback and notify users about the
-  // compile error.
-  foreground_task_runner_->PostTask(
-      MakeCancelableTask(&foreground_task_manager_, [this] {
-        VoidResult error_result = GetCompileError();
-        NotifyOnEvent(CompilationEvent::kFailedCompilation, &error_result);
-      }));
-}
-
-void CompilationStateImpl::NotifyOnEvent(CompilationEvent event,
-                                         const VoidResult* error_result) {
-  if (aborted_.load()) return;
-  HandleScope scope(isolate_);
-  for (auto& callback : callbacks_) callback(event, error_result);
-  // If no more events are expected after this one, clear the callbacks to free
-  // memory. We can safely do this here, as this method is only called from
-  // foreground tasks.
-  if (event >= CompilationEvent::kFirstFinalEvent) callbacks_.clear();
 }
 
 void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module,
