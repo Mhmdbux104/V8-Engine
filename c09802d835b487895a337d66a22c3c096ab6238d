@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0763e398_ce924c45",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Ack. I totally agree, this was a short-term hack to make forward progress, since there are already enough changes in this CL. I\u0027ll add a todo.",
+      "parentUuid": "130657a2_1daee0db",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6115c66a_62aad20a",
         "filename": "src/objects/arguments.h",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d651035_a298b208",
+        "filename": "src/objects/arguments.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6115c66a_62aad20a",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 66
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b79175a2_c223a82c",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98298289_13e07547",
+      "range": {
+        "startLine": 669,
+        "startChar": 14,
+        "endLine": 673,
+        "endChar": 36
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae48964a_7eb32e34",
         "filename": "src/torque/declaration-visitor.cc",
         "patchSetId": 12
@@ -91,6 +163,30 @@
       "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be776aa0_729cdf63",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae48964a_7eb32e34",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 247,
+        "endChar": 34
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0c5eb817_d1caa3ff",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "No, I think this is OK because the grouping for weak/strong needs is something that just needs to be enforced per local class.",
+      "parentUuid": "60da0ae2_08518336",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 25
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fba4017_82bfa5fc",
         "filename": "src/torque/declaration-visitor.cc",
         "patchSetId": 12
@@ -137,6 +257,30 @@
       "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bfc7dc8_95eba2bd",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fba4017_82bfa5fc",
+      "range": {
+        "startLine": 272,
+        "startChar": 7,
+        "endLine": 272,
+        "endChar": 11
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "bafc2db1_7a241f57",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b38b0a6_bc3383d6",
+      "range": {
+        "startLine": 332,
+        "startChar": 38,
+        "endLine": 332,
+        "endChar": 69
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f6bdddd_82cab394",
         "filename": "src/torque/declaration-visitor.cc",
         "patchSetId": 12
@@ -174,6 +342,30 @@
       "writtenOn": "2019-01-08T15:09:06Z",
       "side": 1,
       "message": "Should we return the assigned value?",
+      "range": {
+        "startLine": 339,
+        "startChar": 34,
+        "endLine": 339,
+        "endChar": 59
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d89111c_771f65a2",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Might be a good idea, but I\u0027d like to not do that now, because the C++ accessor code is generated from the definitions here, and I think it makes sense for them to be a drop-in replacement for the versions that CSA code current uses.",
+      "parentUuid": "4f6bdddd_82cab394",
       "range": {
         "startLine": 339,
         "startChar": 34,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "3993ebaf_cf74a7e3",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0e8a00_c29caf95",
+      "range": {
+        "startLine": 347,
+        "startChar": 2,
+        "endLine": 347,
+        "endChar": 36
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09456d18_966aac22",
         "filename": "src/torque/global-context.h",
         "patchSetId": 12
@@ -229,6 +445,30 @@
       "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f74779_d91abf0b",
+        "filename": "src/torque/global-context.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09456d18_966aac22",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "b7128cc9_c16160b5",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2209,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a808ca83_1957911a",
+      "range": {
+        "startLine": 2209,
+        "startChar": 16,
+        "endLine": 2209,
+        "endChar": 49
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73bcd37e_a29e479b",
         "filename": "src/torque/types.cc",
         "patchSetId": 12
@@ -275,6 +539,30 @@
       "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b04939f_f845da21",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73bcd37e_a29e479b",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 1
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -324,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "256d5322_f8616a78",
+        "filename": "src/torque/types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Actually, the parent chain should always be checked. GetFieldType is no longer used at all, and it\u0027s now removed.",
+      "parentUuid": "d7bd9005_2ebc510d",
+      "range": {
+        "startLine": 390,
+        "startChar": 14,
+        "endLine": 390,
+        "endChar": 26
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "025878f9_742c5a73",
         "filename": "src/torque/types.h",
         "patchSetId": 12
@@ -344,6 +656,30 @@
       "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9efb98d8_e7aa5fae",
+        "filename": "src/torque/types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "025878f9_742c5a73",
+      "range": {
+        "startLine": 449,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 60
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -370,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "9af2c5ba_1f88004d",
+        "filename": "src/torque/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03ac9a1c_efb3cd20",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "289e62dd_64b819a2",
         "filename": "src/torque/utils.h",
         "patchSetId": 12
@@ -390,6 +750,30 @@
       "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da318e02_082d8a0d",
+        "filename": "src/torque/utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "289e62dd_64b819a2",
+      "range": {
+        "startLine": 56,
+        "startChar": 44,
+        "endLine": 56,
+        "endChar": 61
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -416,6 +800,30 @@
     },
     {
       "key": {
+        "uuid": "5602b26c_b2e6e524",
+        "filename": "tools/torque/format-torque.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcbe97ee_8a70f9c0",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 61
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2c6e729_da2dddcf",
         "filename": "tools/torque/vscode-torque/syntaxes/torque.tmLanguage.json",
         "patchSetId": 12
@@ -436,6 +844,30 @@
       "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6edd973a_45502253",
+        "filename": "tools/torque/vscode-torque/syntaxes/torque.tmLanguage.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-10T13:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2c6e729_da2dddcf",
+      "range": {
+        "startLine": 68,
+        "startChar": 139,
+        "endLine": 68,
+        "endChar": 145
+      },
+      "revId": "c09802d835b487895a337d66a22c3c096ab6238d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
