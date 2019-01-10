@@ -46,6 +46,190 @@ UNumberUnitWidth ToUNumberUnitWidth(
   }
 }
 
+UNumberUnitWidth ToUNumberUnitWidth(JSNumberFormat::UnitDisplay unit_display) {
+  switch (unit_display) {
+    case JSNumberFormat::UnitDisplay::SHORT:
+      return UNumberUnitWidth::UNUM_UNIT_WIDTH_SHORT;
+    case JSNumberFormat::UnitDisplay::LONG:
+      return UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME;
+    case JSNumberFormat::UnitDisplay::NARROW:
+      return UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW;
+    case JSNumberFormat::UnitDisplay::COUNT:
+      UNREACHABLE();
+  }
+}
+
+UNumberSignDisplay ToUNumberSignDisplay(
+    JSNumberFormat::SignDisplay sign_display,
+    JSNumberFormat::CurrencySign currency_sign) {
+  switch (sign_display) {
+    case JSNumberFormat::SignDisplay::AUTO:
+      if (currency_sign == JSNumberFormat::CurrencySign::ACCOUNTING) {
+        return UNumberSignDisplay::UNUM_SIGN_ACCOUNTING;
+      }
+      CHECK(currency_sign == JSNumberFormat::CurrencySign::STANDARD);
+      return UNumberSignDisplay::UNUM_SIGN_AUTO;
+    case JSNumberFormat::SignDisplay::NEVER:
+      return UNumberSignDisplay::UNUM_SIGN_NEVER;
+    case JSNumberFormat::SignDisplay::ALWAYS:
+      if (currency_sign == JSNumberFormat::CurrencySign::ACCOUNTING) {
+        return UNumberSignDisplay::UNUM_SIGN_ACCOUNTING_ALWAYS;
+      }
+      CHECK(currency_sign == JSNumberFormat::CurrencySign::STANDARD);
+      return UNumberSignDisplay::UNUM_SIGN_ALWAYS;
+    case JSNumberFormat::SignDisplay::EXCEPT_ZERO:
+      if (currency_sign == JSNumberFormat::CurrencySign::ACCOUNTING) {
+        return UNumberSignDisplay::UNUM_SIGN_ACCOUNTING_EXCEPT_ZERO;
+      }
+      CHECK(currency_sign == JSNumberFormat::CurrencySign::STANDARD);
+      return UNumberSignDisplay::UNUM_SIGN_EXCEPT_ZERO;
+    case JSNumberFormat::SignDisplay::COUNT:
+      UNREACHABLE();
+  }
+}
+
+icu::number::Notation ToICUNotation(
+    JSNumberFormat::Notation notation,
+    JSNumberFormat::CompactDisplay compact_display) {
+  switch (notation) {
+    case JSNumberFormat::Notation::STANDARD:
+      return icu::number::Notation::simple();
+    case JSNumberFormat::Notation::SCIENTIFIC:
+      return icu::number::Notation::scientific();
+    case JSNumberFormat::Notation::ENGINEERING:
+      return icu::number::Notation::engineering();
+    case JSNumberFormat::Notation::COMPACT:
+      if (compact_display == JSNumberFormat::CompactDisplay::SHORT) {
+        return icu::number::Notation::compactShort();
+      }
+      CHECK(compact_display == JSNumberFormat::CompactDisplay::LONG);
+      return icu::number::Notation::compactLong();
+    case JSNumberFormat::Notation::COUNT:
+      UNREACHABLE();
+  }
+}
+
+const std::vector<icu::MeasureUnit>* GetUnitList(Isolate* isolate) {
+  const std::vector<icu::MeasureUnit>* list = isolate->get_icu_units();
+  if (list != nullptr) return list;
+
+  int32_t max = 0;
+  int32_t total = 0;
+  UErrorCode status = U_ZERO_ERROR;
+  std::unique_ptr<icu::StringEnumeration> all_types(
+      icu::MeasureUnit::getAvailableTypes(status));
+  CHECK(U_SUCCESS(status));
+  while (const char* type = all_types->next(nullptr, status)) {
+    CHECK(U_SUCCESS(status));
+    // skip "currency" or "none" type
+    if (strcmp(type, "currency") == 0) continue;
+    if (strcmp(type, "none") == 0) continue;
+    int32_t len = icu::MeasureUnit::getAvailable(type, nullptr, 0, status);
+    status = U_ZERO_ERROR;
+    if (max < len) max = len;
+    total += len;
+  }
+  std::unique_ptr<icu::MeasureUnit[]> all_units(new icu::MeasureUnit[max]);
+  all_types.reset(icu::MeasureUnit::getAvailableTypes(status));
+  CHECK(U_SUCCESS(status));
+  std::vector<icu::MeasureUnit>* new_list = new std::vector<icu::MeasureUnit>();
+  new_list->reserve(total);
+  while (const char* type = all_types->next(nullptr, status)) {
+    CHECK(U_SUCCESS(status));
+    // skip "currency" or "none" type
+    if (strcmp(type, "currency") == 0) continue;
+    if (strcmp(type, "none") == 0) continue;
+    int32_t len =
+        icu::MeasureUnit::getAvailable(type, all_units.get(), max, status);
+    CHECK(U_SUCCESS(status));
+    new_list->insert(new_list->end(), &all_units.get()[0],
+                     &all_units.get()[len]);
+  }
+  std::sort(new_list->begin(), new_list->end(),
+            [](icu::MeasureUnit a, icu::MeasureUnit b) {
+              return strcmp(a.getSubtype(), b.getSubtype()) < 0;
+            });
+
+  isolate->set_icu_units(new_list);
+  return new_list;
+}
+
+const char* index_to_unit(Isolate* isolate, size_t index) {
+  const std::vector<icu::MeasureUnit>* unit_list = GetUnitList(isolate);
+  CHECK(index > 0 && index <= unit_list->size());
+  return unit_list->at(index - 1).getSubtype();
+}
+
+struct UnitWithIndex {
+  size_t index;
+  icu::MeasureUnit unit;
+};
+
+struct UnitPair {
+  UnitWithIndex numerator;
+  UnitWithIndex denominator;
+};
+
+Maybe<UnitWithIndex> IsSanctionedUnitIdentifier(Isolate* isolate,
+                                                const std::string& unit) {
+  const std::vector<icu::MeasureUnit>* unit_list = GetUnitList(isolate);
+  UErrorCode status = U_ZERO_ERROR;
+  CHECK(U_SUCCESS(status));
+  std::vector<const icu::MeasureUnit>::iterator it = std::find_if(
+      unit_list->begin(), unit_list->end(), [=](icu::MeasureUnit candidate) {
+        return unit == candidate.getSubtype();
+      });
+  if (it == unit_list->end()) return Nothing<UnitWithIndex>();
+  // +1 here because we reserve 0 for undefined.
+  size_t index = std::distance(unit_list->begin(), it) + 1;
+  return Just<UnitWithIndex>({index, *it});
+}
+
+Maybe<UnitPair> IsWellFormedUnitIdentifier(Isolate* isolate,
+                                           const std::string& unit) {
+  // 1. If the result of IsSanctionedUnitIdentifier(unitIdentifier) is true,
+  // then
+  Maybe<UnitWithIndex> maybe_numerator =
+      IsSanctionedUnitIdentifier(isolate, unit);
+  if (maybe_numerator.IsJust()) {
+    // a. Return true.
+    return Just<UnitPair>(
+        {maybe_numerator.FromJust(), {0, icu::NoUnit::base()}});
+  }
+  // 2. If the substring "-per-" does not occur exactly once in unitIdentifier,
+  // then
+  size_t first_per = unit.find("-per-");
+  if (first_per == std::string::npos ||
+      unit.find("-per-", first_per + 5) != std::string::npos) {
+    // a. Return false.
+    return Nothing<UnitPair>();
+  }
+  // 3. Let numerator be the substring of unitIdentifier from the beginning to
+  // just before "-per-".
+  std::string numerator = unit.substr(0, first_per);
+
+  // 4. If the result of IsSanctionedUnitIdentifier(numerator) is false, then
+  maybe_numerator = IsSanctionedUnitIdentifier(isolate, numerator);
+  if (maybe_numerator.IsNothing()) {
+    // a. Return false.
+    return Nothing<UnitPair>();
+  }
+  // 5. Let denominator be the substring of unitIdentifier from just after
+  // "-per-" to the end.
+  std::string denominator = unit.substr(first_per + 5);
+
+  // 6. If the result of IsSanctionedUnitIdentifier(denominator) is false, then
+  Maybe<UnitWithIndex> maybe_denominator =
+      IsSanctionedUnitIdentifier(isolate, denominator);
+  if (maybe_denominator.IsNothing()) {
+    // a. Return false.
+    return Nothing<UnitPair>();
+  }
+  // 7. Return true.
+  return Just<UnitPair>(
+      {maybe_numerator.FromJust(), maybe_denominator.FromJust()});
+}
+
 }  // namespace
 
 namespace {
@@ -138,7 +322,30 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
               isolate, options, factory->currencyDisplay_string(),
               number_format_holder->CurrencyDisplayAsString(), kDontThrow)
               .FromJust());
+    if (FLAG_harmony_intl_numberformat_unified) {
+      CHECK(JSReceiver::CreateDataProperty(
+                isolate, options, factory->currencySign_string(),
+                number_format_holder->CurrencySignAsString(), kDontThrow)
+                .FromJust());
+    }
   }
+
+  if (FLAG_harmony_intl_numberformat_unified) {
+    if (number_format_holder->unit_index() > 0) {
+      CHECK(JSReceiver::CreateDataProperty(
+                isolate, options, factory->unit_string(),
+                number_format_holder->unit(isolate), kDontThrow)
+                .FromJust());
+    }
+    if (number_format_holder->style() == Style::UNIT ||
+        number_format_holder->style() == Style::PERCENT) {
+      CHECK(JSReceiver::CreateDataProperty(
+                isolate, options, factory->unitDisplay_string(),
+                number_format_holder->UnitDisplayAsString(), kDontThrow)
+                .FromJust());
+    }
+  }
+
   CHECK(JSReceiver::CreateDataProperty(
             isolate, options, factory->minimumIntegerDigits_string(),
             factory->NewNumberFromInt(
@@ -177,6 +384,20 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
             factory->ToBoolean(number_format_holder->use_grouping()),
             kDontThrow)
             .FromJust());
+  if (FLAG_harmony_intl_numberformat_unified) {
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->notation_string(),
+              number_format_holder->NotationAsString(), kDontThrow)
+              .FromJust());
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->compactDisplay_string(),
+              number_format_holder->CompactDisplayAsString(), kDontThrow)
+              .FromJust());
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->signDisplay_string(),
+              number_format_holder->SignDisplayAsString(), kDontThrow)
+              .FromJust());
+  }
   return options;
 }
 
@@ -265,13 +486,25 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
   number_format->set_locale(*locale_str);
 
   // 11. Let dataLocale be r.[[dataLocale]].
-  //
+
+  icu::number::LocalizedNumberFormatter icu_number_formatter =
+      icu::number::NumberFormatter::withLocale(r.icu_locale)
+          .roundingMode(UNUM_ROUND_HALFUP);
+
   // 12. Let style be ? GetOption(options, "style", "string",  « "decimal",
   // "percent", "currency" », "decimal").
   const char* service = "Intl.NumberFormat";
+
+  std::vector<const char*> style_str_values({"decimal", "percent", "currency"});
+  std::vector<Style> style_enum_values(
+      {Style::DECIMAL, Style::PERCENT, Style::CURRENCY});
+  if (FLAG_harmony_intl_numberformat_unified) {
+    style_str_values.push_back("unit");
+    style_enum_values.push_back(Style::UNIT);
+  }
   Maybe<Style> maybe_style = Intl::GetStringOption<Style>(
-      isolate, options, "style", service, {"decimal", "percent", "currency"},
-      {Style::DECIMAL, Style::PERCENT, Style::CURRENCY}, Style::DECIMAL);
+      isolate, options, "style", service, style_str_values, style_enum_values,
+      Style::DECIMAL);
   MAYBE_RETURN(maybe_style, MaybeHandle<JSNumberFormat>());
   Style style = maybe_style.FromJust();
 
@@ -322,19 +555,111 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
 
   // 18. Let currencyDisplay be ? GetOption(options, "currencyDisplay",
   // "string", « "code",  "symbol", "name" », "symbol").
-  Maybe<CurrencyDisplay> maybe_currencyDisplay =
+  std::vector<const char*> currency_display_str_values(
+      {"code", "symbol", "name"});
+  std::vector<CurrencyDisplay> currency_display_enum_values(
+      {CurrencyDisplay::CODE, CurrencyDisplay::SYMBOL, CurrencyDisplay::NAME});
+  if (FLAG_harmony_intl_numberformat_unified) {
+    currency_display_str_values.push_back("narrow-symbol");
+    currency_display_enum_values.push_back(CurrencyDisplay::NARROW_SYMBOL);
+  }
+  Maybe<CurrencyDisplay> maybe_currency_display =
       Intl::GetStringOption<CurrencyDisplay>(
           isolate, options, "currencyDisplay", service,
-          {"code", "symbol", "name"},
-          {CurrencyDisplay::CODE, CurrencyDisplay::SYMBOL,
-           CurrencyDisplay::NAME},
+          currency_display_str_values, currency_display_enum_values,
           CurrencyDisplay::SYMBOL);
-  MAYBE_RETURN(maybe_currencyDisplay, MaybeHandle<JSNumberFormat>());
-  CurrencyDisplay currency_display = maybe_currencyDisplay.FromJust();
+  MAYBE_RETURN(maybe_currency_display, MaybeHandle<JSNumberFormat>());
+  CurrencyDisplay currency_display = maybe_currency_display.FromJust();
 
-  icu::number::LocalizedNumberFormatter icu_number_formatter =
-      icu::number::NumberFormatter::withLocale(r.icu_locale)
-          .roundingMode(UNUM_ROUND_HALFUP);
+  CurrencySign currency_sign = CurrencySign::STANDARD;
+  if (FLAG_harmony_intl_numberformat_unified) {
+    // Let currencySign be ? GetOption(options, "currencySign", "string", «
+    // "standard",  "accounting" », "standard").
+    Maybe<CurrencySign> maybe_currency_sign =
+        Intl::GetStringOption<CurrencySign>(
+            isolate, options, "currencySign", service,
+            {"standard", "accounting"},
+            {CurrencySign::STANDARD, CurrencySign::ACCOUNTING},
+            CurrencySign::STANDARD);
+    MAYBE_RETURN(maybe_currency_sign, MaybeHandle<JSNumberFormat>());
+    currency_sign = maybe_currency_sign.FromJust();
+
+    // Let unit be ? GetOption(options, "unit", "string", undefined, undefined).
+    std::unique_ptr<char[]> unit_cstr;
+    Maybe<bool> found_unit = Intl::GetStringOption(
+        isolate, options, "unit", empty_values, service, &unit_cstr);
+    MAYBE_RETURN(found_unit, MaybeHandle<JSNumberFormat>());
+
+    std::string unit;
+    if (found_unit.FromJust()) {
+      DCHECK_NOT_NULL(unit_cstr.get());
+      unit = unit_cstr.get();
+    }
+
+    // Let unitDisplay be ? GetOption(options, "unitDisplay", "string", «
+    // "short", "narrow", "long" »,  "short").
+    Maybe<UnitDisplay> maybe_unit_display = Intl::GetStringOption<UnitDisplay>(
+        isolate, options, "unitDisplay", service, {"short", "narrow", "long"},
+        {UnitDisplay::SHORT, UnitDisplay::NARROW, UnitDisplay::LONG},
+        UnitDisplay::SHORT);
+    MAYBE_RETURN(maybe_unit_display, MaybeHandle<JSNumberFormat>());
+    UnitDisplay unit_display = maybe_unit_display.FromJust();
+
+    // If style is "percent", then
+    if (style == Style::PERCENT) {
+      // Let unit be "concentr-percent".
+      unit = "percent";
+    }
+    // If style is "unit" or "percent", then
+    if (style == Style::PERCENT || style == Style::UNIT) {
+      // If unit is undefined, throw a TypeError exception.
+      if (unit == "") {
+        THROW_NEW_ERROR(
+            isolate,
+            NewTypeError(MessageTemplate::kInvalidUnit,
+                         factory->NewStringFromStaticChars("Intl.NumberFormat"),
+                         factory->NewStringFromStaticChars("")),
+            JSNumberFormat);
+      }
+
+      // If the result of IsWellFormedUnitIdentifier(unit) is false, throw a
+      // RangeError exception.
+      Maybe<UnitPair> maybe_wellformed =
+          IsWellFormedUnitIdentifier(isolate, unit);
+      if (maybe_wellformed.IsNothing()) {
+        THROW_NEW_ERROR(
+            isolate,
+            NewRangeError(
+                MessageTemplate::kInvalidUnit,
+                factory->NewStringFromStaticChars("Intl.NumberFormat"),
+                factory->NewStringFromAsciiChecked(unit.c_str())),
+            JSNumberFormat);
+      }
+      UnitPair unit_pair = maybe_wellformed.FromJust();
+
+      // Set intlObj.[[Unit]] to unit.
+      number_format->set_unit_index(unit_pair.numerator.index);
+      number_format->set_per_unit_index(unit_pair.denominator.index);
+      if (unit_pair.numerator.index > 0) {
+        icu_number_formatter =
+            icu_number_formatter.unit(unit_pair.numerator.unit);
+      }
+      if (unit_pair.denominator.index > 0) {
+        icu_number_formatter =
+            icu_number_formatter.perUnit(unit_pair.denominator.unit);
+      }
+
+      // Set intlObj.[[UnitDisplay]] to unitDisplay.
+      number_format->set_unit_display(unit_display);
+      // The default unitWidth is SHORT in ICU and that mapped from
+      // Symbol so we can skip the setting for optimization.
+      if (unit_display != UnitDisplay::SHORT) {
+        icu_number_formatter =
+            icu_number_formatter.unitWidth(ToUNumberUnitWidth(unit_display));
+      }
+    }
+  }
+
   if (style == Style::PERCENT) {
     icu_number_formatter = icu_number_formatter.unit(icu::NoUnit::percent())
                                .scale(icu::number::Scale::powerOfTen(2));
@@ -364,6 +689,9 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
             ToUNumberUnitWidth(currency_display));
       }
       CHECK(U_SUCCESS(status));
+    }
+    if (FLAG_harmony_intl_numberformat_unified) {
+      number_format->set_currency_sign(currency_sign);
     }
   }
 
@@ -421,6 +749,40 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
             digit_options.minimum_integer_digits));
   }
 
+  if (FLAG_harmony_intl_numberformat_unified) {
+    // Let notation be ? GetOption(options, "notation", "string", « "standard",
+    // "scientific",  "engineering", "compact" », "standard").
+    Maybe<Notation> maybe_notation = Intl::GetStringOption<Notation>(
+        isolate, options, "notation", service,
+        {"standard", "scientific", "engineering", "compact"},
+        {Notation::STANDARD, Notation::SCIENTIFIC, Notation::ENGINEERING,
+         Notation::COMPACT},
+        Notation::STANDARD);
+    MAYBE_RETURN(maybe_notation, MaybeHandle<JSNumberFormat>());
+    Notation notation = maybe_notation.FromJust();
+
+    // Set numberFormat.[[Notation]] to notation.
+    number_format->set_notation(notation);
+
+    // Let compactDisplay be ? GetOption(options, "compactDisplay", "string", «
+    // "short", "long" »,  "short").
+    Maybe<CompactDisplay> maybe_compact_display =
+        Intl::GetStringOption<CompactDisplay>(
+            isolate, options, "compactDisplay", service, {"short", "long"},
+            {CompactDisplay::SHORT, CompactDisplay::LONG},
+            CompactDisplay::SHORT);
+    MAYBE_RETURN(maybe_compact_display, MaybeHandle<JSNumberFormat>());
+    CompactDisplay compact_display = maybe_compact_display.FromJust();
+
+    // Set numberFormat.[[CompactDisplay]] to compactDisplay.
+    number_format->set_compact_display(compact_display);
+    // The default notation in ICU is Simple, which mapped from STANDARD
+    // so we can skip setting it.
+    if (notation != Notation::STANDARD) {
+      icu_number_formatter = icu_number_formatter.notation(
+          ToICUNotation(notation, compact_display));
+    }
+  }
   // 23. Let useGrouping be ? GetOption(options, "useGrouping", "boolean",
   // undefined, true).
   bool use_grouping = true;
@@ -432,6 +794,31 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
   if (!use_grouping) {
     icu_number_formatter = icu_number_formatter.grouping(
         UNumberGroupingStrategy::UNUM_GROUPING_OFF);
+  }
+
+  if (FLAG_harmony_intl_numberformat_unified) {
+    // Let signDisplay be ? GetOption(options, "signDisplay", "string", «
+    // "auto", "never", "always",  "except-zero" », "auto").
+    Maybe<SignDisplay> maybe_sign_display = Intl::GetStringOption<SignDisplay>(
+        isolate, options, "signDisplay", service,
+        {"auto", "never", "always", "except-zero"},
+        {SignDisplay::AUTO, SignDisplay::NEVER, SignDisplay::ALWAYS,
+         SignDisplay::EXCEPT_ZERO},
+        SignDisplay::AUTO);
+    MAYBE_RETURN(maybe_sign_display, MaybeHandle<JSNumberFormat>());
+    SignDisplay sign_display = maybe_sign_display.FromJust();
+
+    // Set numberFormat.[[SignDisplay]] to signDisplay.
+    number_format->set_sign_display(sign_display);
+
+    // The default sign in ICU is UNUM_SIGN_AUTO which is mapped from
+    // SignDisplay::AUTO and CurrencySign::STANDARD so we can skip setting
+    // under that values for optimization.
+    if (sign_display != SignDisplay::AUTO ||
+        currency_sign != CurrencySign::STANDARD) {
+      icu_number_formatter = icu_number_formatter.sign(
+          ToUNumberSignDisplay(sign_display, currency_sign));
+    }
   }
 
   // 25. Let dataLocaleData be localeData.[[<dataLocale>]].
@@ -499,6 +886,20 @@ Handle<String> JSNumberFormat::CurrencySignAsString() const {
     case CurrencySign::COUNT:
       UNREACHABLE();
   }
+}
+
+Handle<String> JSNumberFormat::unit(Isolate* isolate) const {
+  std::string unit;
+  size_t unit_index = this->unit_index();
+  if (unit_index == 0) {
+    return isolate->factory()->NewStringFromAsciiChecked(unit.c_str());
+  }
+  unit = index_to_unit(isolate, unit_index);
+  size_t per_unit_index = this->per_unit_index();
+  if (per_unit_index > 0) {
+    unit.append("-per-").append(index_to_unit(isolate, per_unit_index));
+  }
+  return isolate->factory()->NewStringFromAsciiChecked(unit.c_str());
 }
 
 Handle<String> JSNumberFormat::UnitDisplayAsString() const {
@@ -606,8 +1007,12 @@ MaybeHandle<String> JSNumberFormat::FormatNumber(
     const icu::number::LocalizedNumberFormatter& number_format, double number) {
   UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString result =
-      number_format.formatDouble(number, status).toString(status);
-  CHECK(U_SUCCESS(status));
+      number_format.formatDouble(number, status).toString();
+  if (U_FAILURE(status)) {
+    // This happen because of icu data trimming trim out "unit".
+    // See https://bugs.chromium.org/p/v8/issues/detail?id=8641
+    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kIcuError), String);
+  }
 
   return isolate->factory()->NewStringFromTwoByte(Vector<const uint16_t>(
       reinterpret_cast<const uint16_t*>(result.getBuffer()), result.length()));

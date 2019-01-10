@@ -1,0 +1,22 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --harmony-intl-numberformat-unified
+
+// Test default
+let nf = new Intl.NumberFormat();
+assertEquals("short", nf.resolvedOptions().compactDisplay);
+
+nf = new Intl.NumberFormat("en");
+assertEquals("short", nf.resolvedOptions().compactDisplay);
+
+const testData = [
+    ["short"],
+    ["long"],
+];
+
+for (const [compactDisplay] of testData) {
+  nf = new Intl.NumberFormat("en", {compactDisplay});
+  assertEquals(compactDisplay, nf.resolvedOptions().compactDisplay);
+}
