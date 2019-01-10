@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02c52e18_f9f67ce9",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-10T15:36:22Z",
+      "side": 1,
+      "message": "Could it be that this line only changed a DCHECK crash into a segfault?\n\nRecordCallPosition records information for the GC which is used during a stack walk. However, since this is a tail call here, which is in essence just a jump, this call position will never be seen by the GC. Afaict, you only generate dead information here.\n\nThe problem is actually in https://cs.chromium.org/chromium/src/v8/src/ia32/assembler-ia32.cc?q\u003dassembler-ia32.cc\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d1682. The address the the wasm_code which is passed to the code generator is the index of the wasm function which should be called. Later when the generated code is added to the wasm-code-manager, this index is patched with the actual target address.\n\nHowever, the special handling in the jmp function in the ia32 assembler for wasm calls was missing, so the assembler thought the index was an absolute address and calculated a relative address from it. This caused the weird number you called \"code management explosion\".\n\nThe solution is to add special handling in the jmp function in the assembler:\n\n--- a/src/ia32/assembler-ia32.cc\n+++ b/src/ia32/assembler-ia32.cc\n@@ -1678,6 +1678,8 @@ void Assembler::jmp(Address entry, RelocInfo::Mode rmode) {\n   EMIT(0xE9);\n   if (RelocInfo::IsRuntimeEntry(rmode)) {\n     emit(entry, rmode);\n+//   } else if (RelocInfo::IsWasmCall(rmode)) {\n+//     emit (entry, rmode);\n   } else {\n     emit(entry - (reinterpret_cast\u003cAddress\u003e(pc_) + sizeof(int32_t)), rmode);\n   }",
+      "range": {
+        "startLine": 743,
+        "startChar": 6,
+        "endLine": 743,
+        "endChar": 24
+      },
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19c599c6_9fbff4a9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2696,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-10T15:36:22Z",
+      "side": 1,
+      "message": "The code here looks quite similar to the code in BuildWasmReturnCall. I think we should consider sharing code between these functions, instead of copying the code.",
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e35e64aa_5bc2509f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2881,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-10T15:36:22Z",
+      "side": 1,
+      "message": "Same here, although I\u0027m not sure because this function is quite short.",
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c5b2863_9d3673b7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2892,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-10T15:36:22Z",
+      "side": 1,
+      "message": "I think it actually gets patched at compilation now, when the generated code is passed to the wasm-code-manager.",
+      "range": {
+        "startLine": 2892,
+        "startChar": 61,
+        "endLine": 2892,
+        "endChar": 74
+      },
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec5c3fb3_221bbf71",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2899,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-10T15:36:22Z",
+      "side": 1,
+      "message": "Same here. It would be nice to share the code here with CallIndirect.",
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c4903a2_04bdbed2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-10T15:36:22Z",
+      "side": 1,
+      "message": "Don\u0027t you also have to check `CanTailCall` here?",
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45666a12_60b4fcb2",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-10T15:36:22Z",
+      "side": 1,
+      "message": "Also here I wonder if you could share code with the kExprCall case.",
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

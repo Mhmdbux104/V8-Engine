@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0989a3fa_15da6071",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-10T15:36:22Z",
+      "side": 1,
+      "message": "It seems like the most consistent test name in this file would be Run_WasmReturnCallFactorial.\n\nIn the WebAssembly spec the feature is called ReturnCall everywhere. I think we should stick to that name in V8 as far as possible, so I would prefer to use \"ReturnCall\" in the test name.",
+      "range": {
+        "startLine": 147,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 31
+      },
+      "revId": "a38c2ca2d4e48d619f38fd7a1f20c3a3dec704df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ea69f3b_29ead536",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-10T15:36:22Z",
+      "side": 1,
+      "message": "I think it would be nice to have this code in a helper function.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 5
+      },
+      "revId": "a38c2ca2d4e48d619f38fd7a1f20c3a3dec704df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff2f4529_390d31f8",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-10T15:36:22Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 199,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 5
+      },
+      "revId": "a38c2ca2d4e48d619f38fd7a1f20c3a3dec704df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9e13423_82dc8445",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-10T15:36:22Z",
+      "side": 1,
+      "message": "I think you could use the return value of AddSignature here.",
+      "range": {
+        "startLine": 230,
+        "startChar": 43,
+        "endLine": 230,
+        "endChar": 44
+      },
+      "revId": "a38c2ca2d4e48d619f38fd7a1f20c3a3dec704df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb6f317_3bb3e553",
+        "filename": "test/cctest/wasm/test-run-wasm-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-10T15:36:22Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 237,
+        "startChar": 16,
+        "endLine": 237,
+        "endChar": 17
+      },
+      "revId": "a38c2ca2d4e48d619f38fd7a1f20c3a3dec704df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
