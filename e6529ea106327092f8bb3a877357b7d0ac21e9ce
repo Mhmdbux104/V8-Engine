@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32165e8e_972ea6bc",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3619,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-01-10T18:30:29Z",
+      "side": 1,
+      "message": "Nice",
+      "range": {
+        "startLine": 3619,
+        "startChar": 0,
+        "endLine": 3619,
+        "endChar": 38
+      },
+      "revId": "e6529ea106327092f8bb3a877357b7d0ac21e9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e878be6_e95f60e7",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-01-10T18:30:29Z",
+      "side": 1,
+      "message": "Don\u0027t we already have reduction tests?\n\nWASM_SIMD_BOOL_REDUCTION_TEST",
+      "range": {
+        "startLine": 2332,
+        "startChar": 0,
+        "endLine": 2332,
+        "endChar": 79
+      },
+      "revId": "e6529ea106327092f8bb3a877357b7d0ac21e9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
