@@ -144,6 +144,10 @@ Handle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
                                  ULOC_FULLNAME_CAPACITY, status);
 
   std::string locale;
+  // We clone the icu::Locale because we don't want the
+  // icu_collator to be affected when we remove the collation key
+  // below.
+  icu::Locale new_icu_locale = icu_locale;
   if (length > 0 && U_SUCCESS(status)) {
     const char* collation_value =
         uloc_toUnicodeLocaleType(collation_key, legacy_collation_value);
@@ -158,25 +162,28 @@ Handle<JSObject> JSCollator::ResolvedOptions(Isolate* isolate,
       // https://tc39.github.io/ecma402/#sec-properties-of-intl-collator-instances
       collation = "default";
 
-      // We clone the icu::Locale because we don't want the
-      // icu_collator to be affected when we remove the collation key
-      // below.
-      icu::Locale new_icu_locale = icu_locale;
 
       // The spec forbids the search as a collation value in the
       // locale tag, so let's filter it out.
       status = U_ZERO_ERROR;
       new_icu_locale.setKeywordValue(legacy_collation_key, nullptr, status);
       CHECK(U_SUCCESS(status));
-
-      locale = Intl::ToLanguageTag(new_icu_locale).FromJust();
     } else {
       collation = collation_value;
-      locale = Intl::ToLanguageTag(icu_locale).FromJust();
     }
-  } else {
-    locale = Intl::ToLanguageTag(icu_locale).FromJust();
   }
+  if (collator->is_kf_in_locale()) {
+    status = U_ZERO_ERROR;
+    new_icu_locale.setUnicodeKeywordValue("kf", case_first, status);
+    CHECK(U_SUCCESS(status));
+  }
+  if (collator->is_kn_in_locale()) {
+    status = U_ZERO_ERROR;
+    new_icu_locale.setUnicodeKeywordValue("kn", numeric ? "true" : "false",
+                                          status);
+    CHECK(U_SUCCESS(status));
+  }
+  locale = Intl::ToLanguageTag(new_icu_locale).FromJust();
 
   // 5. For each row of Table 2, except the header row, in table order, do
   //    ...
@@ -252,6 +259,7 @@ MaybeHandle<JSCollator> JSCollator::Initialize(Isolate* isolate,
                                                Handle<JSCollator> collator,
                                                Handle<Object> locales,
                                                Handle<Object> options_obj) {
+  collator->set_flags(0);
   // 1. Let requestedLocales be ? CanonicalizeLocaleList(locales).
   Maybe<std::vector<std::string>> maybe_requested_locales =
       Intl::CanonicalizeLocaleList(isolate, locales);
@@ -390,10 +398,18 @@ MaybeHandle<JSCollator> JSCollator::Initialize(Isolate* isolate,
   status = U_ZERO_ERROR;
   if (found_numeric.FromJust()) {
     SetNumericOption(icu_collator.get(), numeric);
+    auto kn_extension_it = r.extensions.find("kn");
+    if (kn_extension_it != r.extensions.end()) {
+      // if the kn in the locale u extension match the one from the options,
+      // we set is_kn_in_locale to true.
+      collator->set_is_kn_in_locale((kn_extension_it->second == "true") ==
+                                    numeric);
+    }
   } else {
     auto kn_extension_it = r.extensions.find("kn");
     if (kn_extension_it != r.extensions.end()) {
       SetNumericOption(icu_collator.get(), (kn_extension_it->second == "true"));
+      collator->set_is_kn_in_locale(true);
     }
   }
 
@@ -405,11 +421,19 @@ MaybeHandle<JSCollator> JSCollator::Initialize(Isolate* isolate,
   // passed in through the unicode extensions.
   if (case_first != Intl::CaseFirst::kUndefined) {
     SetCaseFirstOption(icu_collator.get(), case_first);
+    auto kf_extension_it = r.extensions.find("kf");
+    if (kf_extension_it != r.extensions.end()) {
+      // if the kf in the locale u extension match the one from the options,
+      // we set is_kf_in_locale to true.
+      collator->set_is_kf_in_locale(
+          ToCaseFirst(kf_extension_it->second.c_str()) == case_first);
+    }
   } else {
     auto kf_extension_it = r.extensions.find("kf");
     if (kf_extension_it != r.extensions.end()) {
       SetCaseFirstOption(icu_collator.get(),
                          ToCaseFirst(kf_extension_it->second.c_str()));
+      collator->set_is_kf_in_locale(true);
     }
   }
 

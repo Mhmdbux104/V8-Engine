@@ -535,6 +535,9 @@
   # https://bugs.chromium.org/p/v8/issues/detail?id=7482
   'intl402/DateTimeFormat/prototype/resolvedOptions/resolved-locale-with-hc-unicode': [FAIL],
 
+  # https://bugs.chromium.org/p/v8/issues/detail?id=7481
+  'intl402/Collator/missing-unicode-ext-value-defaults-to-true': [FAIL],
+
   # https://bugs.chromium.org/p/v8/issues/detail?id=7483
   'annexB/built-ins/Function/createdynfn-html-close-comment-params': [FAIL],
 
