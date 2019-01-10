@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cc7e077d_5be24fff",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-10T02:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762f9d7b_7ad3c554",
+      "revId": "c9b2b073afde4cd57a0c789785a8e7eedbfc4aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "130d33eb_1657ae93",
         "filename": "src/snapshot/embedded-file-writer.cc",
         "patchSetId": 9
@@ -30,6 +48,30 @@
       "writtenOn": "2019-01-09T21:52:03Z",
       "side": 1,
       "message": "These undef happens for all code path which may not define the macro. Could we undef them only if they are defined?",
+      "range": {
+        "startLine": 565,
+        "startChar": 7,
+        "endLine": 565,
+        "endChar": 33
+      },
+      "revId": "c9b2b073afde4cd57a0c789785a8e7eedbfc4aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91491f7d_dfa9450d",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-10T02:27:27Z",
+      "side": 1,
+      "message": "I lean towards leaving these undefs here since that\u0027s is how it is for V8_COMPILER_IS_MSVC.\n\nAs far as I can tell, the only reason for these undefs is to keep \u0027git cl upload\u0027s style checks happy.",
+      "parentUuid": "130d33eb_1657ae93",
       "range": {
         "startLine": 565,
         "startChar": 7,

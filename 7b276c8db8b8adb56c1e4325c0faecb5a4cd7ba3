@@ -34,6 +34,24 @@
       "revId": "7b276c8db8b8adb56c1e4325c0faecb5a4cd7ba3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "970062f6_99dbeb09",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-10T02:27:27Z",
+      "side": 1,
+      "message": "I spoke to Tom in person and made sure the values are correct, then added comments as to where I got them from.",
+      "parentUuid": "6acbd70a_33dc5be9",
+      "revId": "7b276c8db8b8adb56c1e4325c0faecb5a4cd7ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
