@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab5447fa_3973fc08",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-10T13:23:33Z",
+      "side": 1,
+      "message": "Please change the parameter to a const reference. This way, the caller can create a copy of the shared_ptr if needed, but we don\u0027t create it if it\u0027s not needed. (It\u0027s currently always needed, but this decision should be made by the callee, not the caller.)",
+      "revId": "83a00f17706c26b823eb8ae6c40f0c351d0a9b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
