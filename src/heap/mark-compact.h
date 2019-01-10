@@ -32,8 +32,9 @@ template <typename ConcreteState, AccessMode access_mode>
 class MarkingStateBase {
  public:
   V8_INLINE MarkBit MarkBitFrom(HeapObject obj) {
-    return MarkBitFrom(MemoryChunk::FromAddress(obj->address()),
-                       obj->address());
+    // Note: this can use obj->ptr() instead of obj->address() because
+    // MarkBitFrom (via AddressToMarkbitIndex) discards the tag bit anyway.
+    return MarkBitFrom(MemoryChunk::FromHeapObject(obj), obj->ptr());
   }
 
   V8_INLINE MarkBit MarkBitFrom(MemoryChunk* p, Address addr) {
