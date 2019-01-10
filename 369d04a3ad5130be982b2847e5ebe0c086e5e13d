@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e89488c2_e077931e",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-10T22:56:31Z",
+      "side": 1,
+      "message": "The observation that this can only apply to if-statements is a good one, thanks (it\u0027s been too long since I\u0027ve written real code...).\n\nI\u0027ve moved the copying to ParseIfStatement. To avoid creating a new Parser method just for this, I\u0027ve done a nullptr check inline (which should handle the PreParser case). Let me know if you don\u0027t like that branch, and I can add a new method (CopyLabels?) instead.",
+      "parentUuid": "24999932_321b6a71",
+      "revId": "369d04a3ad5130be982b2847e5ebe0c086e5e13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a49ee6bc_170b8da6",
         "filename": "test/mjsunit/regress/regress-917215.js",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "369d04a3ad5130be982b2847e5ebe0c086e5e13d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b77a2735_10c080dd",
+        "filename": "test/mjsunit/regress/regress-917215.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-10T22:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a49ee6bc_170b8da6",
+      "range": {
+        "startLine": 6,
+        "startChar": 5,
+        "endLine": 6,
+        "endChar": 14
+      },
+      "revId": "369d04a3ad5130be982b2847e5ebe0c086e5e13d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
