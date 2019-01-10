@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34089877_34c38eb1",
+        "filename": "src/base/bits.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-10T13:10:10Z",
+      "side": 1,
+      "message": "It is tested, that\u0027s how UBSan found it ;-)\n\nI believe there is no way to write a non-UBSan test that fails here, because all C++ compilers we know about currently emit machine code for this that does what we want. We just can\u0027t rely on that always being the case, because UB.",
+      "parentUuid": "00760930_bb5b34a8",
+      "revId": "b6daf523a439d910806c14c453915a979a1c4971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69f828cf_418ad3be",
         "filename": "src/base/utils/random-number-generator.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "b6daf523a439d910806c14c453915a979a1c4971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e56069a2_4decd8ac",
+        "filename": "src/base/utils/random-number-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-10T13:10:10Z",
+      "side": 1,
+      "message": "Done. (Because \"INT32_MAX\" is shorter than \"std::numeric_limits\u003cint\u003e::max()\". But yeah, we should use numeric_limits consistently.)",
+      "parentUuid": "69f828cf_418ad3be",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "b6daf523a439d910806c14c453915a979a1c4971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
