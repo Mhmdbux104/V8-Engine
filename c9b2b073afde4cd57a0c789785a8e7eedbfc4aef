@@ -105,6 +105,30 @@
       "revId": "c9b2b073afde4cd57a0c789785a8e7eedbfc4aef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d054c9df_6eacc8ee",
+        "filename": "src/snapshot/embedded-file-writer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1312654
+      },
+      "writtenOn": "2019-01-10T19:49:00Z",
+      "side": 1,
+      "message": "Done.\n\nThis makes more sense after I stared at the macros effective scopes.",
+      "parentUuid": "3235f97b_363a56f0",
+      "range": {
+        "startLine": 565,
+        "startChar": 7,
+        "endLine": 565,
+        "endChar": 33
+      },
+      "revId": "c9b2b073afde4cd57a0c789785a8e7eedbfc4aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
