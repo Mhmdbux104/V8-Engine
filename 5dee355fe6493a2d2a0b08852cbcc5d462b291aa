@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90ba4a64_0c226ad3",
+        "filename": "test/js-perf-test/Strings/string-startswith.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-01-10T10:47:03Z",
+      "side": 1,
+      "message": "off by 2 :)",
+      "revId": "5dee355fe6493a2d2a0b08852cbcc5d462b291aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bbcf2b6_3724fa2c",
+        "filename": "test/js-perf-test/Strings/string-startswith.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-01-10T10:47:03Z",
+      "side": 1,
+      "message": "Due to the missing `const` (or `var`/`let`) these end up creating globals, which might influence the benchmark results.",
+      "revId": "5dee355fe6493a2d2a0b08852cbcc5d462b291aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
