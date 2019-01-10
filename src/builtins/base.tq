@@ -1226,7 +1226,8 @@ LoadElementNoHole<FixedDoubleArray>(implicit context: Context)(
 }
 
 extern macro TransitionElementsKind(
-    JSObject, Map, ElementsKind, ElementsKind): void labels Bailout;
+    JSObject, Map, constexpr ElementsKind,
+    constexpr ElementsKind): void labels Bailout;
 
 extern macro IsCallable(HeapObject): bool;
 extern macro IsJSArray(HeapObject): bool;
