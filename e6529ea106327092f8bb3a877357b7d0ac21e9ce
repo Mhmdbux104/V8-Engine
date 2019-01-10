@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11e2fa45_e99097d2",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3619,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-01-10T18:52:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "32165e8e_972ea6bc",
+      "range": {
+        "startLine": 3619,
+        "startChar": 0,
+        "endLine": 3619,
+        "endChar": 38
+      },
+      "revId": "e6529ea106327092f8bb3a877357b7d0ac21e9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e878be6_e95f60e7",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-10T18:30:29Z",
       "side": 1,
       "message": "Don\u0027t we already have reduction tests?\n\nWASM_SIMD_BOOL_REDUCTION_TEST",
+      "range": {
+        "startLine": 2332,
+        "startChar": 0,
+        "endLine": 2332,
+        "endChar": 79
+      },
+      "revId": "e6529ea106327092f8bb3a877357b7d0ac21e9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a795edf_816ef423",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-01-10T18:52:28Z",
+      "side": 1,
+      "message": "We do, but they test only by comparing against zero/non-zero values, for example -  WASM_IF(WASM_I32_EQ(WASM_GET_LOCAL(reduced), WASM_ZERO), WASM_RETURN1(WASM_ZERO)). \nAdding these as unit tests to check explicitly for return values of reduction operations. Thomas found this while integrating with the toolchain that the return values of the operations are all bits set to 1 (-1) instead of 1.",
+      "parentUuid": "4e878be6_e95f60e7",
       "range": {
         "startLine": 2332,
         "startChar": 0,
