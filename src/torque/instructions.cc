@@ -152,6 +152,7 @@ void CallCsaMacroAndBranchInstruction::TypeInstruction(
     Stack<const Type*> continuation_stack = *stack;
     continuation_stack.PushMany(
         LowerParameterTypes(macro->signature().labels[i].types));
+
     label_blocks[i]->SetInputTypes(std::move(continuation_stack));
   }
 
@@ -301,13 +302,14 @@ void LoadObjectFieldInstruction::TypeInstruction(Stack<const Type*>* stack,
 void StoreObjectFieldInstruction::TypeInstruction(Stack<const Type*>* stack,
                                                   ControlFlowGraph* cfg) const {
   auto value = stack->Pop();
-  const ClassType* stack_class_type = ClassType::DynamicCast(stack->Top());
-  if (!stack_class_type) {
+  const AggregateType* container_type =
+      AggregateType::DynamicCast(stack->Top());
+  if (!container_type) {
     ReportError(
         "first argument to a StoreObjectFieldInstruction instruction isn't a "
-        "class");
+        "class or struct");
   }
-  if (stack_class_type != class_type) {
+  if (stack->Top() != container_type) {
     ReportError(
         "first argument to a StoreObjectFieldInstruction doesn't match "
         "instruction's type");
