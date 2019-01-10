@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4a1555a1_0618db10",
+        "filename": "test/js-perf-test/Strings/string-startswith.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-10T11:17:48Z",
+      "side": 1,
+      "message": "Oops, mindlessly copied this from another file, should I fix this in a subsequent CL?",
+      "parentUuid": "90ba4a64_0c226ad3",
+      "revId": "5dee355fe6493a2d2a0b08852cbcc5d462b291aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bbcf2b6_3724fa2c",
         "filename": "test/js-perf-test/Strings/string-startswith.js",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-10T10:47:03Z",
       "side": 1,
       "message": "Due to the missing `const` (or `var`/`let`) these end up creating globals, which might influence the benchmark results.",
+      "revId": "5dee355fe6493a2d2a0b08852cbcc5d462b291aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b5a2245_d6fc4fca",
+        "filename": "test/js-perf-test/Strings/string-startswith.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1292588
+      },
+      "writtenOn": "2019-01-10T11:17:48Z",
+      "side": 1,
+      "message": "Another 🤦🏻‍♂️. Will make a follow-up promptly.",
+      "parentUuid": "5bbcf2b6_3724fa2c",
       "revId": "5dee355fe6493a2d2a0b08852cbcc5d462b291aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
