@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3e13afd_8c5ebf02",
+        "filename": "src/wasm/compilation-state-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-10T15:48:25Z",
+      "side": 1,
+      "message": "This class should live in module-compiler.cc, since it clearly contains compilation logic.",
+      "revId": "31a3b51f8e4ebf68ae2ac237f1ff186408e6c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75753d09_1ffb696e",
+        "filename": "src/wasm/compilation-state-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-10T15:48:25Z",
+      "side": 1,
+      "message": "This class should live in module-compiler.cc, since it clearly contains compilation logic.",
+      "revId": "31a3b51f8e4ebf68ae2ac237f1ff186408e6c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9377b10_11f76626",
+        "filename": "src/wasm/compilation-state-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-10T15:48:25Z",
+      "side": 1,
+      "message": "This line should probably be pulled out to the caller, as the state class should not be doing compilation logic.",
+      "revId": "31a3b51f8e4ebf68ae2ac237f1ff186408e6c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb4033b6_87020d0b",
+        "filename": "src/wasm/compilation-state-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-10T15:48:25Z",
+      "side": 1,
+      "message": "This method probably should not live on the CompilationState class, since it is really compilation logic, not datastructure logic. (I guess this method is the reason that those task classes got pulled into this file.)",
+      "revId": "31a3b51f8e4ebf68ae2ac237f1ff186408e6c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6cab722_b0e52314",
+        "filename": "src/wasm/compilation-state-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-10T15:48:25Z",
+      "side": 1,
+      "message": "I would support dropping the Impl suffix.",
+      "revId": "31a3b51f8e4ebf68ae2ac237f1ff186408e6c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90594e63_319b3b7b",
+        "filename": "src/wasm/compilation-state-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-10T15:48:25Z",
+      "side": 1,
+      "message": "Probably better to forward declare this and move the CC file.",
+      "revId": "31a3b51f8e4ebf68ae2ac237f1ff186408e6c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b8ca29_9d56cd6e",
+        "filename": "src/wasm/compilation-state-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-10T15:48:25Z",
+      "side": 1,
+      "message": "Can move to .cc file",
+      "revId": "31a3b51f8e4ebf68ae2ac237f1ff186408e6c12a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
