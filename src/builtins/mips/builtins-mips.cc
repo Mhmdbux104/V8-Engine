@@ -370,20 +370,20 @@ void Builtins::Generate_ConstructedNonConstructable(MacroAssembler* masm) {
   __ CallRuntime(Runtime::kThrowConstructedNonConstructable);
 }
 
-// Clobbers a2; preserves all other registers.
-static void Generate_CheckStackOverflow(MacroAssembler* masm, Register argc) {
+static void Generate_CheckStackOverflow(MacroAssembler* masm, Register argc,
+                                        Register scratch1, Register scratch2) {
   // Check the stack for overflow. We are not trying to catch
   // interruptions (e.g. debug break and preemption) here, so the "real stack
   // limit" is checked.
   Label okay;
-  __ LoadRoot(a2, RootIndex::kRealStackLimit);
-  // Make a2 the space we have left. The stack might already be overflowed
-  // here which will cause a2 to become negative.
-  __ Subu(a2, sp, a2);
+  __ LoadRoot(scratch1, RootIndex::kRealStackLimit);
+  // Make scratch1 the space we have left. The stack might already be overflowed
+  // here which will cause scratch1 to become negative.
+  __ Subu(scratch1, sp, scratch1);
   // Check if the arguments will overflow the stack.
-  __ sll(t3, argc, kPointerSizeLog2);
+  __ sll(scratch2, argc, kPointerSizeLog2);
   // Signed comparison.
-  __ Branch(&okay, gt, a2, Operand(t3));
+  __ Branch(&okay, gt, scratch1, Operand(scratch2));
 
   // Out of stack space.
   __ CallRuntime(Runtime::kThrowStackOverflow);
@@ -401,27 +401,21 @@ namespace {
 //      Address receiver, intptr_t argc, Address** args)>;
 void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
                              Builtins::Name entry_trampoline) {
-  // TODO(tzik): |root_register_value| is moved from sixth to first. Update
-  // JSEntryVariant and JSEntryTrampoline for it.
-
   Label invoke, handler_entry, exit;
-
-  static constexpr int kPushedStackSpace =
-      (kNumCalleeSaved + 1) * kPointerSize + kNumCalleeSavedFPU * kDoubleSize;
 
   {
     NoRootArrayScope no_root_array(masm);
 
     // Registers:
-    // a0: entry address
-    // a1: function
-    // a2: receiver
-    // a3: argc
+    // a0: root register value
+    // a1: entry address
+    // a2: function
+    // a3: receiver
     //
     // Stack:
     // 4 arg slots
+    // argc
     // argv
-    // root register value
 
     // Save callee saved registers on the stack.
     __ MultiPush(kCalleeSaved | ra.bit());
@@ -432,17 +426,9 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
     __ Move(kDoubleRegZero, 0.0);
 
     // Initialize the root register.
-    // C calling convention. The sixth argument is passed on the stack.
-    static constexpr int kOffsetToRootRegisterValue =
-        kPushedStackSpace + kCArgsSlotsSize +
-        EntryFrameConstants::kRootRegisterValueOffset;
-    __ lw(kRootRegister, MemOperand(sp, kOffsetToRootRegisterValue));
+    // C calling convention. The first argument is passed at a0.
+    __ mov(kRootRegister, a0);
   }
-
-  // Load argv in s0 register.
-  static constexpr int kOffsetToArgv =
-      kPushedStackSpace + kCArgsSlotsSize + EntryFrameConstants::kArgvOffset;
-  __ lw(s0, MemOperand(sp, kOffsetToArgv));
 
   // We build an EntryFrame.
   __ li(t3, Operand(-1));  // Push a bad frame pointer to fail if it is used.
@@ -456,11 +442,9 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   __ addiu(fp, sp, -EntryFrameConstants::kCallerFPOffset);
 
   // Registers:
-  // a0: entry_address
-  // a1: function
-  // a2: receiver_pointer
-  // a3: argc
-  // s0: argv
+  // a1: entry_address
+  // a2: function
+  // a3: receiver_pointer
   //
   // Stack:
   // caller fp          |
@@ -469,7 +453,8 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   // bad fp (0xFF...F)  |
   // callee saved registers + ra
   // 4 args slots
-  // args
+  // argc
+  // argv
 
   // If this is the outermost JS call, set js_entry_sp value.
   Label non_outermost_js;
@@ -517,18 +502,17 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   // saved values before returning a failure to C.
   //
   // Registers:
-  // a0: entry_address
-  // a1: function
-  // a2: receiver_pointer
-  // a3: argc
-  // s0: argv
+  // a1: entry_address
+  // a2: function
+  // a3: receiver_pointer
   //
   // Stack:
   // handler frame
   // entry frame
   // callee saved registers + ra
   // 4 args slots
-  // args
+  // argc
+  // argv
   //
   // Invoke the function by calling through JS entry trampoline builtin and
   // pop the faked function when we return.
@@ -586,11 +570,11 @@ void Builtins::Generate_JSRunMicrotasksEntry(MacroAssembler* masm) {
 static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
                                              bool is_construct) {
   // ----------- S t a t e -------------
-  //  -- a0: new.target
-  //  -- a1: function
-  //  -- a2: receiver_pointer
-  //  -- a3: argc
-  //  -- s0: argv
+  //  -- a1: new.target
+  //  -- a2: function
+  //  -- a3: receiver_pointer
+  //  -- [sp + 0 * kSystemPointerSize]: argc
+  //  -- [sp + 1 * kSystemPointerSize]: argv
   // -----------------------------------
 
   // Enter an internal frame.
@@ -604,38 +588,52 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     __ lw(cp, MemOperand(cp));
 
     // Push the function and the receiver onto the stack.
-    __ Push(a1, a2);
+    __ Push(a2, a3);
+
+    __ mov(a3, a1);
+    __ mov(a1, a2);
+
+    static constexpr int kStackArgumentOffset =
+        (kNumCalleeSaved + 1) * kPointerSize +
+        kNumCalleeSavedFPU * kDoubleSize + kCArgsSlotsSize;
+    __ lw(a2, MemOperand(fp));
+    __ lw(a0, MemOperand(
+                  a2, kStackArgumentOffset + EntryFrameConstants::kArgcOffset));
+    __ lw(a2, MemOperand(
+                  a2, kStackArgumentOffset + EntryFrameConstants::kArgvOffset));
+    // a0: argc
+    // a1: function
+    // a2: argv
+    // a3: new.target
 
     // Check if we have enough stack space to push all arguments.
-    // Clobbers a2.
-    Generate_CheckStackOverflow(masm, a3);
-
-    // Remember new.target.
-    __ mov(t1, a0);
+    // Clobbers t1 and t2.
+    Generate_CheckStackOverflow(masm, a0, t1, t2);
 
     // Copy arguments to the stack in a loop.
-    // a3: argc
-    // s0: argv, i.e. points to first arg
+    // a0: argc
+    // a2: argv, i.e. points to first arg
     Label loop, entry;
-    __ Lsa(t2, s0, a3, kPointerSizeLog2);
+    __ Lsa(t2, a2, a0, kPointerSizeLog2);
     __ b(&entry);
     __ nop();  // Branch delay slot nop.
     // t2 points past last arg.
     __ bind(&loop);
     __ lw(t0, MemOperand(s0));  // Read next parameter.
-    __ addiu(s0, s0, kPointerSize);
+    __ addiu(a2, a2, kPointerSize);
     __ lw(t0, MemOperand(t0));  // Dereference handle.
     __ push(t0);                // Push parameter.
     __ bind(&entry);
-    __ Branch(&loop, ne, s0, Operand(t2));
+    __ Branch(&loop, ne, a2, Operand(t2));
 
-    // Setup new.target and argc.
-    __ mov(a0, a3);
-    __ mov(a3, t1);
+    // a0: argc
+    // a1: function
+    // a3: new.target
 
     // Initialize all JavaScript callee-saved registers, since they will be seen
     // by the garbage collector as part of handlers.
     __ LoadRoot(t0, RootIndex::kUndefinedValue);
+    __ mov(a2, t0);
     __ mov(s1, t0);
     __ mov(s2, t0);
     __ mov(s3, t0);
