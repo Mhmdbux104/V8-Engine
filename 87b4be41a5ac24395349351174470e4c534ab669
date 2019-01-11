@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "a3a66c3b_fc000d55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-11T18:40:19Z",
+      "side": 1,
+      "message": "Please use tryjobs here since this is a substantial change to the test driver logic.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "87b4be41a5ac24395349351174470e4c534ab669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b750d62_596e1c1c",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-11T18:40:19Z",
+      "side": 1,
+      "message": "nit: Maybe change name so that it\u0027s clear that this is a generator now?",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 263,
+        "endChar": 11
+      },
+      "revId": "87b4be41a5ac24395349351174470e4c534ab669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "281a8170_36b50840",
         "filename": "tools/testrunner/local/fake_testsuite/testcfg.py",
         "patchSetId": 4
@@ -64,6 +110,29 @@
         "startChar": 17,
         "endLine": 19,
         "endChar": 76
+      },
+      "revId": "87b4be41a5ac24395349351174470e4c534ab669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "613ea106_2399bfdf",
+        "filename": "tools/testrunner/local/fake_testsuite/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-11T18:40:19Z",
+      "side": 1,
+      "message": "Could you implement this as a generator instead? That\u0027s what we aim for right?",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 23
       },
       "revId": "87b4be41a5ac24395349351174470e4c534ab669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
