@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69fb507c_fdf0b82a",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-11T15:21:09Z",
+      "side": 1,
+      "message": "What if there is no initializer? I wonder if we can replace initializer_position() with simply position(); as in, where it\u0027s declared. That\u0027s pretty close to the initializer and might be enough to replace the initializer_pos to use for figuring out what to do in case it\u0027s not assigned (or hole-check for lexical declarations). If we do that, we can drop setting the initializer_position in the rewriter as well, and simply set it upon variable construction. Wdyt?",
+      "revId": "fa6e1aea7e0cc406e09eb5442f52c9cba3db1856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
