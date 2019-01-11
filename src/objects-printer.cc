@@ -2252,10 +2252,10 @@ void LayoutDescriptor::Print(std::ostream& os) {  // NOLINT
 
 void PreparseData::PreparseDataPrint(std::ostream& os) {  // NOLINT
   PrintHeader(os, "PreparseData");
-  os << "\n - scope_data: " << Brief(scope_data());
-  os << "\n - length: " << length();
-  for (int i = 0; i < length(); ++i) {
-    os << "\n - [" << i << "]: " << Brief(child_data(i));
+  os << "\n - data-length: " << data_length();
+  os << "\n - inner-length: " << inner_length();
+  for (int i = 0; i < inner_length(); ++i) {
+    os << "\n - [" << i << "]: " << Brief(get_inner(i));
   }
   os << "\n";
 }
