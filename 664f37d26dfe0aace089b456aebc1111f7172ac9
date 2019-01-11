@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69b28e77_6abfada0",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-11T10:42:08Z",
+      "side": 1,
+      "message": "Fly by: Is the vptr check also part of the ubsan check collection? I.e. becomes this builder obsolete?",
+      "range": {
+        "startLine": 927,
+        "startChar": 14,
+        "endLine": 927,
+        "endChar": 23
+      },
+      "revId": "664f37d26dfe0aace089b456aebc1111f7172ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
