@@ -66,7 +66,8 @@ Handle<String> Scanner::LiteralBuffer::Internalize(Isolate* isolate) const {
 
 int Scanner::LiteralBuffer::NewCapacity(int min_capacity) {
   int capacity = Max(min_capacity, backing_store_.length());
-  int new_capacity = Min(capacity * kGrowthFactory, capacity + kMaxGrowth);
+  int expanded = Max(capacity, kGrowthFactor * capacity);
+  int new_capacity = Min(expanded, capacity + kMaxGrowth);
   return new_capacity;
 }
 
