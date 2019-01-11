@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "099f6139_d3c79926",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-01-11T19:48:40Z",
+      "side": 1,
+      "message": "The problem case is in test/test262/data/test/intl402/Locale/invalid-tag-throws.js\nwhile it expect a RangeError exception on a \u003d new Intl.Locale(\"en\\u0000\")\n\n  UErrorCode status \u003d U_ZERO_ERROR;\n  icu::Locale icu_locale \u003d icu::Locale::forLanguageTag(*bcp47_tag, status);\n  if (U_FAILURE(status)) {\n\nwon\u0027t return any error on that.",
+      "parentUuid": "3b85898b_cc3afedb",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 73
+      },
+      "revId": "8d1f73f21a377327c0e8a0ac71601555797064a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b75bfe6_934d4b65",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 2
