@@ -24,34 +24,20 @@ typedef uintptr_t Address;
 void init_memcopy_functions();
 
 #if defined(V8_HOST_ARCH_ARM)
-typedef void (*MemCopyUint8Function)(uint8_t* dest, const uint8_t* src,
-                                     size_t size);
-V8_EXPORT_PRIVATE extern MemCopyUint8Function memcopy_uint8_function;
-V8_INLINE void MemCopyUint8Wrapper(uint8_t* dest, const uint8_t* src,
-                                   size_t chars) {
-  memcpy(dest, src, chars);
-}
-// For values < 16, the assembler function is slower than the inlined C code.
-const int kMinComplexMemCopy = 16;
 V8_INLINE void MemCopy(void* dest, const void* src, size_t size) {
-  (*memcopy_uint8_function)(reinterpret_cast<uint8_t*>(dest),
-                            reinterpret_cast<const uint8_t*>(src), size);
+  std::memcpy(dest, src, size);
 }
 V8_EXPORT_PRIVATE V8_INLINE void MemMove(void* dest, const void* src,
                                          size_t size) {
-  memmove(dest, src, size);
+  std::memmove(dest, src, size);
 }
 
-typedef void (*MemCopyUint16Uint8Function)(uint16_t* dest, const uint8_t* src,
-                                           size_t size);
-extern MemCopyUint16Uint8Function memcopy_uint16_uint8_function;
-void MemCopyUint16Uint8Wrapper(uint16_t* dest, const uint8_t* src,
-                               size_t chars);
-// For values < 12, the assembler function is slower than the inlined C code.
-const int kMinComplexConvertMemCopy = 12;
 V8_INLINE void MemCopyUint16Uint8(uint16_t* dest, const uint8_t* src,
                                   size_t size) {
-  (*memcopy_uint16_uint8_function)(dest, src, size);
+  uint16_t* limit = dest + size;
+  while (dest < limit) {
+    *dest++ = static_cast<uint16_t>(*src++);
+  }
 }
 #elif defined(V8_HOST_ARCH_MIPS)
 typedef void (*MemCopyUint8Function)(uint8_t* dest, const uint8_t* src,
@@ -293,11 +279,7 @@ void CopyCharsUnsigned(uint8_t* dest, const uint8_t* src, size_t chars) {
 }
 
 void CopyCharsUnsigned(uint16_t* dest, const uint8_t* src, size_t chars) {
-  if (chars >= static_cast<size_t>(kMinComplexConvertMemCopy)) {
-    MemCopyUint16Uint8(dest, src, chars);
-  } else {
-    MemCopyUint16Uint8Wrapper(dest, src, chars);
-  }
+  MemCopyUint16Uint8(dest, src, chars);
 }
 
 void CopyCharsUnsigned(uint16_t* dest, const uint16_t* src, size_t chars) {
