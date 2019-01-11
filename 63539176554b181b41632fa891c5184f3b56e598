@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9fab6439_1ecec901",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-11T13:00:11Z",
+      "side": 1,
+      "message": "Good point, removed.",
+      "parentUuid": "5cf4e880_572f9ca6",
+      "range": {
+        "startLine": 1585,
+        "startChar": 4,
+        "endLine": 1585,
+        "endChar": 40
+      },
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf97ad62_415ab0ba",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "63539176554b181b41632fa891c5184f3b56e598",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ef6164_358efe21",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1601,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-11T13:00:11Z",
+      "side": 1,
+      "message": "Done. We do waste a register for the value as it gets created before the returned registers get created (both in this version and the changed one) but that\u0027s probably fine.",
+      "parentUuid": "bf97ad62_415ab0ba",
+      "range": {
+        "startLine": 1601,
+        "startChar": 0,
+        "endLine": 1601,
+        "endChar": 73
+      },
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "89c074cb_f2b0ef70",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-11T13:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed5cec6f_fc2ea841",
+      "range": {
+        "startLine": 1651,
+        "startChar": 2,
+        "endLine": 1651,
+        "endChar": 38
+      },
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e4a480b_772f529b",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
@@ -85,6 +157,24 @@
       "revId": "63539176554b181b41632fa891c5184f3b56e598",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db72e056_9c67e5e0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-11T13:00:11Z",
+      "side": 1,
+      "message": "Done, deduplicating the TryFinally parts with a new BuildTryFinallyBlock helper.",
+      "parentUuid": "4e4a480b_772f529b",
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "f4d07640_e0278c50",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-11T13:00:11Z",
+      "side": 1,
+      "message": "Fair enough, extra break positions should be fine here.",
+      "parentUuid": "20f282fb_668c92e9",
+      "range": {
+        "startLine": 1697,
+        "startChar": 4,
+        "endLine": 1697,
+        "endChar": 37
+      },
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb05d70e_1fde1b8f",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
@@ -128,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "cbe8976b_f4ce395f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-11T13:00:11Z",
+      "side": 1,
+      "message": "Done, copy \u0026 paste error (copied from code that doesn\u0027t even exist anymore).",
+      "parentUuid": "eb05d70e_1fde1b8f",
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13be2af4_e7a31367",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
@@ -142,6 +274,24 @@
       "revId": "63539176554b181b41632fa891c5184f3b56e598",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e7ae201_fad029a5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-11T13:00:11Z",
+      "side": 1,
+      "message": "Good point! Done.",
+      "parentUuid": "13be2af4_e7a31367",
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
