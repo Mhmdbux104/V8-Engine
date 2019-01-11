@@ -5,12 +5,21 @@
 
 import sys
 
-from testrunner.local import testsuite
+from testrunner.local import testsuite, statusfile
 
+
+class FakeTestCase(testsuite.TestCase):
+  pass
 
 class TestSuite(testsuite.TestSuite):
+  def _test_class(self):
+    return FakeTestCase
+
   def ListTests(self):
-    return []
+    fast, slow = map(self._create_test, (case for case in ["fast", "slow"]))
+    slow._statusfile_outcomes.append(statusfile.SLOW)
+
+    return [fast, slow]
 
 def GetSuite(*args, **kwargs):
   return TestSuite(*args, **kwargs)
