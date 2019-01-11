@@ -1084,7 +1084,8 @@ int HeapObject::SizeFromMap(Map map) const {
     return BigInt::SizeFor(BigInt::unchecked_cast(*this)->length());
   }
   if (instance_type == PRE_PARSED_SCOPE_DATA_TYPE) {
-    return PreparseData::SizeFor(PreparseData::unchecked_cast(*this)->length());
+    PreparseData data = PreparseData::unchecked_cast(*this);
+    return PreparseData::SizeFor(data->data_length(), data->inner_length());
   }
   if (instance_type == CODE_TYPE) {
     return Code::unchecked_cast(*this)->CodeSize();
