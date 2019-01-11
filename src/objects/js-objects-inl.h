@@ -542,12 +542,12 @@ AbstractCode JSFunction::abstract_code() {
 }
 
 Code JSFunction::code() const {
-  return Code::cast(READ_FIELD(*this, kCodeOffset));
+  return Code::cast(RELAXED_READ_FIELD(*this, kCodeOffset));
 }
 
 void JSFunction::set_code(Code value) {
   DCHECK(!Heap::InNewSpace(value));
-  WRITE_FIELD(*this, kCodeOffset, value);
+  RELAXED_WRITE_FIELD(*this, kCodeOffset, value);
   MarkingBarrier(*this, RawField(kCodeOffset), value);
 }
 
@@ -659,17 +659,18 @@ bool JSFunction::is_compiled() const {
          shared()->is_compiled();
 }
 
+bool JSFunction::NeedsResetDueToFlushedBytecode() {
+  return (!shared()->is_compiled() &&
+          code()->builtin_index() != Builtins::kCompileLazy);
+}
+
 void JSFunction::ResetIfBytecodeFlushed() {
-  if (!shared()->is_compiled()) {
+  if (NeedsResetDueToFlushedBytecode()) {
     // Bytecode was flushed and function is now uncompiled, reset JSFunction
     // by setting code to CompileLazy and clearing the feedback vector.
-    if (code()->builtin_index() != Builtins::kCompileLazy) {
-      set_code(GetIsolate()->builtins()->builtin(i::Builtins::kCompileLazy));
-    }
-    if (raw_feedback_cell()->value()->IsFeedbackVector()) {
-      raw_feedback_cell()->set_value(
-          ReadOnlyRoots(GetIsolate()).undefined_value());
-    }
+    set_code(GetIsolate()->builtins()->builtin(i::Builtins::kCompileLazy));
+    raw_feedback_cell()->set_value(
+        ReadOnlyRoots(GetIsolate()).undefined_value());
   }
 }
 
