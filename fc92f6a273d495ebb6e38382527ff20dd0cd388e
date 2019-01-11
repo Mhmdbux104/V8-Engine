@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d037ddbe_0b3cc3e6",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-11T09:50:39Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct on overflows, it would end up equal to capacity (and not growing) if kGrowthFactor * capacity overflows.",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 18
+      },
+      "revId": "fc92f6a273d495ebb6e38382527ff20dd0cd388e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
