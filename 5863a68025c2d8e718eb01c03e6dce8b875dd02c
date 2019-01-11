@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e28691a4_b0619123",
+        "filename": "src/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-01-11T14:35:14Z",
+      "side": 1,
+      "message": "Is the r10 in the comment correct here, or r29?",
+      "revId": "5863a68025c2d8e718eb01c03e6dce8b875dd02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e198e073_17d02aa8",
+        "filename": "src/s390/macro-assembler-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4485,
+      "author": {
+        "id": 1183895
+      },
+      "writtenOn": "2019-01-11T14:35:14Z",
+      "side": 1,
+      "message": "What\u0027s the point of this LGR r3,r3?  For alignment?",
+      "revId": "5863a68025c2d8e718eb01c03e6dce8b875dd02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
