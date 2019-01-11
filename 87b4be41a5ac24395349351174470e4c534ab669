@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b4482e13_2ad441a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-11T18:44:01Z",
+      "side": 1,
+      "message": "Oh, nice. Didn\u0027t know about this before.",
+      "parentUuid": "847ffee8_ff6d39d8",
+      "range": {
+        "startLine": 7,
+        "startChar": 53,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "87b4be41a5ac24395349351174470e4c534ab669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3a66c3b_fc000d55",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
