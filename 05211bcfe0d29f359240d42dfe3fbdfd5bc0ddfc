@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05482a6d_a1e32f9f",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-11T09:38:42Z",
+      "side": 1,
+      "message": "Why do you say \u0027suboptimal here? If you can generate better code, why don\u0027t you do it? If this is the best you can do, why is it suboptimal?",
+      "range": {
+        "startLine": 534,
+        "startChar": 7,
+        "endLine": 534,
+        "endChar": 17
+      },
+      "revId": "05211bcfe0d29f359240d42dfe3fbdfd5bc0ddfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
