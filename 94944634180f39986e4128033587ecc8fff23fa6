@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c39132f3_3aa2a1e2",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-11T09:26:23Z",
+      "side": 1,
+      "message": "You could move the type of `op` into the template, e.g.\n\ntemplate \u003ctypename type, typename op_type, typename func\u003e\nop_type ExecuteAtomicBinopBE(type val, Address addr, func op)\n\nIn that case you don\u0027t have to specify a special std::function here, and the compiler can inline the call to this function here.",
+      "range": {
+        "startLine": 1524,
+        "startChar": 2,
+        "endLine": 1526,
+        "endChar": 68
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f56eba5_ee27cbc7",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-11T09:26:23Z",
+      "side": 1,
+      "message": "I think this is one of the examples where you should use `auto, e.g. \n\nauto oplambda \u003d [](type a, type b) { return a op b; }",
+      "range": {
+        "startLine": 1560,
+        "startChar": 6,
+        "endLine": 1560,
+        "endChar": 37
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40521993_f5e28524",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-11T09:26:23Z",
+      "side": 1,
+      "message": "I think here you only need to provide the first template parameter. The others can just be inferred. At the moment it is fine or even better as it is, but if you make the type of oplambda a template parameter, then it would be more readable if you leave out the type.",
+      "range": {
+        "startLine": 1563,
+        "startChar": 40,
+        "endLine": 1563,
+        "endChar": 49
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e22f469_00a4f44d",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-11T09:26:23Z",
+      "side": 1,
+      "message": "In my comment I meant that you rename `val` and `val2` into `old_val` and `new_val`, respectively. You can then also reuse these variables in the kBigEndian case below, there is no need to reintroduce new variable, i.e.\nold_val \u003d ByteReverse\u003ctype\u003e(old_val);",
+      "range": {
+        "startLine": 1635,
+        "startChar": 9,
+        "endLine": 1635,
+        "endChar": 12
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d017765_2d0f7055",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-11T09:26:23Z",
+      "side": 1,
+      "message": "I think there is a semantic error here. Don\u0027t you still have to assign the new value of `old_val` to `val`? I think otherwise the result of this operation is incorrect.\n\nCould you add a test for the return value of the compare-exchange? Something like the following maybe:\nint x \u003d 4;\nint old_val \u003d 6;\nCHECK_EQ(std::atomic_compare(\u0026x, old_val, 5), 4);",
+      "range": {
+        "startLine": 1649,
+        "startChar": 54,
+        "endLine": 1649,
+        "endChar": 62
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80dcb993_ff8be193",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-11T09:26:23Z",
+      "side": 1,
+      "message": "The code here is nearly the same for the big endian case and the little endian case. I wonder if you could introduce a function, maybe `adjust_byte_order` or so, which is the identity in the little endian case, or calls ByteReverse in the big endian case. You can then just call this function in all cases. This would avoid the special casing for big endian here.",
+      "range": {
+        "startLine": 1681,
+        "startChar": 8,
+        "endLine": 1681,
+        "endChar": 18
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
