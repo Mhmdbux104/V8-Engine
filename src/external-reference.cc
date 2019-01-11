@@ -6,7 +6,6 @@
 
 #include "src/api.h"
 #include "src/base/ieee754.h"
-#include "src/codegen.h"
 #include "src/compiler/code-assembler.h"
 #include "src/counters.h"
 #include "src/cpu-features.h"
@@ -769,6 +768,8 @@ static Address InvalidatePrototypeChainsWrapper(Address raw_map) {
 FUNCTION_REFERENCE(invalidate_prototype_chains_function,
                    InvalidatePrototypeChainsWrapper)
 
+namespace {
+
 double power_double_double(double x, double y) {
   // The checks for special cases can be dropped in ia32 because it has already
   // been done in generated code before bailing out here.
@@ -779,6 +780,8 @@ double power_double_double(double x, double y) {
 }
 
 double modulo_double_double(double x, double y) { return Modulo(x, y); }
+
+}  // namespace
 
 FUNCTION_REFERENCE_WITH_TYPE(power_double_double_function, power_double_double,
                              BUILTIN_FP_FP_CALL)
