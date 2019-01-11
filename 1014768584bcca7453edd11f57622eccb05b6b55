@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cb10135_2048031d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T16:06:32Z",
+      "side": 1,
+      "message": "I like this! Any chance we could have something similar for BuildTryCatch which is currently used in two different places (as a followup CL).",
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed71c427_92d0eaa2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T16:06:32Z",
+      "side": 1,
+      "message": "nit - could you add comments above both the try body and finally body lamdas to label them as such (Here and elsewhere).",
+      "range": {
+        "startLine": 1727,
+        "startChar": 7,
+        "endLine": 1727,
+        "endChar": 13
+      },
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd1c1017_ab396a8c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3044,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T16:06:32Z",
+      "side": 1,
+      "message": "Not doing this?",
+      "range": {
+        "startLine": 3044,
+        "startChar": 6,
+        "endLine": 3044,
+        "endChar": 78
+      },
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e1de1c_fd61ba94",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3046,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T16:06:32Z",
+      "side": 1,
+      "message": "What about avoiding early return and just having this before / after the switch rather than repeating multiple times?",
+      "range": {
+        "startLine": 3046,
+        "startChar": 8,
+        "endLine": 3046,
+        "endChar": 70
+      },
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0e932d2_dbc45d3d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3336,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T16:06:32Z",
+      "side": 1,
+      "message": "Weird indenting here. Also add extra \"// \" before \"fail.\"",
+      "range": {
+        "startLine": 3335,
+        "startChar": 21,
+        "endLine": 3336,
+        "endChar": 50
+      },
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae4a608d_12afc21e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3704,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T16:06:32Z",
+      "side": 1,
+      "message": "Any reason this change is needed? I think you could just have a nullptr check in here for the case in BuildAwait case. Alternatively, push this through BuildAwait as well so that that also takes a position instead of an Expression.",
+      "range": {
+        "startLine": 3704,
+        "startChar": 42,
+        "endLine": 3704,
+        "endChar": 54
+      },
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0873fd20_c0d6d010",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T16:06:32Z",
+      "side": 1,
+      "message": "nit - I think I\u0027d prefer this is actually (int position \u003d kNoSourcePosition) to make it clear why the expression is optional.",
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
