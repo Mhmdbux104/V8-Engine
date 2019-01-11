@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0b1467d_3dc3ad69",
+        "filename": "test/inspector/debugger/async-function-step-out.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-01-11T10:33:06Z",
+      "side": 1,
+      "message": "You don\u0027t need this since you\u0027re turning this on now :)",
+      "revId": "5ab3f0747265a1420f9b8cf0900c9f731ee04349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
