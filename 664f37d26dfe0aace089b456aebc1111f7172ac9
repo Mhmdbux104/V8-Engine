@@ -22,6 +22,30 @@
       "revId": "664f37d26dfe0aace089b456aebc1111f7172ac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e13f408d_9e563e44",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-11T10:49:33Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure. https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html says: \n\n  -fsanitize\u003dvptr: Use of an object whose vptr indicates that it is of the wrong dynamic type, or that its lifetime has not begun or has ended. Incompatible with -fno-rtti.\n\nGiven that we usually compile with -fno-rtti, I guess this should remain separate?\n\nMaybe we should seek advice from someone more knowledgeable about which UBSan tests we should run, and in which combination (if any), and how best to accomplish that (if our existing \"is_ubsan \u003d true\" GN arg is not the ideal thing to have).",
+      "parentUuid": "69b28e77_6abfada0",
+      "range": {
+        "startLine": 927,
+        "startChar": 14,
+        "endLine": 927,
+        "endChar": 23
+      },
+      "revId": "664f37d26dfe0aace089b456aebc1111f7172ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
