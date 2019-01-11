@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24459747_ba55fbd1",
+        "filename": "tools/testrunner/local/pool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-11T18:33:14Z",
+      "side": 1,
+      "message": "nit: 2 empty line between top-level definitions",
+      "revId": "7931fe9f5e22424b20ce23f678507bfa7ab92f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
