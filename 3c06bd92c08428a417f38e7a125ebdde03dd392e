@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d483fdb4_c41c82bc",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4731,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-11T09:54:51Z",
+      "side": 1,
+      "message": "nit: Lets use a ternary expression just so that the code here is in sync with the one in {BuildChangeInt64ToBigInt} above. It slightly improves readability if the code is in sync.",
+      "range": {
+        "startLine": 4724,
+        "startChar": 0,
+        "endLine": 4731,
+        "endChar": 0
+      },
+      "revId": "3c06bd92c08428a417f38e7a125ebdde03dd392e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
