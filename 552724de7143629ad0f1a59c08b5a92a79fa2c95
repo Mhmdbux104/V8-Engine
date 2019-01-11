@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "16200672_955a714c",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-11T21:22:41Z",
+      "side": 1,
+      "message": "Thanks. This is super helpful. I already knew that the RecordCallPosition was not going to work, but had not yet found out what the true fix was.\n\nThis did fix the issue, however, it made me think a bit more. In particular, how come the assembler has to know about wasm?",
+      "parentUuid": "02c52e18_f9f67ce9",
+      "range": {
+        "startLine": 743,
+        "startChar": 6,
+        "endLine": 743,
+        "endChar": 24
+      },
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19c599c6_9fbff4a9",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 12
@@ -63,6 +87,24 @@
       "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "923a93b2_975806d1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2696,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-11T21:22:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "19c599c6_9fbff4a9",
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +148,30 @@
     },
     {
       "key": {
+        "uuid": "4d3df037_bab61f64",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2892,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-11T21:22:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c5b2863_9d3673b7",
+      "range": {
+        "startLine": 2892,
+        "startChar": 61,
+        "endLine": 2892,
+        "endChar": 74
+      },
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec5c3fb3_221bbf71",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 12
@@ -120,6 +186,24 @@
       "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54dcfeb8_c7305a6b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2899,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-11T21:22:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ec5c3fb3_221bbf71",
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "37ad27a3_a3422190",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-11T21:22:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2c4903a2_04bdbed2",
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45666a12_60b4fcb2",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 12
@@ -151,6 +253,24 @@
       "writtenOn": "2019-01-10T15:36:22Z",
       "side": 1,
       "message": "Also here I wonder if you could share code with the kExprCall case.",
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "659bdbd0_bf20a43f",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-11T21:22:41Z",
+      "side": 1,
+      "message": "While I agree that there is a lot of shared code, unless we used a macro it would be difficult to refactor cleanly. The reason being that most of the lines of code are responding to the result of finding the function to call. \nI would not support using a macro because I think that would lead to very obscure code.\nMore than open to other suggestions here.",
+      "parentUuid": "45666a12_60b4fcb2",
       "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
