@@ -47,10 +47,14 @@ class TestSuiteTest(unittest.TestCase):
     self.assertIsNone(self.suite.statusfile)
 
   def testLoadingTestsFromDisk(self):
-    self.suite.load_tests_from_disk(statusfile_variables={})
+    slow_tests, fast_tests = map(list, self.suite.load_tests_from_disk(
+      statusfile_variables={}))
 
     # Verify that the components of the TestSuite are loaded.
-    self.assertIsNotNone(self.suite.tests)
+    self.assertTrue(len(slow_tests) != 0)
+    self.assertTrue(all(test.is_slow for test in slow_tests))
+    self.assertTrue(len(fast_tests) != 0)
+    self.assertFalse(any(test.is_slow for test in fast_tests))
     self.assertIsNotNone(self.suite.statusfile)
 
 
