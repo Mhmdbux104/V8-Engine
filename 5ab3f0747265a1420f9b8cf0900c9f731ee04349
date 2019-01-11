@@ -16,6 +16,24 @@
       "revId": "5ab3f0747265a1420f9b8cf0900c9f731ee04349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddaaa813_af3c76e6",
+        "filename": "test/inspector/debugger/async-function-step-out.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-11T10:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0b1467d_3dc3ad69",
+      "revId": "5ab3f0747265a1420f9b8cf0900c9f731ee04349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
