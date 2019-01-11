@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e14d7414_f4bf2103",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-11T18:40:07Z",
+      "side": 1,
+      "message": "nit: timesort",
+      "range": {
+        "startLine": 7,
+        "startChar": 53,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "87b4be41a5ac24395349351174470e4c534ab669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "281a8170_36b50840",
+        "filename": "tools/testrunner/local/fake_testsuite/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-11T18:40:07Z",
+      "side": 1,
+      "message": "Why can\u0027t you just use testsuite.TestCase directly here?",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "87b4be41a5ac24395349351174470e4c534ab669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb63916_b15748f9",
+        "filename": "tools/testrunner/local/fake_testsuite/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-11T18:40:07Z",
+      "side": 1,
+      "message": "This seems overly complicated. Why not just\n\n  fast \u003d self._create_test(\u0027fast\u0027)\n  slow \u003d self._create_test(\u0027slow\u0027)\n\n?",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 76
+      },
+      "revId": "87b4be41a5ac24395349351174470e4c534ab669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50eb2b4d_4c35bf02",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-11T18:40:07Z",
+      "side": 1,
+      "message": "Are all subclasses guaranteed to have caching logic for this method? Perhaps it\u0027s best to call it once and then sort returned list into slow/fast lists.",
+      "range": {
+        "startLine": 115,
+        "startChar": 35,
+        "endLine": 115,
+        "endChar": 51
+      },
+      "revId": "87b4be41a5ac24395349351174470e4c534ab669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
