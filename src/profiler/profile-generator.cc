@@ -781,8 +781,9 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
   bool src_line_not_found = true;
 
   if (FLAG_cpu_profiler_logging) {
-    PrintF("RecordTickSample: ");
-    sample.print();
+    // PrintF("RecordTickSample: ");
+    // sample.print();
+    samples_++;
   }
 
   if (sample.pc != nullptr) {
@@ -896,15 +897,15 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
   }
 
   if (FLAG_cpu_profiler_logging) {
-    PrintF("stack_trace:\n");
-    for (const CodeEntryAndLineNumber& pair : stack_trace) {
-      if (pair.code_entry) {
-        PrintF("  %s at %d\n", pair.code_entry->name(), pair.line_number);
-      } else {
-        PrintF("  null code entry\n");
-      }
-    }
-    PrintF("\n");
+    // PrintF("stack_trace:\n");
+    // for (const CodeEntryAndLineNumber& pair : stack_trace) {
+    //   if (pair.code_entry) {
+    //     PrintF("  %s at %d\n", pair.code_entry->name(), pair.line_number);
+    //   } else {
+    //     PrintF("  null code entry\n");
+    //   }
+    // }
+    // PrintF("\n");
   }
 
   profiles_->AddPathToCurrentProfiles(sample.timestamp, stack_trace, src_line,
