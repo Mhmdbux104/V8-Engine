@@ -406,6 +406,7 @@ void CpuProfiler::StartProcessorIfNotStarted() {
 
 CpuProfile* CpuProfiler::StopProfiling(const char* title) {
   if (!is_profiling_) return nullptr;
+  PrintF("StopProfiling: samples = %d\n", generator_->samples_);
   StopProcessorIfLastProfile(title);
   return profiles_->StopProfiling(title);
 }
