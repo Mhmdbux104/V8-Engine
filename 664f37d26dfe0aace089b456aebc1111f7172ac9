@@ -46,6 +46,30 @@
       "revId": "664f37d26dfe0aace089b456aebc1111f7172ac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b92c2b7e_ff64daa5",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-11T11:49:38Z",
+      "side": 1,
+      "message": "As discussed offline: is_ubsan \u003d true leads to -fsanitize\u003dundefined, which according to docu includes the vptr check. So I assume it\u0027s obsolete now. I\u0027ll reorg these builders in a follow up.",
+      "parentUuid": "e13f408d_9e563e44",
+      "range": {
+        "startLine": 927,
+        "startChar": 14,
+        "endLine": 927,
+        "endChar": 23
+      },
+      "revId": "664f37d26dfe0aace089b456aebc1111f7172ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
