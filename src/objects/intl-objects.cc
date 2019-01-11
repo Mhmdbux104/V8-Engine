@@ -696,7 +696,36 @@ bool IsGrandfatheredTagWithoutPreferredVaule(const std::string& locale) {
   return false;
 }
 
+bool HasNLetterLanguageCode(const std::string& tag, size_t n) {
+  if (tag.length() <= n) return false;
+  if (tag.length() > n && tag[n] != '-') return false;
+  for (size_t i = 0; i < n; i++) {
+    if (!IsLowerAscii(tag[i])) return false;
+  }
+  return true;
+}
+
 }  // anonymous namespace
+
+// Helper function to check a language tag is valid. It will return false if
+// the parsing is not the same as the tag. For example, it will return false if
+// the tag is too long.
+bool Intl::IsValidLanguageTag(const char* tag, int length) {
+  if (HasNLetterLanguageCode(tag, 1) || HasNLetterLanguageCode(tag, 4)) {
+    return false;
+  }
+  // icu::Locale::forLanguageTag won't return U_STRING_NOT_TERMINATED_WARNING
+  // for incorrect locale yet. So we still need the following
+  // uloc_forLanguageTag
+  // TODO(ftang): Remove once icu::Locale::forLanguageTag indicate error.
+  char result[ULOC_FULLNAME_CAPACITY];
+  UErrorCode status = U_ZERO_ERROR;
+  int parsed_length = 0;
+  int icu_length = uloc_forLanguageTag(tag, result, ULOC_FULLNAME_CAPACITY,
+                                       &parsed_length, &status);
+  return U_SUCCESS(status) && parsed_length == length &&
+         status != U_STRING_NOT_TERMINATED_WARNING && icu_length != 0;
+}
 
 Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
                                                  Handle<Object> locale_in) {
@@ -742,6 +771,14 @@ Maybe<std::string> Intl::CanonicalizeLanguageTag(Isolate* isolate,
   // Because per BCP 47 2.1.1 language tags are case-insensitive, lowercase
   // the input before any more check.
   std::transform(locale.begin(), locale.end(), locale.begin(), AsciiToLower);
+
+  // Unicode Locale Identifier does not allow 1 nor 4 letters language code.
+  if (HasNLetterLanguageCode(locale, 1) || HasNLetterLanguageCode(locale, 4)) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalidLanguageTag, locale_str),
+        Nothing<std::string>());
+  }
 
   // ICU maps a few grandfathered tags to what looks like a regular language
   // tag even though IANA language tag registry does not have a preferred
