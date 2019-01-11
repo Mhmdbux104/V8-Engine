@@ -8,6 +8,7 @@
 import os
 import re
 import sys
+from threading import Thread
 
 # Adds testrunner to the path hence it has to be imported at the beggining.
 import base_runner
@@ -312,10 +313,9 @@ class StandardTestRunner(base_runner.BaseTestRunner):
 
       self._prepare_procs(procs)
 
-      loader.load_tests(tests)
-
-      print '>>> Running %d base tests' % tests_counter.total
       tests_counter.remove_from_chain()
+
+      Thread(target=loader.load_tests, args=[tests]).start()
 
       # This starts up worker processes and blocks until all tests are
       # processed.

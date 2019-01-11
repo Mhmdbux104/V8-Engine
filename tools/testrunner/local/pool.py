@@ -14,6 +14,8 @@ import traceback
 from . import command
 
 
+POOL_BUFFER_SIZE = 40
+
 def setup_testing():
   """For testing only: Use threading under the hood instead of multiprocessing
   to make coverage work.
@@ -123,7 +125,7 @@ class Pool():
     # Disable sigint and sigterm to prevent subprocesses from capturing the
     # signals.
     with without_sig():
-      self.work_queue = Queue()
+      self.work_queue = Queue(maxsize=POOL_BUFFER_SIZE)
       self.done_queue = Queue()
 
   def imap_unordered(self, fn, gen,
