@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4e9809ec_328e0407",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T12:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fc5dda1_974bd8b6",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "2d05f48e01e6810ec327578beace82887983fd49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96e09132_d41517bd",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3a15f910_e0a7aaa2",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T12:44:29Z",
+      "side": 1,
+      "message": "With the new flag you suggested, I think this is now resolved.",
+      "parentUuid": "96e09132_d41517bd",
+      "range": {
+        "startLine": 901,
+        "startChar": 43,
+        "endLine": 901,
+        "endChar": 63
+      },
+      "revId": "2d05f48e01e6810ec327578beace82887983fd49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63e2ad9c_4443958a",
         "filename": "src/heap/heap.cc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "2d05f48e01e6810ec327578beace82887983fd49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b09d233_833d4bb2",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T12:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e2ad9c_4443958a",
+      "range": {
+        "startLine": 1266,
+        "startChar": 2,
+        "endLine": 1266,
+        "endChar": 28
+      },
+      "revId": "2d05f48e01e6810ec327578beace82887983fd49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
