@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28dbef42_2173f4a8",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-11T13:46:17Z",
+      "side": 1,
+      "message": "inner_length is a bit confusing, maybe num_children or similar?\n\nAnd in general, maybe child rather than inner. Or, if you prefer inner, then something like inner_function...",
+      "range": {
+        "startLine": 2648,
+        "startChar": 10,
+        "endLine": 2648,
+        "endChar": 26
+      },
+      "revId": "3736e053dc3c9e23ae7e62984ec3613fc741def4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6204a428_ea1e8e51",
+        "filename": "src/parsing/preparse-data.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-11T13:46:17Z",
+      "side": 1,
+      "message": "did we do anything to prevent this?",
+      "range": {
+        "startLine": 616,
+        "startChar": 4,
+        "endLine": 616,
+        "endChar": 27
+      },
+      "revId": "3736e053dc3c9e23ae7e62984ec3613fc741def4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
