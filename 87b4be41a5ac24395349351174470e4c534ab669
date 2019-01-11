@@ -184,6 +184,30 @@
       "revId": "87b4be41a5ac24395349351174470e4c534ab669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dca4854_dfb9f4b1",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-11T18:43:38Z",
+      "side": 1,
+      "message": "The point here is to actually not cache anything, but instead let suites truly use generators for this method. This is to avoid too high memory usage.",
+      "parentUuid": "50eb2b4d_4c35bf02",
+      "range": {
+        "startLine": 115,
+        "startChar": 35,
+        "endLine": 115,
+        "endChar": 51
+      },
+      "revId": "87b4be41a5ac24395349351174470e4c534ab669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
