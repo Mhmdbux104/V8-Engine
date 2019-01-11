@@ -305,7 +305,7 @@ void StoreObjectFieldInstruction::TypeInstruction(Stack<const Type*>* stack,
   if (!stack_class_type) {
     ReportError(
         "first argument to a StoreObjectFieldInstruction instruction isn't a "
-        "class");
+        "class or struct");
   }
   if (stack_class_type != class_type) {
     ReportError(
