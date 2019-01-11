@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3b85898b_cc3afedb",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-01-11T18:29:41Z",
+      "side": 1,
+      "message": "You\u0027re not checking it any more. Note that the warning us only for the result fitting the output buffer exactly with no room for terminal null. If it\u0027s longer that that, it will result in an error.\n\nMoreover, C++ locale api for to/fromLanguageTag makes it unnecessary to have a full terminated string. \n\nI don\u0027t see any reason to use C api here.",
+      "parentUuid": "aadec895_4046a6e2",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 73
+      },
+      "revId": "8d1f73f21a377327c0e8a0ac71601555797064a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b75bfe6_934d4b65",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 2
