@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "915cf4dc_e11be075",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-11T09:20:25Z",
+      "side": 1,
+      "message": "Is this the code you wanted me to look at, Francis? If so, I\u0027ll have to defer to Andreas, since the exact problem here is beyond my expertise.",
+      "parentUuid": "02c52e18_f9f67ce9",
+      "range": {
+        "startLine": 743,
+        "startChar": 6,
+        "endLine": 743,
+        "endChar": 24
+      },
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19c599c6_9fbff4a9",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 12
