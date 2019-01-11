@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cf4e880_572f9ca6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T11:38:33Z",
+      "side": 1,
+      "message": "Is this needed? There should be a scope for the statement, and don\u0027t generate any other bytecode between dropping this one and finishing the statement.",
+      "range": {
+        "startLine": 1585,
+        "startChar": 4,
+        "endLine": 1585,
+        "endChar": 40
+      },
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf97ad62_415ab0ba",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1601,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T11:38:33Z",
+      "side": 1,
+      "message": "I\u0027m not keen on the assumption that PrepareAssignmentLhs maintains the accumulator for non-properties here. Can we either do this universally or move the logic into PrepareAssignmentLhs and make it explicit that it saves the accumulator.",
+      "range": {
+        "startLine": 1601,
+        "startChar": 0,
+        "endLine": 1601,
+        "endChar": 73
+      },
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed5cec6f_fc2ea841",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T11:38:33Z",
+      "side": 1,
+      "message": "Not needed?",
+      "range": {
+        "startLine": 1651,
+        "startChar": 2,
+        "endLine": 1651,
+        "endChar": 38
+      },
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e4a480b_772f529b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T11:38:33Z",
+      "side": 1,
+      "message": "This copy/paste of try/catch code is getting a bit unmanageable. Could you have a go at trying to factor it into some helper (maybe just for iterator protocol try/catch/finallys if the logic there is similar enough), or at the very least adding a couple of helper functions so that we don\u0027t end up with the same TODO repeated multiple times throughout the file. Happy for this to be done as a followup.",
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20f282fb_668c92e9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T11:38:33Z",
+      "side": 1,
+      "message": "Again there is special casing for source positions of destructuring patterns - do we need this or can we live with the extra break positions?",
+      "range": {
+        "startLine": 1697,
+        "startChar": 4,
+        "endLine": 1697,
+        "endChar": 37
+      },
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb05d70e_1fde1b8f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T11:38:33Z",
+      "side": 1,
+      "message": "done should always be valid here shouldn\u0027t it?",
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13be2af4_e7a31367",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T11:38:33Z",
+      "side": 1,
+      "message": "Wouldn\u0027t done already be true in this case (it\u0027s only set to false after the .done() break)?",
+      "revId": "63539176554b181b41632fa891c5184f3b56e598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
