@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bacfe64f_70dfd25b",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T15:36:45Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve directly called VisitJSObjectSubclass here.",
+      "parentUuid": "b9e38285_0efcff4d",
+      "range": {
+        "startLine": 391,
+        "startChar": 4,
+        "endLine": 393,
+        "endChar": 69
+      },
+      "revId": "1d9f0dee9fbb22bf40b47601ad0831af2657e230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "570d026e_c9941114",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-10T11:00:31Z",
       "side": 1,
       "message": "Let\u0027s guard this with FLAG_flush_bytecode to avoid the overhead for the case when the flag is disabled?",
+      "range": {
+        "startLine": 396,
+        "startChar": 3,
+        "endLine": 396,
+        "endChar": 51
+      },
+      "revId": "1d9f0dee9fbb22bf40b47601ad0831af2657e230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b188468_1517c4c1",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T15:36:45Z",
+      "side": 1,
+      "message": "Sure, done (in NeedsResetDueToFlushedBytecode). Although this is going to be default enabled soon so I don\u0027t think it will do much for overhead either way.",
+      "parentUuid": "570d026e_c9941114",
       "range": {
         "startLine": 396,
         "startChar": 3,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "72eee4b4_90cdda65",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T15:36:45Z",
+      "side": 1,
+      "message": "Added the guard into NeedsResetDueToFlushedBytecode instead",
+      "parentUuid": "4c1d458d_55aa266f",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 46
+      },
+      "revId": "1d9f0dee9fbb22bf40b47601ad0831af2657e230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97b9293b_9a0fac52",
         "filename": "src/objects/js-objects-inl.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-01-10T11:00:31Z",
       "side": 1,
       "message": "We need to justify that shared(), shared()-\u003eis_compiled(), code(), and code()-\u003ebuiltin_index() are properly initialized when the JSFunction is visited concurrently.\n\nI think we need acquire/release for reading and writing the shared() and code() fields here.\nAlso we need to check for shared()/code() being undefined.",
+      "range": {
+        "startLine": 663,
+        "startChar": 2,
+        "endLine": 664,
+        "endChar": 61
+      },
+      "revId": "1d9f0dee9fbb22bf40b47601ad0831af2657e230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f1fcede_b145b05e",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-11T15:36:45Z",
+      "side": 1,
+      "message": "\u003e I think we need acquire/release for reading and writing the shared() and code() fields here.\n\u003e Also we need to check for shared()/code() being undefined.\n\nAdded acquire / release for shared, for code I think relaxed is OK since we are just reading an int from the code object. Also added support for dealing with pre-initialization undefined values.",
+      "parentUuid": "97b9293b_9a0fac52",
       "range": {
         "startLine": 663,
         "startChar": 2,
