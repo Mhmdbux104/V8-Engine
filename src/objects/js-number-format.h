@@ -17,12 +17,14 @@
 #include "src/objects.h"
 #include "src/objects/intl-objects.h"
 #include "src/objects/managed.h"
+#include "unicode/numberformatter.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
 namespace U_ICU_NAMESPACE {
 class NumberFormat;
+class UnicodeString;
 }  //  namespace U_ICU_NAMESPACE
 
 namespace v8 {
@@ -46,8 +48,7 @@ class JSNumberFormat : public JSObject {
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSArray> FormatToParts(
       Isolate* isolate, Handle<JSNumberFormat> number_format, double number);
 
-  // A utility function used by the above JSNumberFormat::FormatToParts()
-  // and JSRelativeTimeFormat::FormatToParts().
+  // A utility function used by JSRelativeTimeFormat::FormatToParts().
   // Format the number by using the icu::NumberFormat to get the field
   // information. It add an object into the result array, starting from the
   // start_index and return the total number of elements in the result array.
@@ -59,73 +60,119 @@ class JSNumberFormat : public JSObject {
       const icu::NumberFormat& fmt, double number, Handle<String> unit);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> FormatNumber(
-      Isolate* isolate, const icu::NumberFormat& number_format, double number);
+      Isolate* isolate,
+      const icu::number::LocalizedNumberFormatter& number_format,
+      double number);
 
   static std::set<std::string> GetAvailableLocales();
-
-  Handle<String> StyleAsString() const;
-  Handle<String> CurrencyDisplayAsString() const;
 
   DECL_CAST(JSNumberFormat)
   DECL_PRINTER(JSNumberFormat)
   DECL_VERIFIER(JSNumberFormat)
 
-  // [[Style]] is one of the values "decimal", "percent" or "currency",
-  // identifying the style of the number format.
+  // [[Style]] is one of the values "decimal", "percent", "currency",
+  // or "unit" identifying the style of the number format.
+  // Note: "unit" is added in proposal-unified-intl-numberformat
   enum class Style {
     DECIMAL,
     PERCENT,
     CURRENCY,
+    UNIT,
 
     COUNT
   };
-  inline void set_style(Style style);
-  inline Style style() const;
 
-  // [[CurrencyDisplay]] is one of the values "code", "symbol" or "name",
-  // identifying the display of the currency number format.
+  // [[CurrencyDisplay]] is one of the values "code", "symbol", "name",
+  // or "narrow-symbol" identifying the display of the currency number format.
+  // Note: "narrow-symbol" is added in proposal-unified-intl-numberformat
   enum class CurrencyDisplay {
     CODE,
     SYMBOL,
     NAME,
+    NARROW_SYMBOL,
 
     COUNT
   };
-  inline void set_currency_display(CurrencyDisplay currency_display);
-  inline CurrencyDisplay currency_display() const;
+
+  // [[CurrencySign]] is one of the String values "standard" or "accounting",
+  // specifying whether to render negative numbers in accounting format, often
+  // signified by parenthesis. It is only used when [[Style]] has the value
+  // "currency" and when [[SignDisplay]] is not "never".
+  enum class CurrencySign {
+    STANDARD,
+    ACCOUNTING,
+
+    COUNT
+  };
+
+  // [[UnitDisplay]] is one of the String values "short", "narrow", or "long",
+  // specifying whether to display the unit as a symbol, narrow symbol, or
+  // localized long name if formatting with the "unit" or "percent" style. It is
+  // only used when [[Style]] has the value "unit" or "percent".
+  enum class UnitDisplay {
+    SHORT,
+    NARROW,
+    LONG,
+
+    COUNT
+  };
+
+  // [[Notation]] is one of the String values "standard", "scientific",
+  // "engineering", or "compact", specifying whether the number should be
+  // displayed without scaling, scaled to the units place with the power of ten
+  // in scientific notation, scaled to the nearest thousand with the power of
+  // ten in scientific notation, or scaled to the nearest locale-dependent
+  // compact decimal notation power of ten with the corresponding compact
+  // decimal notation affix.
+
+  enum class Notation {
+    STANDARD,
+    SCIENTIFIC,
+    ENGINEERING,
+    COMPACT,
+
+    COUNT
+  };
+
+  // [[CompactDisplay]] is one of the String values "short" or "long",
+  // specifying whether to display compact notation affixes in short form ("5K")
+  // or long form ("5 thousand") if formatting with the "compact" notation. It
+  // is only used when [[Notation]] has the value "compact".
+  enum class CompactDisplay {
+    SHORT,
+    LONG,
+
+    COUNT
+  };
+
+  // [[SignDisplay]] is one of the String values "auto", "always", "never", or
+  // "except-zero", specifying whether to show the sign on negative numbers
+  // only, positive and negative numbers including zero, neither positive nor
+  // negative numbers, or positive and negative numbers but not zero.
+  enum class SignDisplay {
+    AUTO,
+    ALWAYS,
+    NEVER,
+    EXCEPT_ZERO,
+
+    COUNT
+  };
 
 // Layout description.
-#define JS_NUMBER_FORMAT_FIELDS(V)       \
-  V(kLocaleOffset, kTaggedSize)          \
-  V(kICUNumberFormatOffset, kTaggedSize) \
-  V(kBoundFormatOffset, kTaggedSize)     \
-  V(kFlagsOffset, kTaggedSize)           \
-  /* Total size. */                      \
+#define JS_NUMBER_FORMAT_FIELDS(V)          \
+  V(kLocaleOffset, kTaggedSize)             \
+  V(kICUNumberFormatterOffset, kTaggedSize) \
+  V(kBoundFormatOffset, kTaggedSize)        \
+  /* Total size. */                         \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize, JS_NUMBER_FORMAT_FIELDS)
 #undef JS_NUMBER_FORMAT_FIELDS
 
-// Bit positions in |flags|.
-#define FLAGS_BIT_FIELDS(V, _) \
-  V(StyleBits, Style, 2, _)    \
-  V(CurrencyDisplayBits, CurrencyDisplay, 2, _)
-
-  DEFINE_BIT_FIELDS(FLAGS_BIT_FIELDS)
-#undef FLAGS_BIT_FIELDS
-
-  STATIC_ASSERT(Style::DECIMAL <= StyleBits::kMax);
-  STATIC_ASSERT(Style::PERCENT <= StyleBits::kMax);
-  STATIC_ASSERT(Style::CURRENCY <= StyleBits::kMax);
-
-  STATIC_ASSERT(CurrencyDisplay::CODE <= CurrencyDisplayBits::kMax);
-  STATIC_ASSERT(CurrencyDisplay::SYMBOL <= CurrencyDisplayBits::kMax);
-  STATIC_ASSERT(CurrencyDisplay::NAME <= CurrencyDisplayBits::kMax);
-
   DECL_ACCESSORS(locale, String)
-  DECL_ACCESSORS(icu_number_format, Managed<icu::NumberFormat>)
+  DECL_ACCESSORS(icu_number_formatter,
+                 Managed<icu::number::LocalizedNumberFormatter>)
   DECL_ACCESSORS(bound_format, Object)
-  DECL_INT_ACCESSORS(flags)
 
   OBJECT_CONSTRUCTORS(JSNumberFormat, JSObject);
 };
