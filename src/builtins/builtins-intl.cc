@@ -406,13 +406,15 @@ BUILTIN(NumberFormatInternalFormatNumber) {
                                      Object::ToNumber(isolate, value));
 
   double number = number_obj->Number();
-  icu::NumberFormat* icu_number_format =
-      number_format->icu_number_format()->raw();
-  CHECK_NOT_NULL(icu_number_format);
+
+  icu::number::LocalizedNumberFormatter* icu_localized_number_formatter =
+      number_format->icu_number_formatter()->raw();
+  CHECK_NOT_NULL(icu_localized_number_formatter);
 
   // Return FormatNumber(nf, x).
-  RETURN_RESULT_OR_FAILURE(isolate, JSNumberFormat::FormatNumber(
-                                        isolate, *icu_number_format, number));
+  RETURN_RESULT_OR_FAILURE(
+      isolate, JSNumberFormat::FormatNumber(
+                   isolate, *icu_localized_number_formatter, number));
 }
 
 BUILTIN(DateTimeFormatConstructor) {
