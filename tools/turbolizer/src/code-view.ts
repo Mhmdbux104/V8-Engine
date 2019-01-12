@@ -137,7 +137,7 @@ export class CodeView extends View {
     const view = this;
     const source = this.source;
     const sourceText = source.sourceText;
-    if (!sourceText) return;
+    if (!sourceText || true) return;
     const sourceContainer = view.divNode;
     if (this.codeMode == CodeMode.MAIN_SOURCE) {
       sourceContainer.classList.add("main-source");
