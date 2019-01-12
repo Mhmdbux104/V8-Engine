@@ -2107,9 +2107,8 @@ void JSNumberFormat::JSNumberFormatVerify(Isolate* isolate) {
   CHECK(IsJSNumberFormat());
   JSObjectVerify(isolate);
   VerifyObjectField(isolate, kLocaleOffset);
-  VerifyObjectField(isolate, kICUNumberFormatOffset);
+  VerifyObjectField(isolate, kICUNumberFormatterOffset);
   VerifyObjectField(isolate, kBoundFormatOffset);
-  VerifyObjectField(isolate, kFlagsOffset);
 }
 
 void JSPluralRules::JSPluralRulesVerify(Isolate* isolate) {

@@ -15,27 +15,105 @@
 #include "src/objects-inl.h"
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-number-format-inl.h"
+#include "unicode/currunit.h"
 #include "unicode/decimfmt.h"
 #include "unicode/locid.h"
+#include "unicode/nounit.h"
+#include "unicode/numberformatter.h"
 #include "unicode/numfmt.h"
+#include "unicode/ucurr.h"
 #include "unicode/uloc.h"
+#include "unicode/unumberformatter.h"
 
 namespace v8 {
 namespace internal {
 
 namespace {
 
-UNumberFormatStyle ToNumberFormatStyle(
-    JSNumberFormat::CurrencyDisplay currency_display) {
+// [[Style]] is one of the values "decimal", "percent", "currency",
+// or "unit" identifying the style of the number format.
+// Note: "unit" is added in proposal-unified-intl-numberformat
+enum class Style {
+  DECIMAL,
+  PERCENT,
+  CURRENCY,
+  UNIT,
+};
+
+// [[CurrencyDisplay]] is one of the values "code", "symbol", "name",
+// or "narrow-symbol" identifying the display of the currency number format.
+// Note: "narrow-symbol" is added in proposal-unified-intl-numberformat
+enum class CurrencyDisplay {
+  CODE,
+  SYMBOL,
+  NAME,
+  NARROW_SYMBOL,
+};
+
+// [[CurrencySign]] is one of the String values "standard" or "accounting",
+// specifying whether to render negative numbers in accounting format, often
+// signified by parenthesis. It is only used when [[Style]] has the value
+// "currency" and when [[SignDisplay]] is not "never".
+enum class CurrencySign {
+  STANDARD,
+  ACCOUNTING,
+};
+
+// [[UnitDisplay]] is one of the String values "short", "narrow", or "long",
+// specifying whether to display the unit as a symbol, narrow symbol, or
+// localized long name if formatting with the "unit" or "percent" style. It is
+// only used when [[Style]] has the value "unit" or "percent".
+enum class UnitDisplay {
+  SHORT,
+  NARROW,
+  LONG,
+};
+
+// [[Notation]] is one of the String values "standard", "scientific",
+// "engineering", or "compact", specifying whether the number should be
+// displayed without scaling, scaled to the units place with the power of ten
+// in scientific notation, scaled to the nearest thousand with the power of
+// ten in scientific notation, or scaled to the nearest locale-dependent
+// compact decimal notation power of ten with the corresponding compact
+// decimal notation affix.
+
+enum class Notation {
+  STANDARD,
+  SCIENTIFIC,
+  ENGINEERING,
+  COMPACT,
+};
+
+// [[CompactDisplay]] is one of the String values "short" or "long",
+// specifying whether to display compact notation affixes in short form ("5K")
+// or long form ("5 thousand") if formatting with the "compact" notation. It
+// is only used when [[Notation]] has the value "compact".
+enum class CompactDisplay {
+  SHORT,
+  LONG,
+};
+
+// [[SignDisplay]] is one of the String values "auto", "always", "never", or
+// "except-zero", specifying whether to show the sign on negative numbers
+// only, positive and negative numbers including zero, neither positive nor
+// negative numbers, or positive and negative numbers but not zero.
+enum class SignDisplay {
+  AUTO,
+  ALWAYS,
+  NEVER,
+  EXCEPT_ZERO,
+};
+
+UNumberUnitWidth ToUNumberUnitWidth(CurrencyDisplay currency_display) {
   switch (currency_display) {
-    case JSNumberFormat::CurrencyDisplay::SYMBOL:
-      return UNUM_CURRENCY;
-    case JSNumberFormat::CurrencyDisplay::CODE:
-      return UNUM_CURRENCY_ISO;
-    case JSNumberFormat::CurrencyDisplay::NAME:
-      return UNUM_CURRENCY_PLURAL;
-    case JSNumberFormat::CurrencyDisplay::COUNT:
-      UNREACHABLE();
+    case CurrencyDisplay::SYMBOL:
+      return UNumberUnitWidth::UNUM_UNIT_WIDTH_SHORT;
+    case CurrencyDisplay::CODE:
+      return UNumberUnitWidth::UNUM_UNIT_WIDTH_ISO_CODE;
+    case CurrencyDisplay::NAME:
+      return UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME;
+    case CurrencyDisplay::NARROW_SYMBOL:
+      return UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW;
   }
 }
 
@@ -69,26 +147,123 @@ bool IsWellFormedCurrencyCode(const std::string& currency) {
   return (IsAToZ(currency[0]) && IsAToZ(currency[1]) && IsAToZ(currency[2]));
 }
 
+Handle<String> StyleString(Isolate* isolate,
+                           const icu::UnicodeString& skeleton) {
+  if (skeleton.indexOf("percent") >= 0) {
+    return ReadOnlyRoots(isolate).percent_string_handle();
+  }
+  if (skeleton.indexOf("currency") >= 0) {
+    return ReadOnlyRoots(isolate).currency_string_handle();
+  }
+  if (skeleton.indexOf("measure-unit") >= 0) {
+    return ReadOnlyRoots(isolate).unit_string_handle();
+  }
+  return ReadOnlyRoots(isolate).decimal_string_handle();
+}
+
+Handle<String> CurrencyDisplayString(Isolate* isolate,
+                                     const icu::UnicodeString& skeleton) {
+  if (skeleton.indexOf("unit-width-iso-code") >= 0) {
+    return ReadOnlyRoots(isolate).code_string_handle();
+  }
+  if (skeleton.indexOf("unit-width-full-name") >= 0) {
+    return ReadOnlyRoots(isolate).name_string_handle();
+  }
+  if (skeleton.indexOf("unit-width-narrow") >= 0) {
+    return ReadOnlyRoots(isolate).narrow_symbol_string_handle();
+  }
+  return ReadOnlyRoots(isolate).symbol_string_handle();
+}
+
+bool UseGroupingFromSkeleton(const icu::UnicodeString& skeleton) {
+  return skeleton.indexOf("group-off") < 0;
+}
+
+std::string CurrencyFromSkeleton(const icu::UnicodeString& skeleton) {
+  std::string str;
+  str = skeleton.toUTF8String<std::string>(str);
+  std::string search("currency/");
+  size_t index = str.find(search);
+  if (index == str.npos) return "";
+  return str.substr(index + search.size(), 3);
+}
+
+int32_t MinimumIntegerDigitsFromSkeleton(const icu::UnicodeString& skeleton) {
+  // count the number of 0 after "integer-width/+"
+  icu::UnicodeString search("integer-width/+");
+  int32_t index = skeleton.indexOf(search);
+  if (index < 0) return 1;  // return 1 if cannot find it.
+  index += search.length();
+  int32_t matched = 0;
+  while (index < skeleton.length() && skeleton[index] == '0') {
+    matched++;
+    index++;
+  }
+  CHECK_GT(matched, 0);
+  return matched;
+}
+
+bool FractionDigitsFromSkeleton(const icu::UnicodeString& skeleton,
+                                int32_t* minimum, int32_t* maximum) {
+  icu::UnicodeString search(".");
+  int32_t index = skeleton.indexOf(search);
+  if (index < 0) return false;
+  *minimum = 0;
+  *maximum = 0;
+  index++;  // skip the '.'
+  while (index < skeleton.length() && skeleton[index] == '0') {
+    (*minimum)++;
+    index++;
+  }
+  *maximum = *minimum;
+  while (index < skeleton.length() && skeleton[index] == '#') {
+    (*maximum)++;
+    index++;
+  }
+  return true;
+}
+
+bool SignificantDigitsFromSkeleton(const icu::UnicodeString& skeleton,
+                                   int32_t* minimum, int32_t* maximum) {
+  icu::UnicodeString search("@");
+  int32_t index = skeleton.indexOf(search);
+  if (index < 0) return false;
+  *minimum = 0;
+  *maximum = 0;
+  while (index < skeleton.length() && skeleton[index] == '@') {
+    (*minimum)++;
+    index++;
+  }
+  *maximum = *minimum;
+  while (index < skeleton.length() && skeleton[index] == '#') {
+    (*maximum)++;
+    index++;
+  }
+  return true;
+}
+
 }  // anonymous namespace
 
 // static
 // ecma402 #sec-intl.numberformat.prototype.resolvedoptions
 Handle<JSObject> JSNumberFormat::ResolvedOptions(
-    Isolate* isolate, Handle<JSNumberFormat> number_format_holder) {
+    Isolate* isolate, Handle<JSNumberFormat> number_format) {
   Factory* factory = isolate->factory();
+
+  UErrorCode status = U_ZERO_ERROR;
+  icu::number::LocalizedNumberFormatter* icu_number_formatter =
+      number_format->icu_number_formatter()->raw();
+  icu::UnicodeString skeleton = icu_number_formatter->toSkeleton(status);
+  CHECK(U_SUCCESS(status));
+
+  std::string s_str;
+  s_str = skeleton.toUTF8String<std::string>(s_str);
+  printf("skeleton = %s\n", s_str.c_str());
 
   // 4. Let options be ! ObjectCreate(%ObjectPrototype%).
   Handle<JSObject> options = factory->NewJSObject(isolate->object_function());
 
-  icu::NumberFormat* number_format =
-      number_format_holder->icu_number_format()->raw();
-  CHECK_NOT_NULL(number_format);
-  icu::DecimalFormat* decimal_format =
-      static_cast<icu::DecimalFormat*>(number_format);
-  CHECK_NOT_NULL(decimal_format);
-
-  Handle<String> locale =
-      Handle<String>(number_format_holder->locale(), isolate);
+  Handle<String> locale = Handle<String>(number_format->locale(), isolate);
 
   std::unique_ptr<char[]> locale_str = locale->ToCString();
   icu::Locale icu_locale = Intl::CreateICULocale(locale_str.get());
@@ -119,63 +294,55 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
               kDontThrow)
               .FromJust());
   }
-  CHECK(JSReceiver::CreateDataProperty(
-            isolate, options, factory->style_string(),
-            number_format_holder->StyleAsString(), kDontThrow)
-            .FromJust());
-  if (number_format_holder->style() == Style::CURRENCY) {
-    icu::UnicodeString currency(number_format->getCurrency());
-    DCHECK(!currency.isEmpty());
+  CHECK(
+      JSReceiver::CreateDataProperty(isolate, options, factory->style_string(),
+                                     StyleString(isolate, skeleton), kDontThrow)
+          .FromJust());
+  std::string currency = CurrencyFromSkeleton(skeleton);
+  if (!currency.empty()) {
     CHECK(JSReceiver::CreateDataProperty(
               isolate, options, factory->currency_string(),
-              factory
-                  ->NewStringFromTwoByte(Vector<const uint16_t>(
-                      reinterpret_cast<const uint16_t*>(currency.getBuffer()),
-                      currency.length()))
-                  .ToHandleChecked(),
-              kDontThrow)
+              factory->NewStringFromAsciiChecked(currency.c_str()), kDontThrow)
               .FromJust());
 
     CHECK(JSReceiver::CreateDataProperty(
               isolate, options, factory->currencyDisplay_string(),
-              number_format_holder->CurrencyDisplayAsString(), kDontThrow)
+              CurrencyDisplayString(isolate, skeleton), kDontThrow)
               .FromJust());
   }
-  CHECK(JSReceiver::CreateDataProperty(
-            isolate, options, factory->minimumIntegerDigits_string(),
-            factory->NewNumberFromInt(number_format->getMinimumIntegerDigits()),
-            kDontThrow)
-            .FromJust());
   CHECK(
       JSReceiver::CreateDataProperty(
-          isolate, options, factory->minimumFractionDigits_string(),
-          factory->NewNumberFromInt(number_format->getMinimumFractionDigits()),
+          isolate, options, factory->minimumIntegerDigits_string(),
+          factory->NewNumberFromInt(MinimumIntegerDigitsFromSkeleton(skeleton)),
           kDontThrow)
           .FromJust());
-  CHECK(
-      JSReceiver::CreateDataProperty(
-          isolate, options, factory->maximumFractionDigits_string(),
-          factory->NewNumberFromInt(number_format->getMaximumFractionDigits()),
-          kDontThrow)
-          .FromJust());
-  if (decimal_format->areSignificantDigitsUsed()) {
+  int32_t minimum = 0, maximum = 0;
+  if (FractionDigitsFromSkeleton(skeleton, &minimum, &maximum)) {
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->minimumFractionDigits_string(),
+              factory->NewNumberFromInt(minimum), kDontThrow)
+              .FromJust());
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->maximumFractionDigits_string(),
+              factory->NewNumberFromInt(maximum), kDontThrow)
+              .FromJust());
+  }
+  minimum = 0;
+  maximum = 0;
+  if (SignificantDigitsFromSkeleton(skeleton, &minimum, &maximum)) {
     CHECK(JSReceiver::CreateDataProperty(
               isolate, options, factory->minimumSignificantDigits_string(),
-              factory->NewNumberFromInt(
-                  decimal_format->getMinimumSignificantDigits()),
-              kDontThrow)
+              factory->NewNumberFromInt(minimum), kDontThrow)
               .FromJust());
     CHECK(JSReceiver::CreateDataProperty(
               isolate, options, factory->maximumSignificantDigits_string(),
-              factory->NewNumberFromInt(
-                  decimal_format->getMaximumSignificantDigits()),
-              kDontThrow)
+              factory->NewNumberFromInt(maximum), kDontThrow)
               .FromJust());
   }
+
   CHECK(JSReceiver::CreateDataProperty(
             isolate, options, factory->useGrouping_string(),
-            factory->ToBoolean((number_format->isGroupingUsed() == TRUE)),
-            kDontThrow)
+            factory->ToBoolean(UseGroupingFromSkeleton(skeleton)), kDontThrow)
             .FromJust());
   return options;
 }
@@ -214,7 +381,6 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
     Isolate* isolate, Handle<JSNumberFormat> number_format,
     Handle<Object> locales, Handle<Object> options_obj) {
   // set the flags to 0 ASAP.
-  number_format->set_flags(0);
   Factory* factory = isolate->factory();
 
   // 1. Let requestedLocales be ? CanonicalizeLocaleList(locales).
@@ -275,7 +441,6 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
   Style style = maybe_style.FromJust();
 
   // 13. Set numberFormat.[[Style]] to style.
-  number_format->set_style(style);
 
   // 14. Let currency be ? GetOption(options, "currency", "string", undefined,
   // undefined).
@@ -330,44 +495,36 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
           CurrencyDisplay::SYMBOL);
   MAYBE_RETURN(maybe_currencyDisplay, MaybeHandle<JSNumberFormat>());
   CurrencyDisplay currency_display = maybe_currencyDisplay.FromJust();
-  UNumberFormatStyle format_style = ToNumberFormatStyle(currency_display);
+
+  icu::number::LocalizedNumberFormatter icu_number_formatter =
+      icu::number::NumberFormatter::withLocale(r.icu_locale)
+          .roundingMode(UNUM_ROUND_HALFUP);
+  if (style == Style::PERCENT) {
+    icu_number_formatter = icu_number_formatter.unit(icu::NoUnit::percent())
+                               .scale(icu::number::Scale::powerOfTen(2));
+  }
 
   UErrorCode status = U_ZERO_ERROR;
-  std::unique_ptr<icu::NumberFormat> icu_number_format;
-  if (style == Style::DECIMAL) {
-    icu_number_format.reset(
-        icu::NumberFormat::createInstance(r.icu_locale, status));
-  } else if (style == Style::PERCENT) {
-    icu_number_format.reset(
-        icu::NumberFormat::createPercentInstance(r.icu_locale, status));
-  } else {
-    DCHECK_EQ(style, Style::CURRENCY);
-    icu_number_format.reset(
-        icu::NumberFormat::createInstance(r.icu_locale, format_style, status));
-  }
-
-  if (U_FAILURE(status) || icu_number_format.get() == nullptr) {
-    status = U_ZERO_ERROR;
-    // Remove extensions and try again.
-    icu::Locale no_extension_locale(r.icu_locale.getBaseName());
-    icu_number_format.reset(
-        icu::NumberFormat::createInstance(no_extension_locale, status));
-
-    if (U_FAILURE(status) || icu_number_format.get() == nullptr) {
-      FATAL("Failed to create ICU number_format, are ICU data files missing?");
-    }
-  }
-  DCHECK(U_SUCCESS(status));
-  CHECK_NOT_NULL(icu_number_format.get());
   if (style == Style::CURRENCY) {
     // 19. If style is "currency", set  numberFormat.[[CurrencyDisplay]] to
     // currencyDisplay.
-    number_format->set_currency_display(currency_display);
 
     // 17.b. Set numberFormat.[[Currency]] to currency.
     if (!currency_ustr.isEmpty()) {
-      status = U_ZERO_ERROR;
-      icu_number_format->setCurrency(currency_ustr.getBuffer(), status);
+      Handle<String> currency_string;
+      ASSIGN_RETURN_ON_EXCEPTION(isolate, currency_string,
+                                 Intl::ToString(isolate, currency_ustr),
+                                 JSNumberFormat);
+
+      icu_number_formatter = icu_number_formatter.unit(
+          icu::CurrencyUnit(currency_ustr.getBuffer(), status));
+      CHECK(U_SUCCESS(status));
+      // The default unitWidth is SHORT in ICU and that mapped from
+      // Symbol so we can skip the setting for optimization.
+      if (currency_display != CurrencyDisplay::SYMBOL) {
+        icu_number_formatter = icu_number_formatter.unitWidth(
+            ToUNumberUnitWidth(currency_display));
+      }
       CHECK(U_SUCCESS(status));
     }
   }
@@ -395,12 +552,26 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
   }
   // 22. Perform ? SetNumberFormatDigitOptions(numberFormat, options,
   // mnfdDefault, mxfdDefault).
-  icu::DecimalFormat* icu_decimal_format =
-      static_cast<icu::DecimalFormat*>(icu_number_format.get());
+  Intl::NumberFormatDigitOptions digit_options;
   Maybe<bool> maybe_set_number_for_digit_options =
-      Intl::SetNumberFormatDigitOptions(isolate, icu_decimal_format, options,
-                                        mnfd_default, mxfd_default);
+      Intl::SetNumberFormatDigitOptions(isolate, options, mnfd_default,
+                                        mxfd_default, &digit_options);
   MAYBE_RETURN(maybe_set_number_for_digit_options, Handle<JSNumberFormat>());
+
+  icu::number::Precision precision = icu::number::Precision::minMaxFraction(
+      digit_options.minimum_fraction_digits,
+      digit_options.maximum_fraction_digits);
+  if (digit_options.minimum_significant_digits > 0) {
+    precision = precision.minMaxSignificantDigits(
+        digit_options.minimum_significant_digits,
+        digit_options.maximum_significant_digits);
+  }
+  icu_number_formatter = icu_number_formatter.precision(precision);
+  if (digit_options.minimum_integer_digits > 1) {
+    icu_number_formatter =
+        icu_number_formatter.integerWidth(icu::number::IntegerWidth::zeroFillTo(
+            digit_options.minimum_integer_digits));
+  }
 
   // 23. Let useGrouping be ? GetOption(options, "useGrouping", "boolean",
   // undefined, true).
@@ -409,7 +580,10 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
       isolate, options, "useGrouping", service, &use_grouping);
   MAYBE_RETURN(found_use_grouping, MaybeHandle<JSNumberFormat>());
   // 24. Set numberFormat.[[UseGrouping]] to useGrouping.
-  icu_number_format->setGroupingUsed(use_grouping ? TRUE : FALSE);
+  if (!use_grouping) {
+    icu_number_formatter = icu_number_formatter.grouping(
+        UNumberGroupingStrategy::UNUM_GROUPING_OFF);
+  }
 
   // 25. Let dataLocaleData be localeData.[[<dataLocale>]].
   //
@@ -424,47 +598,26 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::Initialize(
   //
   // 30. Set numberFormat.[[NegativePattern]] to
   // stylePatterns.[[negativePattern]].
-
-  Handle<Managed<icu::NumberFormat>> managed_number_format =
-      Managed<icu::NumberFormat>::FromUniquePtr(isolate, 0,
-                                                std::move(icu_number_format));
-  number_format->set_icu_number_format(*managed_number_format);
+  //
+  Handle<Managed<icu::number::LocalizedNumberFormatter>>
+      managed_number_formatter =
+          Managed<icu::number::LocalizedNumberFormatter>::FromRawPtr(
+              isolate, 0,
+              new icu::number::LocalizedNumberFormatter(icu_number_formatter));
+  number_format->set_icu_number_formatter(*managed_number_formatter);
   number_format->set_bound_format(*factory->undefined_value());
 
   // 31. Return numberFormat.
   return number_format;
 }
 
-Handle<String> JSNumberFormat::StyleAsString() const {
-  switch (style()) {
-    case Style::DECIMAL:
-      return GetReadOnlyRoots().decimal_string_handle();
-    case Style::PERCENT:
-      return GetReadOnlyRoots().percent_string_handle();
-    case Style::CURRENCY:
-      return GetReadOnlyRoots().currency_string_handle();
-    case Style::COUNT:
-      UNREACHABLE();
-  }
-}
-
-Handle<String> JSNumberFormat::CurrencyDisplayAsString() const {
-  switch (currency_display()) {
-    case CurrencyDisplay::CODE:
-      return GetReadOnlyRoots().code_string_handle();
-    case CurrencyDisplay::SYMBOL:
-      return GetReadOnlyRoots().symbol_string_handle();
-    case CurrencyDisplay::NAME:
-      return GetReadOnlyRoots().name_string_handle();
-    case CurrencyDisplay::COUNT:
-      UNREACHABLE();
-  }
-}
-
 MaybeHandle<String> JSNumberFormat::FormatNumber(
-    Isolate* isolate, const icu::NumberFormat& number_format, double number) {
-  icu::UnicodeString result;
-  number_format.format(number, result);
+    Isolate* isolate,
+    const icu::number::LocalizedNumberFormatter& number_format, double number) {
+  UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString result =
+      number_format.formatDouble(number, status).toString(status);
+  CHECK(U_SUCCESS(status));
 
   return isolate->factory()->NewStringFromTwoByte(Vector<const uint16_t>(
       reinterpret_cast<const uint16_t*>(result.getBuffer()), result.length()));
@@ -622,20 +775,11 @@ std::vector<NumberFormatSpan> FlattenRegionsToParts(
   return out_parts;
 }
 
-Maybe<int> JSNumberFormat::FormatToParts(Isolate* isolate,
-                                         Handle<JSArray> result,
-                                         int start_index,
-                                         const icu::NumberFormat& fmt,
-                                         double number, Handle<String> unit) {
-  icu::UnicodeString formatted;
-  icu::FieldPositionIterator fp_iter;
-  UErrorCode status = U_ZERO_ERROR;
-  fmt.format(number, formatted, &fp_iter, status);
-  if (U_FAILURE(status)) {
-    THROW_NEW_ERROR_RETURN_VALUE(
-        isolate, NewTypeError(MessageTemplate::kIcuError), Nothing<int>());
-  }
-
+namespace {
+Maybe<int> ConstructParts(Isolate* isolate, const icu::UnicodeString& formatted,
+                          icu::FieldPositionIterator* fp_iter,
+                          Handle<JSArray> result, int start_index,
+                          double number, Handle<String> unit) {
   int32_t length = formatted.length();
   int index = start_index;
   if (length == 0) return Just(index);
@@ -649,7 +793,7 @@ Maybe<int> JSNumberFormat::FormatToParts(Isolate* isolate,
 
   {
     icu::FieldPosition fp;
-    while (fp_iter.next(fp)) {
+    while (fp_iter->next(fp)) {
       regions.push_back(NumberFormatSpan(fp.getField(), fp.getBeginIndex(),
                                          fp.getEndIndex()));
     }
@@ -680,16 +824,44 @@ Maybe<int> JSNumberFormat::FormatToParts(Isolate* isolate,
   return Just(index);
 }
 
+}  // namespace
+
+Maybe<int> JSNumberFormat::FormatToParts(Isolate* isolate,
+                                         Handle<JSArray> result,
+                                         int start_index,
+                                         const icu::NumberFormat& fmt,
+                                         double number, Handle<String> unit) {
+  icu::UnicodeString formatted;
+  icu::FieldPositionIterator fp_iter;
+  UErrorCode status = U_ZERO_ERROR;
+  fmt.format(number, formatted, &fp_iter, status);
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewTypeError(MessageTemplate::kIcuError), Nothing<int>());
+  }
+  return ConstructParts(isolate, formatted, &fp_iter, result, start_index,
+                        number, unit);
+}
+
 MaybeHandle<JSArray> JSNumberFormat::FormatToParts(
     Isolate* isolate, Handle<JSNumberFormat> number_format, double number) {
   Factory* factory = isolate->factory();
-  icu::NumberFormat* fmt = number_format->icu_number_format()->raw();
+  icu::number::LocalizedNumberFormatter* fmt =
+      number_format->icu_number_formatter()->raw();
   CHECK_NOT_NULL(fmt);
 
   Handle<JSArray> result = factory->NewJSArray(0);
 
-  Maybe<int> maybe_format_to_parts = JSNumberFormat::FormatToParts(
-      isolate, result, 0, *fmt, number, Handle<String>());
+  UErrorCode status = U_ZERO_ERROR;
+  icu::number::FormattedNumber formatted_number =
+      fmt->formatDouble(number, status);
+  icu::UnicodeString formatted = formatted_number.toString(status);
+  icu::FieldPositionIterator fp_iter;
+  formatted_number.getAllFieldPositions(fp_iter, status);
+  CHECK(U_SUCCESS(status));
+
+  Maybe<int> maybe_format_to_parts = ConstructParts(
+      isolate, formatted, &fp_iter, result, 0, number, Handle<String>());
   MAYBE_RETURN(maybe_format_to_parts, Handle<JSArray>());
 
   return result;
