@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "4acd48b7_da9b4b70",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-01-12T14:27:49Z",
+      "side": 1,
+      "message": "Your comment is still off because C API wouldn\u0027t return U_STRING_NOT_TERMINATED_WARNING, either, for the case. (and, U_STRING_NOT_TERMINATED_WARNING is not an error so that U_SUCCESS(U_STRING_NOT_TERMINATED_WARNING) is still true). \n\nBy checking |parsed_length \u003d\u003d length|, you can detect the case with C API, but you can\u0027t do that with C++ API.  That\u0027s why I asked earlier if you meant to say:\n\n   C++ API does not give back any information about the parsed length\n\ninstead of talking about U_STRING_NOT_TERMINATED_WARNING. \n\nAgain, U_STRING_NOT_TERMINATED_WARNING is ONLY set when the output buffer is completely filled with no room for a terminating null. That does not happen with your case. \n\nWhat I wrote here is correct. Please, change your comment.\n\nWell, it turned out that C++ API does check for parsed_length \u003d\u003d input_length. \n\n  string input \u003d {\u0027e\u0027, \u0027n\u0027, \u0027\\0\u0027};\n  char locid[ULOC_FULLNAME_CAPACITY];\n  UErrorCode status \u003d U_ZERO_ERROR;\n  int parsed_length \u003d 0;\n  int len \u003d uloc_forLanguageTag(input.data(), locid, ULOC_FULLNAME_CAPACITY,\n                                \u0026parsed_length, \u0026status);\n  cout \u003c\u003c \"parsed_length\u003d\" \u003c\u003c parsed_length \u003c\u003c \u0027\\n\u0027\n       \u003c\u003c \"out len \u003d \" \u003c\u003c len \u003c\u003c \u0027\\n\u0027\n       \u003c\u003c \"locid \u003d \" \u003c\u003c locid \u003c\u003c \u0027\\n\u0027\n       \u003c\u003c \"status \u003d \" \u003c\u003c u_errorName(status) \u003c\u003c \u0027\\n\u0027\n       \u003c\u003c \"input_len \u003d \" \u003c\u003c input.size() \u003c\u003c \u0027\\n\u0027;\n\n  status \u003d U_ZERO_ERROR;\n  icu::Locale loc \u003d icu::Locale::forLanguageTag(input, status);\n  cout \u003c\u003c \"status \u003d \" \u003c\u003c u_errorName(status) \u003c\u003c \u0027\\n\u0027;\n\n\nThe 2nd status printed out above is U_ILLEGAL_ARGUMENT_ERROR because the input length is 3 but the parsed length is only 2.",
+      "parentUuid": "099f6139_d3c79926",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 73
+      },
+      "revId": "8d1f73f21a377327c0e8a0ac71601555797064a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b75bfe6_934d4b65",
         "filename": "src/objects/js-locale.cc",
         "patchSetId": 2
