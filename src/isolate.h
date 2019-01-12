@@ -1221,7 +1221,6 @@ class Isolate final : private HiddenFactory {
   void set_icu_object_in_cache(ICUObjectCacheType cache_type,
                                std::shared_ptr<icu::UMemory> obj);
   void clear_cached_icu_object(ICUObjectCacheType cache_type);
-
 #endif  // V8_INTL_SUPPORT
 
   static const int kProtectorValid = 1;
@@ -1760,7 +1759,6 @@ class Isolate final : private HiddenFactory {
   std::unordered_map<ICUObjectCacheType, std::shared_ptr<icu::UMemory>,
                      ICUObjectCacheTypeHash>
       icu_object_cache_;
-
 #endif  // V8_INTL_SUPPORT
 
   // Whether the isolate has been created for snapshotting.
