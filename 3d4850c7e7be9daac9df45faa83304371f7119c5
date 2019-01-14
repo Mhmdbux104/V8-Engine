@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "996757f4_83552fa6",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-14T10:51:05Z",
+      "side": 1,
+      "message": "nit: name",
+      "range": {
+        "startLine": 1024,
+        "startChar": 21,
+        "endLine": 1024,
+        "endChar": 38
+      },
+      "revId": "3d4850c7e7be9daac9df45faa83304371f7119c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
