@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14c064d3_6c44609b",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-14T17:00:39Z",
+      "side": 1,
+      "message": "Given how often we use the predicate !error.empty(), I think it makes sense to have a predicate function that doesn\u0027t need to be negated. (many places had to be flipped in this CL).",
+      "revId": "4997e45bb95fb7ac4ce7e2e70a57d5e78d56f3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
