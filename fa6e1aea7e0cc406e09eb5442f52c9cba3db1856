@@ -52,6 +52,24 @@
       "revId": "fa6e1aea7e0cc406e09eb5442f52c9cba3db1856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be921e7_46f29da2",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-14T11:36:53Z",
+      "side": 1,
+      "message": "But, I can use the declaration position instead :)",
+      "parentUuid": "9dd73ac9_e8c7b11b",
+      "revId": "fa6e1aea7e0cc406e09eb5442f52c9cba3db1856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
