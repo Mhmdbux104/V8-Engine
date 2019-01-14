@@ -16,6 +16,24 @@
       "revId": "4997e45bb95fb7ac4ce7e2e70a57d5e78d56f3d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05892568_3d07658e",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-14T17:52:37Z",
+      "side": 1,
+      "message": "Ack, added a \"has_error\" method. Changed five locations to use this instead of \"!empty()\".",
+      "parentUuid": "14c064d3_6c44609b",
+      "revId": "4997e45bb95fb7ac4ce7e2e70a57d5e78d56f3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
