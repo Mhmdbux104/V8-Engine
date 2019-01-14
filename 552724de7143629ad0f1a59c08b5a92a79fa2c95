@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "cff5066e_2287148f",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-14T16:39:00Z",
+      "side": 1,
+      "message": "I don\u0027t think this is so much about the assembler knowing about wasm. We need marker in the code to fix up missing references in the code, e.g. jump targets. There was no marker we could reuse here, so we introduced a new marker. Since this marker is only used for WebAssembly, I think it is okay to give it a wasm-specific name.",
+      "parentUuid": "16200672_955a714c",
+      "range": {
+        "startLine": 743,
+        "startChar": 6,
+        "endLine": 743,
+        "endChar": 24
+      },
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19c599c6_9fbff4a9",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 12
@@ -271,6 +295,24 @@
       "side": 1,
       "message": "While I agree that there is a lot of shared code, unless we used a macro it would be difficult to refactor cleanly. The reason being that most of the lines of code are responding to the result of finding the function to call. \nI would not support using a macro because I think that would lead to very obscure code.\nMore than open to other suggestions here.",
       "parentUuid": "45666a12_60b4fcb2",
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d62225f_b08c3ddd",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-14T16:39:00Z",
+      "side": 1,
+      "message": "Is it not possible to extract the code here in a separate function, which is then called both in the kExprReturnCall case and in the kExprCallFunction case?",
+      "parentUuid": "659bdbd0_bf20a43f",
       "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

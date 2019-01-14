@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1713a448_24901981",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2792,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-14T16:39:00Z",
+      "side": 1,
+      "message": "Nit: Maybe BuildIndirectCallNode?",
+      "range": {
+        "startLine": 2792,
+        "startChar": 24,
+        "endLine": 2792,
+        "endChar": 41
+      },
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d279bfc2_c6562374",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2881,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-14T16:39:00Z",
+      "side": 1,
+      "message": "Is this already enough to make it a return call? Can you add a test which does a return call to an imported function? You can find examples for such tests in https://cs.chromium.org/chromium/src/v8/test/mjsunit/wasm/import-function.js. In https://cs.chromium.org/chromium/src/v8/test/mjsunit/wasm/import-function.js?l\u003d372 you can see how you get the actual function index of an imported function, which is better than assuming that it will be \u00270\u0027.\n\nTo run mjsunit tests, you can run\n./tools/run-tests.py -j 48 --outdir\u003dout/x64.debug --timeout\u003d10 --no-presubmit --time --variants\u003ddefault mjsunit/wasm/import-function",
+      "range": {
+        "startLine": 2881,
+        "startChar": 11,
+        "endLine": 2881,
+        "endChar": 26
+      },
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e739b2c7_3b9c4d47",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-14T16:39:00Z",
+      "side": 1,
+      "message": "I guess this change is also needed for x64, arm, and arm64. I\u0027m not sure right now if we also have to support mips and mips64. I guess Adam or Jakob could know.",
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e673a091_e0ec5049",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-14T16:39:00Z",
+      "side": 1,
+      "message": "This function is not needed anymore, or is it?",
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56b57d6c_69143dd9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-14T16:39:00Z",
+      "side": 1,
+      "message": "I think there should be a `break` here. Can you add tests to https://cs.chromium.org/chromium/src/v8/test/unittests/wasm/function-body-decoder-unittest.cc to test proper decoding and error handling?",
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
