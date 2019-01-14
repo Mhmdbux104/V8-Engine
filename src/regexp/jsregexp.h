@@ -54,13 +54,7 @@ inline bool NeedsUnicodeCaseEquivalents(JSRegExp::Flags flags) {
 class RegExpImpl {
  public:
   // Whether V8 is compiled with native regexp support or not.
-  static bool UsesNativeRegExp() {
-#ifdef V8_INTERPRETED_REGEXP
-    return false;
-#else
-    return true;
-#endif
-  }
+  static bool UsesNativeRegExp() { return !FLAG_regexp_interpret_all; }
 
   // Returns a string representation of a regular expression.
   // Implements RegExp.prototype.toString, see ECMA-262 section 15.10.6.4.
