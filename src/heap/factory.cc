@@ -3873,13 +3873,9 @@ Handle<JSObject> Factory::NewArgumentsObject(Handle<JSFunction> callee,
   DCHECK(!isolate()->has_pending_exception());
   Handle<JSObject> result = NewJSObjectFromMap(map);
   Handle<Smi> value(Smi::FromInt(length), isolate());
-  Object::SetProperty(isolate(), result, length_string(), value,
-                      LanguageMode::kStrict)
-      .Assert();
+  Object::SetProperty(isolate(), result, length_string(), value).Assert();
   if (!strict_mode_callee) {
-    Object::SetProperty(isolate(), result, callee_string(), callee,
-                        LanguageMode::kStrict)
-        .Assert();
+    Object::SetProperty(isolate(), result, callee_string(), callee).Assert();
   }
   return result;
 }
