@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fdd6dac2_dfba8e76",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-14T10:30:43Z",
+      "side": 1,
+      "message": "resolving",
+      "parentUuid": "6f83e90d_ed365bf4",
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed71c427_92d0eaa2",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -60,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "6de834cb_ed077dda",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-14T10:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed71c427_92d0eaa2",
+      "range": {
+        "startLine": 1727,
+        "startChar": 7,
+        "endLine": 1727,
+        "endChar": 13
+      },
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd1c1017_ab396a8c",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -80,6 +122,30 @@
       "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81d939e8_483181db",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3044,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-14T10:30:43Z",
+      "side": 1,
+      "message": "Oops, done.",
+      "parentUuid": "bd1c1017_ab396a8c",
+      "range": {
+        "startLine": 3044,
+        "startChar": 6,
+        "endLine": 3044,
+        "endChar": 78
+      },
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -130,6 +196,30 @@
     },
     {
       "key": {
+        "uuid": "105468b6_3bf4db32",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3046,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-14T10:30:43Z",
+      "side": 1,
+      "message": "Ah, this sucks, getting rid of the early return means needing an invalid state for AssignmentLhsData, which means either adding an INVALID state to AssignType (which has to be checked in switch statements), or allowing AssignmentLhsData to break its preconditions (e.g. default-init to NON_PROPERTY but with no expr).\n\nI\u0027ve added a new (optional) scope instead, and instantiate it multiple times to keep the logic near the new register assignments, WDYT?",
+      "parentUuid": "68158255_b4d3a5e4",
+      "range": {
+        "startLine": 3046,
+        "startChar": 8,
+        "endLine": 3046,
+        "endChar": 70
+      },
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0e932d2_dbc45d3d",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -150,6 +240,30 @@
       "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1b6436e_bace5566",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3336,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-14T10:30:43Z",
+      "side": 1,
+      "message": "argh, auto formatting bites again.",
+      "parentUuid": "a0e932d2_dbc45d3d",
+      "range": {
+        "startLine": 3335,
+        "startChar": 21,
+        "endLine": 3336,
+        "endChar": 50
+      },
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -176,6 +290,30 @@
     },
     {
       "key": {
+        "uuid": "6ae93dde_6706b8a5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3704,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-14T10:30:43Z",
+      "side": 1,
+      "message": "Done the pushing through option.",
+      "parentUuid": "ae4a608d_12afc21e",
+      "range": {
+        "startLine": 3704,
+        "startChar": 42,
+        "endLine": 3704,
+        "endChar": 54
+      },
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0873fd20_c0d6d010",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 3
@@ -190,6 +328,24 @@
       "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7851a94_3f9d8eb4",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-14T10:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0873fd20_c0d6d010",
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
