@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "154a185b_db3c8b25",
+        "filename": "src/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9194,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-14T09:41:35Z",
+      "side": 1,
+      "message": "This part should still be removed.",
+      "revId": "cc642bcecf6b2a257740a7bb6b56f4f69d94c8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
