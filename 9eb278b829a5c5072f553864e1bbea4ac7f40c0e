@@ -22,6 +22,30 @@
       "revId": "9eb278b829a5c5072f553864e1bbea4ac7f40c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b1ab48_40e02641",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-14T15:40:13Z",
+      "side": 0,
+      "message": "No, I made sure that --jitless (and thus lite mode) correctly override relevant flags (this works mainly because the LITE_MODE is located towards the end of flag-definitions.h). I check that in the new cctest.\n\nThe failing bit in this test specifically was\n\n assertTrue(%IsAsmWasmCode(__f_8));\n\nThat seems like a valid failure since --validate-asm is disabled. Don\u0027t know enough about asm wasm things to tell for sure though.",
+      "parentUuid": "e707ad1a_00ca5589",
+      "range": {
+        "startLine": 363,
+        "startChar": 3,
+        "endLine": 363,
+        "endChar": 25
+      },
+      "revId": "9eb278b829a5c5072f553864e1bbea4ac7f40c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

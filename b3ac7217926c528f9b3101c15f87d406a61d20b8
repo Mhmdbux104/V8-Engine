@@ -22,6 +22,30 @@
       "revId": "b3ac7217926c528f9b3101c15f87d406a61d20b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56161923_d0d46ba1",
+        "filename": "test/message/message.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-14T15:40:13Z",
+      "side": 1,
+      "message": "Right it\u0027s not related to wasm but to the --validate-asm flag. The tests expect specific output like \n\n *%(basename)s:9: Invalid asm.js: Unexpected token\n\nwhich, I guess, is produced by asm validation. I\u0027ll move to its own comment block.",
+      "parentUuid": "f7b2728b_d1689187",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "b3ac7217926c528f9b3101c15f87d406a61d20b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
