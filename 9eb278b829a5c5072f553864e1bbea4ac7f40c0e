@@ -46,6 +46,30 @@
       "revId": "9eb278b829a5c5072f553864e1bbea4ac7f40c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f7d1051_397d9842",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-14T15:49:39Z",
+      "side": 0,
+      "message": "Ahh makes sense. I guess we could special-case %IsAsmWasmCode for jitless / lite similar to what we did for assertOptimized to avoid having to skip these tests.",
+      "parentUuid": "44b1ab48_40e02641",
+      "range": {
+        "startLine": 363,
+        "startChar": 3,
+        "endLine": 363,
+        "endChar": 25
+      },
+      "revId": "9eb278b829a5c5072f553864e1bbea4ac7f40c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
