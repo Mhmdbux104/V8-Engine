@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f8bec70_332ef709",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2019-01-14T22:23:47Z",
+      "side": 1,
+      "message": "Not: I wouldn\u0027t mind a comment explaining how the preparser is not used on eval so there is no need to check.",
+      "revId": "29f4d9b72f1659710f1188401fcb0fd9f4c9bae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dacb4ce8_6586599f",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11419,
+      "author": {
+        "id": 1129576
+      },
+      "writtenOn": "2019-01-14T22:23:47Z",
+      "side": 1,
+      "message": "Do you have any test that hashbang works in modules?",
+      "revId": "29f4d9b72f1659710f1188401fcb0fd9f4c9bae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
