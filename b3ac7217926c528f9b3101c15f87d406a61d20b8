@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7b2728b_d1689187",
+        "filename": "test/message/message.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-14T11:44:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this is related to wasm? Is it the difference in stack traces? Maybe put it in a different comment block?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "b3ac7217926c528f9b3101c15f87d406a61d20b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
