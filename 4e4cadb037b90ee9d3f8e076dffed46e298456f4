@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c43d57b_21250170",
+        "filename": "tools/testrunner/local/testsuite_unittest.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-14T15:31:05Z",
+      "side": 1,
+      "message": "nit: optionally also assert that when if we call this a second time, the lists are empty. I.e. the generators are consumed. This would be to assure that nobody adds some caching by mistake.",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "4e4cadb037b90ee9d3f8e076dffed46e298456f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
