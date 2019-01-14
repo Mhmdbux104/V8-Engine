@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3038f145_f39ec786",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-14T22:21:04Z",
+      "side": 1,
+      "message": "Can this be a tailcall?",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a0a1a61_f9aa383a",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-14T22:21:04Z",
+      "side": 1,
+      "message": "It would be nice if we could get rid of this type parameter, since this information is already encoded in the constexpr ElementsKind. A variant of LoadElementNoHole that takes a constexpr ElementsKind instead of a type argument would do the trick I think.",
+      "range": {
+        "startLine": 91,
+        "startChar": 21,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41580d98_f29d8ec0",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-14T22:21:04Z",
+      "side": 1,
+      "message": "How about a helper IsSmiElements for readability?",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 70
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882ebb4e_98d106a9",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-14T22:21:04Z",
+      "side": 1,
+      "message": "How about a typeswitch?\n\ntypeswitch (result) {\n  case (Smi) : {}\n  case (HeapNumber): {\n    // Transition {a} to HOLEY_DOUBLE_ELEMENTS ...\n  }\n  case (HeapObject): {\n    // Transition {a} to HOLEY_ELEMENTS ...\n  }\n}",
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03158764_fb37a9c2",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-14T22:21:04Z",
+      "side": 1,
+      "message": "Can we assert here that\na.map \u003d\u003d LoadJSArrayElementsMap(\n                    kindA, LoadNativeContext(context))\n?\nThe correctness of the code seems to rely on it. Given that, we could even store the ElementsKind of {a} in a local variable I think, instead of re-loading it from the map.",
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d21ecc3_1dbf60be",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-14T22:21:04Z",
+      "side": 1,
+      "message": "newMap?",
+      "range": {
+        "startLine": 141,
+        "startChar": 27,
+        "endLine": 141,
+        "endChar": 32
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "091eb879_7bb9de2e",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-14T22:21:04Z",
+      "side": 1,
+      "message": "This is actually reachable, if the callback invalidated the elements protector cell. It doesn\u0027t really matter for us though, since we don\u0027t care about prototype elements.",
+      "range": {
+        "startLine": 164,
+        "startChar": 59,
+        "endLine": 164,
+        "endChar": 70
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a22d8633_afb66955",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-14T22:21:04Z",
+      "side": 1,
+      "message": "Can this be triggered by anything but elements protector cell invalidation?",
+      "range": {
+        "startLine": 167,
+        "startChar": 67,
+        "endLine": 167,
+        "endChar": 76
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a26e9b1_df9ec6f8",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-14T22:21:04Z",
+      "side": 1,
+      "message": "This is unreachable.",
+      "range": {
+        "startLine": 199,
+        "startChar": 60,
+        "endLine": 199,
+        "endChar": 75
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a451c51_40b410a6",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-14T22:21:04Z",
+      "side": 1,
+      "message": "This is unreachable too. Also, since the correctness of the following code relies on {array} being a fresh, unescaped JSArray with original map, I would suggest replacing the EnsureArrayPushable check with an assert that \nfastArray.map \u003d\u003d LoadJSArrayElementsMap(\n                    fastArray.map.elementsKind, LoadNativeContext(context))\n\nAlternatively, we might not assert anything here, pull the allocation of the target array into FastArrayMap and pass it as an argument with the bailout label.",
+      "range": {
+        "startLine": 200,
+        "startChar": 49,
+        "endLine": 200,
+        "endChar": 64
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31f37e77_580c3d05",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-14T22:21:04Z",
+      "side": 1,
+      "message": "nit: I would call it Bailout, since it\u0027s not just about the speed, but that the contract was violated.",
+      "range": {
+        "startLine": 223,
+        "startChar": 60,
+        "endLine": 223,
+        "endChar": 64
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c59cbcf9_32e6fc48",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-14T22:21:04Z",
+      "side": 1,
+      "message": "These two try-blocks can be merged into one.",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 260,
+        "endChar": 13
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
