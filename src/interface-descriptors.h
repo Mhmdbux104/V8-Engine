@@ -294,8 +294,17 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptor {
 
   // Checks if float parameters are not assigned invalid registers.
   virtual bool CheckFloatingPointParameters(CallInterfaceDescriptorData* data) {
+    for (int i = 0; i < data->register_param_count(); i++) {
+      if (IsFloatingPoint(data->param_type(i).representation())) {
+        if (!IsValidFloatParamReg(data->register_param(i))) {
+          return false;
+        }
+      }
+    }
     return true;
   }
+
+  bool IsValidFloatParamReg(Register reg);
 
  private:
   // {CallDescriptors} is allowed to call the private {Initialize} method.
@@ -313,6 +322,12 @@ class V8_EXPORT_PRIVATE CallInterfaceDescriptor {
     DCHECK(CheckFloatingPointParameters(data));
   }
 };
+
+#if !defined(V8_TARGET_ARCH_MIPS) && !defined(V8_TARGET_ARCH_MIPS64)
+bool CallInterfaceDescriptor::IsValidFloatParamReg(Register reg) {
+  return true;
+}
+#endif
 
 #define DECLARE_DESCRIPTOR_WITH_BASE(name, base) \
  public:                                         \

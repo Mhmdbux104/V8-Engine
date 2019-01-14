@@ -22,6 +22,10 @@ void CallInterfaceDescriptor::DefaultInitializePlatformSpecific(
                                    default_stub_registers);
 }
 
+bool CallInterfaceDescriptor::IsValidFloatParamReg(Register reg) {
+  return reg.code() % 2 == 0;
+}
+
 // On MIPS it is not allowed to use odd numbered floating point registers
 // (e.g. f1, f3, etc.) for parameters. This can happen if we use
 // DefaultInitializePlatformSpecific to assign float registers for parameters.
