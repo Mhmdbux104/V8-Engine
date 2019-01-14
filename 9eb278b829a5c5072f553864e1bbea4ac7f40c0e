@@ -70,6 +70,30 @@
       "revId": "9eb278b829a5c5072f553864e1bbea4ac7f40c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bdcc05b_306b1071",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-14T15:57:27Z",
+      "side": 0,
+      "message": "We could, I guess it\u0027s a bit of a style question.. Personally I prefer explicit skips to these kinds of overrides. E.g. having %IsAsmWasmCode(f) return true even though f is *not* asm wasm code would be pretty surprising.",
+      "parentUuid": "4f7d1051_397d9842",
+      "range": {
+        "startLine": 363,
+        "startChar": 3,
+        "endLine": 363,
+        "endChar": 25
+      },
+      "revId": "9eb278b829a5c5072f553864e1bbea4ac7f40c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
