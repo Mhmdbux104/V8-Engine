@@ -94,6 +94,30 @@
       "revId": "9eb278b829a5c5072f553864e1bbea4ac7f40c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c76c316f_18521725",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-14T18:09:52Z",
+      "side": 0,
+      "message": "The way we did it for assertOptimized was that when it was called we return a status that causes mjsunit to skip the rest of the test and print a warning. That way we get some coverage (e.g., test code doesn\u0027t crash) but don\u0027t break later invariants, and if a device runs it locally they get the warning so they know it isn\u0027t passing unexpectedly.",
+      "parentUuid": "9bdcc05b_306b1071",
+      "range": {
+        "startLine": 363,
+        "startChar": 3,
+        "endLine": 363,
+        "endChar": 25
+      },
+      "revId": "9eb278b829a5c5072f553864e1bbea4ac7f40c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
