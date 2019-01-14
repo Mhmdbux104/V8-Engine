@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "36941ef5_e8822b7b",
+        "filename": "src/keys.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2019-01-14T14:19:37Z",
+      "side": 1,
+      "message": "OK. I\u0027ll add assertions.",
+      "parentUuid": "18df67cd_5d583b65",
+      "revId": "2c7e7dd085d9c271b08897ad5d2568a9b8235dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bfb1d68_bfba3691",
         "filename": "src/keys.cc",
         "patchSetId": 5
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "9b10e9b0_b049c558",
+        "filename": "src/keys.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2019-01-14T14:19:37Z",
+      "side": 1,
+      "message": "OK. I\u0027ll remove this code.",
+      "parentUuid": "4bfb1d68_bfba3691",
+      "revId": "2c7e7dd085d9c271b08897ad5d2568a9b8235dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38c1adac_429c03fa",
         "filename": "src/objects.cc",
         "patchSetId": 5
@@ -83,6 +119,24 @@
       "writtenOn": "2019-01-09T12:46:30Z",
       "side": 1,
       "message": "There are two things that seem a bit strange here:\n- You only make the object fast after trying to set the enum cache. The enum cache is only supported on fast-mode objects in the first place. This means that you can only benefit from the enum cache only the second time around.\n\n- We have very few instances of migrating object properties from slow to fast in our code base and yield to unexpected runtime behavior.\n\nAll in all, I\u0027d remove this code and let dictionary mode objects as they are.",
+      "revId": "2c7e7dd085d9c271b08897ad5d2568a9b8235dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14d20e1b_e4ff87e9",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9192,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2019-01-14T14:19:37Z",
+      "side": 1,
+      "message": "Yes, I thought this code is weird too, but issue that will be fixed by this CL gives me to a sample code.\nThat code shows Object.values is slow if object hasn\u0027t enum_cache and treat as dictionary because dictionary_mode object without enum_cache will not enter FastGetOwnValuesAndEntries forever.\n\nSo I think we need to convert slow object to fast object somewhere.\nIf this Migration path is removed, sample code will not become faster than before.\n\nDo you have any solutions about that?",
+      "parentUuid": "38c1adac_429c03fa",
       "revId": "2c7e7dd085d9c271b08897ad5d2568a9b8235dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

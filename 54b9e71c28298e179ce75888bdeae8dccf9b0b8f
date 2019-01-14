@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7c84afaa_87bca5cf",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9136,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2019-01-14T14:19:37Z",
+      "side": 1,
+      "message": "OK. I\u0027ll fix this.",
+      "parentUuid": "1faa93f0_d8b6ebf2",
+      "revId": "54b9e71c28298e179ce75888bdeae8dccf9b0b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26c92a52_55390cca",
         "filename": "src/objects.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "24698be1_e03d165a",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9146,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2019-01-14T14:19:37Z",
+      "side": 1,
+      "message": "I\u0027ll remove enum_cache_count checks.",
+      "parentUuid": "26c92a52_55390cca",
+      "revId": "54b9e71c28298e179ce75888bdeae8dccf9b0b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20b88ccd_d355267e",
         "filename": "src/objects.cc",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2019-01-07T14:34:48Z",
       "side": 1,
       "message": "Also this code should be shared with the code in keys.cc I think.",
+      "revId": "54b9e71c28298e179ce75888bdeae8dccf9b0b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f543d05e_b3667674",
+        "filename": "src/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9157,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2019-01-14T14:19:37Z",
+      "side": 1,
+      "message": "I see.",
+      "parentUuid": "20b88ccd_d355267e",
       "revId": "54b9e71c28298e179ce75888bdeae8dccf9b0b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
