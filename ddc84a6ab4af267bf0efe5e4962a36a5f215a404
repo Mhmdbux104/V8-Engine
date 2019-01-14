@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a442ff3c_71e39bca",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-01-14T22:43:55Z",
+      "side": 1,
+      "message": "nit: You can replace the above with \n{*bcp47_tag, bcp47_tag.length()}.   Hmm, the compiler may complain about type mismatch for the 2nd parameter.  \n\nIn that case, never mind and just go ahead with this.",
+      "range": {
+        "startLine": 207,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 54
+      },
+      "revId": "ddc84a6ab4af267bf0efe5e4962a36a5f215a404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
