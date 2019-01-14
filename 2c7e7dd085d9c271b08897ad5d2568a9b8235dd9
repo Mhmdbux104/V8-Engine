@@ -140,6 +140,24 @@
       "revId": "2c7e7dd085d9c271b08897ad5d2568a9b8235dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a999d95c_1026c62c",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9192,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-14T14:33:33Z",
+      "side": 1,
+      "message": "Yup, I think with the current system we have to live with it.\n\nThere are secondary effects that have to be taken into account, migrating back and forth between dictionary and fast-mode properties is expensive as well. I\u0027m hesitant to change this based on one single example.\n\nLet\u0027s defer this discussion to another CL and remove it here.",
+      "parentUuid": "14d20e1b_e4ff87e9",
+      "revId": "2c7e7dd085d9c271b08897ad5d2568a9b8235dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
