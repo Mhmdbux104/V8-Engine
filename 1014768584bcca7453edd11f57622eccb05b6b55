@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6f83e90d_ed365bf4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-14T09:05:40Z",
+      "side": 1,
+      "message": "Sure!",
+      "parentUuid": "4cb10135_2048031d",
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed71c427_92d0eaa2",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 3
@@ -76,6 +94,30 @@
       "writtenOn": "2019-01-11T16:06:32Z",
       "side": 1,
       "message": "What about avoiding early return and just having this before / after the switch rather than repeating multiple times?",
+      "range": {
+        "startLine": 3046,
+        "startChar": 8,
+        "endLine": 3046,
+        "endChar": 70
+      },
+      "revId": "1014768584bcca7453edd11f57622eccb05b6b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68158255_b4d3a5e4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3046,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-14T09:05:40Z",
+      "side": 1,
+      "message": "Possible, but then there has to be a separate if-NON_PROPERTY to avoid it in the non-property case.",
+      "parentUuid": "64e1de1c_fd61ba94",
       "range": {
         "startLine": 3046,
         "startChar": 8,
