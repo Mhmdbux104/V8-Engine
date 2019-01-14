@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ad61fe4_48de003f",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-14T15:14:27Z",
+      "side": 1,
+      "message": "Seems like this shouldn\u0027t be virtual with the newest changes.",
+      "revId": "dae8fd83cf29c4bd1ee83fb08280da32c1d29137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a5560e3_9ae016c3",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-14T15:14:27Z",
+      "side": 1,
+      "message": "nit: IsValidFloatParameterRegister",
+      "revId": "dae8fd83cf29c4bd1ee83fb08280da32c1d29137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd5724e_72655fbd",
+        "filename": "src/mips/interface-descriptors-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-14T15:14:27Z",
+      "side": 1,
+      "message": "Please move this comment into IsValidFloatParameterRegister",
+      "revId": "dae8fd83cf29c4bd1ee83fb08280da32c1d29137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ab0ee1_176505e9",
+        "filename": "src/mips/interface-descriptors-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-14T15:14:27Z",
+      "side": 1,
+      "message": "Should this be removed?",
+      "revId": "dae8fd83cf29c4bd1ee83fb08280da32c1d29137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d65ffbb_6dce32a1",
+        "filename": "src/mips/interface-descriptors-mips.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-14T15:14:27Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "dae8fd83cf29c4bd1ee83fb08280da32c1d29137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
