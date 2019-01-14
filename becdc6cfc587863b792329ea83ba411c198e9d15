@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2da4a19_fb4d81a8",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5469,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-14T09:10:36Z",
+      "side": 1,
+      "message": "Does it make sense to do this silently? That could be pretty unexpected for embedders.",
+      "revId": "becdc6cfc587863b792329ea83ba411c198e9d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63ef3f82_c3105a09",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5487,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-14T09:10:36Z",
+      "side": 1,
+      "message": "Ah so the check was just missing here and existed in other branchs? I see. Silently skipping sgtm then if that was the old behavior.",
+      "revId": "becdc6cfc587863b792329ea83ba411c198e9d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
