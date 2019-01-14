@@ -16,6 +16,24 @@
       "revId": "fa6e1aea7e0cc406e09eb5442f52c9cba3db1856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "730685ff_8d5204e6",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-14T09:08:55Z",
+      "side": 1,
+      "message": "I had a quick look at this and the \"initializer_position\" is actually the *end* of the initializer position since the initializer itself could reference the variable. Currently this is used by UpdateNeedsHoleCheck to force hole initialization and hole-check if there\u0027s a reference before the initializer finishes.\n\nI wonder if we could do this computation in the bytecode generation instead as part of building the declaration rather than relying on positions altogether.",
+      "parentUuid": "69fb507c_fdf0b82a",
+      "revId": "fa6e1aea7e0cc406e09eb5442f52c9cba3db1856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
