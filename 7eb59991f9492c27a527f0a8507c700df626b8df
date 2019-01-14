@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5972af03_7146f17d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-14T12:12:15Z",
+      "side": 1,
+      "message": "just use saved_accumulator_register_.is_valid() to avoid an extra having an extra field?",
+      "range": {
+        "startLine": 586,
+        "startChar": 8,
+        "endLine": 586,
+        "endChar": 53
+      },
+      "revId": "7eb59991f9492c27a527f0a8507c700df626b8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
