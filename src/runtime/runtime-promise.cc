@@ -158,7 +158,7 @@ Handle<JSPromise> AwaitPromisesInitCommon(Isolate* isolate,
       Object::SetProperty(
           isolate, reject_handler,
           isolate->factory()->promise_forwarding_handler_symbol(),
-          isolate->factory()->true_value(), LanguageMode::kStrict)
+          isolate->factory()->true_value())
           .Check();
       Handle<JSPromise>::cast(value)->set_handled_hint(is_predicted_as_caught);
     }
@@ -167,7 +167,7 @@ Handle<JSPromise> AwaitPromisesInitCommon(Isolate* isolate,
     // Promise is found on the Promise stack
     Object::SetProperty(isolate, throwaway,
                         isolate->factory()->promise_handled_by_symbol(),
-                        outer_promise, LanguageMode::kStrict)
+                        outer_promise)
         .Check();
   }
 
