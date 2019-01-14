@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb3a5aeb_e7f74b6e",
+        "filename": "tools/turbolizer/src/code-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-14T09:12:52Z",
+      "side": 1,
+      "message": "I don\u0027t understand.",
+      "revId": "c5b747d9887e4aa37c68f81a8513043d652b3a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
