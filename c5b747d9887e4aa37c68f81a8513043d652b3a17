@@ -16,6 +16,24 @@
       "revId": "c5b747d9887e4aa37c68f81a8513043d652b3a17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "967900e5_49faf41f",
+        "filename": "tools/turbolizer/src/code-view.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-14T13:50:50Z",
+      "side": 1,
+      "message": "I did not have internet on the train, and this code kept failing because the pretty printer js could not be loaded. I\u0027ll remove it.",
+      "parentUuid": "cb3a5aeb_e7f74b6e",
+      "revId": "c5b747d9887e4aa37c68f81a8513043d652b3a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
