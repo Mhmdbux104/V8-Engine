@@ -4,6 +4,8 @@
 
 #include "src/memcopy.h"
 
+#include "src/snapshot/embedded-data.h"
+
 namespace v8 {
 namespace internal {
 
@@ -39,11 +41,6 @@ V8_EXPORT_PRIVATE MemCopyUint8Function memcopy_uint8_function =
     &MemCopyUint8Wrapper;
 MemCopyUint16Uint8Function memcopy_uint16_uint8_function =
     &MemCopyUint16Uint8Wrapper;
-// Defined in codegen-arm.cc.
-MemCopyUint8Function CreateMemCopyUint8Function(MemCopyUint8Function stub);
-MemCopyUint16Uint8Function CreateMemCopyUint16Uint8Function(
-    MemCopyUint16Uint8Function stub);
-
 #elif V8_OS_POSIX && V8_HOST_ARCH_MIPS
 V8_EXPORT_PRIVATE MemCopyUint8Function memcopy_uint8_function =
     &MemCopyUint8Wrapper;
@@ -62,9 +59,14 @@ void init_memcopy_functions() {
     memmove_function = generated_memmove;
   }
 #elif V8_OS_POSIX && V8_HOST_ARCH_ARM
-  memcopy_uint8_function = CreateMemCopyUint8Function(&MemCopyUint8Wrapper);
-  memcopy_uint16_uint8_function =
-      CreateMemCopyUint16Uint8Function(&MemCopyUint16Uint8Wrapper);
+  if (FLAG_embedded_builtins) {
+    EmbeddedData d = EmbeddedData::FromBlob();
+
+    memcopy_uint8_function =
+        d.InstructionStartOfBuiltin(Builtins::kMemCopyUint8Uint8);
+    memcopy_uint16_uint8_function =
+        d.InstructionStartOfBuiltin(Builtins::kMemCopyUint16Uint8);
+  }
 #elif V8_OS_POSIX && V8_HOST_ARCH_MIPS
   memcopy_uint8_function = CreateMemCopyUint8Function(&MemCopyUint8Wrapper);
 #endif
