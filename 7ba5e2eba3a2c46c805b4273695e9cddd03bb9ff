@@ -22,6 +22,30 @@
       "revId": "7ba5e2eba3a2c46c805b4273695e9cddd03bb9ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beb3d43f_7077f282",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-14T11:51:48Z",
+      "side": 1,
+      "message": "That we\u0027ll have to do this operation earlier, before going concurrent. (Or find a way around doing it at all).",
+      "parentUuid": "9736d57b_f700a29a",
+      "range": {
+        "startLine": 1762,
+        "startChar": 48,
+        "endLine": 1762,
+        "endChar": 77
+      },
+      "revId": "7ba5e2eba3a2c46c805b4273695e9cddd03bb9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
