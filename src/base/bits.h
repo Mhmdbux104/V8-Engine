@@ -128,6 +128,13 @@ inline constexpr unsigned CountTrailingZeros32(uint32_t value) {
 inline constexpr unsigned CountTrailingZeros64(uint64_t value) {
   return CountTrailingZeros(value);
 }
+inline constexpr unsigned CountTrailingZerosSize(size_t value) {
+  if (sizeof(size_t) == sizeof(uint64_t)) {
+    return CountTrailingZeros64(value);
+  } else {
+    return CountTrailingZeros32(value);
+  }
+}
 
 // Returns true iff |value| is a power of 2.
 template <typename T,

@@ -1,0 +1,270 @@
+// Copyright 2019 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/builtins/builtins-constructor-gen.h'
+
+namespace typed_array {
+  extern macro
+  ConstructorBuiltinsAssembler::EmitFastNewObject(
+      Context, JSFunction, JSReceiver): JSTypedArray;
+
+  extern macro TypedArrayBuiltinsAssembler::CallCMemcpy(
+      RawPtr, RawPtr, uintptr): void;
+
+  extern macro TypedArrayBuiltinsAssembler::GetTypedArrayElementSize(
+      ElementsKind): intptr;
+  extern macro TypedArrayBuiltinsAssembler::GetTypedArrayElementSizePowerOf2(
+      ElementsKind): uintptr;
+
+  extern macro TypedArrayBuiltinsAssembler::IsSharedArrayBuffer(JSArrayBuffer):
+      bool;
+
+  extern builtin TypedArrayInitialize(
+      Context, JSTypedArray, Smi, Smi, Boolean, JSReceiver): void;
+  extern builtin TypedArrayInitializeWithBuffer(
+      Context, JSTypedArray, Smi, JSArrayBuffer, Smi, Number): void;
+
+  extern builtin IterableToListMayPreserveHoles(Context, Object, Object):
+      JSArray;
+
+  extern runtime TypedArrayCopyElements(Context, JSTypedArray, Object, Number):
+      void;
+
+  extern runtime ThrowInvalidTypedArrayAlignment(Context, Map, String): never;
+
+  // 22.2.4.1 TypedArray ( )
+  // 22.2.4.2 TypedArray ( length )
+  // ES #sec-typedarray-length
+  macro ConstructByLength(implicit context: Context)(
+      typedArray: JSTypedArray, length: Number,
+      elementSizePowerOf2: uintptr): void labels
+  IfInvalidLength(Object) {
+    const positiveLength: PositiveSmi =
+        Cast<PositiveSmi>(length) otherwise goto IfInvalidLength(length);
+    const defaultConstructor: JSFunction = GetArrayBufferFunction();
+    TypedArrayInitialize(
+        context, typedArray, positiveLength,
+        GetElementSize(elementSizePowerOf2), True, defaultConstructor);
+  }
+
+  macro CheckByteOffset<T: type>(implicit context:
+                                      Context)(offset: T, elementSize: Smi)
+      labels IfInvalid, IfInvalidAlignment(String) {
+    if (offset < 0) goto IfInvalid;
+    if (offset % elementSize != 0) goto IfInvalidAlignment('start offset');
+  }
+
+  macro GetElementSize(elementSizePowerOf2: uintptr): Smi {
+    return Convert<Smi>(1 << elementSizePowerOf2);
+  }
+
+  // 22.2.4.5 TypedArray ( buffer, byteOffset, length )
+  // ES #sec-typedarray-buffer-byteoffset-length
+  macro ConstructByArrayBuffer(implicit context: Context)(
+      typedArray: JSTypedArray, buffer: JSArrayBuffer, maybeByteOffset: Object,
+      maybeLength: Object, elementSizePowerOf2: uintptr): void labels
+  IfInvalidLength(Object), IfDetached {
+    try {
+      let offset: uintptr = 0;
+      if (maybeByteOffset != Undefined) {
+        offset = TryNumberToUintPtr(
+            ToInteger_Inline(context, maybeByteOffset, kTruncateMinusZero))
+            otherwise IfInvalidOffset;
+
+        // Check that the offset align with the element size.
+        if ((offset & ((1 << elementSizePowerOf2) - 1)) != 0)
+          goto IfInvalidAlignment('start offset');
+      }
+
+      let lengthSmi: Smi;
+      if (maybeLength == Undefined) {
+        if (IsDetachedBuffer(buffer)) goto IfDetached;
+
+        const byteLength: uintptr = buffer.byte_length;
+        if ((byteLength & ((1 << elementSizePowerOf2) - 1)) != 0) {
+          goto IfInvalidAlignment('byte length');
+        }
+        if (offset > byteLength) goto IfInvalidOffset;
+
+        const length: uintptr = (byteLength - offset) >>> elementSizePowerOf2;
+        if (length > kSmiMaxValue) goto IfInvalidLength;
+
+        lengthSmi = Convert<Smi>(length);
+      } else {
+        lengthSmi = ToSmiIndex(maybeLength) otherwise IfInvalidLength,
+        IfInvalidLength;
+        if (IsDetachedBuffer(buffer)) goto IfDetached;
+
+        const byteLength: uintptr = buffer.byte_length;
+        if (offset > byteLength) goto IfInvalidOffset;
+
+        const srcLength: uintptr =
+            (byteLength - offset) >>> elementSizePowerOf2;
+        const length: uintptr = Convert<uintptr>(Convert<intptr>(lengthSmi));
+        if (srcLength < length) goto IfInvalidLength;
+      }
+
+      const offsetNum: Number = Convert<Number>(offset);
+      TypedArrayInitializeWithBuffer(
+          context, typedArray, lengthSmi, buffer,
+          Convert<Smi>(elementSizePowerOf2), offsetNum);
+    }
+    label IfInvalidOffset deferred {
+      ThrowRangeError(context, kInvalidOffset, maybeByteOffset);
+    }
+    label IfInvalidAlignment(problemString: String) deferred {
+      ThrowInvalidTypedArrayAlignment(context, typedArray.map, problemString);
+    }
+    label IfInvalidLength deferred {
+      goto IfInvalidLength(maybeLength);
+    }
+  }
+
+  // 22.2.4.3 TypedArray ( typedArray )
+  // TODO(pwong): add spec link
+  macro ConstructByTypedArray(implicit context: Context)(
+      typedArray: JSTypedArray, srcTypedArray: JSTypedArray): never labels
+  IfConstructByArrayLike(JSTypedArray, HeapObject, Object, JSReceiver) {
+    // TODO(pwong): Can we consolidate this between the different Construct*
+    let bufferConstructor: JSReceiver = GetArrayBufferFunction();
+    // TODO(pwong): Can we consolidate this between the different Construct*
+    const srcBuffer: JSArrayBuffer = srcTypedArray.buffer;
+    let length: Smi = IsDetachedBuffer(srcBuffer) ? 0 : srcTypedArray.length;
+    if (!IsSharedArrayBuffer(srcBuffer)) {
+      bufferConstructor = SpeciesConstructor(srcBuffer, bufferConstructor);
+      if (IsDetachedBuffer(srcBuffer)) length = 0;
+    }
+    goto IfConstructByArrayLike(
+        typedArray, srcTypedArray, length, bufferConstructor);
+  }
+
+  // 22.2.4.4 TypedArray ( object )
+  // TODO(pwong): add spec link
+  macro ConstructByArrayLike(implicit context: Context)(
+      typedArray: JSTypedArray, arrayLike: HeapObject, maybeLength: Object,
+      elementSizePowerOf2: uintptr, bufferConstructor: JSReceiver): void labels
+  IfInvalidLength(Object), IfDetached {
+    const length: Smi =
+        ToSmiLength(maybeLength) otherwise goto IfInvalidLength(maybeLength);
+    TypedArrayInitialize(
+        context, typedArray, length, GetElementSize(elementSizePowerOf2), False,
+        bufferConstructor);
+
+    try {
+      const src: JSTypedArray = Cast<JSTypedArray>(arrayLike) otherwise IfSlow;
+      if (IsDetachedBuffer(src.buffer)) {
+        goto IfDetached;
+      } else if (src.elements_kind != typedArray.elements_kind) {
+        goto IfSlow;
+      } else if (length > 0) {
+        // TODO(pwong): reduce codegen with length << elementSizeShift.
+        const byteLength: uintptr = Convert<uintptr>(Convert<intptr>(length))
+            << elementSizePowerOf2;
+        assert(byteLength <= kTypedArrayMaxByteLength);
+        CallCMemcpy(typedArray.data_ptr, src.data_ptr, byteLength);
+      }
+    }
+    label IfSlow deferred {
+      if (length > 0) {
+        TypedArrayCopyElements(context, typedArray, arrayLike, length);
+      }
+    }
+  }
+
+  // TODO(pwong): add spec link?
+  macro ConstructByIterable(implicit context: Context)(
+      typedArray: JSTypedArray, iterable: JSReceiver, iteratorFn: Object): never
+      labels IfConstructByArrayLike(JSTypedArray, HeapObject, Object, JSReceiver) {
+    const array: JSArray =
+        IterableToListMayPreserveHoles(context, iterable, iteratorFn);
+    const length: Smi = Cast<Smi>(array.length) otherwise unreachable;
+    goto IfConstructByArrayLike(
+        typedArray, array, length, GetArrayBufferFunction());
+  }
+
+  // ES #sec-typedarray-constructors
+  // 22.2.4 The TypedArray Constructors
+  transitioning builtin CreateTypedArray(
+      context: Context, target: JSFunction, newTarget: JSReceiver, arg1: Object,
+      arg2: Object, arg3: Object): Object {
+    const result: JSTypedArray = EmitFastNewObject(context, target, newTarget);
+    // We need to set the byte_offset / byte_length to some sane values
+    // to keep the heap verifier happy.
+    // TODO(bmeurer): Fix this initialization to not use EmitFastNewObject,
+    // which causes the problem, since it puts Undefined into all slots of
+    // the object even though that doesn't make any sense for these fields.
+    result.byte_offset = 0;
+    result.byte_length = 0;
+
+    const elementSizePowerOf2: uintptr =
+        GetTypedArrayElementSizePowerOf2(result.elements_kind);
+
+    try {
+      typeswitch (arg1) {
+        case (length: Smi): {
+          goto IfConstructByLength(length);
+        }
+
+        // https://tc39.github.io/ecma262/#sec-typedarray-buffer-byteoffset-length
+        case (buffer: JSArrayBuffer): {
+          ConstructByArrayBuffer(
+              result, buffer, arg2, arg3, elementSizePowerOf2)
+              otherwise IfInvalidLength, IfDetached;
+        }
+
+        // https://tc39.github.io/ecma262/#sec-typedarray-typedarray
+        case (typedArray: JSTypedArray): {
+          ConstructByTypedArray(result, typedArray)
+              otherwise IfConstructByArrayLike;
+        }
+
+        // https://tc39.github.io/ecma262/#sec-typedarray-object
+        case (obj: JSReceiver): {
+          try {
+            const iteratorMethod: Object =
+                GetIteratorMethod(obj) otherwise IfIteratorUndefined;
+            const iteratorFn: Callable = Cast<Callable>(iteratorMethod)
+                otherwise ThrowTypeError(context, kIteratorSymbolNonCallable);
+            ConstructByIterable(result, obj, iteratorFn)
+                otherwise IfConstructByArrayLike;
+          }
+          label IfIteratorUndefined {
+            const length: Object = GetProperty(obj, kLengthString);
+            goto IfConstructByArrayLike(
+                result, obj, length, GetArrayBufferFunction());
+          }
+        }
+
+        case (lengthObj: Object): {
+          const length: Number =
+              ToInteger_Inline(context, lengthObj, kTruncateMinusZero);
+          goto IfConstructByLength(length);
+        }
+      }
+    }
+    // The first argument was a number or fell through and is treated as
+    // a number. https://tc39.github.io/ecma262/#sec-typedarray-length
+    label IfConstructByLength(length: Number) {
+      ConstructByLength(result, length, elementSizePowerOf2)
+          otherwise IfInvalidLength;
+    }
+    // TODO(pwong): Unify all other calls to ConstructByArrayLike to route
+    // through here. This should reduce the builtins size. label
+    label IfConstructByArrayLike(
+        typedArray: JSTypedArray, arrayLike: HeapObject, maybeLength: Object,
+        bufferConstructor: JSReceiver) {
+      ConstructByArrayLike(
+          typedArray, arrayLike, maybeLength, elementSizePowerOf2,
+          bufferConstructor)
+          otherwise IfInvalidLength, IfDetached;
+    }
+    label IfInvalidLength(length: Object) {
+      ThrowRangeError(context, kInvalidTypedArrayLength, length);
+    }
+    label IfDetached {
+      ThrowTypeError(context, kDetachedOperation, 'Construct');
+    }
+    return result;
+  }
+}
