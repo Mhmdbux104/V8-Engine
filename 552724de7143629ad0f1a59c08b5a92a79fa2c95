@@ -316,6 +316,24 @@
       "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26a00a5a_4eb1d264",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-14T16:47:34Z",
+      "side": 1,
+      "message": "Yes, please extract as much common code as possible into function.",
+      "parentUuid": "6d62225f_b08c3ddd",
+      "revId": "552724de7143629ad0f1a59c08b5a92a79fa2c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
