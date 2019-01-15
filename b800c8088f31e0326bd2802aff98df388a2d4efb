@@ -16,6 +16,24 @@
       "revId": "b800c8088f31e0326bd2802aff98df388a2d4efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b4ebb8_64e395d3",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T12:06:59Z",
+      "side": 1,
+      "message": "Yes, done.",
+      "parentUuid": "1e161f9a_7254b669",
+      "revId": "b800c8088f31e0326bd2802aff98df388a2d4efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
