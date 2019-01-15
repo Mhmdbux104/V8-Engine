@@ -142,6 +142,30 @@
       "revId": "9eb278b829a5c5072f553864e1bbea4ac7f40c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6727335_c7fbe89e",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-15T10:18:32Z",
+      "side": 0,
+      "message": "Hmm, I see. Agreed something similar for IsAsmWasmCode would be nice, although we\u0027d first have to create a assertAsmWasmCode wrapper in mjsunit.js.",
+      "parentUuid": "c76c316f_18521725",
+      "range": {
+        "startLine": 363,
+        "startChar": 3,
+        "endLine": 363,
+        "endChar": 25
+      },
+      "revId": "9eb278b829a5c5072f553864e1bbea4ac7f40c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
