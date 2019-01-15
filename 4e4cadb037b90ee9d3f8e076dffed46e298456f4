@@ -22,6 +22,30 @@
       "revId": "4e4cadb037b90ee9d3f8e076dffed46e298456f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "449fdc38_90c107c2",
+        "filename": "tools/testrunner/local/testsuite_unittest.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-15T10:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c43d57b_21250170",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "4e4cadb037b90ee9d3f8e076dffed46e298456f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
