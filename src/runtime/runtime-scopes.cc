@@ -244,8 +244,8 @@ Object DeclareEvalHelper(Isolate* isolate, Handle<String> name,
   // Check for a conflict with a lexically scoped variable
   const ContextLookupFlags lookup_flags = static_cast<ContextLookupFlags>(
       FOLLOW_CONTEXT_CHAIN | STOP_AT_DECLARATION_SCOPE | SKIP_WITH_CONTEXT);
-  context_arg->Lookup(name, lookup_flags, &index, &attributes, &init_flag,
-                      &mode);
+  Context::Lookup(context_arg, name, lookup_flags, &index, &attributes,
+                  &init_flag, &mode);
   if (attributes != ABSENT && IsLexicalVariableMode(mode)) {
     // ES#sec-evaldeclarationinstantiation 5.a.i.1:
     // If varEnvRec.HasLexicalDeclaration(name) is true, throw a SyntaxError
@@ -256,8 +256,9 @@ Object DeclareEvalHelper(Isolate* isolate, Handle<String> name,
                                    RedeclarationType::kSyntaxError);
   }
 
-  Handle<Object> holder = context->Lookup(name, DONT_FOLLOW_CHAINS, &index,
-                                          &attributes, &init_flag, &mode);
+  Handle<Object> holder =
+      Context::Lookup(context, name, DONT_FOLLOW_CHAINS, &index, &attributes,
+                      &init_flag, &mode);
   DCHECK(holder.is_null() || !holder->IsModule());
   DCHECK(!isolate->has_pending_exception());
 
@@ -777,8 +778,9 @@ RUNTIME_FUNCTION(Runtime_DeleteLookupSlot) {
   PropertyAttributes attributes;
   InitializationFlag flag;
   VariableMode mode;
-  Handle<Object> holder = isolate->context()->Lookup(
-      name, FOLLOW_CHAINS, &index, &attributes, &flag, &mode);
+  Handle<Context> context(isolate->context(), isolate);
+  Handle<Object> holder = Context::LookupDynamic(
+      context, name, FOLLOW_CHAINS, &index, &attributes, &flag, &mode);
 
   // If the slot was not found the result is true.
   if (holder.is_null()) {
@@ -813,8 +815,9 @@ MaybeHandle<Object> LoadLookupSlot(Isolate* isolate, Handle<String> name,
   PropertyAttributes attributes;
   InitializationFlag flag;
   VariableMode mode;
-  Handle<Object> holder = isolate->context()->Lookup(
-      name, FOLLOW_CHAINS, &index, &attributes, &flag, &mode);
+  Handle<Context> context(isolate->context(), isolate);
+  Handle<Object> holder = Context::LookupDynamic(
+      context, name, FOLLOW_CHAINS, &index, &attributes, &flag, &mode);
   if (isolate->has_pending_exception()) return MaybeHandle<Object>();
 
   if (!holder.is_null() && holder->IsModule()) {
@@ -915,9 +918,9 @@ MaybeHandle<Object> StoreLookupSlot(
   InitializationFlag flag;
   VariableMode mode;
   bool is_sloppy_function_name;
-  Handle<Object> holder =
-      context->Lookup(name, context_lookup_flags, &index, &attributes, &flag,
-                      &mode, &is_sloppy_function_name);
+  Handle<Object> holder = Context::LookupDynamic(
+      context, name, context_lookup_flags, &index, &attributes, &flag, &mode,
+      &is_sloppy_function_name);
   if (holder.is_null()) {
     // In case of JSProxy, an exception might have been thrown.
     if (isolate->has_pending_exception()) return MaybeHandle<Object>();

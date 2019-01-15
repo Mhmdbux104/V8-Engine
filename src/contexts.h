@@ -635,11 +635,31 @@ class Context : public HeapObject {
   // 4) result.is_null():
   //    There was no binding found, *index is always -1 and *attributes is
   //    always ABSENT.
-  Handle<Object> Lookup(Handle<String> name, ContextLookupFlags flags,
-                        int* index, PropertyAttributes* attributes,
-                        InitializationFlag* init_flag,
-                        VariableMode* variable_mode,
-                        bool* is_sloppy_function_name = nullptr);
+  static Handle<Object> Lookup(Handle<Context> context, Handle<String> name,
+                               ContextLookupFlags flags, int* index,
+                               PropertyAttributes* attributes,
+                               InitializationFlag* init_flag,
+                               VariableMode* variable_mode,
+                               bool* is_sloppy_function_name = nullptr);
+
+  // Lookup a variable that needs to be looked up through dynamic scopes. This
+  // first finds a context that is dynamic, and starts a regular lookup from
+  // there. This is used for variables walking through with or scopes containing
+  // eval.
+  //
+  // This is not only an optimization but also needed for correctness in the
+  // case of sloppy block function hoisting, where a let in the current block
+  // scope is copied to a var in the outer declaration scope. If the reference
+  // to the outer var is kDynamic and we start the lookup from the current
+  // context, we'll simply find the let again (assuming that the let is context
+  // allocated).
+  //
+  // DebugEvaluate contexts are always dynamic, and hence will expose the bug
+  // above. See https://bugs.chromium.org/p/v8/issues/detail?id=8693.
+  static Handle<Object> LookupDynamic(
+      Handle<Context> context, Handle<String> name, ContextLookupFlags flags,
+      int* index, PropertyAttributes* attributes, InitializationFlag* init_flag,
+      VariableMode* variable_mode, bool* is_sloppy_function_name = nullptr);
 
   static inline int FunctionMapIndex(LanguageMode language_mode,
                                      FunctionKind kind, bool has_prototype_slot,
