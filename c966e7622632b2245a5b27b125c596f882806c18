@@ -33,6 +33,29 @@
       "revId": "c966e7622632b2245a5b27b125c596f882806c18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71c189f_3bcce84b",
+        "filename": "src/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3303,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-15T14:08:25Z",
+      "side": 1,
+      "message": "As discussed offline: Now that this function is called from each Isolate, the static {memmove_function} and friends could be set concurrently from different Isolates. Admittedly, they will all try to set the same value, but TSAN might still consider this a race. Lets see what the bots have to say, we might need to lock this properly.",
+      "range": {
+        "startLine": 3303,
+        "startChar": 2,
+        "endLine": 3303,
+        "endChar": 24
+      },
+      "revId": "c966e7622632b2245a5b27b125c596f882806c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
