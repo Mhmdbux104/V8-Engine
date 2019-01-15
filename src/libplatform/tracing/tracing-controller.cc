@@ -10,11 +10,192 @@
 
 #include "src/base/atomicops.h"
 #include "src/base/platform/mutex.h"
+#include "src/base/platform/platform.h"
 #include "src/base/platform/time.h"
+
+#include "perfetto/base/task_runner.h"
+#include "perfetto/trace/chrome/chrome_trace_event.pbzero.h"
+#include "perfetto/trace/trace_packet.pbzero.h"
+#include "perfetto/tracing/core/consumer.h"
+#include "perfetto/tracing/core/data_source_config.h"
+#include "perfetto/tracing/core/data_source_descriptor.h"
+#include "perfetto/tracing/core/producer.h"
+#include "perfetto/tracing/core/shared_memory.h"
+#include "perfetto/tracing/core/trace_config.h"
+#include "perfetto/tracing/core/trace_packet.h"
+#include "perfetto/tracing/core/trace_writer.h"
+#include "perfetto/tracing/core/tracing_service.h"
 
 namespace v8 {
 namespace platform {
 namespace tracing {
+
+namespace {
+
+// Shared memory in a single-process embedder is easy-peasy, it's just malloc.
+
+class PerfettoShmem : public ::perfetto::SharedMemory {
+ public:
+  explicit PerfettoShmem(size_t size) : size_(size) {
+    // Use valloc to get page-aligned memory. Some perfetto internals rely on
+    // that for madvise()-ing unused memory.
+    start_ = valloc(size);
+  }
+
+  ~PerfettoShmem() override { free(start_); }
+
+  void* start() const override { return start_; }
+  size_t size() const override { return size_; }
+
+ private:
+  void* start_;
+  size_t size_;
+};
+
+class PerfettoShmemFatcory : public ::perfetto::SharedMemory::Factory {
+  ~PerfettoShmemFatcory() override = default;
+  std::unique_ptr<::perfetto::SharedMemory> CreateSharedMemory(
+      size_t size) override {
+    return std::unique_ptr<PerfettoShmem>(new PerfettoShmem(size));
+  }
+};
+
+class PerfettoTaskRunner : public ::perfetto::base::TaskRunner {
+ public:
+  ~PerfettoTaskRunner() override {}
+
+  void PostTask(std::function<void()> f) override { f(); }
+
+  void PostDelayedTask(std::function<void()> f, uint32_t delay_ms) override {
+    f();
+  }
+
+  void AddFileDescriptorWatch(int fd, std::function<void()>) override {}
+
+  void RemoveFileDescriptorWatch(int fd) override {}
+
+  // TODO(me): Needed?
+  void Run() {}
+};
+
+class PerfettoThread : public base::Thread {
+ public:
+  PerfettoThread() : base::Thread(base::Thread::Options{"v8:perfetto", 0}) {}
+
+  void Run() override {
+    task_runner_.reset(new PerfettoTaskRunner());
+    init_semaphore_->Signal();
+    task_runner_->Run();
+  }
+
+  PerfettoTaskRunner* StartAndGetTaskRunner() {
+    init_semaphore_.reset(new base::Semaphore(0));
+    Start();
+    init_semaphore_->Wait();
+    return task_runner_.get();
+  }
+
+ private:
+  std::unique_ptr<PerfettoTaskRunner> task_runner_;
+  std::unique_ptr<base::Semaphore> init_semaphore_;
+};
+
+class PerfettoProducer : public ::perfetto::Producer {
+ public:
+  std::unique_ptr<::perfetto::TracingService::ProducerEndpoint> svc_endpoint;
+  uint32_t target_buffer = 0;
+
+ private:
+  void OnConnect() override {
+    PERFETTO_DLOG("V8 producer connected, registering data source");
+    ::perfetto::DataSourceDescriptor ds_desc;
+    ds_desc.set_name("v8.trace_events");
+    svc_endpoint->RegisterDataSource(ds_desc);
+  }
+
+  void OnDisconnect() override { PERFETTO_DLOG("V8 producer disconnected"); }
+  void OnTracingSetup() override {}
+  void SetupDataSource(::perfetto::DataSourceInstanceID,
+                       const ::perfetto::DataSourceConfig&) override {}
+
+  void StartDataSource(::perfetto::DataSourceInstanceID,
+                       const ::perfetto::DataSourceConfig& cfg) override {
+    target_buffer = cfg.target_buffer();
+    PERFETTO_ILOG("v8 perfetto producer: starting tracing for data source: %s",
+                  cfg.name().c_str());
+  }
+
+  void StopDataSource(::perfetto::DataSourceInstanceID) override {}
+
+  void Flush(::perfetto::FlushRequestID,
+             const ::perfetto::DataSourceInstanceID*, size_t) override {}
+};
+
+class PerfettoConsumer : public ::perfetto::Consumer {
+ public:
+  std::unique_ptr<::perfetto::TracingService::ConsumerEndpoint> svc_endpoint;
+
+ private:
+  void OnConnect() override { PERFETTO_DLOG("V8 consumer connected"); }
+  void OnDisconnect() override { PERFETTO_DLOG("V8 consumer disconnected"); }
+  void OnTracingDisabled() override {
+    PERFETTO_DLOG("V8 consumer trace disabled");
+  }
+
+  // Note: this callback will never be seen because in EnableTracing we set
+  // write_into_file=true. That flag essentially tells the service to directly
+  // write into the passed file descriptor, instead of returning the trace
+  // contents via IPC (which is what this method does).
+  void OnTraceData(std::vector<::perfetto::TracePacket> packets,
+                   bool has_more) override {
+    PERFETTO_DLOG("V8 consumer packets %zu %d", packets.size(), has_more);
+  }
+
+  void OnDetach(bool success) override {
+    PERFETTO_DLOG("V8 consumer OnDetach");
+  }
+
+  void OnAttach(bool success, const ::perfetto::TraceConfig&) override {
+    PERFETTO_DLOG("V8 consumer OnAttach");
+  }
+};
+
+struct PerfettoTracingContext {
+  static PerfettoTracingContext* GetInstance() {
+    static PerfettoTracingContext* instance = new PerfettoTracingContext();
+    return instance;
+  }
+
+  PerfettoTracingContext() {
+    tls_writer_ = base::Thread::CreateThreadLocalKey();
+    task_runner = thd.StartAndGetTaskRunner();
+  }
+
+  ~PerfettoTracingContext() { base::Thread::DeleteThreadLocalKey(tls_writer_); }
+
+  ::perfetto::TraceWriter* GetOrCreateTLSWriter() {
+    if (base::Thread::HasThreadLocal(tls_writer_))
+      return static_cast<::perfetto::TraceWriter*>(
+          base::Thread::GetExistingThreadLocal(tls_writer_));
+
+    ::perfetto::TraceWriter* writer =
+        producer->svc_endpoint->CreateTraceWriter(producer->target_buffer)
+            .release();
+    // TODO: who will destroy this when the thread dies? posix TLS has
+    // per-thread destructors, but v8's platform doesn't seem to have that.
+    base::Thread::SetThreadLocal(tls_writer_, writer);
+    return writer;
+  }
+
+  PerfettoThread thd;
+  PerfettoTaskRunner* task_runner = nullptr;
+  std::unique_ptr<::perfetto::TracingService> svc;
+  std::unique_ptr<PerfettoProducer> producer;
+  std::unique_ptr<PerfettoConsumer> consumer;
+  base::Thread::LocalStorageKey tls_writer_;
+};
+
+}  // namespace
 
 #define MAX_CATEGORY_GROUPS 200
 
@@ -77,14 +258,40 @@ uint64_t TracingController::AddTraceEvent(
     const uint64_t* arg_values,
     std::unique_ptr<v8::ConvertableToTraceFormat>* arg_convertables,
     unsigned int flags) {
+  auto now_us = CurrentTimestampMicroseconds();
+  auto cpu_now_us = CurrentCpuTimestampMicroseconds();
+
+  auto* writer = PerfettoTracingContext::GetInstance()->GetOrCreateTLSWriter();
+  // TODO: arguably we shouldn't start one packet for each event. We should
+  // try to bundle them together in one bundle. But right now I'm too lazy.
+  {
+    auto packet = writer->NewTracePacket();
+    auto* trace_event_bundle = packet->set_chrome_events();
+    auto* trace_event = trace_event_bundle->add_trace_events();
+
+    // TODO: Ask oysteine@ how we deal with duration (X) vs B/E events.
+    trace_event->set_phase(phase == 'X' ? 'B' : phase);
+
+    trace_event->set_category_group_name(
+        GetCategoryGroupName(category_enabled_flag));
+    trace_event->set_name(name);
+    trace_event->set_timestamp(now_us);
+    trace_event->set_thread_timestamp(cpu_now_us);
+
+    // TODO set all other args
+  }
+
+  // TODO: this should happen in PerfettoProducer::Flush(), not on every event.
+  writer->Flush();
+
   uint64_t handle = 0;
   if (mode_ != DISABLED) {
     TraceObject* trace_object = trace_buffer_->AddTraceEvent(&handle);
     if (trace_object) {
-      trace_object->Initialize(
-          phase, category_enabled_flag, name, scope, id, bind_id, num_args,
-          arg_names, arg_types, arg_values, arg_convertables, flags,
-          CurrentTimestampMicroseconds(), CurrentCpuTimestampMicroseconds());
+      trace_object->Initialize(phase, category_enabled_flag, name, scope, id,
+                               bind_id, num_args, arg_names, arg_types,
+                               arg_values, arg_convertables, flags, now_us,
+                               cpu_now_us);
     }
   }
   return handle;
@@ -112,10 +319,35 @@ uint64_t TracingController::AddTraceEventWithTimestamp(
 
 void TracingController::UpdateTraceEventDuration(
     const uint8_t* category_enabled_flag, const char* name, uint64_t handle) {
+  auto now_us = CurrentTimestampMicroseconds();
+  auto cpu_now_us = CurrentCpuTimestampMicroseconds();
+
+  auto* writer = PerfettoTracingContext::GetInstance()->GetOrCreateTLSWriter();
+  // TODO: arguably we shouldn't start one packet for each event. We should
+  // try to bundle them together in one bundle. But right now I'm too lazy.
+  {
+    auto packet = writer->NewTracePacket();
+    auto* trace_event_bundle = packet->set_chrome_events();
+    auto* trace_event = trace_event_bundle->add_trace_events();
+
+    // TODO: I don't remember how we did this in chromium and in general how we
+    // deal with scoped vs B/E events. Ask oysteine@.
+    trace_event->set_phase('E');
+    trace_event->set_category_group_name(
+        GetCategoryGroupName(category_enabled_flag));
+    trace_event->set_name(name);
+    trace_event->set_timestamp(now_us);
+    trace_event->set_thread_timestamp(cpu_now_us);
+
+    // TODO: set all other args
+  }
+
+  // TODO: this should happen in PerfettoProducer::Flush(), not on every event.
+  writer->Flush();
+
   TraceObject* trace_object = trace_buffer_->GetEventByHandle(handle);
   if (!trace_object) return;
-  trace_object->UpdateDuration(CurrentTimestampMicroseconds(),
-                               CurrentCpuTimestampMicroseconds());
+  trace_object->UpdateDuration(now_us, cpu_now_us);
 }
 
 const uint8_t* TracingController::GetCategoryGroupEnabled(
@@ -140,6 +372,45 @@ const char* TracingController::GetCategoryGroupName(
 }
 
 void TracingController::StartTracing(TraceConfig* trace_config) {
+  PerfettoTracingContext* ctx = PerfettoTracingContext::GetInstance();
+  ctx->task_runner->PostTask([ctx] {
+    auto shmem_factory = std::unique_ptr<::perfetto::SharedMemory::Factory>(
+        new PerfettoShmemFatcory());
+    ctx->svc = ::perfetto::TracingService::CreateInstance(
+        std::move(shmem_factory), ctx->task_runner);
+    ctx->producer.reset(new PerfettoProducer());
+
+    // TODO: I just realized that we can't just short-circuit the producer and
+    // service while in-process, because that ends up with the producer invoking
+    // the service on arbitrary threads (normally the service would receive IPCs
+    // on the same thread). We need a fake IPC layer that turns all method
+    // invocations into PostTask on the thread where the service lives.
+    ctx->producer->svc_endpoint = ctx->svc->ConnectProducer(
+        ctx->producer.get(), 0, "v8.perfetto-producer");
+
+    ctx->consumer.reset(new PerfettoConsumer());
+
+    // Same here.
+    ctx->consumer->svc_endpoint =
+        ctx->svc->ConnectConsumer(ctx->consumer.get(), 0);
+
+    ::perfetto::TraceConfig trace_config;
+
+    // Enable long tracing mode with continuous draining into file.
+    trace_config.set_write_into_file(true);
+    trace_config.set_file_write_period_ms(2000);
+
+    trace_config.add_buffers()->set_size_kb(4096);
+    auto* ds_config = trace_config.add_data_sources()->mutable_config();
+    ds_config->set_name("v8.trace_events");
+
+    // Here you could set all the params from |trace_config|.
+
+    ::perfetto::base::ScopedFile fd(
+        open("v8_trace.proto", O_RDWR | O_CREAT | O_TRUNC, 0644));
+    ctx->consumer->svc_endpoint->EnableTracing(trace_config, std::move(fd));
+  });
+
   trace_config_.reset(trace_config);
   std::unordered_set<v8::TracingController::TraceStateObserver*> observers_copy;
   {
