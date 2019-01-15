@@ -70,6 +70,30 @@
       "revId": "ec3a6030916999e04e996711106e6c65533e4772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72e1bec8_55da5087",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-01-15T19:23:49Z",
+      "side": 1,
+      "message": "Hello Yang and Jakob, on PPC, especially for older models, pc relative codes are inefficient. So we are trying to avoid using RelocInfo::RELATIVE_CODE_TARGET.",
+      "parentUuid": "bbd26759_1d41e31a",
+      "range": {
+        "startLine": 1028,
+        "startChar": 2,
+        "endLine": 1028,
+        "endChar": 22
+      },
+      "revId": "ec3a6030916999e04e996711106e6c65533e4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
