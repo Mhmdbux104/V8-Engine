@@ -46,6 +46,30 @@
       "revId": "ec3a6030916999e04e996711106e6c65533e4772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd26759_1d41e31a",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-15T09:43:52Z",
+      "side": 1,
+      "message": "Looks like there\u0027s no reloc entry produced at all:\n\nhttps://cs.chromium.org/chromium/src/v8/src/ppc/macro-assembler-ppc.cc?l\u003d269\u0026rcl\u003dee9d016b49b77bffad36590f2be0d1cd97f16950",
+      "parentUuid": "f60eca2f_18822ea7",
+      "range": {
+        "startLine": 1028,
+        "startChar": 2,
+        "endLine": 1028,
+        "endChar": 22
+      },
+      "revId": "ec3a6030916999e04e996711106e6c65533e4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
