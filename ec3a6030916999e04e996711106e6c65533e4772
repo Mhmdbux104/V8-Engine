@@ -22,6 +22,30 @@
       "revId": "ec3a6030916999e04e996711106e6c65533e4772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f60eca2f_18822ea7",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-15T09:38:30Z",
+      "side": 1,
+      "message": "Is this because the reloc info on PPC are encoded differently? How do you find calls to other builtins through reloc info? How do other places that iterate the reloc info look like for PPC?",
+      "parentUuid": "89a4c91a_2a7cdeee",
+      "range": {
+        "startLine": 1028,
+        "startChar": 2,
+        "endLine": 1028,
+        "endChar": 22
+      },
+      "revId": "ec3a6030916999e04e996711106e6c65533e4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
