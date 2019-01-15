@@ -925,10 +925,9 @@ MaybeHandle<JSReceiver> Isolate::CaptureAndSetDetailedStackTrace(
     Handle<FixedArray> stack_trace = CaptureCurrentStackTrace(
         stack_trace_for_uncaught_exceptions_frame_limit_,
         stack_trace_for_uncaught_exceptions_options_);
-    RETURN_ON_EXCEPTION(this,
-                        Object::SetProperty(this, error_object, key,
-                                            stack_trace, LanguageMode::kStrict),
-                        JSReceiver);
+    RETURN_ON_EXCEPTION(
+        this, Object::SetProperty(this, error_object, key, stack_trace),
+        JSReceiver);
   }
   return error_object;
 }
@@ -941,8 +940,7 @@ MaybeHandle<JSReceiver> Isolate::CaptureAndSetSimpleStackTrace(
   Handle<Object> stack_trace =
       CaptureSimpleStackTrace(error_object, mode, caller);
   RETURN_ON_EXCEPTION(this,
-                      Object::SetProperty(this, error_object, key, stack_trace,
-                                          LanguageMode::kStrict),
+                      Object::SetProperty(this, error_object, key, stack_trace),
                       JSReceiver);
   return error_object;
 }
