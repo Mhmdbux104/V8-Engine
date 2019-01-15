@@ -118,6 +118,30 @@
       "revId": "ec3a6030916999e04e996711106e6c65533e4772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a441eaf_c95865f3",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-01-15T19:34:03Z",
+      "side": 1,
+      "message": "Thanks Yang. CL to disable this CHECK has been uploaded to https://chromium-review.googlesource.com/c/v8/v8/+/1412499. Please take a look!",
+      "parentUuid": "ffb49f5b_f2e05af7",
+      "range": {
+        "startLine": 1028,
+        "startChar": 2,
+        "endLine": 1028,
+        "endChar": 22
+      },
+      "revId": "ec3a6030916999e04e996711106e6c65533e4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
