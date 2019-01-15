@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "af80b41d_d58cf6aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-15T08:18:05Z",
+      "side": 1,
+      "message": "nit: Only use persistent documentation in CL descriptions. E.g. like below, \"This CL does this and that... reason... and so forth\".",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 6
+      },
+      "revId": "d9dc2f1788f88dd5b1863358e5ce386838db0086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbf1223a_e306208b",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 2
