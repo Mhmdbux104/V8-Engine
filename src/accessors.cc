@@ -794,9 +794,9 @@ MaybeHandle<JSReceiver> ClearInternalStackTrace(Isolate* isolate,
                                                 Handle<JSObject> error) {
   RETURN_ON_EXCEPTION(
       isolate,
-      Object::SetProperty(
-          isolate, error, isolate->factory()->stack_trace_symbol(),
-          isolate->factory()->undefined_value(), LanguageMode::kStrict),
+      Object::SetProperty(isolate, error,
+                          isolate->factory()->stack_trace_symbol(),
+                          isolate->factory()->undefined_value()),
       JSReceiver);
   return error;
 }
