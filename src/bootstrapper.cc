@@ -4471,6 +4471,8 @@ void Genesis::InitializeGlobal_harmony_intl_list_format() {
                         Builtins::kListFormatPrototypeFormatToParts, 1, false);
 }
 
+void Genesis::InitializeGlobal_harmony_intl_numberformat_unified() {}
+
 void Genesis::InitializeGlobal_harmony_locale() {
   if (!FLAG_harmony_locale) return;
 
