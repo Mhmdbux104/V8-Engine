@@ -1,0 +1,619 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52005e18_f0ed3765",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 16
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "It\u0027s",
+      "range": {
+        "startLine": 61,
+        "startChar": 59,
+        "endLine": 61,
+        "endChar": 61
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e54e9cac_5de41d0b",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 16
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "Why the Convert\u003cSmi\u003e? We should do Number-comparison here, no?",
+      "range": {
+        "startLine": 94,
+        "startChar": 26,
+        "endLine": 94,
+        "endChar": 38
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62ecae3f_ad93bc5e",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "This argument can be dropped.",
+      "range": {
+        "startLine": 270,
+        "startChar": 14,
+        "endLine": 270,
+        "endChar": 40
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b683025_802af64f",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "nit: This could be a method on AggregateType.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 51
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8632f36_035c6193",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "nit: A block-scope would make the scope of the {i} more obvious.",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 15
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c3270e1_9b786be1",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 204,
+        "startChar": 73,
+        "endLine": 205,
+        "endChar": 8
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99850efa_e60d052c",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "We already trigger GenerateFetchFromLocation in ImplementationVisitor::Visit(CallMethodExpression* expr), so it should be enough here to check that it\u0027s a LocationReference::Temporary.",
+      "range": {
+        "startLine": 216,
+        "startChar": 31,
+        "endLine": 216,
+        "endChar": 56
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bf657cc_033940ef",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "This code is only correct for class methods. For struct methods, the generated C++ macros will be useless, since they don\u0027t update the struct values. We should assert here that this_type is a class type and exit early in ImplementationVisitor::Visit(Method* method) if it is a struct method. Since they are and have to be inlined, there is no point in generating CSA-compatible macros anyway.",
+      "range": {
+        "startLine": 309,
+        "startChar": 3,
+        "endLine": 311,
+        "endChar": 40
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1314cc9_e66fe02b",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "This will make the this parameter assignable for class methods, I don\u0027t think we want that.",
+      "range": {
+        "startLine": 314,
+        "startChar": 8,
+        "endLine": 314,
+        "endChar": 41
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a54abf87_99a86cbf",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "This can also be written as:\n\nCurrentConstructorInfo::Scope current_constructor;\nif (method-\u003eIsConstructor()) CurrentConstructorInfo::Get() \u003d ConstructorInfo{0, false};",
+      "range": {
+        "startLine": 390,
+        "startChar": 2,
+        "endLine": 393,
+        "endChar": 47
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6e8e5f_c55b588e",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 1550,
+        "startChar": 14,
+        "endLine": 1550,
+        "endChar": 32
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6fc6b23_704ab5e4",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "leftover code",
+      "range": {
+        "startLine": 1553,
+        "startChar": 2,
+        "endLine": 1553,
+        "endChar": 68
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e94c4ad9_e90d94c3",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "Why is this necessary? Constructors aren\u0027t generic, no?",
+      "range": {
+        "startLine": 1562,
+        "startChar": 29,
+        "endLine": 1562,
+        "endChar": 42
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77008119_2c53f13e",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1765,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "This also just has to happen if !callable-\u003eShouldBeInlined().",
+      "range": {
+        "startLine": 1765,
+        "startChar": 4,
+        "endLine": 1765,
+        "endChar": 64
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f69ed1_0964e7c7",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "This line is unnecessary.",
+      "range": {
+        "startLine": 1801,
+        "startChar": 6,
+        "endLine": 1801,
+        "endChar": 47
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d358a19_55bfb248",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1804,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "I\u0027m confused: In the case of an inlined method where this_reference is not a variable access, we pass this with converted_arguments, but also pass it as this_reference?",
+      "range": {
+        "startLine": 1802,
+        "startChar": 6,
+        "endLine": 1804,
+        "endChar": 45
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa61ae9f_4c171fb4",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "I don\u0027t think namespace qualification makes sense for methods. At the moment, it seems we support things like o.nspace::method(), but then ignore nspace mostly and only use it in error messages.",
+      "range": {
+        "startLine": 2042,
+        "startChar": 34,
+        "endLine": 2042,
+        "endChar": 57
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a6aff2_7d901321",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "The specialization_types are not passed on to the LookupCall function. We don\u0027t yet support generics anyway, so alternatively we might just check here that it\u0027s empty.",
+      "range": {
+        "startLine": 2043,
+        "startChar": 2,
+        "endLine": 2044,
+        "endChar": 53
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3622908_539e77aa",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2059,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "Can you call a constructor from inside a constructor? I guess something like this.constructor(args)",
+      "range": {
+        "startLine": 2059,
+        "startChar": 11,
+        "endLine": 2059,
+        "endChar": 72
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "433f02de_c55caa90",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "As discussed above, we should rule this out before.",
+      "range": {
+        "startLine": 2080,
+        "startChar": 4,
+        "endLine": 2083,
+        "endChar": 5
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad4609f3_0378cb80",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 2091,
+        "startChar": 4,
+        "endLine": 2094,
+        "endChar": 5
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4356ae3e_1bdcb1cf",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "leftover comment?",
+      "range": {
+        "startLine": 2105,
+        "startChar": 4,
+        "endLine": 2105,
+        "endChar": 50
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16008a7c_612278c0",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "Why should LoadObjectFieldExpression support structs? I don\u0027t think we use this at the moment.",
+      "range": {
+        "startLine": 2120,
+        "startChar": 3,
+        "endLine": 2130,
+        "endChar": 4
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad36b2d3_da0a3151",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "kSuperMethodName",
+      "range": {
+        "startLine": 270,
+        "startChar": 22,
+        "endLine": 270,
+        "endChar": 29
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e736d3ab_47a25196",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "This can be dropped.",
+      "range": {
+        "startLine": 275,
+        "startChar": 44,
+        "endLine": 275,
+        "endChar": 70
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41cd84ec_ccd68282",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "here too.",
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e6a1564_8489c064",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-15T17:01:57Z",
+      "side": 1,
+      "message": "nit: This lambda doesn\u0027t capture, so the \u0027\u0026\u0027 can be removed.",
+      "range": {
+        "startLine": 206,
+        "startChar": 16,
+        "endLine": 206,
+        "endChar": 17
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
