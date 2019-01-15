@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e9eb926_bbc0125c",
+        "filename": "src/memcopy.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-15T13:38:58Z",
+      "side": 0,
+      "message": "Drive-by: removing old X64 32-bit support.",
+      "revId": "514033ab09a98dc8bb0e9101657cb7d523dffbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "414b1d97_d0f457f1",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3745,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-15T13:38:58Z",
+      "side": 1,
+      "message": "Note to reviewers: This was changed from the original implementation, which used a jump table and relied on knowing the absolute target address at compile-time. Same below.",
+      "revId": "c966e7622632b2245a5b27b125c596f882806c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a4ad2f6_b4251343",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3802,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-15T13:38:58Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "c966e7622632b2245a5b27b125c596f882806c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
