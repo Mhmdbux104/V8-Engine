@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6de3d84d_63635bff",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-15T15:23:49Z",
+      "side": 1,
+      "message": "nit: kNullAddress",
+      "range": {
+        "startLine": 745,
+        "startChar": 45,
+        "endLine": 745,
+        "endChar": 46
+      },
+      "revId": "96567bcab8799cbc1880f9483ef7ff9c9a700b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
