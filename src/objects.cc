@@ -122,6 +122,41 @@
 namespace v8 {
 namespace internal {
 
+namespace {
+LanguageMode GetLanguageMode(Isolate* isolate) {
+  LanguageMode mode = isolate->context()->scope_info()->language_mode();
+  for (StackFrameIterator it(isolate); !it.done(); it.Advance()) {
+    if (it.frame()->is_builtin_exit() ||
+        it.frame()->is_java_script_builtin_continuation() ||
+        it.frame()->is_java_script_builtin_with_catch_continuation() ||
+        it.frame()->is_builtin()) {
+      // Builtin exit frame - when calling c++ JS builtins
+      // Builtin frame - when calling native JS builtins
+      // JavaScriptBuiltinContinuation frame - Builtins from Turbofan
+      // All builtins behave as strict mode.
+      mode = LanguageMode::kStrict;
+      break;
+    }
+    if (it.frame()->is_optimized() || it.frame()->is_interpreted()) {
+      // Get the language mode from closure.
+      JavaScriptFrame* js_frame = static_cast<JavaScriptFrame*>(it.frame());
+      std::vector<SharedFunctionInfo> functions;
+      js_frame->GetFunctions(&functions);
+      LanguageMode closure_language_mode = functions.back()->language_mode();
+      if (closure_language_mode > mode) {
+        mode = closure_language_mode;
+      }
+      break;
+    }
+  }
+  return mode;
+}
+
+ShouldThrow GetShouldThrow(Isolate* isolate) {
+  return is_sloppy(GetLanguageMode(isolate)) ? kDontThrow : kThrowOnError;
+}
+}  // namespace
+
 bool ComparisonResultToBool(Operation op, ComparisonResult result) {
   switch (op) {
     case Operation::kLessThan:
@@ -1802,7 +1837,6 @@ MaybeHandle<Object> Object::GetPropertyWithDefinedGetter(
   return Execution::Call(isolate, getter, receiver, 0, nullptr);
 }
 
-
 Maybe<bool> Object::SetPropertyWithDefinedSetter(Handle<Object> receiver,
                                                  Handle<JSReceiver> setter,
                                                  Handle<Object> value,
@@ -2268,8 +2302,8 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
 
     if (use_set) {
       LookupIterator it(target, next_key, target);
-      Maybe<bool> result = Object::SetProperty(
-          &it, prop_value, LanguageMode::kStrict, StoreOrigin::kNamed);
+      Maybe<bool> result =
+          Object::SetProperty(&it, prop_value, StoreOrigin::kNamed);
       if (result.IsNothing()) return result;
       if (stable) stable = from->map() == *map;
     } else {
@@ -5169,10 +5203,9 @@ Maybe<bool> JSObject::SetPropertyWithInterceptor(LookupIterator* it,
 
 MaybeHandle<Object> Object::SetProperty(Isolate* isolate, Handle<Object> object,
                                         Handle<Name> name, Handle<Object> value,
-                                        LanguageMode language_mode,
                                         StoreOrigin store_origin) {
   LookupIterator it(isolate, object, name);
-  MAYBE_RETURN_NULL(SetProperty(&it, value, language_mode, store_origin));
+  MAYBE_RETURN_NULL(SetProperty(&it, value, store_origin));
   return value;
 }
 
@@ -5293,27 +5326,26 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
 }
 
 Maybe<bool> Object::SetProperty(LookupIterator* it, Handle<Object> value,
-                                LanguageMode language_mode,
                                 StoreOrigin store_origin) {
   if (it->IsFound()) {
     bool found = true;
-    Maybe<bool> result =
-        SetPropertyInternal(it, value, language_mode, store_origin, &found);
+    Maybe<bool> result = SetPropertyInternal(
+        it, value, GetLanguageMode(it->isolate()), store_origin, &found);
     if (found) return result;
   }
 
   // If the receiver is the JSGlobalObject, the store was contextual. In case
   // the property did not exist yet on the global object itself, we have to
   // throw a reference error in strict mode.  In sloppy mode, we continue.
-  if (is_strict(language_mode) && it->GetReceiver()->IsJSGlobalObject()) {
+  if (is_strict(GetLanguageMode(it->isolate())) &&
+      it->GetReceiver()->IsJSGlobalObject()) {
     it->isolate()->Throw(*it->isolate()->factory()->NewReferenceError(
         MessageTemplate::kNotDefined, it->name()));
     return Nothing<bool>();
   }
 
-  ShouldThrow should_throw =
-      is_sloppy(language_mode) ? kDontThrow : kThrowOnError;
-  return AddDataProperty(it, value, NONE, should_throw, store_origin);
+  return AddDataProperty(it, value, NONE, GetShouldThrow(it->isolate()),
+                         store_origin);
 }
 
 Maybe<bool> Object::SetSuperProperty(LookupIterator* it, Handle<Object> value,
@@ -16567,7 +16599,7 @@ MaybeHandle<Object> JSPromise::Resolve(Handle<JSPromise> promise,
     // Mark the dependency of the new {promise} on the {resolution}.
     Object::SetProperty(isolate, resolution,
                         isolate->factory()->promise_handled_by_symbol(),
-                        promise, LanguageMode::kStrict)
+                        promise)
         .Check();
   }
   isolate->native_context()->microtask_queue()->EnqueueMicrotask(*task);
@@ -16890,8 +16922,7 @@ MaybeHandle<JSRegExp> JSRegExp::Initialize(Handle<JSRegExp> regexp,
     RETURN_ON_EXCEPTION(
         isolate,
         Object::SetProperty(isolate, regexp, factory->lastIndex_string(),
-                            Handle<Smi>(Smi::zero(), isolate),
-                            LanguageMode::kStrict),
+                            Handle<Smi>(Smi::zero(), isolate)),
         JSRegExp);
   }
 
