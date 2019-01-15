@@ -51,15 +51,10 @@ bool IsValidLanguageTag(const char* tag, int length) {
 // the length of the extension fields are incorrect. For example, en-u-a or
 // en-u-co-b will return false.
 bool IsValidLocale(const icu::Locale& locale) {
-  // icu::Locale::toLanguageTag won't return U_STRING_NOT_TERMINATED_WARNING for
-  // incorrect locale yet. So we still need the following uloc_toLanguageTag
-  // TODO(ftang): Change to use icu::Locale::toLanguageTag once it indicate
-  // error.
-  char result[ULOC_FULLNAME_CAPACITY];
   UErrorCode status = U_ZERO_ERROR;
-  uloc_toLanguageTag(locale.getName(), result, ULOC_FULLNAME_CAPACITY, true,
-                     &status);
-  return U_SUCCESS(status) && status != U_STRING_NOT_TERMINATED_WARNING;
+  std::string tag;
+  tag = locale.toLanguageTag<std::string>(status);
+  return U_SUCCESS(status) && !locale.isBogus();
 }
 
 struct OptionData {
