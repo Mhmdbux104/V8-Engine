@@ -118,6 +118,30 @@
       "revId": "9eb278b829a5c5072f553864e1bbea4ac7f40c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f6a1335_337a14d6",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-15T10:18:18Z",
+      "side": 0,
+      "message": "I\u0027d also prefer not to make %IsAsmWasmCode more complex than absolutely needed. So if these test status expectations are OK, I\u0027d prefer those over having %IsAsmWasmCode check for the flag and/or return a ternary value. The complexity of assertOptimized is still daunting me a bit. :)",
+      "parentUuid": "c76c316f_18521725",
+      "range": {
+        "startLine": 363,
+        "startChar": 3,
+        "endLine": 363,
+        "endChar": 25
+      },
+      "revId": "9eb278b829a5c5072f553864e1bbea4ac7f40c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
