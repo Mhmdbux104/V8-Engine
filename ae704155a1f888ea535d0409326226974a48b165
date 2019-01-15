@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c83226a2_9e522d04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-15T10:12:30Z",
+      "side": 1,
+      "message": "How about\ncreate experimental layout-test builder",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "ae704155a1f888ea535d0409326226974a48b165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "376d29db_32301aac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-15T10:12:30Z",
+      "side": 1,
+      "message": "nit: please remove. It\u0027s easy to forget this when checking in.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "ae704155a1f888ea535d0409326226974a48b165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94aa36e3_3f4eb392",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-15T10:12:30Z",
+      "side": 1,
+      "message": "Migrating to chromium_trybot recipe?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "ae704155a1f888ea535d0409326226974a48b165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f9d2619_830f6291",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-15T10:12:30Z",
+      "side": 1,
+      "message": "must be:\nV8-Blink Linux 64 NG",
+      "range": {
+        "startLine": 1604,
+        "startChar": 14,
+        "endLine": 1604,
+        "endChar": 54
+      },
+      "revId": "ae704155a1f888ea535d0409326226974a48b165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
