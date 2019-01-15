@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "40a844e6_9ef8b23d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-15T18:44:58Z",
+      "side": 1,
+      "message": "nit: were using a",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "f027b10d808eec7cc1955eab04bcbfe3e16c4491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18247496_fcec9ac4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-15T18:44:58Z",
+      "side": 1,
+      "message": "nit: try to keep commit descriptions also formatted to 80 characters per line",
+      "revId": "f027b10d808eec7cc1955eab04bcbfe3e16c4491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e585b01_476e0f58",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 8
