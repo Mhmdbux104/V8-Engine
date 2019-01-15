@@ -94,6 +94,30 @@
       "revId": "ec3a6030916999e04e996711106e6c65533e4772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffb49f5b_f2e05af7",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-15T19:24:53Z",
+      "side": 1,
+      "message": "In that case, let\u0027s just #ifdef this check for only non-PPC.",
+      "parentUuid": "72e1bec8_55da5087",
+      "range": {
+        "startLine": 1028,
+        "startChar": 2,
+        "endLine": 1028,
+        "endChar": 22
+      },
+      "revId": "ec3a6030916999e04e996711106e6c65533e4772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
