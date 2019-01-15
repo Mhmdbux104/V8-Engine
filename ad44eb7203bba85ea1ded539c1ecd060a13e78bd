@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1543488_beda5b3d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1626,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T10:15:43Z",
+      "side": 1,
+      "message": "nit: I think \"VALIDATE(c-\u003eis_incomplete_try())\" is easier to understand.",
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c76f7fe_2b7cf4b8",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T10:15:43Z",
+      "side": 1,
+      "message": "Can we give better names to the immediates? Maybe \"imm_br\" and \"imm_exc\" (or \"br_imm\" and \"exc_imm\")?",
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a368b669_a65d048c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T10:15:43Z",
+      "side": 1,
+      "message": "This loop can be simplified to:\nfor (ValueType p : sig-\u003eparameters()) Push(p);\n\nBut actually, I think we should not push the values to the stack just for the type check, and then pop them afterwards. We do not need all the handling of unreachable values for example. Wouldn\u0027t the type check just check the parameter types of the exception signature against the values at the merge? I think we should special case this type check.",
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01fa75ce_1671ef89",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T10:15:43Z",
+      "side": 1,
+      "message": "These are the values which are popped right afterwards, right?",
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e8fb3c_4225acd9",
+        "filename": "src/wasm/wasm-text.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T10:15:43Z",
+      "side": 1,
+      "message": "Can we add a DCHECK here that control_depth stays \u003e\u003d 0?",
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6e0ded4_7a9ff6a6",
+        "filename": "src/wasm/wasm-text.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T10:15:43Z",
+      "side": 1,
+      "message": "same as above: better names?",
+      "range": {
+        "startLine": 123,
+        "startChar": 51,
+        "endLine": 123,
+        "endChar": 55
+      },
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35b4d527_f85775a2",
+        "filename": "test/mjsunit/wasm/exceptions-rethrow.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T10:15:43Z",
+      "side": 1,
+      "message": "Please move this addLocals call before addBody.",
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35cb57f2_f67f7c6d",
+        "filename": "test/mjsunit/wasm/exceptions-rethrow.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T10:15:43Z",
+      "side": 1,
+      "message": "Please move this addLocals call before addBody.",
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0095c6bd_44bc2ae4",
+        "filename": "test/mjsunit/wasm/exceptions-rethrow.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T10:15:43Z",
+      "side": 1,
+      "message": "Please move this addLocals call before addBody.",
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6af6d7f_55f296d8",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T10:15:43Z",
+      "side": 1,
+      "message": "I think these instructions can be dropped. i64.eq does already produce an i32.",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 17
+      },
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e7b1abb_9e089867",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T10:15:43Z",
+      "side": 1,
+      "message": "Please move this addLocals call before addBody.",
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4df64b7_4e8d63b6",
+        "filename": "test/mjsunit/wasm/exceptions.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T10:15:43Z",
+      "side": 1,
+      "message": "Please move this addLocals call before addBody.",
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
