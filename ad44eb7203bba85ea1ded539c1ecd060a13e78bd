@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "39d743b4_23544ec6",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-15T13:32:33Z",
+      "side": 1,
+      "message": "Yes, before the offline discussion I was not aware that the branch can actually merge a combination of the exception values and existing values on the stack (which can be undefined then). I am OK with leaving this as-is with a TODO.",
+      "parentUuid": "48897407_74639204",
+      "revId": "ad44eb7203bba85ea1ded539c1ecd060a13e78bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01fa75ce_1671ef89",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 3
