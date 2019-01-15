@@ -22,6 +22,30 @@
       "revId": "977802e9455dfd0a50955e8c5dd2d5421ce32de9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "909e5a69_f149db62",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-01-15T17:29:30Z",
+      "side": 1,
+      "message": "I don\u0027t think the specification about canonical form care about the semantic of the key when deal with this. In http://www.unicode.org/reports/tr35/tr35.html#u_Extension it states:\n\"A \u0027u\u0027 extension ...., this specification defines the canonical form as below:\n...\nType value \"true\" is removed.\n\"\nso the canonical process inside toLanguageTag should just remove \"true\" if that is the value. As about \"yes\", I think that is a bug inside ICU that somehow it does not map to \"true\" from \"yes\" before hitting that canonical process.\n\nA meaningful co and ca probably will never have a value of \"true\" but the process should not need to make decision based on the key, but just blankly remove value \"true\".",
+      "parentUuid": "fc26ebe9_1d5bfeee",
+      "range": {
+        "startLine": 542,
+        "startChar": 30,
+        "endLine": 542,
+        "endChar": 57
+      },
+      "revId": "977802e9455dfd0a50955e8c5dd2d5421ce32de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
