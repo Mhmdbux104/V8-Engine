@@ -50,6 +50,30 @@
     },
     {
       "key": {
+        "uuid": "adc58dcf_ecc0eea3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-15T10:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80e8a841_25a00ffd",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 6
+      },
+      "revId": "d9dc2f1788f88dd5b1863358e5ce386838db0086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbf1223a_e306208b",
         "filename": "cr-buildbucket.cfg",
         "patchSetId": 2
@@ -70,6 +94,30 @@
       "revId": "d9dc2f1788f88dd5b1863358e5ce386838db0086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5395f9_ce14a0d9",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-15T10:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf1223a_e306208b",
+      "range": {
+        "startLine": 1198,
+        "startChar": 7,
+        "endLine": 1198,
+        "endChar": 51
+      },
+      "revId": "d9dc2f1788f88dd5b1863358e5ce386838db0086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "776bbf7b_1ef607be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-15T10:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "376d29db_32301aac",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "ae704155a1f888ea535d0409326226974a48b165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbf93ff1_d4452296",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-15T10:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c83226a2_9e522d04",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "ae704155a1f888ea535d0409326226974a48b165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94aa36e3_3f4eb392",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "24f2da67_016a91a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-15T10:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94aa36e3_3f4eb392",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "ae704155a1f888ea535d0409326226974a48b165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f9d2619_830f6291",
         "filename": "luci-scheduler.cfg",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "ae704155a1f888ea535d0409326226974a48b165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "173600c7_e6f2ce71",
+        "filename": "luci-scheduler.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-15T10:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f9d2619_830f6291",
+      "range": {
+        "startLine": 1604,
+        "startChar": 14,
+        "endLine": 1604,
+        "endChar": 54
+      },
+      "revId": "ae704155a1f888ea535d0409326226974a48b165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
