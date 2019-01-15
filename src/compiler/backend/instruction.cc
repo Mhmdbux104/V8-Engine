@@ -792,6 +792,19 @@ void InstructionSequence::ComputeAssemblyOrder() {
       ao_blocks_->push_back(block);
     }
   }
+  // Now that we have ao numbers, mark all blocks as aligned that have at
+  // least one predecessor that is not deferred and is not the immediate
+  // preceeding block.
+  for (InstructionBlock* const block : *instruction_blocks_) {
+    if (block->ShouldAlign() || block->IsDeferred()) continue;
+    for (auto pred : block->predecessors()) {
+      InstructionBlock* pred_block = InstructionBlockAt(pred);
+      if (pred_block->IsDeferred()) continue;
+      if (pred_block->ao_number().IsNext(block->ao_number())) continue;
+      block->set_align_if_close(true);
+      break;
+    }
+  }
   DCHECK_EQ(instruction_blocks_->size(), ao);
 }
 

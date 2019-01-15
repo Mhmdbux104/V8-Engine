@@ -1367,6 +1367,7 @@ class V8_EXPORT_PRIVATE InstructionBlock final
   }
   inline bool IsLoopHeader() const { return loop_end_.IsValid(); }
   inline bool ShouldAlign() const { return alignment_; }
+  inline bool ShouldAlignIfClose() const { return align_if_close_; }
 
   typedef ZoneVector<RpoNumber> Predecessors;
   Predecessors& predecessors() { return predecessors_; }
@@ -1387,6 +1388,7 @@ class V8_EXPORT_PRIVATE InstructionBlock final
   void set_ao_number(RpoNumber ao_number) { ao_number_ = ao_number; }
 
   void set_alignment(bool val) { alignment_ = val; }
+  void set_align_if_close(bool val) { align_if_close_ = val; }
 
   bool needs_frame() const { return needs_frame_; }
   void mark_needs_frame() { needs_frame_ = true; }
@@ -1410,6 +1412,7 @@ class V8_EXPORT_PRIVATE InstructionBlock final
   const bool deferred_ = -1;  // Block contains deferred code.
   const bool handler_;   // Block is a handler entry point.
   bool alignment_ = false;  // insert alignment before this block
+  bool align_if_close_ = false;
   bool needs_frame_ = false;
   bool must_construct_frame_ = false;
   bool must_deconstruct_frame_ = false;

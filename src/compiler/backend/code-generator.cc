@@ -192,6 +192,9 @@ void CodeGenerator::AssembleCode() {
     // Align loop headers on 16-byte boundaries.
     if (block->ShouldAlign() && !tasm()->jump_optimization_info()) {
       tasm()->Align(16);
+    } else if (block->ShouldAlignIfClose() &&
+               !tasm()->jump_optimization_info()) {
+      tasm()->AlignIfClose(16);
     }
     if (info->trace_turbo_json_enabled()) {
       block_starts_[block->rpo_number().ToInt()] = tasm()->pc_offset();

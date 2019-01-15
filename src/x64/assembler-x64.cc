@@ -502,6 +502,13 @@ void Assembler::Align(int m) {
   Nop(delta);
 }
 
+void Assembler::AlignIfClose(int m) {
+  DCHECK(base::bits::IsPowerOfTwo(m));
+  int delta = (m - (pc_offset() & (m - 1))) & (m - 1);
+  if (delta <= 4) {
+    Nop(delta);
+  }
+}
 
 void Assembler::CodeTargetAlign() {
   Align(16);  // Preferred alignment of jump targets on x64.
