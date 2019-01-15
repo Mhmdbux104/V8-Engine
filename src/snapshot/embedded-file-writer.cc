@@ -5,6 +5,7 @@
 #include "src/snapshot/embedded-file-writer.h"
 
 #include <cinttypes>
+#include "src/objects/code-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -80,6 +81,17 @@ const char* DirectiveAsString(DataDirective directive) {
 #endif
 }
 
+void EmbeddedFileWriter::PrepareBuiltinSourcePositionMap(Builtins* builtins) {
+  for (int i = 0; i < Builtins::builtin_count; i++) {
+    // Retrieve the SourcePositionTable and copy it.
+    Code code = builtins->builtin(i);
+    std::vector<unsigned char> data(
+        code->SourcePositionTable()->GetDataStartAddress(),
+        code->SourcePositionTable()->GetDataEndAddress());
+    source_positions_[i] = data;
+  }
+}
+
 // V8_OS_MACOSX
 // Fuchsia target is explicitly excluded here for Mac hosts. This is to avoid
 // generating uncompilable assembly files for the Fuchsia target.
@@ -138,6 +150,10 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
   fprintf(fp_, "_%s:\n", name);
 }
 
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {
+  fprintf(fp_, ".loc %d %d\n", fileid, line);
+}
+
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
   DeclareLabel(name);
@@ -153,7 +169,8 @@ int PlatformDependentEmbeddedFileWriter::HexLiteral(uint64_t value) {
   return fprintf(fp_, "0x%" PRIx64, value);
 }
 
-void PlatformDependentEmbeddedFileWriter::FilePrologue() {}
+void PlatformDependentEmbeddedFileWriter::FilePrologue(
+    const std::vector<const char*>& external_filenames) {}
 
 void PlatformDependentEmbeddedFileWriter::FileEpilogue() {}
 
@@ -217,6 +234,10 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
   fprintf(fp_, "%s:\n", name);
 }
 
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {
+  fprintf(fp_, ".loc %d %d\n", fileid, line);
+}
+
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
   Newline();
@@ -235,7 +256,8 @@ int PlatformDependentEmbeddedFileWriter::HexLiteral(uint64_t value) {
   return fprintf(fp_, "0x%" PRIx64, value);
 }
 
-void PlatformDependentEmbeddedFileWriter::FilePrologue() {}
+void PlatformDependentEmbeddedFileWriter::FilePrologue(
+    const std::vector<const char*>& external_filenames) {}
 
 void PlatformDependentEmbeddedFileWriter::FileEpilogue() {}
 
@@ -300,6 +322,11 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
           DirectiveAsString(kByte));
 }
 
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {
+  // TODO(mvstanton): output source information for MSVC.
+  // It's syntax is #line <line> "<filename>"
+}
+
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
   fprintf(fp_, "%s%s PROC\n", SYMBOL_PREFIX, name);
@@ -313,7 +340,8 @@ int PlatformDependentEmbeddedFileWriter::HexLiteral(uint64_t value) {
   return fprintf(fp_, "0%" PRIx64 "h", value);
 }
 
-void PlatformDependentEmbeddedFileWriter::FilePrologue() {
+void PlatformDependentEmbeddedFileWriter::FilePrologue(
+    const std::vector<const char*>& external_filenames) {
 #if !defined(V8_TARGET_ARCH_X64)
   fprintf(fp_, ".MODEL FLAT\n");
 #endif
@@ -393,6 +421,10 @@ void PlatformDependentEmbeddedFileWriter::DeclareLabel(const char* name) {
   fprintf(fp_, "%s%s:\n", SYMBOL_PREFIX, name);
 }
 
+void PlatformDependentEmbeddedFileWriter::SourceInfo(int fileid, int line) {
+  fprintf(fp_, ".loc %d %d\n", fileid, line);
+}
+
 void PlatformDependentEmbeddedFileWriter::DeclareFunctionBegin(
     const char* name) {
   DeclareLabel(name);
@@ -429,7 +461,14 @@ int PlatformDependentEmbeddedFileWriter::HexLiteral(uint64_t value) {
   return fprintf(fp_, "0x%" PRIx64, value);
 }
 
-void PlatformDependentEmbeddedFileWriter::FilePrologue() {}
+void PlatformDependentEmbeddedFileWriter::FilePrologue(
+    const std::vector<const char*>& external_filenames) {
+  // Write out the filenames for builtin debugging.
+  for (size_t i = 0; i < external_filenames.size(); i++) {
+    fprintf(fp_, ".file %d \"%s\"\n", static_cast<int>(i + 1),
+            external_filenames[i]);
+  }
+}
 
 void PlatformDependentEmbeddedFileWriter::FileEpilogue() {}
 
