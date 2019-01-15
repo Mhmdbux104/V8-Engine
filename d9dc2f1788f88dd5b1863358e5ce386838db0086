@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbf1223a_e306208b",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-15T08:16:01Z",
+      "side": 1,
+      "message": "As commented on other CL, please add only one new bot for this migration. E.g. call it:\nV8-Blink Linux 64 NG\n\nAfter it works we\u0027d migrate the existing builders in-place and reuse the old names.",
+      "range": {
+        "startLine": 1198,
+        "startChar": 7,
+        "endLine": 1198,
+        "endChar": 51
+      },
+      "revId": "d9dc2f1788f88dd5b1863358e5ce386838db0086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
