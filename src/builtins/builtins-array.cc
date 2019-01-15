@@ -174,9 +174,9 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> SetLengthProperty(
     }
   }
 
-  return Object::SetProperty(
-      isolate, receiver, isolate->factory()->length_string(),
-      isolate->factory()->NewNumber(length), LanguageMode::kStrict);
+  return Object::SetProperty(isolate, receiver,
+                             isolate->factory()->length_string(),
+                             isolate->factory()->NewNumber(length));
 }
 
 V8_WARN_UNUSED_RESULT Object GenericArrayFill(Isolate* isolate,
@@ -339,8 +339,7 @@ V8_WARN_UNUSED_RESULT Object GenericArrayPush(Isolate* isolate,
           isolate, receiver, isolate->factory()->NewNumber(length), &success);
       // Must succeed since we always pass a valid key.
       DCHECK(success);
-      MAYBE_RETURN(Object::SetProperty(&it, element, LanguageMode::kStrict,
-                                       StoreOrigin::kMaybeKeyed),
+      MAYBE_RETURN(Object::SetProperty(&it, element, StoreOrigin::kMaybeKeyed),
                    ReadOnlyRoots(isolate).exception());
     }
 
@@ -351,9 +350,9 @@ V8_WARN_UNUSED_RESULT Object GenericArrayPush(Isolate* isolate,
   // 7. Perform ? Set(O, "length", len, true).
   Handle<Object> final_length = isolate->factory()->NewNumber(length);
   RETURN_FAILURE_ON_EXCEPTION(
-      isolate, Object::SetProperty(isolate, receiver,
-                                   isolate->factory()->length_string(),
-                                   final_length, LanguageMode::kStrict));
+      isolate,
+      Object::SetProperty(isolate, receiver,
+                          isolate->factory()->length_string(), final_length));
 
   // 8. Return len.
   return *final_length;
@@ -406,9 +405,9 @@ V8_WARN_UNUSED_RESULT Object GenericArrayPop(Isolate* isolate,
   if (length == 0) {
     // a. Perform ? Set(O, "length", 0, true).
     RETURN_FAILURE_ON_EXCEPTION(
-        isolate, Object::SetProperty(
-                     isolate, receiver, isolate->factory()->length_string(),
-                     Handle<Smi>(Smi::zero(), isolate), LanguageMode::kStrict));
+        isolate, Object::SetProperty(isolate, receiver,
+                                     isolate->factory()->length_string(),
+                                     Handle<Smi>(Smi::zero(), isolate)));
 
     // b. Return undefined.
     return ReadOnlyRoots(isolate).undefined_value();
@@ -433,9 +432,9 @@ V8_WARN_UNUSED_RESULT Object GenericArrayPop(Isolate* isolate,
 
   // e. Perform ? Set(O, "length", newLen, true).
   RETURN_FAILURE_ON_EXCEPTION(
-      isolate, Object::SetProperty(isolate, receiver,
-                                   isolate->factory()->length_string(),
-                                   new_length, LanguageMode::kStrict));
+      isolate,
+      Object::SetProperty(isolate, receiver,
+                          isolate->factory()->length_string(), new_length));
 
   // f. Return element.
   return *element;
@@ -732,8 +731,7 @@ class ArrayConcatVisitor {
     RETURN_ON_EXCEPTION(
         isolate_,
         Object::SetProperty(isolate_, result,
-                            isolate_->factory()->length_string(), length,
-                            LanguageMode::kStrict),
+                            isolate_->factory()->length_string(), length),
         JSReceiver);
     return result;
   }
