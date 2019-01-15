@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84991539_45afdcfe",
+        "filename": "src/contexts.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-15T12:18:58Z",
+      "side": 1,
+      "message": "this definitely deserves an explanatory comment.",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 7
+      },
+      "revId": "638e2b99ffdc1b3bbdee69739f670356eba730d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
