@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21f2e90c_1af19f2d",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-01-15T12:19:42Z",
+      "side": 1,
+      "message": "Stray new line?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 62
+      },
+      "revId": "b2b8b8873e562167abe593528882b2983e9d3042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

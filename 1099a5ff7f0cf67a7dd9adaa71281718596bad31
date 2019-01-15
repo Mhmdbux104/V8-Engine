@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13742521_c4d93157",
+        "filename": "src/base/cpu.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-01-15T12:19:42Z",
+      "side": 0,
+      "message": "Stray new line?",
+      "revId": "1099a5ff7f0cf67a7dd9adaa71281718596bad31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
