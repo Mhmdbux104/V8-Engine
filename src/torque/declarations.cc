@@ -177,13 +177,16 @@ StructType* Declarations::DeclareStruct(const std::string& name,
 ClassType* Declarations::DeclareClass(base::Optional<std::string> parent,
                                       const std::string& name, bool transient,
                                       const std::string& generates,
-                                      std::vector<Field> fields, size_t size) {
+                                      std::vector<Field> fields,
+                                      StructType* this_struct_type,
+                                      size_t size) {
   const Type* parent_type = nullptr;
   if (parent) {
     parent_type = LookupType(QualifiedName{*parent});
   }
-  ClassType* new_type = TypeOracle::GetClassType(
-      parent_type, name, transient, generates, std::move(fields), size);
+  ClassType* new_type =
+      TypeOracle::GetClassType(parent_type, name, transient, generates,
+                               std::move(fields), this_struct_type, size);
   DeclareType(name, new_type, false);
   return new_type;
 }
