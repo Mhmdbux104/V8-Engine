@@ -33,6 +33,7 @@
 #include "src/objects/js-collection-inl.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-date-time-format-inl.h"
+#include "src/objects/js-display-names-inl.h"
 #endif  // V8_INTL_SUPPORT
 #include "src/objects/js-generator-inl.h"
 #ifdef V8_INTL_SUPPORT
@@ -412,6 +413,9 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
       break;
     case JS_INTL_COLLATOR_TYPE:
       JSCollator::cast(*this)->JSCollatorVerify(isolate);
+      break;
+    case JS_INTL_DISPLAY_NAMES_TYPE:
+      JSDisplayNames::cast(*this)->JSDisplayNamesVerify(isolate);
       break;
     case JS_INTL_DATE_TIME_FORMAT_TYPE:
       JSDateTimeFormat::cast(*this)->JSDateTimeFormatVerify(isolate);
@@ -2081,6 +2085,11 @@ void JSCollator::JSCollatorVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
   VerifyObjectField(isolate, kICUCollatorOffset);
   VerifyObjectField(isolate, kBoundCompareOffset);
+}
+
+void JSDisplayNames::JSDisplayNamesVerify(Isolate* isolate) {
+  JSObjectVerify(isolate);
+  VerifyObjectField(isolate, kULocaleDisplayNamesOffset);
 }
 
 void JSDateTimeFormat::JSDateTimeFormatVerify(Isolate* isolate) {
