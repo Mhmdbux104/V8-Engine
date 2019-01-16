@@ -1379,6 +1379,15 @@ namespace internal {
   /* ecma402 #sec-intl.collator.supportedlocalesof */                  \
   CPP(CollatorSupportedLocalesOf)                                      \
   CPP(CollatorPrototypeResolvedOptions)                                \
+  CPP(DisplayNamesConstructor)                                         \
+  CPP(DisplayNamesSupportedLocalesOf)                                  \
+  CPP(DisplayNamesSupportedLanguagesOf)                                \
+  CPP(DisplayNamesSupportedRegionsOf)                                  \
+  CPP(DisplayNamesSupportedScriptsOf)                                  \
+  CPP(DisplayNamesPrototypeLanguage)                                   \
+  CPP(DisplayNamesPrototypeRegion)                                     \
+  CPP(DisplayNamesPrototypeResolvedOptions)                            \
+  CPP(DisplayNamesPrototypeScript)                                     \
   /* ecma402 #sup-date.prototype.tolocaledatestring */                 \
   CPP(DatePrototypeToLocaleDateString)                                 \
   /* ecma402 #sup-date.prototype.tolocalestring */                     \
