@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "330b09f6_804e5c5f",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-16T07:48:43Z",
+      "side": 1,
+      "message": "Please add \u0027Isolate-independent builtin calls and jumps do not emit reloc infos on PPC.\u0027",
+      "revId": "32397017fcf58f73b8e9f7a1dd7b4a4816d97f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
