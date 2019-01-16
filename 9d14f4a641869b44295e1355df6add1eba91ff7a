@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1739bb47_1a160e55",
+        "filename": "src/accessors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-16T17:56:40Z",
+      "side": 1,
+      "message": "Toon, for this and other such calls that values for known symbols on error/promises etc., we used to force a strict mode. In my understanding, it shouldn\u0027t matter if it is strict / sloppy. Though since SetProperty now takes Maybe\u003cLanguageMode\u003e I can force them to be strict (so we fail earlier). WDYT about forcing strict?",
+      "revId": "9d14f4a641869b44295e1355df6add1eba91ff7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

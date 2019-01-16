@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb4f9270_638d9995",
+        "filename": "src/accessors.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-16T17:56:40Z",
+      "side": 1,
+      "message": "Toon, for this and other such calls that set values for known symbols on error/promises etc., we used to force a strict mode. In my understanding, it shouldn\u0027t matter if it is strict / sloppy. Though since SetProperty now takes Maybe\u003cLanguageMode\u003e I can force them to be strict (so we fail earlier). WDYT about forcing strict?",
+      "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3eae1b1_320cf285",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-16T17:56:40Z",
+      "side": 1,
+      "message": "This check might not be needed with Maybe\u003cLanguageMode\u003e. I will remove this in the next patch.",
+      "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1c84a9_abda4b35",
+        "filename": "src/objects.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-16T17:56:40Z",
+      "side": 1,
+      "message": "Used only from array builtins with strict mode, but I changed it to Maybe\u003cLanguageMode\u003e to be consistent.",
+      "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a63190c3_f7db2166",
+        "filename": "src/pending-compilation-error-handler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-16T17:56:40Z",
+      "side": 1,
+      "message": "Here, I am not sure it matters if it is sloppy or strict. But as I mentioned in an earlier comment in accessors.cc we can force strict mode here as well.",
+      "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34066309_c9b6dcbb",
+        "filename": "src/accessors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-16T17:56:40Z",
+      "side": 1,
+      "message": "I think this should be safe even if the language mode is sloppy here?",
+      "revId": "4a2448997d13c3f26e5a1c12ffde4b61834d98c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
