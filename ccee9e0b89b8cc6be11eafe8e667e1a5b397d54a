@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d94131f_f1b67e11",
+        "filename": "test/mjsunit/es6/block-eval-var-over-let.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-16T16:13:36Z",
+      "side": 1,
+      "message": "add an assertEquals(x,1)?",
+      "revId": "ccee9e0b89b8cc6be11eafe8e667e1a5b397d54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
