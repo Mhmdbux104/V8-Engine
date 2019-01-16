@@ -25,6 +25,13 @@ CancelableTaskManager::CancelableTaskManager()
 
 CancelableTaskManager::Id CancelableTaskManager::Register(Cancelable* task) {
   base::MutexGuard guard(&mutex_);
+  if (canceled_) {
+    // The CancelableTaskManager has already been canceled. Therefore we mark
+    // the new task immediately as canceled so that it does not get executed.
+    task->Cancel();
+    // Return an invalid ID.
+    return 0;
+  }
   CancelableTaskManager::Id id = ++task_id_counter_;
   // Id overflows are not supported.
   CHECK_NE(0, id);
@@ -34,6 +41,7 @@ CancelableTaskManager::Id CancelableTaskManager::Register(Cancelable* task) {
 }
 
 void CancelableTaskManager::RemoveFinishedTask(CancelableTaskManager::Id id) {
+  CHECK_NE(0, id);
   base::MutexGuard guard(&mutex_);
   size_t removed = cancelable_tasks_.erase(id);
   USE(removed);
@@ -42,6 +50,7 @@ void CancelableTaskManager::RemoveFinishedTask(CancelableTaskManager::Id id) {
 }
 
 TryAbortResult CancelableTaskManager::TryAbort(CancelableTaskManager::Id id) {
+  CHECK_NE(0, id);
   base::MutexGuard guard(&mutex_);
   auto entry = cancelable_tasks_.find(id);
   if (entry != cancelable_tasks_.end()) {
