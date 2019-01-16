@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65f6a1e0_fa51e0ba",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-01-16T05:19:00Z",
+      "side": 1,
+      "message": "I believe this knocked the builtin size by 1KB.  I couldn\u0027t figure out a way a TypedArray constructor could end up with a new_target with a dictionary map (ex. Reflect.contruct(TA, [1], ???)).\nHopefully I\u0027m not missing something.",
+      "revId": "2d7b75fdfac71e965a08328abb07e6f51af14e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
