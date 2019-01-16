@@ -45,10 +45,11 @@ constexpr uint32_t kBufferSlotStartOffset =
 constexpr uint32_t kAvailableBufferSlots = 0;
 #endif
 
-Address GenerateJumpTableThunk(Address jump_target, byte* thunk_slot_buffer,
-                               std::bitset<kAvailableBufferSlots>* used_slots) {
-  size_t allocated;
+std::unique_ptr<TestingAssemblerBuffer> GenerateJumpTableThunk(
+    Address jump_target, TestingAssemblerBuffer* buffer,
+    std::bitset<kAvailableBufferSlots>* used_slots) {
 #if V8_TARGET_ARCH_ARM64
+  byte* thunk_slot_buffer = buffer->start() + kBufferSlotStartOffset;
   // To guarantee that the branch range lies within the near-call range,
   // generate the thunk in the same (kMaxWasmCodeMemory-sized) buffer as the
   // jump_target itself.
@@ -65,21 +66,23 @@ Address GenerateJumpTableThunk(Address jump_target, byte* thunk_slot_buffer,
     buffer_index = rng->NextInt(kAvailableBufferSlots);
   } while (used_slots->test(buffer_index));
   used_slots->set(buffer_index);
-  byte* buffer =
+  byte* thunk_start =
       thunk_slot_buffer + buffer_index * AssemblerBase::kMinimalBufferSize;
+  auto assembler_buffer =
+      ExternalAssemblerBuffer(thunk_start, AssemblerBase::kMinimalBufferSize);
 
   DCHECK(TurboAssembler::IsNearCallOffset(
-      (reinterpret_cast<byte*>(jump_target) - buffer) / kInstrSize));
+      (reinterpret_cast<byte*>(jump_target) - thunk_start) / kInstrSize));
 
-  allocated = AssemblerBase::kMinimalBufferSize;
 #else
-  USE(thunk_slot_buffer);
   USE(used_slots);
-  byte* buffer = AllocateAssemblerBuffer(
-      &allocated, AssemblerBase::kMinimalBufferSize, GetRandomMmapAddr());
+  auto thunk_buffer = AllocateAssemblerBuffer(AssemblerBase::kMinimalBufferSize,
+                                              GetRandomMmapAddr());
+  auto assembler_buffer = thunk_buffer->CreateView();
 #endif
-  MacroAssembler masm(nullptr, AssemblerOptions{}, buffer,
-                      static_cast<int>(allocated), CodeObjectRequired::kNo);
+
+  MacroAssembler masm(nullptr, AssemblerOptions{}, CodeObjectRequired::kNo,
+                      std::move(assembler_buffer));
 
   Label exit;
   Register scratch = kReturnRegister0;
@@ -114,8 +117,12 @@ Address GenerateJumpTableThunk(Address jump_target, byte* thunk_slot_buffer,
 
   CodeDesc desc;
   masm.GetCode(nullptr, &desc);
-  MakeAssemblerBufferExecutable(buffer, allocated);
-  return reinterpret_cast<Address>(buffer);
+#if V8_TARGET_ARCH_ARM64
+  return {};
+#else
+  thunk_buffer->MakeExecutable();
+  return thunk_buffer;
+#endif
 }
 
 class JumpTableRunner : public v8::base::Thread {
@@ -180,7 +187,6 @@ class JumpTablePatcher : public v8::base::Thread {
 TEST(JumpTablePatchingStress) {
   constexpr int kNumberOfRunnerThreads = 5;
 
-  size_t allocated;
 #if V8_TARGET_ARCH_ARM64
   // We need the branches (from GenerateJumpTableThunk) to be within near-call
   // range of the jump table slots. The address hint to AllocateAssemblerBuffer
@@ -191,28 +197,28 @@ TEST(JumpTablePatchingStress) {
   // TODO(wasm): Currently {kMaxWasmCodeMemory} limits code sufficiently, so
   // that the jump table only supports {near_call} distances.
   STATIC_ASSERT(kMaxWasmCodeMemory >= kJumpTableSize);
-  byte* buffer = AllocateAssemblerBuffer(&allocated, kMaxWasmCodeMemory);
-  byte* thunk_slot_buffer = buffer + kBufferSlotStartOffset;
+  auto buffer = AllocateAssemblerBuffer(kMaxWasmCodeMemory);
 #else
-  byte* buffer = AllocateAssemblerBuffer(&allocated, kJumpTableSize);
-  byte* thunk_slot_buffer = nullptr;
+  auto buffer = AllocateAssemblerBuffer(kJumpTableSize);
 #endif
   std::bitset<kAvailableBufferSlots> used_thunk_slots;
-  MakeAssemblerBufferWritableAndExecutable(buffer, allocated);
+  buffer->MakeWritableAndExecutable();
 
   // Iterate through jump-table slots to hammer at different alignments within
   // the jump-table, thereby increasing stress for variable-length ISAs.
-  Address slot_start = reinterpret_cast<Address>(buffer);
+  Address slot_start = reinterpret_cast<Address>(buffer->start());
   for (int slot = 0; slot < kJumpTableSlotCount; ++slot) {
     TRACE("Hammering on jump table slot #%d ...\n", slot);
     uint32_t slot_offset = JumpTableAssembler::SlotIndexToOffset(slot);
-    Address thunk1 = GenerateJumpTableThunk(
-        slot_start + slot_offset, thunk_slot_buffer, &used_thunk_slots);
-    Address thunk2 = GenerateJumpTableThunk(
-        slot_start + slot_offset, thunk_slot_buffer, &used_thunk_slots);
-    TRACE("  generated thunk1: " V8PRIxPTR_FMT "\n", thunk1);
-    TRACE("  generated thunk2: " V8PRIxPTR_FMT "\n", thunk2);
-    JumpTableAssembler::PatchJumpTableSlot(slot_start, slot, thunk1,
+    auto thunk1 = GenerateJumpTableThunk(slot_start + slot_offset, buffer.get(),
+                                         &used_thunk_slots);
+    auto thunk2 = GenerateJumpTableThunk(slot_start + slot_offset, buffer.get(),
+                                         &used_thunk_slots);
+    Address thunk1_start = reinterpret_cast<Address>(thunk1->start());
+    Address thunk2_start = reinterpret_cast<Address>(thunk2->start());
+    TRACE("  generated thunk1: " V8PRIxPTR_FMT "\n", thunk1_start);
+    TRACE("  generated thunk2: " V8PRIxPTR_FMT "\n", thunk2_start);
+    JumpTableAssembler::PatchJumpTableSlot(slot_start, slot, thunk1_start,
                                            WasmCode::kFlushICache);
 
     // Start multiple runner threads and a patcher thread that hammer on the
@@ -221,7 +227,7 @@ TEST(JumpTablePatchingStress) {
     for (int runner = 0; runner < kNumberOfRunnerThreads; ++runner) {
       runners.emplace_back(slot_start + slot_offset, runner);
     }
-    JumpTablePatcher patcher(slot_start, slot, thunk1, thunk2);
+    JumpTablePatcher patcher(slot_start, slot, thunk1_start, thunk2_start);
     global_stop_bit = 0;  // Signal runners to keep going.
     for (auto& runner : runners) runner.Start();
     patcher.Start();

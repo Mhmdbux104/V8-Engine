@@ -182,7 +182,7 @@ static void InitializeVM() {
   RegisterDump core;
 
 #define RESET()                                                \
-  MakeAssemblerBufferWritable(buf, allocated);                 \
+  buf->MakeWritable();                                         \
   __ Reset();                                                  \
   /* Reset the machine state (like simulator.ResetState()). */ \
   __ Msr(NZCV, xzr);                                           \
@@ -195,12 +195,12 @@ static void InitializeVM() {
   RESET();                                                                     \
   START_AFTER_RESET();
 
-#define RUN()                                              \
-  MakeAssemblerBufferExecutable(buf, allocated);           \
-  {                                                        \
-    void (*test_function)(void);                           \
-    memcpy(&test_function, &buf, sizeof(buf));             \
-    test_function();                                       \
+#define RUN()                                  \
+  buf->MakeExecutable();                       \
+  {                                            \
+    void (*test_function)(void);               \
+    memcpy(&test_function, &buf, sizeof(buf)); \
+    test_function();                           \
   }
 
 #define END()                   \
@@ -209,7 +209,7 @@ static void InitializeVM() {
   __ Ret();                     \
   __ GetCode(masm.isolate(), nullptr);
 
-#define TEARDOWN() FreeAssemblerBuffer(buf, allocated);
+#define TEARDOWN()
 
 #endif  // ifdef USE_SIMULATOR.
 
