@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0089b65_ef9ed152",
+        "filename": "src/contexts.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-16T20:19:29Z",
+      "side": 0,
+      "message": "Happy to see these flags go away!",
+      "revId": "8a40e88db3ff349063cc62e8fc919662c2e1273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

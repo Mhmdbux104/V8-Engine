@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ceeb3264_f61f1faa",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-16T20:19:29Z",
+      "side": 1,
+      "message": "This could probably use a comment, especially since a naive reading of the spec might not think to look in Annex B.",
+      "revId": "d5f321cb5a22a786991fe8bc4d607c3e40adeeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
