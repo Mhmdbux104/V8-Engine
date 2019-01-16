@@ -1162,12 +1162,11 @@ namespace internal {
   TFJ(SymbolPrototypeValueOf, 0, kReceiver)                                    \
                                                                                \
   /* TypedArray */                                                             \
-  TFS(TypedArrayInitialize, kHolder, kLength, kElementSize, kInitialize,       \
+  TFS(TypedArrayInitialize, kHolder, kLength, kElementSizeLog2, kInitialize,   \
       kBufferConstructor)                                                      \
-  TFS(TypedArrayInitializeWithBuffer, kHolder, kLength, kBuffer, kElementSize, \
-      kByteOffset)                                                             \
+  TFS(TypedArrayInitializeWithBuffer, kHolder, kLength, kBuffer,               \
+      kElementSizeLog2, kByteOffset)                                           \
   /* ES #sec-typedarray-constructors */                                        \
-  TFS(CreateTypedArray, kTarget, kNewTarget, kArg1, kArg2, kArg3)              \
   TFJ(TypedArrayBaseConstructor, 0, kReceiver)                                 \
   TFJ(GenericConstructorLazyDeoptContinuation, 1, kReceiver, kResult)          \
   TFJ(TypedArrayConstructor, SharedFunctionInfo::kDontAdaptArgumentsSentinel)  \
