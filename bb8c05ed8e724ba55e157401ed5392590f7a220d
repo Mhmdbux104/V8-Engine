@@ -93,6 +93,30 @@
       "revId": "bb8c05ed8e724ba55e157401ed5392590f7a220d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50bf0bbc_aacfbea6",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-16T08:48:20Z",
+      "side": 1,
+      "message": "I meant, similar, not exactly. E.g. creat a new mixin for chromium_trybot and then use that one.",
+      "parentUuid": "b83dd555_9ca058d4",
+      "range": {
+        "startLine": 1194,
+        "startChar": 6,
+        "endLine": 1194,
+        "endChar": 39
+      },
+      "revId": "bb8c05ed8e724ba55e157401ed5392590f7a220d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
