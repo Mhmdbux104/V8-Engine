@@ -17,7 +17,10 @@ void SetupIsolateDelegate::SetupBuiltins(Isolate* isolate) {
   if (create_heap_objects_) {
     SetupBuiltinsInternal(isolate);
 #ifdef DEBUG
+    // TODO(mips): Implement pc-relative calls and jumps on 64-bit MIPS
+#if !defined(V8_TARGET_ARCH_MIPS64)
     DebugEvaluate::VerifyTransitiveBuiltins(isolate);
+#endif
 #endif  // DEBUG
   } else {
     CHECK(isolate->snapshot_available());
