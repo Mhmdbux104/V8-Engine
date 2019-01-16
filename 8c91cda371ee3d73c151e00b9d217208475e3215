@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77711c19_3ca6e464",
+        "filename": "tools/avg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-16T09:39:21Z",
+      "side": 1,
+      "message": "nit: alpha-order",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "8c91cda371ee3d73c151e00b9d217208475e3215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "478282af_79ee2ca0",
+        "filename": "tools/avg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-16T09:39:21Z",
+      "side": 1,
+      "message": "nit: Does this mean \"width\" or actually \"with some other\"?",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "8c91cda371ee3d73c151e00b9d217208475e3215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4440c78e_7e5b1a9a",
+        "filename": "tools/avg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-16T09:39:21Z",
+      "side": 1,
+      "message": "nit: More pythonic:\nif not self.unit:\n\nThe \"is None\" comparison is only used when e.g. False is a valid outcome that should not match here.",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 25
+      },
+      "revId": "8c91cda371ee3d73c151e00b9d217208475e3215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e5c6923_07660a2a",
+        "filename": "tools/avg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-16T09:39:21Z",
+      "side": 1,
+      "message": "nit: The whole file has a mix of \" vs. \u0027. But if you want to change that, please make it in a separate CL. In new files we usually only use singe quote.",
+      "range": {
+        "startLine": 166,
+        "startChar": 40,
+        "endLine": 166,
+        "endChar": 41
+      },
+      "revId": "8c91cda371ee3d73c151e00b9d217208475e3215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe3a76ba_058921a9",
+        "filename": "tools/avg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-16T09:39:21Z",
+      "side": 1,
+      "message": "nit:\nif not key",
+      "range": {
+        "startLine": 185,
+        "startChar": 7,
+        "endLine": 185,
+        "endChar": 19
+      },
+      "revId": "8c91cda371ee3d73c151e00b9d217208475e3215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
