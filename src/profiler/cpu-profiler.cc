@@ -28,10 +28,16 @@ class CpuSampler : public sampler::Sampler {
   CpuSampler(Isolate* isolate, SamplingEventsProcessor* processor)
       : sampler::Sampler(reinterpret_cast<v8::Isolate*>(isolate)),
         processor_(processor) {}
+  ~CpuSampler() {
+    if (i::FLAG_cpu_profiler_logging) {
+      printf("~CpuSampler: samples_: %d\n", samples_);
+    }
+  }
 
   void SampleStack(const v8::RegisterState& regs) override {
     TickSample* sample = processor_->StartTickSample();
     if (sample == nullptr) return;
+    samples_++;
     Isolate* isolate = reinterpret_cast<Isolate*>(this->isolate());
     sample->Init(isolate, regs, TickSample::kIncludeCEntryFrame, true);
     if (is_counting_samples_ && !sample->timestamp.IsNull()) {
@@ -43,6 +49,7 @@ class CpuSampler : public sampler::Sampler {
 
  private:
   SamplingEventsProcessor* processor_;
+  int samples_ = 0;
 };
 
 ProfilerEventsProcessor::ProfilerEventsProcessor(Isolate* isolate,
@@ -417,6 +424,9 @@ CpuProfile* CpuProfiler::StopProfiling(String title) {
 void CpuProfiler::StopProcessorIfLastProfile(const char* title) {
   if (!profiles_->IsLastProfile(title)) return;
   StopProcessor();
+  if (i::FLAG_cpu_profiler_logging) {
+    PrintF("StopProfiling: samples = %d\n", generator_->samples_);
+  }
 }
 
 void CpuProfiler::StopProcessor() {
