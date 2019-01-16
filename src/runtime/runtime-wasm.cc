@@ -114,12 +114,12 @@ RUNTIME_FUNCTION(Runtime_WasmThrowCreate) {
       MessageTemplate::kWasmExceptionError);
   CHECK(!Object::SetProperty(isolate, exception,
                              isolate->factory()->wasm_exception_tag_symbol(),
-                             tag, LanguageMode::kStrict)
+                             tag)
              .is_null());
   Handle<FixedArray> values = isolate->factory()->NewFixedArray(size);
   CHECK(!Object::SetProperty(isolate, exception,
                              isolate->factory()->wasm_exception_values_symbol(),
-                             values, LanguageMode::kStrict)
+                             values)
              .is_null());
   return *exception;
 }
