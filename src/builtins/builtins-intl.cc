@@ -21,6 +21,7 @@
 #include "src/objects/js-break-iterator-inl.h"
 #include "src/objects/js-collator-inl.h"
 #include "src/objects/js-date-time-format-inl.h"
+#include "src/objects/js-display-names-inl.h"
 #include "src/objects/js-list-format-inl.h"
 #include "src/objects/js-locale-inl.h"
 #include "src/objects/js-number-format-inl.h"
@@ -724,6 +725,68 @@ BUILTIN(LocalePrototypeToString) {
   CHECK_RECEIVER(JSLocale, locale, "Intl.Locale.prototype.toString");
 
   return *JSLocale::ToString(isolate, locale);
+}
+
+BUILTIN(DisplayNamesConstructor) {
+  HandleScope scope(isolate);
+
+  return DisallowCallConstructor<JSDisplayNames>(
+      args, isolate, v8::Isolate::UseCounterFeature::kDisplayNames,
+      "Intl.DisplayNames");
+}
+
+BUILTIN(DisplayNamesSupportedLocalesOf) {
+  HandleScope scope(isolate);
+  Handle<Object> locales = args.atOrUndefined(isolate, 1);
+  Handle<Object> options = args.atOrUndefined(isolate, 2);
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate, Intl::SupportedLocalesOf(
+                   isolate, "Intl.DisplayNames.supportedLocalesOf",
+                   JSDisplayNames::GetAvailableLocales(), locales, options));
+}
+
+BUILTIN(DisplayNamesPrototypeResolvedOptions) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSDisplayNames, display_names,
+                 "Intl.DisplayNames.prototype.resolvedOptions");
+  return *JSDisplayNames::ResolvedOptions(isolate, display_names);
+}
+
+BUILTIN(DisplayNamesPrototypeOfLanguage) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSDisplayNames, display_names,
+                 "Intl.DisplayNames.prototype.ofLanguage");
+  Handle<String> code;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, code, Object::ToString(isolate, args.atOrUndefined(isolate, 1)));
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate, JSDisplayNames::OfLanguage(isolate, display_names, code));
+}
+
+BUILTIN(DisplayNamesPrototypeOfRegion) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSDisplayNames, display_names,
+                 "Intl.DisplayNames.prototype.ofRegion");
+  Handle<String> code;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, code, Object::ToString(isolate, args.atOrUndefined(isolate, 1)));
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate, JSDisplayNames::OfRegion(isolate, display_names, code));
+}
+
+BUILTIN(DisplayNamesPrototypeOfScript) {
+  HandleScope scope(isolate);
+  CHECK_RECEIVER(JSDisplayNames, display_names,
+                 "Intl.DisplayNames.prototype.ofScript");
+  Handle<String> code;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, code, Object::ToString(isolate, args.atOrUndefined(isolate, 1)));
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate, JSDisplayNames::OfScript(isolate, display_names, code));
 }
 
 BUILTIN(RelativeTimeFormatConstructor) {
