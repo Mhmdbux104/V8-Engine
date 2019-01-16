@@ -16,6 +16,24 @@
       "revId": "9d14f4a641869b44295e1355df6add1eba91ff7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ae8025_3f1e2b5c",
+        "filename": "src/accessors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-16T20:23:10Z",
+      "side": 1,
+      "message": "As I was reading the CL I was indeed thinking that we should probably force all these calls where it doesn\u0027t matter to simply be Just(LanguageMode::kStrict) so we get better errors if we break something.",
+      "parentUuid": "1739bb47_1a160e55",
+      "revId": "9d14f4a641869b44295e1355df6add1eba91ff7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

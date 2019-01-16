@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "9b42a38d_d65fd787",
+        "filename": "src/objects.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-16T20:23:10Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "cc1c84a9_abda4b35",
+      "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a63190c3_f7db2166",
         "filename": "src/pending-compilation-error-handler.cc",
         "patchSetId": 12
@@ -64,6 +82,24 @@
       "writtenOn": "2019-01-16T17:56:40Z",
       "side": 1,
       "message": "Here, I am not sure it matters if it is sloppy or strict. But as I mentioned in an earlier comment in accessors.cc we can force strict mode here as well.",
+      "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fff8df5_32eafae1",
+        "filename": "src/pending-compilation-error-handler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-16T20:23:10Z",
+      "side": 1,
+      "message": "I think we\u0027re simply setting private symbols that shouldn\u0027t leak. Using kStrict should be fine, SetOwnProperty should be fine in addition.",
+      "parentUuid": "a63190c3_f7db2166",
       "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
