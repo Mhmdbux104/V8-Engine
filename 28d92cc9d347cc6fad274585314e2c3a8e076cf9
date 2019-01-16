@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3df39280_117d6359",
+        "filename": "src/assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-16T11:26:01Z",
+      "side": 1,
+      "message": "Oh, true. Dropped this memcpy and added three lines of documentation to the {Grow} method to explain that the new buffer can be left uninitialized and the old buffer might still be read.",
+      "parentUuid": "3c7f074c_00291ee8",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 65
+      },
+      "revId": "28d92cc9d347cc6fad274585314e2c3a8e076cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce0ef0b6_f0045689",
         "filename": "src/assembler.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "28d92cc9d347cc6fad274585314e2c3a8e076cf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59f7c656_1e7ce22c",
+        "filename": "src/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-16T11:26:01Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "ce0ef0b6_f0045689",
+      "range": {
+        "startLine": 242,
+        "startChar": 56,
+        "endLine": 242,
+        "endChar": 72
+      },
+      "revId": "28d92cc9d347cc6fad274585314e2c3a8e076cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
