@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "42d9218b_0f384bd6",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 16
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-16T15:56:14Z",
+      "side": 1,
+      "message": "This optimization is not yet implemented. I guess we can take the performance regression until it\u0027s implemented.",
+      "parentUuid": "28188dc6_70403e5d",
+      "range": {
+        "startLine": 94,
+        "startChar": 26,
+        "endLine": 94,
+        "endChar": 38
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62ecae3f_ad93bc5e",
         "filename": "src/torque/declaration-visitor.cc",
         "patchSetId": 16
@@ -1247,6 +1271,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "4e6a1564_8489c064",
+      "range": {
+        "startLine": 206,
+        "startChar": 16,
+        "endLine": 206,
+        "endChar": 17
+      },
+      "revId": "fc1aa7fa07cb769a0930450c2b932a29a9bb8d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1188021_b877449a",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-16T15:56:14Z",
+      "side": 1,
+      "message": "Oops, I didn\u0027t see the {name}. I\u0027m actually fine with [\u0026] here. Sorry...",
+      "parentUuid": "3b38e7a0_0a65d72b",
       "range": {
         "startLine": 206,
         "startChar": 16,
