@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a42b4d0f_844ec78b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-17T14:32:16Z",
+      "side": 1,
+      "message": "This is not true, since the ConditionVariable releases the Mutex while waiting to be notified (not sure if that matters though).",
+      "revId": "e979f9a1ee3cbb0e94d143dd61c2a54bc887d3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b81350eb_22152bd5",
+        "filename": "src/cancelable-task.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-17T14:32:16Z",
+      "side": 1,
+      "message": "Should we introduce a constant for this 0 (CancelableTaskManager::kInvalidTaskId)?",
+      "revId": "e979f9a1ee3cbb0e94d143dd61c2a54bc887d3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e501849d_1c6a323c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-17T14:32:16Z",
+      "side": 1,
+      "message": "Should we call this method \"RestartBackgroundCompileTask\"?",
+      "revId": "e979f9a1ee3cbb0e94d143dd61c2a54bc887d3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600569f7_dfaa9174",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-17T14:32:16Z",
+      "side": 1,
+      "message": "nit: (!)\nThis is one of the cases where an early return improves readability IMO:\nif (FLAG... \u003d\u003d 0) {\n  ... foreground ...\n  return;\n}",
+      "revId": "e979f9a1ee3cbb0e94d143dd61c2a54bc887d3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
