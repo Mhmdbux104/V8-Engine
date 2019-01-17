@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37009160_95829fc3",
+        "filename": "src/cancelable-task.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-17T15:33:58Z",
+      "side": 1,
+      "message": "This comment is redundant now.",
+      "revId": "0d7f2d1e79661c95b594ee017763f041d15533e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
