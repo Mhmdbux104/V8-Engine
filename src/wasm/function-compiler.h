@@ -81,9 +81,9 @@ class WasmCompilationUnit final {
 
   ~WasmCompilationUnit();
 
-  WasmCompilationResult ExecuteCompilation(CompilationEnv*,
-                                           std::shared_ptr<WireBytesStorage>,
-                                           Counters*, WasmFeatures* detected);
+  WasmCompilationResult ExecuteCompilation(
+      CompilationEnv*, const std::shared_ptr<WireBytesStorage>&, Counters*,
+      WasmFeatures* detected);
 
   WasmCode* Publish(WasmCompilationResult, NativeModule*);
 
