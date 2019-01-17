@@ -781,8 +781,7 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
   bool src_line_not_found = true;
 
   if (FLAG_cpu_profiler_logging) {
-    PrintF("RecordTickSample: ");
-    sample.print();
+    samples_++;
   }
 
   if (sample.pc != nullptr) {
@@ -893,18 +892,6 @@ void ProfileGenerator::RecordTickSample(const TickSample& sample) {
     if (no_symbolized_entries) {
       stack_trace.push_back({EntryForVMState(sample.state), no_line_info});
     }
-  }
-
-  if (FLAG_cpu_profiler_logging) {
-    PrintF("stack_trace:\n");
-    for (const CodeEntryAndLineNumber& pair : stack_trace) {
-      if (pair.code_entry) {
-        PrintF("  %s at %d\n", pair.code_entry->name(), pair.line_number);
-      } else {
-        PrintF("  null code entry\n");
-      }
-    }
-    PrintF("\n");
   }
 
   profiles_->AddPathToCurrentProfiles(sample.timestamp, stack_trace, src_line,
