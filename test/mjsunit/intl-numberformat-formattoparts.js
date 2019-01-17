@@ -93,7 +93,7 @@ if (this.Intl) {
   var usDollarsName = new Intl.NumberFormat("en-US", usdNameOptions);
 
   assertParts(usDollarsName, 25,
-              [Integer("25"), Literal(" "), Currency("US dollars")]);
+              [Integer("25"), Currency(" US dollars")]);
 
   var usdNameGroupingOptions =
     {
@@ -112,8 +112,7 @@ if (this.Intl) {
                Integer("345"),
                Group(","),
                Integer("678"),
-               Literal(" "),
-               Currency("US dollars")]);
+               Currency(" US dollars")]);
 
   // But if the implementation doesn't recognize the currency, the provided code
   // is used in place of a proper name, unmolested.
@@ -128,7 +127,7 @@ if (this.Intl) {
   var xqqMoneyName = new Intl.NumberFormat("en-US", xqqNameOptions);
 
   assertParts(xqqMoneyName, 25,
-              [Integer("25"), Literal(" "), Currency("XQQ")]);
+              [Integer("25"), Currency(" XQQ")]);
 
   // Test some currencies with fractional components.
 
@@ -160,8 +159,7 @@ if (this.Intl) {
                Integer("249"),
                Decimal("."),
                Fraction("41"),
-               Literal(" "),
-               Currency("US dollars")]);
+               Currency(" US dollars")]);
 
   // Percents in various forms.
 
