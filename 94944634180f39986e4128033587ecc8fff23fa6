@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c4daafc8_f8591a81",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1313244
+      },
+      "writtenOn": "2019-01-17T15:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c39132f3_3aa2a1e2",
+      "range": {
+        "startLine": 1524,
+        "startChar": 2,
+        "endLine": 1526,
+        "endChar": 68
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f56eba5_ee27cbc7",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "08ef246e_57a8850c",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1313244
+      },
+      "writtenOn": "2019-01-17T15:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f56eba5_ee27cbc7",
+      "range": {
+        "startLine": 1560,
+        "startChar": 6,
+        "endLine": 1560,
+        "endChar": 37
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40521993_f5e28524",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-11T09:26:23Z",
       "side": 1,
       "message": "I think here you only need to provide the first template parameter. The others can just be inferred. At the moment it is fine or even better as it is, but if you make the type of oplambda a template parameter, then it would be more readable if you leave out the type.",
+      "range": {
+        "startLine": 1563,
+        "startChar": 40,
+        "endLine": 1563,
+        "endChar": 49
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaa0906f_bf5af028",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1313244
+      },
+      "writtenOn": "2019-01-17T15:57:35Z",
+      "side": 1,
+      "message": "I didn\u0027t change anything here.",
+      "parentUuid": "40521993_f5e28524",
       "range": {
         "startLine": 1563,
         "startChar": 40,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9375a35a_ddc655a5",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1313244
+      },
+      "writtenOn": "2019-01-17T15:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e22f469_00a4f44d",
+      "range": {
+        "startLine": 1635,
+        "startChar": 9,
+        "endLine": 1635,
+        "endChar": 12
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d017765_2d0f7055",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0ad404a7_a5d807f1",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1313244
+      },
+      "writtenOn": "2019-01-17T15:57:35Z",
+      "side": 1,
+      "message": "\u003e I think there is a semantic error here. Don\u0027t you still have to assign the new value of \n\u003e `old_val` to `val`? I think otherwise the result of this operation is incorrect.\"\n\nDone\n\n\u003e Could you add a test for the return value of the compare-exchange? Something like the\n\u003e following maybe: int x \u003d 4; int old_val \u003d 6; CHECK_EQ(std::atomic_compare(\u0026x, old_val, 5), 4);\n\nI don\u0027t understand what do you mean, similar test already exists in test-run-wasm-atomic.",
+      "parentUuid": "6d017765_2d0f7055",
+      "range": {
+        "startLine": 1649,
+        "startChar": 54,
+        "endLine": 1649,
+        "endChar": 62
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80dcb993_ff8be193",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2019-01-11T09:26:23Z",
       "side": 1,
       "message": "The code here is nearly the same for the big endian case and the little endian case. I wonder if you could introduce a function, maybe `adjust_byte_order` or so, which is the identity in the little endian case, or calls ByteReverse in the big endian case. You can then just call this function in all cases. This would avoid the special casing for big endian here.",
+      "range": {
+        "startLine": 1681,
+        "startChar": 8,
+        "endLine": 1681,
+        "endChar": 18
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e83385e8_3a3e62ff",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 1313244
+      },
+      "writtenOn": "2019-01-17T15:57:35Z",
+      "side": 1,
+      "message": "Partially done.\n\nFor ATOMIC_LOAD_CASE, ATOMIC_STORE_CASE, ATOMIC_COMPARE_EXCHANGE_CASE is easily done, but I don\u0027t see how this function could be used in  ATOMIC_BINOP_CASE without using \"if (kBigEndian)\".",
+      "parentUuid": "80dcb993_ff8be193",
       "range": {
         "startLine": 1681,
         "startChar": 8,
