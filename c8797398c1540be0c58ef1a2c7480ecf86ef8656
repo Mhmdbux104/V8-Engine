@@ -22,6 +22,30 @@
       "revId": "c8797398c1540be0c58ef1a2c7480ecf86ef8656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4b4837_9d67066e",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-17T15:14:00Z",
+      "side": 1,
+      "message": "The config release_x64_ubsan_minimal_symbols didn\u0027t exist before and is now first time used for the builder v8_linux64_ubsan_rel_ng above. release_x64_ubsan_vptr_minimal_symbols existed before. minimal_symbols is an additional configuration used on most trybots.",
+      "parentUuid": "cf98da6a_de9bce75",
+      "range": {
+        "startLine": 464,
+        "startChar": 5,
+        "endLine": 464,
+        "endChar": 38
+      },
+      "revId": "c8797398c1540be0c58ef1a2c7480ecf86ef8656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
