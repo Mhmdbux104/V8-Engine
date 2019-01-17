@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "660884ab_fe1b7196",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-17T14:55:32Z",
+      "side": 1,
+      "message": "this is a bit hacky, as I understand it it\u0027s to figure out if the param returned by DeclareVariable is new or not. Should that maybe be a part DeclareVariable instead (e.g. returning a pair, or taking a bool pointer)?",
+      "range": {
+        "startLine": 332,
+        "startChar": 35,
+        "endLine": 332,
+        "endChar": 61
+      },
+      "revId": "80fcf25785c41c7a8060605caf2da74a6b98e31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee781dc2_ab8761aa",
+        "filename": "src/parsing/expression-scope.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-17T14:55:32Z",
+      "side": 1,
+      "message": "when can this be null?",
+      "range": {
+        "startLine": 656,
+        "startChar": 5,
+        "endLine": 656,
+        "endChar": 40
+      },
+      "revId": "80fcf25785c41c7a8060605caf2da74a6b98e31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10bd8fbf_046a4fd0",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-17T14:55:32Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 2607,
+        "startChar": 2,
+        "endLine": 2611,
+        "endChar": 63
+      },
+      "revId": "80fcf25785c41c7a8060605caf2da74a6b98e31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f157565d_2de460ad",
+        "filename": "test/cctest/interpreter/bytecode_expectations/CreateRestParameter.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-17T14:55:32Z",
+      "side": 1,
+      "message": "what\u0027s going on here, is this the order of temporaries changing?",
+      "range": {
+        "startLine": 19,
+        "startChar": 16,
+        "endLine": 19,
+        "endChar": 30
+      },
+      "revId": "80fcf25785c41c7a8060605caf2da74a6b98e31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
