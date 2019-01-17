@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fcd6069_4d3c72a6",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T09:54:52Z",
+      "side": 1,
+      "message": "Could we end up unintentionally overwriting later elements, e.g. at index i where HasOwnProperty(i) is false but HasProperty(i) is true?",
+      "revId": "5e57f92599c4ef0b249d35f786e3e29c29b3578c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bd0acfa_0e032811",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T09:54:52Z",
+      "side": 1,
+      "message": "nit: correctly",
+      "revId": "5e57f92599c4ef0b249d35f786e3e29c29b3578c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "414d873b_28901fa7",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T09:54:52Z",
+      "side": 1,
+      "message": "Is this still required?",
+      "revId": "5e57f92599c4ef0b249d35f786e3e29c29b3578c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
