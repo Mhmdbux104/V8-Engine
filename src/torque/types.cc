@@ -217,7 +217,7 @@ std::string StructType::GetGeneratedTypeName() const {
 std::vector<Method*> AggregateType::Methods(const std::string& name) const {
   std::vector<Method*> result;
   std::copy_if(methods_.begin(), methods_.end(), std::back_inserter(result),
-               [&](Macro* macro) { return macro->ReadableName() == name; });
+               [name](Macro* macro) { return macro->ReadableName() == name; });
   return result;
 }
 

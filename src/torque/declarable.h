@@ -317,7 +317,9 @@ class Method : public Macro {
  public:
   DECLARE_DECLARABLE_BOILERPLATE(Method, Method);
   bool ShouldBeInlined() const override {
-    return signature().parameter_types.types[0]->IsStructType();
+    return signature()
+        .parameter_types.types[signature().implicit_count]
+        ->IsStructType();
   }
   AggregateType* aggregate_type() const { return aggregate_type_; }
 

@@ -688,8 +688,8 @@ void CSAGenerator::EmitInstruction(
   const Field& field =
       instruction.class_type->LookupField(instruction.field_name);
   if (field.offset == 0) {
-    out_ << "    CodeStubAssembler(state_).StoreMap(" + object + ", " + value +
-                ");\n";
+    out_ << "    CodeStubAssembler(state_).StoreMap(" + object +
+                ", ca_.UncheckedCast<Map>(" + value + "));\n";
   } else {
     out_ << "    CodeStubAssembler(state_).StoreObjectField(" + object + ", " +
                 std::to_string(field.offset) + ", " + value + ");\n";
