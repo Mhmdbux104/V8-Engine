@@ -22,6 +22,30 @@
       "revId": "7998247cf9de29862c5552573f1ffefc749ef9c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "615c71ed_113462a4",
+        "filename": "test/cctest/test-icache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-17T10:25:08Z",
+      "side": 1,
+      "message": "Ack, done. Using explicit SetPermissions and Assembler::FlushICache in this whole test now.",
+      "parentUuid": "64b4074b_9fe630da",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "7998247cf9de29862c5552573f1ffefc749ef9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
