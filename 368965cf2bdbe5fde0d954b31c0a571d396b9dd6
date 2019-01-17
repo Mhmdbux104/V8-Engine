@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e9c4a10_d4515dfe",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-17T14:19:08Z",
+      "side": 0,
+      "message": "Will add this to tree closers and hence bump prio.",
+      "range": {
+        "startLine": 861,
+        "startChar": 6,
+        "endLine": 861,
+        "endChar": 18
+      },
+      "revId": "368965cf2bdbe5fde0d954b31c0a571d396b9dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
