@@ -183,11 +183,19 @@ class GlobalHandles {
   void InvokeSecondPassPhantomCallbacks();
 
  private:
+  static constexpr size_t kRegularNodeBlockSize = 256;
+
   // Internal node structures.
   class Node;
+  template <class NodeType, size_t block_size>
   class NodeBlock;
+  template <class BlockType>
   class NodeIterator;
+  template <class NodeType, size_t block_size>
+  class NodeSpace;
   class PendingPhantomCallback;
+
+  using RegularNodeSpace = NodeSpace<Node, kRegularNodeBlockSize>;
 
   explicit GlobalHandles(Isolate* isolate);
 
@@ -201,15 +209,7 @@ class GlobalHandles {
 
   Isolate* isolate_;
 
-  // List of all allocated node blocks.
-  NodeBlock* first_block_;
-
-  // List of node blocks with used nodes.
-  NodeBlock* first_used_block_;
-
-  // Free list of nodes.
-  Node* first_free_;
-
+  std::unique_ptr<RegularNodeSpace> regular_nodes_;
   // Contains all nodes holding new space objects. Note: when the list
   // is accessed, some of the objects may have been promoted already.
   std::vector<Node*> new_space_nodes_;
