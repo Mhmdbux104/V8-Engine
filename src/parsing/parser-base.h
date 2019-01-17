@@ -2818,7 +2818,9 @@ ParserBase<Impl>::ParseUnaryOrPrefixExpression() {
     }
 
     if (peek() == Token::EXP) {
-      ReportUnexpectedToken(Next());
+      MessageTemplate message =
+          MessageTemplate::kUnexpectedTokenUnaryExponentiation;
+      ReportUnexpectedTokenAt(scanner_->location(), Next(), message);
       return impl()->FailureExpression();
     }
 
