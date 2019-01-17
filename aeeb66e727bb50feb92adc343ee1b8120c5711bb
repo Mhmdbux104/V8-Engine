@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "233f9d62_eb171e3d",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2821,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-17T23:14:09Z",
+      "side": 1,
+      "message": "No need for this variable, you can just pass the enum value in directly.",
+      "revId": "aeeb66e727bb50feb92adc343ee1b8120c5711bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038b6081_29cda4ad",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2823,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-17T23:14:09Z",
+      "side": 1,
+      "message": "I think you probably want to use some variant of ReportMessage instead. Also, you could point at the entire erroneous bit of code by constructing a location starting at the beginning of the unary op and reaching to the end of the `**` token, like so:\n\nReportMessageAt(Scanner::Location(pos, peek_end_position()), ...);",
+      "range": {
+        "startLine": 2823,
+        "startChar": 6,
+        "endLine": 2823,
+        "endChar": 29
+      },
+      "revId": "aeeb66e727bb50feb92adc343ee1b8120c5711bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cec46f9_145d8b6c",
+        "filename": "test/message/fail/unparenthesized-exponentiation-expression.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-17T23:14:09Z",
+      "side": 1,
+      "message": "Looking at the trybot output, it looks like this is just pointing at something different than the location actually used by the parser. It\u0027ll also need updating if you follow my recommendation on choosing a location in my comment above.",
+      "revId": "aeeb66e727bb50feb92adc343ee1b8120c5711bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
