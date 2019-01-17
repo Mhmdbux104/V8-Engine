@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60f4cdfa_f7faa80e",
+        "filename": "src/torque/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T11:05:33Z",
+      "side": 1,
+      "message": "Is this just to avoid modification during iteration? See the C++11 answer at https://stackoverflow.com/questions/2874441/deleting-elements-from-stl-set-while-iterating, that seems a bit nicer. \n\nOr if we don\u0027t care about a bit of extra work, we could insert elements-to-delete into a new set and then erase them after the loop.",
+      "revId": "f8d5f831d3341cecba42a054ae65e332515342cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
