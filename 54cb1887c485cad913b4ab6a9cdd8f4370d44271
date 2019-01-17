@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0c4ca18_60fc8580",
+        "filename": "test/cctest/test-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-17T17:16:31Z",
+      "side": 1,
+      "message": "This include is not needed now.",
+      "revId": "54cb1887c485cad913b4ab6a9cdd8f4370d44271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb4b53e8_7f050f05",
+        "filename": "test/cctest/test-assembler-s390.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-17T17:16:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "54cb1887c485cad913b4ab6a9cdd8f4370d44271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
