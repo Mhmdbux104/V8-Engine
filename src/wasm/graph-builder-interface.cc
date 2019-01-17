@@ -35,10 +35,12 @@ struct SsaEnv {
   TFNode* effect;
   compiler::WasmInstanceCacheNodes instance_cache;
   TFNode** locals;
+  TFNode** globals;
 
   void Kill(State new_state = kControlEnd) {
     state = new_state;
     locals = nullptr;
+    globals = nullptr;
     control = nullptr;
     effect = nullptr;
     instance_cache = {};
@@ -106,7 +108,11 @@ class WasmGraphBuildingInterface {
     ssa_env->locals =
         size > 0 ? reinterpret_cast<TFNode**>(decoder->zone()->New(size))
                  : nullptr;
-
+    size_t num_globals = decoder->num_globals();
+    ssa_env->globals = num_globals > 0
+                           ? reinterpret_cast<TFNode**>(decoder->zone()->New(
+                                 sizeof(TFNode*) * num_globals))
+                           : nullptr;
     // The first '+ 1' is needed by TF Start node, the second '+ 1' is for the
     // instance parameter.
     TFNode* start = builder_->Start(
@@ -134,12 +140,19 @@ class WasmGraphBuildingInterface {
       }
     }
     LoadContextIntoSsa(ssa_env);
+    FlushGlobals(ssa_env, decoder);
     SetEnv(ssa_env);
   }
 
   // Reload the instance cache entries into the Ssa Environment.
   void LoadContextIntoSsa(SsaEnv* ssa_env) {
     if (ssa_env) builder_->InitInstanceCache(&ssa_env->instance_cache);
+  }
+
+  void FlushGlobals(SsaEnv* ssa_env, FullDecoder* decoder) {
+    for (int i = decoder->num_globals() - 1; i >= 0; i--) {
+      ssa_env->globals[i] = nullptr;
+    }
   }
 
   void StartFunctionBody(FullDecoder* decoder, Control* block) {}
@@ -279,12 +292,19 @@ class WasmGraphBuildingInterface {
 
   void GetGlobal(FullDecoder* decoder, Value* result,
                  const GlobalIndexImmediate<validate>& imm) {
-    result->node = BUILD(GetGlobal, imm.index);
+    if (ssa_env_->globals[imm.index] != nullptr) {
+      // Reuse known value of global.
+      result->node = ssa_env_->globals[imm.index];
+    } else {
+      result->node = BUILD(GetGlobal, imm.index);
+    }
   }
 
   void SetGlobal(FullDecoder* decoder, const Value& value,
                  const GlobalIndexImmediate<validate>& imm) {
     BUILD(SetGlobal, imm.index, value.node);
+    // Remember the value of this global.
+    ssa_env_->globals[imm.index] = value.node;
   }
 
   void Unreachable(FullDecoder* decoder) {
@@ -683,6 +703,7 @@ class WasmGraphBuildingInterface {
       case SsaEnv::kUnreachable: {  // Overwrite destination.
         to->state = SsaEnv::kReached;
         to->locals = from->locals;
+        to->globals = from->globals;
         to->control = from->control;
         to->effect = from->effect;
         to->instance_cache = from->instance_cache;
@@ -709,6 +730,14 @@ class WasmGraphBuildingInterface {
                 builder_->Phi(decoder->GetLocalType(i), 2, vals, merge);
           }
         }
+        // Merge globals
+        for (int i = decoder->num_globals() - 1; i >= 0; i--) {
+          TFNode* a = to->globals[i];
+          TFNode* b = from->globals[i];
+          if (a != b) {
+            to->globals[i] = nullptr;
+          }
+        }
         // Start a new merge from the instance cache.
         builder_->NewInstanceCacheMerge(&to->instance_cache,
                                         &from->instance_cache, merge);
@@ -726,6 +755,14 @@ class WasmGraphBuildingInterface {
           to->locals[i] = builder_->CreateOrMergeIntoPhi(
               ValueTypes::MachineRepresentationFor(decoder->GetLocalType(i)),
               merge, to->locals[i], from->locals[i]);
+        }
+        // Merge globals
+        for (int i = decoder->num_globals() - 1; i >= 0; i--) {
+          TFNode* a = to->globals[i];
+          TFNode* b = from->globals[i];
+          if (a != b) {
+            to->globals[i] = nullptr;
+          }
         }
         // Merge the instance caches.
         builder_->MergeInstanceCacheInto(&to->instance_cache,
@@ -773,6 +810,8 @@ class WasmGraphBuildingInterface {
       env->locals[i] = builder_->Phi(decoder->GetLocalType(i), 1,
                                      &env->locals[i], env->control);
     }
+    // Conservatively flush known value for all globals.
+    FlushGlobals(env, decoder);
 
     // Conservatively introduce phis for instance cache.
     builder_->PrepareInstanceCacheForLoop(&env->instance_cache, env->control);
@@ -797,6 +836,12 @@ class WasmGraphBuildingInterface {
         size > 0 ? reinterpret_cast<TFNode**>(decoder->zone()->New(size))
                  : nullptr;
     memcpy(result->locals, from->locals, size);
+    size_t globals_size = sizeof(TFNode*) * decoder->num_globals();
+    result->globals =
+        globals_size > 0
+            ? reinterpret_cast<TFNode**>(decoder->zone()->New(globals_size))
+            : nullptr;
+    memcpy(result->globals, from->globals, globals_size);
     result->instance_cache = from->instance_cache;
 
     return result;
@@ -809,6 +854,7 @@ class WasmGraphBuildingInterface {
     SsaEnv* result = reinterpret_cast<SsaEnv*>(zone->New(sizeof(SsaEnv)));
     result->state = SsaEnv::kReached;
     result->locals = from->locals;
+    result->globals = from->globals;
     result->control = from->control;
     result->effect = from->effect;
     result->instance_cache = from->instance_cache;
@@ -823,6 +869,7 @@ class WasmGraphBuildingInterface {
     result->control = nullptr;
     result->effect = nullptr;
     result->locals = nullptr;
+    result->globals = nullptr;
     result->instance_cache = {};
     return result;
   }
@@ -848,6 +895,7 @@ class WasmGraphBuildingInterface {
     // The invoked function could have used grow_memory, so we need to
     // reload mem_size and mem_start.
     LoadContextIntoSsa(ssa_env_);
+    FlushGlobals(ssa_env_, decoder);
   }
 };
 
