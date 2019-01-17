@@ -16,6 +16,24 @@
       "revId": "f8d5f831d3341cecba42a054ae65e332515342cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e694c5c_ed7386b1",
+        "filename": "src/torque/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-17T12:26:14Z",
+      "side": 1,
+      "message": "Alternatively, we might define a helper function\n\ntemplate\u003cclass C, class F\u003e\nvoid EraseIf(C* s, F f) {\n  for (auto it \u003d s-\u003ebegin(); it !\u003d s-\u003eend();) {\n    if (f(*it)) {\n      it \u003d s-\u003eerase(it);\n    } else {\n      ++it;\n    }\n  }\n}\n\nEraseIf would work for most STL container types, being efficient for std::set and std::list, but have quadratic complexity for the ones like std::vector.\n\nthen we could just write:\n\nEraseIf(\u0026types_, [\u0026](const Type* member) {\n    return member-\u003eIsSubtypeOf(t); \n  });",
+      "parentUuid": "60f4cdfa_f7faa80e",
+      "revId": "f8d5f831d3341cecba42a054ae65e332515342cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
