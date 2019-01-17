@@ -252,6 +252,19 @@ class ValueHelper {
     return Vector<const int32_t>::cast(uint32_vector());
   }
 
+  static constexpr uint32_t small_uint32_array[] = {
+      0x00000000, 0x00000001, 0xFFFFFFFF, 0x00000002, 0x00000004, 0x00000008,
+      0x00000002, 0x00000003, 0x00000004, 0x00000005, 0x00000008, 0x00000009,
+      0x00003FFF, 0x00001FFF, 0x00000FFF, 0x000007FF, 0x000003FF, 0x000001FF};
+
+  static constexpr Vector<const uint32_t> small_uint32_vector() {
+    return ArrayVector(small_uint32_array);
+  }
+
+  static constexpr Vector<const int32_t> small_int32_vector() {
+    return Vector<const int32_t>::cast(small_uint32_vector());
+  }
+
   static constexpr uint64_t uint64_array[] = {
       0x00000000, 0x00000001, 0xFFFFFFFF, 0x1B09788B, 0x04C5FCE8, 0xCC0DE5BF,
       0x00000002, 0x00000003, 0x00000004, 0x00000005, 0x00000008, 0x00000009,
@@ -336,6 +349,8 @@ class ValueHelper {
 #define FOR_UINT64_INPUTS(var) FOR_INPUTS(uint64_t, uint64, var)
 #define FOR_FLOAT32_INPUTS(var) FOR_INPUTS(float, float32, var)
 #define FOR_FLOAT64_INPUTS(var) FOR_INPUTS(double, float64, var)
+
+#define FOR_SMALL_INT32_INPUTS(var) FOR_INPUTS(int32_t, small_int32, var)
 
 #define FOR_INT32_SHIFTS(var) for (int32_t var = 0; var < 32; var++)
 
