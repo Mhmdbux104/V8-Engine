@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "02c2f5ef_bd4696d4",
+        "filename": "src/mips/constants-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2019-01-17T10:38:29Z",
+      "side": 1,
+      "message": "As I understand, this constant represents maximum distance that can be jumped using pc-relative calls and jumps. These jumps on MIPS32 can address any 32-bit address, so it is set to maximum possible value. I changed it to 4095 from 4096 since  4096 * i::MB gives zero when cast to size_t.",
+      "parentUuid": "93e6144b_e6ec5685",
+      "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "95ee9758_5e68e411",
         "filename": "src/setup-isolate-full.cc",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ccdfc1ab_a558c1de",
+        "filename": "src/setup-isolate-full.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2019-01-17T10:38:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95ee9758_5e68e411",
+      "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77fd43ba_e6469965",
         "filename": "src/snapshot/mksnapshot.cc",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2019-01-17T07:27:23Z",
       "side": 1,
       "message": "I\u0027d prefer not to add an ifdef here if possible, what about we set kMaxPCRelativeCodeRangeInMB to an appropriate value and comment the reason there?",
+      "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42901083_3cc934de",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2019-01-17T10:38:29Z",
+      "side": 1,
+      "message": "If kMaxPCRelativeCodeRangeinMB is set to 4095 as I commented there, and since kMaximalCodeRangeSize equals zero on MIPS, when trying to make snapshot, this error pops up:\n\"Fatal process OOM in CodeRange setup: allocate virtual memory\". So I am not sure which value to set as argument for ConfigureHeap as code range size. Can you help me here?\n\nIf you think that the only acceptable solution is to reduce value of kMaxPCRelativeCodeRangeinMB, I am not sure to which value to set it to. 2048 seems to work well.",
+      "parentUuid": "77fd43ba_e6469965",
       "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
