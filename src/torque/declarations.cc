@@ -174,16 +174,53 @@ StructType* Declarations::DeclareStruct(const std::string& name,
   return new_type;
 }
 
-ClassType* Declarations::DeclareClass(base::Optional<std::string> parent,
+ClassType* Declarations::DeclareClass(base::Optional<std::string> super,
                                       const std::string& name, bool transient,
                                       const std::string& generates,
                                       std::vector<Field> fields, size_t size) {
-  const Type* parent_type = nullptr;
-  if (parent) {
-    parent_type = LookupType(QualifiedName{*parent});
+  const Type* super_type = nullptr;
+  const ClassType* super_class = nullptr;
+  std::vector<Field> this_struct_fields;
+  size_t struct_offset = 0;
+  const StructType* super_struct_type = nullptr;
+
+  if (super) {
+    super_type = LookupType(QualifiedName{*super});
+    super_class = ClassType::DynamicCast(super_type);
+    if (super_type != TypeOracle::GetTaggedType() && !super_class) {
+      ReportError("specified super class '", *super, "' of '", name,
+                  "' isn't a class");
+    }
   }
-  ClassType* new_type = TypeOracle::GetClassType(
-      parent_type, name, transient, generates, std::move(fields), size);
+
+  // In order to ensure "atomicity" of object allocation, a class' constructors
+  // operate on a per-class internal struct rather than the class directly until
+  // the constructor has successfully completed and all class members are
+  // available. Create the appropriate struct type for use in the class'
+  // constructors, including a '_super' field in the struct that contains
+  // the values constructed by calls to super constructors.
+  if (super_class) {
+    super_struct_type = super_class->struct_type();
+    this_struct_fields.push_back(
+        {CurrentSourcePosition::Get(),
+         {kConstructorStructSuperFieldName, super_struct_type},
+         struct_offset,
+         false});
+  }
+  for (auto& field : fields) {
+    const Type* field_type = field.name_and_type.type;
+    this_struct_fields.push_back({field.pos,
+                                  {field.name_and_type.name, field_type},
+                                  struct_offset,
+                                  false});
+    struct_offset += LoweredSlotCount(field_type);
+  }
+  StructType* this_struct_type = DeclareStruct(
+      kClassConstructorThisStructPrefix + name, this_struct_fields);
+
+  ClassType* new_type =
+      TypeOracle::GetClassType(super_type, name, transient, generates,
+                               std::move(fields), this_struct_type, size);
   DeclareType(name, new_type, false);
   return new_type;
 }
