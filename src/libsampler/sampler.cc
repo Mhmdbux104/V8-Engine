@@ -287,8 +287,11 @@ class SamplerManager {
 
 #if defined(USE_SIGNALS)
   void DoSample(const v8::RegisterState& state) {
-    AtomicGuard atomic_guard(&samplers_access_counter_, false);
-    if (!atomic_guard.is_success()) return;
+    bool expected = false;
+    if (!samplers_access_counter_.compare_exchange_strong(expected, true)) {
+      return;
+    }
+
     pthread_t thread_id = pthread_self();
     base::HashMap::Entry* entry =
         sampler_map_.Lookup(ThreadKey(thread_id), ThreadHash(thread_id));
@@ -303,6 +306,7 @@ class SamplerManager {
       if (v8::Locker::IsActive() && !Locker::IsLocked(isolate)) continue;
       sampler->SampleStack(state);
     }
+    samplers_access_counter_.store(false);
   }
 #endif
 
