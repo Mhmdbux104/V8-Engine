@@ -351,9 +351,11 @@ class UnionType final : public Type {
     } else {
       if (t->IsSubtypeOf(this)) return;
       set_parent(CommonSupertype(parent(), t));
-      for (const Type* member : types_) {
-        if (member->IsSubtypeOf(t)) {
-          types_.erase(member);
+      for (auto it = types_.begin(); it != types_.end();) {
+        if ((*it)->IsSubtypeOf(t)) {
+          it = types_.erase(it);
+        } else {
+          ++it;
         }
       }
       types_.insert(t);
