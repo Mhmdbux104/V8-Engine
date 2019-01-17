@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b09f8bb_63f062b3",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T07:54:08Z",
+      "side": 1,
+      "message": "Please add a short comment explaining kNoStackScan",
+      "revId": "bd70b31b70fdecdae318007b2a9f686b998d1cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6268466_db9d71df",
+        "filename": "src/interface-descriptors.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T07:54:08Z",
+      "side": 1,
+      "message": "Also here, even if it just says that this applies to JS entry builtins (it\u0027s not 100% clear from the context what \u0027ENTRY\u0027 means otherwise).",
+      "revId": "bd70b31b70fdecdae318007b2a9f686b998d1cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
