@@ -140,6 +140,24 @@
       "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1790aec_dc4a9fa0",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1192025
+      },
+      "writtenOn": "2019-01-17T15:01:34Z",
+      "side": 1,
+      "message": "Changing kMaximalCodeRangeSize to 2048 fixed the problem.",
+      "parentUuid": "2fe05641_c8bcd99e",
+      "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
