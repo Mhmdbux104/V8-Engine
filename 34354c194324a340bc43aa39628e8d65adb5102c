@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "93f22019_ead7b445",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-17T11:46:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c63b4c3f_9a8d0f2b",
+      "revId": "34354c194324a340bc43aa39628e8d65adb5102c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a7b4ebd_7f1b2c75",
         "filename": "src/profiler/tick-sample.cc",
         "patchSetId": 14
@@ -33,6 +51,24 @@
       "revId": "34354c194324a340bc43aa39628e8d65adb5102c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6a687d_385240a1",
+        "filename": "src/profiler/tick-sample.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-17T11:46:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a7b4ebd_7f1b2c75",
+      "revId": "34354c194324a340bc43aa39628e8d65adb5102c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
