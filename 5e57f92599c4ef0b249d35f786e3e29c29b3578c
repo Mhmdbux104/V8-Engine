@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "a6b8281c_6fc76dff",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-17T10:23:46Z",
+      "side": 1,
+      "message": "We do not overwrite elements where key \u003c\u003d current_pos, where current_pos is the result of this operation, i.e. we only move elements forwards, not backwards.\n\nFor non-array objects, we copy the values from the prototype into the object itself, while array objects will shadow prototype chain values in this case - i.e., there is a difference for the example:\n\nlet xs \u003d [,2];\nxs.__proto__[0] \u003d 5;\nxs.sort();\n\n// xs is [2, \u003chole\u003e] for arrays and {0: 2, 1: 5} for objects.\n\nIf xs becomes an object, 5 will be in the sort result, while for arrays it won\u0027t be. We have an UMA counter for this case and could enable this copying also for array objects.",
+      "revId": "5e57f92599c4ef0b249d35f786e3e29c29b3578c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7bd0acfa_0e032811",
         "filename": "src/runtime/runtime-array.cc",
         "patchSetId": 2
@@ -47,6 +64,24 @@
       "writtenOn": "2019-01-17T09:54:52Z",
       "side": 1,
       "message": "Is this still required?",
+      "revId": "5e57f92599c4ef0b249d35f786e3e29c29b3578c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e51c9eb_4d7f3198",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-17T10:23:46Z",
+      "side": 1,
+      "message": "Currently I can not think of a case where \"current_pos\" will point past \"limit\" after moving elements now. I am still tempted to leave it as is (I will change the comment), or at least turn it into a DCHECK.",
+      "parentUuid": "414d873b_28901fa7",
       "revId": "5e57f92599c4ef0b249d35f786e3e29c29b3578c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
