@@ -144,13 +144,13 @@ LanguageMode GetLanguageMode(Isolate* isolate,
   }
   return mode;
 }
+}  // namespace
 
 ShouldThrow GetShouldThrow(Isolate* isolate,
                            Maybe<LanguageMode> language_mode) {
   return is_sloppy(GetLanguageMode(isolate, language_mode)) ? kDontThrow
                                                             : kThrowOnError;
 }
-}  // namespace
 
 bool ComparisonResultToBool(Operation op, ComparisonResult result) {
   switch (op) {
@@ -2361,8 +2361,8 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
         ASSIGN_RETURN_ON_EXCEPTION_VALUE(
             isolate, status,
             Runtime::SetObjectProperty(isolate, target, next_key, prop_value,
-                                       LanguageMode::kStrict,
-                                       StoreOrigin::kMaybeKeyed),
+                                       StoreOrigin::kMaybeKeyed,
+                                       Just(LanguageMode::kStrict)),
             Nothing<bool>());
       } else {
         if (excluded_properties != nullptr &&
