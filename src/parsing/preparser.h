@@ -1028,6 +1028,9 @@ class PreParser : public ParserBase<PreParser> {
 
  private:
   friend class i::ExpressionScope<ParserTypes<PreParser>>;
+  friend class i::VariableDeclarationParsingScope<ParserTypes<PreParser>>;
+  friend class i::ParameterDeclarationParsingScope<ParserTypes<PreParser>>;
+  friend class i::ArrowHeadParsingScope<ParserTypes<PreParser>>;
   friend class PreParserFormalParameters;
   // These types form an algebra over syntactic categories that is just
   // rich enough to let us recognize and propagate the constructs that
@@ -1107,8 +1110,6 @@ class PreParser : public ParserBase<PreParser> {
       const PreParserExpression& return_value) {}
 
   void InitializeVariables(
-      PreParserScopedStatementList* statements,
-      const DeclarationDescriptor* declaration_descriptor,
       const DeclarationParsingResult::Declaration* declaration,
       ZonePtrList<const AstRawString>* names);
 
@@ -1134,12 +1135,15 @@ class PreParser : public ParserBase<PreParser> {
     return PreParserStatement::Default();
   }
 
+  Variable* DeclareVariable(VariableProxy* proxy, VariableKind kind,
+                            VariableMode mode, InitializationFlag init,
+                            Scope* scope, int position) {
+    Variable* var = scope->DeclareVariableName(proxy->raw_name(), mode, kind);
+    if (var == nullptr) ReportUnidentifiableError();
+    return var;
+  }
+
   V8_INLINE PreParserBlock RewriteCatchPattern(CatchInfo* catch_info) {
-    if (catch_info->pattern.variables_ != nullptr) {
-      for (auto variable : *catch_info->pattern.variables_) {
-        scope()->DeclareVariableName(variable->raw_name(), VariableMode::kLet);
-      }
-    }
     return PreParserBlock::Default();
   }
 
@@ -1411,8 +1415,7 @@ class PreParser : public ParserBase<PreParser> {
   BuildInitializationBlock(DeclarationParsingResult* parsing_result,
                            ZonePtrList<const AstRawString>* names) {
     for (auto declaration : parsing_result->declarations) {
-      InitializeVariables(nullptr, &(parsing_result->descriptor), &declaration,
-                          names);
+      InitializeVariables(&declaration, names);
     }
     return PreParserStatement::Default();
   }
@@ -1432,8 +1435,7 @@ class PreParser : public ParserBase<PreParser> {
         IsLexicalVariableMode(for_info->parsing_result.descriptor.mode) ||
         is_for_var_of;
 
-    InitializeVariables(nullptr, &for_info->parsing_result.descriptor,
-                        &for_info->parsing_result.declarations[0],
+    InitializeVariables(&for_info->parsing_result.declarations[0],
                         collect_names ? &for_info->bound_names : nullptr);
   }
 
@@ -1632,13 +1634,6 @@ class PreParser : public ParserBase<PreParser> {
                                     bool is_rest) {
     DeclarationScope* scope = parameters->scope;
     scope->RecordParameter(is_rest);
-    if (pattern.variables_) {
-      for (VariableProxy* param : *pattern.variables_) {
-        const AstRawString* name = param->raw_name();
-        if (scope->LookupLocal(name)) parameters->set_has_duplicate();
-        scope->DeclareParameterName(name);
-      }
-    }
     parameters->UpdateArityAndFunctionLength(!initializer.IsNull(), is_rest);
   }
 
@@ -1650,14 +1645,6 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE void DeclareArrowFunctionFormalParameters(
       PreParserFormalParameters* parameters, const PreParserExpression& params,
       const Scanner::Location& params_loc) {
-    if (params.variables_ != nullptr) {
-      DeclarationScope* scope = parameters->scope;
-      for (auto param : *params.variables_) {
-        const AstRawString* name = param->raw_name();
-        if (scope->LookupLocal(name)) parameters->set_has_duplicate();
-        scope->DeclareParameterName(name);
-      }
-    }
   }
 
   V8_INLINE PreParserExpression
