@@ -63,6 +63,9 @@ typedef zx_arm64_general_regs_t zx_thread_state_general_regs_t;
 #include "src/base/atomic-utils.h"
 #include "src/base/hashmap.h"
 #include "src/base/platform/platform.h"
+// TODO(petermarshall): Remove when cpu profiler logging is no longer needed
+#include "src/flags.h"
+#include "src/utils.h"
 
 #if V8_OS_ANDROID && !defined(__BIONIC_HAVE_UCONTEXT_T)
 
@@ -234,7 +237,15 @@ class SamplerManager {
   SamplerManager() : sampler_map_() {}
 
   void AddSampler(Sampler* sampler) {
+    if (i::FLAG_cpu_profiler_logging) {
+      i::PrintF("SamplerManager::AddSampler() get lock. sampler: %p\n",
+                sampler);
+    }
     AtomicGuard atomic_guard(&samplers_access_counter_);
+    if (i::FLAG_cpu_profiler_logging) {
+      i::PrintF("SamplerManager::AddSampler() got lock. sampler: %p\n",
+                sampler);
+    }
     DCHECK(sampler->IsActive() || !sampler->IsRegistered());
     // Add sampler into map if needed.
     pthread_t thread_id = sampler->platform_data()->vm_tid();
@@ -260,11 +271,21 @@ class SamplerManager {
         samplers->push_back(sampler);
       }
     }
+    if (i::FLAG_cpu_profiler_logging) {
+      i::PrintF("AddSampler exiting. sampler: %p\n", sampler);
+    }
   }
 
   void RemoveSampler(Sampler* sampler) {
     AtomicGuard atomic_guard(&samplers_access_counter_);
     DCHECK(sampler->IsActive() || sampler->IsRegistered());
+
+    if (i::FLAG_cpu_profiler_logging) {
+      i::PrintF(
+          "SamplerManager::RemoveSampler() signals: %d, lock_failure: %d, "
+          "sampler: %p\n",
+          signals_, lock_failure_.load(), sampler);
+    }
     // Remove sampler from map.
     pthread_t thread_id = sampler->platform_data()->vm_tid();
     void* thread_key = ThreadKey(thread_id);
@@ -288,7 +309,11 @@ class SamplerManager {
 #if defined(USE_SIGNALS)
   void DoSample(const v8::RegisterState& state) {
     AtomicGuard atomic_guard(&samplers_access_counter_, false);
-    if (!atomic_guard.is_success()) return;
+    if (!atomic_guard.is_success()) {
+      lock_failure_++;
+      return;
+    }
+    signals_++;
     pthread_t thread_id = pthread_self();
     base::HashMap::Entry* entry =
         sampler_map_.Lookup(ThreadKey(thread_id), ThreadHash(thread_id));
@@ -314,6 +339,8 @@ class SamplerManager {
  private:
   base::HashMap sampler_map_;
   AtomicMutex samplers_access_counter_;
+  int signals_ = 0;
+  std::atomic_int lock_failure_{0};
 };
 
 #elif V8_OS_WIN || V8_OS_CYGWIN
@@ -432,7 +459,6 @@ base::Mutex* SignalHandler::mutex_ = nullptr;
 int SignalHandler::client_count_ = 0;
 struct sigaction SignalHandler::old_signal_handler_;
 bool SignalHandler::signal_handler_installed_ = false;
-
 
 void SignalHandler::HandleProfilerSignal(int signal, siginfo_t* info,
                                          void* context) {
@@ -625,6 +651,9 @@ void Sampler::UnregisterIfRegistered() {
 Sampler::~Sampler() {
   DCHECK(!IsActive());
   DCHECK(!IsRegistered());
+  if (i::FLAG_cpu_profiler_logging && samples_ != 0) {
+    i::PrintF("~Sampler: samples = %d\n", samples_);
+  }
   delete data_;
 }
 
@@ -666,6 +695,7 @@ void Sampler::DecreaseProfilingDepth() {
 #if defined(USE_SIGNALS)
 
 void Sampler::DoSample() {
+  samples_++;
   if (!SignalHandler::Installed()) return;
   if (!IsActive() && !IsRegistered()) {
     SamplerManager::instance()->AddSampler(this);

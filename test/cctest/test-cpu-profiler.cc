@@ -1781,6 +1781,7 @@ TEST(Inlining2) {
   v8::Local<v8::Function> function = GetFunction(env, "start");
 
   v8::CpuProfiler* profiler = v8::CpuProfiler::New(CcTest::isolate());
+  profiler->SetSamplingInterval(100);
   v8::Local<v8::String> profile_name = v8_str("inlining");
   profiler->StartProfiling(profile_name,
                            v8::CpuProfilingMode::kCallerLineNumbers);
