@@ -150,6 +150,7 @@ struct NameAndType {
 std::ostream& operator<<(std::ostream& os, const NameAndType& name_and_type);
 
 struct Field {
+  SourcePosition pos;
   NameAndType name_and_type;
   size_t offset;
   bool is_weak;
@@ -409,8 +410,7 @@ class AggregateType : public Type {
 
  protected:
   AggregateType(Kind kind, const Type* parent, Namespace* nspace,
-                const std::string& name, const std::vector<Field>& fields)
-      : Type(kind, parent), namespace_(nspace), name_(name), fields_(fields) {}
+                const std::string& name, const std::vector<Field>& fields);
 
  private:
   Namespace* namespace_;
@@ -444,7 +444,9 @@ class ClassType final : public AggregateType {
   std::string GetGeneratedTNodeTypeName() const override;
   bool IsTransient() const override { return transient_; }
   size_t size() const { return size_; }
+  StructType* struct_type() const { return this_struct_; }
   const ClassType* GetSuperClass() const {
+    if (parent() == nullptr) return nullptr;
     return parent()->IsClassType() ? ClassType::DynamicCast(parent()) : nullptr;
   }
 
@@ -452,12 +454,15 @@ class ClassType final : public AggregateType {
   friend class TypeOracle;
   ClassType(const Type* parent, Namespace* nspace, const std::string& name,
             bool transient, const std::string& generates,
-            const std::vector<Field>& fields, size_t size)
+            const std::vector<Field>& fields, StructType* this_struct,
+            size_t size)
       : AggregateType(Kind::kClassType, parent, nspace, name, fields),
+        this_struct_(this_struct),
         transient_(transient),
         size_(size),
         generates_(generates) {}
 
+  StructType* this_struct_;
   bool transient_;
   size_t size_;
   const std::string generates_;
