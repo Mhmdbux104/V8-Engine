@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0be57f27_17aca86e",
+        "filename": "src/base/bits.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T11:46:35Z",
+      "side": 1,
+      "message": "Calling CountTrailingZeros directly doesn\u0027t work?\n\nIf not, s/ZerosSize/ZerosSizet/ and you could #ifdef V8_TARGET_ARCH_64_BIT",
+      "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a46a4c4_3aa778d5",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T11:46:35Z",
+      "side": 1,
+      "message": "Please clarify if 0 is included",
+      "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d50eab81_d8d907de",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5696,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T11:46:35Z",
+      "side": 1,
+      "message": "What should happen for NaNs, Infinity etc?",
+      "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
