@@ -289,12 +289,17 @@ int main(int argc, char** argv) {
         // Set code range such that relative jumps for builtins to
         // builtin calls in the snapshot are possible.
         i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+#if defined(V8_TARGET_ARCH_MIPS)
+        i_isolate->heap()->ConfigureHeap(
+            0, 0, i_isolate->heap()->MaxReserved() / i::MB);
+#else
         size_t code_range_size =
             i::kMaximalCodeRangeSize == 0
                 ? i::kMaxPCRelativeCodeRangeInMB
                 : std::min(i::kMaximalCodeRangeSize / i::MB,
                            i::kMaxPCRelativeCodeRangeInMB);
         i_isolate->heap()->ConfigureHeap(0, 0, code_range_size);
+#endif
       }
       v8::SnapshotCreator snapshot_creator(isolate);
       if (i::FLAG_embedded_builtins) WriteEmbeddedFile(&embedded_writer);
