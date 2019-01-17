@@ -45,6 +45,7 @@ inline int JSNumberFormat::minimum_fraction_digits() const {
 }
 
 inline void JSNumberFormat::set_minimum_fraction_digits(int digits) {
+  printf("MIN %d\n", digits);
   DCHECK_GE(MinimumFractionDigitsBits::kMax, digits);
   DCHECK_LE(0, digits);
   DCHECK_GE(20, digits);
@@ -58,6 +59,7 @@ inline int JSNumberFormat::maximum_fraction_digits() const {
 }
 
 inline void JSNumberFormat::set_maximum_fraction_digits(int digits) {
+  printf("MAX %d\n", digits);
   DCHECK_GE(MaximumFractionDigitsBits::kMax, digits);
   DCHECK_LE(0, digits);
   DCHECK_GE(20, digits);
