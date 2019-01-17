@@ -1442,6 +1442,10 @@ class WasmFullDecoder : public WasmDecoder<validate> {
     return static_cast<uint32_t>(local_type_vec_.size());
   }
 
+  inline uint32_t num_globals() const {
+    return static_cast<uint32_t>(this->module_->globals.size());
+  }
+
   inline ValueType GetLocalType(uint32_t index) {
     return local_type_vec_[index];
   }
