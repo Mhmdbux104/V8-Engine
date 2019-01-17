@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad2f3f2b_d352feed",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1151758
+      },
+      "writtenOn": "2019-01-17T19:06:03Z",
+      "side": 1,
+      "message": "I expected you to write a small helper function :-)",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 544,
+        "endChar": 7
+      },
+      "revId": "568db4f59734f6f454891ff94f64a76b6473cdbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
