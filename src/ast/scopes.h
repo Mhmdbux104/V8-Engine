@@ -223,17 +223,18 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // Declare a local variable in this scope. If the variable has been
   // declared before, the previously declared variable is returned.
   Variable* DeclareLocal(const AstRawString* name, VariableMode mode,
-                         VariableKind kind = NORMAL_VARIABLE,
+                         VariableKind kind,
                          InitializationFlag init_flag = kCreatedInitialized);
 
-  void DeclareVariable(Declaration* declaration, VariableProxy* proxy,
-                       VariableMode mode, VariableKind kind,
-                       InitializationFlag init,
-                       bool* sloppy_mode_block_scope_function_redefinition,
-                       bool* ok);
+  Variable* DeclareVariable(Declaration* declaration, VariableProxy* proxy,
+                            VariableMode mode, VariableKind kind,
+                            InitializationFlag init,
+                            bool* sloppy_mode_block_scope_function_redefinition,
+                            bool* ok);
 
   // The return value is meaningful only if FLAG_preparser_scope_analysis is on.
-  Variable* DeclareVariableName(const AstRawString* name, VariableMode mode);
+  Variable* DeclareVariableName(const AstRawString* name, VariableMode mode,
+                                VariableKind kind = NORMAL_VARIABLE);
   Variable* DeclareCatchVariableName(const AstRawString* name);
 
   // Declarations list.

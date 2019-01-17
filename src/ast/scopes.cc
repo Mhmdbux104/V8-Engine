@@ -770,7 +770,6 @@ void Scope::Snapshot::Reparent(DeclarationScope* new_parent) {
   DCHECK_EQ(new_parent, new_parent->GetClosureScope());
   DCHECK_NULL(new_parent->inner_scope_);
   DCHECK(new_parent->unresolved_list_.is_empty());
-  DCHECK(new_parent->locals_.is_empty());
   Scope* inner_scope = new_parent->sibling_;
   if (inner_scope != top_inner_scope_) {
     for (; inner_scope->sibling() != top_inner_scope_;
@@ -798,13 +797,14 @@ void Scope::Snapshot::Reparent(DeclarationScope* new_parent) {
 
   // Move temporaries allocated for complex parameter initializers.
   DeclarationScope* outer_closure = outer_scope_->GetClosureScope();
-  new_parent->locals_.MoveTail(outer_closure->locals(), top_local_);
-  for (Variable* local : new_parent->locals_) {
+  for (auto it = top_local_; it != outer_closure->locals()->end(); ++it) {
+    Variable* local = *it;
     DCHECK_EQ(VariableMode::kTemporary, local->mode());
     DCHECK_EQ(local->scope(), local->scope()->GetClosureScope());
     DCHECK_NE(local->scope(), new_parent);
     local->set_scope(new_parent);
   }
+  new_parent->locals_.MoveTail(outer_closure->locals(), top_local_);
   outer_closure->locals_.Rewind(top_local_);
 
   // Move eval calls since Snapshot's creation into new_parent.
@@ -897,8 +897,9 @@ Variable* DeclarationScope::DeclareParameter(const AstRawString* name,
   if (mode == VariableMode::kTemporary) {
     var = NewTemporary(name);
   } else {
+    var = LookupLocal(name);
     DCHECK_EQ(mode, VariableMode::kVar);
-    var = Declare(zone(), name, mode, PARAMETER_VARIABLE);
+    DCHECK(var->is_parameter());
   }
   has_rest_ = is_rest;
   var->set_initializer_position(position);
@@ -955,11 +956,10 @@ Variable* Scope::DeclareLocal(const AstRawString* name, VariableMode mode,
 
 // TODO(leszeks): Avoid passing the proxy into here, passing the raw_name alone
 // instead.
-void Scope::DeclareVariable(Declaration* declaration, VariableProxy* proxy,
-                            VariableMode mode, VariableKind kind,
-                            InitializationFlag init,
-                            bool* sloppy_mode_block_scope_function_redefinition,
-                            bool* ok) {
+Variable* Scope::DeclareVariable(
+    Declaration* declaration, VariableProxy* proxy, VariableMode mode,
+    VariableKind kind, InitializationFlag init,
+    bool* sloppy_mode_block_scope_function_redefinition, bool* ok) {
   DCHECK(IsDeclaredVariableMode(mode));
   DCHECK(!already_resolved_);
   DCHECK(!GetDeclarationScope()->is_being_lazily_parsed());
@@ -1052,10 +1052,11 @@ void Scope::DeclareVariable(Declaration* declaration, VariableProxy* proxy,
   decls_.Add(declaration);
   declaration->set_var(var);
   proxy->BindTo(var);
+  return var;
 }
 
 Variable* Scope::DeclareVariableName(const AstRawString* name,
-                                     VariableMode mode) {
+                                     VariableMode mode, VariableKind kind) {
   DCHECK(IsDeclaredVariableMode(mode));
   DCHECK(!already_resolved_);
   DCHECK(GetDeclarationScope()->is_being_lazily_parsed());
@@ -1071,7 +1072,7 @@ Variable* Scope::DeclareVariableName(const AstRawString* name,
   // Declare the variable in the declaration scope.
   Variable* var = LookupLocal(name);
   if (var == nullptr) {
-    var = DeclareLocal(name, mode);
+    var = DeclareLocal(name, mode, kind);
   } else if (IsLexicalVariableMode(mode) ||
              IsLexicalVariableMode(var->mode())) {
     // Duplicate functions are allowed in the sloppy mode, but if this is not

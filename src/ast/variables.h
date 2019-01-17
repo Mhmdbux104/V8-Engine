@@ -33,6 +33,7 @@ class Variable final : public ZoneObject {
                    IsUsedField::encode(false) |
                    ForceContextAllocationField::encode(false) |
                    ForceHoleInitializationField::encode(false) |
+                   ParameterDeclaredField::encode(false) |
                    LocationField::encode(VariableLocation::UNALLOCATED) |
                    VariableKindField::encode(kind)) {
     // Var declared variables never need initialization.
@@ -176,6 +177,22 @@ class Variable final : public ZoneObject {
     index_ = index;
   }
 
+  void MakeNonSimpleParameter() {
+    DCHECK(is_parameter());
+    bit_field_ = VariableModeField::update(bit_field_, VariableMode::kLet);
+    bit_field_ =
+        InitializationFlagField::update(bit_field_, kNeedsInitialization);
+  }
+
+  void mark_parameter_declared() {
+    DCHECK(is_parameter());
+    bit_field_ = ParameterDeclaredField::update(bit_field_, true);
+  }
+
+  bool parameter_already_declared() {
+    return ParameterDeclaredField::decode(bit_field_);
+  }
+
   static InitializationFlag DefaultInitializationFlag(VariableMode mode) {
     DCHECK(IsDeclaredVariableMode(mode));
     return mode == VariableMode::kVar ? kCreatedInitialized
@@ -211,9 +228,11 @@ class Variable final : public ZoneObject {
       : public BitField16<InitializationFlag, IsUsedField::kNext, 1> {};
   class ForceHoleInitializationField
       : public BitField16<bool, InitializationFlagField::kNext, 1> {};
+  class ParameterDeclaredField
+      : public BitField16<bool, ForceHoleInitializationField::kNext, 1> {};
   class MaybeAssignedFlagField
-      : public BitField16<MaybeAssignedFlag,
-                          ForceHoleInitializationField::kNext, 1> {};
+      : public BitField16<MaybeAssignedFlag, ParameterDeclaredField::kNext, 1> {
+  };
   Variable** next() { return &next_; }
   friend List;
   friend base::ThreadedListTraits<Variable>;
