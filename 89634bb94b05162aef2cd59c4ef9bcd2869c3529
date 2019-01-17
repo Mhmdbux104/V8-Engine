@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93e6144b_e6ec5685",
+        "filename": "src/mips/constants-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T07:27:23Z",
+      "side": 1,
+      "message": "Is this a leftover? Could we set the desired size here instead of in a mksnapshot.cc special case?",
+      "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95ee9758_5e68e411",
+        "filename": "src/setup-isolate-full.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T07:27:23Z",
+      "side": 1,
+      "message": "Is it just sanity_check that\u0027s failing? If so, please add MIPS64 to the exception we already have for ppc: https://cs.chromium.org/chromium/src/v8/src/debug/debug-evaluate.cc?l\u003d1032\u0026rcl\u003d80dba3f28abc5c6a81dfc45d745eb4746aabce8c",
+      "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77fd43ba_e6469965",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T07:27:23Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to add an ifdef here if possible, what about we set kMaxPCRelativeCodeRangeInMB to an appropriate value and comment the reason there?",
+      "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
