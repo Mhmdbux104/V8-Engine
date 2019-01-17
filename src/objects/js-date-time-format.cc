@@ -992,6 +992,20 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
     // a. Set dateTimeFormat.[[HourCycle]] to undefined.
     date_time_format->set_hour_cycle(Intl::HourCycle::kUndefined);
   }
+
+  // remove -hc- if it does not agree with what we used.
+  if (date_time_format->hour_cycle() != Intl::HourCycle::kUndefined) {
+    auto hc_extension_it = r.extensions.find("hc");
+    if (hc_extension_it != r.extensions.end()) {
+      if (date_time_format->hour_cycle() !=
+          Intl::ToHourCycle(hc_extension_it->second.c_str())) {
+        UErrorCode status = U_ZERO_ERROR;
+        icu_locale.setKeywordValue(uloc_toLegacyKey("hc"), nullptr, status);
+        CHECK(U_SUCCESS(status));
+      }
+    }
+  }
+
   Handle<Managed<icu::Locale>> managed_locale =
       Managed<icu::Locale>::FromRawPtr(isolate, 0, icu_locale.clone());
 
