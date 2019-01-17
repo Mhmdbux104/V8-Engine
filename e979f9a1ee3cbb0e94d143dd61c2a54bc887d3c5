@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c85ad30e_3d12ea60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-17T15:21:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a42b4d0f_844ec78b",
+      "revId": "e979f9a1ee3cbb0e94d143dd61c2a54bc887d3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b81350eb_22152bd5",
         "filename": "src/cancelable-task.cc",
         "patchSetId": 3
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "3e535b51_c00fd28c",
+        "filename": "src/cancelable-task.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-17T15:21:49Z",
+      "side": 1,
+      "message": "With this CL it is possible that a task managed by |this| can `Register` a new task owned by\n|this|. The mechanism that prevents |this| from going away here already exists if\n`CancelAndWait` is executed, because it is guaranteed that |this| exists longer than the call\nto `CancelAndWait`, and `CancelAndWait` guarantees that no task managed by |this| will execute\nafter the call to `CancelAndWait`. If you want we can add a CHECK in the destructor to make\nsure that `CancelAndWait` has been called.",
+      "parentUuid": "10c0e904_8dcfd1a0",
+      "revId": "e979f9a1ee3cbb0e94d143dd61c2a54bc887d3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e501849d_1c6a323c",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "73efecf2_238a4b00",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-17T15:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e501849d_1c6a323c",
+      "revId": "e979f9a1ee3cbb0e94d143dd61c2a54bc887d3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "600569f7_dfaa9174",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 3
@@ -85,6 +139,24 @@
       "revId": "e979f9a1ee3cbb0e94d143dd61c2a54bc887d3c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b28282_442709d4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-17T15:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "600569f7_dfaa9174",
+      "revId": "e979f9a1ee3cbb0e94d143dd61c2a54bc887d3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
