@@ -36,6 +36,108 @@
     },
     {
       "key": {
+        "uuid": "a03af222_1e73eb76",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T12:30:56Z",
+      "side": 1,
+      "message": "bit simpler: SmiUntag(SmiShl(length, esl))\n\nIs this guaranteed to not overflow?",
+      "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "087fc800_fec53de6",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T12:30:56Z",
+      "side": 1,
+      "message": "Same here, can this not overflow the uintptr range?",
+      "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cd266c2_e6aaf7b1",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T12:30:56Z",
+      "side": 1,
+      "message": "nit: kOnHeapThreshold",
+      "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecc0ec82_c17f7255",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T12:30:56Z",
+      "side": 1,
+      "message": "To 0? What about ChangeNonnegativeNTUP below?",
+      "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c364c636_57868f6f",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T12:30:56Z",
+      "side": 1,
+      "message": "If necessary we could be smarter at some point and replace this by an indexed load.",
+      "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fda2ca7_59394129",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T12:30:56Z",
+      "side": 1,
+      "message": "memcpy",
+      "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d50eab81_d8d907de",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 11
