@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2563e49d_bb7282ac",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-17T11:56:20Z",
+      "side": 1,
+      "message": "nit: Just realized this now, aren\u0027t the names of {from_entry} and {to_entry} swapped here and below (just the names, functionally it looks OK)?",
+      "range": {
+        "startLine": 1420,
+        "startChar": 11,
+        "endLine": 1420,
+        "endChar": 21
+      },
+      "revId": "8368d1a531363da1d28da9de1a146294a4e39fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "588680b8_1256b2ad",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-17T11:56:20Z",
+      "side": 1,
+      "message": "nit: I think the {functions} local variable could be hoisted out one line.",
+      "range": {
+        "startLine": 1467,
+        "startChar": 4,
+        "endLine": 1467,
+        "endChar": 62
+      },
+      "revId": "8368d1a531363da1d28da9de1a146294a4e39fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
