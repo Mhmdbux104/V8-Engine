@@ -434,8 +434,22 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
   return options;
 }
 
-namespace {
+Intl::HourCycle HourCycleDefault(icu::SimpleDateFormat* date_format) {
+  icu::UnicodeString pattern;
+  date_format->toPattern(pattern);
+  if (pattern.indexOf('K') >= 0) {
+    return Intl::HourCycle::kH11;
+  } else if (pattern.indexOf('h') >= 0) {
+    return Intl::HourCycle::kH12;
+  } else if (pattern.indexOf('H') >= 0) {
+    return Intl::HourCycle::kH23;
+  } else if (pattern.indexOf('k') >= 0) {
+    return Intl::HourCycle::kH24;
+  }
+  return Intl::HourCycle::kUndefined;
+}
 
+namespace {
 // ecma402/#sec-formatdatetime
 // FormatDateTime( dateTimeFormat, x )
 MaybeHandle<String> FormatDateTime(Isolate* isolate,
@@ -795,21 +809,6 @@ std::unique_ptr<icu::SimpleDateFormat> CreateICUDateFormat(
   return date_format;
 }
 
-Intl::HourCycle HourCycleDefault(icu::SimpleDateFormat* date_format) {
-  icu::UnicodeString pattern;
-  date_format->toPattern(pattern);
-  if (pattern.indexOf('K') >= 0) {
-    return Intl::HourCycle::kH11;
-  } else if (pattern.indexOf('h') >= 0) {
-    return Intl::HourCycle::kH12;
-  } else if (pattern.indexOf('H') >= 0) {
-    return Intl::HourCycle::kH23;
-  } else if (pattern.indexOf('k') >= 0) {
-    return Intl::HourCycle::kH24;
-  }
-  return Intl::HourCycle::kUndefined;
-}
-
 }  // namespace
 
 enum FormatMatcherOption { kBestFit, kBasic };
@@ -992,6 +991,20 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::Initialize(
     // a. Set dateTimeFormat.[[HourCycle]] to undefined.
     date_time_format->set_hour_cycle(Intl::HourCycle::kUndefined);
   }
+
+  // remove -hc- if it does not agree with what we used.
+  if (date_time_format->hour_cycle() != Intl::HourCycle::kUndefined) {
+    auto hc_extension_it = r.extensions.find("hc");
+    if (hc_extension_it != r.extensions.end()) {
+      if (date_time_format->hour_cycle() !=
+          Intl::ToHourCycle(hc_extension_it->second.c_str())) {
+        UErrorCode status = U_ZERO_ERROR;
+        icu_locale.setKeywordValue(uloc_toLegacyKey("hc"), nullptr, status);
+        CHECK(U_SUCCESS(status));
+      }
+    }
+  }
+
   Handle<Managed<icu::Locale>> managed_locale =
       Managed<icu::Locale>::FromRawPtr(isolate, 0, icu_locale.clone());
 
