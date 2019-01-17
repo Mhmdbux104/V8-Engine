@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e4122d1c_bd7d7722",
+        "filename": "src/mips/constants-mips.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T10:56:00Z",
+      "side": 1,
+      "message": "Is that the overflow in setup-builtins-internal.cc? We should fix that, nice find. Perhaps something like:\n\n RoundUp(float{code_range.size()} / MB) \u003c\u003d kMaxPCRelativeCodeRangeInMB\n\nIf possible, I think kMaxPCRelativeCodeRangeInMB should stay 4096 if that is the real maximal pc offset. The allocation failure should be fixable otherwise, see the other comment.",
+      "parentUuid": "02c2f5ef_bd4696d4",
+      "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "95ee9758_5e68e411",
         "filename": "src/setup-isolate-full.cc",
         "patchSetId": 2
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "If kMaxPCRelativeCodeRangeinMB is set to 4095 as I commented there, and since kMaximalCodeRangeSize equals zero on MIPS, when trying to make snapshot, this error pops up:\n\"Fatal process OOM in CodeRange setup: allocate virtual memory\". So I am not sure which value to set as argument for ConfigureHeap as code range size. Can you help me here?\n\nIf you think that the only acceptable solution is to reduce value of kMaxPCRelativeCodeRangeinMB, I am not sure to which value to set it to. 2048 seems to work well.",
       "parentUuid": "77fd43ba_e6469965",
+      "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe05641_c8bcd99e",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T10:56:00Z",
+      "side": 1,
+      "message": "Would defining kMaximalCodeRangeSize for MIPS to some appropriate value fix the problem?",
+      "parentUuid": "42901083_3cc934de",
       "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
