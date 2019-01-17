@@ -230,6 +230,9 @@ bool TickSample::GetStackSample(Isolate* v8_isolate, RegisterState* regs,
   i::SafeStackFrameIterator it(isolate, reinterpret_cast<i::Address>(regs->fp),
                                reinterpret_cast<i::Address>(regs->sp),
                                js_entry_sp);
+  if (i::FLAG_cpu_profiler_logging) {
+    internal::PrintF("GetStackSample(): SafeStackFrameIterator constructed\n");
+  }
   if (it.done()) return true;
 
   size_t i = 0;
@@ -241,6 +244,7 @@ bool TickSample::GetStackSample(Isolate* v8_isolate, RegisterState* regs,
   i::RuntimeCallTimer* timer =
       isolate->counters()->runtime_call_stats()->current_timer();
   for (; !it.done() && i < frames_limit; it.Advance()) {
+    internal::PrintF("GetStackSample(): iterating. i: %zu\n", i);
     while (timer && reinterpret_cast<i::Address>(timer) < it.frame()->fp() &&
            i < frames_limit) {
       frames[i++] = reinterpret_cast<void*>(timer->counter());
