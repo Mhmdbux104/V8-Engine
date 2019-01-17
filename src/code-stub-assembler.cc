@@ -13752,5 +13752,14 @@ void CodeStubAssembler::GotoIfInitialPrototypePropertiesModified(
   }
 }
 
+void CodeStubAssembler::BranchIfDirectString(TNode<String> string,
+                                             Label* if_direct,
+                                             Label* if_not_direct) {
+  ToDirectStringAssembler to_direct(state(), string);
+  to_direct.TryToDirect(if_not_direct);
+  to_direct.PointerToData(if_not_direct);
+  Goto(if_direct);
+}
+
 }  // namespace internal
 }  // namespace v8

@@ -36,6 +36,7 @@ assertFalse(testString.startsWith("Hello World!"));
 assertFalse(testString.startsWith(null));
 assertFalse(testString.startsWith(undefined));
 assertFalse(testString.startsWith());
+assertFalse(testString.startsWith("H", 10));
 
 assertTrue("null".startsWith(null));
 assertTrue("undefined".startsWith(undefined));

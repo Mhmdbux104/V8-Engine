@@ -2175,6 +2175,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   Node* DerefIndirectString(TNode<String> string, TNode<Int32T> instance_type,
                             Label* cannot_deref);
 
+  void BranchIfDirectString(TNode<String> string, Label* if_direct,
+                            Label* if_not_direct);
+
   TNode<String> StringFromSingleCodePoint(TNode<Int32T> codepoint,
                                           UnicodeEncoding encoding);
 

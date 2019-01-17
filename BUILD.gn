@@ -875,22 +875,24 @@ torque_files = [
   "src/builtins/object.tq",
   "src/builtins/object-fromentries.tq",
   "src/builtins/iterator.tq",
+  "src/builtins/string-startswith.tq",
   "src/builtins/typed-array.tq",
   "test/torque/test-torque.tq",
   "third_party/v8/builtins/array-sort.tq",
 ]
 
 torque_namespaces = [
-  "base",
   "arguments",
   "array",
+  "base",
   "collections",
-  "iterator",
-  "object",
-  "typed-array",
   "data-view",
   "extras-utils",
+  "iterator",
+  "object",
+  "string",
   "test",
+  "typed-array",
 ]
 
 action("run_torque") {
