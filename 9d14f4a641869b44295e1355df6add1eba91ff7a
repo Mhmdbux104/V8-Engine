@@ -34,6 +34,24 @@
       "revId": "9d14f4a641869b44295e1355df6add1eba91ff7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c2d31ff_d7a647b9",
+        "filename": "src/accessors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-17T13:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88ae8025_3f1e2b5c",
+      "revId": "9d14f4a641869b44295e1355df6add1eba91ff7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

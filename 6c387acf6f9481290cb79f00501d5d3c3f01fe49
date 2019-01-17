@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5730f363_bf10e6ef",
+        "filename": "src/accessors.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-17T13:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb4f9270_638d9995",
+      "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3eae1b1_320cf285",
         "filename": "src/objects.cc",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e624fb8_3c9de369",
+        "filename": "src/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-17T13:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3eae1b1_320cf285",
+      "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "028d69a6_1bd63faa",
+        "filename": "src/objects.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-17T13:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b42a38d_d65fd787",
+      "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a63190c3_f7db2166",
         "filename": "src/pending-compilation-error-handler.cc",
         "patchSetId": 12
@@ -103,6 +157,24 @@
       "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "446a94a1_00dee85b",
+        "filename": "src/pending-compilation-error-handler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-17T13:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fff8df5_32eafae1",
+      "revId": "6c387acf6f9481290cb79f00501d5d3c3f01fe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
