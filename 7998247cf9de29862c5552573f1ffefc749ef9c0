@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64b4074b_9fe630da",
+        "filename": "test/cctest/test-icache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-17T09:56:41Z",
+      "side": 1,
+      "message": "The {MakeExecutable} helper contains an I-cache flush of its own. This test was specifically written to not use these helpers so that the effect of different orderings can be tested. Using this helper here breaks the test, please change this file back to use {SetPermission} explicitly as before.",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "7998247cf9de29862c5552573f1ffefc749ef9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
