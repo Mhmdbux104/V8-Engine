@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ebef3a73_6da74752",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T10:36:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a6b8281c_6fc76dff",
+      "revId": "5e57f92599c4ef0b249d35f786e3e29c29b3578c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bd0acfa_0e032811",
         "filename": "src/runtime/runtime-array.cc",
         "patchSetId": 2
@@ -82,6 +100,24 @@
       "side": 1,
       "message": "Currently I can not think of a case where \"current_pos\" will point past \"limit\" after moving elements now. I am still tempted to leave it as is (I will change the comment), or at least turn it into a DCHECK.",
       "parentUuid": "414d873b_28901fa7",
+      "revId": "5e57f92599c4ef0b249d35f786e3e29c29b3578c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7565441_b755dde6",
+        "filename": "src/runtime/runtime-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-17T10:36:55Z",
+      "side": 1,
+      "message": "A CHECK_LE here sgtm if we think the issue is fixed.",
+      "parentUuid": "3e51c9eb_4d7f3198",
       "revId": "5e57f92599c4ef0b249d35f786e3e29c29b3578c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
