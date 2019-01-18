@@ -2067,6 +2067,7 @@ void MarkCompactCollector::ClearOldBytecodeCandidates() {
     // an uncompiled data object.
     if (!non_atomic_marking_state()->IsBlackOrGrey(
             flushing_candidate->GetBytecodeArray())) {
+      PrintF("Flushing 0x%lu\n", flushing_candidate.ptr());
       FlushBytecodeFromSFI(flushing_candidate);
     }
 
