@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a5fbdc9_39e2b395",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-18T19:37:19Z",
+      "side": 1,
+      "message": "Also this should go away. And the method below.",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 19
+      },
+      "revId": "b936d98da8fd0413d5af9c6c7ee39ebbee1a8dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
