@@ -16,6 +16,29 @@
       "revId": "6e7e3998b8a93a957223855cf75082887db507b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9802cc4_4b1add64",
+        "filename": "test/mjsunit/regress/regress-6711.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-01-18T19:47:12Z",
+      "side": 1,
+      "message": "assertThrows should take another argument which is the type of Error thrown",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "6e7e3998b8a93a957223855cf75082887db507b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
