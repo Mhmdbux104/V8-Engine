@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe4310a4_34100f63",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-18T15:09:47Z",
+      "side": 1,
+      "message": "ACK, it has around 40 occurences. I\u0027ll submit that as an independent follow-up.",
+      "parentUuid": "f75458cd_74c938e7",
+      "range": {
+        "startLine": 240,
+        "startChar": 9,
+        "endLine": 240,
+        "endChar": 22
+      },
+      "revId": "0c72eb73533169f3b9f79382ec71069b222e2f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ead9fd1b_07d22a99",
         "filename": "tools/unittests/run_tests_test.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-18T14:13:20Z",
       "side": 1,
       "message": "I don\u0027t think you can make this change in this CL. That should fail presubmit here. You need to pull it to the dependent CL.",
+      "range": {
+        "startLine": 676,
+        "startChar": 7,
+        "endLine": 679,
+        "endChar": 39
+      },
+      "revId": "0c72eb73533169f3b9f79382ec71069b222e2f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04c9d61f_79d044c9",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-18T15:09:47Z",
+      "side": 1,
+      "message": "It doesn\u0027t fail the presubmit because it\u0027s one less line for the assertion to check, I\u0027m removing the first line completely",
+      "parentUuid": "ead9fd1b_07d22a99",
       "range": {
         "startLine": 676,
         "startChar": 7,
