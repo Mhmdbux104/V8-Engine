@@ -12,6 +12,14 @@
 
 #include <limits>
 
+#if V8_HOST_ARCH_ARM64
+#include "src/cpu-features.h"
+// arm_acle.h is in usr/lib/gcc/arm-linux-gnueabihf/6/include/arm_acle.h
+// TODO(Sirish Pande): Current build system does not get to that header.
+// So, instead of using builtin intrinsics: v = __crc32w(hash, v);
+// I am using inline-asm.
+#endif
+
 #include "src/base/bits.h"
 
 namespace v8 {
@@ -25,6 +33,19 @@ template <typename T>
 V8_INLINE size_t hash_value_unsigned(T v) {
   switch (sizeof(T)) {
     case 4: {
+#if V8_HOST_ARCH_ARM64
+      if (v8::internal::CpuFeatures::IsSupported(v8::internal::CRC32)) {
+        __asm("crc32w %w[v],wzr,%w[v]" : [v] "+r"(v) :);
+      } else {
+        // "32 bit Mix Functions"
+        v = ~v + (v << 15);  // v = (v << 15) - v - 1;
+        v = v ^ (v >> 12);
+        v = v + (v << 2);
+        v = v ^ (v >> 4);
+        v = v * 2057;  // v = (v + (v << 3)) + (v << 11);
+        v = v ^ (v >> 16);
+      }
+#else
       // "32 bit Mix Functions"
       v = ~v + (v << 15);  // v = (v << 15) - v - 1;
       v = v ^ (v >> 12);
@@ -32,11 +53,25 @@ V8_INLINE size_t hash_value_unsigned(T v) {
       v = v ^ (v >> 4);
       v = v * 2057;  // v = (v + (v << 3)) + (v << 11);
       v = v ^ (v >> 16);
+#endif
       return static_cast<size_t>(v);
     }
     case 8: {
       switch (sizeof(size_t)) {
         case 4: {
+#if V8_HOST_ARCH_ARM64
+          if (v8::internal::CpuFeatures::IsSupported(v8::internal::CRC32)) {
+            __asm("crc32x %w[v],wzr,%x[v]" : [v] "+r"(v) :);
+          } else {
+            // "64 bit to 32 bit Hash Functions"
+            v = ~v + (v << 18);  // v = (v << 18) - v - 1;
+            v = v ^ (v >> 31);
+            v = v * 21;  // v = (v + (v << 2)) + (v << 4);
+            v = v ^ (v >> 11);
+            v = v + (v << 6);
+            v = v ^ (v >> 22);
+          }
+#else
           // "64 bit to 32 bit Hash Functions"
           v = ~v + (v << 18);  // v = (v << 18) - v - 1;
           v = v ^ (v >> 31);
@@ -44,9 +79,32 @@ V8_INLINE size_t hash_value_unsigned(T v) {
           v = v ^ (v >> 11);
           v = v + (v << 6);
           v = v ^ (v >> 22);
+#endif
           return static_cast<size_t>(v);
         }
         case 8: {
+#if V8_HOST_ARCH_ARM64
+          if (v8::internal::CpuFeatures::IsSupported(v8::internal::CRC32)) {
+            uint64_t hash = 0;
+            uint64_t upper32 = 0;
+            __asm(
+                "lsr      %x[upper32], %x[v],#32       \n\t"
+                "crc32w   %w[hash],wzr,%w[v]           \n\t"
+                "crc32w   %w[v],wzr,%w[upper32]        \n\t"
+                "orr      %x[v],%x[hash],%x[v],lsl #32 \n\t"
+                : [hash] "+r"(hash), [upper32] "+r"(upper32), [v] "+r"(v)
+                :);
+          } else {
+            // "64 bit Mix Functions"
+            v = ~v + (v << 21);  // v = (v << 21) - v - 1;
+            v = v ^ (v >> 24);
+            v = (v + (v << 3)) + (v << 8);  // v * 265
+            v = v ^ (v >> 14);
+            v = (v + (v << 2)) + (v << 4);  // v * 21
+            v = v ^ (v >> 28);
+            v = v + (v << 31);
+          }
+#else
           // "64 bit Mix Functions"
           v = ~v + (v << 21);  // v = (v << 21) - v - 1;
           v = v ^ (v >> 24);
@@ -55,6 +113,7 @@ V8_INLINE size_t hash_value_unsigned(T v) {
           v = (v + (v << 2)) + (v << 4);  // v * 21
           v = v ^ (v >> 28);
           v = v + (v << 31);
+#endif
           return static_cast<size_t>(v);
         }
       }
