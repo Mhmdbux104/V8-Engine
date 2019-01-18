@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a06243ec_60433737",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-18T09:31:52Z",
+      "side": 1,
+      "message": "I think the comment should describe the case that is handled here more directly:\n\n// The AsyncCompileJob gets destroyed even though compilation did not finish yet\n// (detected by checking whether runtime objects were created). We can tell the\n// CompilationState to abort, because the compilation result will not be used.",
+      "range": {
+        "startLine": 924,
+        "startChar": 0,
+        "endLine": 926,
+        "endChar": 17
+      },
+      "revId": "2ca235a6f011cb9931e95d6980e38236a1337da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
