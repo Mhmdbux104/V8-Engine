@@ -114,6 +114,30 @@
     },
     {
       "key": {
+        "uuid": "8ca218ca_fee6a5ca",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2823,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-18T23:24:16Z",
+      "side": 1,
+      "message": "I\u0027d proposed including the `**` just because the error message refers to it. But I\u0027m not sure how much it really matters in practice, as devtools seems to use a slightly different range anyway for its red squigglies.",
+      "parentUuid": "ec4d1d4b_a290890f",
+      "range": {
+        "startLine": 2823,
+        "startChar": 6,
+        "endLine": 2823,
+        "endChar": 29
+      },
+      "revId": "aeeb66e727bb50feb92adc343ee1b8120c5711bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8cec46f9_145d8b6c",
         "filename": "test/message/fail/unparenthesized-exponentiation-expression.out",
         "patchSetId": 2
