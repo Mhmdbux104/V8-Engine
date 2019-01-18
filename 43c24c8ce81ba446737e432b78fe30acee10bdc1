@@ -22,6 +22,30 @@
       "revId": "43c24c8ce81ba446737e432b78fe30acee10bdc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e4062fd_57d25582",
+        "filename": "src/code-reference.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-18T16:20:35Z",
+      "side": 1,
+      "message": "Ack, totally makes sense. I did not realize that we actually only access the CodeDesc field.\nDone.",
+      "parentUuid": "6c7889df_ab225a1b",
+      "range": {
+        "startLine": 26,
+        "startChar": 31,
+        "endLine": 26,
+        "endChar": 58
+      },
+      "revId": "43c24c8ce81ba446737e432b78fe30acee10bdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
