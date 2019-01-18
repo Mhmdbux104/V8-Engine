@@ -1210,6 +1210,7 @@ bool ZeroExtendsWord32ToWord64(Node* node) {
     case IrOpcode::kUint32LessThanOrEqual:
     case IrOpcode::kUint32Mod:
     case IrOpcode::kUint32MulHigh:
+    case IrOpcode::kTruncateInt64ToInt32:
       // These 32-bit operations implicitly zero-extend to 64-bit on x64, so the
       // zero-extension is a no-op.
       return true;
@@ -1225,6 +1226,7 @@ bool ZeroExtendsWord32ToWord64(Node* node) {
       }
     }
     case IrOpcode::kLoad:
+    case IrOpcode::kProtectedLoad:
     case IrOpcode::kPoisonedLoad: {
       // The movzxbl/movsxbl/movzxwl/movsxwl/movl operations implicitly
       // zero-extend to 64-bit on x64, so the zero-extension is a no-op.
