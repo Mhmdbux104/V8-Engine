@@ -30,31 +30,43 @@ StartupSerializer::~StartupSerializer() {
   OutputStatistics("StartupSerializer");
 }
 
+#ifdef DEBUG
 namespace {
 
-// Due to how we currently create the embedded blob, we may encounter both
-// off-heap trampolines and old, outdated full Code objects during
-// serialization. This ensures that we only serialize the canonical version of
-// each builtin.
-// See also CreateOffHeapTrampolines().
-HeapObject MaybeCanonicalizeBuiltin(Isolate* isolate, HeapObject obj) {
-  if (!obj->IsCode()) return obj;
+bool IsUnexpectedOnHeapBuiltin(HeapObject obj) {
+  if (!obj->IsCode()) return false;
 
-  const int builtin_index = Code::cast(obj)->builtin_index();
-  if (!Builtins::IsBuiltinId(builtin_index)) return obj;
+  Code code = Code::cast(obj);
+  if (!code->is_builtin()) return false;
 
-  return isolate->builtins()->builtin(builtin_index);
+  if (code->is_off_heap_trampoline()) return false;
+
+  // An on-heap builtin. We only expect this for the interpreter entry
+  // trampoline copy stored on the root list and transitively called builtins.
+  // See Heap::interpreter_entry_trampoline_for_profiling.
+
+  switch (code->builtin_index()) {
+    case Builtins::kAbort:
+    case Builtins::kAbortJS:
+    case Builtins::kCEntry_Return1_DontSaveFPRegs_ArgvOnStack_NoBuiltinExit:
+    case Builtins::kCompileLazy:
+    case Builtins::kInterpreterEntryTrampoline:
+    case Builtins::kRecordWrite:
+      return false;
+    default:
+      return true;
+  }
+
+  UNREACHABLE();
 }
 
 }  // namespace
+#endif  // DEBUG
 
 void StartupSerializer::SerializeObject(HeapObject obj, HowToCode how_to_code,
                                         WhereToPoint where_to_point, int skip) {
   DCHECK(!obj->IsJSFunction());
-
-  // TODO(jgruber): Remove canonicalization once off-heap trampoline creation
-  // moves to Isolate::Init().
-  obj = MaybeCanonicalizeBuiltin(isolate(), obj);
+  DCHECK(!IsUnexpectedOnHeapBuiltin(obj));
 
   if (SerializeHotObject(obj, how_to_code, where_to_point, skip)) return;
   if (IsRootAndHasBeenSerialized(obj) &&
