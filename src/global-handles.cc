@@ -598,10 +598,7 @@ GlobalHandles* GlobalHandles::Node::GetGlobalHandles() {
 
 GlobalHandles::GlobalHandles(Isolate* isolate)
     : isolate_(isolate),
-      regular_nodes_(new NodeSpace<GlobalHandles::Node>(this)),
-      number_of_global_handles_(0),
-      post_gc_processing_count_(0),
-      number_of_phantom_handle_resets_(0) {}
+      regular_nodes_(new NodeSpace<GlobalHandles::Node>(this)) {}
 
 GlobalHandles::~GlobalHandles() { regular_nodes_.reset(nullptr); }
 
