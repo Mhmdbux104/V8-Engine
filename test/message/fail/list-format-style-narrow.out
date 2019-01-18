@@ -1,7 +1,8 @@
-*%(basename)s:7: RangeError: When style is 'narrow', 'unit' is the only allowed value for the type option.
+*%(basename)s:7: RangeError: Value narrow out of range for Intl.ListFormat options property style
 new Intl.ListFormat("en", {style: 'narrow'})
 ^
-RangeError: When style is 'narrow', 'unit' is the only allowed value for the type option.
+RangeError: Value narrow out of range for Intl.ListFormat options property style
     at new ListFormat (<anonymous>)
     at *%(basename)s:7:1
+
 
