@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3b48cac5_60c7ccba",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-18T12:44:45Z",
+      "side": 1,
+      "message": "So I talked to tebbi a bit. transient doesn\u0027t really make sense since a scalar type is immutable by definition and can not decay. I.e. a runtime function/GC won\u0027t be able to make your Smi suddenly negative.\n\nI propose simply removing the transient keyword but keeping the PositiveSmi plus cast if it makes it more readable.",
+      "revId": "be54e1ed6def8231c87f7066fd8aaef774f677d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a672c6e5_d038dd95",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 3
@@ -37,6 +54,30 @@
       "side": 1,
       "message": "This is an interesting question, how do the transient types interact when called from CSA?\nSide note, If it stays a Smi we could add the assert(TaggedIsPositiveSmi(elementSize)) back in, that was in the CSA version.",
       "parentUuid": "a672c6e5_d038dd95",
+      "range": {
+        "startLine": 12,
+        "startChar": 48,
+        "endLine": 12,
+        "endChar": 64
+      },
+      "revId": "be54e1ed6def8231c87f7066fd8aaef774f677d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b503c619_a7c9b87c",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-18T12:44:45Z",
+      "side": 1,
+      "message": "Short update. As noted in the other comment, transient types don\u0027t really make sense for Smis. More importantly, for future reference, the type system fails if we use transient types in macro signatures that are called from C++. Transient types go away when the C++ code is generated, so the Torque compiler assumes the transient types for the type check, but C++ might actually pass in the decayed type - which might break stuff.",
+      "parentUuid": "effbb6af_438df808",
       "range": {
         "startLine": 12,
         "startChar": 48,
