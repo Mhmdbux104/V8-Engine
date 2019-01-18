@@ -139,8 +139,12 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     TNode<Context> microtask_context =
         LoadObjectField<Context>(microtask, CallableTask::kContextOffset);
     TNode<Context> native_context = LoadNativeContext(microtask_context);
-
     CSA_ASSERT(this, IsNativeContext(native_context));
+
+    // Skip the microtask execution if the associated context is shutdown.
+    GotoIf(WordEqual(GetMicrotaskQueue(native_context), IntPtrConstant(0)),
+           &done);
+
     EnterMicrotaskContext(native_context);
     SetCurrentContext(native_context);
 
@@ -186,6 +190,11 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
         microtask, PromiseResolveThenableJobTask::kContextOffset);
     TNode<Context> native_context = LoadNativeContext(microtask_context);
     CSA_ASSERT(this, IsNativeContext(native_context));
+
+    // Skip the microtask execution if the associated context is shutdown.
+    GotoIf(WordEqual(GetMicrotaskQueue(native_context), IntPtrConstant(0)),
+           &done);
+
     EnterMicrotaskContext(native_context);
     SetCurrentContext(native_context);
 
@@ -212,6 +221,11 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
         microtask, PromiseReactionJobTask::kContextOffset);
     TNode<Context> native_context = LoadNativeContext(microtask_context);
     CSA_ASSERT(this, IsNativeContext(native_context));
+
+    // Skip the microtask execution if the associated context is shutdown.
+    GotoIf(WordEqual(GetMicrotaskQueue(native_context), IntPtrConstant(0)),
+           &done);
+
     EnterMicrotaskContext(native_context);
     SetCurrentContext(native_context);
 
@@ -247,6 +261,11 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
         microtask, PromiseReactionJobTask::kContextOffset);
     TNode<Context> native_context = LoadNativeContext(microtask_context);
     CSA_ASSERT(this, IsNativeContext(native_context));
+
+    // Skip the microtask execution if the associated context is shutdown.
+    GotoIf(WordEqual(GetMicrotaskQueue(native_context), IntPtrConstant(0)),
+           &done);
+
     EnterMicrotaskContext(native_context);
     SetCurrentContext(native_context);
 
@@ -283,6 +302,11 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     TNode<Context> native_context = LoadObjectField<Context>(
         weak_factory, JSWeakFactory::kNativeContextOffset);
     CSA_ASSERT(this, IsNativeContext(native_context));
+
+    // Skip the microtask execution if the associated context is shutdown.
+    GotoIf(WordEqual(GetMicrotaskQueue(native_context), IntPtrConstant(0)),
+           &done);
+
     EnterMicrotaskContext(native_context);
     SetCurrentContext(native_context);
 
@@ -461,6 +485,11 @@ TF_BUILTIN(EnqueueMicrotask, MicrotaskQueueBuiltinsAssembler) {
   TNode<Context> native_context = LoadNativeContext(context);
   TNode<RawPtrT> microtask_queue = GetMicrotaskQueue(native_context);
 
+  // Do not store the microtask if MicrotaskQueue is not available, that may
+  // happen when the context shutdown.
+  Label if_shutdown(this, Label::kDeferred);
+  GotoIf(WordEqual(microtask_queue, IntPtrConstant(0)), &if_shutdown);
+
   TNode<RawPtrT> ring_buffer = GetMicrotaskRingBuffer(microtask_queue);
   TNode<IntPtrT> capacity = GetMicrotaskQueueCapacity(microtask_queue);
   TNode<IntPtrT> size = GetMicrotaskQueueSize(microtask_queue);
@@ -493,6 +522,9 @@ TF_BUILTIN(EnqueueMicrotask, MicrotaskQueueBuiltinsAssembler) {
                    isolate_constant, microtask_queue, microtask);
     Return(UndefinedConstant());
   }
+
+  Bind(&if_shutdown);
+  Return(UndefinedConstant());
 }
 
 TF_BUILTIN(RunMicrotasks, MicrotaskQueueBuiltinsAssembler) {
