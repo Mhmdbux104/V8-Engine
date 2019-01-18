@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "2e196ba6_8b8f8512",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2823,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-18T23:07:00Z",
+      "side": 1,
+      "message": "Ah, I understand the confusion.\n\nYou\u0027re correct that your initial patch matches other uses of ReportUnexpectedToken, but it turns out that this callsite didn\u0027t need to use it to begin with (it was just used for convenience, probably hoping that someone would come along and fix the bug you\u0027re thankfully fixing now!).\n\nMost calls to ReportUnexpectedToken are in places where the error has something to do with a cover grammar (such as arrow function parameters or destructuring assignment parsing). In those cases, the PreParser doesn\u0027t keep enough state to correctly identify what went wrong, thus the use of an unidentifiable error (which causes the Parser to attempt a reparse to get the real error message).\n\nIn this case, we already have the state we need (the position of the leading unary op), so it\u0027s easy for the PreParser to emit the error itself.\n\nHopefully that clears things up?",
+      "parentUuid": "7210d899_9f3a39b8",
+      "range": {
+        "startLine": 2823,
+        "startChar": 6,
+        "endLine": 2823,
+        "endChar": 29
+      },
+      "revId": "aeeb66e727bb50feb92adc343ee1b8120c5711bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8cec46f9_145d8b6c",
         "filename": "test/message/fail/unparenthesized-exponentiation-expression.out",
         "patchSetId": 2
