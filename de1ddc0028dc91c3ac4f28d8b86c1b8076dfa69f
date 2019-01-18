@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de816912_095d9217",
+        "filename": "src/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3997,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-18T12:20:52Z",
+      "side": 1,
+      "message": "This one was causing a layout test failure. Since, SetObjectProperty just ignored the language mode passed to it and inferred the type from closure. I will take a deeper look at it later and see if we really need sloppy here or can we derive it from context. Though, I think for now since SetProperty accepts Maybe\u003cLanguageMode\u003e it shouldn\u0027t block our work.",
+      "revId": "de1ddc0028dc91c3ac4f28d8b86c1b8076dfa69f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e76387a5_be176288",
+        "filename": "src/objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-18T12:20:52Z",
+      "side": 1,
+      "message": "This is used by ic.cc (for Runtime_StoreCallbackProperty) as well. Is there a better place I can put this function?",
+      "revId": "de1ddc0028dc91c3ac4f28d8b86c1b8076dfa69f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bfe0d20_3a2cf124",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2019-01-18T12:20:52Z",
+      "side": 1,
+      "message": "I had to change this to Maybe\u003cLanguageMode\u003e, so I cleaned up the ICs as well.",
+      "revId": "de1ddc0028dc91c3ac4f28d8b86c1b8076dfa69f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
