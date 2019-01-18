@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dbbcb06_f59c4dd3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4598,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-18T11:57:36Z",
+      "side": 1,
+      "message": "Rather than making this branch more complex, could we instead just remove the entire \"if (proxy-\u003eis_this() || proxy-\u003eis_new_target())\" and instead make these fallthrough to the bottom \"else\" branch for this and new.target.\n\nThe VisitForEffect(expr-\u003eexpression()) should not emit any bytecode for the load of this / new.target variable unless there is a hole check, so this should not regress current bytecode, but will cause the hole check to be inserted if required like for the super check.\n\nTo verify this, could you add a test in test-bytecode-generator \"TEST(Delete)\" and update Delete.golden with the expected bytecode output to ensure we just generate LdaTrue for the normal case.",
+      "revId": "6e7e3998b8a93a957223855cf75082887db507b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
