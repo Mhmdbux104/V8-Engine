@@ -4591,6 +4591,11 @@ void BytecodeGenerator::VisitDelete(UnaryOperation* expr) {
     DCHECK(is_sloppy(language_mode()) || proxy->is_this() ||
            proxy->is_new_target());
     if (proxy->is_this() || proxy->is_new_target()) {
+      // 'delete this' needs to check if 'super' has been called.
+      if (proxy->is_this() &&
+          proxy->hole_check_mode() == HoleCheckMode::kRequired) {
+        BuildVariableLoad(proxy->var(), proxy->hole_check_mode());
+      }
       builder()->LoadTrue();
     } else {
       Variable* variable = proxy->var();
