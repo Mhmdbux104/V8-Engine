@@ -44,20 +44,6 @@ enum WeaknessType {
 
 class GlobalHandles {
  public:
-  ~GlobalHandles();
-
-  // Creates a new global handle that is alive until Destroy is called.
-  Handle<Object> Create(Object value);
-  Handle<Object> Create(Address value);
-
-  template <typename T>
-  Handle<T> Create(T value) {
-    static_assert(std::is_base_of<Object, T>::value, "static type violation");
-    // The compiler should only pick this method if T is not Object.
-    static_assert(!std::is_same<Object, T>::value, "compiler error");
-    return Handle<T>::cast(Create(Object(value)));
-  }
-
   // Copy a global handle
   static Handle<Object> CopyGlobal(Address* location);
 
@@ -81,23 +67,6 @@ class GlobalHandles {
 
   static void AnnotateStrongRetainer(Address* location, const char* label);
 
-  void RecordStats(HeapStats* stats);
-
-  // Returns the current number of handles to global objects.
-  int global_handles_count() const {
-    return number_of_global_handles_;
-  }
-
-  size_t NumberOfPhantomHandleResets() {
-    return number_of_phantom_handle_resets_;
-  }
-
-  void ResetNumberOfPhantomHandleResets() {
-    number_of_phantom_handle_resets_ = 0;
-  }
-
-  size_t NumberOfNewSpaceNodes() { return new_space_nodes_.size(); }
-
   // Clear the weakness of a global handle.
   static void* ClearWeakness(Address* location);
 
@@ -107,7 +76,38 @@ class GlobalHandles {
   // Tells whether global handle is weak.
   static bool IsWeak(Address* location);
 
+  ~GlobalHandles();
+
+  // Creates a new global handle that is alive until Destroy is called.
+  Handle<Object> Create(Object value);
+  Handle<Object> Create(Address value);
+
+  template <typename T>
+  Handle<T> Create(T value) {
+    static_assert(std::is_base_of<Object, T>::value, "static type violation");
+    // The compiler should only pick this method if T is not Object.
+    static_assert(!std::is_same<Object, T>::value, "compiler error");
+    return Handle<T>::cast(Create(Object(value)));
+  }
+
+  void RecordStats(HeapStats* stats);
+
+  // Returns the current number of handles to global objects.
+  int global_handles_count() const {
+    return number_of_global_handles_;
+  }
+
+  size_t NumberOfPhantomHandleResets() const {
+    return number_of_phantom_handle_resets_;
+  }
+  void ResetNumberOfPhantomHandleResets() {
+    number_of_phantom_handle_resets_ = 0;
+  }
+
+  size_t NumberOfNewSpaceNodes() const { return new_space_nodes_.size(); }
+
   int InvokeFirstPassWeakCallbacks();
+  void InvokeSecondPassPhantomCallbacks();
 
   // Process pending weak handles.
   // Returns the number of freed nodes.
@@ -115,9 +115,7 @@ class GlobalHandles {
       GarbageCollector collector, const v8::GCCallbackFlags gc_callback_flags);
 
   void IterateStrongRoots(RootVisitor* v);
-
   void IterateWeakRoots(RootVisitor* v);
-
   void IterateAllRoots(RootVisitor* v);
 
   void IterateAllNewSpaceRoots(RootVisitor* v);
@@ -143,10 +141,10 @@ class GlobalHandles {
   // |should_reset_handle| as pending.
   void IdentifyWeakHandles(WeakSlotCallbackWithHeap should_reset_handle);
 
-  // NOTE: Five ...NewSpace... functions below are used during
-  // scavenge collections and iterate over sets of handles that are
-  // guaranteed to contain all handles holding new space objects (but
-  // may also include old space objects).
+  //  // Note: The following *NewSpace* methods are used for the Scavenger to
+  //  identify and process handles in new space. The set of new space handles is
+  //  complete but the methods may encounter handles that are already in old
+  //  space.
 
   // Iterates over strong and dependent handles. See the note above.
   void IterateNewSpaceStrongAndDependentRoots(RootVisitor* v);
@@ -180,8 +178,6 @@ class GlobalHandles {
   void Print();
 #endif  // DEBUG
 
-  void InvokeSecondPassPhantomCallbacks();
-
  private:
   // Internal node structures.
   class Node;
@@ -199,7 +195,7 @@ class GlobalHandles {
   void ApplyPersistentHandleVisitor(v8::PersistentHandleVisitor* visitor,
                                     Node* node);
 
-  Isolate* isolate_;
+  Isolate* const isolate_;
 
   // List of all allocated node blocks.
   NodeBlock* first_block_;
@@ -215,12 +211,9 @@ class GlobalHandles {
   std::vector<Node*> new_space_nodes_;
 
   // Field always containing the number of handles to global objects.
-  int number_of_global_handles_;
-
-  int post_gc_processing_count_;
-
-  size_t number_of_phantom_handle_resets_;
-
+  int number_of_global_handles_ = 0;
+  int post_gc_processing_count_ = 0;
+  size_t number_of_phantom_handle_resets_ = 0;
   std::vector<PendingPhantomCallback> pending_phantom_callbacks_;
   std::vector<PendingPhantomCallback> second_pass_callbacks_;
   bool second_pass_callbacks_task_posted_ = false;
@@ -245,8 +238,8 @@ class GlobalHandles::PendingPhantomCallback {
 
   void Invoke(Isolate* isolate);
 
-  Node* node() { return node_; }
-  Data::Callback callback() { return callback_; }
+  Node* node() const { return node_; }
+  Data::Callback callback() const { return callback_; }
 
  private:
   Node* node_;
