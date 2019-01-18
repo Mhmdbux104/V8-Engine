@@ -250,6 +250,8 @@ enum class ComparisonResult {
 // (Returns false whenever {result} is kUndefined.)
 bool ComparisonResultToBool(Operation op, ComparisonResult result);
 
+ShouldThrow GetShouldThrow(Isolate* isolate);
+
 enum class OnNonExistent { kThrowReferenceError, kReturnUndefined };
 
 class AbstractCode;
