@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "effbb6af_438df808",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-18T12:27:48Z",
+      "side": 1,
+      "message": "This is an interesting question, how do the transient types interact when called from CSA?\nSide note, If it stays a Smi we could add the assert(TaggedIsPositiveSmi(elementSize)) back in, that was in the CSA version.",
+      "parentUuid": "a672c6e5_d038dd95",
+      "range": {
+        "startLine": 12,
+        "startChar": 48,
+        "endLine": 12,
+        "endChar": 64
+      },
+      "revId": "be54e1ed6def8231c87f7066fd8aaef774f677d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5363e901_2684f74b",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 3
