@@ -4021,14 +4021,15 @@ void Isolate::RemoveCallCompletedCallback(CallCompletedCallback callback) {
 void Isolate::FireCallCompletedCallback() {
   if (!handle_scope_implementer()->CallDepthIsZero()) return;
 
-  bool run_microtasks =
-      default_microtask_queue()->size() &&
-      !default_microtask_queue()->HasMicrotasksSuppressions() &&
-      handle_scope_implementer()->microtasks_policy() ==
-          v8::MicrotasksPolicy::kAuto;
+  // TODO(tzik): Take |microtask_queue| from the context.
+  MicrotaskQueue* microtask_queue = default_microtask_queue();
+  bool run_microtasks = microtask_queue->size() &&
+                        !microtask_queue->HasMicrotasksSuppressions() &&
+                        handle_scope_implementer()->microtasks_policy() ==
+                            v8::MicrotasksPolicy::kAuto;
 
   if (run_microtasks) {
-    default_microtask_queue()->RunMicrotasks(this);
+    microtask_queue->RunMicrotasks(this);
   } else {
     // TODO(marja): (spec) The discussion about when to clear the KeepDuringJob
     // set is still open (whether to clear it after every microtask or once
