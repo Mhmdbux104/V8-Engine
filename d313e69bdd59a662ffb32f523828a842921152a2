@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f187d7ee_add68eaa",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-01-18T02:51:49Z",
+      "side": 1,
+      "message": "Jakob: Please clarify if 0 is included.",
+      "revId": "d313e69bdd59a662ffb32f523828a842921152a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
