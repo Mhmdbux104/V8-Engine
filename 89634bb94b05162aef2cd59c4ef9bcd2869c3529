@@ -158,6 +158,24 @@
       "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d731b51_e6ebf909",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-18T08:20:39Z",
+      "side": 1,
+      "message": "But you changed kMaxPCRelativeCodeRangeInMB, not kMaximalCodeRangeSize in the current PS, right? Could you update that instead? Here: https://cs.chromium.org/chromium/src/v8/src/globals.h?l\u003d198\u0026rcl\u003d79c9d04766de9a845be146902f6503bdd3ff0ae6",
+      "parentUuid": "d1790aec_dc4a9fa0",
+      "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
