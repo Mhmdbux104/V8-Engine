@@ -310,7 +310,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
 
       self._prepare_procs(procs)
 
-      loader.load_tests(tests)
+      loader.load_initial_tests(initial_batch_size=options.j*2)
 
       # This starts up worker processes and blocks until all tests are
       # processed.
