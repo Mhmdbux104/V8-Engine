@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a672c6e5_d038dd95",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-18T12:17:30Z",
+      "side": 1,
+      "message": "Is it possible to type this as a PositiveSmi instead?",
+      "range": {
+        "startLine": 12,
+        "startChar": 48,
+        "endLine": 12,
+        "endChar": 64
+      },
+      "revId": "be54e1ed6def8231c87f7066fd8aaef774f677d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5363e901_2684f74b",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-18T12:17:30Z",
+      "side": 1,
+      "message": "Side note, this would be a useful place in the future for some sort of non-detached TypedArray witness. We are implicitly assuming here that ToInteger can\u0027t detach typedArray because typedArray hasn\u0027t been exposed to user code yet. This is true but is a hidden contract in a way.",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "be54e1ed6def8231c87f7066fd8aaef774f677d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
