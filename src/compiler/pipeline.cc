@@ -2452,7 +2452,7 @@ void Pipeline::GenerateCodeForWasmFunction(
     Disassembler::Decode(
         nullptr, &disassembler_stream, result->code_desc.buffer,
         result->code_desc.buffer + result->safepoint_table_offset,
-        CodeReference());  // TODO(clemensh): Fix code ref.
+        CodeReference(&result->code_desc));
     for (auto const c : disassembler_stream.str()) {
       json_of << AsEscapedUC16ForJSON(c);
     }
