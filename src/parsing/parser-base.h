@@ -1062,7 +1062,8 @@ class ParserBase {
                               int formals_end_pos);
 
   void ParseVariableDeclarations(VariableDeclarationContext var_context,
-                                 DeclarationParsingResult* parsing_result);
+                                 DeclarationParsingResult* parsing_result,
+                                 ZonePtrList<const AstRawString>* names);
   StatementT ParseAsyncFunctionDeclaration(
       ZonePtrList<const AstRawString>* names, bool default_export);
   StatementT ParseFunctionDeclaration();
@@ -3409,7 +3410,8 @@ void ParserBase<Impl>::ParseFormalParameterList(FormalParametersT* parameters) {
 template <typename Impl>
 void ParserBase<Impl>::ParseVariableDeclarations(
     VariableDeclarationContext var_context,
-    DeclarationParsingResult* parsing_result) {
+    DeclarationParsingResult* parsing_result,
+    ZonePtrList<const AstRawString>* names) {
   // VariableDeclarations ::
   //   ('var' | 'const' | 'let') (Identifier ('=' AssignmentExpression)?)+[',']
   //
@@ -3442,28 +3444,27 @@ void ParserBase<Impl>::ParseVariableDeclarations(
       break;
   }
 
+  VariableDeclarationParsingScope declaration(
+      impl(), parsing_result->descriptor.mode, names);
+
   int bindings_start = peek_position();
   do {
     // Parse binding pattern.
     FuncNameInferrerState fni_state(&fni_);
 
-    ExpressionT pattern = impl()->NullExpression();
     int decl_pos = peek_position();
-    {
-      VariableDeclarationParsingScope declaration(
-          impl(), parsing_result->descriptor.mode);
-      pattern = ParseBindingPattern();
+    ExpressionT pattern = ParseBindingPattern();
 
-      if (IsLexicalVariableMode(parsing_result->descriptor.mode)) {
-        if (impl()->IsIdentifier(pattern)) {
-          if (impl()->IsLet(impl()->AsIdentifier(pattern))) {
-            impl()->ReportMessageAt(
-                Scanner::Location(bindings_start, end_position()),
-                MessageTemplate::kLetInLexicalBinding);
-          }
+    if (IsLexicalVariableMode(parsing_result->descriptor.mode)) {
+      if (impl()->IsIdentifier(pattern)) {
+        if (impl()->IsLet(impl()->AsIdentifier(pattern))) {
+          impl()->ReportMessageAt(
+              Scanner::Location(bindings_start, end_position()),
+              MessageTemplate::kLetInLexicalBinding);
         }
       }
     }
+
     Scanner::Location variable_loc = scanner()->location();
 
     ExpressionT value = impl()->NullExpression();
@@ -4678,9 +4679,9 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseVariableStatement(
   // is inside an initializer block, it is ignored.
 
   DeclarationParsingResult parsing_result;
-  ParseVariableDeclarations(var_context, &parsing_result);
+  ParseVariableDeclarations(var_context, &parsing_result, names);
   ExpectSemicolon();
-  return impl()->BuildInitializationBlock(&parsing_result, names);
+  return impl()->BuildInitializationBlock(&parsing_result);
 }
 
 template <typename Impl>
@@ -5163,8 +5164,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseTryStatement() {
             } else {
               catch_info.variable = catch_info.scope->DeclareCatchVariableName(
                   ast_value_factory()->dot_catch_string());
-              VariableDeclarationParsingScope destructuring(impl(),
-                                                            VariableMode::kLet);
+              VariableDeclarationParsingScope destructuring(
+                  impl(), VariableMode::kLet, nullptr);
               catch_info.pattern = ParseBindingPattern();
               RETURN_IF_PARSE_ERROR;
               catch_statements.Add(impl()->RewriteCatchPattern(&catch_info));
@@ -5256,7 +5257,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     Scope* inner_block_scope = NewScope(BLOCK_SCOPE);
     {
       BlockState inner_state(&scope_, inner_block_scope);
-      ParseVariableDeclarations(kForStatement, &for_info.parsing_result);
+      ParseVariableDeclarations(kForStatement, &for_info.parsing_result,
+                                &for_info.bound_names);
     }
     DCHECK(IsLexicalVariableMode(for_info.parsing_result.descriptor.mode));
     for_info.position = position();
@@ -5276,8 +5278,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
     inner_block_scope->set_start_position(scope()->start_position());
     {
       BlockState inner_state(&scope_, inner_block_scope);
-      StatementT init = impl()->BuildInitializationBlock(
-          &for_info.parsing_result, &for_info.bound_names);
+      StatementT init =
+          impl()->BuildInitializationBlock(&for_info.parsing_result);
 
       result = ParseStandardForLoopWithLexicalDeclarations(
           stmt_pos, init, &for_info, labels, own_labels);
@@ -5290,7 +5292,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
 
   StatementT init = impl()->NullStatement();
   if (peek() == Token::VAR) {
-    ParseVariableDeclarations(kForStatement, &for_info.parsing_result);
+    ParseVariableDeclarations(kForStatement, &for_info.parsing_result,
+                              &for_info.bound_names);
     DCHECK_EQ(for_info.parsing_result.descriptor.mode, VariableMode::kVar);
     for_info.position = scanner()->location().beg_pos;
 
@@ -5299,7 +5302,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
                                                    own_labels, scope());
     }
 
-    init = impl()->BuildInitializationBlock(&for_info.parsing_result, nullptr);
+    init = impl()->BuildInitializationBlock(&for_info.parsing_result);
   } else if (peek() != Token::SEMICOLON) {
     // The initializer does not contain declarations.
     int lhs_beg_pos = peek_position();
@@ -5596,7 +5599,8 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
 
     {
       BlockState inner_state(&scope_, inner_block_scope);
-      ParseVariableDeclarations(kForStatement, &for_info.parsing_result);
+      ParseVariableDeclarations(kForStatement, &for_info.parsing_result,
+                                &for_info.bound_names);
     }
     for_info.position = scanner()->location().beg_pos;
 

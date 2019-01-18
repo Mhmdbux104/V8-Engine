@@ -1403,12 +1403,11 @@ void Parser::Declare(Declaration* declaration, VariableProxy* proxy,
 }
 
 Statement* Parser::BuildInitializationBlock(
-    DeclarationParsingResult* parsing_result,
-    ZonePtrList<const AstRawString>* names) {
+    DeclarationParsingResult* parsing_result) {
   ScopedPtrList<Statement> statements(pointer_buffer());
   for (const auto& declaration : parsing_result->declarations) {
     InitializeVariables(&statements, parsing_result->descriptor.kind,
-                        &declaration, names);
+                        &declaration);
   }
   return factory()->NewBlock(true, statements);
 }
@@ -1599,7 +1598,7 @@ Block* Parser::RewriteCatchPattern(CatchInfo* catch_info) {
       factory()->NewVariableProxy(catch_info->variable));
 
   ScopedPtrList<Statement> init_statements(pointer_buffer());
-  InitializeVariables(&init_statements, NORMAL_VARIABLE, &decl, nullptr);
+  InitializeVariables(&init_statements, NORMAL_VARIABLE, &decl);
   return factory()->NewBlock(true, init_statements);
 }
 
@@ -1824,15 +1823,8 @@ void Parser::DesugarBindingInForEachStatement(ForInfo* for_info,
   {
     decl.initializer = factory()->NewVariableProxy(temp);
 
-    bool is_for_var_of =
-        for_info->mode == ForEachStatement::ITERATE &&
-        for_info->parsing_result.descriptor.mode == VariableMode::kVar;
-    bool collect_names =
-        IsLexicalVariableMode(for_info->parsing_result.descriptor.mode) ||
-        is_for_var_of;
-
-    InitializeVariables(&each_initialization_statements, NORMAL_VARIABLE, &decl,
-                        collect_names ? &for_info->bound_names : nullptr);
+    InitializeVariables(&each_initialization_statements, NORMAL_VARIABLE,
+                        &decl);
 
     // Annex B.3.5 prohibits the form
     // `try {} catch(e) { for (var e of {}); }`
@@ -1841,11 +1833,15 @@ void Parser::DesugarBindingInForEachStatement(ForInfo* for_info,
     // which have a simple binding, then compare their binding against
     // all of the names declared in the init of the for-of we're
     // parsing.
+    bool is_for_var_of =
+        for_info->mode == ForEachStatement::ITERATE &&
+        for_info->parsing_result.descriptor.mode == VariableMode::kVar;
+
     if (is_for_var_of) {
-      Scope* catch_scope = scope();
-      while (catch_scope != nullptr && !catch_scope->is_declaration_scope()) {
-        if (catch_scope->is_catch_scope()) {
-          auto name = catch_scope->catch_variable()->raw_name();
+      Scope* scope = this->scope();
+      while (scope != nullptr && !scope->is_declaration_scope()) {
+        if (scope->is_catch_scope()) {
+          auto name = scope->catch_variable()->raw_name();
           // If it's a simple binding and the name is declared in the for loop.
           if (name != ast_value_factory()->dot_catch_string() &&
               for_info->bound_names.Contains(name)) {
@@ -1853,7 +1849,7 @@ void Parser::DesugarBindingInForEachStatement(ForInfo* for_info,
                             MessageTemplate::kVarRedeclaration, name);
           }
         }
-        catch_scope = catch_scope->outer_scope();
+        scope = scope->outer_scope();
       }
     }
   }
@@ -2654,8 +2650,7 @@ Block* Parser::BuildParameterInitializationBlock(
     DeclarationParsingResult::Declaration decl(
         parameter->pattern, parameter->initializer_end_position, initial_value);
 
-    InitializeVariables(param_init_statements, PARAMETER_VARIABLE, &decl,
-                        nullptr);
+    InitializeVariables(param_init_statements, PARAMETER_VARIABLE, &decl);
 
     if (param_init_statements != &init_statements) {
       DCHECK_EQ(param_init_statements,

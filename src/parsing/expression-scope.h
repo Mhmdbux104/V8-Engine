@@ -263,13 +263,16 @@ class VariableDeclarationParsingScope : public ExpressionScope<Types> {
   typedef class ExpressionScope<Types> ExpressionScopeT;
   typedef typename ExpressionScopeT::ScopeType ScopeType;
 
-  VariableDeclarationParsingScope(ParserT* parser, VariableMode mode)
+  VariableDeclarationParsingScope(ParserT* parser, VariableMode mode,
+                                  ZonePtrList<const AstRawString>* names)
       : ExpressionScopeT(parser, IsLexicalVariableMode(mode)
                                      ? ExpressionScopeT::kLexicalDeclaration
                                      : ExpressionScopeT::kVarDeclaration),
-        mode_(mode) {}
+        mode_(mode),
+        names_(names) {}
 
   VariableProxy* Declare(VariableProxy* proxy) {
+    if (names_) names_->Add(proxy->raw_name(), this->parser()->zone());
     VariableKind kind = NORMAL_VARIABLE;
     bool added;
     this->parser()->DeclareVariable(
@@ -310,6 +313,7 @@ class VariableDeclarationParsingScope : public ExpressionScope<Types> {
 
  private:
   VariableMode mode_;
+  ZonePtrList<const AstRawString>* names_;
 
   DISALLOW_COPY_AND_ASSIGN(VariableDeclarationParsingScope);
 };
