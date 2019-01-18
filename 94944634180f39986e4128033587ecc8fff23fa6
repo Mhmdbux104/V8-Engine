@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "869a7b84_f55c1cba",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-18T10:53:14Z",
+      "side": 1,
+      "message": "Ah, I misread it.",
+      "parentUuid": "aaa0906f_bf5af028",
+      "range": {
+        "startLine": 1563,
+        "startChar": 40,
+        "endLine": 1563,
+        "endChar": 49
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e22f469_00a4f44d",
         "filename": "src/wasm/wasm-interpreter.cc",
         "patchSetId": 2
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "\u003e I think there is a semantic error here. Don\u0027t you still have to assign the new value of \n\u003e `old_val` to `val`? I think otherwise the result of this operation is incorrect.\"\n\nDone\n\n\u003e Could you add a test for the return value of the compare-exchange? Something like the\n\u003e following maybe: int x \u003d 4; int old_val \u003d 6; CHECK_EQ(std::atomic_compare(\u0026x, old_val, 5), 4);\n\nI don\u0027t understand what do you mean, similar test already exists in test-run-wasm-atomic.",
       "parentUuid": "6d017765_2d0f7055",
+      "range": {
+        "startLine": 1649,
+        "startChar": 54,
+        "endLine": 1649,
+        "endChar": 62
+      },
+      "revId": "94944634180f39986e4128033587ecc8fff23fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55fd5a65_5e65788a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-18T10:53:14Z",
+      "side": 1,
+      "message": "No, unfortunately such a test does not exist at the moment. All I can find are tests where compare-exchange succeeds, i.e. where old_val \u003d\u003d expected_val. I asked for a test where old_val !\u003d expected_val.\n\nWASM_EXEC_TEST(I32AtomicCompareExchange_fail) {\n  EXPERIMENTAL_FLAG_SCOPE(threads);\n  WasmRunner\u003cuint32_t, uint32_t, uint32_t\u003e r(execution_tier);\n  r.builder().SetHasSharedMemory();\n  uint32_t* memory \u003d\n      r.builder().AddMemoryElems\u003cuint32_t\u003e(kWasmPageSize / sizeof(uint32_t));\n  BUILD(r, WASM_ATOMICS_TERNARY_OP(\n               kExprI32AtomicCompareExchange, WASM_I32V_1(0), WASM_GET_LOCAL(0),\n               WASM_GET_LOCAL(1), MachineRepresentation::kWord32));\n\n  // The original value at the memory location.\n  uint32_t old_val \u003d 4;\n  // The value we use as the expected value for the compare-exchange so that it fails.\n  uint32_t expected \u003d 6;\n  // The new value for the compare-exchange.\n  uint32_t new_val \u003d 5;\n\n  r.builder().WriteMemory(\u0026memory[0], old_val);\n  CHECK_EQ(old_val, r.Call(expected, new_val));\n}",
+      "parentUuid": "0ad404a7_a5d807f1",
       "range": {
         "startLine": 1649,
         "startChar": 54,
