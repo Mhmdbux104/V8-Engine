@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c7889df_ab225a1b",
+        "filename": "src/code-reference.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-18T15:07:42Z",
+      "side": 1,
+      "message": "As discussed offline: Since we are only using the {CodeDesc} internally to actually fulfill/implement the accessors here, I\u0027d prefer to switch this over to {CodeDesc} instead. This way there is less coupling to wasm internals here. Also this extension to {CodeReference} might be more broadly applicable then. In general I think {CodeDesc} should be the canonical representation if V8 for \"assemble but not yet linked\" code, no matter whether it is WebAssembly or JS code.",
+      "range": {
+        "startLine": 26,
+        "startChar": 31,
+        "endLine": 26,
+        "endChar": 58
+      },
+      "revId": "43c24c8ce81ba446737e432b78fe30acee10bdc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
