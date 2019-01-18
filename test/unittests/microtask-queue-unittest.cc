@@ -10,7 +10,9 @@
 #include <vector>
 
 #include "src/heap/factory.h"
+#include "src/objects-inl.h"
 #include "src/objects/foreign.h"
+#include "src/objects/js-array-inl.h"
 #include "src/visitors.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -181,6 +183,39 @@ TEST_F(MicrotaskQueueTest, VisitRoot) {
   std::sort(expected.begin(), expected.end());
   std::sort(actual.begin(), actual.end());
   EXPECT_EQ(expected, actual);
+}
+
+TEST_F(MicrotaskQueueTest, DetachGlobal) {
+  EXPECT_EQ(0, microtask_queue()->size());
+
+  // Enqueue a microtask to the current context.
+  Handle<JSArray> ran = RunJS<JSArray>(
+      "var ran = [false];"
+      "(async () => {})().then(()=>{"
+      "  ran[0] = true;"
+      "});"
+      "ran");
+
+  // The handler should not run at this point.
+  EXPECT_TRUE(
+      Object::GetElement(isolate(), ran, 0).ToHandleChecked()->IsFalse());
+  EXPECT_EQ(1, microtask_queue()->size());
+
+  // Detach MicrotaskQueue from the current context.
+  context()->DetachGlobal();
+
+  // No microtask should be enqueued after DetachGlobal call.
+  EXPECT_EQ(1, microtask_queue()->size());
+  RunJS("(async () => {})().then(()=>{})");
+  EXPECT_EQ(1, microtask_queue()->size());
+
+  // RunMicrotasks processes pending Microtasks, but Microtasks that are
+  // associated to a detached context should be cancelled and should not take
+  // effect.
+  microtask_queue()->RunMicrotasks(isolate());
+  EXPECT_EQ(0, microtask_queue()->size());
+  EXPECT_TRUE(
+      Object::GetElement(isolate(), ran, 0).ToHandleChecked()->IsFalse());
 }
 
 }  // namespace internal
