@@ -46,6 +46,30 @@
       "revId": "0f938091222df3730f95a9cf6c703d4aa0b59738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75732327_15d8c373",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-18T14:05:10Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s that code. That\u0027s self.total from ResultsTracker above. That one should stay. But this here is a different variable.",
+      "parentUuid": "b4fc10a7_10ce4fef",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "0f938091222df3730f95a9cf6c703d4aa0b59738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
