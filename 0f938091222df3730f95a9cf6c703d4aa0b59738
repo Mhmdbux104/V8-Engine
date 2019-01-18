@@ -22,6 +22,30 @@
       "revId": "0f938091222df3730f95a9cf6c703d4aa0b59738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4fc10a7_10ce4fef",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-18T13:47:14Z",
+      "side": 1,
+      "message": "testrunner uses self._total to output \"ran x tests\", the code still has usages.",
+      "parentUuid": "904e7131_c5b588fd",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "0f938091222df3730f95a9cf6c703d4aa0b59738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
