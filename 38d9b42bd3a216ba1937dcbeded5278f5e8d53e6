@@ -46,6 +46,30 @@
       "revId": "38d9b42bd3a216ba1937dcbeded5278f5e8d53e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "732930f9_48ea6368",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-18T14:07:52Z",
+      "side": 1,
+      "message": "Hmm, you can just remove the whole method. Then the base version will be used which is exactly this:\nhttps://cs.chromium.org/chromium/src/v8/tools/testrunner/testproc/base.py?type\u003dcs\u0026q\u003dTestProcObserver\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d139",
+      "parentUuid": "7e1ac58e_878443a3",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "38d9b42bd3a216ba1937dcbeded5278f5e8d53e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
