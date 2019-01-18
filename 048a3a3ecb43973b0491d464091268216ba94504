@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b98068d9_a989023c",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-18T14:01:31Z",
+      "side": 0,
+      "message": "missing a \"ran\" check",
+      "range": {
+        "startLine": 176,
+        "startChar": 11,
+        "endLine": 176,
+        "endChar": 19
+      },
+      "revId": "048a3a3ecb43973b0491d464091268216ba94504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e9a1397_f45a1453",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-18T14:01:31Z",
+      "side": 0,
+      "message": "missing a \"ran\" check",
+      "range": {
+        "startLine": 344,
+        "startChar": 26,
+        "endLine": 344,
+        "endChar": 30
+      },
+      "revId": "048a3a3ecb43973b0491d464091268216ba94504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
