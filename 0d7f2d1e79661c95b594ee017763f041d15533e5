@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "7c429b8a_5a7ad9cb",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-18T07:52:47Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be enough to check that no more tasks are registered with this CancelableTaskManager, i.e. \"CHECK(cancelable_tasks_.empty())\"?",
+      "parentUuid": "2e3efb62_c85adda7",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "0d7f2d1e79661c95b594ee017763f041d15533e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c37f83da_1957864d",
         "filename": "src/cancelable-task.h",
         "patchSetId": 4
