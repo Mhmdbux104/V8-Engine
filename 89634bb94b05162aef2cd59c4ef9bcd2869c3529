@@ -176,6 +176,24 @@
       "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dfa8af4_f2b27624",
+        "filename": "src/snapshot/mksnapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-18T08:26:34Z",
+      "side": 1,
+      "message": "Just to clarify my thoughts:\n\n- kMaxPCRelativeCodeRangeInMB should actually be the maximal code range size s.t. every code object can reach every other code object through pc-relative addressing. My understanding is that the current value of 4096 MB is correct here.\n- kMaximalCodeRangeSize is an actual upper bound on the code range size. If the allocator can\u0027t handle more than X MB, it seems appropriate to reflect that in this constant.",
+      "parentUuid": "5d731b51_e6ebf909",
+      "revId": "89634bb94b05162aef2cd59c4ef9bcd2869c3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
