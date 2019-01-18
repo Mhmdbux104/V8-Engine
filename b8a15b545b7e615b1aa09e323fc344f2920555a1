@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c33064fc_5f8f1c14",
+        "filename": "tools/testrunner/testproc/loader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-18T14:27:03Z",
+      "side": 1,
+      "message": "Checking this range will not be enough. The number of tests you put in might not be the number that ends up in the queue. You\u0027d need feedback from the pool how many jobs got added. Some might get filtered on the way, e.g. due to shards/args/statusfile filtering.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "b8a15b545b7e615b1aa09e323fc344f2920555a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
