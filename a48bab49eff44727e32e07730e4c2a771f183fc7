@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30f5f961_6f75a54e",
+        "filename": "src/global-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-18T16:58:01Z",
+      "side": 1,
+      "message": "FYI: This is needed for now. The state for whether a node is in new space or not is cleared in the epilogue and the mutator may have already allocated the handle again which complicates the transitions wrt to that state.\n\nI am preserving ToT behavior now and will check whether we can simplify this in a followup.",
+      "range": {
+        "startLine": 267,
+        "startChar": 4,
+        "endLine": 267,
+        "endChar": 25
+      },
+      "revId": "a48bab49eff44727e32e07730e4c2a771f183fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
