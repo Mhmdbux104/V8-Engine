@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f415b36_1a476ec9",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-18T13:57:05Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "revId": "fe0d6c53f96bd8fbd240aa54c37b47ed4f629f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
