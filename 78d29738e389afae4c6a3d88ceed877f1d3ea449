@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b41839cc_c18f068e",
+        "filename": "src/global-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-18T15:10:39Z",
+      "side": 1,
+      "message": "Yes, this way we can re-export the name (line 30) with \n  using NodeType \u003d _NodeType;\n\nThis way we can use NodeType internally, but also have \"typename NodeBlock\u003cT\u003e::NodeType\" evaluate to \"T\" which allows only passing NodeBlock as template to the iterator.",
+      "parentUuid": "47eff32b_97ea640b",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "78d29738e389afae4c6a3d88ceed877f1d3ea449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ea937b3_07ab8db1",
         "filename": "src/global-handles.cc",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "78d29738e389afae4c6a3d88ceed877f1d3ea449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93308d82_bb978ed9",
+        "filename": "src/global-handles.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-18T15:10:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ea937b3_07ab8db1",
+      "range": {
+        "startLine": 155,
+        "startChar": 13,
+        "endLine": 155,
+        "endChar": 21
+      },
+      "revId": "78d29738e389afae4c6a3d88ceed877f1d3ea449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
