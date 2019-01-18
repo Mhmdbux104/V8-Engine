@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffc36423_e56ff465",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-18T08:58:55Z",
+      "side": 1,
+      "message": "This is actually different because we don\u0027t do the early break on finding the sampler anymore, but the common case is very few samplers per thread anyway (we are using a vector here not a set) so it won\u0027t matter.",
+      "range": {
+        "startLine": 268,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 31
+      },
+      "revId": "48c97f622d69314886f52d43675fad55c65917d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
