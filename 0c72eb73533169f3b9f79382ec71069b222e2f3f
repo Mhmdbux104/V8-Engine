@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f75458cd_74c938e7",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-18T14:13:20Z",
+      "side": 1,
+      "message": "Is there any code difference in infra staging atm? Could you try to just remove these conditions? Same below.",
+      "range": {
+        "startLine": 240,
+        "startChar": 9,
+        "endLine": 240,
+        "endChar": 22
+      },
+      "revId": "0c72eb73533169f3b9f79382ec71069b222e2f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead9fd1b_07d22a99",
+        "filename": "tools/unittests/run_tests_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-18T14:13:20Z",
+      "side": 1,
+      "message": "I don\u0027t think you can make this change in this CL. That should fail presubmit here. You need to pull it to the dependent CL.",
+      "range": {
+        "startLine": 676,
+        "startChar": 7,
+        "endLine": 679,
+        "endChar": 39
+      },
+      "revId": "0c72eb73533169f3b9f79382ec71069b222e2f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
