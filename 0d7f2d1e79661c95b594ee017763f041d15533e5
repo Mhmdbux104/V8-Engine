@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "b83a596f_2eb8899d",
+        "filename": "src/cancelable-task.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-18T08:48:09Z",
+      "side": 1,
+      "message": "I guess I always saw the purpose of the manager as two-fold: (a) being able to cancel tasks, and (b) *explicitly* create a barrier for shutdown.\n\nIf we don\u0027t check for cancel_ but merely for emptiness, I guess we will flakily find issues where tasks are not properly terminated before reaching the destructor and the CancelAndWait call is missing.",
+      "parentUuid": "7c429b8a_5a7ad9cb",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "0d7f2d1e79661c95b594ee017763f041d15533e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c37f83da_1957864d",
         "filename": "src/cancelable-task.h",
         "patchSetId": 4
