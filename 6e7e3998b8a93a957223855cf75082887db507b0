@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4db8cec0_821c200c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4598,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-01-18T23:58:23Z",
+      "side": 1,
+      "message": "Thanks for the feedback, I\u0027ve updated the PR accordingly.\n\nFor future reference, is there a flag or tool to generate the output needed for the golden file? I did it by hand for this simple case but for anything larger it would be more difficult.",
+      "parentUuid": "6dbbcb06_f59c4dd3",
+      "revId": "6e7e3998b8a93a957223855cf75082887db507b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9802cc4_4b1add64",
         "filename": "test/mjsunit/regress/regress-6711.js",
         "patchSetId": 2
