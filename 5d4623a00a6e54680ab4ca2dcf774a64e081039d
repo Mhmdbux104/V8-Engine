@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "deba9d4e_ba1cc3fa",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-18T08:08:05Z",
+      "side": 1,
+      "message": "can this have an implicit context?",
+      "revId": "5d4623a00a6e54680ab4ca2dcf774a64e081039d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21684873_83f60884",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-18T08:08:05Z",
+      "side": 1,
+      "message": "nit: i\u0027d still slightly prefer assigning True to a named constant to make the callsite easier to read.",
+      "revId": "5d4623a00a6e54680ab4ca2dcf774a64e081039d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
