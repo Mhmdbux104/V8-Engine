@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c6948a8_bdf815a7",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1323566
+      },
+      "writtenOn": "2019-01-18T13:34:24Z",
+      "side": 1,
+      "message": "to prevent a failure and keep the hook visible (also being used in line 47)",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "38d9b42bd3a216ba1937dcbeded5278f5e8d53e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
