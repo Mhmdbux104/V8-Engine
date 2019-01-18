@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "7210d899_9f3a39b8",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2823,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-01-18T22:57:35Z",
+      "side": 1,
+      "message": "Thank you Adam for the comments and review,\n\nCan I get more clarification on usage of  ReportUnexpectedTokenAt vs ReportMessageAt?\n\nI used the ReportUnexpectedTokenAt method since, the error would be different depending whether it\u0027s being preparsed(ReportUnidentifiableError) or not(ReportMessageAt) and ReportUnexpectedTokenAt performs the check and calls appropriate methods and it also seemed consistent with other unexpected Token Errors.\n\nAre you suggesting it will be more appropriate to perform the check again here and call ReportMessageAt? Or we can altogether skip it and use ReportMessageAt for all cases?",
+      "parentUuid": "038b6081_29cda4ad",
+      "range": {
+        "startLine": 2823,
+        "startChar": 6,
+        "endLine": 2823,
+        "endChar": 29
+      },
+      "revId": "aeeb66e727bb50feb92adc343ee1b8120c5711bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8cec46f9_145d8b6c",
         "filename": "test/message/fail/unparenthesized-exponentiation-expression.out",
         "patchSetId": 2
