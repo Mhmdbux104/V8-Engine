@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "315cd196_fa4cca7f",
+        "filename": "src/snapshot/embedded-file-writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1318771
+      },
+      "writtenOn": "2019-01-19T01:37:49Z",
+      "side": 1,
+      "message": "This is to fix an existing problem: infinite loop when size \u003d\u003d kByteChunkSize.",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 32
+      },
+      "revId": "dcbe1be44feb860d38f15c2b310059f667da9626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
