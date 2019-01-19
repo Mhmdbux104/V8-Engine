@@ -155,6 +155,23 @@
     },
     {
       "key": {
+        "uuid": "164f2c4b_aa1b0abe",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-01-19T00:00:26Z",
+      "side": 1,
+      "message": "We need to throw invalid length here.",
+      "revId": "dc0bddeaa94c18d4de934a11e539959d7697eedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d50eab81_d8d907de",
         "filename": "src/code-stub-assembler.cc",
         "patchSetId": 11
