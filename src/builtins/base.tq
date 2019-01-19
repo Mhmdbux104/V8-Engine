@@ -18,6 +18,9 @@ type never;
 type Tagged generates 'TNode<Object>' constexpr 'ObjectPtr';
 type Smi extends Tagged generates 'TNode<Smi>' constexpr 'Smi';
 
+// A Smi that is greater than or equal to 0. See TaggedIsPositiveSmi.
+type PositiveSmi extends Smi generates 'TNode<Smi>';
+
 class HeapObject extends Tagged {
   map_untyped: Tagged;
 }
@@ -147,6 +150,8 @@ intrinsic %RawPointerCast<A: type>(p: RawPtr): A;
 intrinsic %RawConstexprCast<To: type, From: type>(f: From): To;
 
 type NativeContextSlot generates 'TNode<IntPtrT>' constexpr 'int32_t';
+const ARRAY_BUFFER_FUN_INDEX: constexpr NativeContextSlot
+    generates 'Context::ARRAY_BUFFER_FUN_INDEX';
 const ARRAY_JOIN_STACK_INDEX: constexpr NativeContextSlot
     generates 'Context::ARRAY_JOIN_STACK_INDEX';
 const OBJECT_FUNCTION_INDEX: constexpr NativeContextSlot
@@ -265,6 +270,10 @@ const kCalledNonCallable: constexpr MessageTemplate
     generates 'MessageTemplate::kCalledNonCallable';
 const kCalledOnNullOrUndefined: constexpr MessageTemplate
     generates 'MessageTemplate::kCalledOnNullOrUndefined';
+const kInvalidOffset: constexpr MessageTemplate
+    generates 'MessageTemplate::kInvalidOffset';
+const kInvalidTypedArrayLength: constexpr MessageTemplate
+    generates 'MessageTemplate::kInvalidTypedArrayLength';
 const kIteratorValueNotAnObject: constexpr MessageTemplate
     generates 'MessageTemplate::kIteratorValueNotAnObject';
 const kNotIterable: constexpr MessageTemplate
@@ -272,6 +281,8 @@ const kNotIterable: constexpr MessageTemplate
 
 const kMaxArrayIndex:
     constexpr uint32 generates 'JSArray::kMaxArrayIndex';
+const kTypedArrayMaxByteLength:
+    constexpr uintptr generates 'FixedTypedArrayBase::kMaxByteLength';
 const kMaxSafeInteger: constexpr float64 generates 'kMaxSafeInteger';
 const kStringMaxLength: constexpr int31 generates 'String::kMaxLength';
 const kFixedArrayMaxLength:
@@ -361,6 +372,10 @@ extern macro ToInteger_Inline(
     Context, Object, constexpr ToIntegerTruncationMode): Number;
 extern macro ToLength_Inline(Context, Object): Number;
 extern macro ToNumber_Inline(Context, Object): Number;
+extern macro ToSmiIndex(implicit context: Context)(Object): PositiveSmi
+    labels IfRangeError;
+extern macro ToSmiLength(implicit context: Context)(Object): PositiveSmi
+    labels IfRangeError;
 extern macro ToString_Inline(Context, Object): String;
 extern transitioning macro GetProperty(implicit context: Context)(
     Object, Object): Object;
@@ -376,7 +391,10 @@ extern transitioning macro HasProperty_Inline(implicit context: Context)(
     JSReceiver, Object): Boolean;
 
 extern macro ThrowRangeError(Context, constexpr MessageTemplate): never;
+extern macro ThrowRangeError(Context, constexpr MessageTemplate, Object): never;
 extern macro ThrowTypeError(Context, constexpr MessageTemplate): never;
+extern macro ThrowTypeError(
+    Context, constexpr MessageTemplate, constexpr string): never;
 extern macro ThrowTypeError(Context, constexpr MessageTemplate, Object): never;
 extern macro ThrowTypeError(
     Context, constexpr MessageTemplate, Object, Object, Object): never;
@@ -395,6 +413,8 @@ extern macro Construct(implicit context: Context)(
     Constructor, Object, Object): JSReceiver;
 extern macro Construct(implicit context: Context)(
     Constructor, Object, Object, Object): JSReceiver;
+extern macro SpeciesConstructor(implicit context: Context)(
+    Object, JSReceiver): JSReceiver;
 
 extern builtin ToObject(Context, Object): JSReceiver;
 extern macro ToObject_Inline(Context, Object): JSReceiver;
@@ -500,11 +520,43 @@ extern operator '>=' macro BranchIfNumberGreaterThanOrEqual(
     Number, Number): never
     labels Taken, NotTaken;
 
+extern builtin Divide(implicit context: Context)(Object, Object): Numeric;
+extern builtin Modulus(implicit context: Context)(Object, Object): Numeric;
+extern builtin Multiply(implicit context: Context)(Object, Object): Numeric;
+extern builtin Subtract(implicit context: Context)(Object, Object): Numeric;
+
+extern builtin Equal(implicit context: Context)(Object, Object): Boolean;
+extern builtin LessThan(implicit context: Context)(Object, Object): Boolean;
+
+operator '/' macro NumericDiv(implicit context: Context)(
+    a: Numeric, b: Numeric): Numeric {
+  return Divide(a, b);
+}
+operator '<' macro NumericLessThan(implicit context: Context)(
+    a: Numeric, b: Numeric): never
+    labels Taken, NotTaken {
+  if (LessThan(a, b) == True) goto Taken;
+  goto NotTaken;
+}
+operator '%' macro NumericMod(implicit context: Context)(
+    a: Numeric, b: Numeric): Numeric {
+  return Modulus(a, b);
+}
+operator '*' macro NumericMultiply(implicit context: Context)(
+    a: Numeric, b: Numeric): Numeric {
+  return Multiply(a, b);
+}
+operator '-' macro NumericSub(implicit context: Context)(
+    a: Numeric, b: Numeric): Numeric {
+  return Subtract(a, b);
+}
+
 extern operator '==' macro WordEqual(Object, Object): bool;
 extern operator '!=' macro WordNotEqual(Object, Object): bool;
 
 extern operator '+' macro SmiAdd(Smi, Smi): Smi;
 extern operator '-' macro SmiSub(Smi, Smi): Smi;
+extern operator '*' macro SmiMul(Smi, Smi): Number;
 extern operator '&' macro SmiAnd(Smi, Smi): Smi;
 extern operator '|' macro SmiOr(Smi, Smi): Smi;
 extern operator '<<' macro SmiShl(Smi, constexpr int31): Smi;
@@ -594,6 +646,8 @@ extern macro HeapObjectToJSTypedArray(HeapObject): JSTypedArray
 extern macro TaggedToHeapObject(Object): HeapObject
     labels CastError;
 extern macro TaggedToSmi(Object): Smi
+    labels CastError;
+extern macro TaggedToPositiveSmi(Object): PositiveSmi
     labels CastError;
 extern macro HeapObjectToJSArray(HeapObject): JSArray
     labels CastError;
@@ -803,6 +857,11 @@ macro Cast<A: type>(implicit context: Context)(o: Object): A
 Cast<Smi>(o: Object): Smi
     labels CastError {
   return TaggedToSmi(o) otherwise CastError;
+}
+
+Cast<PositiveSmi>(o: Object): PositiveSmi
+    labels CastError {
+  return TaggedToPositiveSmi(o) otherwise CastError;
 }
 
 Cast<Number>(o: Object): Number
@@ -1064,6 +1123,8 @@ TypedArrayBuiltinsAssembler::LoadTypedArrayBuffer(JSTypedArray): JSArrayBuffer;
 
 extern operator '.data_ptr' macro TypedArrayBuiltinsAssembler::LoadDataPtr(
     JSTypedArray): RawPtr;
+extern operator '.byte_length' macro
+TypedArrayBuiltinsAssembler::LoadByteLength(JSArrayBuffer): uintptr;
 
 extern operator '.elements_kind' macro LoadMapElementsKind(Map): ElementsKind;
 extern operator '.elements_kind' macro LoadElementsKind(JSTypedArray):
@@ -1177,6 +1238,10 @@ extern macro StoreFixedDoubleArrayHoleSmi(FixedDoubleArray, Smi): void;
 macro GetObjectFunction(implicit context: Context)(): JSFunction {
   return UnsafeCast<JSFunction>(
       LoadNativeContext(context)[OBJECT_FUNCTION_INDEX]);
+}
+macro GetArrayBufferFunction(implicit context: Context)(): JSFunction {
+  return UnsafeCast<JSFunction>(
+      LoadNativeContext(context)[ARRAY_BUFFER_FUN_INDEX]);
 }
 
 macro GetFastPackedSmiElementsJSArrayMap(implicit context: Context)(): Map {
