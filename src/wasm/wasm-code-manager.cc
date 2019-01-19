@@ -23,6 +23,10 @@
 #include "src/wasm/wasm-objects-inl.h"
 #include "src/wasm/wasm-objects.h"
 
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+#include "src/x64/unwinding-info-win.h"
+#endif
+
 #define TRACE_HEAP(...)                                   \
   do {                                                    \
     if (FLAG_trace_wasm_native_heap) PrintF(__VA_ARGS__); \
@@ -398,6 +402,15 @@ NativeModule::NativeModule(Isolate* isolate, const WasmFeatures& enabled,
   DCHECK_NOT_NULL(module_);
   owned_code_space_.emplace_back(std::move(code_space));
   owned_code_.reserve(num_functions());
+
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+  // On some platforms, specifically Win64, we need to reserve some pages at
+  // the beginning of an executable space.
+  // See src/heap/spaces.cc, MemoryAllocator::InitializeCodePageAllocator() and
+  //   https://cs.chromium.org/chromium/src/components/crash/content/app/crashpad_win.cc?rcl=fd680447881449fba2edcf0589320e7253719212&l=204
+  // for details.
+  AllocateForCode(GetPlatformPageAllocator()->AllocatePageSize());
+#endif
 
   uint32_t num_wasm_functions = module_->num_declared_functions;
   if (num_wasm_functions > 0) {
@@ -1069,6 +1082,14 @@ std::unique_ptr<NativeModule> WasmCodeManager::NewNativeModule(
   TRACE_HEAP("New NativeModule %p: Mem: %" PRIuPTR ",+%zu\n", ret.get(), start,
              size);
   AssignRangesAndAddModule(start, end, ret.get());
+
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+  if (FLAG_win64_unwinding_info) {
+    Win64UnwindInfo::RegisterNonABICompliantCodeRange(
+        reinterpret_cast<void*>(start), size);
+  }
+#endif
+
   return ret;
 }
 
@@ -1130,6 +1151,14 @@ void WasmCodeManager::FreeNativeModule(NativeModule* native_module) {
     DCHECK(code_space.IsReserved());
     TRACE_HEAP("VMem Release: %" PRIxPTR ":%" PRIxPTR " (%zu)\n",
                code_space.address(), code_space.end(), code_space.size());
+
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+    if (FLAG_win64_unwinding_info) {
+      Win64UnwindInfo::UnregisterNonABICompliantCodeRange(
+          reinterpret_cast<void*>(code_space.address()));
+    }
+#endif
+
     lookup_map_.erase(code_space.address());
     memory_tracker_->ReleaseReservation(code_space.size());
     code_space.Free();

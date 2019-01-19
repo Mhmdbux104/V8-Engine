@@ -114,6 +114,7 @@
 #endif
 
 #if V8_OS_WIN
+#include <versionhelpers.h>
 #include <windows.h>
 #include "include/v8-wasm-trap-handler-win.h"
 #include "src/trap-handler/handler-inside-win.h"
@@ -8704,6 +8705,15 @@ void Isolate::GetCodeRange(void** start, size_t* length_in_bytes) {
       isolate->heap()->memory_allocator()->code_range();
   *start = reinterpret_cast<void*>(code_range.begin());
   *length_in_bytes = code_range.size();
+}
+
+// static
+bool Isolate::ShouldInstallFunctionTableCallbacksForStackUnwinding() {
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+  return !internal::FLAG_win64_unwinding_info || !IsWindows8OrGreater();
+#else
+  return true;
+#endif
 }
 
 UnwindState Isolate::GetUnwindState() {

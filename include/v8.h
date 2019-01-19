@@ -8169,7 +8169,6 @@ class V8_EXPORT Isolate {
   /**
    * Returns a memory range that can potentially contain jitted code. Code for
    * V8's 'builtins' will not be in this range if embedded builtins is enabled.
-   * Instead, see GetEmbeddedCodeRange.
    *
    * On Win64, embedders are advised to install function table callbacks for
    * these ranges, as default SEH won't be able to unwind through jitted code.
@@ -8182,6 +8181,24 @@ class V8_EXPORT Isolate {
    * https://code.google.com/p/v8/issues/detail?id=3598
    */
   void GetCodeRange(void** start, size_t* length_in_bytes);
+
+  /**
+   * On x64 Windows, generated functions do not follow that platform's ABI,
+   * which means the OS (by default) cannot walk the stack frames. For this
+   * reason on Win64 embedders are advised to install function table callbacks
+   * for the memory range returned by GetCodeRange, which can potentially
+   * contain jitted code, otherwise default SEH won't be able to unwind through
+   * jitted code: https://code.google.com/p/v8/issues/detail?id=3598.
+   *
+   * But on Windows 8 and above, V8 has the ability to register the correct
+   * unwinding data to enable Windows to correctly walk the stack through V8
+   * frames and reach registered exception handlers; this feature can be
+   * enabled with the '-win64-unwinding-info' flag.
+   * Before installing their own function table callbacks, embedders should
+   * check whether unwinding data is already registered for the jitted code
+   * range.
+   */
+  static bool ShouldInstallFunctionTableCallbacksForStackUnwinding();
 
   /**
    * Returns the UnwindState necessary for use with the Unwinder API.

@@ -11,6 +11,10 @@
 #include "src/globals.h"
 #include "src/snapshot/snapshot.h"
 
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+#include "src/x64/unwinding-info-win.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -172,11 +176,11 @@ class EmbeddedFileWriter {
 
   void WriteFileEpilogue(PlatformDependentEmbeddedFileWriter* w,
                          const i::EmbeddedData* blob) const {
-    {
-      char embedded_blob_data_symbol[kTemporaryStringLength];
-      i::SNPrintF(i::Vector<char>(embedded_blob_data_symbol),
-                  "v8_%s_embedded_blob_data_", embedded_variant_);
+    char embedded_blob_data_symbol[kTemporaryStringLength];
+    i::SNPrintF(i::Vector<char>(embedded_blob_data_symbol),
+                "v8_%s_embedded_blob_data_", embedded_variant_);
 
+    {
       char embedded_blob_symbol[kTemporaryStringLength];
       i::SNPrintF(i::Vector<char>(embedded_blob_symbol), "v8_%s_embedded_blob_",
                   embedded_variant_);
@@ -199,6 +203,41 @@ class EmbeddedFileWriter {
       w->DeclareUint32(embedded_blob_size_symbol, blob->size());
       w->Newline();
     }
+
+#if defined(V8_OS_WIN) && defined(V8_TARGET_ARCH_X64)
+    {
+      Win64UnwindInfo::V8UnwindData xdata;
+
+      w->Comment("xdata for all the code in the embedded blob.");
+      fprintf(w->fp(), ".section .xdata\n");
+      w->DeclareLabel("Builtins_UnwindInfo");
+      WriteBinaryContentsAsInlineAssembly(w, reinterpret_cast<uint8_t*>(&xdata),
+                                          sizeof(xdata));
+      w->Newline();
+
+      w->Comment(
+          "pdata for all the code in the embedded blob (structs of type "
+          "RUNTIME_FUNCTION).");
+      w->Comment("    BeginAddress");
+      w->Comment("    EndAddress");
+      w->Comment("    UnwindInfoAddress");
+      fprintf(w->fp(), ".section .pdata\n");
+      for (int i = 0; i < i::Builtins::builtin_count; i++) {
+        if (blob->ContainsBuiltin(i)) {
+          fprintf(w->fp(), "  .rva %s + %llu\n", embedded_blob_data_symbol,
+                  blob->InstructionStartOfBuiltin(i) -
+                      reinterpret_cast<Address>(blob->data()));
+          fprintf(w->fp(), "  .rva %s + %llu\n", embedded_blob_data_symbol,
+                  blob->InstructionStartOfBuiltin(i) -
+                      reinterpret_cast<Address>(blob->data()) +
+                      blob->InstructionSizeOfBuiltin(i));
+          fprintf(w->fp(), "  .rva Builtins_UnwindInfo\n");
+          w->Newline();
+        }
+      }
+      w->Newline();
+    }
+#endif
 
     w->FileEpilogue();
   }
@@ -289,15 +328,17 @@ class EmbeddedFileWriter {
     uint32_t i = 0;
 
     // Begin by writing out byte chunks.
-    for (; i <= size - kByteChunkSize; i += kByteChunkSize) {
-      current_line_length = WriteDirectiveOrSeparator(w, current_line_length,
-                                                      kByteChunkDirective);
-      current_line_length = WriteByteChunk(w, current_line_length, data + i);
-      current_line_length =
-          WriteLineEndIfNeeded(w, current_line_length, kByteChunkSize);
+    if (size > kByteChunkSize) {
+      for (; i <= size - kByteChunkSize; i += kByteChunkSize) {
+        current_line_length = WriteDirectiveOrSeparator(w, current_line_length,
+                                                        kByteChunkDirective);
+        current_line_length = WriteByteChunk(w, current_line_length, data + i);
+        current_line_length =
+            WriteLineEndIfNeeded(w, current_line_length, kByteChunkSize);
+      }
+      if (current_line_length != 0) w->Newline();
+      current_line_length = 0;
     }
-    if (current_line_length != 0) w->Newline();
-    current_line_length = 0;
 
     // Write any trailing bytes one-by-one.
     for (; i < size; i++) {
