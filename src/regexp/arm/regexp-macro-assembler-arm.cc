@@ -8,7 +8,6 @@
 
 #include "src/assembler-inl.h"
 #include "src/heap/factory.h"
-#include "src/log.h"
 #include "src/macro-assembler.h"
 #include "src/objects-inl.h"
 #include "src/regexp/regexp-macro-assembler.h"
