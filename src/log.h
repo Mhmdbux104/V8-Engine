@@ -257,6 +257,9 @@ class Logger : public CodeEventListener {
     return is_logging_;
   }
 
+  // Used by CpuProfiler. TODO(petermarshall): Untangle
+  void set_is_logging(bool new_value) { is_logging_ = new_value; }
+
   bool is_listening_to_code_events() override {
     return is_logging() || jit_logger_ != nullptr;
   }
@@ -321,12 +324,12 @@ class Logger : public CodeEventListener {
   Isolate* isolate_;
 
   // The sampler used by the profiler and the sliding state window.
-  Ticker* ticker_;
+  std::unique_ptr<Ticker> ticker_;
 
   // When the statistical profile is active, profiler_
   // points to a Profiler, that handles collection
   // of samples.
-  Profiler* profiler_;
+  std::unique_ptr<Profiler> profiler_;
 
   // An array of log events names.
   const char* const* log_events_;
@@ -356,8 +359,6 @@ class Logger : public CodeEventListener {
   ExistingCodeLogger existing_code_logger_;
 
   base::ElapsedTimer timer_;
-
-  friend class CpuProfiler;
 };
 
 #define TIMER_EVENTS_LIST(V)     \
