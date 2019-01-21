@@ -13,7 +13,6 @@ namespace internal {
 
 namespace interpreter {
 class BytecodeArrayIterator;
-class Register;
 }  // namespace interpreter
 
 class BytecodeArray;
@@ -64,7 +63,6 @@ namespace compiler {
 
 #define CLEAR_ACCUMULATOR_LIST(V)   \
   V(Construct)                      \
-  V(CreateClosure)                  \
   V(CreateEmptyObjectLiteral)       \
   V(CreateMappedArguments)          \
   V(CreateRestParameter)            \
@@ -90,6 +88,7 @@ namespace compiler {
   V(CallUndefinedReceiver0)        \
   V(CallUndefinedReceiver1)        \
   V(CallUndefinedReceiver2)        \
+  V(CreateClosure)                 \
   V(ExtraWide)                     \
   V(Illegal)                       \
   V(LdaConstant)                   \
@@ -106,7 +105,34 @@ namespace compiler {
   CLEAR_ACCUMULATOR_LIST(V)
 
 class JSHeapBroker;
-typedef ZoneVector<Handle<Object>> Hints;
+
+struct FunctionBlueprint {
+  Handle<SharedFunctionInfo> sfi;
+  Handle<FeedbackVector> feedback;
+};
+
+class Hints {
+ public:
+  explicit Hints(Zone* zone);
+
+  const ZoneVector<Handle<Object>>& constants() const;
+  const ZoneVector<Handle<Map>>& maps() const;
+  const ZoneVector<FunctionBlueprint>& function_blueprints() const;
+
+  void AddConstant(Handle<Object> constant);
+  void AddMap(Handle<Map> map);
+  void AddFunctionBlueprint(FunctionBlueprint unallocated_function);
+
+  void Add(const Hints& other);
+
+  void Clear();
+
+ private:
+  ZoneVector<Handle<Object>> constants_;
+  ZoneVector<Handle<Map>> maps_;
+  ZoneVector<FunctionBlueprint> unallocated_functions_;
+};
+
 typedef ZoneVector<Hints> HintsVector;
 
 // The SerializerForBackgroundCompilation makes sure that the relevant function
@@ -116,12 +142,11 @@ class SerializerForBackgroundCompilation {
  public:
   SerializerForBackgroundCompilation(JSHeapBroker* broker, Zone* zone,
                                      Handle<JSFunction> function);
-  Hints Run();
+  Hints Run();  // XXX This is weird.
 
  private:
   SerializerForBackgroundCompilation(JSHeapBroker* broker, Zone* zone,
-                                     Handle<SharedFunctionInfo> sfi,
-                                     Handle<FeedbackVector> feedback,
+                                     FunctionBlueprint function,
                                      const Hints& receiver,
                                      const HintsVector& arguments);
 
