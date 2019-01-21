@@ -22,6 +22,30 @@
       "revId": "281d7957a22481d59f59d9dc1b6b3d5966fd8fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "784e208d_3a5b715c",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-21T12:24:37Z",
+      "side": 1,
+      "message": "I can\u0027t include zone-list-inl.h into parser-base.h due to include-mess-avoiding prechecks.",
+      "parentUuid": "9b2fc665_4a968b8e",
+      "range": {
+        "startLine": 280,
+        "startChar": 42,
+        "endLine": 285,
+        "endChar": 3
+      },
+      "revId": "281d7957a22481d59f59d9dc1b6b3d5966fd8fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
