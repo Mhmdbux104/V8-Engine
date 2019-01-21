@@ -777,11 +777,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   bool ShouldEagerCompile() const;
   void set_should_eager_compile();
 
-  void SetScriptScopeInfo(Handle<ScopeInfo> scope_info) {
-    DCHECK(is_script_scope());
-    DCHECK(scope_info_.is_null());
-    scope_info_ = scope_info;
-  }
+  void SetScriptScopeInfo(Handle<ScopeInfo> scope_info);
 
   bool is_asm_module() const { return is_asm_module_; }
   void set_is_asm_module();

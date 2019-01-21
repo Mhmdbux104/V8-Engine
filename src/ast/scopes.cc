@@ -345,6 +345,14 @@ bool Scope::ContainsAsmModule() const {
   return false;
 }
 
+void DeclarationScope::SetScriptScopeInfo(Handle<ScopeInfo> scope_info) {
+  DCHECK(is_script_scope());
+  DCHECK(scope_info_.is_null());
+  scope_info_ = scope_info;
+
+  if (scope_info->CallsSloppyEval()) scope_calls_eval_ = true;
+}
+
 Scope* Scope::DeserializeScopeChain(Isolate* isolate, Zone* zone,
                                     ScopeInfo scope_info,
                                     DeclarationScope* script_scope,
