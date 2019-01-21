@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b199b4a_9c6b3d10",
+        "filename": "src/keys.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-21T12:23:08Z",
+      "side": 1,
+      "message": "nit: initialize_inidices_cache \u003d\u003e initialize_indices_cache",
+      "revId": "4706990d88aa4cf63f2f7401093951d21e0748d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
