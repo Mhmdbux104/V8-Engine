@@ -16,6 +16,24 @@
       "revId": "f55608e80a94a271abd015153d961232ab7b4f95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d106f4_dad70ca3",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-21T09:56:23Z",
+      "side": 1,
+      "message": "We would need to clear this bit for any function or loop scopes. Do we always introduce a new scope for loops? \n\nI\u0027d prefer to keep this simple for now and do this as a follow-up if needed. The oneshot code may end up being redundent once we have lazy feedback vectors anyway (since we would get the benefit of avoiding allocations of the whole feedback vector for oneshot code). WDYT?",
+      "parentUuid": "cead220f_ac212ee7",
+      "revId": "f55608e80a94a271abd015153d961232ab7b4f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
