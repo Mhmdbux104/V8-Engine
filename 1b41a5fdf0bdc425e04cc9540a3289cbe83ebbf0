@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8452ac0_fbc221e7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-21T10:31:22Z",
+      "side": 0,
+      "message": "Why did we get rid of this check?",
+      "range": {
+        "startLine": 438,
+        "startChar": 8,
+        "endLine": 438,
+        "endChar": 45
+      },
+      "revId": "1b41a5fdf0bdc425e04cc9540a3289cbe83ebbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
