@@ -70,6 +70,30 @@
       "revId": "3b5463690ba078b090482be311375fcd1aa3f243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "109a353a_9650dc95",
+        "filename": "DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-21T13:57:18Z",
+      "side": 1,
+      "message": "Just reapply the fix from https://crbug.com/922379 - It got reverted because the google test roll got reverted. But now it relanded.",
+      "parentUuid": "cedc32c9_648e097d",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 122
+      },
+      "revId": "3b5463690ba078b090482be311375fcd1aa3f243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
