@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "43412750_19729008",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-21T14:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35573155_56d98867",
+      "revId": "55467a4b822efe68fd7304f0fb345742876540ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02ab6775_7880752e",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "55467a4b822efe68fd7304f0fb345742876540ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc637be_ffd19a38",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-21T14:39:07Z",
+      "side": 1,
+      "message": "As discussed offline, dropped support of this for a later CL.",
+      "parentUuid": "02ab6775_7880752e",
+      "revId": "55467a4b822efe68fd7304f0fb345742876540ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
