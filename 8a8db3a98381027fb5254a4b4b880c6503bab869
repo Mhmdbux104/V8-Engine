@@ -69,6 +69,23 @@
       "revId": "8a8db3a98381027fb5254a4b4b880c6503bab869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63eec5db_048fd268",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 11458,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-01-21T17:10:59Z",
+      "side": 1,
+      "message": "For completeness sake, we could test other flavors of escape sequences as well, e.g. instead of `\\\\u0023`:\n\n\\\\u{23}\n\\\\x23\n\\\\043\n\nSame for U+0021.\n\nPatch: https://chromium-review.googlesource.com/c/v8/v8/+/1425521",
+      "revId": "8a8db3a98381027fb5254a4b4b880c6503bab869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
