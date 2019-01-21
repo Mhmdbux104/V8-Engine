@@ -13,7 +13,6 @@ namespace internal {
 
 namespace interpreter {
 class BytecodeArrayIterator;
-class Register;
 }  // namespace interpreter
 
 class BytecodeArray;
@@ -106,7 +105,34 @@ namespace compiler {
   CLEAR_ACCUMULATOR_LIST(V)
 
 class JSHeapBroker;
-typedef ZoneVector<Handle<Object>> Hints;
+
+struct UnallocatedFunction {
+  Handle<SharedFunctionInfo> sfi;
+  Handle<FeedbackVector> feedback;
+};
+
+class Hints {
+ public:
+  explicit Hints(Zone* zone);
+
+  const ZoneVector<Handle<Object>>& constants() const;
+  const ZoneVector<Handle<Map>>& maps() const;
+  const ZoneVector<UnallocatedFunction>& unallocated_functions() const;
+
+  void AddConstant(Handle<Object> constant);
+  void AddMap(Handle<Map> map);
+  void AddUnallocatedFunction(UnallocatedFunction unallocated_function);
+
+  void Add(const Hints& other);
+
+  void Clear();
+
+ private:
+  ZoneVector<Handle<Object>> constants_;
+  ZoneVector<Handle<Map>> maps_;
+  ZoneVector<UnallocatedFunction> unallocated_functions_;
+};
+
 typedef ZoneVector<Hints> HintsVector;
 
 // The SerializerForBackgroundCompilation makes sure that the relevant function
@@ -116,7 +142,7 @@ class SerializerForBackgroundCompilation {
  public:
   SerializerForBackgroundCompilation(JSHeapBroker* broker, Zone* zone,
                                      Handle<JSFunction> function);
-  Hints Run();
+  Hints Run();  // XXX This is weird.
 
  private:
   SerializerForBackgroundCompilation(JSHeapBroker* broker, Zone* zone,
