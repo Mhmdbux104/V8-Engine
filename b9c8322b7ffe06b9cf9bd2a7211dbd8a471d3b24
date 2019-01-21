@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0e9d8d8_b92c7aa4",
+        "filename": "src/global-handles.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-21T12:49:35Z",
+      "side": 1,
+      "message": "Nit: redundant",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 9
+      },
+      "revId": "b9c8322b7ffe06b9cf9bd2a7211dbd8a471d3b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
