@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cead220f_ac212ee7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-21T09:34:35Z",
+      "side": 1,
+      "message": "What about marking the scope() as one_shot so we can let any one-shot closure have one-shot inner blocks and let any one-shot block have inner one-shot closures? We should then also copy the bit to the ScopeInfo of closures so we know how to start (if we don\u0027t yet). For example the test that changed below it actually a valid one-shot IIFE since the if-branch and top-level code will just execute once anyway.",
+      "revId": "f55608e80a94a271abd015153d961232ab7b4f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
