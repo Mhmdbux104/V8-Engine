@@ -696,6 +696,58 @@ TF_BUILTIN(AllocateInOldSpace, CodeStubAssembler) {
                   SmiFromIntPtr(requested_size), SmiConstant(flags));
 }
 
+TF_BUILTIN(AllocateRaw, CodeStubAssembler) {
+  TNode<IntPtrT> size_in_bytes =
+      UncheckedCast<IntPtrT>(Parameter(Descriptor::kRequestedSize));
+  TNode<Smi> flags = CAST(Parameter(Descriptor::kFlags));
+
+  Label if_out_of_memory(this, Label::kDeferred);
+
+  GotoIfNot(IsValidPositiveSmi(size_in_bytes), &if_out_of_memory);
+
+  TVARIABLE(Object, result);
+  Label if_large(this, Label::kDeferred), if_regular(this), if_pretenured(this),
+      out(this);
+
+  static constexpr Smi kLoSpace =
+      Smi::FromInt(AllocateTargetSpace::encode(AllocationSpace::LO_SPACE));
+  static constexpr Smi kOldSpace =
+      Smi::FromInt(AllocateTargetSpace::encode(AllocationSpace::OLD_SPACE));
+
+  Branch(SmiNotEqual(SmiAnd(flags, SmiConstant(kLoSpace)),
+                     SmiConstant(Smi::zero())),
+         &if_large, &if_regular);
+
+  BIND(&if_large);
+  GotoIf(IsRegularHeapObjectSize(size_in_bytes), &if_regular);
+
+  result = CallRuntime(Runtime::kAllocateInTargetSpace, NoContextConstant(),
+                       SmiTag(size_in_bytes), flags);
+  Goto(&out);
+
+  BIND(&if_regular);
+  GotoIf(SmiNotEqual(SmiAnd(flags, SmiConstant(kOldSpace)),
+                     SmiConstant(Smi::zero())),
+         &if_pretenured);
+
+  result = CallRuntime(Runtime::kAllocateInNewSpace, NoContextConstant(),
+                       SmiTag(size_in_bytes));
+  Goto(&out);
+
+  BIND(&if_pretenured);
+  result = CallRuntime(Runtime::kAllocateInTargetSpace, NoContextConstant(),
+                       SmiTag(size_in_bytes), flags);
+  Goto(&out);
+
+  BIND(&if_out_of_memory);
+  CallRuntime(Runtime::kFatalProcessOutOfMemoryInAllocateRaw,
+              NoContextConstant());
+  Unreachable();
+
+  BIND(&out);
+  Return(result.value());
+}
+
 TF_BUILTIN(Abort, CodeStubAssembler) {
   TNode<Smi> message_id = CAST(Parameter(Descriptor::kMessageOrMessageId));
   TailCallRuntime(Runtime::kAbort, NoContextConstant(), message_id);

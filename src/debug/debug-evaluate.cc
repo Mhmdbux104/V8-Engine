@@ -486,6 +486,8 @@ bool BytecodeHasNoSideEffect(interpreter::Bytecode bytecode) {
 DebugInfo::SideEffectState BuiltinGetSideEffectState(Builtins::Name id) {
   switch (id) {
     // Whitelist for builtins.
+    // Allocate builtins.
+    case Builtins::kAllocateRaw:
     // Object builtins.
     case Builtins::kObjectConstructor:
     case Builtins::kObjectCreate:
