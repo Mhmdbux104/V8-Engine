@@ -13753,4 +13753,5 @@ void CodeStubAssembler::GotoIfInitialPrototypePropertiesModified(
 }
 
 }  // namespace internal
+
 }  // namespace v8
