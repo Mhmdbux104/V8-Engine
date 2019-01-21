@@ -17,7 +17,7 @@ from testrunner.local.variants import ALL_VARIANTS
 from testrunner.objects import predictable
 from testrunner.testproc.execution import ExecutionProc
 from testrunner.testproc.filter import StatusFileFilterProc, NameFilterProc
-from testrunner.testproc.loader import LoadProc
+from testrunner.testproc.loader import Counter, LoadProc, LoadFeedbackProc
 from testrunner.testproc.progress import ResultsTracker
 from testrunner.testproc.seed import SeedProc
 from testrunner.testproc.variant import VariantProc
@@ -281,7 +281,9 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       jobs = options.j
 
       print '>>> Running with test processors'
-      loader = LoadProc()
+      load_counter = Counter()
+      loader = LoadProc(tests, load_counter)
+      loader_feedback = LoadFeedbackProc(load_counter)
       results = self._create_result_tracker(options)
       indicators = self._create_progress_indicators(options)
 
@@ -305,12 +307,13 @@ class StandardTestRunner(base_runner.BaseTestRunner):
         results,
         self._create_timeout_proc(options),
         self._create_rerun_proc(options),
+        loader_feedback,
         execproc,
       ]
 
       self._prepare_procs(procs)
 
-      loader.load_tests(tests)
+      loader.load_initial_tests(initial_batch_size=options.j*2)
 
       # This starts up worker processes and blocks until all tests are
       # processed.
