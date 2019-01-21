@@ -1072,22 +1072,10 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
                                                  AllocationFlags flags,
                                                  TNode<RawPtrT> top_address,
                                                  TNode<RawPtrT> limit_address) {
-  Label if_out_of_memory(this, Label::kDeferred);
-
-  // TODO(jgruber,jkummerow): Extract the slow paths (= probably everything
-  // but bump pointer allocation) into a builtin to save code space. The
-  // size_in_bytes check may be moved there as well since a non-smi
-  // size_in_bytes probably doesn't fit into the bump pointer region
-  // (double-check that).
-
   intptr_t size_in_bytes_constant;
-  bool size_in_bytes_is_constant = false;
   if (ToIntPtrConstant(size_in_bytes, size_in_bytes_constant)) {
-    size_in_bytes_is_constant = true;
     CHECK(Internals::IsValidSmi(size_in_bytes_constant));
     CHECK_GT(size_in_bytes_constant, 0);
-  } else {
-    GotoIfNot(IsValidPositiveSmi(size_in_bytes), &if_out_of_memory);
   }
 
   TNode<RawPtrT> top =
@@ -1095,27 +1083,17 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
   TNode<RawPtrT> limit =
       UncheckedCast<RawPtrT>(Load(MachineType::Pointer(), limit_address));
 
-  // If there's not enough space, call the runtime.
   TVARIABLE(Object, result);
-  Label runtime_call(this, Label::kDeferred), no_runtime_call(this), out(this);
 
-  bool needs_double_alignment = flags & kDoubleAlignment;
+  Label stub_call(this, Label::kDeferred), bump_pointer(this), out(this);
 
   if (flags & kAllowLargeObjectAllocation) {
-    Label next(this);
-    GotoIf(IsRegularHeapObjectSize(size_in_bytes), &next);
-
-    TNode<Smi> runtime_flags = SmiConstant(
-        Smi::FromInt(AllocateDoubleAlignFlag::encode(needs_double_alignment) |
-                     AllocateTargetSpace::encode(AllocationSpace::LO_SPACE)));
-    result = CallRuntime(Runtime::kAllocateInTargetSpace, NoContextConstant(),
-                         SmiTag(size_in_bytes), runtime_flags);
-    Goto(&out);
-
-    BIND(&next);
+    GotoIfNot(IsRegularHeapObjectSize(size_in_bytes), &stub_call);
   }
 
   TVARIABLE(IntPtrT, adjusted_size, size_in_bytes);
+
+  const bool needs_double_alignment = flags & kDoubleAlignment;
 
   if (needs_double_alignment) {
     Label next(this);
@@ -1130,26 +1108,9 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
   TNode<IntPtrT> new_top =
       IntPtrAdd(UncheckedCast<IntPtrT>(top), adjusted_size.value());
 
-  Branch(UintPtrGreaterThanOrEqual(new_top, limit), &runtime_call,
-         &no_runtime_call);
+  Branch(UintPtrLessThan(new_top, limit), &bump_pointer, &stub_call);
 
-  BIND(&runtime_call);
-  {
-    if (flags & kPretenured) {
-      TNode<Smi> runtime_flags = SmiConstant(Smi::FromInt(
-          AllocateDoubleAlignFlag::encode(needs_double_alignment) |
-          AllocateTargetSpace::encode(AllocationSpace::OLD_SPACE)));
-      result = CallRuntime(Runtime::kAllocateInTargetSpace, NoContextConstant(),
-                           SmiTag(size_in_bytes), runtime_flags);
-    } else {
-      result = CallRuntime(Runtime::kAllocateInNewSpace, NoContextConstant(),
-                           SmiTag(size_in_bytes));
-    }
-    Goto(&out);
-  }
-
-  // When there is enough space, return `top' and bump it up.
-  BIND(&no_runtime_call);
+  BIND(&bump_pointer);
   {
     StoreNoWriteBarrier(MachineType::PointerRepresentation(), top_address,
                         new_top);
@@ -1174,11 +1135,18 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
     Goto(&out);
   }
 
-  if (!size_in_bytes_is_constant) {
-    BIND(&if_out_of_memory);
-    CallRuntime(Runtime::kFatalProcessOutOfMemoryInAllocateRaw,
-                NoContextConstant());
-    Unreachable();
+  BIND(&stub_call);
+  {
+    int runtime_flags = AllocateDoubleAlignFlag::encode(needs_double_alignment);
+    if (flags & kAllowLargeObjectAllocation) {
+      runtime_flags |= AllocateTargetSpace::encode(AllocationSpace::LO_SPACE);
+    } else if (flags & kPretenured) {
+      runtime_flags |= AllocateTargetSpace::encode(AllocationSpace::OLD_SPACE);
+    }
+
+    result = CallBuiltin(Builtins::kAllocateRaw, NoContextConstant(),
+                         SmiTag(size_in_bytes), SmiConstant(runtime_flags));
+    Goto(&out);
   }
 
   BIND(&out);

@@ -2873,6 +2873,57 @@ TEST(AllocateStruct) {
   }
 }
 
+namespace {
+void TestAllocateFixedArrayWithFlags(int size,
+                                     CodeStubAssembler::AllocationFlags flags,
+                                     AllocationSpace expected_space) {
+  Isolate* isolate(CcTest::InitIsolateOnce());
+
+  constexpr int kNumParams = 1;
+  CodeAssemblerTester asm_tester(isolate, kNumParams);
+  {
+    CodeStubAssembler m(asm_tester.state());
+
+    TNode<Smi> size = m.CAST(m.Parameter(0));
+    Node* array = m.AllocateFixedArray(
+        PACKED_ELEMENTS, size, CodeStubAssembler::SMI_PARAMETERS, flags);
+    m.FillFixedArrayWithSmiZero(m.UncheckedCast<FixedArray>(array),
+                                m.SmiUntag(size));
+
+    m.Return(m.UncheckedCast<FixedArray>(array));
+  }
+  FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
+
+  const int nelements = size / ElementsKindToByteSize(PACKED_ELEMENTS);
+  Handle<Object> result =
+      ft.Call(handle(Smi::FromInt(nelements), isolate)).ToHandleChecked();
+
+  CHECK(MemoryChunk::FromAddress(result->ptr())->owner()->identity() ==
+        expected_space);
+}
+}  // namespace
+
+TEST(AllocateFixedArrayPretenured) {
+  constexpr int regular_size = 256;
+  TestAllocateFixedArrayWithFlags(regular_size, CodeStubAssembler::kPretenured,
+                                  OLD_SPACE);
+}
+
+TEST(AllocateFixedArrayLarge) {
+  constexpr int large_size = kMaxRegularHeapObjectSize + kTaggedSize;
+  TestAllocateFixedArrayWithFlags(
+      large_size, CodeStubAssembler::kAllowLargeObjectAllocation, LO_SPACE);
+}
+
+TEST(AllocateFixedArrayLargePretenured) {
+  constexpr int large_size = kMaxRegularHeapObjectSize + kTaggedSize;
+  TestAllocateFixedArrayWithFlags(
+      large_size,
+      CodeStubAssembler::kPretenured |
+          CodeStubAssembler::kAllowLargeObjectAllocation,
+      LO_SPACE);
+}
+
 TEST(GotoIfNotWhiteSpaceOrLineTerminator) {
   Isolate* isolate(CcTest::InitIsolateOnce());
 

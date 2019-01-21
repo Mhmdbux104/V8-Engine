@@ -697,6 +697,43 @@ TF_BUILTIN(AllocateInOldSpace, CodeStubAssembler) {
                   SmiFromIntPtr(requested_size), SmiConstant(flags));
 }
 
+TF_BUILTIN(AllocateRaw, CodeStubAssembler) {
+  TNode<Smi> size_in_bytes = CAST(Parameter(Descriptor::kRequestedSize));
+  TNode<Smi> flags = CAST(Parameter(Descriptor::kFlags));
+
+  Label if_out_of_memory(this, Label::kDeferred);
+
+  GotoIfNot(TaggedIsPositiveSmi(size_in_bytes), &if_out_of_memory);
+
+  TVARIABLE(Object, result);
+  Label if_old_space(this, Label::kDeferred), if_new_space(this), out(this);
+
+  static constexpr uint32_t kOldSpace =
+      AllocateTargetSpace::encode(AllocationSpace::OLD_SPACE);
+
+  Branch(IsRegularHeapObjectSize(SmiToIntPtr(size_in_bytes)), &if_new_space,
+         &if_old_space);
+
+  BIND(&if_new_space);
+  GotoIf(IsSetSmi(flags, kOldSpace), &if_old_space);
+  result = CallRuntime(Runtime::kAllocateInNewSpace, NoContextConstant(),
+                       size_in_bytes);
+  Goto(&out);
+
+  BIND(&if_old_space);
+  result = CallRuntime(Runtime::kAllocateInTargetSpace, NoContextConstant(),
+                       size_in_bytes, flags);
+  Goto(&out);
+
+  BIND(&if_out_of_memory);
+  CallRuntime(Runtime::kFatalProcessOutOfMemoryInAllocateRaw,
+              NoContextConstant());
+  Unreachable();
+
+  BIND(&out);
+  Return(result.value());
+}
+
 TF_BUILTIN(Abort, CodeStubAssembler) {
   TNode<Smi> message_id = CAST(Parameter(Descriptor::kMessageOrMessageId));
   TailCallRuntime(Runtime::kAbort, NoContextConstant(), message_id);
