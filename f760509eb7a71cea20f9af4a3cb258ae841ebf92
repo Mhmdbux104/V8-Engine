@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3106ee10_56e29584",
+        "filename": "test/mjsunit/regress/regress-8708.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-21T09:49:28Z",
+      "side": 1,
+      "message": "We could limit the stack size, the convention is something like:\n\n  // Flags: --stack-size\u003d100",
+      "revId": "f760509eb7a71cea20f9af4a3cb258ae841ebf92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
