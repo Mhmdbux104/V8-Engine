@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0708dc27_ca11f906",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-21T12:41:18Z",
+      "side": 1,
+      "message": "Is it intentional that you use `DefaultLowering(node);` here instead of `DefaultLowering(node, /*low_word_only\u003d*/ true);`, which you use everywhere else?",
+      "range": {
+        "startLine": 889,
+        "startChar": 6,
+        "endLine": 889,
+        "endChar": 28
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd5cd2b_aa7dc067",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-21T12:41:18Z",
+      "side": 1,
+      "message": "Can you remove these parameters? I don\u0027t see where they are used.",
+      "range": {
+        "startLine": 523,
+        "startChar": 56,
+        "endLine": 524,
+        "endChar": 40
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c2cf95_4a047eca",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-21T12:41:18Z",
+      "side": 1,
+      "message": "There seems to be some type confusion here. r.Call returns an uint32_t, at least that\u0027s how the WasmRunner is defined above. However, you still initialize with an uint64_t value, and you compare the result with an uint64_t value. Could you clean up the type usage here?",
+      "range": {
+        "startLine": 537,
+        "startChar": 2,
+        "endLine": 537,
+        "endChar": 10
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85f1f260_9d1cfadd",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-21T12:41:18Z",
+      "side": 1,
+      "message": "Isn\u0027t this just a complicated way to say `WASM_I64V(0)`?",
+      "range": {
+        "startLine": 558,
+        "startChar": 15,
+        "endLine": 558,
+        "endChar": 54
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2201d383_660f7096",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-21T12:41:18Z",
+      "side": 1,
+      "message": "Why do you initialize memory by writing an uint64_t, when, writing an uint16_t would be enough?",
+      "range": {
+        "startLine": 562,
+        "startChar": 38,
+        "endLine": 562,
+        "endChar": 45
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
