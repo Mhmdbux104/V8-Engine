@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "483e6778_f7f5e22b",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-21T14:48:16Z",
+      "side": 1,
+      "message": "What about scope_hints_?",
+      "parentUuid": "1fa8bf66_c5ab22ae",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "be3b57ef5b1554060ed172c8725a70a25ae4dcac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10cc02b2_45ab85eb",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 3
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "81dfe0a5_55cab63f",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-21T14:48:16Z",
+      "side": 1,
+      "message": "Still, SFI is different than a function instance, that\u0027s what I was trying to say with (2). It\u0027s not so important though, was just sharing my PoV.",
+      "parentUuid": "f0b53ad3_b0445684",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 26
+      },
+      "revId": "be3b57ef5b1554060ed172c8725a70a25ae4dcac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "668e3332_ed919099",
         "filename": "src/compiler/serializer-for-background-compilation.h",
         "patchSetId": 3
@@ -190,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "c5f9d37e_d81bd2d2",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-21T14:48:16Z",
+      "side": 1,
+      "message": "Exactly because Add sounds like the other AddXXX methods it hides the fact that the former is a batch operation, just as operator+\u003d would be. I don\u0027t insist on this anyway.",
+      "parentUuid": "e76f1b26_70761b9a",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 10
+      },
+      "revId": "be3b57ef5b1554060ed172c8725a70a25ae4dcac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a9cd4fa_dac5d631",
         "filename": "src/compiler/serializer-for-background-compilation.h",
         "patchSetId": 3
@@ -225,6 +297,30 @@
       "side": 1,
       "message": "It\u0027s weird because when we hit a function that was already serialized, then we return an empty hints object.",
       "parentUuid": "5a9cd4fa_dac5d631",
+      "range": {
+        "startLine": 145,
+        "startChar": 19,
+        "endLine": 145,
+        "endChar": 37
+      },
+      "revId": "be3b57ef5b1554060ed172c8725a70a25ae4dcac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c25e6854_d2f3d684",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-21T14:48:16Z",
+      "side": 1,
+      "message": "Ah, good catch. Can you put this in place of the comment and add a TODO so that we handle it please?",
+      "parentUuid": "7e506633_076df826",
       "range": {
         "startLine": 145,
         "startChar": 19,
