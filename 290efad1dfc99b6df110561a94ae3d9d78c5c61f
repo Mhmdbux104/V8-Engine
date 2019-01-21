@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca55ec86_e3f97499",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-01-21T08:50:11Z",
+      "side": 1,
+      "message": "Oh, this is quite subtle - could you add a comment to TruncateInt64ToInt32 which explains that it is important to zero extend the value in all the code paths there?\n\nNote that on Arm64, TruncateInt64ToInt32 is a nop, so one could easily make the mistake of not zero extending.",
+      "range": {
+        "startLine": 1213,
+        "startChar": 19,
+        "endLine": 1213,
+        "endChar": 40
+      },
+      "revId": "290efad1dfc99b6df110561a94ae3d9d78c5c61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
