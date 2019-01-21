@@ -342,6 +342,7 @@ Handle<Context> Bootstrapper::CreateEnvironment(
     }
   }
   LogAllMaps();
+  isolate_->heap()->NotifyBootstrapperComplete();
   return scope.CloseAndEscape(env);
 }
 
