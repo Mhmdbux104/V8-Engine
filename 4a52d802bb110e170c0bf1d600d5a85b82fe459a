@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5404149d_ebf5087d",
+        "filename": "src/torque/declarations.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-21T15:03:59Z",
+      "side": 1,
+      "message": "TypeOracle::GetTaggedType()? Otherwise, super shouldn\u0027t be optional I think.",
+      "range": {
+        "startLine": 181,
+        "startChar": 27,
+        "endLine": 181,
+        "endChar": 34
+      },
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07dc7a84_1fb5a211",
+        "filename": "src/torque/declarations.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-21T15:03:59Z",
+      "side": 1,
+      "message": "I think this is missing for the kConstructorStructSuperFieldName field.",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 50
+      },
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dcca53f_3932da5a",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-21T15:03:59Z",
+      "side": 1,
+      "message": "This can be written as\n  StackRange range \u003d assembler().TopRange(0);\nand then using\n  range.Extend(TemporaryUninitializedStruct(struct_type, reason)\n                        .stack_range());\nand\n  range.Extend(assembler().TopRange(lowered_types.size()));\ninside of the loop.\n\nThen it DCHECKs that the stack ranges combined are consecutive.",
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2d84742_4c05cee0",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-21T15:03:59Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 1251,
+        "startChar": 68,
+        "endLine": 1251,
+        "endChar": 78
+      },
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e853135_785669f9",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-21T15:03:59Z",
+      "side": 1,
+      "message": "This check is wrong now. We\u0027re missing a test case for user-defined struct constructors.",
+      "range": {
+        "startLine": 1635,
+        "startChar": 2,
+        "endLine": 1641,
+        "endChar": 3
+      },
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d901c8b8_57dd6635",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2188,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-21T15:03:59Z",
+      "side": 1,
+      "message": "Isn\u0027t this assignment a noop, since super_this is already passed by reference?\nActually, all constructors could have return type void for the same reason.",
+      "range": {
+        "startLine": 2188,
+        "startChar": 4,
+        "endLine": 2188,
+        "endChar": 55
+      },
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a03bfff_b0bc6a00",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-21T15:03:59Z",
+      "side": 1,
+      "message": "I don\u0027t think we should return the struct here, since users shouldn\u0027t access it. How about a void return type?",
+      "range": {
+        "startLine": 2189,
+        "startChar": 11,
+        "endLine": 2189,
+        "endChar": 37
+      },
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38b7d65e_b959b0fa",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-21T15:03:59Z",
+      "side": 1,
+      "message": "Since this is only used for error messages, I think it makes more sense to pass the original ClassType* through, if there is one.",
+      "range": {
+        "startLine": 378,
+        "startChar": 31,
+        "endLine": 378,
+        "endChar": 64
+      },
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
