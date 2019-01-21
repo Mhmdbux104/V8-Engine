@@ -45,6 +45,30 @@
       "revId": "74c262a4f1e61525ccbec833746a5265554f2969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a180012_0981abc5",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-21T11:59:39Z",
+      "side": 1,
+      "message": "Probably not, also before this CL. Removed it.",
+      "parentUuid": "fe951093_69a926b8",
+      "range": {
+        "startLine": 243,
+        "startChar": 49,
+        "endLine": 243,
+        "endChar": 57
+      },
+      "revId": "74c262a4f1e61525ccbec833746a5265554f2969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
