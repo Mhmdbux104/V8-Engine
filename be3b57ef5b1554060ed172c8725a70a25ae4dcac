@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1fa8bf66_c5ab22ae",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-21T14:10:31Z",
+      "side": 1,
+      "message": "I actually don\u0027t like the name environment_hints_, because the Environment also contains other hints (return value). I haven\u0027t found a better name for environment_hints_ yet, though.",
+      "parentUuid": "258c71fb_07e9e9bc",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "be3b57ef5b1554060ed172c8725a70a25ae4dcac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10cc02b2_45ab85eb",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "aec38b64_5f8fde8d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-21T14:10:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10cc02b2_45ab85eb",
+      "range": {
+        "startLine": 111,
+        "startChar": 10,
+        "endLine": 112,
+        "endChar": 69
+      },
+      "revId": "be3b57ef5b1554060ed172c8725a70a25ae4dcac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "826bed3c_c2d230ad",
         "filename": "src/compiler/serializer-for-background-compilation.h",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-21T13:52:08Z",
       "side": 1,
       "message": "WDYT choosing a more generic name, for instance FunctionBlueprint? The original name has two points of possible improvement:\n1. Stating \"unallocated\" implies that at some point the function will be allocated, which might not necessarily be the case, right?\n2. Calling it \"...Function\" and then not including any of the data that actually describe a function (but only 2 related concepts) seems overall confusing to me.\n\nIf you don\u0027t like the idea of \"Blueprint\", we might as well call it \"Template\", but this will clash with our public API concept.",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 26
+      },
+      "revId": "be3b57ef5b1554060ed172c8725a70a25ae4dcac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b53ad3_b0445684",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-21T14:10:31Z",
+      "side": 1,
+      "message": "I was thinking of FunctionTemplate too and decided against because of the clash. FunctionBlueprint is fine with me.\n\nI don\u0027t agree with (2), the SFI describes the function (it contains the bytecode and meta information).",
+      "parentUuid": "826bed3c_c2d230ad",
       "range": {
         "startLine": 109,
         "startChar": 7,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e76f1b26_70761b9a",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-21T14:10:31Z",
+      "side": 1,
+      "message": "What\u0027s wrong with Add?\n\nI don\u0027t like Append here because it suggests an asymmetrical operation where we don\u0027t really care (we essentially use the vector as a set).\n\nI like Add because it highlights the connection to the AddXXX methods.",
+      "parentUuid": "668e3332_ed919099",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 10
+      },
+      "revId": "be3b57ef5b1554060ed172c8725a70a25ae4dcac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a9cd4fa_dac5d631",
         "filename": "src/compiler/serializer-for-background-compilation.h",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2019-01-21T13:52:08Z",
       "side": 1,
       "message": "It is indeed :)",
+      "range": {
+        "startLine": 145,
+        "startChar": 19,
+        "endLine": 145,
+        "endChar": 37
+      },
+      "revId": "be3b57ef5b1554060ed172c8725a70a25ae4dcac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e506633_076df826",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-21T14:10:31Z",
+      "side": 1,
+      "message": "It\u0027s weird because when we hit a function that was already serialized, then we return an empty hints object.",
+      "parentUuid": "5a9cd4fa_dac5d631",
       "range": {
         "startLine": 145,
         "startChar": 19,
