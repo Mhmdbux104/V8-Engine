@@ -13753,4 +13753,5 @@ void CodeStubAssembler::GotoIfInitialPrototypePropertiesModified(
 }
 
 }  // namespace internal
+{}  // Try to avoid a GCC compiler bug
 }  // namespace v8
