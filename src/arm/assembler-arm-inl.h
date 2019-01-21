@@ -77,7 +77,10 @@ Address RelocInfo::target_address() {
 
 Address RelocInfo::target_address_address() {
   DCHECK(HasTargetAddressAddress());
-  if (Assembler::IsMovW(Memory<int32_t>(pc_))) {
+  if (IsRelativeCodeTarget(rmode_)) {
+    DCHECK(Assembler::IsBOrBlPcImmediateOffset(Memory<int32_t>(pc_)));
+    return pc_;
+  } else if (Assembler::IsMovW(Memory<int32_t>(pc_))) {
     return pc_;
   } else {
     DCHECK(Assembler::IsLdrPcImmediateOffset(Memory<int32_t>(pc_)));
