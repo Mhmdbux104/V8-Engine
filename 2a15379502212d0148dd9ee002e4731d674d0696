@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "845a3b95_f4f0b0da",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-21T14:49:18Z",
+      "side": 1,
+      "message": "I tried this but it broke some tests that ensure stack traces are correct from the callback after deoptimization points. Very interesting. We could possibly make sure that these hand-rolled deoptimization stubs are recognized during stack walking as needing to display the name of the builtin to which they refer. I\u0027ll leave this to be addressed at some future time...we\u0027ve talked about automagically generating code for these deopt points, and that might be the right moment to address the problem.",
+      "parentUuid": "3038f145_f39ec786",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a0a1a61_f9aa383a",
         "filename": "src/builtins/array-map.tq",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9db4e5a_922c0ac4",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-21T14:49:18Z",
+      "side": 1,
+      "message": "I actually went the other way and eliminated the ElementsKind parameter, though I think your idea is good. The CL now has the Vector passed in and out, and I\u0027ll leave it like that for now.",
+      "parentUuid": "2a0a1a61_f9aa383a",
+      "range": {
+        "startLine": 91,
+        "startChar": 21,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6b1915ec_8950bf71",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-21T14:49:18Z",
+      "side": 1,
+      "message": "I tried this but ran into a name conflict with the famous elements-kind.h helper: IsSmiElementsKind(ElementsKind). Per our discussion, the use of namespaces to divide such calls becomes tiresome. A better approach is likely to sub-divide the ElementsKind type on the Torque side with inheritance and union types. Then the typeswitch statement could be used elegantly. I\u0027ll save that for a future CL.",
+      "parentUuid": "41580d98_f29d8ec0",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 70
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "882ebb4e_98d106a9",
         "filename": "src/builtins/array-map.tq",
         "patchSetId": 3
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "1adcf9e6_5921d42c",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-21T14:49:18Z",
+      "side": 1,
+      "message": "Thanks, indeed, I made use of a typeswitch in some of the new Vector code.",
+      "parentUuid": "882ebb4e_98d106a9",
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03158764_fb37a9c2",
         "filename": "src/builtins/array-map.tq",
         "patchSetId": 3
@@ -102,6 +192,24 @@
       "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "976679c2_323e2af6",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-21T14:49:18Z",
+      "side": 1,
+      "message": "This code is gone.",
+      "parentUuid": "03158764_fb37a9c2",
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "b95c2cee_a9bd4f6f",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-21T14:49:18Z",
+      "side": 1,
+      "message": "As is this.",
+      "parentUuid": "6d21ecc3_1dbf60be",
+      "range": {
+        "startLine": 141,
+        "startChar": 27,
+        "endLine": 141,
+        "endChar": 32
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "091eb879_7bb9de2e",
         "filename": "src/builtins/array-map.tq",
         "patchSetId": 3
@@ -148,6 +280,30 @@
       "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1791ed75_f65ec012",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-21T14:49:18Z",
+      "side": 1,
+      "message": "Right. What I\u0027ve done is quit creating a witness for {A}, as I\u0027m instead building up the FixedArray to populate {A} later.",
+      "parentUuid": "091eb879_7bb9de2e",
+      "range": {
+        "startLine": 164,
+        "startChar": 59,
+        "endLine": 164,
+        "endChar": 70
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "99504909_d3daa1f5",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-21T14:49:18Z",
+      "side": 1,
+      "message": "That\u0027s right. Removed this code in any case.",
+      "parentUuid": "a22d8633_afb66955",
+      "range": {
+        "startLine": 167,
+        "startChar": 67,
+        "endLine": 167,
+        "endChar": 76
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a26e9b1_df9ec6f8",
         "filename": "src/builtins/array-map.tq",
         "patchSetId": 3
@@ -194,6 +374,30 @@
       "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cd5355a_27c38d26",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-21T14:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a26e9b1_df9ec6f8",
+      "range": {
+        "startLine": 199,
+        "startChar": 60,
+        "endLine": 199,
+        "endChar": 75
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "058aa95f_ca42932c",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-21T14:49:18Z",
+      "side": 1,
+      "message": "Revisted this whole section in favor of the temporary FixedArray idea, expressed as struct Vector.",
+      "parentUuid": "1a451c51_40b410a6",
+      "range": {
+        "startLine": 200,
+        "startChar": 49,
+        "endLine": 200,
+        "endChar": 64
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31f37e77_580c3d05",
         "filename": "src/builtins/array-map.tq",
         "patchSetId": 3
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "240e1f06_7e37a786",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-21T14:49:18Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "31f37e77_580c3d05",
+      "range": {
+        "startLine": 223,
+        "startChar": 60,
+        "endLine": 223,
+        "endChar": 64
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c59cbcf9_32e6fc48",
         "filename": "src/builtins/array-map.tq",
         "patchSetId": 3
@@ -263,6 +515,30 @@
       "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb5683d1_6b28fe59",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-21T14:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c59cbcf9_32e6fc48",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 260,
+        "endChar": 13
+      },
+      "revId": "2a15379502212d0148dd9ee002e4731d674d0696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
