@@ -172,6 +172,7 @@ namespace internal {
   /* Adapters for Turbofan into runtime */                                     \
   TFC(AllocateInNewSpace, Allocate, 1)                                         \
   TFC(AllocateInOldSpace, Allocate, 1)                                         \
+  TFS(AllocateRaw, kRequestedSize, kFlags)                                     \
                                                                                \
   /* TurboFan support builtins */                                              \
   TFS(CopyFastSmiOrObjectElements, kObject)                                    \
