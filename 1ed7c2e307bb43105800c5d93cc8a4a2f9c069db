@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa87eb72_23e5eabd",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-21T12:34:48Z",
+      "side": 1,
+      "message": "Can you undefine this straight afterwards?",
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50c5edbf_417f9ddb",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6688,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-21T12:34:48Z",
+      "side": 1,
+      "message": "I would say stick with the stack allocated version here, the unique_ptr kind of confuses me because the ownership doesn\u0027t leave this function. But I\u0027m ok either way.",
+      "range": {
+        "startLine": 6688,
+        "startChar": 40,
+        "endLine": 6688,
+        "endChar": 55
+      },
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85d01e59_6fd42e00",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6693,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-21T12:34:48Z",
+      "side": 1,
+      "message": "d-d-d--d-double DCHECK! Do we need it twice :D?",
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b6c6539_22f4a7fe",
+        "filename": "src/regexp/jsregexp.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-21T12:34:48Z",
+      "side": 1,
+      "message": "Comment is out-of-date now - we always compile with native support now I guess?",
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "401f97ba_11bf50f3",
+        "filename": "src/regexp/regexp-macro-assembler-irregexp.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-21T12:34:48Z",
+      "side": 1,
+      "message": "supernit: Reflow the comment please :D",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69b46bf9_e92302d7",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1167239
+      },
+      "writtenOn": "2019-01-21T12:34:48Z",
+      "side": 1,
+      "message": "Why does this cause us to start skipping tests?",
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
