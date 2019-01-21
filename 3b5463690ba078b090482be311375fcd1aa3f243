@@ -22,6 +22,30 @@
       "revId": "3b5463690ba078b090482be311375fcd1aa3f243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c959f3_905c858b",
+        "filename": "DEPS",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-21T13:51:29Z",
+      "side": 1,
+      "message": "I am still bisecting. Will update the description once it\u0027s clear which commit breaks it.",
+      "parentUuid": "6809cb8e_56d6c64b",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 122
+      },
+      "revId": "3b5463690ba078b090482be311375fcd1aa3f243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
