@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d354546_47bdf3e7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-21T12:36:03Z",
+      "side": 1,
+      "message": "nit: Please elaborate why this is important. A comment that does not explain the reasoning will be ignored. Also, no exclamation mark needed, comments don\u0027t need to shout. Also I think it would help readability to move this class up to right after {BackgroundCompileToken} because these two classes are tightly coupled (and friendshipped) anyways.",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 27
+      },
+      "revId": "d767ddef959517aca097fcf8d3a1611687cae26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c55083f5_2cc02bf2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-21T12:36:03Z",
+      "side": 1,
+      "message": "nit: Lets call this {async_counters} to be similar with other such appearances.",
+      "range": {
+        "startLine": 874,
+        "startChar": 28,
+        "endLine": 874,
+        "endChar": 37
+      },
+      "revId": "d767ddef959517aca097fcf8d3a1611687cae26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
