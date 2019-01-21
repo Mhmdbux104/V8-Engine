@@ -158,6 +158,24 @@
       "revId": "2c7e7dd085d9c271b08897ad5d2568a9b8235dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a59bdee_36afbc17",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9192,
+      "author": {
+        "id": 1248723
+      },
+      "writtenOn": "2019-01-21T06:59:59Z",
+      "side": 1,
+      "message": "I see.\nI\u0027ll open a new issue about object mode migration and remove this code at this time.\nThank you!",
+      "parentUuid": "a999d95c_1026c62c",
+      "revId": "2c7e7dd085d9c271b08897ad5d2568a9b8235dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
