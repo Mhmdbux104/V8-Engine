@@ -233,7 +233,103 @@ void GlobalHandles::NodeSpace<NodeType>::Free(NodeType* node) {
   global_handles_->handles_count_--;
 }
 
-class GlobalHandles::Node final {
+template <class Child>
+class NodeBase {
+ public:
+  static Child* FromLocation(Address* location) {
+    DCHECK_EQ(offsetof(NodeBase, object_), 0);
+    return reinterpret_cast<Child*>(location);
+  }
+
+#ifdef ENABLE_HANDLE_ZAPPING
+  ~NodeBase() {
+    ClearFields();
+    data_.next_free = nullptr;
+    index_ = 0;
+  }
+#endif
+
+  void Free(Child* free_list) {
+    ClearFields();
+    AsChild()->MarkAsFree();
+    data_.next_free = free_list;
+  }
+
+  void Acquire(Object object) {
+    DCHECK(!AsChild()->IsInUse());
+    CheckFieldsAreCleared();
+    object_ = object.ptr();
+    AsChild()->MarkAsUsed();
+    data_.parameter = nullptr;
+    DCHECK(AsChild()->IsInUse());
+  }
+
+  void Release(Child* free_list) {
+    DCHECK(AsChild()->IsInUse());
+    Free(free_list);
+    DCHECK(!AsChild()->IsInUse());
+  }
+
+  Object object() const { return Object(object_); }
+  FullObjectSlot location() { return FullObjectSlot(&object_); }
+  Handle<Object> handle() { return Handle<Object>(&object_); }
+
+  uint8_t index() const { return index_; }
+  void set_index(uint8_t value) { index_ = value; }
+
+  uint16_t wrapper_class_id() const { return class_id_; }
+  bool has_wrapper_class_id() const {
+    return class_id_ != v8::HeapProfiler::kPersistentHandleNoClassId;
+  }
+
+  // Accessors for next free node in the free list.
+  Child* next_free() {
+    DCHECK(!AsChild()->IsInUse());
+    return data_.next_free;
+  }
+
+ protected:
+  Child* AsChild() { return reinterpret_cast<Child*>(this); }
+
+  void ClearFields() {
+    // Zap the values for eager trapping.
+    object_ = kGlobalHandleZapValue;
+    class_id_ = v8::HeapProfiler::kPersistentHandleNoClassId;
+    AsChild()->ClearImplFields();
+  }
+
+  void CheckFieldsAreCleared() {
+    DCHECK_EQ(kGlobalHandleZapValue, object_);
+    DCHECK_EQ(v8::HeapProfiler::kPersistentHandleNoClassId, class_id_);
+    AsChild()->CheckImplFieldsAreCleared();
+  }
+
+  // Storage for object pointer.
+  //
+  // Placed first to avoid offset computation. The stored data is equivalent to
+  // an Object. It is stored as a plain Address for convenience (smallest number
+  // of casts), and because it is a private implementation detail: the public
+  // interface provides type safety.
+  Address object_;
+
+  // Class id set by the embedder.
+  uint16_t class_id_;
+
+  // Index in the containing handle block.
+  uint8_t index_;
+
+  uint8_t flags_;
+
+  // The meaning of this field depends on node state:
+  // - Node in free list: Stores next free node pointer.
+  // - Otherwise, specific to the node implementation.
+  union {
+    Child* next_free;
+    void* parameter;
+  } data_;
+};
+
+class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
  public:
   // State transition diagram:
   // FREE -> NORMAL <-> WEAK -> PENDING -> NEAR_DEATH -> { NORMAL, WEAK, FREE }
@@ -246,15 +342,9 @@ class GlobalHandles::Node final {
     NUMBER_OF_NODE_STATES
   };
 
-  // Maps handle location (slot) to the containing node.
-  static Node* FromLocation(Address* location) {
-    DCHECK_EQ(offsetof(Node, object_), 0);
-    return reinterpret_cast<Node*>(location);
-  }
-
   Node() {
-    DCHECK_EQ(offsetof(Node, class_id_), Internals::kNodeClassIdOffset);
-    DCHECK_EQ(offsetof(Node, flags_), Internals::kNodeFlagsOffset);
+    // DCHECK_EQ(offsetof(Node, class_id_), Internals::kNodeClassIdOffset);
+    // DCHECK_EQ(offsetof(Node, flags_), Internals::kNodeFlagsOffset);
     STATIC_ASSERT(static_cast<int>(NodeState::kMask) ==
                   Internals::kNodeStateMask);
     STATIC_ASSERT(WEAK == Internals::kNodeStateIsWeakValue);
@@ -267,52 +357,16 @@ class GlobalHandles::Node final {
     set_in_new_space_list(false);
   }
 
-#ifdef ENABLE_HANDLE_ZAPPING
-  ~Node() {
-    ClearFields();
-    data_.next_free = nullptr;
-    index_ = 0;
-  }
-#endif
-
-  void Free(Node* free_list) {
-    ClearFields();
-    set_state(FREE);
-    data_.next_free = free_list;
-  }
-
-  void Acquire(Object object) {
-    DCHECK(!IsInUse());
-    CheckFieldsAreCleared();
-    object_ = object.ptr();
-    set_state(NORMAL);
-    data_.parameter = nullptr;
-    DCHECK(IsInUse());
-  }
-
-  void Release(Node* free_list) {
-    DCHECK(IsInUse());
-    Free(free_list);
-    DCHECK(!IsInUse());
-  }
-
   void Zap() {
     DCHECK(IsInUse());
     // Zap the values for eager trapping.
     object_ = kGlobalHandleZapValue;
   }
 
-  // Object slot accessors.
-  Object object() const { return Object(object_); }
-  FullObjectSlot location() { return FullObjectSlot(&object_); }
-  const char* label() { return state() == NORMAL ? data_.label : nullptr; }
-  Handle<Object> handle() { return Handle<Object>(&object_); }
-
-  // Wrapper class ID accessors.
-  bool has_wrapper_class_id() const {
-    return class_id_ != v8::HeapProfiler::kPersistentHandleNoClassId;
+  const char* label() {
+    return state() == NORMAL ? reinterpret_cast<char*>(data_.parameter)
+                             : nullptr;
   }
-  uint16_t wrapper_class_id() const { return class_id_; }
 
   // State and flag accessors.
 
@@ -447,7 +501,7 @@ class GlobalHandles::Node final {
 
   void AnnotateStrongRetainer(const char* label) {
     DCHECK_EQ(state(), NORMAL);
-    data_.label = label;
+    data_.parameter = const_cast<char*>(label);
   }
 
   void CollectPhantomCallbackData(
@@ -526,44 +580,22 @@ class GlobalHandles::Node final {
 
   inline GlobalHandles* GetGlobalHandles();
 
-  uint8_t index() const { return index_; }
-  void set_index(uint8_t value) { index_ = value; }
+  void MarkAsFree() { set_state(FREE); }
+  void MarkAsUsed() { set_state(NORMAL); }
 
  private:
   // Fields that are not used for managing node memory.
-  void ClearFields() {
-    // Zap the values for eager trapping.
-    object_ = kGlobalHandleZapValue;
-    class_id_ = v8::HeapProfiler::kPersistentHandleNoClassId;
+  void ClearImplFields() {
     set_independent(false);
     set_active(false);
     weak_callback_ = nullptr;
   }
 
-  void CheckFieldsAreCleared() {
-    DCHECK_EQ(kGlobalHandleZapValue, object_);
-    DCHECK_EQ(v8::HeapProfiler::kPersistentHandleNoClassId, class_id_);
+  void CheckImplFieldsAreCleared() {
     DCHECK(!is_independent());
     DCHECK(!is_active());
     DCHECK_EQ(nullptr, weak_callback_);
   }
-
-  // Storage for object pointer.
-  //
-  // Placed first to avoid offset computation. The stored data is equivalent to
-  // an Object. It is stored as a plain Address for convenience (smallest number
-  // of casts), and because it is a private implementation detail: the public
-  // interface provides type safety.
-  Address object_;
-
-  // Next word stores class_id, index, state, and independent.
-  // Note: the most aligned fields should go first.
-
-  // Wrapper class ID.
-  uint16_t class_id_;
-
-  // Index in the containing handle block.
-  uint8_t index_;
 
   // This stores three flags (independent, partially_dependent and
   // in_new_space_list) and a State.
@@ -574,22 +606,57 @@ class GlobalHandles::Node final {
   class IsInNewSpaceList : public BitField<bool, 5, 1> {};
   class NodeWeaknessType : public BitField<WeaknessType, 6, 2> {};
 
-  uint8_t flags_;
-
   // Handle specific callback - might be a weak reference in disguise.
   WeakCallbackInfo<void>::Callback weak_callback_;
 
-  // The meaning of this field depends on node state:
-  // state == FREE: it stores the next free node pointer.
-  // state == NORMAL: it stores the strong retainer label.
-  // otherwise: it stores the parameter for the weak callback.
-  union {
-    Node* next_free;
-    const char* label;
-    void* parameter;
-  } data_;
+  friend class NodeBase<Node>;
 
   DISALLOW_COPY_AND_ASSIGN(Node);
+};
+
+class GlobalHandles::TracedNode final
+    : public NodeBase<GlobalHandles::TracedNode> {
+ public:
+  enum State { FREE = 0, NORMAL, PENDING, NUMBER_OF_NODE_STATES };
+
+  TracedNode() = default;
+
+  void MarkAsFree() { set_state(FREE); }
+  void MarkAsUsed() { set_state(NORMAL); }
+
+  State state() const { return NodeState::decode(flags_); }
+  void set_state(State state) { flags_ = NodeState::update(flags_, state); }
+
+  bool IsInUse() const { return state() != FREE; }
+  bool IsRetainer() const { return state() != FREE; }
+
+  bool is_in_new_space_list() { return IsInNewSpaceList::decode(flags_); }
+  void set_in_new_space_list(bool v) {
+    flags_ = IsInNewSpaceList::update(flags_, v);
+  }
+
+  bool is_active() { return IsActive::decode(flags_); }
+  void set_active(bool v) { flags_ = IsActive::update(flags_, v); }
+
+  void MarkPending() { set_state(PENDING); }
+  bool IsPending() const { return state() == PENDING; }
+
+  void ResetPhantomHandle() {
+    DCHECK(state() == PENDING);
+    Address** handle = reinterpret_cast<Address**>(data_.parameter);
+    *handle = nullptr;
+    NodeSpace<TracedNode>::Release(this);
+  }
+
+ protected:
+  class NodeState : public BitField8<State, 0, 2> {};
+  class IsInNewSpaceList : public BitField8<bool, NodeState::kNext, 1> {};
+  class IsActive : public BitField8<bool, IsInNewSpaceList::kNext, 1> {};
+
+  void ClearImplFields() {}
+  void CheckImplFieldsAreCleared() {}
+
+  friend class NodeBase<GlobalHandles::TracedNode>;
 };
 
 GlobalHandles* GlobalHandles::Node::GetGlobalHandles() {
@@ -598,7 +665,8 @@ GlobalHandles* GlobalHandles::Node::GetGlobalHandles() {
 
 GlobalHandles::GlobalHandles(Isolate* isolate)
     : isolate_(isolate),
-      regular_nodes_(new NodeSpace<GlobalHandles::Node>(this)) {}
+      regular_nodes_(new NodeSpace<GlobalHandles::Node>(this)),
+      traced_nodes_(new NodeSpace<GlobalHandles::TracedNode>(this)) {}
 
 GlobalHandles::~GlobalHandles() { regular_nodes_.reset(nullptr); }
 
@@ -606,6 +674,15 @@ Handle<Object> GlobalHandles::Create(Object value) {
   GlobalHandles::Node* result = regular_nodes_->Acquire(value);
   if (Heap::InNewSpace(value) && !result->is_in_new_space_list()) {
     new_space_nodes_.push_back(result);
+    result->set_in_new_space_list(true);
+  }
+  return result->handle();
+}
+
+Handle<Object> GlobalHandles::CreateTraced(Object value) {
+  GlobalHandles::TracedNode* result = traced_nodes_->Acquire(value);
+  if (Heap::InNewSpace(value) && !result->is_in_new_space_list()) {
+    traced_new_space_nodes_.push_back(result);
     result->set_in_new_space_list(true);
   }
   return result->handle();
@@ -630,6 +707,12 @@ Handle<Object> GlobalHandles::CopyGlobal(Address* location) {
 void GlobalHandles::Destroy(Address* location) {
   if (location != nullptr) {
     NodeSpace<Node>::Release(Node::FromLocation(location));
+  }
+}
+
+void GlobalHandles::DestroyTraced(Address* location) {
+  if (location != nullptr) {
+    NodeSpace<TracedNode>::Release(TracedNode::FromLocation(location));
   }
 }
 
@@ -690,6 +773,13 @@ void GlobalHandles::IterateWeakRootsForPhantomHandles(
         node->MarkPending();
         node->CollectPhantomCallbackData(&pending_phantom_callbacks_);
       }
+    }
+  }
+  for (TracedNode* node : *traced_nodes_) {
+    if (should_reset_handle(isolate()->heap(), node->location())) {
+      node->MarkPending();
+      node->ResetPhantomHandle();
+      ++number_of_phantom_handle_resets_;
     }
   }
 }
@@ -1010,6 +1100,9 @@ void GlobalHandles::IterateWeakRoots(RootVisitor* v) {
                           node->location());
     }
   }
+  for (TracedNode* node : *traced_nodes_) {
+    v->VisitRootPointer(Root::kGlobalHandles, "TracedNode", node->location());
+  }
 }
 
 DISABLE_CFI_PERF
@@ -1020,6 +1113,11 @@ void GlobalHandles::IterateAllRoots(RootVisitor* v) {
                           node->location());
     }
   }
+  for (TracedNode* node : *traced_nodes_) {
+    if (node->IsRetainer()) {
+      v->VisitRootPointer(Root::kGlobalHandles, "TracedNode", node->location());
+    }
+  }
 }
 
 DISABLE_CFI_PERF
@@ -1028,6 +1126,11 @@ void GlobalHandles::IterateAllNewSpaceRoots(RootVisitor* v) {
     if (node->IsRetainer()) {
       v->VisitRootPointer(Root::kGlobalHandles, node->label(),
                           node->location());
+    }
+  }
+  for (TracedNode* node : traced_new_space_nodes_) {
+    if (node->IsRetainer()) {
+      v->VisitRootPointer(Root::kGlobalHandles, "TracedNode", node->location());
     }
   }
 }

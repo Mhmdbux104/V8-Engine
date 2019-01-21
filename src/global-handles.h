@@ -45,6 +45,7 @@ class GlobalHandles final {
 
   // Destroy a global handle.
   static void Destroy(Address* location);
+  static void DestroyTraced(Address* location);
 
   // Make the global handle weak and set the callback parameter for the
   // handle.  When the garbage collector recognizes that only weak global
@@ -86,6 +87,8 @@ class GlobalHandles final {
     static_assert(!std::is_same<Object, T>::value, "compiler error");
     return Handle<T>::cast(Create(Object(value)));
   }
+
+  Handle<Object> CreateTraced(Object value);
 
   void RecordStats(HeapStats* stats);
 
@@ -178,6 +181,7 @@ class GlobalHandles final {
   template <class NodeType>
   class NodeSpace;
   class PendingPhantomCallback;
+  class TracedNode;
 
   void InvokeSecondPassPhantomCallbacksFromTask();
   int PostScavengeProcessing(unsigned initial_post_gc_processing_count);
@@ -193,6 +197,9 @@ class GlobalHandles final {
   // Contains all nodes holding new space objects. Note: when the list
   // is accessed, some of the objects may have been promoted already.
   std::vector<Node*> new_space_nodes_;
+
+  std::unique_ptr<NodeSpace<TracedNode>> traced_nodes_;
+  std::vector<TracedNode*> traced_new_space_nodes_;
 
   // Field always containing the number of handles to global objects.
   size_t handles_count_ = 0;
