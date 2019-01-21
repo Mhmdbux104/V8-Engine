@@ -25,6 +25,8 @@ const size_t MicrotaskQueue::kCapacityOffset =
     OFFSET_OF(MicrotaskQueue, capacity_);
 const size_t MicrotaskQueue::kSizeOffset = OFFSET_OF(MicrotaskQueue, size_);
 const size_t MicrotaskQueue::kStartOffset = OFFSET_OF(MicrotaskQueue, start_);
+const size_t MicrotaskQueue::kFinishedMicrotaskCountOffset =
+    OFFSET_OF(MicrotaskQueue, finished_microtask_count_);
 
 const intptr_t MicrotaskQueue::kMinimumCapacity = 8;
 
@@ -114,6 +116,8 @@ int MicrotaskQueue::RunMicrotasks(Isolate* isolate) {
     return 0;
   }
 
+  intptr_t base_count = finished_microtask_count_;
+
   HandleScope handle_scope(isolate);
   MaybeHandle<Object> maybe_exception;
 
@@ -144,8 +148,7 @@ int MicrotaskQueue::RunMicrotasks(Isolate* isolate) {
   DCHECK_EQ(0, size());
   OnCompleted(isolate);
 
-  // TODO(tzik): Return the number of microtasks run in this round.
-  return 0;
+  return static_cast<int>(finished_microtask_count_ - base_count);
 }
 
 void MicrotaskQueue::IterateMicrotasks(RootVisitor* visitor) {
