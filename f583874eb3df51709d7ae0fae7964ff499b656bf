@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c80872b6_25720565",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-21T09:35:53Z",
+      "side": 1,
+      "message": "nit: I think this is against our code style? Separating the set and read seems to generate the same code (https://godbolt.org/z/5EXt4z)",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "f583874eb3df51709d7ae0fae7964ff499b656bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "accc4a01_ccdf16bb",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-21T09:35:53Z",
+      "side": 1,
+      "message": "not this CL, but could this be useful here for redecl errors?",
+      "range": {
+        "startLine": 565,
+        "startChar": 11,
+        "endLine": 565,
+        "endChar": 16
+      },
+      "revId": "f583874eb3df51709d7ae0fae7964ff499b656bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb60c380_55d5b6a2",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-21T09:35:53Z",
+      "side": 1,
+      "message": "neat :)",
+      "revId": "f583874eb3df51709d7ae0fae7964ff499b656bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49fc5f0d_0bd0f520",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-21T09:35:53Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 993,
+        "startChar": 17,
+        "endLine": 993,
+        "endChar": 22
+      },
+      "revId": "f583874eb3df51709d7ae0fae7964ff499b656bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d96964cf_163e458b",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-21T09:35:53Z",
+      "side": 1,
+      "message": "nit: was_added, is_new_variable, or similar",
+      "range": {
+        "startLine": 38,
+        "startChar": 65,
+        "endLine": 38,
+        "endChar": 70
+      },
+      "revId": "f583874eb3df51709d7ae0fae7964ff499b656bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
