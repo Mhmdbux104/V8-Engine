@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5c8d0c8_5b23dfe8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-21T11:02:19Z",
+      "side": 1,
+      "message": "nit: Commit message outdated.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "74c262a4f1e61525ccbec833746a5265554f2969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe951093_69a926b8",
+        "filename": "src/disassembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-21T11:02:19Z",
+      "side": 1,
+      "message": "nit: Is this part of the predicate (i.e. checking for the {isolate} being null) still needed?",
+      "range": {
+        "startLine": 243,
+        "startChar": 49,
+        "endLine": 243,
+        "endChar": 57
+      },
+      "revId": "74c262a4f1e61525ccbec833746a5265554f2969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
