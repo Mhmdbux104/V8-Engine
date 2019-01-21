@@ -37,23 +37,15 @@ class VariantProc(base.TestProcProducer):
     assert requirement == base.DROP_RESULT
 
   def _next_test(self, test):
-    gen = self._variants_gen(test)
-    self._next_variant[test.procid] = gen
-    self._try_send_new_subtest(test, gen)
-
-  def _result_for(self, test, subtest, result):
-    gen = self._next_variant[test.procid]
-    self._try_send_new_subtest(test, gen)
-
-  def _try_send_new_subtest(self, test, variants_gen):
-    for variant, flags, suffix in variants_gen:
+    for variant, flags, suffix in self._variants_gen(test):
       subtest = self._create_subtest(test, '%s-%s' % (variant, suffix),
                                      variant=variant, flags=flags)
       self._send_test(subtest)
-      return
 
-    del self._next_variant[test.procid]
-    self._send_result(test, None)
+  def _result_for(self, test, subtest, result):
+    # gen = self._next_variant[test.procid]
+    # self._try_send_new_subtest(test, gen)
+    pass
 
   def _variants_gen(self, test):
     """Generator producing (variant, flags, procid suffix) tuples."""
