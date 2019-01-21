@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35573155_56d98867",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-21T13:46:00Z",
+      "side": 1,
+      "message": "Please merge this with the definitions below.",
+      "revId": "55467a4b822efe68fd7304f0fb345742876540ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02ab6775_7880752e",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-21T13:46:00Z",
+      "side": 1,
+      "message": "This means that we treat \u0027new C(...x)\u0027 as if it were \u0027new C(x)\u0027, which is not ideal. I\u0027d rather we clear the knowledge about the argument before  handing over to VisitConstruct.",
+      "revId": "55467a4b822efe68fd7304f0fb345742876540ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
