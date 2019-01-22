@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a60c18d7_784009ae",
+        "filename": "tools/testrunner/testproc/loader.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-22T15:43:21Z",
+      "side": 1,
+      "message": "nit: Please document these two params.",
+      "range": {
+        "startLine": 17,
+        "startChar": 31,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "55e4e8ae8687af6960886b01b9b3452147dc6e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
