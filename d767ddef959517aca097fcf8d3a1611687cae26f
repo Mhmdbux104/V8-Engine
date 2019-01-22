@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02dd0792_9740f173",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-22T14:14:01Z",
+      "side": 1,
+      "message": "Thanks, done. This required a forward declaration of CompilationStateImpl, and defining the {compilation_state} method later, since the CompilationStateImpl is now only defined after the BackgroundCompileScope.",
+      "parentUuid": "3d354546_47bdf3e7",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 27
+      },
+      "revId": "d767ddef959517aca097fcf8d3a1611687cae26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c55083f5_2cc02bf2",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "d767ddef959517aca097fcf8d3a1611687cae26f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76bf8136_22cbd7a8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-22T14:14:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55083f5_2cc02bf2",
+      "range": {
+        "startLine": 874,
+        "startChar": 28,
+        "endLine": 874,
+        "endChar": 37
+      },
+      "revId": "d767ddef959517aca097fcf8d3a1611687cae26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
