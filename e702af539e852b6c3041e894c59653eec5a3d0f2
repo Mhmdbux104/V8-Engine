@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "598400eb_dc52d69f",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-22T10:16:55Z",
+      "side": 1,
+      "message": "Good point, thanks! In my initial implementation I sampled the heap capacity in NotifyDeserializationComplete. The cctest showed that context creation adds more pages.\n\nSo I\u0027d like to sample after the first context creation. I added a guard in NotifyBootstrapComplete.",
+      "parentUuid": "974ff072_d1853e74",
+      "range": {
+        "startLine": 345,
+        "startChar": 2,
+        "endLine": 345,
+        "endChar": 46
+      },
+      "revId": "e702af539e852b6c3041e894c59653eec5a3d0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48876f90_29e3608c",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "e702af539e852b6c3041e894c59653eec5a3d0f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6adb87a9_d9339dd4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4559,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-22T10:16:55Z",
+      "side": 1,
+      "message": "Added a guard instead.",
+      "parentUuid": "48876f90_29e3608c",
+      "revId": "e702af539e852b6c3041e894c59653eec5a3d0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -100,6 +142,30 @@
       "writtenOn": "2019-01-21T21:21:53Z",
       "side": 1,
       "message": "Is the new space always not a PagedSpace (even for Minor Mark-compact mode?). If not do we need to do something here?",
+      "range": {
+        "startLine": 1716,
+        "startChar": 10,
+        "endLine": 1716,
+        "endChar": 40
+      },
+      "revId": "e702af539e852b6c3041e894c59653eec5a3d0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0400777_bb2b1c99",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-22T10:16:55Z",
+      "side": 1,
+      "message": "Yes, PagedSpace is in the old generation. Otherwise other things will break (e.g. line 1706).",
+      "parentUuid": "09d9e43e_bf9b0790",
       "range": {
         "startLine": 1716,
         "startChar": 10,
