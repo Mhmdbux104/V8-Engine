@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c15f83bf_e2c1b393",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-01-22T08:58:49Z",
+      "side": 1,
+      "message": "Nit: I think this is called \u0027shared\u0027 elsewhere.",
+      "range": {
+        "startLine": 125,
+        "startChar": 64,
+        "endLine": 125,
+        "endChar": 67
+      },
+      "revId": "20076b030337bb5b129aa4c9b6a21a5046817e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c88e242c_39cc3718",
+        "filename": "src/compiler/serializer-for-background-compilation.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-01-22T08:58:49Z",
+      "side": 1,
+      "message": "shared_?",
+      "range": {
+        "startLine": 150,
+        "startChar": 29,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "20076b030337bb5b129aa4c9b6a21a5046817e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
