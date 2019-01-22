@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c6b8ef7_ab2974f1",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-22T09:49:18Z",
+      "side": 1,
+      "message": "As far as I can tell there are no tests which check that the return value of a CompareExchange is correct when the CompareExchange fails. Could you add such a test, either in this CL or in another one? I also mention this in https://crrev.com/c/1390134, but the author there works on mips and I don\u0027t know if he will finish the CL or not.",
+      "range": {
+        "startLine": 564,
+        "startChar": 58,
+        "endLine": 564,
+        "endChar": 65
+      },
+      "revId": "ccb23937f1d117f0c39c0bd516a8c3dab6a7a33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

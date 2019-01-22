@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ab21e5ee_8592dc92",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-22T09:49:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ce383c4_aaa4a8da",
+      "range": {
+        "startLine": 889,
+        "startChar": 6,
+        "endLine": 889,
+        "endChar": 28
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dd5cd2b_aa7dc067",
         "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
         "patchSetId": 4
@@ -93,6 +117,30 @@
       "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a14bbc2c_c0e997d7",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-22T09:49:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dcbed67f_8516ed24",
+      "range": {
+        "startLine": 523,
+        "startChar": 56,
+        "endLine": 524,
+        "endChar": 40
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "This is intentional - this parameter needs to be a 64-bit operation that can be lowered to trigger the tests in the bugs attached with this change. I\u0027ve reduced this here to the smallest sequence that triggers the same behavior.",
       "parentUuid": "85f1f260_9d1cfadd",
+      "range": {
+        "startLine": 558,
+        "startChar": 15,
+        "endLine": 558,
+        "endChar": 54
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a1657dc_878797b3",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-22T09:49:18Z",
+      "side": 1,
+      "message": "Could you add a comment for this?",
+      "parentUuid": "bbb5182b_36532c60",
       "range": {
         "startLine": 558,
         "startChar": 15,
