@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d100c09_ba91c5cc",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-22T23:02:45Z",
+      "side": 1,
+      "message": "Can this be implicit?",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "8074c4b306555ad9db0a54cb98e459e35904dd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f29d731b_9c31e352",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-22T23:02:45Z",
+      "side": 1,
+      "message": "Instead of doing this, how about allocating the JSArray only after we finished computing the backing store? Also, this prevents leaving the JSArray in a weird state where the length is bigger than the backing-store length...",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 38
+      },
+      "revId": "8074c4b306555ad9db0a54cb98e459e35904dd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc0783ec_78d23651",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-22T23:02:45Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 11
+      },
+      "revId": "8074c4b306555ad9db0a54cb98e459e35904dd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05cc9da0_f405f340",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-22T23:02:45Z",
+      "side": 1,
+      "message": "Why is this commented out? I think we should avoid this cast. How about changing the type of kEmptyFixedArray to FixedArray?",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 22
+      },
+      "revId": "8074c4b306555ad9db0a54cb98e459e35904dd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ba82fe9_b464a36c",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-22T23:02:45Z",
+      "side": 1,
+      "message": "The struct constructor bug should be fixed now, this can become a real constructor, yay!",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 179,
+        "endChar": 25
+      },
+      "revId": "8074c4b306555ad9db0a54cb98e459e35904dd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "625e74e9_06e666c9",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-22T23:02:45Z",
+      "side": 1,
+      "message": "I think we should allow large object allocation here.",
+      "range": {
+        "startLine": 182,
+        "startChar": 65,
+        "endLine": 182,
+        "endChar": 70
+      },
+      "revId": "8074c4b306555ad9db0a54cb98e459e35904dd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "256e54b8_a7bb967e",
+        "filename": "src/builtins/array-map.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-22T23:02:45Z",
+      "side": 1,
+      "message": "As mentioned before, I think we shouldn\u0027t have this cast.",
+      "range": {
+        "startLine": 184,
+        "startChar": 19,
+        "endLine": 185,
+        "endChar": 18
+      },
+      "revId": "8074c4b306555ad9db0a54cb98e459e35904dd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af5bf0f_8952e43a",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-22T23:02:45Z",
+      "side": 1,
+      "message": "Instead of exposing this very dangerous macro, we should perhaps add a constructor to the JSArray class in Torque that takes an elements backing store as an argument.",
+      "range": {
+        "startLine": 1193,
+        "startChar": 0,
+        "endLine": 1193,
+        "endChar": 76
+      },
+      "revId": "8074c4b306555ad9db0a54cb98e459e35904dd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
