@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eccaa6f7_c1ec2a8e",
+        "filename": "src/global-handles.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-22T11:37:22Z",
+      "side": 1,
+      "message": "CHECK(IsPendingFinalizer());",
+      "range": {
+        "startLine": 498,
+        "startChar": 4,
+        "endLine": 499,
+        "endChar": 46
+      },
+      "revId": "f91d15efd11d1dafe1e38444d583d51e5d878f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
