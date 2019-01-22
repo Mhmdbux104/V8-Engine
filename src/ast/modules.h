@@ -105,7 +105,9 @@ class ModuleDescriptor : public ZoneObject {
           local_name(nullptr),
           import_name(nullptr),
           module_request(-1),
-          cell_index(0) {}
+          cell_index(0) {
+      DCHECK(loc.IsValid());
+    }
 
     // (De-)serialization support.
     // Note that the location value is not preserved as it's only needed by the
