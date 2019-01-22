@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db82f2a0_1bfcc381",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-22T15:34:58Z",
+      "side": 1,
+      "message": "A subtle change: builtin_handle returns a canonical handle that is recognized by Builtins::IsBuiltinHandle, which enables root-relative loads in TurboAssemblerBase::IndirectLoadConstant.",
+      "revId": "defbe9ca96269d74076f250c10ddedb2b2a809d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2602351a_69e87bd1",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-22T15:34:58Z",
+      "side": 1,
+      "message": "RELATIVE_CODE_TARGET should only exist at mksnapshot-time and never be serialized.",
+      "revId": "defbe9ca96269d74076f250c10ddedb2b2a809d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f474bc_5631ccc8",
+        "filename": "test/cctest/test-roots.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-22T15:34:58Z",
+      "side": 1,
+      "message": "Adding this to allow leaving mutable roots initialized to undefined. Specifically, the interpreter entry trampoline for profiling.",
+      "revId": "defbe9ca96269d74076f250c10ddedb2b2a809d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
