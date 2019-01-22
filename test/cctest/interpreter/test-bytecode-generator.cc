@@ -91,6 +91,9 @@ class InitializedIgnitionHandleScope : public InitializedHandleScope {
   InitializedIgnitionHandleScope() {
     i::FLAG_always_opt = false;
     i::FLAG_allow_natives_syntax = true;
+#ifdef V8_ENABLE_OMIT_SOURCE_POSITIONS
+    i::FLAG_force_collect_source_positions = true;
+#endif
   }
 };
 

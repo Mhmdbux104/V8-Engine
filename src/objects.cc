@@ -15435,6 +15435,30 @@ bool BytecodeArray::IsOld() const {
   return bytecode_age() >= kIsOldBytecodeAge;
 }
 
+bool BytecodeArray::IsEqual(const BytecodeArray other) const {
+  if (length() != other->length()) return false;
+
+  for (int i = 0; i < length(); ++i) {
+    if (get(i) != other->get(i)) return false;
+  }
+
+  return true;
+}
+
+void BytecodeArray::CollectSourcePositionsIfNecessary(
+    Isolate* isolate, SharedFunctionInfo shared_info) {
+  if (SourcePositionTable()->length() == 0 &&
+      GetCurrentStackPosition() >= isolate->stack_guard()->real_climit()) {
+    Compiler::CollectSourcePositions(handle(shared_info, isolate));
+  }
+}
+
+ByteArray BytecodeArray::SourcePositionTable(Isolate* isolate,
+                                             SharedFunctionInfo shared_info) {
+  CollectSourcePositionsIfNecessary(isolate, shared_info);
+  return SourcePositionTable();
+}
+
 // static
 void JSArray::Initialize(Handle<JSArray> array, int capacity, int length) {
   DCHECK_GE(capacity, 0);
@@ -19024,8 +19048,11 @@ int JSGeneratorObject::source_position() const {
   // The stored bytecode offset is relative to a different base than what
   // is used in the source position table, hence the subtraction.
   code_offset -= BytecodeArray::kHeaderSize - kHeapObjectTag;
-  AbstractCode code =
-      AbstractCode::cast(function()->shared()->GetBytecodeArray());
+  Isolate* isolate = GetIsolate();
+  Handle<BytecodeArray> bytecode =
+      handle(function()->shared()->GetBytecodeArray(), isolate);
+  bytecode->CollectSourcePositionsIfNecessary(isolate, function()->shared());
+  AbstractCode code = AbstractCode::cast(*bytecode);
   return code->SourcePosition(code_offset);
 }
 

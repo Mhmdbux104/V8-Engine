@@ -113,6 +113,9 @@ class OptimizedBytecodeSourcePositionTester final {
     SaveOptimizationFlags();
     saved_flag_always_opt_ = FLAG_always_opt;
     FLAG_always_opt = false;
+#ifdef V8_ENABLE_OMIT_SOURCE_POSITIONS
+    FLAG_force_collect_source_positions = true;
+#endif
   }
 
   ~OptimizedBytecodeSourcePositionTester() {
