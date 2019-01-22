@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08e91795_979db884",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-22T15:55:53Z",
+      "side": 1,
+      "message": "See comment below. I don\u0027t think this invariant holds any longer.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "318de74144f40038f366163514614f441f72cba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5146da6b_a076e771",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-22T15:55:53Z",
+      "side": 1,
+      "message": "Hmm, this is tricky. You rely on the previous result_for bein called, because that\u0027s how your loader would add more tests. Like that it might not load all, right? \n\nBut you can also not call this method each time, but first when all variants are through, right?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "318de74144f40038f366163514614f441f72cba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
