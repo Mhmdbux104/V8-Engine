@@ -298,6 +298,13 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
     return;
   }
 
+  // Ensure we never emit calls to absolute addresses on arm in
+  // isolate-independent code. This would mess with deserialization logic in
+  // Assembler::deserialization_set_special_target_at, which assumes that
+  // isolate-independent code objects only contain pc-relative calls or jumps
+  // to targets.
+  DCHECK(!options().isolate_independent_code);
+
   // 'code' is always generated ARM code, never THUMB code
   Call(code.address(), rmode, cond, mode);
 }
