@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3a2e00f1_0214b32a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-22T17:03:07Z",
+      "side": 1,
+      "message": "Ack. Ah, didn\u0027t realize that during my review. I still think this placement is slightly better. Thanks!",
+      "parentUuid": "02dd0792_9740f173",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 27
+      },
+      "revId": "d767ddef959517aca097fcf8d3a1611687cae26f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c55083f5_2cc02bf2",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
