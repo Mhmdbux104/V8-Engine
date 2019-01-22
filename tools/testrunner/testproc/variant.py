@@ -10,6 +10,44 @@ from .result import GroupedResult
 STANDARD_VARIANT = set(["default"])
 
 
+class StagingVariantProc(base.TestProcProducer):
+  """Processor generating variants up-front."""
+
+  def __init__(self, variants):
+    super(StagingVariantProc, self).__init__('VariantProc')
+    self._next_variant = {}
+    self._variant_gens = {}
+    self._variants = variants
+
+  def setup(self, requirement=base.DROP_RESULT):
+    super(StagingVariantProc, self).setup(requirement)
+
+    # VariantProc is optimized for dropping the result and it should be placed
+    # in the chain where it's possible.
+    assert requirement == base.DROP_RESULT
+
+  def _next_test(self, test):
+    for variant, flags, suffix in self._variants_gen(test):
+      subtest = self._create_subtest(test, '%s-%s' % (variant, suffix),
+                                     variant=variant, flags=flags)
+      self._send_test(subtest)
+
+  def _result_for(self, test, subtest, result):
+    pass
+
+  def _variants_gen(self, test):
+    """Generator producing (variant, flags, procid suffix) tuples."""
+    return self._get_variants_gen(test).gen(test)
+
+  def _get_variants_gen(self, test):
+    key = test.suite.name
+    variants_gen = self._variant_gens.get(key)
+    if not variants_gen:
+      variants_gen = test.suite.get_variants_gen(self._variants)
+      self._variant_gens[key] = variants_gen
+    return variants_gen
+
+
 class VariantProc(base.TestProcProducer):
   """Processor creating variants.
 
