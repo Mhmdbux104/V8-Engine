@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "9ddaa446_9a7857ef",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-22T09:40:55Z",
+      "side": 1,
+      "message": "We could also check whether `compiled_code !\u003d Smi::FromInt(kUninitializedValue))`, right?",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 301,
+        "endChar": 50
+      },
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50c5edbf_417f9ddb",
         "filename": "src/regexp/jsregexp.cc",
         "patchSetId": 3
@@ -30,6 +53,30 @@
       "writtenOn": "2019-01-21T12:34:48Z",
       "side": 1,
       "message": "I would say stick with the stack allocated version here, the unique_ptr kind of confuses me because the ownership doesn\u0027t leave this function. But I\u0027m ok either way.",
+      "range": {
+        "startLine": 6688,
+        "startChar": 40,
+        "endLine": 6688,
+        "endChar": 55
+      },
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440d95e1_0e687a7c",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6688,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-22T09:40:55Z",
+      "side": 1,
+      "message": "+1. I also think stack-allocating is nicer.",
+      "parentUuid": "50c5edbf_417f9ddb",
       "range": {
         "startLine": 6688,
         "startChar": 40,
@@ -99,6 +146,30 @@
     },
     {
       "key": {
+        "uuid": "b5b15316_8d96955b",
+        "filename": "src/regexp/regexp-macro-assembler-irregexp.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-22T09:40:55Z",
+      "side": 1,
+      "message": "Trick in vim: mark lines with V, and then type `:gq` to auto-reflow!",
+      "parentUuid": "401f97ba_11bf50f3",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69b46bf9_e92302d7",
         "filename": "test/cctest/cctest.status",
         "patchSetId": 3
@@ -110,6 +181,47 @@
       "writtenOn": "2019-01-21T12:34:48Z",
       "side": 1,
       "message": "Why does this cause us to start skipping tests?",
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfb46de0_c7df1536",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-22T09:40:55Z",
+      "side": 1,
+      "message": "Can we just change these tests to not use interpreted regexp? Long-term we should extend the test coverage to interpreted regexp as much as possible.",
+      "parentUuid": "69b46bf9_e92302d7",
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1174f869_c1acb064",
+        "filename": "test/cctest/test-thread-termination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-22T09:40:55Z",
+      "side": 1,
+      "message": "This is something we should fix.",
+      "range": {
+        "startLine": 857,
+        "startChar": 2,
+        "endLine": 857,
+        "endChar": 56
+      },
       "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
