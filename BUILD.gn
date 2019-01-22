@@ -46,6 +46,9 @@ declare_args() {
   # Sets --DV8_LITE_MODE.
   v8_enable_lite_mode = false
 
+  # Sets -DV8_ENABLE_OMIT_SOURCE_POSITIONS
+  v8_enable_omit_source_positions = false
+
   # Sets -DVERIFY_HEAP.
   v8_enable_verify_heap = ""
 
