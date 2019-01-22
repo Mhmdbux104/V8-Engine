@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5e703cba_bcb7dbce",
+        "filename": "src/torque/declarations.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-22T20:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5404149d_ebf5087d",
+      "range": {
+        "startLine": 181,
+        "startChar": 27,
+        "endLine": 181,
+        "endChar": 34
+      },
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07dc7a84_1fb5a211",
         "filename": "src/torque/declarations.cc",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ab2a9ae8_2e64e98c",
+        "filename": "src/torque/declarations.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-22T20:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07dc7a84_1fb5a211",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 50
+      },
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2dcca53f_3932da5a",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 12
@@ -62,6 +110,24 @@
       "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2823a8f0_5d9d2a81",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-22T20:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dcca53f_3932da5a",
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "45f0db71_51b41edb",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-22T20:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d84742_4c05cee0",
+      "range": {
+        "startLine": 1251,
+        "startChar": 68,
+        "endLine": 1251,
+        "endChar": 78
+      },
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e853135_785669f9",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 12
@@ -108,6 +198,30 @@
       "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ee70f74_d67e5a4d",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-22T20:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e853135_785669f9",
+      "range": {
+        "startLine": 1635,
+        "startChar": 2,
+        "endLine": 1641,
+        "endChar": 3
+      },
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -168,6 +282,30 @@
       "writtenOn": "2019-01-21T15:03:59Z",
       "side": 1,
       "message": "Since this is only used for error messages, I think it makes more sense to pass the original ClassType* through, if there is one.",
+      "range": {
+        "startLine": 378,
+        "startChar": 31,
+        "endLine": 378,
+        "endChar": 64
+      },
+      "revId": "4a52d802bb110e170c0bf1d600d5a85b82fe459a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b4d277b_b82336f7",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-01-22T20:44:42Z",
+      "side": 1,
+      "message": "Unfortunately, the class is usually not available. However, I\u0027ll associated the class optionally with the derived struct to be able to get back to it when needed.",
+      "parentUuid": "38b7d65e_b959b0fa",
       "range": {
         "startLine": 378,
         "startChar": 31,
