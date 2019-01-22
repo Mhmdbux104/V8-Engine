@@ -127,6 +127,7 @@ class DotsProgressIndicator(SimpleProgressIndicator):
   def __init__(self):
     super(DotsProgressIndicator, self).__init__()
     self._count = 0
+    self._failed = []
 
   def _on_result_for(self, test, result):
     # TODO(majeski): Support for dummy/grouped results
@@ -134,6 +135,7 @@ class DotsProgressIndicator(SimpleProgressIndicator):
     if self._count > 1 and self._count % 50 == 1:
       sys.stdout.write('\n')
     if result.has_unexpected_output:
+      self._failed.append((test, result))
       if result.output.HasCrashed():
         sys.stdout.write('C')
         sys.stdout.flush()
