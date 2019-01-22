@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "997d5b1b_e1ce52d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "[Compile] Add support for lazy generation of source position tables.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fc76be9_fef719e7",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "nit - let\u0027s move this down below the timer scopes. Also could you add a DCHECK that the SFI doesn\u0027t have a source position table yet.",
+      "range": {
+        "startLine": 1122,
+        "startChar": 2,
+        "endLine": 1123,
+        "endChar": 0
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bfdf3f8_f9f3b22a",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "nit - I think you can drop the \"force_\" since the default is we just don\u0027t collect them",
+      "range": {
+        "startLine": 1140,
+        "startChar": 17,
+        "endLine": 1140,
+        "endChar": 23
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac05cbd4_4fdaab7d",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "We aren\u0027t doing this for asm-js right? Maybe DCHECK this is the case and update comment to mentioned we are generating unoptimized bytecode and source positions.",
+      "range": {
+        "startLine": 1149,
+        "startChar": 39,
+        "endLine": 1149,
+        "endChar": 53
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb5930a1_4dea1afb",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "We might want to add a mode to the parser to have it always pre-parse inner functions (regardless of if they are IIFEs) to avoid wasting time fully parsing them since we are going to ignore them here. Could you add a TODO to this effect?",
+      "range": {
+        "startLine": 1150,
+        "startChar": 2,
+        "endLine": 1150,
+        "endChar": 52
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae72a50_41bfc3aa",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "nit - I\u0027d just do:\n  isolate-\u003eclear_pending_exception();\n  return; \n\nhere for clarity.",
+      "range": {
+        "startLine": 1155,
+        "startChar": 4,
+        "endLine": 1156,
+        "endChar": 77
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e86495d2_016c7eab",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "nit - please move this immediately after checking \"if (!outer_function_job)\"",
+      "range": {
+        "startLine": 1162,
+        "startChar": 1,
+        "endLine": 1163,
+        "endChar": 80
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d57bd3_a7ea3426",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "nit - I\u0027d prefer to avoid using auto here, it doesn\u0027t save much characters here. Also, let\u0027s move this below the FinalizeJob block to be where it is actually used.",
+      "range": {
+        "startLine": 1165,
+        "startChar": 2,
+        "endLine": 1165,
+        "endChar": 6
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13e19eea_c058a435",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "As a followup it would be nice if we could end up just allocating the source position table (without having to re-allocate bytecode array / constant pool  and re-internalize the ast values). Maybe we could use the unoptimized_compilation_flag to signal that all we need is the source position table (and we could do the DCHECK that the bytecode array is the same in the bytecode-generator, by comparing the real bytecode array on the SFI with the off-heap bytecode array).",
+      "range": {
+        "startLine": 1168,
+        "startChar": 3,
+        "endLine": 1171,
+        "endChar": 40
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63bce4a6_948918bb",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "I\u0027d call this enable_lazy_source_positions and update the comment to describe that they aren\u0027t enabled initially but are generated when needed.",
+      "range": {
+        "startLine": 360,
+        "startChar": 12,
+        "endLine": 360,
+        "endChar": 40
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "405c512a_a2a8e172",
+        "filename": "src/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "Let\u0027s add a guard to only do this if your flag is set. Could you also add a TODO to move this to the SourcePosition getter",
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38d0884f_09b9f30c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "Unusued. Please remove (and all the ToSourcePositionTable functions added for this).",
+      "range": {
+        "startLine": 986,
+        "startChar": 37,
+        "endLine": 986,
+        "endChar": 64
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d13f0d7_40c947dc",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15438,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "Let\u0027s call this IsBytecodeEqual since it doesn\u0027t check other fields in the BytecodeArray object",
+      "range": {
+        "startLine": 15438,
+        "startChar": 20,
+        "endLine": 15438,
+        "endChar": 27
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f48cf4_7003fa22",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15448,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "Do we need seperate calls to CollectSourcePositionsIfNecessary, or can this all be private within BytecodeArray::SourcePositionTable() ?",
+      "range": {
+        "startLine": 15448,
+        "startChar": 20,
+        "endLine": 15448,
+        "endChar": 53
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed257d9_e051e5c6",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15451,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "I don\u0027t think this check should be in here. Instead we should just rely on the Parser failing and us swallowing the exception when trying to collect the source positions.",
+      "range": {
+        "startLine": 15451,
+        "startChar": 6,
+        "endLine": 15451,
+        "endChar": 72
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83340ae1_fda90bd0",
+        "filename": "src/objects/code.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "Remove this?",
+      "range": {
+        "startLine": 773,
+        "startChar": 2,
+        "endLine": 773,
+        "endChar": 41
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e356a037_743ed48a",
+        "filename": "test/cctest/interpreter/test-source-positions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "Let\u0027s remove this for now (I think we should also figure out how to fix this without changing the flag here)",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 46
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e7c9e8_10d1d2e3",
+        "filename": "test/cctest/test-heap-profiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2698,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-22T17:13:56Z",
+      "side": 1,
+      "message": "We should figure out how to fix this instead. Can we remove this for now anyway since the flag is off by default.",
+      "range": {
+        "startLine": 2696,
+        "startChar": 2,
+        "endLine": 2698,
+        "endChar": 56
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
