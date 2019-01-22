@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c305dcb_b7ce1a4d",
+        "filename": "src/global-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-22T10:50:23Z",
+      "side": 1,
+      "message": "Not sure why we check for specific types here. I left it because this looks like it was added after some bug.",
+      "range": {
+        "startLine": 503,
+        "startChar": 22,
+        "endLine": 503,
+        "endChar": 45
+      },
+      "revId": "8a3346367e1d75ab7ee31b12395dc5d0169b6478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "369e20c0_95e238a0",
+        "filename": "src/global-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-22T10:50:23Z",
+      "side": 1,
+      "message": "We could have an iterator that takes the GC type as parameter and iterates the right set of handles. IMHO, it\u0027s not worth it. LMK if you think otherwise.",
+      "range": {
+        "startLine": 815,
+        "startChar": 22,
+        "endLine": 815,
+        "endChar": 38
+      },
+      "revId": "8a3346367e1d75ab7ee31b12395dc5d0169b6478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

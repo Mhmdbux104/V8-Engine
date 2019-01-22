@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b304f2f3_f799ec36",
+        "filename": "src/global-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-22T10:50:23Z",
+      "side": 0,
+      "message": "This check was needed because we did not consider pending state above. I added Node::IsPendingRetainer() which filters out the right nods.\n\nAlso, anything that is active will be alive, so it cannot be an object that fires a finalizer.",
+      "range": {
+        "startLine": 836,
+        "startChar": 42,
+        "endLine": 836,
+        "endChar": 51
+      },
+      "revId": "dd59ff29a5074b2fcd21090da3c1c84aafaa9e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
