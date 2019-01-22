@@ -20,7 +20,7 @@ from testrunner.testproc.filter import StatusFileFilterProc, NameFilterProc
 from testrunner.testproc.loader import LoadProc
 from testrunner.testproc.progress import ResultsTracker
 from testrunner.testproc.seed import SeedProc
-from testrunner.testproc.variant import VariantProc
+from testrunner.testproc.variant import VariantProc, StagingVariantProc
 from testrunner.utils import random_utils
 
 
@@ -291,22 +291,41 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       execproc = ExecutionProc(jobs, outproc_factory)
       sigproc = self._create_signal_proc()
 
-      procs = [
-        loader,
-        NameFilterProc(args) if args else None,
-        StatusFileFilterProc(options.slow_tests, options.pass_fail_tests),
-        self._create_shard_proc(options),
-        VariantProc(self._variants),
-        StatusFileFilterProc(options.slow_tests, options.pass_fail_tests),
-        self._create_predictable_filter(),
-        self._create_seed_proc(options),
-        sigproc,
-      ] + indicators + [
-        results,
-        self._create_timeout_proc(options),
-        self._create_rerun_proc(options),
-        execproc,
-      ]
+      if True or options.infra_staging:
+        procs = [
+          loader,
+          NameFilterProc(args) if args else None,
+          StatusFileFilterProc(options.slow_tests, options.pass_fail_tests),
+          StagingVariantProc(self._variants),
+          self._create_shard_proc(options),
+          StatusFileFilterProc(options.slow_tests, options.pass_fail_tests),
+          self._create_predictable_filter(),
+          self._create_seed_proc(options),
+          sigproc,
+        ] + indicators + [
+          results,
+          self._create_timeout_proc(options),
+          self._create_rerun_proc(options),
+          execproc,
+        ]
+      else:
+        procs = [
+          loader,
+          NameFilterProc(args) if args else None,
+          StatusFileFilterProc(options.slow_tests, options.pass_fail_tests),
+          self._create_shard_proc(options),
+          VariantProc(self._variants),
+          StatusFileFilterProc(options.slow_tests, options.pass_fail_tests),
+          self._create_predictable_filter(),
+          self._create_seed_proc(options),
+          sigproc,
+        ] + indicators + [
+          results,
+          self._create_timeout_proc(options),
+          self._create_rerun_proc(options),
+          execproc,
+        ]
+
 
       self._prepare_procs(procs)
 
