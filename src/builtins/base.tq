@@ -1096,6 +1096,7 @@ extern operator '[]' macro LoadFixedArrayElement(
     FixedArray, constexpr int31): Object;
 extern operator '[]=' macro StoreFixedArrayElement(
     FixedArray, intptr, Smi): void;
+extern operator '[]=' macro StoreFixedArrayElement(FixedArray, Smi, Smi): void;
 extern operator '[]=' macro StoreFixedArrayElement(
     FixedArray, intptr, HeapObject): void;
 extern operator '[]=' macro StoreFixedArrayElement(
@@ -1139,6 +1140,16 @@ extern macro IsFastSmiOrTaggedElementsKind(ElementsKind): bool;
 extern macro IsFastSmiElementsKind(ElementsKind): bool;
 extern macro IsHoleyFastElementsKind(ElementsKind): bool;
 
+macro FastHoleyElementsKind(kind: ElementsKind): ElementsKind {
+  if (kind == PACKED_SMI_ELEMENTS) {
+    return HOLEY_SMI_ELEMENTS;
+  } else if (kind == PACKED_DOUBLE_ELEMENTS) {
+    return HOLEY_DOUBLE_ELEMENTS;
+  }
+  assert(kind == PACKED_ELEMENTS);
+  return HOLEY_ELEMENTS;
+}
+
 macro AllowDoubleElements(kind: ElementsKind): ElementsKind {
   if (kind == PACKED_SMI_ELEMENTS) {
     return PACKED_DOUBLE_ELEMENTS;
@@ -1168,6 +1179,8 @@ extern macro CalculateNewElementsCapacity(intptr): intptr;
 
 extern macro AllocateFixedArrayWithHoles(
     intptr, constexpr AllocationFlags): FixedArray;
+extern macro AllocateFixedDoubleArrayWithHoles(
+    intptr, constexpr AllocationFlags): FixedDoubleArray;
 extern macro CopyFixedArrayElements(
     constexpr ElementsKind, FixedArray, constexpr ElementsKind, FixedArray,
     intptr, intptr, intptr): void;
@@ -1177,7 +1190,7 @@ extern macro CopyFixedArrayElements(
 
 extern macro AllocateJSArray(constexpr ElementsKind, Map, intptr, Smi): JSArray;
 extern macro AllocateJSArray(constexpr ElementsKind, Map, Smi, Smi): JSArray;
-
+extern macro AllocateUninitializedJSArrayWithoutElements(Map, Smi): JSArray;
 extern macro AllocateJSObjectFromMap(Map): JSObject;
 
 extern operator '[]=' macro StoreFixedDoubleArrayElementSmi(
@@ -1291,7 +1304,8 @@ LoadElementNoHole<FixedDoubleArray>(implicit context: Context)(
 }
 
 extern macro TransitionElementsKind(
-    JSObject, Map, ElementsKind, ElementsKind): void labels Bailout;
+    JSObject, Map, constexpr ElementsKind,
+    constexpr ElementsKind): void labels Bailout;
 
 extern macro IsCallable(HeapObject): bool;
 extern macro IsJSArray(HeapObject): bool;
