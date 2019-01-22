@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c1e6dd7d_44f8a240",
+        "filename": "src/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-22T20:25:50Z",
+      "side": 1,
+      "message": "I think we mostly use typedef for this purpose.",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "d20246c13bc1996c8bd075f2e1cc99d53fdef2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d18c3a0_2b2d85cf",
         "filename": "src/json-stringifier.cc",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2019-01-22T18:32:15Z",
       "side": 1,
       "message": "quick q: why is this safe?",
+      "revId": "d20246c13bc1996c8bd075f2e1cc99d53fdef2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4e5aae2_5d99667d",
+        "filename": "src/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-22T20:25:50Z",
+      "side": 1,
+      "message": "Safe regarding relocation due to GC? The objects are wrapped in handles.",
+      "parentUuid": "0d18c3a0_2b2d85cf",
       "revId": "d20246c13bc1996c8bd075f2e1cc99d53fdef2d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
