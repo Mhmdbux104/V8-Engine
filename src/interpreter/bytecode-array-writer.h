@@ -44,6 +44,7 @@ class V8_EXPORT_PRIVATE BytecodeArrayWriter final {
   Handle<BytecodeArray> ToBytecodeArray(Isolate* isolate, int register_count,
                                         int parameter_count,
                                         Handle<ByteArray> handler_table);
+  Handle<ByteArray> ToSourcePositionTable(Isolate* isolate);
 
   bool RemainderOfBlockIsDead() const { return exit_seen_in_block_; }
 
