@@ -34,6 +34,24 @@
       "revId": "f55608e80a94a271abd015153d961232ab7b4f95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e5c47d8_c052a31f",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-22T14:18:03Z",
+      "side": 1,
+      "message": "We do have the loop-nesting-depth on the FunctionState.\nYou don\u0027t need to clear it for any function scope; just for non-oneshot-iife scopes.",
+      "parentUuid": "77d106f4_dad70ca3",
+      "revId": "f55608e80a94a271abd015153d961232ab7b4f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
