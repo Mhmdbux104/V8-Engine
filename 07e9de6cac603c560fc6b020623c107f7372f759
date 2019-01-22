@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ce383c4_aaa4a8da",
+        "filename": "src/compiler/int64-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-01-22T06:52:29Z",
+      "side": 1,
+      "message": "Not intentional, fixed.",
+      "parentUuid": "0708dc27_ca11f906",
+      "range": {
+        "startLine": 889,
+        "startChar": 6,
+        "endLine": 889,
+        "endChar": 28
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4dd5cd2b_aa7dc067",
         "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-21T12:41:18Z",
       "side": 1,
       "message": "Can you remove these parameters? I don\u0027t see where they are used.",
+      "range": {
+        "startLine": 523,
+        "startChar": 56,
+        "endLine": 524,
+        "endChar": 40
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcbed67f_8516ed24",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-01-22T06:52:29Z",
+      "side": 1,
+      "message": "In the current patch, they are used in the test from the macro below.",
+      "parentUuid": "4dd5cd2b_aa7dc067",
       "range": {
         "startLine": 523,
         "startChar": 56,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ba488e79_1e22adff",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-01-22T06:52:29Z",
+      "side": 1,
+      "message": "This specific instance is cleaned up in this test, but some of the type mismatch here is awkward because this is testing the narrow I64Atomic operations which return 64-bit values, but the actual operation should only be performed on 32, 16, 8 bit values.",
+      "parentUuid": "84c2cf95_4a047eca",
+      "range": {
+        "startLine": 537,
+        "startChar": 2,
+        "endLine": 537,
+        "endChar": 10
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85f1f260_9d1cfadd",
         "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bbb5182b_36532c60",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-01-22T06:52:29Z",
+      "side": 1,
+      "message": "This is intentional - this parameter needs to be a 64-bit operation that can be lowered to trigger the tests in the bugs attached with this change. I\u0027ve reduced this here to the smallest sequence that triggers the same behavior.",
+      "parentUuid": "85f1f260_9d1cfadd",
+      "range": {
+        "startLine": 558,
+        "startChar": 15,
+        "endLine": 558,
+        "endChar": 54
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2201d383_660f7096",
         "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
         "patchSetId": 4
@@ -105,6 +201,30 @@
       "writtenOn": "2019-01-21T12:41:18Z",
       "side": 1,
       "message": "Why do you initialize memory by writing an uint64_t, when, writing an uint16_t would be enough?",
+      "range": {
+        "startLine": 562,
+        "startChar": 38,
+        "endLine": 562,
+        "endChar": 45
+      },
+      "revId": "07e9de6cac603c560fc6b020623c107f7372f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d62ce31_c03e65a6",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-01-22T06:52:29Z",
+      "side": 1,
+      "message": "Same explanation as above comment, but I\u0027ve used 64-bit values now so the intent is more clear.",
+      "parentUuid": "2201d383_660f7096",
       "range": {
         "startLine": 562,
         "startChar": 38,
