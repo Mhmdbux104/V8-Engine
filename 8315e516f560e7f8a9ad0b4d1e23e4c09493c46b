@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a5dd643_3df723c5",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-01-22T09:15:35Z",
+      "side": 1,
+      "message": "Perhaps we could have SetConstant as a shortcut for Clear(); AddConstant();",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 52
+      },
+      "revId": "8315e516f560e7f8a9ad0b4d1e23e4c09493c46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
