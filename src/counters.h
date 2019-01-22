@@ -353,10 +353,12 @@ class AsyncTimedHistogram {
 
   ~AsyncTimedHistogram() = default;
 
-  AsyncTimedHistogram(const AsyncTimedHistogram& other) = default;
-  AsyncTimedHistogram& operator=(const AsyncTimedHistogram& other) = default;
-  AsyncTimedHistogram(AsyncTimedHistogram&& other) = default;
-  AsyncTimedHistogram& operator=(AsyncTimedHistogram&& other) = default;
+  AsyncTimedHistogram(const AsyncTimedHistogram& other) V8_NOEXCEPT = default;
+  AsyncTimedHistogram& operator=(const AsyncTimedHistogram& other)
+      V8_NOEXCEPT = default;
+  AsyncTimedHistogram(AsyncTimedHistogram&& other) V8_NOEXCEPT = default;
+  AsyncTimedHistogram& operator=(AsyncTimedHistogram&& other)
+      V8_NOEXCEPT = default;
 
   // Records the time elapsed to |histogram_| and stops |timer_|.
   void RecordDone() { histogram_->Stop(&timer_, nullptr); }
@@ -886,6 +888,7 @@ class RuntimeCallTimer final {
   V(CompileBackgroundRewriteReturnResult)      \
   V(CompileBackgroundScopeAnalysis)            \
   V(CompileBackgroundScript)                   \
+  V(CompileCollectSourcePositions)             \
   V(CompileDeserialize)                        \
   V(CompileEnqueueOnDispatcher)                \
   V(CompileEval)                               \
@@ -1251,6 +1254,8 @@ class RuntimeCallTimerScope {
   HT(gc_low_memory_notification, V8.GCLowMemoryNotification, 10000,            \
      MILLISECOND)                                                              \
   /* Compilation times. */                                                     \
+  HT(collect_source_positions, V8.CollectSourcePositions, 1000000,             \
+     MICROSECOND)                                                              \
   HT(compile, V8.CompileMicroSeconds, 1000000, MICROSECOND)                    \
   HT(compile_eval, V8.CompileEvalMicroSeconds, 1000000, MICROSECOND)           \
   /* Serialization as part of compilation (code caching) */                    \

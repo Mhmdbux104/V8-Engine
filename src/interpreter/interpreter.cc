@@ -214,7 +214,6 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::FinalizeJobImpl(
   if (generator()->HasStackOverflow()) {
     return FAILED;
   }
-
   if (ShouldPrintBytecode(shared_info)) {
     StdoutStream os;
     std::unique_ptr<char[]> name =
@@ -224,8 +223,9 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::FinalizeJobImpl(
     bytecodes->Disassemble(os);
     os << std::flush;
   }
-
   compilation_info()->SetBytecodeArray(bytecodes);
+  compilation_info()->SetSourcePositionTable(
+      handle(bytecodes->SourcePositionTable(), isolate));
   return SUCCEEDED;
 }
 
