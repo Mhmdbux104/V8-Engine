@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6029b232_7e71c8d8",
+        "filename": "tools/testrunner/testproc/loader.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-22T14:24:10Z",
+      "side": 1,
+      "message": "How about inlining this class? I\u0027d add this count to the class below instead and then pass that class to the loader. Maybe you can define an interface class (a stateless one) to make this look somewhat typed...",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "da7df2d46afa322d79b8c9bdee46751a98645d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "006e59c8_2a71e454",
+        "filename": "tools/testrunner/testproc/loader.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-22T14:24:10Z",
+      "side": 1,
+      "message": "Please implement TestProcObserver instead and just use the _on_next_test method.\n\nOr thinking twice, why not add this to ExecutionProc directly? Like that we\u0027d make sure this is not misused. E.g. the LoadFeedbackProc could be moved to the wrong place in the chain, but we want to make this hard to break.",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "da7df2d46afa322d79b8c9bdee46751a98645d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cbcd5da_32c0eff1",
+        "filename": "tools/testrunner/testproc/loader.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-22T14:24:10Z",
+      "side": 1,
+      "message": "How about not passing the counting class here, but just to the load_initial_tests method below. It\u0027s not needed anywhere else and it would allow to just pass the ExecutionProc directly without changing the order of creation.",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "da7df2d46afa322d79b8c9bdee46751a98645d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
