@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b31d0d7_46e9f6d0",
+        "filename": "test/mjsunit/wasm/anyref.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-22T09:19:38Z",
+      "side": 1,
+      "message": "nit: This could be expressed as \"Array(num_params).fill(kWasmAnyRef)\" as well I think.",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 9
+      },
+      "revId": "1e0d70eb3044df131c3cce908a76c8c723f7132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68d1ad31_26a1f0c7",
+        "filename": "test/mjsunit/wasm/anyref.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-22T09:19:38Z",
+      "side": 1,
+      "message": "nit: Lets add a sentence to this comment saying that this test relies on no other references to these objects to exists (e.g. not stored in local variables). Just to make sure this doesn\u0027t accidentally break during refactoring.",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 49
+      },
+      "revId": "1e0d70eb3044df131c3cce908a76c8c723f7132e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
