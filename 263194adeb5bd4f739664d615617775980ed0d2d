@@ -16,6 +16,24 @@
       "revId": "263194adeb5bd4f739664d615617775980ed0d2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d04d338_62591daa",
+        "filename": "test/mjsunit/es8/object-entries.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-01-22T19:16:50Z",
+      "side": 0,
+      "message": "but the warmup will throw now?",
+      "parentUuid": "d314066d_29747128",
+      "revId": "263194adeb5bd4f739664d615617775980ed0d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
