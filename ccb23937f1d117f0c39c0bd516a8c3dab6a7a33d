@@ -22,6 +22,30 @@
       "revId": "ccb23937f1d117f0c39c0bd516a8c3dab6a7a33d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "540f84f7_73bdeacb",
+        "filename": "test/cctest/wasm/test-run-wasm-atomics64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-01-22T19:28:29Z",
+      "side": 1,
+      "message": "I\u0027ve added a couple of spot check tests that test for failure cases for 64-bit as well as the narrow operation code paths to this CL.",
+      "parentUuid": "9c6b8ef7_ab2974f1",
+      "range": {
+        "startLine": 564,
+        "startChar": 58,
+        "endLine": 564,
+        "endChar": 65
+      },
+      "revId": "ccb23937f1d117f0c39c0bd516a8c3dab6a7a33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
