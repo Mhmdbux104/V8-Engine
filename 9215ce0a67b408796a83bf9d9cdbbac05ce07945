@@ -104,6 +104,24 @@
       "revId": "9215ce0a67b408796a83bf9d9cdbbac05ce07945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91228210_00a7a134",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-23T14:56:15Z",
+      "side": 1,
+      "message": "Right, I had forgotten that we\u0027re dealing with multiple functions at the same time. Let me think some more if we can make things a little cleaner.",
+      "parentUuid": "6b452f7d_a9b3d2c2",
+      "revId": "9215ce0a67b408796a83bf9d9cdbbac05ce07945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
