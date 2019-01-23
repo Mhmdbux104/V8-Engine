@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ac911ed_218275fa",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-23T15:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1a1772d_6c114004",
+      "range": {
+        "startLine": 296,
+        "startChar": 26,
+        "endLine": 296,
+        "endChar": 40
+      },
+      "revId": "37bbfc26987ca608cd63397530aa7a89e32e040d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e55111b_badd1445",
         "filename": "src/objects/map.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b0b925ce_4628ac3d",
+        "filename": "src/objects/map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-23T15:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e55111b_badd1445",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "37bbfc26987ca608cd63397530aa7a89e32e040d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46030854_53133d33",
         "filename": "src/objects/map.h",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "37bbfc26987ca608cd63397530aa7a89e32e040d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2afe2da_9321b94d",
+        "filename": "src/objects/map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-23T15:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46030854_53133d33",
+      "range": {
+        "startLine": 812,
+        "startChar": 9,
+        "endLine": 812,
+        "endChar": 15
+      },
+      "revId": "37bbfc26987ca608cd63397530aa7a89e32e040d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
