@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8308995b_8c347228",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-01-23T20:45:54Z",
+      "side": 1,
+      "message": "Sorry, I gave you the wrong info in the last CL. When discussed a while back, we decided that zero-length is still out-of-bounds. See https://github.com/WebAssembly/bulk-memory-operations/issues/11",
+      "revId": "61ea7c48ad1808c6a3c2a10af1ce180040cf4b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
