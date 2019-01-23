@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b50bad9_9837457e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-23T14:21:11Z",
+      "side": 1,
+      "message": "nit: I cannot seem to find this symbol. Should this be referring to {WasmInstanceObject::wasm_exported_functions} instead?",
+      "range": {
+        "startLine": 1241,
+        "startChar": 47,
+        "endLine": 1241,
+        "endChar": 77
+      },
+      "revId": "d715078ad1ec041ac10e322bea9bd10f0a4db249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e1dae1_863fcc83",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-23T14:21:11Z",
+      "side": 1,
+      "message": "nit: Lets move it to the top of the file to the other forward declarations.",
+      "range": {
+        "startLine": 391,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 26
+      },
+      "revId": "d715078ad1ec041ac10e322bea9bd10f0a4db249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
