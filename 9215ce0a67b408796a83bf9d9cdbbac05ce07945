@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1c5acc1c_e7c74a1f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-23T14:49:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e5f6fad7_3a0bd203",
+      "revId": "9215ce0a67b408796a83bf9d9cdbbac05ce07945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba0d47aa_011e5f56",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "270c219a_1d0551bd",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-23T14:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba0d47aa_011e5f56",
+      "revId": "9215ce0a67b408796a83bf9d9cdbbac05ce07945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1187fd8c_42a926fe",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2019-01-23T14:25:32Z",
       "side": 1,
       "message": "We don\u0027t need to copy arguments into padded, we can just extend arguments.\nThere\u0027s also no need for calling the function again here, just continue below.\n\nActually, I would very much like to do the \"padding\" inside the Visit*WithSpread functions because it\u0027s hard to motivate the pad_missing argument here. What do you think?",
+      "revId": "9215ce0a67b408796a83bf9d9cdbbac05ce07945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b452f7d_a9b3d2c2",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-23T14:49:05Z",
+      "side": 1,
+      "message": "Re: copying the arguments - as the different callee targets need different number of arguments, I don\u0027t think we can just extend the arguments, as this will modify the copy that all calls use. Unless of course we employ some const_cast\u0027ing, which I prefer not to do.\n\nRe: padding - As the number of arguments is dependent on the parameter count of the SFI of the particular function being processed by ProcessCallOrConstruct, I don\u0027t see how this could be moved to the visitor methods, as it would require repeating what ProcessCallOrConstruct does there. Or am I missing some restructuring possibility here?",
+      "parentUuid": "1187fd8c_42a926fe",
       "revId": "9215ce0a67b408796a83bf9d9cdbbac05ce07945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
