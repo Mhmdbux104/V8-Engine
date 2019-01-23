@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bde3238d_a38493cb",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-23T13:58:19Z",
+      "side": 1,
+      "message": "As discussed offline: How does this work?",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "df1d4f9daa96ec97b141d59d6df3236071ceeadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "684244f3_3e808685",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-23T13:58:19Z",
+      "side": 1,
+      "message": "This is still unused.",
+      "range": {
+        "startLine": 1134,
+        "startChar": 0,
+        "endLine": 1135,
+        "endChar": 11
+      },
+      "revId": "df1d4f9daa96ec97b141d59d6df3236071ceeadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "711e6fa6_9863380c",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-23T13:58:19Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 247,
+        "startChar": 38,
+        "endLine": 247,
+        "endChar": 44
+      },
+      "revId": "df1d4f9daa96ec97b141d59d6df3236071ceeadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eb04739_433fa40f",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-23T13:58:19Z",
+      "side": 1,
+      "message": "ClassType::cast already contains this check.",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 39
+      },
+      "revId": "df1d4f9daa96ec97b141d59d6df3236071ceeadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
