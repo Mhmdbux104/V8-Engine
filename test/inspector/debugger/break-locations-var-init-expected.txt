@@ -7,15 +7,15 @@ Running test: testStepInto
 function testFunction() {
   var obj1 = |_|{a : 1};
   var arr1 = |_|[1];
-  var promise = |_|Promise.|C|resolve(1).|C|then(x => x |_|* 2|R|).|C|then(x => x |_|/ 2|R|);
+  var promise = Promise.|C|resolve(1).|C|then(x => x |_|* 2|R|).|C|then(x => x |_|/ 2|R|);
   |_|Promise.|C|resolve(1).|C|then(x => x |_|* 2|R|).|C|then(x => x |_|/ 2|R|);
   |_|promise = Promise.|C|resolve(1).|C|then(x => x |_|* 2|R|).|C|then(x => x |_|/ 2|R|);
   var a = |_|1;
-  const x = |_|(a = 20);
-  var y = |_|(a = 100);
+  const x = (a |_|= 20);
+  var y = (a |_|= 100);
   var z = |_|x + (a = 1) + (a = 2) + (a = 3) + |C|f();
   function f() {
-    for (let { |_|x, |_|y } = |_|{ x: 0, y: 1 }; y |_|> 0; --|_|y) { let z = |_|x + y; }
+    for (let { |_|x, |_|y } = |_|{ x: 0, y: 1 }; y |_|> 0; --|_|y) { let z = x |_|+ y; }
   |R|}
   var b = obj1.|_|a;
   |_|(async function asyncF() {
@@ -40,10 +40,22 @@ testFunction (test.js:3:13)
   var arr1 = #[1];
   var promise = Promise.resolve(1).then(x => x * 2).then(x => x / 2);
 
-testFunction (test.js:4:16)
+testFunction (test.js:4:52)
 (anonymous) (expr.js:0:0)
   var arr1 = [1];
-  var promise = #Promise.resolve(1).then(x => x * 2).then(x => x / 2);
+  var promise = Promise.resolve(1).then(x => x * 2).#then(x => x / 2);
+  Promise.resolve(1).then(x => x * 2).then(x => x / 2);
+
+testFunction (test.js:4:24)
+(anonymous) (expr.js:0:0)
+  var arr1 = [1];
+  var promise = Promise.#resolve(1).then(x => x * 2).then(x => x / 2);
+  Promise.resolve(1).then(x => x * 2).then(x => x / 2);
+
+testFunction (test.js:4:52)
+(anonymous) (expr.js:0:0)
+  var arr1 = [1];
+  var promise = Promise.resolve(1).then(x => x * 2).#then(x => x / 2);
   Promise.resolve(1).then(x => x * 2).then(x => x / 2);
 
 testFunction (test.js:5:2)
@@ -64,16 +76,16 @@ testFunction (test.js:7:10)
   var a = #1;
   const x = (a = 20);
 
-testFunction (test.js:8:12)
+testFunction (test.js:8:15)
 (anonymous) (expr.js:0:0)
   var a = 1;
-  const x = #(a = 20);
+  const x = (a #= 20);
   var y = (a = 100);
 
-testFunction (test.js:9:10)
+testFunction (test.js:9:13)
 (anonymous) (expr.js:0:0)
   const x = (a = 20);
-  var y = #(a = 100);
+  var y = (a #= 100);
   var z = x + (a = 1) + (a = 2) + (a = 3) + f();
 
 testFunction (test.js:10:10)
@@ -110,11 +122,11 @@ testFunction (test.js:10:44)
     for (let { x, y } = { x: 0, y: 1 }; y #> 0; --y) { let z = x + y; }
   }
 
-f (test.js:12:62)
+f (test.js:12:64)
 testFunction (test.js:10:44)
 (anonymous) (expr.js:0:0)
   function f() {
-    for (let { x, y } = { x: 0, y: 1 }; y > 0; --y) { let z = #x + y; }
+    for (let { x, y } = { x: 0, y: 1 }; y > 0; --y) { let z = x #+ y; }
   }
 
 f (test.js:12:49)
