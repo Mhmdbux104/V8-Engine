@@ -26,6 +26,7 @@ struct InterpretedFrameDeleter;
 class NativeModule;
 class SignatureMap;
 class WasmCode;
+struct WasmException;
 struct WasmFeatures;
 class WasmInterpreter;
 struct WasmModule;
@@ -36,6 +37,7 @@ class BreakPoint;
 class JSArrayBuffer;
 class SeqOneByteString;
 class WasmDebugInfo;
+class WasmExceptionTag;
 class WasmInstanceObject;
 class WasmModuleObject;
 
@@ -546,6 +548,22 @@ class WasmExceptionObject : public JSObject {
                                          Handle<HeapObject> exception_tag);
 
   OBJECT_CONSTRUCTORS(WasmExceptionObject, JSObject)
+};
+
+// A WASM exception that has been thrown out of WASM code.
+class WasmExceptionPackage : public JSReceiver {
+ public:
+  static Handle<JSReceiver> New(Isolate* isolate,
+                                Handle<WasmExceptionTag> exception_tag,
+                                int encoded_size);
+
+  // The below getters return {undefined} in case the given exception package
+  // does not carry the requested values (i.e. is of a different type).
+  static Handle<Object> GetExceptionTag(Isolate*, Handle<Object> exception);
+  static Handle<Object> GetExceptionValues(Isolate*, Handle<Object> exception);
+
+  // Determines the size of the array holding all encoded exception values.
+  static uint32_t GetEncodedSize(const wasm::WasmException* exception);
 };
 
 // A WASM function that is wrapped and exported to JavaScript.
