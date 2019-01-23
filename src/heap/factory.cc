@@ -3835,16 +3835,19 @@ Handle<BreakPoint> Factory::NewBreakPoint(int id, Handle<String> condition) {
   return new_break_point;
 }
 
-Handle<StackFrameInfo> Factory::NewStackFrameInfo() {
+Handle<StackFrameInfo> Factory::NewStackFrameInfo(
+    Handle<FrameArray> frame_array, int index) {
   Handle<StackFrameInfo> stack_frame_info = Handle<StackFrameInfo>::cast(
       NewStruct(STACK_FRAME_INFO_TYPE, NOT_TENURED));
-  stack_frame_info->set_line_number(0);
-  stack_frame_info->set_column_number(0);
-  stack_frame_info->set_script_id(0);
-  stack_frame_info->set_script_name(Smi::kZero);
-  stack_frame_info->set_script_name_or_source_url(Smi::kZero);
-  stack_frame_info->set_function_name(Smi::kZero);
-  stack_frame_info->set_flag(0);
+  stack_frame_info->set_frame_array(*frame_array);
+  stack_frame_info->set_frame_index(index);
+
+  // StackFrameInfos also have an ID assigned to them. This ID is
+  // stored in the FrameArray itself, to keep StackFrameInfo minimal.
+  int id = isolate()->last_stack_frame_info_id() + 1;
+  isolate()->set_last_stack_frame_info_id(id);
+  frame_array->SetId(index, Smi::FromInt(id));
+
   return stack_frame_info;
 }
 

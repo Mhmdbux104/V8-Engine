@@ -55,6 +55,7 @@
 #include "src/objects/api-callbacks.h"
 #include "src/objects/embedder-data-array-inl.h"
 #include "src/objects/embedder-data-slot-inl.h"
+#include "src/objects/frame-array-inl.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/js-array-inl.h"
@@ -2924,30 +2925,72 @@ Local<StackTrace> StackTrace::CurrentStackTrace(
 
 // --- S t a c k F r a m e ---
 
+namespace {
+
+static i::Handle<i::FrameArray> FrameArrayFromInfo(
+    i::Isolate* isolate, const StackFrame* stack_frame) {
+  i::Handle<i::StackFrameInfo> frame = Utils::OpenHandle(stack_frame);
+  i::Handle<i::Object> obj(frame->frame_array(), isolate);
+  return i::Handle<i::FrameArray>::cast(obj);
+}
+
+static i::FrameArrayIterator FrameIteratorFromInfo(
+    i::Isolate* isolate, const StackFrame* stack_frame) {
+  i::Handle<i::StackFrameInfo> frame = Utils::OpenHandle(stack_frame);
+  i::Handle<i::FrameArray> frame_array =
+      FrameArrayFromInfo(isolate, stack_frame);
+  return i::FrameArrayIterator(isolate, frame_array, frame->frame_index());
+}
+
+}  // anonymous namespace
+
 int StackFrame::GetLineNumber() const {
-  int v = Utils::OpenHandle(this)->line_number();
+  i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
+  i::FrameArrayIterator it = FrameIteratorFromInfo(isolate, this);
+  if (!it.HasNext()) return Message::kNoLineNumberInfo;
+  int v = it.Frame()->GetLineNumber();
+
+  // For Wasm frames, the line number contains the function index.
+  // We need to make it 1-based to stay backwards compatible.
+  if (IsWasm()) {
+    v = v + 1;
+  }
   return v ? v : Message::kNoLineNumberInfo;
 }
 
 
 int StackFrame::GetColumn() const {
-  int v = Utils::OpenHandle(this)->column_number();
+  i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
+  i::FrameArrayIterator it = FrameIteratorFromInfo(isolate, this);
+  if (!it.HasNext()) return Message::kNoLineNumberInfo;
+  int v = it.Frame()->GetColumnNumber();
+
+  // For Wasm frames, the column number contains the byte offset (1-based).
+  // This is not provided by the iterator so we have to retrieve it manually.
+  if (IsWasm()) {
+    v = it.Frame()->GetPosition() + 1;
+  }
   return v ? v : Message::kNoLineNumberInfo;
 }
 
 
 int StackFrame::GetScriptId() const {
-  int v = Utils::OpenHandle(this)->script_id();
+  i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
+  i::FrameArrayIterator it = FrameIteratorFromInfo(isolate, this);
+  if (!it.HasNext()) return Message::kNoScriptIdInfo;
+  int v = it.Frame()->GetScriptId();
   return v ? v : Message::kNoScriptIdInfo;
 }
 
 Local<String> StackFrame::GetScriptName() const {
   i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
   EscapableHandleScope scope(reinterpret_cast<Isolate*>(isolate));
-  i::Handle<i::StackFrameInfo> self = Utils::OpenHandle(this);
-  i::Handle<i::Object> obj(self->script_name(), isolate);
-  return obj->IsString()
-             ? scope.Escape(Local<String>::Cast(Utils::ToLocal(obj)))
+  i::FrameArrayIterator it = FrameIteratorFromInfo(isolate, this);
+  if (!it.HasNext()) return Local<String>();
+
+  i::Handle<i::Object> name = it.Frame()->GetFileName();
+  return name->IsString()
+             ? scope.Escape(Local<String>::Cast(Utils::ToLocal(name)))
              : Local<String>();
 }
 
@@ -2955,10 +2998,12 @@ Local<String> StackFrame::GetScriptName() const {
 Local<String> StackFrame::GetScriptNameOrSourceURL() const {
   i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
   EscapableHandleScope scope(reinterpret_cast<Isolate*>(isolate));
-  i::Handle<i::StackFrameInfo> self = Utils::OpenHandle(this);
-  i::Handle<i::Object> obj(self->script_name_or_source_url(), isolate);
-  return obj->IsString()
-             ? scope.Escape(Local<String>::Cast(Utils::ToLocal(obj)))
+  i::FrameArrayIterator it = FrameIteratorFromInfo(isolate, this);
+  if (!it.HasNext()) return Local<String>();
+
+  i::Handle<i::Object> name_or_url = it.Frame()->GetScriptNameOrSourceUrl();
+  return name_or_url->IsString()
+             ? scope.Escape(Local<String>::Cast(Utils::ToLocal(name_or_url)))
              : Local<String>();
 }
 
@@ -2966,21 +3011,39 @@ Local<String> StackFrame::GetScriptNameOrSourceURL() const {
 Local<String> StackFrame::GetFunctionName() const {
   i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
   EscapableHandleScope scope(reinterpret_cast<Isolate*>(isolate));
-  i::Handle<i::StackFrameInfo> self = Utils::OpenHandle(this);
-  i::Handle<i::Object> obj(self->function_name(), isolate);
-  return obj->IsString()
-             ? scope.Escape(Local<String>::Cast(Utils::ToLocal(obj)))
+  i::FrameArrayIterator it = FrameIteratorFromInfo(isolate, this);
+  if (!it.HasNext()) return Local<String>();
+
+  i::Handle<i::Object> function_name = it.Frame()->GetFunctionName();
+  if (!IsWasm()) {
+    function_name = i::JSFunction::GetDebugName(
+        i::Handle<i::JSFunction>::cast(it.Frame()->GetFunction()));
+  }
+
+  return function_name->IsString()
+             ? scope.Escape(Local<String>::Cast(Utils::ToLocal(function_name)))
              : Local<String>();
 }
 
-bool StackFrame::IsEval() const { return Utils::OpenHandle(this)->is_eval(); }
-
-bool StackFrame::IsConstructor() const {
-  return Utils::OpenHandle(this)->is_constructor();
+bool StackFrame::IsEval() const {
+  i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
+  i::FrameArrayIterator it = FrameIteratorFromInfo(isolate, this);
+  if (!it.HasNext()) return false;
+  return it.Frame()->IsEval();
 }
 
-bool StackFrame::IsWasm() const { return Utils::OpenHandle(this)->is_wasm(); }
+bool StackFrame::IsConstructor() const {
+  i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
+  i::FrameArrayIterator it = FrameIteratorFromInfo(isolate, this);
+  if (!it.HasNext()) return false;
+  return it.Frame()->IsConstructor();
+}
 
+bool StackFrame::IsWasm() const {
+  i::Isolate* isolate = Utils::OpenHandle(this)->GetIsolate();
+  i::Handle<i::FrameArray> frame_array = FrameArrayFromInfo(isolate, this);
+  return frame_array->IsWasmFrame(Utils::OpenHandle(this)->frame_index());
+}
 
 // --- J S O N ---
 
@@ -9578,7 +9641,10 @@ debug::ConsoleCallArguments::ConsoleCallArguments(
           args.length() - 1) {}
 
 int debug::GetStackFrameId(v8::Local<v8::StackFrame> frame) {
-  return Utils::OpenHandle(*frame)->id();
+  i::Isolate* isolate = Utils::OpenHandle(*frame)->GetIsolate();
+  i::Handle<i::FrameArray> frame_array = FrameArrayFromInfo(isolate, *frame);
+  return i::Smi::ToInt(
+      frame_array->Id(Utils::OpenHandle(*frame)->frame_index()));
 }
 
 v8::Local<v8::StackTrace> debug::GetDetailedStackTrace(

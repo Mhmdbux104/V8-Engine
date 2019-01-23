@@ -16,17 +16,8 @@ namespace internal {
 class StackFrameInfo : public Struct {
  public:
   NEVER_READ_ONLY_SPACE
-  DECL_INT_ACCESSORS(line_number)
-  DECL_INT_ACCESSORS(column_number)
-  DECL_INT_ACCESSORS(script_id)
-  DECL_ACCESSORS(script_name, Object)
-  DECL_ACCESSORS(script_name_or_source_url, Object)
-  DECL_ACCESSORS(function_name, Object)
-  DECL_BOOLEAN_ACCESSORS(is_eval)
-  DECL_BOOLEAN_ACCESSORS(is_constructor)
-  DECL_BOOLEAN_ACCESSORS(is_wasm)
-  DECL_INT_ACCESSORS(flag)
-  DECL_INT_ACCESSORS(id)
+  DECL_ACCESSORS(frame_array, Object)
+  DECL_INT_ACCESSORS(frame_index)
 
   DECL_CAST(StackFrameInfo)
 
@@ -35,27 +26,16 @@ class StackFrameInfo : public Struct {
   DECL_VERIFIER(StackFrameInfo)
 
   // Layout description.
-#define STACK_FRAME_INFO_FIELDS(V)            \
-  V(kLineNumberIndex, kTaggedSize)            \
-  V(kColumnNumberIndex, kTaggedSize)          \
-  V(kScriptIdIndex, kTaggedSize)              \
-  V(kScriptNameIndex, kTaggedSize)            \
-  V(kScriptNameOrSourceUrlIndex, kTaggedSize) \
-  V(kFunctionNameIndex, kTaggedSize)          \
-  V(kFlagIndex, kTaggedSize)                  \
-  V(kIdIndex, kTaggedSize)                    \
-  /* Total size. */                           \
+#define STACK_FRAME_INFO_FIELDS(V) \
+  V(kFrameArrayIndex, kTaggedSize) \
+  V(kFrameIndexIndex, kTaggedSize) \
+  /* Total size. */                \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(Struct::kHeaderSize, STACK_FRAME_INFO_FIELDS)
 #undef STACK_FRAME_INFO_FIELDS
 
  private:
-  // Bit position in the flag, from least significant bit position.
-  static const int kIsEvalBit = 0;
-  static const int kIsConstructorBit = 1;
-  static const int kIsWasmBit = 2;
-
   OBJECT_CONSTRUCTORS(StackFrameInfo, Struct);
 };
 
