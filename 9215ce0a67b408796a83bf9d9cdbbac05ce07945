@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5f6fad7_3a0bd203",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-23T14:25:32Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you treat the receiver as a special case.",
+      "revId": "9215ce0a67b408796a83bf9d9cdbbac05ce07945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba0d47aa_011e5f56",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-23T14:25:32Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to inline this function, it\u0027s used only once and contains just a loop.",
+      "revId": "9215ce0a67b408796a83bf9d9cdbbac05ce07945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1187fd8c_42a926fe",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-23T14:25:32Z",
+      "side": 1,
+      "message": "We don\u0027t need to copy arguments into padded, we can just extend arguments.\nThere\u0027s also no need for calling the function again here, just continue below.\n\nActually, I would very much like to do the \"padding\" inside the Visit*WithSpread functions because it\u0027s hard to motivate the pad_missing argument here. What do you think?",
+      "revId": "9215ce0a67b408796a83bf9d9cdbbac05ce07945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
