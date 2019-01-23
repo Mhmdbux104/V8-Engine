@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2ea64058_c8b6d003",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-23T14:29:24Z",
+      "side": 1,
+      "message": "Ah yes, thanks. Comment was out of date. (a vestige of a local refactoring before finishing the CL).",
+      "parentUuid": "7b50bad9_9837457e",
+      "range": {
+        "startLine": 1241,
+        "startChar": 47,
+        "endLine": 1241,
+        "endChar": 77
+      },
+      "revId": "d715078ad1ec041ac10e322bea9bd10f0a4db249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12e1dae1_863fcc83",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "d715078ad1ec041ac10e322bea9bd10f0a4db249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c17a3df_169ffe16",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-23T14:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12e1dae1_863fcc83",
+      "range": {
+        "startLine": 391,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 26
+      },
+      "revId": "d715078ad1ec041ac10e322bea9bd10f0a4db249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
