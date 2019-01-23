@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "e42fb980_14c3383a",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-23T14:01:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9072d5b9_1eb0b75b",
+      "revId": "89fd06039a47b7e198339db591c5c18ee06f3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a18cf21c_87dd488d",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-23T14:01:18Z",
+      "side": 1,
+      "message": "The buildbot failures were caused by this overzealous DCHECK, which I removed now.",
+      "range": {
+        "startLine": 1546,
+        "startChar": 6,
+        "endLine": 1546,
+        "endChar": 40
+      },
+      "revId": "89fd06039a47b7e198339db591c5c18ee06f3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b8bb296_ceb77130",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 2
@@ -36,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "e54590e1_e9c2d013",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-23T14:01:18Z",
+      "side": 1,
+      "message": "Done. Also applied it to some other places throughout this file.",
+      "parentUuid": "3b8bb296_ceb77130",
+      "revId": "89fd06039a47b7e198339db591c5c18ee06f3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d3a1ef3_f35572a3",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 2
@@ -47,6 +106,24 @@
       "writtenOn": "2019-01-23T12:28:20Z",
       "side": 1,
       "message": "Can\u0027t we have better typing here by introducing proper casting and type-checking for WasmExceptionPackage, which whould check that the tag and values symbol is there?",
+      "revId": "89fd06039a47b7e198339db591c5c18ee06f3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c658674_5e9e7d0b",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-23T14:01:18Z",
+      "side": 1,
+      "message": "I tried to implement this just now. On top of needing an additional property lookup for the type-check, the cast method would need to be handlified. There is no un-handlified way of determining of the given JSReceiver has the required properties. I left a TODO in this regard, because eventually we would want the tag and the value to be internal properties instead of symbols anyways. Once we are there, this will become easier. Are you fine with just having a TODO in this regard for now?",
+      "parentUuid": "1d3a1ef3_f35572a3",
       "revId": "89fd06039a47b7e198339db591c5c18ee06f3960",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
