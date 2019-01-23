@@ -45,9 +45,6 @@ class PreParserIdentifier {
   static PreParserIdentifier Await() {
     return PreParserIdentifier(kAwaitIdentifier);
   }
-  static PreParserIdentifier Let() {
-    return PreParserIdentifier(kLetIdentifier);
-  }
   static PreParserIdentifier Async() {
     return PreParserIdentifier(kAsyncIdentifier);
   }
@@ -67,7 +64,6 @@ class PreParserIdentifier {
   }
   bool IsConstructor() const { return type_ == kConstructorIdentifier; }
   bool IsAwait() const { return type_ == kAwaitIdentifier; }
-  bool IsLet() const { return type_ == kLetIdentifier; }
   bool IsName() const { return type_ == kNameIdentifier; }
   bool IsPrivateName() const { return type_ == kPrivateNameIdentifier; }
 
@@ -79,7 +75,6 @@ class PreParserIdentifier {
     kArgumentsIdentifier,
     kConstructorIdentifier,
     kAwaitIdentifier,
-    kLetIdentifier,
     kAsyncIdentifier,
     kNameIdentifier,
     kPrivateNameIdentifier
@@ -111,9 +106,7 @@ class PreParserExpression {
     return PreParserExpression(TypeField::encode(kSpreadExpression));
   }
 
-  static PreParserExpression FromIdentifier(const PreParserIdentifier& id,
-                                            VariableProxy* variable,
-                                            Zone* zone) {
+  static PreParserExpression FromIdentifier(const PreParserIdentifier& id) {
     return PreParserExpression(TypeField::encode(kIdentifierExpression) |
                                IdentifierTypeField::encode(id.type_));
   }
@@ -317,7 +310,7 @@ class PreParserExpression {
 
   // More dummy implementations of things PreParser doesn't need to track:
   void SetShouldEagerCompile() {}
-  void mark_as_iife() {}
+  void mark_as_oneshot_iife() {}
 
   int position() const { return kNoSourcePosition; }
   void set_function_token_position(int position) {}
@@ -1119,10 +1112,11 @@ class PreParser : public ParserBase<PreParser> {
     return PreParserStatement::Default();
   }
 
-  V8_INLINE void GetUnexpectedTokenMessage(Token::Value token,
-                                           MessageTemplate* message,
-                                           Scanner::Location* location,
-                                           const char** arg) {}
+  V8_INLINE void ReportUnexpectedTokenAt(
+      Scanner::Location location, Token::Value token,
+      MessageTemplate message = MessageTemplate::kUnexpectedToken) {
+    ReportUnidentifiableError();
+  }
   V8_INLINE void ParseAndRewriteGeneratorFunctionBody(
       int pos, FunctionKind kind, PreParserScopedStatementList* body) {
     ParseStatementList(body, Token::RBRACE);
@@ -1288,10 +1282,6 @@ class PreParser : public ParserBase<PreParser> {
 
   V8_INLINE bool IsAwait(const PreParserIdentifier& identifier) const {
     return identifier.IsAwait();
-  }
-
-  V8_INLINE bool IsLet(const PreParserIdentifier& identifier) const {
-    return identifier.IsLet();
   }
 
   // Returns true if the expression is of type "this.foo".
@@ -1567,7 +1557,12 @@ class PreParser : public ParserBase<PreParser> {
 
   PreParserExpression ExpressionFromIdentifier(
       const PreParserIdentifier& name, int start_position,
-      InferName infer = InferName::kYes);
+      InferName infer = InferName::kYes) {
+    if (name.string_ != nullptr) {
+      expression_scope()->NewVariable(name.string_, start_position);
+    }
+    return PreParserExpression::FromIdentifier(name);
+  }
 
   V8_INLINE Variable* DeclareCatchVariableName(
       Scope* scope, const PreParserIdentifier& identifier) {

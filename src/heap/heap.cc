@@ -1644,7 +1644,7 @@ void Heap::UpdateSurvivalStatistics(int start_new_space_size) {
 
 bool Heap::PerformGarbageCollection(
     GarbageCollector collector, const v8::GCCallbackFlags gc_callback_flags) {
-  int freed_global_handles = 0;
+  size_t freed_global_handles = 0;
 
   if (!IsYoungGenerationCollector(collector)) {
     PROFILE(isolate_, CodeMovingGCEvent());
@@ -2411,13 +2411,18 @@ void Heap::UnregisterArrayBuffer(JSArrayBuffer buffer) {
 
 void Heap::ConfigureInitialOldGenerationSize() {
   if (!old_generation_size_configured_ && tracer()->SurvivalEventsRecorded()) {
-    old_generation_allocation_limit_ =
+    const size_t new_limit =
         Max(OldGenerationSizeOfObjects() +
                 heap_controller()->MinimumAllocationLimitGrowingStep(
                     CurrentHeapGrowingMode()),
             static_cast<size_t>(
                 static_cast<double>(old_generation_allocation_limit_) *
                 (tracer()->AverageSurvivalRatio() / 100)));
+    if (new_limit < old_generation_allocation_limit_) {
+      old_generation_allocation_limit_ = new_limit;
+    } else {
+      old_generation_size_configured_ = true;
+    }
   }
 }
 
@@ -3882,13 +3887,11 @@ void Heap::IterateStrongRoots(RootVisitor* v, VisitMode mode) {
       isolate_->global_handles()->IterateStrongRoots(v);
       break;
     case VISIT_ALL_IN_SCAVENGE:
+    case VISIT_ALL_IN_MINOR_MC_MARK:
       isolate_->global_handles()->IterateNewSpaceStrongAndDependentRoots(v);
       break;
-    case VISIT_ALL_IN_MINOR_MC_MARK:
-      // Global handles are processed manually by the minor MC.
-      break;
     case VISIT_ALL_IN_MINOR_MC_UPDATE:
-      // Global handles are processed manually by the minor MC.
+      isolate_->global_handles()->IterateAllNewSpaceRoots(v);
       break;
     case VISIT_ALL_IN_SWEEP_NEWSPACE:
     case VISIT_ALL:

@@ -28,8 +28,6 @@ PreParserIdentifier GetSymbolHelper(Scanner* scanner,
   // - 'contextual' keywords (and may contain escaped; treated in 2nd switch.)
   // - 'contextual' keywords, but may not be escaped (3rd switch).
   switch (scanner->current_token()) {
-    case Token::LET:
-      return PreParserIdentifier::Let();
     case Token::AWAIT:
       return PreParserIdentifier::Await();
     case Token::ASYNC:
@@ -46,9 +44,6 @@ PreParserIdentifier GetSymbolHelper(Scanner* scanner,
     return PreParserIdentifier::Name();
   }
   if (scanner->literal_contains_escapes()) {
-    if (string == avf->let_string()) {
-      return PreParserIdentifier::Let();
-    }
     return PreParserIdentifier::Default();
   }
   if (string == avf->eval_string()) {
@@ -408,15 +403,6 @@ PreParserBlock PreParser::BuildParameterInitializationBlock(
 bool PreParser::IdentifierEquals(const PreParserIdentifier& identifier,
                                  const AstRawString* other) {
   return identifier.string_ == other;
-}
-
-PreParserExpression PreParser::ExpressionFromIdentifier(
-    const PreParserIdentifier& name, int start_position, InferName infer) {
-  DCHECK_IMPLIES(name.string_ == nullptr, has_error());
-  if (name.string_ == nullptr) return PreParserExpression::Default();
-  VariableProxy* proxy =
-      expression_scope()->NewVariable(name.string_, start_position);
-  return PreParserExpression::FromIdentifier(name, proxy, zone());
 }
 
 }  // namespace internal

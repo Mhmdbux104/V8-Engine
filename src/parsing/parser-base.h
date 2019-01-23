@@ -947,9 +947,6 @@ class ParserBase {
   }
 
   V8_NOINLINE void ReportUnexpectedToken(Token::Value token);
-  V8_NOINLINE void ReportUnexpectedTokenAt(
-      Scanner::Location location, Token::Value token,
-      MessageTemplate message = MessageTemplate::kUnexpectedToken);
 
   void ValidateFormalParameters(LanguageMode language_mode,
                                 const FormalParametersT& parameters,
@@ -1157,6 +1154,10 @@ class ParserBase {
   StatementT ParseForAwaitStatement(
       ZonePtrList<const AstRawString>* labels,
       ZonePtrList<const AstRawString>* own_labels);
+
+  V8_INLINE bool IsLet(const AstRawString* identifier) const {
+    return identifier == ast_value_factory()->let_string();
+  }
 
   void DesugarBindingInForEachStatement(ForInfo* for_info, BlockT* body_block,
                                         ExpressionT* each_variable) {
@@ -1453,20 +1454,7 @@ ParserBase<Impl>::FunctionState::~FunctionState() {
 
 template <typename Impl>
 void ParserBase<Impl>::ReportUnexpectedToken(Token::Value token) {
-  return ReportUnexpectedTokenAt(scanner_->location(), token);
-}
-
-template <typename Impl>
-void ParserBase<Impl>::ReportUnexpectedTokenAt(
-    Scanner::Location source_location, Token::Value token,
-    MessageTemplate message) {
-  const char* arg = nullptr;
-  impl()->GetUnexpectedTokenMessage(token, &message, &source_location, &arg);
-  if (Impl::IsPreParser()) {
-    impl()->ReportUnidentifiableError();
-  } else {
-    impl()->ReportMessageAt(source_location, message, arg);
-  }
+  return impl()->ReportUnexpectedTokenAt(scanner_->location(), token);
 }
 
 template <typename Impl>
@@ -1854,7 +1842,7 @@ ParserBase<Impl>::ParseArrowParametersWithRest(
   // as the formal parameters of'(x, y, ...z) => foo', and is not itself a
   // valid expression.
   if (peek() != Token::RPAREN || PeekAhead() != Token::ARROW) {
-    ReportUnexpectedTokenAt(ellipsis, Token::ELLIPSIS);
+    impl()->ReportUnexpectedTokenAt(ellipsis, Token::ELLIPSIS);
     return impl()->FailureExpression();
   }
 
@@ -2221,7 +2209,7 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
     case ParsePropertyKind::kValue:
     case ParsePropertyKind::kShorthand:
     case ParsePropertyKind::kSpread:
-      ReportUnexpectedTokenAt(
+      impl()->ReportUnexpectedTokenAt(
           Scanner::Location(name_token_position, name_expression->position()),
           name_token);
       return impl()->NullLiteralProperty();
@@ -2868,7 +2856,9 @@ ParserBase<Impl>::ParseUnaryOrPrefixExpression() {
     }
 
     if (peek() == Token::EXP) {
-      ReportUnexpectedToken(Next());
+      impl()->ReportMessageAt(
+          Scanner::Location(pos, peek_end_position()),
+          MessageTemplate::kUnexpectedTokenUnaryExponentiation);
       return impl()->FailureExpression();
     }
 
@@ -3057,7 +3047,11 @@ ParserBase<Impl>::ParseLeftHandSideContinuation(ExpressionT result) {
           // function literal eagerly, we can also compile it eagerly.
           if (result->IsFunctionLiteral()) {
             result->AsFunctionLiteral()->SetShouldEagerCompile();
-            result->AsFunctionLiteral()->mark_as_iife();
+            if (scope()->is_script_scope()) {
+              // A non-top-level iife is likely to be executed multiple times
+              // and so shouldn`t be optimized as one-shot.
+              result->AsFunctionLiteral()->mark_as_oneshot_iife();
+            }
           }
         }
         bool has_spread;
@@ -3487,16 +3481,6 @@ void ParserBase<Impl>::ParseVariableDeclarations(
 
     int decl_pos = peek_position();
     ExpressionT pattern = ParseBindingPattern();
-
-    if (IsLexicalVariableMode(parsing_result->descriptor.mode)) {
-      if (impl()->IsIdentifier(pattern)) {
-        if (impl()->IsLet(impl()->AsIdentifier(pattern))) {
-          impl()->ReportMessageAt(
-              Scanner::Location(bindings_start, end_position()),
-              MessageTemplate::kLetInLexicalBinding);
-        }
-      }
-    }
 
     Scanner::Location variable_loc = scanner()->location();
 
@@ -3930,7 +3914,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
     // ASI inserts `;` after arrow parameters if a line terminator is found.
     // `=> ...` is never a valid expression, so report as syntax error.
     // If next token is not `=>`, it's a syntax error anyways.
-    ReportUnexpectedTokenAt(scanner_->peek_location(), Token::ARROW);
+    impl()->ReportUnexpectedTokenAt(scanner_->peek_location(), Token::ARROW);
     return impl()->FailureExpression();
   }
 
@@ -4376,11 +4360,6 @@ ParserBase<Impl>::ParsePossibleDestructuringSubPattern(
       }
       IdentifierT identifier = impl()->AsIdentifier(result);
       ClassifyParameter(identifier, begin, end_position());
-      if (impl()->IsLet(identifier)) {
-        expression_scope()->RecordLexicalDeclarationError(
-            Scanner::Location(begin, end_position()),
-            MessageTemplate::kLetInLexicalBinding);
-      }
     } else {
       DCHECK(result->IsProperty());
       expression_scope()->RecordDeclarationError(
