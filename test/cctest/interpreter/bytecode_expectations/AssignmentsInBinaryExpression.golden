@@ -47,7 +47,7 @@ bytecodes: [
   /*   30 E> */ B(StackCheck),
   /*   42 S> */ B(LdaSmi), I8(55),
                 B(Star), R(0),
-  /*   54 S> */ B(LdaSmi), I8(100),
+  /*   57 S> */ B(LdaSmi), I8(100),
                 B(Star), R(0),
                 B(Star), R(1),
   /*   74 S> */ B(Return),

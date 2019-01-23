@@ -299,7 +299,7 @@ bytecodes: [
                 B(Star), R(12),
                 B(Mov), R(16), R(3),
   /*   22 E> */ B(StackCheck),
-  /*   31 S> */ B(Mov), R(3), R(0),
+                B(Mov), R(3), R(0),
   /*   42 S> */ B(LdaFalse),
                 B(Star), R(19),
                 B(Mov), R(2), R(17),

@@ -53,8 +53,8 @@ assertEquals(42, get);
 
 assertEquals([
   "a0",
-  "b10", "h4b17", "h16b17", // [[Has]]
-  "c10", "j4c16", "j14c16", // [[Get]]
+  "b17", "h4b17", "h16b17", // [[Has]]
+  "c16", "j4c16", "j14c16", // [[Get]]
   "d0", "l4d11", "l17d11",  // [[Set]]
   "g0"
 ], log);
