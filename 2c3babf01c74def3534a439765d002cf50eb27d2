@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b3f8c0f_6e88ac8d",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-23T10:48:52Z",
+      "side": 1,
+      "message": "if (!has_error() \u0026\u0026",
+      "revId": "2c3babf01c74def3534a439765d002cf50eb27d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
