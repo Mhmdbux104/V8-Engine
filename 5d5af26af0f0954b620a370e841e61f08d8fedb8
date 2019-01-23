@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2232715_6b85d114",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-23T15:37:54Z",
+      "side": 1,
+      "message": "not sure I like this change, it makes it easy to forget to write target_scope and get weird bugs. Was there anything wrong with the old recursion, or is this a performance thing?",
+      "range": {
+        "startLine": 1065,
+        "startChar": 9,
+        "endLine": 1065,
+        "endChar": 21
+      },
+      "revId": "5d5af26af0f0954b620a370e841e61f08d8fedb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c918f9f5_bc39f953",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-23T15:37:54Z",
+      "side": 1,
+      "message": "could language mode change in between somehow? I assume you can\u0027t go from strict back to sloppy, but I\u0027m not 100% sure :)",
+      "range": {
+        "startLine": 1148,
+        "startChar": 16,
+        "endLine": 1148,
+        "endChar": 29
+      },
+      "revId": "5d5af26af0f0954b620a370e841e61f08d8fedb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c96e39_0886d081",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-23T15:37:54Z",
+      "side": 1,
+      "message": "nit: this could be a do-while",
+      "range": {
+        "startLine": 1148,
+        "startChar": 4,
+        "endLine": 1148,
+        "endChar": 9
+      },
+      "revId": "5d5af26af0f0954b620a370e841e61f08d8fedb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
