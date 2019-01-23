@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3cfb5bdd_42476d6e",
+        "filename": "src/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-23T06:58:25Z",
+      "side": 1,
+      "message": "No strong opinion; chromium style guide says its preferred if C compatibility is not needed and its used heavily in the V8 code base.",
+      "parentUuid": "c1e6dd7d_44f8a240",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "d20246c13bc1996c8bd075f2e1cc99d53fdef2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d18c3a0_2b2d85cf",
         "filename": "src/json-stringifier.cc",
         "patchSetId": 1
