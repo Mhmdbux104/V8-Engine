@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48988fe6_0b8b6570",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-23T17:52:10Z",
+      "side": 1,
+      "message": "I think you could just reuse ProcessCallVarArgs (if you make it pass through the with_spread argument).",
+      "revId": "532adee29c06c28510080b985ce369b440301583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "832856ad_cb58459d",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-23T17:52:10Z",
+      "side": 1,
+      "message": "Please add a DCHECK_LT(0, arguments.size()) here.",
+      "revId": "532adee29c06c28510080b985ce369b440301583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be343cd7_40c47d20",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-23T17:52:10Z",
+      "side": 1,
+      "message": "Let\u0027s explain why we do this. How about:\n\nWe don\u0027t know what the spread element produces. Therefore we pretend that\nthe function is called with the maximal number of parameters and that we have no information about the parameters that were not explicitly provided.",
+      "revId": "532adee29c06c28510080b985ce369b440301583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6855c64_3a1d029f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-23T17:52:10Z",
+      "side": 1,
+      "message": "This is the wrong vector. But you can replace this whole loop by:\npadded.pop_back();  // Remove the spread element.\npadded.resize(parameter_count);  // Fill with empty hints.\n\nBTW, we should briefly talk about the JS \"arguments\" vector.",
+      "range": {
+        "startLine": 439,
+        "startChar": 31,
+        "endLine": 439,
+        "endChar": 40
+      },
+      "revId": "532adee29c06c28510080b985ce369b440301583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b86328e0_c8e55ef6",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-23T17:52:10Z",
+      "side": 1,
+      "message": "TODO(mslekova): Support new.target",
+      "revId": "532adee29c06c28510080b985ce369b440301583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
