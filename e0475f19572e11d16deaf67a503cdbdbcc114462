@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b52faab8_52b09b6a",
+        "filename": "test/mjsunit/wasm/anyfunc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119499
+      },
+      "writtenOn": "2019-01-23T12:29:31Z",
+      "side": 1,
+      "message": "Something looks weird here.",
+      "revId": "e0475f19572e11d16deaf67a503cdbdbcc114462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
