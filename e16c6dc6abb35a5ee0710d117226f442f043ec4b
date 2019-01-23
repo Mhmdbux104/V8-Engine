@@ -34,6 +34,24 @@
       "revId": "e16c6dc6abb35a5ee0710d117226f442f043ec4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75037a68_d5f76180",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2549,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-23T15:08:57Z",
+      "side": 1,
+      "message": "I renamed the function to ValueTypes::IsSubtype and moved it to src/wasm/value-type.h.\n\nI agree. Let\u0027s see what the numbers say. Maybe an optimization is not even necessary.",
+      "parentUuid": "1fb513cb_02d75acc",
+      "revId": "e16c6dc6abb35a5ee0710d117226f442f043ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
