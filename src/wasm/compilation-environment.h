@@ -100,7 +100,7 @@ class CompilationState {
   using callback_t = std::function<void(CompilationEvent, const WasmError*)>;
   ~CompilationState();
 
-  void CancelAndWait();
+  void AbortCompilation();
 
   void SetError(uint32_t func_index, const WasmError& error);
 
