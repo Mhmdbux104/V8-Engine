@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01ac3abb_7cb82520",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-23T15:36:46Z",
+      "side": 0,
+      "message": "Please keep this part which handles compile-time constants, we should never pass an out-of-range constant.",
+      "revId": "dd59ff29a5074b2fcd21090da3c1c84aafaa9e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
