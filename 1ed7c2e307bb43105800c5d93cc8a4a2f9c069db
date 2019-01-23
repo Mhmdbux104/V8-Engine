@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2b3677d1_8ab9d1e4",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-23T13:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa87eb72_23e5eabd",
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ddaa446_9a7857ef",
         "filename": "src/regexp/jsregexp.cc",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf5efad3_76918a15",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-23T13:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ddaa446_9a7857ef",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 301,
+        "endChar": 50
+      },
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -89,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "8ea50cf0_b8c3fde5",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6688,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-23T13:57:42Z",
+      "side": 1,
+      "message": "We can\u0027t stack allocate because the subclass is selected at runtime in the branch below. So `macro_assembler` must be a pointer type, and unique_ptr gives us automatic lifetime management.",
+      "parentUuid": "440d95e1_0e687a7c",
+      "range": {
+        "startLine": 6688,
+        "startChar": 40,
+        "endLine": 6688,
+        "endChar": 55
+      },
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85d01e59_6fd42e00",
         "filename": "src/regexp/jsregexp.cc",
         "patchSetId": 3
@@ -106,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "0ae511cb_00b04dd3",
+        "filename": "src/regexp/jsregexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6693,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-23T13:57:42Z",
+      "side": 1,
+      "message": "Better safe than sorry :p Done",
+      "parentUuid": "85d01e59_6fd42e00",
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b6c6539_22f4a7fe",
         "filename": "src/regexp/jsregexp.h",
         "patchSetId": 3
@@ -120,6 +204,24 @@
       "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6504589b_c071e7b5",
+        "filename": "src/regexp/jsregexp.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-23T13:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b6c6539_22f4a7fe",
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -170,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "be6a624d_e338bafb",
+        "filename": "src/regexp/regexp-macro-assembler-irregexp.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-23T13:57:42Z",
+      "side": 1,
+      "message": "Done. Trick2, remove newlines and run git-cl format :)",
+      "parentUuid": "b5b15316_8d96955b",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69b46bf9_e92302d7",
         "filename": "test/cctest/cctest.status",
         "patchSetId": 3
@@ -205,6 +331,24 @@
     },
     {
       "key": {
+        "uuid": "3f8841a0_d7e6e270",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-23T13:57:42Z",
+      "side": 1,
+      "message": "These tests explicitly generate native code at runtime using the native regexp assemblers, which is disallowed by --jitless and thus lite mode.\n\n\u003e Can we just change these tests to not use interpreted regexp? Long-term we should extend the test coverage to interpreted regexp as much as possible.\n\nDid you mean \u0027to use interpreted regexp\u0027? They currently explicitly use only native regexp assemblers. I had a quick look and I *think* it should be possible, but not trivial since e.g. there\u0027s no matching method for NativeRegExpMacroAssembler::Execute in the the interpreter assembler.\n\nI do want to add a new bot that passes the --regexp-interpret-all flag to replace our current interpreted regexp bot. That should give us plenty of coverage, don\u0027t you think?",
+      "parentUuid": "bfb46de0_c7df1536",
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1174f869_c1acb064",
         "filename": "test/cctest/test-thread-termination.cc",
         "patchSetId": 3
@@ -216,6 +360,30 @@
       "writtenOn": "2019-01-22T09:40:55Z",
       "side": 1,
       "message": "This is something we should fix.",
+      "range": {
+        "startLine": 857,
+        "startChar": 2,
+        "endLine": 857,
+        "endChar": 56
+      },
+      "revId": "1ed7c2e307bb43105800c5d93cc8a4a2f9c069db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "102a4a16_c45ac567",
+        "filename": "test/cctest/test-thread-termination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-23T13:57:42Z",
+      "side": 1,
+      "message": "Filed https://crbug.com/v8/8724. What\u0027s the main limitation of not supporting preemption / how is preemption used? Terminating isolates with long-running regexps? Switching between multiple on the same thread during regexp execution?",
+      "parentUuid": "1174f869_c1acb064",
       "range": {
         "startLine": 857,
         "startChar": 2,
