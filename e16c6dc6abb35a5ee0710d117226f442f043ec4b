@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5b697bb_bbe8e3e4",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2549,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-23T13:47:05Z",
+      "side": 1,
+      "message": "Note: If this turns out to regress performance, we can play the trick of encoding subtyping in the representation of the ValueType (I think we do this in AsmType for example). Or we could have a static array of bitsets which encodes subtypes, such that this check becomes:\nreturn kSubTypes[expected] \u0026 (1 \u003c\u003c actual);\n\nBut for now this implementation is probably ok.",
+      "revId": "e16c6dc6abb35a5ee0710d117226f442f043ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
