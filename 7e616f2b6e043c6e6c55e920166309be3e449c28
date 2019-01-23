@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9b7873c_2374ca89",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-23T18:36:07Z",
+      "side": 1,
+      "message": "I assume this is the last occurrence of V8_INTERPRETED_REGEXP, right? We can remove it once we remove the bot that still sets it, right?\n\nI\u0027d add a testing variant for interpreted regexp now, and enable that on 1 or 2 standard builders. Then we can remove that builder.",
+      "range": {
+        "startLine": 1096,
+        "startChar": 7,
+        "endLine": 1096,
+        "endChar": 28
+      },
+      "revId": "7e616f2b6e043c6e6c55e920166309be3e449c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
