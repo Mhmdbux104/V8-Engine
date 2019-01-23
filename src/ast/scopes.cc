@@ -963,14 +963,11 @@ Variable* Scope::DeclareVariable(
   DCHECK(!GetDeclarationScope()->is_being_lazily_parsed());
   DCHECK(!GetDeclarationScope()->was_lazily_parsed());
 
-  if (mode == VariableMode::kVar && !is_declaration_scope()) {
-    return GetDeclarationScope()->DeclareVariable(
-        declaration, proxy, mode, kind, init, was_added,
-        sloppy_mode_block_scope_function_redefinition, ok);
-  }
-  DCHECK(!is_catch_scope());
-  DCHECK(!is_with_scope());
-  DCHECK(is_declaration_scope() ||
+  Scope* target_scope =
+      mode == VariableMode::kVar ? GetDeclarationScope() : this;
+  DCHECK(!target_scope->is_catch_scope());
+  DCHECK(!target_scope->is_with_scope());
+  DCHECK(target_scope->is_declaration_scope() ||
          (IsLexicalVariableMode(mode) && is_block_scope()));
 
   DCHECK_NOT_NULL(proxy->raw_name());
@@ -983,25 +980,25 @@ Variable* Scope::DeclareVariable(
   // in a module (assuming they are not exported), we must still mark these as
   // assigned because they might be accessed by a lazily parsed top-level
   // function, which, for efficiency, we preparse without variable tracking.
-  if (is_script_scope() || is_module_scope()) {
+  if (target_scope->is_script_scope() || target_scope->is_module_scope()) {
     if (mode != VariableMode::kConst) proxy->set_is_assigned();
   }
 
-  Variable* var = LookupLocal(name);
+  Variable* var = target_scope->LookupLocal(name);
   // Declare the variable in the declaration scope.
   *was_added = var == nullptr;
   if (V8_LIKELY(*was_added)) {
-    if (V8_UNLIKELY(is_eval_scope() && is_sloppy(language_mode()) &&
-                    mode == VariableMode::kVar)) {
+    if (V8_UNLIKELY(target_scope->is_eval_scope() &&
+                    is_sloppy(language_mode()) && mode == VariableMode::kVar)) {
       // In a var binding in a sloppy direct eval, pollute the enclosing scope
       // with this new binding by doing the following:
       // The proxy is bound to a lookup variable to force a dynamic declaration
       // using the DeclareEvalVar or DeclareEvalFunction runtime functions.
       DCHECK_EQ(NORMAL_VARIABLE, kind);
-      var = NonLocal(proxy->raw_name(), VariableMode::kDynamic);
+      var = target_scope->NonLocal(proxy->raw_name(), VariableMode::kDynamic);
     } else {
       // Declare the name.
-      var = DeclareLocal(name, mode, kind, was_added, init);
+      var = target_scope->DeclareLocal(name, mode, kind, was_added, init);
       DCHECK(*was_added);
     }
   } else {
@@ -1049,7 +1046,7 @@ Variable* Scope::DeclareVariable(
   // same variable if it is declared several times. This is not a
   // semantic issue, but it may be a performance issue since it may
   // lead to repeated DeclareEvalVar or DeclareEvalFunction calls.
-  decls_.Add(declaration);
+  target_scope->decls_.Add(declaration);
   declaration->set_var(var);
   proxy->BindTo(var);
   return var;
@@ -1062,17 +1059,16 @@ Variable* Scope::DeclareVariableName(const AstRawString* name,
   DCHECK(!already_resolved_);
   DCHECK(GetDeclarationScope()->is_being_lazily_parsed());
 
-  if (mode == VariableMode::kVar && !is_declaration_scope()) {
-    return GetDeclarationScope()->DeclareVariableName(name, mode, was_added,
-                                                      kind);
-  }
-  DCHECK(!is_with_scope());
-  DCHECK(!is_eval_scope());
-  DCHECK(is_declaration_scope() || IsLexicalVariableMode(mode));
-  DCHECK(scope_info_.is_null());
+  Scope* target_scope =
+      mode == VariableMode::kVar ? GetDeclarationScope() : this;
+
+  DCHECK(!target_scope->is_with_scope());
+  DCHECK(!target_scope->is_eval_scope());
+  DCHECK(target_scope->is_declaration_scope() || IsLexicalVariableMode(mode));
+  DCHECK(target_scope->scope_info_.is_null());
 
   // Declare the variable in the declaration scope.
-  Variable* var = DeclareLocal(name, mode, kind, was_added);
+  Variable* var = target_scope->DeclareLocal(name, mode, kind, was_added);
   if (!*was_added) {
     if (IsLexicalVariableMode(mode) || IsLexicalVariableMode(var->mode())) {
       // Duplicate functions are allowed in the sloppy mode, but if this is not
@@ -1139,6 +1135,16 @@ Variable* Scope::NewTemporary(const AstRawString* name,
 }
 
 Declaration* Scope::CheckConflictingVarDeclarations() {
+  bool is_sloppy_eval = is_eval_scope() && is_sloppy(language_mode());
+  // In case of a regular function/script, check all scopes except for the scope
+  // in which the var ends up being declared.
+  Scope* end = this;
+  // In the case of eval, check all scopes up to and including the next
+  // declaration scope.
+  if (is_sloppy_eval) {
+    while (end->is_eval_scope()) end = end->outer_scope_->GetDeclarationScope();
+    end = end->outer_scope_;
+  }
   for (Declaration* decl : decls_) {
     // Lexical vs lexical conflicts within the same scope have already been
     // captured in Parser::Declare. The only conflicts we still need to check
@@ -1147,7 +1153,7 @@ Declaration* Scope::CheckConflictingVarDeclarations() {
     if (decl->IsVariableDeclaration() &&
         decl->AsVariableDeclaration()->AsNested() != nullptr) {
       current = decl->AsVariableDeclaration()->AsNested()->scope();
-    } else if (is_eval_scope() && is_sloppy(language_mode())) {
+    } else if (is_sloppy_eval) {
       if (IsLexicalVariableMode(decl->var()->mode())) continue;
       current = outer_scope_;
     }
@@ -1155,16 +1161,12 @@ Declaration* Scope::CheckConflictingVarDeclarations() {
     DCHECK(decl->var()->mode() == VariableMode::kVar ||
            decl->var()->mode() == VariableMode::kDynamic);
     // Iterate through all scopes until and including the declaration scope.
-    while (true) {
+    while (current != end) {
       // There is a conflict if there exists a non-VAR binding.
       Variable* other_var =
           current->LookupInScopeOrScopeInfo(decl->var()->raw_name());
       if (other_var != nullptr && IsLexicalVariableMode(other_var->mode())) {
         return decl;
-      }
-      if (current->is_declaration_scope() &&
-          !(current->is_eval_scope() && is_sloppy(current->language_mode()))) {
-        break;
       }
       current = current->outer_scope();
     }
@@ -1251,14 +1253,6 @@ int Scope::ContextChainLengthUntilOutermostSloppyEval() const {
   }
 
   return result;
-}
-
-DeclarationScope* Scope::GetDeclarationScope() {
-  Scope* scope = this;
-  while (!scope->is_declaration_scope()) {
-    scope = scope->outer_scope();
-  }
-  return scope->AsDeclarationScope();
 }
 
 const DeclarationScope* Scope::GetClosureScope() const {

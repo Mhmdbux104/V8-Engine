@@ -471,7 +471,13 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   // Find the first function, script, eval or (declaration) block scope. This is
   // the scope where var declarations will be hoisted to in the implementation.
-  DeclarationScope* GetDeclarationScope();
+  DeclarationScope* GetDeclarationScope() {
+    Scope* scope = this;
+    while (!scope->is_declaration_scope()) {
+      scope = scope->outer_scope();
+    }
+    return scope->AsDeclarationScope();
+  }
 
   // Find the first non-block declaration scope. This should be either a script,
   // function, or eval scope. Same as DeclarationScope(), but skips declaration
