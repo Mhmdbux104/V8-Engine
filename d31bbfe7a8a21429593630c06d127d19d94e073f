@@ -22,6 +22,30 @@
       "revId": "d31bbfe7a8a21429593630c06d127d19d94e073f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baf63737_4618f883",
+        "filename": "tools/avg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-23T13:45:49Z",
+      "side": 0,
+      "message": "Yes, this caused some outputs to be parsed incorrectly.\nAfter your comment I have revised the regular expression further to be able to parse the\noutput from console#time / console#timeEnd pairs.",
+      "parentUuid": "6a0fa0b9_0bff29bc",
+      "range": {
+        "startLine": 200,
+        "startChar": 27,
+        "endLine": 200,
+        "endChar": 29
+      },
+      "revId": "d31bbfe7a8a21429593630c06d127d19d94e073f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

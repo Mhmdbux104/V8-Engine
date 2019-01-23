@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e335fda1_04730c65",
+        "filename": "tools/avg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-23T13:45:49Z",
+      "side": 1,
+      "message": "I found out I don\u0027t need numpy, importing math instead.",
+      "parentUuid": "77711c19_3ca6e464",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "8c91cda371ee3d73c151e00b9d217208475e3215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "478282af_79ee2ca0",
         "filename": "tools/avg.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "8c91cda371ee3d73c151e00b9d217208475e3215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9a0b932_6fbf13b2",
+        "filename": "tools/avg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-23T13:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "478282af_79ee2ca0",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "8c91cda371ee3d73c151e00b9d217208475e3215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5135250f_cd105dd4",
+        "filename": "tools/avg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-23T13:45:49Z",
+      "side": 1,
+      "message": "Thanks, done!",
+      "parentUuid": "4440c78e_7e5b1a9a",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 25
+      },
+      "revId": "8c91cda371ee3d73c151e00b9d217208475e3215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e5c6923_07660a2a",
         "filename": "tools/avg.py",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "19832165_0c8a1733",
+        "filename": "tools/avg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-23T13:45:49Z",
+      "side": 1,
+      "message": "I\u0027ll do a separate CL for that.",
+      "parentUuid": "8e5c6923_07660a2a",
+      "range": {
+        "startLine": 166,
+        "startChar": 40,
+        "endLine": 166,
+        "endChar": 41
+      },
+      "revId": "8c91cda371ee3d73c151e00b9d217208475e3215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe3a76ba_058921a9",
         "filename": "tools/avg.py",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "8c91cda371ee3d73c151e00b9d217208475e3215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cdf2083_5507a5bd",
+        "filename": "tools/avg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-23T13:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe3a76ba_058921a9",
+      "range": {
+        "startLine": 185,
+        "startChar": 7,
+        "endLine": 185,
+        "endChar": 19
+      },
+      "revId": "8c91cda371ee3d73c151e00b9d217208475e3215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
