@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1a1772d_6c114004",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-23T15:39:02Z",
+      "side": 1,
+      "message": "nit: expected value as lhs",
+      "range": {
+        "startLine": 296,
+        "startChar": 26,
+        "endLine": 296,
+        "endChar": 40
+      },
+      "revId": "37bbfc26987ca608cd63397530aa7a89e32e040d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e55111b_badd1445",
+        "filename": "src/objects/map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-23T15:39:02Z",
+      "side": 1,
+      "message": "nit: enum class for new enums?",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "37bbfc26987ca608cd63397530aa7a89e32e040d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46030854_53133d33",
+        "filename": "src/objects/map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-23T15:39:02Z",
+      "side": 1,
+      "message": "nit: you should not need \"inline\" as the definition is already inlined in the class declaration (implicit inline).",
+      "range": {
+        "startLine": 812,
+        "startChar": 9,
+        "endLine": 812,
+        "endChar": 15
+      },
+      "revId": "37bbfc26987ca608cd63397530aa7a89e32e040d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
