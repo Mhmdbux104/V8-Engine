@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ef2cd6c9_a9896d96",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-24T12:45:16Z",
+      "side": 1,
+      "message": "Please try to reduce duplicated code here, e.g.\n\n  procs \u003d [\n    loader,\n    NameFilterProc(args) if args else None,\n    StatusFileFilterProc(options.slow_tests, options.pass_fail_tests),\n  ]\n\n  if options.infra_staging:\n    procs +\u003d [\n      StagingVariantProc(self._variants),\n      self._create_shard_proc(options),\n    ]\n  else:\n    procs +\u003d [\n      self._create_shard_proc(options),\n      VariantProc(self._variants),\n    ]\n\n  procs +\u003d [\n    StatusFileFilterProc(options.slow_tests, options.pass_fail_tests),\n    self._create_predictable_filter(),\n    self._create_seed_proc(options),\n    sigproc,\n  ] + indicators + [\n    results,\n    self._create_timeout_proc(options),\n    self._create_rerun_proc(options),\n    execproc,\n  ]",
+      "revId": "318de74144f40038f366163514614f441f72cba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08e91795_979db884",
         "filename": "tools/testrunner/testproc/variant.py",
         "patchSetId": 4
