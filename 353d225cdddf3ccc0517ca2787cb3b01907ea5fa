@@ -53,6 +53,40 @@
     },
     {
       "key": {
+        "uuid": "95780587_48afb1f9",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-24T09:22:48Z",
+      "side": 1,
+      "message": "Don\u0027t we already have an equality operator defined for Number operands?",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83c684d1_434a7eb2",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-24T09:22:48Z",
+      "side": 1,
+      "message": "q: Just making sure, this will go away once we reach the final step to ElementSizeLog2, right?",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9cbc232e_6bab3ce5",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 2
@@ -64,6 +98,23 @@
       "writtenOn": "2019-01-24T08:12:17Z",
       "side": 1,
       "message": "Would it make sense to typeswitch on \u0027offset\u0027 and implement IsUnaligned for Smis as well? This would save 3 builtin calls, wdyt?",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f9c24fc_3ce7feec",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-24T09:22:48Z",
+      "side": 1,
+      "message": "Also here, would just \u0027\u003c\u0027 work?",
       "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -98,6 +149,24 @@
       "writtenOn": "2019-01-24T08:12:17Z",
       "side": 1,
       "message": "Same typeswitch argument as above.",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77790b4c_28b608e4",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-24T09:22:48Z",
+      "side": 1,
+      "message": "Under the assumption that this will be removed in a follow-up, I think it\u0027d be fine to land it in this form (but we should be careful around V8 branch cut timing).",
+      "parentUuid": "291328e9_7d73f42b",
       "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
