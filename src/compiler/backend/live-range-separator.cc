@@ -49,8 +49,9 @@ void CreateSplinter(TopLevelLiveRange* range, RegisterAllocationData* data,
       range->SetSplinter(splinter);
     }
     Zone* zone = data->allocation_zone();
-    TRACE("creating splinter for range %d between %d and %d\n", range->vreg(),
-          start.ToInstructionIndex(), end.ToInstructionIndex());
+    TRACE("creating splinter %d for range %d between %d and %d\n",
+          range->splinter()->vreg(), range->vreg(), start.ToInstructionIndex(),
+          end.ToInstructionIndex());
     range->Splinter(start, end, zone);
   }
 }
@@ -73,7 +74,10 @@ void SplinterLiveRange(TopLevelLiveRange* range, RegisterAllocationData* data) {
   LifetimePosition last_cut = LifetimePosition::Invalid();
 
   while (interval != nullptr) {
+    // We have to cache these here, as splintering might destroy the original
+    // interval below.
     UseInterval* next_interval = interval->next();
+    LifetimePosition interval_end = interval->end();
     const InstructionBlock* first_block =
         code->GetInstructionBlock(interval->FirstGapIndex());
     const InstructionBlock* last_block =
@@ -97,6 +101,14 @@ void SplinterLiveRange(TopLevelLiveRange* range, RegisterAllocationData* data) {
           last_cut = LifetimePosition::Invalid();
         }
       }
+    }
+    // If we reach the end of an interval with a first_cut and last_cut set, it
+    // means that we can splinter to the end of the interval, as the value dies
+    // in this control flow branch.
+    if (first_cut.IsValid()) {
+      CreateSplinter(range, data, first_cut, interval_end);
+      first_cut = LifetimePosition::Invalid();
+      last_cut = LifetimePosition::Invalid();
     }
     interval = next_interval;
   }
