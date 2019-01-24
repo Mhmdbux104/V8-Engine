@@ -9,7 +9,7 @@
 // Usage:
 //
 // Run the test runner to generate the results:
-// $ tools/run-tests.py --gn test262 --json-test-results=tools/.test262-results.json
+// $ tools/run-tests.py test262 --json-test-results=tools/.test262-results.json
 //
 // Run this script to print the formatted results:
 // $ node tools/test262-results-parser.js .test262-results.json

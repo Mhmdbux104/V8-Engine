@@ -281,9 +281,6 @@ class BaseTestRunner(object):
     return parser
 
   def _add_parser_default_options(self, parser):
-    parser.add_option("--gn", help="Scan out.gn for the last built"
-                      " configuration",
-                      default=False, action="store_true")
     parser.add_option("--outdir", help="Base directory with compile output",
                       default="out")
     parser.add_option("--buildbot", help="DEPRECATED!",
@@ -400,10 +397,6 @@ class BaseTestRunner(object):
   # Each path is provided in two versions: <path> and <path>/mode for buildbot.
   def _possible_outdirs(self, options):
     def outdirs():
-      if options.gn:
-        yield self._get_gn_outdir()
-        return
-
       yield options.outdir
       if options.arch and options.mode:
         yield os.path.join(options.outdir,
@@ -415,21 +408,6 @@ class BaseTestRunner(object):
       # buildbot option
       if options.mode:
         yield os.path.join(self.basedir, outdir, options.mode)
-
-  def _get_gn_outdir(self):
-    gn_out_dir = os.path.join(self.basedir, DEFAULT_OUT_GN)
-    latest_timestamp = -1
-    latest_config = None
-    for gn_config in os.listdir(gn_out_dir):
-      gn_config_dir = os.path.join(gn_out_dir, gn_config)
-      if not os.path.isdir(gn_config_dir):
-        continue
-      if os.path.getmtime(gn_config_dir) > latest_timestamp:
-        latest_timestamp = os.path.getmtime(gn_config_dir)
-        latest_config = gn_config
-    if latest_config:
-      print(">>> Latest GN build found: %s" % latest_config)
-      return os.path.join(DEFAULT_OUT_GN, latest_config)
 
   def _do_load_build_config(self, outdir, verbose=False):
     build_config_path = os.path.join(outdir, "v8_build_config.json")
