@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54ec314f_87443045",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-24T18:32:36Z",
+      "side": 1,
+      "message": "Please just summarize this in one sentence. The details are in the design doc.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "5f530ad3bd8dd0de812cc3d52b15c2c443ebd35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f02c250_f81b7025",
+        "filename": "test/cctest/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-24T18:32:36Z",
+      "side": 1,
+      "message": "sorted(testnames)\n\nsorting might have been there for a reason, i.e. to make sure the test order is deterministic. The names are in mem anyways, and that\u0027s negligible.",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "5f530ad3bd8dd0de812cc3d52b15c2c443ebd35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c62e9e5d_6dcafa2a",
+        "filename": "test/debugger/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-24T18:32:36Z",
+      "side": 1,
+      "message": "Fly-by comment: This file walk with sorted dirs and files should be shared in some utility method. Maybe in a separate refactoring.",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "5f530ad3bd8dd0de812cc3d52b15c2c443ebd35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "802d6898_857699d8",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-24T18:32:36Z",
+      "side": 1,
+      "message": "Please sort paths before creating the tests. The names in memory are negligible.",
+      "range": {
+        "startLine": 50,
+        "startChar": 32,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "5f530ad3bd8dd0de812cc3d52b15c2c443ebd35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

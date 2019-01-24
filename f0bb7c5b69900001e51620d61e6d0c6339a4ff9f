@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6439a901_2fafbe05",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-24T18:32:36Z",
+      "side": 0,
+      "message": "Can you check by what this was sorted? We might need to still sort this before creating the tests. E.g. the output of os.listdir if that\u0027s not deterministic.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "f0bb7c5b69900001e51620d61e6d0c6339a4ff9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c332d2aa_fdba0b85",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-24T18:32:36Z",
+      "side": 0,
+      "message": "Uff, I\u0027m not a fan of iterating over sets when the order is important. Python sets are not even guaranteed to be stable (though in CPython they happen to be).\n\nI think the old code needs improvement and we need to sort the testnames before iterating.\n\nI\u0027m not really sure how we can get duplicates in this set? Can we at all? I.e. is it reasonable to use a set? If yes we could rather implement this by remembering the \"seen\" test paths in a set, but still already yielding the test case as soon as we see the first occurrence of a path.",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 21
+      },
+      "revId": "f0bb7c5b69900001e51620d61e6d0c6339a4ff9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
