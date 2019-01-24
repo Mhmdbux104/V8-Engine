@@ -1591,6 +1591,12 @@ void JSHeapBroker::Retire() {
   mode_ = kRetired;
 }
 
+void JSHeapBroker::Maintain() {
+  CHECK_EQ(mode_, kRetired);
+  TRACE(this, "Entering maintenance mode.");
+  mode_ = kSerialized;
+}
+
 bool JSHeapBroker::SerializingAllowed() const { return mode() == kSerializing; }
 
 void JSHeapBroker::SetNativeContextRef() {

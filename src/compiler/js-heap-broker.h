@@ -625,6 +625,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker : public NON_EXPORTED_BASE(ZoneObject) {
   void StartSerializing();
   void StopSerializing();
   void Retire();
+  void Maintain();
   bool SerializingAllowed() const;
 
   // Returns nullptr iff handle unknown.
