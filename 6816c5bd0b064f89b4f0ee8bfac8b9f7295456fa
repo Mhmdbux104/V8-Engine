@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d151a0d8_42d0fb89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-24T11:36:49Z",
+      "side": 1,
+      "message": "Note: I fixed this overly long title.",
+      "revId": "6816c5bd0b064f89b4f0ee8bfac8b9f7295456fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
