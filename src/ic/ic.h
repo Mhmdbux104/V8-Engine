@@ -134,9 +134,10 @@ class IC {
   bool IsStoreIC() const { return IsStoreICKind(kind_); }
   bool IsStoreOwnIC() const { return IsStoreOwnICKind(kind_); }
   bool IsKeyedStoreIC() const { return IsKeyedStoreICKind(kind_); }
+  bool IsHasPropertyIC() const { return IsHasPropertyICKind(kind_); }
   bool is_keyed() const {
     return IsKeyedLoadIC() || IsKeyedStoreIC() ||
-           IsStoreInArrayLiteralICKind(kind_);
+           IsStoreInArrayLiteralICKind(kind_) || IsHasPropertyIC();
   }
   bool ShouldRecomputeHandler(Handle<String> name);
 
@@ -401,6 +402,35 @@ class StoreInArrayLiteralIC : public KeyedStoreIC {
   Handle<Code> slow_stub() const override {
     return BUILTIN_CODE(isolate(), StoreInArrayLiteralIC_Slow);
   }
+};
+
+class HasPropertyIC : public IC {
+ public:
+  HasPropertyIC(Isolate* isolate, Handle<FeedbackVector> vector,
+                FeedbackSlot slot)
+      : IC(isolate, vector, slot, FeedbackSlotKind::kHasProperty) {}
+
+  V8_WARN_UNUSED_RESULT MaybeHandle<Object> HasProperty(Handle<Object> object,
+                                                        Handle<Object> key);
+
+ protected:
+  Handle<Code> slow_stub() const {
+    return BUILTIN_CODE(isolate(), HasProperty);
+  }
+
+  MaybeHandle<Object> CheckHasProperty(Handle<Object> object,
+                                       Handle<Name> name);
+
+  // receiver is HeapObject because it could be a String or a JSObject
+  void UpdateHasElement(Handle<HeapObject> receiver);
+
+ private:
+  friend class IC;
+
+  Handle<Object> HasElementHandler(Handle<Map> receiver_map);
+
+  void HasElementPolymorphicHandlers(MapHandles* receiver_maps,
+                                     MaybeObjectHandles* handlers);
 };
 
 }  // namespace internal
