@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1b4154e8_2248c370",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-01-24T14:18:50Z",
+      "side": 1,
+      "message": "It appears Torque only support Tagged field types at this time.\nMy attempt yielded this error:\n\n    Torque error: field \"byte_length\" of class \"JSArrayBuffer\" must be a subtype of Tagged (other types not yet supported)",
+      "parentUuid": "68cb7c4d_de759895",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9d33d18_e33f106c",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2019-01-24T08:12:17Z",
       "side": 1,
       "message": "qq: The CSA version throws a kInvalidTypedArrayLength (RangeError) if the offset \u003c 0. This is not specced but is it expected behavior anywhere?",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2119b5c3_0511dfcc",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-01-24T14:18:50Z",
+      "side": 1,
+      "message": "If the question whether the `offset \u003c 0` was removed, that check still remains, it\u0027s just in ConstructByArrayBuffer (caller of IsUnaligned):\n\n        // 6. Let offset be ? ToIndex(byteOffset).\n        offset \u003d ToInteger_Inline(context, byteOffset, kTruncateMinusZero);\n        if (offset \u003c 0) goto IfInvalidOffset; // \u003c--- HERE\n\nIf the question is why change error from invalid length to invalid offset, I was changed it thinking it made more sense.  WDYT?",
+      "parentUuid": "a9d33d18_e33f106c",
       "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "03a01a06_3c59cb38",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-01-24T14:18:50Z",
+      "side": 1,
+      "message": "Done. In general for this CL, I tried to port these calculations/tests as close to the CSA version, as I suspect these builtin calls were used to reduce the amount of generated code from handling Smi/HeapNumbers.",
+      "parentUuid": "95780587_48afb1f9",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83c684d1_434a7eb2",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 2
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "f5770796_20ea963a",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-01-24T14:18:50Z",
+      "side": 1,
+      "message": "Correct. This will be replaced with a fast intptr bitwise AND.",
+      "parentUuid": "83c684d1_434a7eb2",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cbc232e_6bab3ce5",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 2
@@ -98,6 +170,24 @@
       "writtenOn": "2019-01-24T08:12:17Z",
       "side": 1,
       "message": "Would it make sense to typeswitch on \u0027offset\u0027 and implement IsUnaligned for Smis as well? This would save 3 builtin calls, wdyt?",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b04d4a6_3d409c91",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-01-24T14:18:50Z",
+      "side": 1,
+      "message": "Just as Jakob mentioned below, these built-in calls will be removed in follow-up with much a faster and smaller (less branching on Number or Smi) uintptr operations.",
+      "parentUuid": "9cbc232e_6bab3ce5",
       "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "0171514e_caa6ad17",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-01-24T14:18:50Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5f9c24fc_3ce7feec",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "648da32d_b7b1dade",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 2
@@ -135,6 +243,24 @@
       "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0bb629f_bda92a4f",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-01-24T14:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "648da32d_b7b1dade",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
