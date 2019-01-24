@@ -269,6 +269,8 @@ class BaseTestRunner(object):
       return utils.EXIT_CODE_INTERNAL_ERROR
     except KeyboardInterrupt:
       return utils.EXIT_CODE_INTERRUPTED
+    except Exception:
+      return utils.EXIT_CODE_INTERNAL_ERROR
     finally:
       command.tear_down()
 
