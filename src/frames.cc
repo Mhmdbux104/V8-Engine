@@ -8,6 +8,7 @@
 #include <sstream>
 
 #include "src/base/bits.h"
+#include "src/compiler.h"
 #include "src/deoptimizer.h"
 #include "src/frames-inl.h"
 #include "src/ic/ic-stats.h"
@@ -1280,6 +1281,14 @@ FrameSummary::JavaScriptFrameSummary::JavaScriptFrameSummary(
       is_constructor_(is_constructor) {
   DCHECK(abstract_code->IsBytecodeArray() ||
          Code::cast(abstract_code)->kind() != Code::OPTIMIZED_FUNCTION);
+  // TODO(v8:8510): Move this to the SourcePosition getter.
+  if (abstract_code->IsBytecodeArray()) {
+    if (FLAG_enable_lazy_source_positions) {
+      BytecodeArray bytecode = BytecodeArray::cast(abstract_code);
+      // Access the SourcePositionTable to force its regeneration.
+      bytecode->SourcePositionTable(isolate, function->shared());
+    }
+  }
 }
 
 bool FrameSummary::JavaScriptFrameSummary::is_subject_to_debugging() const {
