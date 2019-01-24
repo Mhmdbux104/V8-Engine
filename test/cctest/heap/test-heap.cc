@@ -197,7 +197,7 @@ HEAP_TEST(TestNewSpaceRefsInCopiedCode) {
   masm.Push(value);
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 
@@ -221,7 +221,7 @@ static void CheckFindCodeObject(Isolate* isolate) {
   __ nop();  // supported on all architectures
 
   CodeDesc desc;
-  assm.GetCode(isolate, &desc);
+  assm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
   CHECK(code->IsCode());
@@ -4224,7 +4224,7 @@ static Handle<Code> DummyOptimizedCode(Isolate* isolate) {
   masm.Push(isolate->factory()->undefined_value());
   masm.Push(isolate->factory()->undefined_value());
   masm.Drop(2);
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code = isolate->factory()->NewCode(
       desc, Code::OPTIMIZED_FUNCTION, masm.CodeObject());
   CHECK(code->IsCode());
@@ -6001,7 +6001,7 @@ Handle<Code> GenerateDummyImmovableCode(Isolate* isolate) {
   }
 
   CodeDesc desc;
-  assm.GetCode(isolate, &desc);
+  assm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code = isolate->factory()->NewCode(
       desc, Code::STUB, Handle<Code>(), Builtins::kNoBuiltinId,
       MaybeHandle<ByteArray>(), DeoptimizationData::Empty(isolate), kImmovable);

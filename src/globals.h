@@ -783,18 +783,46 @@ enum ParseRestriction {
 struct CodeDesc {
   byte* buffer = nullptr;
   int buffer_size = 0;
+
+  // The instruction area contains executable code plus inlined metadata.
+
   int instr_size = 0;
-  int reloc_size = 0;
+
+  // Metadata packed into the instructions area.
+
+  int safepoint_table_offset = 0;
+  int safepoint_table_size = 0;
+
+  int handler_table_offset = 0;
+  int handler_table_size = 0;
+
+  int constant_pool_offset = 0;
   int constant_pool_size = 0;
+
+  int code_comments_offset = 0;
   int code_comments_size = 0;
-  byte* unwinding_info = 0;
+
+  // Relocation info is located at the end of the buffer and not part of the
+  // instructions area.
+  // TODO(jgruber): Investigate packing this into the instructions area like the
+  // above.
+
+  int reloc_offset = 0;
+  int reloc_size = 0;
+
+  // Unwinding information.
+
+  byte* unwinding_info = nullptr;
   int unwinding_info_size = 0;
+
   Assembler* origin = nullptr;
-  int constant_pool_offset() const {
-    return code_comments_offset() - constant_pool_size;
-  }
-  int code_comments_offset() const { return instr_size - code_comments_size; }
 };
+
+#ifdef DEBUG
+void VerifyCodeDesc(const CodeDesc* desc);
+#else
+inline void VerifyCodeDesc(const CodeDesc* desc) {}
+#endif
 
 // State for inline cache call sites. Aliased as IC::State.
 enum InlineCacheState {

@@ -272,7 +272,7 @@ class OffHeapTrampolineGenerator {
     }
 
     CodeDesc desc;
-    masm_.GetCode(isolate_, &desc);
+    masm_.GetCodeNoSafepointAndHandlerTables(isolate_, &desc);
     return desc;
   }
 

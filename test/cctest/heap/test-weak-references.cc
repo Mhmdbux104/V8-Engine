@@ -56,7 +56,7 @@ TEST(WeakReferencesBasic) {
     Assembler assm(AssemblerOptions{});
     assm.nop();  // supported on all architectures
     CodeDesc desc;
-    assm.GetCode(isolate, &desc);
+    assm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
     Handle<Code> code =
         isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
     CHECK(code->IsCode());
