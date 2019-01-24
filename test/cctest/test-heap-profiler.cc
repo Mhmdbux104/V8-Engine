@@ -3910,7 +3910,7 @@ TEST(WeakReference) {
   i::Assembler assm(i::AssemblerOptions{});
   assm.nop();  // supported on all architectures
   i::CodeDesc desc;
-  assm.GetCode(i_isolate, &desc);
+  assm.GetCodeNoSafepointAndHandlerTables(i_isolate, &desc);
   i::Handle<i::Code> code =
       factory->NewCode(desc, i::Code::STUB, i::Handle<i::Code>());
   CHECK(code->IsCode());

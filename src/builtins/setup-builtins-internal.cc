@@ -78,7 +78,7 @@ Handle<Code> BuildPlaceholder(Isolate* isolate, int32_t builtin_index) {
     masm.Call(kJavaScriptCallCodeStartRegister);
   }
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code = isolate->factory()->NewCode(
       desc, Code::BUILTIN, masm.CodeObject(), builtin_index);
   return scope.CloseAndEscape(code);
@@ -116,7 +116,8 @@ Code BuildWithMacroAssembler(Isolate* isolate, int32_t builtin_index,
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCode(isolate, &desc, MacroAssembler::kNoSafepointTable,
+               handler_table_offset);
 
   static constexpr bool kIsNotTurbofanned = false;
   static constexpr int kStackSlots = 0;
@@ -147,7 +148,7 @@ Code BuildAdaptor(Isolate* isolate, int32_t builtin_index,
   DCHECK(!masm.has_frame());
   Builtins::Generate_Adaptor(&masm, builtin_address, exit_frame_type);
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code = isolate->factory()->NewCode(
       desc, Code::BUILTIN, masm.CodeObject(), builtin_index);
   PostBuildProfileAndTracing(isolate, *code, name);

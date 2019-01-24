@@ -155,7 +155,7 @@ class TrapHandlerTest : public TestWithIsolate,
     __ Pop(scratch);
     __ Ret();
     CodeDesc desc;
-    masm.GetCode(nullptr, &desc);
+    masm.GetCodeNoSafepointAndHandlerTables(nullptr, &desc);
     recovery_buffer_->MakeExecutable();
     g_recovery_address =
         reinterpret_cast<Address>(desc.buffer + recovery_offset);
@@ -282,7 +282,7 @@ TEST_P(TrapHandlerTest, TestTrapHandlerRecovery) {
   __ Pop(scratch);
   __ Ret();
   CodeDesc desc;
-  masm.GetCode(nullptr, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(nullptr, &desc);
 
   SetupTrapHandler(GetParam());
   trap_handler::ProtectedInstructionData protected_instruction{crash_offset,
@@ -308,7 +308,7 @@ TEST_P(TrapHandlerTest, TestReleaseHandlerData) {
   __ Pop(scratch);
   __ Ret();
   CodeDesc desc;
-  masm.GetCode(nullptr, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(nullptr, &desc);
 
   trap_handler::ProtectedInstructionData protected_instruction{crash_offset,
                                                                recovery_offset};
@@ -340,7 +340,7 @@ TEST_P(TrapHandlerTest, TestNoThreadInWasmFlag) {
   __ Pop(scratch);
   __ Ret();
   CodeDesc desc;
-  masm.GetCode(nullptr, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(nullptr, &desc);
 
   trap_handler::ProtectedInstructionData protected_instruction{crash_offset,
                                                                recovery_offset};
@@ -368,7 +368,7 @@ TEST_P(TrapHandlerTest, TestCrashInWasmNoProtectedInstruction) {
   __ Pop(scratch);
   __ Ret();
   CodeDesc desc;
-  masm.GetCode(nullptr, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(nullptr, &desc);
 
   trap_handler::ProtectedInstructionData protected_instruction{no_crash_offset,
                                                                recovery_offset};
@@ -396,7 +396,7 @@ TEST_P(TrapHandlerTest, TestCrashInWasmWrongCrashType) {
   __ Pop(scratch);
   __ Ret();
   CodeDesc desc;
-  masm.GetCode(nullptr, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(nullptr, &desc);
 
   trap_handler::ProtectedInstructionData protected_instruction{crash_offset,
                                                                recovery_offset};
@@ -448,7 +448,7 @@ TEST_P(TrapHandlerTest, TestCrashInOtherThread) {
   __ Pop(scratch);
   __ Ret();
   CodeDesc desc;
-  masm.GetCode(nullptr, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(nullptr, &desc);
 
   trap_handler::ProtectedInstructionData protected_instruction{crash_offset,
                                                                recovery_offset};
