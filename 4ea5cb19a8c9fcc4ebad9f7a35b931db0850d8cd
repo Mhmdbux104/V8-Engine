@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "354a0685_50c86653",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997d5b1b_e1ce52d2",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fc76be9_fef719e7",
         "filename": "src/compiler.cc",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9044a168_66450fca",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "As discussed elsewhere this matches the Compile function, so I\u0027ll leave as is. I\u0027ve added a DCHECK for the empty source position table.",
+      "parentUuid": "0fc76be9_fef719e7",
+      "range": {
+        "startLine": 1122,
+        "startChar": 2,
+        "endLine": 1123,
+        "endChar": 0
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e54484fa_4a03ed93",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bfdf3f8_f9f3b22a",
+      "range": {
+        "startLine": 1140,
+        "startChar": 17,
+        "endLine": 1140,
+        "endChar": 23
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac05cbd4_4fdaab7d",
         "filename": "src/compiler.cc",
         "patchSetId": 8
@@ -91,6 +163,30 @@
       "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7946749_0eae9eb5",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "It\u0027s not easy to check without a dynamic_cast on UnoptimizedCompilationJob or adding a type check function to it. It should be excluded by the previous DCHECK(shared_info-\u003eHasBytecodeArray()). I\u0027ve updated the comment to remove the asm-js data part.",
+      "parentUuid": "ac05cbd4_4fdaab7d",
+      "range": {
+        "startLine": 1149,
+        "startChar": 39,
+        "endLine": 1149,
+        "endChar": 53
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "cc76c698_84106f69",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb5930a1_4dea1afb",
+      "range": {
+        "startLine": 1150,
+        "startChar": 2,
+        "endLine": 1150,
+        "endChar": 52
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ae72a50_41bfc3aa",
         "filename": "src/compiler.cc",
         "patchSetId": 8
@@ -137,6 +257,30 @@
       "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ee4ae9_65d94bfa",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "As discussed offline, this is normal for compiler.cc so leaving as is.",
+      "parentUuid": "0ae72a50_41bfc3aa",
+      "range": {
+        "startLine": 1155,
+        "startChar": 4,
+        "endLine": 1156,
+        "endChar": 77
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "55db11e5_3e7416e2",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e86495d2_016c7eab",
+      "range": {
+        "startLine": 1162,
+        "startChar": 1,
+        "endLine": 1163,
+        "endChar": 80
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5d57bd3_a7ea3426",
         "filename": "src/compiler.cc",
         "patchSetId": 8
@@ -183,6 +351,30 @@
       "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c5cc62_9e577bed",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d57bd3_a7ea3426",
+      "range": {
+        "startLine": 1165,
+        "startChar": 2,
+        "endLine": 1165,
+        "endChar": 6
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "d7cd1e84_15257460",
+        "filename": "src/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "Added a TODO",
+      "parentUuid": "13e19eea_c058a435",
+      "range": {
+        "startLine": 1168,
+        "startChar": 3,
+        "endLine": 1171,
+        "endChar": 40
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63bce4a6_948918bb",
         "filename": "src/flag-definitions.h",
         "patchSetId": 8
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "f89bd813_171c7618",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63bce4a6_948918bb",
+      "range": {
+        "startLine": 360,
+        "startChar": 12,
+        "endLine": 360,
+        "endChar": 40
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "405c512a_a2a8e172",
         "filename": "src/frames.cc",
         "patchSetId": 8
@@ -246,6 +486,24 @@
       "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b42058c_3ae53517",
+        "filename": "src/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "405c512a_a2a8e172",
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "f703c136_49c9324a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38d0884f_09b9f30c",
+      "range": {
+        "startLine": 986,
+        "startChar": 37,
+        "endLine": 986,
+        "endChar": 64
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d13f0d7_40c947dc",
         "filename": "src/objects.cc",
         "patchSetId": 8
@@ -292,6 +574,30 @@
       "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d63fcd3f_5556dd9a",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15438,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d13f0d7_40c947dc",
+      "range": {
+        "startLine": 15438,
+        "startChar": 20,
+        "endLine": 15438,
+        "endChar": 27
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "0194e096_df85f417",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15448,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "At the moment, this is called from frames.cc. It could just call SourcePositionTable(Isolate*, SharedFunctionInfo) which could inline this code. Since that function is just ensuring the table is populated, it doesn\u0027t actually need it, so I thought it was kind of ugly to call a \"getter\" and not use the return value just to rely on its side effect.\n\nHowever in the long run, that use will be moving and when that happens the use will actually need the value so I guess it\u0027s a reasonable short term thing.",
+      "parentUuid": "45f48cf4_7003fa22",
+      "range": {
+        "startLine": 15448,
+        "startChar": 20,
+        "endLine": 15448,
+        "endChar": 53
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ed257d9_e051e5c6",
         "filename": "src/objects.cc",
         "patchSetId": 8
@@ -338,6 +668,30 @@
       "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d3fa1a_a0650a0f",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15451,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "Yeah this was a holdover from before when I wasn\u0027t clearing the exception when recompiling. Now that I\u0027m clearing, it won\u0027t infinitely recurse failing and recompiling over and over.",
+      "parentUuid": "0ed257d9_e051e5c6",
+      "range": {
+        "startLine": 15451,
+        "startChar": 6,
+        "endLine": 15451,
+        "endChar": 72
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -364,6 +718,30 @@
     },
     {
       "key": {
+        "uuid": "33738b1d_3a108baf",
+        "filename": "src/objects/code.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "There are still many uses of this function. Including from Code::SourcePositionTable. I will look at removing it in a follow up.",
+      "parentUuid": "83340ae1_fda90bd0",
+      "range": {
+        "startLine": 773,
+        "startChar": 2,
+        "endLine": 773,
+        "endChar": 41
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e356a037_743ed48a",
         "filename": "test/cctest/interpreter/test-source-positions.cc",
         "patchSetId": 8
@@ -387,6 +765,30 @@
     },
     {
       "key": {
+        "uuid": "f99bee59_b99a7af3",
+        "filename": "test/cctest/interpreter/test-source-positions.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "As discussed this one is also fine for now.",
+      "parentUuid": "e356a037_743ed48a",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 46
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41e7c9e8_10d1d2e3",
         "filename": "test/cctest/test-heap-profiler.cc",
         "patchSetId": 8
@@ -407,6 +809,30 @@
       "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "815a6152_8d4044a2",
+        "filename": "test/cctest/test-heap-profiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2698,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-24T17:31:39Z",
+      "side": 1,
+      "message": "As discussed, this is actually valid.",
+      "parentUuid": "41e7c9e8_10d1d2e3",
+      "range": {
+        "startLine": 2696,
+        "startChar": 2,
+        "endLine": 2698,
+        "endChar": 56
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
