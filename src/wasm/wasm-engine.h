@@ -153,6 +153,8 @@ class V8_EXPORT_PRIVATE WasmEngine {
                                 std::forward<Args>(args)...);
   }
 
+  void LogCode(WasmCode*);
+
   // Create a new NativeModule. The caller is responsible for its
   // lifetime. The native module will be given some memory for code,
   // which will be page size aligned. The size of the initial memory
