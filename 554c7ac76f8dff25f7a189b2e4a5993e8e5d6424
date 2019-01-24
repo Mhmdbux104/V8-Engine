@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d543057_0b9b234a",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-24T13:41:47Z",
+      "side": 1,
+      "message": "In the case when `receiver_mode !\u003d ConvertReceiverMode::kNullOrUndefined`, won\u0027t this over-copy by 1 element?",
+      "range": {
+        "startLine": 489,
+        "startChar": 48,
+        "endLine": 489,
+        "endChar": 57
+      },
+      "revId": "554c7ac76f8dff25f7a189b2e4a5993e8e5d6424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
