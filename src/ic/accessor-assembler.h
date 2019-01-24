@@ -44,6 +44,8 @@ class AccessorAssembler : public CodeStubAssembler {
   void GenerateStoreGlobalICTrampoline();
   void GenerateCloneObjectIC();
   void GenerateCloneObjectIC_Slow();
+  void GenerateHasPropertyIC();
+  void GenerateHasPropertyIC_PolymorphicName();
 
   void GenerateLoadGlobalIC(TypeofMode typeof_mode);
   void GenerateLoadGlobalICTrampoline(TypeofMode typeof_mode);
@@ -164,6 +166,8 @@ class AccessorAssembler : public CodeStubAssembler {
                                       ExitPoint* exit_point, Label* miss);
   void KeyedStoreIC(const StoreICParameters* p);
   void StoreInArrayLiteralIC(const StoreICParameters* p);
+  void HasPropertyIC(const LoadICParameters* p);
+  void HasPropertyICPolymorphicName(const LoadICParameters* p);
 
   // IC dispatcher behavior.
 
@@ -209,6 +213,10 @@ class AccessorAssembler : public CodeStubAssembler {
   void HandleLoadField(Node* holder, Node* handler_word,
                        Variable* var_double_value, Label* rebox_double,
                        ExitPoint* exit_point);
+
+  void HandleHasPropertyICHandlerCase(const LoadICParameters* p,
+                                      TNode<Object> handler, Label* miss,
+                                      ExitPoint* exit_point);
 
   void EmitAccessCheck(Node* expected_native_context, Node* context,
                        Node* receiver, Label* can_access, Label* miss);

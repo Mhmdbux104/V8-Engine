@@ -284,7 +284,6 @@ bool IC::RecomputeHandlerForName(Handle<Object> name) {
   return true;
 }
 
-
 void IC::UpdateState(Handle<Object> receiver, Handle<Object> name) {
   if (state() == NO_FEEDBACK) return;
   update_receiver_map(receiver);
@@ -305,7 +304,6 @@ MaybeHandle<Object> IC::TypeError(MessageTemplate index, Handle<Object> object,
   HandleScope scope(isolate());
   THROW_NEW_ERROR(isolate(), NewTypeError(index, key, object), Object);
 }
-
 
 MaybeHandle<Object> IC::ReferenceError(Handle<Name> name) {
   HandleScope scope(isolate());
@@ -619,7 +617,6 @@ void IC::UpdateMonomorphicIC(const MaybeObjectHandle& handler,
   ConfigureVectorState(name, receiver_map(), handler);
 }
 
-
 void IC::CopyICToMegamorphicCache(Handle<Name> name) {
   MapHandles maps;
   MaybeObjectHandles handlers;
@@ -654,7 +651,7 @@ void IC::PatchCache(Handle<Name> name, Handle<Object> handler) {
 void IC::PatchCache(Handle<Name> name, const MaybeObjectHandle& handler) {
   DCHECK(IsHandler(*handler));
   // Currently only load and store ICs support non-code handlers.
-  DCHECK(IsAnyLoad() || IsAnyStore());
+  DCHECK(IsAnyLoad() || IsAnyStore() || IsHasPropertyIC());
   switch (state()) {
     case NO_FEEDBACK:
       break;
@@ -677,7 +674,10 @@ void IC::PatchCache(Handle<Name> name, const MaybeObjectHandle& handler) {
       ConfigureVectorState(MEGAMORPHIC, name);
       V8_FALLTHROUGH;
     case MEGAMORPHIC:
-      UpdateMegamorphicCache(receiver_map(), name, handler);
+      // HasProperty does not have a stub cache.
+      if (!IsHasPropertyIC()) {
+        UpdateMegamorphicCache(receiver_map(), name, handler);
+      }
       // Indicate that we've handled this case.
       vector_set_ = true;
       break;
@@ -1816,7 +1816,6 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
   }
 }
 
-
 Handle<Map> KeyedStoreIC::ComputeTransitionedMap(
     Handle<Map> map, KeyedAccessStoreMode store_mode) {
   switch (store_mode) {
@@ -1954,7 +1953,6 @@ void KeyedStoreIC::StoreElementPolymorphicHandlers(
   }
 }
 
-
 static KeyedAccessStoreMode GetStoreMode(Handle<JSObject> receiver,
                                          uint32_t index, Handle<Object> value) {
   bool oob_access = IsOutOfBoundsAccess(receiver, index);
@@ -1998,7 +1996,6 @@ static KeyedAccessStoreMode GetStoreMode(Handle<JSObject> receiver,
                                               : STANDARD_STORE;
   }
 }
-
 
 MaybeHandle<Object> KeyedStoreIC::Store(Handle<Object> object,
                                         Handle<Object> key,
@@ -2850,7 +2847,6 @@ RUNTIME_FUNCTION(Runtime_LoadPropertyWithInterceptor) {
       isolate, NewReferenceError(MessageTemplate::kNotDefined, it.name()));
 }
 
-
 RUNTIME_FUNCTION(Runtime_StorePropertyWithInterceptor) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
@@ -2900,7 +2896,6 @@ RUNTIME_FUNCTION(Runtime_StorePropertyWithInterceptor) {
   return *value;
 }
 
-
 RUNTIME_FUNCTION(Runtime_LoadElementWithInterceptor) {
   // TODO(verwaest): This should probably get the holder and receiver as input.
   HandleScope scope(isolate);
@@ -2926,5 +2921,237 @@ RUNTIME_FUNCTION(Runtime_LoadElementWithInterceptor) {
 
   return *result;
 }
+
+MaybeHandle<Object> HasPropertyIC::CheckHasProperty(Handle<Object> object,
+                                                    Handle<Name> name) {
+  bool use_ic = (state() != NO_FEEDBACK) && FLAG_use_ic;
+
+  if (!object->IsJSReceiver()) {
+    if (use_ic && state() != PREMONOMORPHIC) {
+      // Ensure the IC state progresses.
+      TRACE_HANDLER_STATS(isolate(), HasPropertyIC_NonReceiver);
+      update_receiver_map(object);
+      PatchCache(name, HasPropertyHandler::HasPropertyFullLookup(isolate()));
+      TraceIC("HasPropertyIC", name);
+    }
+
+    if (*name == ReadOnlyRoots(isolate()).iterator_symbol()) {
+      return Runtime::ThrowIteratorError(isolate(), object);
+    }
+    return TypeError(MessageTemplate::kInvalidInOperatorUse, object, name);
+  }
+
+  DCHECK(!MigrateDeprecated(object));
+
+  if (state() != UNINITIALIZED) {
+    JSObject::MakePrototypesFast(object, kStartAtReceiver, isolate());
+    update_receiver_map(object);
+  }
+
+  if (object->IsJSProxy()) {
+    if (name->IsPrivate()) {
+      // JSProxy::HasProperty doesn't support private names.
+      return ReadOnlyRoots(isolate()).false_value_handle();
+    }
+    use_ic = false;
+  }
+
+  // Named lookup in the object.
+
+  LookupIterator lookup(isolate(), object, name);
+  Maybe<bool> maybe = JSReceiver::HasProperty(&lookup);
+
+  if (maybe.IsNothing()) return MaybeHandle<Object>();
+
+  if (use_ic) {
+    if (maybe.FromJust() && lookup.HolderIsReceiver() &&
+        (lookup.state() == LookupIterator::DATA ||
+         lookup.state() == LookupIterator::ACCESSOR)) {
+      if (state() == UNINITIALIZED) {
+        // This is the first time we execute this inline cache. Set the target
+        // to the pre monomorphic stub to delay setting the monomorphic state.
+        TRACE_HANDLER_STATS(isolate(), HasPropertyIC_Premonomorphic);
+        ConfigureVectorState(receiver_map());
+      } else {
+        PatchCache(name, HasPropertyHandler::HasPropertyOwnProperty(isolate()));
+      }
+
+      TraceIC("HasPropertyIC", name);
+      return ReadOnlyRoots(isolate()).true_value_handle();
+
+    } else {
+      // The property may be present on the prototype chain, but we can't safely
+      // cache that so do a full lookup.
+      PatchCache(name, HasPropertyHandler::HasPropertyFullLookup(isolate()));
+      TraceIC("HasPropertyIC", name);
+    }
+  }
+
+  if (maybe.IsNothing()) return MaybeHandle<Object>();
+  return maybe.FromJust() ? ReadOnlyRoots(isolate()).true_value_handle()
+                          : ReadOnlyRoots(isolate()).false_value_handle();
+}
+
+void HasPropertyIC::UpdateHasElement(Handle<HeapObject> receiver) {
+  Handle<Map> receiver_map(receiver->map(), isolate());
+  DCHECK(receiver_map->instance_type() != JS_VALUE_TYPE);  // Checked by caller.
+  MapHandles target_receiver_maps;
+  TargetMaps(&target_receiver_maps);
+
+  if (target_receiver_maps.empty()) {
+    Handle<Object> handler = HasElementHandler(receiver_map);
+    return ConfigureVectorState(Handle<Name>(), receiver_map, handler);
+  }
+
+  for (Handle<Map> map : target_receiver_maps) {
+    if (map.is_null()) continue;
+    if (map->instance_type() == JS_VALUE_TYPE) {
+      set_slow_stub_reason("JSValue");
+      return;
+    }
+    if (map->instance_type() == JS_PROXY_TYPE) {
+      set_slow_stub_reason("JSProxy");
+      return;
+    }
+  }
+
+  // The first time a receiver is seen that is a transitioned version of the
+  // previous monomorphic receiver type, assume the new ElementsKind is the
+  // monomorphic type. This benefits global arrays that only transition
+  // once, and all call sites accessing them are faster if they remain
+  // monomorphic. If this optimistic assumption is not true, the IC will
+  // miss again and it will become polymorphic and support both the
+  // untransitioned and transitioned maps.
+  if (state() == MONOMORPHIC && !receiver->IsString() &&
+      !receiver->IsJSProxy() &&
+      IsMoreGeneralElementsKindTransition(
+          target_receiver_maps.at(0)->elements_kind(),
+          Handle<JSObject>::cast(receiver)->GetElementsKind())) {
+    Handle<Object> handler = HasElementHandler(receiver_map);
+    return ConfigureVectorState(Handle<Name>(), receiver_map, handler);
+  }
+
+  DCHECK(state() != GENERIC);
+
+  // Determine the list of receiver maps that this call site has seen,
+  // adding the map that was just encountered.
+  if (!AddOneReceiverMapIfMissing(&target_receiver_maps, receiver_map)) {
+    // If the miss wasn't due to an unseen map, a polymorphic stub
+    // won't help, use the generic stub.
+    set_slow_stub_reason("same map added twice");
+    return;
+  }
+
+  // If the maximum number of receiver maps has been exceeded, use the generic
+  // version of the IC.
+  if (target_receiver_maps.size() > kMaxKeyedPolymorphism) {
+    set_slow_stub_reason("max polymorph exceeded");
+    return;
+  }
+
+  MaybeObjectHandles handlers;
+  handlers.reserve(target_receiver_maps.size());
+  HasElementPolymorphicHandlers(&target_receiver_maps, &handlers);
+  DCHECK_LE(1, target_receiver_maps.size());
+  if (target_receiver_maps.size() == 1) {
+    ConfigureVectorState(Handle<Name>(), target_receiver_maps[0], handlers[0]);
+  } else {
+    ConfigureVectorState(Handle<Name>(), target_receiver_maps, &handlers);
+  }
+}
+
+Handle<Object> HasPropertyIC::HasElementHandler(Handle<Map> receiver_map) {
+  ElementsKind elements_kind = receiver_map->elements_kind();
+  if (IsFastPackedElementsKind(elements_kind)) {
+    TRACE_HANDLER_STATS(isolate(), HasPropertyIC_JSArray);
+    return HasPropertyHandler::HasPropertyJSPackedArray(isolate());
+  }
+
+  if (IsFixedTypedArrayElementsKind(elements_kind)) {
+    TRACE_HANDLER_STATS(isolate(), HasPropertyIC_JSTypedArray);
+    return HasPropertyHandler::HasPropertyJSTypedArray(isolate());
+  }
+
+  TRACE_HANDLER_STATS(isolate(), HasPropertyIC_SlowStub);
+  return HasPropertyHandler::HasPropertyFullLookup(isolate());
+}
+
+void HasPropertyIC::HasElementPolymorphicHandlers(
+    MapHandles* receiver_maps, MaybeObjectHandles* handlers) {
+  // Filter out deprecated maps to ensure their instances get migrated.
+  receiver_maps->erase(
+      std::remove_if(
+          receiver_maps->begin(), receiver_maps->end(),
+          [](const Handle<Map>& map) { return map->is_deprecated(); }),
+      receiver_maps->end());
+
+  for (Handle<Map> receiver_map : *receiver_maps) {
+    handlers->push_back(MaybeObjectHandle(HasElementHandler(receiver_map)));
+  }
+}
+
+MaybeHandle<Object> HasPropertyIC::HasProperty(Handle<Object> object,
+                                               Handle<Object> key) {
+  if (MigrateDeprecated(object)) {
+    Handle<Object> result;
+    ASSIGN_RETURN_ON_EXCEPTION(isolate(), result,
+                               Runtime::HasProperty(isolate(), object, key),
+                               Object);
+    return result;
+  }
+
+  Handle<Object> has_property;
+
+  // Check for non-string values that can be converted into an
+  // internalized string directly or is representable as a smi.
+  key = TryConvertKey(key, isolate());
+
+  uint32_t index;
+  if ((key->IsInternalizedString() &&
+       !String::cast(*key)->AsArrayIndex(&index)) ||
+      key->IsSymbol()) {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate(), has_property,
+        CheckHasProperty(object, Handle<Name>::cast(key)), Object);
+  } else if (ConvertKeyToIndex(object, key, &index, state())) {
+    UpdateHasElement(Handle<HeapObject>::cast(object));
+    if (is_vector_set()) {
+      TraceIC("HasPropertyIC", key);
+    }
+  }
+
+  if (vector_needs_update()) {
+    ConfigureVectorState(MEGAMORPHIC, key);
+    TraceIC("HasPropertyIC", key);
+  }
+
+  if (!has_property.is_null()) return has_property;
+
+  Handle<Object> result;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate(), result, Runtime::HasProperty(isolate(), object, key), Object);
+  return result;
+}
+
+RUNTIME_FUNCTION(Runtime_HasPropertyIC_Miss) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(4, args.length());
+  // Runtime functions don't follow the IC's calling convention.
+  Handle<Object> receiver = args.at(0);
+  Handle<Object> key = args.at(1);
+  Handle<Smi> slot = args.at<Smi>(2);
+  Handle<HeapObject> maybe_vector = args.at<HeapObject>(3);
+
+  Handle<FeedbackVector> vector = Handle<FeedbackVector>();
+  if (!maybe_vector->IsUndefined()) {
+    DCHECK(maybe_vector->IsFeedbackVector());
+    vector = Handle<FeedbackVector>::cast(maybe_vector);
+  }
+  FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot->value());
+  HasPropertyIC ic(isolate, vector, vector_slot);
+  ic.UpdateState(receiver, key);
+  RETURN_RESULT_OR_FAILURE(isolate, ic.HasProperty(receiver, key));
+}
+
 }  // namespace internal
 }  // namespace v8

@@ -192,6 +192,42 @@ Handle<Smi> StoreHandler::StoreApiSetter(Isolate* isolate,
   return handle(Smi::FromInt(config), isolate);
 }
 
+OBJECT_CONSTRUCTORS_IMPL(HasPropertyHandler, DataHandler)
+
+CAST_ACCESSOR(HasPropertyHandler)
+
+// Decodes kind from Smi-handler.
+HasPropertyHandler::Kind HasPropertyHandler::GetHandlerKind(Smi smi_handler) {
+  return KindBits::decode(smi_handler->value());
+}
+
+// Creates a Smi-handler for an existing property on an object.
+inline Handle<Smi> HasPropertyHandler::HasPropertyOwnProperty(
+    Isolate* isolate) {
+  int config = KindBits::encode(kOwnProperty);
+  return handle(Smi::FromInt(config), isolate);
+}
+
+// Creates a Smi-handler for doing a full property lookup with HasProperty.
+inline Handle<Smi> HasPropertyHandler::HasPropertyFullLookup(Isolate* isolate) {
+  int config = KindBits::encode(kFullLookup);
+  return handle(Smi::FromInt(config), isolate);
+}
+
+// Creates a Smi-handler for an Smi index into a JSArray
+inline Handle<Smi> HasPropertyHandler::HasPropertyJSPackedArray(
+    Isolate* isolate) {
+  int config = KindBits::encode(kPackedArray);
+  return handle(Smi::FromInt(config), isolate);
+}
+
+// Creates a Smi-handler for an Smi index into a JSTypedArray
+inline Handle<Smi> HasPropertyHandler::HasPropertyJSTypedArray(
+    Isolate* isolate) {
+  int config = KindBits::encode(kTypedArray);
+  return handle(Smi::FromInt(config), isolate);
+}
+
 }  // namespace internal
 }  // namespace v8
 

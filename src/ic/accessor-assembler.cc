@@ -329,6 +329,81 @@ void AccessorAssembler::HandleLoadField(Node* holder, Node* handler_word,
   }
 }
 
+void AccessorAssembler::HandleHasPropertyICHandlerCase(
+    const LoadICParameters* p, TNode<Object> handler, Label* miss,
+    ExitPoint* exit_point) {
+  Comment("have_handler");
+
+  CSA_ASSERT(this, TaggedIsSmi(handler));
+
+  TNode<WordT> handler_word = SmiUntag(CAST(handler));
+  TNode<IntPtrT> handler_kind =
+      Signed(DecodeWord<HasPropertyHandler::KindBits>(handler_word));
+
+  TVARIABLE(Oddball, result);
+  Label packed_array(this), typed_array(this), full_lookup(this),
+      return_true(this), return_false(this), end(this);
+
+  GotoIf(
+      WordEqual(handler_kind, IntPtrConstant(HasPropertyHandler::kOwnProperty)),
+      &return_true);
+  GotoIf(
+      WordEqual(handler_kind, IntPtrConstant(HasPropertyHandler::kPackedArray)),
+      &packed_array);
+  GotoIf(
+      WordEqual(handler_kind, IntPtrConstant(HasPropertyHandler::kTypedArray)),
+      &typed_array);
+
+  CSA_ASSERT(this, WordEqual(handler_kind,
+                             IntPtrConstant(HasPropertyHandler::kFullLookup)));
+  Goto(&full_lookup);
+
+  BIND(&packed_array);
+  {
+    CSA_ASSERT(this, IsJSArray(p->receiver));
+    CSA_ASSERT(this, IsFastElementsKind(LoadElementsKind(p->receiver)));
+    CSA_ASSERT(this, Word32BinaryNot(IsHoleyFastElementsKind(
+                         LoadElementsKind(p->receiver))));
+    // If the index is out of bounds in a packed JSArrays, we need to check the
+    // prototype chain, so go to a full lookup.
+    Node* length = LoadFastJSArrayLength(p->receiver);
+    Branch(SmiLessThan(CAST(p->name), CAST(length)), &return_true,
+           &full_lookup);
+  }
+
+  BIND(&typed_array);
+  {
+    CSA_ASSERT(this, IsJSTypedArray(p->receiver));
+    // For typed arrays, a bounds check is sufficient.
+    Node* length = LoadJSTypedArrayLength(CAST(p->receiver));
+    Branch(SmiLessThan(CAST(p->name), CAST(length)), &return_true,
+           &return_false);
+  }
+
+  BIND(&full_lookup);
+  {
+    result = HasProperty(p->context, p->receiver, p->name,
+                         HasPropertyLookupMode::kHasProperty);
+    Goto(&end);
+  }
+
+  BIND(&return_true);
+  {
+    result = TrueConstant();
+    Goto(&end);
+  }
+
+  BIND(&return_false);
+  {
+    result = FalseConstant();
+    Goto(&end);
+  }
+
+  BIND(&end);
+  CSA_ASSERT(this, IsBoolean(result.value()));
+  Return(result.value());
+}
+
 TNode<Object> AccessorAssembler::LoadDescriptorValue(
     TNode<Map> map, TNode<IntPtrT> descriptor_entry) {
   return CAST(LoadDescriptorValueOrFieldType(map, descriptor_entry));
@@ -3708,6 +3783,172 @@ void AccessorAssembler::GenerateCloneObjectIC() {
     CSA_ASSERT(this, IsJSObject(map_or_result));
     Return(map_or_result);
   }
+}
+
+void AccessorAssembler::HasPropertyIC(const LoadICParameters* p) {
+  ExitPoint direct_exit(this);
+
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this, &var_handler), try_polymorphic(this, Label::kDeferred),
+      try_megamorphic(this, Label::kDeferred),
+      try_polymorphic_name(this, Label::kDeferred),
+      miss(this, Label::kDeferred);
+
+  Node* receiver_map = LoadReceiverMap(p->receiver);
+  GotoIf(IsDeprecatedMap(receiver_map), &miss);
+
+  // Check monomorphic case.
+  TNode<MaybeObject> feedback =
+      TryMonomorphicCase(p->slot, p->vector, receiver_map, &if_handler,
+                         &var_handler, &try_polymorphic);
+  BIND(&if_handler);
+  {
+    HandleHasPropertyICHandlerCase(p, CAST(var_handler.value()), &miss,
+                                   &direct_exit);
+  }
+
+  BIND(&try_polymorphic);
+  TNode<HeapObject> strong_feedback = GetHeapObjectIfStrong(feedback, &miss);
+  {
+    // Check polymorphic case.
+    Comment("HasPropertyIC_try_polymorphic");
+    GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &try_megamorphic);
+    HandlePolymorphicCase(receiver_map, CAST(strong_feedback), &if_handler,
+                          &var_handler, &miss, 2);
+  }
+
+  BIND(&try_megamorphic);
+  {
+    // Check megamorphic case.
+    Comment("HasPropertyIC_try_megamorphic");
+    GotoIfNot(
+        WordEqual(strong_feedback, LoadRoot(RootIndex::kmegamorphic_symbol)),
+        &try_polymorphic_name);
+    Return(HasProperty(p->context, p->receiver, p->name,
+                       HasPropertyLookupMode::kHasProperty));
+  }
+  BIND(&try_polymorphic_name);
+  {
+    // We might have a name in feedback, and a weak fixed array in the next
+    // slot.
+    Node* name = p->name;
+    Comment("HasPropertyIC_try_polymorphic_name");
+    VARIABLE(var_name, MachineRepresentation::kTagged, name);
+    VARIABLE(var_index, MachineType::PointerRepresentation());
+    Label if_polymorphic_name(this, &var_name), if_internalized(this),
+        if_notinternalized(this, Label::kDeferred);
+
+    // Fast-case: The recorded {feedback} matches the {name}.
+    GotoIf(WordEqual(strong_feedback, name), &if_polymorphic_name);
+
+    // Try to internalize the {name} if it isn't already.
+    TryToName(name, &miss, &var_index, &if_internalized, &var_name, &miss,
+              &if_notinternalized);
+
+    BIND(&if_internalized);
+    {
+      // The {var_name} now contains a unique name.
+      Branch(WordEqual(strong_feedback, var_name.value()), &if_polymorphic_name,
+             &miss);
+    }
+
+    BIND(&if_notinternalized);
+    {
+      // Try to internalize the {name}.
+      Node* function = ExternalConstant(
+          ExternalReference::try_internalize_string_function());
+      Node* const isolate_ptr =
+          ExternalConstant(ExternalReference::isolate_address(isolate()));
+      var_name.Bind(CallCFunction2(
+          MachineType::AnyTagged(), MachineType::Pointer(),
+          MachineType::AnyTagged(), function, isolate_ptr, name));
+      Goto(&if_internalized);
+    }
+
+    BIND(&if_polymorphic_name);
+    {
+      // If the name comparison succeeded, we know we have a weak fixed array
+      // with at least one map/handler pair.
+      Node* name = var_name.value();
+      TailCallBuiltin(Builtins::kHasPropertyIC_PolymorphicName, p->context,
+                      p->receiver, name, p->slot, p->vector);
+    }
+  }
+
+  BIND(&miss);
+  {
+    Comment("HasPropertyIC_Miss");
+    TailCallRuntime(Runtime::kHasPropertyIC_Miss, p->context, p->receiver,
+                    p->name, p->slot, p->vector);
+  }
+}
+
+void AccessorAssembler::HasPropertyICPolymorphicName(
+    const LoadICParameters* p) {
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this, &var_handler), miss(this, Label::kDeferred);
+
+  Node* receiver = p->receiver;
+  Node* receiver_map = LoadReceiverMap(receiver);
+  Node* name = p->name;
+  Node* vector = p->vector;
+  Node* slot = p->slot;
+  Node* context = p->context;
+
+  // When we get here, we know that the {name} matches the recorded
+  // feedback name in the {vector} and can safely be used for the
+  // LoadIC handler logic below.
+  CSA_ASSERT(this, IsName(name));
+  CSA_ASSERT(this, Word32BinaryNot(IsDeprecatedMap(receiver_map)));
+  CSA_ASSERT(this, WordEqual(name, CAST(LoadFeedbackVectorSlot(
+                                       vector, slot, 0, SMI_PARAMETERS))));
+
+  // Check if we have a matching handler for the {receiver_map}.
+  TNode<MaybeObject> feedback_element =
+      LoadFeedbackVectorSlot(vector, slot, kPointerSize, SMI_PARAMETERS);
+  TNode<WeakFixedArray> array = CAST(feedback_element);
+  HandlePolymorphicCase(receiver_map, array, &if_handler, &var_handler, &miss,
+                        1);
+
+  BIND(&if_handler);
+  {
+    ExitPoint direct_exit(this);
+    HandleHasPropertyICHandlerCase(p, CAST(var_handler.value()), &miss,
+                                   &direct_exit);
+  }
+
+  BIND(&miss);
+  {
+    Comment("KeyedLoadIC_miss");
+    TailCallRuntime(Runtime::kHasPropertyIC_Miss, context, receiver, name, slot,
+                    vector);
+  }
+}
+
+void AccessorAssembler::GenerateHasPropertyIC() {
+  typedef LoadWithVectorDescriptor Descriptor;
+
+  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* name = Parameter(Descriptor::kName);
+  Node* slot = Parameter(Descriptor::kSlot);
+  Node* vector = Parameter(Descriptor::kVector);
+  Node* context = Parameter(Descriptor::kContext);
+
+  LoadICParameters p(context, receiver, name, slot, vector);
+  HasPropertyIC(&p);
+}
+
+void AccessorAssembler::GenerateHasPropertyIC_PolymorphicName() {
+  typedef LoadWithVectorDescriptor Descriptor;
+
+  Node* receiver = Parameter(Descriptor::kReceiver);
+  Node* name = Parameter(Descriptor::kName);
+  Node* slot = Parameter(Descriptor::kSlot);
+  Node* vector = Parameter(Descriptor::kVector);
+  Node* context = Parameter(Descriptor::kContext);
+
+  LoadICParameters p(context, receiver, name, slot, vector);
+  HasPropertyICPolymorphicName(&p);
 }
 
 }  // namespace internal

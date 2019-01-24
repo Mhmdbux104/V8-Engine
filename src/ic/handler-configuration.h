@@ -304,6 +304,40 @@ class StoreHandler final : public DataHandler {
   OBJECT_CONSTRUCTORS(StoreHandler, DataHandler)
 };
 
+// A set of bit fields representing Smi handlers.
+class HasPropertyHandler final : public DataHandler {
+ public:
+  DECL_CAST(HasPropertyHandler)
+
+  DECL_PRINTER(HasPropertyHandler)
+  DECL_VERIFIER(HasPropertyHandler)
+
+  enum Kind {
+    kOwnProperty = 1,  // Smi(0) is not allowed as a handler.
+    kPackedArray,
+    kTypedArray,
+    kFullLookup,
+  };
+  class KindBits : public BitField<Kind, 0, 3> {};
+
+  // Decodes kind from Smi-handler.
+  static inline Kind GetHandlerKind(Smi smi_handler);
+
+  // Creates a Smi-handler for an object that has own property.
+  static inline Handle<Smi> HasPropertyOwnProperty(Isolate* isolate);
+
+  // Creates a Smi-handler for doing a full property lookup with HasProperty.
+  static inline Handle<Smi> HasPropertyFullLookup(Isolate* isolate);
+
+  // Creates a Smi-handler for an Smi index into a JSArray
+  static inline Handle<Smi> HasPropertyJSPackedArray(Isolate* isolate);
+
+  // Creates a Smi-handler for an Smi index into a JSTypedArray
+  static inline Handle<Smi> HasPropertyJSTypedArray(Isolate* isolate);
+
+  OBJECT_CONSTRUCTORS(HasPropertyHandler, DataHandler)
+};
+
 }  // namespace internal
 }  // namespace v8
 

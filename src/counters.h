@@ -1019,7 +1019,12 @@ class RuntimeCallTimer final {
   V(StoreIC_StoreNativeDataPropertyOnPrototypeDH) \
   V(StoreIC_StoreNormalDH)                        \
   V(StoreIC_StoreTransitionDH)                    \
-  V(StoreInArrayLiteralIC_SlowStub)
+  V(StoreInArrayLiteralIC_SlowStub)               \
+  V(HasPropertyIC_NonReceiver)                    \
+  V(HasPropertyIC_Premonomorphic)                 \
+  V(HasPropertyIC_JSArray)                        \
+  V(HasPropertyIC_JSTypedArray)                   \
+  V(HasPropertyIC_SlowStub)
 
 enum RuntimeCallCounterId {
 #define CALL_RUNTIME_COUNTER(name) kGC_##name,
