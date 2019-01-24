@@ -171,6 +171,7 @@ class Internals {
   static const int kNodeStateIsNearDeathValue = 4;
   static const int kNodeIsIndependentShift = 3;
   static const int kNodeIsActiveShift = 4;
+  static const int kTracedNodeIsDroppableShift = 6;
 
   static const int kFirstNonstringType = 0x80;
   static const int kOddballType = 0x83;
