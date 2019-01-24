@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "387c8620_74678ed0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-24T12:32:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa619b74_69ce55c5",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "f027b10d808eec7cc1955eab04bcbfe3e16c4491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18247496_fcec9ac4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -113,6 +137,24 @@
       "side": 1,
       "message": "sync\u0027d offline, we\u0027ll just use this bot for development purposes until we remove all the other bots and keep a single one for layout tests.",
       "parentUuid": "0e585b01_476e0f58",
+      "revId": "f027b10d808eec7cc1955eab04bcbfe3e16c4491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68445dbb_10d96c45",
+        "filename": "cr-buildbucket.cfg",
+        "patchSetId": 8
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-24T12:32:19Z",
+      "side": 1,
+      "message": "That\u0027s fine, but you\u0027d still want chromium_trybot recipe, wouldn\u0027t you?",
+      "parentUuid": "0958f47f_accbc534",
       "revId": "f027b10d808eec7cc1955eab04bcbfe3e16c4491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
