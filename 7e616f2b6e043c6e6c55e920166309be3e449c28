@@ -46,6 +46,30 @@
       "revId": "7e616f2b6e043c6e6c55e920166309be3e449c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2a72ffb_edf24e4a",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-24T10:02:35Z",
+      "side": 1,
+      "message": "That sounds like we just add it to the \"extra\" variant set which runs on a couple of configurations:\nhttps://cs.chromium.org/chromium/src/v8/infra/testing/builders.pyl?q\u003d%22%27variant%27:+%27extra%27%22+file:%5Esrc/v8/infra/testing/+package:%5Echromium$\u0026dr\u003dC\n\nWe\u0027d also then test on test262, which we didn\u0027t before.",
+      "parentUuid": "46ef4d88_57e7d564",
+      "range": {
+        "startLine": 1096,
+        "startChar": 7,
+        "endLine": 1096,
+        "endChar": 28
+      },
+      "revId": "7e616f2b6e043c6e6c55e920166309be3e449c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
