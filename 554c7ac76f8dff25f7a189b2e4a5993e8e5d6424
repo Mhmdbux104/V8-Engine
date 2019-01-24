@@ -22,6 +22,30 @@
       "revId": "554c7ac76f8dff25f7a189b2e4a5993e8e5d6424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7244a5b7_fb015c70",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-24T13:43:35Z",
+      "side": 1,
+      "message": "In either case we want to add (the hints for) all registers to the arguments array, right? The only difference is that in the no-receiver case we want to first push undefined.",
+      "parentUuid": "7d543057_0b9b234a",
+      "range": {
+        "startLine": 489,
+        "startChar": 48,
+        "endLine": 489,
+        "endChar": 57
+      },
+      "revId": "554c7ac76f8dff25f7a189b2e4a5993e8e5d6424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
