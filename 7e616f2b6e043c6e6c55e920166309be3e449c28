@@ -22,6 +22,30 @@
       "revId": "7e616f2b6e043c6e6c55e920166309be3e449c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46ef4d88_57e7d564",
+        "filename": "src/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-24T09:38:43Z",
+      "side": 1,
+      "message": "Yes that sounds great. Would it be viable to add this testing variant on multiple platforms, e.g. at least on x64/ia32/arm/arm64 debug/release?",
+      "parentUuid": "f9b7873c_2374ca89",
+      "range": {
+        "startLine": 1096,
+        "startChar": 7,
+        "endLine": 1096,
+        "endChar": 28
+      },
+      "revId": "7e616f2b6e043c6e6c55e920166309be3e449c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
