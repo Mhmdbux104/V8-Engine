@@ -8873,6 +8873,7 @@ void CodeStubAssembler::DescriptorArrayForEach(
 
 void CodeStubAssembler::ForEachEnumerableOwnProperty(
     TNode<Context> context, TNode<Map> map, TNode<JSObject> object,
+    TNode<BoolT> skip_symbol, TNode<BoolT> skip_string,
     const ForEachKeyValueFunction& body, Label* bailout) {
   TNode<Int32T> type = LoadMapInstanceType(map);
   TNode<Uint32T> bit_field3 = EnsureOnlyHasSimpleProperties(map, type, bailout);
@@ -8894,6 +8895,27 @@ void CodeStubAssembler::ForEachEnumerableOwnProperty(
         Label callback(this), next_iteration(this);
 
         {
+          Label if_skip_symbol(this), if_not_skip_symbol(this);
+          Label if_skip_string(this), if_not_skip_string(this);
+          // Check if we can skip symbol
+          Branch(skip_symbol, &if_skip_symbol, &if_not_skip_symbol);
+          BIND(&if_skip_symbol);
+          {
+            GotoIf(IsSymbol(next_key), &next_iteration);
+            // both skips cannot be true so we can jump
+            CSA_ASSERT(this, Int32LessThan(skip_string, Int32Constant(1)));
+            Goto(&if_not_skip_string);
+          }
+          BIND(&if_not_skip_symbol);
+          // Check if we can skip string
+          Branch(skip_string, &if_skip_string, &if_not_skip_string);
+          BIND(&if_skip_string);
+          {
+            GotoIf(IsString(next_key), &next_iteration);
+            Goto(&if_not_skip_string);
+          }
+          BIND(&if_not_skip_string);
+
           TVARIABLE(Map, var_map);
           TVARIABLE(HeapObject, var_meta_storage);
           TVARIABLE(IntPtrT, var_entry);
