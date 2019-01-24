@@ -153,10 +153,13 @@ class TestSuite(testsuite.TestSuite):
         fullpath = os.path.join(dirname, filename)
         relpath = re.match(TEST_262_RELPATH_REGEXP, fullpath).group(1)
         testnames.add(relpath.replace(os.path.sep, "/"))
-    cases = map(self._create_test, testnames)
-    return [case for case in cases if len(
-                SKIPPED_FEATURES.intersection(
-                    case.test_record.get("features", []))) == 0]
+
+    for name in testnames:
+      case = self._create_test(name)
+      if len(
+          SKIPPED_FEATURES.intersection(
+            case.test_record.get("features", []))) == 0:
+        yield case
 
   def _test_class(self):
     return TestCase

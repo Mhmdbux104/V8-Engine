@@ -20,7 +20,6 @@ class TestSuite(testsuite.TestSuite):
                                    "mjsunit.js")
 
   def ListTests(self):
-    tests = []
     for dirname, dirs, files in os.walk(self.testroot):
       for dotted in [x for x in dirs if x.startswith(".")]:
         dirs.remove(dotted)
@@ -31,9 +30,7 @@ class TestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.testroot) + 1 : -len(ANY_JS)]
           testname = relpath.replace(os.path.sep, "/")
-          test = self._create_test(testname)
-          tests.append(test)
-    return tests
+          yield self._create_test(testname)
 
   def _test_class(self):
     return TestCase
