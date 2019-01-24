@@ -70,6 +70,23 @@
     },
     {
       "key": {
+        "uuid": "ac2251ba_6009cad7",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-24T13:13:45Z",
+      "side": 1,
+      "message": "As mentioned in the doc, please reuse existing (Keyed)LoadIC handlers instead.",
+      "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dccc621a_2f3e55b9",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 2
