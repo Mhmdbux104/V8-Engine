@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fe48e56_a9fa5a5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-24T10:40:25Z",
+      "side": 1,
+      "message": "why is it called no-mitigations?",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "ea05042b00589cdc1d6a149399bd465dd952b81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a4da4cd_bd8bddbf",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-24T10:40:25Z",
+      "side": 1,
+      "message": "How are you determining which shard number to assign to it?",
+      "revId": "ea05042b00589cdc1d6a149399bd465dd952b81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
