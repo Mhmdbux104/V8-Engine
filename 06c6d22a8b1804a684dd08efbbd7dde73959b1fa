@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2dbfdf43_ff4122d0",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-24T12:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dec9a348_9b17fd8b",
+      "revId": "06c6d22a8b1804a684dd08efbbd7dde73959b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbf80821_a890b6f5",
         "filename": "src/code-stub-assembler.h",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "06c6d22a8b1804a684dd08efbbd7dde73959b1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "984761e6_1596b760",
+        "filename": "src/code-stub-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2019-01-24T12:11:47Z",
+      "side": 1,
+      "message": "I totally agree on that naming problem...I\u0027ll fire that up...",
+      "parentUuid": "dbf80821_a890b6f5",
+      "revId": "06c6d22a8b1804a684dd08efbbd7dde73959b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
