@@ -50,10 +50,11 @@ class TestSuite(testsuite.TestSuite):
       print cmd
       print output.stdout
       print output.stderr
-      return []
-    tests = map(self._create_test, output.stdout.strip().split())
-    tests.sort(key=lambda t: t.path)
-    return tests
+      return
+
+    testnames = output.stdout.strip().split()
+    for name in testnames:
+      yield self._create_test(name)
 
   def _test_class(self):
     return TestCase

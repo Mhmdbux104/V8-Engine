@@ -40,7 +40,6 @@ class TestSuite(testsuite.TestSuite):
     else:
       raise Exception("Test executable failed to list the tests.")
 
-    tests = []
     test_case = ''
     for line in output.stdout.splitlines():
       test_desc = line.strip().split()[0]
@@ -48,9 +47,7 @@ class TestSuite(testsuite.TestSuite):
         test_case = test_desc
       elif test_case and test_desc:
         test_path = test_case + test_desc
-        tests.append(self._create_test(test_path))
-    tests.sort(key=lambda t: t.path)
-    return tests
+        yield self._create_test(test_path)
 
   def _test_class(self):
     return TestCase

@@ -15,7 +15,6 @@ RESOURCES_FOLDER = "resources"
 
 class TestSuite(testsuite.TestSuite):
   def ListTests(self):
-    tests = []
     for dirname, dirs, files in os.walk(
         os.path.join(self.root), followlinks=True):
       for dotted in [x for x in dirs if x.startswith('.')]:
@@ -29,9 +28,7 @@ class TestSuite(testsuite.TestSuite):
           fullpath = os.path.join(dirname, filename)
           relpath = fullpath[len(self.root) + 1 : -3]
           testname = relpath.replace(os.path.sep, "/")
-          test = self._create_test(testname)
-          tests.append(test)
-    return tests
+          yield self._create_test(testname)
 
   def _test_class(self):
     return TestCase
