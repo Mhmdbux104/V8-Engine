@@ -45,33 +45,43 @@ class VariableMap: public ZoneHashMap {
 
 
 // Sloppy block-scoped function declarations to var-bind
-class SloppyBlockFunctionMap : public ZoneHashMap {
+class SloppyBlockFunctionList {
  public:
   class Delegate : public ZoneObject {
    public:
-    Delegate(Scope* scope, SloppyBlockFunctionStatement* statement, int index)
-        : scope_(scope), statement_(statement), next_(nullptr), index_(index) {}
+    Delegate(Scope* scope, const AstRawString* name, Token::Value init,
+             SloppyBlockFunctionStatement* statement)
+        : scope_(scope),
+          name_(name),
+          init_(init),
+          statement_(statement),
+          next_(nullptr) {}
     void set_statement(Statement* statement);
 
-    void set_next(Delegate* next) { next_ = next; }
-    Delegate* next() const { return next_; }
+    Delegate** next() { return &next_; }
+    const AstRawString* name() const { return name_; }
     Scope* scope() const { return scope_; }
-    int index() const { return index_; }
+    Token::Value init() const { return init_; }
     int position() const { return statement_->position(); }
 
    private:
     Scope* scope_;
+    const AstRawString* name_;
+    Token::Value init_;
     SloppyBlockFunctionStatement* statement_;
     Delegate* next_;
-    int index_;
+    friend typename base::ThreadedList<Delegate>;
   };
 
-  explicit SloppyBlockFunctionMap(Zone* zone);
-  void Declare(Zone* zone, const AstRawString* name, Scope* scope,
-               SloppyBlockFunctionStatement* statement);
+  SloppyBlockFunctionList() {}
+  base::ThreadedList<Delegate>& delegates() { return delegates_; }
+
+  void Declare(Zone* zone, Scope* scope, const AstRawString* name,
+               Token::Value init, SloppyBlockFunctionStatement* statement);
+  void Clear() { delegates_.Clear(); }
 
  private:
-  int count_;
+  base::ThreadedList<Delegate> delegates_;
 };
 
 class Scope;
@@ -940,16 +950,12 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   void AddLocal(Variable* var);
 
   void DeclareSloppyBlockFunction(
-      const AstRawString* name, Scope* scope,
+      Scope* scope, const AstRawString* name, Token::Value init,
       SloppyBlockFunctionStatement* statement = nullptr);
 
-  // Go through sloppy_block_function_map_ and hoist those (into this scope)
+  // Go through sloppy_block_functions_ and hoist those (into this scope)
   // which should be hoisted.
   void HoistSloppyBlockFunctions(AstNodeFactory* factory);
-
-  SloppyBlockFunctionMap* sloppy_block_function_map() {
-    return sloppy_block_function_map_;
-  }
 
   // Compute top scope and allocate variables. For lazy compilation the top
   // scope only contains the single lazily compiled function, so this
@@ -1069,7 +1075,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   // Parameter list in source order.
   ZonePtrList<Variable> params_;
   // Map of function names to lists of functions defined in sloppy blocks
-  SloppyBlockFunctionMap* sloppy_block_function_map_;
+  SloppyBlockFunctionList sloppy_block_functions_;
   // Convenience variable.
   Variable* receiver_;
   // Function variable, if any; function scopes only.

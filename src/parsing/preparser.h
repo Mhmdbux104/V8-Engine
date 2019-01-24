@@ -1184,14 +1184,16 @@ class PreParser : public ParserBase<PreParser> {
     DCHECK_NULL(names);
     if (variable_name.string_ != nullptr) {
       bool was_added;
-      if (is_strict(language_mode())) {
-        DeclareVariableName(variable_name.string_, mode, scope(), &was_added);
-      } else {
-        scope()->DeclareVariableName(variable_name.string_, mode, &was_added);
-      }
+      VariableKind kind =
+          (is_sloppy_block_function && mode == VariableMode::kLet)
+              ? FUNCTION_VARIABLE
+              : NORMAL_VARIABLE;
+      DeclareVariableName(variable_name.string_, mode, scope(), &was_added,
+                          kind);
       if (is_sloppy_block_function) {
-        GetDeclarationScope()->DeclareSloppyBlockFunction(variable_name.string_,
-                                                          scope());
+        GetDeclarationScope()->DeclareSloppyBlockFunction(
+            scope(), variable_name.string_,
+            loop_nesting_depth() > 0 ? Token::ASSIGN : Token::INIT);
       }
     }
     return Statement::Default();
