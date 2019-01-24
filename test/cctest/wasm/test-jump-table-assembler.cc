@@ -116,7 +116,7 @@ Address GenerateJumpTableThunk(
   __ Ret();
 
   CodeDesc desc;
-  masm.GetCode(nullptr, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(nullptr, &desc);
   return reinterpret_cast<Address>(buffer);
 }
 
