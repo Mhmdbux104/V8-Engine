@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba8d6c43_534260b2",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-01-24T02:49:53Z",
+      "side": 1,
+      "message": "It might be nice to have a static_assert or similar.",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
