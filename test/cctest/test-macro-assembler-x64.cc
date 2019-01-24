@@ -127,7 +127,7 @@ TEST(SmiMove) {
   __ ret(0);
 
   CodeDesc desc;
-  masm->GetCode(isolate, &desc);
+  masm->GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F0>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -219,7 +219,7 @@ TEST(SmiCompare) {
   __ ret(0);
 
   CodeDesc desc;
-  masm->GetCode(isolate, &desc);
+  masm->GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F0>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -317,7 +317,7 @@ TEST(SmiTag) {
   __ ret(0);
 
   CodeDesc desc;
-  masm->GetCode(isolate, &desc);
+  masm->GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F0>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -392,7 +392,7 @@ TEST(SmiCheck) {
   __ ret(0);
 
   CodeDesc desc;
-  masm->GetCode(isolate, &desc);
+  masm->GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F0>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -446,7 +446,7 @@ TEST(SmiIndex) {
   __ ret(0);
 
   CodeDesc desc;
-  masm->GetCode(isolate, &desc);
+  masm->GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F0>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -799,7 +799,7 @@ TEST(OperandOffset) {
 
 
   CodeDesc desc;
-  masm->GetCode(isolate, &desc);
+  masm->GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F0>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -960,7 +960,7 @@ TEST(LoadAndStoreWithRepresentation) {
   __ ret(0);
 
   CodeDesc desc;
-  masm->GetCode(isolate, &desc);
+  masm->GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F0>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -1113,7 +1113,7 @@ TEST(SIMDMacros) {
   __ ret(0);
 
   CodeDesc desc;
-  masm->GetCode(isolate, &desc);
+  masm->GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F0>::FromBuffer(CcTest::i_isolate(), buffer->start());

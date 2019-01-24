@@ -65,7 +65,7 @@ static void FloodWithInc(Isolate* isolate, TestingAssemblerBuffer* buffer) {
 #endif
   __ Ret();
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
 }
 
 static void FloodWithNop(Isolate* isolate, TestingAssemblerBuffer* buffer) {
@@ -86,7 +86,7 @@ static void FloodWithNop(Isolate* isolate, TestingAssemblerBuffer* buffer) {
   }
   __ Ret();
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
 }
 
 // Order of operation for this test case:

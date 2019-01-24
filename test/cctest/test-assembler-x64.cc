@@ -82,7 +82,7 @@ TEST(AssemblerX64ReturnOperation) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F2>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -112,7 +112,7 @@ TEST(AssemblerX64StackOperations) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F2>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -132,7 +132,7 @@ TEST(AssemblerX64ArithmeticOperations) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F2>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -159,7 +159,7 @@ TEST(AssemblerX64CmpbOperation) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F2>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -182,7 +182,7 @@ TEST(AssemblerX64ImulOperation) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F2>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -352,7 +352,7 @@ TEST(AssemblerX64testbwqOperation) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F2>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -373,7 +373,7 @@ TEST(AssemblerX64XchglOperations) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   uint64_t left = V8_2PART_UINT64_C(0x10000000, 20000000);
@@ -396,7 +396,7 @@ TEST(AssemblerX64OrlOperations) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   uint64_t left = V8_2PART_UINT64_C(0x10000000, 20000000);
@@ -418,7 +418,7 @@ TEST(AssemblerX64RollOperations) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   uint64_t src = V8_2PART_UINT64_C(0x10000000, C0000000);
@@ -438,7 +438,7 @@ TEST(AssemblerX64SublOperations) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   uint64_t left = V8_2PART_UINT64_C(0x10000000, 20000000);
@@ -466,7 +466,7 @@ TEST(AssemblerX64TestlOperations) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   uint64_t left = V8_2PART_UINT64_C(0x10000000, 20000000);
@@ -492,7 +492,7 @@ TEST(AssemblerX64TestwOperations) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   uint16_t operand = 0x8000;
@@ -511,7 +511,7 @@ TEST(AssemblerX64XorlOperations) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   uint64_t left = V8_2PART_UINT64_C(0x10000000, 20000000);
@@ -546,7 +546,7 @@ TEST(AssemblerX64MemoryOperands) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F2>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -573,7 +573,7 @@ TEST(AssemblerX64ControlFlow) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F2>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -622,7 +622,7 @@ TEST(AssemblerX64LoopImmediates) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   // Call the function from C++.
   auto f = GeneratedCode<F0>::FromBuffer(CcTest::i_isolate(), buffer->start());
@@ -742,7 +742,7 @@ TEST(AssemblerMultiByteNop) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 
@@ -799,7 +799,7 @@ void DoSSE2(const v8::FunctionCallbackInfo<v8::Value>& args) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 
@@ -864,7 +864,7 @@ TEST(AssemblerX64Extractps) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -901,7 +901,7 @@ TEST(AssemblerX64SSE) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -932,7 +932,7 @@ TEST(AssemblerX64SSE3) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -1157,7 +1157,7 @@ TEST(AssemblerX64FMA_sd) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -1383,7 +1383,7 @@ TEST(AssemblerX64FMA_ss) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -1459,7 +1459,7 @@ TEST(AssemblerX64SSE_ss) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -1545,7 +1545,7 @@ TEST(AssemblerX64AVX_ss) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -1785,7 +1785,7 @@ TEST(AssemblerX64AVX_sd) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -1977,7 +1977,7 @@ TEST(AssemblerX64BMI1) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -2037,7 +2037,7 @@ TEST(AssemblerX64LZCNT) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -2097,7 +2097,7 @@ TEST(AssemblerX64POPCNT) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -2360,7 +2360,7 @@ TEST(AssemblerX64BMI2) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -2404,7 +2404,7 @@ TEST(AssemblerX64JumpTables1) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -2452,7 +2452,7 @@ TEST(AssemblerX64JumpTables2) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT
@@ -2478,7 +2478,7 @@ TEST(AssemblerX64PslldWithXmm15) {
   __ ret(0);
 
   CodeDesc desc;
-  masm.GetCode(CcTest::i_isolate(), &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(CcTest::i_isolate(), &desc);
   buffer->MakeExecutable();
   auto f = GeneratedCode<F5>::FromBuffer(CcTest::i_isolate(), buffer->start());
   uint64_t result = f.Call(uint64_t{0x1122334455667788});
@@ -2509,7 +2509,7 @@ TEST(AssemblerX64vmovups) {
   }
 
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   Handle<Code> code =
       isolate->factory()->NewCode(desc, Code::STUB, Handle<Code>());
 #ifdef OBJECT_PRINT

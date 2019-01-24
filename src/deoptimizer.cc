@@ -1834,7 +1834,7 @@ void Deoptimizer::EnsureCodeForDeoptimizationEntry(Isolate* isolate,
   masm.set_emit_debug_code(false);
   GenerateDeoptimizationEntries(&masm, masm.isolate(), kind);
   CodeDesc desc;
-  masm.GetCode(isolate, &desc);
+  masm.GetCodeNoSafepointAndHandlerTables(isolate, &desc);
   DCHECK(!RelocInfo::RequiresRelocationAfterCodegen(desc));
 
   // Allocate the code as immovable since the entry addresses will be used

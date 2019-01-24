@@ -2197,7 +2197,8 @@ wasm::WasmCode* Pipeline::GenerateCodeForWasmNativeStub(
 
   CodeGenerator* code_generator = pipeline.code_generator();
   CodeDesc code_desc;
-  code_generator->tasm()->GetCode(nullptr, &code_desc);
+  code_generator->tasm()->GetCodeNoSafepointAndHandlerTables(nullptr,
+                                                             &code_desc);
 
   wasm::WasmCode* code = native_module->AddCode(
       wasm::WasmCode::kAnonymousFuncIndex, code_desc,
@@ -2438,7 +2439,8 @@ void Pipeline::GenerateCodeForWasmFunction(
 
   auto result = base::make_unique<wasm::WasmCompilationResult>();
   CodeGenerator* code_generator = pipeline.code_generator();
-  code_generator->tasm()->GetCode(nullptr, &result->code_desc);
+  code_generator->tasm()->GetCodeNoSafepointAndHandlerTables(
+      nullptr, &result->code_desc);
 
   result->instr_buffer = instruction_buffer->ReleaseBuffer();
   result->frame_slot_count = code_generator->frame()->GetTotalFrameSlotCount();
