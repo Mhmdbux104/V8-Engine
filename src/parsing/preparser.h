@@ -1179,8 +1179,9 @@ class PreParser : public ParserBase<PreParser> {
         scope()->DeclareVariableName(variable_name.string_, mode, &was_added);
       }
       if (is_sloppy_block_function) {
-        GetDeclarationScope()->DeclareSloppyBlockFunction(variable_name.string_,
-                                                          scope());
+        GetDeclarationScope()->DeclareSloppyBlockFunction(
+            variable_name.string_, scope(),
+            loop_nesting_depth() > 0 ? Token::ASSIGN : Token::INIT);
       }
     }
     return Statement::Default();

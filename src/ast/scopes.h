@@ -49,29 +49,27 @@ class SloppyBlockFunctionMap : public ZoneHashMap {
  public:
   class Delegate : public ZoneObject {
    public:
-    Delegate(Scope* scope, SloppyBlockFunctionStatement* statement, int index)
-        : scope_(scope), statement_(statement), next_(nullptr), index_(index) {}
+    Delegate(Scope* scope, SloppyBlockFunctionStatement* statement,
+             Token::Value init)
+        : scope_(scope), statement_(statement), next_(nullptr), init_(init) {}
     void set_statement(Statement* statement);
 
     void set_next(Delegate* next) { next_ = next; }
     Delegate* next() const { return next_; }
     Scope* scope() const { return scope_; }
-    int index() const { return index_; }
+    Token::Value init() const { return init_; }
     int position() const { return statement_->position(); }
 
    private:
     Scope* scope_;
     SloppyBlockFunctionStatement* statement_;
     Delegate* next_;
-    int index_;
+    Token::Value init_;
   };
 
   explicit SloppyBlockFunctionMap(Zone* zone);
   void Declare(Zone* zone, const AstRawString* name, Scope* scope,
-               SloppyBlockFunctionStatement* statement);
-
- private:
-  int count_;
+               Token::Value init, SloppyBlockFunctionStatement* statement);
 };
 
 class Scope;
@@ -940,7 +938,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   void AddLocal(Variable* var);
 
   void DeclareSloppyBlockFunction(
-      const AstRawString* name, Scope* scope,
+      const AstRawString* name, Scope* scope, Token::Value init,
       SloppyBlockFunctionStatement* statement = nullptr);
 
   // Go through sloppy_block_function_map_ and hoist those (into this scope)

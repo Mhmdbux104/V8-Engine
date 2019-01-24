@@ -1436,8 +1436,9 @@ Statement* Parser::DeclareFunction(const AstRawString* variable_name,
   if (is_sloppy_block_function) {
     SloppyBlockFunctionStatement* statement =
         factory()->NewSloppyBlockFunctionStatement(end_pos);
-    GetDeclarationScope()->DeclareSloppyBlockFunction(variable_name, scope(),
-                                                      statement);
+    GetDeclarationScope()->DeclareSloppyBlockFunction(
+        variable_name, scope(),
+        loop_nesting_depth() > 0 ? Token::ASSIGN : Token::INIT, statement);
     return statement;
   }
   return factory()->EmptyStatement();

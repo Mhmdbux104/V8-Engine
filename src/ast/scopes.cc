@@ -90,12 +90,12 @@ void SloppyBlockFunctionMap::Delegate::set_statement(Statement* statement) {
 }
 
 SloppyBlockFunctionMap::SloppyBlockFunctionMap(Zone* zone)
-    : ZoneHashMap(8, ZoneAllocationPolicy(zone)), count_(0) {}
+    : ZoneHashMap(8, ZoneAllocationPolicy(zone)) {}
 
 void SloppyBlockFunctionMap::Declare(Zone* zone, const AstRawString* name,
-                                     Scope* scope,
+                                     Scope* scope, Token::Value init,
                                      SloppyBlockFunctionStatement* statement) {
-  auto* delegate = new (zone) Delegate(scope, statement, count_++);
+  auto* delegate = new (zone) Delegate(scope, statement, init);
   // AstRawStrings are unambiguous, i.e., the same string is always represented
   // by the same AstRawString*.
   Entry* p =
@@ -456,14 +456,14 @@ int Scope::num_parameters() const {
 }
 
 void DeclarationScope::DeclareSloppyBlockFunction(
-    const AstRawString* name, Scope* scope,
+    const AstRawString* name, Scope* scope, Token::Value init,
     SloppyBlockFunctionStatement* statement) {
   if (sloppy_block_function_map_ == nullptr) {
     sloppy_block_function_map_ =
         new (zone()->New(sizeof(SloppyBlockFunctionMap)))
             SloppyBlockFunctionMap(zone());
   }
-  sloppy_block_function_map_->Declare(zone(), name, scope, statement);
+  sloppy_block_function_map_->Declare(zone(), name, scope, init, statement);
 }
 
 void DeclarationScope::HoistSloppyBlockFunctions(AstNodeFactory* factory) {
@@ -482,10 +482,6 @@ void DeclarationScope::HoistSloppyBlockFunctions(AstNodeFactory* factory) {
   DCHECK(parameter_scope->is_function_scope() || is_eval_scope() ||
          is_script_scope());
 
-  // The declarations need to be added in the order they were seen,
-  // so accumulate declared names sorted by index.
-  ZoneMap<int, const AstRawString*> names_to_declare(zone());
-
   // For each variable which is used as a function declaration in a sloppy
   // block,
   for (ZoneHashMap::Entry* p = map->Start(); p != nullptr; p = map->Next(p)) {
@@ -499,8 +495,6 @@ void DeclarationScope::HoistSloppyBlockFunctions(AstNodeFactory* factory) {
     if (maybe_parameter != nullptr && maybe_parameter->is_parameter()) {
       continue;
     }
-
-    bool declaration_queued = false;
 
     // Write in assignments to var for each block-scoped function declaration
     auto delegates = static_cast<SloppyBlockFunctionMap::Delegate*>(p->value);
@@ -534,45 +528,31 @@ void DeclarationScope::HoistSloppyBlockFunctions(AstNodeFactory* factory) {
 
       if (!should_hoist) continue;
 
-      if (!declaration_queued) {
-        declaration_queued = true;
-        names_to_declare.insert({delegate->index(), name});
-      }
-
       if (factory) {
         DCHECK(!is_being_lazily_parsed_);
         int pos = delegate->position();
+        VariableProxy* proxy = factory->NewVariableProxy(name, NORMAL_VARIABLE);
+        auto declaration = factory->NewVariableDeclaration(kNoSourcePosition);
+        bool was_added;
+        // Based on the preceding checks, it doesn't matter what we pass as
+        // sloppy_mode_block_scope_function_redefinition.
+        bool ok = true;
+        DeclareVariable(declaration, proxy, VariableMode::kVar, NORMAL_VARIABLE,
+                        Variable::DefaultInitializationFlag(VariableMode::kVar),
+                        &was_added, nullptr, &ok);
         Assignment* assignment = factory->NewAssignment(
-            Token::ASSIGN, NewUnresolved(factory, name, pos),
+            delegate->init(), NewUnresolved(factory, name, pos),
             delegate->scope()->NewUnresolved(factory, name, pos), pos);
         assignment->set_lookup_hoisting_mode(LookupHoistingMode::kLegacySloppy);
         Statement* statement = factory->NewExpressionStatement(assignment, pos);
         delegate->set_statement(statement);
+      } else {
+        DCHECK(is_being_lazily_parsed_);
+        bool was_added;
+        Variable* var =
+            DeclareVariableName(name, VariableMode::kVar, &was_added);
+        if (delegate->init() == Token::ASSIGN) var->set_maybe_assigned();
       }
-    }
-  }
-
-  if (names_to_declare.empty()) return;
-
-  for (const auto& index_and_name : names_to_declare) {
-    const AstRawString* name = index_and_name.second;
-    if (factory) {
-      DCHECK(!is_being_lazily_parsed_);
-      VariableProxy* proxy = factory->NewVariableProxy(name, NORMAL_VARIABLE);
-      auto declaration = factory->NewVariableDeclaration(kNoSourcePosition);
-      bool was_added;
-      // Based on the preceding checks, it doesn't matter what we pass as
-      // sloppy_mode_block_scope_function_redefinition.
-      bool ok = true;
-      DeclareVariable(declaration, proxy, VariableMode::kVar, NORMAL_VARIABLE,
-                      Variable::DefaultInitializationFlag(VariableMode::kVar),
-                      &was_added, nullptr, &ok);
-      DCHECK(ok);
-    } else {
-      DCHECK(is_being_lazily_parsed_);
-      bool was_added;
-      Variable* var = DeclareVariableName(name, VariableMode::kVar, &was_added);
-      var->set_maybe_assigned();
     }
   }
 }
