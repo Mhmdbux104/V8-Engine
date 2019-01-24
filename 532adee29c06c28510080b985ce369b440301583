@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bdc37ecc_c40f05ea",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-24T10:01:43Z",
+      "side": 1,
+      "message": "Good observation, thanks!",
+      "parentUuid": "48988fe6_0b8b6570",
+      "revId": "532adee29c06c28510080b985ce369b440301583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "832856ad_cb58459d",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5bc2026c_a71dc7b1",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-24T10:01:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "832856ad_cb58459d",
+      "revId": "532adee29c06c28510080b985ce369b440301583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be343cd7_40c47d20",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 7
@@ -50,6 +86,24 @@
       "revId": "532adee29c06c28510080b985ce369b440301583",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6a89e2_8ddd840a",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-24T10:01:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be343cd7_40c47d20",
+      "revId": "532adee29c06c28510080b985ce369b440301583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "b905d7f4_683da4c8",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-24T10:01:43Z",
+      "side": 1,
+      "message": "Ouch, forgot to revert that - it was just an experiment and shouldn\u0027t have been committed at all.\nDone.",
+      "parentUuid": "c6855c64_3a1d029f",
+      "range": {
+        "startLine": 439,
+        "startChar": 31,
+        "endLine": 439,
+        "endChar": 40
+      },
+      "revId": "532adee29c06c28510080b985ce369b440301583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b86328e0_c8e55ef6",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 7
@@ -90,6 +168,24 @@
       "revId": "532adee29c06c28510080b985ce369b440301583",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3bc74f5_d117540c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-24T10:01:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b86328e0_c8e55ef6",
+      "revId": "532adee29c06c28510080b985ce369b440301583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
