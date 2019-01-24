@@ -40,6 +40,7 @@ enum class FeedbackSlotKind {
   kLoadGlobalNotInsideTypeof,
   kLoadGlobalInsideTypeof,
   kLoadKeyed,
+  kHasProperty,
   kStoreGlobalStrict,
   kStoreNamedStrict,
   kStoreOwnNamed,
@@ -73,6 +74,10 @@ inline bool IsLoadGlobalICKind(FeedbackSlotKind kind) {
 
 inline bool IsKeyedLoadICKind(FeedbackSlotKind kind) {
   return kind == FeedbackSlotKind::kLoadKeyed;
+}
+
+inline bool IsHasPropertyICKind(FeedbackSlotKind kind) {
+  return kind == FeedbackSlotKind::kHasProperty;
 }
 
 inline bool IsStoreGlobalICKind(FeedbackSlotKind kind) {
@@ -346,6 +351,10 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
 
   FeedbackSlot AddKeyedLoadICSlot() {
     return AddSlot(FeedbackSlotKind::kLoadKeyed);
+  }
+
+  FeedbackSlot AddHasPropertyICSlot() {
+    return AddSlot(FeedbackSlotKind::kHasProperty);
   }
 
   FeedbackSlotKind GetStoreICSlot(LanguageMode language_mode) {

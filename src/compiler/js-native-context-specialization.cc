@@ -106,6 +106,8 @@ Reduction JSNativeContextSpecialization::Reduce(Node* node) {
       return ReduceJSLoadNamed(node);
     case IrOpcode::kJSStoreNamed:
       return ReduceJSStoreNamed(node);
+    case IrOpcode::kJSHasProperty:
+      return ReduceJSHasProperty(node);
     case IrOpcode::kJSLoadProperty:
       return ReduceJSLoadProperty(node);
     case IrOpcode::kJSStoreProperty:
@@ -208,7 +210,7 @@ bool IsStringConstant(JSHeapBroker* broker, Node* node) {
   HeapObjectMatcher matcher(node);
   return matcher.HasValue() && matcher.Ref(broker).IsString();
 }
-}
+}  // namespace
 
 Reduction JSNativeContextSpecialization::ReduceJSAsyncFunctionEnter(
     Node* node) {
@@ -1102,7 +1104,8 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
          node->opcode() == IrOpcode::kJSStoreNamed ||
          node->opcode() == IrOpcode::kJSLoadProperty ||
          node->opcode() == IrOpcode::kJSStoreProperty ||
-         node->opcode() == IrOpcode::kJSStoreNamedOwn);
+         node->opcode() == IrOpcode::kJSStoreNamedOwn ||
+         node->opcode() == IrOpcode::kJSHasProperty);
   Node* receiver = NodeProperties::GetValueInput(node, 0);
   Node* context = NodeProperties::GetContextInput(node);
   Node* frame_state = NodeProperties::GetFrameStateInput(node);
@@ -1442,7 +1445,6 @@ Reduction JSNativeContextSpecialization::ReduceJSLoadNamed(Node* node) {
                                     AccessMode::kLoad);
 }
 
-
 Reduction JSNativeContextSpecialization::ReduceJSStoreNamed(Node* node) {
   DCHECK_EQ(IrOpcode::kJSStoreNamed, node->opcode());
   NamedAccess const& p = NamedAccessOf(node->op());
@@ -1477,11 +1479,13 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
     KeyedAccessStoreMode store_mode) {
   DCHECK(node->opcode() == IrOpcode::kJSLoadProperty ||
          node->opcode() == IrOpcode::kJSStoreProperty ||
-         node->opcode() == IrOpcode::kJSStoreInArrayLiteral);
+         node->opcode() == IrOpcode::kJSStoreInArrayLiteral ||
+         node->opcode() == IrOpcode::kJSHasProperty);
   Node* receiver = NodeProperties::GetValueInput(node, 0);
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
   Node* frame_state = NodeProperties::FindFrameStateBefore(node);
+  Node* context = NodeProperties::GetContextInput(node);
 
   // Check for keyed access to strings.
   if (HasOnlyStringMaps(receiver_maps)) {
@@ -1562,6 +1566,13 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
     if (access_infos.size() == 1) {
       ElementAccessInfo access_info = access_infos.front();
 
+      if (access_mode == AccessMode::kHasProperty) {
+        ElementsKind elements_kind = access_info.elements_kind();
+        if (IsHoleyOrDictionaryElementsKind(elements_kind)) {
+          return NoChange();
+        }
+      }
+
       // Perform possible elements kind transitions.
       for (auto transition : access_info.transitions()) {
         Handle<Map> const transition_source = transition.first;
@@ -1589,9 +1600,9 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
                                     access_info.receiver_maps());
 
       // Access the actual element.
-      ValueEffectControl continuation =
-          BuildElementAccess(receiver, index, value, effect, control,
-                             access_info, access_mode, load_mode, store_mode);
+      ValueEffectControl continuation = BuildElementAccess(
+          receiver, index, value, context, frame_state, effect, control,
+          access_info, access_mode, load_mode, store_mode);
       value = continuation.value();
       effect = continuation.effect();
       control = continuation.control();
@@ -1655,9 +1666,10 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
         }
 
         // Access the actual element.
-        ValueEffectControl continuation = BuildElementAccess(
-            this_receiver, this_index, this_value, this_effect, this_control,
-            access_info, access_mode, load_mode, store_mode);
+        ValueEffectControl continuation =
+            BuildElementAccess(this_receiver, this_index, this_value, context,
+                               frame_state, this_effect, this_control,
+                               access_info, access_mode, load_mode, store_mode);
         values.push_back(continuation.value());
         effects.push_back(continuation.effect());
         controls.push_back(continuation.control());
@@ -1696,7 +1708,9 @@ Reduction JSNativeContextSpecialization::ReduceKeyedAccess(
     AccessMode access_mode, KeyedAccessLoadMode load_mode,
     KeyedAccessStoreMode store_mode) {
   DCHECK(node->opcode() == IrOpcode::kJSLoadProperty ||
-         node->opcode() == IrOpcode::kJSStoreProperty);
+         node->opcode() == IrOpcode::kJSStoreProperty ||
+         node->opcode() == IrOpcode::kJSHasProperty);
+
   Node* receiver = NodeProperties::GetValueInput(node, 0);
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
@@ -1849,6 +1863,21 @@ Reduction JSNativeContextSpecialization::ReduceSoftDeoptimize(
   node->TrimInputCount(0);
   NodeProperties::ChangeOp(node, common()->Dead());
   return Changed(node);
+}
+
+Reduction JSNativeContextSpecialization::ReduceJSHasProperty(Node* node) {
+  DCHECK_EQ(IrOpcode::kJSHasProperty, node->opcode());
+  PropertyAccess const& p = PropertyAccessOf(node->op());
+  Node* index = NodeProperties::GetValueInput(node, 1);
+  Node* value = jsgraph()->Dead();
+
+  // Extract receiver maps from the has property IC using the FeedbackNexus.
+  if (!p.feedback().IsValid()) return NoChange();
+  FeedbackNexus nexus(p.feedback().vector(), p.feedback().slot());
+
+  // Try to lower the keyed access based on the {nexus}.
+  return ReduceKeyedAccess(node, index, value, nexus, AccessMode::kHasProperty,
+                           STANDARD_LOAD, STANDARD_STORE);
 }
 
 Reduction JSNativeContextSpecialization::ReduceJSLoadProperty(Node* node) {
@@ -2151,6 +2180,24 @@ JSNativeContextSpecialization::BuildPropertyLoad(
 }
 
 JSNativeContextSpecialization::ValueEffectControl
+JSNativeContextSpecialization::BuildPropertyCheck(
+    Node* receiver, Node* context, Node* frame_state, Node* effect,
+    Node* control, Handle<Name> name, ZoneVector<Node*>* if_exceptions,
+    PropertyAccessInfo const& access_info) {
+  // Determine actual holder and perform prototype chain checks.
+  Handle<JSObject> holder;
+  if (access_info.holder().ToHandle(&holder)) {
+    dependencies()->DependOnStablePrototypeChains(
+        broker(), access_info.receiver_maps(), JSObjectRef(broker(), holder));
+  }
+
+  Node* value = access_info.IsNotFound() ? jsgraph()->FalseConstant()
+                                         : jsgraph()->TrueConstant();
+
+  return ValueEffectControl(value, effect, control);
+}
+
+JSNativeContextSpecialization::ValueEffectControl
 JSNativeContextSpecialization::BuildPropertyAccess(
     Node* receiver, Node* value, Node* context, Node* frame_state, Node* effect,
     Node* control, Handle<Name> name, ZoneVector<Node*>* if_exceptions,
@@ -2164,6 +2211,9 @@ JSNativeContextSpecialization::BuildPropertyAccess(
       return BuildPropertyStore(receiver, value, context, frame_state, effect,
                                 control, name, if_exceptions, access_info,
                                 access_mode);
+    case AccessMode::kHasProperty:
+      return BuildPropertyCheck(receiver, context, frame_state, effect, control,
+                                name, if_exceptions, access_info);
   }
   UNREACHABLE();
   return ValueEffectControl();
@@ -2368,7 +2418,7 @@ JSNativeContextSpecialization::BuildPropertyStore(
   }
 
   return ValueEffectControl(value, effect, control);
-}
+}  // namespace compiler
 
 Reduction JSNativeContextSpecialization::ReduceJSStoreDataPropertyInLiteral(
     Node* node) {
@@ -2533,10 +2583,10 @@ base::Optional<JSTypedArrayRef> GetTypedArrayConstant(JSHeapBroker* broker,
 
 JSNativeContextSpecialization::ValueEffectControl
 JSNativeContextSpecialization::BuildElementAccess(
-    Node* receiver, Node* index, Node* value, Node* effect, Node* control,
-    ElementAccessInfo const& access_info, AccessMode access_mode,
-    KeyedAccessLoadMode load_mode, KeyedAccessStoreMode store_mode) {
-
+    Node* receiver, Node* index, Node* value, Node* context, Node* frame_state,
+    Node* effect, Node* control, ElementAccessInfo const& access_info,
+    AccessMode access_mode, KeyedAccessLoadMode load_mode,
+    KeyedAccessStoreMode store_mode) {
   // TODO(bmeurer): We currently specialize based on elements kind. We should
   // also be able to properly support strings and other JSObjects here.
   ElementsKind elements_kind = access_info.elements_kind();
@@ -2636,7 +2686,7 @@ JSNativeContextSpecialization::BuildElementAccess(
       // below are performed on unsigned values, which means that all the
       // Negative32 values are treated as out-of-bounds.
       index = graph()->NewNode(simplified()->NumberToUint32(), index);
-    } else {
+    } else if (access_mode != AccessMode::kHasProperty) {
       // Check that the {index} is in the valid range for the {receiver}.
       index = effect =
           graph()->NewNode(simplified()->CheckBounds(VectorSlotPair()), index,
@@ -2741,6 +2791,13 @@ JSNativeContextSpecialization::BuildElementAccess(
         }
         break;
       }
+      case AccessMode::kHasProperty:
+        // For has property on a typed array, all we need is a bounds check.
+        value = effect =
+            graph()->NewNode(simplified()->SpeculativeNumberLessThan(
+                                 NumberOperationHint::kSignedSmall),
+                             index, length, effect, control);
+        break;
     }
   } else {
     // Load the elements for the {receiver}.
@@ -2787,7 +2844,7 @@ JSNativeContextSpecialization::BuildElementAccess(
       index = effect = graph()->NewNode(
           simplified()->CheckBounds(VectorSlotPair()), index,
           jsgraph()->Constant(Smi::kMaxValue), effect, control);
-    } else {
+    } else if (access_mode != AccessMode::kHasProperty) {
       // Check that the {index} is in the valid range for the {receiver}.
       index = effect =
           graph()->NewNode(simplified()->CheckBounds(VectorSlotPair()), index,
@@ -2906,6 +2963,40 @@ JSNativeContextSpecialization::BuildElementAccess(
               simplified()->CheckFloat64Hole(mode, VectorSlotPair()), value,
               effect, control);
         }
+      }
+    } else if (access_mode == AccessMode::kHasProperty) {
+      if (IsFastPackedElementsKind(elements_kind)) {
+        // Check if the index is in bound. If it is then we can avoid the
+        // runtime call.
+        Node* check = effect =
+            graph()->NewNode(simplified()->SpeculativeNumberLessThan(
+                                 NumberOperationHint::kSignedSmall),
+                             index, length, effect, control);
+
+        Node* branch = graph()->NewNode(common()->Branch(), check, control);
+
+        Node* if_true = graph()->NewNode(common()->IfTrue(), branch);
+        Node* etrue = effect;
+        Node* vtrue = jsgraph()->TrueConstant();
+
+        // If the index is out of bounds, do a full lookup to handle the
+        // prototype chain.
+        Node* if_false = graph()->NewNode(common()->IfFalse(), branch);
+        Node* efalse = effect;
+        Node* vfalse = efalse = if_false = graph()->NewNode(
+            javascript()->HasProperty(VectorSlotPair()), receiver, index,
+            context, frame_state, efalse, if_false);
+
+        control = graph()->NewNode(common()->Merge(2), if_true, if_false);
+        effect =
+            graph()->NewNode(common()->EffectPhi(2), etrue, efalse, control);
+        value =
+            graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                             vtrue, vfalse, control);
+      } else {
+        value = effect = control = graph()->NewNode(
+            javascript()->HasProperty(VectorSlotPair()), receiver, index,
+            context, frame_state, effect, control);
       }
     } else {
       DCHECK(access_mode == AccessMode::kStore ||

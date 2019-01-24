@@ -84,6 +84,7 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
   Reduction ReduceJSStoreGlobal(Node* node);
   Reduction ReduceJSLoadNamed(Node* node);
   Reduction ReduceJSStoreNamed(Node* node);
+  Reduction ReduceJSHasProperty(Node* node);
   Reduction ReduceJSLoadProperty(Node* node);
   Reduction ReduceJSStoreProperty(Node* node);
   Reduction ReduceJSStoreNamedOwn(Node* node);
@@ -161,6 +162,12 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
                                         PropertyAccessInfo const& access_info,
                                         AccessMode access_mode);
 
+  ValueEffectControl BuildPropertyCheck(Node* receiver, Node* context,
+                                        Node* frame_state, Node* effect,
+                                        Node* control, Handle<Name> name,
+                                        ZoneVector<Node*>* if_exceptions,
+                                        PropertyAccessInfo const& access_info);
+
   // Helpers for accessor inlining.
   Node* InlinePropertyGetterCall(Node* receiver, Node* context,
                                  Node* frame_state, Node** effect,
@@ -179,7 +186,8 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
 
   // Construct the appropriate subgraph for element access.
   ValueEffectControl BuildElementAccess(
-      Node* receiver, Node* index, Node* value, Node* effect, Node* control,
+      Node* receiver, Node* index, Node* value, Node* context,
+      Node* frame_state, Node* effect, Node* control,
       ElementAccessInfo const& access_info, AccessMode access_mode,
       KeyedAccessLoadMode load_mode, KeyedAccessStoreMode store_mode);
 
