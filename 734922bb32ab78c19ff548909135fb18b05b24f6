@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04205217_9cb4b83c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-24T10:24:25Z",
+      "side": 1,
+      "message": "Nit: move this below the comment.",
+      "revId": "734922bb32ab78c19ff548909135fb18b05b24f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f2cdc5e_ef48d604",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-24T10:24:25Z",
+      "side": 1,
+      "message": "What do you think about keeping the update of accumulator_hints out of this function and put it back where it used to happen? I liked it that way because both the clearing and the setting were in the same function, so it was easier to see what was going on.",
+      "revId": "734922bb32ab78c19ff548909135fb18b05b24f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d626ce9e_ecb49859",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-24T10:24:25Z",
+      "side": 1,
+      "message": "We could introduce a helper for this pattern since it appears quite a few times. (Doesn\u0027t have to be now)",
+      "revId": "734922bb32ab78c19ff548909135fb18b05b24f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
