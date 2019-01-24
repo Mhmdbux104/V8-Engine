@@ -170,6 +170,24 @@
       "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d42c54ee_1226e45a",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-24T09:30:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "77790b4c_28b608e4",
+      "revId": "353d225cdddf3ccc0517ca2787cb3b01907ea5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
