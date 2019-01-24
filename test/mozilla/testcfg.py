@@ -61,7 +61,6 @@ class TestSuite(testsuite.TestSuite):
     self.testroot = os.path.join(self.root, "data")
 
   def ListTests(self):
-    tests = []
     for testdir in TEST_DIRS:
       current_root = os.path.join(self.testroot, testdir)
       for dirname, dirs, files in os.walk(current_root):
@@ -77,9 +76,7 @@ class TestSuite(testsuite.TestSuite):
             fullpath = os.path.join(dirname, filename)
             relpath = fullpath[len(self.testroot) + 1 : -3]
             testname = relpath.replace(os.path.sep, "/")
-            case = self._create_test(testname)
-            tests.append(case)
-    return tests
+            yield self._create_test(testname)
 
   def _test_class(self):
     return TestCase

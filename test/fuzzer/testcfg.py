@@ -18,15 +18,12 @@ class TestSuite(testsuite.TestSuite):
           'wasm_async', 'wasm_code', 'wasm_compile')
 
   def ListTests(self):
-    tests = []
     for subtest in TestSuite.SUB_TESTS:
       for fname in os.listdir(os.path.join(self.root, subtest)):
         if not os.path.isfile(os.path.join(self.root, subtest, fname)):
           continue
-        test = self._create_test('%s/%s' % (subtest, fname))
-        tests.append(test)
-    tests.sort()
-    return tests
+
+        yield self._create_test('%s/%s' % (subtest, fname))
 
   def _test_class(self):
     return TestCase

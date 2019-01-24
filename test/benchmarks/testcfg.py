@@ -40,7 +40,7 @@ class TestSuite(testsuite.TestSuite):
     self.testroot = os.path.join(self.root, "data")
 
   def ListTests(self):
-    tests = map(self._create_test, [
+    testnames = [
         "kraken/ai-astar",
         "kraken/audio-beat-detection",
         "kraken/audio-dft",
@@ -98,8 +98,10 @@ class TestSuite(testsuite.TestSuite):
         "sunspider/string-tagcloud",
         "sunspider/string-unpack-code",
         "sunspider/string-validate-input",
-    ])
-    return tests
+    ]
+
+    for name in testnames:
+      yield self._create_test(name)
 
   def _test_class(self):
     return TestCase
