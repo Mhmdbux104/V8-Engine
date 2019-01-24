@@ -40,6 +40,8 @@ IC_BUILTIN(KeyedStoreICTrampoline)
 IC_BUILTIN(StoreInArrayLiteralIC)
 IC_BUILTIN(CloneObjectIC)
 IC_BUILTIN(CloneObjectIC_Slow)
+IC_BUILTIN(HasPropertyIC)
+IC_BUILTIN(HasPropertyIC_PolymorphicName)
 
 IC_BUILTIN_PARAM(LoadGlobalIC, LoadGlobalIC, NOT_INSIDE_TYPEOF)
 IC_BUILTIN_PARAM(LoadGlobalICInsideTypeof, LoadGlobalIC, INSIDE_TYPEOF)

@@ -249,6 +249,7 @@ namespace internal {
   TFH(ElementsTransitionAndStore_GrowNoTransitionHandleCOW, StoreTransition)   \
   TFH(ElementsTransitionAndStore_NoTransitionIgnoreOOB, StoreTransition)       \
   TFH(ElementsTransitionAndStore_NoTransitionHandleCOW, StoreTransition)       \
+  TFH(HasPropertyIC_PolymorphicName, LoadWithVector)                           \
                                                                                \
   /* Microtask helpers */                                                      \
   TFS(EnqueueMicrotask, kMicrotask)                                            \
@@ -667,6 +668,7 @@ namespace internal {
   TFH(LoadGlobalICInsideTypeofTrampoline, LoadGlobal)                          \
   TFH(CloneObjectIC, CloneObjectWithVector)                                    \
   TFH(CloneObjectIC_Slow, CloneObjectWithVector)                               \
+  TFH(HasPropertyIC, LoadWithVector)                                           \
                                                                                \
   /* IterableToList */                                                         \
   /* ES #sec-iterabletolist */                                                 \
