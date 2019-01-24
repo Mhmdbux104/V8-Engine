@@ -5,6 +5,8 @@
 #ifndef V8_TORQUE_UTILS_H_
 #define V8_TORQUE_UTILS_H_
 
+#include <ostream>
+#include <streambuf>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -288,6 +290,25 @@ void EraseIf(Container* container, F f) {
     }
   }
 }
+
+class NulStreambuf : public std::streambuf {
+ public:
+  virtual int overflow(int c) {
+    setp(dummyBuffer_, dummyBuffer_ + sizeof(dummyBuffer_));
+    return (c == traits_type::eof()) ? '\0' : c;
+  }
+
+ private:
+  char dummyBuffer_[64];
+};
+
+class NulOStream : public std::ostream {
+ public:
+  NulOStream() : std::ostream(&buffer_) {}
+
+ private:
+  NulStreambuf buffer_;
+};
 
 }  // namespace torque
 }  // namespace internal
