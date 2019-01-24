@@ -226,6 +226,8 @@ InterpreterCompilationJob::Status InterpreterCompilationJob::FinalizeJobImpl(
   }
 
   compilation_info()->SetBytecodeArray(bytecodes);
+  compilation_info()->SetSourcePositionTable(
+      handle(bytecodes->SourcePositionTable(), isolate));
   return SUCCEEDED;
 }
 

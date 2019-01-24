@@ -722,7 +722,7 @@ class BytecodeArray : public FixedArrayBase {
   }
 
   // Setter and getter
-  inline byte get(int index);
+  inline byte get(int index) const;
   inline void set(int index, byte value);
 
   // Returns data start address.
@@ -768,6 +768,10 @@ class BytecodeArray : public FixedArrayBase {
   // offset and source position or SourcePositionTableWithFrameCache.
   DECL_ACCESSORS(source_position_table, Object)
 
+  ByteArray SourcePositionTable(Isolate* isolate,
+                                SharedFunctionInfo shared_info);
+  // TODO(v8:8510): Remove this when all uses converted to the one that can
+  // reparse.
   inline ByteArray SourcePositionTable();
   inline void ClearFrameCacheFromSourcePositionTable();
 
@@ -799,6 +803,8 @@ class BytecodeArray : public FixedArrayBase {
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
   inline void clear_padding();
+
+  bool IsBytecodeEqual(const BytecodeArray other) const;
 
 // Layout description.
 #define BYTECODE_ARRAY_FIELDS(V)                           \
