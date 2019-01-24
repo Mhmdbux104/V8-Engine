@@ -3234,6 +3234,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // closure.
   void ForEachEnumerableOwnProperty(TNode<Context> context, TNode<Map> map,
                                     TNode<JSObject> object,
+                                    TNode<BoolT> skip_symbol,
+                                    TNode<BoolT> skip_string,
                                     const ForEachKeyValueFunction& body,
                                     Label* bailout);
 
