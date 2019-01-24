@@ -94,6 +94,11 @@ void EXPECT_CALL(double expected, Handle<JSFunction> jsfunc, double a,
                              isolate->factory()->NewNumber(b)};
   EXPECT_CALL(expected, jsfunc, buffer, 2);
 }
+
+void EXPECT_CALL(double expected, Handle<JSFunction> jsfunc) {
+  Handle<Object> buffer[0];
+  EXPECT_CALL(expected, jsfunc, buffer, 0);
+}
 }  // namespace
 
 WASM_EXEC_TEST(Run_Int32Sub_jswrapped) {
@@ -511,6 +516,67 @@ WASM_EXEC_TEST(Run_JSSelectAlign_10) {
   RunJSSelectAlignTest(execution_tier, 10, 8);
   RunJSSelectAlignTest(execution_tier, 10, 9);
   RunJSSelectAlignTest(execution_tier, 10, 10);
+}
+
+// Set up a test with an import, so we can return call it.
+// Create a javascript function that returns left or right arguments
+// depending on the value of the third argument
+// function (a,b,c){ if(c)return a; else return b; }
+
+void RunPickerTest(ExecutionTier tier, int which, bool indirect) {
+  EXPERIMENTAL_FLAG_SCOPE(return_call);
+  HandleScope scope(CcTest::InitIsolateOnce());
+  TestSignatures sigs;
+
+  const char* source = "(function(a,b,c) { if(c)return a; else return b; })";
+  Handle<JSFunction> js_function =
+      Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+          *v8::Local<v8::Function>::Cast(CompileRun(source))));
+
+  ManuallyImportedJSFunction import = {sigs.i_iii(), js_function};
+
+  WasmRunner<int32_t> r(tier, &import);
+
+  const uint32_t js_index = 0;
+  const int32_t left = -2;
+  const int32_t right = 3;
+
+  WasmFunctionCompiler& rc_fn = r.NewFunction(sigs.i_v(), "rc");
+
+  if (indirect) {
+    r.builder().AddSignature(sigs.i_iii());
+    uint16_t indirect_function_table[] = {static_cast<uint16_t>(js_index)};
+
+    r.builder().AddIndirectFunctionTable(indirect_function_table,
+                                         arraysize(indirect_function_table));
+    r.builder().PopulateIndirectFunctionTable();
+
+    BUILD(rc_fn,
+          WASM_RETURN_CALL_INDIRECT(0, WASM_I32V(js_index), WASM_I32V(left),
+                                    WASM_I32V(right), WASM_I32V(which)));
+  } else {
+    BUILD(rc_fn, WASM_RETURN_CALL_FUNCTION(js_index, WASM_I32V(left),
+                                           WASM_I32V(right), WASM_I32V(which)));
+  }
+
+  BUILD(r, WASM_CALL_FUNCTION0(rc_fn.function_index()));
+
+  int32_t expected = (which ? left : right);
+
+  Handle<JSFunction> jsfunc = r.builder().WrapCode(rc_fn.function_index());
+  EXPECT_CALL(expected, jsfunc);
+}
+
+WASM_EXEC_TEST(Picker_Return_0) { RunPickerTest(execution_tier, 0, false); }
+
+WASM_EXEC_TEST(Picker_Return_1) { RunPickerTest(execution_tier, 1, false); }
+
+WASM_EXEC_TEST(Picker_Indirect_Return_0) {
+  RunPickerTest(execution_tier, 0, true);
+}
+
+WASM_EXEC_TEST(Picker_Indirect_Return_1) {
+  RunPickerTest(execution_tier, 1, true);
 }
 
 #undef ADD_CODE
