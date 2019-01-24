@@ -436,11 +436,13 @@ Assembler::Assembler(const AssemblerOptions& options,
   }
 }
 
-void Assembler::GetCode(Isolate* isolate, CodeDesc* desc) {
+void Assembler::GetCode(Isolate* isolate, CodeDesc* desc,
+                        SafepointTableBuilder* safepoint_table_builder,
+                        int handler_table_offset) {
   PatchConstPool();
   DCHECK(constpool_.IsEmpty());
 
-  int code_comments_size = WriteCodeComments();
+  const int code_comments_size = WriteCodeComments();
 
   // At this point overflow() may be true, but the gap ensures
   // that we are still not overlapping instructions and relocation info.
@@ -449,17 +451,46 @@ void Assembler::GetCode(Isolate* isolate, CodeDesc* desc) {
   AllocateAndInstallRequestedHeapObjects(isolate);
 
   // Set up code descriptor.
-  desc->buffer = buffer_start_;
+  // TODO(jgruber): Reconsider how these offsets and sizes are maintained up to
+  // this point to make CodeDesc initialization less fiddly.
+
+  desc->buffer = buffer_->start();
   desc->buffer_size = buffer_->size();
   desc->instr_size = pc_offset();
-  DCHECK_GT(desc->instr_size, 0);  // Zero-size code objects upset the system.
-  desc->reloc_size = static_cast<int>((buffer_start_ + desc->buffer_size) -
-                                      reloc_info_writer.pos());
-  desc->origin = this;
-  desc->constant_pool_size = 0;
+
+  desc->code_comments_offset = desc->instr_size - code_comments_size;
+  desc->code_comments_size = code_comments_size;
+
+  static constexpr int kConstantPoolSize = 0;
+  desc->constant_pool_offset = desc->code_comments_offset - kConstantPoolSize;
+  desc->constant_pool_size = kConstantPoolSize;
+
+  if (handler_table_offset == kNoHandlerTable) {
+    desc->handler_table_offset = desc->constant_pool_offset;
+    desc->handler_table_size = 0;
+  } else {
+    desc->handler_table_offset = handler_table_offset;
+    desc->handler_table_size =
+        desc->constant_pool_offset - desc->handler_table_offset;
+  }
+
+  if (safepoint_table_builder == kNoSafepointTable) {
+    desc->safepoint_table_offset = desc->handler_table_offset;
+    desc->safepoint_table_size = 0;
+  } else {
+    desc->safepoint_table_offset = safepoint_table_builder->GetCodeOffset();
+    desc->safepoint_table_size =
+        desc->handler_table_offset - desc->safepoint_table_offset;
+  }
+
+  desc->reloc_offset = static_cast<int>(reloc_info_writer.pos() - desc->buffer);
+  desc->reloc_size = desc->buffer_size - desc->reloc_offset;
+
   desc->unwinding_info_size = 0;
   desc->unwinding_info = nullptr;
-  desc->code_comments_size = code_comments_size;
+  desc->origin = this;
+
+  VerifyCodeDesc(desc);
 }
 
 void Assembler::FinalizeJumpOptimizationInfo() {

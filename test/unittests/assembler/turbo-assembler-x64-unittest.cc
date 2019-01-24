@@ -25,7 +25,7 @@ TEST(TurboAssemblerTest, TestHardAbort) {
   __ Abort(AbortReason::kNoReason);
 
   CodeDesc desc;
-  tasm.GetCode(nullptr, &desc);
+  tasm.GetCodeNoSafepointAndHandlerTables(nullptr, &desc);
   buffer->MakeExecutable();
   auto f = GeneratedCode<void>::FromBuffer(nullptr, buffer->start());
 
@@ -45,7 +45,7 @@ TEST(TurboAssemblerTest, TestCheck) {
   __ ret(0);
 
   CodeDesc desc;
-  tasm.GetCode(nullptr, &desc);
+  tasm.GetCodeNoSafepointAndHandlerTables(nullptr, &desc);
   buffer->MakeExecutable();
   auto f = GeneratedCode<void, int>::FromBuffer(nullptr, buffer->start());
 
