@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c1e5eec_d3eb8985",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-01-24T08:26:18Z",
+      "side": 1,
+      "message": "You cannot bailout at this point,since you already started mutating the graph above and inserted the heap object check. You need to check all preconditions ahead of time.\n\nAlso note that DICTIONARY_ELEMENTS generally don\u0027t go here anyways.",
+      "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34fa6655_c1496f59",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2183,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-01-24T08:26:18Z",
+      "side": 1,
+      "message": "Nit: Can you rename this to BuildPropertyTest maybe?",
+      "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ad5de1_2b22e216",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2986,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-01-24T08:26:18Z",
+      "side": 1,
+      "message": "As below, you should only optimize this if you know it\u0027s on the fast-path, otherwise bailout above with `return NoChange` and leave the original JSHasProperty node in the graph.\n\nI\u0027d suggest to lower this to (a) either a CheckBounds and not optimize the out-of-bounds case, or (b) a SpeculativeNumberLessThan but return false for the out-of-bounds case, leveraging the NoElementsProtector.",
+      "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a6aa3b6_eb944b85",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2997,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-01-24T08:26:18Z",
+      "side": 1,
+      "message": "We generally don\u0027t introduce slow paths here, but just bailout earlier and leave the original JSHasProperty node in the graph.",
+      "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
