@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "975ad7aa_42ce0f4f",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-25T09:31:16Z",
+      "side": 1,
+      "message": "Given that this and the register_count are expected to be called often, is it a good idea to depend on the compiler inlinining them? Shouldn\u0027t we still cache the results as members of the class?",
+      "revId": "b1e84ba8805235743f2339783ac90471753bd408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
