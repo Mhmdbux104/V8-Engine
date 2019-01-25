@@ -37,6 +37,17 @@ bool Type::IsSubtypeOf(const Type* supertype) const {
   if (const UnionType* union_type = UnionType::DynamicCast(supertype)) {
     return union_type->IsSupertypeOf(this);
   }
+  if (const QualifiedType* qualified = QualifiedType::DynamicCast(this)) {
+    if (qualified->qualifier() == TypeQualifier::kUnique) {
+      return qualified->unqualified_type()->IsSubtypeOf(
+          RemoveQualifiers(supertype));
+    }
+  }
+  if (auto* qualified = QualifiedType::DynamicCast(supertype)) {
+    if (qualified->qualifier() == TypeQualifier::kTemp) {
+      return RemoveQualifiers(this)->IsSubtypeOf(qualified->unqualified_type());
+    }
+  }
   const Type* subtype = this;
   while (subtype != nullptr) {
     if (subtype == supertype) return true;
@@ -47,6 +58,8 @@ bool Type::IsSubtypeOf(const Type* supertype) const {
 
 // static
 const Type* Type::CommonSupertype(const Type* a, const Type* b) {
+  if (a->IsQualifiedType() && a->IsUniqueType()) a = RemoveQualifiers(a);
+  if (b->IsQualifiedType() && b->IsUniqueType()) b = RemoveQualifiers(b);
   int diff = a->Depth() - b->Depth();
   const Type* a_supertype = a;
   const Type* b_supertype = b;
@@ -98,6 +111,42 @@ std::string BuiltinPointerType::MangledName() const {
   std::string return_type_string = return_type_->MangledName();
   result << return_type_string.size() << return_type_string;
   return result.str();
+}
+
+std::string QualifiedType::ToExplicitString() const {
+  std::stringstream result;
+  switch (qualifier()) {
+    case TypeQualifier::kUnique:
+      result << "unique ";
+      break;
+    case TypeQualifier::kTemp:
+      result << "temp ";
+      break;
+  }
+  result << *unqualified_type();
+  return result.str();
+}
+
+std::string QualifiedType::MangledName() const {
+  std::stringstream result;
+  result << "QT";
+  switch (qualifier()) {
+    case TypeQualifier::kUnique:
+      result << "Unique";
+      break;
+    case TypeQualifier::kTemp:
+      result << "Temp";
+      break;
+  }
+  result << unqualified_type()->MangledName();
+  return result.str();
+}
+
+const Type* RemoveQualifiers(const Type* type) {
+  if (auto* qualified_type = QualifiedType::DynamicCast(type)) {
+    return qualified_type->unqualified_type();
+  }
+  return type;
 }
 
 std::string UnionType::ToExplicitString() const {

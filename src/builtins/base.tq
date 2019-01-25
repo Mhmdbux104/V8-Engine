@@ -1092,8 +1092,9 @@ UnsafeCast<Object>(o: Object): Object {
 }
 
 const kCOWMap: Map = %RawObjectCast<Map>(LoadRoot(kFixedCOWArrayMapRootIndex));
-const kEmptyFixedArray: FixedArray =
-    %RawObjectCast<FixedArray>(LoadRoot(kEmptyFixedArrayRootIndex));
+type EmptyFixedArray extends FixedArray generates 'TNode<FixedArray>';
+const kEmptyFixedArray: EmptyFixedArray =
+    %RawObjectCast<EmptyFixedArray>(LoadRoot(kEmptyFixedArrayRootIndex));
 
 extern macro IsPrototypeInitialArrayPrototype(implicit context: Context)(Map):
     bool;
@@ -1119,41 +1120,43 @@ extern operator '.length' macro LoadFastJSArrayLength(FastJSArray): Smi;
 extern operator '.length' macro LoadFixedArrayBaseLength(FixedArrayBase): Smi;
 extern operator '.length_intptr' macro LoadAndUntagFixedArrayBaseLength(
     FixedArrayBase): intptr;
-extern operator '[]' macro LoadFixedArrayElement(FixedArray, intptr): Object;
-extern operator '[]' macro LoadFixedArrayElement(FixedArray, Smi): Object;
 extern operator '[]' macro LoadFixedArrayElement(
-    FixedArray, constexpr int31): Object;
+    temp FixedArray, intptr): Object;
+extern operator '[]' macro LoadFixedArrayElement(temp FixedArray, Smi): Object;
+extern operator '[]' macro LoadFixedArrayElement(
+    temp FixedArray, constexpr int31): Object;
 extern operator '[]=' macro StoreFixedArrayElement(
-    FixedArray, intptr, Smi): void;
-extern operator '[]=' macro StoreFixedArrayElement(FixedArray, Smi, Smi): void;
+    temp FixedArray, intptr, Smi): void;
 extern operator '[]=' macro StoreFixedArrayElement(
-    FixedArray, intptr, HeapObject): void;
+    temp FixedArray, Smi, Smi): void;
 extern operator '[]=' macro StoreFixedArrayElement(
-    FixedArray, constexpr int31, Smi): void;
+    temp FixedArray, intptr, HeapObject): void;
 extern operator '[]=' macro StoreFixedArrayElement(
-    FixedArray, constexpr int31, HeapObject): void;
+    temp FixedArray, constexpr int31, Smi): void;
+extern operator '[]=' macro StoreFixedArrayElement(
+    temp FixedArray, constexpr int31, HeapObject): void;
 extern operator '[]=' macro StoreFixedArrayElementSmi(
-    FixedArray, Smi, Object): void;
+    temp FixedArray, Smi, Object): void;
 operator '[]=' macro StoreFixedDoubleArrayNumber(
-    a: FixedDoubleArray, index: Smi, value: Number): void {
+    a: temp FixedDoubleArray, index: Smi, value: Number): void {
   a[index] = Convert<float64>(value);
 }
 
 extern macro StoreFixedArrayElementSmi(
-    FixedArray, Smi, Object, constexpr WriteBarrierMode): void;
+    temp FixedArray, Smi, Object, constexpr WriteBarrierMode): void;
 
 extern operator '.instance_type' macro LoadMapInstanceType(Map): int32;
 
-extern macro LoadFixedDoubleArrayElement(FixedDoubleArray, Smi): float64;
+extern macro LoadFixedDoubleArrayElement(temp FixedDoubleArray, Smi): float64;
 extern macro Float64SilenceNaN(float64): float64;
 
 extern macro StoreFixedDoubleArrayElement(
-    FixedDoubleArray, Object, float64, constexpr ParameterMode);
+    temp FixedDoubleArray, Object, float64, constexpr ParameterMode);
 extern macro StoreFixedArrayElement(
-    FixedArray, intptr, Object, constexpr WriteBarrierMode): void;
+    temp FixedArray, intptr, Object, constexpr WriteBarrierMode): void;
 
 macro StoreFixedDoubleArrayElementWithSmiIndex(
-    array: FixedDoubleArray, index: Smi, value: float64) {
+    array: temp FixedDoubleArray, index: Smi, value: float64) {
   StoreFixedDoubleArrayElement(array, index, value, SMI_PARAMETERS);
 }
 extern macro GetNumberDictionaryNumberOfElements(NumberDictionary): Smi;
@@ -1207,9 +1210,9 @@ extern macro CalculateNewElementsCapacity(Smi): Smi;
 extern macro CalculateNewElementsCapacity(intptr): intptr;
 
 extern macro AllocateFixedArrayWithHoles(
-    intptr, constexpr AllocationFlags): FixedArray;
+    intptr, constexpr AllocationFlags): unique FixedArray;
 extern macro AllocateFixedDoubleArrayWithHoles(
-    intptr, constexpr AllocationFlags): FixedDoubleArray;
+    intptr, constexpr AllocationFlags): unique FixedDoubleArray;
 extern macro CopyFixedArrayElements(
     constexpr ElementsKind, FixedArray, constexpr ElementsKind, FixedArray,
     intptr, intptr, intptr): void;
@@ -1222,7 +1225,7 @@ extern macro AllocateJSArray(constexpr ElementsKind, Map, Smi, Smi): JSArray;
 extern macro AllocateJSObjectFromMap(Map): JSObject;
 
 extern operator '[]=' macro StoreFixedDoubleArrayElementSmi(
-    FixedDoubleArray, Smi, float64): void;
+    temp FixedDoubleArray, Smi, float64): void;
 
 extern macro LoadDoubleWithHoleCheck(FixedDoubleArray, Smi): float64
     labels IfHole;
