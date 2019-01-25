@@ -711,6 +711,21 @@ base::Optional<ParseResult> MakeFunctionTypeExpression(
   return ParseResult{result};
 }
 
+base::Optional<ParseResult> MakeQualifiedTypeExpression(
+    ParseResultIterator* child_results) {
+  auto qualifier_string = child_results->NextAs<std::string>();
+  auto type = child_results->NextAs<TypeExpression*>();
+  TypeQualifier qualifier;
+  if (qualifier_string == "unique") {
+    qualifier = TypeQualifier::kUnique;
+  } else {
+    DCHECK_EQ(qualifier_string, "temp");
+    qualifier = TypeQualifier::kTemp;
+  }
+  TypeExpression* result = MakeNode<QualifiedTypeExpression>(qualifier, type);
+  return ParseResult{result};
+}
+
 base::Optional<ParseResult> MakeUnionTypeExpression(
     ParseResultIterator* child_results) {
   auto a = child_results->NextAs<TypeExpression*>();
@@ -1271,7 +1286,9 @@ struct TorqueGrammar : Grammar {
            MakeBasicTypeExpression),
       Rule({Token("builtin"), Token("("), typeList, Token(")"), Token("=>"),
             &simpleType},
-           MakeFunctionTypeExpression)};
+           MakeFunctionTypeExpression),
+      Rule({OneOf({"unique", "temp"}), &simpleType},
+           MakeQualifiedTypeExpression)};
 
   // Result: TypeExpression*
   Symbol type = {Rule({&simpleType}), Rule({&type, Token("|"), &simpleType},
@@ -1569,8 +1586,12 @@ struct TorqueGrammar : Grammar {
            MakeIfStatement),
       Rule(
           {
-              Token("typeswitch"), Token("("), expression, Token(")"),
-              Token("{"), NonemptyList<TypeswitchCase>(&typeswitchCase),
+              Token("typeswitch"),
+              Token("("),
+              expression,
+              Token(")"),
+              Token("{"),
+              NonemptyList<TypeswitchCase>(&typeswitchCase),
               Token("}"),
           },
           MakeTypeswitchStatement),
