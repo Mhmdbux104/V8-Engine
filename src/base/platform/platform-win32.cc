@@ -37,7 +37,6 @@
 // the Microsoft Visual Studio C++ CRT.
 #ifdef __MINGW32__
 
-
 #ifndef __MINGW64_VERSION_MAJOR
 
 #define _TRUNCATE 0
@@ -45,18 +44,16 @@
 
 inline void MemoryFence() {
   int barrier = 0;
-  __asm__ __volatile__("xchgl %%eax,%0 ":"=r" (barrier));
+  __asm__ __volatile__("xchgl %%eax,%0 " : "=r"(barrier));
 }
 
 #endif  // __MINGW64_VERSION_MAJOR
-
 
 int localtime_s(tm* out_tm, const time_t* time) {
   tm* posix_local_time_struct = localtime_r(time, out_tm);
   if (posix_local_time_struct == nullptr) return 1;
   return 0;
 }
-
 
 int fopen_s(FILE** pFile, const char* filename, const char* mode) {
   *pFile = fopen(filename, mode);
@@ -68,7 +65,6 @@ int _vsnprintf_s(char* buffer, size_t sizeOfBuffer, size_t count,
   DCHECK(count == _TRUNCATE);
   return _vsnprintf(buffer, sizeOfBuffer, format, argptr);
 }
-
 
 int strncpy_s(char* dest, size_t dest_size, const char* source, size_t count) {
   CHECK(source != nullptr);
@@ -157,13 +153,11 @@ class WindowsTimezoneCache : public TimezoneCache {
     // To properly resolve the resource identifier requires a library load,
     // which is not possible in a sandbox.
     if (std_tz_name_[0] == '\0' || std_tz_name_[0] == '@') {
-      OS::SNPrintF(std_tz_name_, kTzNameSize - 1,
-                   "%s Standard Time",
+      OS::SNPrintF(std_tz_name_, kTzNameSize - 1, "%s Standard Time",
                    GuessTimezoneNameFromBias(tzinfo_.Bias));
     }
     if (dst_tz_name_[0] == '\0' || dst_tz_name_[0] == '@') {
-      OS::SNPrintF(dst_tz_name_, kTzNameSize - 1,
-                   "%s Daylight Time",
+      OS::SNPrintF(dst_tz_name_, kTzNameSize - 1, "%s Daylight Time",
                    GuessTimezoneNameFromBias(tzinfo_.Bias));
     }
     // Timezone information initialized.
@@ -175,24 +169,38 @@ class WindowsTimezoneCache : public TimezoneCache {
   const char* GuessTimezoneNameFromBias(int bias) {
     static const int kHour = 60;
     switch (-bias) {
-      case -9*kHour: return "Alaska";
-      case -8*kHour: return "Pacific";
-      case -7*kHour: return "Mountain";
-      case -6*kHour: return "Central";
-      case -5*kHour: return "Eastern";
-      case -4*kHour: return "Atlantic";
-      case  0*kHour: return "GMT";
-      case +1*kHour: return "Central Europe";
-      case +2*kHour: return "Eastern Europe";
-      case +3*kHour: return "Russia";
-      case +5*kHour + 30: return "India";
-      case +8*kHour: return "China";
-      case +9*kHour: return "Japan";
-      case +12*kHour: return "New Zealand";
-      default: return "Local";
+      case -9 * kHour:
+        return "Alaska";
+      case -8 * kHour:
+        return "Pacific";
+      case -7 * kHour:
+        return "Mountain";
+      case -6 * kHour:
+        return "Central";
+      case -5 * kHour:
+        return "Eastern";
+      case -4 * kHour:
+        return "Atlantic";
+      case 0 * kHour:
+        return "GMT";
+      case +1 * kHour:
+        return "Central Europe";
+      case +2 * kHour:
+        return "Eastern Europe";
+      case +3 * kHour:
+        return "Russia";
+      case +5 * kHour + 30:
+        return "India";
+      case +8 * kHour:
+        return "China";
+      case +9 * kHour:
+        return "Japan";
+      case +12 * kHour:
+        return "New Zealand";
+      default:
+        return "Local";
     }
   }
-
 
  private:
   static const int kTzNameSize = 128;
@@ -202,7 +210,6 @@ class WindowsTimezoneCache : public TimezoneCache {
   TIME_ZONE_INFORMATION tzinfo_;
   friend class Win32Time;
 };
-
 
 // ----------------------------------------------------------------------------
 // The Time class represents time on win32. A timestamp is represented as
@@ -268,18 +275,13 @@ class Win32Time {
   TimeStamp time_;
 };
 
-
 // Initialize timestamp to start of epoc.
-Win32Time::Win32Time() {
-  t() = 0;
-}
-
+Win32Time::Win32Time() { t() = 0; }
 
 // Initialize timestamp from a JavaScript timestamp.
 Win32Time::Win32Time(double jstime) {
   t() = static_cast<int64_t>(jstime) * kTimeScaler + kTimeEpoc;
 }
-
 
 // Initialize timestamp from date/time components.
 Win32Time::Win32Time(int year, int mon, int day, int hour, int min, int sec) {
@@ -294,12 +296,10 @@ Win32Time::Win32Time(int year, int mon, int day, int hour, int min, int sec) {
   SystemTimeToFileTime(&st, &ft());
 }
 
-
 // Convert timestamp to JavaScript timestamp.
 double Win32Time::ToJSTime() {
   return static_cast<double>((t() - kTimeEpoc) / kTimeScaler);
 }
-
 
 // Set timestamp to current time.
 void Win32Time::SetToCurrentTime() {
@@ -325,7 +325,7 @@ void Win32Time::SetToCurrentTime() {
   static DWORD init_ticks;
   static const int64_t kHundredNanosecondsPerSecond = 10000000;
   static const int64_t kMaxClockElapsedTime =
-      60*kHundredNanosecondsPerSecond;  // 1 minute
+      60 * kHundredNanosecondsPerSecond;  // 1 minute
 
   // If we are uninitialized, we need to resync the clock.
   bool needs_resync = !initialized;
@@ -355,7 +355,6 @@ void Win32Time::SetToCurrentTime() {
   DWORD elapsed = ticks_now - init_ticks;
   this->time_.t_ = init_time.t_ + (static_cast<int64_t>(elapsed) * 10000);
 }
-
 
 // Return the local timezone offset in milliseconds east of UTC. This
 // takes into account whether daylight saving is in effect at the time.
@@ -394,7 +393,6 @@ int64_t Win32Time::LocalOffset(WindowsTimezoneCache* cache) {
   }
 }
 
-
 // Return whether or not daylight savings time is in effect at this time.
 bool Win32Time::InDST(WindowsTimezoneCache* cache) {
   cache->InitializeIfNeeded();
@@ -419,12 +417,10 @@ bool Win32Time::InDST(WindowsTimezoneCache* cache) {
   return in_dst;
 }
 
-
 // Return the daylight savings time offset for this time.
 int64_t Win32Time::DaylightSavingsOffset(WindowsTimezoneCache* cache) {
   return InDST(cache) ? 60 * kMsPerMinute : 0;
 }
-
 
 // Returns a string identifying the current timezone for the
 // timestamp taking into account daylight saving.
@@ -434,15 +430,15 @@ char* Win32Time::LocalTimezone(WindowsTimezoneCache* cache) {
   return InDST(cache) ? cache->dst_tz_name_ : cache->std_tz_name_;
 }
 
-
 // Returns the accumulated user time for thread.
-int OS::GetUserTime(uint32_t* secs,  uint32_t* usecs) {
+int OS::GetUserTime(uint32_t* secs, uint32_t* usecs) {
   FILETIME dummy;
   uint64_t usertime;
 
   // Get the amount of time that the thread has executed in user mode.
   if (!GetThreadTimes(GetCurrentThread(), &dummy, &dummy, &dummy,
-                      reinterpret_cast<FILETIME*>(&usertime))) return -1;
+                      reinterpret_cast<FILETIME*>(&usertime)))
+    return -1;
 
   // Adjust the resolution to micro-seconds.
   usertime /= 10;
@@ -453,12 +449,9 @@ int OS::GetUserTime(uint32_t* secs,  uint32_t* usecs) {
   return 0;
 }
 
-
 // Returns current time as the number of milliseconds since
 // 00:00:00 UTC, January 1, 1970.
-double OS::TimeCurrentMillis() {
-  return Time::Now().ToJsTime();
-}
+double OS::TimeCurrentMillis() { return Time::Now().ToJsTime(); }
 
 // Returns a string identifying the current timezone taking into
 // account daylight saving.
@@ -487,15 +480,11 @@ double WindowsTimezoneCache::DaylightSavingsOffset(double time) {
 
 TimezoneCache* OS::CreateTimezoneCache() { return new WindowsTimezoneCache(); }
 
-int OS::GetLastError() {
-  return ::GetLastError();
-}
-
+int OS::GetLastError() { return ::GetLastError(); }
 
 int OS::GetCurrentProcessId() {
   return static_cast<int>(::GetCurrentProcessId());
 }
-
 
 int OS::GetCurrentThreadId() {
   return static_cast<int>(::GetCurrentThreadId());
@@ -529,7 +518,6 @@ enum OutputMode {
 
 static OutputMode output_mode = UNKNOWN;  // Current output mode.
 
-
 // Determine if the process has a console for output.
 static bool HasConsole() {
   // Only check the first time. Eventual race conditions are not a problem,
@@ -548,7 +536,6 @@ static bool HasConsole() {
   return output_mode == CONSOLE;
 }
 
-
 static void VPrintHelper(FILE* stream, const char* format, va_list args) {
   if ((stream == stdout || stream == stderr) && !HasConsole()) {
     // It is important to use safe print here in order to avoid
@@ -562,7 +549,6 @@ static void VPrintHelper(FILE* stream, const char* format, va_list args) {
   }
 }
 
-
 FILE* OS::FOpen(const char* path, const char* mode) {
   FILE* result;
   if (fopen_s(&result, path, mode) == 0) {
@@ -572,17 +558,11 @@ FILE* OS::FOpen(const char* path, const char* mode) {
   }
 }
 
-
-bool OS::Remove(const char* path) {
-  return (DeleteFileA(path) != 0);
-}
+bool OS::Remove(const char* path) { return (DeleteFileA(path) != 0); }
 
 char OS::DirectorySeparator() { return '\\'; }
 
-bool OS::isDirectorySeparator(const char ch) {
-  return ch == '/' || ch == '\\';
-}
-
+bool OS::isDirectorySeparator(const char ch) { return ch == '/' || ch == '\\'; }
 
 FILE* OS::OpenTemporaryFile() {
   // tmpfile_s tries to use the root dir, don't use it.
@@ -601,10 +581,8 @@ FILE* OS::OpenTemporaryFile() {
   return result;
 }
 
-
 // Open log file in binary mode to avoid /n -> /r/n conversion.
 const char* const OS::LogFileOpenMode = "wb";
-
 
 // Print (debug) message to console.
 void OS::Print(const char* format, ...) {
@@ -614,11 +592,9 @@ void OS::Print(const char* format, ...) {
   va_end(args);
 }
 
-
 void OS::VPrint(const char* format, va_list args) {
   VPrintHelper(stdout, format, args);
 }
-
 
 void OS::FPrint(FILE* out, const char* format, ...) {
   va_list args;
@@ -627,11 +603,9 @@ void OS::FPrint(FILE* out, const char* format, ...) {
   va_end(args);
 }
 
-
 void OS::VFPrint(FILE* out, const char* format, va_list args) {
   VPrintHelper(out, format, args);
 }
-
 
 // Print error message to console.
 void OS::PrintError(const char* format, ...) {
@@ -641,11 +615,9 @@ void OS::PrintError(const char* format, ...) {
   va_end(args);
 }
 
-
 void OS::VPrintError(const char* format, va_list args) {
   VPrintHelper(stderr, format, args);
 }
-
 
 int OS::SNPrintF(char* str, int length, const char* format, ...) {
   va_list args;
@@ -655,25 +627,19 @@ int OS::SNPrintF(char* str, int length, const char* format, ...) {
   return result;
 }
 
-
 int OS::VSNPrintF(char* str, int length, const char* format, va_list args) {
   int n = _vsnprintf_s(str, length, _TRUNCATE, format, args);
   // Make sure to zero-terminate the string if the output was
   // truncated or if there was an error.
   if (n < 0 || n >= length) {
-    if (length > 0)
-      str[length - 1] = '\0';
+    if (length > 0) str[length - 1] = '\0';
     return -1;
   } else {
     return n;
   }
 }
 
-
-char* OS::StrChr(char* str, int c) {
-  return const_cast<char*>(strchr(str, c));
-}
-
+char* OS::StrChr(char* str, int c) { return const_cast<char*>(strchr(str, c)); }
 
 void OS::StrNCpy(char* dest, int length, const char* src, size_t n) {
   // Use _TRUNCATE or strncpy_s crashes (by design) if buffer is too small.
@@ -684,7 +650,6 @@ void OS::StrNCpy(char* dest, int length, const char* src, size_t n) {
   USE(result);
   DCHECK(result == 0 || (n == _TRUNCATE && result == STRUNCATE));
 }
-
 
 #undef _TRUNCATE
 #undef STRUNCATE
@@ -918,8 +883,12 @@ void OS::Sleep(TimeDelta interval) {
   ::Sleep(static_cast<DWORD>(interval.InMilliseconds()));
 }
 
-
 void OS::Abort() {
+  // give a chance to debug the failure
+  if (IsDebuggerPresent()) {
+    DebugBreak();
+  }
+
   // Before aborting, make sure to flush output buffers.
   fflush(stdout);
   fflush(stderr);
@@ -934,7 +903,6 @@ void OS::Abort() {
   abort();
 }
 
-
 void OS::DebugBreak() {
 #if V8_CC_MSVC
   // To avoid Visual Studio runtime support the following code can be used
@@ -945,7 +913,6 @@ void OS::DebugBreak() {
   ::DebugBreak();
 #endif
 }
-
 
 class Win32MemoryMappedFile final : public OS::MemoryMappedFile {
  public:
@@ -965,7 +932,6 @@ class Win32MemoryMappedFile final : public OS::MemoryMappedFile {
   void* const memory_;
   size_t const size_;
 };
-
 
 // static
 OS::MemoryMappedFile* OS::MemoryMappedFile::open(const char* name) {
@@ -988,7 +954,6 @@ OS::MemoryMappedFile* OS::MemoryMappedFile::open(const char* name) {
   return new Win32MemoryMappedFile(file, file_mapping, memory, size);
 }
 
-
 // static
 OS::MemoryMappedFile* OS::MemoryMappedFile::create(const char* name,
                                                    size_t size, void* initial) {
@@ -1008,13 +973,11 @@ OS::MemoryMappedFile* OS::MemoryMappedFile::create(const char* name,
   return new Win32MemoryMappedFile(file, file_mapping, memory, size);
 }
 
-
 Win32MemoryMappedFile::~Win32MemoryMappedFile() {
   if (memory_) UnmapViewOfFile(memory_);
   if (file_mapping_) CloseHandle(file_mapping_);
   CloseHandle(file_);
 }
-
 
 // The following code loads functions defined in DbhHelp.h and TlHelp32.h
 // dynamically. This is to avoid being depending on dbghelp.dll and
@@ -1023,22 +986,22 @@ Win32MemoryMappedFile::~Win32MemoryMappedFile() {
 // dynamically might not be necessary any more - for some versions of Windows?).
 
 // Function pointers to functions dynamically loaded from dbghelp.dll.
-#define DBGHELP_FUNCTION_LIST(V)  \
-  V(SymInitialize)                \
-  V(SymGetOptions)                \
-  V(SymSetOptions)                \
-  V(SymGetSearchPath)             \
-  V(SymLoadModule64)              \
-  V(StackWalk64)                  \
-  V(SymGetSymFromAddr64)          \
-  V(SymGetLineFromAddr64)         \
-  V(SymFunctionTableAccess64)     \
+#define DBGHELP_FUNCTION_LIST(V) \
+  V(SymInitialize)               \
+  V(SymGetOptions)               \
+  V(SymSetOptions)               \
+  V(SymGetSearchPath)            \
+  V(SymLoadModule64)             \
+  V(StackWalk64)                 \
+  V(SymGetSymFromAddr64)         \
+  V(SymGetLineFromAddr64)        \
+  V(SymFunctionTableAccess64)    \
   V(SymGetModuleBase64)
 
 // Function pointers to functions dynamically loaded from dbghelp.dll.
-#define TLHELP32_FUNCTION_LIST(V)  \
-  V(CreateToolhelp32Snapshot)      \
-  V(Module32FirstW)                \
+#define TLHELP32_FUNCTION_LIST(V) \
+  V(CreateToolhelp32Snapshot)     \
+  V(Module32FirstW)               \
   V(Module32NextW)
 
 // Define the decoration to use for the type and variable name used for
@@ -1060,58 +1023,44 @@ Win32MemoryMappedFile::~Win32MemoryMappedFile() {
 // DbgHelp isn't supported on MinGW yet
 #ifndef __MINGW32__
 // DbgHelp.h functions.
-typedef BOOL (__stdcall *DLL_FUNC_TYPE(SymInitialize))(IN HANDLE hProcess,
-                                                       IN PSTR UserSearchPath,
-                                                       IN BOOL fInvadeProcess);
-typedef DWORD (__stdcall *DLL_FUNC_TYPE(SymGetOptions))(VOID);
-typedef DWORD (__stdcall *DLL_FUNC_TYPE(SymSetOptions))(IN DWORD SymOptions);
-typedef BOOL (__stdcall *DLL_FUNC_TYPE(SymGetSearchPath))(
-    IN HANDLE hProcess,
-    OUT PSTR SearchPath,
-    IN DWORD SearchPathLength);
-typedef DWORD64 (__stdcall *DLL_FUNC_TYPE(SymLoadModule64))(
-    IN HANDLE hProcess,
-    IN HANDLE hFile,
-    IN PSTR ImageName,
-    IN PSTR ModuleName,
-    IN DWORD64 BaseOfDll,
-    IN DWORD SizeOfDll);
-typedef BOOL (__stdcall *DLL_FUNC_TYPE(StackWalk64))(
-    DWORD MachineType,
-    HANDLE hProcess,
-    HANDLE hThread,
-    LPSTACKFRAME64 StackFrame,
-    PVOID ContextRecord,
+typedef BOOL(__stdcall* DLL_FUNC_TYPE(SymInitialize))(IN HANDLE hProcess,
+                                                      IN PSTR UserSearchPath,
+                                                      IN BOOL fInvadeProcess);
+typedef DWORD(__stdcall* DLL_FUNC_TYPE(SymGetOptions))(VOID);
+typedef DWORD(__stdcall* DLL_FUNC_TYPE(SymSetOptions))(IN DWORD SymOptions);
+typedef BOOL(__stdcall* DLL_FUNC_TYPE(SymGetSearchPath))(
+    IN HANDLE hProcess, OUT PSTR SearchPath, IN DWORD SearchPathLength);
+typedef DWORD64(__stdcall* DLL_FUNC_TYPE(SymLoadModule64))(
+    IN HANDLE hProcess, IN HANDLE hFile, IN PSTR ImageName, IN PSTR ModuleName,
+    IN DWORD64 BaseOfDll, IN DWORD SizeOfDll);
+typedef BOOL(__stdcall* DLL_FUNC_TYPE(StackWalk64))(
+    DWORD MachineType, HANDLE hProcess, HANDLE hThread,
+    LPSTACKFRAME64 StackFrame, PVOID ContextRecord,
     PREAD_PROCESS_MEMORY_ROUTINE64 ReadMemoryRoutine,
     PFUNCTION_TABLE_ACCESS_ROUTINE64 FunctionTableAccessRoutine,
     PGET_MODULE_BASE_ROUTINE64 GetModuleBaseRoutine,
     PTRANSLATE_ADDRESS_ROUTINE64 TranslateAddress);
-typedef BOOL (__stdcall *DLL_FUNC_TYPE(SymGetSymFromAddr64))(
-    IN HANDLE hProcess,
-    IN DWORD64 qwAddr,
-    OUT PDWORD64 pdwDisplacement,
+typedef BOOL(__stdcall* DLL_FUNC_TYPE(SymGetSymFromAddr64))(
+    IN HANDLE hProcess, IN DWORD64 qwAddr, OUT PDWORD64 pdwDisplacement,
     OUT PIMAGEHLP_SYMBOL64 Symbol);
-typedef BOOL (__stdcall *DLL_FUNC_TYPE(SymGetLineFromAddr64))(
-    IN HANDLE hProcess,
-    IN DWORD64 qwAddr,
-    OUT PDWORD pdwDisplacement,
+typedef BOOL(__stdcall* DLL_FUNC_TYPE(SymGetLineFromAddr64))(
+    IN HANDLE hProcess, IN DWORD64 qwAddr, OUT PDWORD pdwDisplacement,
     OUT PIMAGEHLP_LINE64 Line64);
 // DbgHelp.h typedefs. Implementation found in dbghelp.dll.
-typedef PVOID (__stdcall *DLL_FUNC_TYPE(SymFunctionTableAccess64))(
+typedef PVOID(__stdcall* DLL_FUNC_TYPE(SymFunctionTableAccess64))(
     HANDLE hProcess,
     DWORD64 AddrBase);  // DbgHelp.h typedef PFUNCTION_TABLE_ACCESS_ROUTINE64
-typedef DWORD64 (__stdcall *DLL_FUNC_TYPE(SymGetModuleBase64))(
+typedef DWORD64(__stdcall* DLL_FUNC_TYPE(SymGetModuleBase64))(
     HANDLE hProcess,
     DWORD64 AddrBase);  // DbgHelp.h typedef PGET_MODULE_BASE_ROUTINE64
 
 // TlHelp32.h functions.
-typedef HANDLE (__stdcall *DLL_FUNC_TYPE(CreateToolhelp32Snapshot))(
-    DWORD dwFlags,
-    DWORD th32ProcessID);
-typedef BOOL (__stdcall *DLL_FUNC_TYPE(Module32FirstW))(HANDLE hSnapshot,
-                                                        LPMODULEENTRY32W lpme);
-typedef BOOL (__stdcall *DLL_FUNC_TYPE(Module32NextW))(HANDLE hSnapshot,
+typedef HANDLE(__stdcall* DLL_FUNC_TYPE(CreateToolhelp32Snapshot))(
+    DWORD dwFlags, DWORD th32ProcessID);
+typedef BOOL(__stdcall* DLL_FUNC_TYPE(Module32FirstW))(HANDLE hSnapshot,
                                                        LPMODULEENTRY32W lpme);
+typedef BOOL(__stdcall* DLL_FUNC_TYPE(Module32NextW))(HANDLE hSnapshot,
+                                                      LPMODULEENTRY32W lpme);
 
 #undef IN
 #undef VOID
@@ -1138,11 +1087,11 @@ static bool LoadDbgHelpAndTlHelp32() {
     return false;
   }
 
-#define LOAD_DLL_FUNC(name)                                                 \
-  DLL_FUNC_VAR(name) =                                                      \
+#define LOAD_DLL_FUNC(name) \
+  DLL_FUNC_VAR(name) =      \
       reinterpret_cast<DLL_FUNC_TYPE(name)>(GetProcAddress(module, #name));
 
-DBGHELP_FUNCTION_LIST(LOAD_DLL_FUNC)
+  DBGHELP_FUNCTION_LIST(LOAD_DLL_FUNC)
 
 #undef LOAD_DLL_FUNC
 
@@ -1153,23 +1102,23 @@ DBGHELP_FUNCTION_LIST(LOAD_DLL_FUNC)
     return false;
   }
 
-#define LOAD_DLL_FUNC(name)                                                 \
-  DLL_FUNC_VAR(name) =                                                      \
+#define LOAD_DLL_FUNC(name) \
+  DLL_FUNC_VAR(name) =      \
       reinterpret_cast<DLL_FUNC_TYPE(name)>(GetProcAddress(module, #name));
 
-TLHELP32_FUNCTION_LIST(LOAD_DLL_FUNC)
+  TLHELP32_FUNCTION_LIST(LOAD_DLL_FUNC)
 
 #undef LOAD_DLL_FUNC
 
   // Check that all functions where loaded.
-bool result =
+  bool result =
 #define DLL_FUNC_LOADED(name) (DLL_FUNC_VAR(name) != nullptr)&&
 
-    DBGHELP_FUNCTION_LIST(DLL_FUNC_LOADED)
-        TLHELP32_FUNCTION_LIST(DLL_FUNC_LOADED)
+      DBGHELP_FUNCTION_LIST(DLL_FUNC_LOADED)
+          TLHELP32_FUNCTION_LIST(DLL_FUNC_LOADED)
 
 #undef DLL_FUNC_LOADED
-            true;
+              true;
 
   dbghelp_loaded = result;
   return result;
@@ -1181,7 +1130,6 @@ bool result =
 #undef TLHELP32_FUNCTION_LIST
 #undef DLL_FUNC_VAR
 #undef DLL_FUNC_TYPE
-
 
 // Load the symbols for generating stack traces.
 static std::vector<OS::SharedLibraryAddress> LoadSymbols(
@@ -1213,9 +1161,9 @@ static std::vector<OS::SharedLibraryAddress> LoadSymbols(
     return result;
   }
 
-  HANDLE snapshot = _CreateToolhelp32Snapshot(
-      TH32CS_SNAPMODULE,       // dwFlags
-      GetCurrentProcessId());  // th32ProcessId
+  HANDLE snapshot =
+      _CreateToolhelp32Snapshot(TH32CS_SNAPMODULE,       // dwFlags
+                                GetCurrentProcessId());  // th32ProcessId
   if (snapshot == INVALID_HANDLE_VALUE) return result;
   MODULEENTRY32W module_entry;
   module_entry.dwSize = sizeof(module_entry);  // Set the size of the structure.
@@ -1233,8 +1181,7 @@ static std::vector<OS::SharedLibraryAddress> LoadSymbols(
         module_entry.modBaseSize);                            // SizeOfDll
     if (base == 0) {
       int err = GetLastError();
-      if (err != ERROR_MOD_NOT_FOUND &&
-          err != ERROR_INVALID_HANDLE) {
+      if (err != ERROR_MOD_NOT_FOUND && err != ERROR_INVALID_HANDLE) {
         result.clear();
         return result;
       }
@@ -1256,7 +1203,6 @@ static std::vector<OS::SharedLibraryAddress> LoadSymbols(
   return result;
 }
 
-
 std::vector<OS::SharedLibraryAddress> OS::GetSharedLibraryAddresses() {
   // SharedLibraryEvents are logged when loading symbol information.
   // Only the shared libraries loaded at the time of the call to
@@ -1269,14 +1215,13 @@ std::vector<OS::SharedLibraryAddress> OS::GetSharedLibraryAddresses() {
 
 void OS::SignalCodeMovingGC() {}
 
-#else  // __MINGW32__
+#else   // __MINGW32__
 std::vector<OS::SharedLibraryAddress> OS::GetSharedLibraryAddresses() {
   return std::vector<OS::SharedLibraryAddress>();
 }
 
 void OS::SignalCodeMovingGC() {}
 #endif  // __MINGW32__
-
 
 int OS::ActivationFrameAlignment() {
 #ifdef _WIN64
@@ -1324,14 +1269,12 @@ static unsigned int __stdcall ThreadEntry(void* arg) {
   return 0;
 }
 
-
 class Thread::PlatformData {
  public:
   explicit PlatformData(HANDLE thread) : thread_(thread) {}
   HANDLE thread_;
   unsigned thread_id_;
 };
-
 
 // Initialize a Win32 thread object. The thread has an invalid thread
 // handle until it is started.
@@ -1342,19 +1285,16 @@ Thread::Thread(const Options& options)
   set_name(options.name());
 }
 
-
 void Thread::set_name(const char* name) {
   OS::StrNCpy(name_, sizeof(name_), name, strlen(name));
   name_[sizeof(name_) - 1] = '\0';
 }
-
 
 // Close our own handle for the thread.
 Thread::~Thread() {
   if (data_->thread_ != kNoThread) CloseHandle(data_->thread_);
   delete data_;
 }
-
 
 // Create a new thread. It is important to use _beginthreadex() instead of
 // the Win32 function CreateThread(), because the CreateThread() does not
@@ -1365,7 +1305,6 @@ void Thread::Start() {
                      this, 0, &data_->thread_id_));
 }
 
-
 // Wait for thread to terminate.
 void Thread::Join() {
   if (data_->thread_id_ != GetCurrentThreadId()) {
@@ -1373,13 +1312,11 @@ void Thread::Join() {
   }
 }
 
-
 Thread::LocalStorageKey Thread::CreateThreadLocalKey() {
   DWORD result = TlsAlloc();
   DCHECK(result != TLS_OUT_OF_INDEXES);
   return static_cast<LocalStorageKey>(result);
 }
-
 
 void Thread::DeleteThreadLocalKey(LocalStorageKey key) {
   BOOL result = TlsFree(static_cast<DWORD>(key));
@@ -1387,11 +1324,9 @@ void Thread::DeleteThreadLocalKey(LocalStorageKey key) {
   DCHECK(result);
 }
 
-
 void* Thread::GetThreadLocal(LocalStorageKey key) {
   return TlsGetValue(static_cast<DWORD>(key));
 }
-
 
 void Thread::SetThreadLocal(LocalStorageKey key, void* value) {
   BOOL result = TlsSetValue(static_cast<DWORD>(key), value);
