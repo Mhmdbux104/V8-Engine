@@ -648,6 +648,30 @@
     },
     {
       "key": {
+        "uuid": "daad6e24_3125cea6",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15448,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-25T11:33:36Z",
+      "side": 1,
+      "message": "As discussed, I\u0027d prefer we separate the SourcePositionTable getter from the code which collects source positions, and just ensure we call Compiler::CollectSourcePositions from codepaths that are about to start accessing the source positions.",
+      "parentUuid": "0194e096_df85f417",
+      "range": {
+        "startLine": 15448,
+        "startChar": 20,
+        "endLine": 15448,
+        "endChar": 53
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ed257d9_e051e5c6",
         "filename": "src/objects.cc",
         "patchSetId": 8
@@ -730,6 +754,30 @@
       "side": 1,
       "message": "There are still many uses of this function. Including from Code::SourcePositionTable. I will look at removing it in a follow up.",
       "parentUuid": "83340ae1_fda90bd0",
+      "range": {
+        "startLine": 773,
+        "startChar": 2,
+        "endLine": 773,
+        "endChar": 41
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6278252_d9d995bc",
+        "filename": "src/objects/code.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-01-25T11:33:36Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s make SourcePositionTable simple and not do the source position collection itself, but instead DCHECK that the source position table has already been filled in, and keep a sentinal (e.g., undefined) in the source position field of bytecode / code to specify that the source position hasn\u0027t yet been collected.",
+      "parentUuid": "33738b1d_3a108baf",
       "range": {
         "startLine": 773,
         "startChar": 2,
