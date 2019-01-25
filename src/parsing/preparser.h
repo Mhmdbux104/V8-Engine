@@ -1087,10 +1087,10 @@ class PreParser : public ParserBase<PreParser> {
     return PreParserStatement::Default();
   }
 
-  void DeclareVariable(const AstRawString* name, VariableKind kind,
-                       VariableMode mode, InitializationFlag init, Scope* scope,
-                       bool* was_added, int position) {
-    DeclareVariableName(name, mode, scope, was_added, position, kind);
+  Variable* DeclareVariable(const AstRawString* name, VariableKind kind,
+                            VariableMode mode, InitializationFlag init,
+                            Scope* scope, bool* was_added, int position) {
+    return DeclareVariableName(name, mode, scope, was_added, position, kind);
   }
 
   void DeclareAndBindVariable(const VariableProxy* proxy, VariableKind kind,
@@ -1101,14 +1101,14 @@ class PreParser : public ParserBase<PreParser> {
     // Don't bother actually binding the proxy.
   }
 
-  void DeclareVariableName(const AstRawString* name, VariableMode mode,
-                           Scope* scope, bool* was_added,
-                           int position = kNoSourcePosition,
-                           VariableKind kind = NORMAL_VARIABLE) {
+  Variable* DeclareVariableName(const AstRawString* name, VariableMode mode,
+                                Scope* scope, bool* was_added,
+                                int position = kNoSourcePosition,
+                                VariableKind kind = NORMAL_VARIABLE) {
     Variable* var = scope->DeclareVariableName(name, mode, was_added, kind);
     if (var == nullptr) {
       ReportUnidentifiableError();
-      return;
+      return var;
     }
     if (var->scope() != scope) {
       DCHECK_NE(kNoSourcePosition, position);
@@ -1119,6 +1119,7 @@ class PreParser : public ParserBase<PreParser> {
       nested_declaration->set_var(var);
       var->scope()->declarations()->Add(nested_declaration);
     }
+    return var;
   }
 
   V8_INLINE PreParserBlock RewriteCatchPattern(CatchInfo* catch_info) {
@@ -1587,6 +1588,13 @@ class PreParser : public ParserBase<PreParser> {
       expression_scope()->NewVariable(name.string_, start_position);
     }
     return PreParserExpression::FromIdentifier(name);
+  }
+
+  V8_INLINE void DeclareIdentifier(const PreParserIdentifier& name,
+                                   int start_position) {
+    if (name.string_ != nullptr) {
+      expression_scope()->Declare(name.string_, start_position);
+    }
   }
 
   V8_INLINE Variable* DeclareCatchVariableName(

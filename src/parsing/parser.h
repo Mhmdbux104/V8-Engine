@@ -812,7 +812,21 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     if (infer == InferName::kYes) {
       fni_.PushVariableName(name);
     }
+
+    if (expression_scope()->IsVarDeclaration() &&
+        !scope()->is_declaration_scope()) {
+      // Make sure we'll properly resolve the variable since we might be in a
+      // with or catch scope. In those cases the proxy isn't guaranteed to refer
+      // to the declared variable.
+      expression_scope()->Declare(name, start_position);
+      return NewUnresolved(name, start_position);
+    }
     return expression_scope()->NewVariable(name, start_position);
+  }
+
+  V8_INLINE void DeclareIdentifier(const AstRawString* name,
+                                   int start_position) {
+    expression_scope()->Declare(name, start_position);
   }
 
   V8_INLINE Variable* DeclareCatchVariableName(Scope* scope,
