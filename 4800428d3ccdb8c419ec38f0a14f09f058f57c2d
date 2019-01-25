@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10dad07c_c1fbae92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000379
+      },
+      "writtenOn": "2019-01-25T00:55:11Z",
+      "side": 1,
+      "message": "Let\u0027s just fix upstream and roll?",
+      "revId": "4800428d3ccdb8c419ec38f0a14f09f058f57c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
