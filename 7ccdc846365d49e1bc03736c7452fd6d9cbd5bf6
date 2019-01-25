@@ -19,6 +19,57 @@
     },
     {
       "key": {
+        "uuid": "dbea70ff_84f086ee",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-25T16:29:54Z",
+      "side": 1,
+      "message": "nit: assert(IsConstructor(target));",
+      "revId": "7ccdc846365d49e1bc03736c7452fd6d9cbd5bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b71cd1d4_eda12f28",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-25T16:29:54Z",
+      "side": 1,
+      "message": "nit: rename result to array.",
+      "revId": "7ccdc846365d49e1bc03736c7452fd6d9cbd5bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cdbbafc_b5d65fc9",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-25T16:29:54Z",
+      "side": 1,
+      "message": "nit: Extract this case into a small helper with a InvalidLength(lengthObj) label. No strong opinion though.",
+      "revId": "7ccdc846365d49e1bc03736c7452fd6d9cbd5bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8f7d647_5820024a",
         "filename": "src/builtins/typed-array-createtypedarray.tq",
         "patchSetId": 1
