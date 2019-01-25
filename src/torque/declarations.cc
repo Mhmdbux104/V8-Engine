@@ -83,6 +83,10 @@ const Type* Declarations::GetType(TypeExpression* type_expression) {
   } else if (auto* union_type = UnionTypeExpression::cast(type_expression)) {
     return TypeOracle::GetUnionType(GetType(union_type->a),
                                     GetType(union_type->b));
+  } else if (auto* qualified_type =
+                 QualifiedTypeExpression::cast(type_expression)) {
+    return TypeOracle::GetQualifiedType(qualified_type->qualifier,
+                                        GetType(qualified_type->type));
   } else {
     auto* function_type_exp = FunctionTypeExpression::cast(type_expression);
     TypeVector argument_types;

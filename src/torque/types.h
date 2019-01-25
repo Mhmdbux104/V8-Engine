@@ -57,6 +57,7 @@ class TypeBase {
     kAbstractType,
     kBuiltinPointerType,
     kUnionType,
+    kQualifiedType,
     kStructType,
     kClassType
   };
@@ -67,6 +68,7 @@ class TypeBase {
     return kind() == Kind::kBuiltinPointerType;
   }
   bool IsUnionType() const { return kind() == Kind::kUnionType; }
+  bool IsQualifiedType() const { return kind() == Kind::kQualifiedType; }
   bool IsStructType() const { return kind() == Kind::kStructType; }
   bool IsClassType() const { return kind() == Kind::kClassType; }
   bool IsAggregateType() const { return IsStructType() || IsClassType(); }
@@ -116,6 +118,9 @@ class Type : public TypeBase {
   virtual std::string GetGeneratedTNodeTypeName() const = 0;
   virtual bool IsConstexpr() const = 0;
   virtual bool IsTransient() const { return false; }
+  virtual bool IsUniqueType() const { return false; }
+  virtual bool IsTempType() const { return false; }
+  virtual bool IsPureTempType() const { return IsTempType(); }
   virtual const Type* NonConstexprVersion() const = 0;
   static const Type* CommonSupertype(const Type* a, const Type* b);
   void AddAlias(std::string alias) const { aliases_.insert(std::move(alias)); }
@@ -292,6 +297,61 @@ struct TypeLess {
   }
 };
 
+class QualifiedType final : public Type {
+ public:
+  DECLARE_TYPE_BOILERPLATE(QualifiedType);
+  TypeQualifier qualifier() const { return qualifier_; }
+  const Type* unqualified_type() const { return unqualified_type_; }
+
+  std::string ToExplicitString() const override;
+  std::string MangledName() const override;
+  std::string GetGeneratedTypeName() const override {
+    return unqualified_type_->GetGeneratedTypeName();
+  }
+  std::string GetGeneratedTNodeTypeName() const override {
+    return unqualified_type_->GetGeneratedTNodeTypeName();
+  }
+  bool IsConstexpr() const override {
+    DCHECK(!unqualified_type_->IsConstexpr());
+    return false;
+  }
+  const Type* NonConstexprVersion() const override { return this; }
+
+  friend size_t hash_value(const QualifiedType& p) {
+    return base::hash_combine(static_cast<size_t>(p.qualifier_),
+                              p.unqualified_type_);
+  }
+  bool operator==(const QualifiedType& other) const {
+    return qualifier_ == other.qualifier_ &&
+           unqualified_type_ == other.unqualified_type_;
+  }
+
+  bool IsUniqueType() const override {
+    return qualifier() == TypeQualifier::kUnique;
+  }
+  bool IsTempType() const override {
+    return qualifier() == TypeQualifier::kTemp;
+  }
+
+ private:
+  const TypeQualifier qualifier_;
+  const Type* const unqualified_type_;
+
+  friend class TypeOracle;
+  QualifiedType(TypeQualifier qualifier, const Type* unqualified_type)
+      : Type(Kind::kQualifiedType, nullptr),
+        qualifier_(qualifier),
+        unqualified_type_(unqualified_type) {
+    if (unqualified_type->IsConstexpr() || unqualified_type->IsStructType() ||
+        unqualified_type->IsQualifiedType() ||
+        unqualified_type->IsUnionType()) {
+      ReportError("Illegal type ", *this);
+    }
+  }
+};
+
+const Type* RemoveQualifiers(const Type* type);
+
 class UnionType final : public Type {
  public:
   DECLARE_TYPE_BOILERPLATE(UnionType);
@@ -350,6 +410,32 @@ class UnionType final : public Type {
       }
     }
     return false;
+  }
+
+  bool IsUniqueType() const override {
+    for (const Type* member : types_) {
+      if (member->IsUniqueType()) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  bool IsTempType() const override {
+    for (const Type* member : types_) {
+      if (member->IsTempType()) {
+        return true;
+      }
+    }
+    return false;
+  }
+  bool IsPureTempType() const override {
+    for (const Type* member : types_) {
+      if (!member->IsPureTempType()) {
+        return false;
+      }
+    }
+    return true;
   }
 
   void Extend(const Type* t) {
