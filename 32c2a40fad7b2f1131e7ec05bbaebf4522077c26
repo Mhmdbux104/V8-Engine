@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "4e4b7b09_cde9d664",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-01-25T15:55:49Z",
+      "side": 1,
+      "message": "FinishCode() actually emits constant pool. In this case, constant pool was emitted before jump table, safepoint table and handler table.",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 0
+      },
+      "revId": "32c2a40fad7b2f1131e7ec05bbaebf4522077c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ac57b7_c4d1379a",
+        "filename": "src/ppc/assembler-ppc.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-01-25T15:55:49Z",
+      "side": 1,
+      "message": "As the comment in code-generator.cc, this calculation might be incorrect. the constant_pool_size returned by EmitConstantPool() are incorrect either.",
+      "range": {
+        "startLine": 266,
+        "startChar": 12,
+        "endLine": 266,
+        "endChar": 77
+      },
+      "revId": "32c2a40fad7b2f1131e7ec05bbaebf4522077c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99aa8421_4898842b",
         "filename": "src/x64/assembler-x64.cc",
         "patchSetId": 10
