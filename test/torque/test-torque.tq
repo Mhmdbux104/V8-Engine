@@ -578,6 +578,12 @@ namespace test {
     check(!TestOrAnd3(false, false, false));
   }
 
+  macro TestNumberNotEqual() {
+    const a: Number = 0;
+    const b: Number = 0;
+    const c: bool = a != b;
+  }
+
   macro TestCall(i: Smi): Smi
       labels A {
     if (i < 5) return i;
