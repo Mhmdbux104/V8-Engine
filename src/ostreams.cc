@@ -7,6 +7,7 @@
 #include "src/objects/string.h"
 
 #if V8_OS_WIN
+#include <windows.h>
 #if _MSC_VER < 1900
 #define snprintf sprintf_s
 #endif
@@ -20,6 +21,48 @@
 namespace v8 {
 namespace internal {
 
+DbgStreamBuf::DbgStreamBuf() { setp(data_, data_ + sizeof(data_)); }
+
+DbgStreamBuf::~DbgStreamBuf() { sync(); }
+
+int DbgStreamBuf::overflow(int c) {
+#if V8_OS_WIN
+  if (!IsDebuggerPresent()) {
+    return 0;
+  }
+
+  sync();
+
+  if (c != EOF) {
+    if (pbase() == epptr()) {
+      auto as_char = static_cast<char>(c);
+      OutputDebugStringA(&as_char);
+    } else {
+      sputc(static_cast<char>(c));
+    }
+  }
+#endif
+  return 0;
+}
+
+int DbgStreamBuf::sync() {
+#if V8_OS_WIN
+  if (!IsDebuggerPresent()) {
+    return 0;
+  }
+
+  if (pbase() != pptr()) {
+    OutputDebugStringA(
+      std::string(pbase(),
+      static_cast<std::string::size_type>(pptr() - pbase())).c_str());
+    setp(pbase(), epptr());
+  }
+#endif
+  return 0;
+}
+
+DbgStdoutStream::DbgStdoutStream() : std::ostream(&streambuf_) {}
+
 OFStreamBase::OFStreamBase(FILE* f) : f_(f) {}
 
 int OFStreamBase::sync() {
@@ -27,11 +70,9 @@ int OFStreamBase::sync() {
   return 0;
 }
 
-
 OFStreamBase::int_type OFStreamBase::overflow(int_type c) {
   return (c != EOF) ? std::fputc(c, f_) : c;
 }
-
 
 std::streamsize OFStreamBase::xsputn(const char* s, std::streamsize n) {
   return static_cast<std::streamsize>(
@@ -77,7 +118,6 @@ bool IsPrint(uint16_t c) { return 0x20 <= c && c <= 0x7E; }
 bool IsSpace(uint16_t c) { return (0x9 <= c && c <= 0xD) || c == 0x20; }
 bool IsOK(uint16_t c) { return (IsPrint(c) || IsSpace(c)) && c != '\\'; }
 
-
 std::ostream& PrintUC16(std::ostream& os, uint16_t c, bool (*pred)(uint16_t)) {
   char buf[10];
   const char* format = pred(c) ? "%c" : (c <= 0xFF) ? "\\x%02x" : "\\u%04x";
@@ -105,11 +145,9 @@ std::ostream& PrintUC32(std::ostream& os, int32_t c, bool (*pred)(uint16_t)) {
 
 }  // namespace
 
-
 std::ostream& operator<<(std::ostream& os, const AsReversiblyEscapedUC16& c) {
   return PrintUC16(os, c.value, IsOK);
 }
-
 
 std::ostream& operator<<(std::ostream& os, const AsEscapedUC16ForJSON& c) {
   if (c.value == '\n') return os << "\\n";
@@ -119,11 +157,9 @@ std::ostream& operator<<(std::ostream& os, const AsEscapedUC16ForJSON& c) {
   return PrintUC16ForJSON(os, c.value, IsOK);
 }
 
-
 std::ostream& operator<<(std::ostream& os, const AsUC16& c) {
   return PrintUC16(os, c.value, IsPrint);
 }
-
 
 std::ostream& operator<<(std::ostream& os, const AsUC32& c) {
   return PrintUC32(os, c.value, IsPrint);
