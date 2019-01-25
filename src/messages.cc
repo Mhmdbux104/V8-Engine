@@ -294,6 +294,11 @@ Handle<Object> StackFrameBase::GetEvalOrigin() {
   return FormatEvalOrigin(isolate_, GetScript()).ToHandleChecked();
 }
 
+int StackFrameBase::GetScriptId() const {
+  if (HasScript()) return GetScript()->id();
+  return -1;
+}
+
 bool StackFrameBase::IsEval() {
   return HasScript() &&
          GetScript()->compilation_type() == Script::COMPILATION_TYPE_EVAL;
@@ -747,6 +752,11 @@ int WasmStackFrame::GetPosition() const {
              ? offset_
              : FrameSummary::WasmCompiledFrameSummary::GetWasmSourcePosition(
                    code_, offset_);
+}
+
+int WasmStackFrame::GetByteOffset() const {
+  return FrameSummary::WasmCompiledFrameSummary::GetWasmSourcePosition(code_,
+                                                                       offset_);
 }
 
 Handle<Object> WasmStackFrame::Null() const {

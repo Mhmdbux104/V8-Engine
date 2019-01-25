@@ -63,6 +63,7 @@ class StackFrameBase {
   virtual Handle<Object> GetTypeName() = 0;
   virtual Handle<Object> GetEvalOrigin();
 
+  int GetScriptId() const;
   virtual int GetPosition() const = 0;
   // Return 1-based line number, including line offset.
   virtual int GetLineNumber() = 0;
@@ -71,6 +72,10 @@ class StackFrameBase {
 
   // Returns index for Promise.all() async frames, or -1 for other frames.
   virtual int GetPromiseIndex() const = 0;
+
+  // TODO(szuend): Remove this once column numbers for wasm are
+  //               properly unified.
+  virtual int GetByteOffset() const { return -1; }
 
   virtual bool IsNative() = 0;
   virtual bool IsToplevel() = 0;
@@ -161,6 +166,8 @@ class WasmStackFrame : public StackFrameBase {
   int GetColumnNumber() override { return -1; }
 
   int GetPromiseIndex() const override { return -1; }
+
+  int GetByteOffset() const override;
 
   bool IsNative() override { return false; }
   bool IsToplevel() override { return false; }

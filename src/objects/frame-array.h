@@ -25,7 +25,8 @@ class Handle;
   V(Function, JSFunction)             \
   V(Code, AbstractCode)               \
   V(Offset, Smi)                      \
-  V(Flags, Smi)
+  V(Flags, Smi)                       \
+  V(Id, Smi)
 
 // Container object for data collected during simple stack trace captures.
 class FrameArray : public FixedArray {
@@ -85,8 +86,9 @@ class FrameArray : public FixedArray {
   static const int kOffsetOffset = 3;
 
   static const int kFlagsOffset = 4;
+  static const int kIdOffset = 5;
 
-  static const int kElementsPerFrame = 5;
+  static const int kElementsPerFrame = 6;
 
   // Array layout indices.
 

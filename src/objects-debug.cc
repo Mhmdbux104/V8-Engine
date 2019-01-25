@@ -2026,9 +2026,7 @@ void DebugInfo::DebugInfoVerify(Isolate* isolate) {
 
 void StackFrameInfo::StackFrameInfoVerify(Isolate* isolate) {
   CHECK(IsStackFrameInfo());
-  VerifyPointer(isolate, script_name());
-  VerifyPointer(isolate, script_name_or_source_url());
-  VerifyPointer(isolate, function_name());
+  VerifyPointer(isolate, frame_array());
 }
 
 void PreparseData::PreparseDataVerify(Isolate* isolate) {
