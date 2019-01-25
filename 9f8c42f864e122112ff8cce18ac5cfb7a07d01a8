@@ -16,6 +16,24 @@
       "revId": "9f8c42f864e122112ff8cce18ac5cfb7a07d01a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a8ca63c_dec7c37d",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-25T15:24:10Z",
+      "side": 1,
+      "message": "I could move this logic in to NewVariable, but there\u0027s some layering violations wrt. adding to the unresolved list.",
+      "parentUuid": "b639ac20_9e42635e",
+      "revId": "9f8c42f864e122112ff8cce18ac5cfb7a07d01a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
