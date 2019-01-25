@@ -221,6 +221,9 @@ class ImplementationVisitor : public FileVisitor {
   LocationReference GetLocationReference(FieldAccessExpression* expr);
   LocationReference GetLocationReference(ElementAccessExpression* expr);
 
+  LocationReference EvaluateToStackReference(
+      const LocationReference& reference);
+  VisitResult VisitWithoutCopy(Expression* expression);
   VisitResult GenerateFetchFromLocation(const LocationReference& reference);
 
   VisitResult GetBuiltinCode(Builtin* builtin);
@@ -424,8 +427,8 @@ class ImplementationVisitor : public FileVisitor {
 
   VisitResult GenerateCopy(const VisitResult& to_copy);
 
-  void GenerateAssignToLocation(const LocationReference& reference,
-                                const VisitResult& assignment_value);
+  VisitResult GenerateAssignToLocation(const LocationReference& reference,
+                                       const VisitResult& assignment_value);
 
   void AddCallParameter(Callable* callable, VisitResult parameter,
                         const Type* parameter_type,

@@ -25,7 +25,10 @@ base::Optional<Stack<std::string>> CSAGenerator::EmitGraph(
   EmitInstruction(GotoInstruction{cfg_.start()}, &parameters);
   for (Block* block : cfg_.blocks()) {
     if (cfg_.end() && *cfg_.end() == block) continue;
-    out_ << "\n  if (" << BlockName(block) << ".is_used()) {\n";
+    CurrentSourcePosition::Scope current_source_position(
+        block->instructions().front()->pos);
+    out_ << "\n  // " << CurrentSourcePosition::Get() << "\n";
+    out_ << "  if (" << BlockName(block) << ".is_used()) {\n";
     EmitBlock(block);
     out_ << "  }\n";
   }
@@ -56,6 +59,7 @@ Stack<std::string> CSAGenerator::EmitBlock(const Block* block) {
 
 void CSAGenerator::EmitInstruction(const Instruction& instruction,
                                    Stack<std::string>* stack) {
+  CurrentSourcePosition::Scope current_source_position(instruction->pos);
   switch (instruction.kind()) {
 #define ENUM_ITEM(T)          \
   case InstructionKind::k##T: \
