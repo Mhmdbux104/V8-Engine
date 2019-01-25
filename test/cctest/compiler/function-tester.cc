@@ -24,17 +24,28 @@ FunctionTester::FunctionTester(const char* source, uint32_t flags)
     : isolate(main_isolate()),
       canonical(isolate),
       function((FLAG_allow_natives_syntax = true, NewFunction(source))),
-      flags_(flags) {
+      flags_(flags),
+      broker_(nullptr) {
   Compile(function);
   const uint32_t supported_flags = OptimizedCompilationInfo::kInliningEnabled;
   CHECK_EQ(0u, flags_ & ~supported_flags);
+}
+
+FunctionTester::FunctionTester(const char* source, Zone* zone)
+    : isolate(main_isolate()),
+      canonical(isolate),
+      function((FLAG_allow_natives_syntax = true, NewFunction(source))),
+      flags_(0),
+      broker_(nullptr) {
+  Compile(function, zone);
 }
 
 FunctionTester::FunctionTester(Graph* graph, int param_count)
     : isolate(main_isolate()),
       canonical(isolate),
       function(NewFunction(BuildFunction(param_count).c_str())),
-      flags_(0) {
+      flags_(0),
+      broker_(nullptr) {
   CompileGraph(graph);
 }
 
@@ -43,7 +54,8 @@ FunctionTester::FunctionTester(Handle<Code> code, int param_count)
       canonical(isolate),
       function((FLAG_allow_natives_syntax = true,
                 NewFunction(BuildFunction(param_count).c_str()))),
-      flags_(0) {
+      flags_(0),
+      broker_(nullptr) {
   CHECK(!code.is_null());
   Compile(function);
   function->set_code(*code);
@@ -141,15 +153,23 @@ Handle<JSFunction> FunctionTester::ForMachineGraph(Graph* graph,
       p, p->GetIsolate());  // allocated in outer handle scope.
 }
 
-Handle<JSFunction> FunctionTester::Compile(Handle<JSFunction> function) {
+Handle<JSFunction> FunctionTester::Compile(Handle<JSFunction> function,
+                                           Zone* zone) {
   Handle<SharedFunctionInfo> shared(function->shared(), isolate);
   IsCompiledScope is_compiled_scope(shared->is_compiled_scope());
   CHECK(is_compiled_scope.is_compiled() ||
         Compiler::Compile(function, Compiler::CLEAR_EXCEPTION,
                           &is_compiled_scope));
 
-  Zone zone(isolate->allocator(), ZONE_NAME);
-  OptimizedCompilationInfo info(&zone, isolate, shared, function);
+  std::unique_ptr<Zone> local_zone(zone);
+  if (!zone) {
+    local_zone.reset(new Zone(isolate->allocator(), ZONE_NAME));
+  } else {
+    local_zone.release();
+  }
+
+  OptimizedCompilationInfo info(local_zone.get() ? local_zone.get() : zone,
+                                isolate, shared, function);
 
   if (flags_ & OptimizedCompilationInfo::kInliningEnabled) {
     info.MarkAsInliningEnabled();
@@ -158,10 +178,11 @@ Handle<JSFunction> FunctionTester::Compile(Handle<JSFunction> function) {
   CHECK(info.shared_info()->HasBytecodeArray());
   JSFunction::EnsureFeedbackVector(function);
 
-  Handle<Code> code =
-      Pipeline::GenerateCodeForTesting(&info, isolate).ToHandleChecked();
+  Handle<Code> code = Pipeline::GenerateCodeForTesting(&info, isolate, &broker_)
+                          .ToHandleChecked();
   info.native_context()->AddOptimizedCode(*code);
   function->set_code(*code);
+
   return function;
 }
 

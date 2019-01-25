@@ -18,10 +18,12 @@ class Isolate;
 namespace compiler {
 
 class Graph;
+class JSHeapBroker;
 
 class FunctionTester : public InitializedHandleScope {
  public:
   explicit FunctionTester(const char* source, uint32_t flags = 0);
+  explicit FunctionTester(const char* source, Zone* zone);
 
   FunctionTester(Graph* graph, int param_count);
 
@@ -121,10 +123,13 @@ class FunctionTester : public InitializedHandleScope {
 
   static Handle<JSFunction> ForMachineGraph(Graph* graph, int param_count);
 
+  JSHeapBroker* broker() const { return broker_; }
+
  private:
   uint32_t flags_;
+  JSHeapBroker* broker_;
 
-  Handle<JSFunction> Compile(Handle<JSFunction> function);
+  Handle<JSFunction> Compile(Handle<JSFunction> function, Zone* zone = nullptr);
   std::string BuildFunction(int param_count) {
     std::string function_string = "(function(";
     if (param_count > 0) {
