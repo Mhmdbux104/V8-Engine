@@ -525,9 +525,8 @@ extern macro BranchIfNumberEqual(Number, Number): never
 operator '==' macro IsNumberEqual(a: Number, b: Number): bool {
   return (BranchIfNumberEqual(a, b)) ? true : false;
 }
-operator '!=' macro IsNumberNotEqual(a: Number, b: Number): bool {
-  return (BranchIfNumberEqual(a, b)) ? false : true;
-}
+extern operator '!=' macro BranchIfNumberNotEqual(Number, Number): never
+    labels Taken, NotTaken;
 extern operator '<' macro BranchIfNumberLessThan(Number, Number): never
     labels Taken, NotTaken;
 extern operator '<=' macro BranchIfNumberLessThanOrEqual(Number, Number): never
