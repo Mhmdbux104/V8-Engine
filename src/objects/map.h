@@ -46,7 +46,6 @@ enum InstanceType : uint16_t;
   V(JSObject)                          \
   V(JSObjectFast)                      \
   V(JSTypedArray)                      \
-  V(JSWeakCell)                        \
   V(JSWeakRef)                         \
   V(JSWeakCollection)                  \
   V(Map)                               \
@@ -71,7 +70,8 @@ enum InstanceType : uint16_t;
   V(UncompiledDataWithoutPreparseData) \
   V(UncompiledDataWithPreparseData)    \
   V(WasmInstanceObject)                \
-  V(WeakArray)
+  V(WeakArray) \
+  V(WeakCell)
 
 // For data objects, JS objects and structs along with generic visitor which
 // can visit object of any size we provide visitors specialized by
