@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99aa8421_4898842b",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-25T14:32:22Z",
+      "side": 1,
+      "message": "Looking at these callsites, it\u0027s more natural currently to pass sizes instead of offsets - I will change that.",
+      "revId": "32c2a40fad7b2f1131e7ec05bbaebf4522077c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
