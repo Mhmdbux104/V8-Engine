@@ -33,6 +33,24 @@
       "revId": "76c251e4f484df9fbd56758da560d71002fc1013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a24ef42_8964636b",
+        "filename": "test/intl/date-format/check-hc-option.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-01-25T02:23:56Z",
+      "side": 1,
+      "message": "we already have that in test/intl/regress-7481.js",
+      "parentUuid": "2b2c9924_6702fca0",
+      "revId": "76c251e4f484df9fbd56758da560d71002fc1013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
