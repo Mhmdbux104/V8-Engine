@@ -52,6 +52,10 @@ void GcAndSweep(Heap* heap, AllocationSpace space);
 
 void ForceEvacuationCandidate(Page* page);
 
+void InvokeScavenge();
+
+void InvokeMarkSweep();
+
 }  // namespace heap
 }  // namespace internal
 }  // namespace v8
