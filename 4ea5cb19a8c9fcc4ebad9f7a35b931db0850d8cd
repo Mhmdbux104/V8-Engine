@@ -719,6 +719,30 @@
     },
     {
       "key": {
+        "uuid": "ee62046a_88598465",
+        "filename": "src/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 15451,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-01-25T12:13:34Z",
+      "side": 1,
+      "message": "Actually this is needed. (I re-ran the tests without re-enabling the flag...). I\u0027ve moved it to Compiler::CollectSourcePositions which will just abort if this is the case.",
+      "parentUuid": "a2d3fa1a_a0650a0f",
+      "range": {
+        "startLine": 15451,
+        "startChar": 6,
+        "endLine": 15451,
+        "endChar": 72
+      },
+      "revId": "4ea5cb19a8c9fcc4ebad9f7a35b931db0850d8cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83340ae1_fda90bd0",
         "filename": "src/objects/code.h",
         "patchSetId": 8
