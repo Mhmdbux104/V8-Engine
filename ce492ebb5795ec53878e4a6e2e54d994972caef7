@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1e0388f_7f75a3dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-01-25T00:17:24Z",
+      "side": 1,
+      "message": "You say it doesn\u0027t pass the test but the test262 status has been updated to remove this test.. which means the test is passing. I\u0027m confused?",
+      "revId": "ce492ebb5795ec53878e4a6e2e54d994972caef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc7f4404_185e93e9",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-01-25T00:17:24Z",
+      "side": 1,
+      "message": "I think this requires a bigger comment explaining why you\u0027re specifically checking hour12 and hour_cycle. Also the below comment (\"/ remove -hc- if it does not agree with what we used.\") needs more clarification. What does \"what we used\" mean? Also, where does the spec mandate this behavior?",
+      "revId": "ce492ebb5795ec53878e4a6e2e54d994972caef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c565edf_c45a7f27",
+        "filename": "test/intl/date-format/check-hc-option.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-01-25T00:17:24Z",
+      "side": 1,
+      "message": "nit: please fix formatting",
+      "revId": "ce492ebb5795ec53878e4a6e2e54d994972caef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
