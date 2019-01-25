@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b639ac20_9e42635e",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-25T15:20:13Z",
+      "side": 1,
+      "message": "What about just only conditionally calling BindTo in NewVariable based on parser_-\u003escope()-\u003eis_declaration_scope() || IsLexicalVariableDeclaration() ?",
+      "revId": "9f8c42f864e122112ff8cce18ac5cfb7a07d01a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

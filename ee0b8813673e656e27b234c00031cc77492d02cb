@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d06c2462_5de33001",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3579,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-25T15:20:13Z",
+      "side": 1,
+      "message": "if (!has_error()) ?",
+      "revId": "ee0b8813673e656e27b234c00031cc77492d02cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
