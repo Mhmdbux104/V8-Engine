@@ -200,6 +200,7 @@ WasmCode* WasmCompilationUnit::Publish(WasmCompilationResult result,
                                  ? WasmCode::kLiftoff
                                  : WasmCode::kTurbofan;
   DCHECK_EQ(result.code_desc.buffer, result.instr_buffer.get());
+  // TODO(jgruber): Use the safepoint and handler table offsets in CodeDesc.
   WasmCode* code = native_module->AddCode(
       func_index_, result.code_desc, result.frame_slot_count,
       result.safepoint_table_offset, result.handler_table_offset,
