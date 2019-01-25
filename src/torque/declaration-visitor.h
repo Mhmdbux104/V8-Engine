@@ -93,8 +93,15 @@ class DeclarationVisitor : public FileVisitor {
                        base::Optional<const CallableNodeSignature*> signature,
                        base::Optional<Statement*> body);
 
+  void FinalizeStructsAndClasses();
+
  private:
   void DeclareSpecializedTypes(const SpecializationKey& key);
+
+  std::vector<std::tuple<Scope*, StructDeclaration*, StructType*>>
+      struct_declarations_;
+  std::vector<std::tuple<Scope*, ClassDeclaration*, ClassType*>>
+      class_declarations_;
 };
 
 }  // namespace torque
