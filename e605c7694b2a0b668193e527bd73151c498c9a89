@@ -16,6 +16,24 @@
       "revId": "e605c7694b2a0b668193e527bd73151c498c9a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8811d0e8_6b2664a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-25T13:19:21Z",
+      "side": 1,
+      "message": "I feel in this case, code would be easier to understand if \"GotoIfForceSlowPath()\" is explicitly stated in a builtin. Otherwise the result of Cast\u003cFastJSArray\u003e stops depending on the state of the array alone, but includes a dependency to a runtime flag. No strong opinion though.",
+      "parentUuid": "13b6944f_467edd79",
+      "revId": "e605c7694b2a0b668193e527bd73151c498c9a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
