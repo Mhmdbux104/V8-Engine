@@ -536,9 +536,6 @@
   # https://bugs.chromium.org/p/v8/issues/detail?id=8261
   'intl402/Locale/constructor-options-language-valid': [FAIL],
 
-  # https://bugs.chromium.org/p/v8/issues/detail?id=8262
-  'intl402/Locale/constructor-parse-twice': [FAIL],
-
   # https://bugs.chromium.org/p/v8/issues/detail?id=8246
   'intl402/Locale/constructor-tag': [FAIL],
 
@@ -634,7 +631,6 @@
   'built-ins/Atomics/wait/undefined-index-defaults-to-zero': [SKIP],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=8258
-  'intl402/Locale/constructor-options-language-valid-undefined': [FAIL],
   'intl402/NumberFormat/prototype/format/format-fraction-digits-precision': [FAIL],
   'intl402/NumberFormat/prototype/format/format-significant-digits-precision': [FAIL],
 
