@@ -395,6 +395,14 @@ void WasmFunctionCompiler::Build(const byte* start, const byte* end) {
   if (interpreter_) {
     // Add the code to the interpreter.
     interpreter_->SetFunctionCodeForTesting(function_, start, end);
+
+    // Tell the jump table that this function is executed by the interpreter.
+    wasm::WasmCode* wasm_new_code = compiler::CompileWasmInterpreterEntry(
+        isolate()->wasm_engine(), builder_->native_module(),
+        function_->func_index,
+        builder_->GetFunctionAt(function_->func_index)->sig);
+    builder_->native_module()->PublishInterpreterEntry(wasm_new_code,
+                                                       function_->func_index);
   }
 
   // TODO(wasm): tests that go through JS depend on having a compiled version

@@ -207,6 +207,8 @@ class TestingModuleBuilder {
     native_module_->SetExecutable(true);
   }
 
+  NativeModule* native_module() const { return native_module_; }
+
   CompilationEnv CreateCompilationEnv();
 
   ExecutionTier execution_tier() const { return execution_tier_; }
