@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45b2b8b3_db86caa6",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-25T10:10:41Z",
+      "side": 1,
+      "message": "At this point, I feel that this is such a thin wrapper around the threaded list that we could get rid of the SloppyBlockFunctionList class entirely and make the Delegate top-level (just called SloppyBlockFunction?)",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 42
+      },
+      "revId": "c22119ba2e7a001bd08bb666ca00a87c2806f7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be3983b_eb40d117",
+        "filename": "test/mjsunit/regress/regress-917755.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-01-25T10:10:41Z",
+      "side": 1,
+      "message": "Can you add a comment on why this is a SyntaxError, given that that\u0027s not what this test was testing originally?",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "c22119ba2e7a001bd08bb666ca00a87c2806f7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
