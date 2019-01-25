@@ -31,6 +31,28 @@ class V8_EXPORT_PRIVATE OFStreamBase : public std::streambuf {
   std::streamsize xsputn(const char* s, std::streamsize n) override;
 };
 
+// Output buffer and stream writing into debugger's command window.
+class V8_EXPORT_PRIVATE DbgStreamBuf : public std::streambuf {
+ public:
+  DbgStreamBuf();
+  ~DbgStreamBuf();
+
+ private:
+  int sync() override;
+  int overflow(int c) override;
+
+  char data_[256];
+};
+
+class DbgStdoutStream : public std::ostream {
+ public:
+  DbgStdoutStream();
+  ~DbgStdoutStream() = default;
+
+ private:
+  DbgStreamBuf streambuf_;
+};
+
 // An output stream writing to a file.
 class V8_EXPORT_PRIVATE OFStream : public std::ostream {
  public:
@@ -73,12 +95,10 @@ struct AsUC16 {
   uint16_t value;
 };
 
-
 struct AsUC32 {
   explicit AsUC32(int32_t v) : value(v) {}
   int32_t value;
 };
-
 
 struct AsReversiblyEscapedUC16 {
   explicit AsReversiblyEscapedUC16(uint16_t v) : value(v) {}
