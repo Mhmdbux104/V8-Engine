@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "865421d9_21a03c0a",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-25T09:18:49Z",
+      "side": 1,
+      "message": "nit: Lets leave a short comment about the behavior of this method. At first glance it might look like a synchronous method that logs the code into the current Isolate (which it isn\u0027t). Lets just mention that it logs in (potentially) multiple Isolates and can be called from a background task.",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 14
+      },
+      "revId": "356afe750573ac50de11d0879147a757bd29c7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
