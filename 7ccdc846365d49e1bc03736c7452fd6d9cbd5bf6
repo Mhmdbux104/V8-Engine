@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b51d20ae_dafdbd2e",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-25T15:00:45Z",
+      "side": 1,
+      "message": "Do we still assert IsConstructor(target) somewhere?",
+      "revId": "7ccdc846365d49e1bc03736c7452fd6d9cbd5bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f7d647_5820024a",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-25T15:00:45Z",
+      "side": 1,
+      "message": "Is this needed? It looks like ConstructByLength already calls ToInteger",
+      "revId": "7ccdc846365d49e1bc03736c7452fd6d9cbd5bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
