@@ -194,15 +194,13 @@ void CSAGenerator::EmitInstruction(const CallIntrinsicInstruction& instruction,
         << " is not)";
       ReportError(s.str());
     }
-  } else if (instruction.intrinsic->ExternalName() == "%RawPointerCast") {
+  } else if (instruction.intrinsic->ExternalName() == "%RawDownCast") {
     if (parameter_types.size() != 1) {
-      ReportError("%RawPointerCast must take a single parameter");
+      ReportError("%RawDownCast must take a single parameter");
     }
-    if (!return_type->IsSubtypeOf(TypeOracle::GetRawPtrType())) {
-      std::stringstream s;
-      s << "%RawObjectCast must cast to subtype of RawPtr (" << *return_type
-        << " is not)";
-      ReportError(s.str());
+    if (!return_type->IsSubtypeOf(parameter_types[0])) {
+      ReportError("%RawDownCast error: ", *return_type, " is not a subtye of ",
+                  *return_type);
     }
   } else if (instruction.intrinsic->ExternalName() == "%FromConstexpr") {
     if (parameter_types.size() != 1 || !parameter_types[0]->IsConstexpr()) {

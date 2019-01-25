@@ -164,7 +164,8 @@ type NumberDictionary extends HeapObject
 // in Torque-based UnsafeCast operators preceeded by an appropriate
 // type assert()
 intrinsic %RawObjectCast<A: type>(o: Tagged): A;
-intrinsic %RawPointerCast<A: type>(p: RawPtr): A;
+// %RawDownCast is an unchecked escape hatch to cast a supertype to a subtype.
+intrinsic %RawDownCast<To: type, From: type>(x: From): To;
 intrinsic %RawConstexprCast<To: type, From: type>(f: From): To;
 
 type NativeContextSlot generates 'TNode<IntPtrT>' constexpr 'int32_t';

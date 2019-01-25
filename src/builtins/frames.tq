@@ -68,7 +68,7 @@ const kStandardFrameCallerFPOffset: constexpr int31
     generates 'StandardFrameConstants::kCallerFPOffset';
 operator '.caller' macro LoadCallerFromFrame(f: Frame): Frame {
   const result: RawPtr = LoadPointerFromFrame(f, kStandardFrameCallerFPOffset);
-  return %RawPointerCast<Frame>(result);
+  return %RawDownCast<Frame>(result);
 }
 
 type ContextOrFrameType = Context | FrameType;
@@ -124,7 +124,7 @@ Cast<StandardFrame>(implicit context: Context)(f: Frame):
   // stack from generated code.
   // See the descriptions and frame layouts in src/frame-constants.h.
   if (IsContext(o)) {
-    return %RawPointerCast<StandardFrame>(f);
+    return %RawDownCast<StandardFrame>(f);
   }
   goto CastError;
 }
@@ -134,7 +134,7 @@ Cast<ArgumentsAdaptorFrame>(implicit context: Context)(f: Frame):
   const t: FrameType =
       Cast<FrameType>(f.context_or_frame_type) otherwise CastError;
   if (t == ARGUMENTS_ADAPTOR_FRAME) {
-    return %RawPointerCast<ArgumentsAdaptorFrame>(f);
+    return %RawDownCast<ArgumentsAdaptorFrame>(f);
   }
   goto CastError;
 }
