@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63eb4c6c_f6755473",
+        "filename": "include/v8.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 5133,
+      "author": {
+        "id": 1002783
+      },
+      "writtenOn": "2019-01-25T01:38:16Z",
+      "side": 1,
+      "message": "sp: propagate",
+      "revId": "91c4825da7d35154f5d6d04ef3aef054bb1860be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
