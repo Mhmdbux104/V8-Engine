@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "202631b5_5a112d56",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2711,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-25T19:39:25Z",
+      "side": 1,
+      "message": "Let\u0027s negate this and call it retire_broker, that\u0027s clearer.",
+      "range": {
+        "startLine": 2711,
+        "startChar": 50,
+        "endLine": 2711,
+        "endChar": 61
+      },
+      "revId": "11d8e2b4e9fb5b86d29cef3841c19e614166f880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcdee309_11f966f0",
+        "filename": "src/compiler/pipeline.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-25T19:39:25Z",
+      "side": 1,
+      "message": "Please add a comment like\n\nHands out the heap broker if requested (which is allocated in {info}\u0027s zone).",
+      "revId": "11d8e2b4e9fb5b86d29cef3841c19e614166f880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b8159df_424bf687",
+        "filename": "test/cctest/compiler/function-tester.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-25T19:39:25Z",
+      "side": 1,
+      "message": "I don\u0027t understand what you\u0027re doing here with zone and local_zone. You put zone into a unique_ptr but then you take it out again immediately.\n\nI\u0027d suggest to have two Compile methods, one taking a zone and one not. The first one asserts that the zone is not nullptr and does all the work. The second one simply allocates a new zone and then calls the first method.",
+      "revId": "11d8e2b4e9fb5b86d29cef3841c19e614166f880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa0897c2_b5c358a0",
+        "filename": "test/cctest/compiler/function-tester.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-25T19:39:25Z",
+      "side": 1,
+      "message": "You can set it to nullptr here, then you don\u0027t need to do it in the constructors.",
+      "revId": "11d8e2b4e9fb5b86d29cef3841c19e614166f880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
