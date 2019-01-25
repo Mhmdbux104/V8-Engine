@@ -16,6 +16,24 @@
       "revId": "32c2a40fad7b2f1131e7ec05bbaebf4522077c26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0beed6_94ecf7b6",
+        "filename": "src/x64/assembler-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-25T14:44:15Z",
+      "side": 1,
+      "message": "Never mind - both are complicated in different ways, I\u0027ll stick with this for now. In the future we can clean up call sites by storing either all-sizes or all-offsets for inlined data structures.",
+      "parentUuid": "99aa8421_4898842b",
+      "revId": "32c2a40fad7b2f1131e7ec05bbaebf4522077c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
