@@ -12,6 +12,7 @@ namespace compiler {
 constexpr int8_t ValueHelper::int8_array[];
 constexpr int16_t ValueHelper::int16_array[];
 constexpr uint32_t ValueHelper::uint32_array[];
+constexpr uint32_t ValueHelper::small_uint32_array[];
 constexpr uint64_t ValueHelper::uint64_array[];
 constexpr float ValueHelper::float32_array[];
 constexpr double ValueHelper::float64_array[];
