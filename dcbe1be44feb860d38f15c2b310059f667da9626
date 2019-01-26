@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4e126bfd_34d0f240",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8190,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2019-01-26T01:27:49Z",
+      "side": 1,
+      "message": "Is there anything exception specific about this? I thought it applied to all stack walks (ETW, etc.)",
+      "revId": "dcbe1be44feb860d38f15c2b310059f667da9626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "315cd196_fa4cca7f",
         "filename": "src/snapshot/embedded-file-writer.h",
         "patchSetId": 1
@@ -19,6 +36,23 @@
         "endLine": 331,
         "endChar": 32
       },
+      "revId": "dcbe1be44feb860d38f15c2b310059f667da9626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2851c1cb_fe4f4c8d",
+        "filename": "src/x64/unwinding-info-win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2019-01-26T01:27:49Z",
+      "side": 1,
+      "message": "The typedef can be avoided by using decltype on the declaration in the Windows headers (if such declarations exist). Partial example:\n\n  decltype(\u0026::SetProcessDpiAwareness) set_process_dpi_awareness_func \u003d\n      reinterpret_cast\u003cdecltype(\u0026::SetProcessDpiAwareness)\u003e(GetProcAddress(...\n\nThat example should really use auto on the left. You can also use decltype to create the typedef.",
       "revId": "dcbe1be44feb860d38f15c2b310059f667da9626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
