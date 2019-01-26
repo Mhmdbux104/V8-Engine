@@ -19,6 +19,8 @@ def asm_to_inl_asm(in_filename, out_filename):
     for line in infile:
       # Escape " in .S file before outputing it to inline asm file.
       line = line.replace('"', '\\"')
+      # Turns paths like ".\../../v8/" into "../../v8/", since .\ is meaningless.
+      line = line.replace('.\\', '')
       outfile.write('  "%s\\n"\n' % line.rstrip())
     outfile.write(');\n')
   return 0
