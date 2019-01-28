@@ -71,6 +71,18 @@ class Variable final : public ZoneObject {
   void set_maybe_assigned() {
     bit_field_ = MaybeAssignedFlagField::update(bit_field_, kMaybeAssigned);
   }
+  void SetUsage(bool force_context_allocation, bool is_assigned) {
+    set_is_used();
+    DCHECK_IMPLIES(force_context_allocation,
+                   IsUnallocated() || IsContextSlot() ||
+                       location() == VariableLocation::MODULE);
+    bit_field_ = ForceContextAllocationField::update(bit_field_,
+                                                     force_context_allocation);
+    bool is_maybe_assigned = static_cast<bool>(maybe_assigned()) ||
+                             (force_context_allocation && is_assigned);
+    bit_field_ = MaybeAssignedFlagField::update(
+        bit_field_, static_cast<MaybeAssignedFlag>(is_maybe_assigned));
+  }
 
   int initializer_position() { return initializer_position_; }
   void set_initializer_position(int pos) { initializer_position_ = pos; }
