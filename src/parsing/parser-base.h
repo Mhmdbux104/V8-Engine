@@ -1087,7 +1087,7 @@ class ParserBase {
   // The var declarations are hoisted to the function scope, but originate from
   // a scope where the name has also been let bound or the var declaration is
   // hoisted over such a scope.
-  void CheckConflictingVarDeclarations(Scope* scope) {
+  void CheckConflictingVarDeclarations(DeclarationScope* scope) {
     if (has_error()) return;
     Declaration* decl = scope->CheckConflictingVarDeclarations();
     if (decl != nullptr) {
