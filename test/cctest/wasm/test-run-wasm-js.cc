@@ -71,7 +71,8 @@ ManuallyImportedJSFunction CreateJSSelector(FunctionSig* sig, int which) {
 }
 
 void EXPECT_CALL(double expected, Handle<JSFunction> jsfunc,
-                 Handle<Object>* buffer, int count) {
+                 Handle<Object>* buffer, int count,
+                 TestingModuleBuilder& builder) {
   Isolate* isolate = jsfunc->GetIsolate();
   Handle<Object> global(isolate->context()->global_object(), isolate);
   MaybeHandle<Object> retval =
@@ -85,14 +86,17 @@ void EXPECT_CALL(double expected, Handle<JSFunction> jsfunc,
     CHECK(result->IsHeapNumber());
     CHECK_FLOAT_EQ(expected, HeapNumber::cast(*result)->value());
   }
+  if (builder.interpret()) {
+    CHECK_GT(builder.interpreter()->GetThread(0)->NumInterpretedCalls(), 0);
+  }
 }
 
-void EXPECT_CALL(double expected, Handle<JSFunction> jsfunc, double a,
-                 double b) {
+void EXPECT_CALL(double expected, Handle<JSFunction> jsfunc, double a, double b,
+                 TestingModuleBuilder& builder) {
   Isolate* isolate = jsfunc->GetIsolate();
   Handle<Object> buffer[] = {isolate->factory()->NewNumber(a),
                              isolate->factory()->NewNumber(b)};
-  EXPECT_CALL(expected, jsfunc, buffer, 2);
+  EXPECT_CALL(expected, jsfunc, buffer, 2, builder);
 }
 }  // namespace
 
@@ -101,8 +105,8 @@ WASM_EXEC_TEST(Run_Int32Sub_jswrapped) {
   BUILD(r, WASM_I32_SUB(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
   Handle<JSFunction> jsfunc = r.builder().WrapCode(r.function()->func_index);
 
-  EXPECT_CALL(33, jsfunc, 44, 11);
-  EXPECT_CALL(-8723487, jsfunc, -8000000, 723487);
+  EXPECT_CALL(33, jsfunc, 44, 11, r.builder());
+  EXPECT_CALL(-8723487, jsfunc, -8000000, 723487, r.builder());
 }
 
 WASM_EXEC_TEST(Run_Float32Div_jswrapped) {
@@ -110,8 +114,8 @@ WASM_EXEC_TEST(Run_Float32Div_jswrapped) {
   BUILD(r, WASM_F32_DIV(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
   Handle<JSFunction> jsfunc = r.builder().WrapCode(r.function()->func_index);
 
-  EXPECT_CALL(92, jsfunc, 46, 0.5);
-  EXPECT_CALL(64, jsfunc, -16, -0.25);
+  EXPECT_CALL(92, jsfunc, 46, 0.5, r.builder());
+  EXPECT_CALL(64, jsfunc, -16, -0.25, r.builder());
 }
 
 WASM_EXEC_TEST(Run_Float64Add_jswrapped) {
@@ -119,8 +123,8 @@ WASM_EXEC_TEST(Run_Float64Add_jswrapped) {
   BUILD(r, WASM_F64_ADD(WASM_GET_LOCAL(0), WASM_GET_LOCAL(1)));
   Handle<JSFunction> jsfunc = r.builder().WrapCode(r.function()->func_index);
 
-  EXPECT_CALL(3, jsfunc, 2, 1);
-  EXPECT_CALL(-5.5, jsfunc, -5.25, -0.25);
+  EXPECT_CALL(3, jsfunc, 2, 1, r.builder());
+  EXPECT_CALL(-5.5, jsfunc, -5.25, -0.25, r.builder());
 }
 
 WASM_EXEC_TEST(Run_I32Popcount_jswrapped) {
@@ -128,9 +132,9 @@ WASM_EXEC_TEST(Run_I32Popcount_jswrapped) {
   BUILD(r, WASM_I32_POPCNT(WASM_GET_LOCAL(0)));
   Handle<JSFunction> jsfunc = r.builder().WrapCode(r.function()->func_index);
 
-  EXPECT_CALL(2, jsfunc, 9, 0);
-  EXPECT_CALL(3, jsfunc, 11, 0);
-  EXPECT_CALL(6, jsfunc, 0x3F, 0);
+  EXPECT_CALL(2, jsfunc, 9, 0, r.builder());
+  EXPECT_CALL(3, jsfunc, 11, 0, r.builder());
+  EXPECT_CALL(6, jsfunc, 0x3F, 0, r.builder());
 }
 
 WASM_EXEC_TEST(Run_CallJS_Add_jswrapped) {
@@ -149,9 +153,9 @@ WASM_EXEC_TEST(Run_CallJS_Add_jswrapped) {
 
   Handle<JSFunction> jsfunc = r.builder().WrapCode(t.function_index());
 
-  EXPECT_CALL(101, jsfunc, 2, -8);
-  EXPECT_CALL(199, jsfunc, 100, -1);
-  EXPECT_CALL(-666666801, jsfunc, -666666900, -1);
+  EXPECT_CALL(101, jsfunc, 2, -8, r.builder());
+  EXPECT_CALL(199, jsfunc, 100, -1, r.builder());
+  EXPECT_CALL(-666666801, jsfunc, -666666900, -1, r.builder());
 }
 
 void RunJSSelectTest(ExecutionTier tier, int which) {
@@ -186,7 +190,7 @@ void RunJSSelectTest(ExecutionTier tier, int which) {
 
     Handle<JSFunction> jsfunc = r.builder().WrapCode(t.function_index());
     double expected = inputs.arg_d(which);
-    EXPECT_CALL(expected, jsfunc, 0.0, 0.0);
+    EXPECT_CALL(expected, jsfunc, 0.0, 0.0, r.builder());
   }
 }
 
@@ -257,7 +261,7 @@ void RunWASMSelectTest(ExecutionTier tier, int which) {
     };
 
     double expected = inputs.arg_d(which);
-    EXPECT_CALL(expected, jsfunc, args, kMaxParams);
+    EXPECT_CALL(expected, jsfunc, args, kMaxParams, r.builder());
   }
 }
 
@@ -330,7 +334,7 @@ void RunWASMSelectAlignTest(ExecutionTier tier, int num_args, int num_params) {
 
     double nan = std::numeric_limits<double>::quiet_NaN();
     double expected = which < num_args ? inputs.arg_d(which) : nan;
-    EXPECT_CALL(expected, jsfunc, args, num_args);
+    EXPECT_CALL(expected, jsfunc, args, num_args, r.builder());
   }
 }
 
@@ -447,7 +451,7 @@ void RunJSSelectAlignTest(ExecutionTier tier, int num_args, int num_params) {
 
     double nan = std::numeric_limits<double>::quiet_NaN();
     double expected = which < num_args ? inputs.arg_d(which) : nan;
-    EXPECT_CALL(expected, jsfunc, args, num_args);
+    EXPECT_CALL(expected, jsfunc, args, num_args, r.builder());
   }
 }
 
