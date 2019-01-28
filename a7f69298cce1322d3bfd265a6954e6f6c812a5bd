@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b50b2b30_1a68facb",
+        "filename": "test/cctest/compiler/function-tester.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-28T12:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dbcc0dd_76ee93ae",
+      "revId": "a7f69298cce1322d3bfd265a6954e6f6c812a5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05c09061_49e76486",
         "filename": "test/cctest/compiler/serializer-tester.cc",
         "patchSetId": 5
@@ -68,6 +86,24 @@
       "revId": "a7f69298cce1322d3bfd265a6954e6f6c812a5bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d75ec794_3fb673d7",
+        "filename": "test/cctest/compiler/serializer-tester.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-28T12:57:20Z",
+      "side": 1,
+      "message": "Did some small refactoring which got rid of the two isolates \u0026 handle scopes. Thanks for pointing this out!",
+      "parentUuid": "87d27f80_83544129",
+      "revId": "a7f69298cce1322d3bfd265a6954e6f6c812a5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
