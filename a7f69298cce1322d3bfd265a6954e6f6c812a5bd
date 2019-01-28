@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05c09061_49e76486",
+        "filename": "test/cctest/compiler/serializer-tester.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-28T10:57:59Z",
+      "side": 1,
+      "message": "Do you want to make a CL for that? I think JSFunctionData should have a feedback_vector_ field and JSFunctionRef/Data::Serialize should set it, analogously to its context_ field. It should not trigger FeedbackVectorData::SerializeSlots though.",
+      "revId": "a7f69298cce1322d3bfd265a6954e6f6c812a5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
