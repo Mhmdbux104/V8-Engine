@@ -1423,7 +1423,7 @@ void Scope::SavePreparseData(Parser* parser) {
 }
 
 void DeclarationScope::SavePreparseDataForDeclarationScope(Parser* parser) {
-  if (preparse_data_builder_ == nullptr) return;
+  DCHECK_NOT_NULL(preparse_data_builder_);
   preparse_data_builder_->SaveScopeAllocationData(this, parser);
 }
 
@@ -1818,9 +1818,7 @@ Variable* Scope::LookupWith(VariableProxy* proxy, Scope* scope,
   // the 'with' object).
   if (!var->is_dynamic() && var->IsUnallocated()) {
     DCHECK(!scope->already_resolved_);
-    var->set_is_used();
-    var->ForceContextAllocation();
-    if (proxy->is_assigned()) var->set_maybe_assigned();
+    var->SetUsage(true, proxy->is_assigned());
   }
   if (entry_point != nullptr) entry_point->variables_.Remove(var);
   Scope* target = entry_point == nullptr ? scope : entry_point;
@@ -1986,7 +1984,7 @@ bool Scope::ResolveVariablesRecursively(ParseInfo* info) {
     DCHECK_EQ(variables_.occupancy(), 0);
     for (VariableProxy* proxy : unresolved_list_) {
       Variable* var = Lookup<kParsedScope>(proxy, outer_scope(), nullptr);
-      if (var == nullptr) {
+      if (V8_UNLIKELY(var == nullptr)) {
         info->pending_error_handler()->ReportMessageAt(
             proxy->position(), proxy->position() + 1,
             MessageTemplate::kInvalidPrivateFieldResolution, proxy->raw_name(),
@@ -1994,11 +1992,7 @@ bool Scope::ResolveVariablesRecursively(ParseInfo* info) {
         DCHECK(proxy->IsPrivateName());
         return false;
       }
-      var->set_is_used();
-      if (!var->is_dynamic()) {
-        var->ForceContextAllocation();
-        if (proxy->is_assigned()) var->set_maybe_assigned();
-      }
+      var->SetUsage(!var->is_dynamic(), proxy->is_assigned());
     }
   } else {
     // Resolve unresolved variables for this scope.
@@ -2092,9 +2086,7 @@ void DeclarationScope::AllocateParameterLocals() {
     DCHECK(!has_rest_ || var != rest_parameter());
     DCHECK_EQ(this, var->scope());
     if (has_mapped_arguments) {
-      var->set_is_used();
-      var->set_maybe_assigned();
-      var->ForceContextAllocation();
+      var->SetUsage(true, true);
     }
     AllocateParameter(var, i);
   }
