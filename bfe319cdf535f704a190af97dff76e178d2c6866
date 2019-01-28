@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9677bee0_b6053488",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-28T12:50:47Z",
+      "side": 1,
+      "message": "Can we add a comment that this VariableAccess is technically wrong and results in code that should never be executed? How about a DCHECK that we are not emitting code?",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 61
+      },
+      "revId": "bfe319cdf535f704a190af97dff76e178d2c6866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0da63aa_01dcd001",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-28T12:50:47Z",
+      "side": 1,
+      "message": "I don\u0027t think this actually works. If there are several Gotos, we need to introduce phis, and this doesn\u0027t happen this way. Instead, we should emit variables for each lowered type of the struct.\nThat being said, I\u0027m a bit worried about introducing this untestable code. Instead, we could just emit something that clearly doesn\u0027t compile in C++.",
+      "range": {
+        "startLine": 1421,
+        "startChar": 8,
+        "endLine": 1421,
+        "endChar": 56
+      },
+      "revId": "bfe319cdf535f704a190af97dff76e178d2c6866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
