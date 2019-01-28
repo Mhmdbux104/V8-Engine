@@ -34,8 +34,16 @@ class SeedProc(base.TestProcProducer):
     assert requirement == base.DROP_RESULT
 
   def _next_test(self, test):
+    count = 0
     for _ in xrange(0, self._parallel_subtests):
-      self._try_send_next_test(test)
+      is_loaded = self._try_send_next_test(test)
+
+      if is_loaded:
+        count += 1
+
+    # TODO(tmrts): when next_test is invoked multiple times return a more
+    # meaningful result than a boolean
+    return count > 0
 
   def _result_for(self, test, subtest, result):
     self._todo[test.procid] -= 1
@@ -49,10 +57,11 @@ class SeedProc(base.TestProcProducer):
     num = self._last_idx[test.procid]
     if not self._count or num < self._count:
       num += 1
-      self._send_test(create_subtest(num))
       self._todo[test.procid] += 1
       self._last_idx[test.procid] = num
-    elif not self._todo.get(test.procid):
+      return self._send_test(create_subtest(num))
+
+    if not self._todo.get(test.procid):
       del self._last_idx[test.procid]
       del self._todo[test.procid]
-      self._send_result(test, None)
+      return False
