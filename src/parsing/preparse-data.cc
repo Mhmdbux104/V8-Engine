@@ -272,7 +272,7 @@ bool PreparseDataBuilder::ScopeNeedsData(Scope* scope) {
   return false;
 }
 
-bool PreparseDataBuilder::SaveDataForSkippableFunction(
+V8_INLINE bool PreparseDataBuilder::SaveDataForSkippableFunction(
     PreparseDataBuilder* builder) {
   DeclarationScope* function_scope = builder->function_scope_;
   // Start position is used for a sanity check when consuming the data, we could
@@ -295,9 +295,9 @@ bool PreparseDataBuilder::SaveDataForSkippableFunction(
   return has_data;
 }
 
-void PreparseDataBuilder::SaveScopeAllocationData(DeclarationScope* scope,
-                                                  Parser* parser) {
-  if (!has_data_) return;
+void PreparseDataBuilder::SaveScopeAllocationDataImpl(DeclarationScope* scope,
+                                                      Parser* parser) {
+  DCHECK(has_data_);
   DCHECK(HasInnerFunctions());
 
   byte_data_.Start(parser->preparse_data_buffer());
@@ -318,20 +318,19 @@ void PreparseDataBuilder::SaveScopeAllocationData(DeclarationScope* scope,
   // Don't save imcoplete scope information when bailed out.
   if (!bailed_out_) {
 #ifdef DEBUG
-  // function data items, kSkippableMinFunctionDataSize each.
-  CHECK_GE(byte_data_.length(), kPlaceholderSize);
-  CHECK_LE(byte_data_.length(), std::numeric_limits<uint32_t>::max());
+    // function data items, kSkippableMinFunctionDataSize each.
+    CHECK_GE(byte_data_.length(), kPlaceholderSize);
+    CHECK_LE(byte_data_.length(), std::numeric_limits<uint32_t>::max());
 
-  byte_data_.SaveCurrentSizeAtFirstUint32();
-  // For a data integrity check, write a value between data about skipped inner
-  // funcs and data about variables.
-  byte_data_.Reserve(kUint32Size * 3);
-  byte_data_.WriteUint32(kMagicValue);
-  byte_data_.WriteUint32(scope->start_position());
-  byte_data_.WriteUint32(scope->end_position());
+    byte_data_.SaveCurrentSizeAtFirstUint32();
+    // For a data integrity check, write a value between data about skipped
+    // inner funcs and data about variables.
+    byte_data_.Reserve(kUint32Size * 3);
+    byte_data_.WriteUint32(kMagicValue);
+    byte_data_.WriteUint32(scope->start_position());
+    byte_data_.WriteUint32(scope->end_position());
 #endif
-
-  if (ScopeNeedsData(scope)) SaveDataForScope(scope);
+    if (ScopeNeedsData(scope)) SaveDataForScope(scope);
   }
   byte_data_.Finalize(parser->factory()->zone());
 }
@@ -637,8 +636,7 @@ void BaseConsumedPreparseData<Data>::RestoreDataForVariable(Variable* var) {
     var->set_maybe_assigned();
   }
   if (VariableContextAllocatedField::decode(variable_data)) {
-    var->set_is_used();
-    var->ForceContextAllocation();
+    var->SetUsage(true, false);
   }
 }
 

@@ -58,10 +58,11 @@ class Variable final : public ZoneObject {
   bool has_forced_context_allocation() const {
     return ForceContextAllocationField::decode(bit_field_);
   }
-  void ForceContextAllocation() {
-    DCHECK(IsUnallocated() || IsContextSlot() ||
-           location() == VariableLocation::MODULE);
-    bit_field_ = ForceContextAllocationField::update(bit_field_, true);
+  void ForceContextAllocation(bool value = true) {
+    DCHECK_IMPLIES(value, IsUnallocated() || IsContextSlot() ||
+                              location() == VariableLocation::MODULE);
+    DCHECK_IMPLIES(!value, !has_forced_context_allocation());
+    bit_field_ = ForceContextAllocationField::update(bit_field_, value);
   }
   bool is_used() { return IsUsedField::decode(bit_field_); }
   void set_is_used() { bit_field_ = IsUsedField::update(bit_field_, true); }
@@ -70,6 +71,14 @@ class Variable final : public ZoneObject {
   }
   void set_maybe_assigned() {
     bit_field_ = MaybeAssignedFlagField::update(bit_field_, kMaybeAssigned);
+  }
+  void SetUsage(bool force_context_allocation, bool is_assigned) {
+    bool is_maybe_assigned = static_cast<bool>(maybe_assigned()) ||
+                             (force_context_allocation && is_assigned);
+    set_is_used();
+    ForceContextAllocation(force_context_allocation);
+    bit_field_ = MaybeAssignedFlagField::update(
+        bit_field_, static_cast<MaybeAssignedFlag>(is_maybe_assigned));
   }
 
   int initializer_position() { return initializer_position_; }
