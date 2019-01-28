@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7124dbab_a5554831",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-28T08:29:52Z",
+      "side": 1,
+      "message": "Thanks for that; an idea would be just to preserve existing behavior in this CL, and fix the PPC issue afterwards.\n\nLooking at this, I wonder if there\u0027s a reason to emit the constant pool at this spot. Would it be an option to move emission into the \u0027inlined metadata area\u0027, i.e. somewhere after the jump table? We could also make the current spot work, but it may be more elegant, wdyt?",
+      "parentUuid": "4e4b7b09_cde9d664",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 0
+      },
+      "revId": "32c2a40fad7b2f1131e7ec05bbaebf4522077c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19ac57b7_c4d1379a",
         "filename": "src/ppc/assembler-ppc.cc",
         "patchSetId": 10
