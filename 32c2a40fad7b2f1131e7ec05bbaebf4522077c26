@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9bd88050_705b68ea",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1155482
+      },
+      "writtenOn": "2019-01-28T13:39:40Z",
+      "side": 1,
+      "message": "I agree that moving constant pool to after the jump tables might be more elegant. I don\u0027t think there is a reason to prevent changing the orders.\n\nThanks!",
+      "parentUuid": "7124dbab_a5554831",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 0
+      },
+      "revId": "32c2a40fad7b2f1131e7ec05bbaebf4522077c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19ac57b7_c4d1379a",
         "filename": "src/ppc/assembler-ppc.cc",
         "patchSetId": 10
