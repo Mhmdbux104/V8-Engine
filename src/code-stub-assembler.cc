@@ -8874,7 +8874,8 @@ void CodeStubAssembler::DescriptorArrayForEach(
 
 void CodeStubAssembler::ForEachEnumerableOwnProperty(
     TNode<Context> context, TNode<Map> map, TNode<JSObject> object,
-    const ForEachKeyValueFunction& body, Label* bailout) {
+    TNode<BoolT> string_symbol_order, const ForEachKeyValueFunction& body,
+    Label* bailout) {
   TNode<Int32T> type = LoadMapInstanceType(map);
   TNode<Uint32T> bit_field3 = EnsureOnlyHasSimpleProperties(map, type, bailout);
 
@@ -8883,7 +8884,135 @@ void CodeStubAssembler::ForEachEnumerableOwnProperty(
       DecodeWord32<Map::NumberOfOwnDescriptorsBits>(bit_field3);
 
   TVARIABLE(BoolT, var_stable, Int32TrueConstant());
-  VariableList list({&var_stable}, zone());
+  TVARIABLE(BoolT, var_has_symbol, Int32FalseConstant());
+  VariableList list({&var_stable, &var_has_symbol}, zone());
+
+  Label done(this);
+
+  DescriptorArrayForEach(
+      list, Unsigned(Int32Constant(0)), nof_descriptors,
+      [=, &var_stable, &var_has_symbol](TNode<IntPtrT> descriptor_key_index) {
+        TNode<Name> next_key =
+            LoadKeyByKeyIndex(descriptors, descriptor_key_index);
+
+        TVARIABLE(Object, var_value, SmiConstant(0));
+        Label callback(this), next_iteration(this);
+
+        {
+          Label if_skip_symbol(this), if_not_skip_symbol(this);
+          Label has_symbol(this);
+          // Check if we can skip symbol
+          Branch(string_symbol_order, &if_skip_symbol, &if_not_skip_symbol);
+          BIND(&if_skip_symbol);
+          {
+            GotoIf(IsSymbol(next_key), &has_symbol);
+            Goto(&if_not_skip_symbol);
+            BIND(&has_symbol);
+            {
+              var_has_symbol = Int32TrueConstant();
+              Goto(&next_iteration);
+            }
+          }
+          BIND(&if_not_skip_symbol);
+
+          TVARIABLE(Map, var_map);
+          TVARIABLE(HeapObject, var_meta_storage);
+          TVARIABLE(IntPtrT, var_entry);
+          TVARIABLE(Uint32T, var_details);
+          Label if_found(this);
+
+          Label if_found_fast(this), if_found_dict(this);
+
+          Label if_stable(this), if_not_stable(this);
+          Branch(var_stable.value(), &if_stable, &if_not_stable);
+          BIND(&if_stable);
+          {
+            // Directly decode from the descriptor array if |object| did not
+            // change shape.
+            var_map = map;
+            var_meta_storage = descriptors;
+            var_entry = Signed(descriptor_key_index);
+            Goto(&if_found_fast);
+          }
+          BIND(&if_not_stable);
+          {
+            // If the map did change, do a slower lookup. We are still
+            // guaranteed that the object has a simple shape, and that the key
+            // is a name.
+            var_map = LoadMap(object);
+            TryLookupPropertyInSimpleObject(
+                object, var_map.value(), next_key, &if_found_fast,
+                &if_found_dict, &var_meta_storage, &var_entry, &next_iteration);
+          }
+
+          BIND(&if_found_fast);
+          {
+            TNode<DescriptorArray> descriptors = CAST(var_meta_storage.value());
+            TNode<IntPtrT> name_index = var_entry.value();
+
+            // Skip non-enumerable properties.
+            var_details = LoadDetailsByKeyIndex(descriptors, name_index);
+            GotoIf(IsSetWord32(var_details.value(),
+                               PropertyDetails::kAttributesDontEnumMask),
+                   &next_iteration);
+
+            LoadPropertyFromFastObject(object, var_map.value(), descriptors,
+                                       name_index, var_details.value(),
+                                       &var_value);
+            Goto(&if_found);
+          }
+          BIND(&if_found_dict);
+          {
+            TNode<NameDictionary> dictionary = CAST(var_meta_storage.value());
+            TNode<IntPtrT> entry = var_entry.value();
+
+            TNode<Uint32T> details =
+                LoadDetailsByKeyIndex<NameDictionary>(dictionary, entry);
+            // Skip non-enumerable properties.
+            GotoIf(
+                IsSetWord32(details, PropertyDetails::kAttributesDontEnumMask),
+                &next_iteration);
+
+            var_details = details;
+            var_value = LoadValueByKeyIndex<NameDictionary>(dictionary, entry);
+            Goto(&if_found);
+          }
+
+          // Here we have details and value which could be an accessor.
+          BIND(&if_found);
+          {
+            Label slow_load(this, Label::kDeferred);
+
+            var_value = CallGetterIfAccessor(var_value.value(),
+                                             var_details.value(), context,
+                                             object, &slow_load, kCallJSGetter);
+            Goto(&callback);
+
+            BIND(&slow_load);
+            var_value =
+                CallRuntime(Runtime::kGetProperty, context, object, next_key);
+            Goto(&callback);
+
+            BIND(&callback);
+            body(next_key, var_value.value());
+
+            // Check if |object| is still stable, i.e. we can proceed using
+            // property details from preloaded |descriptors|.
+            var_stable = Select<BoolT>(
+                var_stable.value(),
+                [=] { return WordEqual(LoadMap(object), map); },
+                [=] { return Int32FalseConstant(); });
+
+            Goto(&next_iteration);
+          }
+        }
+
+        BIND(&next_iteration);
+      });
+
+  // Skip extra iteration if not string_symbol_order or not has_symbol
+  GotoIfNot(string_symbol_order, &done);
+  GotoIfNot(var_has_symbol.value(), &done);
 
   DescriptorArrayForEach(
       list, Unsigned(Int32Constant(0)), nof_descriptors,
@@ -8895,6 +9024,16 @@ void CodeStubAssembler::ForEachEnumerableOwnProperty(
         Label callback(this), next_iteration(this);
 
         {
+          Label if_skip_string(this), if_not_skip_string(this);
+          // Check if we can skip symbol
+          Branch(string_symbol_order, &if_skip_string, &if_not_skip_string);
+          BIND(&if_skip_string);
+          {
+            GotoIf(IsString(next_key), &next_iteration);
+            Goto(&if_not_skip_string);
+          }
+          BIND(&if_not_skip_string);
+
           TVARIABLE(Map, var_map);
           TVARIABLE(HeapObject, var_meta_storage);
           TVARIABLE(IntPtrT, var_entry);
@@ -8989,6 +9128,9 @@ void CodeStubAssembler::ForEachEnumerableOwnProperty(
 
         BIND(&next_iteration);
       });
+
+  Goto(&done);
+  BIND(&done);
 }
 
 void CodeStubAssembler::DescriptorLookup(
