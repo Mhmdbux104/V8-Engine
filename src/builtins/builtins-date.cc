@@ -23,6 +23,8 @@ namespace internal {
 
 namespace {
 
+const int kBufferSize = 256;
+
 // ES6 section 20.3.1.1 Time Values and Time Range
 const double kMinYear = -1000000.0;
 const double kMaxYear = -kMinYear;
@@ -198,7 +200,7 @@ BUILTIN(DateConstructor) {
   HandleScope scope(isolate);
   if (args.new_target()->IsUndefined(isolate)) {
     double const time_val = JSDate::CurrentTimeValue(isolate);
-    char buffer[128];
+    char buffer[kBufferSize];
     ToDateString(time_val, ArrayVector(buffer), isolate->date_cache());
     RETURN_RESULT_OR_FAILURE(
         isolate, isolate->factory()->NewStringFromUtf8(CStrVector(buffer)));
@@ -786,7 +788,7 @@ BUILTIN(DatePrototypeSetUTCSeconds) {
 BUILTIN(DatePrototypeToDateString) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSDate, date, "Date.prototype.toDateString");
-  char buffer[128];
+  char buffer[kBufferSize];
   ToDateString(date->value()->Number(), ArrayVector(buffer),
                isolate->date_cache(), kDateOnly);
   RETURN_RESULT_OR_FAILURE(
@@ -806,7 +808,7 @@ BUILTIN(DatePrototypeToISOString) {
   int year, month, day, weekday, hour, min, sec, ms;
   isolate->date_cache()->BreakDownTime(time_ms, &year, &month, &day, &weekday,
                                        &hour, &min, &sec, &ms);
-  char buffer[128];
+  char buffer[kBufferSize];
   if (year >= 0 && year <= 9999) {
     SNPrintF(ArrayVector(buffer), "%04d-%02d-%02dT%02d:%02d:%02d.%03dZ", year,
              month + 1, day, hour, min, sec, ms);
@@ -824,7 +826,7 @@ BUILTIN(DatePrototypeToISOString) {
 BUILTIN(DatePrototypeToString) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSDate, date, "Date.prototype.toString");
-  char buffer[128];
+  char buffer[kBufferSize];
   ToDateString(date->value()->Number(), ArrayVector(buffer),
                isolate->date_cache());
   RETURN_RESULT_OR_FAILURE(
@@ -835,7 +837,7 @@ BUILTIN(DatePrototypeToString) {
 BUILTIN(DatePrototypeToTimeString) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSDate, date, "Date.prototype.toTimeString");
-  char buffer[128];
+  char buffer[kBufferSize];
   ToDateString(date->value()->Number(), ArrayVector(buffer),
                isolate->date_cache(), kTimeOnly);
   RETURN_RESULT_OR_FAILURE(
@@ -906,7 +908,7 @@ BUILTIN(DatePrototypeToUTCString) {
   if (std::isnan(time_val)) {
     return *isolate->factory()->NewStringFromAsciiChecked("Invalid Date");
   }
-  char buffer[128];
+  char buffer[kBufferSize];
   int64_t time_ms = static_cast<int64_t>(time_val);
   int year, month, day, weekday, hour, min, sec, ms;
   isolate->date_cache()->BreakDownTime(time_ms, &year, &month, &day, &weekday,
