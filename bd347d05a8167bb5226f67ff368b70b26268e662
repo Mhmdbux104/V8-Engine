@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4352d62_ec2a16a5",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-28T10:53:37Z",
+      "side": 1,
+      "message": "Nit: Isn\u0027t it more readable to loop up to current_context_index() instead? Then we can get rid of the DCHECK above as well.",
+      "range": {
+        "startLine": 86,
+        "startChar": 24,
+        "endLine": 86,
+        "endChar": 46
+      },
+      "revId": "bd347d05a8167bb5226f67ff368b70b26268e662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
