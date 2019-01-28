@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef42b7c0_26a22e55",
+        "filename": "src/torque/declaration-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-28T13:10:52Z",
+      "side": 1,
+      "message": "Nit: Could this be a separate function? Same for classes.",
+      "range": {
+        "startLine": 509,
+        "startChar": 4,
+        "endLine": 518,
+        "endChar": 54
+      },
+      "revId": "b8c14b626fef42b2d6ec4e6c2b48fe2d22e91d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
