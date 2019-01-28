@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8581d2a0_0c3f4e5a",
+        "filename": "src/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-28T06:24:37Z",
+      "side": 1,
+      "message": "Just looking at the wording (\"HasNext\"), this looks a bit like an off-by-one bug to me (even though it isn\u0027t). Maybe we should refactor this to avoid misunderstandings.",
+      "range": {
+        "startLine": 2950,
+        "startChar": 6,
+        "endLine": 2950,
+        "endChar": 19
+      },
+      "revId": "0be82644201453c11b0330c3e08197ff53315524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6792bfe1_6f15937a",
+        "filename": "src/objects/frame-array.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-28T06:24:37Z",
+      "side": 1,
+      "message": "We should consider at some point to move some of this information into a per-stack-frame object so that these objects (and source position lookups) can be cached. I think we already do this in the inspector for async stack traces in the debugger (look for SourcePositionTableWithFrameCache), and it sounds like a good idea to apply caching everywhere.\n\nOf course some of the information is not cacheable and also not relevant for source position lookups, e.g. Id, Flags, Function, etc.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "0be82644201453c11b0330c3e08197ff53315524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
