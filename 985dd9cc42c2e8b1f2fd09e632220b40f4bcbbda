@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3081f7d5_7c9475a5",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-28T15:04:35Z",
+      "side": 1,
+      "message": "This mechanism is still used (see VariantProc once it runs out of variants to generate), we\u0027re just making sure that failing to load a test returns a failure instead of abusing \"result_for\" calls to signal the failure.",
+      "parentUuid": "6a9db983_a2543f7f",
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5086a0a4_6f43b297",
         "filename": "tools/testrunner/testproc/base.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-28T14:54:00Z",
       "side": 1,
       "message": "Is this still needed?",
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e416d21f_490a1d49",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-28T15:04:35Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "5086a0a4_6f43b297",
       "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "772f26c4_292e834b",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-28T15:04:35Z",
+      "side": 1,
+      "message": "This exception is not needed anymore, I\u0027ll remove it",
+      "parentUuid": "e1c58203_1e7ed457",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45f86ac5_05bb4792",
         "filename": "tools/testrunner/testproc/seed.py",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bab5da3_90001696",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-28T15:04:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45f86ac5_05bb4792",
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "611786f2_240e63b7",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-28T15:04:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "66385c8e_b908b306",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "651718b7_5248f1d0",
         "filename": "tools/testrunner/testproc/seed.py",
         "patchSetId": 1
@@ -110,6 +212,24 @@
       "writtenOn": "2019-01-28T14:54:00Z",
       "side": 1,
       "message": "This will be hard-to-implement and will require another refactoring. Why not return an object instead of bool already in this CL, i.e. just eliminated _send_result and return object that was previously passed as a second argument to it.",
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "045be638_bf03083c",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-28T15:04:35Z",
+      "side": 1,
+      "message": "Explained above, but \"_send_result\" is still an essential mechanism, that\u0027s why it\u0027s a bit more tricky. \n\nI\u0027ve added a TODO as more of an explanation, returning numbers would be confusing currently.",
+      "parentUuid": "651718b7_5248f1d0",
       "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
