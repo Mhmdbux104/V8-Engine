@@ -380,12 +380,12 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
       // TODO(albertnetymk): Try to cache the page flag for value and object,
       // instead of calling IsPageFlagSet each time.
       Node* value_in_new_space =
-          IsPageFlagSet(value, MemoryChunk::kIsInNewSpaceMask);
+          IsPageFlagSet(value, MemoryChunk::kIsInYoungGenerationMask);
       GotoIfNot(value_in_new_space, &incremental_wb);
 
       Node* object = BitcastTaggedToWord(Parameter(Descriptor::kObject));
       Node* object_in_new_space =
-          IsPageFlagSet(object, MemoryChunk::kIsInNewSpaceMask);
+          IsPageFlagSet(object, MemoryChunk::kIsInYoungGenerationMask);
       Branch(object_in_new_space, &incremental_wb,
              &store_buffer_incremental_wb);
     }
