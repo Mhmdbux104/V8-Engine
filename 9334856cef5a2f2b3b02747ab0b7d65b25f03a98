@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d106582f_9703744a",
+        "filename": "test/message/fail/json-stringify-circular-ellipsis.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-28T06:41:06Z",
+      "side": 1,
+      "message": "We could use box drawing characters (https://en.wikipedia.org/wiki/Box-drawing_character) to make this look slightly nicer, at the cost of having to make the error message two-byte... any opinion on this?",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "9334856cef5a2f2b3b02747ab0b7d65b25f03a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
