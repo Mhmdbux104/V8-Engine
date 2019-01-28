@@ -305,6 +305,7 @@ enum InstanceType : uint16_t {
 #ifdef V8_INTL_SUPPORT
   JS_INTL_V8_BREAK_ITERATOR_TYPE,
   JS_INTL_COLLATOR_TYPE,
+  JS_INTL_DISPLAY_NAMES_TYPE,
   JS_INTL_DATE_TIME_FORMAT_TYPE,
   JS_INTL_LIST_FORMAT_TYPE,
   JS_INTL_LOCALE_TYPE,
@@ -504,6 +505,7 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
   INSTANCE_TYPE_CHECKERS_SINGLE_BASE(V)                      \
   V(JSV8BreakIterator, JS_INTL_V8_BREAK_ITERATOR_TYPE)       \
   V(JSCollator, JS_INTL_COLLATOR_TYPE)                       \
+  V(JSDisplayNames, JS_INTL_DISPLAY_NAMES_TYPE)              \
   V(JSDateTimeFormat, JS_INTL_DATE_TIME_FORMAT_TYPE)         \
   V(JSListFormat, JS_INTL_LIST_FORMAT_TYPE)                  \
   V(JSLocale, JS_INTL_LOCALE_TYPE)                           \

@@ -46,6 +46,7 @@ class JSAsyncFunctionObject;
 class JSAsyncGeneratorObject;
 class JSCollator;
 class JSCollection;
+class JSDisplayNames;
 class JSDateTimeFormat;
 class JSListFormat;
 class JSLocale;
