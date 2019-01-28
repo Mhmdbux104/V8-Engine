@@ -22,6 +22,30 @@
       "revId": "bd347d05a8167bb5226f67ff368b70b26268e662",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af2cb8c2_726d65a1",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-28T11:01:28Z",
+      "side": 1,
+      "message": "The way I wrote it makes it immediately obvious that the function closure is excluded. And the DCHECK makes it immediately obvious that this way we\u0027re not missing anything else because it\u0027s the last element.\n\nI\u0027m considering to move function_closure out of the vector, though, then it\ncould be marked as immutable.",
+      "parentUuid": "d4352d62_ec2a16a5",
+      "range": {
+        "startLine": 86,
+        "startChar": 24,
+        "endLine": 86,
+        "endChar": 46
+      },
+      "revId": "bd347d05a8167bb5226f67ff368b70b26268e662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
