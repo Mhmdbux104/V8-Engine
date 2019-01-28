@@ -34,8 +34,20 @@ class SeedProc(base.TestProcProducer):
     assert requirement == base.DROP_RESULT
 
   def _next_test(self, test):
+    count = 0
     for _ in xrange(0, self._parallel_subtests):
-      self._try_send_next_test(test)
+      is_loaded = self._try_send_next_test(test)
+
+      if is_loaded:
+        count += 1
+
+    # Unlike other test procs, here we actually schedule several tests in
+    # parallel, but we assume that parent test proc only care whether at least
+    # one test has been scheduled or none and thus drop the information about
+    # the actual number of scheduled tests. Should we need detailed information
+    # about the actual number of scheduled tests, we'll need another mechanism
+    # than a simple boolean return value.
+    return count > 0
 
   def _result_for(self, test, subtest, result):
     self._todo[test.procid] -= 1
@@ -49,10 +61,11 @@ class SeedProc(base.TestProcProducer):
     num = self._last_idx[test.procid]
     if not self._count or num < self._count:
       num += 1
-      self._send_test(create_subtest(num))
       self._todo[test.procid] += 1
       self._last_idx[test.procid] = num
-    elif not self._todo.get(test.procid):
+      return self._send_test(create_subtest(num))
+
+    if not self._todo.get(test.procid):
       del self._last_idx[test.procid]
       del self._todo[test.procid]
-      self._send_result(test, None)
+      return False
