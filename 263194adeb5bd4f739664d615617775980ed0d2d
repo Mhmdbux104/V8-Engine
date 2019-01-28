@@ -34,6 +34,24 @@
       "revId": "263194adeb5bd4f739664d615617775980ed0d2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "653b6a94_74fa83e6",
+        "filename": "test/mjsunit/es8/object-entries.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-28T10:25:33Z",
+      "side": 0,
+      "message": "Ah right, I\u0027m still in the old mode :P. Let\u0027s do two things, to make sure everything works as expected even with an enum-cache present:\n\n  if (withWarmup) {\n    for (const key in O) {};\n    try { for (const key in P) {} } catch {} };\n  }",
+      "parentUuid": "1d04d338_62591daa",
+      "revId": "263194adeb5bd4f739664d615617775980ed0d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
