@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0495799_665111f9",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-28T16:16:09Z",
+      "side": 1,
+      "message": "I\u0027m afraid this way of code duplication will result in a huge builtins code bloat. How about the following idea (see comments below)...",
+      "revId": "2a76054ba6a20d07bdff714673ed62899ff10729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2138d7c6_423e7d50",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8876,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-28T16:16:09Z",
+      "side": 1,
+      "message": "These two boolean values represent compile-time enum like:\n  enum ForEachEnumerationMode {\n    // String and then Symbol properties according to the spec ES#sec-object.assign\n    kEnumerationOrder,\n    // Order of property addition.\n    kPropertyAdditionOrder,\n  };\n\nIn the latter case the implementation will stay the same as before but in the former case we can generate another loop around DescriptorArrayForEach() which will define a property filtering mode. As a follow-up improvement we could also figure out if we have symbol properties at all while doing the first iteration and skip the second one if it\u0027s not necessary.\n\nAnd I have a feeling that the CSA code change is not enough because the slow (runtime) implementation may also not respect the string-symbol order (could you please check that?).",
+      "revId": "2a76054ba6a20d07bdff714673ed62899ff10729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
