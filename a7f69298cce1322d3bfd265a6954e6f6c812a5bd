@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8dbcc0dd_76ee93ae",
+        "filename": "test/cctest/compiler/function-tester.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-28T12:04:30Z",
+      "side": 1,
+      "message": "When this is run as part of Compile(Handle\u003cJSFunction\u003e function), then the broker_ member will be a dangling pointer, right?\n\nWe should make sure that we only return the broker when it\u0027s guaranteed that it\u0027s still alive once control gets back to the user of FunctionTester.",
+      "revId": "a7f69298cce1322d3bfd265a6954e6f6c812a5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05c09061_49e76486",
         "filename": "test/cctest/compiler/serializer-tester.cc",
         "patchSetId": 5
@@ -34,6 +51,23 @@
       "revId": "a7f69298cce1322d3bfd265a6954e6f6c812a5bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87d27f80_83544129",
+        "filename": "test/cctest/compiler/serializer-tester.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-28T12:04:30Z",
+      "side": 1,
+      "message": "Making it a subclass of HandleAndZoneScope and embedding a FunctionTester instance means that now there are two isolates and two handle scopes. This\ncould cause some confusion, we should find a better way.",
+      "revId": "a7f69298cce1322d3bfd265a6954e6f6c812a5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
