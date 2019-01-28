@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "7e0e2afc_12cb795d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-28T15:50:21Z",
+      "side": 1,
+      "message": "Isn\u0027t it to signal if tests actually were added to the execution queue or not?",
+      "range": {
+        "startLine": 12,
+        "startChar": 42,
+        "endLine": 12,
+        "endChar": 61
+      },
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25008fa5_78c86dc4",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-28T15:50:21Z",
+      "side": 1,
+      "message": "This is now expected to return a boolean. Please document that here and also explain in detail the expected semantics.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 72
+      },
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a9db983_a2543f7f",
         "filename": "tools/testrunner/testproc/base.py",
         "patchSetId": 1
@@ -123,6 +169,29 @@
       "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d0aae2d_8e92bf06",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-28T15:50:21Z",
+      "side": 1,
+      "message": "I think the semantics needs to be different. Now we just return on the next test. But what if that\u0027s filtered (for whatever reason)? I think we need to check the return value of send_test here in the loop. In case it\u0027s False, we continue looping.\n\nMaybe behind a fuzzer will never be any processor that can return False, then that\u0027d be useless anyways.",
+      "range": {
+        "startLine": 149,
+        "startChar": 8,
+        "endLine": 149,
+        "endChar": 39
+      },
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -326,6 +395,29 @@
       "side": 1,
       "message": "Maybe something like:\n\n    # Unlike other test procs, here we actually schedule several tests in\n    # parallel, but we assume that parent test proc only care whether at least\n    # one test has been scheduled or none and thus drop the information about\n    # the actual number of scheduled tests. Shuold we need detailed information\n    # about the actual number of scheduled tests, we\u0027ll need another mechanism\n    # that simple boolean return value.",
       "parentUuid": "045be638_bf03083c",
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "653ea373_bb589b39",
+        "filename": "tools/testrunner/testproc/variant.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-28T15:50:21Z",
+      "side": 1,
+      "message": "Also here I don\u0027t think it\u0027s right to just return whatever send_test returns. If send_test returns False we need to continue looping here until it returns True or the loop depletes. E.g. if it returns False it means a particular variant was filtered our, while another might still run.\n\nIf we just return after the first variant was filtered out, we never get to run the other variants, as there will be no result coming from the first.\n\nWe should also have more test cases to cover such scenarios.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 37
+      },
       "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

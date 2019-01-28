@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8583c35a_3898be87",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-28T15:50:21Z",
+      "side": 0,
+      "message": "I don\u0027t understand this change? Shoudn\u0027t the results_for part stay untouched? Why is it returning a boolean as well now?",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 102,
+        "endChar": 16
+      },
+      "revId": "0152536def3ca437b1b3a79023b6923b0d8880b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
