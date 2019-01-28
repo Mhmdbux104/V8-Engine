@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "ebce189d_a8212aef",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-28T22:47:32Z",
+      "side": 1,
+      "message": "As it turns out, the Register part of this causes problems for jumbo builds, which is why it got reverted.",
+      "revId": "09bfba88c01b63d41db37241ddb4a8d9bbd56222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50aa653c_1382e7da",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 1
