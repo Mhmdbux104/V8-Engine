@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b8f46802_55ccb46a",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-28T15:31:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3081f7d5_7c9475a5",
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5086a0a4_6f43b297",
         "filename": "tools/testrunner/testproc/base.py",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b95b5fd5_1de1d7b5",
+        "filename": "tools/testrunner/testproc/base.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-28T15:31:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e416d21f_490a1d49",
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +152,30 @@
       "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b06a4c0a_720b5c9c",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-28T15:31:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "772f26c4_292e834b",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -230,6 +290,24 @@
       "side": 1,
       "message": "Explained above, but \"_send_result\" is still an essential mechanism, that\u0027s why it\u0027s a bit more tricky. \n\nI\u0027ve added a TODO as more of an explanation, returning numbers would be confusing currently.",
       "parentUuid": "651718b7_5248f1d0",
+      "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d41c292c_110ff126",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-28T15:31:53Z",
+      "side": 1,
+      "message": "Maybe something like:\n\n    # Unlike other test procs, here we actually schedule several tests in\n    # parallel, but we assume that parent test proc only care whether at least\n    # one test has been scheduled or none and thus drop the information about\n    # the actual number of scheduled tests. Shuold we need detailed information\n    # about the actual number of scheduled tests, we\u0027ll need another mechanism\n    # that simple boolean return value.",
+      "parentUuid": "045be638_bf03083c",
       "revId": "985dd9cc42c2e8b1f2fd09e632220b40f4bcbbda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
