@@ -1423,7 +1423,7 @@ void Scope::SavePreparseData(Parser* parser) {
 }
 
 void DeclarationScope::SavePreparseDataForDeclarationScope(Parser* parser) {
-  if (preparse_data_builder_ == nullptr) return;
+  DCHECK_NOT_NULL(preparse_data_builder_);
   preparse_data_builder_->SaveScopeAllocationData(this, parser);
 }
 
@@ -1994,11 +1994,12 @@ bool Scope::ResolveVariablesRecursively(ParseInfo* info) {
         DCHECK(proxy->IsPrivateName());
         return false;
       }
-      var->set_is_used();
-      if (!var->is_dynamic()) {
-        var->ForceContextAllocation();
-        if (proxy->is_assigned()) var->set_maybe_assigned();
-      }
+      var->SetUsage(!var->is_dynamic(), proxy->is_assigned());
+      // var->set_is_used();
+      // if (!var->is_dynamic()) {
+      //   var->ForceContextAllocation();
+      //   if (proxy->is_assigned()) var->set_maybe_assigned();
+      // }
     }
   } else {
     // Resolve unresolved variables for this scope.
