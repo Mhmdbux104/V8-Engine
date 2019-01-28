@@ -373,6 +373,10 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
 
   Scope* NewHiddenCatchScope();
 
+  bool HasCheckedSyntax() {
+    return scope()->GetDeclarationScope()->has_checked_syntax();
+  }
+
   // PatternRewriter and associated methods defined in pattern-rewriter.cc.
   friend class PatternRewriter;
   void InitializeVariables(
@@ -728,6 +732,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   void ReportMessageAt(Scanner::Location source_location,
                        MessageTemplate message, const char* arg = nullptr,
                        ParseErrorType error_type = kSyntaxError) {
+    DCHECK(!HasCheckedSyntax());
     pending_error_handler()->ReportMessageAt(source_location.beg_pos,
                                              source_location.end_pos, message,
                                              arg, error_type);
@@ -741,6 +746,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   void ReportMessageAt(Scanner::Location source_location,
                        MessageTemplate message, const AstRawString* arg,
                        ParseErrorType error_type = kSyntaxError) {
+    DCHECK(!HasCheckedSyntax());
     pending_error_handler()->ReportMessageAt(source_location.beg_pos,
                                              source_location.end_pos, message,
                                              arg, error_type);
