@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b727f8da_d6cce36d",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-28T13:24:29Z",
+      "side": 1,
+      "message": "out_broker \u003d\u003d nullptr",
+      "range": {
+        "startLine": 2313,
+        "startChar": 28,
+        "endLine": 2313,
+        "endChar": 33
+      },
+      "revId": "191f36ca512c079b72e8d9bc26a90ef031455ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3e835f4_17efdb64",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-28T13:24:29Z",
+      "side": 1,
+      "message": "I still think that we want to run the function a few times before optimizing it. But to get started this is fine with me.",
+      "revId": "191f36ca512c079b72e8d9bc26a90ef031455ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4dfa332_f132593e",
+        "filename": "test/cctest/cctest.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-28T13:24:29Z",
+      "side": 1,
+      "message": "Did you want to make this static?",
+      "revId": "191f36ca512c079b72e8d9bc26a90ef031455ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b201f85b_ea9a4e4a",
+        "filename": "test/cctest/cctest.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-28T13:24:29Z",
+      "side": 1,
+      "message": "Please add a comment explaining what it does, and perhaps rename it to Optimize (I think the other functions here only generate bytecode).",
+      "range": {
+        "startLine": 496,
+        "startChar": 25,
+        "endLine": 496,
+        "endChar": 38
+      },
+      "revId": "191f36ca512c079b72e8d9bc26a90ef031455ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d37979e9_a7ee2330",
+        "filename": "test/cctest/cctest.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-28T13:24:29Z",
+      "side": 1,
+      "message": "Let\u0027s call it out_broker here as well.",
+      "range": {
+        "startLine": 498,
+        "startChar": 48,
+        "endLine": 498,
+        "endChar": 54
+      },
+      "revId": "191f36ca512c079b72e8d9bc26a90ef031455ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dc38264_a93dce4c",
+        "filename": "test/cctest/compiler/serializer-tester.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-28T13:24:29Z",
+      "side": 1,
+      "message": "Maybe let\u0027s directly store the JSFunctionRef, then we don\u0027t need to create a new one each time the getter is called.",
+      "revId": "191f36ca512c079b72e8d9bc26a90ef031455ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
