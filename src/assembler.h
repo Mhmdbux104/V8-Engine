@@ -241,6 +241,10 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
 
   void FinalizeJumpOptimizationInfo() {}
 
+  void InitializeCodeDesc(CodeDesc* desc, int safepoint_table_offset,
+                          int handler_table_offset, int constant_pool_offset,
+                          int code_comments_offset, int reloc_info_offset);
+
   // Overwrite a host NaN with a quiet target NaN.  Used by mksnapshot for
   // cross-snapshotting.
   static void QuietNaN(HeapObject nan) {}
