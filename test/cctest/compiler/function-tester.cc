@@ -30,6 +30,14 @@ FunctionTester::FunctionTester(const char* source, uint32_t flags)
   CHECK_EQ(0u, flags_ & ~supported_flags);
 }
 
+FunctionTester::FunctionTester(const char* source, Zone* zone)
+    : isolate(main_isolate()),
+      canonical(isolate),
+      function((FLAG_allow_natives_syntax = true, NewFunction(source))),
+      flags_(0) {
+  Compile(function, zone);
+}
+
 FunctionTester::FunctionTester(Graph* graph, int param_count)
     : isolate(main_isolate()),
       canonical(isolate),
@@ -142,14 +150,21 @@ Handle<JSFunction> FunctionTester::ForMachineGraph(Graph* graph,
 }
 
 Handle<JSFunction> FunctionTester::Compile(Handle<JSFunction> function) {
+  Zone zone(isolate->allocator(), ZONE_NAME);
+  return Compile(function, &zone);
+}
+
+Handle<JSFunction> FunctionTester::Compile(Handle<JSFunction> function,
+                                           Zone* zone) {
   Handle<SharedFunctionInfo> shared(function->shared(), isolate);
   IsCompiledScope is_compiled_scope(shared->is_compiled_scope());
   CHECK(is_compiled_scope.is_compiled() ||
         Compiler::Compile(function, Compiler::CLEAR_EXCEPTION,
                           &is_compiled_scope));
 
-  Zone zone(isolate->allocator(), ZONE_NAME);
-  OptimizedCompilationInfo info(&zone, isolate, shared, function);
+  CHECK_NOT_NULL(zone);
+
+  OptimizedCompilationInfo info(zone, isolate, shared, function);
 
   if (flags_ & OptimizedCompilationInfo::kInliningEnabled) {
     info.MarkAsInliningEnabled();
@@ -158,10 +173,11 @@ Handle<JSFunction> FunctionTester::Compile(Handle<JSFunction> function) {
   CHECK(info.shared_info()->HasBytecodeArray());
   JSFunction::EnsureFeedbackVector(function);
 
-  Handle<Code> code =
-      Pipeline::GenerateCodeForTesting(&info, isolate).ToHandleChecked();
+  Handle<Code> code = Pipeline::GenerateCodeForTesting(&info, isolate, &broker_)
+                          .ToHandleChecked();
   info.native_context()->AddOptimizedCode(*code);
   function->set_code(*code);
+
   return function;
 }
 
