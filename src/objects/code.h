@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_CODE_H_
 #define V8_OBJECTS_CODE_H_
 
+#include "src/code-desc.h"
 #include "src/contexts.h"
 #include "src/handler-table.h"
 #include "src/objects.h"
