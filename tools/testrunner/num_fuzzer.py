@@ -157,7 +157,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
 
     # TODO(majeski): maybe some notification from loader would be better?
     if combiner:
-      combiner.generate_initial_tests(options.j * 4)
+      combiner.generate_initial_tests(float('inf'))
 
     # This starts up worker processes and blocks until all tests are
     # processed.
