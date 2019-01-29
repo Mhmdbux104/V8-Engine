@@ -1,0 +1,487 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d67dfc2_c8b2aeb6",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2983,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Spill?",
+      "range": {
+        "startLine": 2983,
+        "startChar": 26,
+        "endLine": 2983,
+        "endChar": 30
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82bb901f_f9c26b22",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2991,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Not contained in {to_be_live},",
+      "range": {
+        "startLine": 2991,
+        "startChar": 9,
+        "endLine": 2991,
+        "endChar": 28
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3aa302_5cc78c53",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3002,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "remove \"have to\" because this seems to be an optimization",
+      "range": {
+        "startLine": 3002,
+        "startChar": 41,
+        "endLine": 3002,
+        "endChar": 48
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38bc806d_c0caa5af",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3002,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "When spilling a previously spilled/reloaded live-range",
+      "range": {
+        "startLine": 3002,
+        "startChar": 11,
+        "endLine": 3002,
+        "endChar": 36
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe93260_7cfbe5e3",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "previously",
+      "range": {
+        "startLine": 3003,
+        "startChar": 54,
+        "endLine": 3003,
+        "endChar": 55
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec1abe3_b7460001",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3005,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "MaybeUndo/TryUndo",
+      "range": {
+        "startLine": 3005,
+        "startChar": 8,
+        "endLine": 3005,
+        "endChar": 12
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4aad55e_5ac1afc0",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3024,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Comment what this condition means?",
+      "range": {
+        "startLine": 3024,
+        "startChar": 10,
+        "endLine": 3024,
+        "endChar": 38
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8383831d_f303de60",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3040,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Comment what holds if we reach this else case",
+      "range": {
+        "startLine": 3040,
+        "startChar": 6,
+        "endLine": 3040,
+        "endChar": 12
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634183df_4a910544",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Assumption: everything in {to_be_live} is currently spilled and registers in active ranges are non-conflicting.",
+      "range": {
+        "startLine": 3110,
+        "startChar": 65,
+        "endLine": 3110,
+        "endChar": 75
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa373da_5cf1a2e7",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3116,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Comment how we can get here.",
+      "range": {
+        "startLine": 3116,
+        "startChar": 4,
+        "endLine": 3116,
+        "endChar": 34
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b005febf_a5646ad4",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3143,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Comment: we can do this because active ranges are non-conflicting",
+      "range": {
+        "startLine": 3143,
+        "startChar": 12,
+        "endLine": 3143,
+        "endChar": 69
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d03a90_85af37f9",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3157,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Same comment as before",
+      "range": {
+        "startLine": 3157,
+        "startChar": 10,
+        "endLine": 3157,
+        "endChar": 53
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bba1c56_f1a049e8",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3241,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Add comment",
+      "range": {
+        "startLine": 3241,
+        "startChar": 51,
+        "endLine": 3241,
+        "endChar": 74
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d13dcc5f_03e8eb73",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3251,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "This triggers for the first live-range in the new block?",
+      "range": {
+        "startLine": 3251,
+        "startChar": 5,
+        "endLine": 3251,
+        "endChar": 44
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "918eda05_197d98a5",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Could you refactor this into a separate function?",
+      "range": {
+        "startLine": 3352,
+        "startChar": 14,
+        "endLine": 3355,
+        "endChar": 64
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "913af4e6_d02e670d",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3495,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Separate function please. Also mention how voting works.",
+      "range": {
+        "startLine": 3418,
+        "startChar": 11,
+        "endLine": 3495,
+        "endChar": 57
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2139b3fd_0e7407d7",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Why is this here? Do we need this to update some internal data structure?",
+      "range": {
+        "startLine": 3504,
+        "startChar": 10,
+        "endLine": 3504,
+        "endChar": 46
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f53e17c_adfd920b",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3513,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Mention that we could have created new unhandled live-ranges, hence we cannot proceed to remove the current live range.",
+      "range": {
+        "startLine": 3512,
+        "startChar": 8,
+        "endLine": 3513,
+        "endChar": 17
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "941cfad9_d570a36d",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4183,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Comment what the function does?",
+      "range": {
+        "startLine": 4183,
+        "startChar": 26,
+        "endLine": 4183,
+        "endChar": 43
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d86154e_0f71d5a7",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4218,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "Why did these change?",
+      "range": {
+        "startLine": 4217,
+        "startChar": 4,
+        "endLine": 4218,
+        "endChar": 23
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d3c68e1_dc25758c",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T15:48:18Z",
+      "side": 1,
+      "message": "TODO?",
+      "range": {
+        "startLine": 2852,
+        "startChar": 2,
+        "endLine": 2853,
+        "endChar": 17
+      },
+      "revId": "5406c7a6a4d26a96a2257398bae54c451e6d43e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
