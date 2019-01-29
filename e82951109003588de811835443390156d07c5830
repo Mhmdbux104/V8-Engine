@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f516ceab_6c7d8cd3",
+        "filename": "src/bootstrapper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4660,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "Note that you could have used the EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE macro (see line 4200) for this. Since this is temporary code anyway, it\u0027s not worth your time to clean it up; I\u0027m just pointing this out to make your life a little easier in the future :-)",
+      "range": {
+        "startLine": 4660,
+        "startChar": 14,
+        "endLine": 4660,
+        "endChar": 58
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0547d770_f6203b7a",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "nit: leftover?",
+      "range": {
+        "startLine": 958,
+        "startChar": 2,
+        "endLine": 958,
+        "endChar": 58
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c717f3dd_028cfad0",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "nit: This should be \"// b. Else\". For consistency of formatting, you could either move the corresponding \"// a. If hour12 is true, then\" comment on the same line as \"if (hour12) {\", or move this comment here onto its own line like the \"// a\" comment.",
+      "range": {
+        "startLine": 1097,
+        "startChar": 14,
+        "endLine": 1097,
+        "endChar": 26
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69998f5b_42a687d2",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "nit: this is now \"h. Else, i. Set ...\"",
+      "range": {
+        "startLine": 1209,
+        "startChar": 9,
+        "endLine": 1209,
+        "endChar": 11
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07ea438c_7d17f0e8",
+        "filename": "test/intl/date-format/constructor-date-style-order.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "nit: 2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e44ab5_1c84dc9a",
+        "filename": "test/intl/date-format/constructor-date-time-style-order.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e536210_8af482f3",
+        "filename": "test/intl/date-format/constructor-date-time-style.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e439754_dd69d17c",
+        "filename": "test/intl/date-format/constructor-date-time-style.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "Isn\u0027t this subsumed by line 27?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 106
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d42ee85_d835c003",
+        "filename": "test/intl/date-format/constructor-date-time-style.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "nit: 80col (throughout this file)",
+      "range": {
+        "startLine": 13,
+        "startChar": 80,
+        "endLine": 13,
+        "endChar": 84
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21ab47dc_e48d75ac",
+        "filename": "test/intl/date-format/constructor-no-style-order.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa7bbf79_8df5e08f",
+        "filename": "test/intl/date-format/constructor-time-style-order.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ceeb896_3559fa3f",
+        "filename": "test/intl/date-format/property-override-date-style.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "2019, and you can use the 3-line version of the license header below (see the other files).",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea61c1d_f0d587e1",
+        "filename": "test/intl/date-format/property-override-date-style.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "This seems outdated: what\u0027s date-format.js?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 14
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b682abc1_897ae46a",
+        "filename": "test/intl/date-format/property-override-date-time-style.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "same here: 2019 and short form and outdated reference to date-format.js",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a53facd0_54473d0f",
+        "filename": "test/intl/date-format/property-override-time-style.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2019-01-29T00:00:51Z",
+      "side": 1,
+      "message": "same here: 2019 and short form and outdated reference to date-format.js",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e82951109003588de811835443390156d07c5830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
