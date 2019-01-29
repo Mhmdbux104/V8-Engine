@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23cfb86f_5a9d92ed",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-29T17:16:54Z",
+      "side": 1,
+      "message": "Michael, I\u0027ve ran this manually and it failed before addressing your comments. It\u0027s not running with presubmit.\n\nI\u0027m working on a follow-up to add testrunner tests to presubmit",
+      "revId": "576af56254fd97b4f5c3b6848583207ac052e0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
