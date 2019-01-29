@@ -33,8 +33,11 @@ class MicrotaskQueueBuiltinsAssembler : public CodeStubAssembler {
   TNode<IntPtrT> CalculateRingBufferOffset(TNode<IntPtrT> capacity,
                                            TNode<IntPtrT> start,
                                            TNode<IntPtrT> index);
+
+  void PrepareForContext(TNode<Context> microtask_context);
   void RunSingleMicrotask(TNode<Context> current_context,
                           TNode<Microtask> microtask);
+  void IncrementFinishedMicrotaskCount(TNode<RawPtrT> microtask_queue);
 
   TNode<Context> GetCurrentContext();
   void SetCurrentContext(TNode<Context> context);
@@ -100,6 +103,13 @@ TNode<IntPtrT> MicrotaskQueueBuiltinsAssembler::CalculateRingBufferOffset(
       WordAnd(IntPtrAdd(start, index), IntPtrSub(capacity, IntPtrConstant(1))));
 }
 
+void MicrotaskQueueBuiltinsAssembler::PrepareForContext(
+    TNode<Context> native_context) {
+  CSA_ASSERT(this, IsNativeContext(native_context));
+  EnterMicrotaskContext(native_context);
+  SetCurrentContext(native_context);
+}
+
 void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     TNode<Context> current_context, TNode<Microtask> microtask) {
   CSA_ASSERT(this, TaggedIsNotSmi(microtask));
@@ -139,10 +149,7 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     TNode<Context> microtask_context =
         LoadObjectField<Context>(microtask, CallableTask::kContextOffset);
     TNode<Context> native_context = LoadNativeContext(microtask_context);
-
-    CSA_ASSERT(this, IsNativeContext(native_context));
-    EnterMicrotaskContext(native_context);
-    SetCurrentContext(native_context);
+    PrepareForContext(native_context);
 
     TNode<JSReceiver> callable =
         LoadObjectField<JSReceiver>(microtask, CallableTask::kCallableOffset);
@@ -185,9 +192,7 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     TNode<Context> microtask_context = LoadObjectField<Context>(
         microtask, PromiseResolveThenableJobTask::kContextOffset);
     TNode<Context> native_context = LoadNativeContext(microtask_context);
-    CSA_ASSERT(this, IsNativeContext(native_context));
-    EnterMicrotaskContext(native_context);
-    SetCurrentContext(native_context);
+    PrepareForContext(native_context);
 
     Node* const promise_to_resolve = LoadObjectField(
         microtask, PromiseResolveThenableJobTask::kPromiseToResolveOffset);
@@ -211,9 +216,7 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     TNode<Context> microtask_context = LoadObjectField<Context>(
         microtask, PromiseReactionJobTask::kContextOffset);
     TNode<Context> native_context = LoadNativeContext(microtask_context);
-    CSA_ASSERT(this, IsNativeContext(native_context));
-    EnterMicrotaskContext(native_context);
-    SetCurrentContext(native_context);
+    PrepareForContext(native_context);
 
     Node* const argument =
         LoadObjectField(microtask, PromiseReactionJobTask::kArgumentOffset);
@@ -246,9 +249,7 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
     TNode<Context> microtask_context = LoadObjectField<Context>(
         microtask, PromiseReactionJobTask::kContextOffset);
     TNode<Context> native_context = LoadNativeContext(microtask_context);
-    CSA_ASSERT(this, IsNativeContext(native_context));
-    EnterMicrotaskContext(native_context);
-    SetCurrentContext(native_context);
+    PrepareForContext(native_context);
 
     Node* const argument =
         LoadObjectField(microtask, PromiseReactionJobTask::kArgumentOffset);
@@ -282,9 +283,7 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
         microtask, WeakFactoryCleanupJobTask::kFactoryOffset);
     TNode<Context> native_context = LoadObjectField<Context>(
         weak_factory, JSWeakFactory::kNativeContextOffset);
-    CSA_ASSERT(this, IsNativeContext(native_context));
-    EnterMicrotaskContext(native_context);
-    SetCurrentContext(native_context);
+    PrepareForContext(native_context);
 
     Node* const result = CallRuntime(Runtime::kWeakFactoryCleanupJob,
                                      native_context, weak_factory);
@@ -309,6 +308,17 @@ void MicrotaskQueueBuiltinsAssembler::RunSingleMicrotask(
   }
 
   BIND(&done);
+}
+
+void MicrotaskQueueBuiltinsAssembler::IncrementFinishedMicrotaskCount(
+    TNode<RawPtrT> microtask_queue) {
+  TNode<IntPtrT> count = UncheckedCast<IntPtrT>(
+      Load(MachineType::IntPtr(), microtask_queue,
+           IntPtrConstant(MicrotaskQueue::kFinishedMicrotaskCountOffset)));
+  TNode<IntPtrT> new_count = IntPtrAdd(count, IntPtrConstant(1));
+  StoreNoWriteBarrier(
+      MachineType::PointerRepresentation(), microtask_queue,
+      IntPtrConstant(MicrotaskQueue::kFinishedMicrotaskCountOffset), new_count);
 }
 
 TNode<Context> MicrotaskQueueBuiltinsAssembler::GetCurrentContext() {
@@ -531,6 +541,7 @@ TF_BUILTIN(RunMicrotasks, MicrotaskQueueBuiltinsAssembler) {
   SetMicrotaskQueueStart(microtask_queue, new_start);
 
   RunSingleMicrotask(current_context, microtask);
+  IncrementFinishedMicrotaskCount(microtask_queue);
   Goto(&loop);
 
   BIND(&done);

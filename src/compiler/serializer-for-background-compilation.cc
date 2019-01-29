@@ -16,7 +16,6 @@ namespace internal {
 namespace compiler {
 
 using BytecodeArrayIterator = interpreter::BytecodeArrayIterator;
-using Register = interpreter::Register;
 
 CompilationSubject::CompilationSubject(Handle<JSFunction> closure,
                                        Isolate* isolate)
@@ -73,7 +72,7 @@ class SerializerForBackgroundCompilation::Environment : public ZoneObject {
   FunctionBlueprint function() const { return function_; }
 
   Hints& accumulator_hints() { return environment_hints_[accumulator_index()]; }
-  Hints& register_hints(Register reg) {
+  Hints& register_hints(interpreter::Register reg) {
     int local_index = RegisterToLocalIndex(reg);
     DCHECK_LT(local_index, environment_hints_.size());
     return environment_hints_[local_index];
@@ -89,10 +88,11 @@ class SerializerForBackgroundCompilation::Environment : public ZoneObject {
   }
 
   // Appends the hints for the given register range to {dst} (in order).
-  void ExportRegisterHints(Register first, size_t count, HintsVector& dst);
+  void ExportRegisterHints(interpreter::Register first, size_t count,
+                           HintsVector& dst);
 
  private:
-  int RegisterToLocalIndex(Register reg) const;
+  int RegisterToLocalIndex(interpreter::Register reg) const;
 
   Zone* zone() const { return zone_; }
   int parameter_count() const { return parameter_count_; }
@@ -153,8 +153,9 @@ SerializerForBackgroundCompilation::Environment::Environment(
     environment_hints_[i] = undefined_hint;
   }
 
-  Register new_target_reg = function_.shared->GetBytecodeArray()
-                                ->incoming_new_target_or_generator_register();
+  interpreter::Register new_target_reg =
+      function_.shared->GetBytecodeArray()
+          ->incoming_new_target_or_generator_register();
   if (new_target_reg.is_valid()) {
     DCHECK(register_hints(new_target_reg).IsEmpty());
     if (new_target.has_value()) {
@@ -164,7 +165,7 @@ SerializerForBackgroundCompilation::Environment::Environment(
 }
 
 int SerializerForBackgroundCompilation::Environment::RegisterToLocalIndex(
-    Register reg) const {
+    interpreter::Register reg) const {
   // TODO(mslekova): We also want to gather hints for the context.
   if (reg.is_current_context()) return current_context_index();
   if (reg.is_function_closure()) return function_closure_index();
@@ -291,15 +292,15 @@ void SerializerForBackgroundCompilation::VisitLdar(
 
 void SerializerForBackgroundCompilation::VisitStar(
     BytecodeArrayIterator* iterator) {
-  Register reg = iterator->GetRegisterOperand(0);
+  interpreter::Register reg = iterator->GetRegisterOperand(0);
   environment()->register_hints(reg).Clear();
   environment()->register_hints(reg).Add(environment()->accumulator_hints());
 }
 
 void SerializerForBackgroundCompilation::VisitMov(
     BytecodeArrayIterator* iterator) {
-  Register src = iterator->GetRegisterOperand(0);
-  Register dst = iterator->GetRegisterOperand(1);
+  interpreter::Register src = iterator->GetRegisterOperand(0);
+  interpreter::Register dst = iterator->GetRegisterOperand(1);
   environment()->register_hints(dst).Clear();
   environment()->register_hints(dst).Add(environment()->register_hints(src));
 }
@@ -497,7 +498,7 @@ void SerializerForBackgroundCompilation::ProcessCallVarArgs(
     bool with_spread) {
   const Hints& callee =
       environment()->register_hints(iterator->GetRegisterOperand(0));
-  Register first_reg = iterator->GetRegisterOperand(1);
+  interpreter::Register first_reg = iterator->GetRegisterOperand(1);
   int reg_count = static_cast<int>(iterator->GetRegisterCountOperand(2));
 
   HintsVector arguments(zone());
@@ -520,11 +521,11 @@ void SerializerForBackgroundCompilation::VisitReturn(
 }
 
 void SerializerForBackgroundCompilation::Environment::ExportRegisterHints(
-    Register first, size_t count, HintsVector& dst) {
+    interpreter::Register first, size_t count, HintsVector& dst) {
   dst.resize(dst.size() + count, Hints(zone()));
   int reg_base = first.index();
   for (int i = 0; i < static_cast<int>(count); ++i) {
-    dst.push_back(register_hints(Register(reg_base + i)));
+    dst.push_back(register_hints(interpreter::Register(reg_base + i)));
   }
 }
 
@@ -532,7 +533,7 @@ void SerializerForBackgroundCompilation::VisitConstruct(
     BytecodeArrayIterator* iterator) {
   const Hints& callee =
       environment()->register_hints(iterator->GetRegisterOperand(0));
-  Register first_reg = iterator->GetRegisterOperand(1);
+  interpreter::Register first_reg = iterator->GetRegisterOperand(1);
   size_t reg_count = iterator->GetRegisterCountOperand(2);
   const Hints& new_target = environment()->accumulator_hints();
 
@@ -546,7 +547,7 @@ void SerializerForBackgroundCompilation::VisitConstructWithSpread(
     BytecodeArrayIterator* iterator) {
   const Hints& callee =
       environment()->register_hints(iterator->GetRegisterOperand(0));
-  Register first_reg = iterator->GetRegisterOperand(1);
+  interpreter::Register first_reg = iterator->GetRegisterOperand(1);
   size_t reg_count = iterator->GetRegisterCountOperand(2);
   const Hints& new_target = environment()->accumulator_hints();
 
