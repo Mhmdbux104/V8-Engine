@@ -33,6 +33,24 @@
       "revId": "2a76054ba6a20d07bdff714673ed62899ff10729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a4acfa9_bb16a2f6",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8876,
+      "author": {
+        "id": 1322305
+      },
+      "writtenOn": "2019-01-29T02:46:05Z",
+      "side": 1,
+      "message": "Your suggestions sounds much clearer. I wil try it.\n\nI can only active the slow path if I add an index property. I see that it will go through https://cs.chromium.org/chromium/src/v8/src/keys.cc?rcl\u003d6bf2d7999b7d4193221f058a70962b181abf58d3\u0026l\u003d282 which will follow the string-symbol order. So I don\u0027t think we need to do anything with slow implementation",
+      "parentUuid": "2138d7c6_423e7d50",
+      "revId": "2a76054ba6a20d07bdff714673ed62899ff10729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
