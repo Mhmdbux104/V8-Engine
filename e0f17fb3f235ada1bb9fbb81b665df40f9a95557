@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7233b483_8c659a94",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2019-01-29T00:56:44Z",
+      "side": 1,
+      "message": "Is there a way to share the date format instances? All of these allocations are costly. We\u0027re making the DateTimeFormat constructor slow with all these allocations",
+      "revId": "e0f17fb3f235ada1bb9fbb81b665df40f9a95557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
