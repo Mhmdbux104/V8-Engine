@@ -16,6 +16,24 @@
       "revId": "e0f17fb3f235ada1bb9fbb81b665df40f9a95557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc4001c_0cace287",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-01-29T04:22:48Z",
+      "side": 1,
+      "message": "I need to figure out the *default* hour cycle before creating the DateFormat we are going to use. Maybe I should find out from the DateTimePatternGenerator instead.",
+      "parentUuid": "7233b483_8c659a94",
+      "revId": "e0f17fb3f235ada1bb9fbb81b665df40f9a95557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
