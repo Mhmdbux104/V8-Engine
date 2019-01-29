@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e8d4cad_6e0cd3af",
+        "filename": "src/eh-frame.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-29T14:20:53Z",
+      "side": 1,
+      "message": "nit: It seems like this header would get by with just a forward declaration of {CodeDesc} instead of this include. Could we move the include to the cc-file instead?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "269ce5fe5ebf9bcb5487afba87edc6de78d156ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74a367a4_d6b01791",
+        "filename": "src/objects/code.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-29T14:20:53Z",
+      "side": 1,
+      "message": "nit: Likewise, a forward declaration might suffice here.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "269ce5fe5ebf9bcb5487afba87edc6de78d156ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
