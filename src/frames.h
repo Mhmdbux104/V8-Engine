@@ -654,14 +654,10 @@ class StandardFrame : public StackFrame {
 
   // Iterate over expression stack including stack handlers, locals,
   // and parts of the fixed part including context and code fields.
-  void IterateExpressions(RootVisitor* v) const;
+  void IterateExpressions(RootVisitor* v, int last_object_offset) const;
 
   // Returns the address of the n'th expression stack element.
   virtual Address GetExpressionAddress(int n) const;
-
-  // Determines if the standard frame for the given frame pointer is
-  // an arguments adaptor frame.
-  static inline bool IsArgumentsAdaptorFrame(Address fp);
 
   // Determines if the standard frame for the given frame pointer is a
   // construct frame.
@@ -877,36 +873,6 @@ class InterpretedFrame : public JavaScriptFrame {
   friend class StackFrameIteratorBase;
 };
 
-
-// Arguments adaptor frames are automatically inserted below
-// JavaScript frames when the actual number of parameters does not
-// match the formal number of parameters.
-class ArgumentsAdaptorFrame: public JavaScriptFrame {
- public:
-  Type type() const override { return ARGUMENTS_ADAPTOR; }
-
-  // Determine the code for the frame.
-  Code unchecked_code() const override;
-
-  static ArgumentsAdaptorFrame* cast(StackFrame* frame) {
-    DCHECK(frame->is_arguments_adaptor());
-    return static_cast<ArgumentsAdaptorFrame*>(frame);
-  }
-
-  int ComputeParametersCount() const override;
-
-  // Printing support.
-  void Print(StringStream* accumulator, PrintMode mode,
-             int index) const override;
-
- protected:
-  inline explicit ArgumentsAdaptorFrame(StackFrameIteratorBase* iterator);
-
-
- private:
-  friend class StackFrameIteratorBase;
-};
-
 // Builtin frames are built for builtins with JavaScript linkage, such as
 // various standard library functions (i.e. Math.asin, Math.floor, etc.).
 class BuiltinFrame final : public JavaScriptFrame {
@@ -1083,6 +1049,10 @@ class InternalFrame: public StandardFrame {
     return static_cast<InternalFrame*>(frame);
   }
 
+  // Determines if the standard frame for the given frame pointer is
+  // an arguments adaptor frame.
+  static inline bool IsArgumentsAdaptorFrame(Address fp);
+
  protected:
   inline explicit InternalFrame(StackFrameIteratorBase* iterator);
 
@@ -1092,6 +1062,42 @@ class InternalFrame: public StandardFrame {
   friend class StackFrameIteratorBase;
 };
 
+// Arguments adaptor frames are automatically inserted below
+// JavaScript frames when the actual number of parameters does not
+// match the formal number of parameters.
+class ArgumentsAdaptorFrame : public InternalFrame {
+ public:
+  Type type() const override { return ARGUMENTS_ADAPTOR; }
+
+  // Determine the code for the frame.
+  Code unchecked_code() const override;
+  void Iterate(RootVisitor* v) const override;
+
+  static ArgumentsAdaptorFrame* cast(StackFrame* frame) {
+    DCHECK(frame->is_arguments_adaptor());
+    return static_cast<ArgumentsAdaptorFrame*>(frame);
+  }
+
+  // Printing support.
+  void Print(StringStream* accumulator, PrintMode mode,
+             int index) const override;
+
+  JSFunction function() const;
+
+  Object GetParameter(int index) const override;
+  int ComputeParametersCount() const override;
+  inline Object arguments_count_slot_object() const;
+
+ protected:
+  inline explicit ArgumentsAdaptorFrame(StackFrameIteratorBase* iterator);
+
+  inline Object function_slot_object() const;
+  // Forbid usage of {GetExpression}.
+  inline Object GetExpression(int index) const;
+
+ private:
+  friend class StackFrameIteratorBase;
+};
 
 // Construct frames are special trampoline frames introduced to handle
 // function invocations through 'new'.
@@ -1237,7 +1243,7 @@ class JavaScriptFrameIterator {
 
   bool done() const { return iterator_.done(); }
   void Advance();
-  void AdvanceOneFrame() { iterator_.Advance(); }
+  ArgumentsAdaptorFrame* AdvanceToArgumentsAdaptor();
 
  private:
   StackFrameIterator iterator_;

@@ -226,6 +226,7 @@ class ArgumentsAdaptorFrameConstants : public TypedFrameConstants {
   static constexpr int kFunctionOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
   static constexpr int kLengthOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
   static constexpr int kPaddingOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(2);
+  static constexpr int kLastObjectOffset = kFunctionOffset;
   DEFINE_TYPED_FRAME_SIZES(3);
 };
 

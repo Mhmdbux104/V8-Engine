@@ -354,7 +354,7 @@ bool SafeStackFrameIterator::IsValidCaller(StackFrame* frame) {
     // the number of arguments is stored on stack as Smi. We need to check
     // that it really an Smi.
     Object number_of_args =
-        reinterpret_cast<ArgumentsAdaptorFrame*>(frame)->GetExpression(0);
+        ArgumentsAdaptorFrame::cast(frame)->arguments_count_slot_object();
     if (!number_of_args->IsSmi()) {
       return false;
     }
@@ -1749,12 +1749,24 @@ void InterpretedFrame::Summarize(std::vector<FrameSummary>* functions) const {
 }
 
 int ArgumentsAdaptorFrame::ComputeParametersCount() const {
-  return Smi::ToInt(GetExpression(0));
+  return Smi::ToInt(Object(arguments_count_slot_object()));
+}
+
+JSFunction ArgumentsAdaptorFrame::function() const {
+  return JSFunction::cast(function_slot_object());
 }
 
 Code ArgumentsAdaptorFrame::unchecked_code() const {
   return isolate()->builtins()->builtin(
       Builtins::kArgumentsAdaptorTrampoline);
+}
+
+Object ArgumentsAdaptorFrame::GetParameter(int index) const {
+  int param_count = ComputeParametersCount();
+  DCHECK_NE(param_count, SharedFunctionInfo::kDontAdaptArgumentsSentinel);
+  DCHECK(0 <= index && index < param_count);
+  int parameter_offset = (param_count - index - 1) * kSystemPointerSize;
+  return Object(Memory<Address>(caller_sp() + parameter_offset));
 }
 
 int BuiltinFrame::ComputeParametersCount() const {
@@ -2122,15 +2134,15 @@ void EntryFrame::Iterate(RootVisitor* v) const {
   IteratePc(v, pc_address(), constant_pool_address(), LookupCode());
 }
 
-void StandardFrame::IterateExpressions(RootVisitor* v) const {
-  const int offset = StandardFrameConstants::kLastObjectOffset;
+void StandardFrame::IterateExpressions(RootVisitor* v,
+                                       int last_object_offset) const {
   FullObjectSlot base(&Memory<Address>(sp()));
-  FullObjectSlot limit(&Memory<Address>(fp() + offset) + 1);
+  FullObjectSlot limit(&Memory<Address>(fp() + last_object_offset) + 1);
   v->VisitRootPointers(Root::kTop, nullptr, base, limit);
 }
 
 void JavaScriptFrame::Iterate(RootVisitor* v) const {
-  IterateExpressions(v);
+  IterateExpressions(v, StandardFrameConstants::kLastObjectOffset);
   IteratePc(v, pc_address(), constant_pool_address(), LookupCode());
 }
 
@@ -2143,7 +2155,13 @@ void InternalFrame::Iterate(RootVisitor* v) const {
   // the full stack frame contains only tagged pointers or only raw values.
   // This is used for the WasmCompileLazy builtin, where we actually pass
   // untagged arguments and also store untagged values on the stack.
-  if (code->has_tagged_params()) IterateExpressions(v);
+  if (code->has_tagged_params())
+    IterateExpressions(v, StandardFrameConstants::kLastObjectOffset);
+}
+
+void ArgumentsAdaptorFrame::Iterate(RootVisitor* v) const {
+  IterateExpressions(v, ArgumentsAdaptorFrameConstants::kLastObjectOffset);
+  IteratePc(v, pc_address(), constant_pool_address(), LookupCode());
 }
 
 // -------------------------------------------------------------------------

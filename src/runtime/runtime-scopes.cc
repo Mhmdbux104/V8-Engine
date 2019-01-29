@@ -331,13 +331,13 @@ std::unique_ptr<Handle<Object>[]> GetCallerArguments(Isolate* isolate,
                                                      int* total_argc) {
   // Find frame containing arguments passed to the caller.
   JavaScriptFrameIterator it(isolate);
-  JavaScriptFrame* frame = it.frame();
+  JavaScriptFrame* js_frame = it.frame();
   std::vector<SharedFunctionInfo> functions;
-  frame->GetFunctions(&functions);
+  js_frame->GetFunctions(&functions);
   if (functions.size() > 1) {
     int inlined_jsframe_index = static_cast<int>(functions.size()) - 1;
-    TranslatedState translated_values(frame);
-    translated_values.Prepare(frame->fp());
+    TranslatedState translated_values(js_frame);
+    translated_values.Prepare(js_frame->fp());
 
     int argument_count = 0;
     TranslatedFrame* translated_frame =
@@ -366,16 +366,17 @@ std::unique_ptr<Handle<Object>[]> GetCallerArguments(Isolate* isolate,
     }
 
     if (should_deoptimize) {
-      translated_values.StoreMaterializedValuesAndDeopt(frame);
+      translated_values.StoreMaterializedValuesAndDeopt(js_frame);
     }
 
     return param_data;
   } else {
+    StandardFrame* frame = js_frame;
     if (it.frame()->has_adapted_arguments()) {
-      it.AdvanceOneFrame();
-      DCHECK(it.frame()->is_arguments_adaptor());
+      ArgumentsAdaptorFrame* adaptor_frame = it.AdvanceToArgumentsAdaptor();
+      frame = adaptor_frame;
     }
-    frame = it.frame();
+
     int args_count = frame->ComputeParametersCount();
 
     *total_argc = args_count;

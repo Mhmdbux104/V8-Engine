@@ -160,13 +160,11 @@ inline Address StandardFrame::ComputeConstantPoolAddress(Address fp) {
   return fp + StandardFrameConstants::kConstantPoolOffset;
 }
 
-
-inline bool StandardFrame::IsArgumentsAdaptorFrame(Address fp) {
+inline bool InternalFrame::IsArgumentsAdaptorFrame(Address fp) {
   intptr_t frame_type =
       Memory<intptr_t>(fp + TypedFrameConstants::kFrameTypeOffset);
   return frame_type == StackFrame::TypeToMarker(StackFrame::ARGUMENTS_ADAPTOR);
 }
-
 
 inline bool StandardFrame::IsConstructFrame(Address fp) {
   intptr_t frame_type =
@@ -191,7 +189,7 @@ inline void JavaScriptFrame::set_receiver(Object value) {
 }
 
 inline bool JavaScriptFrame::has_adapted_arguments() const {
-  return IsArgumentsAdaptorFrame(caller_fp());
+  return InternalFrame::IsArgumentsAdaptorFrame(caller_fp());
 }
 
 inline Object JavaScriptFrame::function_slot_object() const {
@@ -212,9 +210,18 @@ inline OptimizedFrame::OptimizedFrame(StackFrameIteratorBase* iterator)
 inline InterpretedFrame::InterpretedFrame(StackFrameIteratorBase* iterator)
     : JavaScriptFrame(iterator) {}
 
-
 inline ArgumentsAdaptorFrame::ArgumentsAdaptorFrame(
-    StackFrameIteratorBase* iterator) : JavaScriptFrame(iterator) {
+    StackFrameIteratorBase* iterator)
+    : InternalFrame(iterator) {}
+
+inline Object ArgumentsAdaptorFrame::function_slot_object() const {
+  const int offset = ArgumentsAdaptorFrameConstants::kFunctionOffset;
+  return Object(Memory<Address>(fp() + offset));
+}
+
+inline Object ArgumentsAdaptorFrame::arguments_count_slot_object() const {
+  const Address offset = fp() + ArgumentsAdaptorFrameConstants::kLengthOffset;
+  return Object(Memory<Address>(offset));
 }
 
 inline BuiltinFrame::BuiltinFrame(StackFrameIteratorBase* iterator)
@@ -274,13 +281,16 @@ inline JavaScriptFrameIterator::JavaScriptFrameIterator(
 }
 
 inline JavaScriptFrame* JavaScriptFrameIterator::frame() const {
-  // TODO(1233797): The frame hierarchy needs to change. It's
-  // problematic that we can't use the safe-cast operator to cast to
-  // the JavaScript frame type, because we may encounter arguments
-  // adaptor frames.
   StackFrame* frame = iterator_.frame();
-  DCHECK(frame->is_java_script() || frame->is_arguments_adaptor());
-  return static_cast<JavaScriptFrame*>(frame);
+  return JavaScriptFrame::cast(frame);
+}
+
+inline ArgumentsAdaptorFrame*
+JavaScriptFrameIterator::AdvanceToArgumentsAdaptor() {
+  DCHECK(frame()->has_adapted_arguments());
+  iterator_.Advance();
+  StackFrame* frame = iterator_.frame();
+  return ArgumentsAdaptorFrame::cast(frame);
 }
 
 inline StandardFrame* StackTraceFrameIterator::frame() const {

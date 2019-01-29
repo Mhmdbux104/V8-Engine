@@ -469,27 +469,31 @@ int FindFunctionInFrame(JavaScriptFrame* frame, Handle<JSFunction> function) {
 Handle<JSObject> GetFrameArguments(Isolate* isolate,
                                    JavaScriptFrameIterator* it,
                                    int function_index) {
-  JavaScriptFrame* frame = it->frame();
+  JavaScriptFrame* js_frame = it->frame();
 
   if (function_index > 0) {
     // The function in question was inlined.  Inlined functions have the
     // correct number of arguments and no allocated arguments object, so
     // we can construct a fresh one by interpreting the function's
     // deoptimization input data.
-    return ArgumentsForInlinedFunction(frame, function_index);
+    return ArgumentsForInlinedFunction(js_frame, function_index);
   }
+
+  StandardFrame* frame = js_frame;
+  Handle<JSFunction> function;
 
   // Find the frame that holds the actual arguments passed to the function.
   if (it->frame()->has_adapted_arguments()) {
-    it->AdvanceOneFrame();
-    DCHECK(it->frame()->is_arguments_adaptor());
+    ArgumentsAdaptorFrame* adaptor_frame = it->AdvanceToArgumentsAdaptor();
+    frame = adaptor_frame;
+    function = Handle<JSFunction>(adaptor_frame->function(), isolate);
+  } else {
+    function = Handle<JSFunction>(js_frame->function(), isolate);
   }
-  frame = it->frame();
 
   // Get the number of arguments and construct an arguments object
   // mirror for the right frame and the underlying function.
   const int length = frame->ComputeParametersCount();
-  Handle<JSFunction> function(frame->function(), isolate);
   Handle<JSObject> arguments =
       isolate->factory()->NewArgumentsObject(function, length);
   Handle<FixedArray> array = isolate->factory()->NewFixedArray(length);

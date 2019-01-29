@@ -37,8 +37,7 @@ class FrameInspector {
   bool IsJavaScript();
 
   inline JavaScriptFrame* javascript_frame() {
-    return frame_->is_arguments_adaptor() ? ArgumentsAdaptorFrame::cast(frame_)
-                                          : JavaScriptFrame::cast(frame_);
+    return JavaScriptFrame::cast(frame_);
   }
 
   int inlined_frame_index() const { return inlined_frame_index_; }
