@@ -34,6 +34,24 @@
       "revId": "e0f17fb3f235ada1bb9fbb81b665df40f9a95557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba6875e6_a43e9542",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-01-29T07:48:56Z",
+      "side": 1,
+      "message": "I refactor the code to move the creation of the DateTimePatternGenerator to a higher level and reuse it to find out the default hour cycle so now it won\u0027t create additional DateFormat.",
+      "parentUuid": "dfc4001c_0cace287",
+      "revId": "e0f17fb3f235ada1bb9fbb81b665df40f9a95557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
