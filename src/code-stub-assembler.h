@@ -3216,12 +3216,21 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Uint32T> DescriptorArrayGetDetails(TNode<DescriptorArray> descriptors,
                                            TNode<Uint32T> descriptor_number);
 
-  typedef std::function<void(TNode<IntPtrT> descriptor_key_index)>
+  typedef std::function<void(TNode<IntPtrT> descriptor_key_index,
+                             TNode<Name> next_key)>
       ForEachDescriptorBodyFunction;
+
+  enum PropertyFilterMode {
+    kNoFilter,
+    kStringOnly,
+    kSymbolOnly,
+  };
 
   void DescriptorArrayForEach(VariableList& variable_list,
                               TNode<Uint32T> start_descriptor,
                               TNode<Uint32T> end_descriptor,
+                              TNode<DescriptorArray> descriptors,
+                              PropertyFilterMode mode,
                               const ForEachDescriptorBodyFunction& body);
 
   // Descriptor array accessors based on key_index, which is equal to
@@ -3254,11 +3263,20 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   typedef std::function<void(TNode<Name> key, TNode<Object> value)>
       ForEachKeyValueFunction;
 
+  enum ForEachEnumerationMode {
+    // String and then Symbol properties according to the spec
+    // ES#sec-object.assign
+    kEnumerationOrder,
+    // Order of property addition
+    kPropertyAdditionOrder,
+  };
+
   // For each JSObject property (in DescriptorArray order), check if the key is
   // enumerable, and if so, load the value from the receiver and evaluate the
   // closure.
   void ForEachEnumerableOwnProperty(TNode<Context> context, TNode<Map> map,
                                     TNode<JSObject> object,
+                                    ForEachEnumerationMode mode,
                                     const ForEachKeyValueFunction& body,
                                     Label* bailout);
 

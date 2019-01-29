@@ -8858,7 +8858,8 @@ void CodeStubAssembler::LookupBinary(TNode<Name> unique_name,
 
 void CodeStubAssembler::DescriptorArrayForEach(
     VariableList& variable_list, TNode<Uint32T> start_descriptor,
-    TNode<Uint32T> end_descriptor, const ForEachDescriptorBodyFunction& body) {
+    TNode<Uint32T> end_descriptor, TNode<DescriptorArray> descriptors,
+    PropertyFilterMode mode, const ForEachDescriptorBodyFunction& body) {
   TNode<IntPtrT> start_index = ToKeyIndex<DescriptorArray>(start_descriptor);
   TNode<IntPtrT> end_index = ToKeyIndex<DescriptorArray>(end_descriptor);
 
@@ -8866,7 +8867,23 @@ void CodeStubAssembler::DescriptorArrayForEach(
                 [=](Node* index) {
                   TNode<IntPtrT> descriptor_key_index =
                       TNode<IntPtrT>::UncheckedCast(index);
-                  body(descriptor_key_index);
+                  TNode<Name> next_key =
+                      LoadKeyByKeyIndex(descriptors, descriptor_key_index);
+                  Label next_iteration(this);
+                  switch (mode) {
+                    case PropertyFilterMode::kNoFilter:
+                      break;
+                    case PropertyFilterMode::kStringOnly:
+                      GotoIfNot(IsString(next_key), &next_iteration);
+                      break;
+                    case PropertyFilterMode::kSymbolOnly:
+                      GotoIfNot(IsSymbol(next_key), &next_iteration);
+                      break;
+                  }
+                  body(descriptor_key_index, next_key);
+
+                  Goto(&next_iteration);
+                  BIND(&next_iteration);
                 },
                 DescriptorArray::kEntrySize, INTPTR_PARAMETERS,
                 IndexAdvanceMode::kPost);
@@ -8874,7 +8891,8 @@ void CodeStubAssembler::DescriptorArrayForEach(
 
 void CodeStubAssembler::ForEachEnumerableOwnProperty(
     TNode<Context> context, TNode<Map> map, TNode<JSObject> object,
-    const ForEachKeyValueFunction& body, Label* bailout) {
+    ForEachEnumerationMode mode, const ForEachKeyValueFunction& body,
+    Label* bailout) {
   TNode<Int32T> type = LoadMapInstanceType(map);
   TNode<Uint32T> bit_field3 = EnsureOnlyHasSimpleProperties(map, type, bailout);
 
@@ -8885,110 +8903,130 @@ void CodeStubAssembler::ForEachEnumerableOwnProperty(
   TVARIABLE(BoolT, var_stable, Int32TrueConstant());
   VariableList list({&var_stable}, zone());
 
-  DescriptorArrayForEach(
-      list, Unsigned(Int32Constant(0)), nof_descriptors,
-      [=, &var_stable](TNode<IntPtrT> descriptor_key_index) {
-        TNode<Name> next_key =
-            LoadKeyByKeyIndex(descriptors, descriptor_key_index);
+  Label done(this), if_enum_order(this), if_not_enum_order(this);
+  auto loop_body = [=, &var_stable](TNode<IntPtrT> descriptor_key_index,
+                                    TNode<Name> next_key) {
+    TVARIABLE(Object, var_value, SmiConstant(0));
+    Label callback(this), next_iteration(this);
 
-        TVARIABLE(Object, var_value, SmiConstant(0));
-        Label callback(this), next_iteration(this);
+    {
+      TVARIABLE(Map, var_map);
+      TVARIABLE(HeapObject, var_meta_storage);
+      TVARIABLE(IntPtrT, var_entry);
+      TVARIABLE(Uint32T, var_details);
+      Label if_found(this);
 
-        {
-          TVARIABLE(Map, var_map);
-          TVARIABLE(HeapObject, var_meta_storage);
-          TVARIABLE(IntPtrT, var_entry);
-          TVARIABLE(Uint32T, var_details);
-          Label if_found(this);
+      Label if_found_fast(this), if_found_dict(this);
 
-          Label if_found_fast(this), if_found_dict(this);
+      Label if_stable(this), if_not_stable(this);
+      Branch(var_stable.value(), &if_stable, &if_not_stable);
+      BIND(&if_stable);
+      {
+        // Directly decode from the descriptor array if |object| did not
+        // change shape.
+        var_map = map;
+        var_meta_storage = descriptors;
+        var_entry = Signed(descriptor_key_index);
+        Goto(&if_found_fast);
+      }
+      BIND(&if_not_stable);
+      {
+        // If the map did change, do a slower lookup. We are still
+        // guaranteed that the object has a simple shape, and that the key
+        // is a name.
+        var_map = LoadMap(object);
+        TryLookupPropertyInSimpleObject(
+            object, var_map.value(), next_key, &if_found_fast, &if_found_dict,
+            &var_meta_storage, &var_entry, &next_iteration);
+      }
 
-          Label if_stable(this), if_not_stable(this);
-          Branch(var_stable.value(), &if_stable, &if_not_stable);
-          BIND(&if_stable);
-          {
-            // Directly decode from the descriptor array if |object| did not
-            // change shape.
-            var_map = map;
-            var_meta_storage = descriptors;
-            var_entry = Signed(descriptor_key_index);
-            Goto(&if_found_fast);
-          }
-          BIND(&if_not_stable);
-          {
-            // If the map did change, do a slower lookup. We are still
-            // guaranteed that the object has a simple shape, and that the key
-            // is a name.
-            var_map = LoadMap(object);
-            TryLookupPropertyInSimpleObject(
-                object, var_map.value(), next_key, &if_found_fast,
-                &if_found_dict, &var_meta_storage, &var_entry, &next_iteration);
-          }
+      BIND(&if_found_fast);
+      {
+        TNode<DescriptorArray> descriptors = CAST(var_meta_storage.value());
+        TNode<IntPtrT> name_index = var_entry.value();
 
-          BIND(&if_found_fast);
-          {
-            TNode<DescriptorArray> descriptors = CAST(var_meta_storage.value());
-            TNode<IntPtrT> name_index = var_entry.value();
+        // Skip non-enumerable properties.
+        var_details = LoadDetailsByKeyIndex(descriptors, name_index);
+        GotoIf(IsSetWord32(var_details.value(),
+                           PropertyDetails::kAttributesDontEnumMask),
+               &next_iteration);
 
-            // Skip non-enumerable properties.
-            var_details = LoadDetailsByKeyIndex(descriptors, name_index);
-            GotoIf(IsSetWord32(var_details.value(),
-                               PropertyDetails::kAttributesDontEnumMask),
-                   &next_iteration);
+        LoadPropertyFromFastObject(object, var_map.value(), descriptors,
+                                   name_index, var_details.value(), &var_value);
+        Goto(&if_found);
+      }
+      BIND(&if_found_dict);
+      {
+        TNode<NameDictionary> dictionary = CAST(var_meta_storage.value());
+        TNode<IntPtrT> entry = var_entry.value();
 
-            LoadPropertyFromFastObject(object, var_map.value(), descriptors,
-                                       name_index, var_details.value(),
-                                       &var_value);
-            Goto(&if_found);
-          }
-          BIND(&if_found_dict);
-          {
-            TNode<NameDictionary> dictionary = CAST(var_meta_storage.value());
-            TNode<IntPtrT> entry = var_entry.value();
+        TNode<Uint32T> details =
+            LoadDetailsByKeyIndex<NameDictionary>(dictionary, entry);
+        // Skip non-enumerable properties.
+        GotoIf(IsSetWord32(details, PropertyDetails::kAttributesDontEnumMask),
+               &next_iteration);
 
-            TNode<Uint32T> details =
-                LoadDetailsByKeyIndex<NameDictionary>(dictionary, entry);
-            // Skip non-enumerable properties.
-            GotoIf(
-                IsSetWord32(details, PropertyDetails::kAttributesDontEnumMask),
-                &next_iteration);
+        var_details = details;
+        var_value = LoadValueByKeyIndex<NameDictionary>(dictionary, entry);
+        Goto(&if_found);
+      }
 
-            var_details = details;
-            var_value = LoadValueByKeyIndex<NameDictionary>(dictionary, entry);
-            Goto(&if_found);
-          }
+      // Here we have details and value which could be an accessor.
+      BIND(&if_found);
+      {
+        Label slow_load(this, Label::kDeferred);
 
-          // Here we have details and value which could be an accessor.
-          BIND(&if_found);
-          {
-            Label slow_load(this, Label::kDeferred);
+        var_value =
+            CallGetterIfAccessor(var_value.value(), var_details.value(),
+                                 context, object, &slow_load, kCallJSGetter);
+        Goto(&callback);
 
-            var_value = CallGetterIfAccessor(var_value.value(),
-                                             var_details.value(), context,
-                                             object, &slow_load, kCallJSGetter);
-            Goto(&callback);
+        BIND(&slow_load);
+        var_value =
+            CallRuntime(Runtime::kGetProperty, context, object, next_key);
+        Goto(&callback);
 
-            BIND(&slow_load);
-            var_value =
-                CallRuntime(Runtime::kGetProperty, context, object, next_key);
-            Goto(&callback);
+        BIND(&callback);
+        body(next_key, var_value.value());
 
-            BIND(&callback);
-            body(next_key, var_value.value());
+        // Check if |object| is still stable, i.e. we can proceed using
+        // property details from preloaded |descriptors|.
+        var_stable = Select<BoolT>(
+            var_stable.value(), [=] { return WordEqual(LoadMap(object), map); },
+            [=] { return Int32FalseConstant(); });
 
-            // Check if |object| is still stable, i.e. we can proceed using
-            // property details from preloaded |descriptors|.
-            var_stable =
-                Select<BoolT>(var_stable.value(),
-                              [=] { return WordEqual(LoadMap(object), map); },
-                              [=] { return Int32FalseConstant(); });
+        Goto(&next_iteration);
+      }
+    }
 
-            Goto(&next_iteration);
-          }
-        }
+    BIND(&next_iteration);
+  };
 
-        BIND(&next_iteration);
-      });
+  Branch(Word32Equal(Int32Constant(mode), Int32Constant(kEnumerationOrder)),
+         &if_enum_order, &if_not_enum_order);
+
+  BIND(&if_enum_order);
+  {
+    DescriptorArrayForEach(list, Unsigned(Int32Constant(0)), nof_descriptors,
+                           descriptors, PropertyFilterMode::kStringOnly,
+                           loop_body);
+
+    DescriptorArrayForEach(list, Unsigned(Int32Constant(0)), nof_descriptors,
+                           descriptors, PropertyFilterMode::kSymbolOnly,
+                           loop_body);
+
+    Goto(&done);
+  }
+
+  BIND(&if_not_enum_order);
+  {
+    DescriptorArrayForEach(list, Unsigned(Int32Constant(0)), nof_descriptors,
+                           descriptors, PropertyFilterMode::kNoFilter,
+                           loop_body);
+  }
+
+  Goto(&done);
+  BIND(&done);
 }
 
 void CodeStubAssembler::DescriptorLookup(
