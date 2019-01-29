@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d14094ad_eb5356fb",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-29T14:33:00Z",
+      "side": 1,
+      "message": "This looks good.",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 70
+      },
+      "revId": "4591b9302f7675e20d38835df4e5369a31b3bc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e95d5e_46f51206",
+        "filename": "src/objects-body-descriptors-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-29T14:33:00Z",
+      "side": 1,
+      "message": "This only works for JavaScript objects.",
+      "range": {
+        "startLine": 203,
+        "startChar": 11,
+        "endLine": 203,
+        "endChar": 34
+      },
+      "revId": "4591b9302f7675e20d38835df4e5369a31b3bc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
