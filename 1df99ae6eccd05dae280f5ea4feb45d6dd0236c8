@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02eb2815_134426af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 1,
+      "message": "nit: space too much",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 1
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7f4e3f8_86872db7",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 1,
+      "message": "The combiner is a special fuzzer that creates a couple of merged test cases from the total set of test cases. I think you need to keep the old code here. You did not add the lazy loading yet and now the load_tests call above still loads all tests into memory. The combiner will just store all of them and somewhat lazily create a few initial combined ones. It will make new combinations on the result_for calls.",
+      "range": {
+        "startLine": 160,
+        "startChar": 38,
+        "endLine": 160,
+        "endChar": 50
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d817cf02_e03f4e2c",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 1,
+      "message": "How about initialize is_loaded to false and here use |\u003d. Drop count and below return is_loaded.",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0ecb061_8f53d8b1",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 1,
+      "message": "nit: I don\u0027t grammatically understand this bit.",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ed1174_473b3f43",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 1,
+      "message": "nit: Maybe remove that last part.",
+      "range": {
+        "startLine": 47,
+        "startChar": 44,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb7de7e2_91f1b017",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 1,
+      "message": "please call file variant_unittest.py to match other existing unittest files in the test runner.",
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68f6cfe1_c7a71428",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 1,
+      "message": "nit: Drop local var and inline the function call.",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a76535ca_b7fa7397",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 1,
+      "message": "nit: Please keep 2 lines between toplevel classes and methods.",
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e3338e8_57d2ee68",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 1,
+      "message": "nit: inline this",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b67a4d6_3ea896e8",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 1,
+      "message": "This is a good start. Additionally it would be great to have the scenario that was clearly wrong in the first version of this CL also in the system tests:\nhttps://cs.chromium.org/chromium/src/v8/tools/unittests/run_tests_test.py\n\nI.e. maybe you can enhance one of the existing fake suites and fake status files and then test a scenario where the first variant is filtered, but some others are used.",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "321411ea_ecbdf91c",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 1,
+      "message": "Please group the code below into separate paragraphs, each starting with an explanatory comment. E.g. The code to set up the integration of the processor, the code to set up the test data, and the actual action + assertions.",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d1fca5b_2f8116d8",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 1,
+      "message": "I think the scenario needs to be a bit more complex to test the full use case and we also need some more scenarios.\n\nE.g. at least 3 variants where the filtered test is at different positions. Start, middle or end. Then we call once next_test and once or twice result_for to simulate the next variant creation.\n\nMaybe the setup code could be shared, but the different scenarios in different test cases.",
+      "range": {
+        "startLine": 72,
+        "startChar": 16,
+        "endLine": 72,
+        "endChar": 44
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

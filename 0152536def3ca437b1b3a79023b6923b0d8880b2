@@ -46,6 +46,29 @@
       "revId": "0152536def3ca437b1b3a79023b6923b0d8880b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d632e1_504d333b",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T19:46:21Z",
+      "side": 0,
+      "message": "I think not calling send_result might violate the invariant that for every test we send in from loader, we get a result back.\n\nWe don\u0027t want to call _send_result in the invocation from _next_test, but we\u0027d want to call _send_result once in the invocation of _result_for that doesn\u0027t send in a new test.\n\nSimilar to how you did it for variants below.",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "0152536def3ca437b1b3a79023b6923b0d8880b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
