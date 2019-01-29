@@ -34,6 +34,38 @@ TEST(SerializeEmptyFunction) {
   CHECK(tester.function().shared().IsSerializedForCompilation(
       tester.function().feedback_vector()));
 }
+
+void CheckForSerializedInlinee(const char* source) {
+  SerializerTester tester(source);
+  JSFunctionRef f = tester.function();
+  CHECK(f.shared().IsSerializedForCompilation(f.feedback_vector()));
+
+  MaybeHandle<Object> g_obj = Execution::Call(
+      tester.isolate(), tester.function().object(),
+      tester.isolate()->factory()->undefined_value(), 0, nullptr);
+  Handle<Object> g;
+  Handle<JSFunction> g_func;
+  CHECK(g_obj.ToHandle(&g));
+
+  g_func = Handle<JSFunction>::cast(g);
+  SharedFunctionInfoRef sfi_ref(tester.broker(),
+                                handle(g_func->shared(), tester.isolate()));
+  FeedbackVectorRef fv_ref(tester.broker(),
+                           handle(g_func->feedback_vector(), tester.isolate()));
+  CHECK(sfi_ref.IsSerializedForCompilation(fv_ref));
+}
+
+TEST(SerializeInlinedClosure) {
+  CheckForSerializedInlinee(
+      "(function() { function f() { return (function g(){ return g; })(); }; "
+      "f(); return f; })();");
+}
+
+TEST(SerializeInlinedFunction) {
+  CheckForSerializedInlinee(
+      "(function() { function g() {}; function f() { g(); return g; }; f(); "
+      "return f; })();");
+}
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
