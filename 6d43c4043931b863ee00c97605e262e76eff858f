@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c460e605_a1fa1b44",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2792,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-29T23:22:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e2890e69_5ca65f9d",
+      "range": {
+        "startLine": 2792,
+        "startChar": 24,
+        "endLine": 2792,
+        "endChar": 41
+      },
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d279bfc2_c6562374",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 14
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "dbfda0f1_482924a8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2881,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-29T23:22:15Z",
+      "side": 1,
+      "message": "I do plan to add some more tests. It is a known gap.\nHowever, so far, I have been assuming that imported functions cannot be return-called. I would like to think that this is not true. (I know its not true for lift-off for example).\nSo, I will see about digging into this a bit deeper.",
+      "parentUuid": "d279bfc2_c6562374",
+      "range": {
+        "startLine": 2881,
+        "startChar": 11,
+        "endLine": 2881,
+        "endChar": 26
+      },
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e739b2c7_3b9c4d47",
         "filename": "src/ia32/assembler-ia32.cc",
         "patchSetId": 14
@@ -86,6 +134,24 @@
       "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea078f5b_97ba41e4",
+        "filename": "src/ia32/assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-29T23:22:15Z",
+      "side": 1,
+      "message": "x64 always emits the reloc info\ncant figure out the arm case. The assembler is very different.",
+      "parentUuid": "e739b2c7_3b9c4d47",
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "0af5a254_0176a3ef",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-29T23:22:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e673a091_e0ec5049",
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6febd4e_36f1d511",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 14
@@ -120,6 +204,24 @@
       "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33aaaea9_a5097125",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-29T23:22:15Z",
+      "side": 1,
+      "message": "If you need it for CallFunction, then surely you need it for ReturnCall?",
+      "parentUuid": "e6febd4e_36f1d511",
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "f7a8b65f_2637797c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-29T23:22:15Z",
+      "side": 1,
+      "message": "Same as for ReturnCall. There is an immediate here.",
+      "parentUuid": "9b011f45_107ac723",
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56b57d6c_69143dd9",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 14
@@ -154,6 +274,24 @@
       "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed1b0d15_7f3cc3f9",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-29T23:22:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56b57d6c_69143dd9",
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +312,24 @@
     },
     {
       "key": {
+        "uuid": "a06250d3_982a2fcf",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-29T23:22:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42907e8e_93a37898",
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a802636_33b11c38",
         "filename": "test/cctest/compiler/value-helper.h",
         "patchSetId": 14
@@ -188,6 +344,24 @@
       "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef071378_abdc43f2",
+        "filename": "test/cctest/compiler/value-helper.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2019-01-29T23:22:15Z",
+      "side": 1,
+      "message": "Small as in absolute value being small. 3fff is \u003c 2^12. Seems pretty small in a 64 bit world?\nBut, I can see removing 0xFFFFFFFF.\nI was trying to model this on existing test data in case there is a more global use for it. Not \u0027road-kill\u0027 for this being here though.",
+      "parentUuid": "9a802636_33b11c38",
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
