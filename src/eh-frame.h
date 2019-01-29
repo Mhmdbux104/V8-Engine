@@ -6,6 +6,7 @@
 #define V8_EH_FRAME_H_
 
 #include "src/base/compiler-specific.h"
+#include "src/code-desc.h"
 #include "src/globals.h"
 #include "src/register-arch.h"
 #include "src/v8memory.h"
