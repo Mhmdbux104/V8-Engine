@@ -76,6 +76,7 @@ let kWasmFunctionTypeForm = 0x60;
 let kWasmAnyFunctionTypeForm = 0x70;
 
 let kHasMaximumFlag = 1;
+let kSharedHasMaximumFlag = 3;
 
 // Segment flags
 let kActiveNoIndex = 0;
@@ -503,10 +504,17 @@ function wasmI32Const(val) {
   return bytes;
 }
 
+const f32Buffer = new Float32Array(1);
+const f64Buffer = new Float64Array(1);
+
 function wasmF32Const(f) {
-  return [kExprF32Const].concat(Array.from(new Uint8Array((new Float32Array([f])).buffer)));
+  f32Buffer[0] = f;
+  const bytes = new Uint8Array(f32Buffer.buffer);
+  return [kExprF32Const].concat(Array.from(bytes));
 }
 
 function wasmF64Const(f) {
-  return [kExprF64Const].concat(Array.from(new Uint8Array((new Float64Array([f])).buffer)));
+  f64Buffer[0] = f;
+  const bytes = new Uint8Array(f64Buffer.buffer);
+  return [kExprF64Const].concat(Array.from(bytes));
 }
