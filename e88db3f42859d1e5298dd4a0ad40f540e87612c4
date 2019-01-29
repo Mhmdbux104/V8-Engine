@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b3dd83f_63fd14df",
+        "filename": "src/assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-29T14:07:23Z",
+      "side": 1,
+      "message": "Sure. Changed here and moving this to a dedicated code-desc.cc in a follow-up.",
+      "parentUuid": "f2c6abaf_68dd4d1d",
+      "range": {
+        "startLine": 175,
+        "startChar": 5,
+        "endLine": 175,
+        "endChar": 38
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa8d624d_63e171d7",
         "filename": "src/mips64/assembler-mips64.cc",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1c693f9e_7b7bc769",
+        "filename": "src/mips64/assembler-mips64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-29T14:07:23Z",
+      "side": 1,
+      "message": "It\u0027s (very slightly) arch-dependent, and I think the real fix is to consistently have all generators (for safepoint/handler tables, constant pool, code comments) return either an offset or size. Then we can pass that directly to CodeDesc::Initialize.",
+      "parentUuid": "fa8d624d_63e171d7",
+      "range": {
+        "startLine": 316,
+        "startChar": 2,
+        "endLine": 331,
+        "endChar": 40
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7bb8e89_6e85a7e1",
         "filename": "src/x64/assembler-x64.h",
         "patchSetId": 13
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-29T09:19:49Z",
       "side": 1,
       "message": "This is not ideal, and the root cause is that the responsibilities between CodeGenerator and Assembler are not clearly defined. At the moment, CodeGenerator does the safepoint/handler generation, but now Assembler needs to know about it because it creates the code desc.",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 41
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6313d5e9_620a9a7c",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-29T14:07:23Z",
+      "side": 1,
+      "message": "Agreed it\u0027s not ideal. Imo the solution is to clean up inlined metadata generation. Right now I think we have to live with this solution, or do you have other suggestions?",
+      "parentUuid": "d7bb8e89_6e85a7e1",
       "range": {
         "startLine": 324,
         "startChar": 2,
