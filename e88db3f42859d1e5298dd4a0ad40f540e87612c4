@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2c6abaf_68dd4d1d",
+        "filename": "src/assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T09:19:49Z",
+      "side": 1,
+      "message": "Could this be a static initializer on CodeDesc?",
+      "range": {
+        "startLine": 175,
+        "startChar": 5,
+        "endLine": 175,
+        "endChar": 38
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8d624d_63e171d7",
+        "filename": "src/mips64/assembler-mips64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T09:19:49Z",
+      "side": 1,
+      "message": "This code seems to be duplicated; can we have this as a helper on CodeDesc? (or at least have InitializeCodeDesc on CodeDesc).",
+      "range": {
+        "startLine": 316,
+        "startChar": 2,
+        "endLine": 331,
+        "endChar": 40
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7bb8e89_6e85a7e1",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-01-29T09:19:49Z",
+      "side": 1,
+      "message": "This is not ideal, and the root cause is that the responsibilities between CodeGenerator and Assembler are not clearly defined. At the moment, CodeGenerator does the safepoint/handler generation, but now Assembler needs to know about it because it creates the code desc.",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 41
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
