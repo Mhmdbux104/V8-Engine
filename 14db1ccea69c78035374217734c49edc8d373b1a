@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d4f1354_c52a7782",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2751,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2019-01-29T16:10:02Z",
+      "side": 1,
+      "message": "You can load and sign-extend the value in one instruction using Ldrsw().",
+      "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71e21549_ff8def22",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2019-01-29T16:10:02Z",
+      "side": 1,
+      "message": "Using Ldrsw() should be a little cheaper on some CPUs than including it in the addition.",
+      "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6529675e_ece17f5c",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2019-01-29T16:10:02Z",
+      "side": 1,
+      "message": "Ldrsw()",
+      "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec71d21_094a6c57",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2805,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2019-01-29T16:10:02Z",
+      "side": 1,
+      "message": "How about:\n\n // Shift tag bit into sign bit.\n Lsl(tag, destination, 63)\n\n // Replicate sign (tag) bit into all bits. Set masked_root to kRootRegister where\n // tag bit is clear, zero otherwise.\n Bic(masked_root, kRootRegister, Operand(tag, ASR, 63)); \n \n // Add destination onto the resulting zero or kRootRegister value.\n Add(destination, destination, masked_root)\n\nThough using an appropriate constant rather than 63. masked_root and tag can be the same temporary register.",
+      "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
