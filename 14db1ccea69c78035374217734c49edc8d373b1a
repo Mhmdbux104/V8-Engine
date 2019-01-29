@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2424bbd8_9a10ef99",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2751,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-29T19:41:49Z",
+      "side": 1,
+      "message": "Thank you for the suggestion! Unfortunately the arm64 assembler can\u0027t generate Ldrsw instruction if |field_operand| is a shifted index offset. I\u0027m not sure whether assembler implementation can be fixed or this combination of flags is not encodable.",
+      "parentUuid": "7d4f1354_c52a7782",
+      "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71e21549_ff8def22",
         "filename": "src/arm64/macro-assembler-arm64.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d54e13c8_1364f3bb",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-29T19:41:49Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "71e21549_ff8def22",
+      "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "49337115_aaa52a14",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-29T19:41:49Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "6529675e_ece17f5c",
+      "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ec71d21_094a6c57",
         "filename": "src/arm64/macro-assembler-arm64.cc",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c9ce227_65196524",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2805,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-29T19:41:49Z",
+      "side": 1,
+      "message": "Thanks! This variant has one instruction less but it uses shifts.\nIntel CPUs have less shifting units than math units so this and-neg-and combination is expected to be better \"pipelineable\". How about arm CPUs?",
+      "parentUuid": "6ec71d21_094a6c57",
+      "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
