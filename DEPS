@@ -47,6 +47,8 @@ deps = {
     'url': Var('chromium_url') + '/chromium/src/third_party/fuchsia-sdk.git' + '@' + '5157be49c92d031a74192ee993f32a2a28c8b1c3',
     'condition': 'checkout_fuchsia',
   },
+  'v8/third_party/googletest':
+    Var('chromium_url') + '/chromium/src/third_party/googletest.git' + '@' + '9eb6236d8010464cb79d3817f6047866e87cfb4a',
   'v8/third_party/googletest/src':
     Var('chromium_url') + '/external/github.com/google/googletest.git' + '@' + '9518a57428ae0a7ed450c1361768e84a2a38af5a',
   'v8/third_party/jinja2':
