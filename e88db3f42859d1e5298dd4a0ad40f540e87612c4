@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "98ffd487_52f329b6",
+        "filename": "src/globals.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-29T14:28:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b421232_4c066f97",
+      "range": {
+        "startLine": 820,
+        "startChar": 5,
+        "endLine": 820,
+        "endChar": 26
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4477b069_381b381e",
         "filename": "src/heap/factory.cc",
         "patchSetId": 13
@@ -92,6 +116,30 @@
       "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88677c5d_b1408b78",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-29T14:28:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4477b069_381b381e",
+      "range": {
+        "startLine": 81,
+        "startChar": 47,
+        "endLine": 81,
+        "endChar": 71
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -165,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f521d1fc_164ab232",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-29T14:28:24Z",
+      "side": 1,
+      "message": "They don\u0027t actually match yet. In liftoff-compiler we build a WasmCompilationResult where the CodeDesc doesn\u0027t know about possible safepoint tables. Let\u0027s do this in a follow-up?",
+      "parentUuid": "efbfdafd_b23406ab",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 76
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7bb8e89_6e85a7e1",
         "filename": "src/x64/assembler-x64.h",
         "patchSetId": 13
@@ -224,6 +296,30 @@
       "side": 1,
       "message": "I am borderline OK with the safepoint/handler table builder being passed in as an argument. I would not want to have their lifetime being managed by the Assembler though. Lifetime management of those builder and them being populated with data is plainly the responsibility of the code generator IMHO.\n\nIt also would be nice if this method would remain idempotent. Do you think it is possible to it remaining idempotent?",
       "parentUuid": "6313d5e9_620a9a7c",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 41
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bfd6986_9303ef1a",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-29T14:28:24Z",
+      "side": 1,
+      "message": "\u003e It also would be nice if this method would remain idempotent. Do you think it is possible to it remaining idempotent?\n\nAFAICT it wasn\u0027t idempotent before, the comment was just wrong. E.g. GetCode emit code comments each time. AllocateAndInstallRequestedHeapObjects allocates each time. Possibly we generate the constant pool each time.",
+      "parentUuid": "1f9562ac_f9d2e922",
       "range": {
         "startLine": 324,
         "startChar": 2,
