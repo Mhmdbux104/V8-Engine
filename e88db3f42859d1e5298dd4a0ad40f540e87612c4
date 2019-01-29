@@ -49,6 +49,52 @@
     },
     {
       "key": {
+        "uuid": "6b421232_4c066f97",
+        "filename": "src/globals.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-29T14:17:01Z",
+      "side": 1,
+      "message": "nit: Lets add a TODO that this should eventually not be a separate buffer but be emitted into the instruction area just like the other metadata.",
+      "range": {
+        "startLine": 820,
+        "startChar": 5,
+        "endLine": 820,
+        "endChar": 26
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4477b069_381b381e",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-29T14:17:01Z",
+      "side": 1,
+      "message": "nit: \"... and drop the 2 postfix from the local variables below\"",
+      "range": {
+        "startLine": 81,
+        "startChar": 47,
+        "endLine": 81,
+        "endChar": 71
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa8d624d_63e171d7",
         "filename": "src/mips64/assembler-mips64.cc",
         "patchSetId": 13
@@ -96,6 +142,29 @@
     },
     {
       "key": {
+        "uuid": "efbfdafd_b23406ab",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-29T14:17:01Z",
+      "side": 1,
+      "message": "suggestion: Should a add a DCHECK that the two match here for the time being?",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 76
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7bb8e89_6e85a7e1",
         "filename": "src/x64/assembler-x64.h",
         "patchSetId": 13
@@ -131,6 +200,30 @@
       "side": 1,
       "message": "Agreed it\u0027s not ideal. Imo the solution is to clean up inlined metadata generation. Right now I think we have to live with this solution, or do you have other suggestions?",
       "parentUuid": "d7bb8e89_6e85a7e1",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 41
+      },
+      "revId": "e88db3f42859d1e5298dd4a0ad40f540e87612c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f9562ac_f9d2e922",
+        "filename": "src/x64/assembler-x64.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-29T14:17:01Z",
+      "side": 1,
+      "message": "I am borderline OK with the safepoint/handler table builder being passed in as an argument. I would not want to have their lifetime being managed by the Assembler though. Lifetime management of those builder and them being populated with data is plainly the responsibility of the code generator IMHO.\n\nIt also would be nice if this method would remain idempotent. Do you think it is possible to it remaining idempotent?",
+      "parentUuid": "6313d5e9_620a9a7c",
       "range": {
         "startLine": 324,
         "startChar": 2,
