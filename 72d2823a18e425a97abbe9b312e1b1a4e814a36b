@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5275b30_493b7c49",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2019-01-29T19:25:33Z",
+      "side": 1,
+      "message": "Not entirely sure whether we need to wait until MarkActive() is also fully deprecated (see below) but we can at least move it to fully DEPRECATED.",
+      "range": {
+        "startLine": 553,
+        "startChar": 2,
+        "endLine": 553,
+        "endChar": 15
+      },
+      "revId": "72d2823a18e425a97abbe9b312e1b1a4e814a36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
