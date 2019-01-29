@@ -98,11 +98,12 @@ class FuzzerProc(base.TestProcProducer):
       if result is not None:
         # Analysis phase, for fuzzing we drop the result.
         if result.has_unexpected_output:
-          return False
+          self._send_result(test, None)
+          return
 
         self._gens[test.procid] = self._create_gen(test, result)
 
-    return self._try_send_next_test(test)
+    self._try_send_next_test(test)
 
   def _create_gen(self, test, analysis_result=None):
     # It will be called with analysis_result==None only when there is no
@@ -146,7 +147,8 @@ class FuzzerProc(base.TestProcProducer):
   def _try_send_next_test(self, test):
     if not self.is_stopped:
       for subtest in self._gens[test.procid]:
-        return self._send_test(subtest)
+        if self._send_test(subtest):
+          return True
 
     del self._gens[test.procid]
     return False

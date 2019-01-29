@@ -50,7 +50,8 @@ class VariantProc(base.TestProcProducer):
     for variant, flags, suffix in variants_gen:
       subtest = self._create_subtest(test, '%s-%s' % (variant, suffix),
                                      variant=variant, flags=flags)
-      return self._send_test(subtest)
+      if self._send_test(subtest):
+        return True
 
     del self._next_variant[test.procid]
     return False
