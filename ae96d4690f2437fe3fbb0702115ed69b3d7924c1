@@ -34,6 +34,24 @@
       "revId": "ae96d4690f2437fe3fbb0702115ed69b3d7924c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721019c0_c1ddd28a",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2019-01-29T19:43:38Z",
+      "side": 1,
+      "message": "That works for me, it\u0027s at least a little more clear. Thanks!",
+      "parentUuid": "cdff9cac_1af3ab57",
+      "revId": "ae96d4690f2437fe3fbb0702115ed69b3d7924c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
