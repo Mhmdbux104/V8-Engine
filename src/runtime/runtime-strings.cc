@@ -139,6 +139,71 @@ RUNTIME_FUNCTION(Runtime_StringReplaceOneCharWithString) {
   return isolate->StackOverflow();
 }
 
+RUNTIME_FUNCTION(Runtime_StringReplace) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(3, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(String, subject, 0);
+  CONVERT_ARG_HANDLE_CHECKED(String, search, 1);
+  CONVERT_ARG_HANDLE_CHECKED(String, replace, 2);
+
+  int const prefix_length = String::IndexOf(isolate, subject, search, 0);
+  if (prefix_length < 0) return *subject;
+
+  int const subject_length = subject->length();
+  int const search_length = search->length();
+  int const replace_length = replace->length();
+
+  int const result_length = subject_length + (replace_length - search_length);
+  if (result_length == 0) return ReadOnlyRoots(isolate).empty_string();
+
+  replace = String::Flatten(isolate, replace);
+
+  Handle<String> result;
+  if (subject->IsSeqOneByteString() && replace->IsSeqOneByteString()) {
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, result,
+        isolate->factory()->NewRawOneByteString(result_length));
+
+    DisallowHeapAllocation no_gc;
+    uint8_t* result_chars =
+        Handle<SeqOneByteString>::cast(result)->GetChars(no_gc);
+
+    uint8_t const* prefix_chars =
+        Handle<SeqOneByteString>::cast(subject)->GetChars(no_gc);
+    CopyChars(result_chars, prefix_chars, prefix_length);
+    result_chars += prefix_length;
+
+    uint8_t const* replace_chars =
+        Handle<SeqOneByteString>::cast(replace)->GetChars(no_gc);
+    CopyChars(result_chars, replace_chars, replace_length);
+    result_chars += replace_length;
+
+    uint8_t const* suffix_chars = prefix_chars + prefix_length + search_length;
+    int const suffix_length = subject_length - (prefix_length + search_length);
+    CopyChars(result_chars, suffix_chars, suffix_length);
+  } else {
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, result,
+        isolate->factory()->NewRawTwoByteString(result_length));
+
+    DisallowHeapAllocation no_gc;
+    uc16* result_chars =
+        Handle<SeqTwoByteString>::cast(result)->GetChars(no_gc);
+
+    for (int i = 0; i < prefix_length; ++i) {
+      *result_chars++ = subject->Get(i);
+    }
+    for (int i = 0; i < replace_length; ++i) {
+      *result_chars++ = replace->Get(i);
+    }
+    for (int i = prefix_length + search_length; i < subject_length; ++i) {
+      *result_chars++ = subject->Get(i);
+    }
+  }
+
+  return *result;
+}
+
 RUNTIME_FUNCTION(Runtime_StringTrim) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());

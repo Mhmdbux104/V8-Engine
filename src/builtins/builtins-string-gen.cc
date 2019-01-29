@@ -1336,6 +1336,17 @@ TF_BUILTIN(StringPrototypeReplace, StringBuiltinsAssembler) {
     BIND(&next);
   }
 
+  {
+    Label next(this), convert(this);
+    GotoIf(TaggedIsSmi(replace), &convert);
+    Branch(IsCallableMap(LoadMap(replace)), &next, &convert);
+    BIND(&convert);
+    TNode<String> const replace_string = ToString_Inline(context, replace);
+    Return(CallRuntime(Runtime::kStringReplace, context, subject_string,
+                       search_string, replace_string));
+    BIND(&next);
+  }
+
   // TODO(jgruber): Extend StringIndexOf to handle two-byte strings and
   // longer substrings - we can handle up to 8 chars (one-byte) / 4 chars
   // (2-byte).
