@@ -4,6 +4,7 @@
 
 #include "src/compiler/backend/code-generator.h"
 
+#include <vector>
 #include "src/arm64/assembler-arm64-inl.h"
 #include "src/arm64/macro-assembler-arm64-inl.h"
 #include "src/compiler/backend/code-generator-impl.h"
@@ -2598,8 +2599,95 @@ void CodeGenerator::AssembleReturn(InstructionOperand* pop) {
 
 void CodeGenerator::FinishCode() { __ CheckConstPool(true, false); }
 
+void CodeGenerator::FinishDelayedAssemble() {
+  DCHECK(!delay_);
+
+  if (delayed_moves_.size() == 0) return;
+
+  Arm64OperandConverter g(this, nullptr);
+
+  for (std::vector<DelayedMoveOperands>::iterator
+           cur_mov = delayed_moves_.begin(),
+           cur_end = delayed_moves_.end();
+       cur_mov != cur_end; ++cur_mov) {
+    if (cur_mov->IsEliminated()) continue;
+    if (cur_mov->isSwap()) {
+      AssembleSwap(&cur_mov->source(), &cur_mov->destination());
+      cur_mov->Eliminate();
+      continue;
+    }
+
+    InstructionOperand& cur_mov_src = cur_mov->source();
+    InstructionOperand& cur_mov_dest = cur_mov->destination();
+    CodeGenerator::MoveType::Type move_type =
+        MoveType::InferMove(&cur_mov_src, &cur_mov_dest);
+    std::vector<DelayedMoveOperands>::iterator next_mov = std::next(cur_mov);
+
+    bool Handled = false;
+    if ((move_type == MoveType::kStackToRegister ||
+         move_type == MoveType::kRegisterToStack) &&
+        next_mov != delayed_moves_.end()) {
+      InstructionOperand& next_movs_src = next_mov->source();
+      InstructionOperand& next_movs_dest = next_mov->destination();
+
+      if (MoveType::InferMove(&next_movs_src, &next_movs_dest) == move_type &&
+          !next_mov->isSwap()) {
+        MemOperand cur_memop = move_type == MoveType::kStackToRegister
+                                   ? g.ToMemOperand(&cur_mov_src, tasm())
+                                   : g.ToMemOperand(&cur_mov_dest, tasm());
+        MemOperand next_memop = move_type == MoveType::kStackToRegister
+                                    ? g.ToMemOperand(&next_movs_src, tasm())
+                                    : g.ToMemOperand(&next_movs_dest, tasm());
+        InstructionOperand cur_regop = move_type == MoveType::kStackToRegister
+                                           ? cur_mov_dest
+                                           : cur_mov_src;
+        InstructionOperand next_regop = move_type == MoveType::kStackToRegister
+                                            ? next_movs_dest
+                                            : next_movs_src;
+        if (cur_regop.IsRegister() && next_regop.IsRegister()) {
+          MemOperand::PairResult pair_info =
+              MemOperand::AreConsistentForPair(cur_memop, next_memop);
+          if (pair_info != MemOperand::kNotPair) {
+            if (move_type == MoveType::kRegisterToStack) {
+              Register src0 = g.ToRegister(
+                  pair_info == MemOperand::kPairAB ? &cur_regop : &next_regop);
+              Register src1 = g.ToRegister(
+                  pair_info == MemOperand::kPairAB ? &next_regop : &cur_regop);
+              MemOperand dest =
+                  pair_info == MemOperand::kPairAB ? cur_memop : next_memop;
+              __ Stp(src0, src1, dest);
+            } else if (move_type == MoveType::kStackToRegister) {
+              Register dest0 = g.ToRegister(
+                  pair_info == MemOperand::kPairAB ? &cur_regop : &next_regop);
+              Register dest1 = g.ToRegister(
+                  pair_info == MemOperand::kPairAB ? &next_regop : &cur_regop);
+              MemOperand src =
+                  pair_info == MemOperand::kPairAB ? cur_memop : next_memop;
+              __ Ldp(dest0, dest1, src);
+            } else {
+              UNREACHABLE();
+            }
+            next_mov->Eliminate();
+            Handled = true;
+          }
+        }
+      }
+    }
+
+    if (!Handled) AssembleMove(&cur_mov_src, &cur_mov_dest);
+
+    cur_mov->Eliminate();
+  }
+
+  delayed_moves_.clear();
+}
+
 void CodeGenerator::AssembleMove(InstructionOperand* source,
                                  InstructionOperand* destination) {
+  if (delay_) {
+    delayed_moves_.push_back(DelayedMoveOperands(*source, *destination, false));
+    return;
+  }
   Arm64OperandConverter g(this, nullptr);
   // Helper function to write the given constant to the dst register.
   auto MoveConstantToRegister = [&](Register dst, Constant src) {
@@ -2724,6 +2812,10 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
 
 void CodeGenerator::AssembleSwap(InstructionOperand* source,
                                  InstructionOperand* destination) {
+  if (delay_) {
+    delayed_moves_.push_back(DelayedMoveOperands(*source, *destination, true));
+    return;
+  }
   Arm64OperandConverter g(this, nullptr);
   switch (MoveType::InferSwap(source, destination)) {
     case MoveType::kRegisterToRegister:

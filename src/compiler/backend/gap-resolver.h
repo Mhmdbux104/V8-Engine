@@ -24,6 +24,15 @@ class GapResolver final {
     // Assemble swap.
     virtual void AssembleSwap(InstructionOperand* source,
                               InstructionOperand* destination) = 0;
+    // Assemble delayed moves.
+    virtual void FinishDelayedAssemble() = 0;
+
+    void SetDelayedAssemble(bool delay) { delay_ = delay; }
+
+   protected:
+    std::vector<DelayedMoveOperands> delayed_moves_;
+
+    bool delay_ = false;
   };
 
   explicit GapResolver(Assembler* assembler)

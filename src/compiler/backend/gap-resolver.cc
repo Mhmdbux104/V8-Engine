@@ -140,11 +140,13 @@ void GapResolver::Resolve(ParallelMove* moves) {
     }
     split_rep_ = MachineRepresentation::kSimd128;
   }
-
+  assembler_->SetDelayedAssemble(true);
   for (size_t i = 0; i < moves->size(); ++i) {
     auto move = (*moves)[i];
     if (!move->IsEliminated()) PerformMove(moves, move);
   }
+  assembler_->SetDelayedAssemble(false);
+  assembler_->FinishDelayedAssemble();
 }
 
 void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {

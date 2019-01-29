@@ -183,6 +183,8 @@ class MoveInterpreter : public GapResolver::Assembler {
  public:
   explicit MoveInterpreter(Zone* zone) : zone_(zone) {}
 
+  void FinishDelayedAssemble() override {}
+
   void AssembleMove(InstructionOperand* source,
                     InstructionOperand* destination) override {
     ParallelMove* moves = new (zone_) ParallelMove(zone_);

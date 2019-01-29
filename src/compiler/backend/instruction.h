@@ -652,6 +652,30 @@ struct CompareOperandModuloType {
   }
 };
 
+class V8_EXPORT_PRIVATE DelayedMoveOperands final
+    : public NON_EXPORTED_BASE(ZoneObject) {
+ public:
+  DelayedMoveOperands(const InstructionOperand source,
+                      const InstructionOperand destination, bool swap)
+      : source_(source), destination_(destination), swap_(swap) {
+    DCHECK(!source.IsInvalid() && !destination.IsInvalid());
+  }
+  bool isSwap() { return swap_; }
+  InstructionOperand& source() { return source_; }
+  InstructionOperand& destination() { return destination_; }
+
+  void Eliminate() { source_ = destination_ = InstructionOperand(); }
+  bool IsEliminated() const {
+    DCHECK_IMPLIES(source_.IsInvalid(), destination_.IsInvalid());
+    return source_.IsInvalid();
+  }
+
+ private:
+  InstructionOperand source_;
+  InstructionOperand destination_;
+  bool swap_;
+};
+
 class V8_EXPORT_PRIVATE MoveOperands final
     : public NON_EXPORTED_BASE(ZoneObject) {
  public:
