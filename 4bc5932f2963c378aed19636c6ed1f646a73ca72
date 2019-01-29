@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92e4d068_450195c8",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 8887,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-29T11:45:13Z",
+      "side": 0,
+      "message": "I\u0027m sorry I didn\u0027t fully explain my idea. The generated code bloat problem comes from the fact that we have multiple copies of the loop body in the CSA builtin. The idea I had in mind was something like:\n\n  TVARIABLE(BoolT, var_has_symbols, Int32FalseConstant());\n  // false - iterate only string properties, true - iterate only symbol properties\n  TVARIABLE(BoolT, var_name_filter, Int32FalseConstant());\n  Label descriptor_array_loop(this);\n\n  Goto(\u0026descriptor_array_loop);\n  BIND(\u0026descriptor_array_loop);\n  \n  DescriptorArrayForEach(...)",
+      "revId": "4bc5932f2963c378aed19636c6ed1f646a73ca72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afdb40f4_6e11b26d",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 8896,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-29T11:45:13Z",
+      "side": 0,
+      "message": "Here something like:\n  if (mode \u003d\u003d kEnumerationOrder) {\n    // |next_key| is either a string or a symbol\n    CSA_ASSERT(Word32NotEquals(IsString(next_key), IsSymbol(next_key));\n    // Skip strings or symbols depending on var_name_filter value.\n    Label if_string(this), if_symbol(this), if_name_ok(this);\n    \n    Branch(IsSymbol(next_key), \u0026if_symbol, \u0026if_string);\n    BIND(\u0026if_symbol);\n    {\n      var_has_symbols \u003d Int32TrueConstant();\n      // Process symbol property when |var_name_filer| is true.\n      Branch(var_name_filter, \u0026if_name_ok, \u0026next_iteration);\n    }\n    BIND(\u0026if_string);\n    {\n      // Process string property when |var_name_filer| is false.\n      Branch(var_name_filter, \u0026next_iteration, \u0026if_name_ok);\n    }\n    BIND(\u0026if_name_ok);\n}",
+      "revId": "4bc5932f2963c378aed19636c6ed1f646a73ca72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19610b38_c4322f43",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 8991,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-29T11:45:13Z",
+      "side": 0,
+      "message": "And after the DescriptorArrayForEach() something like:\n\n  if (mode \u003d\u003d kEnumerationOrder) {\n    Label done(this);\n    GotoIf(var_name_filter, \u0026done);\n    GotoIfNot(var_has_symbols, \u0026done);\n    // All string properties are processed, now process symbol properties.\n    var_name_filer \u003d Int32TrueConstant();\n    Goto(\u0026descriptor_array_loop);\n    \n    BIND(\u0026done);\n  }\n\nThis way we will have only one instance of the DescriptorArrayForEach() loop with the heavy KeyedStoreGenericGenerator::SetProperty() body inside per ForEachEnumerableOwnProperty().\n\nI\u0027m not good at naming stuff so feel free to give variables a better names :)",
+      "revId": "4bc5932f2963c378aed19636c6ed1f646a73ca72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
