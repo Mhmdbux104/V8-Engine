@@ -46,6 +46,30 @@
       "revId": "1e24a6530bb8533e2b1150c65d2c19df41420617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d12c6e9_e252ff98",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-29T11:45:39Z",
+      "side": 1,
+      "message": "Hmm, yes. So we don\u0027t want that. We could have a hybrid that still adds the DEPS file to src/third_party/googletest, which includes the key below. And then only V8 would recurse into that DEPS file.\n\nBut then when googletest/src rolls, somebody needs to remember to update both places, the toplevel Chromium DEPS and the nested one, which is also brittle, unless we enforce it with presubmit.\n\nLets hope these two keys are compatible. Could you also test this locally? Best would be to sync and then go back to an older revision and sync again and see if everything is smooth.",
+      "parentUuid": "bf0385bd_60bd8f6a",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "1e24a6530bb8533e2b1150c65d2c19df41420617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
