@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "798f3221_010d611f",
+        "filename": "test/message/fail/wasm-function-name.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-30T17:16:53Z",
+      "side": 1,
+      "message": "It could be better to put {NUMBER} here instead of the updated number. I don\u0027t think that the actual line number is relevant here. The same for all other changes.",
+      "range": {
+        "startLine": 4,
+        "startChar": 21,
+        "endLine": 4,
+        "endChar": 23
+      },
+      "revId": "e3808ad0ac1630be491002b50cac606cee3350a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
