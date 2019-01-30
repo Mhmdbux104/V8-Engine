@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd97d23e_7081efcc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T12:36:22Z",
+      "side": 1,
+      "message": "Note: we should probably diversify this more for the different JS APIs that use the AsyncCompileJob, but currently we do not have any tests for that. This leads to flakes in the error message which we do not detect currently, see referenced bug. So this CL just prepares the code base for the actual fix which probably needs to follow.",
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
