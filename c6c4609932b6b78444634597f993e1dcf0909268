@@ -16,6 +16,24 @@
       "revId": "c6c4609932b6b78444634597f993e1dcf0909268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f103b2c_22a9bd71",
+        "filename": "tools/testrunner/PRESUBMIT.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T16:51:29Z",
+      "side": 1,
+      "message": "Sync\u0027d offline with Michael, this was already being ran twice, so removing it here by mistake doesn\u0027t cause us any problems. I\u0027ll address this in a follow-up",
+      "parentUuid": "cca81bba_427d7617",
+      "revId": "c6c4609932b6b78444634597f993e1dcf0909268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
