@@ -761,6 +761,7 @@ class SideTable : public ZoneObject {
     // control transfers are treated just like other branches in the resulting
     // map. This stack contains indices into the above control stack.
     ZoneVector<size_t> exception_stack(zone);
+    uint32_t old_stack_height = 0;
     uint32_t stack_height = 0;
     uint32_t func_arity =
         static_cast<uint32_t>(code->function->sig->return_count());
@@ -783,6 +784,7 @@ class SideTable : public ZoneObject {
         TRACE("@%u: %s (is unreachable)\n", i.pc_offset(),
               WasmOpcodes::OpcodeName(opcode));
       } else {
+        old_stack_height = stack_height;
         auto stack_effect =
             StackEffect(module, code->function->sig, i.pc(), i.end());
         TRACE("@%u: %s (sp %d - %d + %d)\n", i.pc_offset(),
@@ -794,6 +796,15 @@ class SideTable : public ZoneObject {
         stack_height = stack_height - stack_effect.first + stack_effect.second;
         if (stack_height > max_stack_height_) max_stack_height_ = stack_height;
       }
+      auto exceptional_transfer = [control_stack, exception_stack, unreachable,
+                                   i, opcode, code](uint32_t exn_stack_height) {
+        DCHECK(!exception_stack.empty());  // Requires local handler.
+        DCHECK_GE(control_stack.size() - 1, exception_stack.back());
+        const Control* c = &control_stack[exception_stack.back()];
+        if (!unreachable) c->else_label->Ref(i.pc(), exn_stack_height);
+        TRACE("handler @%u: %s -> try @%u\n", i.pc_offset(), OpcodeName(opcode),
+              static_cast<uint32_t>(c->pc - code->start));
+      };
       switch (opcode) {
         case kExprBlock:
         case kExprLoop: {
@@ -882,18 +893,15 @@ class SideTable : public ZoneObject {
           break;
         }
         case kExprThrow:
-        case kExprRethrow:
-        case kExprCallFunction: {
+        case kExprRethrow: {
           if (exception_stack.empty()) break;  // Nothing to do here.
-          // TODO(mstarzinger): The same needs to be done for calls, not only
-          // for "throw" and "rethrow". Factor this logic out accordingly.
-          // TODO(mstarzinger): For calls the stack height here is off when the
-          // callee either consumes or produces stack values. Test and fix!
-          DCHECK_GE(control_stack.size() - 1, exception_stack.back());
-          Control* c = &control_stack[exception_stack.back()];
-          if (!unreachable) c->else_label->Ref(i.pc(), stack_height);
-          TRACE("handler @%u: %s -> try @%u\n", i.pc_offset(),
-                OpcodeName(opcode), static_cast<uint32_t>(c->pc - code->start));
+          exceptional_transfer(stack_height);
+          break;
+        }
+        case kExprCallFunction:
+        case kExprCallIndirect: {
+          if (exception_stack.empty()) break;  // Nothing to do here.
+          exceptional_transfer(old_stack_height);
           break;
         }
         case kExprEnd: {
@@ -2304,12 +2312,13 @@ class ThreadImpl {
 
 #ifdef DEBUG
       // Compute the stack effect of this opcode, and verify later that the
-      // stack was modified accordingly.
+      // stack was modified accordingly (unless an exception was thrown).
       std::pair<uint32_t, uint32_t> stack_effect =
           StackEffect(codemap_->module(), frames_.back().code->function->sig,
                       code->orig_start + pc, code->orig_end);
       sp_t expected_new_stack_height =
           StackHeight() - stack_effect.first + stack_effect.second;
+      bool exception_was_thrown = false;
 #endif
 
       switch (orig) {
@@ -2490,6 +2499,7 @@ class ThreadImpl {
                 return;
               case ExternalCallResult::EXTERNAL_CAUGHT:
                 len = JumpToHandlerDelta(code, pc);
+                DCHECK(exception_was_thrown = true);
                 break;
             }
             if (result.type != ExternalCallResult::INTERNAL) break;
@@ -2529,6 +2539,7 @@ class ThreadImpl {
               return;
             case ExternalCallResult::EXTERNAL_CAUGHT:
               len = JumpToHandlerDelta(code, pc);
+              DCHECK(exception_was_thrown = true);
               break;
           }
         } break;
@@ -2777,7 +2788,7 @@ class ThreadImpl {
       }
 
 #ifdef DEBUG
-      if (!WasmOpcodes::IsControlOpcode(opcode)) {
+      if (!WasmOpcodes::IsControlOpcode(opcode) && !exception_was_thrown) {
         DCHECK_EQ(expected_new_stack_height, StackHeight());
       }
 #endif
