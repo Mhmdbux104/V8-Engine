@@ -14266,34 +14266,59 @@ Handle<Object> SharedFunctionInfo::GetSourceCodeHarmony(
   return builder.Finish().ToHandleChecked();
 }
 
+namespace {
+void TraceInlining(SharedFunctionInfo shared, const char* msg) {
+  if (FLAG_trace_turbo_inlining) {
+    std::cout << Brief(shared) << ": " << msg << "\n";
+  }
+}
+}  // namespace
+
 bool SharedFunctionInfo::IsInlineable() {
-  // Check that the function has a script associated with it.
-  if (!script()->IsScript()) return false;
+  if (!script()->IsScript()) {
+    TraceInlining(*this, "not inlineable (no Script associated with it)");
+    return false;
+  }
 
   if (GetIsolate()->is_precise_binary_code_coverage() &&
       !has_reported_binary_coverage()) {
     // We may miss invocations if this function is inlined.
+    TraceInlining(*this, "not inlineable (requires precise binary coverage)");
     return false;
   }
 
-  if (optimization_disabled()) return false;
+  if (optimization_disabled()) {
+    TraceInlining(*this, "not inlineable (optimization disabled)");
+    return false;
+  }
 
   // Built-in functions are handled by the JSCallReducer.
-  if (HasBuiltinFunctionId()) return false;
+  if (HasBuiltinFunctionId()) {
+    TraceInlining(*this, "not inlineable (is a builtin)");
+    return false;
+  }
 
   // Only choose user code for inlining.
-  if (!IsUserJavaScript()) return false;
+  if (!IsUserJavaScript()) {
+    TraceInlining(*this, "not inlineable (is not user code)");
+    return false;
+  }
 
   // If there is no bytecode array, it is either not compiled or it is compiled
   // with WebAssembly for the asm.js pipeline. In either case we don't want to
   // inline.
-  if (!HasBytecodeArray()) return false;
-
-  // Quick check on the size of the bytecode to avoid inlining large functions.
-  if (GetBytecodeArray()->length() > FLAG_max_inlined_bytecode_size) {
+  if (!HasBytecodeArray()) {
+    TraceInlining(*this, "not inlineable (has no BytecodeArray)");
     return false;
   }
 
+  // Quick check on the size of the bytecode to avoid inlining large functions.
+  if (GetBytecodeArray()->length() > FLAG_max_inlined_bytecode_size) {
+    TraceInlining(*this, "not inlineable (length exceeds inlining limit)");
+    return false;
+  }
+
+  TraceInlining(*this, "inlineable");
   return true;
 }
 
