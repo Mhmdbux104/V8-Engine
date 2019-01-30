@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "b2bffe5a_00db0bb4",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T13:18:25Z",
+      "side": 1,
+      "message": "Just aesthetics. I like the style \"context: error\" (which we use), but it does not look nice if the error message itself contains another colon:\nWebAssembly.Module(): unexpected section: Start @+27\n\nAlso, the \"@+27\" belongs more to the \"unexpected section\" part, but with the formatting above it binds really strongly to the \"Start\". I like the new formatting better:\nWebAssembly.Module(): unexpected section \u003cStart\u003e @+27",
+      "parentUuid": "b8c48d4d_6551de37",
+      "range": {
+        "startLine": 370,
+        "startChar": 39,
+        "endLine": 370,
+        "endChar": 40
+      },
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5bde601_a629054b",
         "filename": "test/mjsunit/mjsunit.js",
         "patchSetId": 3
@@ -80,6 +104,24 @@
       "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2ce0390_b37c2b40",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T13:18:25Z",
+      "side": 1,
+      "message": "Just more explicit error checking. You should either pass a function, or undefined. I think it\u0027s nicer to just check this unconditionally instead of conditionally try to call it.\nWe had several errors with wrong use of such APIs, see e.g. https://crrev.com/c/1439238.",
+      "parentUuid": "d5bde601_a629054b",
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +148,30 @@
     },
     {
       "key": {
+        "uuid": "d6c2626d_92101ba6",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T13:18:25Z",
+      "side": 1,
+      "message": "It\u0027s more explicit. I honestly have no idea which functions would implicitly convert to true in JavaScript.",
+      "parentUuid": "668e9636_a66a6a47",
+      "range": {
+        "startLine": 595,
+        "startChar": 16,
+        "endLine": 595,
+        "endChar": 37
+      },
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16bba21b_0c8048da",
         "filename": "test/mjsunit/wasm/async-compile.js",
         "patchSetId": 3
@@ -120,6 +186,24 @@
       "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bec9a22b_1aa6555f",
+        "filename": "test/mjsunit/wasm/async-compile.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T13:18:25Z",
+      "side": 1,
+      "message": "True. Also removed the Regexp part below, because it\u0027s unused.",
+      "parentUuid": "16bba21b_0c8048da",
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -146,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "61737d3c_d0803afb",
+        "filename": "test/mjsunit/wasm/async-compile.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T13:18:25Z",
+      "side": 1,
+      "message": "Alexey one told me that in the inspector tests, they do only use lambda expressions if they contain a single expression. I think this makes sense, so I adopted this style.",
+      "parentUuid": "77d2f0a2_22dd865b",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "501b0234_8415937c",
         "filename": "test/mjsunit/wasm/errors.js",
         "patchSetId": 3
@@ -166,6 +274,30 @@
       "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6207d7ec_b73bb9d6",
+        "filename": "test/mjsunit/wasm/errors.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T13:18:25Z",
+      "side": 1,
+      "message": "Tried it, does not work. {this} would not be bound to {b}. We could probably use \"b.instantiate.bind(b)\", but that does not read nicer IMO.",
+      "parentUuid": "501b0234_8415937c",
+      "range": {
+        "startLine": 155,
+        "startChar": 32,
+        "endLine": 155,
+        "endChar": 53
+      },
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
