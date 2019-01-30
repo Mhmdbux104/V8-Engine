@@ -69,6 +69,30 @@
       "revId": "0152536def3ca437b1b3a79023b6923b0d8880b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96669348_86a84269",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "44d632e1_504d333b",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "0152536def3ca437b1b3a79023b6923b0d8880b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

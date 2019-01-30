@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5a9c167_c66c5d39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02eb2815_134426af",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 1
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7f4e3f8_86872db7",
         "filename": "tools/testrunner/num_fuzzer.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7288145e_13b8b232",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7f4e3f8_86872db7",
+      "range": {
+        "startLine": 160,
+        "startChar": 38,
+        "endLine": 160,
+        "endChar": 50
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "62873b4b_5f6d1076",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d817cf02_e03f4e2c",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0ecb061_8f53d8b1",
         "filename": "tools/testrunner/testproc/seed.py",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cd43b43_603f9651",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 1,
+      "message": "Removed the comment since it doesn\u0027t make sense after applying your other suggestion.",
+      "parentUuid": "e0ecb061_8f53d8b1",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4ddaf813_d8f56d79",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70ed1174_473b3f43",
+      "range": {
+        "startLine": 47,
+        "startChar": 44,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb7de7e2_91f1b017",
         "filename": "tools/testrunner/testproc/variant_test.py",
         "patchSetId": 6
@@ -131,6 +251,24 @@
       "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c6b506b_7b4661e4",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb7de7e2_91f1b017",
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "20c6838e_75809737",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f6cfe1_c7a71428",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a76535ca_b7fa7397",
         "filename": "tools/testrunner/testproc/variant_test.py",
         "patchSetId": 6
@@ -171,6 +333,24 @@
       "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82dc163a_be37d4de",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a76535ca_b7fa7397",
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "e6dd55bf_96111a1d",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e3338e8_57d2ee68",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b67a4d6_3ea896e8",
         "filename": "tools/testrunner/testproc/variant_test.py",
         "patchSetId": 6
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "3f70f1e9_526d1304",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 1,
+      "message": "It\u0027s non-trivial to add the scenario there, I\u0027ve modified the unittest to provide exhaustive coverage for now",
+      "parentUuid": "2b67a4d6_3ea896e8",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "321411ea_ecbdf91c",
         "filename": "tools/testrunner/testproc/variant_test.py",
         "patchSetId": 6
@@ -231,6 +459,30 @@
       "writtenOn": "2019-01-29T19:46:21Z",
       "side": 1,
       "message": "Please group the code below into separate paragraphs, each starting with an explanatory comment. E.g. The code to set up the integration of the processor, the code to set up the test data, and the actual action + assertions.",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5114e6f0_95c94901",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 1,
+      "message": "I used to do that, but now whenever I do it, Sergiy just asks me to remove it since the style is not to leave empty spaces.\n\nNot sure what to do?",
+      "parentUuid": "321411ea_ecbdf91c",
       "range": {
         "startLine": 60,
         "startChar": 6,
@@ -263,6 +515,30 @@
       "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d397df85_0df347a1",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T07:11:59Z",
+      "side": 1,
+      "message": "Added exhaustive coverage now",
+      "parentUuid": "5d1fca5b_2f8116d8",
+      "range": {
+        "startLine": 72,
+        "startChar": 16,
+        "endLine": 72,
+        "endChar": 44
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
