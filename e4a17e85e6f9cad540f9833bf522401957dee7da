@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b963803_cd46888f",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2733,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T10:31:56Z",
+      "side": 1,
+      "message": "Why don\u0027t we so something similar here? Or is it ok here because the corresponding cc files are also excluded?",
+      "revId": "e4a17e85e6f9cad540f9833bf522401957dee7da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
