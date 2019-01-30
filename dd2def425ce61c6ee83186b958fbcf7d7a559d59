@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a33e0e12_998f52e3",
+        "filename": "test/mjsunit/wasm/wasm-constants.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2019-01-30T13:25:24Z",
+      "side": 1,
+      "message": "Please let me know if you have ideas to further reduce the number of buffers here.",
+      "revId": "dd2def425ce61c6ee83186b958fbcf7d7a559d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
