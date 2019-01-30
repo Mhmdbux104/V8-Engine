@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b06c7cbd_5155cb41",
+        "filename": "infra/config/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T07:26:07Z",
+      "side": 0,
+      "message": "Forgot to ask on the previous CL: Does the new config have the same level of presubmit support automatically or do we need to add something to PRESUBMIT on the infra/config branch?",
+      "range": {
+        "startLine": 16,
+        "startChar": 30,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "6a6c1bfcc6328bd8436486bcd32ea30392e248a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
