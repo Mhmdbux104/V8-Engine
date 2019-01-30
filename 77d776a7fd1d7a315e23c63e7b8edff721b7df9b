@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6f2a3f5_dc8ceac6",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-30T15:32:30Z",
+      "side": 1,
+      "message": "Note that I\u0027ve omitted tree_status verifier here on purpose as most infra CLs can land even when tree is closed.",
+      "revId": "77d776a7fd1d7a315e23c63e7b8edff721b7df9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
