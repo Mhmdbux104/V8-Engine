@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8ca16dc1_8ca305dc",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T09:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf9659e_438549d7",
+      "range": {
+        "startLine": 156,
+        "startChar": 27,
+        "endLine": 156,
+        "endChar": 60
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de5f8e41_5b6ba5a6",
         "filename": "tools/testrunner/testproc/seed.py",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "873d89b9_a292616c",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T09:43:19Z",
+      "side": 1,
+      "message": "Sync\u0027d offline, there is an upcoming SeedProc rewrite. This trade-off is reasonable until the rewrite because of the way it is used.",
+      "parentUuid": "de5f8e41_5b6ba5a6",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1b0acd84_758ae189",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T09:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5beba77_78633475",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14dd5b72_894f5f13",
         "filename": "tools/testrunner/testproc/variant_unittest.py",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90c293bc_35f7844a",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T09:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14dd5b72_894f5f13",
+      "range": {
+        "startLine": 86,
+        "startChar": 27,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b1452787_a099cf43",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T09:43:19Z",
+      "side": 1,
+      "message": "This is a custom observer, it just observes the results sent from the variantproc. No need for a next proc here.",
+      "parentUuid": "111792d0_20c344cb",
+      "range": {
+        "startLine": 97,
+        "startChar": 40,
+        "endLine": 97,
+        "endChar": 60
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62016814_34e54b14",
         "filename": "tools/testrunner/testproc/variant_unittest.py",
         "patchSetId": 9
@@ -137,6 +257,30 @@
       "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46d7b8a5_75f49cc2",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T09:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62016814_34e54b14",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 70
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "db984862_2ef5664c",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T09:43:19Z",
+      "side": 1,
+      "message": "Done, the name variant should make sense now since \u0027create_variant\u0027 is being called.",
+      "parentUuid": "4b1ef88b_e2076b58",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e39765a_749b3082",
         "filename": "tools/testrunner/testproc/variant_unittest.py",
         "patchSetId": 9
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "4f9c3eba_f79411ab",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T09:43:19Z",
+      "side": 1,
+      "message": "Check the later tests where I use \u0027result_for\u0027, this is for testing \u0027next_test\u0027, there\u0027d be 2 tests testing the same thing if we did it here.",
+      "parentUuid": "9e39765a_749b3082",
+      "range": {
+        "startLine": 111,
+        "startChar": 28,
+        "endLine": 111,
+        "endChar": 41
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4fb8680_493322bb",
         "filename": "tools/testrunner/testproc/variant_unittest.py",
         "patchSetId": 9
@@ -206,6 +398,30 @@
       "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f701d53d_690694a0",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T09:43:19Z",
+      "side": 1,
+      "message": "We are making sure that the variant proc stops at the first successful loading, otherwise it could load the 4th test after the 3rd is already successful. We want this behavior",
+      "parentUuid": "a4fb8680_493322bb",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 35
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

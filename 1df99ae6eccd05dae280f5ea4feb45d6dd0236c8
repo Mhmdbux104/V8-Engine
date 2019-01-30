@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "69b97a2d_00753ca8",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T09:43:19Z",
+      "side": 1,
+      "message": "I\u0027ve submitted that, but it got reverted while I was looking into another bug in SeedProc. I\u0027ve resubmitted it",
+      "parentUuid": "d1749c23_bdd20b13",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0ecb061_8f53d8b1",
         "filename": "tools/testrunner/testproc/seed.py",
         "patchSetId": 6
@@ -540,6 +564,30 @@
       "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efabbfc3_024b3e3e",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T09:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a13d9f8_e12e1096",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
