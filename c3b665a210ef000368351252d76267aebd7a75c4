@@ -16,6 +16,24 @@
       "revId": "c3b665a210ef000368351252d76267aebd7a75c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9de93f1_eb8b4708",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-30T14:24:06Z",
+      "side": 1,
+      "message": "Done. Yes, good idea! I went ahead and prototyped handling of exception of normal/internal calls and it turns out the most natural handling of the stack height is to consider the stack at the throwing point to have popped all operands and not pushed any yet. This way there can be one single way of computing the stack height for all potentially throwing opcodes based solely on the existing {StackEffect} result.\n\nI added a {WasmOpcodes::IsThrowingOpcode} predicate and chose the name to be in sync with the other predicates. Happy to change the name if you prefer {WasmOpcodes::CanThrow} instead.",
+      "parentUuid": "0305f74b_0f303591",
+      "revId": "c3b665a210ef000368351252d76267aebd7a75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
