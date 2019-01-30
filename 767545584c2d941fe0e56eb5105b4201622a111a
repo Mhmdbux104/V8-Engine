@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7770f7aa_6d137f6d",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-30T15:40:52Z",
+      "side": 1,
+      "message": "Andrii, do we also need to somehow exclude this ref from the other config group? How do we do that? Are negative regexps supported, e.g. \"refs/heads/(!infra/config)\"?",
+      "revId": "767545584c2d941fe0e56eb5105b4201622a111a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4d3e8b2_b24693dc",
+        "filename": "commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-30T15:40:52Z",
+      "side": 1,
+      "message": "Note that I\u0027ve omitted tree_status verifier here on purpose as most infra CLs can land even when tree is closed.",
+      "revId": "767545584c2d941fe0e56eb5105b4201622a111a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
