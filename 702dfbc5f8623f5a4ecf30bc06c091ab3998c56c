@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cdd67c91_1b722892",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2019-01-30T11:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed18a2df_9603d3eb",
+      "range": {
+        "startLine": 945,
+        "startChar": 24,
+        "endLine": 949,
+        "endChar": 58
+      },
+      "revId": "702dfbc5f8623f5a4ecf30bc06c091ab3998c56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f44d0d4_931dcef1",
         "filename": "src/objects/js-weak-refs-inl.h",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "873a9c3e_cfded191",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2019-01-30T11:50:58Z",
+      "side": 1,
+      "message": "Added it here.\n\nPreviously we just detached the key list from the hash table but didn\u0027t break the internal links.\n\nBut we can also break them... it doesn\u0027t matter afaics.",
+      "parentUuid": "4f44d0d4_931dcef1",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 5
+      },
+      "revId": "702dfbc5f8623f5a4ecf30bc06c091ab3998c56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e5f4850_3824ff36",
         "filename": "src/objects/js-weak-refs-inl.h",
         "patchSetId": 12
@@ -68,6 +116,30 @@
       "revId": "702dfbc5f8623f5a4ecf30bc06c091ab3998c56c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f26560b2_df391f1a",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2019-01-30T11:50:58Z",
+      "side": 1,
+      "message": "Offline discussion: this is already prevented from happening: 1) This sets target to undefined 2) Nullify is only called for WeakCells whose target is not undefined. Added comments + DCHECKs.",
+      "parentUuid": "1e5f4850_3824ff36",
+      "range": {
+        "startLine": 235,
+        "startChar": 15,
+        "endLine": 235,
+        "endChar": 47
+      },
+      "revId": "702dfbc5f8623f5a4ecf30bc06c091ab3998c56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
