@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfc6a2fb_5963711c",
+        "filename": "test/cctest/compiler/serializer-tester.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-30T08:40:05Z",
+      "side": 1,
+      "message": "Some documentation here would be great. We should say how the testing works, i.e. that we first generate bytecode for the given source (possibly after wrapping it in an IIFE) and run it, then take the return value and optimize that and make it accessible via function()",
+      "revId": "601e1861415b2abaf494ccf6c556b13392482410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
