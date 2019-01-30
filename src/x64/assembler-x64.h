@@ -414,11 +414,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
 #define DECLARE_INSTRUCTION(instruction)                                       \
   template <class P1>                                                          \
-  void instruction##p(P1 p1) {                                                 \
-    emit_##instruction(p1, kSystemPointerSize);                                \
-  }                                                                            \
-                                                                               \
-  template <class P1>                                                          \
   void instruction##_tagged(P1 p1) {                                           \
     STATIC_ASSERT(kTaggedSize == kSystemPointerSize);                          \
     /* TODO(ishell): change to kTaggedSize */                                  \
@@ -433,11 +428,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   template <class P1>                                                          \
   void instruction##q(P1 p1) {                                                 \
     emit_##instruction(p1, kInt64Size);                                        \
-  }                                                                            \
-                                                                               \
-  template <class P1, class P2>                                                \
-  void instruction##p(P1 p1, P2 p2) {                                          \
-    emit_##instruction(p1, p2, kSystemPointerSize);                            \
   }                                                                            \
                                                                                \
   template <class P1, class P2>                                                \
@@ -456,11 +446,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   template <class P1, class P2>                                                \
   void instruction##q(P1 p1, P2 p2) {                                          \
     emit_##instruction(p1, p2, kInt64Size);                                    \
-  }                                                                            \
-                                                                               \
-  template <class P1, class P2, class P3>                                      \
-  void instruction##p(P1 p1, P2 p2, P3 p3) {                                   \
-    emit_##instruction(p1, p2, p3, kSystemPointerSize);                        \
   }                                                                            \
                                                                                \
   template <class P1, class P2, class P3>                                      \
@@ -527,9 +512,6 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // position (after the move) to the destination.
   void movl(Operand dst, Label* src);
 
-  // Loads a pointer into a register with a relocation mode.
-  void movp(Register dst, Address ptr, RelocInfo::Mode rmode);
-
   // Load a heap number into a register.
   // The heap number will not be allocated and embedded into the code right
   // away. Instead, we emit the load of a dummy object. Later, when calling
@@ -537,9 +519,9 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // patched by replacing the dummy with the actual object. The RelocInfo for
   // the embedded object gets already recorded correctly when emitting the dummy
   // move.
-  void movp_heap_number(Register dst, double value);
+  void movq_heap_number(Register dst, double value);
 
-  void movp_string(Register dst, const StringConstantBase* str);
+  void movq_string(Register dst, const StringConstantBase* str);
 
   // Loads a 64-bit immediate into a register.
   void movq(Register dst, int64_t value,

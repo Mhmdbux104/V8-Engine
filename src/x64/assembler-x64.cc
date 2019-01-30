@@ -1793,21 +1793,7 @@ void Assembler::emit_mov(Operand dst, Immediate value, int size) {
   emit(value);
 }
 
-void Assembler::movp(Register dst, Address value, RelocInfo::Mode rmode) {
-  if (constpool_.TryRecordEntry(value, rmode)) {
-    // Emit rip-relative move with offset = 0
-    Label label;
-    emit_mov(dst, Operand(&label, 0), kSystemPointerSize);
-    bind(&label);
-  } else {
-    EnsureSpace ensure_space(this);
-    emit_rex(dst, kSystemPointerSize);
-    emit(0xB8 | dst.low_bits());
-    emitp(value, rmode);
-  }
-}
-
-void Assembler::movp_heap_number(Register dst, double value) {
+void Assembler::movq_heap_number(Register dst, double value) {
   EnsureSpace ensure_space(this);
   emit_rex(dst, kSystemPointerSize);
   emit(0xB8 | dst.low_bits());
@@ -1815,7 +1801,7 @@ void Assembler::movp_heap_number(Register dst, double value) {
   emitp(0, RelocInfo::EMBEDDED_OBJECT);
 }
 
-void Assembler::movp_string(Register dst, const StringConstantBase* str) {
+void Assembler::movq_string(Register dst, const StringConstantBase* str) {
   EnsureSpace ensure_space(this);
   emit_rex(dst, kSystemPointerSize);
   emit(0xB8 | dst.low_bits());
