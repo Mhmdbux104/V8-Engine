@@ -22,6 +22,30 @@
       "revId": "72d2823a18e425a97abbe9b312e1b1a4e814a36b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c87aa5_7d18d665",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-30T09:13:26Z",
+      "side": 1,
+      "message": "Deprecating sgtm",
+      "parentUuid": "d5275b30_493b7c49",
+      "range": {
+        "startLine": 553,
+        "startChar": 2,
+        "endLine": 553,
+        "endChar": 15
+      },
+      "revId": "72d2823a18e425a97abbe9b312e1b1a4e814a36b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
