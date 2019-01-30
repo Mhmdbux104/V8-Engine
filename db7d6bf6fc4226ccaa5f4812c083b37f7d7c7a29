@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e342649e_82644454",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8912,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-30T09:28:53Z",
+      "side": 1,
+      "message": "Let\u0027s remove this...",
+      "revId": "db7d6bf6fc4226ccaa5f4812c083b37f7d7c7a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12af4441_bb9baa84",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8924,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-30T09:28:53Z",
+      "side": 1,
+      "message": "... and add\n  CSA_ASSERT(this, IsString(next_key));\nhere.",
+      "revId": "db7d6bf6fc4226ccaa5f4812c083b37f7d7c7a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
