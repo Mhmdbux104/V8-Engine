@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c4607717_810b56da",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T10:04:04Z",
+      "side": 1,
+      "message": "Please add a TODO here in the code. The case I described here is probably rare and unimportant. But we have to make sure that the standard case doesn\u0027t break, i.e. that flako can continue to flake bisect over all commits.",
+      "parentUuid": "873d89b9_a292616c",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5beba77_78633475",
         "filename": "tools/testrunner/testproc/variant_unittest.py",
         "patchSetId": 9
@@ -331,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "f47a5931_787d5b95",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T10:04:04Z",
+      "side": 1,
+      "message": "But it just returns a fake test. I find that confusing. The method create_variant doesn\u0027t do more then just call one other thing, so why have it? Why not just inline FakeTest directly?",
+      "parentUuid": "db984862_2ef5664c",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e39765a_749b3082",
         "filename": "tools/testrunner/testproc/variant_unittest.py",
         "patchSetId": 9
@@ -378,6 +426,30 @@
     },
     {
       "key": {
+        "uuid": "e8744b28_0d8156ea",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T10:04:04Z",
+      "side": 1,
+      "message": "Why not merge in the code from test_return_result_after_running_variants into this test? Both have exactly the same test input. Just one executes a bit longer.\n\nAlso test_return_result_after_running_variants lacks checking the content of loaded_tests.",
+      "parentUuid": "4f9c3eba_f79411ab",
+      "range": {
+        "startLine": 111,
+        "startChar": 28,
+        "endLine": 111,
+        "endChar": 41
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4fb8680_493322bb",
         "filename": "tools/testrunner/testproc/variant_unittest.py",
         "patchSetId": 9
@@ -413,6 +485,30 @@
       "side": 1,
       "message": "We are making sure that the variant proc stops at the first successful loading, otherwise it could load the 4th test after the 3rd is already successful. We want this behavior",
       "parentUuid": "a4fb8680_493322bb",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 35
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06928290_f8d3eeaa",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T10:04:04Z",
+      "side": 1,
+      "message": "Wouldn\u0027t you know this by checking that the 4th is not in the \"loaded\" set?",
+      "parentUuid": "f701d53d_690694a0",
       "range": {
         "startLine": 116,
         "startChar": 4,
