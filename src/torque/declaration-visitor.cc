@@ -504,6 +504,7 @@ void DeclarationVisitor::FinalizeStructFieldsAndMethods(
   for (auto& field : struct_declaration->fields) {
     const Type* field_type = Declarations::GetType(field.name_and_type.type);
     struct_type->RegisterField({field.name_and_type.type->pos,
+                                struct_type,
                                 {field.name_and_type.name, field_type},
                                 offset,
                                 false});
@@ -517,40 +518,42 @@ void DeclarationVisitor::FinalizeClassFieldsAndMethods(
     ClassType* class_type, ClassDeclaration* class_declaration) {
   const ClassType* super_class = class_type->GetSuperClass();
   size_t class_offset = super_class ? super_class->size() : 0;
-  bool seen_strong = false;
-  bool seen_weak = false;
   for (ClassFieldExpression& field : class_declaration->fields) {
     CurrentSourcePosition::Scope position_activator(
         field.name_and_type.type->pos);
     const Type* field_type = Declarations::GetType(field.name_and_type.type);
-    if (field_type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
-      if (field.weak) {
-        seen_weak = true;
-      } else {
-        if (seen_weak) {
-          ReportError("cannot declare strong field \"",
-                      field.name_and_type.name,
-                      "\" after weak Tagged references");
-        }
-        seen_strong = true;
-      }
-    } else {
-      if (seen_strong || seen_weak) {
-        ReportError("cannot declare scalar field \"", field.name_and_type.name,
-                    "\" after strong or weak Tagged references");
-      }
-    }
-    if (!field_type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
-      ReportError(
-          "field \"", field.name_and_type.name, "\" of class \"",
-          class_declaration->name,
-          "\" must be a subtype of Tagged (other types not yet supported)");
-    }
     class_type->RegisterField({field.name_and_type.type->pos,
+                               class_type,
                                {field.name_and_type.name, field_type},
                                class_offset,
                                field.weak});
-    class_offset += kTaggedSize;
+    size_t field_size = 0;
+    if (field_type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
+      field_size = kTaggedSize;
+    } else if (field_type->IsSubtypeOf(TypeOracle::GetInt32Type())) {
+      field_size = sizeof(int32_t);
+    } else if (field_type->IsSubtypeOf(TypeOracle::GetUint32Type())) {
+      field_size = sizeof(uint32_t);
+    } else if (field_type->IsSubtypeOf(TypeOracle::GetInt16Type())) {
+      field_size = sizeof(int16_t);
+    } else if (field_type->IsSubtypeOf(TypeOracle::GetUint16Type())) {
+      field_size = sizeof(int16_t);
+    } else if (field_type->IsSubtypeOf(TypeOracle::GetInt8Type())) {
+      field_size = sizeof(int8_t);
+    } else if (field_type->IsSubtypeOf(TypeOracle::GetIntPtrType())) {
+      field_size = sizeof(intptr_t);
+    } else if (field_type->IsSubtypeOf(TypeOracle::GetUIntPtrType())) {
+      field_size = sizeof(uintptr_t);
+    } else {
+      ReportError("fields of type ", *field_type, " are not (yet) supported");
+    }
+    size_t aligned_offset = class_offset & ~(field_size - 1);
+    if (class_offset != aligned_offset) {
+      ReportError("field ", field.name_and_type.name,
+                  " is not aligned to its size (", aligned_offset, " vs ",
+                  class_offset, " for field size ", field_size, ")");
+    }
+    class_offset += field_size;
   }
   class_type->SetSize(class_offset);
 
@@ -568,6 +571,7 @@ void DeclarationVisitor::FinalizeClassFieldsAndMethods(
     super_struct_type = super_class->struct_type();
     this_struct_type->RegisterField(
         {CurrentSourcePosition::Get(),
+         super_struct_type,
          {kConstructorStructSuperFieldName, super_struct_type},
          struct_offset,
          false});
@@ -576,6 +580,7 @@ void DeclarationVisitor::FinalizeClassFieldsAndMethods(
   for (auto& field : class_type->fields()) {
     const Type* field_type = field.name_and_type.type;
     this_struct_type->RegisterField({field.pos,
+                                     class_type,
                                      {field.name_and_type.name, field_type},
                                      struct_offset,
                                      false});
