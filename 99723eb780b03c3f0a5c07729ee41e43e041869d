@@ -34,6 +34,24 @@
       "revId": "99723eb780b03c3f0a5c07729ee41e43e041869d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37c8e107_85b17f6a",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T12:15:17Z",
+      "side": 1,
+      "message": "PRESUBMIT seems to work fine on the bots. Just \u0027git cl presubmit\u0027 seems broken in V8.",
+      "parentUuid": "bb66012b_d774deec",
+      "revId": "99723eb780b03c3f0a5c07729ee41e43e041869d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
