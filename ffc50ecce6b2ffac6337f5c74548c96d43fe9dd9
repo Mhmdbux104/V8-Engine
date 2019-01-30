@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bf9659e_438549d7",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T08:57:47Z",
+      "side": 1,
+      "message": "That doesn\u0027t exist here yet, does it? You will need this change in the next CL when you enable the lazy loading.",
+      "range": {
+        "startLine": 156,
+        "startChar": 27,
+        "endLine": 156,
+        "endChar": 60
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5f8e41_5b6ba5a6",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T08:57:47Z",
+      "side": 1,
+      "message": "I think the invariant here is that the TODO map holds how many tests are in the execution queue. I.e. for how many tests are we expecting _result_for calls. Therefore we subtract TODO in _result_for.\n\nNow we should only increase TODO if the return value of _send_test is True, i.e. if we indeed expect a _result_for call for that test.\n\nAll in all, I assume it won\u0027t matter as we have no logic that filters a few particular tests from the random-seed-stress set of tests. Either it filters a test completely or lets all stress runs through.\n\nIn case a test is filtered already in all _try_send_next_test calls coming from _next_test, we won\u0027t get _result_for calls for any of them and the maps, _last_idx and _todo will leak.",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5beba77_78633475",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T08:57:47Z",
+      "side": 1,
+      "message": "This code doesn\u0027t need self. Rather extract FakeTest(name) to the call site.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14dd5b72_894f5f13",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T08:57:47Z",
+      "side": 1,
+      "message": "Please document this parameter. It\u0027s not trivial for me to follow. Below you also use variants in VariantProc, but it contains something else than the variants here.",
+      "range": {
+        "startLine": 86,
+        "startChar": 27,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "111792d0_20c344cb",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T08:57:47Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the result observer be on the right of the variants proc? Also doesn\u0027t every prev connection need also a next connection?",
+      "range": {
+        "startLine": 97,
+        "startChar": 40,
+        "endLine": 97,
+        "endChar": 60
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62016814_34e54b14",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T08:57:47Z",
+      "side": 1,
+      "message": "Why not just return all list(self.fake_filter.loaded)?",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 70
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1ef88b_e2076b58",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T08:57:47Z",
+      "side": 1,
+      "message": "I\u0027d just inline the actual code here, makes it easier to follow. self.to_filter() essentially means FakeTest(\u0027to_filter\u0027)\n\nIt\u0027s a bit misleading that this is a list of variants containing a list of tests actually. Maybe call it sub_tests?",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e39765a_749b3082",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T08:57:47Z",
+      "side": 1,
+      "message": "What about variants[3]? Maybe simulate also calling result_for and then ensure that also variants[3] is tested. Or is this ensured in a later test?",
+      "range": {
+        "startLine": 111,
+        "startChar": 28,
+        "endLine": 111,
+        "endChar": 41
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4fb8680_493322bb",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T08:57:47Z",
+      "side": 1,
+      "message": "What are we asserting with checking the call count? I\u0027m afraid like this it can become a change detector test. We should only assert the main functionality.",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 35
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "d1749c23_bdd20b13",
+        "filename": "tools/testrunner/testproc/seed.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T08:57:47Z",
+      "side": 1,
+      "message": "I don\u0027t see this being done in https://chromium-review.googlesource.com/c/v8/v8/+/1439239/6..9",
+      "parentUuid": "62873b4b_5f6d1076",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0ecb061_8f53d8b1",
         "filename": "tools/testrunner/testproc/seed.py",
         "patchSetId": 6
@@ -483,6 +507,30 @@
       "side": 1,
       "message": "I used to do that, but now whenever I do it, Sergiy just asks me to remove it since the style is not to leave empty spaces.\n\nNot sure what to do?",
       "parentUuid": "321411ea_ecbdf91c",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "1df99ae6eccd05dae280f5ea4feb45d6dd0236c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a13d9f8_e12e1096",
+        "filename": "tools/testrunner/testproc/variant_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T08:57:47Z",
+      "side": 1,
+      "message": "Oh the style guide actually suggests empty lines before comments. Therefore I suggested to start each paragraph with a comment line explaining what\u0027s going on in the following lines.",
+      "parentUuid": "5114e6f0_95c94901",
       "range": {
         "startLine": 60,
         "startChar": 6,
