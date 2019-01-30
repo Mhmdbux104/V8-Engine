@@ -19,6 +19,8 @@ class SerializerTester : public HandleAndZoneScope {
   explicit SerializerTester(const char* source);
 
   JSFunctionRef function() const { return function_.value(); }
+  JSHeapBroker* broker() const { return broker_; }
+  Isolate* isolate() { return main_isolate(); }
 
  private:
   CanonicalHandleScope canonical_;
