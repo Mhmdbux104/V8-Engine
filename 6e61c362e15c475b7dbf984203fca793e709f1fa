@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "3f7cd2c6_56126026",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T13:34:59Z",
+      "side": 1,
+      "message": "Ack. Will factor this out to a separate CL.",
+      "parentUuid": "b2bffe5a_00db0bb4",
+      "range": {
+        "startLine": 370,
+        "startChar": 39,
+        "endLine": 370,
+        "endChar": 40
+      },
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5bde601_a629054b",
         "filename": "test/mjsunit/mjsunit.js",
         "patchSetId": 3
@@ -184,6 +208,30 @@
       "side": 1,
       "message": "Isn\u0027t that the same as in C++? `if(callback) callback();`",
       "parentUuid": "d6c2626d_92101ba6",
+      "range": {
+        "startLine": 595,
+        "startChar": 16,
+        "endLine": 595,
+        "endChar": 37
+      },
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c9a3fa4_6ffbb160",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T13:34:59Z",
+      "side": 1,
+      "message": "You are asking me? I said I have no idea ;)\nBut I know what the new code is doing.",
+      "parentUuid": "49c4a975_e5cc9354",
       "range": {
         "startLine": 595,
         "startChar": 16,
