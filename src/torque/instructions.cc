@@ -34,6 +34,13 @@ void PeekInstruction::TypeInstruction(Stack<const Type*>* stack,
     }
     type = *widened_type;
   }
+  if (type->IsUniqueType() &&
+      !(widened_type && (*widened_type)->IsPureTempType())) {
+    stack->Poke(slot, TypeOracle::GetTopType(
+                          ToString("unique type ", *type,
+                                   " is made invalid by moving at ", pos),
+                          type));
+  }
   stack->Push(type);
 }
 
@@ -72,16 +79,21 @@ void NamespaceConstantInstruction::TypeInstruction(
 
 void InstructionBase::InvalidateTransientTypes(
     Stack<const Type*>* stack) const {
-  auto current = stack->begin();
-  while (current != stack->end()) {
-    if ((*current)->IsTransient()) {
-      std::stringstream stream;
-      stream << "type " << **current
-             << " is made invalid by transitioning callable invocation at "
-             << PositionAsString(pos);
-      *current = TypeOracle::GetTopType(stream.str(), *current);
+  for (const Type*& type : *stack) {
+    if (type->IsTransient()) {
+      type = TypeOracle::GetTopType(
+          ToString("transient type ", *type,
+                   " is made invalid by transitioning callable invocation at ",
+                   pos),
+          type);
     }
-    ++current;
+    if (type->IsTempType()) {
+      type = TypeOracle::GetTopType(
+          ToString("temp type ", *type,
+                   " is made invalid by transitioning callable invocation at ",
+                   pos),
+          type);
+    }
   }
 }
 
