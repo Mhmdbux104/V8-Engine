@@ -46,6 +46,30 @@
       "revId": "6a6c1bfcc6328bd8436486bcd32ea30392e248a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1edcc772_81b53a35",
+        "filename": "infra/config/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T16:41:10Z",
+      "side": 0,
+      "message": "In the new config we specified all heads and branch-heads. So we have CQ everywhere. But we should specify each branch separately now in the new config with appropriate builder sets.",
+      "parentUuid": "4fab5ceb_897c2fa7",
+      "range": {
+        "startLine": 16,
+        "startChar": 30,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "6a6c1bfcc6328bd8436486bcd32ea30392e248a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
