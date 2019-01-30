@@ -22,6 +22,30 @@
       "revId": "e193e56dfdfbf47816d206f1aacefd9d52ffcab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d51085_9c2fc10c",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2019-01-30T17:31:01Z",
+      "side": 1,
+      "message": "I had considered that but I wanted to really make it explicit that we add it to callee even when it\u0027s the new_target.",
+      "parentUuid": "8edfcfdb_e731709f",
+      "range": {
+        "startLine": 492,
+        "startChar": 6,
+        "endLine": 492,
+        "endChar": 45
+      },
+      "revId": "e193e56dfdfbf47816d206f1aacefd9d52ffcab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
