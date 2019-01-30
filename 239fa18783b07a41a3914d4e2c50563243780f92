@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d76e882c_a6b9ad58",
+        "filename": "src/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 14342,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-30T14:35:04Z",
+      "side": 1,
+      "message": "We could just return expected_nof_properties until here... Very likely it won\u0027t matter of course.",
+      "revId": "239fa18783b07a41a3914d4e2c50563243780f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
