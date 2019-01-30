@@ -45,12 +45,17 @@ bool IsSnakeCase(const std::string& s);
 bool IsValidNamespaceConstName(const std::string& s);
 bool IsValidTypeName(const std::string& s);
 
+template <class... Args>
+std::string ToString(Args&&... args) {
+  std::stringstream s;
+  USE((s << std::forward<Args>(args))...);
+  return s.str();
+}
+
 [[noreturn]] void ReportErrorString(const std::string& error);
 template <class... Args>
 [[noreturn]] void ReportError(Args&&... args) {
-  std::stringstream s;
-  USE((s << std::forward<Args>(args))...);
-  ReportErrorString(s.str());
+  ReportErrorString(ToString(std::forward<Args>(args)...));
 }
 
 std::string CapifyStringWithUnderscores(const std::string& camellified_string);
@@ -138,6 +143,8 @@ struct BottomOffset {
     return offset != other.offset;
   }
 };
+
+enum class TypeQualifier { kUnique, kTemp };
 
 inline std::ostream& operator<<(std::ostream& out, BottomOffset from_bottom) {
   return out << "BottomOffset{" << from_bottom.offset << "}";
@@ -255,18 +262,6 @@ inline std::ostream& operator<<(std::ostream& os, Stack<T>& t) {
   os << "}";
   return os;
 }
-class ToString {
- public:
-  template <class T>
-  ToString& operator<<(T&& x) {
-    s_ << std::forward<T>(x);
-    return *this;
-  }
-  operator std::string() { return s_.str(); }
-
- private:
-  std::stringstream s_;
-};
 
 constexpr int kTaggedSize = sizeof(void*);
 

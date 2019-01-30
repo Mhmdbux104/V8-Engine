@@ -138,7 +138,6 @@ namespace array {
         // heap corruption.
         const elements: FixedDoubleArray =
             AllocateFixedDoubleArrayWithHoles(SmiUntag(length), kNone);
-        a = new JSArray{map, this.fixedArray};
         for (let i: Smi = 0; i < validLength; i++) {
           typeswitch (this.fixedArray[i]) {
             case (n: Number): {
@@ -149,14 +148,12 @@ namespace array {
             }
           }
         }
-        a.elements = elements;
+        a = new JSArray{map, elements};
       } else {
         // Simply install the given fixedArray in {vector}.
         a = new JSArray{map, this.fixedArray};
       }
 
-      // Paranoia. the FixedArray now "belongs" to JSArray {a}.
-      this.fixedArray = kEmptyFixedArray;
       return a;
     }
 
@@ -177,7 +174,7 @@ namespace array {
       }
     }
 
-    fixedArray: FixedArray;
+    fixedArray: unique FixedArray | EmptyFixedArray;
     onlySmis: bool;         // initially true.
     onlyNumbers: bool;      // initially true.
     skippedElements: bool;  // initially false.
