@@ -277,8 +277,6 @@ void CodeGenerator::AssembleCode() {
     if (result_ != kSuccess) return;
   }
 
-  FinishCode();
-
   // Emit the jump tables.
   if (jump_tables_) {
     tasm()->Align(kSystemPointerSize);
@@ -304,6 +302,11 @@ void CodeGenerator::AssembleCode() {
                                     handlers_[i].handler->pos());
     }
   }
+
+  // TODO(jgruber): Move all inlined metadata generation into FinishCode.
+  // Currently, this includes the safepoint table, handler table, constant pool,
+  // and code comments, in that order.
+  FinishCode();
 
   tasm()->FinalizeJumpOptimizationInfo();
 
