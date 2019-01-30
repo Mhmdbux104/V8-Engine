@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "aaf2e46c_0b364201",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2751,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-30T11:51:47Z",
+      "side": 1,
+      "message": "Ha! This will no longer be an issue once we actually shrink kTaggedSize to 32 bits. I\u0027ll add a TODO. Thanks for the explanation!",
+      "parentUuid": "2d77445c_58290355",
+      "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71e21549_ff8def22",
         "filename": "src/arm64/macro-assembler-arm64.cc",
         "patchSetId": 2
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "It\u0027s true that a more complex instruction involving a shift and ALU operation may restrict the pipeline to which it can be issued. Each Arm core has an optimisation guide where you can see this, for example Cortex-A72: https://developer.arm.com/docs/uan0016/latest/cortex-a72-software-optimization-guide-application-note-uan-0016a (section 3.3)\n\nRodolph\u0027s pointed out to me a similar solution that overcomes this:\n  // Sign extend tag bit to entire register.\n  Sbfx(tag, destination, 0, kSmiTagSize);\n\n  // Set masked_root to kRootRegister where tag bit is clear, zero otherwise.\n  Bic(masked_root, kRootRegister, tag);\n\n  // Add destination onto the resulting zero or kRootRegister value.\n  Add(destination, masked_root, destination);\n\nIf you\u0027re not using Ldrsw, the Add will be the SXTW form, as in your original code.",
       "parentUuid": "6c9ce227_65196524",
+      "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57592e50_9742ef99",
+        "filename": "src/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2805,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-30T11:51:47Z",
+      "side": 1,
+      "message": "Awesome! Thanks! (however, instead of Bic we need an And here).",
+      "parentUuid": "a56dbd24_6f590b9e",
       "revId": "14db1ccea69c78035374217734c49edc8d373b1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
