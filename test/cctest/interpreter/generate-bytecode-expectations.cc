@@ -17,6 +17,8 @@
 
 #ifdef V8_OS_POSIX
 #include <dirent.h>
+#elif V8_OS_WIN
+#include <filesystem>
 #endif
 
 using v8::internal::interpreter::BytecodeExpectationsPrinter;
@@ -25,9 +27,7 @@ using v8::internal::interpreter::BytecodeExpectationsPrinter;
 
 namespace {
 
-#ifdef V8_OS_POSIX
 const char* kGoldenFilesPath = "test/cctest/interpreter/bytecode_expectations/";
-#endif
 
 class ProgramOptions final {
  public:
@@ -129,8 +129,6 @@ bool ParseBoolean(const char* string) {
 
 const char* BooleanToString(bool value) { return value ? "yes" : "no"; }
 
-#ifdef V8_OS_POSIX
-
 bool StrEndsWith(const char* string, const char* suffix) {
   int string_size = i::StrLength(string);
   int suffix_size = i::StrLength(suffix);
@@ -138,6 +136,8 @@ bool StrEndsWith(const char* string, const char* suffix) {
 
   return strcmp(string + (string_size - suffix_size), suffix) == 0;
 }
+
+#ifdef V8_OS_POSIX
 
 bool CollectGoldenFiles(std::vector<std::string>* golden_file_list,
                         const char* directory_path) {
@@ -159,7 +159,24 @@ bool CollectGoldenFiles(std::vector<std::string>* golden_file_list,
   return true;
 }
 
-#endif  // V8_OS_POSIX
+#elif V8_OS_WIN
+
+bool CollectGoldenFiles(std::vector<std::string>* golden_file_list,
+                        const char* directory_path) {
+  std::string path(directory_path);
+  for (const auto& entry :
+       std::experimental::filesystem::directory_iterator(path)) {
+    std::string file_name(entry.path().filename().string());
+    if (StrEndsWith(file_name.c_str(), ".golden")) {
+      std::string golden_filename(kGoldenFilesPath);
+      golden_filename += file_name;
+      golden_file_list->push_back(golden_filename);
+    }
+  }
+  return true;
+}
+
+#endif
 
 // static
 ProgramOptions ProgramOptions::FromCommandLine(int argc, char** argv) {
@@ -210,7 +227,7 @@ ProgramOptions ProgramOptions::FromCommandLine(int argc, char** argv) {
   }
 
   if (options.rebaseline_ && options.input_filenames_.empty()) {
-#ifdef V8_OS_POSIX
+#if defined(V8_OS_POSIX) || defined(V8_OS_WIN)
     if (options.verbose_) {
       std::cout << "Looking for golden files in " << kGoldenFilesPath << '\n';
     }
