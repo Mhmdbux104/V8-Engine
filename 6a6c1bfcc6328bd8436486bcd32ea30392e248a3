@@ -22,6 +22,30 @@
       "revId": "6a6c1bfcc6328bd8436486bcd32ea30392e248a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fab5ceb_897c2fa7",
+        "filename": "infra/config/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-30T15:27:18Z",
+      "side": 0,
+      "message": "IIUC currently, we won\u0027t have CQ on infra/config, so we\u0027d need to add another section into commit-queue.cfg. As for LUCI config validation, we do have a presubmit on infra/config branch, so it should at least run it during CL upload.",
+      "parentUuid": "b06c7cbd_5155cb41",
+      "range": {
+        "startLine": 16,
+        "startChar": 30,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "6a6c1bfcc6328bd8436486bcd32ea30392e248a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
