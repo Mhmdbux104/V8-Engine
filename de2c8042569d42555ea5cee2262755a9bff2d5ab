@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39b11e75_0f56683d",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-30T12:08:27Z",
+      "side": 1,
+      "message": "nit: context could be implicit",
+      "revId": "de2c8042569d42555ea5cee2262755a9bff2d5ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a090d7ab_5804b58a",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-30T12:08:27Z",
+      "side": 1,
+      "message": "nit: remove else",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "de2c8042569d42555ea5cee2262755a9bff2d5ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "267aa330_f519df59",
+        "filename": "src/builtins/string-startswith.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-30T12:08:27Z",
+      "side": 1,
+      "message": "nit: can be const.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 57
+      },
+      "revId": "de2c8042569d42555ea5cee2262755a9bff2d5ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
