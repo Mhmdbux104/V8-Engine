@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed18a2df_9603d3eb",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-30T10:41:31Z",
+      "side": 1,
+      "message": "Outdated comment",
+      "range": {
+        "startLine": 945,
+        "startChar": 24,
+        "endLine": 949,
+        "endChar": 58
+      },
+      "revId": "702dfbc5f8623f5a4ecf30bc06c091ab3998c56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f44d0d4_931dcef1",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-30T10:41:31Z",
+      "side": 1,
+      "message": "Should we clear key_list_prev, key_list_next to keep the WeakCell in consistent state?",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 5
+      },
+      "revId": "702dfbc5f8623f5a4ecf30bc06c091ab3998c56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5f4850_3824ff36",
+        "filename": "src/objects/js-weak-refs-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-30T10:41:31Z",
+      "side": 1,
+      "message": "If concurrent GC discovers this WeakCell and its target is dead, the Nullify in the GC atomic pause will try to remove the WeakCell from the active_cells and add to cleared_cells.\n\nShould we prevent this from happening for the unregistered WeakCells?",
+      "range": {
+        "startLine": 235,
+        "startChar": 15,
+        "endLine": 235,
+        "endChar": 47
+      },
+      "revId": "702dfbc5f8623f5a4ecf30bc06c091ab3998c56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
