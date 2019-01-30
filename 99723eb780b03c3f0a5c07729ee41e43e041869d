@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b24c9b2_adfe37c5",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T11:27:45Z",
+      "side": 1,
+      "message": "I thought more about adding an extra Directory here:\nhttps://cs.chromium.org/chromium/src/v8/tools/testrunner/PRESUBMIT.py?l\u003d6\n\nwith just the one new unitttest whitelisted. This will only run the tests if we actually make changes in that subfolder.\n\nI actually wonder if we might run run_tests_test.py twice?",
+      "revId": "99723eb780b03c3f0a5c07729ee41e43e041869d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

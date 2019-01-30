@@ -498,6 +498,30 @@
     },
     {
       "key": {
+        "uuid": "20eba03d_21c3d920",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T11:27:45Z",
+      "side": 1,
+      "message": "Fair enough, still test_return_result_after_running_variants should also assert the correct loaded_tests.",
+      "parentUuid": "3e4449ca_daeca50d",
+      "range": {
+        "startLine": 111,
+        "startChar": 28,
+        "endLine": 111,
+        "endChar": 41
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4fb8680_493322bb",
         "filename": "tools/testrunner/testproc/variant_unittest.py",
         "patchSetId": 9
