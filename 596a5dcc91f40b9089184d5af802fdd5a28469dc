@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69ee1891_e18643c1",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-30T11:53:00Z",
+      "side": 1,
+      "message": "SetUseFlags or so",
+      "revId": "596a5dcc91f40b9089184d5af802fdd5a28469dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b8feeda_a1040007",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-30T11:53:00Z",
+      "side": 1,
+      "message": "The original code is a little more descriptive which is nice. Can we for the branchy versions not simply pass in the bool rather than conditionally calling the function?",
+      "revId": "596a5dcc91f40b9089184d5af802fdd5a28469dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
