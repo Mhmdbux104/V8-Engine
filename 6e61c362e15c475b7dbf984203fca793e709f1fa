@@ -114,6 +114,30 @@
     },
     {
       "key": {
+        "uuid": "d8a62612_fc8e4cb2",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T13:46:34Z",
+      "side": 1,
+      "message": "Split this format change (and a few others) out into https://crrev.com/c/1445980.",
+      "parentUuid": "3f7cd2c6_56126026",
+      "range": {
+        "startLine": 370,
+        "startChar": 39,
+        "endLine": 370,
+        "endChar": 40
+      },
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5bde601_a629054b",
         "filename": "test/mjsunit/mjsunit.js",
         "patchSetId": 3
