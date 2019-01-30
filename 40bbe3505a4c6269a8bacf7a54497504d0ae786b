@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c4fe90f_97a3169e",
+        "filename": "src/frames-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-01-30T05:56:19Z",
+      "side": 1,
+      "message": "Nit: The two methods seem inconsistent - in one case, {offset} already contains fp(), in the other it does not.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 1
+      },
+      "revId": "40bbe3505a4c6269a8bacf7a54497504d0ae786b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "301488dd_8bf0c574",
+        "filename": "src/frames.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-01-30T05:56:19Z",
+      "side": 1,
+      "message": "This looks a bit funny - we do not do that for the other frames (where GetExpression does not make sense).",
+      "range": {
+        "startLine": 1096,
+        "startChar": 2,
+        "endLine": 1096,
+        "endChar": 47
+      },
+      "revId": "40bbe3505a4c6269a8bacf7a54497504d0ae786b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
