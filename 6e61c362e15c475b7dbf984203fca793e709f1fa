@@ -16,6 +16,132 @@
       "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8c48d4d_6551de37",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-30T13:05:14Z",
+      "side": 1,
+      "message": "What is the motivation to change the formatting here?",
+      "range": {
+        "startLine": 370,
+        "startChar": 39,
+        "endLine": 370,
+        "endChar": 40
+      },
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5bde601_a629054b",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-30T13:05:14Z",
+      "side": 1,
+      "message": "Why is this change necessary here? If `success` is not callable, then it will crash anyways when it gets called.",
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "668e9636_a66a6a47",
+        "filename": "test/mjsunit/mjsunit.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-30T13:05:14Z",
+      "side": 1,
+      "message": "Why is this better than `if (success)`?",
+      "range": {
+        "startLine": 595,
+        "startChar": 16,
+        "endLine": 595,
+        "endChar": 37
+      },
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16bba21b_0c8048da",
+        "filename": "test/mjsunit/wasm/async-compile.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-30T13:05:14Z",
+      "side": 1,
+      "message": "I think we can assume here that `msg` is of type string. If you think we have to guarantee it, we could add an assertEquals(typeof msg, \u0027string\u0027); here.",
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d2f0a2_22dd865b",
+        "filename": "test/mjsunit/wasm/async-compile.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-30T13:05:14Z",
+      "side": 1,
+      "message": "Personally I prefer these functions to be inlined in assertPromiseResult by now. I can accept either way.",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "501b0234_8415937c",
+        "filename": "test/mjsunit/wasm/errors.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-30T13:05:14Z",
+      "side": 1,
+      "message": "Nit: could you not just use `b.instantiate` here?",
+      "range": {
+        "startLine": 155,
+        "startChar": 32,
+        "endLine": 155,
+        "endChar": 53
+      },
+      "revId": "6e61c362e15c475b7dbf984203fca793e709f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
