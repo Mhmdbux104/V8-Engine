@@ -379,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "c70a841a_253405c1",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T11:19:49Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "f47a5931_787d5b95",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e39765a_749b3082",
         "filename": "tools/testrunner/testproc/variant_unittest.py",
         "patchSetId": 9
@@ -450,6 +474,30 @@
     },
     {
       "key": {
+        "uuid": "3e4449ca_daeca50d",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T11:19:49Z",
+      "side": 1,
+      "message": "Harder to read, tests different behavior",
+      "parentUuid": "e8744b28_0d8156ea",
+      "range": {
+        "startLine": 111,
+        "startChar": 28,
+        "endLine": 111,
+        "endChar": 41
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4fb8680_493322bb",
         "filename": "tools/testrunner/testproc/variant_unittest.py",
         "patchSetId": 9
@@ -509,6 +557,30 @@
       "side": 1,
       "message": "Wouldn\u0027t you know this by checking that the 4th is not in the \"loaded\" set?",
       "parentUuid": "f701d53d_690694a0",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 35
+      },
+      "revId": "ffc50ecce6b2ffac6337f5c74548c96d43fe9dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c6cb0a5_203d12c1",
+        "filename": "tools/testrunner/testproc/variant_unittest.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-01-30T11:19:49Z",
+      "side": 1,
+      "message": "discussed offline, not the case for filtered but sent tests",
+      "parentUuid": "06928290_f8d3eeaa",
       "range": {
         "startLine": 116,
         "startChar": 4,
