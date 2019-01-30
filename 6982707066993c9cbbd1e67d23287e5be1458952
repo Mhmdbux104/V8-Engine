@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "356d0ca2_4bceef1f",
+        "filename": "test/mjsunit/regress/wasm/regress-775366.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-30T16:12:39Z",
+      "side": 1,
+      "message": "I wonder if you should just inline the raw values here, with comments next to them.",
+      "revId": "6982707066993c9cbbd1e67d23287e5be1458952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
