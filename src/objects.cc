@@ -5105,14 +5105,69 @@ Map Map::TryUpdateSlow(Isolate* isolate, Map old_map) {
   return root_map->TryReplayPropertyTransitions(isolate, old_map);
 }
 
+namespace {
+
+struct IntegrityLevelTransitionInfo {
+  explicit IntegrityLevelTransitionInfo(Map map)
+      : integrity_level_source_map(map) {}
+
+  bool has_integrity_level_transition = false;
+  PropertyAttributes integrity_level = NONE;
+  Map integrity_level_source_map;
+  Symbol integrity_level_symbol;
+};
+
+IntegrityLevelTransitionInfo DetectIntegrityLevelTransitions(
+    Map map, Isolate* isolate, DisallowHeapAllocation* no_allocation) {
+  IntegrityLevelTransitionInfo info(map);
+
+  DCHECK(!map->is_extensible());
+  Map source_map = Map::cast(map->GetBackPointer());
+
+  ReadOnlyRoots roots(isolate);
+  TransitionsAccessor transitions(isolate, source_map, no_allocation);
+  if (transitions.SearchSpecial(roots.frozen_symbol()) == map) {
+    info.integrity_level = FROZEN;
+    info.integrity_level_symbol = roots.frozen_symbol();
+  } else if (transitions.SearchSpecial(roots.sealed_symbol()) == map) {
+    info.integrity_level = SEALED;
+    info.integrity_level_symbol = roots.sealed_symbol();
+  } else {
+    CHECK_EQ(transitions.SearchSpecial(roots.nonextensible_symbol()), map);
+    info.integrity_level = NONE;
+    info.integrity_level_symbol = roots.nonextensible_symbol();
+  }
+
+  // Skip all the other integrity level transitions.
+  while (!source_map->is_extensible()) {
+    source_map = Map::cast(source_map->GetBackPointer());
+  }
+
+  info.has_integrity_level_transition = true;
+  info.integrity_level_source_map = source_map;
+
+  return info;
+}
+
+}  // namespace
+
 Map Map::TryReplayPropertyTransitions(Isolate* isolate, Map old_map) {
   DisallowHeapAllocation no_allocation;
   DisallowDeoptimization no_deoptimization(isolate);
 
+  IntegrityLevelTransitionInfo info(old_map);
+  DescriptorArray old_descriptors = old_map->instance_descriptors();
+
+  if (is_extensible() != old_map.is_extensible()) {
+    DCHECK(!old_map->is_extensible());
+    DCHECK(is_extensible());
+    info = DetectIntegrityLevelTransitions(old_map, isolate, &no_allocation);
+    old_descriptors = info.integrity_level_source_map->instance_descriptors();
+  }
+
   int root_nof = NumberOfOwnDescriptors();
 
   int old_nof = old_map->NumberOfOwnDescriptors();
-  DescriptorArray old_descriptors = old_map->instance_descriptors();
 
   Map new_map = *this;
   for (int i = root_nof; i < old_nof; ++i) {
@@ -5177,6 +5232,10 @@ Map Map::TryReplayPropertyTransitions(Isolate* isolate, Map old_map) {
     }
   }
   if (new_map->NumberOfOwnDescriptors() != old_nof) return Map();
+  if (info.has_integrity_level_transition) {
+    new_map = TransitionsAccessor(isolate, new_map, &no_allocation)
+                  .SearchSpecial(info.integrity_level_symbol);
+  }
   return new_map;
 }
 
@@ -12665,7 +12724,13 @@ bool CheckEquivalent(const Map first, const Map second) {
 }  // namespace
 
 bool Map::EquivalentToForTransition(const Map other) const {
-  if (!CheckEquivalent(*this, other)) return false;
+  CHECK_EQ(GetConstructor(), other->GetConstructor());
+  CHECK_EQ(instance_type(), other->instance_type());
+  CHECK_EQ(bit_field(), other->bit_field());
+  CHECK_EQ(has_hidden_prototype(), other->has_hidden_prototype());
+
+  if (new_target_is_base() != other->new_target_is_base()) return false;
+  if (prototype() != other->prototype()) return false;
   if (instance_type() == JS_FUNCTION_TYPE) {
     // JSFunctions require more checks to ensure that sloppy function is
     // not equivalent to strict function.

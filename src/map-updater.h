@@ -63,11 +63,17 @@ class MapUpdater {
   Handle<Map> Update();
 
  private:
-  enum State { kInitialized, kAtRootMap, kAtTargetMap, kEnd };
+  enum State {
+    kInitialized,
+    kAtRootMap,
+    kAtTargetMap,
+    kAtIntegrityLevelSource,
+    kEnd
+  };
 
   // Try to reconfigure property in-place without rebuilding transition tree
   // and creating new maps. See implementation for details.
-  State TryRecofigureToDataFieldInplace();
+  State TryReconfigureToDataFieldInplace();
 
   // Step 1.
   // - Search the root of the transition tree using FindRootMap.
@@ -101,6 +107,7 @@ class MapUpdater {
   //   and replace its transition tree with a new branch for the updated
   //   descriptors.
   State ConstructNewMap();
+  State ConstructNewMapWithIntegrityLevelTransition();
 
   // When a requested reconfiguration can not be done the result is a copy
   // of |old_map_| where every field has |Tagged| representation and |Any|
@@ -143,6 +150,8 @@ class MapUpdater {
                        Representation new_representation,
                        Handle<FieldType> new_field_type);
 
+  void SaveIntegrityLevelTransitions();
+
   Isolate* isolate_;
   Handle<Map> old_map_;
   Handle<DescriptorArray> old_descriptors_;
@@ -150,6 +159,12 @@ class MapUpdater {
   Handle<Map> target_map_;
   Handle<Map> result_map_;
   int old_nof_;
+
+  // Integrity level transitions.
+  bool has_integrity_level_transition_ = false;
+  PropertyAttributes integrity_level_ = NONE;
+  Handle<Symbol> integrity_level_symbol_;
+  Handle<Map> integrity_source_map_;
 
   State state_ = kInitialized;
   ElementsKind new_elements_kind_;
