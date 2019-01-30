@@ -46,6 +46,30 @@
       "revId": "c9564529c74a8e22e91eced8f64d505a6561597f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3746fb12_b1aa4f5f",
+        "filename": "src/snapshot/startup-serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2019-01-30T09:39:18Z",
+      "side": 1,
+      "message": "Yup. Let\u0027s more more strict here.",
+      "parentUuid": "1859b53b_6aaf0179",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "c9564529c74a8e22e91eced8f64d505a6561597f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
