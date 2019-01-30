@@ -16,6 +16,24 @@
       "revId": "e4a17e85e6f9cad540f9833bf522401957dee7da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1efbc27a_59c1ba82",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2733,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-30T10:51:13Z",
+      "side": 1,
+      "message": "I think the rule is that for any .cc file, all header files which get included in the .cc file also have to be available. This includes header files where the `#include` is guarded by an `#ifdef`.\n\nHere we satisfy this condition. If the .cc file is available, also the header file is available. Whenever the header file is not available, also the .cc file is not included.",
+      "parentUuid": "9b963803_cd46888f",
+      "revId": "e4a17e85e6f9cad540f9833bf522401957dee7da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
