@@ -16,6 +16,24 @@
       "revId": "6982707066993c9cbbd1e67d23287e5be1458952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b713c5_68611006",
+        "filename": "test/mjsunit/regress/wasm/regress-775366.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2019-01-30T17:18:18Z",
+      "side": 1,
+      "message": "It looks pretty clear to me and I think that\u0027s pretty much the only calling place for the bytes function, but I don\u0027t think it\u0027s worth updating it?",
+      "parentUuid": "356d0ca2_4bceef1f",
+      "revId": "6982707066993c9cbbd1e67d23287e5be1458952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

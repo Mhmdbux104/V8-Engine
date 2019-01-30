@@ -22,6 +22,30 @@
       "revId": "e3808ad0ac1630be491002b50cac606cee3350a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92888a2_d9ad005a",
+        "filename": "test/message/fail/wasm-function-name.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2019-01-30T17:18:18Z",
+      "side": 1,
+      "message": "Yes I agree, also that will make it more future proof.",
+      "parentUuid": "798f3221_010d611f",
+      "range": {
+        "startLine": 4,
+        "startChar": 21,
+        "endLine": 4,
+        "endChar": 23
+      },
+      "revId": "e3808ad0ac1630be491002b50cac606cee3350a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
