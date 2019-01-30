@@ -16,6 +16,24 @@
       "revId": "601e1861415b2abaf494ccf6c556b13392482410",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb22cd79_991ba0bb",
+        "filename": "test/cctest/compiler/serializer-tester.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2019-01-30T08:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc6a2fb_5963711c",
+      "revId": "601e1861415b2abaf494ccf6c556b13392482410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
