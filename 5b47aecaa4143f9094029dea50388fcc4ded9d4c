@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd41dc38_7b0fa82f",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-30T12:27:45Z",
+      "side": 1,
+      "message": "Can you add tests for indirect calls as well?",
+      "revId": "5b47aecaa4143f9094029dea50388fcc4ded9d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

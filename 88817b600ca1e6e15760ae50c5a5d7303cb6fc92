@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e9ee3a9_e90ca4a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-30T12:27:45Z",
+      "side": 1,
+      "message": "Could you add a tag to the CL title, so that people who read quickly over CLs know in which area they made changes? In this case, the tag would be [wasm] I guess:\n\n[wasm] Tail Call implementation",
+      "revId": "88817b600ca1e6e15760ae50c5a5d7303cb6fc92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
