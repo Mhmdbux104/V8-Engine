@@ -16,6 +16,24 @@
       "revId": "25441388fc87c785611b7caf4e4c3e2d831a3443",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d16b229_0abc02a4",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-01-30T11:40:31Z",
+      "side": 1,
+      "message": "Done, 80 character, on the spot, achievement unlocked! :)",
+      "parentUuid": "e452b4d0_ea737a7a",
+      "revId": "25441388fc87c785611b7caf4e4c3e2d831a3443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
