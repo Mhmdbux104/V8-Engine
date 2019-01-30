@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cca81bba_427d7617",
+        "filename": "tools/testrunner/PRESUBMIT.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-01-30T12:46:46Z",
+      "side": 1,
+      "message": "This overwrites the previous tests. You should use +\u003d",
+      "revId": "c6c4609932b6b78444634597f993e1dcf0909268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
