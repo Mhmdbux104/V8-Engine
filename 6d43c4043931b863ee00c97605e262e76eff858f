@@ -225,6 +225,24 @@
     },
     {
       "key": {
+        "uuid": "63e4805b_afb6f722",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T12:45:30Z",
+      "side": 1,
+      "message": "For CallFunction we actually *use* the decoded values. Here, we don\u0027t: we always return {0, 0}. So no need to decode them.",
+      "parentUuid": "33aaaea9_a5097125",
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b011f45_107ac723",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 14
@@ -254,6 +272,24 @@
       "side": 1,
       "message": "Same as for ReturnCall. There is an immediate here.",
       "parentUuid": "9b011f45_107ac723",
+      "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec121f27_dd64af8c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T12:45:30Z",
+      "side": 1,
+      "message": "Same as above: If the immediate is not being used, why decode it?",
+      "parentUuid": "f7a8b65f_2637797c",
       "revId": "6d43c4043931b863ee00c97605e262e76eff858f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

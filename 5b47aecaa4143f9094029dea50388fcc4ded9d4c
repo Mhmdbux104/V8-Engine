@@ -2,6 +2,131 @@
   "comments": [
     {
       "key": {
+        "uuid": "4db79971_6196f3ee",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T12:45:30Z",
+      "side": 1,
+      "message": "Please fix naming (capitalize), and I would propose a name which tells more about the functionality of this method. Maybe \"PrepareCall\"?",
+      "range": {
+        "startLine": 1343,
+        "startChar": 7,
+        "endLine": 1343,
+        "endChar": 16
+      },
+      "revId": "5b47aecaa4143f9094029dea50388fcc4ded9d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73708251_6a9bbc31",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T12:45:30Z",
+      "side": 1,
+      "message": "Missing period.",
+      "revId": "5b47aecaa4143f9094029dea50388fcc4ded9d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b538035d_e3c546e8",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T12:45:30Z",
+      "side": 1,
+      "message": "Missing period.",
+      "revId": "5b47aecaa4143f9094029dea50388fcc4ded9d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d874ce7_8b883c35",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T12:45:30Z",
+      "side": 1,
+      "message": "Missing period.",
+      "revId": "5b47aecaa4143f9094029dea50388fcc4ded9d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd9a143b_0c2221e8",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2618,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T12:45:30Z",
+      "side": 1,
+      "message": "This is still too much duplication. Please try to factor out common parts.",
+      "revId": "5b47aecaa4143f9094029dea50388fcc4ded9d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3fc46c2_7b134fe3",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2666,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T12:45:30Z",
+      "side": 1,
+      "message": "This is too much nesting. Please either extract stuff to common methods, or introduce another function to be called from here.",
+      "revId": "5b47aecaa4143f9094029dea50388fcc4ded9d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72da1936_e3725e2c",
+        "filename": "test/cctest/compiler/value-helper.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T12:45:30Z",
+      "side": 1,
+      "message": "There is duplication in this array, and I am still not convinced that this needs to live in this global header.",
+      "revId": "5b47aecaa4143f9094029dea50388fcc4ded9d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd41dc38_7b0fa82f",
         "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
         "patchSetId": 26
