@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0305f74b_0f303591",
+        "filename": "src/wasm/wasm-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2019-01-30T12:36:03Z",
+      "side": 1,
+      "message": "I wonder if it would be nicer to add a {WasmOpcodes::CanThrow} method, and use this here instead of integrating this in the switch. WDYT?",
+      "revId": "c3b665a210ef000368351252d76267aebd7a75c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
