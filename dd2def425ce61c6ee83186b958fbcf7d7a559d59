@@ -34,6 +34,24 @@
       "revId": "dd2def425ce61c6ee83186b958fbcf7d7a559d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa568bc9_309952c0",
+        "filename": "test/mjsunit/wasm/wasm-constants.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1229060
+      },
+      "writtenOn": "2019-01-30T14:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae3e435_9d8a9865",
+      "revId": "dd2def425ce61c6ee83186b958fbcf7d7a559d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
