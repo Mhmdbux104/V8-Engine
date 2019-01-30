@@ -1063,10 +1063,9 @@ void AsyncCompileJob::FinishCompile() {
   FinishModule();
 }
 
-void AsyncCompileJob::AsyncCompileFailed(const char* context,
-                                         const WasmError& error) {
-  ErrorThrower thrower(isolate_, "AsyncCompile");
-  thrower.CompileFailed(context, error);
+void AsyncCompileJob::AsyncCompileFailed(const WasmError& error) {
+  ErrorThrower thrower(isolate_, "WebAssembly.compile()");
+  thrower.CompileFailed(error);
   // {job} keeps the {this} pointer alive.
   std::shared_ptr<AsyncCompileJob> job =
       isolate_->wasm_engine()->RemoveCompileJob(this);
@@ -1292,7 +1291,7 @@ class AsyncCompileJob::DecodeFail : public CompileStep {
   void RunInForeground(AsyncCompileJob* job) override {
     TRACE_COMPILE("(1b) Decoding failed.\n");
     // {job_} is deleted in AsyncCompileFailed, therefore the {return}.
-    return job->AsyncCompileFailed("Wasm decoding failed", error_);
+    return job->AsyncCompileFailed(error_);
   }
 };
 
@@ -1354,7 +1353,7 @@ class AsyncCompileJob::CompileFailed : public CompileStep {
 
   void RunInForeground(AsyncCompileJob* job) override {
     TRACE_COMPILE("(4b) Compilation Failed...\n");
-    return job->AsyncCompileFailed("Async compilation failed", error_);
+    return job->AsyncCompileFailed(error_);
   }
 
  private:
