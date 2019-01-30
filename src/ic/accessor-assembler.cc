@@ -3218,6 +3218,37 @@ void AccessorAssembler::GenerateLoadIC_Megamorphic() {
   Node* vector = Parameter(Descriptor::kVector);
   Node* context = Parameter(Descriptor::kContext);
 
+  TNode<Map> receiver_map = LoadReceiverMap(receiver);
+  TNode<Int32T> instance_type = LoadMapInstanceType(receiver_map);
+  Label if_cache(this);
+
+  // Receivers requiring non-standard accesses (interceptors, access
+  // checks, strings and string wrappers) are handled in the runtime.
+  GotoIf(IsSpecialReceiverInstanceType(instance_type), &if_cache);
+
+  // Check if the receiver has fast or slow properties.
+  Node* bitfield3 = LoadMapBitField3(receiver_map);
+  GotoIf(IsSetWord32<Map::IsDictionaryMapBit>(bitfield3), &if_cache);
+
+  Label if_descriptor_found(this);
+  TVARIABLE(IntPtrT, var_name_index);
+  TNode<DescriptorArray> descriptors = LoadMapDescriptors(receiver_map);
+  DescriptorLookup(name, descriptors, bitfield3, &if_descriptor_found,
+                   &var_name_index, &if_cache);
+
+  BIND(&if_descriptor_found);
+  {
+    VARIABLE(var_details, MachineRepresentation::kWord32);
+    VARIABLE(var_value, MachineRepresentation::kTagged);
+    LoadPropertyFromFastObject(receiver, receiver_map, descriptors,
+                               var_name_index.value(), &var_details,
+                               &var_value);
+    Node* value = CallGetterIfAccessor(var_value.value(), var_details.value(),
+                                       context, receiver, &if_cache);
+    Return(value);
+  }
+
+  BIND(&if_cache);
   ExitPoint direct_exit(this);
   TVARIABLE(MaybeObject, var_handler);
   Label if_handler(this, &var_handler), miss(this, Label::kDeferred);
