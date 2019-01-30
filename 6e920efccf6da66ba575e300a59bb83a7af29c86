@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65789fde_990847c7",
+        "filename": "src/keys.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-30T09:45:35Z",
+      "side": 1,
+      "message": "nit: single line return\n\n  if (enum_length \u003d\u003d 0) return;",
+      "revId": "6e920efccf6da66ba575e300a59bb83a7af29c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0bca0d1_7ffba68e",
+        "filename": "src/keys.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2019-01-30T09:45:35Z",
+      "side": 1,
+      "message": "Did you figure out what object it was that we tried to set the enum cache?\n\nDepending on how many objects are in the snapshot it might make more sense to pre-initialize the enum cache there, so we don\u0027t have to copy out the descriptor array into RW memory.",
+      "revId": "6e920efccf6da66ba575e300a59bb83a7af29c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
