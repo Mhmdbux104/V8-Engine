@@ -22,6 +22,30 @@
       "revId": "b022e825bd9f45279bb0c493a9081804f17455ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48c00a0e_1dc3b675",
+        "filename": "src/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-30T09:27:17Z",
+      "side": 1,
+      "message": "Yes, this runs 1. during mksnapshot and 2. in Isolate::Init (debug-only)",
+      "parentUuid": "baebdce6_8456a41c",
+      "range": {
+        "startLine": 275,
+        "startChar": 19,
+        "endLine": 275,
+        "endChar": 31
+      },
+      "revId": "b022e825bd9f45279bb0c493a9081804f17455ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
