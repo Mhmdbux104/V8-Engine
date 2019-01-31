@@ -140,6 +140,7 @@ Handle<Object> UnicodeKeywordValue(Isolate* isolate, Handle<JSLocale> locale,
 bool InRange(size_t value, size_t start, size_t end) {
   return (start <= value) && (value <= end);
 }
+
 bool InRange(char value, char start, char end) {
   return (start <= value) && (value <= end);
 }
@@ -163,28 +164,96 @@ bool IsDigit(const std::string& str, size_t min, size_t max) {
                       [](char c) -> bool { return InRange(c, '0', '9'); });
 }
 
-bool ValidateLanguageProduction(const std::string& value) {
-  // language      = 2*3ALPHA            ; shortest ISO 639 code
-  //                 ["-" extlang]       ; sometimes followed by
-  //                                     ; extended language subtags
-  //               / 4ALPHA              ; or reserved for future use
-  //               / 5*8ALPHA            ; or registered language subtag
-  //
-  // extlang       = 3ALPHA              ; selected ISO 639 codes
-  //                 *2("-" 3ALPHA)      ; permanently reserved
-  // TODO(ftang) not handling the [extlang] yet
-  return IsAlpha(value, 2, 8);
+bool IsAlphanum(const std::string& str, size_t min, size_t max) {
+  return IsCheckRange(str, min, max, [](char c) -> bool {
+    return InRange(c, 'a', 'z') || InRange(c, 'A', 'Z') || InRange(c, '0', '9');
+  });
 }
 
-bool ValidateScriptProduction(const std::string& value) {
-  // script        = 4ALPHA              ; ISO 15924 code
+bool IsUnicodeLanguageSubtag(const std::string& value) {
+  // unicode_language_subtag = alpha{2,3} | alpha{5,8};
+  return IsAlpha(value, 2, 3) || IsAlpha(value, 5, 8);
+}
+
+bool IsUnicodeScriptSubtag(const std::string& value) {
+  // unicode_script_subtag = alpha{4} ;
   return IsAlpha(value, 4, 4);
 }
 
-bool ValidateRegionProduction(const std::string& value) {
-  // region        = 2ALPHA              ; ISO 3166-1 code
-  //               / 3DIGIT              ; UN M.49 code
+bool IsUnicodeRegionSubtag(const std::string& value) {
+  // unicode_region_subtag = (alpha{2} | digit{3});
   return IsAlpha(value, 2, 2) || IsDigit(value, 3, 3);
+}
+
+bool IsDigitAlphanum3(const std::string& value) {
+  return value.length() == 4 && InRange(value[0], '0', '9') &&
+         IsAlphanum(value.substr(1), 3, 3);
+}
+
+bool IsUnicodeVariantSubtag(const std::string& value) {
+  // unicode_variant_subtag = (alphanum{5,8} | digit alphanum{3}) ;
+  return IsAlphanum(value, 5, 8) || IsDigitAlphanum3(value);
+}
+
+bool IsExtensionSingleton(const std::string& value) {
+  return IsAlphanum(value, 1, 1);
+}
+
+// TODO(ftang) Replace the following check w/ icu::LocaleBuilder
+// once ICU64 land in March 2019.
+bool StartsWithUnicodeLanguageId(const std::string& value) {
+  // unicode_language_id =
+  // unicode_language_subtag (sep unicode_script_subtag)?
+  //   (sep unicode_region_subtag)? (sep unicode_variant_subtag)* ;
+  size_t field1_end = value.find("-");
+  // Check the first field.
+  if (field1_end == std::string::npos) {
+    return IsUnicodeLanguageSubtag(value);
+  }
+  if (!IsUnicodeLanguageSubtag(value.substr(0, field1_end))) return false;
+
+  // Check the second field.
+  size_t field2_end = value.find("-", field1_end + 1);
+  if (field2_end == std::string::npos) {
+    std::string field2 = value.substr(field1_end + 1);
+    return IsUnicodeScriptSubtag(field2) || IsUnicodeRegionSubtag(field2) ||
+           IsUnicodeVariantSubtag(field2);
+  }
+  std::string field2 =
+      value.substr(field1_end + 1, field2_end - field1_end - 1);
+  if (!(IsUnicodeScriptSubtag(field2) || IsUnicodeRegionSubtag(field2) ||
+        IsUnicodeVariantSubtag(field2) || IsExtensionSingleton(field2))) {
+    return false;
+  }
+  // Return true once we hit extension singleton.
+  if (IsExtensionSingleton(field2)) return true;
+
+  // Check the third field.
+  size_t field3_end = value.find("-", field2_end + 1);
+  if (field3_end == std::string::npos) {
+    std::string field3 = value.substr(field2_end + 1);
+    return (IsUnicodeScriptSubtag(field2) && IsUnicodeRegionSubtag(field3)) ||
+           IsUnicodeVariantSubtag(field3);
+  }
+  std::string field3 =
+      value.substr(field2_end + 1, field3_end - field2_end - 1);
+  if (!((IsUnicodeScriptSubtag(field2) && IsUnicodeRegionSubtag(field3)) ||
+        IsUnicodeVariantSubtag(field3) || IsExtensionSingleton(field3))) {
+    return false;
+  }
+  // Return true once we hit extension singleton.
+  if (IsExtensionSingleton(field3)) return true;
+
+  // Check the fourth field.
+  size_t field4_end = value.find("-", field3_end + 1);
+  if (field4_end == std::string::npos) {
+    std::string field4 = value.substr(field3_end + 1);
+    return IsUnicodeVariantSubtag(field4);
+  }
+  std::string field4 =
+      value.substr(field3_end + 1, field4_end - field3_end - 1);
+  // Only check the first variant.
+  return (IsUnicodeVariantSubtag(field4) || IsExtensionSingleton(field4));
 }
 
 Maybe<icu::Locale> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
@@ -201,6 +270,11 @@ Maybe<icu::Locale> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
   CHECK_NOT_NULL(*bcp47_tag);
   // 2. If IsStructurallyValidLanguageTag(tag) is false, throw a RangeError
   // exception.
+  if (!StartsWithUnicodeLanguageId(*bcp47_tag)) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewRangeError(MessageTemplate::kLocaleBadParameters),
+        Nothing<icu::Locale>());
+  }
   UErrorCode status = U_ZERO_ERROR;
   icu::Locale icu_locale =
       icu::Locale::forLanguageTag({*bcp47_tag, bcp47_tag.length()}, status);
@@ -220,14 +294,9 @@ Maybe<icu::Locale> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
   MAYBE_RETURN(maybe_language, Nothing<icu::Locale>());
   // 4. If language is not undefined, then
   if (maybe_language.FromJust()) {
-    // a. If language does not match the language production, throw a RangeError
-    // exception.
-    // b. If language matches the grandfathered production, throw a RangeError
-    // exception.
-    // Currently ValidateLanguageProduction only take 2*3ALPHA / 4ALPHA /
-    // 5*8ALPHA and won't take 2*3ALPHA "-" extlang so none of the grandfathered
-    // will be matched.
-    if (!ValidateLanguageProduction(language_str.get())) {
+    // a. If language does not match the unicode_language_subtag production,
+    //    throw a RangeError exception.
+    if (!IsUnicodeLanguageSubtag(language_str.get())) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate, NewRangeError(MessageTemplate::kLocaleBadParameters),
           Nothing<icu::Locale>());
@@ -242,9 +311,9 @@ Maybe<icu::Locale> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
   MAYBE_RETURN(maybe_script, Nothing<icu::Locale>());
   // 6. If script is not undefined, then
   if (maybe_script.FromJust()) {
-    // a. If script does not match the script production, throw a RangeError
-    // exception.
-    if (!ValidateScriptProduction(script_str.get())) {
+    // a. If script does not match the unicode_script_subtag production, throw
+    //    a RangeError exception.
+    if (!IsUnicodeScriptSubtag(script_str.get())) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate, NewRangeError(MessageTemplate::kLocaleBadParameters),
           Nothing<icu::Locale>());
@@ -261,7 +330,7 @@ Maybe<icu::Locale> ApplyOptionsToTag(Isolate* isolate, Handle<String> tag,
   if (maybe_region.FromJust()) {
     // a. If region does not match the region production, throw a RangeError
     // exception.
-    if (!ValidateRegionProduction(region_str.get())) {
+    if (!IsUnicodeRegionSubtag(region_str.get())) {
       THROW_NEW_ERROR_RETURN_VALUE(
           isolate, NewRangeError(MessageTemplate::kLocaleBadParameters),
           Nothing<icu::Locale>());
