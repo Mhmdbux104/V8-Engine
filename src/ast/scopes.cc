@@ -1310,7 +1310,7 @@ void Scope::CollectNonLocals(DeclarationScope* max_outer_scope,
       // allocated. If we resolved variables from lazy parsed scopes, we need
       // to context allocate the var.
       ResolveTo(info, proxy, var);
-      if (!var->is_dynamic() && lookup != this) var->ForceContextAllocation();
+      var->set_force_context_allocation(!var->is_dynamic() && lookup != this);
     }
   }
 
@@ -1425,7 +1425,7 @@ void Scope::SavePreparseData(Parser* parser) {
 }
 
 void DeclarationScope::SavePreparseDataForDeclarationScope(Parser* parser) {
-  if (preparse_data_builder_ == nullptr) return;
+  DCHECK_NOT_NULL(preparse_data_builder_);
   preparse_data_builder_->SaveScopeAllocationData(this, parser);
 }
 
@@ -1739,10 +1739,9 @@ Variable* Scope::Lookup(VariableProxy* proxy, Scope* scope,
     // scope which introduces the same variable again, the resulting variable
     // remains the same.)
     if (var != nullptr) {
-      if (mode == kParsedScope && force_context_allocation &&
-          !var->is_dynamic()) {
-        var->ForceContextAllocation();
-      }
+      var->set_force_context_allocation(mode == kParsedScope &&
+                                        force_context_allocation &&
+                                        !var->is_dynamic());
       return var;
     }
 
@@ -1821,8 +1820,8 @@ Variable* Scope::LookupWith(VariableProxy* proxy, Scope* scope,
   if (!var->is_dynamic() && var->IsUnallocated()) {
     DCHECK(!scope->already_resolved_);
     var->set_is_used();
-    var->ForceContextAllocation();
-    if (proxy->is_assigned()) var->set_maybe_assigned();
+    var->set_force_context_allocation();
+    var->set_maybe_assigned(proxy->is_assigned());
   }
   if (entry_point != nullptr) entry_point->variables_.Remove(var);
   Scope* target = entry_point == nullptr ? scope : entry_point;
@@ -1988,7 +1987,7 @@ bool Scope::ResolveVariablesRecursively(ParseInfo* info) {
     DCHECK_EQ(variables_.occupancy(), 0);
     for (VariableProxy* proxy : unresolved_list_) {
       Variable* var = Lookup<kParsedScope>(proxy, outer_scope(), nullptr);
-      if (var == nullptr) {
+      if (V8_UNLIKELY(var == nullptr)) {
         info->pending_error_handler()->ReportMessageAt(
             proxy->position(), proxy->position() + 1,
             MessageTemplate::kInvalidPrivateFieldResolution, proxy->raw_name(),
@@ -1997,10 +1996,9 @@ bool Scope::ResolveVariablesRecursively(ParseInfo* info) {
         return false;
       }
       var->set_is_used();
-      if (!var->is_dynamic()) {
-        var->ForceContextAllocation();
-        if (proxy->is_assigned()) var->set_maybe_assigned();
-      }
+      bool context_allocate = !var->is_dynamic();
+      var->set_force_context_allocation(context_allocate);
+      var->set_maybe_assigned(context_allocate && proxy->is_assigned());
     }
   } else {
     // Resolve unresolved variables for this scope.
@@ -2096,7 +2094,7 @@ void DeclarationScope::AllocateParameterLocals() {
     if (has_mapped_arguments) {
       var->set_is_used();
       var->set_maybe_assigned();
-      var->ForceContextAllocation();
+      var->set_force_context_allocation();
     }
     AllocateParameter(var, i);
   }
