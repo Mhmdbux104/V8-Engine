@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aac389b_7375654b",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-01-31T14:03:12Z",
+      "side": 0,
+      "message": "spurious change?",
+      "revId": "a1cde8fb346a0a374245679afb83133bcafc705f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
