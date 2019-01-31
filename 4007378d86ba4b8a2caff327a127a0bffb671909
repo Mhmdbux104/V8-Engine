@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d0b2d1a_c2d93b33",
+        "filename": "src/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 12477,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2019-01-31T09:22:16Z",
+      "side": 0,
+      "message": "This should be moved too. Could you double check for all classes in string.h that you moved the funcs. I\u0027m too lazy to check it ;) (Esp. because I can\u0027t easily search just the right side of the diff.)",
+      "range": {
+        "startLine": 12477,
+        "startChar": 26,
+        "endLine": 12477,
+        "endChar": 34
+      },
+      "revId": "4007378d86ba4b8a2caff327a127a0bffb671909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

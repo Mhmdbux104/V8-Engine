@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e57fced1_cae70c16",
+        "filename": "src/objects/string-comparator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2019-01-31T09:22:16Z",
+      "side": 1,
+      "message": "No includes? This is suspicious, I don\u0027t think this header compiles on its own. We have a build bot which will tell you that shortly :)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 1
+      },
+      "revId": "766a4bb14f522906e8b90864581bcc19dd777b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c20cf36_25dc4481",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2019-01-31T09:22:16Z",
+      "side": 1,
+      "message": "Why this include?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "766a4bb14f522906e8b90864581bcc19dd777b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
