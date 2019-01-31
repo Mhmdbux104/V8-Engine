@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b1dc3cf_1b483224",
+        "filename": "src/objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 14272,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2019-01-31T13:55:36Z",
+      "side": 1,
+      "message": "Any reason not to use the usual StdoutStream{} \u003c\u003c ... ?",
+      "range": {
+        "startLine": 14272,
+        "startChar": 4,
+        "endLine": 14272,
+        "endChar": 13
+      },
+      "revId": "31f4baebfbebbc568e851fb8c1660ced8327fd8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
