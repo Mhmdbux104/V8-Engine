@@ -12,6 +12,7 @@
 
 #include "src/base/optional.h"
 #include "src/torque/source-positions.h"
+#include "src/torque/utils.h"
 
 namespace v8 {
 namespace internal {
@@ -42,6 +43,7 @@ namespace torque {
 #define AST_TYPE_EXPRESSION_NODE_KIND_LIST(V) \
   V(BasicTypeExpression)                      \
   V(FunctionTypeExpression)                   \
+  V(QualifiedTypeExpression)                  \
   V(UnionTypeExpression)
 
 #define AST_STATEMENT_NODE_KIND_LIST(V) \
@@ -451,6 +453,15 @@ struct FunctionTypeExpression : TypeExpression {
         return_type(return_type) {}
   std::vector<TypeExpression*> parameters;
   TypeExpression* return_type;
+};
+
+struct QualifiedTypeExpression : TypeExpression {
+  DEFINE_AST_NODE_LEAF_BOILERPLATE(QualifiedTypeExpression)
+  QualifiedTypeExpression(SourcePosition pos, TypeQualifier qualifier,
+                          TypeExpression* type)
+      : TypeExpression(kKind, pos), qualifier(qualifier), type(type) {}
+  TypeQualifier qualifier;
+  TypeExpression* type;
 };
 
 struct UnionTypeExpression : TypeExpression {

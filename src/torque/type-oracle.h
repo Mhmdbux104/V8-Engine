@@ -60,6 +60,18 @@ class TypeOracle : public ContextualClass<TypeOracle> {
     return result;
   }
 
+  static const QualifiedType* GetQualifiedType(TypeQualifier qualifier,
+                                               const Type* unqualified_type) {
+    return Get().qualified_types_.Add(
+        QualifiedType(qualifier, unqualified_type));
+  }
+  static const QualifiedType* GetTempType(const Type* unqualified_type) {
+    return GetQualifiedType(TypeQualifier::kTemp, unqualified_type);
+  }
+  static const QualifiedType* GetUniqueType(const Type* unqualified_type) {
+    return GetQualifiedType(TypeQualifier::kUnique, unqualified_type);
+  }
+
   static const std::vector<const BuiltinPointerType*>&
   AllBuiltinPointerTypes() {
     return Get().all_builtin_pointer_types_;
@@ -181,6 +193,7 @@ class TypeOracle : public ContextualClass<TypeOracle> {
   Deduplicator<BuiltinPointerType> function_pointer_types_;
   std::vector<const BuiltinPointerType*> all_builtin_pointer_types_;
   Deduplicator<UnionType> union_types_;
+  Deduplicator<QualifiedType> qualified_types_;
   std::vector<std::unique_ptr<Type>> nominal_types_;
   std::vector<std::unique_ptr<Type>> struct_types_;
   std::vector<std::unique_ptr<Type>> top_types_;

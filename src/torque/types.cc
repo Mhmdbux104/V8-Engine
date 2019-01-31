@@ -37,6 +37,17 @@ bool Type::IsSubtypeOf(const Type* supertype) const {
   if (const UnionType* union_type = UnionType::DynamicCast(supertype)) {
     return union_type->IsSupertypeOf(this);
   }
+  if (const QualifiedType* qualified = QualifiedType::DynamicCast(this)) {
+    if (qualified->qualifier() == TypeQualifier::kUnique) {
+      return qualified->unqualified_type()->IsSubtypeOf(
+          RemoveQualifiers(supertype));
+    }
+  }
+  if (auto* qualified = QualifiedType::DynamicCast(supertype)) {
+    if (qualified->qualifier() == TypeQualifier::kTemp) {
+      return RemoveQualifiers(this)->IsSubtypeOf(qualified->unqualified_type());
+    }
+  }
   const Type* subtype = this;
   while (subtype != nullptr) {
     if (subtype == supertype) return true;
@@ -47,6 +58,10 @@ bool Type::IsSubtypeOf(const Type* supertype) const {
 
 // static
 const Type* Type::CommonSupertype(const Type* a, const Type* b) {
+  if (a == TypeOracle::GetNeverType()) return b;
+  if (b == TypeOracle::GetNeverType()) return a;
+  if (a->IsQualifiedType()) a = RemoveQualifiers(a);
+  if (b->IsQualifiedType()) b = RemoveQualifiers(b);
   int diff = a->Depth() - b->Depth();
   const Type* a_supertype = a;
   const Type* b_supertype = b;
@@ -100,6 +115,50 @@ std::string BuiltinPointerType::MangledName() const {
   return result.str();
 }
 
+std::string QualifiedType::ToExplicitString() const {
+  std::stringstream result;
+  switch (qualifier()) {
+    case TypeQualifier::kUnique:
+      result << "unique ";
+      break;
+    case TypeQualifier::kTemp:
+      result << "temp ";
+      break;
+  }
+  result << *unqualified_type();
+  return result.str();
+}
+
+std::string QualifiedType::MangledName() const {
+  std::stringstream result;
+  result << "QT";
+  switch (qualifier()) {
+    case TypeQualifier::kUnique:
+      result << "Unique";
+      break;
+    case TypeQualifier::kTemp:
+      result << "Temp";
+      break;
+  }
+  result << unqualified_type()->MangledName();
+  return result.str();
+}
+
+const Type* QualifiedType::TransformUniqueToTemp() const {
+  if (qualifier() == TypeQualifier::kUnique) {
+    return TypeOracle::GetQualifiedType(TypeQualifier::kTemp,
+                                        unqualified_type());
+  }
+  return this;
+}
+
+const Type* RemoveQualifiers(const Type* type) {
+  if (auto* qualified_type = QualifiedType::DynamicCast(type)) {
+    return qualified_type->unqualified_type();
+  }
+  return type;
+}
+
 std::string UnionType::ToExplicitString() const {
   std::stringstream result;
   result << "(";
@@ -143,16 +202,17 @@ std::string UnionType::GetGeneratedTNodeTypeName() const {
 
 const Type* UnionType::NonConstexprVersion() const {
   if (IsConstexpr()) {
-    auto it = types_.begin();
-    UnionType result((*it)->NonConstexprVersion());
-    ++it;
-    for (; it != types_.end(); ++it) {
-      result.Extend((*it)->NonConstexprVersion());
+    UnionType result;
+    for (const Type* member : types_) {
+      result.Extend(member->NonConstexprVersion());
     }
     return TypeOracle::GetUnionType(std::move(result));
   }
   return this;
 }
+
+UnionType::UnionType()
+    : Type(Kind::kUnionType, TypeOracle::GetNeverType()), types_() {}
 
 void UnionType::RecomputeParent() {
   const Type* parent = nullptr;
@@ -164,6 +224,14 @@ void UnionType::RecomputeParent() {
     }
   }
   set_parent(parent);
+}
+
+const Type* UnionType::TransformUniqueToTemp() const {
+  UnionType result;
+  for (const Type* member : types_) {
+    result.Extend(member->TransformUniqueToTemp());
+  }
+  return TypeOracle::GetUnionType(std::move(result));
 }
 
 void UnionType::Subtract(const Type* t) {

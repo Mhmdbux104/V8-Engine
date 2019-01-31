@@ -35,7 +35,7 @@ namespace array {
   LoadJoinElement<FastSmiOrObjectElements>(
       context: Context, receiver: JSReceiver, k: Number): Object {
     const array: JSArray = UnsafeCast<JSArray>(receiver);
-    const fixedArray: FixedArray = UnsafeCast<FixedArray>(array.elements);
+    const fixedArray = UnsafeCast<temp FixedArray>(array.elements);
     const element: Object = fixedArray[UnsafeCast<Smi>(k)];
     return element == Hole ? kEmptyString : element;
   }
@@ -43,8 +43,7 @@ namespace array {
   LoadJoinElement<FastDoubleElements>(
       context: Context, receiver: JSReceiver, k: Number): Object {
     const array: JSArray = UnsafeCast<JSArray>(receiver);
-    const fixedDoubleArray: FixedDoubleArray =
-        UnsafeCast<FixedDoubleArray>(array.elements);
+    const fixedDoubleArray = UnsafeCast<temp FixedDoubleArray>(array.elements);
     try {
       const element: float64 = LoadDoubleWithHoleCheck(
           fixedDoubleArray, UnsafeCast<Smi>(k)) otherwise IfHole;

@@ -19,7 +19,7 @@ namespace array {
   macro EnsureWriteableFastElements(implicit context: Context)(array: JSArray) {
     assert(IsFastElementsKind(array.map.elements_kind));
 
-    const elements: FixedArrayBase = array.elements;
+    const elements = array.elements;
     if (elements.map != kCOWMap) return;
 
     // There are no COW *_DOUBLE_ELEMENTS arrays, so we are allowed to always
@@ -42,31 +42,21 @@ namespace array {
     }
   }
 
-  macro LoadElementOrUndefined(a: FixedArray, i: Smi): Object {
+  macro LoadElementOrUndefined(a: temp FixedArray, i: Smi): JSAny {
     const e: Object = a[i];
-    return e == Hole ? Undefined : e;
+    return e == Hole ? Undefined : %RawDownCast<JSAny>(e);
   }
 
-  macro LoadElementOrUndefined(a: FixedArray, i: intptr): Object {
+  macro LoadElementOrUndefined(a: temp FixedArray, i: intptr): JSAny {
     const e: Object = a[i];
-    return e == Hole ? Undefined : e;
+    return e == Hole ? Undefined : %RawDownCast<JSAny>(e);
   }
 
-  macro LoadElementOrUndefined(a: FixedArray, i: constexpr int31): Object {
+  macro LoadElementOrUndefined(a: temp FixedArray, i: constexpr int31): JSAny {
     return LoadElementOrUndefined(a, Convert<intptr>(i));
   }
 
-  macro LoadElementOrUndefined(a: FixedDoubleArray, i: Smi): NumberOrUndefined {
-    try {
-      const f: float64 = LoadDoubleWithHoleCheck(a, i) otherwise IfHole;
-      return AllocateHeapNumberWithValue(f);
-    }
-    label IfHole {
-      return Undefined;
-    }
-  }
-
-  macro LoadElementOrUndefined(a: FixedDoubleArray, i: intptr):
+  macro LoadElementOrUndefined(a: temp FixedDoubleArray, i: Smi):
       NumberOrUndefined {
     try {
       const f: float64 = LoadDoubleWithHoleCheck(a, i) otherwise IfHole;
@@ -77,28 +67,40 @@ namespace array {
     }
   }
 
-  macro LoadElementOrUndefined(a: FixedDoubleArray, i: constexpr int31):
+  macro LoadElementOrUndefined(a: temp FixedDoubleArray, i: intptr):
+      NumberOrUndefined {
+    try {
+      const f: float64 = LoadDoubleWithHoleCheck(a, i) otherwise IfHole;
+      return AllocateHeapNumberWithValue(f);
+    }
+    label IfHole {
+      return Undefined;
+    }
+  }
+
+  macro LoadElementOrUndefined(a: temp FixedDoubleArray, i: constexpr int31):
       NumberOrUndefined {
     return LoadElementOrUndefined(a, Convert<intptr>(i));
   }
 
-  macro StoreArrayHole(elements: FixedDoubleArray, k: Smi): void {
+  macro StoreArrayHole(elements: temp FixedDoubleArray, k: Smi): void {
     StoreFixedDoubleArrayHoleSmi(elements, k);
   }
 
-  macro StoreArrayHole(elements: FixedArray, k: Smi): void {
+  macro StoreArrayHole(elements: temp FixedArray, k: Smi): void {
     elements[k] = Hole;
   }
 
   macro CopyArrayElement(
-      elements: FixedArray, newElements: FixedArray, from: Smi, to: Smi): void {
+      elements: temp FixedArray, newElements: temp FixedArray, from: Smi,
+      to: Smi): void {
     const e: Object = elements[from];
     newElements[to] = e;
   }
 
   macro CopyArrayElement(
-      elements: FixedDoubleArray, newElements: FixedDoubleArray, from: Smi,
-      to: Smi): void {
+      elements: temp FixedDoubleArray, newElements: temp FixedDoubleArray,
+      from: Smi, to: Smi): void {
     try {
       const floatValue: float64 = LoadDoubleWithHoleCheck(elements, from)
           otherwise FoundHole;

@@ -8,8 +8,7 @@ namespace object {
       iterable: Object): JSObject labels IfSlow {
     typeswitch (iterable) {
       case (array: FastJSArrayWithNoCustomIteration): {
-        const elements: FixedArray =
-            Cast<FixedArray>(array.elements) otherwise IfSlow;
+        const elements = Cast<temp FixedArray>(array.elements) otherwise IfSlow;
         const length: Smi = array.length;
         const result: JSObject = new JSObject{};
 
@@ -21,8 +20,14 @@ namespace object {
           // Bail out if ToPropertyKey will attempt to load and call
           // Symbol.toPrimitive, toString, and valueOf, which could
           // invalidate assumptions about the iterable.
-          if (Is<JSReceiver>(pair.key)) goto IfSlow;
-          CreateDataProperty(result, pair.key, pair.value);
+          typeswitch (pair.key) {
+            case (JSReceiver): {
+              goto IfSlow;
+            }
+            case (key: JSPrimitive): {
+              CreateDataProperty(result, key, pair.value);
+            }
+          }
         }
         return result;
       }

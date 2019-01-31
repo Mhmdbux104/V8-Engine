@@ -75,7 +75,6 @@ namespace test {
       LabelTestHelper3() otherwise Label3;
     }
     label Label3(str: String, smi: Smi) {
-      check(str == 'foo');
       check(smi == 7);
       return True;
     }
@@ -279,12 +278,12 @@ namespace test {
   }
 
   macro TestStruct2(implicit context: Context)(): TestStructA {
-    return TestStructA{UnsafeCast<FixedArray>(kEmptyFixedArray), 27, 31};
+    return TestStructA{kEmptyFixedArray, 27, 31};
   }
 
   macro TestStruct3(implicit context: Context)(): TestStructA {
     let a: TestStructA =
-    TestStructA{UnsafeCast<FixedArray>(kEmptyFixedArray), 13, 5};
+    TestStructA{kEmptyFixedArray, 13, 5};
     let b: TestStructA = a;
     let c: TestStructA = TestStruct2();
     a.i = TestStruct1(c);
@@ -294,7 +293,7 @@ namespace test {
     d = TestStructB{a, 7};
     let e: TestStructA = d.x;
     let f: Smi =
-    TestStructA{UnsafeCast<FixedArray>(kEmptyFixedArray), 27, 31}.i;
+    TestStructA{kEmptyFixedArray, 27, 31}.i;
     f = TestStruct2().i;
     return a;
   }

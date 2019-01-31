@@ -8,23 +8,23 @@ namespace array {
   // but the special case of wanting to have a FixedDoubleArray when given a
   // zero-length input FixedArray is handled here.
   macro Extract<FixedArrayType: type>(
-      elements: FixedArrayBase, first: Smi, count: Smi,
-      capacity: Smi): FixedArrayType;
+      elements: temp FixedArrayType | EmptyFixedArray, first: Smi,
+      count: Smi, capacity: Smi): unique FixedArrayType;
 
   Extract<FixedArray>(implicit context: Context)(
-      elements: FixedArrayBase, first: Smi, count: Smi,
-      capacity: Smi): FixedArray {
-    return UnsafeCast<FixedArray>(
+      elements: temp FixedArray | EmptyFixedArray, first: Smi, count: Smi,
+      capacity: Smi): unique FixedArray {
+    return UnsafeCast<unique FixedArray>(
         ExtractFixedArray(elements, first, count, capacity));
   }
 
   Extract<FixedDoubleArray>(implicit context: Context)(
-      elements: FixedArrayBase, first: Smi, count: Smi,
-      capacity: Smi): FixedDoubleArray {
+      elements: temp FixedDoubleArray | EmptyFixedArray, first: Smi,
+      count: Smi, capacity: Smi): unique FixedDoubleArray {
     if (elements == kEmptyFixedArray) {
       return AllocateZeroedFixedDoubleArray(Convert<intptr>(capacity));
     }
-    return UnsafeCast<FixedDoubleArray>(
+    return UnsafeCast<unique FixedDoubleArray>(
         ExtractFixedArray(elements, first, count, capacity));
   }
 
@@ -44,8 +44,8 @@ namespace array {
   }
 
   macro DoCopyElements<FixedArrayType: type>(
-      dstElements: FixedArrayType, dstIndex: Smi, srcElements: FixedArrayType,
-      srcIndex: Smi, count: Smi): void {
+      dstElements: temp FixedArrayType, dstIndex: Smi,
+      srcElements: temp FixedArrayType, srcIndex: Smi, count: Smi): void {
     TorqueCopyElements(
         dstElements, Convert<intptr>(dstIndex), srcElements,
         Convert<intptr>(srcIndex), Convert<intptr>(count));
@@ -53,14 +53,15 @@ namespace array {
 
   macro FastSplice<FixedArrayType: type, ElementType: type>(implicit context:
                                                                   Context)(
-      args: constexpr Arguments, a: JSArray, length: Smi, newLength: Smi,
+      args: constexpr Arguments, a: FastJSArray, length: Smi, newLength: Smi,
       lengthDelta: Smi, actualStart: Smi, insertCount: Smi,
       actualDeleteCount: Smi): void labels Bailout {
     // Make sure elements are writable.
     EnsureWriteableFastElements(a);
 
     if (insertCount != actualDeleteCount) {
-      const elements: FixedArrayBase = a.elements;
+      const elements: temp FixedArrayType | EmptyFixedArray =
+          UnsafeCast<temp FixedArrayType | EmptyFixedArray>(a.elements);
       const dstIndex: Smi = actualStart + insertCount;
       const srcIndex: Smi = actualStart + actualDeleteCount;
       const count: Smi = length - actualDeleteCount - actualStart;
@@ -78,14 +79,14 @@ namespace array {
         } else {
           // Grow.
           let capacity: Smi = CalculateNewElementsCapacity(newLength);
-          const newElements: FixedArrayType =
+          const newElements: unique FixedArrayType =
               Extract<FixedArrayType>(elements, 0, actualStart, capacity);
-          a.elements = newElements;
           if (elements.length > 0) {
             DoCopyElements<FixedArrayType>(
-                newElements, dstIndex, UnsafeCast<FixedArrayType>(elements),
-                srcIndex, count);
+                newElements, dstIndex,
+                UnsafeCast<temp FixedArrayType>(elements), srcIndex, count);
           }
+          a.elements = newElements;
         }
       }
     }
@@ -119,16 +120,14 @@ namespace array {
     const lengthDelta: Smi = insertCount - actualDeleteCount;
     const newLength: Smi = originalLength + lengthDelta;
 
-    const a: JSArray = Cast<JSArray>(o) otherwise Bailout;
+    let a = Cast<FastJSArray>(o) otherwise Bailout;
 
     const map: Map = a.map;
     if (!IsPrototypeInitialArrayPrototype(map)) goto Bailout;
-    if (IsNoElementsProtectorCellInvalid()) goto Bailout;
     if (IsArraySpeciesProtectorCellInvalid()) goto Bailout;
 
     // Fast path only works on fast elements kind and with writable length.
     let elementsKind: ElementsKind = EnsureArrayPushable(map) otherwise Bailout;
-    if (!IsFastElementsKind(elementsKind)) goto Bailout;
 
     const oldElementsKind: ElementsKind = elementsKind;
     for (let e: Object of args [2: ]) {
@@ -149,6 +148,7 @@ namespace array {
     if (elementsKind != oldElementsKind) {
       const smiElementsKind: Smi = Convert<Smi>(Convert<int32>(elementsKind));
       TransitionElementsKindWithKind(context, a, smiElementsKind);
+      a = UnsafeCast<FastJSArray>(o);
     }
 
     // Make sure that the length hasn't been changed by side-effect.

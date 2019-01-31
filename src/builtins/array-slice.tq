@@ -11,15 +11,15 @@ namespace array {
     if (count >= kMaxNewSpaceFixedArrayElements) goto Bailout;
 
     const end: Smi = start + count;
-    const sourceElements: FixedArray =
-        Cast<FixedArray>(args.elements) otherwise Bailout;
+    const sourceElements =
+        Cast<temp FixedArray>(args.elements) otherwise Bailout;
     if (SmiAbove(end, sourceElements.length)) goto Bailout;
 
     const arrayMap: Map = LoadJSArrayElementsMap(HOLEY_ELEMENTS, context);
     const result: JSArray =
         AllocateJSArray(HOLEY_ELEMENTS, arrayMap, count, count);
-    const newElements: FixedArray =
-        Cast<FixedArray>(result.elements) otherwise Bailout;
+    const newElements =
+        Cast<temp FixedArray>(result.elements) otherwise Bailout;
     CopyElements(
         PACKED_ELEMENTS, newElements, 0, sourceElements, Convert<intptr>(start),
         Convert<intptr>(count));
@@ -33,8 +33,8 @@ namespace array {
     // If the resulting array doesn't fit in new space, use the slow path.
     if (count >= kMaxNewSpaceFixedArrayElements) goto Bailout;
 
-    const sloppyElements: SloppyArgumentsElements =
-        Cast<SloppyArgumentsElements>(args.elements) otherwise Bailout;
+    const sloppyElements =
+        Cast<temp SloppyArgumentsElements>(args.elements) otherwise Bailout;
     const sloppyElementsLength: Smi = sloppyElements.length;
     const parameterMapLength: Smi =
         sloppyElementsLength - kSloppyArgumentsParameterMapStart;

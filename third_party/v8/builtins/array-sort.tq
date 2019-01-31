@@ -112,8 +112,8 @@ namespace array {
   // it is first requested, but it has always at least this size.
   const kSortStateTempSize: Smi = 32;
 
-  type LoadFn = builtin(Context, FixedArray, HeapObject, Smi) => Object;
-  type StoreFn = builtin(Context, FixedArray, HeapObject, Smi, Object) => Smi;
+  type LoadFn = builtin(Context, FixedArray, TempElementsArray | JSReceiver, Smi) => Object;
+  type StoreFn = builtin(Context, FixedArray, TempElementsArray | JSReceiver, Smi, Object) => Smi;
   type CanUseSameAccessorFn = builtin(Context, JSReceiver, Object, Number) =>
       Boolean;
   type CompareBuiltinFn = builtin(Context, Object, Object, Object) => Number;
@@ -125,22 +125,22 @@ namespace array {
   // through a hole.
 
   transitioning builtin Load<ElementsAccessor: type>(
-      context: Context, sortState: FixedArray, elements: HeapObject,
+      context: Context, sortState: FixedArray, elements: TempElementsArray | JSReceiver,
       index: Smi): Object {
     return GetProperty(elements, index);
   }
 
   Load<FastPackedSmiElements>(
-      context: Context, sortState: FixedArray, elements: HeapObject,
+      context: Context, sortState: FixedArray, elements: TempElementsArray | JSReceiver,
       index: Smi): Object {
-    const elems: FixedArray = UnsafeCast<FixedArray>(elements);
+    const elems = UnsafeCast<temp FixedArray>(elements);
     return elems[index];
   }
 
   Load<FastSmiOrObjectElements>(
-      context: Context, sortState: FixedArray, elements: HeapObject,
+      context: Context, sortState: FixedArray, elements: TempElementsArray | JSReceiver,
       index: Smi): Object {
-    const elems: FixedArray = UnsafeCast<FixedArray>(elements);
+    const elems = UnsafeCast<temp FixedArray>(elements);
     const result: Object = elems[index];
     if (IsTheHole(result)) {
       // The pre-processing step removed all holes by compacting all elements
@@ -152,10 +152,10 @@ namespace array {
   }
 
   Load<FastDoubleElements>(
-      context: Context, sortState: FixedArray, elements: HeapObject,
+      context: Context, sortState: FixedArray, elements: temp FixedArrayBase | JSReceiver,
       index: Smi): Object {
     try {
-      const elems: FixedDoubleArray = UnsafeCast<FixedDoubleArray>(elements);
+      const elems = UnsafeCast<temp FixedDoubleArray>(elements);
       const value: float64 =
           LoadDoubleWithHoleCheck(elems, index) otherwise Bailout;
       return AllocateHeapNumberWithValue(value);
@@ -169,11 +169,11 @@ namespace array {
   }
 
   Load<DictionaryElements>(
-      context: Context, sortState: FixedArray, elements: HeapObject,
+      context: Context, sortState: FixedArray, elements: temp FixedArrayBase | JSReceiver,
       index: Smi): Object {
     try {
-      const dictionary: NumberDictionary =
-          UnsafeCast<NumberDictionary>(elements);
+      const dictionary =
+          UnsafeCast<temp NumberDictionary>(elements);
       const intptrIndex: intptr = Convert<intptr>(index);
       const value: Object =
           BasicLoadNumberDictionaryElement(dictionary, intptrIndex)
@@ -186,22 +186,22 @@ namespace array {
   }
 
   Load<TempArrayElements>(
-      context: Context, sortState: FixedArray, elements: HeapObject,
+      context: Context, sortState: FixedArray, elements: temp FixedArrayBase | JSReceiver,
       index: Smi): Object {
     assert(IsFixedArray(elements));
-    const elems: FixedArray = UnsafeCast<FixedArray>(elements);
+    const elems = UnsafeCast<temp FixedArray>(elements);
     return elems[index];
   }
 
   transitioning builtin Store<ElementsAccessor: type>(
-      context: Context, sortState: FixedArray, elements: HeapObject, index: Smi,
+      context: Context, sortState: FixedArray, elements: TempElementsArray | JSReceiver, index: Smi,
       value: Object): Smi {
     SetProperty(elements, index, value);
     return kSuccess;
   }
 
   Store<FastPackedSmiElements>(
-      context: Context, sortState: FixedArray, elements: HeapObject, index: Smi,
+      context: Context, sortState: FixedArray, elements: TempElementsArray | JSReceiver, index: Smi,
       value: Object): Smi {
     const elems: FixedArray = UnsafeCast<FixedArray>(elements);
     StoreFixedArrayElementSmi(elems, index, value, SKIP_WRITE_BARRIER);
@@ -209,7 +209,7 @@ namespace array {
   }
 
   Store<FastSmiOrObjectElements>(
-      context: Context, sortState: FixedArray, elements: HeapObject, index: Smi,
+      context: Context, sortState: FixedArray, elements: TempElementsArray | JSReceiver, index: Smi,
       value: Object): Smi {
     const elems: FixedArray = UnsafeCast<FixedArray>(elements);
     elems[index] = value;
@@ -217,9 +217,9 @@ namespace array {
   }
 
   Store<FastDoubleElements>(
-      context: Context, sortState: FixedArray, elements: HeapObject, index: Smi,
+      context: Context, sortState: FixedArray, elements: TempElementsArray | JSReceiver, index: Smi,
       value: Object): Smi {
-    const elems: FixedDoubleArray = UnsafeCast<FixedDoubleArray>(elements);
+    const elems = UnsafeCast<temp FixedDoubleArray>(elements);
     const heapVal: HeapNumber = UnsafeCast<HeapNumber>(value);
     // Make sure we do not store signalling NaNs into double arrays.
     const val: float64 = Float64SilenceNaN(Convert<float64>(heapVal));
@@ -228,7 +228,7 @@ namespace array {
   }
 
   Store<DictionaryElements>(
-      context: Context, sortState: FixedArray, elements: HeapObject, index: Smi,
+      context: Context, sortState: FixedArray, elements: TempElementsArray | JSReceiver, index: Smi,
       value: Object): Smi {
     const dictionary: NumberDictionary = UnsafeCast<NumberDictionary>(elements);
     const intptrIndex: intptr = Convert<intptr>(index);
@@ -250,24 +250,24 @@ namespace array {
   }
 
   Store<TempArrayElements>(
-      context: Context, sortState: FixedArray, elements: HeapObject, index: Smi,
+      context: Context, sortState: FixedArray, elements: TempElementsArray | JSReceiver, index: Smi,
       value: Object): Smi {
     const elems: FixedArray = UnsafeCast<FixedArray>(elements);
     elems[index] = value;
     return kSuccess;
   }
 
-  UnsafeCast<CompareBuiltinFn>(implicit context: Context)(o: Object):
+  UnsafeCast<CompareBuiltinFn, Object>(implicit context: Context)(o: Object):
       CompareBuiltinFn {
     return %RawDownCast<CompareBuiltinFn>(o);
   }
-  UnsafeCast<LoadFn>(implicit context: Context)(o: Object): LoadFn {
+  UnsafeCast<LoadFn, Object>(implicit context: Context)(o: Object): LoadFn {
     return %RawDownCast<LoadFn>(o);
   }
-  UnsafeCast<StoreFn>(implicit context: Context)(o: Object): StoreFn {
+  UnsafeCast<StoreFn, Object>(implicit context: Context)(o: Object): StoreFn {
     return %RawDownCast<StoreFn>(o);
   }
-  UnsafeCast<CanUseSameAccessorFn>(implicit context: Context)(o: Object):
+  UnsafeCast<CanUseSameAccessorFn, Object>(implicit context: Context)(o: Object):
       CanUseSameAccessorFn {
     return %RawDownCast<CanUseSameAccessorFn>(o);
   }
@@ -370,12 +370,13 @@ namespace array {
   // backing store on the stack (since it would point to the filler object).
   // TODO(v8:7995): Remove reloading once left-trimming is removed.
   macro ReloadElements(implicit context: Context)(sortState: FixedArray):
-      HeapObject {
+      TempElementsArray | JSReceiver {
     const receiver: JSReceiver = GetReceiver(sortState);
     if (sortState[kAccessorIdx] == kGenericElementsAccessorId) return receiver;
 
-    const object: JSObject = UnsafeCast<JSObject>(receiver);
-    return object.elements;
+    // TODO: Is this actually the case?
+    const array = Cast<FastJSArray>(receiver) otherwise unreachable;
+    return array.elements;
   }
 
   macro GetInitialReceiverLength(implicit context:
@@ -493,7 +494,7 @@ namespace array {
 
   macro CallLoad(
       context: Context, sortState: FixedArray, load: LoadFn,
-      elements: HeapObject, index: Smi): Object
+      elements: TempElementsArray | JSReceiver, index: Smi): Object
       labels Bailout {
     const result: Object = load(context, sortState, elements, index);
     EnsureSuccess(sortState) otherwise Bailout;
@@ -502,13 +503,13 @@ namespace array {
 
   macro CallStore(
       context: Context, sortState: FixedArray, store: StoreFn,
-      elements: HeapObject, index: Smi, value: Object) labels Bailout {
+      elements: TempElementsArray | JSReceiver, index: Smi, value: Object) labels Bailout {
     store(context, sortState, elements, index, value);
     EnsureSuccess(sortState) otherwise Bailout;
   }
 
   transitioning macro CallCopyFromTempArray(
-      context: Context, sortState: FixedArray, dstElements: HeapObject,
+      context: Context, sortState: FixedArray, dstElements: TempElementsArray | JSReceiver,
       dstPos: Smi, tempArray: FixedArray, srcPos: Smi, length: Smi)
       labels Bailout {
     CopyFromTempArray(
@@ -517,7 +518,7 @@ namespace array {
   }
 
   transitioning macro CallCopyWithinSortArray(
-      context: Context, sortState: FixedArray, elements: HeapObject,
+      context: Context, sortState: FixedArray, elements: TempElementsArray | JSReceiver,
       srcPos: Smi, dstPos: Smi, length: Smi)
       labels Bailout {
     CopyWithinSortArray(context, sortState, elements, srcPos, dstPos, length);
@@ -553,7 +554,7 @@ namespace array {
 
   transitioning macro CopyToTempArray(
       context: Context, sortState: FixedArray, load: LoadFn,
-      srcElements: HeapObject, srcPos: Smi, tempArray: FixedArray, dstPos: Smi,
+      srcElements: TempElementsArray | JSReceiver, srcPos: Smi, tempArray: FixedArray, dstPos: Smi,
       length: Smi)
       labels Bailout {
     assert(srcPos >= 0);
@@ -574,7 +575,7 @@ namespace array {
   }
 
   transitioning builtin CopyFromTempArray(
-      context: Context, sortState: FixedArray, dstElements: HeapObject,
+      context: Context, sortState: FixedArray, dstElements: TempElementsArray | JSReceiver,
       dstPos: Smi, tempArray: FixedArray, srcPos: Smi, length: Smi): Smi {
     assert(srcPos >= 0);
     assert(dstPos >= 0);
@@ -601,7 +602,7 @@ namespace array {
   }
 
   transitioning builtin CopyWithinSortArray(
-      context: Context, sortState: FixedArray, elements: HeapObject,
+      context: Context, sortState: FixedArray, elements: TempElementsArray | JSReceiver,
       srcPos: Smi, dstPos: Smi, length: Smi): Smi {
     assert(srcPos >= 0);
     assert(dstPos >= 0);
@@ -653,7 +654,7 @@ namespace array {
     assert(low <= startArg && startArg <= high);
 
     try {
-      let elements: HeapObject = ReloadElements(sortState);
+      let elements: TempElementsArray | JSReceiver = ReloadElements(sortState);
 
       const load: LoadFn = GetLoadFn(sortState);
       const store: StoreFn = GetStoreFn(sortState);
@@ -737,7 +738,7 @@ namespace array {
       labels Bailout {
     assert(lowArg < high);
 
-    let elements: HeapObject = ReloadElements(sortState);
+    let elements: TempElementsArray | JSReceiver = ReloadElements(sortState);
     const load: LoadFn = GetLoadFn(sortState);
     const store: StoreFn = GetStoreFn(sortState);
 
@@ -789,7 +790,7 @@ namespace array {
 
   macro ReverseRange(
       context: Context, sortState: FixedArray, load: LoadFn, store: StoreFn,
-      elements: HeapObject, from: Smi, to: Smi)
+      elements: TempElementsArray | JSReceiver, from: Smi, to: Smi)
       labels Bailout {
     let low: Smi = from;
     let high: Smi = to - 1;
@@ -818,7 +819,7 @@ namespace array {
     assert(i >= 0);
     assert(i == stackSize - 2 || i == stackSize - 3);
 
-    let elements: HeapObject = ReloadElements(sortState);
+    let elements: TempElementsArray | JSReceiver = ReloadElements(sortState);
     const load: LoadFn = GetLoadFn(sortState);
 
     const pendingRuns: FixedArray =
@@ -888,9 +889,11 @@ namespace array {
   }
 
   macro LoadElementsOrTempArray(implicit context: Context)(
-      useTempArray: Boolean, sortState: FixedArray): HeapObject {
-    return useTempArray == True ? GetTempArray(sortState) :
-                                  ReloadElements(sortState);
+      useTempArray: Boolean, sortState: FixedArray): TempElementsArray | JSReceiver {
+    if (useTempArray == True) {
+      return GetTempArray(sortState);
+    } 
+    return ReloadElements(sortState);
   }
 
   // Locates the proper position of key in a sorted array; if the array contains
@@ -1148,7 +1151,7 @@ namespace array {
   // Copies a single element inside the array/object (NOT the tempArray).
   macro CopyElement(
       context: Context, sortState: FixedArray, load: LoadFn, store: StoreFn,
-      elements: HeapObject, from: Smi, to: Smi)
+      elements: TempElementsArray | JSReceiver, from: Smi, to: Smi)
       labels Bailout {
     const element: Object = CallLoad(context, sortState, load, elements, from)
         otherwise Bailout;
@@ -1173,7 +1176,7 @@ namespace array {
     let lengthA: Smi = lengthAArg;
     let lengthB: Smi = lengthBArg;
 
-    let elements: HeapObject = ReloadElements(sortState);
+    let elements: TempElementsArray | JSReceiver = ReloadElements(sortState);
     const load: LoadFn = GetLoadFn(sortState);
     const store: StoreFn = GetStoreFn(sortState);
 
@@ -1186,6 +1189,8 @@ namespace array {
     let cursorTemp: Smi = 0;
     let cursorB: Smi = baseB;
 
+    // TODO: Remove.
+    elements = ReloadElements(sortState);
     CopyElement(context, sortState, load, store, elements, cursorB++, dest++)
         otherwise Bailout;
 
@@ -1271,6 +1276,7 @@ namespace array {
             CallCopyFromTempArray(
                 context, sortState, elements, dest, tempArray, cursorTemp,
                 nofWinsA) otherwise Bailout;
+            elements = ReloadElements(sortState);
             dest = dest + nofWinsA;
             cursorTemp = cursorTemp + nofWinsA;
             lengthA = lengthA - nofWinsA;
@@ -1296,6 +1302,7 @@ namespace array {
             CallCopyWithinSortArray(
                 context, sortState, elements, cursorB, dest, nofWinsB)
                 otherwise Bailout;
+            elements = ReloadElements(sortState);
 
             dest = dest + nofWinsB;
             cursorB = cursorB + nofWinsB;
@@ -1326,6 +1333,7 @@ namespace array {
       CallCopyWithinSortArray(
           context, sortState, elements, cursorB, dest, lengthB)
           otherwise Bailout;
+      elements = ReloadElements(sortState);
       CallStore(
           context, sortState, store, elements, dest + lengthB,
           tempArray[cursorTemp])
@@ -1348,14 +1356,16 @@ namespace array {
     let lengthA: Smi = lengthAArg;
     let lengthB: Smi = lengthBArg;
 
-    let elements: HeapObject = ReloadElements(sortState);
+    let elements: TempElementsArray | JSReceiver = ReloadElements(sortState);
     const load: LoadFn = GetLoadFn(sortState);
     const store: StoreFn = GetStoreFn(sortState);
 
     const tempArray: FixedArray = GetTempArray(sortState, lengthB);
+    elements = ReloadElements(sortState);
     CopyToTempArray(
         context, sortState, load, elements, baseB, tempArray, 0, lengthB)
         otherwise Bailout;
+    elements = ReloadElements(sortState);
 
     // MergeHigh merges the two runs backwards.
     let dest: Smi = baseB + lengthB - 1;
@@ -1449,6 +1459,7 @@ namespace array {
             CallCopyWithinSortArray(
                 context, sortState, elements, cursorA + 1, dest + 1, nofWinsA)
                 otherwise Bailout;
+            elements = ReloadElements(sortState);
 
             lengthA = lengthA - nofWinsA;
             if (lengthA == 0) goto Succeed;
@@ -1475,6 +1486,7 @@ namespace array {
             CallCopyFromTempArray(
                 context, sortState, elements, dest + 1, tempArray,
                 cursorTemp + 1, nofWinsB) otherwise Bailout;
+            elements = ReloadElements(sortState);
 
             lengthB = lengthB - nofWinsB;
             if (lengthB == 1) goto CopyA;
@@ -1509,6 +1521,7 @@ namespace array {
       CallCopyWithinSortArray(
           context, sortState, elements, cursorA + 1, dest + 1, lengthA)
           otherwise Bailout;
+      elements = ReloadElements(sortState);
       CallStore(
           context, sortState, store, elements, dest, tempArray[cursorTemp])
           otherwise Bailout;

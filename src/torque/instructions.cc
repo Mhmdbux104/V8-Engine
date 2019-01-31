@@ -21,6 +21,14 @@ namespace torque {
 TORQUE_INSTRUCTION_LIST(TORQUE_INSTRUCTION_BOILERPLATE_DEFINITIONS)
 #undef TORQUE_INSTRUCTION_BOILERPLATE_DEFINITIONS
 
+namespace {
+void CheckSubtype(const Type* sub, const Type* super) {
+  if (!sub->IsSubtypeOf(super)) {
+    ReportError("type ", *sub, " is not a subtype of ", *super);
+  }
+}
+}  // namespace
+
 void PeekInstruction::TypeInstruction(Stack<const Type*>* stack,
                                       ControlFlowGraph* cfg) const {
   const Type* type = stack->Peek(slot);
@@ -29,10 +37,16 @@ void PeekInstruction::TypeInstruction(Stack<const Type*>* stack,
       const TopType* top_type = TopType::cast(type);
       ReportError("use of " + top_type->reason());
     }
-    if (!type->IsSubtypeOf(*widened_type)) {
-      ReportError("type ", *type, " is not a subtype of ", **widened_type);
-    }
+    CheckSubtype(type, *widened_type);
     type = *widened_type;
+  }
+  if (type->IsUniqueType() &&
+      !(widened_type &&
+        type->TransformUniqueToTemp()->IsSubtypeOf(*widened_type))) {
+    stack->Poke(slot, TypeOracle::GetTopType(
+                          ToString("unique type ", *type,
+                                   " is made invalid by moving at ", pos),
+                          type));
   }
   stack->Push(type);
 }
@@ -41,9 +55,7 @@ void PokeInstruction::TypeInstruction(Stack<const Type*>* stack,
                                       ControlFlowGraph* cfg) const {
   const Type* type = stack->Top();
   if (widened_type) {
-    if (!type->IsSubtypeOf(*widened_type)) {
-      ReportError("type ", type, " is not a subtype of ", *widened_type);
-    }
+    CheckSubtype(type, *widened_type);
     type = *widened_type;
   }
   stack->Poke(slot, type);
@@ -72,16 +84,21 @@ void NamespaceConstantInstruction::TypeInstruction(
 
 void InstructionBase::InvalidateTransientTypes(
     Stack<const Type*>* stack) const {
-  auto current = stack->begin();
-  while (current != stack->end()) {
-    if ((*current)->IsTransient()) {
-      std::stringstream stream;
-      stream << "type " << **current
-             << " is made invalid by transitioning callable invocation at "
-             << PositionAsString(pos);
-      *current = TypeOracle::GetTopType(stream.str(), *current);
+  for (const Type*& type : *stack) {
+    if (type->IsTransient()) {
+      type = TypeOracle::GetTopType(
+          ToString("transient type ", *type,
+                   " is made invalid by transitioning callable invocation at ",
+                   pos),
+          type);
     }
-    ++current;
+    if (type->IsTempType()) {
+      type = TypeOracle::GetTopType(
+          ToString("temp type ", *type,
+                   " is made invalid by transitioning callable invocation at ",
+                   pos),
+          type);
+    }
   }
 }
 
@@ -283,37 +300,19 @@ void UnsafeCastInstruction::TypeInstruction(Stack<const Type*>* stack,
 
 void LoadObjectFieldInstruction::TypeInstruction(Stack<const Type*>* stack,
                                                  ControlFlowGraph* cfg) const {
-  const ClassType* stack_class_type = ClassType::DynamicCast(stack->Top());
-  if (!stack_class_type) {
-    ReportError(
-        "first argument to a LoadObjectFieldInstruction instruction isn't a "
-        "class");
-  }
-  if (stack_class_type != class_type) {
-    ReportError(
-        "first argument to a LoadObjectFieldInstruction doesn't match "
-        "instruction's type");
-  }
+  const Type* stack_class_type = stack->Pop();
+  CheckSubtype(stack_class_type, TypeOracle::GetTempType(class_type));
   const Field& field = class_type->LookupField(field_name);
-  stack->Poke(stack->AboveTop() - 1, field.name_and_type.type);
+  stack->Push(field.name_and_type.type->TransformUniqueToTemp());
 }
 
 void StoreObjectFieldInstruction::TypeInstruction(Stack<const Type*>* stack,
                                                   ControlFlowGraph* cfg) const {
-  auto value = stack->Pop();
-  const ClassType* stack_class_type = ClassType::DynamicCast(stack->Top());
-  if (!stack_class_type) {
-    ReportError(
-        "first argument to a StoreObjectFieldInstruction instruction isn't a "
-        "class");
-  }
-  if (stack_class_type != class_type) {
-    ReportError(
-        "first argument to a StoreObjectFieldInstruction doesn't match "
-        "instruction's type");
-  }
-  stack->Pop();
-  stack->Push(value);
+  const Type* value_type = stack->Pop();
+  const Type* stack_class_type = stack->Pop();
+  CheckSubtype(stack_class_type, TypeOracle::GetTempType(class_type));
+  const Field& field = class_type->LookupField(field_name);
+  CheckSubtype(value_type, field.name_and_type.type);
 }
 
 bool CallRuntimeInstruction::IsBlockTerminator() const {

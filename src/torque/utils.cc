@@ -81,6 +81,9 @@ DEFINE_CONTEXTUAL_VARIABLE(LintErrorStatus)
 
 [[noreturn]] void ReportErrorString(const std::string& error) {
   std::cerr << CurrentPositionAsString() << ": Torque error: " << error << "\n";
+  if (const auto& request_pos = CurrentRequestPosition::Get()) {
+    std::cerr << "Note: Template specialization requested at: " << *request_pos << "\n";
+  }
   v8::base::OS::Abort();
 }
 

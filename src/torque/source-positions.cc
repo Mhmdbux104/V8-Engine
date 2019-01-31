@@ -10,6 +10,7 @@ namespace torque {
 
 DEFINE_CONTEXTUAL_VARIABLE(CurrentSourceFile)
 DEFINE_CONTEXTUAL_VARIABLE(CurrentSourcePosition)
+DEFINE_CONTEXTUAL_VARIABLE(CurrentRequestPosition)
 DEFINE_CONTEXTUAL_VARIABLE(SourceFileMap)
 
 }  // namespace torque

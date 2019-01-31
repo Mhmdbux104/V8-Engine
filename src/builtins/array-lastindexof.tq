@@ -4,30 +4,31 @@
 
 namespace array {
   macro LoadWithHoleCheck<Elements: type>(
-      elements: FixedArrayBase, index: Smi): Object
+      elements: TempElementsArray, index: Smi): Object
       labels IfHole;
 
   LoadWithHoleCheck<FixedArray>(implicit context: Context)(
-      elements: FixedArrayBase, index: Smi): Object
+      elements: TempElementsArray, index: Smi): Object
       labels IfHole {
-    const elements: FixedArray = UnsafeCast<FixedArray>(elements);
+    const elements = UnsafeCast<temp FixedArray>(elements);
     const element: Object = elements[index];
     if (element == Hole) goto IfHole;
     return element;
   }
 
   LoadWithHoleCheck<FixedDoubleArray>(implicit context: Context)(
-      elements: FixedArrayBase, index: Smi): Object
+      elements: TempElementsArray, index: Smi): Object
       labels IfHole {
-    const elements: FixedDoubleArray = UnsafeCast<FixedDoubleArray>(elements);
+    const elements = UnsafeCast<temp FixedDoubleArray>(elements);
     const element: float64 = LoadDoubleWithHoleCheck(elements, index)
         otherwise IfHole;
     return AllocateHeapNumberWithValue(element);
   }
 
   macro FastArrayLastIndexOf<Elements: type>(
-      context: Context, array: JSArray, from: Smi, searchElement: Object): Smi {
-    const elements: FixedArrayBase = array.elements;
+      context: Context, array: FastJSArray, from: Smi,
+      searchElement: Object): Smi {
+    const elements: TempElementsArray = array.elements;
     let k: Smi = from;
 
     // Bug(898785): Due to side-effects in the evaluation of `fromIndex`

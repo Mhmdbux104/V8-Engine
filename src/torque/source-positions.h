@@ -7,6 +7,7 @@
 
 #include <iostream>
 
+#include "src/base/optional.h"  
 #include "src/torque/contextual.h"
 
 namespace v8 {
@@ -28,6 +29,7 @@ struct SourcePosition {
 
 DECLARE_CONTEXTUAL_VARIABLE(CurrentSourceFile, SourceId)
 DECLARE_CONTEXTUAL_VARIABLE(CurrentSourcePosition, SourcePosition)
+DECLARE_CONTEXTUAL_VARIABLE(CurrentRequestPosition, base::Optional<SourcePosition>)
 
 class SourceFileMap : public ContextualClass<SourceFileMap> {
  public:

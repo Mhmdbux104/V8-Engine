@@ -422,9 +422,11 @@ void DeclarationVisitor::Visit(ClassDeclaration* decl) {
     std::string load_operator_name = "." + field.name_and_type.name;
     Signature load_signature;
     load_signature.parameter_names.push_back("o");
-    load_signature.parameter_types.types.push_back(new_class);
+    load_signature.parameter_types.types.push_back(
+        TypeOracle::GetTempType(new_class));
     load_signature.parameter_types.var_args = false;
-    load_signature.return_type = field.name_and_type.type;
+    load_signature.return_type =
+        field.name_and_type.type->TransformUniqueToTemp();
     Statement* load_body =
         MakeNode<ReturnStatement>(MakeNode<LoadObjectFieldExpression>(
             parameter, field.name_and_type.name));
@@ -440,7 +442,8 @@ void DeclarationVisitor::Visit(ClassDeclaration* decl) {
     Signature store_signature;
     store_signature.parameter_names.push_back("o");
     store_signature.parameter_names.push_back("v");
-    store_signature.parameter_types.types.push_back(new_class);
+    store_signature.parameter_types.types.push_back(
+        TypeOracle::GetTempType(new_class));
     store_signature.parameter_types.types.push_back(field.name_and_type.type);
     store_signature.parameter_types.var_args = false;
     // TODO(danno): Store macros probably should return their value argument
@@ -538,9 +541,6 @@ Callable* DeclarationVisitor::Specialize(
     const SpecializationKey& key, CallableNode* declaration,
     base::Optional<const CallableNodeSignature*> signature,
     base::Optional<Statement*> body) {
-  // TODO(tebbi): The error should point to the source position where the
-  // instantiation was requested.
-  CurrentSourcePosition::Scope pos_scope(key.generic->declaration()->pos);
   size_t generic_parameter_count =
       key.generic->declaration()->generic_parameters.size();
   if (generic_parameter_count != key.specialized_types.size()) {
@@ -584,6 +584,7 @@ Callable* DeclarationVisitor::Specialize(
                              type_signature, *body);
   }
   key.generic->AddSpecialization(key.specialized_types, callable);
+  callable->SetRequestPosition(CurrentSourcePosition::Get());
   return callable;
 }
 

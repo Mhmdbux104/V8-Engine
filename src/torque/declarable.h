@@ -255,6 +255,12 @@ class Callable : public Scope {
   bool IsExternal() const { return !body_.has_value(); }
   virtual bool ShouldBeInlined() const { return false; }
   bool IsConstructor() const { return readable_name_ == kConstructMethodName; }
+  void SetRequestPosition(SourcePosition pos) {
+    request_position_ = pos;
+  }
+  const base::Optional<SourcePosition>& RequestPosition() {
+    return request_position_;
+  }
 
  protected:
   Callable(Declarable::Kind kind, std::string external_name,
@@ -278,6 +284,7 @@ class Callable : public Scope {
   bool transitioning_;
   size_t returns_;
   base::Optional<Statement*> body_;
+  base::Optional<SourcePosition> request_position_;
 };
 
 class Macro : public Callable {

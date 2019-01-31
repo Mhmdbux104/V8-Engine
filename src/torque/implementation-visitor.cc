@@ -301,6 +301,7 @@ void ImplementationVisitor::VisitMacroCommon(Macro* macro) {
   }
 
   CurrentCallable::Scope current_callable(macro);
+  CurrentRequestPosition::Scope current_request_position(macro->RequestPosition());
   const Signature& signature = macro->signature();
   const Type* return_type = macro->signature().return_type;
   bool can_return = return_type != TypeOracle::GetNeverType();
@@ -433,6 +434,7 @@ std::string AddParameter(size_t i, Builtin* builtin,
 void ImplementationVisitor::Visit(Builtin* builtin) {
   if (builtin->IsExternal()) return;
   CurrentScope::Scope current_scope(builtin);
+  CurrentRequestPosition::Scope current_request_position(builtin->RequestPosition());
   const std::string& name = builtin->ExternalName();
   const Signature& signature = builtin->signature();
   source_out() << "TF_BUILTIN(" << name << ", CodeStubAssembler) {\n"
@@ -707,14 +709,14 @@ VisitResult ImplementationVisitor::Visit(AssignmentExpression* expr) {
   VisitResult assignment_value;
   if (expr->op) {
     VisitResult location_value = GenerateFetchFromLocation(location_ref);
-    assignment_value = Visit(expr->value);
+    assignment_value = VisitWithoutCopy(expr->value);
     Arguments args;
     args.parameters = {location_value, assignment_value};
     assignment_value = GenerateCall(*expr->op, args);
-    GenerateAssignToLocation(location_ref, assignment_value);
+    assignment_value = GenerateAssignToLocation(location_ref, assignment_value);
   } else {
-    assignment_value = Visit(expr->value);
-    GenerateAssignToLocation(location_ref, assignment_value);
+    assignment_value = VisitWithoutCopy(expr->value);
+    assignment_value = GenerateAssignToLocation(location_ref, assignment_value);
   }
   return scope.Yield(assignment_value);
 }
@@ -1691,14 +1693,14 @@ LocationReference ImplementationVisitor::GetLocationReference(
         ProjectStructField(reference.temporary(), expr->field),
         reference.temporary_description());
   }
-  return LocationReference::FieldAccess(GenerateFetchFromLocation(reference),
-                                        expr->field);
+  return LocationReference::FieldAccess(
+      EvaluateToStackReference(reference).GetVisitResult(), expr->field);
 }
 
 LocationReference ImplementationVisitor::GetLocationReference(
     ElementAccessExpression* expr) {
-  VisitResult array = Visit(expr->array);
-  VisitResult index = Visit(expr->index);
+  VisitResult array = VisitWithoutCopy(expr->array);
+  VisitResult index = VisitWithoutCopy(expr->index);
   return LocationReference::ArrayAccess(array, index);
 }
 
@@ -1761,6 +1763,22 @@ LocationReference ImplementationVisitor::GetLocationReference(
                                       "extern value " + expr->name);
 }
 
+LocationReference ImplementationVisitor::EvaluateToStackReference(
+    const LocationReference& reference) {
+  if (reference.IsCallAccess()) {
+    return LocationReference::Temporary(
+        GenerateCall(reference.eval_function(),
+                     Arguments{reference.call_arguments(), {}}),
+        "operator evaluation");
+  }
+  return reference;
+}
+
+VisitResult ImplementationVisitor::VisitWithoutCopy(Expression* expression) {
+  return EvaluateToStackReference(GetLocationReference(expression))
+      .GetVisitResult();
+}
+
 VisitResult ImplementationVisitor::GenerateFetchFromLocation(
     const LocationReference& reference) {
   if (reference.IsTemporary()) {
@@ -1774,18 +1792,20 @@ VisitResult ImplementationVisitor::GenerateFetchFromLocation(
   }
 }
 
-void ImplementationVisitor::GenerateAssignToLocation(
+VisitResult ImplementationVisitor::GenerateAssignToLocation(
     const LocationReference& reference, const VisitResult& assignment_value) {
   if (reference.IsCallAccess()) {
     Arguments arguments{reference.call_arguments(), {}};
     arguments.parameters.push_back(assignment_value);
-    GenerateCall(reference.assign_function(), arguments);
+    return GenerateCall(reference.assign_function(), arguments);
   } else if (reference.IsVariableAccess()) {
     VisitResult variable = reference.variable();
     VisitResult converted_value =
         GenerateImplicitConvert(variable.type(), assignment_value);
-    assembler().Poke(variable.stack_range(), converted_value.stack_range(),
+    assembler().Poke(variable.stack_range(),
+                     GenerateCopy(converted_value).stack_range(),
                      variable.type());
+    return converted_value;
   } else {
     DCHECK(reference.IsTemporary());
     ReportError("cannot assign to temporary ",
@@ -2117,8 +2137,9 @@ VisitResult ImplementationVisitor::Visit(CallExpression* expr,
   TypeVector specialization_types =
       GetTypeVector(expr->callee->generic_arguments);
   bool has_template_arguments = !specialization_types.empty();
-  for (Expression* arg : expr->arguments)
-    arguments.parameters.push_back(Visit(arg));
+  for (Expression* arg : expr->arguments) {
+    arguments.parameters.push_back(VisitWithoutCopy(arg));
+  }
   arguments.labels = LabelsFromIdentifiers(expr->labels);
   if (!has_template_arguments && name.namespace_qualification.empty() &&
       TryLookupLocalValue(name.name)) {
@@ -2136,11 +2157,8 @@ VisitResult ImplementationVisitor::Visit(CallMethodExpression* expr) {
   std::string method_name = expr->method->name;
   TypeVector specialization_types =
       GetTypeVector(expr->method->generic_arguments);
-  LocationReference target = GetLocationReference(expr->target);
-  if (!target.IsVariableAccess()) {
-    VisitResult result = GenerateFetchFromLocation(target);
-    target = LocationReference::Temporary(result, "method target result");
-  }
+  LocationReference target =
+      EvaluateToStackReference(GetLocationReference(expr->target));
   const AggregateType* target_type =
       AggregateType::DynamicCast(target.GetVisitResult().type());
   if (!target_type) {
@@ -2174,7 +2192,7 @@ VisitResult ImplementationVisitor::Visit(CallMethodExpression* expr) {
     }
   }
   for (Expression* arg : expr->arguments) {
-    arguments.parameters.push_back(Visit(arg));
+    arguments.parameters.push_back(VisitWithoutCopy(arg));
   }
   arguments.labels = LabelsFromIdentifiers(expr->labels);
   TypeVector argument_types = arguments.parameters.GetTypeVector();
@@ -2199,7 +2217,8 @@ VisitResult ImplementationVisitor::Visit(CallMethodExpression* expr) {
 
 VisitResult ImplementationVisitor::Visit(LoadObjectFieldExpression* expr) {
   VisitResult base_result = Visit(expr->base);
-  auto class_type = ClassType::DynamicCast(base_result.type());
+  auto class_type =
+      ClassType::DynamicCast(RemoveQualifiers(base_result.type()));
   if (!class_type) {
     ReportError(
         "base expression for a LoadObjectFieldExpression is not a class type "
@@ -2209,13 +2228,14 @@ VisitResult ImplementationVisitor::Visit(LoadObjectFieldExpression* expr) {
   VisitResult result = base_result;
   assembler().Emit(LoadObjectFieldInstruction{class_type, expr->field_name});
   const Field& field = class_type->LookupField(expr->field_name);
-  result.SetType(field.name_and_type.type);
+  result.SetType(field.name_and_type.type->TransformUniqueToTemp());
   return result;
 }
 
 VisitResult ImplementationVisitor::Visit(StoreObjectFieldExpression* expr) {
   VisitResult base_result = Visit(expr->base);
-  auto class_type = ClassType::DynamicCast(base_result.type());
+  auto class_type =
+      ClassType::DynamicCast(RemoveQualifiers(base_result.type()));
   if (!class_type) {
     ReportError(
         "base expression for a StoreObjectFieldExpression is not a class type "
@@ -2224,7 +2244,7 @@ VisitResult ImplementationVisitor::Visit(StoreObjectFieldExpression* expr) {
   }
   VisitResult value = Visit(expr->value);
   assembler().Emit(StoreObjectFieldInstruction{class_type, expr->field_name});
-  return VisitResult(value.type(), assembler().TopRange(0));
+  return VisitResult(TypeOracle::GetVoidType(), assembler().TopRange(0));
 }
 
 VisitResult ImplementationVisitor::Visit(IntrinsicCallExpression* expr) {

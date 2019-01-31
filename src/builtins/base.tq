@@ -46,6 +46,7 @@ type BuiltinPtr extends Smi generates 'TNode<BuiltinPtr>';
 type Context extends HeapObject generates 'TNode<Context>';
 type NativeContext extends Context generates 'TNode<Context>';
 type String extends HeapObject generates 'TNode<String>';
+type Symbol extends HeapObject generates 'TNode<Symbol>';
 type Oddball extends HeapObject generates 'TNode<Oddball>';
 type HeapNumber extends HeapObject generates 'TNode<HeapNumber>';
 type Number = Smi | HeapNumber;
@@ -60,8 +61,8 @@ type Map extends HeapObject generates 'TNode<Map>';
 // TODO(danno): Make circular references in classes possible. One way to do that
 // would be to pre-process all class declarations and create bindings for them
 // with an uninitialized class type, and then process them later properly
-extern operator '.map' macro LoadMap(HeapObject): Map;
-extern transitioning operator '.map=' macro StoreMap(HeapObject, Map);
+extern operator '.map' macro LoadMap(temp HeapObject): Map;
+extern transitioning operator '.map=' macro StoreMap(temp HeapObject, Map);
 
 // These intrinsics should never be called from Torque code. They're used
 // internally by the 'new' operator and only declared here because it's simpler
@@ -73,6 +74,11 @@ type FixedArrayBase extends HeapObject generates 'TNode<FixedArrayBase>';
 type FixedArray extends FixedArrayBase generates 'TNode<FixedArray>';
 type FixedDoubleArray extends FixedArrayBase
     generates 'TNode<FixedDoubleArray>';
+type EmptyFixedArray extends FixedArray generates 'TNode<FixedArray>';
+type ElementsArray =
+    unique FixedArray | unique FixedDoubleArray | EmptyFixedArray;
+type TempElementsArray =
+    temp FixedArray | temp FixedDoubleArray | EmptyFixedArray;
 
 class JSReceiver extends HeapObject {
   properties_or_hash: Object;
@@ -82,7 +88,7 @@ type Constructor extends JSReceiver generates 'TNode<JSReceiver>';
 type JSProxy extends JSReceiver generates 'TNode<JSProxy>';
 
 class JSObject extends JSReceiver {
-  constructor(map: Map, properties: FixedArrayBase, elements: FixedArrayBase) {
+  constructor(map: Map, properties: FixedArrayBase, elements: ElementsArray) {
     super(map, properties);
     this.elements = elements;
   }
@@ -93,7 +99,7 @@ class JSObject extends JSReceiver {
     super(map, kEmptyFixedArray);
     this.elements = kEmptyFixedArray;
   }
-  elements: FixedArrayBase;
+  elements: unique FixedArrayBase | EmptyFixedArray;
 }
 
 class JSArgumentsObjectWithLength extends JSObject {
@@ -107,9 +113,9 @@ class JSArray extends JSObject {
         kEmptyFixedArray);
     this.length = 0;
   }
-  constructor(implicit context: Context)(map: Map, elements: FixedArrayBase) {
-    super(map, kEmptyFixedArray, elements);
+  constructor(implicit context: Context)(map: Map, elements: ElementsArray) {
     this.length = elements.length;
+    super(map, kEmptyFixedArray, elements);
   }
   IsEmpty(): bool {
     return this.length == 0;
@@ -121,6 +127,12 @@ class JSArray extends JSObject {
 // holey elements when the global NoElementsProtector is not invalidated.
 transient type FastJSArray extends JSArray
     generates 'TNode<JSArray>';
+
+operator '.elements' macro LoadFastJSArrayElements(array: temp FastJSArray):
+    TempElementsArray {
+  const array: temp JSArray = array;
+  return %RawDownCast<TempElementsArray>(array.elements);
+}
 
 // A FastJSArray when the global ArraySpeciesProtector is not invalidated.
 transient type FastJSArrayForCopy extends FastJSArray
@@ -157,7 +169,7 @@ type FixedTypedArray extends FixedTypedArrayBase
     generates 'TNode<FixedTypedArray>';
 type SloppyArgumentsElements extends FixedArray
     generates 'TNode<FixedArray>';
-type NumberDictionary extends HeapObject
+type NumberDictionary extends FixedArrayBase
     generates 'TNode<NumberDictionary>';
 
 // %RawDownCast should *never* be used anywhere in Torque code except for
@@ -342,6 +354,9 @@ type False extends Oddball generates 'TNode<Oddball>';
 type Boolean = True | False;
 
 type NumberOrUndefined = Number | Undefined;
+type JSPrimitive =
+    Numeric | Null | Undefined | Boolean | String | Symbol;
+type JSAny = JSPrimitive | JSReceiver;
 
 extern macro TheHoleConstant(): Hole;
 extern macro NullConstant(): Null;
@@ -395,7 +410,7 @@ extern macro ToSmiLength(implicit context: Context)(Object): PositiveSmi
     labels IfRangeError;
 extern macro ToString_Inline(Context, Object): String;
 extern transitioning macro GetProperty(implicit context: Context)(
-    Object, Object): Object;
+    Object, Object): JSAny;
 extern transitioning builtin SetProperty(implicit context: Context)(
     Object, Object, Object);
 extern transitioning builtin SetPropertyInLiteral(implicit context: Context)(
@@ -445,6 +460,8 @@ extern transitioning runtime TransitionElementsKindWithKind(
     Context, JSObject, Smi);
 extern transitioning runtime CreateDataProperty(implicit context: Context)(
     JSReceiver, Object, Object);
+extern runtime CreateDataProperty(implicit context: Context)(
+    JSObject, JSPrimitive, Object);
 
 extern macro LoadBufferObject(RawPtr, constexpr int32): Object;
 extern macro LoadBufferPointer(RawPtr, constexpr int32): RawPtr;
@@ -542,8 +559,8 @@ extern builtin Divide(implicit context: Context)(Object, Object): Numeric;
 extern builtin Modulus(implicit context: Context)(Object, Object): Numeric;
 extern builtin Subtract(implicit context: Context)(Object, Object): Numeric;
 
-extern operator '==' macro WordEqual(Object, Object): bool;
-extern operator '!=' macro WordNotEqual(Object, Object): bool;
+extern operator '==' macro WordEqual(temp Tagged, temp Tagged): bool;
+extern operator '!=' macro WordNotEqual(temp Tagged, temp Tagged): bool;
 
 extern operator '+' macro SmiAdd(Smi, Smi): Smi;
 extern operator '-' macro SmiSub(Smi, Smi): Smi;
@@ -663,7 +680,13 @@ extern macro HeapObjectToSloppyArgumentsElements(HeapObject):
 extern macro TaggedToNumber(Object): Number
     labels CastError;
 
+macro Cast<A: type>(implicit context: Context)(o: HeapObject): A
+    labels CastError {
+  return CastHeapObject<A>(o) otherwise CastError;
+}
 macro CastHeapObject<A: type>(o: HeapObject): A
+    labels CastError;
+macro Cast<A: type>(o: temp HeapObject): A
     labels CastError;
 
 CastHeapObject<HeapObject>(o: HeapObject): HeapObject
@@ -675,15 +698,30 @@ CastHeapObject<FixedArray>(o: HeapObject): FixedArray
     labels CastError {
   return HeapObjectToFixedArray(o) otherwise CastError;
 }
+Cast<temp FixedArray>(o: temp HeapObject): temp FixedArray
+    labels CastError {
+  return HeapObjectToFixedArray(%RawDownCast<HeapObject>(o))
+      otherwise CastError;
+}
 
 CastHeapObject<FixedDoubleArray>(o: HeapObject): FixedDoubleArray
     labels CastError {
   return HeapObjectToFixedDoubleArray(o) otherwise CastError;
 }
+Cast<temp FixedDoubleArray>(o: temp HeapObject): temp FixedDoubleArray
+    labels CastError {
+  return HeapObjectToFixedDoubleArray(%RawDownCast<HeapObject>(o))
+      otherwise CastError;
+}
 
 CastHeapObject<SloppyArgumentsElements>(o: HeapObject): SloppyArgumentsElements
     labels CastError {
   return HeapObjectToSloppyArgumentsElements(o) otherwise CastError;
+}
+Cast<temp SloppyArgumentsElements>(o: temp HeapObject):
+    temp SloppyArgumentsElements labels CastError {
+  return HeapObjectToSloppyArgumentsElements(%RawDownCast<HeapObject>(o))
+      otherwise CastError;
 }
 
 CastHeapObject<JSDataView>(o: HeapObject): JSDataView
@@ -839,11 +877,6 @@ CastHeapObject<JSFunction>(implicit context: Context)(o: HeapObject): JSFunction
     labels CastError {
   if (IsJSFunction(o)) return %RawDownCast<JSFunction>(o);
   goto CastError;
-}
-
-macro Cast<A: type>(implicit context: Context)(o: HeapObject): A
-    labels CastError {
-  return CastHeapObject<A>(o) otherwise CastError;
 }
 
 // CastHeapObject allows this default-implementation to be non-recursive.
@@ -1101,18 +1134,18 @@ macro Is<A: type, B: type>(implicit context: Context)(o: B): bool {
   return (BranchIf<A, B>(o)) ? true : false;
 }
 
-macro UnsafeCast<A: type>(implicit context: Context)(o: Object): A {
+macro UnsafeCast<A: type, B: type>(implicit context: Context)(o: B): A {
   assert(Is<A>(o));
   return %RawDownCast<A>(o);
 }
 
-UnsafeCast<Object>(o: Object): Object {
+UnsafeCast<Object, Object>(o: Object): Object {
   return o;
 }
 
 const kCOWMap: Map = %RawDownCast<Map>(LoadRoot(kFixedCOWArrayMapRootIndex));
-const kEmptyFixedArray: FixedArray =
-    %RawDownCast<FixedArray>(LoadRoot(kEmptyFixedArrayRootIndex));
+const kEmptyFixedArray: EmptyFixedArray =
+    %RawDownCast<EmptyFixedArray>(LoadRoot(kEmptyFixedArrayRootIndex));
 
 extern macro IsPrototypeInitialArrayPrototype(implicit context: Context)(Map):
     bool;
@@ -1136,44 +1169,47 @@ extern operator '.elements_kind' macro LoadElementsKind(JSTypedArray):
 extern operator '.length' macro LoadJSTypedArrayLength(JSTypedArray): Smi;
 extern operator '.length' macro LoadFastJSArrayLength(FastJSArray): Smi;
 
-extern operator '.length' macro LoadFixedArrayBaseLength(FixedArrayBase): Smi;
+extern operator '.length' macro LoadFixedArrayBaseLength(temp FixedArrayBase):
+    Smi;
 extern operator '.length_intptr' macro LoadAndUntagFixedArrayBaseLength(
-    FixedArrayBase): intptr;
-extern operator '[]' macro LoadFixedArrayElement(FixedArray, intptr): Object;
-extern operator '[]' macro LoadFixedArrayElement(FixedArray, Smi): Object;
+    temp FixedArrayBase): intptr;
 extern operator '[]' macro LoadFixedArrayElement(
-    FixedArray, constexpr int31): Object;
+    temp FixedArray, intptr): Object;
+extern operator '[]' macro LoadFixedArrayElement(temp FixedArray, Smi): Object;
+extern operator '[]' macro LoadFixedArrayElement(
+    temp FixedArray, constexpr int31): Object;
 extern operator '[]=' macro StoreFixedArrayElement(
-    FixedArray, intptr, Smi): void;
-extern operator '[]=' macro StoreFixedArrayElement(FixedArray, Smi, Smi): void;
+    temp FixedArray, intptr, Smi): void;
 extern operator '[]=' macro StoreFixedArrayElement(
-    FixedArray, intptr, HeapObject): void;
+    temp FixedArray, Smi, Smi): void;
 extern operator '[]=' macro StoreFixedArrayElement(
-    FixedArray, constexpr int31, Smi): void;
+    temp FixedArray, intptr, HeapObject): void;
 extern operator '[]=' macro StoreFixedArrayElement(
-    FixedArray, constexpr int31, HeapObject): void;
+    temp FixedArray, constexpr int31, Smi): void;
+extern operator '[]=' macro StoreFixedArrayElement(
+    temp FixedArray, constexpr int31, HeapObject): void;
 extern operator '[]=' macro StoreFixedArrayElementSmi(
-    FixedArray, Smi, Object): void;
+    temp FixedArray, Smi, Object): void;
 operator '[]=' macro StoreFixedDoubleArrayNumber(
-    a: FixedDoubleArray, index: Smi, value: Number): void {
+    a: temp FixedDoubleArray, index: Smi, value: Number): void {
   a[index] = Convert<float64>(value);
 }
 
 extern macro StoreFixedArrayElementSmi(
-    FixedArray, Smi, Object, constexpr WriteBarrierMode): void;
+    temp FixedArray, Smi, Object, constexpr WriteBarrierMode): void;
 
 extern operator '.instance_type' macro LoadMapInstanceType(Map): int32;
 
-extern macro LoadFixedDoubleArrayElement(FixedDoubleArray, Smi): float64;
+extern macro LoadFixedDoubleArrayElement(temp FixedDoubleArray, Smi): float64;
 extern macro Float64SilenceNaN(float64): float64;
 
 extern macro StoreFixedDoubleArrayElement(
-    FixedDoubleArray, Object, float64, constexpr ParameterMode);
+    temp FixedDoubleArray, Object, float64, constexpr ParameterMode);
 extern macro StoreFixedArrayElement(
-    FixedArray, intptr, Object, constexpr WriteBarrierMode): void;
+    temp FixedArray, intptr, Object, constexpr WriteBarrierMode): void;
 
 macro StoreFixedDoubleArrayElementWithSmiIndex(
-    array: FixedDoubleArray, index: Smi, value: float64) {
+    array: temp FixedDoubleArray, index: Smi, value: float64) {
   StoreFixedDoubleArrayElement(array, index, value, SMI_PARAMETERS);
 }
 extern macro GetNumberDictionaryNumberOfElements(NumberDictionary): Smi;
@@ -1221,15 +1257,15 @@ macro AllowNonNumberElements(kind: ElementsKind): ElementsKind {
   return kind;
 }
 
-extern macro AllocateZeroedFixedArray(intptr): FixedArray;
-extern macro AllocateZeroedFixedDoubleArray(intptr): FixedDoubleArray;
+extern macro AllocateZeroedFixedArray(intptr): unique FixedArray;
+extern macro AllocateZeroedFixedDoubleArray(intptr): unique FixedDoubleArray;
 extern macro CalculateNewElementsCapacity(Smi): Smi;
 extern macro CalculateNewElementsCapacity(intptr): intptr;
 
 extern macro AllocateFixedArrayWithHoles(
-    intptr, constexpr AllocationFlags): FixedArray;
+    intptr, constexpr AllocationFlags): unique FixedArray;
 extern macro AllocateFixedDoubleArrayWithHoles(
-    intptr, constexpr AllocationFlags): FixedDoubleArray;
+    intptr, constexpr AllocationFlags): unique FixedDoubleArray;
 extern macro CopyFixedArrayElements(
     constexpr ElementsKind, FixedArray, constexpr ElementsKind, FixedArray,
     intptr, intptr, intptr): void;
@@ -1242,13 +1278,13 @@ extern macro AllocateJSArray(constexpr ElementsKind, Map, Smi, Smi): JSArray;
 extern macro AllocateJSObjectFromMap(Map): JSObject;
 
 extern operator '[]=' macro StoreFixedDoubleArrayElementSmi(
-    FixedDoubleArray, Smi, float64): void;
+    temp FixedDoubleArray, Smi, float64): void;
 
-extern macro LoadDoubleWithHoleCheck(FixedDoubleArray, Smi): float64
+extern macro LoadDoubleWithHoleCheck(temp FixedDoubleArray, Smi): float64
     labels IfHole;
-extern macro LoadDoubleWithHoleCheck(FixedDoubleArray, intptr): float64
+extern macro LoadDoubleWithHoleCheck(temp FixedDoubleArray, intptr): float64
     labels IfHole;
-extern macro StoreFixedDoubleArrayHoleSmi(FixedDoubleArray, Smi): void;
+extern macro StoreFixedDoubleArrayHoleSmi(temp FixedDoubleArray, Smi): void;
 
 macro GetObjectFunction(implicit context: Context)(): JSFunction {
   return UnsafeCast<JSFunction>(
@@ -1276,14 +1312,15 @@ extern transitioning macro Call(
     Context, Callable, Object, Object, Object, Object, Object, Object): Object;
 
 extern builtin CloneFastJSArray(Context, FastJSArrayForCopy): JSArray;
-extern macro ExtractFixedArray(FixedArrayBase, Smi, Smi, Smi): FixedArrayBase;
 extern macro ExtractFixedArray(
-    FixedArrayBase, Smi, Smi, Smi,
-    constexpr ExtractFixedArrayFlags): FixedArrayBase;
+    temp FixedArrayBase, Smi, Smi, Smi): ElementsArray;
+extern macro ExtractFixedArray(
+    temp FixedArrayBase, Smi, Smi, Smi,
+    constexpr ExtractFixedArrayFlags): ElementsArray;
 
 extern macro ExtractFixedArray(
-    FixedArray, intptr, intptr, intptr,
-    constexpr ExtractFixedArrayFlags): FixedArray;
+    temp FixedArray, intptr, intptr, intptr,
+    constexpr ExtractFixedArrayFlags): unique FixedArray | EmptyFixedArray;
 
 extern builtin ExtractFastJSArray(Context, JSArray, Smi, Smi): JSArray;
 
@@ -1301,17 +1338,17 @@ macro TorqueMoveElements(
 }
 
 extern macro CopyElements(
-    constexpr ElementsKind, FixedArrayBase, intptr, FixedArrayBase, intptr,
-    intptr): void;
+    constexpr ElementsKind, temp FixedArrayBase, intptr, temp FixedArrayBase,
+    intptr, intptr): void;
 macro TorqueCopyElements(
-    dstElements: FixedArray, dstIndex: intptr, srcElements: FixedArray,
-    srcIndex: intptr, count: intptr): void {
+    dstElements: temp FixedArray, dstIndex: intptr,
+    srcElements: temp FixedArray, srcIndex: intptr, count: intptr): void {
   CopyElements(
       HOLEY_ELEMENTS, dstElements, dstIndex, srcElements, srcIndex, count);
 }
 macro TorqueCopyElements(
-    dstElements: FixedDoubleArray, dstIndex: intptr,
-    srcElements: FixedDoubleArray, srcIndex: intptr, count: intptr): void {
+    dstElements: temp FixedDoubleArray, dstIndex: intptr,
+    srcElements: temp FixedDoubleArray, srcIndex: intptr, count: intptr): void {
   CopyElements(
       HOLEY_DOUBLE_ELEMENTS, dstElements, dstIndex, srcElements, srcIndex,
       count);
@@ -1323,26 +1360,20 @@ macro LoadElementNoHole<T: type>(a: JSArray, index: Smi): Object
 LoadElementNoHole<FixedArray>(implicit context: Context)(
     a: JSArray, index: Smi): Object
     labels IfHole {
-  try {
-    let elements: FixedArray =
-        Cast<FixedArray>(a.elements) otherwise Unexpected;
-    let e: Object = elements[index];
-    if (e == Hole) {
-      goto IfHole;
-    }
-    return e;
+  const elements = Cast<temp FixedArray>(a.elements) otherwise unreachable;
+  const e: Object = elements[index];
+  if (e == Hole) {
+    goto IfHole;
   }
-  label Unexpected {
-    unreachable;
-  }
+  return e;
 }
 
 LoadElementNoHole<FixedDoubleArray>(implicit context: Context)(
     a: JSArray, index: Smi): Object
     labels IfHole {
   try {
-    let elements: FixedDoubleArray =
-        Cast<FixedDoubleArray>(a.elements) otherwise Unexpected;
+    const elements =
+        Cast<temp FixedDoubleArray>(a.elements) otherwise Unexpected;
     let e: float64 = LoadDoubleWithHoleCheck(elements, index) otherwise IfHole;
     return AllocateHeapNumberWithValue(e);
   }
@@ -1368,7 +1399,7 @@ extern macro IsJSReceiver(HeapObject): bool;
 extern macro TaggedIsCallable(Object): bool;
 extern macro IsDetachedBuffer(JSArrayBuffer): bool;
 extern macro IsHeapNumber(HeapObject): bool;
-extern macro IsFixedArray(HeapObject): bool;
+extern macro IsFixedArray(temp HeapObject): bool;
 extern macro IsNumber(Object): bool;
 extern macro IsJSArrayMap(Map): bool;
 extern macro IsExtensibleMap(Map): bool;
@@ -1449,7 +1480,7 @@ extern builtin ObjectToString(Context, Object): Object;
 extern builtin StringRepeat(Context, String, Number): String;
 
 struct KeyValuePair {
-  key: Object;
+  key: JSAny;
   value: Object;
 }
 

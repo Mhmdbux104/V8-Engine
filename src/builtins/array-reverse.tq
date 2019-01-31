@@ -4,24 +4,24 @@
 
 namespace array {
   macro LoadElement<ElementsAccessor: type, T: type>(
-      elements: FixedArrayBase, index: Smi): T;
+      elements: TempElementsArray, index: Smi): T;
 
   LoadElement<FastPackedSmiElements, Smi>(implicit context: Context)(
-      elements: FixedArrayBase, index: Smi): Smi {
-    const elems: FixedArray = UnsafeCast<FixedArray>(elements);
+      elements: TempElementsArray, index: Smi): Smi {
+    const elems = UnsafeCast<temp FixedArray>(elements);
     return UnsafeCast<Smi>(elems[index]);
   }
 
   LoadElement<FastPackedObjectElements, Object>(implicit context: Context)(
-      elements: FixedArrayBase, index: Smi): Object {
-    const elems: FixedArray = UnsafeCast<FixedArray>(elements);
+      elements: TempElementsArray, index: Smi): Object {
+    const elems = UnsafeCast<temp FixedArray>(elements);
     return elems[index];
   }
 
   LoadElement<FastPackedDoubleElements, float64>(implicit context: Context)(
-      elements: FixedArrayBase, index: Smi): float64 {
+      elements: TempElementsArray, index: Smi): float64 {
     try {
-      const elems: FixedDoubleArray = UnsafeCast<FixedDoubleArray>(elements);
+      const elems = UnsafeCast<temp FixedDoubleArray>(elements);
       return LoadDoubleWithHoleCheck(elems, index) otherwise Hole;
     }
     label Hole {
@@ -33,23 +33,23 @@ namespace array {
 
   macro StoreElement<ElementsAccessor: type, T: type>(
       implicit context:
-          Context)(elements: FixedArrayBase, index: Smi, value: T);
+          Context)(elements: TempElementsArray, index: Smi, value: T);
 
   StoreElement<FastPackedSmiElements, Smi>(implicit context: Context)(
-      elements: FixedArrayBase, index: Smi, value: Smi) {
-    const elems: FixedArray = UnsafeCast<FixedArray>(elements);
+      elements: TempElementsArray, index: Smi, value: Smi) {
+    const elems = UnsafeCast<temp FixedArray>(elements);
     StoreFixedArrayElementSmi(elems, index, value, SKIP_WRITE_BARRIER);
   }
 
   StoreElement<FastPackedObjectElements, Object>(implicit context: Context)(
-      elements: FixedArrayBase, index: Smi, value: Object) {
-    const elems: FixedArray = UnsafeCast<FixedArray>(elements);
+      elements: TempElementsArray, index: Smi, value: Object) {
+    const elems = UnsafeCast<temp FixedArray>(elements);
     elems[index] = value;
   }
 
   StoreElement<FastPackedDoubleElements, float64>(implicit context: Context)(
-      elements: FixedArrayBase, index: Smi, value: float64) {
-    const elems: FixedDoubleArray = UnsafeCast<FixedDoubleArray>(elements);
+      elements: TempElementsArray, index: Smi, value: float64) {
+    const elems = UnsafeCast<temp FixedDoubleArray>(elements);
     StoreFixedDoubleArrayElementWithSmiIndex(elems, index, value);
   }
 
@@ -57,7 +57,7 @@ namespace array {
   // whether a property is present, so we can simply swap them using fast
   // FixedArray loads/stores.
   macro FastPackedArrayReverse<Accessor: type, T: type>(
-      implicit context: Context)(elements: FixedArrayBase, length: Smi) {
+      implicit context: Context)(elements: TempElementsArray, length: Smi) {
     let lower: Smi = 0;
     let upper: Smi = length - 1;
 
