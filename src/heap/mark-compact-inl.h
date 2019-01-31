@@ -99,8 +99,10 @@ int MarkingVisitor<fixed_array_mode, retaining_path_mode,
                    MarkingState>::VisitJSFunction(Map map, JSFunction object) {
   int size = Parent::VisitJSFunction(map, object);
 
-  // Check if the JSFunction needs reset due to bytecode being flushed.
-  if (FLAG_flush_bytecode && object->NeedsResetDueToFlushedBytecode()) {
+  // Check if the JSFunction needs reset due to bytecode being flushed. Only
+  // check for objects in the old space that won't move during marking.
+  if (FLAG_flush_bytecode && !Heap::InYoungGeneration(object) &&
+      object->NeedsResetDueToFlushedBytecode()) {
     collector_->AddFlushedJSFunction(object);
   }
 
