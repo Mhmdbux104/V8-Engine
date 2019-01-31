@@ -12,6 +12,7 @@
 #include "src/objects/script.h"
 #include "src/objects/smi.h"
 #include "src/objects/struct.h"
+#include "torque-generated/class-definitions-from-dsl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -650,27 +651,6 @@ class SharedFunctionInfo : public HeapObject {
   // Just to not break the postmortrem support with conditional offsets
   static const int kUniqueIdFieldSize = 0;
 #endif
-
-// Layout description.
-#define SHARED_FUNCTION_INFO_FIELDS(V)                    \
-  /* Pointer fields. */                                   \
-  V(kStartOfPointerFieldsOffset, 0)                       \
-  V(kFunctionDataOffset, kTaggedSize)                     \
-  V(kStartOfAlwaysStrongPointerFieldsOffset, 0)           \
-  V(kNameOrScopeInfoOffset, kTaggedSize)                  \
-  V(kOuterScopeInfoOrFeedbackMetadataOffset, kTaggedSize) \
-  V(kScriptOrDebugInfoOffset, kTaggedSize)                \
-  V(kEndOfTaggedFieldsOffset, 0)                          \
-  /* Raw data fields. */                                  \
-  V(kUniqueIdOffset, kUniqueIdFieldSize)                  \
-  V(kLengthOffset, kUInt16Size)                           \
-  V(kFormalParameterCountOffset, kUInt16Size)             \
-  V(kExpectedNofPropertiesOffset, kUInt8Size)             \
-  V(kBuiltinFunctionId, kUInt8Size)                       \
-  V(kFunctionTokenOffsetOffset, kUInt16Size)              \
-  V(kFlagsOffset, kInt32Size)                             \
-  /* Total size. */                                       \
-  V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize,
                                 SHARED_FUNCTION_INFO_FIELDS)
