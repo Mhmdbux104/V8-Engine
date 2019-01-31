@@ -390,8 +390,10 @@ class ConcurrentMarkingVisitor final
   int VisitJSFunction(Map map, JSFunction object) {
     int size = VisitJSObjectSubclass(map, object);
 
-    // Check if the JSFunction needs reset due to bytecode being flushed.
-    if (object->NeedsResetDueToFlushedBytecode()) {
+    // Check if the JSFunction needs reset due to bytecode being flushed. Only
+    // check for objects in the old space that won't move during marking.
+    if (FLAG_flush_bytecode && !Heap::InYoungGeneration(object) &&
+        object->NeedsResetDueToFlushedBytecode()) {
       weak_objects_->flushed_js_functions.Push(task_id_, object);
     }
 
