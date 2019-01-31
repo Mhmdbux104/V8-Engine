@@ -27,8 +27,8 @@ void SourceRangeAstVisitor::VisitBlock(Block* stmt) {
 
 void SourceRangeAstVisitor::VisitFunctionLiteral(FunctionLiteral* expr) {
   AstTraversalVisitor::VisitFunctionLiteral(expr);
-  ZonePtrList<Statement>* stmts = expr->body();
-  MaybeRemoveLastContinuationRange(stmts);
+  ZonePtrList<Statement>* zstmts = expr->body();
+  MaybeRemoveLastContinuationRange(zstmts);
 }
 
 bool SourceRangeAstVisitor::VisitNode(AstNode* node) {
