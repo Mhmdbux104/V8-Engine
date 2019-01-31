@@ -22,6 +22,30 @@
       "revId": "1467845eb40e02b5a944d055d133dd505999c06c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "572dbc63_8285458a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2019-01-31T17:12:32Z",
+      "side": 1,
+      "message": "This CL does not assume old_buffer-\u003ebyte_length() \u003d\u003d old_buffer-\u003eallocation_length(). So the difference is that the allocation length is determined at the creation time of the memory object, and it reserves as much as possible ahead of time, so on a grow this check checks for if the protections can be adjusted by comparing new_size to allocation_length. If this is not the case, a new buffer should be used.",
+      "parentUuid": "3beab356_094e60c1",
+      "range": {
+        "startLine": 919,
+        "startChar": 58,
+        "endLine": 919,
+        "endChar": 75
+      },
+      "revId": "1467845eb40e02b5a944d055d133dd505999c06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
