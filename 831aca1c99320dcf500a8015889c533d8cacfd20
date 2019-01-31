@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "487e9bda_3ba424f4",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-01-31T23:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c1e5eec_d3eb8985",
+      "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34fa6655_c1496f59",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f620d37_071909e6",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2183,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-01-31T23:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34fa6655_c1496f59",
+      "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9305ed84_95b33ad7",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2986,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-01-31T23:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2ad5de1_2b22e216",
+      "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a6aa3b6_eb944b85",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b2bc1ea_b9fee335",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2997,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-01-31T23:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a6aa3b6_eb944b85",
+      "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "6446c557_c2608bda",
+        "filename": "src/ic/handler-configuration.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-01-31T23:02:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac2251ba_6009cad7",
+      "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dccc621a_2f3e55b9",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 2
@@ -98,6 +188,30 @@
       "writtenOn": "2019-01-24T10:59:14Z",
       "side": 1,
       "message": "Can the fast-paths (e.g., when monomophic) be inlined into the bytecode handler, with calls to builtins for the slow paths (similar to LdaNamedProperty or LdaGlobal)?",
+      "range": {
+        "startLine": 1958,
+        "startChar": 41,
+        "endLine": 1958,
+        "endChar": 54
+      },
+      "revId": "831aca1c99320dcf500a8015889c533d8cacfd20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7811b752_a2851379",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1322312
+      },
+      "writtenOn": "2019-01-31T23:02:39Z",
+      "side": 1,
+      "message": "It could be inlined, but the current implementation closely follows the path of LdaKeyedProperty which doesn\u0027t inline it. It might make more sense if there was a version of the TestIn bytecode for cases of `\u0027literal_string\u0027 in o` where the key is a compile time constant. I\u0027m fine doing it either way, whichever you think makes more sense.",
+      "parentUuid": "dccc621a_2f3e55b9",
       "range": {
         "startLine": 1958,
         "startChar": 41,
