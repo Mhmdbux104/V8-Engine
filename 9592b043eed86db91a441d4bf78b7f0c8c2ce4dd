@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cbb1411_5f86c818",
+        "filename": "test/intl/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-31T11:01:01Z",
+      "side": 0,
+      "message": "I think you\u0027ve lost this logic here, i.e. new class won\u0027t ignore .svn, .git folders etc. Same for several other classes below.",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "9592b043eed86db91a441d4bf78b7f0c8c2ce4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be39cfc2_0d29966e",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-01-31T11:01:01Z",
+      "side": 0,
+      "message": "I am not sure whether the comment above applies to the whole class or just to the __init__ function. If the former, then please keep this empty line to avoid confusion.",
+      "revId": "9592b043eed86db91a441d4bf78b7f0c8c2ce4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
