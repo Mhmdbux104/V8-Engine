@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "310f569b_60f8a616",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 8917,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-01-31T09:42:13Z",
+      "side": 1,
+      "message": "Ideas for a follow-up CL: \n1) we may record indices of first and last symbol properties and on a second iteration of DescriptorArrayForEach() use them to potentially reduce the iteration range.\nor even\n2) on a first iteration we may lazily allocate a FixedArray and store indices of symbol properties there, so on a second iteration we will look only on symbols.",
+      "revId": "5f857f276f9ef24588c9d253819d5071b1432215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
