@@ -8,7 +8,13 @@ import sys
 from testrunner.local import testsuite, statusfile
 
 
+class TestLoader(testsuite.TestLoader):
+  pass
+
 class TestSuite(testsuite.TestSuite):
+  def _test_loader_class(self):
+    return TestLoader
+
   def _test_class(self):
     return testsuite.TestCase
 
