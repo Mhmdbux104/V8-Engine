@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "11899331_28f60a69",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-31T14:55:59Z",
+      "side": 1,
+      "message": "Sry, misunderstood. Removed the macro.",
+      "parentUuid": "bc326283_f40befb9",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 25
+      },
+      "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed757cf1_b13543ce",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 3
@@ -210,6 +234,30 @@
       "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7f9a4e_f812942d",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-31T14:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfb94625_c5c2b7d3",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 19
+      },
+      "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
