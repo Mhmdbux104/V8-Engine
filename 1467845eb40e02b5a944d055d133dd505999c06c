@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3beab356_094e60c1",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2019-01-31T09:54:24Z",
+      "side": 1,
+      "message": "Does this CL assume that old_buffer-\u003ebyte_length() \u003d\u003d old_buffer-\u003eallocation_length()? If so, could you remove the use of byte_length everywhere here? It\u0027s confusing that there are two different sizes, and it is not clear to me what\u0027s the difference.",
+      "range": {
+        "startLine": 919,
+        "startChar": 58,
+        "endLine": 919,
+        "endChar": 75
+      },
+      "revId": "1467845eb40e02b5a944d055d133dd505999c06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
