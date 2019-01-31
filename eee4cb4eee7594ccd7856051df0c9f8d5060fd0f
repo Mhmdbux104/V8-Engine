@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b90c6c81_434409af",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-31T12:55:47Z",
+      "side": 1,
+      "message": "stray edit?",
+      "range": {
+        "startLine": 95,
+        "startChar": 30,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e32f5c7_204b8c94",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-31T12:55:47Z",
+      "side": 1,
+      "message": "Why split this in a macro and a builtin?",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 25
+      },
+      "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed757cf1_b13543ce",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-31T12:55:47Z",
+      "side": 1,
+      "message": "It\u0027s somewhat confusing that target is also used as a source. Perhaps this can be fixed with better names?",
+      "range": {
+        "startLine": 160,
+        "startChar": 46,
+        "endLine": 160,
+        "endChar": 52
+      },
+      "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b7aa3c_f3ce72c2",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-31T12:55:47Z",
+      "side": 1,
+      "message": "nit: double space",
+      "range": {
+        "startLine": 192,
+        "startChar": 33,
+        "endLine": 192,
+        "endChar": 35
+      },
+      "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfb94625_c5c2b7d3",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-01-31T12:55:47Z",
+      "side": 1,
+      "message": "This is not necessary anymore, you can just write \"otherwise unreachable\".",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 19
+      },
+      "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
