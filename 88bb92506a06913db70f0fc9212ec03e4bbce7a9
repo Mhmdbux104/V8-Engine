@@ -16,6 +16,24 @@
       "revId": "88bb92506a06913db70f0fc9212ec03e4bbce7a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dcef69d_870ef704",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2019-01-31T19:38:01Z",
+      "side": 1,
+      "message": "Thanks for the review and comments.\n\nCan I get little more clarification on usage/difference between Runtime_NewReferenceError vs Runtime_ThrowReferenceError? \nSince,as far as my understandings goes, Runtime_NewReferenceError will just create and return a new instance of a Reference error, whereas Runtime_ThrowReferenceError will create and throw it.\n\nso if I use Runtime_NewReferenceError, is there another way that I can throw an error from the ignition handler?",
+      "parentUuid": "d2787e6d_3e492aa3",
+      "revId": "88bb92506a06913db70f0fc9212ec03e4bbce7a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
