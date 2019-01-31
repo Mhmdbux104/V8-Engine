@@ -469,6 +469,65 @@ VisitResult VisitResult::NeverResult() {
   return result;
 }
 
+std::tuple<size_t, std::string, std::string> Field::GetFieldSizeInformation()
+    const {
+  std::string size_string = "#no size";
+  std::string machine_type = "#no machine type";
+  const Type* field_type = this->name_and_type.type;
+  size_t field_size = 0;
+  if (field_type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
+    field_size = sizeof(void*);
+    size_string = "kTaggedSize";
+    machine_type = field_type->IsSubtypeOf(TypeOracle::GetSmiType())
+                       ? "MachineType::TaggedSigned()"
+                       : "MachineType::AnyTagged()";
+  } else if (field_type == TypeOracle::GetInt32Type()) {
+    field_size = sizeof(int32_t);
+    size_string = "kInt32Size";
+    machine_type = "MachineType::Int32()";
+  } else if (field_type == TypeOracle::GetUint32Type()) {
+    field_size = sizeof(int32_t);
+    size_string = "kInt32Size";
+    machine_type = "MachineType::Uint32()";
+  } else if (field_type == TypeOracle::GetInt16Type()) {
+    field_size = sizeof(int16_t);
+    size_string = "kUInt16Size";
+    machine_type = "MachineType::Int16()";
+  } else if (field_type == TypeOracle::GetUint16Type()) {
+    field_size = sizeof(uint16_t);
+    size_string = "kUInt16Size";
+    machine_type = "MachineType::Uint16()";
+  } else if (field_type == TypeOracle::GetInt8Type()) {
+    field_size = sizeof(int8_t);
+    size_string = "kUInt8Size";
+    machine_type = "MachineType::Int8()";
+  } else if (field_type == TypeOracle::GetUint8Type()) {
+    field_size = sizeof(uint8_t);
+    size_string = "kUInt8Size";
+    machine_type = "MachineType::Uint8()";
+  } else if (field_type == TypeOracle::GetIntPtrType()) {
+    field_size = sizeof(void*);
+    size_string = "kIntPtrSize";
+    machine_type = "MachineType::IntPtr()";
+  } else if (field_type == TypeOracle::GetUIntPtrType()) {
+    field_size = sizeof(void*);
+    size_string = "kIntPtrSize";
+    machine_type = "MachineType::IntPtr()";
+  } else {
+    ReportError("fields of type ", *field_type, " are not (yet) supported");
+  }
+  // TODO(danno): Correctly handle the unique_id field.
+  // For now, this is total hack that's necessary to handle the build-time
+  // decision that changes the sizes of SharedFunctionInfo depending on
+  // which flags are set. Ideally, that would be captured by a subclass
+  // of SharedFunctionInfo that has the additional unique_id field.
+  if (this->aggregate->name() == "SharedFunctionInfo" &&
+      this->name_and_type.name == "unique_id") {
+    size_string = "kUniqueIdFieldSize";
+  }
+  return std::make_tuple(field_size, size_string, machine_type);
+}
+
 }  // namespace torque
 }  // namespace internal
 }  // namespace v8

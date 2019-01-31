@@ -2510,6 +2510,84 @@ void ImplementationVisitor::GenerateBuiltinDefinitions(std::string& file_name) {
   ReplaceFileContentsIfDifferent(file_name, new_contents);
 }
 
+namespace {
+
+enum class FieldSectionType {
+  kNoSection = 0,
+  kWeakSection,
+  kStrongSection,
+  kScalarSection
+};
+
+void PossiblyStartTagged(FieldSectionType* section,
+                         std::set<FieldSectionType>* completed_sections,
+                         std::stringstream* o) {
+  if (completed_sections->find(FieldSectionType::kWeakSection) ==
+          completed_sections->end() &&
+      completed_sections->find(FieldSectionType::kStrongSection) ==
+          completed_sections->end() &&
+      *section != FieldSectionType::kWeakSection &&
+      *section != FieldSectionType::kStrongSection) {
+    *o << "V(kStartOfPointerFieldsOffset, 0) \\\n";
+  }
+}
+
+void PossiblyEndTagged(FieldSectionType* section,
+                       std::set<FieldSectionType>* completed_sections,
+                       std::stringstream* o) {
+  if (completed_sections->find(FieldSectionType::kWeakSection) !=
+          completed_sections->end() &&
+      completed_sections->find(FieldSectionType::kStrongSection) !=
+          completed_sections->end()) {
+    *o << "V(kEndOfTaggedFieldsOffset, 0) \\\n";
+  }
+}
+
+void ProcessFieldInSection(FieldSectionType* section,
+                           std::set<FieldSectionType>* completed_sections,
+                           FieldSectionType field_section,
+                           std::stringstream* o) {
+  if (*section != FieldSectionType::kNoSection) {
+    if (*section != field_section) {
+      if (completed_sections->find(field_section) !=
+          completed_sections->end()) {
+        ReportError("reopening of weak, strong or scalar field section");
+      }
+      completed_sections->insert(*section);
+      if (*section == FieldSectionType::kWeakSection) {
+        *o << "V(kEndOfWeakFieldsOffset, 0) \\\n";
+        PossiblyEndTagged(section, completed_sections, o);
+      } else if (*section == FieldSectionType::kStrongSection) {
+        *o << "V(kEndOfStrongFieldsOffset, 0) \\\n";
+        PossiblyEndTagged(section, completed_sections, o);
+      }
+    }
+  }
+  if (*section != field_section) {
+    if (field_section == FieldSectionType::kWeakSection) {
+      PossiblyStartTagged(section, completed_sections, o);
+      *o << "V(kStartOfWeakFieldsOffset, 0) \\\n";
+    } else if (field_section == FieldSectionType::kStrongSection) {
+      PossiblyStartTagged(section, completed_sections, o);
+      *o << "V(kStartOfStrongFieldsOffset, 0) \\\n";
+    }
+  }
+  *section = field_section;
+}
+
+void CompleteFieldSection(FieldSectionType* section,
+                          std::set<FieldSectionType>* completed_sections,
+                          FieldSectionType field_section,
+                          std::stringstream* o) {
+  if (completed_sections->find(field_section) == completed_sections->end()) {
+    ProcessFieldInSection(section, completed_sections, field_section, o);
+    ProcessFieldInSection(section, completed_sections,
+                          FieldSectionType::kNoSection, o);
+  }
+}
+
+}  // namespace
+
 void ImplementationVisitor::GenerateClassDefinitions(std::string& file_name) {
   std::stringstream new_contents_stream;
   new_contents_stream << "#ifndef V8_CLASS_BUILTIN_DEFINITIONS_FROM_DSL_H_\n"
@@ -2525,24 +2603,44 @@ void ImplementationVisitor::GenerateClassDefinitions(std::string& file_name) {
     new_contents_stream << "#define ";
     new_contents_stream << CapifyStringWithUnderscores(i.first)
                         << "_FIELDS(V) \\\n";
-    const ClassType* type = i.second;
+    ClassType* type = i.second;
     std::vector<Field> fields = type->fields();
-    new_contents_stream << "V(kStartOfStrongFieldsOffset, 0) \\\n";
+    FieldSectionType section = FieldSectionType::kNoSection;
+    std::set<FieldSectionType> completed_sections;
     for (auto f : fields) {
-      if (!f.is_weak) {
-        new_contents_stream << "V(k" << CamelifyString(f.name_and_type.name)
-                            << "Offset, kTaggedSize) \\\n";
+      CurrentSourcePosition::Scope scope(f.pos);
+      if (f.name_and_type.type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
+        if (f.is_weak) {
+          ProcessFieldInSection(&section, &completed_sections,
+                                FieldSectionType::kWeakSection,
+                                &new_contents_stream);
+        } else {
+          ProcessFieldInSection(&section, &completed_sections,
+                                FieldSectionType::kStrongSection,
+                                &new_contents_stream);
+        }
+      } else {
+        ProcessFieldInSection(&section, &completed_sections,
+                              FieldSectionType::kScalarSection,
+                              &new_contents_stream);
       }
+      size_t field_size;
+      std::string size_string;
+      std::string machine_type;
+      std::tie(field_size, size_string, machine_type) =
+          f.GetFieldSizeInformation();
+      new_contents_stream << "V(k" << CamelifyString(f.name_and_type.name)
+                          << "Offset, " << size_string << ") \\\n";
     }
-    new_contents_stream << "V(kEndOfStrongFieldsOffset, 0) \\\n";
-    new_contents_stream << "V(kStartOfWeakFieldsOffset, 0) \\\n";
-    for (auto f : fields) {
-      if (f.is_weak) {
-        new_contents_stream << "V(k" << CamelifyString(f.name_and_type.name)
-                            << "Offset, kTaggedSize) \\\n";
-      }
-    }
-    new_contents_stream << "V(kEndOfWeakFieldsOffset, 0) \\\n";
+
+    ProcessFieldInSection(&section, &completed_sections,
+                          FieldSectionType::kNoSection, &new_contents_stream);
+    CompleteFieldSection(&section, &completed_sections,
+                         FieldSectionType::kWeakSection, &new_contents_stream);
+    CompleteFieldSection(&section, &completed_sections,
+                         FieldSectionType::kStrongSection,
+                         &new_contents_stream);
+
     new_contents_stream << "V(kSize, 0) \\\n";
     new_contents_stream << "\n";
   }
