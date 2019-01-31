@@ -62,6 +62,7 @@ void SourceRangeAstVisitor::MaybeRemoveLastContinuationRange(
   if (last_range->HasRange(SourceRangeKind::kContinuation)) {
     last_range->RemoveContinuationRange();
   }
+
 }
 
 }  // namespace internal
