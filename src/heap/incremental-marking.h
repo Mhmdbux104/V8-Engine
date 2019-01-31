@@ -20,6 +20,7 @@ class Object;
 class PagedSpace;
 
 enum class StepOrigin { kV8, kTask };
+enum class StepResult { kDone, kMoreWorkRemaining };
 
 class V8_EXPORT_PRIVATE IncrementalMarking {
  public:
@@ -167,18 +168,17 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   // Performs incremental marking steps until deadline_in_ms is reached. It
   // returns the remaining time that cannot be used for incremental marking
   // anymore because a single step would exceed the deadline.
-  double AdvanceIncrementalMarking(double deadline_in_ms,
-                                   CompletionAction completion_action,
-                                   StepOrigin step_origin);
+  StepResult AdvanceWithDeadline(double deadline_in_ms,
+                                 CompletionAction completion_action,
+                                 StepOrigin step_origin);
 
   void FinalizeSweeping();
 
-  size_t Step(size_t bytes_to_process, CompletionAction action,
-              StepOrigin step_origin);
-  void StepOnAllocation(size_t bytes_to_process, double max_step_size);
+  StepResult V8Step(double max_step_size_in_ms, CompletionAction action,
+                    StepOrigin step_origin);
 
   bool ShouldDoEmbedderStep();
-  void EmbedderStep(double duration);
+  StepResult EmbedderStep(double duration);
 
   inline void RestartIfNotMarking();
 
@@ -292,10 +292,19 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
 
   void IncrementIdleMarkingDelayCounter();
 
-  void AdvanceIncrementalMarkingOnAllocation();
+  void AdvanceOnAllocation();
+  StepResult Advance(double max_step_size_in_ms,
+                     CompletionAction completion_action,
+                     StepOrigin step_origin);
 
   size_t StepSizeToKeepUpWithAllocations();
   size_t StepSizeToMakeProgress();
+  void ScheduleBytesToMarkBasedOnAllocation();
+  void ScheduleBytesToMarkBasedOnTime(double time_ms);
+  void FastForwardSchedule();
+  void FastForwardScheduleIfCloseToFinalization();
+  size_t ComputeStepSizeInBytes(StepOrigin step_origin);
+  void AddScheduledBytesToMark(size_t bytes_to_mark);
 
   void SetState(State s) {
     state_ = s;
@@ -309,8 +318,9 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   double start_time_ms_;
   size_t initial_old_generation_size_;
   size_t old_generation_allocation_counter_;
-  size_t bytes_allocated_;
-  size_t bytes_marked_ahead_of_schedule_;
+  size_t bytes_marked_;
+  size_t scheduled_bytes_to_mark_;
+  double scheduled_time_ms_;
   // A sample of concurrent_marking()->TotalMarkedBytes() at the last
   // incremental marking step. It is used for updating
   // bytes_marked_ahead_of_schedule_ with contribution of concurrent marking.
@@ -325,7 +335,6 @@ class V8_EXPORT_PRIVATE IncrementalMarking {
   bool was_activated_;
   bool black_allocation_;
   bool finalize_marking_completed_;
-  bool trace_wrappers_toggle_;
   IncrementalMarkingJob incremental_marking_job_;
 
   GCRequestType request_type_;
