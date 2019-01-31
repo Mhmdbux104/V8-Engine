@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "68a0b553_ae550d49",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-01-31T15:35:11Z",
+      "side": 1,
+      "message": "+1 I agree the source/target swap is a bit confusing. This only works because we fully initialize both source and target right? Perhaps at least a comment to explain what\u0027s going on?",
+      "parentUuid": "04c0c488_fd0ac14e",
+      "range": {
+        "startLine": 160,
+        "startChar": 46,
+        "endLine": 160,
+        "endChar": 52
+      },
+      "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44b7aa3c_f3ce72c2",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 3
