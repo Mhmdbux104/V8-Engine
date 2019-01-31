@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "424f16d5_bae7d05f",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6510,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2019-01-31T11:04:37Z",
+      "side": 1,
+      "message": "Could you please also mention an option to stop using Extensions (crbug.com/334679)?",
+      "range": {
+        "startLine": 6510,
+        "startChar": 19,
+        "endLine": 6510,
+        "endChar": 42
+      },
+      "revId": "01fd0b98a9016e68e16ae67d25afa753e74003ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
