@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "319c0517_18136b09",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-31T14:00:05Z",
+      "side": 1,
+      "message": "Yes, fixed.",
+      "parentUuid": "b90c6c81_434409af",
+      "range": {
+        "startLine": 95,
+        "startChar": 30,
+        "endLine": 95,
+        "endChar": 31
+      },
+      "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e32f5c7_204b8c94",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bc326283_f40befb9",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-31T14:00:05Z",
+      "side": 1,
+      "message": "We call it recursively.",
+      "parentUuid": "0e32f5c7_204b8c94",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 25
+      },
+      "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed757cf1_b13543ce",
         "filename": "src/builtins/typed-array.tq",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-31T12:55:47Z",
       "side": 1,
       "message": "It\u0027s somewhat confusing that target is also used as a source. Perhaps this can be fixed with better names?",
+      "range": {
+        "startLine": 160,
+        "startChar": 46,
+        "endLine": 160,
+        "endChar": 52
+      },
+      "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04c0c488_fd0ac14e",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-31T14:00:05Z",
+      "side": 1,
+      "message": "IMO calling it work1 and work2 makes it more confusing. This way we at least know that we merge from source into target at any given recursion step. I\u0027m open for better names though.",
+      "parentUuid": "ed757cf1_b13543ce",
       "range": {
         "startLine": 160,
         "startChar": 46,
@@ -91,6 +163,30 @@
       "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c5c10dc_add7189b",
+        "filename": "src/builtins/typed-array.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-01-31T14:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b7aa3c_f3ce72c2",
+      "range": {
+        "startLine": 192,
+        "startChar": 33,
+        "endLine": 192,
+        "endChar": 35
+      },
+      "revId": "eee4cb4eee7594ccd7856051df0c9f8d5060fd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
