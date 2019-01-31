@@ -683,16 +683,36 @@ void CSAGenerator::EmitInstruction(
   const Field& field =
       instruction.class_type->LookupField(instruction.field_name);
   std::string result_name = FreshNodeName();
-  std::string type_string =
-      field.name_and_type.type->IsSubtypeOf(TypeOracle::GetSmiType())
-          ? "MachineType::TaggedSigned()"
-          : "MachineType::AnyTagged()";
+  const Type* field_type = field.name_and_type.type;
+  std::string type_string = "# no type";
+  if (field_type->IsSubtypeOf(TypeOracle::GetTaggedType())) {
+    type_string = field_type->IsSubtypeOf(TypeOracle::GetSmiType())
+                      ? "MachineType::TaggedSigned()"
+                      : "MachineType::AnyTagged()";
+  } else if (field_type == TypeOracle::GetInt32Type()) {
+    type_string = "MachineType::Int32()";
+  } else if (field_type == TypeOracle::GetUint32Type()) {
+    type_string = "MachineType::Uint32()";
+  } else if (field_type == TypeOracle::GetInt16Type()) {
+    type_string = "MachineType::Int16()";
+  } else if (field_type == TypeOracle::GetUint16Type()) {
+    type_string = "MachineType::Uint16()";
+  } else if (field_type == TypeOracle::GetInt8Type()) {
+    type_string = "MachineType::Int8()";
+  } else if (field_type == TypeOracle::GetIntPtrType()) {
+    type_string = "MachineType::IntPtr()";
+  } else if (field_type == TypeOracle::GetUIntPtrType()) {
+    type_string = "MachineType::UintPtr()";
+  } else {
+    ReportError("fields of type ", *field_type, " are not (yet) supported");
+  }
   out_ << field.name_and_type.type->GetGeneratedTypeName() << " " << result_name
        << " = "
        << "ca_.UncheckedCast<"
        << field.name_and_type.type->GetGeneratedTNodeTypeName()
        << ">(CodeStubAssembler(state_).LoadObjectField("
-       << stack->Top() + ", " + std::to_string(field.offset) + ", "
+       << stack->Top() + ", " + field.aggregate->name() + "::k" +
+              CamelifyString(field.name_and_type.name) + "Offset, "
        << type_string + "));\n";
   stack->Poke(stack->AboveTop() - 1, result_name);
 }
