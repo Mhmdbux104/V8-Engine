@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b58f0c7_5fb8b2a2",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-01T10:46:54Z",
+      "side": 1,
+      "message": "Could you do the ifdef within the function rather than duplicating it please.",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 23
+      },
+      "revId": "c3a74d54a0feaa70f1e1393b83922cf42126bd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "554001d1_9c5d54e0",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-01T10:46:54Z",
+      "side": 1,
+      "message": "We can\u0027t use C++17 features in V8 / Chromium code. Allowed C++11/14 features are listed here: https://chromium-cpp.appspot.com/",
+      "range": {
+        "startLine": 168,
+        "startChar": 7,
+        "endLine": 168,
+        "endChar": 56
+      },
+      "revId": "c3a74d54a0feaa70f1e1393b83922cf42126bd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1318a32_76577df4",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-01T10:46:54Z",
+      "side": 1,
+      "message": "Please update this error, thanks.",
+      "range": {
+        "startLine": 239,
+        "startChar": 56,
+        "endLine": 239,
+        "endChar": 61
+      },
+      "revId": "c3a74d54a0feaa70f1e1393b83922cf42126bd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
