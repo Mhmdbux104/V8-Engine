@@ -10509,6 +10509,44 @@ Address Code::OffHeapInstructionEnd() const {
          d.InstructionSizeOfBuiltin(builtin_index());
 }
 
+Handle<StackFrameInfo> StackFrameInfo::CreateFrame(
+    Isolate* isolate, Handle<FrameArray> frame_array, int index) {
+  FrameArrayIterator it(isolate, frame_array, index);
+  DCHECK(it.HasFrame());
+  Handle<StackFrameInfo> info = isolate->factory()->NewStackFrameInfo();
+
+  const bool is_wasm = frame_array->IsWasmFrame(index) ||
+                       frame_array->IsWasmInterpretedFrame(index) ||
+                       frame_array->IsAsmJsWasmFrame(index);
+  info->set_is_wasm(is_wasm);
+
+  int line = it.Frame()->GetLineNumber();
+  if (is_wasm && line >= 0) line++;
+  info->set_line_number(line);
+
+  int column = it.Frame()->GetColumnNumber();
+  if (is_wasm) column = it.Frame()->GetPosition() + 1;
+  info->set_column_number(column);
+
+  info->set_script_id(it.Frame()->GetScriptId());
+  info->set_script_name(*it.Frame()->GetFileName());
+  info->set_script_name_or_source_url(*it.Frame()->GetScriptNameOrSourceUrl());
+
+  auto function_name = it.Frame()->GetFunctionName();
+  if (!is_wasm) {
+    Handle<Object> function = it.Frame()->GetFunction();
+    if (function->IsJSFunction()) {
+      function_name =
+          JSFunction::GetDebugName(Handle<JSFunction>::cast(function));
+    }
+  }
+  info->set_function_name(*function_name);
+  info->set_is_eval(it.Frame()->IsEval());
+  info->set_is_constructor(it.Frame()->IsConstructor());
+
+  return info;
+}
+
 namespace {
 template <typename Code>
 void SetStackFrameCacheCommon(Isolate* isolate, Handle<Code> code,
