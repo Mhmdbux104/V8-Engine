@@ -34,6 +34,24 @@
       "revId": "88bb92506a06913db70f0fc9212ec03e4bbce7a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b71e36_24e618f8",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-01T10:06:05Z",
+      "side": 1,
+      "message": "For throwing the resulting exception, you can use CallRuntime(Runtime::kThrow, context, exception) from the interpreter-generator to throw it. You would also need to update the bytecode-graph-builder to do the same thing.\n\nPersonally I think it might be better to have this new runtime call to avoid the bytecode handler and any optimized code having to generate multiple runtime calls for the hole checks, WDYT Sathya?",
+      "parentUuid": "7dcef69d_870ef704",
+      "revId": "88bb92506a06913db70f0fc9212ec03e4bbce7a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
