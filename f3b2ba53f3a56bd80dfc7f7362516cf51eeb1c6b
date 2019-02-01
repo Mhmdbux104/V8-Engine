@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "79f72707_24d102dc",
+        "filename": "src/objects/js-date-time-format.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2019-02-01T01:56:22Z",
+      "side": 1,
+      "message": "DateTimeStylePattern take generator and call CreateICUDateFormat. CreateICUDateFormat internally call generator-\u003egetBestPattern(). But somehow icu::DateTimePatternGenerator::getBestPattern is NOT const. And therefore, if generator is passed in as const to CreateICUDateFormat, code inside CreateICUDateFormat won\u0027t be able to call getBestPattern(). and therefore I cannot make the CreateICUDateFormat to take generator as \"const\". Because CreateICUDateFormat cannot take generator as \"const\", DateTimeStylePattern cannot take generator as const neither. IF I make DateTimeStylePattern take generator as const ref, then compiler won\u0027t allow it to pass into the CreateICUDateFormat if I change it to take it as const. \n\nhttp://icu-project.org/apiref/icu4c/classicu_1_1DateTimePatternGenerator.html#a41a97e72ded1cd3f8257946cfe01c222\n\nSo the root issue is the DateTimePatternGenerator::getBestPattern is not const, which is out of control of my code here.",
+      "parentUuid": "c9ded872_5785c45b",
+      "range": {
+        "startLine": 914,
+        "startChar": 29,
+        "endLine": 914,
+        "endChar": 53
+      },
+      "revId": "f3b2ba53f3a56bd80dfc7f7362516cf51eeb1c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06d84550_18bdfcaf",
         "filename": "src/objects/js-date-time-format.cc",
         "patchSetId": 9
