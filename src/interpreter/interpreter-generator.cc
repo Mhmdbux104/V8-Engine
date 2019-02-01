@@ -1940,16 +1940,35 @@ IGNITION_HANDLER(TestReferenceEqual, InterpreterAssembler) {
   Dispatch();
 }
 
-// TestIn <src>
+// TestIn <src> <feedback_slot>
 //
 // Test if the object referenced by the register operand is a property of the
 // object referenced by the accumulator.
 IGNITION_HANDLER(TestIn, InterpreterAssembler) {
-  Node* property = LoadRegisterAtOperandIndex(0);
+  Node* name = LoadRegisterAtOperandIndex(0);
   Node* object = GetAccumulator();
+  Node* raw_slot = BytecodeOperandIdx(1);
+  Node* smi_slot = SmiTag(raw_slot);
+  Node* feedback_vector = LoadFeedbackVector();
   Node* context = GetContext();
 
-  SetAccumulator(HasProperty(context, object, property, kHasProperty));
+  Label no_feedback(this, Label::kDeferred), end(this);
+  VARIABLE(var_result, MachineRepresentation::kTagged);
+  GotoIf(IsUndefined(feedback_vector), &no_feedback);
+  var_result.Bind(CallBuiltin(Builtins::kHasPropertyIC, context, object, name,
+                              smi_slot, feedback_vector));
+  Goto(&end);
+
+  BIND(&no_feedback);
+  {
+    Comment("HasPropertyIC_no_feedback");
+    var_result.Bind(CallRuntime(Runtime::kHasPropertyIC_Miss, context, object,
+                                name, smi_slot, feedback_vector));
+    Goto(&end);
+  }
+
+  BIND(&end);
+  SetAccumulator(var_result.value());
   Dispatch();
 }
 
