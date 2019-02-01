@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d1d6722_6f787275",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-01T15:22:19Z",
+      "side": 1,
+      "message": "Why not include them for the base namespace too?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 77
+      },
+      "revId": "a7681fe98aa4731f6c60c34dea82bb856b29f4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0d6449c_8568d828",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-01T15:22:19Z",
+      "side": 1,
+      "message": "only used for testing",
+      "range": {
+        "startLine": 1254,
+        "startChar": 53,
+        "endLine": 1254,
+        "endChar": 74
+      },
+      "revId": "a7681fe98aa4731f6c60c34dea82bb856b29f4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2af655a1_fb706b99",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-01T15:22:19Z",
+      "side": 1,
+      "message": "This is a bit shorter:\ncompleted_sections-\u003ecount(FieldSectionType::kWeakSection) \u003d\u003d 0",
+      "range": {
+        "startLine": 2555,
+        "startChar": 6,
+        "endLine": 2556,
+        "endChar": 35
+      },
+      "revId": "a7681fe98aa4731f6c60c34dea82bb856b29f4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90901897_dc253ad6",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-01T15:22:19Z",
+      "side": 1,
+      "message": "GetGeneratedTNodeTypeName()",
+      "range": {
+        "startLine": 272,
+        "startChar": 25,
+        "endLine": 272,
+        "endChar": 35
+      },
+      "revId": "a7681fe98aa4731f6c60c34dea82bb856b29f4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "593613fb_f7bab8cb",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-01T15:22:19Z",
+      "side": 1,
+      "message": "How about changing this to checking if the namespace is called test?",
+      "range": {
+        "startLine": 285,
+        "startChar": 9,
+        "endLine": 285,
+        "endChar": 40
+      },
+      "revId": "a7681fe98aa4731f6c60c34dea82bb856b29f4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
