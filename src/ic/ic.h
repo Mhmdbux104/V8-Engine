@@ -55,7 +55,8 @@ class IC {
   }
 
   bool IsAnyLoad() const {
-    return IsLoadIC() || IsLoadGlobalIC() || IsKeyedLoadIC();
+    return IsLoadIC() || IsLoadGlobalIC() || IsKeyedLoadIC() ||
+           IsHasPropertyIC();
   }
   bool IsAnyStore() const {
     return IsStoreIC() || IsStoreOwnIC() || IsStoreGlobalIC() ||
@@ -134,9 +135,10 @@ class IC {
   bool IsStoreIC() const { return IsStoreICKind(kind_); }
   bool IsStoreOwnIC() const { return IsStoreOwnICKind(kind_); }
   bool IsKeyedStoreIC() const { return IsKeyedStoreICKind(kind_); }
+  bool IsHasPropertyIC() const { return IsHasPropertyICKind(kind_); }
   bool is_keyed() const {
     return IsKeyedLoadIC() || IsKeyedStoreIC() ||
-           IsStoreInArrayLiteralICKind(kind_);
+           IsStoreInArrayLiteralICKind(kind_) || IsHasPropertyIC();
   }
   bool ShouldRecomputeHandler(Handle<String> name);
 
@@ -204,7 +206,6 @@ class IC {
   DISALLOW_IMPLICIT_CONSTRUCTORS(IC);
 };
 
-
 class LoadIC : public IC {
  public:
   LoadIC(Isolate* isolate, Handle<FeedbackVector> vector, FeedbackSlot slot,
@@ -264,6 +265,9 @@ class KeyedLoadIC : public LoadIC {
                                                  Handle<Object> key);
 
  protected:
+  V8_WARN_UNUSED_RESULT MaybeHandle<Object> RuntimeLoad(Handle<Object> object,
+                                                        Handle<Object> key);
+
   // receiver is HeapObject because it could be a String or a JSObject
   void UpdateLoadElement(Handle<HeapObject> receiver,
                          KeyedAccessLoadMode load_mode);
@@ -283,7 +287,6 @@ class KeyedLoadIC : public LoadIC {
   // accesses.
   bool CanChangeToAllowOutOfBounds(Handle<Map> receiver_map);
 };
-
 
 class StoreIC : public IC {
  public:
@@ -343,9 +346,7 @@ class StoreGlobalIC : public StoreIC {
 
 enum KeyedStoreCheckMap { kDontCheckMap, kCheckMap };
 
-
 enum KeyedStoreIncrementLength { kDontIncrementLength, kIncrementLength };
-
 
 class KeyedStoreIC : public StoreIC {
  public:
