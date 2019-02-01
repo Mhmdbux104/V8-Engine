@@ -6,6 +6,7 @@
 #include <iostream>
 
 #include "src/torque/declarable.h"
+#include "src/torque/global-context.h"
 
 namespace v8 {
 namespace internal {
@@ -93,6 +94,10 @@ base::Optional<TypeVector> Generic::InferSpecializationTypes(
     result.push_back(*inferred);
   }
   return result;
+}
+
+bool Namespace::IsDefaultNamespace() const {
+  return this == GlobalContext::GetDefaultNamespace();
 }
 
 }  // namespace torque
