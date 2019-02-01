@@ -497,6 +497,30 @@
     },
     {
       "key": {
+        "uuid": "7d5681a0_cdbfd60b",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T19:51:24Z",
+      "side": 1,
+      "message": "But also cctest and unittest would continue to call this method, no? They will just get a different implementation of it and share it. But if this is restructured with the TODO in a follow up, that\u0027s also fine.",
+      "parentUuid": "4c711d2f_7bad432d",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1feb2536_c654eb97",
         "filename": "test/unittests/testcfg.py",
         "patchSetId": 12
@@ -627,6 +651,30 @@
       "side": 1,
       "message": "nit: I meant to include also this one.",
       "parentUuid": "4c3c272d_f1d6c43f",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d635a255_dcd81bfb",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T19:51:24Z",
+      "side": 1,
+      "message": "Why is it needed publicly? Who calls it? So far it\u0027s only used internally here in list_tests.",
+      "parentUuid": "72fa32dc_8e151f47",
       "range": {
         "startLine": 91,
         "startChar": 6,
