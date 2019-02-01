@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "20d92616_49cbbdc0",
+        "filename": "test/mozilla/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T14:39:52Z",
+      "side": 1,
+      "message": "We don\u0027t filter CVS... lets hope there are no CVS folders...",
+      "parentUuid": "39b53589_23278cce",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "301c5690_4e79b98a",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 12
@@ -272,6 +296,30 @@
       "side": 1,
       "message": "correct, there were some path manipulations. This is the correct one, observed from the passing test262 runs",
       "parentUuid": "301c5690_4e79b98a",
+      "range": {
+        "startLine": 110,
+        "startChar": 19,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b6d25e0_f95bbd29",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T14:39:52Z",
+      "side": 1,
+      "message": "Hmm, I tend to disagree. Please have another look at the old and the new code. It looks to me that this is nested now under os.path.join(self.root, *TEST_262_SUITE_PATH)\n\nThe test might be green because none are found there?\n\nDid you check that the numbers are the same still?",
+      "parentUuid": "8a2f4d23_1aca7ff1",
       "range": {
         "startLine": 110,
         "startChar": 19,
@@ -328,6 +376,29 @@
       "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa00244c_295dd522",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T14:39:52Z",
+      "side": 1,
+      "message": "I\u0027m not so happy with this mutation. So far the loader was immutable. Can you not just make this change in the loader class here?",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 48
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -389,6 +460,30 @@
       "writtenOn": "2019-02-01T14:31:07Z",
       "side": 1,
       "message": "Correction, Not Done. Because unittests and cctest are the only ones doing that, I have a todo for refactoring those, it should be fine like this until then",
+      "parentUuid": "2efcb759_6f915d4b",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c711d2f_7bad432d",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T14:39:52Z",
+      "side": 1,
+      "message": "I don\u0027t see this done.",
       "parentUuid": "2efcb759_6f915d4b",
       "range": {
         "startLine": 19,
@@ -507,6 +602,30 @@
       "writtenOn": "2019-02-01T14:31:07Z",
       "side": 1,
       "message": "For this specific one, this is part of the public interface to list the filenames without listing the tests.",
+      "parentUuid": "4c3c272d_f1d6c43f",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72fa32dc_8e151f47",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T14:39:52Z",
+      "side": 1,
+      "message": "nit: I meant to include also this one.",
       "parentUuid": "4c3c272d_f1d6c43f",
       "range": {
         "startLine": 91,
