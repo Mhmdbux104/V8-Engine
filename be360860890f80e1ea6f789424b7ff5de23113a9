@@ -378,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "cddbff23_ac4ee3c1",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:31:07Z",
+      "side": 1,
+      "message": "Correction, Not Done. Because unittests and cctest are the only ones doing that, I have a todo for refactoring those, it should be fine like this until then",
+      "parentUuid": "2efcb759_6f915d4b",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1feb2536_c654eb97",
         "filename": "test/unittests/testcfg.py",
         "patchSetId": 12
@@ -460,6 +484,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "3d04d9e1_681ff02c",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b9bd586_b2c15abc",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:31:07Z",
+      "side": 1,
+      "message": "For this specific one, this is part of the public interface to list the filenames without listing the tests.",
+      "parentUuid": "4c3c272d_f1d6c43f",
       "range": {
         "startLine": 91,
         "startChar": 6,
