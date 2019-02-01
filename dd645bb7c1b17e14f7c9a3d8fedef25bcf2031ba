@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c90f94d8_85507225",
+        "filename": "src/map-updater.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2019-02-01T12:57:24Z",
+      "side": 1,
+      "message": "just old_map_",
+      "range": {
+        "startLine": 259,
+        "startChar": 23,
+        "endLine": 259,
+        "endChar": 44
+      },
+      "revId": "dd645bb7c1b17e14f7c9a3d8fedef25bcf2031ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
