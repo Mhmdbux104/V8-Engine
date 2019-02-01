@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "357cc99f_8ce0a426",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 0,
+      "message": "Is this logic preserved?",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 26,
+        "endChar": 59
+      },
+      "revId": "14c06a34dbf5c339fe66bdbe691c806031780686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2329a20c_337766bb",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 0,
+      "message": "Also here, I think the previous path was os independent, now it\u0027s dependent.",
+      "range": {
+        "startLine": 204,
+        "startChar": 17,
+        "endLine": 204,
+        "endChar": 21
+      },
+      "revId": "14c06a34dbf5c339fe66bdbe691c806031780686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

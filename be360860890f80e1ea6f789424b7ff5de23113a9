@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f67a67d2_9460a350",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "This might not be correct. I think the self.path is always os independent and built up with /",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b7dc347_e2379d67",
+        "filename": "test/inspector/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "Rather make a constant and wrap with set([]) also below.",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48d32881_524355c7",
+        "filename": "test/intl/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "Rather make a constant and wrap with set([])",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "996a18d6_6ec7571f",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "Rather make a constant and wrap with set([])",
+      "range": {
+        "startLine": 63,
+        "startChar": 11,
+        "endLine": 63,
+        "endChar": 12
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb384a7_2c5646d5",
+        "filename": "test/mozilla/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "How about adding the set() call to the constant up there? Also for the one below?",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "301c5690_4e79b98a",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "This was self.root before.",
+      "range": {
+        "startLine": 110,
+        "startChar": 19,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86391a4f_0586aebd",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "nit: Just return bool in one line.",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff7e8cf_343b2260",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "How about calling this method list_test_names. That\u0027d be more compatible with this usage here.",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1feb2536_c654eb97",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "nit: rather test_names, as those are not files.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d04d9e1_681ff02c",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "Prefix all methods with _ except list_tests, since they are all only internally used.",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1887d7c0_eaf9ce89",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "nit nit: Consistently end with a dot, also below.",
+      "range": {
+        "startLine": 92,
+        "startChar": 57,
+        "endLine": 92,
+        "endChar": 66
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f59232f_8627a5d4",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "nit: 4 space indent after (",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 6
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf030a6_c2fe8f24",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "Maybe rather pass the suite in the constructor? Not much different to e.g. test_class",
+      "range": {
+        "startLine": 118,
+        "startChar": 23,
+        "endLine": 118,
+        "endChar": 28
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31dd7d47_b352494e",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "nit: drop local var and inline code.",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0e46939_0f20ffe1",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "If you optimize for readability, you could drop this. If you optimize for speed, you could add a check for self.excluded_files below.",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 22
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e5f974_3d0361b9",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-01T13:37:25Z",
+      "side": 1,
+      "message": "Checking a few of the old implementations, it looks like most replace os.sep with /. That means the self.path field in most test cases is os-independent. That seems to be different now.\n\nDoes that have any effect, e.g. for skipping tests on the command line? Ideally we want to do like run-tests.py suite/testdir/test also on windows.",
+      "range": {
+        "startLine": 189,
+        "startChar": 10,
+        "endLine": 189,
+        "endChar": 19
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
