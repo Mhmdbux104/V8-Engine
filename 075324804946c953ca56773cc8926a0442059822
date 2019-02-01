@@ -16,6 +16,24 @@
       "revId": "075324804946c953ca56773cc8926a0442059822",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a2f7b85_8f771ce2",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-02-01T11:18:12Z",
+      "side": 1,
+      "message": "Great suggestion, done in the final iteration of the CL.",
+      "parentUuid": "a3c12760_26c4ae9a",
+      "revId": "075324804946c953ca56773cc8926a0442059822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
