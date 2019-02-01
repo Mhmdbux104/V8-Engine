@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3c12760_26c4ae9a",
+        "filename": "src/torque/types.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1153590
+      },
+      "writtenOn": "2019-02-01T00:46:47Z",
+      "side": 1,
+      "message": "Will it be easy to add kSystemPointerSize later? I was looking to use this for TypedArray related objects (jsarraybufferview, fixedtypedarraybase)",
+      "revId": "075324804946c953ca56773cc8926a0442059822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
