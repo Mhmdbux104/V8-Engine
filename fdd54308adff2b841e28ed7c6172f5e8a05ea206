@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee474e62_31ba292a",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T12:16:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88502a6f_f19a0a66",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90f98f53_334109aa",
         "filename": "test/message/testcfg.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583921c3_c4119e1c",
+        "filename": "test/message/testcfg.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T12:16:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f98f53_334109aa",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "ba82ec55_1d2f669e",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T12:16:12Z",
+      "side": 1,
+      "message": "Then TestSuites that need excluded_suffixes would have to specify the extension and duplicate it",
+      "parentUuid": "68814a78_da9341fa",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 19
+      },
+      "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1fab6df_d9a3d152",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 3
@@ -129,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "61717e0f_c6b17712",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T12:16:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1fab6df_d9a3d152",
+      "range": {
+        "startLine": 161,
+        "startChar": 7,
+        "endLine": 161,
+        "endChar": 70
+      },
+      "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "757358df_d78beade",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 3
@@ -146,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "bf38e331_19097cb0",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T12:16:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "757358df_d78beade",
+      "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "494d82ac_5efa8cb2",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 3
@@ -160,6 +274,24 @@
       "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83e82912_4b36c21e",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T12:16:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "494d82ac_5efa8cb2",
+      "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -183,6 +315,30 @@
       "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c2409ec_905caa0c",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T12:16:12Z",
+      "side": 1,
+      "message": "It is essential, see the example below:\n\nfilename: \"c.js\"\nabspath: \"/a/b/c/v8/test/test262/a/b/c.js\"\nrelpath: \"a/b/c.js\"",
+      "parentUuid": "e4f906ee_870a63ad",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 68
+      },
+      "revId": "fdd54308adff2b841e28ed7c6172f5e8a05ea206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
