@@ -148,7 +148,7 @@
   'regress/regress-634-debug': [PASS, ['mode == release', SKIP]],
 
   # BUG(v8:2989).
-  'regress/regress-2989': [FAIL, NO_VARIANTS, ['lite_mode == True', SKIP]],
+  'regress/regress-2989': [FAIL, NO_VARIANTS, ['lite_mode == True or variant == jitless', SKIP]],
 
   # This test variant makes only sense on arm.
   'math-floor-of-div-nosudiv': [PASS, SLOW, ['arch not in [arm, arm64, android_arm, android_arm64]', SKIP]],
@@ -322,7 +322,7 @@
 }],  # 'gc_stress == True'
 
 ##############################################################################
-['lite_mode', {
+['lite_mode or variant == jitless', {
   # Skip tests not suitable for lite_mode.
 
   # TODO(8596): We cache the templates in the feedback vector. In lite mode
@@ -379,7 +379,7 @@
   'regress/regress-crbug-721835': [SKIP],
   'regress/regress-crbug-759327': [SKIP],
   'regress/regress-crbug-898974': [SKIP],
-}],  # 'lite_mode'
+}],  # 'lite_mode or variant == jitless'
 
 ##############################################################################
 ['byteorder == big', {

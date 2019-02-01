@@ -11,8 +11,8 @@
   'runtime/command-line-api-without-side-effects': [SKIP],
 
   # Require optimization, so can't be run on Lite mode.
-  'cpu-profiler/coverage-block': [PASS, ['lite_mode == True', SKIP]],
-  'cpu-profiler/coverage': [PASS, ['lite_mode == True', SKIP]],
+  'cpu-profiler/coverage-block': [PASS, ['lite_mode == True or variant == jitless', SKIP]],
+  'cpu-profiler/coverage': [PASS, ['lite_mode == True or variant == jitless', SKIP]],
 
   # Bad OOM timing on noembed builds (https://crbug.com/v8/8494).
   'debugger/pause-on-oom': [PASS, ['embedded_builtins == False', SKIP]],
@@ -35,7 +35,7 @@
 }],  # variant != default
 
 ##############################################################################
-['lite_mode', {
+['lite_mode or variant == jitless', {
   # Lite mode does not allocate feedback vector.
   'type-profiler/type-profile-start-stop': [SKIP],
   'type-profiler/type-profile': [SKIP],
@@ -48,7 +48,7 @@
   'debugger/asm-js-breakpoint-before-exec': [SKIP],
   'debugger/asm-js-breakpoint-during-exec': [SKIP],
   'debugger/wasm-*': [SKIP],
-}],  # 'lite_mode'
+}],  # 'lite_mode or variant == jitless'
 
 ##############################################################################
 ['(arch == arm or arch == arm64) and simulator_run', {
