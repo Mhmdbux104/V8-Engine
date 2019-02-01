@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f1fa274d_6d06c2be",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "sync\u0027d offline, we can still call it with \"/\" in windows",
+      "parentUuid": "f67a67d2_9460a350",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b7dc347_e2379d67",
         "filename": "test/inspector/testcfg.py",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c83d63d_59030135",
+        "filename": "test/inspector/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "no point doing that here since PROTOCOL_TEST_JS is not a list but a constant",
+      "parentUuid": "9b7dc347_e2379d67",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "faee3d05_020ffe39",
+        "filename": "test/intl/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "sync\u0027d offline",
+      "parentUuid": "48d32881_524355c7",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "996a18d6_6ec7571f",
         "filename": "test/mjsunit/testcfg.py",
         "patchSetId": 12
@@ -91,6 +163,30 @@
       "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fafd905_e7fc4638",
+        "filename": "test/mjsunit/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "996a18d6_6ec7571f",
+      "range": {
+        "startLine": 63,
+        "startChar": 11,
+        "endLine": 63,
+        "endChar": 12
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "39b53589_23278cce",
+        "filename": "test/mozilla/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "Done, we are also already filtering the version control dirs, so we don\u0027t need excluded_dirs anymore.",
+      "parentUuid": "acb384a7_2c5646d5",
+      "range": {
+        "startLine": 61,
+        "startChar": 11,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "301c5690_4e79b98a",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 12
@@ -137,6 +257,30 @@
       "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a2f4d23_1aca7ff1",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "correct, there were some path manipulations. This is the correct one, observed from the passing test262 runs",
+      "parentUuid": "301c5690_4e79b98a",
+      "range": {
+        "startLine": 110,
+        "startChar": 19,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "1d1de240_de8e82e0",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86391a4f_0586aebd",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dff7e8cf_343b2260",
         "filename": "test/unittests/testcfg.py",
         "patchSetId": 12
@@ -183,6 +351,30 @@
       "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2efcb759_6f915d4b",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff7e8cf_343b2260",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "493af6c0_3f06cf76",
+        "filename": "test/unittests/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1feb2536_c654eb97",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d04d9e1_681ff02c",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 12
@@ -229,6 +445,30 @@
       "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c3c272d_f1d6c43f",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d04d9e1_681ff02c",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 25
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "e4ce681b_14259925",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1887d7c0_eaf9ce89",
+      "range": {
+        "startLine": 92,
+        "startChar": 57,
+        "endLine": 92,
+        "endChar": 66
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f59232f_8627a5d4",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 12
@@ -275,6 +539,30 @@
       "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "205e5979_9e89a622",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f59232f_8627a5d4",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 6
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "b8f20a01_e9b0f6dc",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf030a6_c2fe8f24",
+      "range": {
+        "startLine": 118,
+        "startChar": 23,
+        "endLine": 118,
+        "endChar": 28
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31dd7d47_b352494e",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 12
@@ -321,6 +633,30 @@
       "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0306ee1e_523850f9",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31dd7d47_b352494e",
+      "range": {
+        "startLine": 122,
+        "startChar": 20,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "93d95efc_1ca1dda8",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0e46939_0f20ffe1",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 22
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02e5f974_3d0361b9",
         "filename": "tools/testrunner/local/testsuite.py",
         "patchSetId": 12
@@ -367,6 +727,30 @@
       "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6fcdb38_bff4ec9c",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 1,
+      "message": "tracing the code shows that it still is the case, sync\u0027d offline.",
+      "parentUuid": "02e5f974_3d0361b9",
+      "range": {
+        "startLine": 189,
+        "startChar": 10,
+        "endLine": 189,
+        "endChar": 19
+      },
+      "revId": "be360860890f80e1ea6f789424b7ff5de23113a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3f28813_0f138aff",
+        "filename": "test/fuzzer/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 0,
+      "message": "that is basically a manual os.path.join, wasm suites are passing the tests as well. Therefore, it is indeed preserved.",
+      "parentUuid": "357cc99f_8ce0a426",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 26,
+        "endChar": 59
+      },
+      "revId": "14c06a34dbf5c339fe66bdbe691c806031780686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2329a20c_337766bb",
         "filename": "test/test262/testcfg.py",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "14c06a34dbf5c339fe66bdbe691c806031780686",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b87d33b_0eb52926",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2019-02-01T14:16:44Z",
+      "side": 0,
+      "message": "working as intended, sync\u0027d offline",
+      "parentUuid": "2329a20c_337766bb",
+      "range": {
+        "startLine": 204,
+        "startChar": 17,
+        "endLine": 204,
+        "endChar": 21
+      },
+      "revId": "14c06a34dbf5c339fe66bdbe691c806031780686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
