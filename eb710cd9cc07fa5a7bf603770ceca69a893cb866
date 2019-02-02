@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eec1487a_ec86d575",
+        "filename": "test/mjsunit/es6/typedarray-sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-02T17:56:21Z",
+      "side": 1,
+      "message": "Nit: this could be one line:\n\n    const template \u003d Array.from({ length: kSize }, (_, i) \u003d\u003e i);",
+      "revId": "eb710cd9cc07fa5a7bf603770ceca69a893cb866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
