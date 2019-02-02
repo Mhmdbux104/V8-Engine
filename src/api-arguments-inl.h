@@ -17,6 +17,21 @@
 namespace v8 {
 namespace internal {
 
+void Object::VerifyApiCallResultType() {
+#if DEBUG
+  if (IsSmi()) return;
+  DCHECK(IsHeapObject());
+  if (!(IsString() || IsSymbol() || IsJSReceiver() || IsHeapNumber() ||
+        IsBigInt() ||
+        IsUndefined(HeapObject::cast(*this)->GetReadOnlyRoots()) ||
+        IsTrue(HeapObject::cast(*this)->GetReadOnlyRoots()) ||
+        IsFalse(HeapObject::cast(*this)->GetReadOnlyRoots()) ||
+        IsNull(HeapObject::cast(*this)->GetReadOnlyRoots()))) {
+    FATAL("API call returned invalid object");
+  }
+#endif  // DEBUG
+}
+
 CustomArgumentsBase::CustomArgumentsBase(Isolate* isolate)
     : Relocatable(isolate) {}
 
