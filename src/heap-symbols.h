@@ -130,6 +130,7 @@
   V(_, Date_string, "Date")                                           \
   V(_, date_to_string, "[object Date]")                               \
   V(_, default_string, "default")                                     \
+  V(_, description_string, "description")                             \
   V(_, defineProperty_string, "defineProperty")                       \
   V(_, deleteProperty_string, "deleteProperty")                       \
   V(_, disjunction_string, "disjunction")                             \
