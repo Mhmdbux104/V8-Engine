@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "366f4c00_237e996d",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-02T10:53:45Z",
+      "side": 1,
+      "message": "How about kHas, since we also use kLoad instead of kLoadProperty?",
+      "revId": "97b4cceaf76eb14f60ebce92e70a775579820645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11124fe_a39085c6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-02T10:53:45Z",
+      "side": 1,
+      "message": "Maybe leave a TODO here that we could put in place an feedback vector for optimized code here? Similar for Reflect.get",
+      "revId": "97b4cceaf76eb14f60ebce92e70a775579820645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71f8f2e_9c85614b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2188,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-02T10:53:45Z",
+      "side": 1,
+      "message": "This doesn\u0027t need the context nor the exception handling.",
+      "revId": "97b4cceaf76eb14f60ebce92e70a775579820645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de0036d_ef616a0b",
+        "filename": "src/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-02T10:53:45Z",
+      "side": 1,
+      "message": "Maybe for consistency we should name this kHasKeyed (and potentially consider a kHasNamed later).",
+      "revId": "97b4cceaf76eb14f60ebce92e70a775579820645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57be4e01_561c5cf4",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2019-02-02T10:53:45Z",
+      "side": 1,
+      "message": "Same here:  kHas?",
+      "range": {
+        "startLine": 111,
+        "startChar": 33,
+        "endLine": 111,
+        "endChar": 45
+      },
+      "revId": "97b4cceaf76eb14f60ebce92e70a775579820645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
