@@ -16,6 +16,24 @@
       "revId": "81a9f6db50a34edcf56339c0f669656fc3149140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c178af0_8415bdaf",
+        "filename": "test/mjsunit/es6/typedarray-sort.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2019-02-02T01:10:27Z",
+      "side": 1,
+      "message": "Patch: https://chromium-review.googlesource.com/c/v8/v8/+/1450124",
+      "parentUuid": "a4c17f4c_45ebae9e",
+      "revId": "81a9f6db50a34edcf56339c0f669656fc3149140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
