@@ -98,7 +98,7 @@ class AccessorPair : public Struct {
                                      AccessorComponent component);
 
   // Set both components, skipping arguments which are a JavaScript null.
-  inline void SetComponents(Object getter, Object setter);
+  inline void SetComponents(Isolate* isolate, Object getter, Object setter);
 
   inline bool Equals(Object getter_value, Object setter_value);
 

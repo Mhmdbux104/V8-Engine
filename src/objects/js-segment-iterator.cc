@@ -194,7 +194,7 @@ Maybe<bool> JSSegmentIterator::Following(
   icu::BreakIterator* icu_break_iterator =
       segment_iterator->icu_break_iterator()->raw();
   // 3. If from is not undefined,
-  if (!from_obj->IsUndefined()) {
+  if (!from_obj->IsUndefined(isolate)) {
     // a. Let from be ? ToIndex(from).
     uint32_t from;
     Handle<Object> index;
@@ -246,7 +246,7 @@ Maybe<bool> JSSegmentIterator::Preceding(
   icu::BreakIterator* icu_break_iterator =
       segment_iterator->icu_break_iterator()->raw();
   // 3. If from is not undefined,
-  if (!from_obj->IsUndefined()) {
+  if (!from_obj->IsUndefined(isolate)) {
     // a. Let from be ? ToIndex(from).
     uint32_t from;
     Handle<Object> index;

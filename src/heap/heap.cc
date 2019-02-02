@@ -5374,7 +5374,7 @@ void Heap::AddDirtyJSFinalizationGroup(
 
 void Heap::AddKeepDuringJobTarget(Handle<JSReceiver> target) {
   DCHECK(FLAG_harmony_weak_refs);
-  DCHECK(weak_refs_keep_during_job()->IsUndefined() ||
+  DCHECK(weak_refs_keep_during_job()->IsUndefined(isolate()) ||
          weak_refs_keep_during_job()->IsOrderedHashSet());
   Handle<OrderedHashSet> table;
   if (weak_refs_keep_during_job()->IsUndefined(isolate())) {

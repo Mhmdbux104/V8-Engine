@@ -390,7 +390,7 @@ Maybe<std::vector<icu::UnicodeString>> ToUnicodeStringArray(
 MaybeHandle<String> JSListFormat::FormatList(Isolate* isolate,
                                              Handle<JSListFormat> format,
                                              Handle<JSArray> list) {
-  DCHECK(!list->IsUndefined());
+  DCHECK(!list->IsUndefined(isolate));
   // ecma402 #sec-createpartsfromlist
   // 2. If list contains any element value such that Type(value) is not String,
   // throw a TypeError exception.
@@ -425,7 +425,7 @@ std::set<std::string> JSListFormat::GetAvailableLocales() {
 // ecma42 #sec-formatlisttoparts
 MaybeHandle<JSArray> JSListFormat::FormatListToParts(
     Isolate* isolate, Handle<JSListFormat> format, Handle<JSArray> list) {
-  DCHECK(!list->IsUndefined());
+  DCHECK(!list->IsUndefined(isolate));
   // ecma402 #sec-createpartsfromlist
   // 2. If list contains any element value such that Type(value) is not String,
   // throw a TypeError exception.

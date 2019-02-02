@@ -385,7 +385,7 @@ void JSObject::WriteToField(int descriptor, PropertyDetails details,
   FieldIndex index = FieldIndex::ForDescriptor(map(), descriptor);
   if (details.representation().IsDouble()) {
     // Nothing more to be done.
-    if (value->IsUninitialized()) {
+    if (value->IsUninitialized(GetReadOnlyRoots())) {
       return;
     }
     // Manipulating the signaling NaN used for the hole and uninitialized
@@ -589,7 +589,8 @@ void JSFunction::SetOptimizationMarker(OptimizationMarker marker) {
 
 bool JSFunction::has_feedback_vector() const {
   return shared()->is_compiled() &&
-         !raw_feedback_cell()->value()->IsUndefined();
+         !raw_feedback_cell()->value()->IsUndefined(
+             raw_feedback_cell()->value()->GetReadOnlyRoots());
 }
 
 Context JSFunction::context() {
@@ -605,7 +606,8 @@ JSGlobalProxy JSFunction::global_proxy() { return context()->global_proxy(); }
 Context JSFunction::native_context() { return context()->native_context(); }
 
 void JSFunction::set_context(Object value) {
-  DCHECK(value->IsUndefined() || value->IsContext());
+  DCHECK(value->IsUndefined(HeapObject::cast(value)->GetReadOnlyRoots()) ||
+         value->IsContext());
   WRITE_FIELD(*this, kContextOffset, value);
   WRITE_BARRIER(*this, kContextOffset, value);
 }
@@ -626,7 +628,8 @@ bool JSFunction::has_initial_map() {
 
 bool JSFunction::has_instance_prototype() {
   DCHECK(has_prototype_slot());
-  return has_initial_map() || !prototype_or_initial_map()->IsTheHole();
+  return has_initial_map() ||
+         !prototype_or_initial_map()->IsTheHole(GetReadOnlyRoots());
 }
 
 bool JSFunction::has_prototype() {

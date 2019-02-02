@@ -808,6 +808,7 @@ StartupData SnapshotCreator::CreateBlob(
   i::SerializedHandleChecker handle_checker(isolate, &contexts);
   CHECK(handle_checker.CheckGlobalAndEternalHandles());
 
+  i::Oddball undefined = i::ReadOnlyRoots(isolate).undefined_value();
   i::HeapIterator heap_iterator(isolate->heap());
   for (i::HeapObject current_obj = heap_iterator.next(); !current_obj.is_null();
        current_obj = heap_iterator.next()) {
@@ -818,9 +819,8 @@ StartupData SnapshotCreator::CreateBlob(
       fun->CompleteInobjectSlackTrackingIfActive();
 
       // Also, clear out feedback vectors, or any optimized code.
-      if (!fun->raw_feedback_cell()->value()->IsUndefined()) {
-        fun->raw_feedback_cell()->set_value(
-            i::ReadOnlyRoots(isolate).undefined_value());
+      if (fun->raw_feedback_cell()->value() != undefined) {
+        fun->raw_feedback_cell()->set_value(undefined);
         fun->set_code(isolate->builtins()->builtin(i::Builtins::kCompileLazy));
       }
       if (function_code_handling == FunctionCodeHandling::kClear) {
@@ -3304,7 +3304,9 @@ bool ValueDeserializer::ReadRawBytes(size_t length, const void** data) {
 
 bool Value::FullIsUndefined() const {
   i::Handle<i::Object> object = Utils::OpenHandle(this);
-  bool result = object->IsUndefined();
+  bool result =
+      !object->IsSmi() && i::HeapObject::cast(*object)->IsUndefined(
+                              i::HeapObject::cast(*object)->GetReadOnlyRoots());
   DCHECK_EQ(result, QuickIsUndefined());
   return result;
 }
@@ -3312,7 +3314,9 @@ bool Value::FullIsUndefined() const {
 
 bool Value::FullIsNull() const {
   i::Handle<i::Object> object = Utils::OpenHandle(this);
-  bool result = object->IsNull();
+  bool result =
+      !object->IsSmi() && i::HeapObject::cast(*object)->IsNull(
+                              i::HeapObject::cast(*object)->GetReadOnlyRoots());
   DCHECK_EQ(result, QuickIsNull());
   return result;
 }
@@ -3321,14 +3325,14 @@ bool Value::FullIsNull() const {
 bool Value::IsTrue() const {
   i::Handle<i::Object> object = Utils::OpenHandle(this);
   if (object->IsSmi()) return false;
-  return object->IsTrue();
+  return object->IsTrue(i::HeapObject::cast(*object)->GetReadOnlyRoots());
 }
 
 
 bool Value::IsFalse() const {
   i::Handle<i::Object> object = Utils::OpenHandle(this);
   if (object->IsSmi()) return false;
-  return object->IsFalse();
+  return object->IsFalse(i::HeapObject::cast(*object)->GetReadOnlyRoots());
 }
 
 
@@ -5662,7 +5666,8 @@ double Number::Value() const {
 
 bool Boolean::Value() const {
   i::Handle<i::Object> obj = Utils::OpenHandle(this);
-  return obj->IsTrue();
+  return obj->IsHeapObject() &&
+         obj->IsTrue(i::HeapObject::cast(*obj)->GetReadOnlyRoots());
 }
 
 
@@ -5770,7 +5775,7 @@ void v8::Object::SetAlignedPointerInInternalFields(int argc, int indices[],
 
 static void* ExternalValue(i::Object obj) {
   // Obscure semantics for undefined, but somehow checked in our unit tests...
-  if (obj->IsUndefined()) {
+  if (!obj->IsJSObject()) {
     return nullptr;
   }
   i::Object foreign = i::JSObject::cast(obj)->GetEmbedderField(0);
@@ -6622,7 +6627,7 @@ Local<v8::Object> v8::Object::New(Isolate* isolate,
                                   size_t length) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i::Handle<i::Object> proto = Utils::OpenHandle(*prototype_or_null);
-  if (!Utils::ApiCheck(proto->IsNull() || proto->IsJSReceiver(),
+  if (!Utils::ApiCheck(proto->IsNull(i_isolate) || proto->IsJSReceiver(),
                        "v8::Object::New", "prototype must be null or object")) {
     return Local<v8::Object>();
   }

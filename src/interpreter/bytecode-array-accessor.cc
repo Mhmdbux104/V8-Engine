@@ -319,7 +319,7 @@ void JumpTableTargetOffsets::iterator::UpdateAndAdvanceToValid() {
 
   Object current = accessor_->GetConstantAtIndex(table_offset_);
   while (!current->IsSmi()) {
-    DCHECK(current->IsTheHole());
+    DCHECK(current->IsTheHole(HeapObject::cast(current)->GetReadOnlyRoots()));
     ++table_offset_;
     ++index_;
     if (table_offset_ >= table_end_) break;

@@ -47,7 +47,10 @@ inline v8::internal::Handle<v8::internal::Object> FromCData(
 
 template <class From, class To>
 inline Local<To> Utils::Convert(v8::internal::Handle<From> obj) {
-  DCHECK(obj.is_null() || (obj->IsSmi() || !obj->IsTheHole()));
+  DCHECK(obj.is_null() ||
+         (obj->IsSmi() ||
+          !obj->IsTheHole(
+              v8::internal::HeapObject::cast(*obj)->GetReadOnlyRoots())));
   return Local<To>(reinterpret_cast<To*>(obj.location()));
 }
 

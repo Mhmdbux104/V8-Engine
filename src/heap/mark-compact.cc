@@ -2300,7 +2300,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
   while (weak_objects_.weak_cells.Pop(kMainThread, &weak_cell)) {
     HeapObject target = HeapObject::cast(weak_cell->target());
     if (!non_atomic_marking_state()->IsBlackOrGrey(target)) {
-      DCHECK(!target->IsUndefined());
+      DCHECK(!target->IsUndefined(isolate()));
       // The value of the WeakCell is dead.
       JSFinalizationGroup finalization_group =
           JSFinalizationGroup::cast(weak_cell->finalization_group());

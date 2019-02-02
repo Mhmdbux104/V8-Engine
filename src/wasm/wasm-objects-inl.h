@@ -14,6 +14,7 @@
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/managed.h"
 #include "src/objects/oddball-inl.h"
+#include "src/roots.h"
 #include "src/v8memory.h"
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-module.h"
@@ -48,10 +49,11 @@ CAST_ACCESSOR(WasmModuleObject)
 CAST_ACCESSOR(WasmTableObject)
 CAST_ACCESSOR(AsmWasmData)
 
-#define OPTIONAL_ACCESSORS(holder, name, type, offset) \
-  bool holder::has_##name() {                          \
-    return !READ_FIELD(*this, offset)->IsUndefined();  \
-  }                                                    \
+#define OPTIONAL_ACCESSORS(holder, name, type, offset)     \
+  bool holder::has_##name() {                              \
+    ReadOnlyRoots roots = GetReadOnlyRoots();              \
+    return !READ_FIELD(*this, offset)->IsUndefined(roots); \
+  }                                                        \
   ACCESSORS(holder, name, type, offset)
 
 #define READ_PRIMITIVE_FIELD(p, type, offset) \

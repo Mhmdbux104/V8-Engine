@@ -1049,7 +1049,7 @@ namespace {
 Maybe<int> DefaultNumberOption(Isolate* isolate, Handle<Object> value, int min,
                                int max, int fallback, Handle<String> property) {
   // 2. Else, return fallback.
-  if (value->IsUndefined()) return Just(fallback);
+  if (value->IsUndefined(isolate)) return Just(fallback);
 
   // 1. If value is not undefined, then
   // a. Let value be ? ToNumber(value).

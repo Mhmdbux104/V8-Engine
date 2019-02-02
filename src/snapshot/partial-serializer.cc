@@ -41,7 +41,7 @@ void PartialSerializer::Serialize(Context* o, bool include_global_proxy) {
   // explicitly when it's loaded.
   context_->set(Context::NEXT_CONTEXT_LINK,
                 ReadOnlyRoots(isolate()).undefined_value());
-  DCHECK(!context_->global_object()->IsUndefined());
+  DCHECK(!context_->global_object()->IsUndefined(isolate()));
   // Reset math random cache to get fresh random numbers.
   MathRandom::ResetContext(context_);
 

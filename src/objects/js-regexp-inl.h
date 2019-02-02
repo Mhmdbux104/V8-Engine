@@ -28,7 +28,7 @@ ACCESSORS(JSRegExp, last_index, Object, kLastIndexOffset)
 
 JSRegExp::Type JSRegExp::TypeTag() const {
   Object data = this->data();
-  if (data->IsUndefined()) return JSRegExp::NOT_COMPILED;
+  if (!data->IsFixedArray()) return JSRegExp::NOT_COMPILED;
   Smi smi = Smi::cast(FixedArray::cast(data)->get(kTagIndex));
   return static_cast<JSRegExp::Type>(smi->value());
 }

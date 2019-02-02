@@ -119,23 +119,19 @@ bool HeapObject::IsExternal(Isolate* isolate) const {
 HEAP_OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DEF)
 #undef IS_TYPE_FUNCTION_DEF
 
-#define IS_TYPE_FUNCTION_DEF(Type, Value)                         \
-  bool Object::Is##Type(Isolate* isolate) const {                 \
-    return Is##Type(ReadOnlyRoots(isolate->heap()));              \
-  }                                                               \
-  bool Object::Is##Type(ReadOnlyRoots roots) const {              \
-    return *this == roots.Value();                                \
-  }                                                               \
-  bool Object::Is##Type() const {                                 \
-    return IsHeapObject() && HeapObject::cast(*this)->Is##Type(); \
-  }                                                               \
-  bool HeapObject::Is##Type(Isolate* isolate) const {             \
-    return Object::Is##Type(isolate);                             \
-  }                                                               \
-  bool HeapObject::Is##Type(ReadOnlyRoots roots) const {          \
-    return Object::Is##Type(roots);                               \
-  }                                                               \
-  bool HeapObject::Is##Type() const { return Is##Type(GetReadOnlyRoots()); }
+#define IS_TYPE_FUNCTION_DEF(Type, Value)                \
+  bool Object::Is##Type(Isolate* isolate) const {        \
+    return Is##Type(ReadOnlyRoots(isolate));             \
+  }                                                      \
+  bool Object::Is##Type(ReadOnlyRoots roots) const {     \
+    return *this == roots.Value();                       \
+  }                                                      \
+  bool HeapObject::Is##Type(Isolate* isolate) const {    \
+    return Object::Is##Type(isolate);                    \
+  }                                                      \
+  bool HeapObject::Is##Type(ReadOnlyRoots roots) const { \
+    return Object::Is##Type(roots);                      \
+  }
 ODDBALL_LIST(IS_TYPE_FUNCTION_DEF)
 #undef IS_TYPE_FUNCTION_DEF
 
@@ -147,20 +143,12 @@ bool Object::IsNullOrUndefined(ReadOnlyRoots roots) const {
   return IsNull(roots) || IsUndefined(roots);
 }
 
-bool Object::IsNullOrUndefined() const {
-  return IsHeapObject() && HeapObject::cast(*this)->IsNullOrUndefined();
-}
-
 bool HeapObject::IsNullOrUndefined(Isolate* isolate) const {
   return Object::IsNullOrUndefined(isolate);
 }
 
 bool HeapObject::IsNullOrUndefined(ReadOnlyRoots roots) const {
   return Object::IsNullOrUndefined(roots);
-}
-
-bool HeapObject::IsNullOrUndefined() const {
-  return IsNullOrUndefined(GetReadOnlyRoots());
 }
 
 bool HeapObject::IsUniqueName() const {
@@ -553,7 +541,8 @@ Representation Object::OptimalRepresentation() {
     return Representation::Smi();
   } else if (FLAG_track_double_fields && IsHeapNumber()) {
     return Representation::Double();
-  } else if (FLAG_track_computed_fields && IsUninitialized()) {
+  } else if (FLAG_track_computed_fields &&
+             IsUninitialized(HeapObject::cast(*this)->GetReadOnlyRoots())) {
     return Representation::None();
   } else if (FLAG_track_heap_object_fields) {
     DCHECK(IsHeapObject());
@@ -883,7 +872,11 @@ void Object::VerifyApiCallResultType() {
   if (IsSmi()) return;
   DCHECK(IsHeapObject());
   if (!(IsString() || IsSymbol() || IsJSReceiver() || IsHeapNumber() ||
-        IsBigInt() || IsUndefined() || IsTrue() || IsFalse() || IsNull())) {
+        IsBigInt() ||
+        IsUndefined(HeapObject::cast(*this)->GetReadOnlyRoots()) ||
+        IsTrue(HeapObject::cast(*this)->GetReadOnlyRoots()) ||
+        IsFalse(HeapObject::cast(*this)->GetReadOnlyRoots()) ||
+        IsNull(HeapObject::cast(*this)->GetReadOnlyRoots()))) {
     FATAL("API call returned invalid object");
   }
 #endif  // DEBUG

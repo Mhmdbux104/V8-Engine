@@ -504,7 +504,7 @@ MaybeHandle<String> JSDateTimeFormat::DateTimeFormat(
 
   // 3. If date is not provided or is undefined, then
   double x;
-  if (date->IsUndefined()) {
+  if (date->IsUndefined(isolate)) {
     // 3.a Let x be Call(%Date_now%, undefined).
     x = JSDate::CurrentTimeValue(isolate);
   } else {

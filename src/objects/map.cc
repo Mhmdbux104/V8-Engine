@@ -2306,7 +2306,7 @@ Handle<Map> Map::TransitionToAccessorProperty(Isolate* isolate, Handle<Map> map,
     pair = isolate->factory()->NewAccessorPair();
   }
 
-  pair->SetComponents(*getter, *setter);
+  pair->SetComponents(isolate, *getter, *setter);
 
   TransitionFlag flag = INSERT_TRANSITION;
   Descriptor d = Descriptor::AccessorConstant(name, pair, attributes);

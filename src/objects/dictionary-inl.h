@@ -160,7 +160,8 @@ RootIndex SimpleNumberDictionaryShape::GetMapRootIndex() {
 }
 
 bool NameDictionaryShape::IsMatch(Handle<Name> key, Object other) {
-  DCHECK(other->IsTheHole() || Name::cast(other)->IsUniqueName());
+  DCHECK(other->IsTheHole(key->GetReadOnlyRoots()) ||
+         Name::cast(other)->IsUniqueName());
   DCHECK(key->IsUniqueName());
   return *key == other;
 }

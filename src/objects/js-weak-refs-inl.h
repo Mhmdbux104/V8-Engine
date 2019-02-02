@@ -164,7 +164,7 @@ Object JSFinalizationGroup::PopClearedCellHoldings(
       key_map = ObjectHashTable::Remove(isolate, key_map, key, &was_present);
       DCHECK(was_present);
       finalization_group->set_key_map(*key_map);
-    } else if (weak_cell->key_list_prev()->IsUndefined()) {
+    } else if (weak_cell->key_list_prev()->IsUndefined(isolate)) {
       // weak_cell is the list head for its key; we need to change the value of
       // the key in the hash table.
       Handle<ObjectHashTable> key_map =
@@ -181,7 +181,7 @@ Object JSFinalizationGroup::PopClearedCellHoldings(
       // weak_cell is somewhere in the middle of its key list.
       WeakCell prev = WeakCell::cast(weak_cell->key_list_prev());
       prev->set_key_list_next(weak_cell->key_list_next());
-      if (!weak_cell->key_list_next()->IsUndefined()) {
+      if (!weak_cell->key_list_next()->IsUndefined(isolate)) {
         WeakCell next = WeakCell::cast(weak_cell->key_list_next());
         next->set_key_list_prev(weak_cell->key_list_prev());
       }
@@ -245,12 +245,13 @@ void WeakCell::RemoveFromFinalizationGroupCells(Isolate* isolate) {
 
   // It's important to set_target to undefined here. This guards that we won't
   // call Nullify (which assumes that the WeakCell is in active_cells).
-  DCHECK(target()->IsUndefined() || target()->IsJSReceiver());
-  set_target(ReadOnlyRoots(isolate).undefined_value());
+  Oddball undefined = ReadOnlyRoots(isolate).undefined_value();
+  DCHECK(target() == undefined || target()->IsJSReceiver());
+  set_target(undefined);
 
   JSFinalizationGroup fg = JSFinalizationGroup::cast(finalization_group());
   if (fg->active_cells() == *this) {
-    DCHECK(prev()->IsUndefined(isolate));
+    DCHECK(prev() == undefined);
     fg->set_active_cells(next());
   } else if (fg->cleared_cells() == *this) {
     DCHECK(!prev()->IsWeakCell());
@@ -264,8 +265,8 @@ void WeakCell::RemoveFromFinalizationGroupCells(Isolate* isolate) {
     WeakCell next_cell = WeakCell::cast(next());
     next_cell->set_prev(prev());
   }
-  set_prev(ReadOnlyRoots(isolate).undefined_value());
-  set_next(ReadOnlyRoots(isolate).undefined_value());
+  set_prev(undefined);
+  set_next(undefined);
 }
 
 }  // namespace internal

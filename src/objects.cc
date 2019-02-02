@@ -2631,9 +2631,8 @@ void Smi::SmiPrint(std::ostream& os) const {  // NOLINT
 void JSObject::JSObjectShortPrint(StringStream* accumulator) {
   switch (map()->instance_type()) {
     case JS_ARRAY_TYPE: {
-      double length = JSArray::cast(*this)->length()->IsUndefined()
-                          ? 0
-                          : JSArray::cast(*this)->length()->Number();
+      DCHECK(JSArray::cast(*this)->length()->IsNumber());
+      double length = JSArray::cast(*this)->length()->Number();
       accumulator->Add("<JSArray[%u]>", static_cast<uint32_t>(length));
       break;
     }
@@ -3049,21 +3048,9 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {  // NOLINT
       break;
     }
     case ODDBALL_TYPE: {
-      if (IsUndefined()) {
-        os << "<undefined>";
-      } else if (IsTheHole()) {
-        os << "<the_hole>";
-      } else if (IsNull()) {
-        os << "<null>";
-      } else if (IsTrue()) {
-        os << "<true>";
-      } else if (IsFalse()) {
-        os << "<false>";
-      } else {
-        os << "<Odd Oddball: ";
-        os << Oddball::cast(*this)->to_string()->ToCString().get();
-        os << ">";
-      }
+      os << "<";
+      os << Oddball::cast(*this)->to_string()->ToCString().get();
+      os << ">";
       break;
     }
     case SYMBOL_TYPE: {
@@ -3853,7 +3840,8 @@ void JSObject::MigrateToMap(Handle<JSObject> object, Handle<Map> new_map,
       // Ensure that no transition was inserted for prototype migrations.
       DCHECK_EQ(0, TransitionsAccessor(object->GetIsolate(), old_map)
                        .NumberOfTransitions());
-      DCHECK(new_map->GetBackPointer()->IsUndefined());
+      DCHECK(
+          new_map->GetBackPointer()->IsUndefined(object->GetReadOnlyRoots()));
       DCHECK(object->map() != *old_map);
     }
   } else {
@@ -4994,7 +4982,7 @@ Maybe<bool> JSObject::DefineOwnPropertyIgnoreAttributes(
 MaybeHandle<Object> JSObject::SetOwnPropertyIgnoreAttributes(
     Handle<JSObject> object, Handle<Name> name, Handle<Object> value,
     PropertyAttributes attributes) {
-  DCHECK(!value->IsTheHole());
+  DCHECK(!value->IsTheHole(object->GetReadOnlyRoots()));
   LookupIterator it(object, name, object, LookupIterator::OWN);
   return DefineOwnPropertyIgnoreAttributes(&it, value, attributes);
 }
@@ -9578,7 +9566,7 @@ bool Script::GetPositionInfo(int position, PositionInfo* info,
         ->GetPositionInfo(static_cast<uint32_t>(position), info);
   }
 
-  if (line_ends()->IsUndefined()) {
+  if (line_ends()->IsUndefined(GetReadOnlyRoots())) {
     // Slow mode: we do not have line_ends. We have to iterate through source.
     if (!GetPositionInfoSlow(*this, position, info)) return false;
   } else {
@@ -9673,7 +9661,7 @@ int Script::GetLineNumber(int code_pos) const {
 
 Object Script::GetNameOrSourceURL() {
   // Keep in sync with ScriptNameOrSourceURL in messages.js.
-  if (!source_url()->IsUndefined()) return source_url();
+  if (!source_url()->IsUndefined(GetReadOnlyRoots())) return source_url();
   return name();
 }
 
@@ -9942,7 +9930,7 @@ void SharedFunctionInfo::DiscardCompiledMetadata(
         outer_scope_info);
   } else {
     DCHECK(outer_scope_info()->IsScopeInfo() ||
-           outer_scope_info()->IsTheHole());
+           outer_scope_info()->IsTheHole(isolate));
   }
 
   // TODO(rmcilroy): Possibly discard ScopeInfo here as well.
@@ -10247,7 +10235,7 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
       lit->requires_instance_members_initializer());
 
   shared_info->set_is_toplevel(is_toplevel);
-  DCHECK(shared_info->outer_scope_info()->IsTheHole());
+  DCHECK(shared_info->outer_scope_info()->IsTheHole(isolate));
   if (!is_toplevel) {
     Scope* outer_scope = lit->scope()->GetOuterScopeWithContext();
     if (outer_scope) {
@@ -12156,7 +12144,7 @@ const char* Symbol::PrivateSymbolToName() const {
 
 void Symbol::SymbolShortPrint(std::ostream& os) {
   os << "<Symbol:";
-  if (!name()->IsUndefined()) {
+  if (name()->IsString()) {
     os << " ";
     HeapStringAllocator allocator;
     StringStream accumulator(&allocator);
@@ -14296,7 +14284,7 @@ Handle<Derived> ObjectHashTableBase<Derived, Shape>::Remove(
   DCHECK(table->IsKey(table->GetReadOnlyRoots(), *key));
 
   Object hash = key->GetHash();
-  if (hash->IsUndefined()) {
+  if (hash->IsUndefined(isolate)) {
     *was_present = false;
     return table;
   }

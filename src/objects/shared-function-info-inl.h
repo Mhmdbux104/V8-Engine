@@ -384,8 +384,9 @@ ScopeInfo SharedFunctionInfo::GetOuterScopeInfo() const {
 void SharedFunctionInfo::set_outer_scope_info(HeapObject value,
                                               WriteBarrierMode mode) {
   DCHECK(!is_compiled());
-  DCHECK(raw_outer_scope_info_or_feedback_metadata()->IsTheHole());
-  DCHECK(value->IsScopeInfo() || value->IsTheHole());
+  DCHECK(raw_outer_scope_info_or_feedback_metadata()->IsTheHole(
+      GetReadOnlyRoots()));
+  DCHECK(value->IsScopeInfo() || value->IsTheHole(GetReadOnlyRoots()));
   set_raw_outer_scope_info_or_feedback_metadata(value, mode);
 }
 
@@ -733,7 +734,7 @@ String SharedFunctionInfo::inferred_name() {
 
 bool SharedFunctionInfo::IsUserJavaScript() {
   Object script_obj = script();
-  if (script_obj->IsUndefined()) return false;
+  if (!script_obj->IsScript()) return false;
   Script script = Script::cast(script_obj);
   return script->IsUserJavaScript();
 }

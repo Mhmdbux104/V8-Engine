@@ -616,7 +616,7 @@ void PrintSloppyArgumentElements(std::ostream& os, ElementsKind kind,
     Object mapped_entry = elements->get_mapped_entry(i);
     os << "\n    " << raw_index << ": param(" << i
        << "): " << Brief(mapped_entry);
-    if (mapped_entry->IsTheHole()) {
+    if (mapped_entry->IsTheHole(elements->GetReadOnlyRoots())) {
       os << " in the arguments_store[" << i << "]";
     } else {
       os << " in the context";
@@ -839,7 +839,7 @@ void Symbol::SymbolPrint(std::ostream& os) {  // NOLINT
   PrintHeader(os, "Symbol");
   os << "\n - hash: " << Hash();
   os << "\n - name: " << Brief(name());
-  if (name()->IsUndefined()) {
+  if (name()->IsUndefined(GetReadOnlyRoots())) {
     os << " (" << PrivateSymbolToName() << ")";
   }
   os << "\n - private: " << is_private();
@@ -1532,7 +1532,7 @@ void PropertyCell::PropertyCellPrint(std::ostream& os) {  // NOLINT
   property_details().PrintAsSlowTo(os);
   PropertyCellType cell_type = property_details().cell_type();
   os << "\n - cell_type: ";
-  if (value()->IsTheHole()) {
+  if (value()->IsTheHole(GetReadOnlyRoots())) {
     switch (cell_type) {
       case PropertyCellType::kUninitialized:
         os << "Uninitialized";
@@ -2245,7 +2245,7 @@ void LayoutDescriptor::Print(std::ostream& os) {  // NOLINT
   } else if (IsSmi()) {
     os << "fast";
     PrintBitMask(os, static_cast<uint32_t>(Smi::ToInt(*this)));
-  } else if (IsOddball() && IsUninitialized()) {
+  } else if (IsUninitialized(HeapObject::cast(*this)->GetReadOnlyRoots())) {
     os << "<uninitialized>";
   } else {
     os << "slow";
@@ -2336,7 +2336,7 @@ void Name::NameShortPrint() {
   } else {
     DCHECK(this->IsSymbol());
     Symbol s = Symbol::cast(*this);
-    if (s->name()->IsUndefined()) {
+    if (s->name()->IsUndefined(GetReadOnlyRoots())) {
       PrintF("#<%s>", s->PrivateSymbolToName());
     } else {
       PrintF("<%s>", String::cast(s->name())->ToCString().get());
@@ -2351,7 +2351,7 @@ int Name::NameShortPrint(Vector<char> str) {
   } else {
     DCHECK(this->IsSymbol());
     Symbol s = Symbol::cast(*this);
-    if (s->name()->IsUndefined()) {
+    if (s->name()->IsUndefined(GetReadOnlyRoots())) {
       return SNPrintF(str, "#<%s>", s->PrivateSymbolToName());
     } else {
       return SNPrintF(str, "<%s>", String::cast(s->name())->ToCString().get());

@@ -2056,7 +2056,7 @@ void PreparseData::PreparseDataVerify(Isolate* isolate) {
 
   for (int i = 0; i < children_length(); ++i) {
     Object child = get_child_raw(i);
-    CHECK(child->IsNull() || child->IsPreparseData());
+    CHECK(child->IsNull(isolate) || child->IsPreparseData());
     VerifyPointer(isolate, child);
   }
 }

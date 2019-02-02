@@ -55,9 +55,10 @@ void AccessorPair::set(AccessorComponent component, Object value) {
   }
 }
 
-void AccessorPair::SetComponents(Object getter, Object setter) {
-  if (!getter->IsNull()) set_getter(getter);
-  if (!setter->IsNull()) set_setter(setter);
+void AccessorPair::SetComponents(Isolate* isolate, Object getter,
+                                 Object setter) {
+  if (!getter->IsNull(isolate)) set_getter(getter);
+  if (!setter->IsNull(isolate)) set_setter(setter);
 }
 
 bool AccessorPair::Equals(Object getter_value, Object setter_value) {

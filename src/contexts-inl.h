@@ -85,7 +85,9 @@ void Context::set_previous(Context context) { set(PREVIOUS_INDEX, context); }
 
 Object Context::next_context_link() { return get(Context::NEXT_CONTEXT_LINK); }
 
-bool Context::has_extension() { return !extension()->IsTheHole(); }
+bool Context::has_extension() {
+  return !extension()->IsTheHole(GetReadOnlyRoots());
+}
 HeapObject Context::extension() {
   return HeapObject::cast(get(EXTENSION_INDEX));
 }
@@ -230,7 +232,7 @@ Map Context::GetInitialJSArrayMap(ElementsKind kind) const {
   if (!IsFastElementsKind(kind)) return Map();
   DisallowHeapAllocation no_gc;
   Object const initial_js_array_map = get(Context::ArrayMapIndex(kind));
-  DCHECK(!initial_js_array_map->IsUndefined());
+  DCHECK(!initial_js_array_map->IsUndefined(GetReadOnlyRoots()));
   return Map::cast(initial_js_array_map);
 }
 

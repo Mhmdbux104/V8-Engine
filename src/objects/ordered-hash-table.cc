@@ -328,7 +328,7 @@ int OrderedHashTable<OrderedNameDictionary, 3>::FindEntry(Isolate* isolate,
   int entry = HashToEntry(raw_key->Hash());
   while (entry != kNotFound) {
     Object candidate_key = KeyAt(entry);
-    DCHECK(candidate_key->IsTheHole() ||
+    DCHECK(candidate_key->IsTheHole(isolate) ||
            Name::cast(candidate_key)->IsUniqueName());
     if (candidate_key == raw_key) return entry;
 

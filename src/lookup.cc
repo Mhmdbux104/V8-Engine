@@ -793,11 +793,11 @@ void LookupIterator::TransitionToAccessorProperty(
       }
     } else {
       pair = AccessorPair::Copy(isolate(), pair);
-      pair->SetComponents(*getter, *setter);
+      pair->SetComponents(isolate(), *getter, *setter);
     }
   } else {
     pair = factory()->NewAccessorPair();
-    pair->SetComponents(*getter, *setter);
+    pair->SetComponents(isolate(), *getter, *setter);
   }
 
   TransitionToAccessorPair(pair, attributes);

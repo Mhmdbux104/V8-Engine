@@ -264,7 +264,7 @@ void Module::RecordError(Isolate* isolate) {
 Object Module::GetException() {
   DisallowHeapAllocation no_alloc;
   DCHECK_EQ(status(), Module::kErrored);
-  DCHECK(!exception()->IsTheHole());
+  DCHECK(!exception()->IsTheHole(GetReadOnlyRoots()));
   return exception();
 }
 
