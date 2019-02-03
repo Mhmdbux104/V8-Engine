@@ -1755,6 +1755,7 @@ const char* ICUTimezoneCache::LocalTimezone(double time_ms) {
 
 icu::TimeZone* ICUTimezoneCache::GetTimeZone() {
   if (timezone_ == nullptr) {
+    icu::TimeZone::adoptDefault(icu::TimeZone::detectHostTimeZone());
     timezone_ = icu::TimeZone::createDefault();
   }
   return timezone_;
