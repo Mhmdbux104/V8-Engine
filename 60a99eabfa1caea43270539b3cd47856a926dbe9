@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b4aee91_d11d8b45",
+        "filename": "src/compiler/backend/gap-resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-02-04T19:28:16Z",
+      "side": 1,
+      "message": "You could simplify the API change here to just add a method \u0027FinishAssemble\u0027.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 62
+      },
+      "revId": "60a99eabfa1caea43270539b3cd47856a926dbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a57a170_f28cb474",
+        "filename": "src/compiler/backend/gap-resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2019-02-04T19:28:16Z",
+      "side": 1,
+      "message": "You can just use the MoveOperands struct, and make it redundant or eliminated to signal no delayed move.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "60a99eabfa1caea43270539b3cd47856a926dbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
