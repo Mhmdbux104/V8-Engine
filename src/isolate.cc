@@ -534,8 +534,12 @@ namespace {
 class FrameArrayBuilder {
  public:
   FrameArrayBuilder(Isolate* isolate, FrameSkipMode mode, int limit,
-                    Handle<Object> caller)
-      : isolate_(isolate), mode_(mode), limit_(limit), caller_(caller) {
+                    Handle<Object> caller, bool check_security_context = true)
+      : isolate_(isolate),
+        mode_(mode),
+        limit_(limit),
+        caller_(caller),
+        check_security_context_(check_security_context) {
     switch (mode_) {
       case SKIP_FIRST:
         skip_next_frame_ = true;
@@ -660,6 +664,55 @@ class FrameArrayBuilder {
     return elements_;
   }
 
+  // Creates a StackTraceFrame object for each frame in the FrameArray.
+  Handle<FixedArray> GetElementsAsStackTraceFrameArray() {
+    elements_->ShrinkToFit(isolate_);
+    const int frame_count = elements_->FrameCount();
+    Handle<FixedArray> stack_trace =
+        isolate_->factory()->NewFixedArray(frame_count);
+    for (int i = 0; i < frame_count; ++i) {
+      int code_offset;
+      Handle<ByteArray> source_position_table;
+      Handle<Object> maybe_cache;
+      Handle<SimpleNumberDictionary> cache;
+      if (!FLAG_optimize_for_size && !elements_->IsWasmFrame(i) &&
+          !elements_->IsWasmInterpretedFrame(i) &&
+          !elements_->IsAsmJsWasmFrame(i)) {
+        code_offset = Smi::ToInt(elements_->Offset(i));
+        source_position_table =
+            handle(elements_->Code(i)->source_position_table(), isolate_);
+        maybe_cache = handle(elements_->Code(i)->stack_frame_cache(), isolate_);
+        if (maybe_cache->IsSimpleNumberDictionary()) {
+          cache = Handle<SimpleNumberDictionary>::cast(maybe_cache);
+        } else {
+          cache = SimpleNumberDictionary::New(isolate_, 1);
+        }
+        int entry = cache->FindEntry(isolate_, code_offset);
+        if (entry != NumberDictionary::kNotFound) {
+          Handle<StackTraceFrame> frame(
+              StackTraceFrame::cast(cache->ValueAt(entry)), isolate_);
+          stack_trace->set(i, *frame);
+          continue;
+        }
+      }
+
+      auto frame = isolate_->factory()->NewStackTraceFrame(elements_, i);
+      stack_trace->set(i, *frame);
+
+      if (!FLAG_optimize_for_size && !elements_->IsWasmFrame(i) &&
+          !elements_->IsWasmInterpretedFrame(i) &&
+          !elements_->IsAsmJsWasmFrame(i)) {
+        auto new_cache =
+            SimpleNumberDictionary::Set(isolate_, cache, code_offset, frame);
+        if (*new_cache != *cache || !maybe_cache->IsNumberDictionary()) {
+          AbstractCode::SetStackFrameCache(
+              Handle<AbstractCode>(elements_->Code(i), isolate_), new_cache);
+        }
+      }
+    }
+    return stack_trace;
+  }
+
  private:
   // Poison stack frames below the first strict mode frame.
   // The stack trace API should not expose receivers and function
@@ -715,6 +768,7 @@ class FrameArrayBuilder {
   }
 
   bool IsInSameSecurityContext(Handle<JSFunction> function) {
+    if (!check_security_context_) return true;
     return isolate_->context()->HasSameSecurityTokenAs(function->context());
   }
 
@@ -732,6 +786,7 @@ class FrameArrayBuilder {
   const Handle<Object> caller_;
   bool skip_next_frame_ = true;
   bool encountered_strict_function_ = false;
+  bool check_security_context_;
   Handle<FrameArray> elements_;
 };
 
@@ -1151,33 +1206,48 @@ class CaptureStackTraceHelper {
 Handle<FixedArray> Isolate::CaptureCurrentStackTrace(
     int frame_limit, StackTrace::StackTraceOptions options) {
   DisallowJavascriptExecution no_js(this);
-  CaptureStackTraceHelper helper(this);
 
   // Ensure no negative values.
   int limit = Max(frame_limit, 0);
-  Handle<FixedArray> stack_trace_elems = factory()->NewFixedArray(limit);
+  FrameArrayBuilder builder(
+      this, SKIP_NONE, limit, factory()->undefined_value(),
+      !(options & StackTrace::kExposeFramesAcrossSecurityOrigins));
 
-  int frames_seen = 0;
-  for (StackTraceFrameIterator it(this); !it.done() && (frames_seen < limit);
+  for (StackTraceFrameIterator it(this); !it.done() && !builder.full();
        it.Advance()) {
     StandardFrame* frame = it.frame();
     // Set initial size to the maximum inlining level + 1 for the outermost
     // function.
     std::vector<FrameSummary> frames;
     frame->Summarize(&frames);
-    for (size_t i = frames.size(); i != 0 && frames_seen < limit; i--) {
+    for (size_t i = frames.size(); i != 0 && !builder.full(); i--) {
       FrameSummary& frame = frames[i - 1];
       if (!frame.is_subject_to_debugging()) continue;
-      // Filter frames from other security contexts.
-      if (!(options & StackTrace::kExposeFramesAcrossSecurityOrigins) &&
-          !this->context()->HasSameSecurityTokenAs(*frame.native_context()))
-        continue;
-      Handle<StackFrameInfo> new_frame_obj = helper.NewStackFrameObject(frame);
-      stack_trace_elems->set(frames_seen, *new_frame_obj);
-      frames_seen++;
+
+      if (frame.IsJavaScript()) {
+        //=========================================================
+        // Handle a JavaScript frame.
+        //=========================================================
+        auto const& java_script = frame.AsJavaScript();
+        builder.AppendJavaScriptFrame(java_script);
+      } else if (frame.IsWasmCompiled()) {
+        //=========================================================
+        // Handle a WASM compiled frame.
+        //=========================================================
+        auto const& wasm_compiled = frame.AsWasmCompiled();
+        builder.AppendWasmCompiledFrame(wasm_compiled);
+      } else if (frame.IsWasmInterpreted()) {
+        //=========================================================
+        // Handle a WASM interpreted frame.
+        //=========================================================
+        auto const& wasm_interpreted = frame.AsWasmInterpreted();
+        builder.AppendWasmInterpretedFrame(wasm_interpreted);
+      }
     }
   }
-  return FixedArray::ShrinkOrEmpty(this, stack_trace_elems, frames_seen);
+
+  // TODO(yangguo): Queue this structured stack trace for preprocessing on GC.
+  return builder.GetElementsAsStackTraceFrameArray();
 }
 
 
