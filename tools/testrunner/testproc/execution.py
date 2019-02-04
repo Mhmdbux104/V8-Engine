@@ -43,11 +43,12 @@ class ExecutionProc(base.TestProc):
   sends results to the previous processor.
   """
 
-  def __init__(self, jobs, outproc_factory=None):
+  def __init__(self, jobs, device=None, outproc_factory=None):
     super(ExecutionProc, self).__init__()
     self._pool = pool.Pool(jobs)
     self._outproc_factory = outproc_factory or (lambda t: t.output_proc)
     self._tests = {}
+    self._device = device
 
   def connect_to(self, next_proc):
     assert False, 'ExecutionProc cannot be connected to anything'
@@ -67,7 +68,7 @@ class ExecutionProc(base.TestProc):
       return False
 
     test_id = test.procid
-    cmd = test.get_command()
+    cmd = test.get_command(device=self._device)
     self._tests[test_id] = test, cmd
 
     outproc = self._outproc_factory(test)

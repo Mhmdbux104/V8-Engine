@@ -132,7 +132,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
 
     combiner = self._create_combiner(fuzzer_rng, options)
     results = self._create_result_tracker(options)
-    execproc = ExecutionProc(options.j)
+    execproc = ExecutionProc(options.j, device=options.device)
     sigproc = self._create_signal_proc()
     indicators = self._create_progress_indicators(options)
     procs = [
