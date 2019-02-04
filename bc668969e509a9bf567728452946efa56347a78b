@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dac0ceb_ec088d03",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-04T11:24:27Z",
+      "side": 1,
+      "message": "Is there a reason why many tests that are skipped in lite_mode also need to be skipped in jitless mode? Does lite_mode disable some of the JIT features?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "bc668969e509a9bf567728452946efa56347a78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
