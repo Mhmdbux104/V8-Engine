@@ -180,6 +180,22 @@ TEST(SerializeConstructWithSpread) {
       "}; f(); return f;");
 }
 
+TEST(SerializeConditionalJump) {
+  CheckForSerializedInlinee(
+      "function g(callee) { callee(); };"
+      "function h() {};"
+      "function i() {};"
+      "g(h); g(i);"
+      "function f() {"
+      "  function p() {};"
+      "  function q() {};"
+      "  let a = -2;"
+      "  g(p);"
+      "  if (a > 0) g(q);"
+      "  return p;"
+      "}; f(); return f;");
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
