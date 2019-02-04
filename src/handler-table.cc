@@ -14,7 +14,9 @@ namespace v8 {
 namespace internal {
 
 HandlerTable::HandlerTable(Code code)
-    : HandlerTable(code->InstructionStart(), code->handler_table_offset()) {}
+    : HandlerTable(code->InstructionStart(), code->has_handler_table()
+                                                 ? code->handler_table_offset()
+                                                 : 0) {}
 
 HandlerTable::HandlerTable(BytecodeArray bytecode_array)
     : HandlerTable(bytecode_array->handler_table()) {}
