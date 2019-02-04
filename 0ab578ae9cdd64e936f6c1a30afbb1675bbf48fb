@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe871b1b_eb15bae4",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-04T10:56:18Z",
+      "side": 1,
+      "message": "Do you get a compile error on Windows if you include this function? Given the linker will remove dead functions, I\u0027d prefer this isn\u0027t ifdef\u0027ed to OS_POSIX unless it needs to be, even if it isn\u0027t used.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 16
+      },
+      "revId": "0ab578ae9cdd64e936f6c1a30afbb1675bbf48fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "902e1d66_cfff09c4",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-04T10:56:18Z",
+      "side": 1,
+      "message": "add newline above, and add \"  // V8_OS_POSIX\" comment. (assuming this ifdef stays given comment above).",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 6
+      },
+      "revId": "0ab578ae9cdd64e936f6c1a30afbb1675bbf48fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96789b39_fc5e2b1c",
+        "filename": "test/cctest/interpreter/generate-bytecode-expectations.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-04T10:56:18Z",
+      "side": 1,
+      "message": "Add \"  // V8_OS_POSIX\" comment",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 6
+      },
+      "revId": "0ab578ae9cdd64e936f6c1a30afbb1675bbf48fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
