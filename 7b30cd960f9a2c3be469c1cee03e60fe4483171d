@@ -309,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "42ce5c5f_7df8d241",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2019-02-04T14:59:54Z",
+      "side": 1,
+      "message": "This loop consumes bytes in this chunk. It\u0027s possible that there aren\u0027t enough bytes in the chunk to form a BOM, and we need to read it across multiple chunks.",
+      "parentUuid": "d4a89a97_90bbfa07",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 46
+      },
+      "revId": "7b30cd960f9a2c3be469c1cee03e60fe4483171d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fa026ed_01d162c4",
         "filename": "src/parsing/scanner-character-streams.cc",
         "patchSetId": 1
