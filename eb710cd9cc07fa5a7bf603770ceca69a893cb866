@@ -16,6 +16,24 @@
       "revId": "eb710cd9cc07fa5a7bf603770ceca69a893cb866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcaff7f_c133c048",
+        "filename": "test/mjsunit/es6/typedarray-sort.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2019-02-04T06:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec1487a_ec86d575",
+      "revId": "eb710cd9cc07fa5a7bf603770ceca69a893cb866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
