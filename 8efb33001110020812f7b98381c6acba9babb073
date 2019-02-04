@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ff18ad3_23a020ea",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-02-04T13:03:37Z",
+      "side": 1,
+      "message": "What if there is a safepoint table, but no handler table? Should it be \u003c\u003d then?",
+      "range": {
+        "startLine": 1205,
+        "startChar": 30,
+        "endLine": 1205,
+        "endChar": 31
+      },
+      "revId": "8efb33001110020812f7b98381c6acba9babb073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf29e9c8_f535d4f6",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2019-02-04T13:03:37Z",
+      "side": 1,
+      "message": "Should this return handler_table_offset if !has_safepoint_info() ? At the very least it must return 0 if !has_safepoint_info() instead of failing the DCHECK.",
+      "revId": "8efb33001110020812f7b98381c6acba9babb073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
