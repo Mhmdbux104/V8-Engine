@@ -100,7 +100,6 @@ class GlobalHandles final {
 
   void RecordStats(HeapStats* stats);
 
-  size_t InvokeFirstPassWeakCallbacks();
   void InvokeSecondPassPhantomCallbacks();
 
   // Process pending weak handles.
@@ -215,8 +214,8 @@ class GlobalHandles final {
   // Field always containing the number of handles to global objects.
   size_t handles_count_ = 0;
   size_t number_of_phantom_handle_resets_ = 0;
+  size_t callback_handle_resets_ = 0;
 
-  std::vector<PendingPhantomCallback> pending_phantom_callbacks_;
   std::vector<PendingPhantomCallback> second_pass_callbacks_;
   bool second_pass_callbacks_task_posted_ = false;
 
@@ -228,23 +227,24 @@ class GlobalHandles final {
 
 class GlobalHandles::PendingPhantomCallback final {
  public:
+  enum InvocationType { kFirstPass, kSecondPass };
+
   typedef v8::WeakCallbackInfo<void> Data;
+
   PendingPhantomCallback(
-      Node* node, Data::Callback callback, void* parameter,
+      Data::Callback callback, void* parameter,
       void* embedder_fields[v8::kEmbedderFieldsInWeakCallback])
-      : node_(node), callback_(callback), parameter_(parameter) {
+      : callback_(callback), parameter_(parameter) {
     for (int i = 0; i < v8::kEmbedderFieldsInWeakCallback; ++i) {
       embedder_fields_[i] = embedder_fields[i];
     }
   }
 
-  void Invoke(Isolate* isolate);
+  void Invoke(Isolate* isolate, InvocationType type);
 
-  Node* node() const { return node_; }
   Data::Callback callback() const { return callback_; }
 
  private:
-  Node* node_;
   Data::Callback callback_;
   void* parameter_;
   void* embedder_fields_[v8::kEmbedderFieldsInWeakCallback];
