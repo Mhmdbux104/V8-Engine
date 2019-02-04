@@ -288,7 +288,8 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       outproc_factory = None
       if self.build_config.predictable:
         outproc_factory = predictable.get_outproc
-      execproc = ExecutionProc(jobs, outproc_factory)
+      execproc = ExecutionProc(
+          jobs, device=options.device, outproc_factory=outproc_factory)
       sigproc = self._create_signal_proc()
 
       procs = [

@@ -39,7 +39,7 @@ class AbortException(Exception):
 
 class BaseCommand(object):
   def __init__(self, shell, args=None, cmd_prefix=None, timeout=60, env=None,
-               verbose=False, resources_func=None):
+               verbose=False, resources_func=None, **kwargs):
     """Initialize the command.
 
     Args:
@@ -205,13 +205,14 @@ class WindowsCommand(BaseCommand):
 
 class AndroidCommand(BaseCommand):
   def __init__(self, shell, args=None, cmd_prefix=None, timeout=60, env=None,
-               verbose=False, resources_func=None):
+               verbose=False, resources_func=None, device=None):
     """Initialize the command and all files that need to be pushed to the
     Android device.
     """
     self.shell_name = os.path.basename(shell)
     self.shell_dir = os.path.dirname(shell)
     self.files_to_push = (resources_func or (lambda: []))()
+    self.device = device
 
     # Make all paths in arguments relative and also prepare files from arguments
     # for pushing to the device.
@@ -228,27 +229,29 @@ class AndroidCommand(BaseCommand):
         shell, args=rel_args, cmd_prefix=cmd_prefix, timeout=timeout, env=env,
         verbose=verbose)
 
+
   def execute(self, **additional_popen_kwargs):
     """Execute the command on the device.
 
     This pushes all required files to the device and then runs the command.
     """
+    driver = android_driver(self.device)
     if self.verbose:
       print '# %s' % self
 
-    android_driver().push_executable(self.shell_dir, 'bin', self.shell_name)
+    driver.push_executable(self.shell_dir, 'bin', self.shell_name)
 
     for abs_file in self.files_to_push:
       abs_dir = os.path.dirname(abs_file)
       file_name = os.path.basename(abs_file)
       rel_dir = os.path.relpath(abs_dir, BASE_DIR)
-      android_driver().push_file(abs_dir, file_name, rel_dir)
+      driver.push_file(abs_dir, file_name, rel_dir)
 
     start_time = time.time()
     return_code = 0
     timed_out = False
     try:
-      stdout = android_driver().run(
+      stdout = driver.run(
           'bin', self.shell_name, self.args, '.', self.timeout, self.env)
     except CommandFailedException as e:
       return_code = e.status
