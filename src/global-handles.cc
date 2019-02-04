@@ -518,8 +518,8 @@ class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
     data_.parameter = const_cast<char*>(label);
   }
 
-  void CollectPhantomCallbackData(
-      std::vector<PendingPhantomCallback>* pending_phantom_callbacks) {
+  void InvokeFirstPassCallback(
+      std::vector<PendingPhantomCallback>* second_pass_callbacks) {
     DCHECK(weakness_type() == PHANTOM_WEAK ||
            weakness_type() == PHANTOM_WEAK_2_EMBEDDER_FIELDS);
     DCHECK(state() == PENDING);
@@ -541,11 +541,23 @@ class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
 
     // Zap with something dangerous.
     location().store(Object(0x6057CA11));
-
-    pending_phantom_callbacks->push_back(PendingPhantomCallback(
-        this, weak_callback_, parameter(), embedder_fields));
     DCHECK(IsInUse());
     set_state(NEAR_DEATH);
+    PendingPhantomCallback callback(weak_callback_, parameter(),
+                                    embedder_fields);
+    callback.Invoke(global_handles()->isolate(),
+                    PendingPhantomCallback::kFirstPass);
+
+    // Transition to second pass. It is required that the first pass callback
+    // resets the handle using |v8::PersistentBase::Reset|. Also see comments on
+    // |v8::WeakCallbackInfo|.
+    CHECK_WITH_MSG(Node::FREE == state(),
+                   "Handle not reset in first callback. See comments on "
+                   "|v8::WeakCallbackInfo|.");
+
+    if (callback.callback() != nullptr) {
+      second_pass_callbacks->push_back(callback);
+    }
   }
 
   void ResetPhantomHandle() {
@@ -798,7 +810,8 @@ void GlobalHandles::IterateWeakRootsForPhantomHandles(
         ++number_of_phantom_handle_resets_;
       } else if (node->IsPhantomCallback()) {
         node->MarkPending();
-        node->CollectPhantomCallbackData(&pending_phantom_callbacks_);
+        node->InvokeFirstPassCallback(&second_pass_callbacks_);
+        ++callback_handle_resets_;
       }
     }
   }
@@ -903,7 +916,8 @@ void GlobalHandles::IterateNewSpaceWeakUnmodifiedRootsForPhantomHandles(
           ++number_of_phantom_handle_resets_;
         } else if (node->IsPhantomCallback()) {
           node->MarkPending();
-          node->CollectPhantomCallbackData(&pending_phantom_callbacks_);
+          node->InvokeFirstPassCallback(&second_pass_callbacks_);
+          ++callback_handle_resets_;
         } else {
           UNREACHABLE();
         }
@@ -946,9 +960,7 @@ void GlobalHandles::InvokeSecondPassPhantomCallbacks() {
   while (!second_pass_callbacks_.empty()) {
     auto callback = second_pass_callbacks_.back();
     second_pass_callbacks_.pop_back();
-    DCHECK_NULL(callback.node());
-    // Fire second pass callback
-    callback.Invoke(isolate());
+    callback.Invoke(isolate(), PendingPhantomCallback::kSecondPass);
   }
 }
 
@@ -1023,23 +1035,6 @@ void GlobalHandles::UpdateListOfNewSpaceNodes() {
   UpdateAndCompactListOfNewSpaceNode(&traced_new_space_nodes_);
 }
 
-size_t GlobalHandles::InvokeFirstPassWeakCallbacks() {
-  size_t freed_nodes = 0;
-  std::vector<PendingPhantomCallback> pending_phantom_callbacks;
-  pending_phantom_callbacks.swap(pending_phantom_callbacks_);
-  {
-    // The initial pass callbacks must simply clear the nodes.
-    for (auto callback : pending_phantom_callbacks) {
-      // Skip callbacks that have already been processed once.
-      if (callback.node() == nullptr) continue;
-      callback.Invoke(isolate());
-      if (callback.callback()) second_pass_callbacks_.push_back(callback);
-      freed_nodes++;
-    }
-  }
-  return freed_nodes;
-}
-
 void GlobalHandles::InvokeOrScheduleSecondPassPhantomCallbacks(
     bool synchronous_second_pass) {
   if (!second_pass_callbacks_.empty()) {
@@ -1059,11 +1054,10 @@ void GlobalHandles::InvokeOrScheduleSecondPassPhantomCallbacks(
   }
 }
 
-void GlobalHandles::PendingPhantomCallback::Invoke(Isolate* isolate) {
+void GlobalHandles::PendingPhantomCallback::Invoke(Isolate* isolate,
+                                                   InvocationType type) {
   Data::Callback* callback_addr = nullptr;
-  if (node_ != nullptr) {
-    // Initialize for first pass callback.
-    DCHECK(node_->state() == Node::NEAR_DEATH);
+  if (type == kFirstPass) {
     callback_addr = &callback_;
   }
   Data data(reinterpret_cast<v8::Isolate*>(isolate), parameter_,
@@ -1071,15 +1065,6 @@ void GlobalHandles::PendingPhantomCallback::Invoke(Isolate* isolate) {
   Data::Callback callback = callback_;
   callback_ = nullptr;
   callback(data);
-  if (node_ != nullptr) {
-    // Transition to second pass. It is required that the first pass callback
-    // resets the handle using |v8::PersistentBase::Reset|. Also see comments on
-    // |v8::WeakCallbackInfo|.
-    CHECK_WITH_MSG(Node::FREE == node_->state(),
-                   "Handle not reset in first callback. See comments on "
-                   "|v8::WeakCallbackInfo|.");
-    node_ = nullptr;
-  }
 }
 
 bool GlobalHandles::InRecursiveGC(unsigned gc_processing_counter) {
@@ -1093,7 +1078,8 @@ size_t GlobalHandles::PostGarbageCollectionProcessing(
   // API functions.
   DCHECK_EQ(Heap::NOT_IN_GC, isolate_->heap()->gc_state());
   const unsigned post_processing_count = ++post_gc_processing_count_;
-  size_t freed_nodes = 0;
+  size_t freed_nodes = callback_handle_resets_;
+  callback_handle_resets_ = 0;
   bool synchronous_second_pass =
       isolate_->heap()->IsTearingDown() ||
       (gc_callback_flags &
