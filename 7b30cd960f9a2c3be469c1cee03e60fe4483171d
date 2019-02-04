@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2d01a2a_f74e80ab",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-04T14:29:10Z",
+      "side": 1,
+      "message": "nit: might be nicer to use a unique_ptr?\n\nAlso, would it be worth considering reusing this buffer if this is somewhat hot?",
+      "range": {
+        "startLine": 673,
+        "startChar": 21,
+        "endLine": 673,
+        "endChar": 24
+      },
+      "revId": "7b30cd960f9a2c3be469c1cee03e60fe4483171d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d897b6f8_f415fb13",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-04T14:29:10Z",
+      "side": 1,
+      "message": "nit: maybe cursor \u003d cast(\u0026string[non_ascii_start]); end \u003d cast(string.end()) would be more obvious? codegen should be the same. Your choice though, no strong opinion from me.",
+      "range": {
+        "startLine": 675,
+        "startChar": 59,
+        "endLine": 675,
+        "endChar": 73
+      },
+      "revId": "7b30cd960f9a2c3be469c1cee03e60fe4483171d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b6f53a9_5eda6246",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-04T14:29:10Z",
+      "side": 1,
+      "message": "do we not have to do anything if the state is bad after the loop ends?",
+      "range": {
+        "startLine": 682,
+        "startChar": 23,
+        "endLine": 682,
+        "endChar": 28
+      },
+      "revId": "7b30cd960f9a2c3be469c1cee03e60fe4483171d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19bbaf6c_95d2bd9f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-04T14:29:10Z",
+      "side": 1,
+      "message": "nit: by far?",
+      "range": {
+        "startLine": 689,
+        "startChar": 57,
+        "endLine": 689,
+        "endChar": 59
+      },
+      "revId": "7b30cd960f9a2c3be469c1cee03e60fe4483171d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccee19d4_fc2b6b5b",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-04T14:29:10Z",
+      "side": 1,
+      "message": "could you get rid of this loop and call to ValueOfIncremental entirely, and just check for BOM manually, leaving the looping to after this if?",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 46
+      },
+      "revId": "7b30cd960f9a2c3be469c1cee03e60fe4483171d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa026ed_01d162c4",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-04T14:29:10Z",
+      "side": 1,
+      "message": "as above, is the loop necessary?",
+      "range": {
+        "startLine": 590,
+        "startChar": 4,
+        "endLine": 590,
+        "endChar": 25
+      },
+      "revId": "7b30cd960f9a2c3be469c1cee03e60fe4483171d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e22920a_0483b168",
+        "filename": "src/unicode.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2019-02-04T14:29:10Z",
+      "side": 1,
+      "message": "you seem to always pass in *cursor, \u0026cursor, maybe \u0026cursor is enough (and you can **cursor in the body)?",
+      "range": {
+        "startLine": 166,
+        "startChar": 41,
+        "endLine": 166,
+        "endChar": 55
+      },
+      "revId": "7b30cd960f9a2c3be469c1cee03e60fe4483171d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
