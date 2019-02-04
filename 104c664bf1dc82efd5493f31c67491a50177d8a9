@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a3a0358_c333bb06",
+        "filename": "src/objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-04T11:50:04Z",
+      "side": 1,
+      "message": "nit: Comment is outdated, I think we can just drop it wholesale, or alternatively preserve a short version explaining why there is no non-argument version.",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 573,
+        "endChar": 72
+      },
+      "revId": "104c664bf1dc82efd5493f31c67491a50177d8a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a7d78ef_89c9c291",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1118575
+      },
+      "writtenOn": "2019-02-04T11:50:04Z",
+      "side": 1,
+      "message": "Likewise.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 72
+      },
+      "revId": "104c664bf1dc82efd5493f31c67491a50177d8a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
