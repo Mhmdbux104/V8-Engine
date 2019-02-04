@@ -516,7 +516,6 @@ void GCTracer::PrintNVP() const {
           "heap.epilogue.reduce_new_space=%.2f "
           "heap.external.prologue=%.2f "
           "heap.external.epilogue=%.2f "
-          "heap.external_weak_global_handles=%.2f "
           "fast_promote=%.2f "
           "scavenge=%.2f "
           "scavenge.process_array_buffers=%.2f "
@@ -563,7 +562,6 @@ void GCTracer::PrintNVP() const {
           current_.scopes[Scope::HEAP_EPILOGUE_REDUCE_NEW_SPACE],
           current_.scopes[Scope::HEAP_EXTERNAL_PROLOGUE],
           current_.scopes[Scope::HEAP_EXTERNAL_EPILOGUE],
-          current_.scopes[Scope::HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES],
           current_.scopes[Scope::SCAVENGER_FAST_PROMOTE],
           current_.scopes[Scope::SCAVENGER_SCAVENGE],
           current_.scopes[Scope::SCAVENGER_PROCESS_ARRAY_BUFFERS],
@@ -663,7 +661,6 @@ void GCTracer::PrintNVP() const {
           "heap.epilogue.reduce_new_space=%.2f "
           "heap.external.prologue=%.1f "
           "heap.external.epilogue=%.1f "
-          "heap.external.weak_global_handles=%.1f "
           "clear=%1.f "
           "clear.dependent_code=%.1f "
           "clear.maps=%.1f "
@@ -761,7 +758,6 @@ void GCTracer::PrintNVP() const {
           current_.scopes[Scope::HEAP_EPILOGUE_REDUCE_NEW_SPACE],
           current_.scopes[Scope::HEAP_EXTERNAL_PROLOGUE],
           current_.scopes[Scope::HEAP_EXTERNAL_EPILOGUE],
-          current_.scopes[Scope::HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES],
           current_.scopes[Scope::MC_CLEAR],
           current_.scopes[Scope::MC_CLEAR_DEPENDENT_CODE],
           current_.scopes[Scope::MC_CLEAR_MAPS],
