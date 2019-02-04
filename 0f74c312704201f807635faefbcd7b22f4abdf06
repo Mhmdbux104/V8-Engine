@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a26dc4be_7fa4eb14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-04T15:35:37Z",
+      "side": 1,
+      "message": "Change to \"[heap] Move and clarify TODO on RO_SPACE\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "0f74c312704201f807635faefbcd7b22f4abdf06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de6993d6_1158813c",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3312,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2019-02-04T15:35:37Z",
+      "side": 1,
+      "message": "\"Don\u0027t skip the header pages when marking read-only\".\n\nAlso move to just above the CHECK line which has the actual problem.",
+      "range": {
+        "startLine": 3311,
+        "startChar": 22,
+        "endLine": 3312,
+        "endChar": 18
+      },
+      "revId": "0f74c312704201f807635faefbcd7b22f4abdf06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
