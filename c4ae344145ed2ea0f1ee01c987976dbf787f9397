@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfb402a7_d43abacf",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-04T18:31:15Z",
+      "side": 1,
+      "message": "Could this maybe be set up once in this setup code instead? This is meant to be executed once before testing is even started.",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 21
+      },
+      "revId": "c4ae344145ed2ea0f1ee01c987976dbf787f9397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
