@@ -11,6 +11,7 @@
 #include "src/function-kind.h"
 #include "src/globals.h"
 #include "src/objects.h"
+#include "src/objects/scope-info.h"
 #include "src/pointer-with-payload.h"
 #include "src/zone/zone.h"
 
@@ -373,11 +374,13 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // the context. This is required in ICs where we lookup the language mode
   // from the context.
   bool ForceContextForLanguageMode() const {
-    // For function scopes we need not force a context since the language mode
-    // can be obtained from the closure. Script scopes always have a context.
-    if (scope_type_ == FUNCTION_SCOPE || scope_type_ == SCRIPT_SCOPE) {
-      return false;
+    // Script scopes always have a context. Though for functions we could get
+    // the language mode from the closure, we want to avoid iterating the stack
+    // to find the closure.
+    if (scope_type_ == SCRIPT_SCOPE) {
+      return language_mode() == LanguageMode::kStrict;
     }
+
     DCHECK_NOT_NULL(outer_scope_);
     return (language_mode() > outer_scope_->language_mode());
   }
@@ -761,6 +764,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
     DCHECK(is_script_scope());
     DCHECK(scope_info_.is_null());
     scope_info_ = scope_info;
+    set_language_mode(scope_info->language_mode());
   }
 
   bool is_asm_module() const { return is_asm_module_; }

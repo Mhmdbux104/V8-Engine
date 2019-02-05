@@ -124,6 +124,7 @@ DeclarationScope::DeclarationScope(Zone* zone, Scope* outer_scope,
       params_(4, zone) {
   DCHECK_NE(scope_type, SCRIPT_SCOPE);
   SetDefaults();
+  set_language_mode(outer_scope->language_mode());
 }
 
 ModuleScope::ModuleScope(DeclarationScope* script_scope,

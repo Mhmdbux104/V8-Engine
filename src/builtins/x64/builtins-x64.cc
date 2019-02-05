@@ -53,6 +53,7 @@ static void GenerateTailCallToReturnedCode(MacroAssembler* masm,
     FrameScope scope(masm, StackFrame::INTERNAL);
     // Push the number of arguments to the callee.
     __ SmiTag(rax, rax);
+    //    __ Push(rsi);
     __ Push(rax);
     // Push a copy of the target function and the new target.
     __ Push(rdi);
@@ -67,6 +68,7 @@ static void GenerateTailCallToReturnedCode(MacroAssembler* masm,
     __ Pop(rdx);
     __ Pop(rdi);
     __ Pop(rax);
+    //    __ Pop(rsi);
     __ SmiUntag(rax, rax);
   }
   static_assert(kJavaScriptCallCodeStartRegister == rcx, "ABI mismatch");

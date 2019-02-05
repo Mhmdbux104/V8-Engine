@@ -127,7 +127,9 @@ namespace internal {
 ShouldThrow GetShouldThrow(Isolate* isolate, Maybe<ShouldThrow> should_throw) {
   if (should_throw.IsJust()) return should_throw.FromJust();
 
-  LanguageMode mode = isolate->context()->scope_info()->language_mode();
+  /*LanguageMode mode = isolate->context()->scope_info()->language_mode();
+  // isolate->context()->Print();
+  // isolate->context()->scope_info()->Print();
   for (StackFrameIterator it(isolate); !it.done(); it.Advance()) {
     if (!(it.frame()->is_optimized() || it.frame()->is_interpreted())) {
       continue;
@@ -141,9 +143,15 @@ ShouldThrow GetShouldThrow(Isolate* isolate, Maybe<ShouldThrow> should_throw) {
       mode = closure_language_mode;
     }
     break;
-  }
+  }*/
+  //  if (mode != isolate->context()->scope_info()->language_mode()) {
+  //    printf("Modes differ %d %d\n", (int)mode,
+  //    (int)isolate->context()->scope_info()->language_mode());
+  //  }
 
-  return is_sloppy(mode) ? kDontThrow : kThrowOnError;
+  return is_sloppy(isolate->context()->scope_info()->language_mode())
+             ? kDontThrow
+             : kThrowOnError;
 }
 
 bool ComparisonResultToBool(Operation op, ComparisonResult result) {

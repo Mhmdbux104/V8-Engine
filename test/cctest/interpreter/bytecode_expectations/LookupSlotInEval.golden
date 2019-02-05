@@ -63,17 +63,20 @@ snippet: "
   }
   f1();
 "
-frame size: 0
+frame size: 1
 parameter count: 1
-bytecode array length: 8
+bytecode array length: 13
 bytecodes: [
+                B(CreateFunctionContext), U8(0), U8(0),
+                B(PushContext), R(0),
   /*   10 E> */ B(StackCheck),
   /*   29 S> */ B(LdaSmi), I8(10),
-  /*   31 E> */ B(StaLookupSlot), U8(0), U8(1),
+  /*   31 E> */ B(StaLookupSlot), U8(1), U8(1),
                 B(LdaUndefined),
   /*   37 S> */ B(Return),
 ]
 constant pool: [
+  SCOPE_INFO_TYPE,
   ONE_BYTE_INTERNALIZED_STRING_TYPE ["x"],
 ]
 handlers: [

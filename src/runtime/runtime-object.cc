@@ -557,6 +557,26 @@ RUNTIME_FUNCTION(Runtime_SetKeyedProperty) {
                                           StoreOrigin::kMaybeKeyed));
 }
 
+RUNTIME_FUNCTION(Runtime_SetKeyedPropertyWithLanguageMode) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(4, args.length());
+
+  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
+  CONVERT_ARG_HANDLE_CHECKED(Object, key, 1);
+  CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
+  CONVERT_SMI_ARG_CHECKED(language_mode, 3);
+
+  ShouldThrow should_throw =
+      (static_cast<LanguageMode>(language_mode) == LanguageMode::kStrict)
+          ? ShouldThrow::kThrowOnError
+          : ShouldThrow::kDontThrow;
+
+  RETURN_RESULT_OR_FAILURE(
+      isolate,
+      Runtime::SetObjectProperty(isolate, object, key, value,
+                                 StoreOrigin::kMaybeKeyed, Just(should_throw)));
+}
+
 RUNTIME_FUNCTION(Runtime_SetNamedProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());

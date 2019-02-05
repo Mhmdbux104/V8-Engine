@@ -1020,8 +1020,14 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
   {
     if (IsKeyedStore()) {
       Comment("KeyedStoreGeneric_slow");
-      TailCallRuntime(Runtime::kSetKeyedProperty, context, receiver, key,
-                      value);
+      if (language_mode.IsJust()) {
+        TailCallRuntime(Runtime::kSetKeyedPropertyWithLanguageMode, context,
+                        receiver, key, value,
+                        SmiConstant(language_mode.FromJust()));
+      } else {
+        TailCallRuntime(Runtime::kSetKeyedProperty, context, receiver, key,
+                        value);
+      }
     } else {
       DCHECK(IsStoreInLiteral());
       TailCallRuntime(Runtime::kStoreDataPropertyInLiteral, context, receiver,
@@ -1115,8 +1121,8 @@ void KeyedStoreGenericAssembler::SetProperty(TNode<Context> context,
       CallRuntime(Runtime::kStoreDataPropertyInLiteral, context, receiver,
                   unique_name, value);
     } else {
-      CallRuntime(Runtime::kSetKeyedProperty, context, receiver, unique_name,
-                  value);
+      CallRuntime(Runtime::kSetKeyedPropertyWithLanguageMode, context, receiver,
+                  unique_name, value, SmiConstant(language_mode));
     }
     Goto(&done);
   }
