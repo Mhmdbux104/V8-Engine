@@ -25,22 +25,23 @@ namespace wasm {
 namespace {
 class LogCodesTask : public Task {
  public:
-  explicit LogCodesTask(base::Mutex* mutex, LogCodesTask** task_slot,
-                        Isolate* isolate)
-      : mutex_(mutex), task_slot_(task_slot), isolate_(isolate) {}
+  LogCodesTask(base::Mutex* mutex, LogCodesTask** task_slot, Isolate* isolate)
+      : mutex_(mutex), task_slot_(task_slot), isolate_(isolate) {
+    DCHECK_NOT_NULL(isolate);
+  }
+
+  ~LogCodesTask() {
+    // If the platform deletes this task before executing it, we also deregister
+    // it to avoid use-after-free from still-running background threads.
+    if (!cancelled()) DeregisterTask();
+  }
 
   // Hold the {mutex_} when calling this method.
   void AddCode(WasmCode* code) { code_to_log_.push_back(code); }
 
   void Run() override {
-    if (isolate_ == nullptr) return;  // Cancelled.
-    // Remove this task from the {IsolateInfo} in the engine. The next
-    // logging request will allocate and schedule a new task.
-    {
-      base::MutexGuard guard(mutex_);
-      DCHECK_EQ(this, *task_slot_);
-      *task_slot_ = nullptr;
-    }
+    if (cancelled()) return;
+    DeregisterTask();
     // If by now we should not log code any more, do not log it.
     if (!WasmCode::ShouldBeLogged(isolate_)) return;
     for (WasmCode* code : code_to_log_) {
@@ -52,6 +53,16 @@ class LogCodesTask : public Task {
     // Cancel will only be called on Isolate shutdown, which happens on the
     // Isolate's foreground thread. Thus no synchronization needed.
     isolate_ = nullptr;
+  }
+
+  bool cancelled() const { return isolate_ == nullptr; }
+
+  void DeregisterTask() {
+    // Remove this task from the {IsolateInfo} in the engine. The next
+    // logging request will allocate and schedule a new task.
+    base::MutexGuard guard(mutex_);
+    DCHECK_EQ(this, *task_slot_);
+    *task_slot_ = nullptr;
   }
 
  private:
