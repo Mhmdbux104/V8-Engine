@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "65a1149f_73f401db",
+        "filename": "src/handler-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-05T10:37:58Z",
+      "side": 1,
+      "message": "Ack. This comment now lives on in the code (and I removed the old comment).",
+      "parentUuid": "8a6a978a_afd6e90c",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 55
+      },
+      "revId": "9a7cad9fb18576c934f7bf2d2b2490a09705660a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adcc1a20_fa3e16ab",
         "filename": "src/objects-debug.cc",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "9a7cad9fb18576c934f7bf2d2b2490a09705660a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "437671b5_f60ee528",
+        "filename": "src/objects-debug.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2019-02-05T10:37:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adcc1a20_fa3e16ab",
+      "range": {
+        "startLine": 1205,
+        "startChar": 0,
+        "endLine": 1206,
+        "endChar": 78
+      },
+      "revId": "9a7cad9fb18576c934f7bf2d2b2490a09705660a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
