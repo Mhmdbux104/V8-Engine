@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f21c0dca_b35c5711",
+        "filename": "src/compiler/backend/gap-resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1325085
+      },
+      "writtenOn": "2019-02-05T22:38:34Z",
+      "side": 1,
+      "message": "In patch set 3, I added only FinishAssembleMove() to clean up an unhandled move. The check for mergable ld/st is performed in AssembleMove(). Please take a look and let me know any comment.\nThanks,\nJun",
+      "parentUuid": "5b4aee91_d11d8b45",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 62
+      },
+      "revId": "60a99eabfa1caea43270539b3cd47856a926dbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a57a170_f28cb474",
         "filename": "src/compiler/backend/gap-resolver.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "60a99eabfa1caea43270539b3cd47856a926dbe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fe4a2b_052d714f",
+        "filename": "src/compiler/backend/gap-resolver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1325085
+      },
+      "writtenOn": "2019-02-05T22:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a57a170_f28cb474",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "60a99eabfa1caea43270539b3cd47856a926dbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
