@@ -189,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "76f609df_c72f71be",
+        "filename": "src/objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 19100,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2019-02-05T18:23:13Z",
+      "side": 1,
+      "message": "Yes this is an issue. I think we should make this getter simple in the same way as BytecodeArray::source_position is and add a has_source_position function and explicitly call CollectSourcePositions from the caller\u0027s of this function the same way as we did for BytecodeArray.",
+      "parentUuid": "443a1041_304f4472",
+      "revId": "58b4d1e0dbbb2a371fddde8008e2e4f5ca9da824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60a9777f_b8003982",
         "filename": "src/objects/code.h",
         "patchSetId": 13
