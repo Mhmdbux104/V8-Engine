@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef83cad4_f74a1ec5",
+        "filename": "src/torque/csa-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-02-05T08:17:22Z",
+      "side": 1,
+      "message": "Added a TODO. This is generally clunky and I agree we should clean it up... however, in a separate CL.",
+      "parentUuid": "8f1453b9_c93de8d1",
+      "range": {
+        "startLine": 720,
+        "startChar": 0,
+        "endLine": 724,
+        "endChar": 40
+      },
+      "revId": "5b826fc1c3fa35a7d6c51cc7c042c33127b138fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "904c0e11_61856bba",
         "filename": "test/torque/test-torque.tq",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-05T07:44:57Z",
       "side": 1,
       "message": "qq: Is the CSA code for macros still only generated but never actually called during mksnapshot time if the macro doesn\u0027t have a call-site? If not, nit: Add a call in test-torque.cc :)",
+      "range": {
+        "startLine": 786,
+        "startChar": 2,
+        "endLine": 788,
+        "endChar": 19
+      },
+      "revId": "5b826fc1c3fa35a7d6c51cc7c042c33127b138fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e705147_33a77892",
+        "filename": "test/torque/test-torque.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1115890
+      },
+      "writtenOn": "2019-02-05T08:17:22Z",
+      "side": 1,
+      "message": "Unfortunately, it\u0027s not possible to allocate \"internal\" classes right now from Torque (or even from the test harness for that matter right now), so executing this code isn\u0027t possible. Only once we have real class types with non-tagged field (e.g. your TypedArray refactor) will we be able to correctly allocate and then access the fields.\n\nIn the meantime, this code will be at least compiled.",
+      "parentUuid": "904c0e11_61856bba",
       "range": {
         "startLine": 786,
         "startChar": 2,
