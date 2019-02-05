@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bef3200_3ac36b7b",
+        "filename": "src/code-stub-assembler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 13855,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2019-02-05T15:59:40Z",
+      "side": 1,
+      "message": "How does this work? ToDirectStringAssembler::TryToDirect and ToDirectStringAssembler::PointerToData return values that are ignored here. In any case, these conversions modify the value, which violates the assumptions about Torque\u0027s Cast\u003c\u003e, so we shouldn\u0027t use them to define a Cast\u003c\u003e overload.",
+      "range": {
+        "startLine": 13854,
+        "startChar": 0,
+        "endLine": 13855,
+        "endChar": 32
+      },
+      "revId": "44ffcca48804d8d39d7e28fd1c3adce1eed593c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
