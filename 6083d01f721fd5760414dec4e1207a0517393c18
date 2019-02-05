@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a20787b5_eca40ad5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-05T14:27:28Z",
+      "side": 1,
+      "message": "nit: I\u0027d drop that second bug and rather connect the two bugs by making one the blocker of the other.",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "6083d01f721fd5760414dec4e1207a0517393c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "613496ba_4d3330ed",
+        "filename": "tools/testrunner/local/testsuite.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-02-05T14:27:28Z",
+      "side": 1,
+      "message": "I find the default here strange.\nself.test_dirs contains by default only self.test_root. So this joins\nself.test_root with self.test_root.\n\nMaybe the default test dir should be \u0027.\u0027 and after joining we should call normpath?",
+      "range": {
+        "startLine": 184,
+        "startChar": 18,
+        "endLine": 184,
+        "endChar": 56
+      },
+      "revId": "6083d01f721fd5760414dec4e1207a0517393c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
