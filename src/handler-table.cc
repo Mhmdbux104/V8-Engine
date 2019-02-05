@@ -13,8 +13,13 @@
 namespace v8 {
 namespace internal {
 
+// TODO(jgruber,v8:8758): Remove this translation of the handler_table_offset.
+// It exists only because Code objects contains real offsets but the
+// HandlerTable expects an offset of 0 to mean 'empty'.
 HandlerTable::HandlerTable(Code code)
-    : HandlerTable(code->InstructionStart(), code->handler_table_offset()) {}
+    : HandlerTable(code->InstructionStart(), code->has_handler_table()
+                                                 ? code->handler_table_offset()
+                                                 : 0) {}
 
 HandlerTable::HandlerTable(BytecodeArray bytecode_array)
     : HandlerTable(bytecode_array->handler_table()) {}
